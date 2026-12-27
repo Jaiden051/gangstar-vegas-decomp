@@ -601,7 +601,7 @@ LABEL_6:
   v24 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v25[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v6 = v32 - 3;
-  if ( v32 - 3 != dword_213B808 && __sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v32 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v6);
   v25[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v30);

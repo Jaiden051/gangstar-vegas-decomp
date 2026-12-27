@@ -1,6 +1,23 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part01.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1988660(void);
+extern "C" void g4r_1989cf0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_130d830(void);
+
+
+
+
+
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_12eae60(void);
@@ -238,7 +255,7 @@ int ssl3_output_cert_chain(int a1, int a2)
 LABEL_8:
       v21 = v4;
       v8 = 0;
-      while ( v8 < sk_num(*(uint32_t *)(*(uint32_t *)(a1 + 228) + 148)) )
+      while ( v8 < (int32_t)(sk_num(*(uint32_t *)(*(uint32_t *)(a1 + 228) + 148))) )
       {
         v18 = sk_value(*(uint32_t *)(*(uint32_t *)(a1 + 228) + 148), v8);
         v9 = i2d_X509(v18, 0);
@@ -296,7 +313,7 @@ LABEL_21:
         v14 = 0;
         while ( 1 )
         {
-          if ( v14 >= sk_num(v25) )
+          if ( v14 >= (int32_t)(sk_num(v25)) )
           {
             v4 = v22;
             v6 = v20;
@@ -1013,7 +1030,7 @@ LABEL_19:
     v40 = &v11[v23];
     v42 = v24 + 160;
     v43 = v24 + 192;
-    if ( v18 + v23 <= *(uint32_t *)(v24 + 884) )
+    if ( v18 + v23 <= (int32_t)*(uint32_t *)(v24 + 884) )
       goto LABEL_29;
 LABEL_33:
     ERR_put_error(20, 129, 68, &unk_1B15112, 0);
@@ -1028,7 +1045,7 @@ LABEL_33:
   v40 = v20;
   v42 = v21 + 192;
   v43 = v21 + 160;
-  if ( v29 > *(uint32_t *)(v21 + 884) )
+  if ( v29 > (int32_t)*(uint32_t *)(v21 + 884) )
     goto LABEL_33;
 LABEL_29:
   v30 = v18;
@@ -2246,7 +2263,7 @@ int ssl3_ctrl(int a1, int a2, int a3, char *a4)
           v7 = *(uint32_t *)(v6 + 52);
           LOWORD(v4) = 1;
           if ( v7 != 0 )
-            return EVP_PKEY_size(v7) > 64;
+            return (int32_t)(EVP_PKEY_size(v7)) > 64;
         }
         return v4;
       case 2:
@@ -2476,7 +2493,7 @@ char ssl3_ctx_ctrl(int a1, int a2, int a3, uint32_t *a4)
       {
         result = 1;
         if ( *(uint32_t *)(v4 + 52) != 0 )
-          return EVP_PKEY_size(*(uint32_t *)(v4 + 52)) > 64;
+          return (int32_t)(EVP_PKEY_size(*(uint32_t *)(v4 + 52))) > 64;
       }
       return result;
     case 2:
@@ -2954,7 +2971,7 @@ LABEL_40:
       v56 = 0;
     }
 LABEL_42:
-    if ( ++v6 >= sk_num(v53) )
+    if ( ++v6 >= (int32_t)(sk_num(v53)) )
       return 0;
   }
   if ( EC_METHOD_get_field_type(**(uint32_t **)(*(uint32_t *)(a1[38] + 40) + 4)) == 406 )
@@ -3486,7 +3503,7 @@ int ssl3_write_pending(int a1, int a2, int a3, int a4, int a5, int a6)
   int v10;
 
   v6 = *(uint32_t **)(a3 + 88);
-  if ( v6[90] <= a6 && (v6[93] == a5 || (*(uint8_t *)(a3 + 260) & 2) != 0) && v6[91] == a4 )
+  if ( (int32_t)v6[90] <= a6 && (v6[93] == a5 || (*(uint8_t *)(a3 + 260) & 2) != 0) && v6[91] == a4 )
   {
     while ( 1 )
     {
@@ -4406,7 +4423,7 @@ char ssl3_check_client_hello(uint32_t *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: ssl3_send_server_hello  (binary VA: 0x12edc80)
+// Function: ssl3_send_server_hello  (binary VA: 0x12eea90)
 // Original: ssl3_send_server_hello
 // ----------------------------------------------------------------------------
 int ssl3_send_server_hello(uint32_t *a1)
@@ -5057,7 +5074,7 @@ LABEL_12:
   }
   while ( 1 )
   {
-    if ( v2 >= sk_num(client_CA_list) )
+    if ( v2 >= (int32_t)(sk_num(client_CA_list)) )
     {
       client_CA_list = v18 >> 8;
       v6 = v18;
@@ -5095,7 +5112,7 @@ LABEL_12:
 }
 
 // ----------------------------------------------------------------------------
-// Function: ssl3_send_server_certificate  (binary VA: 0x12efe10)
+// Function: ssl3_send_server_certificate  (binary VA: 0x12f1940)
 // Original: ssl3_send_server_certificate
 // ----------------------------------------------------------------------------
 int ssl3_send_server_certificate(uint32_t *a1)
@@ -6796,7 +6813,7 @@ int ssl_cert_dup(uint32_t *a1)
 LABEL_54:
     *(uint8_t *)v5 = 0;
 LABEL_8:
-  *(uint32_t *)v1 = v1 + 8 * ((*a1 - (int)(uintptr_t)(a1 + 12)) >> 3) + 48;
+  *(uint32_t *)v1 = v1 + 8 * (((int32_t)(*a1 - (int)(uintptr_t)(a1 + 12))) >> 3) + 48;
   *(uint32_t *)(v1 + 4) = a1[1];
   *(uint32_t *)(v1 + 8) = a1[2];
   *(uint32_t *)(v1 + 12) = a1[3];
@@ -7243,7 +7260,7 @@ void * SSL_dup_CA_list(int a1)
   v2 = (void *)sk_new_null();
   while ( 1 )
   {
-    if ( v1 >= sk_num(a1) )
+    if ( v1 >= (int32_t)(sk_num(a1)) )
       return v2;
     v3 = sk_value(a1, v1);
     v4 = X509_NAME_dup(v3);
@@ -8113,7 +8130,7 @@ LABEL_87:
     v22 = 0;
     do
     {
-      if ( v21[1] != 0 && v22 < *(uint32_t *)(*v21 + 40) )
+      if ( v21[1] != 0 && v22 < (int32_t)*(uint32_t *)(*v21 + 40) )
         v22 = *(uint32_t *)(*v21 + 40);
       v21 = (uint32_t *)v21[3];
     }
@@ -9716,7 +9733,7 @@ int ssl_cipher_id_cmp(int a1, int a2)
 
   result = 0;
   if ( *(uint32_t *)(a1 + 8) != *(uint32_t *)(a2 + 8) )
-    return 2 * (*(uint32_t *)(a1 + 8) - *(uint32_t *)(a2 + 8) > 0) - 1;
+    return 2 * ((int32_t)(*(uint32_t *)(a1 + 8) - *(uint32_t *)(a2 + 8)) > 0) - 1;
   return result;
 }
 
@@ -9730,7 +9747,7 @@ int ssl_cipher_ptr_id_cmp(int a1, int a2)
 
   result = 0;
   if ( *(uint32_t *)(*(uint32_t *)a1 + 8) != *(uint32_t *)(*(uint32_t *)a2 + 8) )
-    return 2 * (*(uint32_t *)(*(uint32_t *)a1 + 8) - *(uint32_t *)(*(uint32_t *)a2 + 8) > 0) - 1;
+    return 2 * ((int32_t)(*(uint32_t *)(*(uint32_t *)a1 + 8) - *(uint32_t *)(*(uint32_t *)a2 + 8)) > 0) - 1;
   return result;
 }
 
@@ -9792,7 +9809,7 @@ int SSL_get_cipher_list(int a1, int a2)
   {
     ciphers = SSL_get_ciphers(a1);
     v4 = ciphers;
-    if ( ciphers != 0 && sk_num(ciphers) > a2 )
+    if ( ciphers != 0 && (int32_t)(sk_num(ciphers)) > a2 )
     {
       v5 = sk_value(v4, a2);
       if ( v5 != 0 )
@@ -9871,7 +9888,7 @@ char * SSL_get_shared_ciphers(int a1, char *a2, int a3)
   dest = a2;
   while ( 1 )
   {
-    if ( v5 >= sk_num(v10) )
+    if ( v5 >= (int32_t)(sk_num(v10)) )
     {
       *(dest - 1) = 0;
       return a2;
@@ -9910,7 +9927,7 @@ int ssl_cipher_list_to_bytes(uint32_t *a1, int a2, int a3, int (*a4)(void *, int
     v6 = a3;
     if ( a4 != nullptr )
     {
-      while ( v5 < sk_num(a2) )
+      while ( v5 < (int32_t)(sk_num(a2)) )
       {
         v7 = (uint8_t *)sk_value(a2, v5);
         if ( (v7[13] & 1) == 0 && (char)v7[16] >= 0 || a1[55] != 0 )
@@ -9921,7 +9938,7 @@ int ssl_cipher_list_to_bytes(uint32_t *a1, int a2, int a3, int (*a4)(void *, int
     else
     {
       v9 = a3;
-      while ( v5 < sk_num(a2) )
+      while ( v5 < (int32_t)(sk_num(a2)) )
       {
         v8 = sk_value(a2, v5);
         if ( (*(uint8_t *)(v8 + 13) & 1) == 0 && *(char *)(v8 + 16) >= 0 || a1[55] != 0 )
@@ -10526,7 +10543,7 @@ void ssl_set_cert_masks(int a1, int a2)
   }
   v36 = false;
   if ( v35 )
-    v36 = v4 >= 8 * RSA_size(v2);
+    v36 = v4 >= (int32_t)(8 * RSA_size(v2));
 LABEL_4:
   v5 = *(uint32_t *)(a1 + 32);
   v6 = *(uint32_t *)(a1 + 36);
@@ -10546,7 +10563,7 @@ LABEL_4:
   }
   v40 = false;
   if ( v38 )
-    v40 = v4 >= 8 * DH_size(v5);
+    v40 = v4 >= (int32_t)(8 * DH_size(v5));
 LABEL_6:
   v39 = true;
   if ( *(uint32_t *)(a1 + 40) == 0 )
@@ -10555,7 +10572,7 @@ LABEL_6:
   {
     v54 = 1;
     v37 = 1;
-    v41 = v4 >= 8 * EVP_PKEY_size(*(uint32_t *)(a1 + 52));
+    v41 = v4 >= (int32_t)(8 * EVP_PKEY_size(*(uint32_t *)(a1 + 52)));
   }
   else
   {
@@ -12483,7 +12500,7 @@ LABEL_12:
   if ( v16 == 0 )
     goto LABEL_5;
   *(uint32_t *)(v3 + 248) = v16;
-  for ( i = 0; i < sk_num(v17); ++i )
+  for ( i = 0; i < (int32_t)(sk_num(v17)); ++i )
   {
     v24 = sk_value(v17, i);
     v19 = X509_NAME_dup(v24);
@@ -13232,7 +13249,7 @@ LABEL_12:
       v12 = time(nullptr);
       v13 = (uint32_t *)v24[0];
       v14 = a1;
-      v15 = v11 < v12 - *(uint32_t *)(v24[0] + 172);
+      v15 = v11 < (int32_t)(v12 - *(uint32_t *)(v24[0] + 172));
       v16 = *(uint32_t *)(a1 + 368);
       if ( !v15 )
       {
@@ -14136,7 +14153,7 @@ LABEL_31:
             v46 = 0;
             if ( *(uint32_t *)a1 == 65279 )
               goto LABEL_32;
-            for ( i = 0; i < sk_num(*(uint32_t *)(a1 + 304)); ++i )
+            for ( i = 0; i < (int32_t)(sk_num(*(uint32_t *)(a1 + 304))); ++i )
             {
               v28 = sk_value(*(uint32_t *)(a1 + 304), i);
               v29 = i2d_OCSP_RESPID(v28, 0);
@@ -14176,7 +14193,7 @@ LABEL_31:
                 while ( 1 )
                 {
                   v43 = v33;
-                  if ( v34 >= sk_num(*(uint32_t *)(v33 + 304)) )
+                  if ( v34 >= (int32_t)(sk_num(*(uint32_t *)(v33 + 304))) )
                     break;
                   v38 = v34;
                   v35 = (uint8_t *)(v47[0]);
@@ -15173,7 +15190,7 @@ int ssl_prepare_clienthello_tlsext(int a1)
   ciphers = SSL_get_ciphers(a1);
   while ( 1 )
   {
-    if ( v1 >= sk_num(ciphers) )
+    if ( v1 >= (int32_t)(sk_num(ciphers)) )
       return 1;
     v3 = sk_value(ciphers, v1);
     if ( (*(uint8_t *)(v3 + 12) & 0xE0) != 0 || (*(uint32_t *)(v3 + 16) & 0x40) != 0 )
@@ -15853,7 +15870,7 @@ LABEL_31:
 }
 
 // ----------------------------------------------------------------------------
-// Function: ssl3_get_new_session_ticket  (binary VA: 0x1306ab0)
+// Function: ssl3_get_new_session_ticket  (binary VA: 0x13090d0)
 // Original: ssl3_get_new_session_ticket
 // ----------------------------------------------------------------------------
 int ssl3_get_new_session_ticket(uint32_t *a1)
@@ -16661,7 +16678,7 @@ int ssl3_send_client_verify(int a1)
     }
     v12 = v17;
     v15 = v20[0];
-    v16 = v20[0] >> 8;
+    v16 = (int32_t)v20[0] >> 8;
     v17[5] = v20[0];
     v17[4] = v16;
     v11 = v15 + 2;
@@ -16685,7 +16702,7 @@ LABEL_2:
       goto LABEL_23;
     }
     v13 = v20[0];
-    v14 = v20[0] >> 8;
+    v14 = (int32_t)v20[0] >> 8;
 LABEL_17:
     v12 = v17;
     v17[5] = v13;
@@ -17992,76 +18009,7 @@ int SSL_CTX_use_PrivateKey_ASN1(size_t a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int SSL_CTX_use_certificate_chain_file(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  void *v5;
-  int bio_X509_AUX;
-  int v8;
-  int bio_X509;
-  int v10;
-  unsigned int error;
-  int v12;
-  int v13;
-  int v14;
-
-  ERR_clear_error(a1, a2);
-  v4 = (int)(uintptr_t)(BIO_s_file());
-  v5 = (void *)BIO_new(v4);
-  if ( v5 == nullptr )
-  {
-    ERR_put_error(20, 220, 7, &unk_1B15112, 0);
-    return 0;
-  }
-  if ( (int)BIO_ctrl(v5, 108, 3, a4) <= 0 )
-  {
-    ERR_put_error(20, 220, 2, &unk_1B15112, 0);
-LABEL_18:
-    v13 = 0;
-    goto LABEL_7;
-  }
-  bio_X509_AUX = PEM_read_bio_X509_AUX((int)(uintptr_t)(v5), 0, *(uint32_t *)(a3 + 108), *(char **)(a3 + 112));
-  v14 = bio_X509_AUX;
-  if ( bio_X509_AUX == 0 )
-  {
-    ERR_put_error(20, 220, 9, &unk_1B15112, 0);
-    goto LABEL_18;
-  }
-  v13 = SSL_CTX_use_certificate(a3, bio_X509_AUX);
-  if ( ERR_peek_error() == 0 )
-  {
-    if ( v13 == 0 )
-      goto LABEL_6;
-    if ( *(uint32_t *)(a3 + 148) != 0 )
-    {
-      sk_pop_free(*(void **)(a3 + 148), (int)(uintptr_t)((int (*)(char))X509_free));
-      *(uint32_t *)(a3 + 148) = 0;
-    }
-    while ( 1 )
-    {
-      bio_X509 = PEM_read_bio_X509((int)(uintptr_t)(v5), 0, *(uint32_t *)(a3 + 108), *(char **)(a3 + 112));
-      v10 = bio_X509;
-      if ( bio_X509 == 0 )
-        break;
-      LOBYTE(v8) = SSL_CTX_ctrl((uint32_t *)a3, 14, 0, bio_X509);
-      if ( v8 == 0 )
-      {
-        X509_free(v10);
-        v13 = 0;
-        goto LABEL_6;
-      }
-    }
-    error = ERR_peek_last_error();
-    if ( HIBYTE(error) == 9 && (error & 0xFFF) == 0x6C )
-    {
-      ERR_clear_error(v12, 9);
-      goto LABEL_6;
-    }
-  }
-  v13 = 0;
-LABEL_6:
-  X509_free(v14);
-LABEL_7:
-  BIO_free(v5);
-  return v13;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_130d830)((uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -18363,7 +18311,7 @@ LABEL_24:
     v28 = v43 + v50 + v27;
     v42 = &v13[v28];
     v49 = "server write key";
-    if ( (signed int)(v43 + v28) <= *(uint32_t *)(*(uint32_t *)(a1 + 88) + 884) )
+    if ( (signed int)(v43 + v28) <= (int32_t)(*(uint32_t *)(*(uint32_t *)(a1 + 88) + 884)) )
       goto LABEL_33;
 LABEL_53:
     ERR_put_error(20, 209, 68, &unk_1B15112, 0);
@@ -18375,7 +18323,7 @@ LABEL_53:
   v42 = &v13[v18];
   v19 = v13;
   v49 = "client write key";
-  if ( v18 + 2 * v43 > *(uint32_t *)(*(uint32_t *)(a1 + 88) + 884) )
+  if ( v18 + 2 * v43 > (int32_t)(*(uint32_t *)(*(uint32_t *)(a1 + 88) + 884)) )
     goto LABEL_53;
 LABEL_33:
   memcpy(v59, v19, v14);
@@ -19746,7 +19694,7 @@ int CRYPTO_get_dynlock_value(int a1)
     v1 = ~a1;
   CRYPTO_lock(9, 29, (int)(uintptr_t)(&unk_1B15112), 0);
   if ( dword_2140524 != 0
-    && v1 < sk_num(dword_2140524)
+    && v1 < (int32_t)(sk_num(dword_2140524))
     && (v3 = (uint32_t *)sk_value(dword_2140524, v1), v4 = v3, v3 != nullptr) )
   {
     ++*v3;
@@ -19778,7 +19726,7 @@ void CRYPTO_destroy_dynlockid(int a1)
   {
     CRYPTO_lock(9, 29, (int)(uintptr_t)(&unk_1B15112), 0);
     if ( dword_2140524 != 0
-      && v1 < sk_num(dword_2140524)
+      && v1 < (int32_t)(sk_num(dword_2140524))
       && (v2 = (int *)sk_value(dword_2140524, v1), v3 = v2, v2 != nullptr)
       && (v4 = *v2 - 1, *v3 = v4, v4 <= 0) )
     {
@@ -20031,7 +19979,7 @@ int CRYPTO_get_ex_data(uint32_t *a1, int a2)
   int v2;
 
   v2 = 0;
-  if ( *a1 != 0 && sk_num(*a1) > a2 )
+  if ( *a1 != 0 && (int32_t)(sk_num(*a1)) > a2 )
     return sk_value(*a1, a2);
   return v2;
 }
@@ -21108,7 +21056,7 @@ int ASN1_INTEGER_set(int a1, int a2)
   uint8_t v15[33];
 
   v2 = a2;
-  v3 = *(uint32_t *)a1 <= 4;
+  v3 = (int32_t)(*(uint32_t *)a1) <= 4;
   *(uint32_t *)(a1 + 4) = 2;
   if ( v3 )
   {
@@ -21917,7 +21865,7 @@ LABEL_4:
   }
   v17 = v7 & 0x20;
   *a2 = v15;
-  if ( *v5 - (int)(uintptr_t)(v16) + a5 < v15 )
+  if ( (int32_t)(*v5 - (int)(uintptr_t)(v16) + a5) < v15 )
   {
     v24 = v17;
     ERR_put_error(13, 114, 155, &unk_1B15112, 0);
@@ -22097,7 +22045,7 @@ int ASN1_STRING_set(int a1, char *s, signed int a3)
       return v7;
     n = strlen(s);
   }
-  if ( n > *(uint32_t *)a1 )
+  if ( n > (int32_t)(*(uint32_t *)a1) )
   {
     v4 = *(void **)(a1 + 8);
     if ( v4 != nullptr )
@@ -22575,410 +22523,7 @@ int ASN1_tag2bit(unsigned int a1)
 // ----------------------------------------------------------------------------
 int ASN1_item_ex_d2i(int *a1, char **a2, int a3, int a4, int a5, int a6, char a7, uint8_t *a8)
 {
-  int v8;
-  int v9;
-  char v10;
-  int v11;
-  int v13;
-  int v14;
-  int v15;
-  uint32_t *v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  uint32_t *v23;
-  char *v24;
-  int v25;
-  int v26;
-  uint8_t *v27;
-  int v28;
-  char *v29;
-  char v30;
-  int v31;
-  int v33;
-  typedef char _g4_t_v34;
-  typedef char _g4_t_v35;
-  typedef char _g4_t_v36;
-  typedef char _g4_t_v37;
-  typedef char _g4_t_v38;
-  typedef char *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int (*_g4_t_v44)(int, int *, int, uint32_t);
-  typedef int _g4_t_v45;
-  typedef int _g4_t_field_ptr;
-  typedef int _g4_t_v47;
-  typedef char _g4_t_v48;
-  typedef char _g4_t_v49;
-  typedef char _g4_t_v50;
-  typedef char _g4_t_v51;
-  typedef char *_g4_t_v52;
-  typedef unsigned int _g4_t_v53[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v34)) > _g4_s0 ? (8u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v35)) > _g4_s1 ? (8u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v36)) > _g4_s2 ? (8u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v37)) > _g4_s3 ? (8u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v38)) > _g4_s4 ? (8u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v39)) > _g4_s5 ? (12u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v40)) > _g4_s6 ? (16u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v41)) > _g4_s7 ? (16u + sizeof(_g4_t_v41)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v42)) > _g4_s8 ? (20u + sizeof(_g4_t_v42)) : _g4_s8,
-    _g4_s10 = (24u + sizeof(_g4_t_v43)) > _g4_s9 ? (24u + sizeof(_g4_t_v43)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v44)) > _g4_s10 ? (28u + sizeof(_g4_t_v44)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v45)) > _g4_s11 ? (32u + sizeof(_g4_t_v45)) : _g4_s11,
-    _g4_s13 = (32u + sizeof(_g4_t_field_ptr)) > _g4_s12 ? (32u + sizeof(_g4_t_field_ptr)) : _g4_s12,
-    _g4_s14 = (40u + sizeof(_g4_t_v47)) > _g4_s13 ? (40u + sizeof(_g4_t_v47)) : _g4_s13,
-    _g4_s15 = (47u + sizeof(_g4_t_v48)) > _g4_s14 ? (47u + sizeof(_g4_t_v48)) : _g4_s14,
-    _g4_s16 = (53u + sizeof(_g4_t_v49)) > _g4_s15 ? (53u + sizeof(_g4_t_v49)) : _g4_s15,
-    _g4_s17 = (54u + sizeof(_g4_t_v50)) > _g4_s16 ? (54u + sizeof(_g4_t_v50)) : _g4_s16,
-    _g4_s18 = (55u + sizeof(_g4_t_v51)) > _g4_s17 ? (55u + sizeof(_g4_t_v51)) : _g4_s17,
-    _g4_s19 = (56u + sizeof(_g4_t_v52)) > _g4_s18 ? (56u + sizeof(_g4_t_v52)) : _g4_s18,
-    _g4_s20 = (60u + sizeof(_g4_t_v53)) > _g4_s19 ? (60u + sizeof(_g4_t_v53)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 8u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 8u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 8u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 8u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 12u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 16u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 20u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 24u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 28u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 32u);
-  _g4_t_field_ptr &field_ptr = *reinterpret_cast<_g4_t_field_ptr *>(_g4_sf + 32u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 40u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 47u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 53u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 54u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 55u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 56u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 60u);
-
-  v8 = 0;
-  v9 = a4;
-  v52 = nullptr;
-  v10 = a7;
-  v11 = *(uint32_t *)(a4 + 16);
-  if ( a1 != nullptr )
-  {
-    v44 = nullptr;
-    if ( v11 != 0 )
-      v44 = *(int (**)(int, int *, int, uint32_t))(v11 + 16);
-    v8 = 0;
-    switch ( *(uint8_t *)a4 )
-    {
-      case 0:
-        v28 = *(uint32_t *)(a4 + 8);
-        if ( v28 == 0 )
-          return sub_1988000(a1, a2, a3, a4, a5, a6, a7, a8);
-        if ( a7 != 0 || a5 != -1 )
-        {
-          ERR_put_error(13, 120, 170, &unk_1B15112, 0);
-          goto LABEL_63;
-        }
-        return sub_1989590(a3, v28, 0, a8);
-      case 1:
-      case 6:
-        v52 = *a2;
-        v45 = a3;
-        if ( a5 == -1 )
-        {
-          a6 = 0;
-          a5 = 16;
-        }
-        v20 = sub_19875E0(&a3, nullptr, nullptr, &v50, &v51, &v52, a3, a5, a6, a7, (int)(uintptr_t)(a8));
-        if ( v20 == 0 )
-          goto LABEL_70;
-        if ( v20 == -1 )
-          return -1;
-        if ( v11 != 0 && (*(uint8_t *)(v11 + 4) & 4) != 0 )
-        {
-          v48 = 1;
-          a3 = v45 + *a2 - v52;
-        }
-        else
-        {
-          v48 = v50;
-        }
-        if ( v51 == 0 )
-        {
-          ERR_put_error(13, 120, 149, &unk_1B15112, 0);
-          goto LABEL_63;
-        }
-        if ( *a1 == 0 && ASN1_item_ex_new(a1, v9) == 0 )
-          goto LABEL_70;
-        if ( v44 != nullptr && v44(4, a1, v9, 0) == 0 )
-          goto LABEL_25;
-        v42 = *(uint32_t *)(v9 + 8);
-        v41 = 0;
-        if ( *(int *)(v9 + 12) <= 0 )
-          goto LABEL_89;
-        v47 = v9;
-        while ( 1 )
-        {
-          v23 = (uint32_t *)asn1_do_adb(a1, v42, 1);
-          v16 = v23;
-          if ( v23 == nullptr )
-          {
-            v9 = v47;
-            goto LABEL_63;
-          }
-          field_ptr = asn1_get_field_ptr(a1, v23);
-          if ( a3 == 0 )
-          {
-            v9 = v47;
-            goto LABEL_89;
-          }
-          v24 = v52;
-          if ( a3 > 1 && *v52 == 0 && v52[1] == 0 )
-            break;
-          LOBYTE(v21) = 0;
-          if ( *(uint32_t *)(v47 + 12) - 1 != v41 )
-            v21 = *v16 & 1;
-          v22 = sub_1989590(a3, v16, v21, a8);
-          if ( v22 == 0 )
-          {
-            v9 = v47;
-LABEL_98:
-            ASN1_item_ex_free(a1, v9);
-            goto LABEL_95;
-          }
-          if ( v22 == -1 )
-            ASN1_template_free(field_ptr, v16);
-          else
-            a3 += v24 - v52;
-          ++v41;
-          v42 += 20;
-          if ( *(uint32_t *)(v47 + 12) <= v41 )
-          {
-            v9 = v47;
-LABEL_89:
-            if ( v50 != 0 )
-            {
-              if ( a3 <= 1 || *v52 != 0 || v52[1] != 0 )
-              {
-                ERR_put_error(13, 120, 137, &unk_1B15112, 0);
-                goto LABEL_63;
-              }
-              v52 += 2;
-            }
-            goto LABEL_52;
-          }
-        }
-        v9 = v47;
-        v52 += 2;
-        if ( v50 == 0 )
-        {
-          ERR_put_error(13, 120, 159, &unk_1B15112, 0);
-          goto LABEL_63;
-        }
-        v50 = 0;
-        a3 -= 2;
-LABEL_52:
-        if ( v48 == 0 && a3 != 0 )
-        {
-          ERR_put_error(13, 120, 148, &unk_1B15112, 0);
-          goto LABEL_63;
-        }
-        if ( v41 < *(uint32_t *)(v9 + 12) )
-        {
-          v43 = v9;
-          v25 = v42;
-          while ( 1 )
-          {
-            v27 = (uint8_t *)asn1_do_adb(a1, v25, 1);
-            v16 = (uint32_t *)(v27);
-            if ( v27 == nullptr )
-            {
-              v9 = v43;
-              goto LABEL_63;
-            }
-            if ( (*v27 & 1) == 0 )
-              break;
-            v26 = asn1_get_field_ptr(a1, v27);
-            ASN1_template_free(v26, v16);
-            ++v41;
-            v25 += 20;
-            if ( *(uint32_t *)(v43 + 12) <= v41 )
-            {
-              v9 = v43;
-              goto LABEL_103;
-            }
-          }
-          v9 = v43;
-          ERR_put_error(13, 120, 121, &unk_1B15112, 0);
-          goto LABEL_98;
-        }
-LABEL_103:
-        if ( asn1_enc_save((int)(uintptr_t)(a1), *a2, v52 - *a2, v9) != 0 )
-          goto LABEL_23;
-        goto LABEL_25;
-      case 2:
-        if ( v44 != nullptr )
-        {
-          v34 = a7;
-          v15 = v44(4, a1, a4, 0);
-          v10 = v34;
-          if ( v15 == 0 )
-            goto LABEL_25;
-        }
-        if ( *a1 == 0 )
-        {
-          v38 = v10;
-          v33 = ASN1_item_ex_new(a1, v9);
-          v10 = v38;
-          if ( v33 == 0 )
-            goto LABEL_70;
-        }
-        v16 = *(uint32_t **)(v9 + 8);
-        v40 = 0;
-        v52 = *a2;
-        v17 = *(uint32_t *)(v9 + 12);
-        if ( v17 <= 0 )
-          goto LABEL_21;
-        while ( 1 )
-        {
-          v35 = v10;
-          asn1_get_field_ptr(a1, v16);
-          v18 = sub_1989590(a3, v16, 1, a8);
-          v10 = v35;
-          if ( v18 != -1 )
-            break;
-          ++v40;
-          v16 += 5;
-          v17 = *(uint32_t *)(v9 + 12);
-          if ( v17 <= v40 )
-            goto LABEL_21;
-        }
-        if ( v18 <= 0 )
-        {
-          ERR_put_error(13, 120, 58, &unk_1B15112, 0);
-          ASN1_item_ex_free(a1, v9);
-          if ( v16 == nullptr )
-            goto LABEL_64;
-LABEL_95:
-          ERR_add_error_data(4, "Field=", v16[3], ", Type=", *(uint32_t *)(v9 + 24));
-          return 0;
-        }
-        v17 = *(uint32_t *)(v9 + 12);
-LABEL_21:
-        if ( v17 == v40 )
-        {
-          if ( v10 == 0 )
-          {
-            ERR_put_error(13, 120, 143, &unk_1B15112, 0);
-            goto LABEL_63;
-          }
-          ASN1_item_ex_free(a1, v9);
-          return -1;
-        }
-        else
-        {
-          asn1_set_choice_selector(a1, v40, v9);
-LABEL_23:
-          *a2 = v52;
-          v8 = 1;
-          if ( v44 != nullptr )
-          {
-            v19 = v44(5, a1, v9, 0);
-            v8 = 1;
-            if ( v19 == 0 )
-            {
-LABEL_25:
-              ERR_put_error(13, 120, 100, &unk_1B15112, 0);
-LABEL_63:
-              ASN1_item_ex_free(a1, v9);
-LABEL_64:
-              ERR_add_error_data(2, "Type=", *(uint32_t *)(v9 + 24));
-              return 0;
-            }
-          }
-        }
-        return v8;
-      case 3:
-        if ( a7 != 0 )
-        {
-          v52 = *a2;
-          v13 = a5;
-          if ( a5 == -1 )
-            v13 = *(uint32_t *)(a4 + 4);
-          v14 = sub_19875E0(nullptr, nullptr, nullptr, nullptr, nullptr, &v52, a3, v13, a6, 1, (int)(uintptr_t)(a8));
-          if ( v14 == 0 )
-            goto LABEL_70;
-          if ( v14 == -1 )
-            return -1;
-        }
-        if ( a5 == -1 )
-        {
-          v31 = (*(int (**)(int *, char **, int))(v11 + 8))(a1, a2, a3);
-        }
-        else
-        {
-          v29 = *a2;
-          v30 = **a2;
-          if ( v52 == nullptr )
-          {
-LABEL_70:
-            ERR_put_error(13, 120, 58, &unk_1B15112, 0);
-            goto LABEL_63;
-          }
-          *v29 = *(uint8_t *)(v9 + 4) | *v52 & 0x20;
-          v39 = v29;
-          v37 = v30;
-          v31 = (*(int (**)(int *, char **, int))(v11 + 8))(a1, a2, a3);
-          *v39 = v37;
-        }
-        v8 = 1;
-        if ( v31 == 0 )
-          goto LABEL_70;
-        break;
-      case 4:
-        return (*(int (**)(int *, char **, int, int, int, int, uint32_t, uint8_t *))(v11 + 16))(
-                 a1,
-                 a2,
-                 a3,
-                 a4,
-                 a5,
-                 a6,
-                 a7,
-                 a8);
-      case 5:
-        v52 = *a2;
-        v36 = a7;
-        if ( sub_19875E0(nullptr, v53, &v49, nullptr, nullptr, &v52, a3, -1, 0, 1, (int)(uintptr_t)(a8)) == 0 )
-          goto LABEL_70;
-        if ( v49 != 0 )
-        {
-          v8 = -1;
-          if ( v36 != 0 )
-            return v8;
-          ERR_put_error(13, 120, 139, &unk_1B15112, 0);
-        }
-        else
-        {
-          if ( (ASN1_tag2bit(v53[0]) & *(uint32_t *)(v9 + 4)) != 0 )
-            return sub_1988000(a1, a2, a3, v9, v53[0], 0, 0, a8);
-          v8 = -1;
-          if ( v36 != 0 )
-            return v8;
-          ERR_put_error(13, 120, 140, &unk_1B15112, 0);
-        }
-        goto LABEL_63;
-      default:
-        return v8;
-    }
-  }
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1988660)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)(uintptr_t)a8);
 }
 
 // ----------------------------------------------------------------------------
@@ -23031,198 +22576,7 @@ int ASN1_item_d2i(int *a1, char **a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int ASN1_item_ex_i2d(int *a1, void **a2, int a3, int a4, int a5)
 {
-  int v5;
-  int *v6;
-  int v7;
-  int v8;
-  uint8_t *v10;
-  int choice_selector;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int i;
-  int v22;
-  typedef int _g4_t_v23;
-  typedef char _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef void (*_g4_t_v27)(int, int *, int, uint32_t);
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31[4];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v24)) > _g4_s1 ? (8u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v25)) > _g4_s2 ? (40u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v26)) > _g4_s3 ? (40u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v27)) > _g4_s4 ? (44u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v28)) > _g4_s5 ? (52u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v29)) > _g4_s6 ? (56u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v30)) > _g4_s7 ? (60u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v31)) > _g4_s8 ? (76u + sizeof(_g4_t_v31)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 76u);
-
-  v5 = a3;
-  v6 = a1;
-  v7 = *(uint32_t *)(a3 + 16);
-  if ( *(uint8_t *)a3 == 0 || (v8 = 0, *a1 != 0) )
-  {
-    v27 = nullptr;
-    if ( v7 != 0 )
-      v27 = *(void (**)(int, int *, int, uint32_t))(v7 + 16);
-    v8 = 0;
-    switch ( *(uint8_t *)a3 )
-    {
-      case 0:
-        v13 = *(uint32_t *)(a3 + 8);
-        v24 = a5;
-        v23 = a4;
-        if ( v13 == 0 )
-          return sub_1989B70(a1, a2, a3, v23, v24);
-        return sub_198A1C0(v13, a4, a5);
-      case 1:
-        v29 = 1;
-        goto LABEL_21;
-      case 2:
-        if ( v27 == nullptr || (v8 = 0, ((int (*)(int, int *, int, uint32_t))v27)(6, a1, a3, 0) != 0) )
-        {
-          choice_selector = asn1_get_choice_selector(a1, a3);
-          if ( choice_selector >= 0 && choice_selector < *(uint32_t *)(a3 + 12) )
-          {
-            v19 = *(uint32_t *)(a3 + 8) + 20 * choice_selector;
-            asn1_get_field_ptr(a1, v19);
-            return sub_198A1C0(v19, -1, a5);
-          }
-          else
-          {
-            v8 = 0;
-            if ( v27 != nullptr )
-              v27(7, a1, a3, 0);
-          }
-        }
-        return v8;
-      case 3:
-        if ( a2 == nullptr )
-          return (*(int (**)(int, uint32_t))(v7 + 12))(*a1, 0);
-        v10 = (uint8_t *)(*a2);
-        v8 = (*(int (**)(int, void **))(v7 + 12))(*a1, a2);
-        if ( a4 != -1 )
-          *v10 = a4 | a5 | *v10 & 0x20;
-        return v8;
-      case 4:
-        return (*(int (**)(int *, void **, int, int, int))(v7 + 20))(a1, a2, a3, a4, a5);
-      case 5:
-        v23 = -1;
-        v24 = a5;
-        return sub_1989B70(a1, a2, a3, v23, v24);
-      case 6:
-        v29 = 2 - ((a5 & 0x800) == 0);
-LABEL_21:
-        v12 = asn1_enc_restore(v31, a2, a1, a3);
-        v8 = v12;
-        if ( v12 < 0 )
-        {
-          v8 = 0;
-        }
-        else
-        {
-          if ( v12 != 0 )
-            return v31[0];
-          v31[0] = 0;
-          if ( a4 == -1 )
-          {
-            a5 &= 0xFFFFFF3F;
-            a4 = 16;
-          }
-          if ( v27 == nullptr || ((int (*)(int, int *, int, uint32_t))v27)(6, a1, a3, 0) != 0 )
-          {
-            v25 = 0;
-            if ( *(int *)(a3 + 12) <= 0 )
-            {
-              v16 = v31[0];
-            }
-            else
-            {
-              v30 = v8;
-              v14 = *(uint32_t *)(a3 + 8);
-              do
-              {
-                v17 = (int)(uintptr_t)(asn1_do_adb(a1, v14, 1));
-                v18 = v17;
-                if ( v17 == 0 )
-                  return v30;
-                asn1_get_field_ptr(a1, v17);
-                v14 += 20;
-                v15 = sub_198A1C0(v18, -1, a5);
-                v16 = v31[0] + v15;
-                ++v25;
-                v31[0] = v16;
-              }
-              while ( *(uint32_t *)(a3 + 12) > v25 );
-              v8 = v30;
-              v5 = a3;
-            }
-            v28 = ASN1_object_size(v29, v16, a4);
-            if ( a2 == nullptr )
-              goto LABEL_55;
-            ASN1_put_object((uint8_t **)a2, v29, v31[0], a4, a5);
-            if ( *(int *)(v5 + 12) > 0 )
-            {
-              v30 = v8;
-              v26 = 0;
-              v20 = *(uint32_t *)(v5 + 8);
-              for ( i = (int)(uintptr_t)(asn1_do_adb(a1, v20, 1)); ; i = (int)(uintptr_t)(asn1_do_adb(a1, v20, 1)) )
-              {
-                v22 = i;
-                if ( i == 0 )
-                  return v30;
-                v20 += 20;
-                asn1_get_field_ptr(a1, i);
-                sub_198A1C0(v22, -1, a5);
-                if ( *(uint32_t *)(v5 + 12) <= ++v26 )
-                  break;
-              }
-              v8 = v30;
-              v6 = a1;
-            }
-            if ( v29 == 2 )
-              ASN1_put_eoc((uint8_t **)a2);
-            if ( v27 != nullptr )
-            {
-              if ( ((int (*)(int, int *, int, uint32_t))v27)(7, v6, v5, 0) != 0 )
-                v8 = v28;
-            }
-            else
-            {
-LABEL_55:
-              v8 = v28;
-            }
-          }
-        }
-        break;
-      default:
-        return v8;
-    }
-  }
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1989cf0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -23354,7 +22708,7 @@ int ASN1_template_free(void **a1, int a2)
     return sub_198AA60((int)(uintptr_t)(a1), *(uint8_t **)(a2 + 16), *(uint32_t *)a2 & 0x400);
   v2 = 0;
   v3 = *a1;
-  while ( v2 < sk_num(v3) )
+  while ( v2 < (int32_t)(sk_num(v3)) )
   {
     v5[0] = sk_value(v3, v2++);
     sub_198AA60((int)(uintptr_t)(v5), *(uint8_t **)(a2 + 16), 0);

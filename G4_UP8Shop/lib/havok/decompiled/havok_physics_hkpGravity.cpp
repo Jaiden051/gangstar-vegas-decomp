@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpGravity.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1844180(void);
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1844820(void);
+extern "C" void g4r_1844e20(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpGravityGun::staticClass  (binary VA: 0x1834ce0)
 // Original: hkpGravityGun::staticClass
@@ -181,21 +190,7 @@ void hkpGravityGun::Construct(hkpGravityGun::Self *self)
 // Alternative name is '_ZN13hkpGravityGunC2E24hkFinishLoadedObjectFlag'
 void (**hkpGravityGun::Construct(int a1, int a2))(hkpGravityGun::Self * self)
 {
-  void (**result)(hkpGravityGun::Self *);
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A35C8);
-  hkStringPtr::Construct();
-  *(uint32_t *)(a1 + 20) = 0;
-  result = (void (**)(hkpGravityGun::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A38E8));
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0x80000000;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A38E8);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0x80000000;
-  if ( a2 != 0 )
-    *(uint8_t *)(a1 + 8) = 3;
-  return result;
+  return reinterpret_cast<decltype(hkpGravityGun::Construct(a1, a2))>(reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1844180)((uint32_t)a1, (uint32_t)a2));
 }
 // ----------------------------------------------------------------------------
 // Function: hkpGravityGun::pickBody  (binary VA: 0x1844200)
@@ -341,7 +336,7 @@ LABEL_19:
         v7 = v26;
         ++v6;
       }
-      while ( *(uint32_t *)(v26 + 80) > v6 );
+      while ( (int32_t)*(uint32_t *)(v26 + 80) > v6 );
       v5 = *((uint32_t *)v21 + 1);
     }
 LABEL_22:
@@ -518,104 +513,7 @@ float * hkpGravityGun::gravityGunPull(hkpGravityGun::Self *self, const hkTransfo
 // ----------------------------------------------------------------------------
 hkpEntity::Self * hkpGravityGun::gravityGunPush(hkpGravityGun::Self *self, const hkTransformf::Self *a2, const hkpRigidBody::Self *a3, const hkpWorld::Self *a4)
 {
-  hkpEntity::Self *result;
-  float v5; // xmm0_4
-  hkpEntity::Self *v6;
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  float v11; // xmm3_4
-  float v12; // xmm1_4
-  float v13; // xmm0_4
-  float v14; // xmm3_4
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef hkpEntity::Self *_g4_t_v20;
-  typedef hkpEntity::Self *_g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef float _g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v18)) > _g4_s3 ? (20u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v19)) > _g4_s4 ? (24u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v20)) > _g4_s5 ? (28u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v21)) > _g4_s6 ? (28u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v22)) > _g4_s7 ? (32u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v23)) > _g4_s8 ? (36u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v24)) > _g4_s9 ? (40u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v25)) > _g4_s10 ? (44u + sizeof(_g4_t_v25)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 44u);
-
-  if ( *((uint32_t *)self + 9) != 0 )
-  {
-    v6 = (hkpEntity::Self *)hkpGravityGun::dropObject(self, 0);
-    v7 = *((float *)self + 15);
-    v21 = v6;
-    v8 = (float)(*((float *)a2 + 1) * v7) + (float)(1.0 * 0.5);
-    v9 = (float)(*((float *)a2 + 2) * v7) + (float)(0.0 * 0.5);
-    v10 = *((float *)a2 + 3) * v7;
-    v11 = v7 * *(float *)a2;
-    v12 = v9 + *((float *)a3 + 110);
-    v23 = v8 + *((float *)a3 + 109);
-    v13 = (float)(v10 + (float)(0.0 * 0.5)) + *((float *)a3 + 111);
-    v14 = (float)(v11 + (float)(0.5 * 0.0)) + *((float *)a3 + 108);
-    v24 = v12;
-    v25 = v13;
-    v22 = v14;
-    hkpEntity::activate(v6);
-    (*(void (**)(int, float *, int, int, int, int, int, hkpEntity::Self *))(*((uint32_t *)v21 + 56) + 80))(
-      (int)(uintptr_t)(v21) + 224,
-      &v22,
-      v15,
-      v16,
-      v17,
-      v18,
-      v19,
-      v21);
-    *((uint8_t *)a3 + 42) = 6;
-    return (hkpEntity::Self *)(a3);
-  }
-  else
-  {
-    result = (hkpEntity::Self *)(hkpGravityGun::pickBody(self, a2, a3, a4));
-    if ( result != nullptr )
-    {
-      v20 = result;
-      v5 = *((float *)self + 14);
-      v22 = *(float *)a2;
-      v23 = *((float *)a2 + 1);
-      v24 = *((float *)a2 + 2);
-      v25 = *((float *)a2 + 3);
-      v22 = v22 * v5;
-      v23 = v23 * v5;
-      v24 = v24 * v5;
-      v25 = v5 * v25;
-      hkpEntity::activate(result);
-      return (hkpEntity::Self *)(*(int (**)(int, float *))(*((uint32_t *)v20 + 56) + 96))((int)(uintptr_t)(v20) + 224, &v22);
-    }
-  }
-  return result;
+  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1844820)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -760,14 +658,14 @@ g4_m128_raw(v19) = (g4_int128_t)_mm_cvtsi32_si128(((unsigned int)EncodedFloat + 
         v28 = _mm_mul_ps(G4_BITCAST<__m128>(xmmword_1C7CE70), v6[28]);
         if ( (float)(v5 + v4) > 1.0 )
           break;
-        if ( *((uint32_t *)self + 9) <= ++v21 )
+        if ( (int32_t)(*((uint32_t *)self + 9)) <= ++v21 )
           return;
       }
       hkpEntity::activate((hkpEntity::Self *)v6);
       (*(void (**)(__m128 *, __m128 *))(g4_m128_lane<int32_t>(v6[14], 0) + 84))(v22, &v28);
       ++v21;
     }
-    while ( *((uint32_t *)self + 9) > v21 );
+    while ( (int32_t)(*((uint32_t *)self + 9)) > v21 );
   }
 }
 
@@ -777,92 +675,7 @@ g4_m128_raw(v19) = (g4_int128_t)_mm_cvtsi32_si128(((unsigned int)EncodedFloat + 
 // ----------------------------------------------------------------------------
 void hkpGravityGun::stepGun(hkpGravityGun::Self *self, float a2, hkpWorld::Self *a3, const hkpRigidBody::Self *a4, const hkTransformf::Self *a5, bool a6, bool a7)
 {
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  typedef hkpWorld::Self *_g4_t_v16;
-  typedef g4_int128_t _g4_t_v17;
-  typedef uint32_t _g4_t_v18[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v17)) > _g4_s1 ? (32u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v18)) > _g4_s2 ? (48u + sizeof(_g4_t_v18)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-
-  if ( a6 )
-  {
-    hkpGravityGun::gravityGunPush(self, a5, a4, a3);
-    v10 = *((uint32_t *)self + 6);
-    v18[0] = *((uint32_t *)a4 + 72);
-    v18[1] = *((uint32_t *)a4 + 73);
-    v18[2] = *((uint32_t *)a4 + 74);
-    v18[3] = *((uint32_t *)a4 + 75);
-    if ( v10 > 0 )
-    {
-      v11 = 0;
-      do
-      {
-        v12 = *(uint32_t *)(*((uint32_t *)self + 5) + 4 * v11++);
-        G4_VCALL<void>(v12, 28, v18, 0);
-      }
-      while ( *((uint32_t *)self + 6) > v11 );
-    }
-  }
-  else if ( a7 )
-  {
-    v16 = a3;
-    if ( *((uint32_t *)self + 9) == *((uint32_t *)self + 11) )
-    {
-      hkpGravityGun::gravityGunPutDown(self);
-      v13 = *((uint32_t *)self + 6);
-      v18[0] = *((uint32_t *)a4 + 72);
-      v18[1] = *((uint32_t *)a4 + 73);
-      v18[2] = *((uint32_t *)a4 + 74);
-      v18[3] = *((uint32_t *)a4 + 75);
-      if ( v13 > 0 )
-      {
-        v14 = 0;
-        do
-        {
-          v15 = *(uint32_t *)(*((uint32_t *)self + 5) + 4 * v14++);
-          G4_VCALL<void>(v15, 28, v18, 0, v16);
-        }
-        while ( *((uint32_t *)self + 6) > v14 );
-      }
-    }
-    else
-    {
-      hkpGravityGun::gravityGunPull(self, a5, a4, a3);
-      v7 = *((uint32_t *)self + 6);
-      v17 = *((g4_int128_t *)a5 + 3);
-      v18[0] = *((uint32_t *)a4 + 72);
-      v18[1] = *((uint32_t *)a4 + 73);
-      v18[2] = *((uint32_t *)a4 + 74);
-      v18[3] = *((uint32_t *)a4 + 75);
-      if ( v7 > 0 )
-      {
-        v8 = 0;
-        do
-        {
-          v9 = *(uint32_t *)(*((uint32_t *)self + 5) + 4 * v8++);
-          G4_VCALL<void>(v9, 28, &v17, v18);
-        }
-        while ( *((uint32_t *)self + 6) > v8 );
-      }
-    }
-  }
-  hkpGravityGun::gravityGunStep((__m128 *)self, a2, a5, a4);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1844e20)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 

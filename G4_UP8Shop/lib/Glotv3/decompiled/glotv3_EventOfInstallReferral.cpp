@@ -317,7 +317,7 @@ LABEL_149:
     if ( v138 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v138 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v87);
     v88 = v130 - 3;
-    if ( v130 - 3 != dword_213B808 && __sync_fetch_and_add(v130 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v130 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v130 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v88);
     goto LABEL_16;
   }
@@ -427,7 +427,7 @@ LABEL_26:
   if ( v140 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v140 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy((void *)v102);
   v103 = v131 - 3;
-  if ( v131 - 3 != dword_213B808 && __sync_fetch_and_add(v131 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v131 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v131 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v103);
 LABEL_32:
   v11 = (uint8_t **)(v114 + 20);
@@ -453,7 +453,7 @@ LABEL_161:
     if ( v142 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v142 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v93);
     v94 = v132 - 3;
-    if ( v132 - 3 != dword_213B808 && __sync_fetch_and_add(v132 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v132 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v132 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v94);
     goto LABEL_48;
   }
@@ -562,7 +562,7 @@ LABEL_58:
     if ( v144 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v144 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v99);
     v100 = v133 - 3;
-    if ( v133 - 3 != dword_213B808 && __sync_fetch_and_add(v133 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v133 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v133 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v100);
 LABEL_64:
     v39 = (uint8_t **)(v116 + 20);
@@ -591,7 +591,7 @@ LABEL_137:
     if ( v146 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v146 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v81);
     v82 = v134 - 3;
-    if ( v134 - 3 != dword_213B808 && __sync_fetch_and_add(v134 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v134 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v134 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v82);
     goto LABEL_81;
   }
@@ -660,7 +660,7 @@ LABEL_143:
     if ( v148 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v148 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v84);
     v85 = v135 - 3;
-    if ( v135 - 3 != dword_213B808 && __sync_fetch_and_add(v135 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v135 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v135 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v85);
     goto LABEL_98;
   }
@@ -769,7 +769,7 @@ LABEL_108:
     if ( v150 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v150 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v96);
     v97 = v136 - 3;
-    if ( v136 - 3 != dword_213B808 && __sync_fetch_and_add(v136 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v136 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v136 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v97);
 LABEL_114:
     v68 = (uint8_t **)(v119 + 20);
@@ -798,7 +798,7 @@ LABEL_155:
     if ( v152 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v152 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v90);
     v91 = v137 - 3;
-    if ( v137 - 3 != dword_213B808 && __sync_fetch_and_add(v137 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v137 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v137 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v91);
     goto LABEL_132;
   }

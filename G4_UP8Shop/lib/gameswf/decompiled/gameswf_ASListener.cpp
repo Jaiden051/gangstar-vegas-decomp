@@ -429,7 +429,7 @@ uint32_t * gameswf::ASListener::broadcast(int a1, int a2)
           gameswf::ASValue::opAssign(v3, (const gameswf::ASValue::Self *)(v123 + 12 * (v131 - v2)));
         }
         v111 += 12;
-        if ( *(uint32_t *)(a2 + 16) <= v4 )
+        if ( (int32_t)*(uint32_t *)(a2 + 16) <= v4 )
           break;
         v2 = v4;
       }
@@ -477,7 +477,7 @@ uint32_t * gameswf::ASListener::broadcast(int a1, int a2)
           gameswf::ASValue::opAssign(v105, v107);
           v84 = v119;
         }
-        while ( v85 < v119[1] );
+        while ( v85 < (int32_t)v119[1] );
         v79 = v119;
         v4 = v139;
       }
@@ -534,7 +534,7 @@ uint32_t * gameswf::ASListener::broadcast(int a1, int a2)
           gameswf::ASValue::opAssign(v106, v108);
           result = v121;
         }
-        while ( v103 < v121[1] );
+        while ( v103 < (int32_t)v121[1] );
         v98 = v121;
         v4 = v141;
       }

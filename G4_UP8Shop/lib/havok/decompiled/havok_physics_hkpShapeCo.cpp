@@ -1,6 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpShapeCo.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c0d80(void);
+extern "C" void g4r_16c1100(void);
+extern "C" void g4r_16c1230(void);
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16eee30(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c1580(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_16c0930(void);
@@ -114,7 +127,7 @@ int hkpShapeCollectionAgent::cleanup(hkpShapeCollectionAgent::Self *self, hkpCon
   int i;
   int v3;
 
-  for ( i = 0; *((uint32_t *)self + 4) > i; ++i )
+  for ( i = 0; (int32_t)(*((uint32_t *)self + 4)) > i; ++i )
   {
     v3 = *(uint32_t *)(*((uint32_t *)self + 3) + 8 * i + 4);
     G4_VCALL<void>(v3, 36, a2);
@@ -132,7 +145,7 @@ int hkpShapeCollectionAgent::invalidateTim(int a1, int a2)
   int v3;
   int result;
 
-  for ( i = 0; *(uint32_t *)(a1 + 16) > i; result = G4_VCALL<int>(v3, 44, a2) )
+  for ( i = 0; (int32_t)*(uint32_t *)(a1 + 16) > i; result = G4_VCALL<int>(v3, 44, a2) )
     v3 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 8 * i++ + 4);
   return result;
 }
@@ -148,7 +161,7 @@ int hkpShapeCollectionAgent::warpTime(int a1, int64_t a2, int a3)
   int result;
 
   for ( i = 0;
-        *(uint32_t *)(a1 + 16) > i;
+        (int32_t)*(uint32_t *)(a1 + 16) > i;
         result = G4_VCALL<int>(v4, 48, (int)(a2), HIDWORD(a2), a3) )
   {
     v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 8 * i++ + 4);
@@ -615,76 +628,7 @@ int hkpShapeCollectionAgent::staticLinearCast(uint32_t *a1, int a2, int a3, int 
 // ----------------------------------------------------------------------------
 int hkpShapeCollectionAgent::linearCast(int a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, ...)
 {
-  int *address;
-  int v8;
-  uint32_t *v9;
-  uint64_t v10; // rax
-  int v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  uint64_t v15; // rax
-  int v16;
-  uint32_t *v17;
-  void *retaddr;
-  void *v20;
-  int v21;
-  int v22;
-  va_list va;
-  void *v24;
-  int v25;
-  uint32_t *v26;
-  va_list va1;
-
-  va_start(va1, a7);
-  va_start(va, a7);
-  v22 = va_arg(va1, uint32_t);
-  v24 = va_arg(va1, void *);
-  v25 = va_arg(va1, uint32_t);
-  v26 = va_arg(va1, uint32_t *);
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v8 = *address;
-  v9 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v9) < *(uint32_t *)(*address + 12) )
-  {
-    *v9 = (uint32_t)(uintptr_t)("TtShapeCollection");
-    v10 = __rdtsc();
-    v9[1] = v10;
-    *(uint32_t *)(v8 + 4) = (uint32_t)(uintptr_t)(v9 + 3);
-  }
-  v11 = G4_VCALL<int>(*a2, 64);
-  v25 = a2[2];
-  v26 = a2;
-  v12 = *(uint32_t **)(a1 + 12);
-  v13 = *(uint32_t *)(a1 + 16) - 1;
-  if ( v13 >= 0 )
-  {
-    do
-    {
-      v20 = (void *)*v12;
-      v21 = v11;
-      v22 = G4_VCALL<int>(v11, 24, *v12, g4_va_cast<int *>(va1));
-      v24 = v20;
-      v14 = v12[1];
-      --v13;
-      v12 += 2;
-      retaddr = v20;
-      G4_VCALL<void>(v14, 28, g4_va_cast<int *>(va), g4_va_cast<int *>(va), g4_va_cast<int *>(va1));
-      v11 = v21;
-    }
-    while ( v13 != -1 );
-  }
-  LODWORD(v15) = (uint32_t)(uintptr_t)(a2);
-  v16 = *a2;
-  v17 = *(uint32_t **)(*a2 + 4);
-  if ( (unsigned int)(uintptr_t)(v17) < *(uint32_t *)(*a2 + 12) )
-  {
-    *v17 = (uint32_t)(uintptr_t)("Et");
-    v15 = __rdtsc();
-    v17[1] = v15;
-    *(uint32_t *)(v16 + 4) = (uint32_t)(uintptr_t)(v17 + 3);
-  }
-  return v15;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c0d80)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -803,76 +747,7 @@ int hkpShapeCollectionAgent::staticGetClosestPoints(uint32_t *a1, int a2, int a3
 // ----------------------------------------------------------------------------
 int hkpShapeCollectionAgent::getClosestPoints(int a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, ...)
 {
-  int *address;
-  int v8;
-  uint32_t *v9;
-  uint64_t v10; // rax
-  int v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  uint64_t v15; // rax
-  int v16;
-  uint32_t *v17;
-  void *retaddr;
-  void *v20;
-  int v21;
-  int v22;
-  va_list va;
-  void *v24;
-  int v25;
-  uint32_t *v26;
-  va_list va1;
-
-  va_start(va1, a7);
-  va_start(va, a7);
-  v22 = va_arg(va1, uint32_t);
-  v24 = va_arg(va1, void *);
-  v25 = va_arg(va1, uint32_t);
-  v26 = va_arg(va1, uint32_t *);
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v8 = *address;
-  v9 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v9) < *(uint32_t *)(*address + 12) )
-  {
-    *v9 = (uint32_t)(uintptr_t)("TtShapeCollection");
-    v10 = __rdtsc();
-    v9[1] = v10;
-    *(uint32_t *)(v8 + 4) = (uint32_t)(uintptr_t)(v9 + 3);
-  }
-  v11 = G4_VCALL<int>(*a2, 64);
-  v25 = a2[2];
-  v26 = a2;
-  v12 = *(uint32_t **)(a1 + 12);
-  v13 = *(uint32_t *)(a1 + 16) - 1;
-  if ( v13 >= 0 )
-  {
-    do
-    {
-      v20 = (void *)*v12;
-      v21 = v11;
-      v22 = G4_VCALL<int>(v11, 24, *v12, g4_va_cast<int *>(va1));
-      v24 = v20;
-      v14 = v12[1];
-      --v13;
-      v12 += 2;
-      retaddr = v20;
-      G4_VCALL<void>(v14, 24, g4_va_cast<int *>(va), g4_va_cast<int *>(va), g4_va_cast<int *>(va1));
-      v11 = v21;
-    }
-    while ( v13 != -1 );
-  }
-  LODWORD(v15) = (uint32_t)(uintptr_t)(a2);
-  v16 = *a2;
-  v17 = *(uint32_t **)(*a2 + 4);
-  if ( (unsigned int)(uintptr_t)(v17) < *(uint32_t *)(*a2 + 12) )
-  {
-    *v17 = (uint32_t)(uintptr_t)("Et");
-    v15 = __rdtsc();
-    v17[1] = v15;
-    *(uint32_t *)(v16 + 4) = (uint32_t)(uintptr_t)(v17 + 3);
-  }
-  return v15;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c1100)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -881,76 +756,7 @@ int hkpShapeCollectionAgent::getClosestPoints(int a1, uint32_t *a2, int a3, int 
 // ----------------------------------------------------------------------------
 int hkpShapeCollectionAgent::processCollision(int a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, ...)
 {
-  int *address;
-  int v8;
-  uint32_t *v9;
-  uint64_t v10; // rax
-  int v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  uint64_t v15; // rax
-  int v16;
-  uint32_t *v17;
-  void *retaddr;
-  void *v20;
-  int v21;
-  int v22;
-  va_list va;
-  void *v24;
-  int v25;
-  uint32_t *v26;
-  va_list va1;
-
-  va_start(va1, a7);
-  va_start(va, a7);
-  v22 = va_arg(va1, uint32_t);
-  v24 = va_arg(va1, void *);
-  v25 = va_arg(va1, uint32_t);
-  v26 = va_arg(va1, uint32_t *);
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v8 = *address;
-  v9 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v9) < *(uint32_t *)(*address + 12) )
-  {
-    *v9 = (uint32_t)(uintptr_t)("TtShapeCollection");
-    v10 = __rdtsc();
-    v9[1] = v10;
-    *(uint32_t *)(v8 + 4) = (uint32_t)(uintptr_t)(v9 + 3);
-  }
-  v11 = G4_VCALL<int>(*a2, 64);
-  v25 = a2[2];
-  v26 = a2;
-  v12 = *(uint32_t **)(a1 + 12);
-  v13 = *(uint32_t *)(a1 + 16) - 1;
-  if ( v13 >= 0 )
-  {
-    do
-    {
-      v20 = (void *)*v12;
-      v21 = v11;
-      v22 = G4_VCALL<int>(v11, 24, *v12, g4_va_cast<int *>(va1));
-      v24 = v20;
-      v14 = v12[1];
-      --v13;
-      v12 += 2;
-      retaddr = v20;
-      G4_VCALL<void>(v14, 32, g4_va_cast<int *>(va), g4_va_cast<int *>(va), g4_va_cast<int *>(va1));
-      v11 = v21;
-    }
-    while ( v13 != -1 );
-  }
-  LODWORD(v15) = (uint32_t)(uintptr_t)(a2);
-  v16 = *a2;
-  v17 = *(uint32_t **)(*a2 + 4);
-  if ( (unsigned int)(uintptr_t)(v17) < *(uint32_t *)(*a2 + 12) )
-  {
-    *v17 = (uint32_t)(uintptr_t)("Et");
-    v15 = __rdtsc();
-    v17[1] = v15;
-    *(uint32_t *)(v16 + 4) = (uint32_t)(uintptr_t)(v17 + 3);
-  }
-  return v15;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c1230)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -1032,133 +838,7 @@ int hkpShapeCollectionAgent::registerAgent(hkpShapeCollectionAgent::Self *self)
 // ----------------------------------------------------------------------------
 uint32_t * hkpShapeCollectionAgent::Construct(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  uint32_t *v5;
-  int *v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *result;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int savedregs;
-  void *retaddr;
-  typedef int _g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef int *_g4_t_v21;
-  typedef uint32_t *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef char _g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef uint32_t _g4_t_v28[4];
-  typedef char _g4_t_v29;
-  typedef hkArrayUtil::Self *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int *_g4_t_v32;
-  enum : size_t {
-    _g4_s0 = 672u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v22)) > _g4_s3 ? (24u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v23)) > _g4_s4 ? (28u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v24)) > _g4_s5 ? (32u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v25)) > _g4_s6 ? (36u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (43u + sizeof(_g4_t_v26)) > _g4_s7 ? (43u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v27)) > _g4_s8 ? (44u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v28)) > _g4_s9 ? (48u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v29)) > _g4_s10 ? (64u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (584u + sizeof(_g4_t_v30)) > _g4_s11 ? (584u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (588u + sizeof(_g4_t_v31)) > _g4_s12 ? (588u + sizeof(_g4_t_v31)) : _g4_s12,
-    _g4_s14 = (592u + sizeof(_g4_t_v32)) > _g4_s13 ? (592u + sizeof(_g4_t_v32)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 43u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 584u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 588u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 592u);
-
-  v30 = (hkArrayUtil::Self *)&a1;
-  v5 = a1;
-  v22 = a2;
-  v28[3] = (uint32_t)(uintptr_t)(a2);
-  v25 = a3;
-  v24 = a4;
-  v19 = a5;
-  a1[2] = a5;
-  v5[1] = -65535;
-  *v5 = ((uint32_t)(uintptr_t)&off_209A788);
-  v5[4] = 0;
-  v5[5] = -2147483644;
-  v5[3] = (uint32_t)(uintptr_t)(v5 + 6);
-  v28[2] = v22[2];
-  v20 = v5;
-  v6 = (int *)(v5 + 3);
-  v7 = G4_VCALL<int>(*v22, 64);
-  v8 = G4_VCALL<int>(v7, 8);
-  v9 = v20[5] & 0x3FFFFFFF;
-  if ( v8 > v9 )
-  {
-    v10 = 2 * v9;
-    savedregs = 8;
-    v32 = v6;
-    v30 = (hkArrayUtil::Self *)&v27;
-    if ( v8 >= v10 )
-      v10 = v8;
-    hkArrayUtil::reserve(v30, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v32, v10, savedregs);
-  }
-  v11 = G4_VCALL<int>(v7, 12);
-  result = v28;
-  if ( v11 != -1 )
-  {
-    do
-    {
-      v14 = *(uint32_t *)v7;
-      v32 = (int *)&v29;
-      v31 = v11;
-      v28[0] = (*(int (**)(int, int, uint32_t *))(v14 + 24))(v7, v11, (uint32_t *)&v29);
-      v28[1] = v11;
-      v15 = **(uint32_t **)(v24 + 16);
-      v32 = *(int **)(v24 + 16);
-      (*(void (**)(char *, int *, int, int, uint32_t *, int, int))(v15 + 28))(&v26, v32, v24, v25, v22, v7, v11);
-      if ( v26 != 0 )
-      {
-        v16 = v20[3];
-        v23 = v20[4];
-        v20[4] = v23 + 1;
-        v21 = (int *)(v16 + 8 * v23);
-        v17 = *(uint32_t *)v24 + 35 * *(uint8_t *)(v28[0] + 8);
-        v18 = *(uint8_t *)(*(uint32_t *)v25 + 8);
-        if ( *(uint32_t *)(v24 + 24) != 0 )
-          v13 = *(uint8_t *)(v18 + v17 + 1641);
-        else
-          v13 = *(uint8_t *)(v18 + v17 + 416);
-        v21[1] = (*(int (**)(uint32_t *, int, int, int))(*(uint32_t *)v24 + 20 * v13 + 2868))(v28, v25, v24, v19);
-        *v21 = v11;
-      }
-      result = (uint32_t *)G4_VCALL<int>(v7, 16, v11);
-      v11 = (int)(uintptr_t)(result);
-    }
-    while ( result != (uint32_t *)-1 );
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c1580)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1239,136 +919,7 @@ void hkpShapeCollection::initWeldingInfo()
 // ----------------------------------------------------------------------------
 int hkpShapeCollection::castRayWithCollector(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  int *address;
-  int v6;
-  uint32_t *v7;
-  uint64_t v8; // rax
-  int v9;
-  int i;
-  void (**v11)(char *);
-  int v12;
-  int j;
-  int v14;
-  int v15;
-  uint64_t v16; // rax
-  int v17;
-  uint32_t *v18;
-  int savedregs;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef uint32_t _g4_t_v32[134];
-  enum : size_t {
-    _g4_s0 = 688u,
-    _g4_s1 = (4u + sizeof(_g4_t_v20)) > _g4_s0 ? (4u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v21)) > _g4_s1 ? (32u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v22)) > _g4_s2 ? (36u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v23)) > _g4_s3 ? (44u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v24)) > _g4_s4 ? (48u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v25)) > _g4_s5 ? (56u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v26)) > _g4_s6 ? (60u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (67u + sizeof(_g4_t_v27)) > _g4_s7 ? (67u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v28)) > _g4_s8 ? (68u + sizeof(_g4_t_v28)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v29)) > _g4_s9 ? (72u + sizeof(_g4_t_v29)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v30)) > _g4_s10 ? (76u + sizeof(_g4_t_v30)) : _g4_s10,
-    _g4_s12 = (80u + sizeof(_g4_t_v31)) > _g4_s11 ? (80u + sizeof(_g4_t_v31)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v32)) > _g4_s12 ? (84u + sizeof(_g4_t_v32)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 67u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 68u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 72u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 76u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 80u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 84u);
-
-  v32[130] = (uint32_t)(uintptr_t)(&a1);
-  v25 = a1;
-  v23 = a3;
-  v24 = a4;
-  v4 = a2;
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v6 = *address;
-  v22 = address;
-  v7 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v7) < *(uint32_t *)(*address + 12) )
-  {
-    *v7 = (uint32_t)(uintptr_t)("TtrcShpCollect");
-    v8 = __rdtsc();
-    v7[1] = v8;
-    *(uint32_t *)(v6 + 4) = (uint32_t)(uintptr_t)(v7 + 3);
-  }
-  v26 = v25 + 16;
-  v9 = *(uint32_t *)(v25 + 16);
-  v20 = v25 + 16;
-  if ( *(uint32_t *)(v4 + 36) != 0 )
-  {
-    for ( i = (*(int (**)(int))(v9 + 12))(v20);
-          i != -1;
-          i = (*(int (**)(int, int))(*(uint32_t *)(v25 + 16) + 16))(v26, i) )
-    {
-      v11 = **(void (****)(char *))(v4 + 36);
-      v32[131] = *(uint32_t *)(v4 + 36);
-      savedregs = i;
-      v32[133] = v25 + 16;
-      v32[132] = v4;
-      (*v11)(&v27);
-      if ( v27 != 0 )
-      {
-        v28 = (*(int (**)(int, int, uint32_t *))(*(uint32_t *)(v25 + 16) + 24))(v26, i, v32);
-        v31 = v23;
-        v29 = i;
-        v30 = *(uint32_t *)(v23 + 8);
-        G4_VCALL<void>(v28, 32, v4, &v28, v24);
-      }
-    }
-  }
-  else
-  {
-    v12 = (*(int (**)(int))(v9 + 12))(v20);
-    if ( v12 != -1 )
-    {
-      v21 = v4;
-      for ( j = v12; j != -1; j = (*(int (**)(int, int))(*(uint32_t *)(v25 + 16) + 16))(v26, j) )
-      {
-        v14 = (*(int (**)(int, int, uint32_t *))(*(uint32_t *)(v25 + 16) + 24))(v26, j, v32);
-        v15 = *(uint32_t *)(v23 + 8);
-        v28 = v14;
-        v29 = j;
-        v31 = v23;
-        v30 = v15;
-        G4_VCALL<void>(v14, 32, v21, &v28, v24);
-      }
-    }
-  }
-  LODWORD(v16) = (uint32_t)(uintptr_t)(v22);
-  v17 = *v22;
-  v18 = *(uint32_t **)(*v22 + 4);
-  if ( (unsigned int)(uintptr_t)(v18) < *(uint32_t *)(*v22 + 12) )
-  {
-    *v18 = (uint32_t)(uintptr_t)("Et");
-    v16 = __rdtsc();
-    v18[1] = v16;
-    *(uint32_t *)(v17 + 4) = (uint32_t)(uintptr_t)(v18 + 3);
-  }
-  return v16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eee30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

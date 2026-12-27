@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part05.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a1f140(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a1f140(void);
+
 // ----------------------------------------------------------------------------
 // Function: ASN1_PCTX_get_nm_flags  (binary VA: 0x19f76a0)
 // Original: ASN1_PCTX_get_nm_flags
@@ -1278,7 +1285,7 @@ int BN_uadd(int a1, uint32_t *a2, uint32_t *a3)
     a2 = a3;
     v3 = v7;
   }
-  if ( *(uint32_t *)(a1 + 8) <= v4 )
+  if ( (int32_t)*(uint32_t *)(a1 + 8) <= v4 )
   {
     v18 = v3;
     v15 = bn_expand2(a1, v4 + 1);
@@ -1531,7 +1538,7 @@ LABEL_4:
       v6 = v4[1];
       if ( v3[1] >= v6 )
         v6 = v3[1];
-      if ( v6 > *(uint32_t *)(a1 + 8) && bn_expand2(a1, v6) == 0 )
+      if ( v6 > (int32_t)*(uint32_t *)(a1 + 8) && bn_expand2(a1, v6) == 0 )
         return 0;
       if ( BN_ucmp(v3, v4) < 0 )
       {
@@ -2212,7 +2219,7 @@ LABEL_23:
     v83 = *(uint32_t *)(*(uint32_t *)v58 + 4 * v76 - 4);
     if ( v76 != 1 )
       v85 = *(uint32_t *)(*(uint32_t *)v58 + 4 * v76 - 8);
-    v16 = v15 < a1[2];
+    v16 = v15 < (int32_t)a1[2];
     a1[3] = *(uint32_t *)(a3 + 12) ^ *(uint32_t *)(v7 + 12);
     if ( v16 || (v33 = bn_expand2((int)(uintptr_t)(a1), v15 + 1), v15 = v53 - v76, v33 != 0) )
     {
@@ -2369,7 +2376,7 @@ LABEL_12:
           if ( v65 != 1 )
             v79 = (*v82)[v65 - 2];
           v69 = *v57;
-          v16 = v55 < *(uint32_t *)(v47 + 8);
+          v16 = v55 < (int32_t)*(uint32_t *)(v47 + 8);
           *(uint32_t *)(v47 + 12) = *(uint32_t *)(a3 + 12) ^ *(uint32_t *)(HIDWORD(a3) + 12);
           if ( v16
             || (v40 = bn_expand2(v47, (__PAIR64__(v55, v47) + 0x100000000LL) >> 32), v25 = (uint32_t *)v47, v40 != 0) )
@@ -2985,7 +2992,7 @@ LABEL_5:
                   v39 = 2 * v39 + BN_is_bit_set(a3, c);
                 }
                 while ( v45 > v24 );
-                if ( v35 <= v41[2] || bn_expand2((int)(uintptr_t)(v41), v35) != 0 )
+                if ( v35 <= (int32_t)v41[2] || bn_expand2((int)(uintptr_t)(v41), v35) != 0 )
                 {
                   if ( v43 != 0 )
                   {
@@ -5256,7 +5263,7 @@ int BN_mul(uint32_t *a1, int a2, int a3, int *a4)
       v21 = v4 + v5;
       if ( v5 <= 15 || v4 <= 15 || (unsigned int)(v7 + 1) > 2 )
       {
-        if ( v21 > *(uint32_t *)(v6 + 8) && bn_expand2(v6, v21) == 0 )
+        if ( v21 > (int32_t)*(uint32_t *)(v6 + 8) && bn_expand2(v6, v21) == 0 )
         {
           v9 = 0;
           goto LABEL_18;
@@ -5292,7 +5299,7 @@ int BN_mul(uint32_t *a1, int a2, int a3, int *a4)
               goto LABEL_18;
             }
           }
-          if ( v16 > *(uint32_t *)(v6 + 8) && bn_expand2(v6, v16) == 0 )
+          if ( v16 > (int32_t)*(uint32_t *)(v6 + 8) && bn_expand2(v6, v16) == 0 )
           {
             v9 = 0;
             goto LABEL_18;
@@ -5317,7 +5324,7 @@ int BN_mul(uint32_t *a1, int a2, int a3, int *a4)
             if ( v17 == 0 )
               goto LABEL_18;
           }
-          if ( v14 > *(uint32_t *)(v6 + 8) && bn_expand2(v6, v14) == 0 )
+          if ( v14 > (int32_t)*(uint32_t *)(v6 + 8) && bn_expand2(v6, v14) == 0 )
           {
             v9 = 0;
             goto LABEL_18;
@@ -7037,7 +7044,7 @@ LABEL_6:
       if ( v6 == nullptr )
         return 0;
     }
-    if ( (4 * v5 + 31) >> 5 <= v6[2] || (v15 = v2, v13 = bn_expand2((int)(uintptr_t)(v6), (4 * v5 + 31) >> 5), v2 = v15, v13 != 0) )
+    if ( (4 * v5 + 31) >> 5 <= (int32_t)v6[2] || (v15 = v2, v13 = bn_expand2((int)(uintptr_t)(v6), (4 * v5 + 31) >> 5), v2 = v15, v13 != 0) )
     {
       v7 = 9 * (v5 / 9) - v5 + 9;
       if ( 9 * (v5 / 9) == v5 )
@@ -7894,13 +7901,13 @@ LABEL_14:
       v11 = (uint64_t **)v15;
       if ( v3 == 1 << (v10 - 1) )
       {
-        if ( 4 * v3 <= *(uint32_t *)(v15 + 8) || (v13 = bn_expand2(v15, 4 * v3), v11 = (uint64_t **)v15, v13 != 0) )
+        if ( 4 * v3 <= (int32_t)*(uint32_t *)(v15 + 8) || (v13 = bn_expand2(v15, 4 * v3), v11 = (uint64_t **)v15, v13 != 0) )
         {
           bn_sqr_recursive(*v4, *a2, v3, *v11);
           goto LABEL_14;
         }
       }
-      else if ( v16 <= *(uint32_t *)(v15 + 8) || (v12 = bn_expand2(v15, v16), v11 = (uint64_t **)v15, v12 != 0) )
+      else if ( v16 <= (int32_t)*(uint32_t *)(v15 + 8) || (v12 = bn_expand2(v15, v16), v11 = (uint64_t **)v15, v12 != 0) )
       {
         bn_sqr_normal(*v4, *a2, v3, *v11);
         goto LABEL_14;
@@ -8500,7 +8507,7 @@ int BN_mul_word(int a1, unsigned int a2)
       if ( v4 != 0 )
       {
         v5 = *(uint32_t *)(a1 + 4);
-        if ( v5 >= *(uint32_t *)(a1 + 8) )
+        if ( v5 >= (int32_t)*(uint32_t *)(a1 + 8) )
         {
           if ( bn_expand2(a1, v5 + 1) == 0 )
             return 0;
@@ -15901,7 +15908,7 @@ LABEL_34:
           v9 = 0;
           v19 = 1;
 LABEL_17:
-          if ( *(uint32_t *)(a1 + 4) > v9 && v10 || (*(uint32_t *)(a1 + 4) = v9, v18 >= 0) )
+          if ( (int32_t)*(uint32_t *)(a1 + 4) > v9 && v10 || (*(uint32_t *)(a1 + 4) = v9, v18 >= 0) )
           {
             v7 = v15;
             v6 = 0;
@@ -16012,26 +16019,7 @@ char * EVP_get_pw_prompt()
 // ----------------------------------------------------------------------------
 int EVP_read_pw_string_min(int a1, int a2, int a3, char *a4, int a5)
 {
-  char *v5;
-  void *v6;
-  int v7;
-  int v8;
-  uint8_t v10[1036];
-
-  v5 = a4;
-  if ( a4 == nullptr && byte_2141E60 != 0 )
-    v5 = (char *)(&byte_2141E60);
-  v6 = (void *)UI_new();
-  v7 = 1023;
-  if ( a3 <= 1023 )
-    v7 = a3;
-  UI_add_input_string(v6, v5, 0, a1, a2, v7);
-  if ( a5 != 0 )
-    UI_add_verify_string(v6, v5);
-  v8 = UI_process(v6);
-  UI_free(v6);
-  OPENSSL_cleanse(v10, 0x400u);
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a1f140)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -20687,7 +20675,7 @@ bool X509_EXTENSION_get_critical(int a1)
 
   result = false;
   if ( a1 != 0 )
-    return *(uint32_t *)(a1 + 4) > 0;
+    return (int32_t)*(uint32_t *)(a1 + 4) > 0;
   return result;
 }
 
@@ -20793,7 +20781,7 @@ int X509_NAME_delete_entry(int a1, int a2)
         v9 = *(uint32_t *)(sk_value(v3, a2 - 1) + 8);
       else
         v9 = *(uint32_t *)(v8 + 8) - 1;
-      if ( *(uint32_t *)(sk_value(v3, a2) + 8) > v9 + 1 && a2 < v4 )
+      if ( (int32_t)(*(uint32_t *)(sk_value(v3, a2) + 8)) > v9 + 1 && a2 < v4 )
       {
         do
         {
@@ -21266,7 +21254,7 @@ int X509_policy_tree_get0_level(uint32_t *a1, int a2)
   int result;
 
   result = 0;
-  if ( a2 >= 0 && a1 != nullptr && a2 < a1[1] )
+  if ( a2 >= 0 && a1 != nullptr && a2 < (int32_t)a1[1] )
     return *a1 + 16 * a2;
   return result;
 }

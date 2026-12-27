@@ -2879,7 +2879,7 @@ glwebtools::Self * glwebtools::op_std_string_const(glwebtools::JsonWriter::Self 
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v11);
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v12);
-  v3 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v12, v2);
+  v3 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)v12, v2);
   if ( glwebtools::IsOperationSuccess(v3) )
   {
     v7 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v12);
@@ -4158,7 +4158,7 @@ void g4_std::vector_glwebtools_Json_PathArgu_691eb1::M_insert_aux(int a1, char *
     return;
   }
   v7 = *(uint8_t **)a1;
-  v8 = ((int)(uintptr_t)(v3) - *(uint32_t *)a1) >> 2;
+  v8 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)a1)) >> 2;
   if ( v8 != 0 )
   {
     v9 = 2 * v8;
@@ -4200,7 +4200,7 @@ LABEL_11:
   }
   v15 = &dest[v13 + 4];
   v16 = 0;
-  v17 = (*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src)) >> 2;
+  v17 = ((int32_t)(*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src))) >> 2;
   if ( v17 != 0 )
   {
     v16 = 4 * v17;
@@ -4647,7 +4647,7 @@ glwebtools::Json::Value::Self ** g4_std::deque_glwebtools_Json_Value_766a9a::pus
         v10 = opNew(4 * v9);
         dest = (void *)(v10 + 4 * ((v9 - v19) >> 1));
         src = *((void **)self + 5);
-        v12 = (*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(src)) >> 2;
+        v12 = ((int32_t)(*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(src))) >> 2;
         if ( v12 != 0 )
         {
           v23 = (void *)(v10 + 4 * ((v9 - v19) >> 1));
@@ -5097,7 +5097,7 @@ int g4_std::deque_glwebtools_Json_Reader_E_879f2e::M_reallocate_map(std::deque<g
       v15 = 4 * a2;
     v16 = *((const void **)self + 5);
     dest = (int *)(v14 + v15 + 4 * ((v26 - (v5 + a2)) >> 1));
-    v17 = (*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(v16)) >> 2;
+    v17 = ((int32_t)(*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(v16))) >> 2;
     if ( v17 != 0 )
     {
       v24 = v14;
@@ -5266,12 +5266,12 @@ std::deque<glwebtools::Json::Reader::ErrorInfo> * g4_std::deque_glwebtools_Json_
   v7 = a3 - v6;
   v8 = *((int **)a2 + 9);
   if ( v7 > 214748364
-          - (-858993459 * ((v5 - *((uint32_t *)a2 + 7)) >> 2)
-           + 5 * (5 * (((int)(uintptr_t)(v8) - *((uint32_t *)a2 + 5)) >> 2) - 5)
-           - 858993459 * ((*((uint32_t *)a2 + 4) - *((uint32_t *)a2 + 2)) >> 2)) )
+          - (-858993459 * (((int32_t)(v5 - *((uint32_t *)a2 + 7))) >> 2)
+           + 5 * (5 * (((int32_t)((int)(uintptr_t)(v8) - *((uint32_t *)a2 + 5))) >> 2) - 5)
+           - 858993459 * (((int32_t)(*((uint32_t *)a2 + 4) - *((uint32_t *)a2 + 2))) >> 2)) )
     sub_1900180("deque::_M_new_elements_at_back");
   v9 = (v7 + 24) / 0x19;
-  if ( v9 + 1 > *((uint32_t *)a2 + 1) - (((int)(uintptr_t)(v8) - *(uint32_t *)a2) >> 2) )
+  if ( v9 + 1 > *((uint32_t *)a2 + 1) - (((int32_t)((int)(uintptr_t)(v8) - *(uint32_t *)a2)) >> 2) )
   {
     g4_std::deque_glwebtools_Json_Reader_E_879f2e::M_reallocate_map(a2, v9, false);
     v8 = *((int **)a2 + 9);
@@ -5918,11 +5918,11 @@ int g4_std::deque_glwebtools_Json_Reader_E_879f2e::M_insert_aux(std::deque<glweb
   v4 = a1;
   v96 = a3;
   v5 = a4;
-  v6 = -858993459 * ((*((uint32_t *)v4 + 4) - *((uint32_t *)v4 + 2)) >> 2);
-  v111 = v6 + 5 * (5 * ((a2[3] - *((uint32_t *)a1 + 5)) >> 2) - 5) - 858993459 * ((*v95 - v95[1]) >> 2);
+  v6 = -858993459 * (((int32_t)(*((uint32_t *)v4 + 4) - *((uint32_t *)v4 + 2))) >> 2);
+  v111 = v6 + 5 * (5 * (((int32_t)(a2[3] - *((uint32_t *)a1 + 5))) >> 2) - 5) - 858993459 * ((*v95 - v95[1]) >> 2);
   v125 = v6
-       + 5 * (5 * ((*((uint32_t *)v4 + 9) - *((uint32_t *)v4 + 5)) >> 2) - 5)
-       - 858993459 * ((*((uint32_t *)v4 + 6) - *((uint32_t *)v4 + 7)) >> 2);
+       + 5 * (5 * (((int32_t)(*((uint32_t *)v4 + 9) - *((uint32_t *)v4 + 5))) >> 2) - 5)
+       - 858993459 * (((int32_t)(*((uint32_t *)v4 + 6) - *((uint32_t *)v4 + 7))) >> 2);
   v155 = *a4;
   v156 = a4[1];
   v157 = a4[2];
@@ -5937,12 +5937,12 @@ int g4_std::deque_glwebtools_Json_Reader_E_879f2e::M_insert_aux(std::deque<glweb
     {
       v33 = *((int **)v4 + 9);
       if ( v96 - v32 > 214748364
-                     - (-858993459 * ((*((uint32_t *)v4 + 4) - *((uint32_t *)v4 + 2)) >> 2)
-                      + 5 * (5 * (((int)(uintptr_t)(v33) - *((uint32_t *)v4 + 5)) >> 2) - 5)
-                      - 858993459 * ((v31 - *((uint32_t *)v4 + 7)) >> 2)) )
+                     - (-858993459 * (((int32_t)(*((uint32_t *)v4 + 4) - *((uint32_t *)v4 + 2))) >> 2)
+                      + 5 * (5 * (((int32_t)((int)(uintptr_t)(v33) - *((uint32_t *)v4 + 5))) >> 2) - 5)
+                      - 858993459 * (((int32_t)(v31 - *((uint32_t *)v4 + 7))) >> 2)) )
         sub_1900180("deque::_M_new_elements_at_back");
       v141 = (v96 - v32 + 24) / 0x19;
-      if ( v141 + 1 > *((uint32_t *)v4 + 1) - (((int)(uintptr_t)(v33) - *(uint32_t *)v4) >> 2) )
+      if ( v141 + 1 > *((uint32_t *)v4 + 1) - (((int32_t)((int)(uintptr_t)(v33) - *(uint32_t *)v4)) >> 2) )
       {
         g4_std::deque_glwebtools_Json_Reader_E_879f2e::M_reallocate_map(v4, v141, false);
         v33 = *((int **)v4 + 9);
@@ -6233,13 +6233,13 @@ LABEL_124:
   {
     v9 = *((int **)v4 + 5);
     if ( v96 - v8 > 214748364
-                  - (-858993459 * ((*((uint32_t *)v4 + 4) - v7) >> 2)
-                   + 5 * (5 * ((*((uint32_t *)v4 + 9) - (int)(uintptr_t)(v9)) >> 2) - 5)
-                   - 858993459 * ((*((uint32_t *)v4 + 6) - *((uint32_t *)v4 + 7)) >> 2)) )
+                  - (-858993459 * (((int32_t)(*((uint32_t *)v4 + 4) - v7)) >> 2)
+                   + 5 * (5 * (((int32_t)(*((uint32_t *)v4 + 9) - (int)(uintptr_t)(v9))) >> 2) - 5)
+                   - 858993459 * (((int32_t)(*((uint32_t *)v4 + 6) - *((uint32_t *)v4 + 7))) >> 2)) )
       sub_1900180("deque::_M_new_elements_at_front");
     v10 = (v96 - v8 + 24) / 0x19;
     v135 = v10;
-    if ( v10 > ((int)(uintptr_t)(v9) - *(uint32_t *)v4) >> 2 )
+    if ( v10 > ((int32_t)((int)(uintptr_t)(v9) - *(uint32_t *)v4)) >> 2 )
     {
       g4_std::deque_glwebtools_Json_Reader_E_879f2e::M_reallocate_map(v4, v10, true);
       v9 = *((int **)v4 + 5);
@@ -6642,7 +6642,7 @@ int g4_std::deque_glwebtools_ServerSideEve_87f268::M_push_back_aux(std::deque<gl
       v12 = opNew(4 * v11);
       v13 = (void *)(v12 + 4 * ((v11 - v18) >> 1));
       v26 = *((void **)self + 5);
-      v14 = (*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(v26)) >> 2;
+      v14 = ((int32_t)(*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(v26))) >> 2;
       if ( v14 != 0 )
       {
         v22 = (void *)(v12 + 4 * ((v11 - v18) >> 1));
@@ -7213,7 +7213,7 @@ int g4_std::vector_sociallib_SNSLeaderboard_8ac9a4::Construct(std::vector<social
 
   v2 = 0;
   v3 = nullptr;
-  result = (*((uint32_t *)a2 + 1) - *(uint32_t *)a2) >> 2;
+  result = ((int32_t)(*((uint32_t *)a2 + 1) - *(uint32_t *)a2)) >> 2;
   *(uint32_t *)self = 0;
   v5 = 954437177 * result;
   *((uint32_t *)self + 1) = 0;
@@ -7267,7 +7267,7 @@ int g4_std::vector_sociallib_SNSLikeData_4d2cfa::Construct(std::vector<sociallib
 
   v3 = 0;
   v9 = 0;
-  v4 = (*((uint32_t *)a2 + 1) - *(uint32_t *)a2) >> 2;
+  v4 = ((int32_t)(*((uint32_t *)a2 + 1) - *(uint32_t *)a2)) >> 2;
   *(uint32_t *)self = 0;
   v5 = -991146299 * v4;
   *((uint32_t *)self + 1) = 0;
@@ -7547,7 +7547,7 @@ int * g4_std::Rb_tree_sociallib_ClientSNSEnum_867a4c::M_insert(int *a1, int a2, 
 
   v5 = 1;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v5 = *a5 < *(uint32_t *)(a4 + 16);
+    v5 = (int32_t)(*a5) < (int32_t)*(uint32_t *)(a4 + 16);
   v6 = opNew(0x14u);
   if ( v6 != -16 )
     *(uint32_t *)(v6 + 16) = *a5;
@@ -7638,7 +7638,7 @@ LABEL_11:
   v8 = 0;
   v10 = (int)(uintptr_t)(v3);
   v3 = (uint32_t *)sub_19048F0(v3);
-  if ( v3[4] < *a3 )
+  if ( (int32_t)v3[4] < *a3 )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v3);
@@ -7777,7 +7777,7 @@ uint32_t * g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert(uint32_t *a
 
   v11 = 1;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v11 = *a5 < *(uint32_t *)(a4 + 16);
+    v11 = *a5 < (int32_t)*(uint32_t *)(a4 + 16);
   v5 = (uint32_t *)opNew(0x2Cu);
   if ( v5 != (uint32_t *)-16 )
   {
@@ -7832,7 +7832,7 @@ int g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(int a1, int
     goto LABEL_11;
   }
   v4 = *a3;
-  while ( v3[4] > v4 )
+  while ( (int32_t)v3[4] > v4 )
   {
     v5 = (uint32_t *)v3[2];
     v6 = 1;
@@ -7849,7 +7849,7 @@ LABEL_7:
   v7 = v3;
   if ( v6 == 0 )
   {
-    if ( v3[4] >= v4 )
+    if ( (int32_t)v3[4] >= v4 )
       goto LABEL_9;
 LABEL_13:
     g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert(
@@ -7867,7 +7867,7 @@ LABEL_11:
   if ( v3 == *(uint32_t **)(a2 + 12) )
     goto LABEL_13;
   v7 = (uint32_t *)sub_19048F0(v3);
-  if ( v7[4] < *a3 )
+  if ( (int32_t)v7[4] < *a3 )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v7);
@@ -7908,11 +7908,11 @@ int * g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(int *a1, 
     if ( a2[5] == 0 )
       goto LABEL_16;
     v6 = a2[4];
-    if ( *(uint32_t *)(v6 + 16) >= *a4 )
+    if ( (int32_t)*(uint32_t *)(v6 + 16) >= *a4 )
       goto LABEL_16;
     goto LABEL_18;
   }
-  if ( *a4 < *(uint32_t *)(a3 + 16) )
+  if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
   {
     v5 = a2[3];
     if ( v5 == a3 )
@@ -7928,7 +7928,7 @@ int * g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert_unique(int *a1, 
     v10 = *a4;
     v6 = sub_1904940(a3);
     v4 = a4;
-    if ( v10 > *(uint32_t *)(v6 + 16) )
+    if ( v10 > (int32_t)*(uint32_t *)(v6 + 16) )
     {
       v9 = a4;
       if ( *(uint32_t *)(v6 + 12) != 0 )
@@ -7958,7 +7958,7 @@ LABEL_16:
     *a1 = v12[0];
     return a1;
   }
-  if ( *a4 <= *(uint32_t *)(a3 + 16) )
+  if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
   {
     *a1 = a3;
     return a1;
@@ -7973,7 +7973,7 @@ LABEL_18:
   v11 = *a4;
   v8 = sub_19048E0(a3);
   v4 = a4;
-  if ( v11 >= *(uint32_t *)(v8 + 16) )
+  if ( v11 >= (int32_t)*(uint32_t *)(v8 + 16) )
     goto LABEL_16;
   if ( *(uint32_t *)(a3 + 12) != 0 )
     g4_std::Rb_tree_sociallib_SNSInterfaceDe_a7dff7::M_insert(
@@ -8083,7 +8083,7 @@ LABEL_8:
   v4 = (int)(uintptr_t)(a1 + 1);
   do
   {
-    while ( v3 <= v2[4] )
+    while ( v3 <= (int32_t)v2[4] )
     {
       v4 = (int)(uintptr_t)(v2);
       v2 = (uint32_t *)v2[2];
@@ -8094,7 +8094,7 @@ LABEL_8:
   }
   while ( v2 != nullptr );
 LABEL_6:
-  if ( a1 + 1 == (uint32_t *)v4 || v3 < *(uint32_t *)(v4 + 16) )
+  if ( a1 + 1 == (uint32_t *)v4 || v3 < (int32_t)*(uint32_t *)(v4 + 16) )
     goto LABEL_8;
   return v4 + 20;
 }
@@ -8112,7 +8112,7 @@ int * g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert(int *a1, int a2, 
 
   v8 = 1;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v8 = *a5 < *(uint32_t *)(a4 + 16);
+    v8 = *a5 < (int32_t)*(uint32_t *)(a4 + 16);
   v5 = opNew(0x18u);
   if ( v5 != -16 )
   {
@@ -8148,7 +8148,7 @@ int g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique(int a1, int 
     goto LABEL_11;
   }
   v4 = *a3;
-  while ( v3[4] > v4 )
+  while ( (int32_t)v3[4] > v4 )
   {
     v5 = (uint32_t *)v3[2];
     v6 = 1;
@@ -8165,7 +8165,7 @@ LABEL_7:
   v7 = v3;
   if ( v6 == 0 )
   {
-    if ( v3[4] >= v4 )
+    if ( (int32_t)v3[4] >= v4 )
       goto LABEL_9;
 LABEL_13:
     g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert(
@@ -8183,7 +8183,7 @@ LABEL_11:
   if ( v3 == *(uint32_t **)(a2 + 12) )
     goto LABEL_13;
   v7 = (uint32_t *)sub_19048F0(v3);
-  if ( v7[4] < *a3 )
+  if ( (int32_t)v7[4] < *a3 )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v7);
@@ -8224,11 +8224,11 @@ int * g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique(int *a1, u
     if ( a2[5] == 0 )
       goto LABEL_16;
     v6 = a2[4];
-    if ( *(uint32_t *)(v6 + 16) >= *a4 )
+    if ( (int32_t)*(uint32_t *)(v6 + 16) >= *a4 )
       goto LABEL_16;
     goto LABEL_18;
   }
-  if ( *a4 < *(uint32_t *)(a3 + 16) )
+  if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
   {
     v5 = a2[3];
     if ( v5 == a3 )
@@ -8244,7 +8244,7 @@ int * g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert_unique(int *a1, u
     v10 = *a4;
     v6 = sub_1904940(a3);
     v4 = a4;
-    if ( v10 > *(uint32_t *)(v6 + 16) )
+    if ( v10 > (int32_t)*(uint32_t *)(v6 + 16) )
     {
       v9 = a4;
       if ( *(uint32_t *)(v6 + 12) != 0 )
@@ -8274,7 +8274,7 @@ LABEL_16:
     *a1 = v12[0];
     return a1;
   }
-  if ( *a4 <= *(uint32_t *)(a3 + 16) )
+  if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
   {
     *a1 = a3;
     return a1;
@@ -8289,7 +8289,7 @@ LABEL_18:
   v11 = *a4;
   v8 = sub_19048E0(a3);
   v4 = a4;
-  if ( v11 >= *(uint32_t *)(v8 + 16) )
+  if ( v11 >= (int32_t)*(uint32_t *)(v8 + 16) )
     goto LABEL_16;
   if ( *(uint32_t *)(a3 + 12) != 0 )
     g4_std::Rb_tree_sociallib_ClientSNSEnum_63e07f::M_insert(
@@ -8321,7 +8321,7 @@ int * g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert(int *a1, int a2,
 
   v8 = 1;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v8 = *a5 < *(uint32_t *)(a4 + 16);
+    v8 = *a5 < (int32_t)*(uint32_t *)(a4 + 16);
   v5 = opNew(0x18u);
   if ( v5 != -16 )
   {
@@ -8357,7 +8357,7 @@ int g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(int a1, int
     goto LABEL_11;
   }
   v4 = *a3;
-  while ( v3[4] > v4 )
+  while ( (int32_t)v3[4] > v4 )
   {
     v5 = (uint32_t *)v3[2];
     v6 = 1;
@@ -8374,7 +8374,7 @@ LABEL_7:
   v7 = v3;
   if ( v6 == 0 )
   {
-    if ( v4 <= v3[4] )
+    if ( v4 <= (int32_t)v3[4] )
       goto LABEL_9;
 LABEL_13:
     g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert(
@@ -8392,7 +8392,7 @@ LABEL_11:
   if ( v3 == *(uint32_t **)(a2 + 12) )
     goto LABEL_13;
   v7 = (uint32_t *)sub_19048F0(v3);
-  if ( *a3 > v7[4] )
+  if ( *a3 > (int32_t)v7[4] )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v7);
@@ -8433,11 +8433,11 @@ int * g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(int *a1, 
     if ( a2[5] == 0 )
       goto LABEL_16;
     v6 = a2[4];
-    if ( *(uint32_t *)(v6 + 16) >= *a4 )
+    if ( (int32_t)*(uint32_t *)(v6 + 16) >= *a4 )
       goto LABEL_16;
     goto LABEL_18;
   }
-  if ( *a4 < *(uint32_t *)(a3 + 16) )
+  if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
   {
     v5 = a2[3];
     if ( v5 == a3 )
@@ -8453,7 +8453,7 @@ int * g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert_unique(int *a1, 
     v10 = *a4;
     v6 = sub_1904940(a3);
     v4 = a4;
-    if ( v10 > *(uint32_t *)(v6 + 16) )
+    if ( v10 > (int32_t)*(uint32_t *)(v6 + 16) )
     {
       v9 = a4;
       if ( *(uint32_t *)(v6 + 12) != 0 )
@@ -8483,7 +8483,7 @@ LABEL_16:
     *a1 = v12[0];
     return a1;
   }
-  if ( *a4 <= *(uint32_t *)(a3 + 16) )
+  if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
   {
     *a1 = a3;
     return a1;
@@ -8498,7 +8498,7 @@ LABEL_18:
   v11 = *a4;
   v8 = sub_19048E0(a3);
   v4 = a4;
-  if ( v11 >= *(uint32_t *)(v8 + 16) )
+  if ( v11 >= (int32_t)*(uint32_t *)(v8 + 16) )
     goto LABEL_16;
   if ( *(uint32_t *)(a3 + 12) != 0 )
     g4_std::Rb_tree_int_pair_int_const_socia_a5527f::M_insert(
@@ -10369,7 +10369,7 @@ int * g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert(int *a1, int a2,
 
   v9 = 1;
   if ( a3 == 0 && a4 != a2 + 4 )
-    v9 = *a5 < *(uint32_t *)(a4 + 16);
+    v9 = (int32_t)(*a5) < (int32_t)*(uint32_t *)(a4 + 16);
   v5 = opNew(0x18u);
   if ( v5 != -16 )
   {
@@ -10406,7 +10406,7 @@ int g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(int a1, int
     goto LABEL_11;
   }
   v4 = *a3;
-  while ( v3[4] > v4 )
+  while ( (int32_t)v3[4] > v4 )
   {
     v5 = (uint32_t *)v3[2];
     v6 = 1;
@@ -10423,7 +10423,7 @@ LABEL_7:
   v7 = v3;
   if ( v6 == 0 )
   {
-    if ( v4 <= v3[4] )
+    if ( v4 <= (int32_t)v3[4] )
       goto LABEL_9;
 LABEL_13:
     g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert(
@@ -10441,7 +10441,7 @@ LABEL_11:
   if ( v3 == *(uint32_t **)(a2 + 12) )
     goto LABEL_13;
   v7 = (uint32_t *)sub_19048F0(v3);
-  if ( *a3 > v7[4] )
+  if ( *a3 > (int32_t)v7[4] )
     goto LABEL_13;
 LABEL_9:
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v7);
@@ -10482,11 +10482,11 @@ int * g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(int *a1, 
     if ( a2[5] == 0 )
       goto LABEL_16;
     v6 = a2[4];
-    if ( *(uint32_t *)(v6 + 16) >= *a4 )
+    if ( (int32_t)*(uint32_t *)(v6 + 16) >= *a4 )
       goto LABEL_16;
     goto LABEL_18;
   }
-  if ( *a4 < *(uint32_t *)(a3 + 16) )
+  if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
   {
     v5 = a2[3];
     if ( v5 == a3 )
@@ -10502,7 +10502,7 @@ int * g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert_unique(int *a1, 
     v10 = *a4;
     v6 = sub_1904940(a3);
     v4 = a4;
-    if ( v10 > *(uint32_t *)(v6 + 16) )
+    if ( v10 > (int32_t)*(uint32_t *)(v6 + 16) )
     {
       v9 = a4;
       if ( *(uint32_t *)(v6 + 12) != 0 )
@@ -10532,7 +10532,7 @@ LABEL_16:
     *a1 = v12[0];
     return a1;
   }
-  if ( *a4 <= *(uint32_t *)(a3 + 16) )
+  if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
   {
     *a1 = a3;
     return a1;
@@ -10547,7 +10547,7 @@ LABEL_18:
   v11 = *a4;
   v8 = sub_19048E0(a3);
   v4 = a4;
-  if ( v11 >= *(uint32_t *)(v8 + 16) )
+  if ( v11 >= (int32_t)*(uint32_t *)(v8 + 16) )
     goto LABEL_16;
   if ( *(uint32_t *)(a3 + 12) != 0 )
     g4_std::Rb_tree_sociallib_SNS_PERMISSION_6f95d1::M_insert(

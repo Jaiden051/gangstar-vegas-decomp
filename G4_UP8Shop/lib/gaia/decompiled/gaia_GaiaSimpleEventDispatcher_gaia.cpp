@@ -112,7 +112,7 @@ LABEL_28:
   v4 = a1 + 2;
   do
   {
-    while ( v3[4] >= a2 )
+    while ( (int32_t)v3[4] >= a2 )
     {
       v4 = v3;
       v3 = (uint32_t *)v3[2];
@@ -123,10 +123,10 @@ LABEL_28:
   }
   while ( v3 != nullptr );
 LABEL_6:
-  if ( a1 + 2 == v4 || v4[4] > a2 )
+  if ( a1 + 2 == v4 || (int32_t)v4[4] > a2 )
     goto LABEL_28;
 LABEL_8:
-  v5 = (v4[6] - v4[5]) >> 2;
+  v5 = ((int32_t)(v4[6] - v4[5])) >> 2;
   v20 = -1431655765 * v5;
   v21 = (int *)opNewArray(4 * v5 + 4);
   *v21 = v20;
@@ -143,7 +143,7 @@ LABEL_8:
         goto LABEL_17;
       do
       {
-        while ( v10[4] >= a2 )
+        while ( (int32_t)v10[4] >= a2 )
         {
           v9 = (int)(uintptr_t)(v10);
           v10 = (uint32_t *)v10[2];
@@ -154,7 +154,7 @@ LABEL_8:
       }
       while ( v10 != nullptr );
 LABEL_15:
-      if ( v8 == v9 || *(uint32_t *)(v9 + 16) > a2 )
+      if ( v8 == v9 || (int32_t)*(uint32_t *)(v9 + 16) > a2 )
       {
 LABEL_17:
         v27 = a2;

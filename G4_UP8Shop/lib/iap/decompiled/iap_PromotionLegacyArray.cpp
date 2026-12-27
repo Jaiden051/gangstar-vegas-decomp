@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_PromotionLegacyArray.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1505e10(void);
+
 // ----------------------------------------------------------------------------
 // Function: iap::PromotionLegacyArray::read  (binary VA: 0x1505a50)
 // Original: iap::PromotionLegacyArray::read
@@ -70,56 +75,7 @@ void iap::PromotionLegacyArray::Destroy_ea1505bb0(iap::PromotionLegacyArray::Sel
 // ----------------------------------------------------------------------------
 int * iap::PromotionLegacyArray::Clear(iap::PromotionLegacyArray::Self *self)
 {
-  int v1;
-  int *v2;
-  int *v3;
-  int v4;
-  typedef int *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef int *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v7)) > _g4_s1 ? (4u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (42u + sizeof(_g4_t_v9)) > _g4_s3 ? (42u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v10)) > _g4_s4 ? (44u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 42u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10), (char *)&unk_1B15112, (int)(uintptr_t)(&v9));
-  g4_std::string::assign_str((char *)self + 4, v10);
-  v1 = v10[0];
-  *((uint8_t *)self + 10) = 1;
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v7 = (char *)&v9 + 1;
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  v2 = *((int **)self + 4);
-  v8 = *((int **)self + 3);
-  if ( v8 != v2 )
-  {
-    v3 = *((int **)self + 3);
-    do
-    {
-      v4 = *v3;
-      v6 = v3;
-      v3 += 18;
-      (*(void (**)(int *, char *))(v4 + 8))(v6, v7);
-    }
-    while ( v2 != v3 );
-  }
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v8);
-  return v8;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1505e10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -128,7 +84,7 @@ int * iap::PromotionLegacyArray::Clear(iap::PromotionLegacyArray::Self *self)
 // ----------------------------------------------------------------------------
 int iap::PromotionLegacyArray::Size(iap::PromotionLegacyArray::Self *self)
 {
-  return 954437177 * ((*((uint32_t *)self + 4) - *((uint32_t *)self + 3)) >> 3);
+  return 954437177 * (((int32_t)(*((uint32_t *)self + 4) - *((uint32_t *)self + 3))) >> 3);
 }
 
 // ----------------------------------------------------------------------------
@@ -142,7 +98,7 @@ int iap::PromotionLegacyArray::opIndex(iap::PromotionLegacyArray::Self *self, un
 
   v2 = *((uint32_t *)self + 3);
   result = 0;
-  if ( a2 < 954437177 * ((*((uint32_t *)self + 4) - v2) >> 3) )
+  if ( a2 < 954437177 * (((int32_t)(*((uint32_t *)self + 4) - v2)) >> 3) )
     return v2 + 72 * a2;
   return result;
 }

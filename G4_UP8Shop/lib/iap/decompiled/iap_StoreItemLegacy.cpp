@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_StoreItemLegacy.h"
 
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_150dae0(void);
+extern "C" void g4r_150e0f0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_150e0f0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_150a180(void);
@@ -63,31 +77,31 @@ int iap::StoreItemLegacy::Clear(iap::StoreItemLegacy::Self *self)
   v10 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v10);
   v1 = v10 - 3;
-  if ( v10 - 3 != dword_213B808 && __sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v10 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   *((uint8_t *)self + 10) = 0;
   v11 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 12, &v11);
   v2 = v11 - 3;
-  if ( v11 - 3 != dword_213B808 && __sync_fetch_and_add(v11 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v11 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v11 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 18) = 0;
   v12 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 20, &v12);
   v3 = v12 - 3;
-  if ( v12 - 3 != dword_213B808 && __sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v12 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   *((uint8_t *)self + 26) = 0;
   v13 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 28, &v13);
   v4 = v13 - 3;
-  if ( v13 - 3 != dword_213B808 && __sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v13 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   *((uint8_t *)self + 34) = 0;
   v14 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 36, &v14);
   v5 = v14 - 3;
-  if ( v14 - 3 != dword_213B808 && __sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v14 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v5);
   *((uint8_t *)self + 42) = 0;
   *((uint32_t *)self + 11) = 0;
@@ -101,20 +115,20 @@ int iap::StoreItemLegacy::Clear(iap::StoreItemLegacy::Self *self)
   v15 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 76, &v15);
   v6 = v15 - 3;
-  if ( v15 - 3 != dword_213B808 && __sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v15 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v6);
   *((uint8_t *)self + 82) = 0;
   v16 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 84, &v16);
   v7 = v16 - 3;
-  if ( v16 - 3 != dword_213B808 && __sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v16 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v7);
   *((uint8_t *)self + 90) = 0;
   v17 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 92, &v17);
   result = (int)(uintptr_t)(v17);
   v9 = v17 - 3;
-  if ( v17 - 3 != dword_213B808 && __sync_fetch_and_add(v17 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v17 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v17 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v9);
   *((uint8_t *)self + 98) = 0;
   return result;
@@ -1317,38 +1331,7 @@ int iap::StoreItemLegacy::opEq(iap::StoreItemLegacy::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 unsigned int iap::StoreItemLegacy::Print(iap::StoreItemLegacy::Self *self)
 {
-  int i;
-  unsigned int j;
-  iap::BillingMethod::Self *v3;
-  unsigned int result;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  glwebtools::CustomAttributeList::begin((glwebtools::CustomAttributeList::Self *)v6, (int)(uintptr_t)(self) + 116);
-  for ( i = v6[0]; ; i = sub_19048E0(v5) )
-  {
-    v5 = i;
-    glwebtools::CustomAttributeList::end((glwebtools::CustomAttributeList::Self *)v6, (int)(uintptr_t)(self) + 116);
-    if ( v5 == v6[0] )
-      break;
-  }
-  for ( j = 0; ; ++j )
-  {
-    result = iap::BillingMethodArray::Size((iap::StoreItemLegacy::Self *)((char *)self + 100));
-    if ( j >= result )
-      break;
-    v3 = (iap::BillingMethod::Self *)iap::BillingMethodArray::opIndex((iap::StoreItemLegacy::Self *)((char *)self + 100), j);
-    iap::BillingMethod::Print(v3);
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_150dae0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1523,12 +1506,12 @@ bool iap::StoreItemLegacy::HasPricePromotion(iap::StoreItemLegacy::Self *self)
 // Function: iap::StoreItemLegacy::GetReductionPercent  (binary VA: 0x150ddb0)
 // Original: iap::StoreItemLegacy::GetReductionPercent
 // ----------------------------------------------------------------------------
-void iap::StoreItemLegacy::GetReductionPercent(iap::StoreItemLegacy::Self *self)
+long double iap::StoreItemLegacy::GetReductionPercent(iap::StoreItemLegacy::Self *self)
 {
   iap::BillingMethod::Self *v1;
 
   v1 = (iap::BillingMethod::Self *)iap::BillingMethodArray::opIndex((iap::StoreItemLegacy::Self *)((char *)self + 100), 0);
-  iap::BillingMethod::GetReductionPercent(v1);
+  return iap::BillingMethod::GetReductionPercent(v1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1559,7 +1542,7 @@ bool iap::StoreItemLegacy::HasAmountPromotion(iap::StoreItemLegacy::Self *self)
   {
     v2 = *((uint32_t *)self + 17);
     if ( v2 > 0 )
-      return *((uint32_t *)self + 13) < v2;
+      return (int32_t)(*((uint32_t *)self + 13)) < v2;
   }
   return result;
 }
@@ -1574,7 +1557,7 @@ long double iap::StoreItemLegacy::GetBonusAmountPercent(iap::StoreItemLegacy::Se
 
   v1 = 0.0;
   if ( iap::StoreItemLegacy::HasAmountPromotion(self) )
-    return (double)(*((uint32_t *)self + 17) - *((uint32_t *)self + 13)) * 100.0 / (double)*((int *)self + 13);
+    return (double)((int32_t)(*((uint32_t *)self + 17) - *((uint32_t *)self + 13))) * 100.0 / (double)*((int *)self + 13);
   return v1;
 }
 
@@ -1720,27 +1703,7 @@ char iap::StoreItemLegacy::opLt(iap::StoreItemLegacy::Self *self, const iap::Sto
 // ----------------------------------------------------------------------------
 iap::StoreItemLegacy::Self * iap::StoreItemLegacy::GetExtendedField(iap::StoreItemLegacy::Self *self, const char *a2, char *a3)
 {
-  char *v3;
-  void *v4;
-  uint16_t v6[3];
-
-  if ( a3 != nullptr )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), a3, (int)(uintptr_t)(v6));
-    v3 = glwebtools::CustomAttributeList::opIndex((glwebtools::CustomAttribute::Self *)(a2 + 116), (int)(uintptr_t)(&v6[1]));
-    glwebtools::CustomArgument::Construct(self, (const glwebtools::CustomArgument::Self *)v3);
-    v4 = (void *)(*(uint32_t *)&v6[1] - 12);
-    if ( (uint32_t *)(*(uint32_t *)&v6[1] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v6[1] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v4);
-    }
-  }
-  else
-  {
-    glwebtools::CustomArgument::Construct(self);
-  }
-  return self;
+  return (iap::StoreItemLegacy::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_150e0f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1919,7 +1882,7 @@ iap::StoreItemLegacy::Self * iap::StoreItemLegacy::Construct(iap::StoreItemLegac
   *((uint8_t *)self + 98) = *((uint8_t *)a2 + 98);
   *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)(&off_2096068);
   v9 = 0;
-  v10 = (*((uint32_t *)a2 + 27) - *((uint32_t *)a2 + 26)) >> 2;
+  v10 = ((int32_t)(*((uint32_t *)a2 + 27) - *((uint32_t *)a2 + 26))) >> 2;
   *((uint32_t *)self + 26) = 0;
   *((uint32_t *)self + 27) = 0;
   *((uint32_t *)self + 28) = 0;
@@ -2107,7 +2070,7 @@ iap::StoreItemLegacy::Self * iap::StoreItemLegacy::opAssign(iap::StoreItemLegacy
     v38 = *((char **)self + 26);
     v50 = 1749801491 * v2;
     v46 = 1749801491 * v2;
-    if ( 1749801491 * v2 > (unsigned int)(1749801491 * ((*((uint32_t *)self + 28) - (int)(uintptr_t)(v38)) >> 2)) )
+    if ( 1749801491 * v2 > (unsigned int)(1749801491 * (((int32_t)(*((uint32_t *)self + 28) - (int)(uintptr_t)(v38))) >> 2)) )
     {
       v47 = 0;
       v44 = 0;

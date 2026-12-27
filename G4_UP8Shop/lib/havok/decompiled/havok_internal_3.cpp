@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_3.h"
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1731700(void);
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -1257,94 +1265,7 @@ uint32_t * sub_1731500()
 // ----------------------------------------------------------------------------
 int sub_1731700(int a1, int a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  int *j;
-  int v11;
-  int result;
-  int v13;
-  uint32_t *v14;
-  int v16;
-  int i;
-  uint32_t *v18;
-  unsigned int v19;
-
-  v4 = a2;
-  v13 = a2;
-  while ( 2 )
-  {
-    v5 = a1;
-    v18 = *(uint32_t **)(a1 + 4 * ((v4 + a3) >> 1));
-    v19 = v18[13];
-    v6 = v4 + 1;
-    v7 = a3;
-    for ( i = v6; ; v6 = i )
-    {
-      v8 = v6;
-      v9 = *(uint32_t **)(v5 + 4 * v6 - 4);
-      v14 = v9;
-      v16 = v8 - 1;
-      if ( v9[13] >= v19
-        && (v9[13] > v19 || *(uint32_t *)&dword_D0[a4 ^ v9[6] ^ v9[5]] >= *(uint32_t *)&dword_D0[a4 ^ v18[6] ^ v18[5]]) )
-      {
-        break;
-      }
-LABEL_19:
-      ++i;
-      v5 = a1;
-    }
-    for ( j = (int *)(a1 + 4 * v7); ; --j )
-    {
-      v11 = *j;
-      if ( *(uint32_t *)(*j + 52) <= v19
-        && (*(uint32_t *)(*j + 52) < v19
-         || *(uint32_t *)&dword_D0[a4 ^ v18[6] ^ v18[5]] >= *(uint32_t *)&dword_D0[a4
-                                                                             ^ *(uint32_t *)(v11 + 24)
-                                                                             ^ *(uint32_t *)(v11 + 20)]) )
-      {
-        break;
-      }
-      --v7;
-    }
-    if ( v16 <= v7 )
-    {
-      if ( v16 != v7 )
-      {
-        *j = (int)(uintptr_t)(v14);
-        *(uint32_t *)(a1 + 4 * i - 4) = v11;
-      }
-      --v7;
-      v16 = i;
-      if ( v7 >= i )
-      {
-        v19 = v18[13];
-        goto LABEL_19;
-      }
-    }
-    if ( v13 < v7 )
-    {
-      sub_1731700(v7, a4);
-      result = v16;
-      if ( a3 > v16 )
-      {
-LABEL_14:
-        v13 = result;
-        v4 = result;
-        continue;
-      }
-    }
-    else
-    {
-      result = v16;
-      if ( a3 > v16 )
-        goto LABEL_14;
-    }
-    return result;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1731700)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1427,7 +1348,7 @@ char * sub_17332F0(char *a1, uint32_t *a2, hkpPhysicsSystem::Self *a3)
           v13 = *(hkpRigidBody::Self **)(*(uint32_t *)(v9 + 76) + 4 * v10++);
           hkpPhysicsSystem::addRigidBody(a3, v13);
         }
-        while ( *(uint32_t *)(v9 + 80) > v10 );
+        while ( (int32_t)*(uint32_t *)(v9 + 80) > v10 );
         v7 = (int *)a2[13];
         v8 = a2[14];
       }
@@ -1563,7 +1484,7 @@ int sub_1735010(hkpWorld::Self *a1, hkpPhysicsSystem::Self *a2)
       v8 = *(hkpPhantom::Self **)(*((uint32_t *)a1 + 69) + 4 * v4++);
       result = hkpPhysicsSystem::addPhantom(a2, v8);
     }
-    while ( v4 < *((uint32_t *)a1 + 70) );
+    while ( v4 < (int32_t)(*((uint32_t *)a1 + 70)) );
   }
   return result;
 }

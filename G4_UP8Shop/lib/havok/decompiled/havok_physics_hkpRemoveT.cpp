@@ -202,7 +202,7 @@ uint8_t * hkpRemoveTerminalsMoppModifier::applyRemoveTerminals(hkpRemoveTerminal
   unsigned int *v3;
   uint8_t *result;
 
-  for ( i = 0; *((uint32_t *)self + 4) > i; *result = 0 )
+  for ( i = 0; (int32_t)(*((uint32_t *)self + 4)) > i; *result = 0 )
   {
     v3 = (unsigned int *)(*((uint32_t *)self + 3) + 4 * i++);
     result = (uint8_t *)(*((uint32_t *)a2 + 8) + (*v3 >> 8));
@@ -220,7 +220,7 @@ int hkpRemoveTerminalsMoppModifier::undoRemoveTerminals(hkpRemoveTerminalsMoppMo
   int result;
   unsigned int v3;
 
-  for ( result = 0; *((uint32_t *)self + 4) > result; *(uint8_t *)(*((uint32_t *)a2 + 8) + (v3 >> 8)) = v3 )
+  for ( result = 0; (int32_t)(*((uint32_t *)self + 4)) > result; *(uint8_t *)(*((uint32_t *)a2 + 8) + (v3 >> 8)) = v3 )
     v3 = *(uint32_t *)(*((uint32_t *)self + 3) + 4 * result++);
   return result;
 }

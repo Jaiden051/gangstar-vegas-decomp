@@ -1,6 +1,23 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpListSha.h"
 
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16a3a40(void);
+extern "C" void g4r_16a3b70(void);
+extern "C" void g4r_17845f0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16a3a40(void);
+extern "C" void g4r_16a3b70(void);
+extern "C" void g4r_17845f0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_16a43d0(void);
@@ -57,41 +74,7 @@ int hkpListShape::getCollisionFilterInfo(hkpListShape::Self *self, unsigned int 
 // ----------------------------------------------------------------------------
 int hkpListShape::calcSizeForSpu(int a1, uint8_t *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-
-  if ( *a2 == 0 || a2[1] != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 28);
-    if ( v2 <= 2046 )
-      goto LABEL_4;
-    return -1;
-  }
-  v2 = *(uint32_t *)(a1 + 28);
-  if ( v2 > 252 )
-    return -1;
-LABEL_4:
-  if ( v2 > 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 24);
-    v4 = 0;
-    while ( 1 )
-    {
-      *(uint16_t *)(v3 + 16 * v4 + 10) = (*(int (**)(uint32_t, uint8_t *, int))(**(uint32_t **)(v3 + 16 * v4) + 72))(
-                                        *(uint32_t *)(v3 + 16 * v4),
-                                        a2,
-                                        256);
-      *(uint32_t *)(*(uint32_t *)(a1 + 24) + 16 * v4 + 12) = *(uint32_t *)(a1 + 28);
-      v3 = *(uint32_t *)(a1 + 24);
-      if ( *(uint16_t *)(v3 + 16 * v4 + 10) == 0xFFFF )
-        break;
-      if ( *(uint32_t *)(a1 + 28) <= ++v4 )
-        return 112;
-    }
-    return -1;
-  }
-  return 112;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16a3a40)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -129,193 +112,7 @@ unsigned int hkpListShape::getNextKey(hkpListShape::Self *self, unsigned int a2)
 // ----------------------------------------------------------------------------
 char * hkpListShape::castRay(char *a1, int a2, int a3, uint32_t *a4)
 {
-  int *address;
-  int v5;
-  uint32_t *v6;
-  uint64_t v7; // rax
-  int v8;
-  unsigned int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  char v14; // di
-  int v15;
-  uint32_t *v16;
-  uint64_t v17; // rax
-  unsigned int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int *_g4_t_v27;
-  typedef char *_g4_t_v28;
-  typedef uint32_t *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef signed int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef char _g4_t_v34;
-  typedef uint32_t _g4_t_v35[26];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (4u + sizeof(_g4_t_v24)) > _g4_s0 ? (4u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v25)) > _g4_s1 ? (8u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v26)) > _g4_s2 ? (12u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v27)) > _g4_s3 ? (16u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v28)) > _g4_s4 ? (20u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v29)) > _g4_s5 ? (28u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v30)) > _g4_s6 ? (32u + sizeof(_g4_t_v30)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v31)) > _g4_s7 ? (36u + sizeof(_g4_t_v31)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v32)) > _g4_s8 ? (40u + sizeof(_g4_t_v32)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v33)) > _g4_s9 ? (44u + sizeof(_g4_t_v33)) : _g4_s9,
-    _g4_s11 = (51u + sizeof(_g4_t_v34)) > _g4_s10 ? (51u + sizeof(_g4_t_v34)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v35)) > _g4_s11 ? (52u + sizeof(_g4_t_v35)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 4u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 16u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 20u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 36u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 40u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 44u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 51u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 52u);
-
-  v35[22] = (uint32_t)(uintptr_t)(&a1);
-  v28 = a1;
-  v33 = a2;
-  v30 = a3;
-  v29 = a4;
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v5 = *address;
-  v27 = address;
-  v6 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v6) < *(uint32_t *)(*address + 12) )
-  {
-    *v6 = (uint32_t)(uintptr_t)("TtrcList");
-    v7 = __rdtsc();
-    v6[1] = v7;
-    *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v6 + 3);
-  }
-  std::memcpy(v35, v29, 80);
-  v24 = v29[4];
-  v25 = v29[5];
-  v26 = v29[16];
-  if ( *(uint32_t *)(v30 + 36) != 0 )
-  {
-    v8 = *(uint32_t *)(v33 + 28);
-    v9 = 0;
-    v31 = -1;
-    if ( v8 > 0 )
-    {
-      do
-      {
-        while ( v9 <= 0xFF && ((1 << v9) & *(uint32_t *)(v33 + 4 * (v9 >> 5) + 80)) == 0 )
-        {
-          if ( (int)++v9 >= v8 )
-            goto LABEL_14;
-        }
-        (***(void (****)(char *))(v30 + 36))(&v34);
-        if ( v34 != 0 )
-        {
-          v10 = v29[16];
-          v11 = *(uint32_t *)(*(uint32_t *)(v33 + 24) + 16 * v9);
-          v29[v10 + 8] = v9;
-          v29[16] = v10 + 1;
-          (*(void (**)(char *))(*(uint32_t *)v11 + 28))(&v34);
-          v12 = v31;
-          if ( v34 != 0 )
-            v12 = v9;
-          v31 = v12;
-          --v29[16];
-          v8 = *(uint32_t *)(v33 + 28);
-        }
-        else
-        {
-          v8 = *(uint32_t *)(v33 + 28);
-        }
-        ++v9;
-      }
-      while ( (int)v9 < v8 );
-LABEL_14:
-      v13 = v29[16];
-LABEL_15:
-      v29[v13 + 8] = v31;
-      v14 = 1;
-      if ( v31 != -1 )
-        goto LABEL_16;
-      goto LABEL_30;
-    }
-  }
-  else if ( *(int *)(v33 + 28) > 0 )
-  {
-    v13 = v29[16];
-    v19 = 0;
-    v31 = -1;
-    v32 = *(uint32_t *)(v33 + 28);
-    do
-    {
-      if ( v19 > 0xFF || ((1 << v19) & *(uint32_t *)(v33 + 4 * (v19 >> 5) + 80)) != 0 )
-      {
-        v20 = *(uint32_t *)(*(uint32_t *)(v33 + 24) + 16 * v19);
-        v29[v13 + 8] = v19;
-        ++v29[16];
-        (*(void (**)(char *))(*(uint32_t *)v20 + 28))(&v34);
-        v21 = v31;
-        if ( v34 != 0 )
-          v21 = v19;
-        v31 = v21;
-        v13 = v29[16] - 1;
-        v29[16] = v13;
-        v32 = *(uint32_t *)(v33 + 28);
-      }
-      ++v19;
-    }
-    while ( (int)v19 < v32 );
-    goto LABEL_15;
-  }
-  v29[v26 + 8] = -1;
-LABEL_30:
-  v22 = v35[0];
-  v23 = v35[7];
-  v29[4] = v24;
-  *v29 = v22;
-  v29[1] = v35[1];
-  v29[2] = v35[2];
-  v29[3] = v35[3];
-  v29[5] = v25;
-  v29[6] = v35[6];
-  v29[8] = v35[8];
-  v29[9] = v35[9];
-  v29[10] = v35[10];
-  v29[11] = v35[11];
-  v29[12] = v35[12];
-  v29[13] = v35[13];
-  v29[14] = v35[14];
-  v29[15] = v35[15];
-  v29[7] = v23;
-  v29[16] = v26;
-  v14 = 0;
-LABEL_16:
-  v15 = *v27;
-  v16 = *(uint32_t **)(*v27 + 4);
-  if ( (unsigned int)(uintptr_t)(v16) < *(uint32_t *)(*v27 + 12) )
-  {
-    *v16 = (uint32_t)(uintptr_t)("Et");
-    v17 = __rdtsc();
-    v16[1] = v17;
-    *(uint32_t *)(v15 + 4) = (uint32_t)(uintptr_t)(v16 + 3);
-  }
-  *v28 = v14;
-  return v28;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a3b70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -746,7 +543,7 @@ float * hkpListShape::getAabb(hkpListShape::Self *self, const hkTransformf::Self
       *((float *)a4 + 6) = fmaxf(*((float *)a4 + 6), v11[6]);
       *((float *)a4 + 7) = fmaxf(*((float *)a4 + 7), v11[7]);
     }
-    while ( *((uint32_t *)v10 + 7) > v6 );
+    while ( (int32_t)(*((uint32_t *)v10 + 7)) > v6 );
   }
   return result;
 }
@@ -1271,16 +1068,7 @@ void hkpListShapeBreakableMaterial::Destroy_ea17844d0(hkpListShapeBreakableMater
 // ----------------------------------------------------------------------------
 int hkpListShapeBreakableMaterial::Construct(uint32_t *a1, uint32_t *a2, int a3)
 {
-  int v3;
-  int result;
-
-  hkpBreakableMultiMaterial::Construct(a1, a2, a3);
-  *a1 = ((uint32_t)(uintptr_t)&off_20A0AE8);
-  v3 = a1[3];
-  LOBYTE(v3) = v3 & 0xF;
-  result = v3 | 0x30;
-  a1[3] = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17845f0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 

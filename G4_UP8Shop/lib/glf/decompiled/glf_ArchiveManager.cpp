@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_ArchiveManager.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cb6270(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/glf/decompiled/glf_ArchiveManager.cpp
 // Library: glf | Module: glf_ArchiveManager
@@ -71,89 +76,7 @@ void glf::ArchiveManager::Destroy(void **self)
 // ----------------------------------------------------------------------------
 int glf::ArchiveManager::LoadArchive(glf::ArchiveManager::Self *self, const char *a2, const char *a3, int a4)
 {
-  if (self == nullptr || a2 == nullptr)
-    return 0;
-
-  glf::FileStreamImpl::Self *fs = (glf::FileStreamImpl::Self *)(uintptr_t)opNew(0x34u);
-  glf::FileStreamImpl::Construct(fs);
-  *(uint32_t *)fs = (uint32_t)(uintptr_t)&off_2048D28;
-
-  if ((uint8_t)glf::FileStreamImpl::Open((int)(uintptr_t)fs, (char *)a2, (char *)(uintptr_t)(a4 | 1)) == 0)
-  {
-    G4_VCALL<void>(fs, 4);
-    return 0;
-  }
-
-  bool isVox = (uint8_t)glf::core::FromVoxArchive::isVoxArchiveFormat((int)(uintptr_t)fs) != 0;
-  G4_VCALL<void>(fs, 60, 0, 0);
-
-  uint32_t archiveObj = 0;
-  uint32_t streamObj = 0;
-
-  if (!isVox)
-  {
-    glf::core::CZipReader::Self *zip = (glf::core::CZipReader::Self *)(uintptr_t)opNew(0x28u);
-    glf::core::CZipReader::Construct(zip, (glf::IOStream::Self *)fs, a2, false, false, (a3 == nullptr));
-    if (a3 != nullptr)
-    {
-      alignas(8) uint8_t hdrFs[0x40];
-      memset(hdrFs, 0, sizeof(hdrFs));
-      glf::FileStreamImpl::Construct((glf::FileStreamImpl::Self *)hdrFs);
-      *(uint32_t *)hdrFs = (uint32_t)(uintptr_t)&off_2048D28;
-      if ((uint8_t)glf::FileStreamImpl::Open((int)(uintptr_t)hdrFs, (char *)a3, (char *)(uintptr_t)0x3001) != 0)
-      {
-        alignas(8) uint8_t memStream[0x30];
-        memset(memStream, 0, sizeof(memStream));
-        glf::MemoryStream::Construct((glf::IOStream::Self *)memStream, (int)(uintptr_t)hdrFs);
-        glf::core::CZipReader::ImportHeader(zip, (glf::IOStream::Self *)memStream);
-        glf::MemoryStream::Destroy((void **)memStream);
-      }
-      *(uint32_t *)hdrFs = (uint32_t)(uintptr_t)&off_2048D28;
-      glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)hdrFs);
-    }
-    archiveObj = (uint32_t)(uintptr_t)zip;
-    streamObj = (uint32_t)(uintptr_t)fs;
-  }
-  else
-  {
-    glf::core::FromVoxArchive::Self *voxArch = (glf::core::FromVoxArchive::Self *)(uintptr_t)opNew(0x44u);
-    glf::core::FromVoxArchive::Construct(voxArch, (int)(uintptr_t)fs, (char *)a2, 1, 0, 0);
-    G4_VCALL<void>(fs, 8);
-    G4_VCALL<void>(fs, 4);
-    if ((uint8_t)G4_VCALL<int>(voxArch, 16) == 0)
-    {
-      G4_VCALL<void>(voxArch, 4);
-      return 0;
-    }
-    archiveObj = (uint32_t)(uintptr_t)voxArch;
-    streamObj = 0;
-  }
-
-  uint32_t *vecBegin = *((uint32_t **)self + 1);
-  uint32_t *vecEnd = *((uint32_t **)self + 2);
-  uint32_t *vecCap = *((uint32_t **)self + 3);
-  if (vecEnd == vecCap)
-  {
-    size_t oldCount = (size_t)(vecEnd - vecBegin) / 2u;
-    size_t newCount = (oldCount == 0) ? 1u : (oldCount * 2u);
-    uint32_t *newBuf = (uint32_t *)(uintptr_t)opNew((unsigned int)(newCount * 8u));
-    if (oldCount > 0 && vecBegin != nullptr)
-      memcpy(newBuf, vecBegin, oldCount * 8u);
-    newBuf[oldCount * 2u] = archiveObj;
-    newBuf[oldCount * 2u + 1u] = streamObj;
-    if (vecBegin != nullptr)
-      opDelete(vecBegin);
-    *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)newBuf;
-    *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(newBuf + (oldCount + 1u) * 2u);
-    *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(newBuf + newCount * 2u);
-  }
-  else
-  {
-    vecEnd[0] = archiveObj;
-    vecEnd[1] = streamObj;
-    *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(vecEnd + 2);
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_cb6270)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

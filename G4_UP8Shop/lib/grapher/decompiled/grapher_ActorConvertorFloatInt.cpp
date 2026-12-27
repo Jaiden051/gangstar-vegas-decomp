@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorConvertorFloatInt.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13a3650(void);
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorConvertorFloatInt::Destroy  (binary VA: 0x13a1a30)
 // Original: grapher::ActorConvertorFloatInt::~ActorConvertorFloatInt
@@ -195,105 +199,7 @@ void (**grapher::ActorConvertorFloatInt::ActorConvertorFloatInt(
 // ----------------------------------------------------------------------------
 void grapher::ActorConvertorFloatInt::Event(grapher::ActorConvertorFloatInt::Self *self, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  uint32_t *v4;
-  int i;
-  grapher::ActorVariable::Self *v6;
-  grapher::HolderT<int> *v7;
-  int v8;
-  int v9;
-  int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef float _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef grapher::ActorContext::Self *_g4_t_v17;
-  typedef grapher::ActorContext::Self *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef void *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef grapher::ActorContext::Self *_g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v13)) > _g4_s2 ? (20u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v14)) > _g4_s3 ? (20u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v15)) > _g4_s4 ? (24u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v16)) > _g4_s5 ? (24u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v17)) > _g4_s6 ? (28u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v18)) > _g4_s7 ? (28u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v19)) > _g4_s8 ? (32u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v20)) > _g4_s9 ? (36u + sizeof(_g4_t_v20)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v21)) > _g4_s10 ? (40u + sizeof(_g4_t_v21)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v22)) > _g4_s11 ? (44u + sizeof(_g4_t_v22)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 44u);
-
-  if ( a2 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
-    v14 = sub_838060((int)(uintptr_t)(self), Variable, a3, v11, v12, v13, v15, (int)(uintptr_t)(v17), v19, (int)(uintptr_t)(v20), v21, v22);
-    v19 = (int)v14;
-    v18 = a3;
-    if ( a3 == nullptr )
-    {
-      v18 = (grapher::ActorContext::Self *)&unk_20D6720;
-      if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-      {
-        grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-        __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
-      }
-    }
-    v20 = nullptr;
-    v21 = 0;
-    v22 = nullptr;
-    grapher::ActorBase::GetVariables(self, 1, (int)(uintptr_t)(&v20));
-    v4 = (uint32_t *)(v20);
-    v16 = (v21 - (int)(uintptr_t)(v20)) >> 2;
-    if ( v16 != 0 )
-    {
-      for ( i = 0; i != v16; ++i )
-      {
-        v6 = (grapher::ActorVariable::Self *)v4[i];
-        if ( v6 != nullptr )
-        {
-          v7 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
-          *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C508);
-          grapher::HolderT_int_id_fe4c74::From(v7, &v19);
-          v8 = *((uint32_t *)v6 + 3);
-          if ( v8 != 0 )
-            *(uint8_t *)(v8 + 20) = 0;
-          v9 = G4_VCALL<int>(v7, 48);
-          v10 = *((uint32_t *)v6 + 1);
-          *((uint32_t *)v6 + 1) = v9;
-          if ( v10 != 0 )
-            G4_VCALL<void>(v10, 44);
-          G4_VCALL<void>(v7, 44);
-          grapher::ActorContext::SaveAVar(v18, v6);
-          v4 = (uint32_t *)(v20);
-        }
-      }
-    }
-    if ( v4 != nullptr )
-      opDelete(v4);
-    grapher::ActorBase::FireEvent(self, 1, a3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a3650)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

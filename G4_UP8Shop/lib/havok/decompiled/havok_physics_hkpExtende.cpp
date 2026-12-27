@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpExtende.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16e4db0(void);
+extern "C" void g4r_1775a70(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16e4db0(void);
+extern "C" void g4r_1775a70(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpExtendedMeshShape::Subpart::staticClass  (binary VA: 0x169b3a0)
 // Original: hkpExtendedMeshShape::Subpart::staticClass
@@ -100,48 +109,7 @@ const hkTransformf::Self * hkpExtendedMeshShape::getAabb(hkpExtendedMeshShape::S
 // ----------------------------------------------------------------------------
 int hkpExtendedMeshShape::calcSizeForSpu(int a1, int a2)
 {
-  int v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v8;
-
-  v8 = 0;
-  v2 = *(uint32_t *)(a1 + 200);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      v3 = (uint32_t *)(*(uint32_t *)(a1 + 196) + (v8 << 6));
-      if ( (int)v3[6] > 0 )
-      {
-        v4 = 0;
-        do
-        {
-          v5 = (*(int (**)(uint32_t, int, int))(**(uint32_t **)(v3[5] + 4 * v4) + 72))(
-                 *(uint32_t *)(v3[5] + 4 * v4),
-                 a2,
-                 256);
-          v6 = 512;
-          if ( (v3[15] & 0xC0FFFFFF) != 0 )
-          {
-            LOWORD(v6) = 464;
-            if ( (v3[15] & 0xC0FFFFFF) != 1 )
-              v6 = 416;
-          }
-          if ( v5 < 0 || v6 < v5 )
-            return -1;
-          ++v4;
-        }
-        while ( v3[6] > v4 );
-        v2 = *(uint32_t *)(a1 + 200);
-      }
-      ++v8;
-    }
-    while ( v8 < v2 );
-  }
-  return 240;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16e4db0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -237,7 +205,7 @@ int hkpExtendedMeshShape::getNextKey(hkpExtendedMeshShape::Self *self, unsigned 
     if ( v8 == 0 )
     {
       v3 = ++v9;
-      if ( v9 < *(uint32_t *)(*((uint32_t *)self + 46) + 112 * v10 + 20) )
+      if ( v9 < (int32_t)(*(uint32_t *)(*((uint32_t *)self + 46) + 112 * v10 + 20)) )
         goto LABEL_12;
       if ( ++v10 < *((uint32_t *)self + 47) )
         goto LABEL_7;
@@ -248,7 +216,7 @@ int hkpExtendedMeshShape::getNextKey(hkpExtendedMeshShape::Self *self, unsigned 
       v10 = 0;
     }
     v3 = ++v9;
-    if ( v9 >= *(uint32_t *)(*((uint32_t *)self + 49) + (v10 << 6) + 24) )
+    if ( v9 >= (int32_t)(*(uint32_t *)(*((uint32_t *)self + 49) + (v10 << 6) + 24)) )
       break;
 LABEL_12:
     v4 = v3;
@@ -336,8 +304,8 @@ LABEL_13:
     v8 += *(uint32_t *)(v5 + v6 + 20);
     v6 += 112;
   }
-  while ( *((uint32_t *)v3 + 47) > v7 );
-  if ( v8 > (*((uint32_t *)v3 + 54) & 0x3FFFFFFF) )
+  while ( (int32_t)(*((uint32_t *)v3 + 47)) > v7 );
+  if ( v8 > ((int32_t)(*((uint32_t *)v3 + 54) & 0x3FFFFFFF)) )
   {
     hkArrayUtil::reserve(
       (hkArrayUtil::Self *)v14,
@@ -417,8 +385,8 @@ int hkpExtendedMeshShape::initWeldingInfo(int a1, int a2)
         v7 += *(uint32_t *)(v4 + v5 + 20);
         v5 += 112;
       }
-      while ( v2[47] > v6 );
-      if ( v7 > (v2[54] & 0x3FFFFFFF) )
+      while ( (int32_t)v2[47] > v6 );
+      if ( v7 > ((int32_t)(v2[54] & 0x3FFFFFFF)) )
       {
         hkArrayUtil::reserve(
           (hkArrayUtil::Self *)v11,
@@ -945,7 +913,7 @@ int hkpExtendedMeshShape::getNumChildShapesInTrianglesSubpart(hkpExtendedMeshSha
     v6 += hkcdTriangleUtil::isDegenerate(ChildShape + 32, ChildShape + 48, ChildShape + 64, &v7) == 0;
     ++v3;
   }
-  while ( *((uint32_t *)a2 + 5) > v3 );
+  while ( (int32_t)(*((uint32_t *)a2 + 5)) > v3 );
   return v6;
 }
 
@@ -1309,7 +1277,7 @@ g4_m128_raw(v47) = LODWORD(v95);
       v68 = *(float *)g4_m128_ptr<int32_t>(v47);
       v69 = fmaxf(v87, v64);
       *((float *)a2 + 7) = v69;
-      if ( *((uint32_t *)self + 5) <= v81 )
+      if ( (int32_t)(*((uint32_t *)self + 5)) <= v81 )
         break;
       v99 = v60;
       v98 = v63;
@@ -1381,7 +1349,7 @@ float * hkpExtendedMeshShape::calcAabbExtents(hkpExtendedMeshShape::Self *self, 
       *((float *)a2 + 6) = fmaxf(*((float *)a2 + 6), v8[6]);
       *((float *)a2 + 7) = fmaxf(*((float *)a2 + 7), v8[7]);
     }
-    while ( *((uint32_t *)v7 + 6) > v2 );
+    while ( (int32_t)(*((uint32_t *)v7 + 6)) > v2 );
   }
   return result;
 }
@@ -1461,7 +1429,7 @@ void * hkpExtendedMeshShape::recalcAabbExtents(hkpExtendedMeshShape::Self *self)
       v10 = fmaxf(v10, v15[6] + v1);
       v14 = fmaxf(v14, v15[7] + v1);
     }
-    while ( *((uint32_t *)self + 47) > v5 + 1 );
+    while ( (int32_t)(*((uint32_t *)self + 47)) > v5 + 1 );
   }
   if ( *((int *)self + 50) > 0 )
   {
@@ -1482,7 +1450,7 @@ void * hkpExtendedMeshShape::recalcAabbExtents(hkpExtendedMeshShape::Self *self)
       v10 = fmaxf(v10, v15[6]);
       v14 = fmaxf(v14, v15[7]);
     }
-    while ( *((uint32_t *)self + 50) > v6 + 1 );
+    while ( (int32_t)(*((uint32_t *)self + 50)) > v6 + 1 );
   }
   *((float *)self + 40) = (float)(v13 + v11) * 0.5;
   *((float *)self + 41) = (float)(v9 + v12) * 0.5;
@@ -1762,7 +1730,7 @@ LABEL_18:
       ++v24;
       v29 += 56;
     }
-    while ( v24 < *((uint32_t *)v31 + 14) );
+    while ( v24 < (int32_t)(*((uint32_t *)v31 + 14)) );
   }
   hkpExtendedMeshShape::recalcAabbExtents(v2);
   *((uint32_t *)v2 + 57) = hkpShapeContainer::getNumChildShapes((hkpExtendedMeshShape::Self *)((char *)v2 + 16));
@@ -3400,13 +3368,7 @@ void hkpExtendedMeshShapeBreakableMaterial::Destroy_ea1775950(hkpExtendedMeshSha
 // ----------------------------------------------------------------------------
 unsigned int hkpExtendedMeshShapeBreakableMaterial::Construct(uint32_t *a1, uint32_t *a2, char a3, int a4)
 {
-  unsigned int result;
-
-  hkpBreakableMultiMaterial::Construct(a1, a2, a4);
-  *a1 = ((uint32_t)(uintptr_t)&off_20A0648);
-  result = ((uint8_t)(32 - a3) << 8) | a1[3] & 0xFFFF000F | 0x40;
-  a1[3] = result;
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1775a70)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 

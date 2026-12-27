@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBroadph.h"
 
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: hkpBroadphaseViewer::getProcessTag  (binary VA: 0x182db80)
 // Original: hkpBroadphaseViewer::getProcessTag
@@ -57,7 +59,7 @@ void hkpBroadphaseViewer::Destroy(hkpBroadphaseViewer::Self *self)
       hkpWorld::removeWorldPostSimulationListener(v3, (hkpBroadphaseViewer::Self *)((char *)self + 40));
       v1 = *((uint32_t *)self + 9);
     }
-    while ( v2 < *(uint32_t *)(v1 + 112) );
+    while ( v2 < (int32_t)*(uint32_t *)(v1 + 112) );
   }
   v4 = *((uint32_t *)self + 12) - 1;
   v5 = (hkpWorld::Self *)(*((uint32_t *)self + 11) + (v4 << 7));
@@ -147,7 +149,7 @@ int hkpBroadphaseViewer::Construct(uint32_t *a1, int a2)
       hkpWorld::addWorldPostSimulationListener(v4, (hkpWorldPostSimulationListener::Self *)(a1 + 10));
       result = a1[9];
     }
-    while ( v3 < *(uint32_t *)(result + 112) );
+    while ( v3 < (int32_t)*(uint32_t *)(result + 112) );
   }
   return result;
 }

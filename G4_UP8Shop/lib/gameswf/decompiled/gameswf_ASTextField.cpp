@@ -407,7 +407,7 @@ char * gameswf::ASTextField::getLineText(int a1)
   if ( v2 != nullptr && (*(uint8_t (**)(uint32_t, int))(*v2 + 8))(*(uint32_t *)(a1 + 4), 37) == 0 )
     v2 = nullptr;
   v3 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12) + 12 * *(uint32_t *)(v1 + 20)));
-  if ( v3 >= v2[81] )
+  if ( v3 >= (int32_t)v2[81] )
     return (char *)gameswf::ASValue::setString(*(gameswf::ASValue::Self **)v1, (char *)&unk_1B15112);
   gameswf::String::substringUTF8(
     (gameswf::String::Self *)v5,

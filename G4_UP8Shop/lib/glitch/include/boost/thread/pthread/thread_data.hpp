@@ -263,7 +263,7 @@ int glotv3::SingletonMutexedProcessor::AsyncWriter(glotv3::SingletonMutexedProce
             v8,
             v66,
             "boost::condition_variable::wait failed in pthread_cond_wait");
-          v118 = off_2093D18;
+          v118 = (uint32_t)(uintptr_t)&off_2093D18;
           std::terminate();
         }
         if ( *((uint8_t *)v84 + 13332) != 0 )
@@ -1261,7 +1261,7 @@ int glotv3::SingletonMutexedProcessor::AsyncNetwork(glotv3::SingletonMutexedProc
             v7,
             v138,
             "boost::condition_variable::wait failed in pthread_cond_wait");
-          v289 = off_2093D18;
+          v289 = (uint32_t)(uintptr_t)&off_2093D18;
           std::terminate();
         }
         if ( *((uint8_t *)v173 + 13392) != 0 )
@@ -1515,7 +1515,7 @@ LABEL_71:
       *(uint32_t *)(count + 8) = 1;
       *(uint32_t *)(count + 12) = 0;
       *(uint8_t *)(count + 16) = 0;
-      *(uint32_t *)count = off_2093CE8;
+      *(uint32_t *)count = (uint32_t)(uintptr_t)&off_2093CE8;
       if ( v330[0] != 0 )
         v27 = (uint8_t *)(*(int (**)(uint32_t))(*(uint32_t *)v330[0] + 20))(v330[0]);
       if ( v27 != (uint8_t *)-4 )

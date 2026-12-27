@@ -418,7 +418,7 @@ int vox::VoxNativeSubDecoder::GetNextDyingSegmentLifeState(vox::VoxNativeSubDeco
     if ( *((uint32_t *)self + 26) == 1 )
     {
       if ( *((uint32_t *)self + 15) != *((uint32_t *)self + 14) )
-        return (*((uint32_t *)self + 86) >= *((uint32_t *)self + 69)) + 1;
+        return ((int32_t)(*((uint32_t *)self + 86)) >= (int32_t)(*((uint32_t *)self + 69))) + 1;
     }
     else if ( *((uint32_t *)self + 27) == 1 )
     {
@@ -497,7 +497,7 @@ bool vox::VoxNativeSubDecoder::IsStateChangeValid(vox::VoxNativeSubDecoder::Self
   {
     result = false;
     if ( a3 >= 0 )
-      return *(uint32_t *)(*(uint32_t *)(**((uint32_t **)self + 9) + 12 * a2) + 8 * a3) >= 0;
+      return (int32_t)(*(uint32_t *)(*(uint32_t *)(**((uint32_t **)self + 9) + 12 * a2) + 8 * a3)) >= 0;
   }
   return result;
 }
@@ -1645,7 +1645,7 @@ void vox::VoxNativeSubDecoder::UpdateDyingSegmentState(int a1, int a2)
   *(uint32_t *)(a1 + 196) = v11;
   *(uint32_t *)(a1 + 200) = v11;
   if ( v11 > 0 )
-    *(uint32_t *)(a1 + 204) = -*(uint32_t *)(a1 + 208) / v11;
+    *(uint32_t *)(a1 + 204) = (int32_t)(-(int32_t)*(uint32_t *)(a1 + 208)) / v11;
   if ( v13 != nullptr )
     VoxFreeInternal(v13);
   sub_BA06B0();
@@ -1760,7 +1760,7 @@ void vox::VoxNativeSubDecoder::UpdateOldSegmentState(int a1, int a2)
         if ( v8 > 0 )
         {
           v22 = *v30;
-          if ( *v30 <= v19 )
+          if ( (int32_t)*v30 <= v19 )
           {
             v23 = 0;
             do
@@ -1773,7 +1773,7 @@ void vox::VoxNativeSubDecoder::UpdateOldSegmentState(int a1, int a2)
               }
               v22 = v30[v23];
             }
-            while ( v22 <= *(uint32_t *)(a1 + 232) );
+            while ( v22 <= (int32_t)*(uint32_t *)(a1 + 232) );
             v2 = a1;
           }
           v19 = *(uint32_t *)(a1 + 232);

@@ -246,7 +246,7 @@ void vox::DecoderNativeCursor::Rewind(vox::DecoderNativeCursor::Self *self, int 
     v2 = *((uint32_t *)self + 25);
     if ( v2 < a2 )
     {
-      if ( a2 > *((uint32_t *)self + 24) )
+      if ( a2 > (int32_t)(*((uint32_t *)self + 24)) )
         goto LABEL_13;
       v6 = *(uint16_t *)(*((uint32_t *)self + 8) + 32);
       if ( v6 == 17 )
@@ -322,7 +322,7 @@ void vox::DecoderNativeCursor::Rewind(vox::DecoderNativeCursor::Self *self, int 
     v5 = *((uint32_t *)self + 25);
     if ( a2 > v5 )
     {
-      if ( a2 <= *((uint32_t *)self + 24) )
+      if ( a2 <= (int32_t)(*((uint32_t *)self + 24)) )
       {
         *((uint32_t *)self + 24) = v4;
         *((uint32_t *)self + 25) = v4;
@@ -3008,7 +3008,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
         v8 = *(uint32_t *)(v3 + 92);
         if ( v8 != 0 && *(uint32_t *)(v7 + 4) != 0 && *(uint32_t *)(v8 + 4) != 0 )
         {
-          *(uint32_t *)(v3 + 104) = (int)(float)((float)(*(uint32_t *)(v3 + 4) * 1000 * v6) * 0.002f);
+          *(uint32_t *)(v3 + 104) = (int)(float)((float)(int32_t)((*(uint32_t *)(v3 + 4) * 1000 * v6)) * 0.002f);
           goto LABEL_4;
         }
       }

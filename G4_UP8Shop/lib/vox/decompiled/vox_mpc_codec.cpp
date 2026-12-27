@@ -1591,7 +1591,7 @@ int mpc_bits_get_block(int a1, int a2)
   *(uint8_t *)(a2 + 1) = (*v7 | (*(v7 - 1) << 8)) >> (v6 & 7);
   v8 = mpc_bits_get_size((uint8_t **)a1, (uint64_t *)(a2 + 4)) + 2;
   v11 = *(uint64_t *)(a2 + 4);
-  if ( v11 >= v8 )
+  if ( (int32_t)v11 >= v8 )
     *(uint64_t *)(a2 + 4) = v11 - v8;
   return v8;
 }
@@ -2112,7 +2112,7 @@ LABEL_15:
       ++v193;
       ++v191;
     }
-    while ( *(uint32_t *)(a1 + 4) >= k );
+    while ( (int32_t)*(uint32_t *)(a1 + 4) >= k );
   }
   if ( v200 > 0 )
   {

@@ -220,11 +220,11 @@ glf::Self * glf::TlsNode::Alloc(glf::TlsNode::Self *self)
     pointer = v3;
     if ( v4 == *((uint32_t **)self + 8) )
     {
-      v7 = ((int)(uintptr_t)(v4) - *((uint32_t *)self + 6)) >> 3;
+      v7 = ((int32_t)((int)(uintptr_t)(v4) - *((uint32_t *)self + 6))) >> 3;
       v8 = 1;
       if ( v7 == 0 || (v8 = 2 * v7, v9 = 0x1FFFFFFF, v7 <= 2 * v7) && v8 <= 0x1FFFFFFF )
         v9 = v8;
-      v15 = ((int)(uintptr_t)(v4) - *((uint32_t *)self + 6)) >> 3;
+      v15 = ((int32_t)((int)(uintptr_t)(v4) - *((uint32_t *)self + 6))) >> 3;
       v21 = 8 * v9;
       dest = (char *)opNew(8 * v9);
       v10 = &dest[8 * v15];
@@ -233,18 +233,18 @@ glf::Self * glf::TlsNode::Alloc(glf::TlsNode::Self *self)
         *(uint32_t *)v10 = 0;
         *((uint32_t *)v10 + 1) = (uint32_t)(uintptr_t)(pointer);
       }
-      v11 = ((int)(uintptr_t)(v4) - *((uint32_t *)self + 6)) >> 3;
+      v11 = ((int32_t)((int)(uintptr_t)(v4) - *((uint32_t *)self + 6))) >> 3;
       if ( v11 != 0 )
       {
-        v17 = ((int)(uintptr_t)(v4) - *((uint32_t *)self + 6)) >> 3;
+        v17 = ((int32_t)((int)(uintptr_t)(v4) - *((uint32_t *)self + 6))) >> 3;
         memmove(dest, *((const void **)self + 6), 8 * v11);
         v11 = v17;
       }
       v12 = &dest[8 * v11 + 8];
-      v13 = (*((uint32_t *)self + 7) - (int)(uintptr_t)(v4)) >> 3;
+      v13 = ((int32_t)(*((uint32_t *)self + 7) - (int)(uintptr_t)(v4))) >> 3;
       if ( v13 != 0 )
       {
-        v16 = (*((uint32_t *)self + 7) - (int)(uintptr_t)(v4)) >> 3;
+        v16 = ((int32_t)(*((uint32_t *)self + 7) - (int)(uintptr_t)(v4))) >> 3;
         v18 = v12;
         memmove(v12, v4, 8 * v13);
         v12 = v18;

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+extern "C" void g4r_1579ac0(void);
 #include "havok_internal_0.h"
 
 // recovered from x86 (sources/Recovered)
@@ -816,63 +817,7 @@ char sub_1578CB8(int a1)
 // ----------------------------------------------------------------------------
 int sub_1579AC0(hkOstream::Self *a1, int a2, int a3, hkStackTracer::Self *a4, int *a5, uint32_t *a6)
 {
-  int *v6;
-  uint32_t *v7;
-  void *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int result;
-  int v16;
-
-  v6 = a5;
-  v7 = a6;
-  v8 = *((void **)a1 + 2);
-  if ( a3 != 0 )
-  {
-    v9 = a3;
-    while ( v9 > 31 )
-    {
-      G4_VCALL<void>(v8, 24, "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t", 32);
-      v9 -= 32;
-      if ( v9 == 0 )
-      {
-        v6 = a5;
-        v7 = a6;
-        goto LABEL_7;
-      }
-    }
-    v10 = v9;
-    v6 = a5;
-    v7 = a6;
-    G4_VCALL<void>(v8, 24, "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t", v10);
-  }
-LABEL_7:
-  hkOstream::printf(a1, "%lli ", *(uint32_t *)(*v7 + 8 * a2), *(uint32_t *)(*v7 + 8 * a2 + 4));
-  if ( a2 != 0 )
-  {
-    v16 = 20 * a2;
-    hkStackTracer::dumpStackTrace(
-      a4,
-      (const unsigned int *)(*v6 + v16),
-      1,
-      (void (*)(const char *, void *))sub_1579C30,
-      v8);
-    v11 = v16;
-  }
-  else
-  {
-    hkOstream::printf(a1, (char *)&a0[1]);
-    v11 = 0;
-  }
-  v12 = *(uint32_t *)(*v6 + v11 + 8);
-  for ( result = a3 + 1; v12 != -1; v12 = *(uint32_t *)(*v6 + 20 * v12 + 12) )
-  {
-    sub_1579AC0(a3 + 1, a4, (int)(uintptr_t)(v6), (int)(uintptr_t)(v7));
-    result = *v6;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1579ac0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -2690,7 +2635,7 @@ LABEL_3:
   v24 = v16;
   v28 = (4 * v8 + 127) & 0xFFFFFF80;
   v18 = *((char **)*v16 + 3);
-  if ( v28 <= *((uint32_t *)v17 + 2) && (unsigned int)(uintptr_t)(&v18[v28]) <= *((uint32_t *)v17 + 4) )
+  if ( v28 <= (int32_t)(*((uint32_t *)v17 + 2)) && (unsigned int)(uintptr_t)(&v18[v28]) <= *((uint32_t *)v17 + 4) )
     *((uint32_t *)v17 + 3) = (uint32_t)(uintptr_t)(&v18[v28]);
   else
     v18 = (char *)hkLifoAllocator::allocateFromNewSlab(v17, v28);
@@ -2745,7 +2690,7 @@ LABEL_4:
     v12 = v31;
   v31 = v12;
   v14 = (4 * v34 + 127) & 0xFFFFFF80;
-  if ( v14 > *((uint32_t *)v13 + 2) || *((void **)v13 + 3) != (char *)v33 + v14 || v33 == *((void **)v13 + 5) )
+  if ( v14 > (int32_t)(*((uint32_t *)v13 + 2)) || *((void **)v13 + 3) != (char *)v33 + v14 || v33 == *((void **)v13 + 5) )
     hkLifoAllocator::slowBlockFree(v13, (char *)v33, (4 * v34 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v13 + 3) = (uint32_t)(uintptr_t)(v33);
@@ -3806,9 +3751,9 @@ unsigned int sub_159A7D0(uint32_t *a1, uint32_t *a2)
   char v4;
 
   v2 = a2[2];
-  v3 = 4 * (a1[2] < v2) + 8;
-  v4 = 4 * (a1[2] < v2);
-  if ( a1[3] < a2[3] )
+  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
+  v4 = 4 * ((int32_t)a1[2] < v2);
+  if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
   return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
        & 1;
@@ -3825,9 +3770,9 @@ unsigned int sub_159A9D0(uint32_t *a1, uint32_t *a2)
   char v4;
 
   v2 = a2[2];
-  v3 = 4 * (a1[2] < v2) + 8;
-  v4 = 4 * (a1[2] < v2);
-  if ( a1[3] < a2[3] )
+  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
+  v4 = 4 * ((int32_t)a1[2] < v2);
+  if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
   return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
        & 1;
@@ -3844,9 +3789,9 @@ unsigned int sub_159AA70(uint32_t *a1, uint32_t *a2)
   char v4;
 
   v2 = a2[2];
-  v3 = 4 * (a1[2] < v2) + 8;
-  v4 = 4 * (a1[2] < v2);
-  if ( a1[3] < a2[3] )
+  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
+  v4 = 4 * ((int32_t)a1[2] < v2);
+  if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
   return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
        & 1;
@@ -3863,9 +3808,9 @@ unsigned int sub_159AB10(uint32_t *a1, uint32_t *a2)
   char v4;
 
   v2 = a2[2];
-  v3 = 4 * (a1[2] < v2) + 8;
-  v4 = 4 * (a1[2] < v2);
-  if ( a1[3] < a2[3] )
+  v3 = 4 * ((int32_t)a1[2] < v2) + 8;
+  v4 = 4 * ((int32_t)a1[2] < v2);
+  if ( (int32_t)a1[3] < (int32_t)a2[3] )
     v4 = v3;
   return (0xFAF8FAF0 >> ((4 * (v4 | (*a1 < *a2) | (2 * (a1[1] < a2[1])))) & 0x1C | (*a1 == *a2) | (2 * (a1[1] == a2[1]))))
        & 1;
@@ -4570,7 +4515,7 @@ int hkAlgorithm::quickSortRecursive_hkcdVertexGeometryImpl_V_c9cd38(int a1, int 
                       _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v7), 0xDu)),
                     _mm_srli_epi64(*(__m128i *)v7, 0xEu))),
                 0xEu);
-        v36 = (v65 >> 14) | -(int64_t)((v65 & 0x8000000000000000LL) >> 13);
+        v36 = (v65 >> 14) | -(int64_t)((int64_t)((v65 & 0x8000000000000000LL) >> 13));
         v69 = (uint64_t)(-16384 * v36) >> 32;
         HIDWORD(v37) = ((unsigned int)((uint64_t)(v35 + 1) >> 32) >> 11)
                      | (((v35 == -1) + ~(unsigned int)((uint64_t)SHIDWORD(v45) >> 21)) << 21);
@@ -4679,7 +4624,7 @@ int hkAlgorithm::quickSortRecursive_hkcdVertexGeometryImpl_V_c9cd38(int a1, int 
                           _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v12), 0xDu)),
                         _mm_srli_epi64(*(__m128i *)v12, 0xEu))),
                     0xEu);
-            v16 = -(int64_t)((v50 & 0x8000000000000000LL) >> 13) | (v50 >> 14);
+            v16 = -(int64_t)((int64_t)((v50 & 0x8000000000000000LL) >> 13)) | (v50 >> 14);
             v59 = ((unsigned int)((__PAIR64__(~(unsigned int)(v14 >> 21), ~((v60 << 11) | v15 & 0x7FFu)) + 1) >> 32) >> 11)
                 | (((__PAIR64__(~(unsigned int)(v14 >> 21), ~((v60 << 11) | v15 & 0x7FFu)) == -1)
                   + ~(unsigned int)((uint64_t)SHIDWORD(v14) >> 21)) << 21);
@@ -4729,7 +4674,7 @@ int hkAlgorithm::quickSortRecursive_hkcdVertexGeometryImpl_V_c9cd38(int a1, int 
                           _mm_srli_epi64(_mm_and_si128(G4_BITCAST<__m128i>(xmmword_1C7CC60), *(__m128i *)v11), 0xDu)),
                         _mm_srli_epi64(*(__m128i *)v11, 0xEu))),
                     0xEu);
-            v24 = -(int64_t)((v51 & 0x8000000000000000LL) >> 13) | (v51 >> 14);
+            v24 = -(int64_t)((int64_t)((v51 & 0x8000000000000000LL) >> 13)) | (v51 >> 14);
             v57 = ((unsigned int)((__PAIR64__(~(unsigned int)(v22 >> 21), ~((v58 << 11) | v23 & 0x7FFu)) + 1) >> 32) >> 11)
                 | (((__PAIR64__(~(unsigned int)(v22 >> 21), ~((v58 << 11) | v23 & 0x7FFu)) == -1)
                   + ~(unsigned int)((uint64_t)SHIDWORD(v22) >> 21)) << 21);
@@ -7097,5 +7042,11 @@ hkcdBspImpl::MatPoly::Self * sub_15C2AB0(hkAlgorithm::Self *a1, int a2)
 }
 
 #include "havok_missing_init_array.inl"
+
+
+
+
+
+
 
 

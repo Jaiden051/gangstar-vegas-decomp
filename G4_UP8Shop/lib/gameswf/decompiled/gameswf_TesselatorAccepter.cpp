@@ -576,7 +576,7 @@ void gameswf::TesselatorAccepter::callbackEndTris(gameswf::TesselatorAccepter::S
             v24 = &v23[2 * v21];
             if ( v24 != nullptr )
               *(uint16_t *)v24 = v22 + v96;
-            v25 = *((uint32_t *)self + 2) <= ++v22;
+            v25 = (int32_t)(*((uint32_t *)self + 2)) <= ++v22;
             *((uint32_t *)self + 10) = v26;
             if ( v25 )
               break;
@@ -717,7 +717,7 @@ void gameswf::TesselatorAccepter::callbackEndTris(gameswf::TesselatorAccepter::S
               *v44 = v36 + v96 + 2;
             v45 = v36 + 3;
             ++v36;
-            v25 = *((uint32_t *)self + 2) <= v45;
+            v25 = (int32_t)(*((uint32_t *)self + 2)) <= v45;
             *((uint32_t *)self + 10) = v37;
           }
           while ( !v25 );
@@ -857,7 +857,7 @@ void gameswf::TesselatorAccepter::callbackEndTris(gameswf::TesselatorAccepter::S
               *v62 = v98;
             v93 = (gameswf::Self *)((char *)v93 + 1);
             ++v98;
-            v25 = *((uint32_t *)self + 2) <= (int)(uintptr_t)(v93);
+            v25 = (int32_t)(*((uint32_t *)self + 2)) <= (int)(uintptr_t)(v93);
             *((uint32_t *)self + 10) = v54;
           }
           while ( !v25 );
@@ -1351,7 +1351,7 @@ void gameswf::TesselatorAccepter::callbackEndStrip(gameswf::TesselatorAccepter::
           *v79 = *(uint32_t *)(v78 + 24);
           v79[1] = v80;
         }
-        v40 = *((uint32_t *)self + 2) <= 4;
+        v40 = (int32_t)(*((uint32_t *)self + 2)) <= 4;
         *((uint32_t *)self + 6) = v77;
         if ( !v40 )
         {
@@ -1447,7 +1447,7 @@ void gameswf::TesselatorAccepter::callbackEndStrip(gameswf::TesselatorAccepter::
               v87[1] = *(uint32_t *)(v86 + 8 * v127 + 4);
               *v87 = v88;
             }
-            v40 = *((uint32_t *)self + 2) <= ++v127;
+            v40 = (int32_t)(*((uint32_t *)self + 2)) <= ++v127;
             *((uint32_t *)self + 6) = v85;
             if ( v40 )
               break;
@@ -1627,7 +1627,7 @@ void gameswf::TesselatorAccepter::callbackEndStrip(gameswf::TesselatorAccepter::
             v132[1] = v39;
           }
           v141 += 3;
-          v40 = v141 < *((uint32_t *)self + 2);
+          v40 = v141 < (int32_t)(*((uint32_t *)self + 2));
           *((uint32_t *)self + 6) = v28;
           if ( !v40 )
             break;

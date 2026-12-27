@@ -1,6 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSimpleS.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1772ba0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1772060(void);
+extern "C" void g4r_1772120(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_1772230(void);
@@ -39,40 +49,7 @@ int hkpSimpleShapePhantom::getType()
 // ----------------------------------------------------------------------------
 int hkpSimpleShapePhantom::getClosestPoints(uint32_t *a1, int a2, int *a3)
 {
-  int result;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-
-  if ( a3 == nullptr )
-    a3 = *(int **)(a1[2] + 112);
-  v7 = *a3;
-  result = (int)(uintptr_t)(a1 + 4);
-  v4 = a1[85] - 1;
-  v5 = 4 * v4;
-  if ( v4 >= 0 )
-  {
-    do
-    {
-      --v4;
-      v6 = *(uint32_t *)(a1[84] + v5);
-      v5 -= 4;
-      result = (*(int (**)(uint32_t *, int, int *, int))(v7
-                                                             + 20
-                                                             * *(uint8_t *)(*(uint8_t *)(*(uint32_t *)v6 + 8)
-                                                                                  + v7
-                                                                                  + 35 * *(uint8_t *)(a1[4] + 8)
-                                                                                  + 416)
-                                                             + 2876))(
-                 a1 + 4,
-                 v6,
-                 a3,
-                 a2);
-    }
-    while ( v4 != -1 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1772060)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -81,42 +58,7 @@ int hkpSimpleShapePhantom::getClosestPoints(uint32_t *a1, int a2, int *a3)
 // ----------------------------------------------------------------------------
 uint32_t * hkpSimpleShapePhantom::getPenetrations(uint32_t *a1, int a2, int *a3)
 {
-  uint32_t *result;
-  int v4;
-  int v5;
-  int v6;
-
-  if ( a3 == nullptr )
-    a3 = *(int **)(a1[2] + 112);
-  v6 = *a3;
-  result = a1 + 4;
-  v4 = a1[85] - 1;
-  v5 = 4 * v4;
-  if ( v4 >= 0 )
-  {
-    do
-    {
-      (*(void (**)(uint32_t *, uint32_t, int *, int))(v6
-                                                        + 20
-                                                        * *(uint8_t *)(*(uint8_t *)(**(uint32_t **)(a1[84] + v5)
-                                                                                                  + 8)
-                                                                             + v6
-                                                                             + 35 * *(uint8_t *)(a1[4] + 8)
-                                                                             + 416)
-                                                        + 2872))(
-        a1 + 4,
-        *(uint32_t *)(a1[84] + v5),
-        a3,
-        a2);
-      result = (uint32_t *)a2;
-      if ( *(uint8_t *)(a2 + 4) != 0 )
-        break;
-      --v4;
-      v5 -= 4;
-    }
-    while ( v4 != -1 );
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1772120)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -449,334 +391,7 @@ void hkpSimpleShapePhantom::Construct(hkpSimpleShapePhantom::Self *self, const h
 // ----------------------------------------------------------------------------
 int * hkpSimpleShapePhantom::clone(hkpSimpleShapePhantom::Self *self)
 {
-  const hkpShape::Self *v1;
-  int address;
-  int *v3;
-  int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  int v13;
-  unsigned int v14;
-  signed int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int j;
-  int i;
-  int savedregs;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef unsigned int _g4_t_v45;
-  typedef unsigned int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef unsigned int _g4_t_v48;
-  typedef unsigned int _g4_t_v49;
-  typedef unsigned int _g4_t_v50;
-  typedef unsigned int _g4_t_v51;
-  typedef unsigned int _g4_t_v52;
-  typedef unsigned int _g4_t_v53;
-  typedef signed int _g4_t_v54;
-  typedef hkpSimpleShapePhantom::Self *_g4_t_v55;
-  typedef uint32_t *_g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef uint32_t _g4_t_v58[6];
-  typedef hkArrayUtil::Self *_g4_t_v59;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v32)) > _g4_s0 ? (8u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v33)) > _g4_s1 ? (12u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v34)) > _g4_s2 ? (16u + sizeof(_g4_t_v34)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v35)) > _g4_s3 ? (20u + sizeof(_g4_t_v35)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v36)) > _g4_s4 ? (24u + sizeof(_g4_t_v36)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v37)) > _g4_s5 ? (28u + sizeof(_g4_t_v37)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v38)) > _g4_s6 ? (32u + sizeof(_g4_t_v38)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v39)) > _g4_s7 ? (32u + sizeof(_g4_t_v39)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v40)) > _g4_s8 ? (36u + sizeof(_g4_t_v40)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v41)) > _g4_s9 ? (40u + sizeof(_g4_t_v41)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v42)) > _g4_s10 ? (40u + sizeof(_g4_t_v42)) : _g4_s10,
-    _g4_s12 = (40u + sizeof(_g4_t_v43)) > _g4_s11 ? (40u + sizeof(_g4_t_v43)) : _g4_s11,
-    _g4_s13 = (44u + sizeof(_g4_t_v44)) > _g4_s12 ? (44u + sizeof(_g4_t_v44)) : _g4_s12,
-    _g4_s14 = (44u + sizeof(_g4_t_v45)) > _g4_s13 ? (44u + sizeof(_g4_t_v45)) : _g4_s13,
-    _g4_s15 = (44u + sizeof(_g4_t_v46)) > _g4_s14 ? (44u + sizeof(_g4_t_v46)) : _g4_s14,
-    _g4_s16 = (48u + sizeof(_g4_t_v47)) > _g4_s15 ? (48u + sizeof(_g4_t_v47)) : _g4_s15,
-    _g4_s17 = (48u + sizeof(_g4_t_v48)) > _g4_s16 ? (48u + sizeof(_g4_t_v48)) : _g4_s16,
-    _g4_s18 = (48u + sizeof(_g4_t_v49)) > _g4_s17 ? (48u + sizeof(_g4_t_v49)) : _g4_s17,
-    _g4_s19 = (52u + sizeof(_g4_t_v50)) > _g4_s18 ? (52u + sizeof(_g4_t_v50)) : _g4_s18,
-    _g4_s20 = (52u + sizeof(_g4_t_v51)) > _g4_s19 ? (52u + sizeof(_g4_t_v51)) : _g4_s19,
-    _g4_s21 = (52u + sizeof(_g4_t_v52)) > _g4_s20 ? (52u + sizeof(_g4_t_v52)) : _g4_s20,
-    _g4_s22 = (52u + sizeof(_g4_t_v53)) > _g4_s21 ? (52u + sizeof(_g4_t_v53)) : _g4_s21,
-    _g4_s23 = (52u + sizeof(_g4_t_v54)) > _g4_s22 ? (52u + sizeof(_g4_t_v54)) : _g4_s22,
-    _g4_s24 = (56u + sizeof(_g4_t_v55)) > _g4_s23 ? (56u + sizeof(_g4_t_v55)) : _g4_s23,
-    _g4_s25 = (56u + sizeof(_g4_t_v56)) > _g4_s24 ? (56u + sizeof(_g4_t_v56)) : _g4_s24,
-    _g4_s26 = (60u + sizeof(_g4_t_v57)) > _g4_s25 ? (60u + sizeof(_g4_t_v57)) : _g4_s25,
-    _g4_s27 = (64u + sizeof(_g4_t_v58)) > _g4_s26 ? (64u + sizeof(_g4_t_v58)) : _g4_s26,
-    _g4_s28 = (88u + sizeof(_g4_t_v59)) > _g4_s27 ? (88u + sizeof(_g4_t_v59)) : _g4_s27
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s28];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 20u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 24u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 28u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 32u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 32u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 36u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 40u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 40u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 40u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 44u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 44u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 44u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 48u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 48u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 48u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 52u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 52u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 52u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 52u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 52u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 56u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 56u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 60u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 64u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 88u);
-
-  v59 = (hkArrayUtil::Self *)&self;
-  v55 = self;
-  v1 = *((const hkpShape::Self **)self + 4);
-  v50 = *((uint32_t *)self + 11);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v3 = (int *)(*(int (**)(uint32_t, int, int, int, int, int, int, int, int, int, int, int, int, unsigned int, hkpSimpleShapePhantom::Self *, int, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                *(uint32_t *)(*(uint32_t *)address + 44),
-                352,
-                v32,
-                v33,
-                v34,
-                v35,
-                v36,
-                v37,
-                v38,
-                v40,
-                v41,
-                v44,
-                v47,
-                v50,
-                v55,
-                v57,
-                v58[0],
-                v58[1],
-                v58[2],
-                v58[3],
-                v58[4],
-                v58[5]);
-  hkpSimpleShapePhantom::Construct((hkpSimpleShapePhantom::Self *)v3, v1, (const hkTransformf::Self *)(v56 + 40), v51);
-  v4 = v56[35];
-  if ( (v3[36] & 0x3FFFFFFF) < v4 )
-  {
-    if ( v3[36] >= 0 )
-    {
-      (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v3[34],
-        4 * v3[36]);
-      v4 = v56[35];
-    }
-    v58[0] = 4 * v4;
-    v26 = (*(int (**)(uint32_t *, uint32_t *))(hkContainerHeapAllocator::s_alloc + 16))(
-            (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-            v58);
-    v27 = v58[0];
-    v28 = v58[0];
-    v3[34] = v26;
-    v29 = v28 + 3;
-    v52 = v26;
-    v5 = v56;
-    if ( v27 < 0 )
-      v27 = v29;
-    v3[36] = v27 >> 2;
-    v4 = v56[35];
-  }
-  else
-  {
-    v52 = v3[34];
-    v5 = v56;
-  }
-  v3[35] = v4;
-  v48 = v5[34];
-  if ( v4 > 0 )
-  {
-    if ( (v48 >= v52 + 16 || v52 >= v48 + 16) && (unsigned int)v4 > 0xB )
-    {
-      v6 = 0;
-      v45 = 0;
-      v42 = 4 * ((unsigned int)v4 >> 2);
-      do
-      {
-        ++v45;
-        *(__m128i *)(v52 + v6) = *(__m128i *)(v48 + v6);
-        v6 += 16;
-      }
-      while ( (unsigned int)v4 >> 2 > v45 );
-      if ( v4 != v42 )
-      {
-        *(uint32_t *)(v52 + 16 * ((unsigned int)v4 >> 2)) = *(uint32_t *)(v48 + 16 * ((unsigned int)v4 >> 2));
-        if ( v4 > v42 + 1 )
-        {
-          *(uint32_t *)(v52 + 4 * (v42 + 1)) = *(uint32_t *)(v48 + 4 * (v42 + 1));
-          if ( v4 > v42 + 2 )
-            *(uint32_t *)(v52 + 4 * (v42 + 2)) = *(uint32_t *)(v48 + 4 * (v42 + 2));
-        }
-      }
-    }
-    else
-    {
-      for ( i = 0; i != v4; ++i )
-        *(uint32_t *)(v52 + 4 * i) = *(uint32_t *)(v48 + 4 * i);
-    }
-  }
-  v7 = v56[38];
-  if ( (v3[39] & 0x3FFFFFFF) >= v7 )
-  {
-    v53 = v3[37];
-    v12 = v56;
-  }
-  else
-  {
-    if ( v3[39] >= 0 )
-    {
-      (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v3[37],
-        4 * v3[39]);
-      v7 = v56[38];
-    }
-    v58[0] = 4 * v7;
-    v8 = (*(int (**)(uint32_t *, uint32_t *))(hkContainerHeapAllocator::s_alloc + 16))(
-           (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-           v58);
-    v9 = v58[0];
-    v10 = v58[0];
-    v3[37] = v8;
-    v11 = v10 + 3;
-    v53 = v8;
-    v12 = v56;
-    if ( v9 < 0 )
-      v9 = v11;
-    v3[39] = v9 >> 2;
-    v7 = v56[38];
-  }
-  v3[38] = v7;
-  v49 = v12[37];
-  if ( v7 > 0 )
-  {
-    if ( (v49 >= v53 + 16 || v53 >= v49 + 16) && (unsigned int)v7 > 0xB )
-    {
-      v39 = v7;
-      v13 = 0;
-      v46 = 0;
-      v43 = 4 * ((unsigned int)v7 >> 2);
-      v14 = (unsigned int)v7 >> 2;
-      do
-      {
-        ++v46;
-        *(__m128i *)(v53 + v13) = *(__m128i *)(v49 + v13);
-        v13 += 16;
-      }
-      while ( v46 < v14 );
-      if ( v39 != v43 )
-      {
-        *(uint32_t *)(v53 + 4 * v43) = *(uint32_t *)(v49 + 4 * v43);
-        if ( v43 + 1 < v39 )
-        {
-          *(uint32_t *)(v53 + 4 * (v43 + 1)) = *(uint32_t *)(v49 + 4 * (v43 + 1));
-          if ( v43 + 2 < v39 )
-            *(uint32_t *)(v53 + 4 * (v43 + 2)) = *(uint32_t *)(v49 + 4 * (v43 + 2));
-        }
-      }
-    }
-    else
-    {
-      for ( j = 0; j != v7; ++j )
-        *(uint32_t *)(v53 + 4 * j) = *(uint32_t *)(v49 + 4 * j);
-    }
-  }
-  v15 = v3[32];
-  v16 = v56[32];
-  if ( v16 <= v15 )
-    v15 = v56[32];
-  v54 = v15;
-  v17 = v3[33] & 0x3FFFFFFF;
-  if ( v16 > v17 )
-  {
-    v18 = 2 * v17;
-    savedregs = 16;
-    v59 = (hkArrayUtil::Self *)&v57;
-    if ( v18 < v16 )
-      v18 = v16;
-    hkArrayUtil::reserve(v59, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v3 + 31, v18, savedregs);
-  }
-  v19 = v3[31];
-  v20 = v56[31];
-  if ( v54 > 0 )
-  {
-    v21 = 0;
-    do
-    {
-      *(uint32_t *)(v19 + v21) = *(uint32_t *)(v20 + v21);
-      *(uint32_t *)(v19 + v21 + 4) = *(uint32_t *)(v20 + v21 + 4);
-      *(uint32_t *)(v19 + v21 + 8) = *(uint32_t *)(v20 + v21 + 8);
-      *(uint32_t *)(v19 + v21 + 12) = *(uint32_t *)(v20 + v21 + 12);
-      v21 += 16;
-    }
-    while ( v21 != 16 * v54 );
-    v19 = v3[31];
-    v20 = v56[31];
-  }
-  v22 = 16 * v54 + v20;
-  v23 = 16 * v54 + v19;
-  v24 = 0;
-  if ( v16 - v54 > 0 )
-  {
-    do
-    {
-      *(uint32_t *)(v23 + v24) = *(uint32_t *)(v22 + v24);
-      *(uint32_t *)(v23 + v24 + 4) = *(uint32_t *)(v22 + v24 + 4);
-      *(uint32_t *)(v23 + v24 + 8) = *(uint32_t *)(v22 + v24 + 8);
-      *(uint32_t *)(v23 + v24 + 12) = *(uint32_t *)(v22 + v24 + 12);
-      v24 += 16;
-    }
-    while ( v24 != 16 * (v16 - v54) );
-  }
-  v3[32] = v16;
-  return v3;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1772ba0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -853,7 +468,7 @@ LABEL_20:
       hkAlgorithm::quickSortRecursive_bc2233(
         v10,
         v13,
-        v3);
+        v3, 0);
     if ( v14 > v11 )
     {
       v13 = v11;

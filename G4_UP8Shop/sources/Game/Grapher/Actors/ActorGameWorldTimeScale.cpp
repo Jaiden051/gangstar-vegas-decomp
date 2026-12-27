@@ -114,7 +114,7 @@ int sub_835340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
 
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
   v5 = sub_838060(a1, Variable, a3);
-  sub_B9BCD0(dword_20DDDC0, LODWORD(v5));
+  sub_B9BCD0(dword_20DDDC0, COERCE_FLOAT(LODWORD(v5)));
   return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
 }
 

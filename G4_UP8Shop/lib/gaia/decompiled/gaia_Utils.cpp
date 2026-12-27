@@ -208,7 +208,7 @@ int64_t gaia::utils::GetUnixTimeStampInMillisec()
   _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
 
   gettimeofday(&tv, nullptr);
-  return tv.tv_usec / 1000 + (int64_t)(1000 * tv.tv_sec);
+  return tv.tv_usec / 1000 + (int64_t)((int64_t)(1000 * tv.tv_sec));
 }
 
 // ----------------------------------------------------------------------------

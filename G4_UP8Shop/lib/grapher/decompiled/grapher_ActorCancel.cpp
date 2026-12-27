@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorCancel.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_139fd80(void);
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorCancel::Destroy  (binary VA: 0x139f8d0)
 // Original: grapher::ActorCancel::~ActorCancel
@@ -165,37 +169,7 @@ void (**grapher::ActorCancel::ActorCancel(
 // ----------------------------------------------------------------------------
 int grapher::ActorCancel::Event(grapher::ActorCancel::Self *self, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  char v4;
-  bool v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  bool v15;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
-  v4 = sub_837730((int)(uintptr_t)(self), Variable, a3, v8, v9, v10, v11, v12, v13, v14);
-  v5 = v4;
-  if ( byte_20D5B50 == 0 )
-  {
-    v15 = v4;
-    v7 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50);
-    v5 = v15;
-    if ( v7 != 0 )
-    {
-      grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-      __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-      v5 = v15;
-    }
-  }
-  grapher::ActorManager::Cancel((grapher::ActorManager::Self *)&unk_20D5B60, self, a3, v5, 2);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(self, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_139fd80)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

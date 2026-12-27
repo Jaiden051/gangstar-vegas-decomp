@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "sociallib_social.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_143b830(void);
+
 // ----------------------------------------------------------------------------
 // Function: sociallib::AddSNSName  (binary VA: 0x1415be0)
 // Original: sociallib::AddSNSName
@@ -487,7 +492,7 @@ int sociallib::AddRequestData(uint32_t *a1, sociallib::SNSRequestState::Self *a2
   g4_std::string::append((int)(uintptr_t)(a1), v134, strlen(v134));
   g4_std::string::append((int)(uintptr_t)(a1), "\",", 2u);
   g4_std::string::append((int)(uintptr_t)(a1), "\"m_strArrayData\": [", 0x13u);
-  if ( *((uint32_t *)a2 + 17) - *((uint32_t *)a2 + 16) > 3 )
+  if ( (int32_t)(*((uint32_t *)a2 + 17) - *((uint32_t *)a2 + 16)) > 3 )
   {
     v4 = 0;
     do
@@ -497,7 +502,7 @@ int sociallib::AddRequestData(uint32_t *a1, sociallib::SNSRequestState::Self *a2
       g4_std::string::append((int)(uintptr_t)(a1), "\",", 2u);
       ++v4;
     }
-    while ( v4 < (*((uint32_t *)a2 + 17) - *((uint32_t *)a2 + 16)) >> 2 );
+    while ( v4 < (int32_t)((*((uint32_t *)a2 + 17) - *((uint32_t *)a2 + 16)) >> 2) );
     v5 = *(uint32_t *)(*a1 - 12);
     if ( v5 == 0 )
       goto LABEL_181;
@@ -1583,94 +1588,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int sociallib::urlToImageString(int a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  int *v4;
-  int size;
-  void *v6;
-  void *v7;
-  typedef char *_g4_t_v9;
-  typedef void *_g4_t_ptr;
-  typedef int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_ptr)) > _g4_s1 ? (36u + sizeof(_g4_t_ptr)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v11)) > _g4_s2 ? (40u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (47u + sizeof(_g4_t_v12)) > _g4_s3 ? (47u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (51u + sizeof(_g4_t_v13)) > _g4_s4 ? (51u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v14)) > _g4_s5 ? (52u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v15)) > _g4_s6 ? (56u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v16)) > _g4_s7 ? (60u + sizeof(_g4_t_v16)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 47u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 51u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 52u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 56u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
-
-  sub_143B440();
-  v15 = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v15, 65542) == -2 )
-  {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v15, 0);
-    v12 = 1;
-  }
-  else
-  {
-    v12 = 0;
-  }
-  if ( v15 == 0 )
-    goto LABEL_11;
-  v2 = G4_VCALL<int>(v15, 668, *a2);
-  v11 = JNIEnv::CallStaticObjectMethod(v15, dword_2119A88, dword_2119A8C, v2);
-  v3 = G4_VCALL<int>(v15, 84, v11);
-  G4_VCALL<void>(v15, 92, v2);
-  v4 = &v13;
-  if ( v3 == 0 )
-    goto LABEL_12;
-  size = G4_VCALL<int>(v15, 684, v3);
-  v4 = &v14;
-  if ( size <= 0 )
-    goto LABEL_12;
-  v6 = malloc(size);
-  if ( v6 == nullptr )
-  {
-    G4_VCALL<void>(v15, 88, v3);
-    G4_VCALL<void>(v15, 92, v11);
-LABEL_11:
-    v4 = (int *)((char *)&v14 + 2);
-LABEL_12:
-    g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(v4));
-    goto LABEL_13;
-  }
-  ptr = v6;
-  G4_VCALL<void>(v15, 800, v3, 0, size, v6);
-  G4_VCALL<void>(v15, 88, v3);
-  G4_VCALL<void>(v15, 92, v11);
-  sub_193A970((int)(uintptr_t)(v16), ptr, size, (int)(uintptr_t)(&v14) + 1);
-  free(ptr);
-  g4_std::string::construct_copy(a1, v16);
-  v7 = (void *)(v16[0] - 12);
-  if ( (uint32_t *)(v16[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v16[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v9 = (char *)&v14 + 3;
-    g4_std::string::Rep::M_destroy(v7);
-  }
-LABEL_13:
-  if ( v12 != 0 )
-    G4_VCALL<void>(AndroidOS_JavaVM, 20, v9);
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_143b830)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

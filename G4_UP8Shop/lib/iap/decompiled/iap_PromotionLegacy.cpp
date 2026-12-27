@@ -91,7 +91,7 @@ int iap::PromotionLegacy::GetItemId(iap::PromotionLegacy::Self *self, unsigned i
 
   v2 = *((uint32_t *)self + 9);
   result = 0;
-  if ( a2 < (*((uint32_t *)self + 10) - v2) >> 2 )
+  if ( a2 < ((int32_t)(*((uint32_t *)self + 10) - v2)) >> 2 )
     return *(uint32_t *)(v2 + 4 * a2);
   return result;
 }
@@ -102,7 +102,7 @@ int iap::PromotionLegacy::GetItemId(iap::PromotionLegacy::Self *self, unsigned i
 // ----------------------------------------------------------------------------
 int iap::PromotionLegacy::GetItemCount(iap::PromotionLegacy::Self *self)
 {
-  return (*((uint32_t *)self + 10) - *((uint32_t *)self + 9)) >> 2;
+  return ((int32_t)(*((uint32_t *)self + 10) - *((uint32_t *)self + 9))) >> 2;
 }
 
 // ----------------------------------------------------------------------------
@@ -355,14 +355,14 @@ int iap::PromotionLegacy::Clear(iap::PromotionLegacy::Self *self)
   g4_std::string::assign_str((char *)self + 12, &v18);
   v2 = v18;
   *((uint8_t *)self + 18) = 1;
-  if ( v2 - 3 != dword_213B808 && __sync_fetch_and_add(v2 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v2 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v2 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2 - 3);
   v21 = 0;
   v20 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 20, &v20);
   v3 = v20;
   *((uint8_t *)self + 26) = 1;
-  if ( v3 - 3 != dword_213B808 && __sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v3 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3 - 3);
   *((uint32_t *)self + 7) = 0;
   *((uint8_t *)self + 34) = 0;

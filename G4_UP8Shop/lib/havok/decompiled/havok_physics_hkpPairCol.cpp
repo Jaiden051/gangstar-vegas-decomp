@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPairCol.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: hkpPairCollisionFilter::MapPairFilterKeyOverrideType::staticClass  (binary VA: 0x172b780)
 // Original: hkpPairCollisionFilter::MapPairFilterKeyOverrideType::staticClass
@@ -450,7 +456,7 @@ int hkpPairCollisionFilter::enableCollisionsBetween(hkpPairCollisionFilter::Self
             v17);
         return v21;
       }
-      if ( v29 < 2 * *((uint32_t *)self + 13) )
+      if ( v29 < (int32_t)(2 * *((uint32_t *)self + 13)) )
       {
         hkMapBase_hkpPairCollisionFilter_P_4a3daf::resizeTable(
           (hkMapBase<hkpPairCollisionFilter::PairFilterKey, unsigned long long, hkpPairCollisionFilter::PairFilterPointerMapOperations> *)v31,

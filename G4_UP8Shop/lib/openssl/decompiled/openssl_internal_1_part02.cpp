@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part02.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a2f570(void);
+extern "C" void g4r_1a46e30(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a2f570(void);
+extern "C" void g4r_1a46e30(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_1a3f130(void);
@@ -996,7 +1005,7 @@ LABEL_30:
   {
     fputc(10, (FILE *)dword_2142348);
     v8 = dword_214234C;
-    if ( dword_214234C > 1 )
+    if ( (int32_t)dword_214234C > 1 )
     {
       dword_2142560 = dword_2142572;
       dword_2142564 = dword_2142576;
@@ -1988,7 +1997,7 @@ LABEL_7:
       if ( v21 == 0 )
         break;
     }
-    if ( *(uint32_t *)(v21 + 4) < v7 )
+    if ( (int32_t)*(uint32_t *)(v21 + 4) < v7 )
       *(uint32_t *)(v21 + 4) = v7;
 LABEL_31:
     CRYPTO_lock(10, 11, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -2909,73 +2918,7 @@ uint32_t * i2v_GENERAL_NAMES(int a1, int *a2, int a3)
 // ----------------------------------------------------------------------------
 int GENERAL_NAME_print(int a1, int a2, uint32_t *a3, uint32_t *a4)
 {
-  int *v4;
-  uint8_t *v5;
-  int v6;
-  int v8;
-  int v9;
-  int v10;
-  uint8_t *v11;
-
-  switch ( *a4 )
-  {
-    case 0:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "othername:<unsupported>");
-      break;
-    case 1:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "email:%s", *(uint32_t *)(a4[1] + 8));
-      break;
-    case 2:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "DNS:%s", *(uint32_t *)(a4[1] + 8));
-      break;
-    case 3:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "X400Name:<unsupported>");
-      break;
-    case 4:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "DirName: ");
-      X509_NAME_print_ex((int)(uintptr_t)(a3), a4[1], 0, (unsigned int)(uintptr_t)(((uint8_t *)(uintptr_t)0x82031Fu)));
-      break;
-    case 5:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "EdiPartyName:<unsupported>");
-      break;
-    case 6:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "URI:%s", *(uint32_t *)(a4[1] + 8));
-      break;
-    case 7:
-      v4 = (int *)a4[1];
-      v5 = (uint8_t *)v4[2];
-      v6 = *v4;
-      if ( v6 == 4 )
-      {
-        BIO_printf(a2, a1, (int)(uintptr_t)(a3), "IP Address:%d.%d.%d.%d", *v5, v5[1], v5[2], v5[3]);
-      }
-      else if ( v6 == 16 )
-      {
-        BIO_printf(a2, a1, (int)(uintptr_t)(a3), "IP Address");
-        v11 = v5 + 16;
-        do
-        {
-          v9 = v5[1];
-          v10 = v9 | (*v5 << 8);
-          v5 += 2;
-          BIO_printf(v9, v8, (int)(uintptr_t)(a3), ":%X", v10);
-        }
-        while ( v5 != v11 );
-        BIO_puts(a3, (int)(uintptr_t)(&a0[1]));
-      }
-      else
-      {
-        BIO_printf(a2, a1, (int)(uintptr_t)(a3), "IP Address:<invalid>");
-      }
-      break;
-    case 8:
-      BIO_printf(a2, a1, (int)(uintptr_t)(a3), "Registered ID");
-      i2a_ASN1_OBJECT(a3, a4[1]);
-      break;
-    default:
-      return 1;
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a2f570)((uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4630,7 +4573,7 @@ bool sub_1A32280(int a1, int a2, int a3, int a4, int a5, int a6)
   v6 = BIO_printf(a2, a1, a5, "%*s", a6, (const char *)&unk_1B15112);
   v7 = 0;
   if ( v6 > 0 )
-    return i2a_ASN1_STRING(a5, a4) > 0;
+    return (int32_t)(i2a_ASN1_STRING(a5, a4)) > 0;
   return v7;
 }
 
@@ -6452,7 +6395,7 @@ int i2a_ASN1_INTEGER(uint32_t *a1, int a2)
       break;
     ++v4;
     v2 = v3 + 2;
-    if ( *(uint32_t *)a2 <= v4 )
+    if ( (int32_t)(*(uint32_t *)a2) <= v4 )
       return v2;
     if ( v4 != 0 && v4 == 35 * (v4 / 35) )
     {
@@ -8423,7 +8366,7 @@ int CONF_get_section_values(int a1, int a2)
 {
   uint32_t *section;
 
-  section = (uint32_t *)(uintptr_t)(CONF_get_section(a1, a2));
+  section = (uint32_t *)(uintptr_t)(CONF_get_section_ea1a3eff0(a1, a2));
   if ( section != nullptr )
     return section[2];
   else
@@ -9412,7 +9355,7 @@ LABEL_43:
                   section = v60;
                   if ( v48 != 0 )
                   {
-                    section = (uint32_t *)(uintptr_t)(CONF_get_section(a1, (int)(uintptr_t)(v37)));
+                    section = (uint32_t *)(uintptr_t)(CONF_get_section_ea1a3eff0(a1, (int)(uintptr_t)(v37)));
                     if ( section == nullptr )
                     {
                       section = (uint32_t *)(CONF_new_section(a1, v37));
@@ -9469,7 +9412,7 @@ LABEL_6:
             goto LABEL_7;
           }
           v8 = 0;
-          v60 = (uint32_t *)(uintptr_t)(CONF_get_section(a1, (int)(uintptr_t)(s1)));
+          v60 = (uint32_t *)(uintptr_t)(CONF_get_section_ea1a3eff0(a1, (int)(uintptr_t)(s1)));
           if ( v60 == nullptr )
           {
             v60 = (uint32_t *)(CONF_new_section(a1, s1));
@@ -11613,290 +11556,7 @@ int sub_1A46CB0(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
 // ----------------------------------------------------------------------------
 int SMIME_write_ASN1(uint32_t *a1, void *a2, uint32_t *a3, int16_t a4, int a5, int a6, int *a7, int a8)
 {
-  int v8;
-  const char *v9;
-  int16_t *v10;
-  const char *v11;
-  const char *v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  char *v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int *v33;
-  signed int v34;
-  char *v35;
-  int digestbyname;
-  int (*v37)(uint32_t, int, uint32_t, void **);
-  int v38;
-  int v39;
-  uint32_t *v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int (*v45)(int, void **, int, uint32_t **);
-  int v46;
-  uint32_t *v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  const char *v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef void *_g4_t_v67;
-  typedef uint32_t *_g4_t_v68;
-  typedef void *_g4_t_v69;
-  typedef int _g4_t_v70;
-  typedef uint8_t _g4_t_v71[32];
-  typedef char _g4_t_v72;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v64)) > _g4_s0 ? (12u + sizeof(_g4_t_v64)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v65)) > _g4_s1 ? (16u + sizeof(_g4_t_v65)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v66)) > _g4_s2 ? (28u + sizeof(_g4_t_v66)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v67)) > _g4_s3 ? (44u + sizeof(_g4_t_v67)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v68)) > _g4_s4 ? (48u + sizeof(_g4_t_v68)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v69)) > _g4_s5 ? (52u + sizeof(_g4_t_v69)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v70)) > _g4_s6 ? (56u + sizeof(_g4_t_v70)) : _g4_s6,
-    _g4_s8 = (63u + sizeof(_g4_t_v71)) > _g4_s7 ? (63u + sizeof(_g4_t_v71)) : _g4_s7,
-    _g4_s9 = (95u + sizeof(_g4_t_v72)) > _g4_s8 ? (95u + sizeof(_g4_t_v72)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 12u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 16u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 28u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 44u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 48u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 52u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 56u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 63u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 95u);
-
-  v9 = "application/pkcs7-";
-  if ( (a4 & 0x400) != 0 )
-    v9 = "application/x-pkcs7-";
-  v65 = (int)(uintptr_t)(v9);
-  v10 = (int16_t *)(&a0[1]);
-  if ( (a4 & 0x800) != 0 )
-    v10 = (int16_t *)"\r\n";
-  v64 = (int)(uintptr_t)(v10);
-  if ( (a4 & 0x40) == 0 || a3 == nullptr )
-  {
-    if ( a5 == 23 )
-    {
-      v11 = "enveloped-data";
-      v12 = "smime.p7m";
-    }
-    else if ( a5 == 22 )
-    {
-      v11 = "signed-receipt";
-      v12 = "smime.p7m";
-      if ( a6 != 204 )
-      {
-        v11 = "signed-data";
-        if ( sk_num((int)(uintptr_t)(a7)) < 0 )
-          v11 = "certs-only";
-      }
-    }
-    else
-    {
-      v11 = "compressed-data";
-      v12 = "smime.p7z";
-      if ( a5 != 786 )
-      {
-        v12 = "smime.p7m";
-        BIO_printf((int)(uintptr_t)(v10), v8, (int)(uintptr_t)(a1), "MIME-Version: 1.0%s", v10);
-        BIO_printf(v13, v14, (int)(uintptr_t)(a1), "Content-Disposition: attachment;");
-        BIO_printf(v15, v16, (int)(uintptr_t)(a1), " filename=\"%s\"%s", "smime.p7m", v64);
-        BIO_printf(v65, v17, (int)(uintptr_t)(a1), "Content-Type: %smime;", v65);
-        goto LABEL_10;
-      }
-    }
-    BIO_printf((int)(uintptr_t)(v10), v8, (int)(uintptr_t)(a1), "MIME-Version: 1.0%s", v64);
-    BIO_printf(v58, v59, (int)(uintptr_t)(a1), "Content-Disposition: attachment;");
-    BIO_printf(v64, v60, (int)(uintptr_t)(a1), " filename=\"%s\"%s", v12, v64);
-    BIO_printf(v65, v61, (int)(uintptr_t)(a1), "Content-Type: %smime;", v65);
-    BIO_printf(v62, v63, (int)(uintptr_t)(a1), " smime-type=%s;", v11);
-LABEL_10:
-    BIO_printf(v18, v19, (int)(uintptr_t)(a1), " name=\"%s\"%s", v12, v64);
-    BIO_printf(v64, v20, (int)(uintptr_t)(a1), "Content-Transfer-Encoding: base64%s%s", v64, v64);
-    v23 = 0;
-    if ( sub_1A46CB0(a1, (int)(uintptr_t)(a2), a3, a4, a8) != 0 )
-    {
-      LOWORD(v23) = 1;
-      BIO_printf(v21, v22, (int)(uintptr_t)(a1), "%s", v64);
-    }
-    return v23;
-  }
-  RAND_pseudo_bytes((int)(uintptr_t)(v71), 32);
-  v25 = (char *)(v71);
-  do
-  {
-    v26 = *v25 & 0xF;
-    v27 = v26 + 48;
-    if ( (*v25 & 0xFu) > 9 )
-      v27 = v26 + 55;
-    *v25++ = v27;
-  }
-  while ( v25 != &v72 );
-  v72 = 0;
-  BIO_printf(v64, v27, (int)(uintptr_t)(a1), "MIME-Version: 1.0%s", v64);
-  v28 = 0;
-  BIO_printf(v29, v30, (int)(uintptr_t)(a1), "Content-Type: multipart/signed;");
-  v31 = 0;
-  BIO_printf(v65, v32, (int)(uintptr_t)(a1), " protocol=\"%ssignature\";", v65);
-  BIO_puts(a1, (int)(uintptr_t)(" micalg=\""));
-  v66 = 0;
-  while ( v31 < sk_num((int)(uintptr_t)(a7)) )
-  {
-    if ( v28 != 0 )
-      BIO_write(a1, (int)(uintptr_t)(","), 1);
-    v33 = (int *)sk_value(a7, v31);
-    v34 = OBJ_obj2nid(*v33);
-    v35 = OBJ_nid2sn(v34);
-    digestbyname = EVP_get_digestbyname((int)(uintptr_t)(v35));
-    if ( digestbyname != 0 )
-    {
-      v37 = *(int (**)(uint32_t, int, uint32_t, void **))(digestbyname + 72);
-      if ( v37 != nullptr )
-      {
-        v38 = v37(0, 2, 0, &v67);
-        if ( v38 > 0 )
-        {
-          BIO_puts(a1, (int)(uintptr_t)(v67));
-          v28 = 1;
-          CRYPTO_free(v67);
-          goto LABEL_23;
-        }
-        if ( v38 != -2 )
-          break;
-      }
-    }
-    if ( v34 == 672 )
-    {
-      v57 = "sha-256";
-      goto LABEL_46;
-    }
-    if ( v34 > 672 )
-    {
-      if ( v34 == 674 )
-      {
-        v57 = "sha-512";
-        goto LABEL_46;
-      }
-      if ( v34 < 674 )
-      {
-        v57 = "sha-384";
-LABEL_46:
-        v28 = 1;
-        BIO_puts(a1, (int)(uintptr_t)(v57));
-        goto LABEL_23;
-      }
-      if ( v34 == 809 )
-      {
-        v40 = a1;
-        BIO_puts(a1, (int)(uintptr_t)("gostr3411-94"));
-        goto LABEL_38;
-      }
-    }
-    else
-    {
-      if ( v34 == 4 )
-      {
-        v57 = "md5";
-        goto LABEL_46;
-      }
-      if ( v34 == 64 )
-      {
-        v57 = "sha1";
-        goto LABEL_46;
-      }
-    }
-    v28 = 0;
-    if ( v66 == 0 )
-    {
-      LOWORD(v28) = 1;
-      BIO_puts(a1, (int)(uintptr_t)("unknown"));
-      v66 = 1;
-    }
-LABEL_23:
-    ++v31;
-  }
-  v40 = a1;
-LABEL_38:
-  BIO_printf((int)(uintptr_t)(v71), v39, (int)(uintptr_t)(v40), "\"; boundary=\"----%s\"%s%s", v71, v64, v64);
-  BIO_printf(v41, v42, (int)(uintptr_t)(v40), "This is an S/MIME signed message%s%s", v64, v64);
-  BIO_printf(v64, v43, (int)(uintptr_t)(v40), "------%s%s", v71, v64);
-  v67 = a2;
-  v44 = *(uint32_t *)(a8 + 16);
-  if ( v44 != 0 && (v45 = *(int (**)(int, void **, int, uint32_t **))(v44 + 16)) != nullptr )
-  {
-    v68 = v40;
-    v69 = nullptr;
-    v70 = 0;
-    v23 = 0;
-    if ( v45(12, &v67, a8, &v68) > 0 )
-    {
-      SMIME_crlf_copy(a3, v69, a4);
-      if ( (*(int (**)(int, void **, int, uint32_t **))(v44 + 16))(13, &v67, a8, &v68) > 0 )
-      {
-        v47 = (uint32_t *)(v69);
-        if ( v40 != v69 )
-        {
-          do
-          {
-            v47 = (uint32_t *)BIO_pop(v47);
-            BIO_free(v69);
-            v69 = v47;
-          }
-          while ( v40 != v47 );
-        }
-        BIO_printf(v64, v46, (int)(uintptr_t)(v40), "%s------%s%s", v64, v71, v64);
-        v23 = 1;
-        BIO_printf(v65, v48, (int)(uintptr_t)(v40), "Content-Type: %ssignature;", v65);
-        BIO_printf(v49, v50, (int)(uintptr_t)(v40), " name=\"smime.p7s\"%s", v64);
-        BIO_printf(v64, v51, (int)(uintptr_t)(v40), "Content-Transfer-Encoding: base64%s", v64);
-        BIO_printf(v52, v53, (int)(uintptr_t)(v40), "Content-Disposition: attachment;");
-        BIO_printf(v54, v55, (int)(uintptr_t)(v40), " filename=\"smime.p7s\"%s%s", v64, v64);
-        sub_1A46CB0(v40, (int)(uintptr_t)(a2), nullptr, 0, a8);
-        BIO_printf((int)(uintptr_t)(v71), v56, (int)(uintptr_t)(v40), "%s------%s--%s%s", v64, v71, v64, v64);
-      }
-    }
-  }
-  else
-  {
-    v23 = 0;
-    ERR_put_error(13, 214, 202, (int)(uintptr_t)(&unk_1B15112), 0);
-  }
-  return v23;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a46e30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8);
 }
 
 // ----------------------------------------------------------------------------
@@ -12734,7 +12394,7 @@ LABEL_35:
         break;
       case 10:
         v7 = *(uint32_t *)(v4 + 4);
-        if ( *(uint32_t *)v4 < v7 )
+        if ( (int32_t)(*(uint32_t *)v4) < v7 )
           OpenSSLDie((const char *)&unk_1B15112, 0, "ctx->buf_len >= ctx->buf_off");
         v5 = *(uint32_t *)v4 - v7;
         if ( v5 <= 0 )
@@ -12764,7 +12424,7 @@ LABEL_9:
       goto LABEL_9;
     }
     v10 = *(uint32_t *)(v4 + 4);
-    if ( *(uint32_t *)v4 < v10 )
+    if ( (int32_t)(*(uint32_t *)v4) < v10 )
       OpenSSLDie((const char *)&unk_1B15112, 0, "ctx->buf_len >= ctx->buf_off");
     v5 = *(uint32_t *)v4 - v10;
     if ( v5 != 0 )
@@ -13093,7 +12753,7 @@ LABEL_11:
         v11 = *(int (**)(int, int, int, int))(v4 + 32);
         if ( v11 != nullptr && v11(a1, v4 + 48, v4 + 52, v4 + 60) == 0 )
           goto LABEL_7;
-        v5 = (*(uint32_t *)(v4 + 52) <= 0) + 1;
+        v5 = ((int32_t)*(uint32_t *)(v4 + 52) <= 0) + 1;
         *(uint32_t *)v4 = v5;
         continue;
       case 1u:
@@ -13103,7 +12763,7 @@ LABEL_11:
         goto LABEL_30;
       case 2u:
         v7 = ASN1_object_size(0, v3, *(uint32_t *)(v4 + 28)) - v3;
-        v8 = v7 <= *(uint32_t *)(v4 + 8);
+        v8 = v7 <= (int32_t)*(uint32_t *)(v4 + 8);
         *(uint32_t *)(v4 + 16) = v7;
         if ( !v8 )
           OpenSSLDie((const char *)&unk_1B15112, 0, "ctx->buflen <= ctx->bufsize");
@@ -13199,7 +12859,7 @@ int sub_1A4A7E0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 bool sub_1A4AEE0(uint32_t *a1, int a2)
 {
-  return a1[1] - *(uint32_t *)(a2 + 4) >= *a1;
+  return (int32_t)(a1[1] - *(uint32_t *)(a2 + 4)) >= (int32_t)(*a1);
 }
 
 // ----------------------------------------------------------------------------

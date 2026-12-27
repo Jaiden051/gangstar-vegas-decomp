@@ -2322,7 +2322,7 @@ LABEL_58:
                                            *(uint32_t *)(*(uint32_t *)v15 + 44),
                                            48);
         hkpConvexTransformShapeBase::Construct((int32_t)(uintptr_t)(v132), 10, *(uint32_t *)(v14 + 16), v14, 1);
-        *(uint32_t *)v132 = off_209A948;
+        *(uint32_t *)v132 = (uint32_t)(uintptr_t)&off_209A948;
         v16 = *(uint32_t *)(a1 + 32);
         v17 = *(uint32_t *)(a1 + 36);
         v18 = *(uint32_t *)(a1 + 40);
@@ -5027,7 +5027,7 @@ LABEL_5:
     *(uint32_t *)a1 = 1;
 LABEL_6:
     v8 = (uint32_t *)v25;
-    v24[0] = off_20A7E88;
+    v24[0] = (uint32_t)(uintptr_t)&off_20A7E88;
     if ( v25 != 0 && *(uint16_t *)(v25 + 6) != 0 )
     {
       v9 = (volatile int32_t *)(v25 + 4);
@@ -5046,7 +5046,7 @@ LABEL_6:
         G4_VCALL<void>(v8, 16);
     }
     v25 = 0;
-    v24[0] = off_2054CB8;
+    v24[0] = (uint32_t)(uintptr_t)&off_2054CB8;
     v7 = v22;
     goto LABEL_14;
   }
@@ -5113,7 +5113,7 @@ hkVersionPatchManager::ClassWrapper::Self * sub_1881360(hkVersionPatchManager::C
   v18 = a3;
   v17 = a5;
   v6 = a4;
-  v22[0] = off_20A6868;
+  v22[0] = (uint32_t)(uintptr_t)&off_20A6868;
   v22[1] = -65535;
   hkXmlTagfileReader::load((hkXmlTagfileReader::Self *)&v21, (hkStreamReader::Self *)v22, a2, (int)(uintptr_t)a3);
   v7 = v21;
@@ -5156,7 +5156,7 @@ LABEL_5:
     *(uint32_t *)a1 = 1;
 LABEL_6:
     v8 = (uint32_t *)v24;
-    v23[0] = off_20A7E88;
+    v23[0] = (uint32_t)(uintptr_t)&off_20A7E88;
     if ( v24 != 0 && *(uint16_t *)(v24 + 6) != 0 )
     {
       v9 = (volatile int32_t *)(v24 + 4);
@@ -5175,7 +5175,7 @@ LABEL_6:
         G4_VCALL<void>(v8, 16);
     }
     v24 = 0;
-    v23[0] = off_2054CB8;
+    v23[0] = (uint32_t)(uintptr_t)&off_2054CB8;
     v7 = v21;
     goto LABEL_14;
   }
@@ -6947,7 +6947,7 @@ int sub_18A5750(int a1, int a2)
          28);
   *(uint32_t *)(v9 + 4) = -65536;
   *(uint32_t *)(v9 + 8) = 0;
-  *(uint32_t *)v9 = off_20A6D48;
+  *(uint32_t *)v9 = (uint32_t)(uintptr_t)&off_20A6D48;
   hkClassAccessor::Construct(v9 + 12, a1);
   *(uint32_t *)(v9 + 20) = a2;
   *(uint8_t *)(v9 + 24) = 0;
@@ -16569,7 +16569,7 @@ int *sub_6553E0()
 {
   if ( byte_20D5BF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5BF0) != 0 )
   {
-    dword_20D5BF8 = (int)off_2048508;
+    dword_20D5BF8 = (uint32_t)(uintptr_t)&off_2048508;
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5BF0);
     __cxa_atexit((void (*)(void *))sub_542850, &dword_20D5BF8, &unk_20D1280);
   }
@@ -19051,7 +19051,7 @@ void hkpBroadPhase::Destroy(void *self)
   int address;
 
   mutex = *((pthread_mutex_t **)self + 7);
-  *(uint32_t *)self = off_209BE88;
+  *(uint32_t *)self = (uint32_t)(uintptr_t)&off_209BE88;
   if ( mutex != nullptr )
   {
     if ( pthread_mutex_destroy(mutex) != 0 )
@@ -19071,7 +19071,7 @@ void hkpBroadPhase::Destroy(void *self)
       8);
     *((uint32_t *)self + 7) = 0;
   }
-  *(uint32_t *)self = off_2054CB8;
+  *(uint32_t *)self = (uint32_t)(uintptr_t)&off_2054CB8;
 }
 
 // Binary VA: 0xcbaa30 (full Fs implementation)
@@ -19651,15 +19651,15 @@ void glitch::collada::CRootSceneNode::Destroy(void *self)
       v32 = (glitch::collada::CRootSceneNode::Self **)v33;
     }
   }
-  *(uint32_t *)v1 = off_20753B0;
+  *(uint32_t *)v1 = (uint32_t)(uintptr_t)&off_20753B0;
   *((uint32_t *)v1 + 109) = (uint32_t)(uintptr_t)(&off_20754E8);
-  *((uint32_t *)v1 + 110) = off_2075508;
+  *((uint32_t *)v1 + 110) = (uint32_t)(uintptr_t)&off_2075508;
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CRootSceneNode::Self *)((char *)v1 + 288));
-  *(uint32_t *)v1 = off_2075230;
-  *((uint32_t *)v1 + 110) = off_2075384;
+  *(uint32_t *)v1 = (uint32_t)(uintptr_t)&off_2075230;
+  *((uint32_t *)v1 + 110) = (uint32_t)(uintptr_t)&off_2075384;
   *((uint32_t *)v1 + 109) = (uint32_t)(uintptr_t)(&off_2075364);
   glitch::scene::ISceneNode::Destroy(v1);
-  *((uint32_t *)v1 + 109) = off_207506C;
+  *((uint32_t *)v1 + 109) = (uint32_t)(uintptr_t)&off_207506C;
   *((uint32_t *)v1 + 110) = (uint32_t)(uintptr_t)(&off_20483C0);
 }
 

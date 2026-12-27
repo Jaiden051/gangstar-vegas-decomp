@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "sociallib_FacebookSNSWrapper.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1420e00(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1420e00(void);
+
 // ----------------------------------------------------------------------------
 // Function: sociallib::FacebookSNSWrapper::handleOpenUrl  (binary VA: 0x1420d60)
 // Original: sociallib::FacebookSNSWrapper::handleOpenUrl
@@ -54,8 +61,7 @@ int sociallib::FacebookSNSWrapper::getApplicationDetails()
 // ----------------------------------------------------------------------------
 sociallib::FacebookSNSWrapper::Self * sociallib::FacebookSNSWrapper::GetAccessToken(sociallib::FacebookSNSWrapper::Self *self)
 {
-  facebookAndroidGLSocialLib_getAccessToken();
-  return self;
+  return (sociallib::FacebookSNSWrapper::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1420e00)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1082,7 +1088,7 @@ uint32_t * sociallib::FacebookSNSWrapper::GetPermissionsValue(int a1, int a2)
   v5 = *(uint32_t **)(a1 + 20);
   do
   {
-    while ( a2 <= v5[4] )
+    while ( a2 <= (int32_t)v5[4] )
     {
       v4 = v5;
       v5 = (uint32_t *)v5[2];
@@ -1094,7 +1100,7 @@ uint32_t * sociallib::FacebookSNSWrapper::GetPermissionsValue(int a1, int a2)
   while ( v5 != nullptr );
 LABEL_6:
   v6 = (uint32_t *)(a1 + 16);
-  if ( v3 != v4 && a2 >= v4[4] )
+  if ( v3 != v4 && a2 >= (int32_t)v4[4] )
     return v4 + 5;
   do
   {

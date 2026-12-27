@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_UrlResponseCore.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13f52f0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13f52f0(void);
+
 // ----------------------------------------------------------------------------
 // Function: glwebtools::UrlResponseCore::GetResponseCode  (binary VA: 0x13f4f30)
 // Original: glwebtools::UrlResponseCore::GetResponseCode
@@ -203,117 +210,7 @@ void glwebtools::UrlResponseCore::Destroy(glwebtools::UrlResponseCore::Self *sel
 // ----------------------------------------------------------------------------
 int glwebtools::UrlResponseCore::AddHeaderField(glwebtools::UrlResponseCore::Self *self, char *a2, char *s)
 {
-  int result;
-  int v4;
-  char *s2;
-  const char **v6;
-  size_t v7;
-  char *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-  uint32_t *v13;
-  typedef const char **_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint32_t _g4_t_v22[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v15)) > _g4_s1 ? (31u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v16)) > _g4_s2 ? (32u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v17)) > _g4_s3 ? (40u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v18)) > _g4_s4 ? (44u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v19)) > _g4_s5 ? (48u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v20)) > _g4_s6 ? (52u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v21)) > _g4_s7 ? (56u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v22)) > _g4_s8 ? (60u + sizeof(_g4_t_v22)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 31u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 48u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 52u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 56u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 60u);
-
-  if ( s == nullptr || a2 == nullptr )
-    return 0;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), a2, (int)(uintptr_t)(&v15));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), s, (int)(uintptr_t)(&v16));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), a2, (int)(uintptr_t)(&v16) + 1);
-  v4 = *((uint32_t *)self + 3);
-  if ( v4 == 0 )
-    goto LABEL_16;
-  s2 = v19;
-  v6 = (const char **)((char *)self + 8);
-  do
-  {
-    while ( strcasecmp(*(const char **)(v4 + 16), s2) >= 0 )
-    {
-      v6 = (const char **)v4;
-      v4 = *(uint32_t *)(v4 + 8);
-      if ( v4 == 0 )
-        goto LABEL_10;
-    }
-    v4 = *(uint32_t *)(v4 + 12);
-  }
-  while ( v4 != 0 );
-LABEL_10:
-  if ( (const char **)((char *)self + 8) == v6 || strcasecmp(s2, v6[4]) < 0 )
-  {
-LABEL_16:
-    v20 = &dword_213B814;
-    g4_std::string::construct_copy(&v21, &v19);
-    g4_std::string::construct_copy(v22, &v20);
-    g4_std::Rb_tree_string_pair_string_const_957cd7::M_insert_unique((int)(uintptr_t)&v14, (int)(uintptr_t)self + 4, (const char **)&v21);
-    v6 = v14;
-    v11 = (void *)(v22[0] - 12);
-    if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v11);
-    }
-    v12 = (void *)(v21 - 12);
-    if ( (uint32_t *)(v21 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v21 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v12);
-    }
-    v13 = v20 - 3;
-    if ( v20 - 3 != dword_213B808 && __sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v13);
-  }
-  v7 = strlen(s);
-  g4_std_compat::string_assign((int)(uintptr_t)(v6 + 5), s, v7);
-  v8 = v19 - 12;
-  if ( v19 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v19 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v8);
-  v9 = (void *)(v18 - 12);
-  if ( (uint32_t *)(v18 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  v10 = (void *)(v17 - 12);
-  if ( (uint32_t *)(v17 - 12) == dword_213B808 )
-    return 1;
-  result = 1;
-  if ( __sync_fetch_and_add((volatile int32_t *)(v17 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-    return 1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13f52f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)s);
 }
 
 

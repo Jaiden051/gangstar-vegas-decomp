@@ -108,7 +108,7 @@ vox::PriorityBankManager::Self * vox::PriorityBankManager::Construct(vox::Priori
     v4 = *((int **)self + 1);
     if ( v4 == *((int **)self + 2) )
     {
-      v9 = ((int)(uintptr_t)(v4) - *(uint32_t *)self) >> 2;
+      v9 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)self)) >> 2;
       v21 = 4;
       if ( v9 != 0 )
       {
@@ -121,7 +121,7 @@ vox::PriorityBankManager::Self * vox::PriorityBankManager::Construct(vox::Priori
           v21 = v17;
         }
       }
-      v19 = ((int)(uintptr_t)(v4) - *(uint32_t *)self) >> 2;
+      v19 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)self)) >> 2;
       v22 = VoxAllocInternal(v21, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
       v23 = v22 + 4;
       v10 = (int *)(v22 + 4 * v19);
@@ -384,7 +384,7 @@ int vox::PriorityBankManager::IsChild(vox::PriorityBankManager::Self *self, unsi
 
   v3 = *(uint32_t *)self;
   result = 0;
-  v5 = (*((uint32_t *)self + 1) - *(uint32_t *)self) >> 2;
+  v5 = ((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 2;
   if ( a2 < v5 && a3 < v5 )
   {
     result = 1;
@@ -484,7 +484,7 @@ LABEL_4:
       v29 = *a1;
       v19 = (vox::PriorityBank::Self *)*(&G4_MUTEX_LOCK(*a1) + a2);
       v20 = *((uint32_t *)v19 + 7);
-      v21 = -1431655765 * ((*((uint32_t *)v19 + 8) - v20) >> 2);
+      v21 = -1431655765 * (((int32_t)(*((uint32_t *)v19 + 8) - v20)) >> 2);
       if ( v21 != 0 )
       {
         do
@@ -492,7 +492,7 @@ LABEL_4:
           vox::PriorityBank::RemoveEmitter(v19, *(vox::EmitterObj::Self **)(v20 + 4 * (3 * v21 - 3)), true, true, true);
           v19 = (vox::PriorityBank::Self *)*(&G4_MUTEX_LOCK(*a1) + a2);
           v20 = *((uint32_t *)v19 + 7);
-          v21 = -1431655765 * ((*((uint32_t *)v19 + 8) - v20) >> 2);
+          v21 = -1431655765 * (((int32_t)(*((uint32_t *)v19 + 8) - v20)) >> 2);
         }
         while ( v21 != 0 );
         v29 = *a1;
@@ -514,7 +514,7 @@ LABEL_4:
   v5 = 1;
   v11 = (uint32_t *)*(&G4_MUTEX_LOCK(*a1) + v3);
   v12 = (uint32_t *)v11[7];
-  if ( v10 > -1431655765 * ((v11[9] - (int)(uintptr_t)(v12)) >> 2) )
+  if ( v10 > -1431655765 * (((int32_t)(v11[9] - (int)(uintptr_t)(v12))) >> 2) )
   {
     v13 = (uint32_t *)v11[8];
     v14 = 0;
@@ -764,7 +764,7 @@ int vox::PriorityBankManager::GetBankName(vox::PriorityBankManager::Self *self, 
   int result;
 
   result = 0;
-  if ( a2 < (*((uint32_t *)self + 1) - *(uint32_t *)self) >> 2 )
+  if ( a2 < ((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 2 )
     return **(uint32_t **)(*(uint32_t *)self + 4 * a2);
   return result;
 }

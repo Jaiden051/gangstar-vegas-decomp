@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpProject.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_184eaf0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_184eaf0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpProjectileGun::staticClass  (binary VA: 0x18374a0)
 // Original: hkpProjectileGun::staticClass
@@ -348,69 +355,7 @@ int hkpProjectileGun::clearHitProjectiles(hkpProjectileGun::Self *self)
 // ----------------------------------------------------------------------------
 void hkpProjectileGun::removeDestroyedProjectiles(hkpProjectileGun::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int32_t v7; // kr00_4
-  int32_t v8;
-  int32_t v9; // ett
-  bool v10;
-  int v11;
-  int v12;
-
-  v1 = 0;
-  v2 = *((uint32_t *)self + 12);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      while ( 1 )
-      {
-        v3 = *((uint32_t *)self + 11);
-        v4 = 4 * v1;
-        v5 = *(uint32_t *)(v3 + 4 * v1);
-        if ( (*(uint8_t *)(v5 + 12) & 1) != 0 )
-          break;
-        if ( v2 <= ++v1 )
-          return;
-      }
-      if ( *(uint16_t *)(v5 + 6) != 0 )
-      {
-        v12 = v2;
-        do
-        {
-          v7 = *(uint32_t *)(v5 + 4);
-          HIWORD(v6) = HIWORD(v7);
-          LOWORD(v6) = 0;
-          v8 = v6 | (uint16_t)(v7 - 1);
-          v9 = v7;
-        }
-        while ( v9 != __sync_val_compare_and_swap((volatile int32_t *)(v5 + 4), v9, v8) );
-        v4 = 4 * v1;
-        v10 = (uint16_t)v8 == 0;
-        v2 = v12;
-        if ( v10 )
-        {
-          G4_VCALL<void>(v5, 16);
-          v3 = *((uint32_t *)self + 11);
-          v4 = 4 * v1;
-        }
-        else
-        {
-          v3 = *((uint32_t *)self + 11);
-        }
-      }
-      v11 = *((uint32_t *)self + 12) - 1;
-      *((uint32_t *)self + 12) = v11;
-      if ( v1 != v11 )
-        *(uint32_t *)(v3 + v4) = *(uint32_t *)(v3 + 4 * v11);
-      --v2;
-    }
-    while ( v2 > v1 );
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_184eaf0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

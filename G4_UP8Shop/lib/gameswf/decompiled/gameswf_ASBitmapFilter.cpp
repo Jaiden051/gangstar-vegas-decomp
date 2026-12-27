@@ -59,19 +59,19 @@ int gameswf::ASBitmapFilter::clearRefs(gameswf::RefCounted::Self **self, int a2)
 
   gameswf::ASObject::clearRefs((gameswf::ASObject::Self *)self, a2);
   v2 = (int)(uintptr_t)(*(self + 34));
-  if ( v2 != 0 && a2 > *(uint32_t *)(v2 + 20) )
+  if ( v2 != 0 && a2 > (int32_t)*(uint32_t *)(v2 + 20) )
   {
     gameswf::RefCounted::dropRef(*(self + 34));
     *(self + 34) = nullptr;
   }
   v3 = (int)(uintptr_t)(*(self + 35));
-  if ( v3 != 0 && a2 > *(uint32_t *)(v3 + 20) )
+  if ( v3 != 0 && a2 > (int32_t)*(uint32_t *)(v3 + 20) )
   {
     gameswf::RefCounted::dropRef(*(self + 35));
     *(self + 35) = nullptr;
   }
   result = (int)(uintptr_t)(*(self + 36));
-  if ( result != 0 && a2 > *(uint32_t *)(result + 20) )
+  if ( result != 0 && a2 > (int32_t)*(uint32_t *)(result + 20) )
   {
     result = gameswf::RefCounted::dropRef(*(self + 36));
     *(self + 36) = nullptr;

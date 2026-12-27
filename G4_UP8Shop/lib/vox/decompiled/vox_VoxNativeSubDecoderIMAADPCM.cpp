@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxNativeSubDecoderIMAADPCM.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_ff8820(void);
@@ -269,7 +283,7 @@ int vox::VoxNativeSubDecoderIMAADPCM::DecodeBlock(int a1, int a2, uint32_t *a3, 
 }
 
 // ----------------------------------------------------------------------------
-// Function: vox::VoxNativeSubDecoderIMAADPCM::EmulateDecodeBlock  (binary VA: 0xff90e0)
+// Function: vox::VoxNativeSubDecoderIMAADPCM::EmulateDecodeBlock  (binary VA: 0xff9990)
 // Original: vox::VoxNativeSubDecoderIMAADPCM::EmulateDecodeBlock
 // ----------------------------------------------------------------------------
 int vox::VoxNativeSubDecoderIMAADPCM::EmulateDecodeBlock(int a1, uint32_t *a2)
@@ -435,7 +449,7 @@ LABEL_18:
         {
           v21 = (uint32_t *)(**((uint32_t **)a1 + 11) + 12 * *(uint32_t *)a3);
           v22 = *(uint32_t *)(a3 + 4) == 1;
-          *(uint32_t *)(a3 + 20) = *(uint32_t *)(*v21 + 4 * ((v21[1] - *v21) >> 2) - 4);
+          *(uint32_t *)(a3 + 20) = *(uint32_t *)(*v21 + 4 * (((int32_t)(v21[1] - *v21)) >> 2) - 4);
           if ( !v22 )
             goto LABEL_16;
         }
@@ -580,7 +594,7 @@ LABEL_21:
         if ( *((uint32_t *)self + 80) == 1 )
         {
           v21 = (uint32_t *)(**((uint32_t **)self + 11) + 12 * *((uint32_t *)self + 72));
-          *((uint32_t *)self + 77) = *(uint32_t *)(*v21 + 4 * ((v21[1] - *v21) >> 2) - 4);
+          *((uint32_t *)self + 77) = *(uint32_t *)(*v21 + 4 * (((int32_t)(v21[1] - *v21)) >> 2) - 4);
         }
         vox::VoxNativeSubDecoder::UpdateSegmentsStates(self);
       }

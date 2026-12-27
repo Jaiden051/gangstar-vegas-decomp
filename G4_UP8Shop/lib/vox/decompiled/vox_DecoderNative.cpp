@@ -266,7 +266,7 @@ int vox::DecoderNative::CreateSegmentsInfoContainers(vox::DecoderNative::Self *s
     if ( a2 > 0x15555555 )
       sub_1900180("vector::reserve");
     v83 = *((char ***)self + 22);
-    if ( a2 > -1431655765 * ((*((uint32_t *)self + 24) - (int)(uintptr_t)(v83)) >> 2) )
+    if ( a2 > -1431655765 * (((int32_t)(*((uint32_t *)self + 24) - (int)(uintptr_t)(v83))) >> 2) )
     {
       v37 = *((char ***)self + 23);
       v69 = v37;
@@ -393,7 +393,7 @@ int vox::DecoderNative::CreateSegmentsInfoContainers(vox::DecoderNative::Self *s
       v60 = -1431655765 * v7;
       v71 = -1431655765 * v7;
       v58 = *((void ***)self + 22);
-      if ( -1431655765 * v7 > (unsigned int)(-1431655765 * ((*((uint32_t *)self + 24) - (int)(uintptr_t)(v58)) >> 2)) )
+      if ( -1431655765 * v7 > (unsigned int)(-1431655765 * (((int32_t)(*((uint32_t *)self + 24) - (int)(uintptr_t)(v58))) >> 2)) )
       {
         v64 = 0;
         v70 = 0;
@@ -480,7 +480,7 @@ int vox::DecoderNative::CreateSegmentsInfoContainers(vox::DecoderNative::Self *s
       }
       else
       {
-        v8 = (*((uint32_t *)self + 23) - (int)(uintptr_t)(v58)) >> 2;
+        v8 = ((int32_t)(*((uint32_t *)self + 23) - (int)(uintptr_t)(v58))) >> 2;
         v79 = *((void ***)self + 23);
         if ( v60 > (unsigned int)(-1431655765 * v8) )
         {
@@ -1047,7 +1047,7 @@ unsigned int vox::DecoderNative::CreateTransitionsContainer(vox::DecoderNative::
   if ( a2 > 0x15555555 )
     sub_1900180("vector::reserve");
   v113 = *((char ***)self + 25);
-  if ( a2 > -1431655765 * ((*((uint32_t *)self + 27) - (int)(uintptr_t)(v113)) >> 2) )
+  if ( a2 > -1431655765 * (((int32_t)(*((uint32_t *)self + 27) - (int)(uintptr_t)(v113))) >> 2) )
   {
     v92 = 0;
     v101 = *((char ***)self + 26);
@@ -1175,7 +1175,7 @@ unsigned int vox::DecoderNative::CreateTransitionsContainer(vox::DecoderNative::
     v85 = -1431655765 * v5;
     v89 = -1431655765 * v5;
     v114 = *((uint32_t *)self + 25);
-    if ( -1431655765 * v5 > (unsigned int)(-1431655765 * ((*((uint32_t *)self + 27) - v114) >> 2)) )
+    if ( -1431655765 * v5 > (unsigned int)(-1431655765 * (((int32_t)(*((uint32_t *)self + 27) - v114)) >> 2)) )
     {
       v91 = 0;
       v97 = 0;
@@ -1419,7 +1419,7 @@ LABEL_23:
           v37 = (int)(uintptr_t)(&v110[-*v120]) >> 3;
           v38 = *(char **)v114;
           v104 = v37;
-          if ( v37 > (unsigned int)((*(uint32_t *)(v114 + 8) - *(uint32_t *)v114) >> 3) )
+          if ( v37 > (unsigned int)(((int32_t)(*(uint32_t *)(v114 + 8) - *(uint32_t *)v114)) >> 3) )
           {
             v51 = 0;
             v96 = 0;

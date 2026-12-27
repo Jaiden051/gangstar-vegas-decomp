@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSphereB.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16a1c60(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16a1c60(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSphereBoxAgent::cleanup  (binary VA: 0x16a1180)
 // Original: hkpSphereBoxAgent::cleanup
@@ -339,110 +346,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int hkpSphereBoxAgent::staticGetPenetrations(uint32_t *a1, uint32_t *a2, int a3, int a4)
 {
-  int *address;
-  int v5;
-  int *v6;
-  uint32_t *v7;
-  uint64_t v8; // rax
-  int v9;
-  float *v10;
-  float v11; // xmm3_4
-  float v12; // xmm7_4
-  __m128i v13;
-  float v14; // xmm6_4
-  float v15; // xmm5_4
-  __m128i v16;
-  __m128i v17;
-  float v18; // xmm4_4
-  float v19; // xmm3_4
-  float v20; // xmm7_4
-  float v21; // xmm2_4
-  uint64_t v22; // rax
-  float v23; // xmm1_4
-  float v24; // xmm0_4
-  float v25; // xmm3_4
-  int v26;
-  uint32_t *v27;
-  float v29;
-  float v30;
-  float v31;
-  float v32;
-  float v33;
-  float v34;
-  float v35;
-  float v36;
-  float v37;
-  float v38;
-  float v39;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v5 = *address;
-  v6 = address;
-  v7 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v7) < *(uint32_t *)(*address + 12) )
-  {
-    *v7 = (uint32_t)(uintptr_t)("TtSphereBox");
-    v8 = __rdtsc();
-    v7[1] = v8;
-    *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v7 + 3);
-  }
-  v9 = a1[2];
-g4_m128_raw(v17) = *(unsigned int *)(v9 + 48);
-  v39 = *(float *)g4_m128_ptr<int32_t>(v17);
-  v10 = (float *)a2[2];
-  *(float *)g4_m128_ptr<int32_t>(v17) = *(float *)g4_m128_ptr<int32_t>(v17) - v10[12];
-  v11 = *(float *)(v9 + 52) - v10[13];
-  v38 = v10[12];
-  v12 = *(float *)(v9 + 56) - v10[14];
-  v37 = v10[13];
-  v36 = v10[14];
-g4_m128_raw(v13) = *(unsigned int *)v10;
-  v34 = v10[1];
-  v35 = *v10;
-  v33 = v10[2];
-  *(float *)g4_m128_ptr<int32_t>(v13) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v13) * *(float *)g4_m128_ptr<int32_t>(v17)) + (float)(v34 * v11))
-                          + (float)(v33 * v12);
-  v14 = v10[4];
-  v16 = v17;
-  v32 = v10[5];
-  v15 = v10[8];
-  v31 = v10[6];
-  *(float *)g4_m128_ptr<int32_t>(v16) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v17) * v14) + (float)(v32 * v11)) + (float)(v31 * v12);
-  v30 = v10[9];
-  v29 = v10[10];
-  *(float *)g4_m128_ptr<int32_t>(v17) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v17) * v15) + (float)(v11 * v30)) + (float)(v12 * v29);
-  v18 = fminf(fabs(*(float *)g4_m128_ptr<int32_t>(v16)), *(float *)(*a2 + 36));
-  v19 = fminf(fabs(*(float *)g4_m128_ptr<int32_t>(v13)), *(float *)(*a2 + 32));
-  v20 = fminf(fabs(*(float *)g4_m128_ptr<int32_t>(v17)), *(float *)(*a2 + 40));
-  if ( _mm_cvtsi128_si32(v13) < 0 )
-    v19 = -v19;
-  v21 = v18;
-  if ( _mm_cvtsi128_si32(v16) < 0 )
-    v21 = -v18;
-  LODWORD(v22) = _mm_cvtsi128_si32(v17);
-  if ( (v22 & 0x80000000) != 0LL )
-    v20 = -v20;
-  v23 = v34 * v19;
-  v24 = (float)((float)(v35 * v19) + (float)(v14 * v21)) + (float)(v15 * v20);
-  v25 = (float)((float)((float)((float)(v19 * v33) + (float)(v21 * v31)) + (float)(v20 * v29)) + v36)
-      - *(float *)(v9 + 56);
-  if ( (float)((float)(*(float *)(*a1 + 16) + *(float *)(*a2 + 16))
-             * (float)(*(float *)(*a1 + 16) + *(float *)(*a2 + 16))) > (float)((float)((float)((float)((float)(v24 + v38) - v39)
-                                                                                             * (float)((float)(v24 + v38) - v39))
-                                                                                     + (float)((float)((float)((float)((float)(v23 + (float)(v32 * v21)) + (float)(v30 * v20)) + v37) - *(float *)(v9 + 52))
-                                                                                             * (float)((float)((float)((float)(v23 + (float)(v32 * v21)) + (float)(v30 * v20)) + v37) - *(float *)(v9 + 52))))
-                                                                             + (float)(v25 * v25)) )
-    LODWORD(v22) = G4_VCALL<int>(a4, 8, a1, a2);
-  v26 = *v6;
-  v27 = *(uint32_t **)(v26 + 4);
-  if ( (unsigned int)(uintptr_t)(v27) < *(uint32_t *)(v26 + 12) )
-  {
-    *v27 = (uint32_t)(uintptr_t)("Et");
-    v22 = __rdtsc();
-    v27[1] = v22;
-    *(uint32_t *)(v26 + 4) = (uint32_t)(uintptr_t)(v27 + 3);
-  }
-  return v22;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a1c60)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

@@ -1087,14 +1087,14 @@ int hkpEntityAabbUtil::entityBatchRecalcAabb(int a1, int a2, int a3)
         v348 = (32 * v351 + 127) & 0xFFFFFF80;
         v7 = *((char **)*address + 3);
         v352 = v7;
-        if ( v348 <= *((uint32_t *)*address + 2) && (unsigned int)(uintptr_t)(&v7[v348]) <= *((uint32_t *)v6 + 4) )
+        if ( v348 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(uintptr_t)(&v7[v348]) <= *((uint32_t *)v6 + 4) )
           *((uint32_t *)v6 + 3) = (uint32_t)(uintptr_t)(&v7[v348]);
         else
           v352 = (char *)hkLifoAllocator::allocateFromNewSlab(v6, v348);
         v8 = *address;
         v347 = (4 * v351 + 127) & 0xFFFFFF80;
         v353 = *((char **)*address + 3);
-        if ( v347 <= *((uint32_t *)*address + 2)
+        if ( v347 <= (int32_t)(*((uint32_t *)*address + 2))
           && (unsigned int)(v9 = v347 + *((uint32_t *)*address + 3)) <= *((uint32_t *)v8 + 4) )
         {
           *((uint32_t *)v8 + 3) = v9;
@@ -2591,12 +2591,12 @@ LABEL_244:
         {
 LABEL_246:
           v230 = *address;
-          if ( v347 > *((uint32_t *)*address + 2) || *((char **)v230 + 3) != &v353[v347] || v353 == *((char **)v230 + 5) )
+          if ( v347 > (int32_t)(*((uint32_t *)*address + 2)) || *((char **)v230 + 3) != &v353[v347] || v353 == *((char **)v230 + 5) )
             hkLifoAllocator::slowBlockFree(v230, v353, v347);
           else
             *((uint32_t *)v230 + 3) = (uint32_t)(uintptr_t)(v353);
           v231 = *address;
-          if ( v348 > *((uint32_t *)*address + 2) || *((char **)v231 + 3) != &v352[v348] || v352 == *((char **)v231 + 5) )
+          if ( v348 > (int32_t)(*((uint32_t *)*address + 2)) || *((char **)v231 + 3) != &v352[v348] || v352 == *((char **)v231 + 5) )
             hkLifoAllocator::slowBlockFree(v231, v352, v348);
           else
             *((uint32_t *)v231 + 3) = (uint32_t)(uintptr_t)(v352);
@@ -2605,7 +2605,7 @@ LABEL_246:
         v512 = (8 * v351 + 127) & 0xFFFFFF80;
         v328 = *address;
         v329 = *((uint32_t *)*address + 3);
-        if ( v512 <= *((uint32_t *)*address + 2) && (unsigned int)(v329 + v512) <= *((uint32_t *)v328 + 4) )
+        if ( v512 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(v329 + v512) <= *((uint32_t *)v328 + 4) )
         {
           v330 = v351;
           *((uint32_t *)v328 + 3) = v329 + v512;
@@ -2636,7 +2636,7 @@ LABEL_548:
             while ( v334 != v330 );
             v329 = v541;
             LOBYTE(v346) = 0;
-            hkAlgorithm::quickSortRecursive_e1a0a5(v541, 0, v351 - 1);
+            hkAlgorithm::quickSortRecursive_e1a0a5(v541, 0, v351 - 1, 0);
             v336 = *(uint32_t *)(v355 + 84);
             v337 = *(uint32_t *)(v355 + 88);
             goto LABEL_551;
@@ -2681,7 +2681,7 @@ LABEL_551:
           v329 = v542;
         }
         v345 = *address;
-        if ( v512 > *((uint32_t *)*address + 2) || *((uint32_t *)v345 + 3) != v512 + v329 || v329 == *((uint32_t *)v345 + 5) )
+        if ( v512 > (int32_t)(*((uint32_t *)*address + 2)) || *((uint32_t *)v345 + 3) != v512 + v329 || v329 == *((uint32_t *)v345 + 5) )
           hkLifoAllocator::slowBlockFree(v345, (char *)v329, v512);
         else
           *((uint32_t *)v345 + 3) = v329;

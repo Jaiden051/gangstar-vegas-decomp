@@ -153,7 +153,7 @@ glwebtools::Self * iap::BillingMethodArray::read(int a1, int a2)
 // ----------------------------------------------------------------------------
 int iap::BillingMethodArray::Size(iap::BillingMethodArray::Self *self)
 {
-  return 1749801491 * ((*((uint32_t *)self + 2) - *((uint32_t *)self + 1)) >> 2);
+  return 1749801491 * (((int32_t)(*((uint32_t *)self + 2) - *((uint32_t *)self + 1))) >> 2);
 }
 
 // ----------------------------------------------------------------------------
@@ -167,7 +167,7 @@ int iap::BillingMethodArray::GetBillingMethod(iap::BillingMethodArray::Self *sel
 
   result = 0;
   v3 = *((uint32_t *)self + 1);
-  if ( a2 < 1749801491 * ((*((uint32_t *)self + 2) - v3) >> 2) )
+  if ( a2 < 1749801491 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 2) )
     return v3 + 108 * a2;
   return result;
 }
@@ -189,7 +189,7 @@ int iap::BillingMethodArray::GetBillingMethod(iap::BillingMethodArray::Self *sel
     return 0;
   v3 = *((uint32_t *)self + 1);
   result = 0;
-  if ( 1749801491 * ((*((uint32_t *)self + 2) - v3) >> 2) != 0 )
+  if ( 1749801491 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 2) != 0 )
   {
     v5 = 0;
     while ( 1 )
@@ -203,7 +203,7 @@ int iap::BillingMethodArray::GetBillingMethod(iap::BillingMethodArray::Self *sel
           break;
       }
       v3 = *((uint32_t *)self + 1);
-      if ( ++v5 >= (unsigned int)(1749801491 * ((*((uint32_t *)self + 2) - v3) >> 2)) )
+      if ( ++v5 >= (unsigned int)(1749801491 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 2)) )
         return 0;
     }
     return v6 + *((uint32_t *)self + 1);

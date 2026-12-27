@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_Root.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10d26f0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_10d1fb0(void);
@@ -628,7 +633,7 @@ int gameswf::Root::logicalToScreenInternal(gameswf::Root::Self *self, gameswf::P
   v9 = (float)*((int *)self + 12);
   v10 = (float)*((int *)self + 7) / v7;
   v11 = (float)*((int *)self + 8) / v9;
-  v12 = (float)((float)(*((uint32_t *)self + 9) - *((uint32_t *)self + 5)) / v7) * v5;
+  v12 = (float)((float)(int32_t)((*((uint32_t *)self + 9) - *((uint32_t *)self + 5))) / v7) * v5;
   v13 = (float)((float)result / v9) * v6;
   if ( v3 )
   {
@@ -1087,7 +1092,7 @@ uint32_t * gameswf::Root::beginDisplay(gameswf::Self **self)
       do
       {
         v3 = v24;
-        if ( v24 > *((uint32_t *)v2 + 1) )
+        if ( v24 > (int32_t)(*((uint32_t *)v2 + 1)) )
           break;
         v25 = *(uint32_t *)((char *)v2 + v23);
         ++v24;
@@ -1096,7 +1101,7 @@ uint32_t * gameswf::Root::beginDisplay(gameswf::Self **self)
       while ( v25 == -2 );
     }
 LABEL_4:
-    while ( v3 <= *((uint32_t *)v2 + 1) )
+    while ( v3 <= (int32_t)(*((uint32_t *)v2 + 1)) )
     {
       v31 = v1;
       gameswf::ASBitmapData::renderList(*((gameswf::ASBitmapData::Self **)v2 + 4 * v3 + 5));
@@ -1113,7 +1118,7 @@ LABEL_4:
         while ( 1 )
         {
           v26 = v27;
-          if ( *(uint32_t *)(*(uint32_t *)v36 + 4) < v27 )
+          if ( (int32_t)(*(uint32_t *)(*(uint32_t *)v36 + 4)) < v27 )
             break;
           v29 = *(uint32_t *)((char *)v2 + v28);
           ++v27;

@@ -167,7 +167,7 @@ int vox::VoxMSWavSubDecoderPCM::Decode16Bits(vox::VoxMSWavSubDecoderPCM::Self *s
       }
       *((uint32_t *)self + 8) = v10;
       v4 += v5;
-      v6 = *((uint32_t *)self + 9) + v5 / (*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3));
+      v6 = *((uint32_t *)self + 9) + v5 / (int32_t)((*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3)));
       *((uint32_t *)self + 9) = v6;
       if ( v11 > v10 )
       {
@@ -315,7 +315,7 @@ int vox::VoxMSWavSubDecoderPCM::Read24Bits(vox::VoxMSWavSubDecoderPCM::Self *sel
   sub_BA06A0("VoxMSWavSubDecoderPCM::Read24Bits", CurThreadId);
   v3 = *((uint32_t *)self + 13);
   v4 = 3 * a3 / 2;
-  if ( v4 > *((uint32_t *)self + 14) )
+  if ( v4 > (int32_t)(*((uint32_t *)self + 14)) )
   {
     if ( v3 != 0 )
       VoxFreeInternal(*((void **)self + 13));
@@ -382,7 +382,7 @@ int vox::VoxMSWavSubDecoderPCM::Decode24Bits(vox::VoxMSWavSubDecoderPCM::Self *s
     v3 = *((uint32_t *)self + 11);
   }
   v4 = 0;
-  v13 = a3 - a3 % (*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3));
+  v13 = a3 - a3 % (int32_t)((*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3)));
   v12 = ((2863311531u * (uint64_t)v3) >> 32) & 0xFFFFFFFE;
   if ( v13 > 0 )
   {
@@ -402,7 +402,7 @@ int vox::VoxMSWavSubDecoderPCM::Decode24Bits(vox::VoxMSWavSubDecoderPCM::Self *s
       }
       *((uint32_t *)self + 8) = v11;
       v5 += v6;
-      v7 = *((uint32_t *)self + 9) + v6 / (*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3));
+      v7 = *((uint32_t *)self + 9) + v6 / (int32_t)((*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3)));
       *((uint32_t *)self + 9) = v7;
       if ( v12 > v11 )
       {

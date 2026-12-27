@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxNativeSubDecoderPCM.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_ffda20(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxNativeSubDecoderPCM::Destroy  (binary VA: 0xffd840)
 // Original: vox::VoxNativeSubDecoderPCM::~VoxNativeSubDecoderPCM
@@ -50,7 +55,7 @@ int vox::VoxNativeSubDecoderPCM::Seek(int a1, int a2, uint32_t *a3)
     v3 = a3[4];
   v4 = (uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 24) + 4) + 24 * *a3);
   v5 = -1;
-  if ( v3 <= v4[2] )
+  if ( v3 <= (int32_t)v4[2] )
   {
     v6 = v3 * *(int16_t *)(a1 + 16);
     v5 = (*(int (**)(uint32_t, int, uint32_t))(**(uint32_t **)(a1 + 4) + 16))(
@@ -74,115 +79,7 @@ int vox::VoxNativeSubDecoderPCM::Seek(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int vox::VoxNativeSubDecoderPCM::DecodeCurrentSegmentWithOffset(vox::VoxNativeSubDecoderPCM::Self *self, char *a2, int a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  unsigned int v8;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  bool v12; // cc
-  int v13;
-  int v14;
-  int v15;
-  uint32_t *v17;
-  vox::VoxThread::Self *s;
-  int c;
-  int v20;
-  unsigned int v21;
-  int v22;
-
-  v3 = 0;
-  c = vox::VoxThread::GetCurThreadId(s);
-  sub_BA06A0();
-  v21 = *((int16_t *)self + 8);
-  v22 = *((uint32_t *)self + 77);
-  v4 = *((uint32_t *)self + 5);
-  v5 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)self + 6) + 4) + 24 * *((uint32_t *)self + 72));
-  v6 = *((uint32_t *)self + 90);
-  if ( v6 > 0 )
-  {
-    v20 = *((uint32_t *)self + 5);
-    v3 = v6 * v21;
-    memset(a2, 0, v6 * v21);
-    *((uint32_t *)self + 90) = 0;
-    v4 = v20;
-  }
-  v7 = v4 + *((uint32_t *)self + 74) + v5;
-  if ( v7 != (*(int (**)(uint32_t, int))(**((uint32_t **)self + 1) + 24))(*((uint32_t *)self + 1), c) )
-    (*(void (**)(uint32_t, int, uint32_t))(**((uint32_t **)self + 1) + 16))(*((uint32_t *)self + 1), v7, 0);
-  if ( v3 < a3 )
-  {
-    v8 = v21 * (v22 + 1);
-    do
-    {
-      if ( a3 - v3 + *((uint32_t *)self + 74) <= v8 )
-      {
-        v9 = (*(int (**)(uint32_t, char *, int))(**((uint32_t **)self + 1) + 28))(
-               *((uint32_t *)self + 1),
-               &a2[v3],
-               a3 - v3);
-        v10 = v9 + *((uint32_t *)self + 74);
-        *((uint32_t *)self + 74) = v10;
-        if ( v9 <= 0 )
-          goto LABEL_21;
-      }
-      else
-      {
-        v9 = (*(int (**)(uint32_t, char *, unsigned int))(**((uint32_t **)self + 1) + 28))(
-               *((uint32_t *)self + 1),
-               &a2[v3],
-               v8 - *((uint32_t *)self + 74));
-        *((uint32_t *)self + 74) = v8;
-        v10 = v8;
-        if ( v9 <= 0 )
-        {
-LABEL_21:
-          *((uint8_t *)self + 365) = 1;
-          *((uint32_t *)self + 81) = 1;
-          break;
-        }
-      }
-      v3 += v9;
-      v11 = v10 / v21;
-      v12 = v11 <= *((uint32_t *)self + 77);
-      *((uint32_t *)self + 75) = v11;
-      if ( !v12 )
-      {
-        v13 = *((uint32_t *)self + 79);
-        if ( *((uint32_t *)self + 78) >> 1 != 0 && *((uint32_t *)self + 78) == v13 )
-          *((uint32_t *)self + 76) = *(uint32_t *)(*(uint32_t *)(**((uint32_t **)self + 11) + 12 * *((uint32_t *)self + 72)) + 4);
-        v14 = v13 - 1;
-        *((uint32_t *)self + 79) = v14;
-        if ( v14 == 0 )
-        {
-          if ( *((uint32_t *)self + 80) == 1 )
-          {
-            v17 = (uint32_t *)(**((uint32_t **)self + 11) + 12 * *((uint32_t *)self + 72));
-            *((uint32_t *)self + 77) = *(uint32_t *)(*v17 + 4 * ((v17[1] - *v17) >> 2) - 4);
-          }
-          vox::VoxNativeSubDecoder::UpdateSegmentsStates(self);
-          v8 = v21 * (*((uint32_t *)self + 77) + 1);
-        }
-        v15 = *((uint32_t *)self + 81);
-        if ( v15 == 3 )
-        {
-          if ( *((uint32_t *)self + 79) != 0 )
-            G4_VCALL<void>(self, 36, -1, (char *)self + 288);
-        }
-        else if ( v15 == 4 && *((uint32_t *)self + 75) > *((uint32_t *)self + 77) )
-        {
-          *((uint32_t *)self + 81) = 1;
-          break;
-        }
-      }
-    }
-    while ( a3 > v3 );
-  }
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_ffda20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -263,7 +160,7 @@ LABEL_18:
         if ( a4[8] == 1 )
         {
           v15 = (uint32_t *)(**((uint32_t **)a1 + 11) + 12 * *a4);
-          v16 = *(uint32_t *)(*v15 + 4 * ((v15[1] - *v15) >> 2) - 4);
+          v16 = *(uint32_t *)(*v15 + 4 * (((int32_t)(v15[1] - *v15)) >> 2) - 4);
           a4[5] = v16;
           v19 = v20 * (v16 + 1);
           if ( a4[1] != 1 )
@@ -389,7 +286,7 @@ LABEL_21:
           if ( *((uint32_t *)self + 80) == 1 )
           {
             v17 = (uint32_t *)(**((uint32_t **)self + 11) + 12 * *((uint32_t *)self + 72));
-            *((uint32_t *)self + 77) = *(uint32_t *)(*v17 + 4 * ((v17[1] - *v17) >> 2) - 4);
+            *((uint32_t *)self + 77) = *(uint32_t *)(*v17 + 4 * (((int32_t)(v17[1] - *v17)) >> 2) - 4);
           }
           vox::VoxNativeSubDecoder::UpdateSegmentsStates(self);
           v7 = v20 * (*((uint32_t *)self + 77) + 1);
@@ -494,7 +391,7 @@ LABEL_18:
         if ( a3[8] == 1 )
         {
           v15 = (uint32_t *)(**((uint32_t **)a1 + 11) + 12 * *a3);
-          v16 = *(uint32_t *)(*v15 + 4 * ((v15[1] - *v15) >> 2) - 4);
+          v16 = *(uint32_t *)(*v15 + 4 * (((int32_t)(v15[1] - *v15)) >> 2) - 4);
           a3[5] = v16;
           v20 = v21 * (v16 + 1);
           if ( a3[1] != 1 )

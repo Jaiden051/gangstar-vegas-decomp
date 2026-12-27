@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_RenderHandler.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10c30b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::RenderHandler::setCamera  (binary VA: 0x10bef10)
 // Original: gameswf::RenderHandler::setCamera
@@ -839,7 +844,7 @@ LABEL_53:
 LABEL_39:
       ++v84;
     }
-    while ( *(uint32_t *)(v81 + 20) > v84 );
+    while ( (int32_t)*(uint32_t *)(v81 + 20) > v84 );
     v2 = v89;
 LABEL_55:
     ++v74;
@@ -2130,55 +2135,7 @@ int gameswf::RenderHandler::endSubmitMask(gameswf::RenderHandler::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::RenderHandler::disableMask(gameswf::Self **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  gameswf::Self **v4;
-  gameswf::Self *v6;
-  gameswf::Self *v7;
-  size_t v8;
-
-  gameswf::RenderHandler::flush((gameswf::RenderHandler::Self *)self);
-  v1 = (int)(uintptr_t)(*(self + 22));
-  v2 = v1 - 1;
-  if ( v1 != 1 )
-  {
-    v3 = (int)(uintptr_t)(*(self + 23));
-    if ( v2 > v3 && *(self + 24) == nullptr )
-    {
-      v6 = (gameswf::Self *)(v2 + (v2 >> 1));
-      *(self + 23) = v6;
-      if ( v6 != nullptr )
-      {
-        v7 = *(self + 21);
-        if ( v7 != nullptr )
-        {
-          *(self + 21) = (gameswf::Self *)gameswf::realloc_internal(v7, 16 * (uint32_t)(uintptr_t)(v6), 16 * v3);
-        }
-        else
-        {
-          v8 = 0;
-          *(self + 21) = (gameswf::Self *)gameswf::malloc_internal(16 * (uint32_t)(uintptr_t)(v6));
-        }
-      }
-      else
-      {
-        if ( *(self + 21) != nullptr )
-        {
-          v8 = 16 * v3;
-          gameswf::free_internal(*(self + 21));
-        }
-        *(self + 21) = nullptr;
-      }
-    }
-  }
-  *(self + 22) = (gameswf::Self *)v2;
-  v4 = (gameswf::Self **)((char *)*(self + 21) + 16 * v1 - 32);
-  *(self + 25) = *v4;
-  *(self + 26) = v4[1];
-  *(self + 27) = v4[2];
-  *(self + 28) = v4[3];
-  return (*((int (**)(gameswf::Self **, size_t))*self + 32))(self, v8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10c30b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

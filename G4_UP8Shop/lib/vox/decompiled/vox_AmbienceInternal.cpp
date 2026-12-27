@@ -153,12 +153,12 @@ LABEL_9:
     }
     while ( v13 != v18 );
   }
-  if ( *(uint32_t *)(*(uint32_t *)self + 4) >= v14 )
+  if ( (int32_t)(*(uint32_t *)(*(uint32_t *)self + 4)) >= v14 )
     return v31;
   if ( v17 == *((uint32_t **)self + 3) )
   {
     v34 = 4;
-    v21 = ((int)(uintptr_t)(v17) - *((uint32_t *)self + 1)) >> 2;
+    v21 = ((int32_t)((int)(uintptr_t)(v17) - *((uint32_t *)self + 1))) >> 2;
     if ( v21 != 0 )
     {
       if ( v21 > 2 * v21 || 2 * v21 > 0x3FFFFFFF )

@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMousePi.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_18466a0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_18466a0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpMousePickingViewer::getProcessTag  (binary VA: 0x1845fe0)
 // Original: hkpMousePickingViewer::getProcessTag
@@ -383,58 +390,7 @@ void hkpMousePickingViewer::Destroy_ea1846620(hkpMousePickingViewer::Self *self)
 // ----------------------------------------------------------------------------
 hkpWorld::Self * hkpMousePickingViewer::consumeCommand(hkDisplaySerializeIStream::Self **self, uint8_t a2)
 {
-  hkDisplaySerializeIStream::Self **v2;
-  hkpWorld::Self *result;
-  uint64_t v8; // 0:kr00_8.8
-  typedef int64_t _g4_t_v4;
-  typedef uint8_t _g4_t_v5[9];
-  typedef int64_t _g4_t_v6;
-  typedef uint32_t _g4_t_v7[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v5)) > _g4_s1 ? (15u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v7)) > _g4_s3 ? (32u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-
-  v7[6] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  switch ( a2 )
-  {
-    case 0xB1:
-      hkDisplaySerializeIStream::readQuadVector4(*(self + 4), (hkVector4f::Self *)v7);
-      result = (hkpWorld::Self *)hkIArchive::isOk((hkIArchive::Self *)v5);
-      if ( v5[0] != 0 )
-        return (hkpWorld::Self *)hkpMousePickingViewer::dragObject((hkpMousePickingViewer::Self *)v2, (const hkVector4f::Self *)v7);
-      break;
-    case 0xB2:
-      return hkpMousePickingViewer::releaseObject((hkpMousePickingViewer::Self *)self);
-    case 0xB0:
-      hkDisplaySerializeIStream::readQuadVector4(*(self + 4), (hkVector4f::Self *)v7);
-      hkIArchive::readArrayGeneric(v2[4], &v6, 8, 1);
-      v4 = v6;
-      result = (hkpWorld::Self *)hkIArchive::isOk((hkIArchive::Self *)v5);
-      if ( v5[0] != 0 )
-      {
-        LODWORD(v8) = (uint32_t)(uintptr_t)(v2);
-        HIDWORD(v8) = v4;
-        return (hkpWorld::Self *)(hkpMousePickingViewer::pickObject(
-                 (hkpMousePickingViewer::Self *)v5,
-                 v8,
-                 (const hkVector4f::Self *)HIDWORD(v4),
-                 (hkVector4f::Self *)v7));
-      }
-      break;
-    default:
-      break;
-  }
-  return result;
+  return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18466a0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 

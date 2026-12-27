@@ -190,7 +190,7 @@ unsigned int sub_A757F0(glf *a1, glf::InputManager *a2)
     v81 = sub_4EBBF0(0xCu, 1);
     *(uint8_t *)(v81 + 4) = 0;
     *(uint32_t *)(v81 + 8) = "Default";
-    *(uint32_t *)v81 = off_2068EE8;
+    *(uint32_t *)v81 = (uint32_t)(uintptr_t)&off_2068EE8;
     if ( dword_20D7764 == dword_20D7768 )
     {
       sub_A37B40();
@@ -210,7 +210,7 @@ unsigned int sub_A757F0(glf *a1, glf::InputManager *a2)
     *(uint32_t *)(v83 + 12) = 0;
     *(uint32_t *)(v83 + 8) = "Targeting";
     *(uint32_t *)(v83 + 16) = 0;
-    *(uint32_t *)v83 = off_2068F08;
+    *(uint32_t *)v83 = (uint32_t)(uintptr_t)&off_2068F08;
     v84 = (int *)dword_20D7764;
     v85 = dword_20D7764 == dword_20D7768;
     *(uint8_t *)(v83 + 20) = 0;
@@ -232,7 +232,7 @@ unsigned int sub_A757F0(glf *a1, glf::InputManager *a2)
     *(uint8_t *)(v87 + 4) = 0;
     *(uint32_t *)(v87 + 12) = -1;
     *(uint32_t *)(v87 + 8) = "Bike";
-    *(uint32_t *)v87 = off_2068F28;
+    *(uint32_t *)v87 = (uint32_t)(uintptr_t)&off_2068F28;
     if ( dword_20D7764 == dword_20D7768 )
     {
       sub_A37B40();
@@ -252,7 +252,7 @@ unsigned int sub_A757F0(glf *a1, glf::InputManager *a2)
     *(uint32_t *)(v89 + 12) = 0;
     *(uint32_t *)(v89 + 8) = "Driving";
     *(uint32_t *)(v89 + 16) = 0;
-    *(uint32_t *)v89 = off_2068F48;
+    *(uint32_t *)v89 = (uint32_t)(uintptr_t)&off_2068F48;
     v90 = (int *)dword_20D7764;
     v85 = dword_20D7764 == dword_20D7768;
     *(uint32_t *)(v89 + 20) = 0;
@@ -274,7 +274,7 @@ unsigned int sub_A757F0(glf *a1, glf::InputManager *a2)
     *(uint8_t *)(v92 + 4) = 0;
     *(uint32_t *)(v92 + 12) = 0;
     *(uint32_t *)(v92 + 8) = "Melee";
-    *(uint32_t *)v92 = off_2068F68;
+    *(uint32_t *)v92 = (uint32_t)(uintptr_t)&off_2068F68;
     if ( dword_20D7764 == dword_20D7768 )
     {
       sub_A37B40();

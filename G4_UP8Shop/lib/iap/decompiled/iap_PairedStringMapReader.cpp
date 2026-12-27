@@ -884,7 +884,7 @@ LABEL_31:
       g4_std::string::Rep::M_destroy(v19);
     }
     v20 = v162 - 3;
-    if ( v162 - 3 != dword_213B808 && __sync_fetch_and_add(v162 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v162 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v162 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v20);
 LABEL_18:
     g4_std::string::assign_str(v10, v161);

@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxMSWavSubDecoderMSADPCM.h"
 
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fe88b0(void);
+
+
+
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_fe8460(void);
@@ -253,10 +265,10 @@ int vox::VoxMSWavSubDecoderMSADPCM::Decode(vox::VoxMSWavSubDecoderMSADPCM::Self 
   v19 = (int16_t *)"VoxMSWavSubDecoderMSADPCM::Decode";
   sub_BA06A0();
   v3 = 0;
-  v17 = a3 / (*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3));
+  v17 = a3 / (int32_t)((*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3)));
   if ( v17 > 0 )
   {
-    v4 = a3 / (*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3));
+    v4 = a3 / (int32_t)((*((uint32_t *)self + 4) * (*((int *)self + 6) >> 3)));
     while ( 1 )
     {
       v5 = *((uint32_t *)self + 16);
@@ -333,63 +345,7 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 int vox::VoxMSWavSubDecoderMSADPCM::Seek(int16_t a1, int a2, int a3, vox::VoxMSWavSubDecoderMSADPCM::Self *self, unsigned int a5)
 {
-  unsigned int v5;
-  int v6;
-  int v7;
-  int v8;
-  vox::VoxMSWavSubDecoderMSADPCM::Self *v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  unsigned int v15;
-  int16_t *v16;
-  int v17;
-  int v18;
-
-  vox::VoxThread::GetCurThreadId(v10);
-  sub_BA06A0();
-  v5 = *((uint32_t *)self + 7);
-  if ( v5 < a5 )
-  {
-    if ( *((uint8_t *)self + 40) != 0 )
-    {
-      if ( v5 != 0 )
-        a5 %= v5;
-      else
-        a5 = 0;
-    }
-    else
-    {
-      a5 = *((uint32_t *)self + 7);
-    }
-  }
-  v15 = a5 / *((int16_t *)self + 40);
-  v6 = *((uint32_t *)self + 1);
-  v7 = v15 * *(uint16_t *)(*((uint32_t *)self + 2) + 32);
-  *((uint32_t *)self + 13) = v7;
-  G4_VCALL<void>(v6, 16, *((uint32_t *)self + 14) + v7);
-  v8 = v15 * *((int16_t *)self + 40);
-  *((uint32_t *)self + 17) = v8;
-  *((uint32_t *)self + 16) = a5 - v8;
-  *((uint32_t *)self + 15) = vox::VoxMSWavSubDecoderMSADPCM::DecodeBlock(
-                             self,
-                             *((void **)self + 12),
-                             0,
-                             v11,
-                             v12,
-                             v13,
-                             v14,
-                             (int16_t *)v15,
-                             v16,
-                             v17,
-                             v18,
-                             a1,
-                             a3,
-                             a2);
-  *((uint32_t *)self + 17) += *((uint32_t *)self + 16);
-  sub_BA06B0();
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe88b0)((uint32_t)(uintptr_t)self, (uint32_t)a5);
 }
 
 

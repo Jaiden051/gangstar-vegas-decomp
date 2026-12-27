@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMoppDef.h"
 
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1b08c30(void);
+extern "C" void g4r_1b09c00(void);
+extern "C" void g4r_1b0edb0(void);
+
+
+
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_1b0bd80(void);
@@ -322,7 +336,7 @@ bool * hkpMoppDefaultAssembler::shouldAssemble(bool *a1, int a2, int a3, uint32_
   bool *result;
 
   result = a1;
-  *a1 = *(int *)(a3 + 8) <= 21 || *a4 > *(uint32_t *)(a2 + 24);
+  *a1 = *(int *)(a3 + 8) <= 21 || (int32_t)(*a4) > (int32_t)*(uint32_t *)(a2 + 24);
   return result;
 }
 
@@ -380,24 +394,24 @@ int hkpMoppDefaultAssembler::recalcRescale(int a1, uint32_t *a2, uint32_t *a3, i
       a3[9] = a2[9] - i;
       v5 = a2[9];
       v6 = a2[10];
-      v7 = (a3[3] - v6) >> v5;
+      v7 = ((int32_t)(a3[3] - v6)) >> v5;
       a3[10] = (v7 << v5) + v6;
       *(uint32_t *)(a4 + 8) = v7;
-      if ( (a3[4] - a3[10]) >> a3[9] <= 254 )
+      if ( (int32_t)((a3[4] - a3[10]) >> a3[9]) <= 254 )
       {
         v8 = a2[9];
         v9 = a2[11];
-        v10 = (a3[5] - v9) >> v8;
+        v10 = ((int32_t)(a3[5] - v9)) >> v8;
         a3[11] = (v10 << v8) + v9;
         *(uint32_t *)(a4 + 12) = v10;
-        if ( (a3[6] - a3[11]) >> a3[9] <= 254 )
+        if ( (int32_t)((a3[6] - a3[11]) >> a3[9]) <= 254 )
         {
           v11 = a2[9];
           v12 = a2[12];
-          v13 = (a3[7] - v12) >> v11;
+          v13 = ((int32_t)(a3[7] - v12)) >> v11;
           a3[12] = (v13 << v11) + v12;
           *(uint32_t *)(a4 + 16) = v13;
-          if ( (a3[8] - a3[12]) >> a3[9] <= 254 )
+          if ( (int32_t)((a3[8] - a3[12]) >> a3[9]) <= 254 )
             break;
         }
       }
@@ -616,7 +630,7 @@ LABEL_10:
       }
     }
   }
-  if ( *(uint8_t *)(a2 + 57) != 0 || *a4 >= *(uint32_t *)(a1 + 28) )
+  if ( *(uint8_t *)(a2 + 57) != 0 || (int32_t)(*a4) >= (int32_t)*(uint32_t *)(a1 + 28) )
   {
     v26 = *(uint8_t *)(a2 + 58);
   }
@@ -703,9 +717,9 @@ g4_m128_raw(v38) = (unsigned int)v70[4];
       v49 = v80[6] - v80[5];
       LOBYTE(v80[1]) = 0;
       v80[0] = *a4 + 1;
-      if ( v80[6] - v80[5] < v80[4] - v80[3] )
+      if ( (int32_t)(v80[6] - v80[5]) < (int32_t)(v80[4] - v80[3]) )
         v49 = v80[4] - v80[3];
-      if ( v49 < v80[8] - v80[7] )
+      if ( v49 < (int32_t)(v80[8] - v80[7]) )
         v49 = v80[8] - v80[7];
       if ( v49 != 0 )
       {
@@ -754,7 +768,7 @@ g4_m128_raw(v38) = (unsigned int)v70[4];
       v80[2] = v58;
       *(&v76 + v65) = hkpMoppDefaultAssembler::preCalcScale(a1, (int)(uintptr_t)(v61), a4, v80);
       v59 = v80[2];
-      if ( v60 <= v80[2] )
+      if ( v60 <= (int32_t)v80[2] )
         v59 = v60;
       v60 = v59;
     }
@@ -1112,7 +1126,7 @@ LABEL_12:
   }
   *(uint8_t *)(*((uint32_t *)v4 + 4) + v16 - v15 - 1) = v3;
   result = *((uint32_t *)v4 + 3) + 1;
-  v18 = result < *((uint32_t *)v4 + 2);
+  v18 = result < (int32_t)(*((uint32_t *)v4 + 2));
   *((uint32_t *)v4 + 3) = result;
   if ( !v18 )
     return hkpMoppCodeGenerator::resize(v4);
@@ -1180,7 +1194,7 @@ int hkpMoppDefaultAssembler::addJumpChunk(hkpMoppDefaultAssembler::Self *self, i
   }
   *(uint8_t *)(*((uint32_t *)v2 + 4) + v10 - v9 - 1) = 112;
   v11 = *((uint32_t *)v2 + 3) + 1;
-  v12 = v11 < *((uint32_t *)v2 + 2);
+  v12 = v11 < (int32_t)(*((uint32_t *)v2 + 2));
   *((uint32_t *)v2 + 3) = v11;
   if ( !v12 )
     hkpMoppCodeGenerator::resize(v2);
@@ -1210,7 +1224,7 @@ int hkpMoppDefaultAssembler::addDataOffset(hkpMoppDefaultAssembler::Self *self, 
   v4 = *((hkpMoppCodeGenerator::Self **)self + 4);
   *(uint8_t *)(*((uint32_t *)v4 + 4) + *((uint32_t *)v4 + 2) - *((uint32_t *)v4 + 3) - 1) = a3;
   v5 = *((uint32_t *)v4 + 3) + 1;
-  v6 = v5 < *((uint32_t *)v4 + 2);
+  v6 = v5 < (int32_t)(*((uint32_t *)v4 + 2));
   *((uint32_t *)v4 + 3) = v5;
   if ( !v6 )
   {
@@ -1220,7 +1234,7 @@ int hkpMoppDefaultAssembler::addDataOffset(hkpMoppDefaultAssembler::Self *self, 
   v7 = *((hkpMoppCodeGenerator::Self **)self + 4);
   *(uint8_t *)(*((uint32_t *)v7 + 4) + *((uint32_t *)v7 + 2) - *((uint32_t *)v7 + 3) - 1) = v3;
   v8 = *((uint32_t *)v7 + 3) + 1;
-  v6 = v8 < *((uint32_t *)v7 + 2);
+  v6 = v8 < (int32_t)(*((uint32_t *)v7 + 2));
   *((uint32_t *)v7 + 3) = v8;
   if ( !v6 )
     hkpMoppCodeGenerator::resize(v7);
@@ -1247,7 +1261,7 @@ int hkpMoppDefaultAssembler::addDataOffset(hkpMoppDefaultAssembler::Self *self, 
   }
   *(uint8_t *)(*((uint32_t *)v9 + 4) + v13 - v12 - 1) = 13;
   v14 = *((uint32_t *)v9 + 3) + 1;
-  v6 = v14 < *((uint32_t *)v9 + 2);
+  v6 = v14 < (int32_t)(*((uint32_t *)v9 + 2));
   *((uint32_t *)v9 + 3) = v14;
   if ( !v6 )
     hkpMoppCodeGenerator::resize(v9);
@@ -1273,28 +1287,28 @@ hkpMoppCodeGenerator::Self * hkpMoppDefaultAssembler::addRescale(int a1, uint32_
   v2 = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
   *(uint8_t *)(*((uint32_t *)v2 + 4) + *((uint32_t *)v2 + 2) - *((uint32_t *)v2 + 3) - 1) = a2[4];
   v3 = *((uint32_t *)v2 + 3) + 1;
-  v4 = v3 < *((uint32_t *)v2 + 2);
+  v4 = v3 < (int32_t)(*((uint32_t *)v2 + 2));
   *((uint32_t *)v2 + 3) = v3;
   if ( !v4 )
     hkpMoppCodeGenerator::resize(v2);
   v5 = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
   *(uint8_t *)(*((uint32_t *)v5 + 4) + *((uint32_t *)v5 + 2) - *((uint32_t *)v5 + 3) - 1) = a2[3];
   v6 = *((uint32_t *)v5 + 3) + 1;
-  v4 = v6 < *((uint32_t *)v5 + 2);
+  v4 = v6 < (int32_t)(*((uint32_t *)v5 + 2));
   *((uint32_t *)v5 + 3) = v6;
   if ( !v4 )
     hkpMoppCodeGenerator::resize(v5);
   v7 = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
   *(uint8_t *)(*((uint32_t *)v7 + 4) + *((uint32_t *)v7 + 2) - *((uint32_t *)v7 + 3) - 1) = a2[2];
   v8 = *((uint32_t *)v7 + 3) + 1;
-  v4 = v8 < *((uint32_t *)v7 + 2);
+  v4 = v8 < (int32_t)(*((uint32_t *)v7 + 2));
   *((uint32_t *)v7 + 3) = v8;
   if ( !v4 )
     hkpMoppCodeGenerator::resize(v7);
   result = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
   *(uint8_t *)(*((uint32_t *)result + 4) + *((uint32_t *)result + 2) - *((uint32_t *)result + 3) - 1) = a2[1];
   v10 = *((uint32_t *)result + 3) + 1;
-  v4 = v10 < *((uint32_t *)result + 2);
+  v4 = v10 < (int32_t)(*((uint32_t *)result + 2));
   *((uint32_t *)result + 3) = v10;
   if ( !v4 )
     return (hkpMoppCodeGenerator::Self *)hkpMoppCodeGenerator::resize(result);
@@ -1399,7 +1413,7 @@ int hkpMoppDefaultAssembler::addTermIdOffset(hkpMoppDefaultAssembler::Self *self
     *(uint8_t *)(*((uint32_t *)v2 + 4) + v10 - v9 - 1) = 11;
   }
   result = *((uint32_t *)v2 + 3) + 1;
-  v12 = result < *((uint32_t *)v2 + 2);
+  v12 = result < (int32_t)(*((uint32_t *)v2 + 2));
   *((uint32_t *)v2 + 3) = result;
   if ( !v12 )
     return hkpMoppCodeGenerator::resize(v2);
@@ -1452,25 +1466,25 @@ hkpMoppCodeGenerator::Self * hkpMoppDefaultAssembler::addCut(int a1, int a2, int
       v20 = *(uint32_t *)(a3 + 4 * v3 + 40);
       v21 = *(uint32_t *)(v4 + 16) - v20;
       v22 = *(uint32_t *)(a3 + 36);
-      v30 = (*(uint32_t *)(v4 + 12) - v20) >> v22;
+      v30 = ((int32_t)(*(uint32_t *)(v4 + 12) - v20)) >> v22;
       v23 = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
       *(uint8_t *)(*((uint32_t *)v23 + 4) + *((uint32_t *)v23 + 2) - *((uint32_t *)v23 + 3) - 1) = (v21 >> v22) + 1;
       v24 = *((uint32_t *)v23 + 3) + 1;
-      v12 = v24 < *((uint32_t *)v23 + 2);
+      v12 = v24 < (int32_t)(*((uint32_t *)v23 + 2));
       *((uint32_t *)v23 + 3) = v24;
       if ( !v12 )
         hkpMoppCodeGenerator::resize(v23);
       v25 = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
       *(uint8_t *)(*((uint32_t *)v25 + 4) + *((uint32_t *)v25 + 2) - *((uint32_t *)v25 + 3) - 1) = v30;
       v26 = *((uint32_t *)v25 + 3) + 1;
-      v12 = v26 < *((uint32_t *)v25 + 2);
+      v12 = v26 < (int32_t)(*((uint32_t *)v25 + 2));
       *((uint32_t *)v25 + 3) = v26;
       if ( !v12 )
         hkpMoppCodeGenerator::resize(v25);
       v27 = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
       *(uint8_t *)(*((uint32_t *)v27 + 4) + *((uint32_t *)v27 + 2) - *((uint32_t *)v27 + 3) - 1) = v3 + 38;
       v28 = *((uint32_t *)v27 + 3) + 1;
-      v12 = v28 < *((uint32_t *)v27 + 2);
+      v12 = v28 < (int32_t)(*((uint32_t *)v27 + 2));
       *((uint32_t *)v27 + 3) = v28;
       if ( !v12 )
         hkpMoppCodeGenerator::resize(v27);
@@ -1503,7 +1517,7 @@ hkpMoppCodeGenerator::Self * hkpMoppDefaultAssembler::addCut(int a1, int a2, int
       }
       *(uint8_t *)(*((uint32_t *)v6 + 4) + v10 - v9 - 1) = BYTE2(v31);
       v11 = *((uint32_t *)v6 + 3) + 1;
-      v12 = v11 < *((uint32_t *)v6 + 2);
+      v12 = v11 < (int32_t)(*((uint32_t *)v6 + 2));
       *((uint32_t *)v6 + 3) = v11;
       if ( !v12 )
         hkpMoppCodeGenerator::resize(v6);
@@ -1530,14 +1544,14 @@ hkpMoppCodeGenerator::Self * hkpMoppDefaultAssembler::addCut(int a1, int a2, int
       }
       *(uint8_t *)(*((uint32_t *)v13 + 4) + v17 - v16 - 1) = BYTE2(v29);
       v18 = *((uint32_t *)v13 + 3) + 1;
-      v12 = v18 < *((uint32_t *)v13 + 2);
+      v12 = v18 < (int32_t)(*((uint32_t *)v13 + 2));
       *((uint32_t *)v13 + 3) = v18;
       if ( !v12 )
         hkpMoppCodeGenerator::resize(v13);
       result = *(hkpMoppCodeGenerator::Self **)(a1 + 16);
       *(uint8_t *)(*((uint32_t *)result + 4) + *((uint32_t *)result + 2) - *((uint32_t *)result + 3) - 1) = v3 + 41;
       v19 = *((uint32_t *)result + 3) + 1;
-      v12 = v19 < *((uint32_t *)result + 2);
+      v12 = v19 < (int32_t)(*((uint32_t *)result + 2));
       *((uint32_t *)result + 3) = v19;
       if ( !v12 )
         result = (hkpMoppCodeGenerator::Self *)hkpMoppCodeGenerator::resize(result);
@@ -1732,7 +1746,7 @@ int hkpMoppDefaultAssembler::addTerminals(hkpMoppDefaultAssembler::Self *a1, int
     }
   }
   v16 = *((uint32_t *)v4 + 3) + 1;
-  v17 = v16 < *((uint32_t *)v4 + 2);
+  v17 = v16 < (int32_t)(*((uint32_t *)v4 + 2));
   *((uint32_t *)v4 + 3) = v16;
   if ( !v17 )
     hkpMoppCodeGenerator::resize(v4);
@@ -1876,7 +1890,7 @@ int hkpMoppDefaultAssembler::addJump(hkpMoppDefaultAssembler::Self *self, unsign
       *(uint8_t *)(*((uint32_t *)v2 + 4) + v12 - v11 - 1) = 8;
     }
     result = *((uint32_t *)v2 + 3) + 1;
-    v13 = result < *((uint32_t *)v2 + 2);
+    v13 = result < (int32_t)(*((uint32_t *)v2 + 2));
     *((uint32_t *)v2 + 3) = result;
     if ( !v13 )
       return hkpMoppCodeGenerator::resize(v2);
@@ -1952,14 +1966,14 @@ LABEL_34:
       v35 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
       *(uint8_t *)(*((uint32_t *)v35 + 4) + *((uint32_t *)v35 + 2) - *((uint32_t *)v35 + 3) - 1) = *((uint32_t *)v35 + 3) - v6;
       v36 = *((uint32_t *)v35 + 3) + 1;
-      v13 = v36 < *((uint32_t *)v35 + 2);
+      v13 = v36 < (int32_t)(*((uint32_t *)v35 + 2));
       *((uint32_t *)v35 + 3) = v36;
       if ( !v13 )
         hkpMoppCodeGenerator::resize(v35);
       v37 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
       *(uint8_t *)(*((uint32_t *)v37 + 4) + *((uint32_t *)v37 + 2) - *((uint32_t *)v37 + 3) - 1) = a2;
       v38 = *((uint32_t *)v37 + 3) + 1;
-      v13 = v38 < *((uint32_t *)v37 + 2);
+      v13 = v38 < (int32_t)(*((uint32_t *)v37 + 2));
       *((uint32_t *)v37 + 3) = v38;
       if ( !v13 )
         hkpMoppCodeGenerator::resize(v37);
@@ -1979,21 +1993,21 @@ LABEL_5:
     v11 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
     *(uint8_t *)(*((uint32_t *)v11 + 4) + *((uint32_t *)v11 + 2) - *((uint32_t *)v11 + 3) - 1) = *((uint32_t *)v11 + 3) - v6;
     v12 = *((uint32_t *)v11 + 3) + 1;
-    v13 = v12 < *((uint32_t *)v11 + 2);
+    v13 = v12 < (int32_t)(*((uint32_t *)v11 + 2));
     *((uint32_t *)v11 + 3) = v12;
     if ( !v13 )
       hkpMoppCodeGenerator::resize(v11);
     v14 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
     *(uint8_t *)(*((uint32_t *)v14 + 4) + *((uint32_t *)v14 + 2) - *((uint32_t *)v14 + 3) - 1) = a2;
     v15 = *((uint32_t *)v14 + 3) + 1;
-    v13 = v15 < *((uint32_t *)v14 + 2);
+    v13 = v15 < (int32_t)(*((uint32_t *)v14 + 2));
     *((uint32_t *)v14 + 3) = v15;
     if ( !v13 )
       hkpMoppCodeGenerator::resize(v14);
     v16 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
     *(uint8_t *)(*((uint32_t *)v16 + 4) + *((uint32_t *)v16 + 2) - *((uint32_t *)v16 + 3) - 1) = a3;
     v17 = *((uint32_t *)v16 + 3) + 1;
-    v13 = v17 < *((uint32_t *)v16 + 2);
+    v13 = v17 < (int32_t)(*((uint32_t *)v16 + 2));
     *((uint32_t *)v16 + 3) = v17;
     if ( !v13 )
       hkpMoppCodeGenerator::resize(v16);
@@ -2004,7 +2018,7 @@ LABEL_5:
 LABEL_14:
     *(uint8_t *)(v20 + v21 - 1) = v19;
     v22 = *((uint32_t *)result + 3) + 1;
-    v13 = v22 < *((uint32_t *)result + 2);
+    v13 = v22 < (int32_t)(*((uint32_t *)result + 2));
     *((uint32_t *)result + 3) = v22;
     if ( v13 )
       return result;
@@ -2012,7 +2026,7 @@ LABEL_14:
   }
   *(uint8_t *)(*((uint32_t *)v7 + 4) + *((uint32_t *)v7 + 2) - v8 - 1) = v9;
   v23 = *((uint32_t *)v7 + 3) + 1;
-  v13 = v23 < *((uint32_t *)v7 + 2);
+  v13 = v23 < (int32_t)(*((uint32_t *)v7 + 2));
   *((uint32_t *)v7 + 3) = v23;
   if ( !v13 )
   {
@@ -2023,42 +2037,42 @@ LABEL_14:
   v24 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
   *(uint8_t *)(*((uint32_t *)v24 + 4) + *((uint32_t *)v24 + 2) - *((uint32_t *)v24 + 3) - 1) = BYTE1(v9);
   v25 = *((uint32_t *)v24 + 3) + 1;
-  v13 = v25 < *((uint32_t *)v24 + 2);
+  v13 = v25 < (int32_t)(*((uint32_t *)v24 + 2));
   *((uint32_t *)v24 + 3) = v25;
   if ( !v13 )
     hkpMoppCodeGenerator::resize(v24);
   v26 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
   *(uint8_t *)(*((uint32_t *)v26 + 4) + *((uint32_t *)v26 + 2) - *((uint32_t *)v26 + 3) - 1) = v10;
   v27 = *((uint32_t *)v26 + 3) + 1;
-  v13 = v27 < *((uint32_t *)v26 + 2);
+  v13 = v27 < (int32_t)(*((uint32_t *)v26 + 2));
   *((uint32_t *)v26 + 3) = v27;
   if ( !v13 )
     hkpMoppCodeGenerator::resize(v26);
   v28 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
   *(uint8_t *)(*((uint32_t *)v28 + 4) + *((uint32_t *)v28 + 2) - *((uint32_t *)v28 + 3) - 1) = BYTE1(v10);
   v29 = *((uint32_t *)v28 + 3) + 1;
-  v13 = v29 < *((uint32_t *)v28 + 2);
+  v13 = v29 < (int32_t)(*((uint32_t *)v28 + 2));
   *((uint32_t *)v28 + 3) = v29;
   if ( !v13 )
     hkpMoppCodeGenerator::resize(v28);
   v30 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
   *(uint8_t *)(*((uint32_t *)v30 + 4) + *((uint32_t *)v30 + 2) - *((uint32_t *)v30 + 3) - 1) = a2;
   v31 = *((uint32_t *)v30 + 3) + 1;
-  v13 = v31 < *((uint32_t *)v30 + 2);
+  v13 = v31 < (int32_t)(*((uint32_t *)v30 + 2));
   *((uint32_t *)v30 + 3) = v31;
   if ( !v13 )
     hkpMoppCodeGenerator::resize(v30);
   v32 = *((hkpMoppCodeGenerator::Self **)a1 + 4);
   *(uint8_t *)(*((uint32_t *)v32 + 4) + *((uint32_t *)v32 + 2) - *((uint32_t *)v32 + 3) - 1) = a3;
   v33 = *((uint32_t *)v32 + 3) + 1;
-  v13 = v33 < *((uint32_t *)v32 + 2);
+  v13 = v33 < (int32_t)(*((uint32_t *)v32 + 2));
   *((uint32_t *)v32 + 3) = v33;
   if ( !v13 )
     hkpMoppCodeGenerator::resize(v32);
   result = *((hkpMoppCodeGenerator::Self **)a1 + 4);
   *(uint8_t *)(*((uint32_t *)result + 4) + *((uint32_t *)result + 2) - *((uint32_t *)result + 3) - 1) = a4 + 35;
   v34 = *((uint32_t *)result + 3) + 1;
-  v13 = v34 < *((uint32_t *)result + 2);
+  v13 = v34 < (int32_t)(*((uint32_t *)result + 2));
   *((uint32_t *)result + 3) = v34;
   if ( !v13 )
     return (hkpMoppCodeGenerator::Self *)hkpMoppCodeGenerator::resize(result);
@@ -2137,264 +2151,7 @@ char hkpMoppDefaultAssembler::getSplitCode(hkpMoppDefaultAssembler::Self *self, 
 // ----------------------------------------------------------------------------
 int hkpMoppDefaultAssembler::findPlanes(__m128i a1, __m128i a2, float *a3, int a4, uint32_t *a5, int *a6, int *a7)
 {
-  float *v7;
-  float v8; // xmm1_4
-  int v9;
-  int v10;
-  float v11; // xmm1_4
-  float v12; // xmm1_4
-  double v13; // xmm5_8
-  double v14; // xmm4_8
-  float v15; // xmm3_4
-  float v16; // xmm2_4
-  double v17; // xmm3_8
-  float v18; // xmm0_4
-  float v19; // xmm1_4
-  double v20; // xmm2_8
-  double v21; // xmm0_8
-  double v22; // xmm1_8
-  double v23; // xmm0_8
-  double v24; // xmm2_8
-  double v25; // xmm3_8
-  double v26; // xmm1_8
-  double v27; // xmm0_8
-  double v28; // xmm3_8
-  unsigned int v29;
-  int v30;
-  unsigned int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  unsigned int v36;
-  int v37;
-  unsigned int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int result;
-  double v46; // xmm2_8
-  double v47; // xmm0_8
-  unsigned int v48;
-  int v49;
-  unsigned int v50;
-  int v51;
-  unsigned int v52;
-  int v53;
-  unsigned int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  char v64;
-  int v65;
-  int v66;
-  int v67;
-  int v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-
-  v7 = *(float **)(a4 + 96);
-  v8 = *v7;
-  if ( __builtin_isnan(*v7) || v8 != 0.0 )
-  {
-    v9 = v8 < 0.0;
-    v10 = 1;
-  }
-  else
-  {
-    v9 = 0;
-    v10 = 0;
-  }
-  v11 = v7[1];
-  if ( __builtin_isnan(v11) || (v61 = 0, v11 != 0.0) )
-  {
-    ++v10;
-    if ( v11 < 0.0 )
-      ++v9;
-    v61 = 1;
-  }
-  v12 = v7[2];
-  if ( v12 != 0.0 )
-  {
-    ++v10;
-    if ( v12 < 0.0 )
-      ++v9;
-    v61 = 2;
-  }
-  v13 = *(float *)(a4 + 100);
-  v14 = *(float *)(a4 + 104);
-  if ( v10 == 1 )
-  {
-    v46 = a3[v61 + 12];
-    v47 = a3[15];
-    *(float *)g4_m128_ptr<int32_t>(a1) = (v13 - v46) * v47;
-    v48 = (_mm_cvtsi128_si32(a1) & 0x7F800000u) >> 23;
-    v49 = 23 - (v48 - 127);
-    v77 = v48 - 127;
-    v50 = v48 - 150;
-    v51 = (int)(v48 - 151) >> 31;
-    v72 = (int)(~v51 & v50) > 31 ? -1 : ~v51 & v50;
-    v66 = ((uint8_t)(v51 & v49) | (uint8_t)-((v51 & v49) > 31)) & 0x1F;
-    *(float *)g4_m128_ptr<int32_t>(a2) = (v14 - v46) * v47;
-    v69 = _mm_cvtsi128_si32(a1) & ~(((_mm_cvtsi128_si32(a1) & 0x7FFFFFFF) - 1) >> 31);
-    v73 = ~v51 | (-8388608 >> ((v51 & 0x17) - v66));
-    v52 = (_mm_cvtsi128_si32(a2) & 0x7F800000u) >> 23;
-    v53 = v52 - 127;
-    v54 = v52 - 150;
-    v55 = (int)(v52 - 151) >> 31;
-    v74 = (int)(~v55 & v54) > 31 ? -1 : ~v55 & v54;
-    v56 = _mm_cvtsi128_si32(a2);
-    v70 = ((uint8_t)(v55 & (23 - v53)) | (uint8_t)-((v55 & (23 - v53)) > 31)) & 0x1F;
-    v71 = v56 & ~(((v56 & 0x7FFFFFFF) - 1) >> 31);
-    v75 = ~v55 | (-8388608 >> ((v55 & 0x17) - v70));
-    v63 = a5[v61 + 10];
-    v76 = a5[9];
-    v57 = (((~(v77 >> 31)
-           & (((v69 >> 31) | ((v73 & (v69 & 0x7FFFFF | 0x800000)) + (v73 & (v69 & 0x7FFFFF | 0x800000)) - 1))
-            - (v73 & (v69 & 0x7FFFFF | 0x800000))
-            + 1)) >> v66 << v72)
-         - (~(((v66 - 1) | ((v69 & ~v73) - 1) & (v73 + 1)) >> 31) & (v69 >> 31) & 1)
-         - v63) >> v76;
-    v58 = 0;
-    v59 = ((((~(v53 >> 31)
-            & (((v71 >> 31) | ((v75 & (v71 & 0x7FFFFF | 0x800000)) + (v75 & (v71 & 0x7FFFFF | 0x800000)) - 1))
-             - (v75 & (v71 & 0x7FFFFF | 0x800000))
-             + 1)) >> v70 << v74)
-          - (~(((v70 - 1) | ((v71 & ~v75) - 1) & (v75 + 1)) >> 31) & (v71 >> 31) & 1)
-          - v63) >> v76)
-        + 1;
-    if ( v57 > 0 )
-    {
-      v58 = 255;
-      if ( v57 <= 254 )
-        v58 = (((~(v77 >> 31)
-               & (((v69 >> 31) | ((v73 & (v69 & 0x7FFFFF | 0x800000)) + (v73 & (v69 & 0x7FFFFF | 0x800000)) - 1))
-                - (v73 & (v69 & 0x7FFFFF | 0x800000))
-                + 1)) >> v66 << v72)
-             - (~(((v66 - 1) | ((v69 & ~v73) - 1) & (v73 + 1)) >> 31) & (v69 >> 31) & 1)
-             - v63) >> v76;
-    }
-    v60 = 0;
-    if ( v59 > 0 )
-    {
-      v60 = 255;
-      if ( v59 <= 254 )
-        v60 = v59;
-    }
-    *a7 = v58;
-    result = (int)(uintptr_t)(a6);
-    *a6 = v60;
-    if ( *a7 < 0 )
-      *a7 = 0;
-  }
-  else
-  {
-    v15 = a3[15];
-    if ( v15 == 0.0 )
-      v16 = 3.40282e38f;
-    else
-      v16 = 1.0 / v15;
-    v17 = v15;
-    v18 = (float)((float)((float)((float)(int)a5[10] * v16) + a3[12]) * *v7)
-        + (float)((float)((float)((float)(int)a5[11] * v16) + a3[13]) * v7[1]);
-    v19 = (float)((float)((float)(int)a5[12] * v16) + a3[14]) * v7[2];
-    v20 = (float)(1 << a5[9]);
-    v21 = (float)(v18 + v19);
-    v22 = (v13 - v21) * v17 / v20;
-    v23 = (v14 - v21) * v17 / v20;
-    if ( v10 == 2 )
-    {
-      v24 = 0.5;
-      v25 = 1.4142135381698608;
-    }
-    else if ( v10 == 3 )
-    {
-      v24 = 0.3333333333333333;
-      v25 = 1.7320507764816284;
-    }
-    else
-    {
-      v24 = 1.0;
-      v25 = 1.0;
-    }
-    v26 = v22 * v25;
-    v27 = v23 * v25;
-    if ( v9 != 0 )
-    {
-      v28 = (double)(255 * v9);
-      v26 = v26 + v28;
-      v27 = v27 + v28;
-    }
-    *(float *)g4_m128_ptr<int32_t>(a1) = v26 * v24;
-    v29 = (_mm_cvtsi128_si32(a1) & 0x7F800000u) >> 23;
-    v30 = 23 - (v29 - 127);
-    v67 = v29 - 127;
-    v31 = v29 - 150;
-    v32 = (int)(v29 - 151) >> 31;
-    v64 = (int)(~v32 & v31) > 31 ? -1 : ~(uint8_t)v32 & v31;
-    v33 = ((uint8_t)(v32 & v30) | (uint8_t)-((v32 & v30) > 31)) & 0x1F;
-    v34 = _mm_cvtsi128_si32(a1) & ~(((_mm_cvtsi128_si32(a1) & 0x7FFFFFFF) - 1) >> 31);
-    v35 = ~v32 | (-8388608 >> ((v32 & 0x17) - v33));
-    *(float *)g4_m128_ptr<int32_t>(a2) = v27 * v24;
-    v62 = ((~(v67 >> 31)
-          & (((v34 >> 31) | ((v35 & (v34 & 0x7FFFFF | 0x800000)) + (v35 & (v34 & 0x7FFFFF | 0x800000)) - 1))
-           - (v35 & (v34 & 0x7FFFFF | 0x800000))
-           + 1)) >> v33 << v64)
-        - (~(((v33 - 1) | ((v34 & ~v35) - 1) & (v35 + 1)) >> 31) & (v34 >> 31) & 1);
-    v36 = (_mm_cvtsi128_si32(a2) & 0x7F800000u) >> 23;
-    v37 = 23 - (v36 - 127);
-    v68 = v36 - 127;
-    v38 = v36 - 150;
-    v39 = (int)(v36 - 151) >> 31;
-    v65 = (int)(~v39 & v38) > 31 ? -1 : ~v39 & v38;
-    v40 = ((uint8_t)(v39 & v37) | (uint8_t)-((v39 & v37) > 31)) & 0x1F;
-    v41 = _mm_cvtsi128_si32(a2) & ~(((_mm_cvtsi128_si32(a2) & 0x7FFFFFFF) - 1) >> 31);
-    v42 = ~v39 | (-8388608 >> ((v39 & 0x17) - v40));
-    v43 = ((~(v68 >> 31)
-          & (((v41 >> 31) | ((v42 & (v41 & 0x7FFFFF | 0x800000)) + (v42 & (v41 & 0x7FFFFF | 0x800000)) - 1))
-           - (v42 & (v41 & 0x7FFFFF | 0x800000))
-           + 1)) >> v40 << v65)
-        - (~(((v40 - 1) | ((v41 & ~v42) - 1) & (v42 + 1)) >> 31) & (v41 >> 31) & 1)
-        + 1;
-    v44 = 0;
-    if ( v62 > 0 )
-    {
-      v44 = 255;
-      if ( v62 <= 254 )
-        v44 = v62;
-    }
-    result = 0;
-    if ( v43 > 0 )
-    {
-      result = 255;
-      if ( v43 <= 254 )
-        result = ((~(v68 >> 31)
-                 & (((v41 >> 31) | ((v42 & (v41 & 0x7FFFFF | 0x800000)) + (v42 & (v41 & 0x7FFFFF | 0x800000)) - 1))
-                  - (v42 & (v41 & 0x7FFFFF | 0x800000))
-                  + 1)) >> v40 << v65)
-               - (~(((v40 - 1) | ((v41 & ~v42) - 1) & (v42 + 1)) >> 31) & (v41 >> 31) & 1)
-               + 1;
-    }
-    *a7 = v44;
-    *a6 = result;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1b08c30)((uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -2614,9 +2371,9 @@ g4_m128_raw(v30) = *(unsigned int *)(v66 + 16);
       v41 = v74[6] - v74[5];
       LOBYTE(v74[1]) = 0;
       v74[0] = *a6 + 1;
-      if ( v74[6] - v74[5] < v74[4] - v74[3] )
+      if ( (int32_t)(v74[6] - v74[5]) < (int32_t)(v74[4] - v74[3]) )
         v41 = v74[4] - v74[3];
-      if ( v41 < v74[8] - v74[7] )
+      if ( v41 < (int32_t)(v74[8] - v74[7]) )
         v41 = v74[8] - v74[7];
       if ( v41 != 0 )
       {
@@ -2676,7 +2433,7 @@ g4_m128_raw(v30) = *(unsigned int *)(v66 + 16);
       v51 = *(uint8_t *)(v67 + 59);
       if ( v51 == 1 )
       {
-        if ( *(uint32_t *)(v67 + 68) > a6[18] || *(uint32_t *)(v67 + 80) < a6[21] )
+        if ( (int32_t)*(uint32_t *)(v67 + 68) > (int32_t)a6[18] || (int32_t)*(uint32_t *)(v67 + 80) < (int32_t)a6[21] )
         {
 LABEL_35:
           if ( v51 != 0 )
@@ -2698,18 +2455,18 @@ LABEL_35:
       }
 LABEL_70:
       v59 = *(uint32_t *)(v67 + 68);
-      if ( *(uint32_t *)(a4 + 68) >= v59 )
+      if ( (int32_t)*(uint32_t *)(a4 + 68) >= v59 )
         v59 = *(uint32_t *)(a4 + 68);
       *(uint32_t *)(a4 + 68) = v59;
       v60 = *(uint32_t *)(v67 + 80);
-      if ( *(uint32_t *)(a4 + 80) <= v60 )
+      if ( (int32_t)*(uint32_t *)(a4 + 80) <= v60 )
         v60 = *(uint32_t *)(a4 + 80);
       *(uint32_t *)(a4 + 80) = v60;
 LABEL_36:
       v52 = *(uint8_t *)(v67 + 60);
       if ( v52 == 1 )
       {
-        if ( *(uint32_t *)(v67 + 72) <= a6[19] && *(uint32_t *)(v67 + 84) >= a6[22] )
+        if ( (int32_t)*(uint32_t *)(v67 + 72) <= (int32_t)a6[19] && (int32_t)*(uint32_t *)(v67 + 84) >= (int32_t)a6[22] )
         {
           v55 = *(uint8_t *)(a4 + 60);
           if ( v55 <= 0 )
@@ -2725,11 +2482,11 @@ LABEL_36:
         *(uint8_t *)(v67 + 60) = 0;
 LABEL_60:
         v56 = *(uint32_t *)(v67 + 72);
-        if ( *(uint32_t *)(a4 + 72) >= v56 )
+        if ( (int32_t)*(uint32_t *)(a4 + 72) >= v56 )
           v56 = *(uint32_t *)(a4 + 72);
         *(uint32_t *)(a4 + 72) = v56;
         v57 = *(uint32_t *)(v67 + 84);
-        if ( *(uint32_t *)(a4 + 84) <= v57 )
+        if ( (int32_t)*(uint32_t *)(a4 + 84) <= v57 )
           v57 = *(uint32_t *)(a4 + 84);
         *(uint32_t *)(a4 + 84) = v57;
         goto LABEL_39;
@@ -2740,7 +2497,7 @@ LABEL_39:
       result = *(uint8_t *)(v67 + 61);
       if ( (char)result == 1 )
       {
-        if ( *(uint32_t *)(v67 + 76) <= a6[20] && *(uint32_t *)(v67 + 88) >= a6[23] )
+        if ( (int32_t)*(uint32_t *)(v67 + 76) <= (int32_t)a6[20] && (int32_t)*(uint32_t *)(v67 + 88) >= (int32_t)a6[23] )
         {
           v53 = *(uint8_t *)(a4 + 61);
           if ( v53 <= 0 )
@@ -2766,11 +2523,11 @@ LABEL_42:
       {
 LABEL_49:
         v54 = *(uint32_t *)(v67 + 76);
-        if ( *(uint32_t *)(a4 + 76) >= v54 )
+        if ( (int32_t)*(uint32_t *)(a4 + 76) >= v54 )
           v54 = *(uint32_t *)(a4 + 76);
         *(uint32_t *)(a4 + 76) = v54;
         result = *(uint32_t *)(v67 + 88);
-        if ( *(uint32_t *)(a4 + 88) <= result )
+        if ( (int32_t)*(uint32_t *)(a4 + 88) <= result )
           result = *(uint32_t *)(a4 + 88);
         ++v63;
         *(uint32_t *)(a4 + 88) = result;
@@ -2810,49 +2567,7 @@ int hkpMoppDefaultAssembler::assembleCutAndTerminalCommand(hkpMoppDefaultAssembl
 // ----------------------------------------------------------------------------
 int hkpMoppDefaultAssembler::assembleNonTerminalCommand(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int a4, int a5, uint32_t *a6, uint32_t *a7)
 {
-  int v7;
-  unsigned int v8;
-  int v9;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v13)) > _g4_s2 ? (24u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v14)) > _g4_s3 ? (28u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-
-  hkpMoppDefaultAssembler::fixScale((int)(uintptr_t)(a3), (int *)a4);
-  v11 = *(uint32_t *)(*((uint32_t *)a3 + 4) + 12);
-  LOBYTE(v7) = hkpMoppDefaultAssembler::getSplitCode(a3, *(const hkVector4f::Self **)(a4 + 96));
-  v12 = v7;
-  hkpMoppDefaultAssembler::findPlanes(a1, a2, (float *)a3, a4, a6, &v13, v14);
-  hkpMoppDefaultAssembler::addSplit(
-    a3,
-    v14[0],
-    v13,
-    v12,
-    *(uint32_t *)(*(uint32_t *)(a4 + 112) + 92),
-    *(uint32_t *)(*(uint32_t *)(a4 + 116) + 92));
-  v8 = a6[13] - *(uint32_t *)(a5 + 52);
-  if ( v8 != 0 )
-    hkpMoppDefaultAssembler::addTermIdOffset(a3, v8);
-  hkpMoppDefaultAssembler::checkAndAddProperties(a3, (uint32_t *)a4, a5, (int)(uintptr_t)(a6));
-  hkpMoppDefaultAssembler::addCut((int)(uintptr_t)(a3), a4, (int)(uintptr_t)(a6));
-  if ( *(uint8_t *)a7 != 0 )
-    hkpMoppDefaultAssembler::addRescale((int)(uintptr_t)(a3), a7);
-  v9 = *(uint32_t *)(*((uint32_t *)a3 + 4) + 12);
-  *(uint8_t *)(a4 + 56) = 1;
-  *(uint32_t *)(a4 + 92) = v9;
-  return *(uint32_t *)(*((uint32_t *)a3 + 4) + 12) - v11;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1b09c00)((uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -3094,9 +2809,9 @@ g4_m128_raw(v21) = (unsigned int)v84[4];
         v32 = v99[6] - v99[5];
         LOBYTE(v99[1]) = 0;
         v99[0] = *v87 + 1;
-        if ( v99[6] - v99[5] < v99[4] - v99[3] )
+        if ( (int32_t)(v99[6] - v99[5]) < (int32_t)(v99[4] - v99[3]) )
           v32 = v99[4] - v99[3];
-        if ( v32 < v99[8] - v99[7] )
+        if ( v32 < (int32_t)(v99[8] - v99[7]) )
           v32 = v99[8] - v99[7];
         if ( v32 != 0 )
         {
@@ -3205,9 +2920,9 @@ g4_m128_raw(v53) = (unsigned int)v85[4];
         v64 = v99[6] - v99[5];
         LOBYTE(v99[1]) = 0;
         v99[0] = *v87 + 1;
-        if ( v99[6] - v99[5] < v99[4] - v99[3] )
+        if ( (int32_t)(v99[6] - v99[5]) < (int32_t)(v99[4] - v99[3]) )
           v64 = v99[4] - v99[3];
-        if ( v64 < v99[8] - v99[7] )
+        if ( v64 < (int32_t)(v99[8] - v99[7]) )
           v64 = v99[8] - v99[7];
         if ( v64 != 0 )
         {
@@ -3291,7 +3006,7 @@ g4_m128_raw(v53) = (unsigned int)v85[4];
       std::memcpy(v99, v87, 72);
       result = hkpMoppDefaultAssembler::assemblesubNode(v8, v96, v86, v99);
       v8 = v93;
-      if ( *((uint32_t *)v93 + 10) > *((uint32_t *)v93 + 9) )
+      if ( (int32_t)(*((uint32_t *)v93 + 10)) > (int32_t)(*((uint32_t *)v93 + 9)) )
         break;
       v7 = *((uint32_t *)v93 + 4);
       if ( v88 == *(uint32_t *)(v7 + 12) )
@@ -3724,9 +3439,9 @@ g4_m128_raw(v24) = (unsigned int)v153[4];
   v35 = LODWORD(v191[3]) - HIDWORD(v191[2]);
   BYTE4(v191[0]) = 0;
   LODWORD(v191[0]) = *v161 + 1;
-  if ( LODWORD(v191[3]) - HIDWORD(v191[2]) < LODWORD(v191[2]) - HIDWORD(v191[1]) )
+  if ( (int32_t)(LODWORD(v191[3]) - HIDWORD(v191[2])) < (int32_t)(LODWORD(v191[2]) - HIDWORD(v191[1])) )
     v35 = LODWORD(v191[2]) - HIDWORD(v191[1]);
-  if ( v35 < LODWORD(v191[4]) - HIDWORD(v191[3]) )
+  if ( v35 < (int32_t)(LODWORD(v191[4]) - HIDWORD(v191[3])) )
     v35 = LODWORD(v191[4]) - HIDWORD(v191[3]);
   if ( v35 != 0 )
   {
@@ -3847,9 +3562,9 @@ g4_m128_raw(v58) = (unsigned int)v151[4];
   v69 = LODWORD(v191[3]) - HIDWORD(v191[2]);
   BYTE4(v191[0]) = 0;
   LODWORD(v191[0]) = *v161 + 1;
-  if ( LODWORD(v191[3]) - HIDWORD(v191[2]) < LODWORD(v191[2]) - HIDWORD(v191[1]) )
+  if ( (int32_t)(LODWORD(v191[3]) - HIDWORD(v191[2])) < (int32_t)(LODWORD(v191[2]) - HIDWORD(v191[1])) )
     v69 = LODWORD(v191[2]) - HIDWORD(v191[1]);
-  if ( v69 < LODWORD(v191[4]) - HIDWORD(v191[3]) )
+  if ( v69 < (int32_t)(LODWORD(v191[4]) - HIDWORD(v191[3])) )
     v69 = LODWORD(v191[4]) - HIDWORD(v191[3]);
   if ( v69 != 0 )
   {
@@ -3928,7 +3643,7 @@ g4_m128_raw(v58) = (unsigned int)v151[4];
     v162 = v188 + v83;
     v87 = v187;
     v88 = v191[1] & 0x3FFFFFFF;
-    if ( (int)(v188 + v83) <= (v191[1] & 0x3FFFFFFF) )
+    if ( (int)(v188 + v83) <= ((int32_t)(v191[1] & 0x3FFFFFFF)) )
       goto LABEL_61;
     v119 = v188 + v83;
     goto LABEL_127;
@@ -3984,7 +3699,7 @@ g4_m128_raw(v58) = (unsigned int)v151[4];
   v119 = v188 + v83;
   v87 = v187;
   v88 = v191[1] & 0x3FFFFFFF;
-  if ( v119 > (v191[1] & 0x3FFFFFFF) )
+  if ( v119 > ((int32_t)(v191[1] & 0x3FFFFFFF)) )
   {
 LABEL_127:
     v120 = 2 * v88;
@@ -4045,7 +3760,7 @@ LABEL_61:
     v168 += G4_VCALL<int>(v93, 8, v191[0], v162);
     v92 = *((uint32_t **)v180 + 5);
   }
-  if ( v168 < *v92 - v92[8] )
+  if ( v168 < (int32_t)(*v92 - v92[8]) )
   {
     v103 = v143;
     v148 = 0;
@@ -4107,7 +3822,7 @@ LABEL_61:
     v94[23] += v98;
     v92 = *((uint32_t **)v180 + 5);
   }
-  while ( v168 >= *v92 - v92[8] );
+  while ( v168 >= (int32_t)(*v92 - v92[8]) );
   v103 = v143;
   *((uint32_t *)v143 + 1) = 0;
   if ( v163 == 0 )
@@ -4523,7 +4238,7 @@ int hkpMoppDefaultSplitter::findSplittingPlanePositions(uint32_t *a1, int a2, in
   v62 = 1.0 / (float)v6;
   if ( v7 >= 0.001f )
     v10 = 1.0 / v7;
-  if ( *(uint32_t *)(a1[2] + 8) <= (int)(uintptr_t)(v9) )
+  if ( (int32_t)*(uint32_t *)(a1[2] + 8) <= (int)(uintptr_t)(v9) )
     v9 = *(float **)(a1[2] + 8);
   v66 = (int)(uintptr_t)(v9);
   if ( v6 > 0 )
@@ -5078,431 +4793,7 @@ int hkpMoppDefaultSplitter::resortAxis(int a1, int a2, int *a3, int a4)
 // ----------------------------------------------------------------------------
 uint32_t * hkpMoppDefaultSplitter::groupPrimitives(__m128i a1, int a2, unsigned int *a3, int a4, int a5, unsigned int *a6, uint32_t *a7)
 {
-  unsigned int v7;
-  unsigned int v8;
-  unsigned int v9;
-  int *v10;
-  float v11; // xmm1_4
-  float v12; // xmm3_4
-  float v13; // xmm2_4
-  unsigned int v14;
-  int v15;
-  int v16;
-  int v17;
-  float v18; // xmm1_4
-  int v19;
-  int v20;
-  unsigned int v21;
-  int v22;
-  int v23; // xmm3_4
-  int v24; // xmm2_4
-  int v25;
-  int v26; // xmm1_4
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  unsigned int v31;
-  int v32;
-  uint32_t *result;
-  int *i;
-  int v35;
-  int v36; // xmm1_4
-  int v37;
-  int v38;
-  int v39; // xmm3_4
-  int v40; // xmm2_4
-  int v41;
-  typedef unsigned int _g4_t_v42;
-  typedef unsigned int _g4_t_v43;
-  typedef unsigned int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef unsigned int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef unsigned int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef char _g4_t_v55;
-  typedef int *_g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef unsigned int _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef bool _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef float _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int *_g4_t_v66;
-  typedef unsigned int _g4_t_v67;
-  typedef int _g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef uint32_t *_g4_t_v70;
-  typedef unsigned int _g4_t_v71;
-  typedef float _g4_t_v72;
-  typedef float _g4_t_v73[6];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v42)) > _g4_s0 ? (4u + sizeof(_g4_t_v42)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v43)) > _g4_s1 ? (20u + sizeof(_g4_t_v43)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v44)) > _g4_s2 ? (28u + sizeof(_g4_t_v44)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v45)) > _g4_s3 ? (32u + sizeof(_g4_t_v45)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v46)) > _g4_s4 ? (36u + sizeof(_g4_t_v46)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v47)) > _g4_s5 ? (40u + sizeof(_g4_t_v47)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v48)) > _g4_s6 ? (40u + sizeof(_g4_t_v48)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v49)) > _g4_s7 ? (44u + sizeof(_g4_t_v49)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v50)) > _g4_s8 ? (44u + sizeof(_g4_t_v50)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v51)) > _g4_s9 ? (48u + sizeof(_g4_t_v51)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v52)) > _g4_s10 ? (48u + sizeof(_g4_t_v52)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v53)) > _g4_s11 ? (64u + sizeof(_g4_t_v53)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v54)) > _g4_s12 ? (64u + sizeof(_g4_t_v54)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v55)) > _g4_s13 ? (64u + sizeof(_g4_t_v55)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v56)) > _g4_s14 ? (64u + sizeof(_g4_t_v56)) : _g4_s14,
-    _g4_s16 = (64u + sizeof(_g4_t_v57)) > _g4_s15 ? (64u + sizeof(_g4_t_v57)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v58)) > _g4_s16 ? (68u + sizeof(_g4_t_v58)) : _g4_s16,
-    _g4_s18 = (72u + sizeof(_g4_t_v59)) > _g4_s17 ? (72u + sizeof(_g4_t_v59)) : _g4_s17,
-    _g4_s19 = (72u + sizeof(_g4_t_v60)) > _g4_s18 ? (72u + sizeof(_g4_t_v60)) : _g4_s18,
-    _g4_s20 = (72u + sizeof(_g4_t_v61)) > _g4_s19 ? (72u + sizeof(_g4_t_v61)) : _g4_s19,
-    _g4_s21 = (72u + sizeof(_g4_t_v62)) > _g4_s20 ? (72u + sizeof(_g4_t_v62)) : _g4_s20,
-    _g4_s22 = (72u + sizeof(_g4_t_v63)) > _g4_s21 ? (72u + sizeof(_g4_t_v63)) : _g4_s21,
-    _g4_s23 = (72u + sizeof(_g4_t_v64)) > _g4_s22 ? (72u + sizeof(_g4_t_v64)) : _g4_s22,
-    _g4_s24 = (72u + sizeof(_g4_t_v65)) > _g4_s23 ? (72u + sizeof(_g4_t_v65)) : _g4_s23,
-    _g4_s25 = (76u + sizeof(_g4_t_v66)) > _g4_s24 ? (76u + sizeof(_g4_t_v66)) : _g4_s24,
-    _g4_s26 = (76u + sizeof(_g4_t_v67)) > _g4_s25 ? (76u + sizeof(_g4_t_v67)) : _g4_s25,
-    _g4_s27 = (76u + sizeof(_g4_t_v68)) > _g4_s26 ? (76u + sizeof(_g4_t_v68)) : _g4_s26,
-    _g4_s28 = (76u + sizeof(_g4_t_v69)) > _g4_s27 ? (76u + sizeof(_g4_t_v69)) : _g4_s27,
-    _g4_s29 = (80u + sizeof(_g4_t_v70)) > _g4_s28 ? (80u + sizeof(_g4_t_v70)) : _g4_s28,
-    _g4_s30 = (80u + sizeof(_g4_t_v71)) > _g4_s29 ? (80u + sizeof(_g4_t_v71)) : _g4_s29,
-    _g4_s31 = (96u + sizeof(_g4_t_v72)) > _g4_s30 ? (96u + sizeof(_g4_t_v72)) : _g4_s30,
-    _g4_s32 = (100u + sizeof(_g4_t_v73)) > _g4_s31 ? (100u + sizeof(_g4_t_v73)) : _g4_s31
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s32];
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 4u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 20u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 28u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 32u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 36u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 40u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 40u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 44u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 44u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 48u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 48u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 64u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 64u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 64u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 64u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 64u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 68u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 72u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 72u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 72u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 72u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 72u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 72u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 72u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 76u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 76u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 76u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 76u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 80u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 80u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 96u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 100u);
-
-  v45 = a3[2];
-  v7 = *a3;
-  v58 = *a3;
-  v8 = *a3 + 20 * a3[1];
-  v70 = (uint32_t *)v8;
-  v44 = *a3 + 20 * (v45 + a3[1]);
-  if ( *a3 >= v8 )
-  {
-    v66 = (int *)(*a3 + 20 * (v45 + a3[1]));
-    v9 = (unsigned int)(uintptr_t)(v66);
-    v49 = 0;
-    goto LABEL_37;
-  }
-  v9 = *a3 + 20 * (v45 + a3[1]);
-  v10 = (int *)v9;
-  while ( 1 )
-  {
-    v11 = *(float *)(v7 + 8);
-    v12 = *(float *)(a4 + 100);
-    v13 = *(float *)(a4 + 104);
-g4_m128_raw(a1) = *(unsigned int *)(v7 + 12);
-    if ( v12 > v11 )
-    {
-      if ( v13 < *(float *)g4_m128_ptr<int32_t>(a1) )
-      {
-        v50 = v9;
-        --v45;
-        v56 = v10 - 5;
-        v68 = *(uint32_t *)(a4 + 96);
-        v64 = (float)(v13 + v12) * 0.5;
-        (*(void (**)(uint32_t, unsigned int, int, uint32_t, int, int *))(**(uint32_t **)(a2 + 40) + 40))(
-          *(uint32_t *)(a2 + 40),
-          v7,
-          v68,
-          LODWORD(v64),
-          a5,
-          v10 - 5);
-        v72 = -*(float *)v68;
-        v73[0] = -*(float *)(v68 + 4);
-        v73[1] = -*(float *)(v68 + 8);
-g4_m128_raw(a1) = (g4_int128_t)_mm_xor_ps(g4_m128_u32(*(unsigned int *)(v68 + 12)), g4_m128_from<__m128>(0x80000000));
-        v73[2] = *(float *)g4_m128_ptr<int32_t>(a1);
-        v43 = v7;
-        v42 = v7;
-        v7 += 20;
-        (*(void (**)(uint32_t, unsigned int, float *, uint32_t, int, unsigned int))(**(uint32_t **)(a2 + 40) + 40))(
-          *(uint32_t *)(a2 + 40),
-          v42,
-          &v72,
-          -v64,
-          a5,
-          v43);
-        v10 = v56;
-        v9 = v50;
-      }
-      else
-      {
-        v7 += 20;
-      }
-      goto LABEL_6;
-    }
-    if ( *(float *)g4_m128_ptr<int32_t>(a1) > v13 )
-    {
-      v67 = v8 - 20;
-      if ( v10 - 5 == (int *)v7 )
-      {
-        v10 = (int *)v7;
-        v8 -= 20;
-      }
-      else
-      {
-        v36 = *(uint32_t *)(v8 - 12);
-g4_m128_raw(a1) = *(unsigned int *)(v8 - 8);
-        v63 = *(uint32_t *)(v8 - 20);
-        v37 = *(uint32_t *)(v8 - 16);
-        v38 = *(uint32_t *)(v8 - 4);
-        *(v10 - 5) = *(uint32_t *)v7;
-        *(v10 - 4) = *(uint32_t *)(v7 + 4);
-        *(v10 - 3) = *(uint32_t *)(v7 + 8);
-        *(v10 - 2) = *(uint32_t *)(v7 + 12);
-        *(v10 - 1) = *(uint32_t *)(v7 + 16);
-        *(uint32_t *)v7 = v63;
-        *(uint32_t *)(v7 + 16) = v38;
-        *(uint32_t *)(v7 + 4) = v37;
-        *(uint32_t *)(v7 + 8) = v36;
-        v10 -= 5;
-        *(uint32_t *)(v7 + 12) =g4_m128_lane<int32_t>(a1, 0);
-        v8 = v67;
-      }
-      goto LABEL_6;
-    }
-    v39 = *(uint32_t *)(v8 - 12);
-    v40 = *(uint32_t *)(v8 - 8);
-    v52 = v9 - 20;
-    v71 = v8 - 20;
-    v69 = *(uint32_t *)v7;
-    v65 = *(uint32_t *)(v7 + 4);
-    v57 = *(uint32_t *)(v7 + 16);
-    v48 = *(uint32_t *)(v8 - 20);
-    v46 = *(uint32_t *)(v8 - 16);
-    v41 = *(uint32_t *)(v8 - 4);
-    *(v10 - 5) = *(uint32_t *)(v9 - 20);
-    *(v10 - 4) = *(uint32_t *)(v9 - 16);
-    *(v10 - 3) = *(uint32_t *)(v9 - 12);
-    *(v10 - 2) = *(uint32_t *)(v9 - 8);
-    *(v10 - 1) = *(uint32_t *)(v9 - 4);
-    *(float *)(v9 - 12) = v11;
-    *(uint32_t *)(v9 - 20) = v69;
-    *(uint32_t *)(v9 - 8) =g4_m128_lane<int32_t>(a1, 0);
-    *(uint32_t *)(v9 - 16) = v65;
-    *(uint32_t *)(v9 - 4) = v57;
-    if ( v71 == v7 )
-      break;
-    *(uint32_t *)(v7 + 16) = v41;
-    *(uint32_t *)v7 = v48;
-    *(uint32_t *)(v7 + 4) = v46;
-    v9 -= 20;
-    *(uint32_t *)(v7 + 8) = v39;
-    v10 -= 5;
-    *(uint32_t *)(v7 + 12) = v40;
-    v8 = v71;
-LABEL_6:
-    if ( v7 >= v8 )
-    {
-      v70 = (uint32_t *)v8;
-      v66 = v10;
-      v59 = v44 - v9;
-      v14 = v44 - v9 + 19;
-      v49 = -858993459 * ((int)(v9 - (uint32_t)(uintptr_t)(v10)) >> 2);
-      goto LABEL_8;
-    }
-  }
-  v9 -= 20;
-  v59 = v44 - v52;
-  v14 = v44 - v52 + 19;
-  v70 = (uint32_t *)v7;
-  v66 = v10 - 5;
-  v49 = -858993459 * ((int)(v52 - (uint32_t)(uintptr_t)(v10 - 5)) >> 2);
-LABEL_8:
-  if ( v14 <= 0x26 )
-  {
-LABEL_37:
-    v20 = -858993459 * ((int)((int)(uintptr_t)(v70) - v58) >> 2);
-    goto LABEL_26;
-  }
-  v15 = *(uint32_t *)(*(uint32_t *)(a4 + 96) + 20);
-  if ( v15 != 0 )
-  {
-    v16 = a4;
-g4_m128_raw(a1) = *(unsigned int *)(a4 + 16);
-    *(float *)g4_m128_ptr<int32_t>(a1) = fmaxf(*(float *)g4_m128_ptr<int32_t>(a1) - *(float *)(a4 + 12), 0.0);
-    if ( v15 != 1 )
-      goto LABEL_11;
-    v18 = *(float *)g4_m128_ptr<int32_t>(a1);
-    v17 = 0;
-    goto LABEL_14;
-  }
-g4_m128_raw(a1) = 0;
-  v16 = a4;
-LABEL_11:
-  v17 = 1;
-  v18 = *(float *)(v16 + 24) - *(float *)(v16 + 20);
-  if ( v18 <= *(float *)g4_m128_ptr<int32_t>(a1) )
-  {
-    v18 = *(float *)g4_m128_ptr<int32_t>(a1);
-    LOBYTE(v17) = 0;
-  }
-  if ( v15 != 2 )
-  {
-LABEL_14:
-g4_m128_raw(a1) = *(unsigned int *)(a4 + 32);
-    if ( (float)(*(float *)g4_m128_ptr<int32_t>(a1) - *(float *)(a4 + 28)) > v18 )
-      v17 = 2;
-  }
-  v19 = -858993459 * (v59 >> 2);
-  v53 = v9;
-  (*(void (**)(uint32_t, int, int, unsigned int, int, float *, float *))(**(uint32_t **)(a2 + 40) + 32))(
-    *(uint32_t *)(a2 + 40),
-    *(uint32_t *)(a2 + 52) + 32 * v17,
-    v17,
-    v9,
-    v19,
-    &v72,
-    v73);
-  v9 = v53;
-  if ( v19 > 1 )
-  {
-    hkAlgorithm::quickSortRecursive_a47532(
-      v53,
-      0,
-      v19 - 1);
-    v9 = v53;
-  }
-  v20 = -858993459 * ((int)((int)(uintptr_t)(v70) - v58) >> 2);
-  v60 = v49 > v20;
-  if ( v44 > v9 )
-  {
-    v21 = v9 + 20;
-    do
-    {
-      while ( 1 )
-      {
-        v20 = -858993459 * ((int)((int)(uintptr_t)(v70) - v58) >> 2);
-        v29 = -858993459 * ((int)(v21 - 20 - (uint32_t)(uintptr_t)(v66)) >> 2);
-        v30 = 858993460 * ((int)((int)(uintptr_t)(v70) - v58) >> 2);
-        if ( v60 )
-        {
-          v29 = 858993460 * ((int)(v21 - 20 - (uint32_t)(uintptr_t)(v66)) >> 2);
-          v30 = -858993459 * ((int)((int)(uintptr_t)(v70) - v58) >> 2);
-        }
-        if ( v30 >= v29 )
-          break;
-        v22 = *(uint32_t *)(v44 - 16);
-        v61 = *(uint32_t *)(v44 - 20);
-        *(uint32_t *)(v44 - 20) = *(uint32_t *)(v21 - 20);
-        *(uint32_t *)(v44 - 16) = *(uint32_t *)(v21 - 16);
-        v23 = *(uint32_t *)(v44 - 12);
-        *(uint32_t *)(v44 - 12) = *(uint32_t *)(v21 - 12);
-        v54 = v22;
-        v24 = *(uint32_t *)(v44 - 8);
-        *(uint32_t *)(v44 - 8) = *(uint32_t *)(v21 - 8);
-        v25 = *(uint32_t *)(v44 - 4);
-        *(uint32_t *)(v44 - 4) = *(uint32_t *)(v21 - 4);
-        v26 = v66[2];
-        v51 = v25;
-g4_m128_raw(a1) = (unsigned int)v66[3];
-        v9 = v21;
-        v27 = *v66;
-        v47 = v66[1];
-        v28 = v66[4];
-        v70[2] = v23;
-        *v70 = v61;
-        v70[1] = v54;
-        v70[3] = v24;
-        v70[4] = v51;
-        *(uint32_t *)(v9 - 20) = v27;
-        v70 += 5;
-        *(uint32_t *)(v9 - 4) = v28;
-        v66 += 5;
-        v20 = -858993459 * ((int)((int)(uintptr_t)(v70) - v58) >> 2);
-        v21 = v9 + 20;
-        *(uint32_t *)(v9 - 16) = v47;
-        *(uint32_t *)(v9 - 12) = v26;
-        v60 = true;
-        *(uint32_t *)(v9 - 8) =g4_m128_lane<int32_t>(a1, 0);
-        if ( v44 <= v9 )
-          goto LABEL_25;
-      }
-      v9 = v21;
-      v21 += 20;
-      v60 = false;
-    }
-    while ( v44 > v9 );
-LABEL_25:
-    v49 = -858993459 * ((int)(v9 - (uint32_t)(uintptr_t)(v66)) >> 2);
-  }
-LABEL_26:
-  a6[1] = v20;
-  *(float *)g4_m128_ptr<int32_t>(a1) = (float)((float)v20 * (float)v45) / (float)(int)a3[1];
-  v31 = (_mm_cvtsi128_si32(a1) & 0x7F800000u) >> 23;
-  v55 = 23 - (v31 - 127);
-  v32 = (int)(v31 - 151) >> 31;
-  v62 = _mm_cvtsi128_si32(a1) & ~(((_mm_cvtsi128_si32(a1) & 0x7FFFFFFF) - 1) >> 31);
-  a6[2] = (~((int)(v31 - 127) >> 31)
-         & (((v62 >> 31)
-           | (((v62 & 0x7FFFFF | 0x800000) & (~v32 | (-8388608 >> ((v32 & 0x17) - (v32 & v55)))))
-            + ((v62 & 0x7FFFFF | 0x800000) & (~v32 | (-8388608 >> ((v32 & 0x17) - (v32 & v55)))))
-            - 1))
-          - ((v62 & 0x7FFFFF | 0x800000) & (~v32 | (-8388608 >> ((v32 & 0x17) - (v32 & v55)))))
-          + 1)) >> (v32 & v55) << (~(uint8_t)v32 & (v31 + 106));
-  a7[1] = v49;
-  a7[2] = v45 - a6[2];
-  *a6 = v58;
-  result = &v70[5 * a6[2]];
-  *a7 = (uint32_t)(uintptr_t)(result);
-  if ( a7[2] != 0 )
-  {
-    for ( i = v66; (unsigned int)(uintptr_t)(i) < v9; result += 5 )
-    {
-      v35 = *i;
-      i += 5;
-      *result = v35;
-      result[1] = *(i - 4);
-      result[2] = *(i - 3);
-      result[3] = *(i - 2);
-      result[4] = *(i - 1);
-    }
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1b0edb0)((uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -5717,7 +5008,7 @@ LABEL_18:
             0,
             v14 - 1);
         hkpMoppDefaultSplitter::findSplittingPlanePositions((uint32_t *)(a1), v40, v35, (float **)(v12), (float *)(&v44), a5);
-        if ( *((uint32_t *)a1 + 12) <= ++v38 )
+        if ( (int32_t)(*((uint32_t *)a1 + 12)) <= ++v38 )
           break;
         v13 = *((uint32_t *)a1 + 13) + 32 * v38;
         if ( *(float *)(v13 + 16) > *(float *)(v40 + 108) )
@@ -5762,7 +5053,7 @@ LABEL_18:
                 v18,
                 &v44);
         v15 = v33;
-        if ( v21 > v33[11] )
+        if ( v21 > (int32_t)v33[11] )
           v33[11] = v21;
         if ( v21 > 0 )
         {

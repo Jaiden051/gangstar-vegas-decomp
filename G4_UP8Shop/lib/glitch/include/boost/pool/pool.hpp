@@ -44,7 +44,7 @@ int sub_13210F0(unsigned int *a1)
       if ( v2 != 0 )
       {
         sub_1235D60(&v18, v2, "boost:: mutex constructor failed in pthread_mutex_init");
-        v18 = off_2049568;
+        v18 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       boost::singleton_pool<boost::pool_allocator_tag,204u,glotv3::event_new_delete,boost::mutex,128u,0u>::storage.__count = 0;
@@ -62,7 +62,7 @@ int sub_13210F0(unsigned int *a1)
   if ( v3 != 0 )
   {
     sub_1235D60(&v19, v3, "boost: mutex lock failed in pthread_mutex_lock");
-    v19 = off_20495E0;
+    v19 = (uint32_t)(uintptr_t)&off_20495E0;
     std::terminate();
   }
   nusers = boost::singleton_pool<boost::pool_allocator_tag,204u,glotv3::event_new_delete,boost::mutex,128u,0u>::storage.__nusers;
@@ -174,7 +174,7 @@ int sub_13210F0(unsigned int *a1)
   if ( result != 0 )
   {
     sub_1235D60(&v20, result, "boost: mutex unlock failed in pthread_mutex_unlock");
-    v20 = off_20495E0;
+    v20 = (uint32_t)(uintptr_t)&off_20495E0;
     std::terminate();
   }
   return result;
@@ -231,7 +231,7 @@ unsigned int sub_13290A0()
       if ( v0 != 0 )
       {
         sub_1235D60(&v27, v0, "boost:: mutex constructor failed in pthread_mutex_init");
-        v27 = off_2049568;
+        v27 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       boost::singleton_pool<boost::pool_allocator_tag,204u,glotv3::event_new_delete,boost::mutex,128u,0u>::storage.__count = 0;
@@ -249,7 +249,7 @@ unsigned int sub_13290A0()
   if ( v1 != 0 )
   {
     sub_1235D60(&v28, v1, "boost: mutex lock failed in pthread_mutex_lock");
-    v28 = off_20495E0;
+    v28 = (uint32_t)(uintptr_t)&off_20495E0;
     std::terminate();
   }
   nusers = boost::singleton_pool<boost::pool_allocator_tag,204u,glotv3::event_new_delete,boost::mutex,128u,0u>::storage.__nusers;
@@ -352,7 +352,7 @@ LABEL_32:
       if ( v12 != 0 )
       {
         sub_1235D60(&v29, v12, "boost: mutex unlock failed in pthread_mutex_unlock");
-        v29 = off_20495E0;
+        v29 = (uint32_t)(uintptr_t)&off_20495E0;
         std::terminate();
       }
       return v24;

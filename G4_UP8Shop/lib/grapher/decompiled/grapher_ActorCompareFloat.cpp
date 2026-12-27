@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorCompareFloat.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13a1720(void);
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorCompareFloat::Destroy  (binary VA: 0x139fef0)
 // Original: grapher::ActorCompareFloat::~ActorCompareFloat
@@ -258,52 +262,7 @@ void (**grapher::ActorCompareFloat::ActorCompareFloat(
 // ----------------------------------------------------------------------------
 void grapher::ActorCompareFloat::Event(grapher::ActorCompareFloat::Self *self, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  float v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  grapher::ActorContext::Self *v22;
-  grapher::ActorContext::Self *v23;
-  float v24;
-
-  if ( a2 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
-    v24 = sub_838060((int)(uintptr_t)(self), Variable, a3, v5, v7, v9, v11, v13, v16, v18, v20, v22);
-    v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 1);
-    v15 = sub_838060((int)(uintptr_t)(self), v4, a3, v6, v8, v10, v12, v14, v17, v19, v21, v23);
-    if ( fabs(v24 - v15) < 0.0000001f )
-    {
-      grapher::ActorBase::FireEvent(self, 1, a3);
-      grapher::ActorBase::FireEvent(self, 2, a3);
-      goto LABEL_5;
-    }
-    grapher::ActorBase::FireEvent(self, 4, a3);
-    if ( v15 <= v24 )
-    {
-      grapher::ActorBase::FireEvent(self, 3, a3);
-LABEL_5:
-      grapher::ActorBase::FireEvent(self, 6, a3);
-      return;
-    }
-    grapher::ActorBase::FireEvent(self, 5, a3);
-    grapher::ActorBase::FireEvent(self, 2, a3);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a1720)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

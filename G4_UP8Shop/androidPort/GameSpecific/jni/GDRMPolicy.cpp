@@ -194,7 +194,7 @@ int Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_nativeAllow(in
   updateTime(a3);
   HIDWORD(v7) = HIDWORD(dataValues[1]);
   LODWORD(v7) = dataValues[1];
-  if ( VALID == v7 && dataValues[7] <= dataValues[2] )
+  if ( VALID == v7 && (int64_t)dataValues[7] <= (int64_t)dataValues[2] )
   {
     drmDebugLog();
     LODWORD(dataValues[6]) = 0;
@@ -209,8 +209,8 @@ int Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_nativeAllow(in
     return 1;
   }
   else if ( (RETRY == v7 || VALID == v7)
-         && (drmDebugLog(), dataValues[7] <= dataValues[3])
-         && dataValues[5] < dataValues[4] )
+         && (drmDebugLog(), (int64_t)dataValues[7] <= (int64_t)dataValues[3])
+         && (int64_t)dataValues[5] < (int64_t)dataValues[4] )
   {
     drmDebugLog();
     LODWORD(dataValues[6]) = 0;

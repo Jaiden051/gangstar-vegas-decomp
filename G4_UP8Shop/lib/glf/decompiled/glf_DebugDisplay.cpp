@@ -211,7 +211,7 @@ int glf::DebugDisplay::fillRect(glf::DebugDisplay::Self *self, int a2, int a3, i
   memset(v16, 0, 0x20u);
   v16[7] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = *((uint32_t *)self + 1);
-  v6 = (v5 - *(uint32_t *)self) >> 5;
+  v6 = ((int32_t)(v5 - *(uint32_t *)self)) >> 5;
   v7 = v6 + 1;
   v8 = v6 + 1 < v6;
   if ( v6 + 1 >= v6 )
@@ -247,7 +247,7 @@ int glf::DebugDisplay::fillRect(glf::DebugDisplay::Self *self, int a2, int a3, i
       *((uint32_t *)self + 1) = v10;
     }
   }
-  if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v9 - 3);
   result = *((uint32_t *)self + 1);
   *(uint32_t *)(result - 28) = a2;
@@ -293,7 +293,7 @@ int glf::DebugDisplay::drawGlyphs(glf::DebugDisplay::Self *self, char *s, int a3
   memset(v17, 0, 0x20u);
   v17[7] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = *((uint32_t *)self + 1);
-  v5 = (v4 - *(uint32_t *)self) >> 5;
+  v5 = ((int32_t)(v4 - *(uint32_t *)self)) >> 5;
   v6 = v5 + 1;
   v7 = v5 + 1 < v5;
   if ( v5 + 1 >= v5 )
@@ -329,7 +329,7 @@ int glf::DebugDisplay::drawGlyphs(glf::DebugDisplay::Self *self, char *s, int a3
       *((uint32_t *)self + 1) = v9;
     }
   }
-  if ( v8 - 3 != dword_213B808 && __sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v8 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v8 - 3);
   v12 = *((uint32_t *)self + 1);
   *(uint32_t *)(v12 - 32) = 0;
@@ -374,7 +374,7 @@ int glf::DebugDisplay::drawCharacter(glf::DebugDisplay::Self *self, char a2, int
   memset(v15, 0, 0x20u);
   v15[7] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = *((uint32_t *)self + 1);
-  v5 = (v4 - *(uint32_t *)self) >> 5;
+  v5 = ((int32_t)(v4 - *(uint32_t *)self)) >> 5;
   v6 = v5 + 1;
   v7 = v5 + 1 < v5;
   if ( v5 + 1 >= v5 )
@@ -410,7 +410,7 @@ int glf::DebugDisplay::drawCharacter(glf::DebugDisplay::Self *self, char a2, int
       *((uint32_t *)self + 1) = v9;
     }
   }
-  if ( v8 - 3 != dword_213B808 && __sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v8 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v8 - 3);
   result = *((uint32_t *)self + 1);
   *(uint8_t *)(result - 8) = a2;

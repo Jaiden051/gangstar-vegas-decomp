@@ -295,7 +295,7 @@ int gameswf::Player::clearLibrary(gameswf::Player::Self *self)
       while ( 1 )
       {
         v4 = v8;
-        if ( v8 > *(uint32_t *)(result + 4) )
+        if ( v8 > (int32_t)*(uint32_t *)(result + 4) )
           break;
         v9 = v16;
         ++v8;
@@ -432,14 +432,14 @@ int gameswf::Player::clearGarbage(gameswf::Player::Self *self, uint64_t a2)
     LODWORD(v3) = *((uint32_t *)self + 27);
     if ( (int)v3 >= 0 )
     {
-      if ( (int)v3 >= *((uint32_t *)self + 5) )
+      if ( (int)v3 >= (int32_t)(*((uint32_t *)self + 5)) )
         return v3;
 LABEL_6:
       v32 = 1024;
       while ( (int)v3 >= 0 )
       {
         v5 = *(int **)(*((uint32_t *)v2 + 4) + 4 * v3);
-        if ( v5 != nullptr && v5[5] < *((uint32_t *)v2 + 25) )
+        if ( v5 != nullptr && v5[5] < (int32_t)(*((uint32_t *)v2 + 25)) )
         {
           v29 = *(gameswf::timer::Self **)(*((uint32_t *)v2 + 4) + 4 * v3);
           (*(void (**)(int *, uint32_t))(*v5 + 72))(v5, *((uint32_t *)v2 + 25));
@@ -557,7 +557,7 @@ LABEL_40:
   if ( (uint32_t)v3 != 2 )
     return v3;
   HIDWORD(v3) = *((uint32_t *)self + 27);
-  if ( v3 < 0 || SHIDWORD(v3) >= *((uint32_t *)self + 5) )
+  if ( v3 < 0 || SHIDWORD(v3) >= (int32_t)(*((uint32_t *)self + 5)) )
     goto LABEL_40;
 LABEL_33:
   v25 = 1024;
@@ -577,7 +577,7 @@ LABEL_33:
     if ( v25 == 0 )
     {
       LODWORD(v3) = gameswf::timer::getMilliseconds(v29);
-      if ( a2 < v3 )
+      if ( (int32_t)a2 < v3 )
         return v3;
       HIDWORD(v3) = *((uint32_t *)self + 27);
       goto LABEL_33;
@@ -2154,7 +2154,7 @@ int gameswf::Player::actionInit(gameswf::Player::Self *self)
   }
   if ( v67 == -1 )
   {
-    if ( *(uint32_t *)&v68[3] - 1 > 13 )
+    if ( (int32_t)(*(uint32_t *)&v68[3] - 1) > 13 )
       goto LABEL_24;
 LABEL_37:
     v15 = gameswf::PermanentAllocator::allocate((gameswf::Player::Self *)((char *)self + 52), 20);

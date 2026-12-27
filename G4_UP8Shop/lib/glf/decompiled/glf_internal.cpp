@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_internal.h"
 
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cd18f0(void);
+extern "C" void g4r_cd1a90(void);
+extern "C" void g4r_cd1bf0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cd4160(void);
+
 // ----------------------------------------------------------------------------
 // Function: sub_C6C3A0  (binary VA: 0xc6c3a0)
 // Original: sub_C6C3A0
@@ -457,7 +469,7 @@ int * sub_C72F10(int *a1, int a2, int a3, int a4, uint32_t *a5)
   v7 = a2 + 4;
   v12 = v7;
   if ( a3 == 0 && a4 != v7 )
-    v13 = *a5 < *(uint32_t *)(a4 + 16);
+    v13 = (int32_t)(*a5) < (int32_t)*(uint32_t *)(a4 + 16);
   v8 = opNew(0x24u);
   if ( v8 != -16 )
   {
@@ -653,7 +665,7 @@ LABEL_7:
 LABEL_14:
     v11 = 1;
     if ( v19 != v17 )
-      v11 = v17[4] > v6;
+      v11 = (int32_t)v17[4] > v6;
     v12 = opNew(0x24u);
     v13 = (uint32_t *)v12;
     if ( v12 != -16 )
@@ -675,7 +687,7 @@ LABEL_12:
   {
     v18 = 1;
     if ( v19 != v4 )
-      v18 = *a3 < v4[4];
+      v18 = *a3 < (int32_t)v4[4];
     v14 = opNew(0x24u);
     v15 = (uint32_t *)v14;
     if ( v14 != -16 )
@@ -696,7 +708,7 @@ LABEL_12:
     v17 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( v4[4] < *a3 )
+    if ( (int32_t)v4[4] < *a3 )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -1488,7 +1500,7 @@ void sub_CD1780(int a1, uint32_t *a2)
   src = *(uint32_t **)(a1 + 4);
   if ( src == *(uint32_t **)(a1 + 8) )
   {
-    v7 = ((int)(uintptr_t)(src) - *(uint32_t *)a1) >> 2;
+    v7 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 2;
     v22 = 4;
     if ( v7 != 0 )
     {
@@ -1501,13 +1513,13 @@ void sub_CD1780(int a1, uint32_t *a2)
         v22 = v16;
       }
     }
-    v20 = ((int)(uintptr_t)(src) - *(uint32_t *)a1) >> 2;
+    v20 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 2;
     dest = (char *)opNew(v22);
     v9 = &dest[4 * v20];
     if ( v9 != nullptr )
       *(uint32_t *)v9 = *a2;
     v10 = 0;
-    v11 = ((int)(uintptr_t)(src) - *(uint32_t *)a1) >> 2;
+    v11 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 2;
     if ( v11 != 0 )
     {
       v18 = 4 * v11;
@@ -1516,7 +1528,7 @@ void sub_CD1780(int a1, uint32_t *a2)
     }
     v12 = &dest[v10 + 4];
     v13 = 0;
-    v14 = (*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src)) >> 2;
+    v14 = ((int32_t)(*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src))) >> 2;
     if ( v14 != 0 )
     {
       v19 = 4 * v14;
@@ -1555,52 +1567,7 @@ void sub_CD1780(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_CD18F0(int a1, uint32_t *a2)
 {
-  int v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  if ( a2 == nullptr )
-    return nullptr;
-  v3 = a2[4] >> 30;
-  _mm_mfence();
-  if ( v3 == 2 )
-  {
-    v5 = a2[2];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v5 + 16), 1u);
-    v6 = a2[3];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v6 + 16), 1u);
-    v7 = *(uint32_t *)(a2[2] + 16);
-    _mm_mfence();
-    if ( (v7 & 0x3FFFFFFF) == 0 )
-      sub_CD18F0(a1, (uint32_t *)a2[2]);
-    v8 = *(uint32_t *)(a2[3] + 16);
-    _mm_mfence();
-    if ( (v8 & 0x3FFFFFFF) == 0 )
-      sub_CD18F0(a1, (uint32_t *)a2[3]);
-  }
-  if ( byte_20D53CC == 0 )
-  {
-    byte_20D53CC = 1;
-    if ( &dword_20D53E0 != nullptr )
-    {
-      glf::SpinLock::Construct((glf::SpinLock::Self *)&dword_20D53E0);
-      dword_20D53E4 = 0;
-      dword_20D53E8 = 0;
-      dword_20D53EC = 0;
-      dword_20D53F0 = 20;
-      dword_20D53F4 = 32;
-      dword_20D53F8 = 32;
-      dword_20D53FC = 0;
-    }
-  }
-  glf::SpinLock::Lock(&dword_20D53E0);
-  *a2 = dword_20D53E4;
-  dword_20D53E4 = (int)(uintptr_t)(a2);
-  return glf::SpinLock::Unlock((glf::SpinLock::Self *)&dword_20D53E0);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cd18f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1645,52 +1612,7 @@ int sub_CD19F0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_CD1A90(int a1, uint32_t *a2)
 {
-  int v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  if ( a2 == nullptr )
-    return nullptr;
-  v3 = a2[4] >> 30;
-  _mm_mfence();
-  if ( v3 == 2 )
-  {
-    v5 = a2[2];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v5 + 16), 1u);
-    v6 = a2[3];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v6 + 16), 1u);
-    v7 = *(uint32_t *)(a2[2] + 16);
-    _mm_mfence();
-    if ( (v7 & 0x3FFFFFFF) == 0 )
-      sub_CD1A90(a1, (uint32_t *)a2[2]);
-    v8 = *(uint32_t *)(a2[3] + 16);
-    _mm_mfence();
-    if ( (v8 & 0x3FFFFFFF) == 0 )
-      sub_CD1A90(a1, (uint32_t *)a2[3]);
-  }
-  if ( byte_20D53CC == 0 )
-  {
-    byte_20D53CC = 1;
-    if ( &dword_20D53E0 != nullptr )
-    {
-      glf::SpinLock::Construct((glf::SpinLock::Self *)&dword_20D53E0);
-      dword_20D53E4 = 0;
-      dword_20D53E8 = 0;
-      dword_20D53EC = 0;
-      dword_20D53F0 = 20;
-      dword_20D53F4 = 32;
-      dword_20D53F8 = 32;
-      dword_20D53FC = 0;
-    }
-  }
-  glf::SpinLock::Lock(&dword_20D53E0);
-  *a2 = dword_20D53E4;
-  dword_20D53E4 = (int)(uintptr_t)(a2);
-  return glf::SpinLock::Unlock((glf::SpinLock::Self *)&dword_20D53E0);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cd1a90)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1699,52 +1621,7 @@ uint32_t * sub_CD1A90(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_CD1BF0(int a1, uint32_t *a2)
 {
-  int v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  if ( a2 == nullptr )
-    return nullptr;
-  v3 = a2[4] >> 30;
-  _mm_mfence();
-  if ( v3 == 2 )
-  {
-    v5 = a2[2];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v5 + 16), 1u);
-    v6 = a2[3];
-    _mm_mfence();
-    __sync_sub_and_fetch((volatile int32_t *)(v6 + 16), 1u);
-    v7 = *(uint32_t *)(a2[2] + 16);
-    _mm_mfence();
-    if ( (v7 & 0x3FFFFFFF) == 0 )
-      sub_CD1BF0(a1, (uint32_t *)a2[2]);
-    v8 = *(uint32_t *)(a2[3] + 16);
-    _mm_mfence();
-    if ( (v8 & 0x3FFFFFFF) == 0 )
-      sub_CD1BF0(a1, (uint32_t *)a2[3]);
-  }
-  if ( byte_20D53CC == 0 )
-  {
-    byte_20D53CC = 1;
-    if ( &dword_20D53E0 != nullptr )
-    {
-      glf::SpinLock::Construct((glf::SpinLock::Self *)&dword_20D53E0);
-      dword_20D53E4 = 0;
-      dword_20D53E8 = 0;
-      dword_20D53EC = 0;
-      dword_20D53F0 = 20;
-      dword_20D53F4 = 32;
-      dword_20D53F8 = 32;
-      dword_20D53FC = 0;
-    }
-  }
-  glf::SpinLock::Lock(&dword_20D53E0);
-  *a2 = dword_20D53E4;
-  dword_20D53E4 = (int)(uintptr_t)(a2);
-  return glf::SpinLock::Unlock((glf::SpinLock::Self *)&dword_20D53E0);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cd1bf0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3340,289 +3217,7 @@ LABEL_19:
 // ----------------------------------------------------------------------------
 int sub_CD4160(uint32_t *a1, char *a2, int a3)
 {
-  uint32_t *v3;
-  int result;
-  uint32_t *i;
-  int v6;
-  uint32_t *v7;
-  int16_t v8;
-  int v9;
-  int v10;
-  int16_t v11; // bp
-  unsigned int v12;
-  char *j;
-  int k;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int *v20;
-  int v21;
-  uint32_t *m;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  uint32_t *v28;
-  int v29;
-  int v30;
-  int *v31;
-  int v32;
-  int v33;
-  uint32_t *v34;
-  int v35;
-  int *v36;
-  uint32_t *v37;
-  uint32_t *v38;
-  uint32_t *v39;
-  char *v40;
-  int16_t v41;
-  uint32_t *v42;
-  uint32_t *v43;
-  char *v44;
-  int v45;
-  int v46;
-  int v47;
-  char *v48;
-  uint32_t *v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-
-  v3 = a1;
-  result = a2 - (char *)a1;
-  v40 = a2;
-  if ( result > 67 )
-  {
-    if ( a3 == 0 )
-    {
-      j = a2;
-      goto LABEL_37;
-    }
-    v34 = v3;
-    v44 = (char *)(v3 + 1);
-    for ( i = v3; ; i = v34 )
-    {
-      v6 = *i;
-      --a3;
-      v7 = &i[result >> 3];
-      v8 = *(uint16_t *)(*i + 4);
-      v9 = *v7;
-      v41 = *(uint16_t *)(*v7 + 4);
-      v10 = *((uint32_t *)v40 - 1);
-      v11 = *(uint16_t *)(v10 + 4);
-      if ( v8 >= v41 )
-      {
-        if ( v8 >= v11 )
-        {
-          if ( v41 < v11 )
-            goto LABEL_21;
-          *v34 = v9;
-          *v7 = v6;
-          v10 = *((uint32_t *)v40 - 1);
-          v11 = *(uint16_t *)(v10 + 4);
-          v8 = *(uint16_t *)(*v34 + 4);
-        }
-      }
-      else if ( v41 >= v11 )
-      {
-        if ( v8 < v11 )
-        {
-LABEL_21:
-          *v34 = v10;
-          *((uint32_t *)v40 - 1) = v6;
-          v11 = *(uint16_t *)(v6 + 4);
-          v10 = v6;
-          v8 = *(uint16_t *)(*v34 + 4);
-        }
-      }
-      else
-      {
-        *v34 = v9;
-        *v7 = v6;
-        v10 = *((uint32_t *)v40 - 1);
-        v11 = *(uint16_t *)(v10 + 4);
-        v8 = *(uint16_t *)(*v34 + 4);
-      }
-      v12 = (unsigned int)(uintptr_t)(v40);
-      for ( j = v44; ; j += 4 )
-      {
-        for ( k = *(uint32_t *)j; *(int16_t *)(*(uint32_t *)j + 4) < v8; k = *(uint32_t *)j )
-          j += 4;
-        v12 -= 4;
-        if ( v11 > v8 )
-        {
-          do
-          {
-            v12 -= 4;
-            v10 = *(uint32_t *)v12;
-          }
-          while ( *(int16_t *)(*(uint32_t *)v12 + 4) > v8 );
-        }
-        if ( v12 <= (unsigned int)(uintptr_t)(j) )
-          break;
-        *(uint32_t *)j = v10;
-        *(uint32_t *)v12 = k;
-        v10 = *(uint32_t *)(v12 - 4);
-        v11 = *(uint16_t *)(v10 + 4);
-        v8 = *(uint16_t *)(*v34 + 4);
-      }
-      sub_CD4160(a3);
-      result = j - (char *)v34;
-      if ( j - (char *)v34 <= 67 )
-        return result;
-      if ( a3 == 0 )
-      {
-        v3 = v34;
-LABEL_37:
-        v21 = result >> 2;
-        v48 = j;
-        v53 = v21 & 1;
-        v51 = (v21 - 2) >> 1;
-        v45 = (v21 - 1) >> 1;
-        v47 = v51;
-        v49 = &v3[v51];
-        for ( m = v49; ; m = v49 )
-        {
-          v23 = *m;
-          v38 = m;
-          v24 = v47;
-          v52 = v23;
-          v25 = v47;
-          if ( v47 < v45 )
-          {
-            while ( 1 )
-            {
-              v43 = &v3[2 * v25 + 2];
-              v26 = *v43;
-              v39 = &v3[2 * v25 + 1];
-              v27 = 2 * (v25 + 1);
-              if ( *(uint16_t *)(*v43 + 4) < *(uint16_t *)(*v39 + 4) )
-              {
-                v26 = *v39;
-                v27 = 2 * (v25 + 1) - 1;
-              }
-              v28 = &v3[2 * v25 + 2];
-              if ( *(uint16_t *)(*v43 + 4) < *(uint16_t *)(*v39 + 4) )
-                v28 = &v3[2 * v25 + 1];
-              v38 = v28;
-              v3[v25] = v26;
-              if ( v27 >= v45 )
-                break;
-              v25 = v27;
-            }
-            v24 = v27;
-          }
-          if ( v53 == 0 && v51 == v24 )
-          {
-            v38 = &v3[2 * v51 + 1];
-            v24 = 2 * v51 + 1;
-            v3[v51] = *v38;
-          }
-          if ( v47 < v24 )
-          {
-            v29 = (v24 - 1) / 2;
-            v30 = v3[v29];
-            if ( *(uint16_t *)(v52 + 4) > *(uint16_t *)(v30 + 4) )
-            {
-              while ( 1 )
-              {
-                v3[v24] = v30;
-                v38 = &v3[v29];
-                if ( v47 >= v29 )
-                  break;
-                v30 = v3[(v29 - 1) / 2];
-                if ( *(uint16_t *)(v30 + 4) >= *(uint16_t *)(v52 + 4) )
-                  break;
-                v24 = v29;
-                v29 = (v29 - 1) / 2;
-              }
-            }
-          }
-          --v49;
-          *v38 = v52;
-          if ( v47 == 0 )
-            break;
-          --v47;
-        }
-        while ( 2 )
-        {
-          v48 -= 4;
-          v15 = 0;
-          v16 = 0;
-          v36 = (int *)(v3);
-          v17 = *(uint32_t *)v48;
-          *(uint32_t *)v48 = *v3;
-          v50 = v17;
-          v46 = (v48 - (char *)v3) >> 2;
-          if ( (v46 - 1) / 2 > 0 )
-          {
-            while ( 1 )
-            {
-              v35 = 2 * (v16 + 1);
-              v42 = &v3[2 * v16 + 2];
-              v18 = *v42;
-              v37 = &v3[v35 - 1];
-              v19 = v35;
-              if ( *(uint16_t *)(*v42 + 4) < *(uint16_t *)(*v37 + 4) )
-              {
-                v18 = *v37;
-                v19 = v35 - 1;
-              }
-              v20 = (int *)(&v3[2 * v16 + 2]);
-              if ( *(uint16_t *)(*v42 + 4) < *(uint16_t *)(*v37 + 4) )
-                v20 = (int *)(&v3[v35 - 1]);
-              v36 = v20;
-              v3[v16] = v18;
-              if ( (v46 - 1) / 2 <= v19 )
-                break;
-              v16 = v19;
-            }
-            v15 = v19;
-          }
-          if ( (v46 & 1) == 0 && v15 == (v46 - 2) / 2 )
-          {
-            v31 = v36;
-            v15 = 2 * v15 + 1;
-            v36 = (int *)(&v3[v15]);
-            *v31 = *v36;
-          }
-          else if ( v15 <= 0 )
-          {
-            goto LABEL_34;
-          }
-          v32 = (v15 - 1) >> 1;
-          v33 = v3[v32];
-          if ( *(uint16_t *)(v33 + 4) < *(uint16_t *)(v50 + 4) )
-          {
-            while ( 1 )
-            {
-              v3[v15] = v33;
-              v36 = (int *)(&v3[v32]);
-              if ( v32 == 0 )
-                break;
-              v33 = v3[(v32 - 1) >> 1];
-              if ( *(uint16_t *)(v33 + 4) >= *(uint16_t *)(v50 + 4) )
-                break;
-              v15 = v32;
-              v32 = (v32 - 1) >> 1;
-            }
-          }
-LABEL_34:
-          result = v50;
-          *v36 = v50;
-          if ( v48 - (char *)v3 <= 7 )
-            return result;
-          continue;
-        }
-      }
-      v40 = j;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_cd4160)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

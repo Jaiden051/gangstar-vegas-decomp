@@ -96,7 +96,7 @@ void * gameswf::MemBuf::append(gameswf::MemBuf::Self *self, void *src, size_t a3
   v5 = (gameswf::MemBuf::Self *)(*(uint32_t *)self + a3);
   if ( *(gameswf::MemBuf::Self **)self != v5 )
   {
-    if ( (int)(uintptr_t)(v5) > *((uint32_t *)self + 1) )
+    if ( (int)(uintptr_t)(v5) > (int32_t)(*((uint32_t *)self + 1)) )
     {
       LOBYTE(v7) = gameswf::MemBuf::capacity(v5);
       gameswf::MemBuf::reserve(self, v7);

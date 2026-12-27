@@ -1,6 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_Event.h"
 
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13408c0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13408c0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_13405a0(void);
@@ -2158,44 +2171,7 @@ void glotv3::Event::setConnectivity(int a1, void *a2)
 // ----------------------------------------------------------------------------
 char ** glotv3::Event::addKeyPair(int a1, uint8_t **a2, uint8_t **a3)
 {
-  void *n;
-  uint8_t *src;
-  unsigned int v5;
-  uint8_t *v6;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_dest;
-  typedef void *_g4_t_v9[3];
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_dest)) > _g4_s0 ? (0u + sizeof(_g4_t_dest)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-
-  n = nullptr;
-  v10 = 0;
-  src = *a3;
-  v5 = 1;
-  if ( **a3 != 0 )
-  {
-    v6 = *a3;
-    do
-      ++v6;
-    while ( *v6 != 0 );
-    n = (void *)(v6 - src);
-    v5 = (unsigned int)(uintptr_t)(n) + 1;
-  }
-  dest = *(rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> **)(a1 + 68);
-  v10 = 3145733;
-  v9[0] = (void *)(void *)(uintptr_t)rapidjson_decompiled::MemoryPoolAllocator_Malloc(dest, v5);
-  v9[1] = n;
-  memcpy(v9[0], src, (size_t)n);
-  *((uint8_t *)v9[0] + (unsigned int)(uintptr_t)(n)) = 0;
-  return glotv3::Event::addKeyPairWithSerDesType(a1, a2, (uint32_t *)(v9));
+  return (char **)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13408c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

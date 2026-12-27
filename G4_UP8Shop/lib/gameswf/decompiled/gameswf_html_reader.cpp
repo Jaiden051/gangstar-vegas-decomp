@@ -106,7 +106,7 @@ LABEL_10:
       v10 = *a4;
       while ( 1 )
       {
-        if ( v10 == 0 || *(uint32_t *)(v10 + 4) < v71 )
+        if ( v10 == 0 || (int32_t)*(uint32_t *)(v10 + 4) < v71 )
           return;
         v11 = 48 * v71 + 8;
         v12 = v10 + v11;
@@ -2001,7 +2001,7 @@ LABEL_176:
         if ( v100 != nullptr )
         {
           v101 = *v100;
-          if ( *v100 != 0 && *(uint32_t *)(v101 + 4) >= v97 )
+          if ( *v100 != 0 && (int32_t)*(uint32_t *)(v101 + 4) >= v97 )
             gameswf::html_reader::setAttributesFromStyle(
               (int)(uintptr_t)(self),
               *((gameswf::Player::Self **)a3 + 4),

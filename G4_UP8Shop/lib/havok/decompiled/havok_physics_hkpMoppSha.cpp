@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMoppSha.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1b04f60(void);
+
+
+
+
 // ----------------------------------------------------------------------------
 // Function: hkpMoppShapeMediator::Destroy  (binary VA: 0x1b04d60)
 // Original: hkpMoppShapeMediator::~hkpMoppShapeMediator
@@ -116,38 +122,7 @@ void hkpMoppShapeMediator::Construct(hkpMoppShapeMediator::Self *self, const hkp
 // ----------------------------------------------------------------------------
 float * hkpMoppShapeMediator::projectPrimitive(int a1, uint32_t *a2, float *a3, int a4, float *a5, float *a6, int a7, float a8, float a9, float a10, float a11)
 {
-  int v11;
-  int v12;
-  float v15;
-  float v16;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 592u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-
-  v11 = (*(int (**)(uint32_t, uint32_t, int *))(**(uint32_t **)(a1 + 8) + 24))(*(uint32_t *)(a1 + 8), *a2, &v14);
-  v12 = v11;
-  if ( v11 != 0 )
-  {
-    v15 = ((long double (*)(int, float *))*(uint32_t *)(*(uint32_t *)v11 + 68))(v11, a3);
-    *a6 = v15;
-    a8 = -*a3;
-    a9 = -a3[1];
-    a10 = -a3[2];
-    a11 = -a3[3];
-    v16 = ((long double (*)(int, float *))*(uint32_t *)(*(uint32_t *)v12 + 68))(v12, &a8);
-    *a5 = -v16;
-    return a5;
-  }
-  else
-  {
-    *a5 = 0.0;
-    *a6 = 0.0;
-    return a6;
-  }
+  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1b04f60)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------

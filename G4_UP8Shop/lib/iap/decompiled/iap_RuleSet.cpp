@@ -420,7 +420,7 @@ glwebtools::Self * iap::RuleSet::write(iap::RuleSet::Self *self, glwebtools::Jso
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v33);
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v38);
-  v3 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v38, v2);
+  v3 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)v38, v2);
   if ( glwebtools::IsOperationSuccess(v3) )
   {
     v15 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v38);

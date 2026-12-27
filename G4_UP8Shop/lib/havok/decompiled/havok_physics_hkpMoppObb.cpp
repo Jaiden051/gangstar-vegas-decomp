@@ -336,7 +336,7 @@ LABEL_38:
           case 33:
           case 34:
             v20 = (uint8_t)v41;
-            v21 = (int)(uint8_t)v41 < a2[v42 - 32];
+            v21 = (int)(uint8_t)v41 < (int32_t)a2[v42 - 32];
             v41 = a2[v42 - 28];
             v42 = (int)(uintptr_t)(v7 + 3);
             if ( !v21 )
@@ -401,10 +401,10 @@ LABEL_15:
           case 39:
           case 40:
             result = (uint8_t)v40;
-            if ( a2[v42 - 34] >= (int)(uint8_t)v40 )
+            if ( (int32_t)a2[v42 - 34] >= (int)(uint8_t)v40 )
               return result;
             result = (uint8_t)v41;
-            if ( a2[v42 - 38] < (int)(uint8_t)v41 )
+            if ( (int32_t)a2[v42 - 38] < (int)(uint8_t)v41 )
               return result;
             v28 = v7[5];
             v7 += 3;

@@ -46,7 +46,7 @@ char * gameswf::TextureCache::subdivideRegion(int a1, int a2, int a3, int a4)
   v29 = *(uint32_t *)(a2 + 8);
   v30 = *(uint32_t *)(a2 + 12);
   v4 = *(uint32_t *)(*(uint32_t *)(a1 + 52) + 16);
-  v5 = (a2 - *(uint32_t *)(a1 + 16)) >> 4;
+  v5 = ((int32_t)(a2 - *(uint32_t *)(a1 + 16))) >> 4;
   if ( v29 - a3 > 0 )
   {
     v22 = (uint32_t *)(16 * (v5 + a3) + *(uint32_t *)(a1 + 16));
@@ -208,9 +208,9 @@ LABEL_5:
     if ( v4 != -1 )
     {
       v10 = *(uint32_t *)(v5 + 4 * v4);
-      if ( v8 >= *(uint32_t *)(v10 + 8) )
+      if ( v8 >= (int32_t)*(uint32_t *)(v10 + 8) )
       {
-        if ( v9 < *(uint32_t *)(v10 + 12) )
+        if ( v9 < (int32_t)*(uint32_t *)(v10 + 12) )
           v4 = i;
         goto LABEL_5;
       }
@@ -230,7 +230,7 @@ LABEL_11:
     memmove((void *)(v5 + 4 * v4), (const void *)(v5 + 4 * v4 + 4), 4 * (i - 1 - v4));
     --*((uint32_t *)self + 9);
   }
-  if ( v12 < *(uint32_t *)(v3 + 8) || v14 < *(uint32_t *)(v3 + 12) )
+  if ( v12 < (int32_t)*(uint32_t *)(v3 + 8) || v14 < (int32_t)*(uint32_t *)(v3 + 12) )
     gameswf::TextureCache::subdivideRegion((int)(uintptr_t)(self), v3, v12, v14);
   return v3;
 }
@@ -262,7 +262,7 @@ int gameswf::TextureCache::getRegionSizeRequirement(gameswf::TextureCache::Self 
     v2 = *(uint32_t *)self;
   v3 = v2 >> 4;
   v4 = 16 * v3;
-  if ( *(uint32_t *)self % 16 > 0 )
+  if ( (int32_t)((int32_t)(*(uint32_t *)self) % 16) > 0 )
     v4 = 16 * (v3 + 1);
   if ( v4 <= 15 )
     v4 = 16;
@@ -580,7 +580,7 @@ int gameswf::TextureCache::findUsedRegion(gameswf::TextureCache::Self *self, int
   do
   {
     v7 = *(uint32_t *)(v3 + 28 * v6 + 32);
-    if ( v16 > *(uint32_t *)(v7 + 8) || v17 > *(uint32_t *)(v7 + 12) || v15 != 0 && *(uint64_t *)v7 >= *(uint64_t *)v15 )
+    if ( v16 > (int32_t)*(uint32_t *)(v7 + 8) || v17 > (int32_t)*(uint32_t *)(v7 + 12) || v15 != 0 && *(uint64_t *)v7 >= *(uint64_t *)v15 )
     {
       if ( v4 < v6 )
         continue;
@@ -622,7 +622,7 @@ int gameswf::TextureCache::findUsedRegion(gameswf::TextureCache::Self *self, int
   gameswf::hash_gameswf_TextureCache_key_883d29::erase(
     (char *)self + 48,
     v18);
-  if ( v16 < *(uint32_t *)(v15 + 8) || v17 < *(uint32_t *)(v15 + 12) )
+  if ( v16 < (int32_t)*(uint32_t *)(v15 + 8) || v17 < (int32_t)*(uint32_t *)(v15 + 12) )
     gameswf::TextureCache::subdivideRegion((int)(uintptr_t)(self), v15, v16, v17);
   v8 = *((uint32_t *)self + 1);
   *((uint32_t *)self + 2) = *(uint32_t *)self;
@@ -729,7 +729,7 @@ void gameswf::TextureCache::verifyIntegrity(gameswf::TextureCache::Self *self)
       ++v1;
       gameswf::TextureCache::verifyIntegrity();
     }
-    while ( *((uint32_t *)self + 9) > v1 );
+    while ( (int32_t)(*((uint32_t *)self + 9)) > v1 );
   }
   v52[0] = 0;
   v43 = (int *)((char *)self + 48);
@@ -760,7 +760,7 @@ LABEL_22:
       v12 = *v43;
       while ( 1 )
       {
-        if ( v12 == 0 || v44 > *(uint32_t *)(v12 + 4) )
+        if ( v12 == 0 || v44 > (int32_t)*(uint32_t *)(v12 + 4) )
           goto LABEL_7;
         gameswf::TextureCache::verifyIntegrity();
         v15 = (uint32_t *)v52[0];
@@ -811,7 +811,7 @@ LABEL_30:
         }
 LABEL_33:
         v19 = *(uint32_t *)v52[0];
-        if ( 3 * *(uint32_t *)v52[0] > 2 * v46 + 2 )
+        if ( (int32_t)(3 * *(uint32_t *)v52[0]) > 2 * v46 + 2 )
         {
           gameswf::hash_gameswf_TextureCache_reg_11d285::set_raw_capacity(
             (gameswf::hash<gameswf::TextureCache::region *, gameswf::TextureCache::region *, gameswf::fixed_size_hash<gameswf::TextureCache::region *>> *)v52,

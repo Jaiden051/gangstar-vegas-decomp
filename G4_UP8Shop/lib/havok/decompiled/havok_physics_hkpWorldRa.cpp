@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWorldRa.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169a710(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpWorldRayCaster::Destroy  (binary VA: 0x169a490)
 // Original: hkpWorldRayCaster::~hkpWorldRayCaster
@@ -122,85 +127,7 @@ long double hkpWorldRayCaster::addBroadPhaseHandle(hkpWorldRayCaster::Self *self
 // ----------------------------------------------------------------------------
 int hkpWorldRayCaster::castRay(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6)
 {
-  uint32_t *v6;
-  uint64_t v7; // rax
-  uint64_t v8; // rax
-  int v9;
-  uint32_t *v10;
-  int v11;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int *_g4_t_address;
-  typedef uint32_t _g4_t_v17[11];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v15)) > _g4_s2 ? (8u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_address)) > _g4_s3 ? (12u + sizeof(_g4_t_address)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v17)) > _g4_s4 ? (16u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v15 = *address;
-  v6 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v6) < *(uint32_t *)(*address + 12) )
-  {
-    *v6 = (uint32_t)(uintptr_t)("TtRayCstCached");
-    v7 = __rdtsc();
-    v6[1] = v7;
-    *(uint32_t *)(v15 + 4) = (uint32_t)(uintptr_t)(v6 + 3);
-  }
-  a1[1] = (uint32_t)(uintptr_t)(a3);
-  a1[3] = a6;
-  a1[4] = 0;
-  if ( a4 != 0 )
-  {
-    a1[2] = a4 + 20;
-    if ( *((uint8_t *)a3 + 32) == 0 )
-    {
-LABEL_5:
-      a1[17] = 0;
-      goto LABEL_6;
-    }
-    v11 = a4 + 16;
-  }
-  else
-  {
-    a1[2] = 0;
-    if ( *((uint8_t *)a3 + 32) == 0 )
-      goto LABEL_5;
-    v11 = 0;
-  }
-  a1[17] = v11;
-LABEL_6:
-  v17[0] = *a3;
-  v17[1] = a3[1];
-  v17[2] = a3[2];
-  v17[3] = a3[3];
-  v17[7] = a5;
-  v17[4] = 1;
-  v17[5] = (uint32_t)(uintptr_t)(a3 + 4);
-  v17[6] = 16;
-  G4_VCALL<void>(a2, 108, v17, a1, 0);
-  LODWORD(v8) = (uint32_t)(uintptr_t)(address);
-  v9 = *address;
-  v10 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v10) < *(uint32_t *)(*address + 12) )
-  {
-    *v10 = (uint32_t)(uintptr_t)("Et");
-    v8 = __rdtsc();
-    v10[1] = v8;
-    *(uint32_t *)(v9 + 4) = (uint32_t)(uintptr_t)(v10 + 3);
-  }
-  return v8;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169a710)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------

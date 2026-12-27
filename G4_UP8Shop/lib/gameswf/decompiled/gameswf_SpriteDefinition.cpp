@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_SpriteDefinition.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10eb2a0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::SpriteDefinition::createCharacterInstance  (binary VA: 0x10a1950)
 // Original: gameswf::SpriteDefinition::createCharacterInstance
@@ -321,142 +326,7 @@ void (**gameswf::SpriteDefinition::SpriteDefinition(
 // ----------------------------------------------------------------------------
 gameswf::Self * gameswf::SpriteDefinition::read(gameswf::SpriteDefinition::Self *self, gameswf::Stream::Self *a2)
 {
-  int U16;
-  int v3;
-  char *v4;
-  gameswf::Self *result;
-  int v6;
-  int v7;
-  int i;
-  uint32_t *v9;
-  gameswf::Self *v10;
-  int v11;
-  int v12;
-  int j;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  uint32_t *v21;
-  typedef char *_g4_t_v22;
-  typedef unsigned int _g4_t_TagEndPosition;
-  typedef uint32_t _g4_t_v24[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v22)) > _g4_s0 ? (4u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_TagEndPosition)) > _g4_s1 ? (24u + sizeof(_g4_t_TagEndPosition)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v24)) > _g4_s2 ? (44u + sizeof(_g4_t_v24)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_TagEndPosition &TagEndPosition = *reinterpret_cast<_g4_t_TagEndPosition *>(_g4_sf + 24u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-
-  TagEndPosition = gameswf::Stream::getTagEndPosition(a2);
-  U16 = (uint16_t)gameswf::Stream::readU16(a2);
-  if ( (uint16_t)U16 == 0 )
-    U16 = 1;
-  *((uint32_t *)self + 13) = U16;
-  v3 = G4_VCALL<int>(self, 52);
-  if ( v3 > 0 && *((uint32_t *)self + 19) == 0 )
-  {
-    v16 = v3 << 8 >> 8;
-    *((uint32_t *)self + 20) = v16 & 0xFFFFFF | *((uint32_t *)self + 20) & 0xFF000000;
-    v22 = nullptr;
-    v17 = gameswf::malloc_internal(16 * v16);
-    *((uint8_t *)self + 83) = 1;
-    v18 = *((uint32_t *)self + 20) << 8;
-    *((uint32_t *)self + 19) = v17;
-    v19 = v18 >> 8;
-    if ( v19 > 0 )
-    {
-      v20 = 0;
-      while ( 1 )
-      {
-        v21 = (uint32_t *)(v17 + 16 * v20);
-        if ( v21 != nullptr )
-        {
-          *v21 = 0;
-          v21[1] = 0;
-          v21[2] = 0;
-          v21[3] = 0;
-          v19 = (int)(*((uint32_t *)self + 20) << 8) >> 8;
-        }
-        if ( ++v20 >= v19 )
-          break;
-        v17 = *((uint32_t *)self + 19);
-      }
-    }
-  }
-  while ( gameswf::Stream::getPosition(a2) < TagEndPosition && *((uint8_t *)self + 68) == 0 )
-  {
-    v4 = (char *)gameswf::Stream::openTag(a2);
-    v24[0] = 0;
-    if ( v4 == (char *)((uint8_t *)&dword_0 + 1) )
-    {
-      v15 = *(uint32_t *)self;
-      ++*((uint32_t *)self + 14);
-      if ( (*(uint8_t (**)(gameswf::SpriteDefinition::Self *, char *))(v15 + 192))(self, v22) != 0 )
-        glf::Condition::Signal((gameswf::SpriteDefinition::Self *)((char *)self + 64));
-    }
-    else if ( (uint8_t)gameswf::getTagLoader((gameswf::Self *)v4, v24) != 0 )
-    {
-      ((void (*)(gameswf::Stream::Self *, char *, gameswf::SpriteDefinition::Self *))v24[0])(a2, v4, self);
-    }
-    else
-    {
-      gameswf::logMsg((gameswf::Self *)"*** no tag loader for type %d\n", v4);
-    }
-    gameswf::Stream::closeTag(a2);
-  }
-  result = *((gameswf::Self **)self + 11);
-  if ( result != nullptr )
-  {
-    v6 = *((uint32_t *)result + 1);
-    if ( v6 >= 0 )
-    {
-      v7 = 8;
-      for ( i = 0; i <= v6; ++i )
-      {
-        v9 = (uint32_t *)((char *)result + v7);
-        if ( *(uint32_t *)((char *)result + v7) != -2 )
-        {
-          *v9 = -2;
-          v9[1] = 0;
-          result = *((gameswf::Self **)self + 11);
-        }
-        v7 += 16;
-      }
-    }
-    result = (gameswf::Self *)gameswf::free_internal(result);
-    *((uint32_t *)self + 11) = 0;
-  }
-  v10 = *((gameswf::Self **)self + 12);
-  if ( v10 != nullptr )
-  {
-    v11 = *((uint32_t *)v10 + 1);
-    if ( v11 >= 0 )
-    {
-      v12 = 8;
-      for ( j = 0; j <= v11; ++j )
-      {
-        v14 = (uint32_t *)((char *)v10 + v12);
-        if ( *(uint32_t *)((char *)v10 + v12) != -2 )
-        {
-          *v14 = -2;
-          v14[1] = 0;
-          v10 = *((gameswf::Self **)self + 12);
-        }
-        v12 += 16;
-      }
-    }
-    result = (gameswf::Self *)gameswf::free_internal(v10);
-    *((uint32_t *)self + 12) = 0;
-  }
-  return result;
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_10eb2a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

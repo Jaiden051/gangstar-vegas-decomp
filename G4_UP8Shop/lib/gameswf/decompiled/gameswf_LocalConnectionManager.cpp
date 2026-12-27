@@ -633,7 +633,7 @@ int gameswf::LocalConnectionManager::send(int a1, char *a2)
         gameswf::ASValue::opAssign(v90, v92);
         v60 = v93;
       }
-      while ( v61 < v93[1] );
+      while ( v61 < (int32_t)v93[1] );
     }
   }
 LABEL_62:
@@ -1480,7 +1480,7 @@ int gameswf::LocalConnectionManager::alive(gameswf::LocalConnectionManager::Self
       v3 = *(uint32_t *)(*(uint32_t *)self + 4 * v2++);
       result = G4_VCALL<int>(v3, 76);
     }
-    while ( *((uint32_t *)self + 1) > v2 );
+    while ( (int32_t)(*((uint32_t *)self + 1)) > v2 );
   }
   return result;
 }

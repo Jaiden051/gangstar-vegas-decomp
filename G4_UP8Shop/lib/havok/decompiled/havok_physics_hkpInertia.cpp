@@ -397,7 +397,7 @@ int hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree(hkpInertiaTensorC
     v9 = *address;
     v10 = (4 * a2 + 127) & 0xFFFFFF80;
     v11 = *((char **)*address + 3);
-    if ( v10 <= *((uint32_t *)*address + 2) && (unsigned int)(uintptr_t)(&v11[v10]) <= *((uint32_t *)v9 + 4) )
+    if ( v10 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(uintptr_t)(&v11[v10]) <= *((uint32_t *)v9 + 4) )
       *((uint32_t *)v9 + 3) = (uint32_t)(uintptr_t)(&v11[v10]);
     else
       v11 = (char *)hkLifoAllocator::allocateFromNewSlab(v9, (4 * a2 + 127) & 0xFFFFFF80);
@@ -435,7 +435,7 @@ int hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree(hkpInertiaTensorC
   v19 = v5;
   v6 = *v4;
   v7 = (4 * v22 + 127) & 0xFFFFFF80;
-  if ( v7 > *((uint32_t *)*v4 + 2) || *((char **)v6 + 3) != &v21[v7] || v21 == *((char **)v6 + 5) )
+  if ( v7 > (int32_t)(*((uint32_t *)*v4 + 2)) || *((char **)v6 + 3) != &v21[v7] || v21 == *((char **)v6 + 5) )
     hkLifoAllocator::slowBlockFree(v6, v21, (4 * v22 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v6 + 3) = (uint32_t)(uintptr_t)(v21);

@@ -99,7 +99,7 @@ volatile int32_t * g4_std::vector_streaming_SCommandAndReg_2ec512::M_insert_aux(
     return result;
   }
   v13 = *(glitch::streaming::SCommandAndRegisterer::Self **)a1;
-  v14 = (v5 - *(uint32_t *)a1) >> 2;
+  v14 = ((int32_t)(v5 - *(uint32_t *)a1)) >> 2;
   v15 = -858993459 * v14;
   if ( -858993459 * v14 != 0 )
   {
@@ -510,10 +510,10 @@ std::vector<glitch::util::STriangleAdapter> * g4_std::vector_util_STriangleAdapt
   {
     v3 = *((uint32_t **)a2 + 1);
     v29 = *(uint32_t **)a2;
-    v4 = ((int)(uintptr_t)(v3) - *(uint32_t *)a2) >> 3;
+    v4 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)a2)) >> 3;
     v27 = -1431655765 * v4;
     v31 = *(char **)self;
-    if ( -1431655765 * v4 > (unsigned int)(-1431655765 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 3)) )
+    if ( -1431655765 * v4 > (unsigned int)(-1431655765 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 3)) )
     {
       if ( v27 != 0 )
       {
@@ -753,7 +753,7 @@ char * g4_std::vector_util_STriangleAdapter_947aa8::insert_gnu_cxx_normal_iterat
   v6 = (char *)a1[1];
   v7 = (a4 - a3) >> 3;
   v8 = -1431655765 * v7;
-  if ( -1431655765 * v7 <= (unsigned int)(-1431655765 * ((a1[2] - (int)(uintptr_t)(v6)) >> 3)) )
+  if ( -1431655765 * v7 <= (unsigned int)(-1431655765 * (((int32_t)(a1[2] - (int)(uintptr_t)(v6))) >> 3)) )
   {
     v9 = (v6 - a2) >> 3;
     if ( v8 >= -1431655765 * v9 )
@@ -965,7 +965,7 @@ void g4_std::vector_streaming_SStreamingItem_c5d632::M_insert_aux(int a1, glitch
     return;
   }
   v12 = *(glitch::streaming::SStreamingItemDesc::Self **)a1;
-  v13 = (v5 - *(uint32_t *)a1) >> 2;
+  v13 = ((int32_t)(v5 - *(uint32_t *)a1)) >> 2;
   v14 = -991146299 * v13;
   if ( -991146299 * v13 != 0 )
   {
@@ -1298,8 +1298,8 @@ void g4_std::vector_streaming_CModifierEmitt_65ba1f::M_insert_aux(int *a1, char 
         *(uint32_t *)&v12[v8 + 136] = *(uint32_t *)&v12[v39 + 136];
         v54 = (void *)*(v6 - 10);
         v13 = (void *)v6[6];
-        v14 = (*(v6 - 9) - (int)(uintptr_t)(v54)) >> 2;
-        if ( v14 > (v6[8] - (int)(uintptr_t)(v13)) >> 2 )
+        v14 = ((int32_t)(*(v6 - 9) - (int)(uintptr_t)(v54))) >> 2;
+        if ( v14 > ((int32_t)(v6[8] - (int)(uintptr_t)(v13))) >> 2 )
         {
           if ( v14 != 0 )
           {
@@ -1335,7 +1335,7 @@ void g4_std::vector_streaming_CModifierEmitt_65ba1f::M_insert_aux(int *a1, char 
         }
         else
         {
-          v60 = (v6[7] - (int)(uintptr_t)(v13)) >> 2;
+          v60 = ((int32_t)(v6[7] - (int)(uintptr_t)(v13))) >> 2;
           if ( v14 <= v60 )
           {
             if ( v14 != 0 )
@@ -1366,7 +1366,7 @@ void g4_std::vector_streaming_CModifierEmitt_65ba1f::M_insert_aux(int *a1, char 
               v7 = v45;
               v55 = (char *)(*(uint32_t *)&v12[v64 + 128] + ((v6[7] - v6[6]) & 0xFFFFFFFC));
             }
-            v15 = (*(uint32_t *)&v12[v64 + 132] - (int)(uintptr_t)(v55)) >> 2;
+            v15 = ((int32_t)(*(uint32_t *)&v12[v64 + 132] - (int)(uintptr_t)(v55))) >> 2;
             if ( v15 != 0 )
             {
               v43 = v7;
@@ -1672,10 +1672,10 @@ std::vector<glitch::streaming::SGeometricObject::Self> * g4_std::vector_streamin
     v3 = *(glitch::streaming::SGeometricObject::Self **)self;
     v4 = *((const glitch::streaming::SGeometricObject::Self **)a2 + 1);
     v5 = *(const glitch::streaming::SGeometricObject::Self **)a2;
-    v6 = ((int)(uintptr_t)(v4) - *(uint32_t *)a2) >> 4;
+    v6 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)a2)) >> 4;
     v31 = -1431655765 * v6;
     v36 = -1431655765 * v6;
-    if ( -1431655765 * v6 > (unsigned int)(-1431655765 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 4)) )
+    if ( -1431655765 * v6 > (unsigned int)(-1431655765 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 4)) )
     {
       if ( v31 != 0 )
       {
@@ -1890,7 +1890,7 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_range_insert_gnu_cxx_norm
   v7 = (((char *)a4 - (char *)a3)) >> 4;
   v52 = -1431655765 * v7;
   v57 = -1431655765 * v7;
-  if ( -1431655765 * v7 <= (unsigned int)(-1431655765 * ((*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(v6)) >> 4)) )
+  if ( -1431655765 * v7 <= (unsigned int)(-1431655765 * (((int32_t)(*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(v6))) >> 4)) )
   {
     v8 = (((char *)v6 - (char *)a2)) >> 4;
     v60 = -1431655765 * v8;
@@ -2009,7 +2009,7 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_range_insert_gnu_cxx_norm
     return;
   }
   v20 = *(glitch::streaming::SGeometricObject::Self **)a1;
-  v21 = -1431655765 * (((int)(uintptr_t)(v6) - *(uint32_t *)a1) >> 4);
+  v21 = -1431655765 * (((int32_t)((int)(uintptr_t)(v6) - *(uint32_t *)a1)) >> 4);
   if ( v52 > 89478485 - v21 )
     sub_1900180("vector::_M_range_insert");
   v22 = v52;
@@ -2115,7 +2115,7 @@ glitch::streaming::SGeometricObject::Self * g4_std::vector_streaming_SGeometricO
   const glitch::streaming::SGeometricObject::Self *i;
   glitch::streaming::SGeometricObject::Self *v9;
 
-  v4 = (*((uint32_t *)a4 + 1) - *(uint32_t *)a4) >> 4;
+  v4 = ((int32_t)(*((uint32_t *)a4 + 1) - *(uint32_t *)a4)) >> 4;
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = 0;
   *((uint32_t *)self + 2) = 0;
@@ -2573,7 +2573,7 @@ LABEL_102:
     {
       if ( v37 != nullptr )
       {
-        v28 = (*((uint32_t *)v38 + 1) - *(uint32_t *)v38) >> 4;
+        v28 = ((int32_t)(*((uint32_t *)v38 + 1) - *(uint32_t *)v38)) >> 4;
         *v37 = 0;
         v37[1] = 0;
         v37[2] = 0;
@@ -2614,7 +2614,7 @@ LABEL_102:
         }
         v37[1] = v39;
         v27 = v75;
-        v28 = (*((uint32_t *)v38 + 4) - *((uint32_t *)v38 + 3)) >> 4;
+        v28 = ((int32_t)(*((uint32_t *)v38 + 4) - *((uint32_t *)v38 + 3))) >> 4;
         *v75 = 0;
         v75[1] = 0;
         v75[2] = 0;
@@ -2815,10 +2815,10 @@ void g4_std::vector_streaming_SGeometricObje_8f68d5::M_fill_insert(uint32_t *a1,
   if ( a3 == 0 )
     return;
   v6 = a1[1];
-  if ( a3 > -1431655765 * ((a1[2] - v6) >> 4) )
+  if ( a3 > -1431655765 * (((int32_t)(a1[2] - v6)) >> 4) )
   {
     v7 = (glitch::streaming::SGeometricObject::Self *)*a1;
-    v8 = -1431655765 * ((v6 - *a1) >> 4);
+    v8 = -1431655765 * (((int32_t)(v6 - *a1)) >> 4);
     if ( a3 > 89478485 - v8 )
       sub_1900180("vector::_M_fill_insert");
     v9 = a3;
@@ -3023,12 +3023,12 @@ int g4_std::vector_streaming_SGeometricObje_8f68d5::M_check_len(std::vector<glit
   unsigned int v7;
 
   v3 = a2;
-  v4 = -1431655765 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 4);
+  v4 = -1431655765 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 4);
   if ( 89478485 - v4 < a2 )
     sub_1900180(a3);
   result = 89478485;
   if ( v4 >= a2 )
-    v3 = -1431655765 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 4);
+    v3 = -1431655765 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 4);
   v6 = __CFADD__(v4, v3);
   v7 = v4 + v3;
   if ( !v6 && v7 <= 0x5555555 )
@@ -3050,7 +3050,7 @@ int g4_std::vector_collada_ps_CParticleSyst_5b2ffd::Construct(int a1, int a2, st
   uint32_t *v9;
   uint32_t *v10;
 
-  v4 = (*((uint32_t *)a4 + 1) - *(uint32_t *)a4) >> 2;
+  v4 = ((int32_t)(*((uint32_t *)a4 + 1) - *(uint32_t *)a4)) >> 2;
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = 0;
   *((uint32_t *)self + 2) = 0;
@@ -4130,7 +4130,7 @@ LABEL_10:
               sub_8B1B00(v21);
             v22 = 0;
             v23 = 0;
-            v24 = (*((uint32_t *)v4 + 7) - *((uint32_t *)v4 + 6)) >> 3;
+            v24 = ((int32_t)(*((uint32_t *)v4 + 7) - *((uint32_t *)v4 + 6))) >> 3;
             *v153 = 0;
             v153[1] = 0;
             v153[2] = 0;
@@ -4429,7 +4429,7 @@ LABEL_10:
           if ( !v15 )
             sub_8B1B00(v93);
           v94 = 0;
-          v95 = (v170[7] - v170[6]) >> 3;
+          v95 = ((int32_t)(v170[7] - v170[6])) >> 3;
           v157 = 0;
           *v151 = 0;
           v151[1] = 0;
@@ -4753,10 +4753,10 @@ std::vector<glitch::collada::ps::CParticleSystemStripBaker::SSnapshot> * g4_std:
     v27 = *(uint8_t **)self;
     v3 = *((uint32_t **)a2 + 1);
     v4 = *(uint32_t **)a2;
-    v5 = ((int)(uintptr_t)(v3) - *(uint32_t *)a2) >> 2;
+    v5 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)a2)) >> 2;
     v30 = 954437177 * v5;
     v25 = 954437177 * v5;
-    if ( 954437177 * v5 > (unsigned int)(954437177 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 2)) )
+    if ( 954437177 * v5 > (unsigned int)(954437177 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 2)) )
     {
       if ( v30 != 0 )
       {
@@ -7118,7 +7118,7 @@ void g4_std::vector_CKdTree_pair_unsigned_in_6b1645::M_insert_aux(int a1, uint32
     return;
   }
   v9 = *(uint8_t **)a1;
-  v10 = ((int)(uintptr_t)(v3) - *(uint32_t *)a1) >> 3;
+  v10 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)a1)) >> 3;
   if ( v10 != 0 )
   {
     v11 = 2 * v10;
@@ -7153,7 +7153,7 @@ LABEL_11:
     *((uint32_t *)v21 + 1) = v14;
   }
   v15 = 0;
-  v16 = ((int)(uintptr_t)(src) - *(uint32_t *)a1) >> 3;
+  v16 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 3;
   if ( v16 != 0 )
   {
     v15 = 8 * v16;
@@ -7163,7 +7163,7 @@ LABEL_11:
   }
   v17 = &dest[v15 + 8];
   v18 = 0;
-  v19 = (*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src)) >> 3;
+  v19 = ((int32_t)(*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src))) >> 3;
   if ( v19 != 0 )
   {
     v18 = 8 * v19;
@@ -9381,10 +9381,10 @@ std::vector<glitch::core::vector3d<float>> * g4_std::vector_vector3d_float_e112f
   {
     v3 = *(uint32_t **)a2;
     v27 = *((uint32_t **)a2 + 1);
-    v30 = ((int)(uintptr_t)(v27) - *(uint32_t *)a2) >> 2;
+    v30 = ((int32_t)((int)(uintptr_t)(v27) - *(uint32_t *)a2)) >> 2;
     v32 = -1431655765 * v30;
     v4 = *(uint32_t **)self;
-    v5 = -1431655765 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 2);
+    v5 = -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 2);
     if ( -1431655765 * v30 > v5 )
     {
       if ( v32 != 0 )
@@ -9536,7 +9536,7 @@ LABEL_45:
     }
     else
     {
-      v13 = -1431655765 * (((int)(uintptr_t)(v27) - *(uint32_t *)a2) >> 2);
+      v13 = -1431655765 * (((int32_t)((int)(uintptr_t)(v27) - *(uint32_t *)a2)) >> 2);
     }
     do
     {
@@ -10203,7 +10203,7 @@ int g4_std::vector_util_SDimensionArrayId_80788b::M_insert_aux(int a1, char *a2,
     return v25;
   }
   v11 = *(char **)a1;
-  v12 = -1431655765 * (((int)(uintptr_t)(v3) - *(uint32_t *)a1) >> 2);
+  v12 = -1431655765 * (((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)a1)) >> 2);
   if ( v12 != 0 )
   {
     v13 = 2 * v12;
@@ -10672,7 +10672,7 @@ g4_m128_lane<int32_t>(v116, 0) = 36 * a3;
       v108 = v13;
       v107 = v14;
       sub_EA07F0((uint32_t *)LODWORD(v119),g4_m128_lane<int32_t>(v130, 0),g4_m128_lane<int32_t>(v130, 0));
-      v67 = 954437177 * ((LODWORD(v119) - (int)(uintptr_t)(a2)) >> 2);
+      v67 = 954437177 * (((int32_t)(LODWORD(v119) - (int)(uintptr_t)(a2))) >> 2);
       a1[1] += 36 * a3;
 g4_m128_lane<int32_t>(v129, 0) = v67;
 g4_m128_raw(v68) = v112;
@@ -12140,11 +12140,11 @@ std::vector<glitch::scene::SAtlasArray::SItem> * g4_std::vector_scene_SAtlasArra
   {
     v3 = *(int **)a2;
     v30 = *((int **)a2 + 1);
-    v4 = ((int)(uintptr_t)(v30) - *(uint32_t *)a2) >> 2;
+    v4 = ((int32_t)((int)(uintptr_t)(v30) - *(uint32_t *)a2)) >> 2;
     v28 = -1431655765 * v4;
     v32 = -1431655765 * v4;
     v5 = *(int **)self;
-    if ( -1431655765 * v4 > (unsigned int)(-1431655765 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 2)) )
+    if ( -1431655765 * v4 > (unsigned int)(-1431655765 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 2)) )
     {
       if ( v28 != 0 )
       {
@@ -12593,7 +12593,7 @@ LABEL_105:
     return;
   }
   v25 = *(std::vector<glitch::scene::SAtlasArray::SItem> **)a1;
-  v26 = -858993459 * ((v3 - *(uint32_t *)a1) >> 2);
+  v26 = -858993459 * (((int32_t)(v3 - *(uint32_t *)a1)) >> 2);
   if ( v26 == 0 )
   {
     v27 = 1;
@@ -12640,7 +12640,7 @@ LABEL_45:
       {
         v7 = (int)(uintptr_t)(v63);
         v5 = v71;
-        v31 = (*((uint32_t *)v63 + 1) - *(uint32_t *)v63) >> 2;
+        v31 = ((int32_t)(*((uint32_t *)v63 + 1) - *(uint32_t *)v63)) >> 2;
         *(uint32_t *)v71 = 0;
         *((uint32_t *)v71 + 1) = 0;
         *((uint32_t *)v71 + 2) = 0;
@@ -12705,7 +12705,7 @@ LABEL_45:
       {
         v7 = (int)(uintptr_t)(v61);
         v5 = v64;
-        v39 = (*((uint32_t *)v61 + 1) - *(uint32_t *)v61) >> 2;
+        v39 = ((int32_t)(*((uint32_t *)v61 + 1) - *(uint32_t *)v61)) >> 2;
         *(uint32_t *)v64 = 0;
         *((uint32_t *)v64 + 1) = 0;
         *((uint32_t *)v64 + 2) = 0;
@@ -15082,7 +15082,7 @@ LABEL_69:
         v118 = v188;
         v119 = 0;
         v187 = 0;
-        v120 = (*((uint32_t *)v184 + 1) - *(uint32_t *)v184) >> 2;
+        v120 = ((int32_t)(*((uint32_t *)v184 + 1) - *(uint32_t *)v184)) >> 2;
         *(uint32_t *)v188 = 0;
         *(uint32_t *)(v118 + 4) = 0;
         *(uint32_t *)(v118 + 8) = 0;
@@ -15176,7 +15176,7 @@ g4_m128_lane<int32_t>(v189, 0) += 36;
         v144 = v184;
         v145 = v188;
         v187 = 0;
-        v146 = (*((uint32_t *)v184 + 1) - *(uint32_t *)v184) >> 2;
+        v146 = ((int32_t)(*((uint32_t *)v184 + 1) - *(uint32_t *)v184)) >> 2;
         *(uint32_t *)v188 = 0;
         *(uint32_t *)(v145 + 4) = 0;
         *(uint32_t *)(v145 + 8) = 0;

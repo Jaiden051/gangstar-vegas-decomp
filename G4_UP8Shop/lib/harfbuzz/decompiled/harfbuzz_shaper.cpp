@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "harfbuzz_shaper.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_12b02b0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_12b02b0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_12de350(void);
@@ -4888,29 +4895,7 @@ int hb_font_get_glyph_from_name(int a1, char *s, size_t a3, uint32_t *a4)
 // ----------------------------------------------------------------------------
 int hb_font_get_glyph_advance_for_direction(int a1, int a2, int a3, int *a4, int *a5)
 {
-  int result;
-
-  if ( (a3 & 0xFFFFFFFE) == 4 )
-  {
-    result = (*(int (**)(int, uint32_t, int, uint32_t))(*(uint32_t *)(a1 + 72) + 52))(
-               a1,
-               *(uint32_t *)(a1 + 76),
-               a2,
-               *(uint32_t *)(*(uint32_t *)(a1 + 72) + 96));
-    *a4 = result;
-    *a5 = 0;
-  }
-  else
-  {
-    *a4 = 0;
-    result = (*(int (**)(int, uint32_t, int, uint32_t))(*(uint32_t *)(a1 + 72) + 56))(
-               a1,
-               *(uint32_t *)(a1 + 76),
-               a2,
-               *(uint32_t *)(*(uint32_t *)(a1 + 72) + 100));
-    *a5 = result;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_12b02b0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -7767,7 +7752,7 @@ LABEL_4:
   if ( *((uint8_t *)a2 + 16) != 0 )
     goto LABEL_22;
   v6 = v19 - (char *)s;
-  if ( v19 - (char *)s > *((uint32_t *)a2 + 2) - (int)(uintptr_t)(s) )
+  if ( v19 - (char *)s > (int32_t)(*((uint32_t *)a2 + 2) - (int)(uintptr_t)(s)) )
     goto LABEL_22;
   memset(s, 0, v19 - (char *)s);
   v7 = *((uint32_t *)a2 + 3);
@@ -7788,7 +7773,7 @@ LABEL_4:
       "this->start <= (char *) &obj && (char *) &obj <= this->head && (char *) &obj + size >= this->head");
     v9 = *((char **)a2 + 3);
   }
-  if ( *((uint8_t *)a2 + 16) != 0 || v19 - v9 > *((uint32_t *)a2 + 2) - (int)(uintptr_t)(v9) )
+  if ( *((uint8_t *)a2 + 16) != 0 || v19 - v9 > (int32_t)(*((uint32_t *)a2 + 2) - (int)(uintptr_t)(v9)) )
   {
 LABEL_22:
     *((uint8_t *)a2 + 16) = 1;
@@ -7821,7 +7806,7 @@ LABEL_28:
   if ( v8 > v12 || v12 > v13 )
     goto LABEL_28;
 LABEL_17:
-  if ( *((uint8_t *)a2 + 16) != 0 || v20 - v12 > *((uint32_t *)a2 + 2) - (int)(uintptr_t)(v12) )
+  if ( *((uint8_t *)a2 + 16) != 0 || v20 - v12 > (int32_t)(*((uint32_t *)a2 + 2) - (int)(uintptr_t)(v12)) )
     goto LABEL_22;
   v18 = v20 - v12;
   memset(v12, 0, v20 - v12);
@@ -7893,7 +7878,7 @@ int OT::CoverageFormat2::serialize(uint8_t *a1, int a2, unsigned int *a3, unsign
       "this->start <= (char *) &obj && (char *) &obj <= this->head && (char *) &obj + size >= this->head");
     s = *(uint8_t **)(a2 + 12);
   }
-  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(n = v4 - s) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s) )
+  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(n = v4 - s) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s)) )
   {
 LABEL_40:
     result = 0;
@@ -7967,7 +7952,7 @@ LABEL_18:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_40;
   v17 = v15 - v16;
-  if ( v17 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v16) )
+  if ( v17 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v16)) )
     goto LABEL_40;
   memset(v16, 0, v17);
   v18 = *(uint32_t *)(a2 + 12);
@@ -8117,7 +8102,7 @@ LABEL_6:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_39;
   v6 = v28 - s;
-  if ( v28 - s > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s) )
+  if ( v28 - s > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s)) )
     goto LABEL_39;
   memset(s, 0, v28 - s);
   v7 = *(uint32_t *)(a2 + 12);
@@ -8180,7 +8165,7 @@ LABEL_19:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_39;
   v12 = a1 + 4 - v11;
-  if ( v12 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v11) )
+  if ( v12 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v11)) )
     goto LABEL_39;
   memset(v11, 0, a1 + 4 - v11);
   v13 = *(uint32_t *)(a2 + 12);
@@ -8207,7 +8192,7 @@ LABEL_29:
       "this->start < (char *) &obj && (char *) &obj <= this->head && (char *) &obj + size >= this->head");
     v15 = *(uint8_t **)(a2 + 12);
   }
-  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(n = v16 - (uint32_t)(uintptr_t)(v15)) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v15) )
+  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(n = v16 - (uint32_t)(uintptr_t)(v15)) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v15)) )
   {
 LABEL_39:
     *(uint8_t *)(a2 + 16) = 1;
@@ -8328,7 +8313,7 @@ LABEL_4:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_65;
   n = v42 - (uint32_t)(uintptr_t)(s);
-  if ( (int)(v42 - (uint32_t)(uintptr_t)(s)) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s) )
+  if ( (int)(v42 - (uint32_t)(uintptr_t)(s)) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s)) )
     goto LABEL_65;
   v39 = v6;
   memset(s, 0, n);
@@ -8350,7 +8335,7 @@ LABEL_4:
     v9 = *(void **)(a2 + 12);
     v10 = v39;
   }
-  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(v43 = v42 - (uint32_t)(uintptr_t)(v9)) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v9) )
+  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(v43 = v42 - (uint32_t)(uintptr_t)(v9)) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v9)) )
   {
 LABEL_65:
     *(uint8_t *)(v5 + 16) = 1;
@@ -8388,7 +8373,7 @@ LABEL_17:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_65;
   v45 = v44 - (uint32_t)(uintptr_t)(v13);
-  if ( v45 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v13) )
+  if ( v45 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v13)) )
     goto LABEL_65;
   v41 = v12;
   memset(v13, 0, v45);
@@ -8452,7 +8437,7 @@ LABEL_32:
   if ( *(uint8_t *)(v5 + 16) != 0 )
     goto LABEL_65;
   v20 = v54 - v19;
-  if ( v54 - v19 > *(uint32_t *)(v5 + 8) - (int)(uintptr_t)(v19) )
+  if ( v54 - v19 > (int32_t)(*(uint32_t *)(v5 + 8) - (int)(uintptr_t)(v19)) )
     goto LABEL_65;
   memset(v19, 0, v54 - v19);
   v21 = *(uint32_t *)(v5 + 12);
@@ -8516,7 +8501,7 @@ LABEL_45:
   if ( *(uint8_t *)(v5 + 16) != 0 )
     goto LABEL_65;
   v26 = v53 + 4 - v25;
-  if ( v26 > *(uint32_t *)(v5 + 8) - (int)(uintptr_t)(v25) )
+  if ( v26 > (int32_t)(*(uint32_t *)(v5 + 8) - (int)(uintptr_t)(v25)) )
     goto LABEL_65;
   memset(v25, 0, v53 + 4 - v25);
   v27 = *(uint32_t *)(v5 + 12);
@@ -8545,7 +8530,7 @@ LABEL_55:
   if ( *(uint8_t *)(v5 + 16) != 0 )
     goto LABEL_65;
   v30 = v29 - (uint32_t)(uintptr_t)(v28);
-  if ( v30 > *(uint32_t *)(v5 + 8) - (int)(uintptr_t)(v28) )
+  if ( v30 > (int32_t)(*(uint32_t *)(v5 + 8) - (int)(uintptr_t)(v28)) )
     goto LABEL_65;
   memset(v28, 0, v30);
   v31 = *(uint32_t *)(v5 + 12);
@@ -8616,7 +8601,7 @@ int OT::SingleSubst::serialize(uint8_t *a1, int a2, int a3, int a4, unsigned int
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_16;
   v7 = a1 + 2 - s;
-  if ( v7 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s) )
+  if ( v7 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s)) )
     goto LABEL_16;
   memset(s, 0, a1 + 2 - s);
   v8 = *(uint32_t *)(a2 + 12);
@@ -8651,7 +8636,7 @@ LABEL_11:
     if ( *(uint8_t *)(a2 + 16) == 0 )
     {
       v16 = v5 + 6 - v10;
-      if ( v16 <= *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v10) )
+      if ( v16 <= (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v10)) )
       {
         memset(v10, 0, v5 + 6 - v10);
         v17 = *(uint32_t *)(a2 + 12);
@@ -8774,7 +8759,7 @@ int OT::Ligature::serialize(unsigned int a1, int a2, int16_t a3, unsigned int *a
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_34;
 LABEL_5:
-  if ( (int)(v26 - (uint32_t)(uintptr_t)(s)) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s) )
+  if ( (int)(v26 - (uint32_t)(uintptr_t)(s)) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s)) )
     goto LABEL_34;
   v22 = v26 - (uint32_t)(uintptr_t)(s);
   memset(s, 0, v26 - (uint32_t)(uintptr_t)(s));
@@ -8794,7 +8779,7 @@ LABEL_5:
     v8 = *(void **)(a2 + 12);
     v7 = a1 + 2;
   }
-  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(n = v26 - (uint32_t)(uintptr_t)(v8)) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v8) )
+  if ( *(uint8_t *)(a2 + 16) != 0 || (int)(n = v26 - (uint32_t)(uintptr_t)(v8)) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v8)) )
   {
 LABEL_34:
     *(uint8_t *)(a2 + 16) = 1;
@@ -8837,7 +8822,7 @@ LABEL_20:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_34;
   v16 = v15 - (uint32_t)(uintptr_t)(v14);
-  if ( v16 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v14) )
+  if ( v16 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v14)) )
     goto LABEL_34;
   v24 = v10;
   memset(v14, 0, v16);
@@ -8915,7 +8900,7 @@ int OT::LigatureSet::serialize(uint8_t *a1, int a2, unsigned int *a3, unsigned i
   if ( *(uint8_t *)(a2 + 16) == 0 )
   {
     v8 = v6 - v7;
-    if ( v6 - v7 <= *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v7) )
+    if ( v6 - v7 <= (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v7)) )
     {
       memset(v7, 0, v6 - v7);
       v9 = *(uint32_t *)(a2 + 12);
@@ -8936,7 +8921,7 @@ int OT::LigatureSet::serialize(uint8_t *a1, int a2, unsigned int *a3, unsigned i
       if ( *(uint8_t *)(a2 + 16) == 0 )
       {
         v11 = v6 - v10;
-        if ( v11 <= *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v10) )
+        if ( v11 <= (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v10)) )
         {
           memset(v10, 0, v11);
           v12 = *(uint32_t *)(a2 + 12);
@@ -8962,7 +8947,7 @@ int OT::LigatureSet::serialize(uint8_t *a1, int a2, unsigned int *a3, unsigned i
           if ( *(uint8_t *)(a2 + 16) == 0 )
           {
             v16 = v14 - v15;
-            if ( v16 <= *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v15) )
+            if ( v16 <= (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v15)) )
             {
               memset(v15, 0, v16);
               v17 = *(uint32_t *)(a2 + 12);
@@ -9069,7 +9054,7 @@ int OT::LigatureSubstFormat1::serialize(uint8_t *a1, int a2, unsigned int *a3, u
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_33;
   v10 = v8 - s;
-  if ( v8 - s > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s) )
+  if ( v8 - s > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(s)) )
     goto LABEL_33;
   memset(s, 0, v8 - s);
   v11 = *(uint32_t *)(a2 + 12);
@@ -9091,7 +9076,7 @@ int OT::LigatureSubstFormat1::serialize(uint8_t *a1, int a2, unsigned int *a3, u
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_33;
   n = v8 - v12;
-  if ( n > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v12) )
+  if ( n > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v12)) )
     goto LABEL_33;
   memset(v12, 0, n);
   v14 = *(uint32_t *)(a2 + 12);
@@ -9117,7 +9102,7 @@ int OT::LigatureSubstFormat1::serialize(uint8_t *a1, int a2, unsigned int *a3, u
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_33;
   v17 = v15 - (uint32_t)(uintptr_t)(v16);
-  if ( v17 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v16) )
+  if ( v17 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v16)) )
     goto LABEL_33;
   memset(v16, 0, v17);
   v18 = *(uint32_t *)(a2 + 12);
@@ -9184,7 +9169,7 @@ LABEL_45:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_33;
   v28 = v48 - v27;
-  if ( v48 - v27 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v27) )
+  if ( v48 - v27 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v27)) )
     goto LABEL_33;
   memset(v27, 0, v48 - v27);
   v29 = *(uint32_t *)(a2 + 12);
@@ -9246,7 +9231,7 @@ LABEL_53:
       "this->start <= (char *) &obj && (char *) &obj <= this->head && (char *) &obj + size >= this->head");
     v24 = *(uint8_t **)(a2 + 12);
   }
-  if ( *(uint8_t *)(a2 + 16) != 0 || (v33 = v47 + 4 - v24) > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v24) )
+  if ( *(uint8_t *)(a2 + 16) != 0 || (v33 = v47 + 4 - v24) > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v24)) )
   {
 LABEL_33:
     *(uint8_t *)(a2 + 16) = 1;
@@ -9279,7 +9264,7 @@ LABEL_67:
   if ( *(uint8_t *)(a2 + 16) != 0 )
     goto LABEL_33;
   v37 = v36 - (uint32_t)(uintptr_t)(v35);
-  if ( v37 > *(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v35) )
+  if ( v37 > (int32_t)(*(uint32_t *)(a2 + 8) - (int)(uintptr_t)(v35)) )
     goto LABEL_33;
   memset(v35, 0, v37);
   v38 = *(uint32_t *)(a2 + 12);
@@ -13969,7 +13954,7 @@ int OT::LigGlyph::get_lig_carets(uint8_t *a1, uint32_t *a2, int a3, int a4, unsi
                 v29 = v55[16];
               }
               v49 = v9;
-              v58 = v57 / v29;
+              v58 = v57 / (int32_t)v29;
               HIDWORD(v30) = a2[17];
               LODWORD(v30) = (uint16_t)(v12[5] + (v12[4] << 8));
               v31 = &v12[v30];
@@ -15797,7 +15782,7 @@ int OT::ValueFormat::apply_value(uint8_t *a1, hb_font_t *a2, int a3, int a4, uin
       v24 = v39[16];
       v6 = a2;
     }
-    a6[2] = v42 + v37 / v24;
+    a6[2] = v42 + v37 / (int32_t)v24;
     v8 = a5 + 2;
     if ( (v9 & 2) == 0 )
       goto LABEL_4;
@@ -15824,7 +15809,7 @@ LABEL_4:
           v6 = v26;
           v11 = v43[16];
         }
-        *a6 = v45 + v33 / v11;
+        *a6 = v45 + v33 / (int32_t)v11;
       }
       v8 += 2;
     }
@@ -15943,7 +15928,7 @@ LABEL_4:
     v23 = v38[16];
     v6 = v29;
   }
-  a6[3] = v41 + v36 / v23;
+  a6[3] = v41 + v36 / (int32_t)v23;
   v8 += 2;
   goto LABEL_4;
 }
@@ -16132,7 +16117,7 @@ LABEL_25:
           sub_12C4650(v49);
           v22 = v49[16];
         }
-        v23 = v39 / v22;
+        v23 = v39 / (int32_t)v22;
       }
       *a4 = v23;
       if ( v42 != 0 || (LODWORD(v5) = v54, v44 == 0) )
@@ -16152,7 +16137,7 @@ LABEL_25:
           v33 = v52[16];
           v32 = v34;
         }
-        v5 = v32 / v33;
+        v5 = v32 / (int32_t)v33;
       }
       *a5 = v5;
       break;
@@ -16179,7 +16164,7 @@ LABEL_25:
         sub_12C4650(v47);
         v18 = v47[16];
       }
-      *a5 = v41 / v18;
+      *a5 = v41 / (int32_t)v18;
       HIDWORD(v19) = *((uint32_t *)a2 + 16);
       if ( HIDWORD(v19) != 0 )
       {
@@ -16218,7 +16203,7 @@ LABEL_25:
         sub_12C4650(v45);
         v6 = v45[16];
       }
-      *a4 = v40 / v6;
+      *a4 = v40 / (int32_t)v6;
       v50 = *((uint32_t **)a2 + 13);
       v7 = *((uint8_t *)self + 5) + (*((uint8_t *)self + 4) << 8);
       v8 = *((uint32_t *)a2 + 15);
@@ -16234,7 +16219,7 @@ LABEL_25:
         v12 = v50[16];
         v11 = v13;
       }
-      v5 = v11 / v12;
+      v5 = v11 / (int32_t)v12;
       *a5 = v5;
       break;
     default:

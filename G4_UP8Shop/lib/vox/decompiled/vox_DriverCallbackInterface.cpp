@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DriverCallbackInterface.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fff020(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackInterface::Update  (binary VA: 0xffe720)
 // Original: vox::DriverCallbackInterface::Update
@@ -16,21 +21,7 @@ void vox::DriverCallbackInterface::Update()
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::DestroyDriverSource(vox::DriverCallbackInterface::Self *self, vox::DriverSourceInterface::Self *a2)
 {
-  vox::MiniBusManager::Self *Instance;
-  vox::VoxThread::Self *v3;
-  int CurThreadId;
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v3);
-  sub_BA06A0();
-  if ( a2 != nullptr )
-  {
-    Instance = vox::MiniBusManager::GetInstance();
-    if ( Instance != nullptr )
-      vox::MiniBusManager::DetachDataGeneratorFromBus(Instance, (int)(uintptr_t)(a2) + 8);
-    (**(void (***)(vox::DriverSourceInterface::Self *, int))a2)(a2, CurThreadId);
-    VoxFreeInternal(a2);
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff020)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -407,8 +398,8 @@ int vox::DriverCallbackInterface::FillBuffer(vox::DriverCallbackInterface::Self 
     *((uint32_t *)self + 42),
     *((uint32_t *)self + 43),
     *((uint32_t *)self + 44),
-    v13[0],
-    v13[1],
+    COERCE_FLOAT(v13[0]),
+    COERCE_FLOAT(v13[1]),
     v13[2],
     v13[3],
     v13[4],

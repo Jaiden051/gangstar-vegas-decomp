@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part09.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1ae8b20(void);
+
 // ----------------------------------------------------------------------------
 // Function: addTriangle  (binary VA: 0x1add6a0)
 // Original: addTriangle
@@ -787,7 +792,7 @@ LABEL_12:
     result = a1;
     ++v40;
   }
-  while ( *((uint32_t *)a1 + 7) > v40 );
+  while ( (int32_t)(*((uint32_t *)a1 + 7)) > v40 );
   return result;
 }
 
@@ -797,146 +802,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int * hkTjunctionDetector::createSimpleMeshFromGeometry(hkTjunctionDetector::Self *self)
 {
-  hkTjunctionDetector::Self *v1;
-  uint32_t *address;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v15; // kr00_4
-  int savedregs;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint32_t _g4_t_v25[6];
-  typedef hkArrayUtil::Self *_g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v19)) > _g4_s3 ? (16u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v20)) > _g4_s4 ? (16u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v21)) > _g4_s5 ? (20u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v22)) > _g4_s6 ? (20u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v23)) > _g4_s7 ? (20u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v24)) > _g4_s8 ? (24u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v25)) > _g4_s9 ? (28u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v26)) > _g4_s10 ? (52u + sizeof(_g4_t_v26)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-
-  v26 = (hkArrayUtil::Self *)&self;
-  v1 = self;
-  address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  v20 = (int *)(*(int (**)(uint32_t, int, int, int, int, int, int, int, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(**(uint32_t **)(*address + 44) + 8))(
-                 *(uint32_t *)(*address + 44),
-                 68,
-                 v16,
-                 v17,
-                 v18,
-                 v19,
-                 v21,
-                 v24,
-                 v25[0],
-                 v25[1],
-                 v25[2],
-                 v25[3],
-                 v25[4],
-                 v25[5]);
-  hkpSimpleMeshShape::Construct((hkpSimpleMeshShape::Self *)v20, hkConvexShapeDefaultRadius);
-  v3 = v20[8];
-  v4 = *((uint32_t *)v1 + 3);
-  if ( (v3 & 0x3FFFFFFF) < v4 )
-  {
-    if ( v3 >= 0 )
-      (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v20[6],
-        16 * v3);
-    v25[0] = 16 * *((uint32_t *)v1 + 3);
-    v5 = (*(int (**)(uint32_t *, uint32_t *))(hkContainerHeapAllocator::s_alloc + 16))(
-           (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-           v25);
-    v15 = v25[0];
-    v20[6] = v5;
-    v20[8] = v15 / 16;
-    v22 = *((uint32_t *)v1 + 3);
-    v4 = v22;
-  }
-  else
-  {
-    v22 = *((uint32_t *)v1 + 3);
-    v5 = v20[6];
-  }
-  v20[7] = v4;
-  v6 = 0;
-  v7 = 16 * v4;
-  v8 = *((uint32_t *)v1 + 2);
-  if ( v22 > 0 )
-  {
-    do
-    {
-      *(uint32_t *)(v5 + v6) = *(uint32_t *)(v8 + v6);
-      *(uint32_t *)(v5 + v6 + 4) = *(uint32_t *)(v8 + v6 + 4);
-      *(uint32_t *)(v5 + v6 + 8) = *(uint32_t *)(v8 + v6 + 8);
-      *(uint32_t *)(v5 + v6 + 12) = *(uint32_t *)(v8 + v6 + 12);
-      v6 += 16;
-    }
-    while ( v6 != v7 );
-  }
-  v9 = *((uint32_t *)v1 + 6);
-  v10 = v20[11] & 0x3FFFFFFF;
-  if ( v9 > v10 )
-  {
-    v11 = 2 * v10;
-    savedregs = 16;
-    v26 = (hkArrayUtil::Self *)&v24;
-    if ( v11 < v9 )
-      v11 = v9;
-    hkArrayUtil::reserve(v26, (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc, v20 + 9, v11, savedregs);
-  }
-  v20[10] = v9;
-  if ( *((int *)v1 + 6) > 0 )
-  {
-    v23 = 0;
-    v12 = 0;
-    do
-    {
-      v13 = 16 * v12;
-      ++v23;
-      *(uint32_t *)(v20[9] + v13) = *(uint32_t *)(*((uint32_t *)v1 + 5) + v13);
-      *(uint32_t *)(v20[9] + v13 + 4) = *(uint32_t *)(*((uint32_t *)v1 + 5) + v13 + 4);
-      *(uint32_t *)(v20[9] + v13 + 8) = *(uint32_t *)(*((uint32_t *)v1 + 5) + v13 + 8);
-      v12 = v23;
-    }
-    while ( *((uint32_t *)v1 + 6) > v23 );
-  }
-  return v20;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1ae8b20)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -994,7 +860,7 @@ hkpSimpleMeshShape::Self * hkTjunctionDetector::detect(hkTjunctionDetector::Self
       result = (hkpSimpleMeshShape::Self *)hkcdTriangleUtil::isDegenerate(v8, (float *)(*((uint32_t *)a1 + 2) + v7), v25, v27);
       if ( result == nullptr )
         break;
-      if ( *((uint32_t *)a1 + 6) <= ++v5 )
+      if ( (int32_t)(*((uint32_t *)a1 + 6)) <= ++v5 )
         return result;
     }
     v9 = nullptr;
@@ -4377,7 +4243,7 @@ int hkPoweredChain_CalculateVelocities(int a1, int a2, int a3)
       *(uint32_t *)(v17 + 28) = 0;
       result = v27;
     }
-    while ( v27 < *(uint32_t *)(a2 + 4) );
+    while ( v27 < (int32_t)*(uint32_t *)(a2 + 4) );
   }
   return result;
 }
@@ -4527,7 +4393,7 @@ void hkPoweredChain_SolveConstraintMatrix_ComputeVectorG(uint32_t *a1, uint32_t 
       v15 = v3[7] - v15;
       hkMatrix6fSetMulV(i + 8, v4, &v8);
       v2 = v5 + 1;
-      if ( v5 + 1 >= a1[1] )
+      if ( v5 + 1 >= (int32_t)a1[1] )
         break;
     }
   }

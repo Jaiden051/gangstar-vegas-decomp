@@ -210,7 +210,7 @@ void gameswf::ASRectangle::init(int a1)
   }
   v6 = 0.0;
   v1[10] = v2;
-  if ( *(uint32_t *)(a1 + 16) > v5 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v5 )
   {
     v12 = v3;
     v10 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v5)));
@@ -221,7 +221,7 @@ void gameswf::ASRectangle::init(int a1)
   }
   v1[12] = v6;
   v7 = 0.0;
-  if ( *(uint32_t *)(a1 + 16) > v5 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v5 )
   {
     v9 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v5)));
     v5 = v4;
@@ -230,7 +230,7 @@ void gameswf::ASRectangle::init(int a1)
   }
   v1[11] = v2 + v7;
   v8 = 0.0;
-  if ( *(uint32_t *)(a1 + 16) > v5 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v5 )
     v8 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v5)));
   v1[13] = v6 + v8;
 }

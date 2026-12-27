@@ -252,7 +252,7 @@ int gameswf::glyph_texture_cache::add_glyph_region(gameswf::TextureCache::Self *
       FT_Bitmap_Convert(**((uint32_t **)a1 + 20), *(uint32_t *)(a3 + 84) + 76, v109, 1);
       v101 = (int *)(v109);
       v35 = v109[0] * v109[1];
-      if ( v109[0] * v109[1] > 0 )
+      if ( (int32_t)(v109[0] * v109[1]) > 0 )
       {
         v36 = 0;
         do
@@ -334,7 +334,7 @@ int gameswf::glyph_texture_cache::add_glyph_region(gameswf::TextureCache::Self *
 LABEL_23:
               *v19 = (uint32_t)(uintptr_t)(v86);
               v20 = *(uint32_t *)(*((uint32_t *)a1 + 13) + 16);
-              v21 = ((int)(uintptr_t)(v86) - *((uint32_t *)a1 + 4)) >> 4;
+              v21 = ((int32_t)((int)(uintptr_t)(v86) - *((uint32_t *)a1 + 4))) >> 4;
               v22 = (float)(16 * (v21 & ((v20 >> 4) - 1)));
               v23 = *((uint32_t *)a1 + 14);
               v84 = v23;
@@ -772,7 +772,7 @@ LABEL_13:
           {
             v15 = 16 * *(uint32_t *)(v14 + 12);
             v16 = *(int *)(*((uint32_t *)a1 + 13) + 16) >> 4;
-            v17 = (v14 - *((uint32_t *)a1 + 4)) >> 4;
+            v17 = ((int32_t)(v14 - *((uint32_t *)a1 + 4))) >> 4;
             v18 = 16 * *(uint32_t *)(v14 + 8);
             v19 = (float)(16 * (v17 & (v16 - 1)));
             *a6 = v19;

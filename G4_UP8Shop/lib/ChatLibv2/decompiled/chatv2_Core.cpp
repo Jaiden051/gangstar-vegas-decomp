@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "chatv2_Core.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1238ce0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_12333a0(void);
+extern "C" void g4r_1235160(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_12333a0(void);
+extern "C" void g4r_1235160(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/ChatLibv2/decompiled/chatv2_Core.cpp
 // Library: ChatLibv2 | Module: chatv2_Core
@@ -327,7 +341,7 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
     sub_122F6C0((int *)&v56, "avatar", &dword_213B814, v58);
     glwebtools::Codec::EncodeUrlRFC3986(a2 + 8, &v43);
     v11 = v43 - 3;
-    if ( v43 - 3 != dword_213B808 && __sync_fetch_and_add(v43 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v43 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v43 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v11);
   }
   v44 = nullptr;
@@ -1426,47 +1440,7 @@ chatv2::Core::ChatLibEngine::Self * chatv2::Core::ChatLibEngine::GetResponse(cha
 // ----------------------------------------------------------------------------
 chatv2::Core::ChatLibEngine::Self * chatv2::Core::ChatLibEngine::GetRequestFactory(chatv2::Core::ChatLibEngine::Self *self, int a2)
 {
-  chatv2::Core::ChatLibEngine::Self *v2;
-  volatile int32_t *v3;
-  bool v4;
-  volatile int32_t *v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef volatile int32_t *_g4_t_v9;
-  typedef chatv2::Core::ChatLibEngine::Self **_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v8)) > _g4_s1 ? (32u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v9)) > _g4_s2 ? (36u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v10)) > _g4_s3 ? (56u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 56u);
-
-  v2 = self;
-  v10 = &self;
-  v7 = a2 + 20;
-  chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v8);
-  *(uint32_t *)v2 = v8;
-  v3 = v9;
-  v4 = v9 == nullptr;
-  *((uint32_t *)v2 + 1) = (uint32_t)(uintptr_t)(v9);
-  if ( !v4 )
-  {
-    __sync_add_and_fetch(v3 + 1, 1);
-    v5 = v9;
-    if ( v9 != nullptr && __sync_fetch_and_add(v9 + 1, 0xFFFFFFFF) == 1 )
-    {
-      G4_VCALL<void>(v5, 8, v7);
-      if ( __sync_fetch_and_add(v5 + 2, 0xFFFFFFFF) == 1 )
-        G4_VCALL<void>(v5, 12);
-    }
-  }
-  return v2;
+  return (chatv2::Core::ChatLibEngine::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12333a0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3005,316 +2979,7 @@ void chatv2::Core::ChatLibEngine::AddServerResponse(int a1, int *a2)
 // ----------------------------------------------------------------------------
 int chatv2::Core::ChatLibEngine::AddClientResponse(int a1, int *a2)
 {
-  int result;
-  size_t v3;
-  char v4;
-  int v5;
-  size_t v6;
-  uint8_t *v7;
-  char v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  size_t v15;
-  char v16;
-  void *v17;
-  void *v18;
-  void *v19;
-  void *v20;
-  pthread_mutex_t *v21;
-  int v22;
-  volatile int32_t *v23;
-  int v24;
-  int v25;
-  typedef char _g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef size_t _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int *_g4_t_v31;
-  typedef size_t _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef size_t _g4_t_v34;
-  typedef const char *_g4_t_v35;
-  typedef size_t _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38[4];
-  typedef uint32_t _g4_t_v39[2];
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef volatile int32_t *_g4_t_v43;
-  typedef int (**_g4_t_v44)(std::exception *);
-  typedef uint32_t _g4_t_v45[11];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v26)) > _g4_s0 ? (0u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v27)) > _g4_s1 ? (0u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v28)) > _g4_s2 ? (4u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v29)) > _g4_s3 ? (8u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v30)) > _g4_s4 ? (12u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v31)) > _g4_s5 ? (16u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v32)) > _g4_s6 ? (20u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v33)) > _g4_s7 ? (24u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v34)) > _g4_s8 ? (24u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v35)) > _g4_s9 ? (28u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v36)) > _g4_s10 ? (28u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (43u + sizeof(_g4_t_v37)) > _g4_s11 ? (43u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v38)) > _g4_s12 ? (48u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v39)) > _g4_s13 ? (64u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v40)) > _g4_s14 ? (72u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v41)) > _g4_s15 ? (76u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (80u + sizeof(_g4_t_v42)) > _g4_s16 ? (80u + sizeof(_g4_t_v42)) : _g4_s16,
-    _g4_s18 = (84u + sizeof(_g4_t_v43)) > _g4_s17 ? (84u + sizeof(_g4_t_v43)) : _g4_s17,
-    _g4_s19 = (88u + sizeof(_g4_t_v44)) > _g4_s18 ? (88u + sizeof(_g4_t_v44)) : _g4_s18,
-    _g4_s20 = (108u + sizeof(_g4_t_v45)) > _g4_s19 ? (108u + sizeof(_g4_t_v45)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 0u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 8u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 20u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 24u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 24u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 28u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 28u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 43u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 48u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 64u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 72u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 76u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 108u);
-
-  v45[7] = (uint32_t)(uintptr_t)(&a1);
-  v29 = a1;
-  v31 = a2;
-  result = *a2;
-  if ( *a2 == 0 )
-    return result;
-  v3 = 0;
-  chatv2::Responses::ClientResponse::ToString((chatv2::Responses::ClientResponse::Self *)v38);
-  v41 = (int)(uintptr_t)(&dword_213B814);
-  sub_1939D80((int)(uintptr_t)(&v41), 0x80u, 0);
-  v30 = 0;
-  v4 = aAddClientRespo /* " Add client response: {0}\n" */[0];
-  v35 = " Add client response: {0}\n";
-  while ( 1 )
-  {
-    v7 = (uint8_t *)(v35 + 1);
-    if ( v4 != 123 )
-    {
-      v5 = v41;
-      v6 = v3 + 1;
-      if ( v3 + 1 > *(uint32_t *)(v41 - 12) )
-      {
-        v26 = v4;
-        sub_1939D80((int)(uintptr_t)(&v41), v3 + 65, 0);
-        v5 = v41;
-        v6 = v3 + 1;
-        v4 = v26;
-      }
-      if ( *(int *)(v5 - 4) >= 0 )
-      {
-        v27 = v4;
-        v28 = v6;
-        sub_19397C0(&v41);
-        v5 = v41;
-        v6 = v28;
-        v4 = v27;
-      }
-      *(uint8_t *)(v5 + v3) = v4;
-      ++v35;
-      v3 = v6;
-      goto LABEL_8;
-    }
-    v8 = v35[1];
-    if ( v8 == 123 )
-    {
-      v24 = v41;
-      if ( v3 + 2 > *(uint32_t *)(v41 - 12) )
-      {
-        sub_1939D80((int)(uintptr_t)(&v41), v3 + 66, 0);
-        v24 = v41;
-      }
-      v34 = v3 + 1;
-      if ( *(int *)(v24 - 4) >= 0 )
-      {
-        sub_19397C0(&v41);
-        v24 = v41;
-      }
-      *(uint8_t *)(v24 + v3) = 123;
-      v25 = v41;
-      if ( *(int *)(v41 - 4) >= 0 )
-      {
-        sub_19397C0(&v41);
-        v25 = v41;
-      }
-      v35 += 2;
-      v3 += 2;
-      *(uint8_t *)(v25 + v34) = 123;
-      goto LABEL_8;
-    }
-    if ( v8 == 0 )
-      goto LABEL_43;
-    v36 = v3;
-    v9 = 1;
-    v10 = 0;
-    while ( 1 )
-    {
-      v8 = *v7;
-      if ( (uint8_t)(*v7 - 48) > 9u )
-        break;
-      v11 = v9 * v10;
-      ++v7;
-      v9 *= 10;
-      v10 = v11 + v8 - 48;
-      if ( *v7 == 0 )
-      {
-        v12 = v10;
-        v8 = 0;
-        v3 = v36;
-        goto LABEL_16;
-      }
-    }
-    v12 = v10;
-    v3 = v36;
-    if ( v9 == 1 )
-LABEL_43:
-      v12 = v30++;
-    if ( v8 == 58 )
-    {
-      v8 = v7[1];
-      if ( v8 == 120 || v8 == 88 )
-      {
-        v8 = v7[2];
-        v35 = (const char *)(v7 + 3);
-      }
-      else
-      {
-        v35 = (const char *)(v7 + 2);
-      }
-    }
-    else
-    {
-LABEL_16:
-      v35 = (const char *)(v7 + 1);
-    }
-    if ( v8 != 125 )
-      break;
-    if ( v12 != 0 )
-    {
-      sub_1939D80((int)(uintptr_t)(&v41), v3, 0);
-LABEL_8:
-      v4 = *v35;
-      if ( *v35 == 0 )
-        goto LABEL_27;
-    }
-    else
-    {
-      v33 = *(uint32_t *)(v38[0] - 12);
-      if ( v3 + v33 > *(uint32_t *)(v41 - 12) )
-      {
-        sub_1939D80((int)(uintptr_t)(&v41), v3 + v33 + 64, 0);
-        v33 = *(uint32_t *)(v38[0] - 12);
-      }
-      if ( v33 == 0 )
-        goto LABEL_8;
-      v13 = 0;
-      v32 = v3;
-      do
-      {
-        v14 = v41;
-        v15 = v13 + v32;
-        if ( *(int *)(v41 - 4) >= 0 )
-        {
-          sub_19397C0(&v41);
-          v14 = v41;
-        }
-        v16 = *(uint8_t *)(v38[0] + v13++);
-        *(uint8_t *)(v14 + v15) = v16;
-      }
-      while ( v13 != v33 );
-      v3 = v13 + v32;
-      v4 = *v35;
-      if ( *v35 == 0 )
-        goto LABEL_27;
-    }
-  }
-  sub_1939D80((int)(uintptr_t)(&v41), v3, 0);
-LABEL_27:
-  sub_1939D80((int)(uintptr_t)(&v41), v3, 0);
-  g4_std::string::construct_copy(v39, &v41);
-  v17 = (void *)(v41 - 12);
-  if ( (uint32_t *)(v41 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v41 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v17);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "ChatLib", (int)(uintptr_t)(&v37));
-  chatv2::Utils::Log(4, 0, &v40, "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Core/ChatLibEngine.cpp", 112, v39);
-  v18 = (void *)(v40 - 12);
-  if ( (uint32_t *)(v40 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v40 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v18);
-  }
-  v19 = (void *)(v39[0] - 12);
-  if ( (uint32_t *)(v39[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v39[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v19);
-  }
-  v20 = (void *)(v38[0] - 12);
-  if ( (uint32_t *)(v38[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v38[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v20);
-  }
-  v42 = *v31;
-  v43 = (volatile int32_t *)v31[1];
-  if ( v43 != nullptr )
-    __sync_add_and_fetch(v43 + 1, 1);
-  v21 = (pthread_mutex_t *)(v29 + 248);
-  do
-    v22 = pthread_mutex_lock(v21);
-  while ( v22 == 4 );
-  if ( v22 != 0 )
-  {
-    sub_1235D60(&v44, v22, "boost: mutex lock failed in pthread_mutex_lock");
-    v44 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20495E0));
-    std::terminate();
-  }
-  g4_std_compat::deque_push_back(v29 + 208, &v42);
-  do
-    result = pthread_mutex_unlock(v21);
-  while ( result == 4 );
-  if ( result != 0 )
-  {
-    sub_1235D60(v45, result, "boost: mutex unlock failed in pthread_mutex_unlock");
-    v45[0] = ((uint32_t)(uintptr_t)&off_20495E0);
-    std::terminate();
-  }
-  v23 = v43;
-  if ( v43 != nullptr )
-  {
-    result = __sync_fetch_and_add(v43 + 1, 0xFFFFFFFF);
-    if ( result == 1 )
-    {
-      result = G4_VCALL<int>(v23, 8);
-      if ( __sync_fetch_and_add(v23 + 2, 0xFFFFFFFF) == 1 )
-        return G4_VCALL<int>(v23, 12);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1235160)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3375,104 +3040,7 @@ void chatv2::Core::ArionExecutor::Start(chatv2::Core::ArionExecutor::Self *self)
 // ----------------------------------------------------------------------------
 void chatv2::Core::ArionExecutor::Destroy(chatv2::Core::ArionExecutor::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  volatile int32_t *v4;
-  volatile int32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  void (*v9)(char *, char *, int);
-  void (*v10)(char *, char *, int);
-  void (*v11)(char *, char *, int);
-  typedef char *_g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (30u + sizeof(_g4_t_v13)) > _g4_s1 ? (30u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (31u + sizeof(_g4_t_v14)) > _g4_s2 ? (31u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 30u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 31u);
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_20921C0);
-  v1 = *((uint32_t *)self + 23);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v12 = &v13;
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  v2 = *((uint32_t *)self + 22);
-  if ( (uint32_t *)(v2 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v2 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v12 = &v14;
-    g4_std::string::Rep::M_destroy((void *)(v2 - 12));
-  }
-  do
-    v3 = pthread_mutex_destroy((pthread_mutex_t *)((char *)self + 84));
-  while ( v3 == 4 );
-  if ( v3 != 0 )
-    __assert2(
-      "../../../../../lib/boost/thread/pthread/mutex.hpp",
-      108,
-      "boost::mutex::Destroy()",
-      "!posix::pthread_mutex_destroy(&m)");
-  chatv2::Core::ArionUser::Destroy((chatv2::Core::ArionExecutor::Self *)((char *)self + 68));
-  v4 = *((volatile int32_t **)self + 16);
-  if ( v4 != nullptr && __sync_fetch_and_add(v4 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v4, 8, v12);
-    if ( __sync_fetch_and_add(v4 + 2, 0xFFFFFFFF) == 1 )
-      G4_VCALL<void>(v4, 12);
-  }
-  v5 = *((volatile int32_t **)self + 14);
-  if ( v5 != nullptr && __sync_fetch_and_add(v5 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v5, 8);
-    if ( __sync_fetch_and_add(v5 + 2, 0xFFFFFFFF) == 1 )
-      G4_VCALL<void>(v5, 12);
-  }
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_20921D8);
-  v6 = *((uint32_t *)self + 9);
-  if ( v6 != 0 )
-  {
-    if ( (v6 & 1) == 0 )
-    {
-      v11 = *(void (**)(char *, char *, int))(v6 & 0xFFFFFFFE);
-      if ( v11 != nullptr )
-        v11((char *)self + 40, (char *)self + 40, 2);
-    }
-    *((uint32_t *)self + 9) = 0;
-  }
-  v7 = *((uint32_t *)self + 5);
-  if ( v7 != 0 )
-  {
-    if ( (v7 & 1) == 0 )
-    {
-      v10 = *(void (**)(char *, char *, int))(v7 & 0xFFFFFFFE);
-      if ( v10 != nullptr )
-        v10((char *)self + 24, (char *)self + 24, 2);
-    }
-    *((uint32_t *)self + 5) = 0;
-  }
-  v8 = *((uint32_t *)self + 1);
-  if ( v8 != 0 )
-  {
-    if ( (v8 & 1) == 0 )
-    {
-      v9 = *(void (**)(char *, char *, int))(v8 & 0xFFFFFFFE);
-      if ( v9 != nullptr )
-        v9((char *)self + 8, (char *)self + 8, 2);
-    }
-    *((uint32_t *)self + 1) = 0;
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1238ce0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -5906,8 +5474,8 @@ LABEL_12:
   }
   v5 = v2 - (char *)v4;
   result = 0;
-  if ( *((uint32_t *)self + 217) > (unsigned int)(((((*((uint32_t *)self + 235) - *((uint32_t *)self + 231)) >> 2) - 1) << 6)
-                                              + (((int)(uintptr_t)(v3) - *((uint32_t *)self + 233)) >> 3)
+  if ( *((uint32_t *)self + 217) > (unsigned int)((((((int32_t)(*((uint32_t *)self + 235) - *((uint32_t *)self + 231))) >> 2) - 1) << 6)
+                                              + (((int32_t)((int)(uintptr_t)(v3) - *((uint32_t *)self + 233))) >> 3)
                                               + (v5 >> 3)) )
   {
     reinterpret_cast<std::deque<boost::chrono::time_point<boost::chrono::steady_clock,boost::chrono::duration<long long,boost::ratio<1ll,1000000000ll>>>> *>((char *)self + 904)->push_back(

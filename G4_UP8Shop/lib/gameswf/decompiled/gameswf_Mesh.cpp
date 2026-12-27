@@ -125,7 +125,7 @@ char * gameswf::Mesh::addAATriangles(gameswf::Mesh::Self *self, const float *a2,
   int v42;
 
   v7 = a2;
-  v39 = *((uint32_t *)self + 13) / 2;
+  v39 = (int32_t)(*((uint32_t *)self + 13)) / 2;
   if ( a4 / 2 > 0 )
   {
     v36 = *((uint32_t *)self + 21);

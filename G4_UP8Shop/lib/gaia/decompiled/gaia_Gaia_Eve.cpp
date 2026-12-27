@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia_Eve.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1442af0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1442af0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::Gaia_Eve::Construct  (binary VA: 0x14429e0)
 // Original: gaia::Gaia_Eve::Gaia_Eve
@@ -62,13 +69,7 @@ void gaia::Gaia_Eve::Destroy(gaia::Gaia_Eve::Self *self)
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Eve::UpdateByTheGame(gaia::ThreadManager::Self **self)
 {
-  int Instance;
-  gaia::ThreadManager::Self *v3;
-
-  v3 = *self;
-  (*(void (**)(void))(*(uint32_t *)*self + 20))();
-  Instance = (int)(uintptr_t)(gaia::ThreadManager::GetInstance(v3));
-  return gaia::ThreadManager::Update(Instance, 17);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1442af0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -188,7 +189,7 @@ int gaia::Gaia_Eve::ListDataCenters(gaia::Gaia_Eve::Self *self, gaia::GaiaReques
     if ( v18 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v18 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v7);
     v8 = v16 - 3;
-    if ( v16 - 3 != dword_213B808 && __sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v16 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v8);
     v9 = (void *)(v15 - 12);
     if ( (uint32_t *)(v15 - 12) != dword_213B808

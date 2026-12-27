@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_Store.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14f5970(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14f4ae0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14f4ae0(void);
+
 // ----------------------------------------------------------------------------
 // Function: iap::Store::ProcessCompleteTransactionResponse  (binary VA: 0x14f45c0)
 // Original: iap::Store::ProcessCompleteTransactionResponse
@@ -49,11 +61,11 @@ int iap::Store::ProcessRestoreResponse(iap::Store::Self *self, iap::Store::Self 
   g4_std::string::assign_str((char *)self + 72, &v9);
   glwebtools::SecureString::Set((unsigned int (*)[2])v7, nullptr, 0);
   v4 = v9 - 3;
-  if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   result = (int)(uintptr_t)(v8);
   v6 = v8 - 3;
-  if ( v8 - 3 != dword_213B808 && __sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v8 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
     { g4_std::string::Rep::M_destroy(v6); return 0; }
   return result;
 }
@@ -221,97 +233,7 @@ char * iap::Store::ProcessDownloadResponse(iap::Store::Self *self, iap::Store::S
 // ----------------------------------------------------------------------------
 void iap::Store::ProcessTransactionResponse(iap::Store::Self *self, iap::Store::Self *a2)
 {
-  iap::Store::Self *v2;
-  iap::Store::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  char *v10;
-  typedef char *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef unsigned int _g4_t_v13[2];
-  typedef uint32_t *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint32_t _g4_t_v17[22];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v12)) > _g4_s1 ? (32u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v13)) > _g4_s2 ? (48u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v14)) > _g4_s3 ? (56u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v15)) > _g4_s4 ? (60u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v16)) > _g4_s5 ? (68u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v17)) > _g4_s6 ? (84u + sizeof(_g4_t_v17)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 68u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 84u);
-
-  v17[21] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v3 = a2;
-  *((uint32_t *)self + 19) = 0;
-  if ( *(uint32_t *)(*((uint32_t *)v3 + 4) - 12) != 0 )
-  {
-    v4 = *((uint32_t *)v2 + 41);
-    if ( v4 > 0 )
-      *((uint32_t *)v2 + 41) = v4 - 1;
-    v5 = *((uint32_t *)v2 + 42);
-    if ( v5 > 0 )
-      *((uint32_t *)v2 + 42) = v5 - 1;
-    glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v16, (int)(uintptr_t)(v3) + 16);
-    iap::TransactionInfo::Construct((iap::TransactionInfo::Self *)v17);
-    memset(&v17[16], 0, 12);
-    v17[0] = ((uint32_t)(uintptr_t)&off_20960C8);
-    if ( (uint8_t)glwebtools::JsonReader::IsValid((glwebtools::JsonReader::Self *)v16) != 0
-      && (*(int (**)(uint32_t *, uint8_t *))(v17[0] + 8))(v17, v16) == 0 )
-    {
-      iap::TransactionInfo::UpdateTimeStamp((iap::TransactionInfo::Self *)v17);
-      iap::TransactionInfoExtended::ToString((iap::TransactionInfoExtended::Self *)&v12);
-      v14 = &dword_213B814;
-      v15 = &dword_213B814;
-      if ( *((uint32_t *)v12 - 3) != 0 )
-        glwebtools::SecureString::Set((unsigned int (*)[2])v13, v12, *((uint32_t *)v12 - 3));
-      else
-        glwebtools::SecureString::Set((unsigned int (*)[2])v13, nullptr, 0);
-      v11 = (char *)v2 + 92;
-      v6 = sub_4EBE70(0x18u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-      v7 = v6;
-      if ( v6 != -8 )
-      {
-        *(uint32_t *)(v6 + 16) = (uint32_t)(uintptr_t)(&dword_213B814);
-        *(uint32_t *)(v6 + 20) = (uint32_t)(uintptr_t)(&dword_213B814);
-        *(uint64_t *)(v6 + 8) = *(uint64_t *)v13;
-        g4_std::string::assign_str(v6 + 16, &v14);
-        g4_std::string::assign_str(v7 + 20, &v15);
-      }
-      sub_1901920(v7, v11);
-      glwebtools::SecureString::Set((unsigned int (*)[2])v13, nullptr, 0);
-      v8 = v15 - 3;
-      if ( v15 - 3 != dword_213B808 && __sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v8);
-      v9 = v14 - 3;
-      if ( v14 - 3 != dword_213B808 && __sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v9);
-      v10 = v12 - 12;
-      if ( v12 - 12 != (char *)dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v12 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v10);
-      }
-    }
-    iap::TransactionInfoExtended::Destroy((iap::TransactionInfoExtended::Self *)v17);
-    glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v16);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_14f4ae0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -376,10 +298,10 @@ void iap::Store::ProcessBuyResponse(iap::Store::Self *self, iap::Store::Self *a2
       sub_1901920(v5, (char *)self + 92);
       glwebtools::SecureString::Set((unsigned int (*)[2])v8, nullptr, 0);
       v6 = v10 - 3;
-      if ( v10 - 3 != dword_213B808 && __sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
+      if ( v10 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v6);
       v7 = v9 - 3;
-      if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+      if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v7);
     }
     iap::TransactionInfo::Destroy((iap::TransactionInfo::Self *)v12);
@@ -450,10 +372,10 @@ uint32_t (*iap::Store::ProcessItemResponse(
   g4_std::string::assign_str((char *)self + 36, &v16);
   glwebtools::SecureString::Set((unsigned int (*)[2])v14, nullptr, 0);
   v3 = v16 - 3;
-  if ( v16 - 3 != dword_213B808 && __sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v16 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v4 = v15 - 3;
-  if ( v15 - 3 != dword_213B808 && __sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v15 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   v18 = &dword_213B814;
   v19 = &dword_213B814;
@@ -467,10 +389,10 @@ uint32_t (*iap::Store::ProcessItemResponse(
   g4_std::string::assign_str((char *)self + 52, &v19);
   glwebtools::SecureString::Set((unsigned int (*)[2])v17, nullptr, 0);
   v6 = v19 - 3;
-  if ( v19 - 3 != dword_213B808 && __sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v19 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v6);
   v7 = v18 - 3;
-  if ( v18 - 3 != dword_213B808 && __sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v18 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v7);
   result = (uint32_t (*)(iap::Store::Self *, iap::Store::Self *, const iap::EventCommandResultData::Self *))glwebtools::SecureString::size((iap::Store::Self *)((char *)self + 40));
   if ( result != nullptr )
@@ -516,241 +438,7 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 void iap::Store::ProcessConfirmProducts(iap::Store::Self *self, iap::Store::Self *a2)
 {
-  iap::Store::Self *v2;
-  char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  iap::Store::Self *v11;
-  unsigned int v12;
-  iap::Store::Self *v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef glwebtools::JsonReader::Iterator::Self *_g4_t_v24;
-  typedef glwebtools::JsonReader::Iterator::Self *_g4_t_v25;
-  typedef iap::Store::Self *_g4_t_v26;
-  typedef int _g4_t_v27[3];
-  typedef uint32_t _g4_t_v28[2];
-  typedef uint32_t _g4_t_v29[2];
-  typedef unsigned int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef unsigned int _g4_t_v32[2];
-  typedef uint32_t *_g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef unsigned int _g4_t_v35[2];
-  typedef uint32_t *_g4_t_v36;
-  typedef uint32_t *_g4_t_v37;
-  typedef uint32_t _g4_t_v38[4];
-  typedef uint32_t _g4_t_v39[10];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v17)) > _g4_s3 ? (20u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v19)) > _g4_s5 ? (28u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v20)) > _g4_s6 ? (32u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v21)) > _g4_s7 ? (36u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v22)) > _g4_s8 ? (40u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v23)) > _g4_s9 ? (44u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v24)) > _g4_s10 ? (48u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v25)) > _g4_s11 ? (52u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v26)) > _g4_s12 ? (56u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v27)) > _g4_s13 ? (64u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v28)) > _g4_s14 ? (76u + sizeof(_g4_t_v28)) : _g4_s14,
-    _g4_s16 = (84u + sizeof(_g4_t_v29)) > _g4_s15 ? (84u + sizeof(_g4_t_v29)) : _g4_s15,
-    _g4_s17 = (92u + sizeof(_g4_t_v30)) > _g4_s16 ? (92u + sizeof(_g4_t_v30)) : _g4_s16,
-    _g4_s18 = (96u + sizeof(_g4_t_v31)) > _g4_s17 ? (96u + sizeof(_g4_t_v31)) : _g4_s17,
-    _g4_s19 = (100u + sizeof(_g4_t_v32)) > _g4_s18 ? (100u + sizeof(_g4_t_v32)) : _g4_s18,
-    _g4_s20 = (108u + sizeof(_g4_t_v33)) > _g4_s19 ? (108u + sizeof(_g4_t_v33)) : _g4_s19,
-    _g4_s21 = (112u + sizeof(_g4_t_v34)) > _g4_s20 ? (112u + sizeof(_g4_t_v34)) : _g4_s20,
-    _g4_s22 = (116u + sizeof(_g4_t_v35)) > _g4_s21 ? (116u + sizeof(_g4_t_v35)) : _g4_s21,
-    _g4_s23 = (124u + sizeof(_g4_t_v36)) > _g4_s22 ? (124u + sizeof(_g4_t_v36)) : _g4_s22,
-    _g4_s24 = (128u + sizeof(_g4_t_v37)) > _g4_s23 ? (128u + sizeof(_g4_t_v37)) : _g4_s23,
-    _g4_s25 = (132u + sizeof(_g4_t_v38)) > _g4_s24 ? (132u + sizeof(_g4_t_v38)) : _g4_s24,
-    _g4_s26 = (148u + sizeof(_g4_t_v39)) > _g4_s25 ? (148u + sizeof(_g4_t_v39)) : _g4_s25
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s26];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 36u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 52u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 56u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 76u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 84u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 92u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 96u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 100u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 108u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 112u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 116u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 124u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 128u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 132u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 148u);
-
-  v39[6] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  v26 = a2;
-  *((uint32_t *)self + 3) = 0;
-  v33 = &dword_213B814;
-  v34 = &dword_213B814;
-  v3 = *((char **)v26 + 3);
-  if ( *((uint32_t *)v3 - 3) != 0 )
-    glwebtools::SecureString::Set((unsigned int (*)[2])v32, v3, *((uint32_t *)v3 - 3));
-  else
-    glwebtools::SecureString::Set((unsigned int (*)[2])v32, nullptr, 0);
-  *((uint64_t *)v2 + 3) = *(uint64_t *)v32;
-  g4_std::string::assign_str((char *)v2 + 32, &v33);
-  g4_std::string::assign_str((char *)v2 + 36, &v34);
-  glwebtools::SecureString::Set((unsigned int (*)[2])v32, nullptr, 0);
-  v4 = v34 - 3;
-  if ( v34 - 3 != dword_213B808 && __sync_fetch_and_add(v34 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v4);
-  v5 = v33 - 3;
-  if ( v33 - 3 != dword_213B808 && __sync_fetch_and_add(v33 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v5);
-  v36 = &dword_213B814;
-  v37 = &dword_213B814;
-  v6 = *((char **)v26 + 4);
-  if ( *((uint32_t *)v6 - 3) != 0 )
-    glwebtools::SecureString::Set((unsigned int (*)[2])v35, v6, *((uint32_t *)v6 - 3));
-  else
-    glwebtools::SecureString::Set((unsigned int (*)[2])v35, nullptr, 0);
-  *((uint64_t *)v2 + 5) = *(uint64_t *)v35;
-  g4_std::string::assign_str((char *)v2 + 48, &v36);
-  g4_std::string::assign_str((char *)v2 + 52, &v37);
-  glwebtools::SecureString::Set((unsigned int (*)[2])v35, nullptr, 0);
-  v7 = v37 - 3;
-  if ( v37 - 3 != dword_213B808 && __sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v7);
-  v8 = v36 - 3;
-  if ( v36 - 3 != dword_213B808 && __sync_fetch_and_add(v36 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v8);
-  glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v38, (int)(uintptr_t)(v26) + 16);
-  v24 = (glwebtools::JsonReader::Iterator::Self *)v39;
-  glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v39, (glwebtools::Json::Value::Self *)v38, "items");
-  glwebtools::Json::Value::opAssign((glwebtools::Json::Value::Self *)v38, (const glwebtools::Json::Value::Self *)v39);
-  glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v39);
-  if ( glwebtools::SecureString::size((iap::Store::Self *)((char *)v2 + 40)) != 0
-    && (v24 = (glwebtools::JsonReader::Iterator::Self *)v29,
-        glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v29),
-        v25 = (glwebtools::JsonReader::Iterator::Self *)v28,
-        glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v28),
-        (uint8_t)glwebtools::JsonReader::Iterator::opNe(
-                           (glwebtools::JsonReader::Iterator::Self *)v28,
-                           (const glwebtools::JsonReader::Iterator::Self *)v29) != 0) )
-  {
-    v10 = iap::Controller::ExecuteCommand(
-            *(iap::Controller::Self **)v2,
-            *((const char **)v2 + 31),
-            "check_limitations",
-            *((const char **)v26 + 4),
-            (unsigned int *)v2 + 5);
-    v9 = 1;
-    if ( v10 == 0 )
-    {
-      v26 = (iap::Store::Self *)((char *)v2 + 104);
-      v11 = *((iap::Store::Self **)v2 + 27);
-      v12 = *((uint32_t *)v2 + 5);
-      v13 = (iap::Store::Self *)((char *)v2 + 104);
-      if ( v11 == nullptr )
-        goto LABEL_24;
-      do
-      {
-        if ( v12 <= *((uint32_t *)v11 + 4) )
-        {
-          v13 = v11;
-          v11 = *((iap::Store::Self **)v11 + 2);
-        }
-        else
-        {
-          v11 = *((iap::Store::Self **)v11 + 3);
-        }
-      }
-      while ( v11 != nullptr );
-      if ( v13 == v26 || v12 < *((uint32_t *)v13 + 4) )
-      {
-LABEL_24:
-        v30 = *((uint32_t *)v2 + 5);
-        v31 = 0;
-        sub_14F4FE0(v27, (uint32_t *)v2 + 25, v13, &v30);
-        v13 = (iap::Store::Self *)v27[0];
-      }
-      v9 = 1;
-      *((uint32_t *)v13 + 5) = (uint32_t)(uintptr_t)(iap::Store::ProcessCheckLimitations);
-    }
-  }
-  else
-  {
-    v9 = 0;
-  }
-  (*((void (**)(int, int, int, int, int, int, int, int, int, int, int, glwebtools::JsonReader::Iterator::Self *, glwebtools::JsonReader::Iterator::Self *, iap::Store::Self *, unsigned int *, int, int, int, uint32_t, uint32_t, uint32_t, uint32_t, unsigned int, int, unsigned int, unsigned int, uint32_t *, uint32_t *, unsigned int, unsigned int, uint32_t *, uint32_t *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))v2
-   + 2))(
-    v9,
-    v14,
-    v15,
-    v16,
-    v17,
-    v18,
-    v19,
-    v20,
-    v21,
-    v22,
-    v23,
-    v24,
-    v25,
-    v26,
-    v35,
-    v27[0],
-    v27[1],
-    v27[2],
-    v28[0],
-    v28[1],
-    v29[0],
-    v29[1],
-    v30,
-    v31,
-    v32[0],
-    v32[1],
-    v33,
-    v34,
-    v35[0],
-    v35[1],
-    v36,
-    v37,
-    v38[0],
-    v38[1],
-    v38[2],
-    v38[3],
-    v39[0],
-    v39[1],
-    v39[2],
-    v39[3],
-    v39[4]);
-  glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v38);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_14f5970)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1877,7 +1565,7 @@ glwebtools::Self * iap::Store::Buy(iap::Store::Self *self, char *a2, char *a3, c
       if ( v21 == nullptr )
       {
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "user_data", (int)(uintptr_t)(&v30));
-        v13 = (glwebtools::JSONValue::Self *)glwebtools::JSONObject::opIndex((int *)&v38, (int)(uintptr_t)(&v33));
+        v13 = (glwebtools::JSONValue::Self *)glwebtools::JSONObject::opIndex_ea13deb80((int *)&v38, (int)(uintptr_t)(&v33));
         v21 = (glwebtools::Self *)glwebtools::JsonReader::read((glwebtools::JsonReader::Self *)v44, v13);
         v14 = (void *)(v33 - 12);
         if ( (uint32_t *)(v33 - 12) != dword_213B808
@@ -2369,10 +2057,10 @@ int iap::Store::PushBackTransaction(iap::Store::Self *self, char *a2)
         sub_1901920(v4, (char *)self + 92);
         glwebtools::SecureString::Set((unsigned int (*)[2])v11, nullptr, 0);
         v5 = v13 - 3;
-        if ( v13 - 3 != dword_213B808 && __sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v13 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v5);
         v6 = v12 - 3;
-        if ( v12 - 3 != dword_213B808 && __sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v12 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v6);
         v7 = (void *)(v10[0] - 12);
         if ( (uint32_t *)(v10[0] - 12) != dword_213B808
@@ -3685,10 +3373,10 @@ LABEL_10:
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v142);
   glwebtools::SecureString::Set((unsigned int (*)[2])v139, nullptr, 0);
   v11 = v141 - 3;
-  if ( v141 - 3 != dword_213B808 && __sync_fetch_and_add(v141 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v141 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v141 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v11);
   v12 = v140 - 3;
-  if ( v140 - 3 != dword_213B808 && __sync_fetch_and_add(v140 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v140 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v140 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v12);
   glwebtools::JsonWriter::ToString((glwebtools::JsonWriter::Self *)&v117, v96);
   glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v143, (int)(uintptr_t)(&v117));
@@ -3743,7 +3431,7 @@ LABEL_10:
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v145);
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)&v148);
-  v17 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)&v148, v98);
+  v17 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)&v148, v98);
   if ( glwebtools::IsOperationSuccess(v17) )
   {
     v80 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v148);
@@ -3786,7 +3474,7 @@ LABEL_10:
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v146);
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)&v148);
-  v22 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)&v148, v99);
+  v22 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)&v148, v99);
   if ( glwebtools::IsOperationSuccess(v22) )
   {
     v79 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v148);
@@ -3820,7 +3508,7 @@ LABEL_10:
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v147);
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)&v148);
-  v25 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)&v148, v100);
+  v25 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)&v148, v100);
   if ( glwebtools::IsOperationSuccess(v25) )
   {
     v78 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)&v148);

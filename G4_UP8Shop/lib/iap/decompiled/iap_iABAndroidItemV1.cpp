@@ -221,43 +221,43 @@ int iap::iABAndroidItemV1::read(iap::iABAndroidItemV1::Self *self, const glwebto
   v66 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v66);
   v2 = v66 - 3;
-  if ( v66 - 3 != dword_213B808 && __sync_fetch_and_add(v66 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v66 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v66 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 10) = 0;
   v60 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 12, &v60);
   v3 = v60 - 3;
-  if ( v60 - 3 != dword_213B808 && __sync_fetch_and_add(v60 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v60 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v60 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   *((uint8_t *)self + 18) = 0;
   v59 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 20, &v59);
   v4 = v59 - 3;
-  if ( v59 - 3 != dword_213B808 && __sync_fetch_and_add(v59 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v59 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v59 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   *((uint8_t *)self + 26) = 0;
   v61 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 28, &v61);
   v5 = v61 - 3;
-  if ( v61 - 3 != dword_213B808 && __sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v61 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v5);
   *((uint8_t *)self + 34) = 0;
   v62 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 36, &v62);
   v6 = v62 - 3;
-  if ( v62 - 3 != dword_213B808 && __sync_fetch_and_add(v62 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v62 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v62 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v6);
   *((uint8_t *)self + 42) = 0;
   v63 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 52, &v63);
   v7 = v63 - 3;
-  if ( v63 - 3 != dword_213B808 && __sync_fetch_and_add(v63 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v63 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v63 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v7);
   *((uint8_t *)self + 58) = 0;
   v64 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 60, &v64);
   v8 = v64 - 3;
-  if ( v64 - 3 != dword_213B808 && __sync_fetch_and_add(v64 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v64 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v64 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v8);
   *((uint8_t *)self + 66) = 0;
   *((uint32_t *)self + 17) = 0;
@@ -718,7 +718,7 @@ iap::iABAndroidItemV1::Self * iap::iABAndroidItemV1::Construct(iap::iABAndroidIt
   *((uint32_t *)self + 21) = *((uint32_t *)a2 + 21);
   *((uint8_t *)self + 90) = *((uint8_t *)a2 + 90);
   v11 = 0;
-  v12 = (*((uint32_t *)a2 + 24) - *((uint32_t *)a2 + 23)) >> 3;
+  v12 = ((int32_t)(*((uint32_t *)a2 + 24) - *((uint32_t *)a2 + 23))) >> 3;
   *((uint32_t *)self + 23) = 0;
   *((uint32_t *)self + 24) = 0;
   *((uint32_t *)self + 25) = 0;

@@ -196,7 +196,7 @@ int gaia::Seshat::CreateMatcher(gaia::BaseServiceManager::Self *a1, char **a2, c
     result = v13;
   }
   v11 = v16 - 3;
-  if ( v16 - 3 != dword_213B808 && __sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v16 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
   {
     v12 = result;
     g4_std::string::Rep::M_destroy(v11);
@@ -457,7 +457,7 @@ int gaia::Seshat::SetProfileVisibilityObject(gaia::BaseServiceManager::Self *a1,
   g4_std::string::assign_str((char *)v5 + 48, &v13);
   result = gaia::BaseServiceManager::SendCompleteRequest(a1, v5);
   v10 = v13 - 3;
-  if ( v13 - 3 != dword_213B808 && __sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v13 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
   {
     v11 = result;
     g4_std::string::Rep::M_destroy(v10);
@@ -879,7 +879,7 @@ int gaia::Seshat::PutData(gaia::BaseServiceManager::Self *a1, char **a2, char **
     result = v18;
   }
   v15 = v21 - 3;
-  if ( v21 - 3 != dword_213B808 && __sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v21 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
   {
     v17 = result;
     g4_std::string::Rep::M_destroy(v15);

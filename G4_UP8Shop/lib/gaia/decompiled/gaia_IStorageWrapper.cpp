@@ -292,7 +292,7 @@ int gaia::IStorageWrapper::char2pathString_t(int a1, const char **a2, int a3)
     else
     {
       v6 = 1;
-      if ( __sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
+      if ( (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
         sub_194E070(v11);
     }
   }

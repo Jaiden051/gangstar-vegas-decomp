@@ -286,7 +286,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::Construct(sociall
                            *((uint32_t *)v3 + 34),
                            v20);
   v9 = 0;
-  v22 = (*((uint32_t *)v3 + 37) - *((uint32_t *)v3 + 36)) >> 2;
+  v22 = ((int32_t)(*((uint32_t *)v3 + 37) - *((uint32_t *)v3 + 36))) >> 2;
   *((uint32_t *)v4 + 36) = 0;
   j = 954437177 * v22;
   *((uint32_t *)v4 + 37) = 0;
@@ -332,7 +332,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::Construct(sociall
   }
   *((uint32_t *)v4 + 37) = (uint32_t)(uintptr_t)(v21);
   v26 = 0;
-  v9 = (*((uint32_t *)v3 + 40) - *((uint32_t *)v3 + 39)) >> 2;
+  v9 = ((int32_t)(*((uint32_t *)v3 + 40) - *((uint32_t *)v3 + 39))) >> 2;
   v27 = 0;
   j = -1431655765 * v9;
   *((uint32_t *)v4 + 39) = 0;
@@ -574,7 +574,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::getStringArrayPar
         v6 = *((uint32_t **)v2 + 1);
         if ( v6 != *((uint32_t **)v2 + 2) )
           break;
-        v7 = ((int)(uintptr_t)(v6) - *(uint32_t *)v2) >> 2;
+        v7 = ((int32_t)((int)(uintptr_t)(v6) - *(uint32_t *)v2)) >> 2;
         v27 = 4;
         if ( v7 != 0 )
         {
@@ -583,7 +583,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::getStringArrayPar
           else
             v27 = 8 * v7;
         }
-        v24 = ((int)(uintptr_t)(v6) - *(uint32_t *)v2) >> 2;
+        v24 = ((int32_t)((int)(uintptr_t)(v6) - *(uint32_t *)v2)) >> 2;
         v8 = opNew(v27);
         v9 = v8 + 4;
         v34 = v8;
@@ -662,7 +662,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::getStringArrayPar
         }
         ++v3;
         *(uint32_t *)v2 = v34;
-        v5 = *(uint32_t *)v35 <= v3;
+        v5 = (int32_t)(*(uint32_t *)v35) <= v3;
         *((uint32_t *)v2 + 1) = v9;
         *((uint32_t *)v2 + 2) = v27 + v34;
         if ( v5 )
@@ -674,7 +674,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::getStringArrayPar
         g4_std::string::construct_copy(*((uint32_t *)v2 + 1), v36);
         v4 = *((uint32_t *)v2 + 1);
       }
-      v5 = *(uint32_t *)v35 <= ++v3;
+      v5 = (int32_t)(*(uint32_t *)v35) <= ++v3;
       *((uint32_t *)v2 + 1) = v4 + 4;
     }
     while ( !v5 );
@@ -788,7 +788,7 @@ int sociallib::SNSRequestState::writeStringArrayParam(sociallib::SNSRequestState
 
   *(uint32_t *)v5 = 2;
   sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), v5, 4u);
-  *(uint32_t *)v6 = (*((uint32_t *)a2 + 1) - *(uint32_t *)a2) >> 2;
+  *(uint32_t *)v6 = ((int32_t)(*((uint32_t *)a2 + 1) - *(uint32_t *)a2)) >> 2;
   result = sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), v6, 4u);
   if ( *(int *)v6 > 0 )
   {
@@ -900,7 +900,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::static_initSNSReq
   *((uint32_t *)self + 2) = 0;
   g4_std::vector_string_86c307::M_fill_insert(self, 0, 67, &v3);
   v1 = v3 - 3;
-  if ( v3 - 3 != dword_213B808 && __sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v3 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   g4_std_compat::string_assign(*(uint32_t *)self, "Request Queue Empty", 0x13u);
   g4_std_compat::string_assign(*(uint32_t *)self + 4, "ERROR", 5u);
@@ -989,7 +989,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::static_initSNSNam
   *((uint32_t *)self + 2) = 0;
   g4_std::vector_string_86c307::M_fill_insert(self, 0, 18, &v3);
   v1 = v3 - 3;
-  if ( v3 - 3 != dword_213B808 && __sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v3 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   g4_std_compat::string_assign(*(uint32_t *)self + 16, "CLIENT_SNS_FACEBOOK", 0x13u);
   g4_std_compat::string_assign(*(uint32_t *)self + 52, "CLIENT_SNS_GAME_API", 0x13u);

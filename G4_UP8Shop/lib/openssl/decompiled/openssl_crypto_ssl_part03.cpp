@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part03.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_19c0e50(void);
@@ -457,7 +463,7 @@ uint32_t * ERR_put_error(int a1, int16_t a2, int16_t a3, int a4, int a5)
   uint32_t *v10;
 
   result = (uint32_t *)(ERR_get_state());
-  v6 = (result[98] + 1) % 16;
+  v6 = (int32_t)(result[98] + 1) % 16;
   v7 = v6 == result[99];
   v8 = v6;
   result[98] = v6;
@@ -2521,7 +2527,7 @@ int EVP_CIPHER_CTX_rand_key(uint32_t *a1, int a2)
   if ( (*(uint8_t *)(*a1 + 17) & 2) != 0 )
     return EVP_CIPHER_CTX_ctrl((int)(uintptr_t)(a1), 6, 0, a2);
   else
-    return RAND_bytes(a2, a1[22]) > 0;
+    return (int32_t)(RAND_bytes(a2, a1[22])) > 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3447,7 +3453,7 @@ bool EVP_DigestSignFinal(int *a1, int a2, int a3)
           return v5;
       }
       if ( !v9 )
-        return EVP_PKEY_sign(a1[4], a2, a3, v13, v10) > 0;
+        return (int32_t)(EVP_PKEY_sign(a1[4], a2, a3, v13, v10)) > 0;
     }
   }
   else if ( v4 != nullptr )
@@ -3459,7 +3465,7 @@ bool EVP_DigestSignFinal(int *a1, int a2, int a3)
     v5 = 0;
     v7 = EVP_MD_size(*a1);
     if ( v7 >= 0 )
-      return EVP_PKEY_sign(a1[4], 0, a3, 0, v7) > 0;
+      return (int32_t)(EVP_PKEY_sign(a1[4], 0, a3, 0, v7)) > 0;
   }
   return v5;
 }
@@ -5060,7 +5066,7 @@ int EVP_PKEY_CTX_get_keygen_info(int a1, int a2)
   if ( a2 == -1 )
     return *(uint32_t *)(a1 + 36);
   result = 0;
-  if ( a2 >= 0 && a2 <= *(uint32_t *)(a1 + 36) )
+  if ( a2 >= 0 && a2 <= (int32_t)*(uint32_t *)(a1 + 36) )
     return *(uint32_t *)(*(uint32_t *)(a1 + 32) + 4 * a2);
   return result;
 }
@@ -5930,7 +5936,7 @@ int OBJ_NAME_new_index(int a1, int a2, int a3)
   }
   v10 = dword_20CBECC++;
   v4 = sk_num(v3);
-  if ( v4 < dword_20CBECC )
+  if ( v4 < (int32_t)dword_20CBECC )
   {
     while ( 1 )
     {
@@ -5946,7 +5952,7 @@ int OBJ_NAME_new_index(int a1, int a2, int a3)
       ++v4;
       sk_push(dword_2141D04, v5);
       CRYPTO_mem_ctrl(2);
-      if ( dword_20CBECC <= v4 )
+      if ( (int32_t)dword_20CBECC <= v4 )
         goto LABEL_8;
     }
     ERR_put_error(8, 106, 65, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -5999,7 +6005,7 @@ bool OBJ_NAME_add(int a1, int a2, int a3)
       v5 = lh_insert((uint32_t *)dword_2141D00, (int)(uintptr_t)(v3));
       if ( v5 != nullptr )
       {
-        if ( dword_2141D04 != 0 && sk_num(dword_2141D04) > *v5 )
+        if ( dword_2141D04 != 0 && (int32_t)(sk_num(dword_2141D04)) > *v5 )
         {
           v6 = sk_value(dword_2141D04, *v5);
           (*(void (**)(int, int, int))(v6 + 8))(v5[2], *v5, v5[3]);
@@ -6038,7 +6044,7 @@ int OBJ_NAME_remove(int a1, int a2)
     v4 = (uint32_t *)lh_delete(dword_2141D00, (int)(uintptr_t)(v7));
     if ( v4 != nullptr )
     {
-      if ( dword_2141D04 != 0 && sk_num(dword_2141D04) > *v4 )
+      if ( dword_2141D04 != 0 && (int32_t)(sk_num(dword_2141D04)) > (int32_t)*v4 )
       {
         v6 = sk_value(dword_2141D04, *v4);
         (*(void (**)(uint32_t, uint32_t, uint32_t))(v6 + 8))(v4[2], *v4, v4[3]);

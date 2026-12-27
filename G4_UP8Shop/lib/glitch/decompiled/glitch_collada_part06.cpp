@@ -1,6 +1,41 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part06.h"
 
+
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_ddf290(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_ddef90(void);
+extern "C" void g4r_ddf010(void);
+extern "C" void g4r_ddf090(void);
+extern "C" void g4r_ddf110(void);
+extern "C" void g4r_ddf190(void);
+extern "C" void g4r_ddf210(void);
+extern "C" void g4r_ddfcb0(void);
+extern "C" void g4r_ddfd30(void);
+extern "C" void g4r_ddfdb0(void);
+extern "C" void g4r_ddfe30(void);
+extern "C" void g4r_ddfeb0(void);
+extern "C" void g4r_ddff30(void);
+extern "C" void g4r_def510(void);
+extern "C" void g4r_def810(void);
+extern "C" void g4r_def940(void);
+extern "C" void g4r_df09f0(void);
+extern "C" void g4r_df7bd0(void);
+extern "C" void g4r_df7d40(void);
+extern "C" void g4r_df7eb0(void);
+extern "C" void g4r_df8020(void);
+extern "C" void g4r_df8170(void);
+extern "C" void g4r_df8210(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_dd80c0(void);
@@ -4658,16 +4693,7 @@ double * glitch::collada::animation_track::CVirtualEx_collada_animation_track_86
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_86c733::applyBlendedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionAngleMixin<char>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddef90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4676,16 +4702,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_86c733:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_7ce6c9::applyBlendedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionAngleMixin<short>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddf010)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4694,16 +4711,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_7ce6c9:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5b4482::applyBlendedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionAngleMixin<float>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddf090)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4712,16 +4720,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5b4482:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_bfebfc::applyBlendedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<char>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddf110)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4730,16 +4729,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_bfebfc:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_e59312::applyBlendedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<short>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddf190)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4748,16 +4738,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_e59312:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_f8f63d::applyBlendedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<float>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddf210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4766,124 +4747,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_f8f63d:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_f8f63d::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, void *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int32_t *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef unsigned int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int32_t *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef unsigned int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef float _g4_t_v29;
-  typedef float _g4_t_v30;
-  typedef double _g4_t_v31[2];
-  typedef __m128 _g4_t_v32;
-  typedef __m128 _g4_t_v33;
-  typedef uint8_t _g4_t_v34[12];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v18)) > _g4_s3 ? (24u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v19)) > _g4_s4 ? (28u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v20)) > _g4_s5 ? (28u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v21)) > _g4_s6 ? (32u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v22)) > _g4_s7 ? (32u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v23)) > _g4_s8 ? (36u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v24)) > _g4_s9 ? (36u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v25)) > _g4_s10 ? (40u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v26)) > _g4_s11 ? (44u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v27)) > _g4_s12 ? (48u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v28)) > _g4_s13 ? (52u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v29)) > _g4_s14 ? (56u + sizeof(_g4_t_v29)) : _g4_s14,
-    _g4_s16 = (60u + sizeof(_g4_t_v30)) > _g4_s15 ? (60u + sizeof(_g4_t_v30)) : _g4_s15,
-    _g4_s17 = (64u + sizeof(_g4_t_v31)) > _g4_s16 ? (64u + sizeof(_g4_t_v31)) : _g4_s16,
-    _g4_s18 = (80u + sizeof(_g4_t_v32)) > _g4_s17 ? (80u + sizeof(_g4_t_v32)) : _g4_s17,
-    _g4_s19 = (96u + sizeof(_g4_t_v33)) > _g4_s18 ? (96u + sizeof(_g4_t_v33)) : _g4_s18,
-    _g4_s20 = (112u + sizeof(_g4_t_v34)) > _g4_s19 ? (112u + sizeof(_g4_t_v34)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 80u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 96u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 112u);
-
-  v31[0] = 0.0;
-  v31[1] = 0.0078125;
-  v6 = *(uint32_t *)a2;
-  v30 = a5;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(v6 + 8);
-  v29 = 1.0 - a5;
-  v9 = v6 + v8 + 8;
-  v23 = 8 * *(uint32_t *)(v6 + v8 + 32);
-  v10 = *(uint16_t *)(v6 + v8 + 38);
-  v21 = v23 + v7 + *(uint32_t *)(v7 + 4) + 4;
-  v11 = *(uint32_t *)(v21 + 4);
-  v19 = v10 * a3 + *(uint16_t *)(v9 + 28);
-  v22 = (int32_t *)(v19 + v21 + v11 + 4);
-  v18 = (int32_t *)((char *)v22 + v10);
-  v12 = v7 + v19 + v23 + v11 + *(uint32_t *)(v7 + 4);
-  v25 = v12 + 8;
-  v13 = v7 + v19 + v23 + v11 + *(uint32_t *)(v7 + 4) + v10;
-  v20 = v13 + 24;
-  v24 = v13 + 8;
-  HIBYTE(v26) = (v12 + 8 > (unsigned int)(uintptr_t)(v34) || v12 + 24 < (unsigned int)(uintptr_t)(&v33))
-             && (v12 + 8 > (unsigned int)(uintptr_t)(&v33) || v12 + 24 < (unsigned int)(uintptr_t)(&v32));
-  if ( ((v13 + 24 < (unsigned int)(uintptr_t)(&v32) || v13 + 8 > (unsigned int)(uintptr_t)(&v33)) & HIBYTE(v26)) != 0
-    && (HIBYTE(v26) = v24 > (unsigned int)(uintptr_t)(v34), v24 > (unsigned int)(uintptr_t)(v34) || v20 < (unsigned int)(uintptr_t)(&v33)) )
-  {
-    v32 = _mm_loadh_ps((const double *)(v12 + 16));
-    v33 = _mm_loadh_ps((const double *)(v13 + 16));
-  }
-  else
-  {
-g4_m128_lane<int32_t>(v32, 0) = *v22;
-g4_m128_lane<int32_t>(v33, 0) = *v18;
-g4_m128_lane<int32_t>(v32, 1) = v22[1];
-g4_m128_lane<int32_t>(v33, 1) = v18[1];
-g4_m128_lane<int32_t>(v32, 2) = v22[2];
-g4_m128_lane<int32_t>(v33, 2) = v18[2];
-g4_m128_lane<int32_t>(v32, 3) = v22[3];
-g4_m128_lane<int32_t>(v33, 3) = v18[3];
-  }
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *)&v32,
-    &v29,
-    (const float *)((char *)&dword_0 + 2),
-    v31);
-  return G4_VCALL<int>(a6, 176, v31, v15, v16, v17, &v33, v18, v20, v22, v24, v25, v26, v27, v28, COERCE_FLOAT(LODWORD(v29)), COERCE_FLOAT(LODWORD(v30)));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddf290)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, COERCE_UNSIGNED_INT(a5), (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -5231,16 +5095,7 @@ double * glitch::collada::animation_track::CVirtualEx_collada_animation_track_86
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_86c733::applyAddedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionAngleMixin<char>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getAddedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddfcb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5249,16 +5104,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_86c733:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_7ce6c9::applyAddedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionAngleMixin<short>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getAddedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddfd30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5267,16 +5113,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_7ce6c9:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5b4482::applyAddedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionAngleMixin<float>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getAddedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddfdb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5285,16 +5122,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5b4482:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_bfebfc::applyAddedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<char>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getAddedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddfe30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5303,16 +5131,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_bfebfc:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_e59312::applyAddedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<short>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getAddedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddfeb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5321,16 +5140,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_e59312:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_f8f63d::applyAddedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<float>>> *self, glitch::collada::animation_track::CBlender<glitch::core::quaternion::Self, 1, glitch::core::quaternion::Self> *a2, float *a3, float *a4, void *a5)
 {
-  void *v6[4];
-
-  memset(v6, 0, 12);
-  v6[3] = (void *)1065353216;
-  glitch::collada::animation_track::CBlender_quaternion_1_quaternion_e566fb::getAddedValueEx(
-    a2,
-    a3,
-    a4,
-    (double *)v6);
-  return G4_VCALL<int>(a5, 176, v6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ddff30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -5926,46 +5736,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_873f02:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_873f02::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CLightColorMixin<unsigned char>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, uint8_t *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint8_t *v12;
-  uint8_t *v13;
-  typedef uint8_t _g4_t_v15[8];
-  typedef float _g4_t_v16[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-
-  v16[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  v16[0] = 1.0 - a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint8_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v13 = &v12[v11];
-  v15[0] = *v12;
-  v15[3] = *v13;
-  v15[1] = v12[1];
-  v15[4] = v13[1];
-  v15[2] = v12[2];
-  v15[5] = v13[2];
-  return glitch::collada::animation_track::CBlender_unsigned_char_3_collada_4a3bb7::getBlendedValueEx(
-           (glitch::collada::animation_track::CBlender<unsigned char, 3, glitch::collada::animation_track::SUseDefaultBlender> *)v15,
-           v16,
-           (const float *)((char *)&dword_0 + 2),
-           a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_def510)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, COERCE_UNSIGNED_INT(a5), (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -6100,61 +5871,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_dd3925:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_873f02::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::vector3d<float>, glitch::collada::animation_track::CLightColorMixin<unsigned char>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint8_t *v12;
-  uint8_t *v13;
-  int result;
-  float v15; // xmm1_4
-  float v16; // xmm2_4
-  typedef uint8_t _g4_t_v17[12];
-  typedef float _g4_t_v18[2];
-  typedef uint8_t _g4_t_v19[24];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v17)) > _g4_s0 ? (0u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v19)) > _g4_s2 ? (20u + sizeof(_g4_t_v19)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-
-  memset(v19, 0, 12);
-  v18[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  v18[0] = 1.0 - a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint8_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v13 = &v12[v11];
-  v17[0] = *v12;
-  v17[3] = *v13;
-  v17[1] = v12[1];
-  v17[4] = v13[1];
-  v17[2] = v12[2];
-  v17[5] = v13[2];
-  glitch::collada::animation_track::CBlender_unsigned_char_3_collada_4a3bb7::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<unsigned char, 3, glitch::collada::animation_track::SUseDefaultBlender> *)v17,
-    v18,
-    (const float *)((char *)&dword_0 + 2),
-    v19);
-  result = v19[0];
-  v15 = (float)v19[1] * 0.003921569f;
-  v16 = (float)v19[0] * 0.003921569f;
-  a6[7] = (float)v19[2] * 0.003921569f;
-  a6[6] = v15;
-  a6[5] = v16;
-  a6[8] = 1.0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_def810)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, COERCE_UNSIGNED_INT(a5), (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -6163,46 +5880,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_873f02:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_dd3925::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [3], glitch::collada::animation_track::CMixin<unsigned char, 3, glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [3], glitch::video::SColor>>, -1, unsigned char>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, uint8_t *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint8_t *v12;
-  uint8_t *v13;
-  typedef uint8_t _g4_t_v15[8];
-  typedef float _g4_t_v16[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-
-  v16[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  v16[0] = 1.0 - a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint8_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v13 = &v12[v11];
-  v15[0] = *v12;
-  v15[3] = *v13;
-  v15[1] = v12[1];
-  v15[4] = v13[1];
-  v15[2] = v12[2];
-  v15[5] = v13[2];
-  return glitch::collada::animation_track::CBlender_unsigned_char_3_collada_4a3bb7::getBlendedValueEx(
-           (glitch::collada::animation_track::CBlender<unsigned char, 3, glitch::collada::animation_track::SUseDefaultBlender> *)v15,
-           v16,
-           (const float *)((char *)&dword_0 + 2),
-           a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_def940)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, COERCE_UNSIGNED_INT(a5), (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -7070,48 +6748,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_73dbcd:
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4], glitch::collada::animation_track::CMixin<unsigned char, 4, glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4], glitch::video::SColor>>, -1, unsigned char>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, uint8_t *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint8_t *v12;
-  uint8_t *v13;
-  typedef uint8_t _g4_t_v15[8];
-  typedef float _g4_t_v16[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-
-  v16[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  v16[0] = 1.0 - a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint8_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v13 = &v12[v11];
-  v15[0] = *v12;
-  v15[4] = *v13;
-  v15[1] = v12[1];
-  v15[5] = v13[1];
-  v15[2] = v12[2];
-  v15[6] = v13[2];
-  v15[3] = v12[3];
-  v15[7] = v13[3];
-  return glitch::collada::animation_track::CBlender_unsigned_char_4_collada_0103fe::getBlendedValueEx(
-           (glitch::collada::animation_track::CBlender<unsigned char, 4, glitch::collada::animation_track::SUseDefaultBlender> *)v15,
-           v16,
-           (const float *)((char *)&dword_0 + 2),
-           a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df09f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, COERCE_UNSIGNED_INT(a5), (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -12773,40 +12410,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_be3bd2:
 // ----------------------------------------------------------------------------
 void glitch::collada::animation_track::CVirtualEx_collada_animation_track_be3bd2::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float, glitch::collada::animation_track::CCameraSceneNodeFovyMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, void *a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  typedef void *_g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-
-  v13[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  *(float *)v13 = 1.0 - *(float *)&a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint32_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v14[0] = *v12;
-  v14[1] = *(uint32_t *)((char *)v12 + v11);
-  glitch::collada::animation_track::CBlender_float_1_collada_animatio_51c404::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<float, 1, glitch::collada::animation_track::SUseDefaultBlender> *)v14,
-    (float *)v13,
-    (const float *)((char *)&dword_0 + 2),
-    a6);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df7bd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -12861,40 +12465,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c08b52:
 // ----------------------------------------------------------------------------
 void glitch::collada::animation_track::CVirtualEx_collada_animation_track_c08b52::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float, glitch::collada::animation_track::CCameraSceneNodeMagyMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, void *a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  typedef void *_g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-
-  v13[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  *(float *)v13 = 1.0 - *(float *)&a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint32_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v14[0] = *v12;
-  v14[1] = *(uint32_t *)((char *)v12 + v11);
-  glitch::collada::animation_track::CBlender_float_1_collada_animatio_51c404::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<float, 1, glitch::collada::animation_track::SUseDefaultBlender> *)v14,
-    (float *)v13,
-    (const float *)((char *)&dword_0 + 2),
-    a6);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df7d40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -12949,40 +12520,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_8481a6:
 // ----------------------------------------------------------------------------
 void glitch::collada::animation_track::CVirtualEx_collada_animation_track_8481a6::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float, glitch::collada::animation_track::CCameraSceneNodeZNearMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, void *a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  typedef void *_g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-
-  v13[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  *(float *)v13 = 1.0 - *(float *)&a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint32_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v14[0] = *v12;
-  v14[1] = *(uint32_t *)((char *)v12 + v11);
-  glitch::collada::animation_track::CBlender_float_1_collada_animatio_51c404::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<float, 1, glitch::collada::animation_track::SUseDefaultBlender> *)v14,
-    (float *)v13,
-    (const float *)((char *)&dword_0 + 2),
-    a6);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df7eb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -13037,40 +12575,7 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_49e3ec:
 // ----------------------------------------------------------------------------
 void glitch::collada::animation_track::CVirtualEx_collada_animation_track_49e3ec::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float, glitch::collada::animation_track::CCameraSceneNodeZFarMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, void *a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  typedef void *_g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-
-  v13[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  *(float *)v13 = 1.0 - *(float *)&a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint32_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v14[0] = *v12;
-  v14[1] = *(uint32_t *)((char *)v12 + v11);
-  glitch::collada::animation_track::CBlender_float_1_collada_animatio_51c404::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<float, 1, glitch::collada::animation_track::SUseDefaultBlender> *)v14,
-    (float *)v13,
-    (const float *)((char *)&dword_0 + 2),
-    a6);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df8020)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -13126,40 +12631,7 @@ uint32_t * glitch::collada::animation_track::CVirtualEx_collada_animation_track_
 // ----------------------------------------------------------------------------
 void glitch::collada::animation_track::CVirtualEx_collada_animation_track_27ff64::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float, glitch::collada::animation_track::CLightIntensityMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, void *a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  typedef void *_g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-
-  v13[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  *(float *)v13 = 1.0 - *(float *)&a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint32_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v14[0] = *v12;
-  v14[1] = *(uint32_t *)((char *)v12 + v11);
-  glitch::collada::animation_track::CBlender_float_1_collada_animatio_51c404::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<float, 1, glitch::collada::animation_track::SUseDefaultBlender> *)v14,
-    (float *)v13,
-    (const float *)((char *)&dword_0 + 2),
-    a6);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df8170)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -13168,40 +12640,7 @@ void glitch::collada::animation_track::CVirtualEx_collada_animation_track_27ff64
 // ----------------------------------------------------------------------------
 void glitch::collada::animation_track::CVirtualEx_collada_animation_track_0709e3::getKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float, glitch::collada::animation_track::CMixin<float, 1, glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float, float>>, -1, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, void *a5, float *a6)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  typedef void *_g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-
-  v13[1] = a5;
-  v6 = *(uint32_t *)a2;
-  v7 = *((uint32_t *)a2 + 1);
-  v8 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-  *(float *)v13 = 1.0 - *(float *)&a5;
-  v9 = v6 + v8 + 8;
-  v10 = v7 + *(uint32_t *)(v7 + 4) + 4 + 8 * *(uint32_t *)(v9 + 24);
-  v11 = *(uint16_t *)(v9 + 30);
-  v12 = (uint32_t *)(*(uint32_t *)(v10 + 4) + v10 + v11 * a3 + *(uint16_t *)(v9 + 28) + 4);
-  v14[0] = *v12;
-  v14[1] = *(uint32_t *)((char *)v12 + v11);
-  glitch::collada::animation_track::CBlender_float_1_collada_animatio_51c404::getBlendedValueEx(
-    (glitch::collada::animation_track::CBlender<float, 1, glitch::collada::animation_track::SUseDefaultBlender> *)v14,
-    (float *)v13,
-    (const float *)((char *)&dword_0 + 2),
-    a6);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_df8210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------

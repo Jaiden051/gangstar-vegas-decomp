@@ -111,14 +111,14 @@ int iap::TransactionManager::CreationSettings::Clear(iap::TransactionManager::Cr
   v6 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 8, &v6);
   v2 = v6 - 3;
-  if ( v6 - 3 != dword_213B808 && __sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v6 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 14) = 0;
   v5 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 16, &v5);
   result = (int)(uintptr_t)(v5);
   v4 = v5 - 3;
-  if ( v5 - 3 != dword_213B808 && __sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v5 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   *((uint8_t *)self + 22) = 0;
   return result;
@@ -1222,25 +1222,25 @@ int iap::TransactionManager::PopTransaction(iap::TransactionManager::Self *self,
         if ( v26 != nullptr )
           opDelete(v26);
         v11 = v43 - 3;
-        if ( v43 - 3 != dword_213B808 && __sync_fetch_and_add(v43 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v43 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v43 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v11);
         v12 = v41 - 3;
-        if ( v41 - 3 != dword_213B808 && __sync_fetch_and_add(v41 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v41 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v41 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v12);
         v13 = v39 - 3;
-        if ( v39 - 3 != dword_213B808 && __sync_fetch_and_add(v39 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v39 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v39 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v13);
         v14 = v37 - 3;
-        if ( v37 - 3 != dword_213B808 && __sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v37 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v14);
         v15 = v35 - 3;
-        if ( v35 - 3 != dword_213B808 && __sync_fetch_and_add(v35 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v35 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v35 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v15);
         v16 = v33 - 3;
-        if ( v33 - 3 != dword_213B808 && __sync_fetch_and_add(v33 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v33 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v33 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v16);
         v17 = v31 - 3;
-        if ( v31 - 3 != dword_213B808 && __sync_fetch_and_add(v31 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v31 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v31 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v17);
         v18 = v29 - 3;
         if ( v29 - 3 == dword_213B808 )
@@ -1250,7 +1250,7 @@ int iap::TransactionManager::PopTransaction(iap::TransactionManager::Self *self,
         else
         {
           v2 = 0;
-          if ( __sync_fetch_and_add(v29 - 1, 0xFFFFFFFF) <= 0 )
+          if ( (int32_t)__sync_fetch_and_add(v29 - 1, 0xFFFFFFFF) <= 0 )
           {
             g4_std::string::Rep::M_destroy(v18);
             v2 = 0;

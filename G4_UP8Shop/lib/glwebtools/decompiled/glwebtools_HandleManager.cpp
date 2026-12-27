@@ -53,7 +53,7 @@ int glwebtools::HandleManager::UnregisterNode(glwebtools::HandleManager::Self *s
   glwebtools::Mutex::Lock((glwebtools::HandleManager::Self *)((char *)self + 16));
   v3 = *((uint32_t *)self + 1);
   v4 = (uint16_t)(a2 >> 7);
-  if ( v4 < -1431655765 * ((*((uint32_t *)self + 2) - v3) >> 2) )
+  if ( v4 < -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 2) )
   {
     v5 = v3 + 12 * v4;
     if ( a2 == *(uint32_t *)v5 )
@@ -84,7 +84,7 @@ int glwebtools::HandleManager::GetObjectPointer(glwebtools::HandleManager::Self 
   v3 = *((uint32_t *)self + 1);
   v4 = 0;
   v5 = (uint16_t)(a2 >> 7);
-  if ( v5 < -1431655765 * ((*((uint32_t *)self + 2) - v3) >> 2) )
+  if ( v5 < -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 2) )
   {
     v6 = v3 + 12 * v5;
     if ( *(uint32_t *)v6 == a2 && *(uint8_t *)(v6 + 4) == 0 )
@@ -163,7 +163,7 @@ bool glwebtools::HandleManager::RegisterNode(glwebtools::HandleManager::Self *se
   glwebtools::Mutex::Lock((glwebtools::HandleManager::Self *)((char *)self + 16));
   v5 = *((uint32_t *)self + 1);
   v6 = *((uint32_t *)self + 6);
-  v7 = -1431655765 * ((*((uint32_t *)self + 2) - v5) >> 2);
+  v7 = -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v5)) >> 2);
   if ( v6 != -1 && v6 < v7 )
   {
     v8 = 12 * v6;
@@ -213,7 +213,7 @@ bool glwebtools::HandleManager::RegisterNode(glwebtools::HandleManager::Self *se
       v15 = v14 + 12;
       *((uint32_t *)self + 2) = v15;
     }
-    v9 = v7 < -1431655765 * ((v15 - *((uint32_t *)self + 1)) >> 2);
+    v9 = v7 < -1431655765 * (((int32_t)(v15 - *((uint32_t *)self + 1))) >> 2);
   }
 LABEL_6:
   v17 = v9;

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_CustomArgument.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13d8ac0(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/glwebtools/decompiled/glwebtools_CustomArgument.cpp
 // Library: glwebtools | Module: glwebtools_CustomArgument
@@ -276,10 +281,7 @@ bool glwebtools::CustomArgument::IsDouble(glwebtools::CustomArgument::Self *self
 // ----------------------------------------------------------------------------
 unsigned int glwebtools::CustomArgument::ToDouble(void **self, double *a2)
 {
-  if ( glwebtools::CustomArgument::IsDouble((glwebtools::CustomArgument::Self *)self) )
-    return sub_13D8030((int)(uintptr_t)(a2), self);
-  else
-    return -2147483646;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13d8ac0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -418,7 +420,7 @@ int glwebtools::CustomArgument::ToString(const char **self, glwebtools::SecureSt
     g4_std::string::assign_str((char *)a2 + 12, &v9);
     glwebtools::SecureString::Set((unsigned int (*)[2])v7, nullptr, 0);
     v4 = v9 - 3;
-    if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v4);
     v5 = v8 - 3;
     if ( v8 - 3 == dword_213B808 )
@@ -428,7 +430,7 @@ int glwebtools::CustomArgument::ToString(const char **self, glwebtools::SecureSt
     else
     {
       v2 = 0;
-      if ( __sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
+      if ( (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v5);
     }
   }

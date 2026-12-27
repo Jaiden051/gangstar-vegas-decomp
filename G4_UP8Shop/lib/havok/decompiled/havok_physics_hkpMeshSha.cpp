@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMeshSha.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1aec6e0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1aec6e0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpMeshShape::Subpart::staticClass  (binary VA: 0x1aeb550)
 // Original: hkpMeshShape::Subpart::staticClass
@@ -223,8 +230,8 @@ int hkpMeshShape::initWeldingInfo(int a1, int a2)
         v7 += *(uint32_t *)(v4 + v5 + 28);
         v5 += 56;
       }
-      while ( v2[14] > v6 );
-      if ( v7 > (v2[18] & 0x3FFFFFFF) )
+      while ( (int32_t)v2[14] > v6 );
+      if ( v7 > ((int32_t)(v2[18] & 0x3FFFFFFF)) )
       {
         hkArrayUtil::reserve(
           (hkArrayUtil::Self *)v11,
@@ -289,7 +296,7 @@ int hkpMeshShape::getNextKey(hkpMeshShape::Self *self, unsigned int a2)
   while ( 1 )
   {
     v5 = v3 + 1;
-    if ( v5 < *(uint32_t *)(*((uint32_t *)self + 13) + 56 * v2 + 28) )
+    if ( v5 < (int32_t)(*(uint32_t *)(*((uint32_t *)self + 13) + 56 * v2 + 28)) )
     {
       v4 = v5;
       goto LABEL_4;
@@ -720,7 +727,7 @@ g4_m128_raw(v36) = LODWORD(v76);
           v55 = *(float *)g4_m128_ptr<int32_t>(v36);
           v10 = fmaxf(v71, v51);
           *((float *)a4 + 7) = v10;
-          if ( *(uint32_t *)(v12 + 28) <= v59 )
+          if ( (int32_t)*(uint32_t *)(v12 + 28) <= v59 )
             break;
           v77 = v47;
           v75 = v50;
@@ -759,21 +766,7 @@ g4_m128_raw(v36) = LODWORD(v76);
 // ----------------------------------------------------------------------------
 void hkpMeshShape::Construct(hkpMeshShape::Self *self, float a2, int a3)
 {
-  hkpShapeCollection::Construct((int)(uintptr_t)(self), 27, 5);
-  *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_20B1E1C);
-  *((uint32_t *)self + 8) = 1065353216;
-  *((uint32_t *)self + 9) = 1065353216;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1DA8);
-  *((uint32_t *)self + 10) = 1065353216;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0x80000000;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 0x80000000;
-  *((float *)self + 20) = a2;
-  *((uint8_t *)self + 76) = 6;
-  *((uint32_t *)self + 12) = a3;
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1aec6e0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)a3);
 }
 
 

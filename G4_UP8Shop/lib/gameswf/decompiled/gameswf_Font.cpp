@@ -390,7 +390,7 @@ int gameswf::Font::getGlyphByIndex(gameswf::Font::Self *self, int a2)
   int result;
 
   result = 0;
-  if ( *((uint32_t *)self + 8) > a2 )
+  if ( (int32_t)(*((uint32_t *)self + 8)) > a2 )
     return *(uint32_t *)(*((uint32_t *)self + 7) + 4 * a2);
   return result;
 }
@@ -985,7 +985,7 @@ LABEL_52:
       result = v24 + 12 * v26 + 18;
 LABEL_29:
       *(uint16_t *)result = v32++;
-      if ( v32 >= *((uint32_t *)self + 8) )
+      if ( v32 >= (int32_t)(*((uint32_t *)self + 8)) )
         return result;
     }
   }
@@ -1079,7 +1079,7 @@ LABEL_29:
       }
       ++v33;
     }
-    while ( *((uint32_t *)self + 8) > v33 );
+    while ( (int32_t)(*((uint32_t *)self + 8)) > v33 );
   }
   return result;
 }

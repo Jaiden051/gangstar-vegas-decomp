@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_CustomAttributeList.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13d9090(void);
+
 // ----------------------------------------------------------------------------
 // Function: glwebtools::CustomAttributeList::begin  (binary VA: 0x13d9030)
 // Original: glwebtools::CustomAttributeList::begin
@@ -65,33 +69,7 @@ int glwebtools::CustomAttributeList::size(glwebtools::CustomAttributeList::Self 
 // ----------------------------------------------------------------------------
 int glwebtools::CustomAttributeList::opEq(glwebtools::CustomAttributeList::Self *self, const glwebtools::CustomAttributeList::Self *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v6;
-  int i;
-  uint32_t v8[4];
-
-  v2 = glwebtools::CustomAttributeList::size((glwebtools::CustomAttributeList::Self *)(a2));
-  v3 = glwebtools::CustomAttributeList::size(self);
-  v4 = 0;
-  if ( v2 == v3 )
-  {
-    glwebtools::CustomAttributeList::begin((glwebtools::CustomAttributeList::Self *)v8, (int)(uintptr_t)(self));
-    v6 = v8[0];
-    glwebtools::CustomAttributeList::begin((glwebtools::CustomAttributeList::Self *)v8, (int)(uintptr_t)(a2));
-    for ( i = v8[0]; ; i = sub_19048E0(i) )
-    {
-      glwebtools::CustomAttributeList::end((glwebtools::CustomAttributeList::Self *)v8, (int)(uintptr_t)(self));
-      if ( v6 == v8[0] )
-        return 1;
-      if ( (uint8_t)glwebtools::CustomAttribute::opEq((const void **)(v6 + 16), (const void **)(i + 16)) == 0 )
-        break;
-      v6 = sub_19048E0(v6);
-    }
-    return 0;
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13d9090)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

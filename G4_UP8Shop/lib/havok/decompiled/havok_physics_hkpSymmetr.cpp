@@ -1,6 +1,22 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSymmetr.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16a1210(void);
+extern "C" void g4r_16a4af0(void);
+extern "C" void g4r_16bc0e0(void);
+extern "C" void g4r_16db730(void);
+extern "C" void g4r_16efb50(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169c330(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169c330(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent_b17254::getPenetrations  (binary VA: 0x169beb0)
 // Original: hkpSymmetricAgentLinearCast<hkpBvTreeStreamAgent>::getPenetrations
@@ -169,54 +185,7 @@ int hkpSymmetricAgentLinearCast_hkpBvTreeAgent_1bd3bf::staticLinearCast(int a1, 
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgent_hkpShapeCollectionAgent_42da58::linearCast(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  float v6; // xmm1_4
-  int v7;
-  int v8;
-  int v9;
-  typedef float _g4_t_v11;
-  typedef uint32_t _g4_t_v12[12];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v13)) > _g4_s2 ? (64u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (112u + sizeof(_g4_t_v14)) > _g4_s3 ? (112u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 64u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 112u);
-
-  v6 = -*(float *)(a4 + 80);
-  std::memcpy(v14, (const void *)a4, 112);
-  v14[20] = v6;
-  v7 = *(uint32_t *)(a4 + 80);
-  v14[21] = -*(float *)(a4 + 84);
-  v8 = *(uint32_t *)(a4 + 84);
-  v9 = *(uint32_t *)(a4 + 88);
-  LODWORD(v14[22]) = v9 ^ 0x80000000;
-  v12[1] = 2139095022;
-  v11 = *(float *)(a4 + 92);
-  *(float *)&v12[7] = v11;
-  v12[8] = a5;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[23] = -v11;
-  v12[4] = v7;
-  v12[5] = v8;
-  v12[6] = v9;
-  if ( a6 == 0 )
-    return hkpShapeCollectionAgent::linearCast(a1, a3, a2, v14, v12, 0);
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  *(float *)&v13[7] = v11;
-  v13[1] = 2139095022;
-  v13[8] = a6;
-  v13[4] = v7;
-  v13[5] = v8;
-  v13[6] = v9;
-  return hkpShapeCollectionAgent::linearCast(a1, a3, a2, v14, v12, v13);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169c330)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -567,50 +536,7 @@ void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::updateShapeCollection
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_5d8cb1::staticLinearCast(int a1, int a2, float *a3, int a4, int a5)
 {
-  float v5; // xmm1_4
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v14)) > _g4_s2 ? (64u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-
-  v5 = -a3[20];
-  std::memcpy(v14, a3, 112);
-  v14[20] = v5;
-  v6 = -a3[21];
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[21] = v6;
-  v7 = a3[22];
-  *(float *)&v13[4] = a3[20];
-  v8 = *((uint32_t *)a3 + 21);
-  v14[22] = -v7;
-  v13[5] = v8;
-  v9 = *((uint32_t *)a3 + 22);
-  v10 = -a3[23];
-  *(float *)&v13[7] = a3[23];
-  v13[8] = a4;
-  v13[1] = 2139095022;
-  v14[23] = v10;
-  v13[6] = v9;
-  if ( a5 == 0 )
-    return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), 0)));
-  v12[1] = 2139095022;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v12[2] = a5;
-  return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), (int)(uintptr_t)(v12))));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a1210)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -792,50 +718,7 @@ void hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::updateShapeColle
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_4500b0::staticLinearCast(int a1, int a2, float *a3, int a4, int a5)
 {
-  float v5; // xmm1_4
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v14)) > _g4_s2 ? (64u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-
-  v5 = -a3[20];
-  std::memcpy(v14, a3, 112);
-  v14[20] = v5;
-  v6 = -a3[21];
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[21] = v6;
-  v7 = a3[22];
-  *(float *)&v13[4] = a3[20];
-  v8 = *((uint32_t *)a3 + 21);
-  v14[22] = -v7;
-  v13[5] = v8;
-  v9 = *((uint32_t *)a3 + 22);
-  v10 = -a3[23];
-  *(float *)&v13[7] = a3[23];
-  v13[8] = a4;
-  v13[1] = 2139095022;
-  v14[23] = v10;
-  v13[6] = v9;
-  if ( a5 == 0 )
-    return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), 0)));
-  v12[1] = 2139095022;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v12[2] = a5;
-  return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), (int)(uintptr_t)(v12))));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16a4af0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1322,50 +1205,7 @@ void hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::updateShapeCollec
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d9101::staticLinearCast(int a1, int a2, float *a3, int a4, int a5)
 {
-  float v5; // xmm1_4
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v14)) > _g4_s2 ? (64u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-
-  v5 = -a3[20];
-  std::memcpy(v14, a3, 112);
-  v14[20] = v5;
-  v6 = -a3[21];
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[21] = v6;
-  v7 = a3[22];
-  *(float *)&v13[4] = a3[20];
-  v8 = *((uint32_t *)a3 + 21);
-  v14[22] = -v7;
-  v13[5] = v8;
-  v9 = *((uint32_t *)a3 + 22);
-  v10 = -a3[23];
-  *(float *)&v13[7] = a3[23];
-  v13[8] = a4;
-  v13[1] = 2139095022;
-  v14[23] = v10;
-  v13[6] = v9;
-  if ( a5 == 0 )
-    return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), 0)));
-  v12[1] = 2139095022;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v12[2] = a5;
-  return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), (int)(uintptr_t)(v12))));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16bc0e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -3368,50 +3208,7 @@ void hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::updateShapeCol
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAg_a8843a::staticLinearCast(int a1, int a2, float *a3, int a4, int a5)
 {
-  float v5; // xmm1_4
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v14)) > _g4_s2 ? (64u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-
-  v5 = -a3[20];
-  std::memcpy(v14, a3, 112);
-  v14[20] = v5;
-  v6 = -a3[21];
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[21] = v6;
-  v7 = a3[22];
-  *(float *)&v13[4] = a3[20];
-  v8 = *((uint32_t *)a3 + 21);
-  v14[22] = -v7;
-  v13[5] = v8;
-  v9 = *((uint32_t *)a3 + 22);
-  v10 = -a3[23];
-  *(float *)&v13[7] = a3[23];
-  v13[8] = a4;
-  v13[1] = 2139095022;
-  v14[23] = v10;
-  v13[6] = v9;
-  if ( a5 == 0 )
-    return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), 0)));
-  v12[1] = 2139095022;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v12[2] = a5;
-  return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), (int)(uintptr_t)(v12))));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16db730)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -4512,50 +4309,7 @@ void hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::updateShapeColl
 // ----------------------------------------------------------------------------
 int hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_38b2ef::staticLinearCast(int a1, int a2, float *a3, int a4, int a5)
 {
-  float v5; // xmm1_4
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  typedef uint32_t _g4_t_v12[4];
-  typedef uint32_t _g4_t_v13[12];
-  typedef float _g4_t_v14[31];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v14)) > _g4_s2 ? (64u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-
-  v5 = -a3[20];
-  std::memcpy(v14, a3, 112);
-  v14[20] = v5;
-  v6 = -a3[21];
-  v13[0] = ((uint32_t)(uintptr_t)&off_209B830);
-  v14[21] = v6;
-  v7 = a3[22];
-  *(float *)&v13[4] = a3[20];
-  v8 = *((uint32_t *)a3 + 21);
-  v14[22] = -v7;
-  v13[5] = v8;
-  v9 = *((uint32_t *)a3 + 22);
-  v10 = -a3[23];
-  *(float *)&v13[7] = a3[23];
-  v13[8] = a4;
-  v13[1] = 2139095022;
-  v14[23] = v10;
-  v13[6] = v9;
-  if ( a5 == 0 )
-    return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), 0)));
-  v12[1] = 2139095022;
-  v12[0] = ((uint32_t)(uintptr_t)&off_209B818);
-  v12[2] = a5;
-  return (int)(uintptr_t)((int)(uintptr_t)(hkpIterativeLinearCastAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v14), (int)(uintptr_t)(v13), (int)(uintptr_t)(v12))));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16efb50)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

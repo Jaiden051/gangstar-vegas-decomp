@@ -72,7 +72,7 @@ int vox::VoxSoundPackXML::GetBankUid(vox::VoxSoundPackXML::Self *self, char *a2)
   if ( *(uint32_t *)self != 0 )
   {
     v4 = *(uint32_t *)(v3 + 48);
-    if ( -1227133513 * ((*(uint32_t *)(v3 + 52) - v4) >> 2) != 0 )
+    if ( -1227133513 * (((int32_t)(*(uint32_t *)(v3 + 52) - v4)) >> 2) != 0 )
     {
       v5 = 0;
       v2 = 0;
@@ -81,7 +81,7 @@ int vox::VoxSoundPackXML::GetBankUid(vox::VoxSoundPackXML::Self *self, char *a2)
         ++v2;
         v5 += 28;
         v4 = *(uint32_t *)(*(uint32_t *)self + 48);
-        if ( v2 >= -1227133513 * ((*(uint32_t *)(*(uint32_t *)self + 52) - v4) >> 2) )
+        if ( v2 >= -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - v4)) >> 2) )
           return -1;
       }
     }
@@ -104,7 +104,7 @@ int vox::VoxSoundPackXML::GetBankInfo(int *a1, unsigned int a2, int a3)
   if ( *a1 != 0 )
   {
     v5 = *(uint32_t *)(v4 + 48);
-    if ( a2 < -1227133513 * ((*(uint32_t *)(v4 + 52) - v5) >> 2) )
+    if ( a2 < -1227133513 * (((int32_t)(*(uint32_t *)(v4 + 52) - v5)) >> 2) )
     {
       *(uint32_t *)a3 = *(uint32_t *)(v5 + 28 * a2);
       *(uint32_t *)(a3 + 4) = *(uint32_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 12);
@@ -153,7 +153,7 @@ int vox::VoxSoundPackXML::GetGroupUid(vox::VoxSoundPackXML::Self *self, char *a2
   if ( *(uint32_t *)self != 0 )
   {
     v4 = *(uint32_t *)(v3 + 36);
-    if ( -858993459 * ((*(uint32_t *)(v3 + 40) - v4) >> 4) != 0 )
+    if ( -858993459 * (((int32_t)(*(uint32_t *)(v3 + 40) - v4)) >> 4) != 0 )
     {
       v5 = 0;
       v2 = 0;
@@ -162,7 +162,7 @@ int vox::VoxSoundPackXML::GetGroupUid(vox::VoxSoundPackXML::Self *self, char *a2
         ++v2;
         v5 += 80;
         v4 = *(uint32_t *)(*(uint32_t *)self + 36);
-        if ( v2 >= -858993459 * ((*(uint32_t *)(*(uint32_t *)self + 40) - v4) >> 4) )
+        if ( v2 >= -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - v4)) >> 4) )
           return -1;
       }
     }
@@ -185,7 +185,7 @@ int vox::VoxSoundPackXML::GetGroupInfo(int *a1, unsigned int a2, int a3)
   if ( *a1 != 0 )
   {
     v5 = *(uint32_t *)(v4 + 36);
-    if ( a2 < -858993459 * ((*(uint32_t *)(v4 + 40) - v5) >> 4) )
+    if ( a2 < -858993459 * (((int32_t)(*(uint32_t *)(v4 + 40) - v5)) >> 4) )
     {
       *(uint32_t *)a3 = *(uint32_t *)(v5 + 80 * a2 + 4);
       *(uint32_t *)(a3 + 4) = *(uint32_t *)(*(uint32_t *)(*a1 + 36) + 80 * a2 + 12);
@@ -242,7 +242,7 @@ int vox::VoxSoundPackXML::GetSoundLabel(vox::VoxSoundPackXML::Self *self, int a2
   if ( *(uint32_t *)self != 0 && a2 >= 0 )
   {
     v5 = *(uint32_t *)(v3 + 24);
-    if ( a2 < -1431655765 * ((*(uint32_t *)(v3 + 28) - v5) >> 5) )
+    if ( a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(v3 + 28) - v5)) >> 5)) )
     {
       *a3 = *(const char **)(v5 + 96 * a2 + 4);
       return 1;
@@ -264,7 +264,7 @@ int vox::VoxSoundPackXML::GetDataSourceInfo(vox::VoxSoundPackXML::Self *self, in
   result = 0;
   if ( *(uint32_t *)self != 0
     && a2 >= 0
-    && a2 < -1431655765 * ((*(uint32_t *)(*(uint32_t *)self + 28) - *(uint32_t *)(*(uint32_t *)self + 24)) >> 5) )
+    && a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 28) - *(uint32_t *)(*(uint32_t *)self + 24))) >> 5)) )
   {
     *(uint32_t *)a3 = 1;
     *((uint32_t *)a3 + 1) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 8);
@@ -320,7 +320,7 @@ int vox::VoxSoundPackXML::GetEmitterInfo(vox::VoxSoundPackXML::Self *self, int a
   if ( *(uint32_t *)self != 0 && a2 >= 0 )
   {
     v5 = *(uint32_t *)(v4 + 24);
-    if ( a2 < -1431655765 * ((*(uint32_t *)(v4 + 28) - v5) >> 5) )
+    if ( a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(v4 + 28) - v5)) >> 5)) )
     {
       v7 = v5 + 96 * a2;
       v8 = *(uint32_t *)(v7 + 20);
@@ -403,10 +403,10 @@ int vox::VoxSoundPackXML::GetSoundCustomParam(vox::VoxSoundPackXML::Self *self, 
   if ( *(uint32_t *)self != 0 && a2 >= 0 )
   {
     v6 = *(uint32_t *)(v4 + 24);
-    if ( a2 < -1431655765 * ((*(uint32_t *)(v4 + 28) - v6) >> 5) )
+    if ( a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(v4 + 28) - v6)) >> 5)) )
     {
       v7 = v6 + 96 * a2;
-      if ( *(uint32_t *)(v7 + 88) > a3 )
+      if ( (int32_t)*(uint32_t *)(v7 + 88) > a3 )
       {
         *a4 = *(const char **)(*(uint32_t *)(v7 + 92) + 4 * a3);
         return 1;
@@ -464,13 +464,13 @@ int vox::VoxSoundPackXML::GetEventInfo(int a1, int a2, int a3)
   result = 0;
   if ( *(uint32_t *)a1 != 0
     && a2 >= 0
-    && a2 < -1227133513 * ((*(uint32_t *)(*(uint32_t *)a1 + 64) - *(uint32_t *)(*(uint32_t *)a1 + 60)) >> 3) )
+    && a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)a1 + 64) - *(uint32_t *)(*(uint32_t *)a1 + 60))) >> 3)) )
   {
     v4 = 56 * a2;
     *(uint32_t *)a3 = a2;
     *(uint32_t *)(a3 + 4) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + 56 * a2);
     v5 = *(uint32_t *)(*(uint32_t *)a1 + 60) + 56 * a2;
-    v6 = (*(uint32_t *)(v5 + 16) - *(uint32_t *)(v5 + 12)) >> 2;
+    v6 = ((int32_t)(*(uint32_t *)(v5 + 16) - *(uint32_t *)(v5 + 12))) >> 2;
     *(uint32_t *)(a3 + 8) = 0;
     *(uint32_t *)(a3 + 12) = v6;
     if ( v6 != 0 )
@@ -568,11 +568,11 @@ int vox::VoxSoundPackXML::GetEventSoundUid(vox::VoxSoundPackXML::Self *self, int
   if ( a2 < 0 )
     return result;
   v5 = *(uint32_t *)(v4 + 60);
-  if ( a2 >= -1227133513 * ((*(uint32_t *)(v4 + 64) - v5) >> 3) )
+  if ( a2 >= (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v4 + 64) - v5)) >> 3)) )
     return result;
   v6 = 56 * a2;
   v7 = v5 + 56 * a2;
-  v8 = (*(uint32_t *)(v7 + 16) - *(uint32_t *)(v7 + 12)) >> 2;
+  v8 = ((int32_t)(*(uint32_t *)(v7 + 16) - *(uint32_t *)(v7 + 12))) >> 2;
   if ( v8 <= 0 )
     return result;
   if ( *(uint32_t *)(v7 + 36) == 1 )
@@ -682,12 +682,12 @@ LABEL_31:
     {
       if ( *(uint32_t **)(v23 + 20) == v27 )
       {
-        v33 = ((int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12)) >> 2;
+        v33 = ((int32_t)((int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12))) >> 2;
         v34 = 1;
         if ( v33 == 0 || (v34 = 2 * v33, v48 = 0x3FFFFFFF, v33 <= 2 * v33) && v34 <= 0x3FFFFFFF )
           v48 = v34;
         v40 = *(char **)(v23 + 16);
-        v41 = ((int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12)) >> 2;
+        v41 = ((int32_t)((int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12))) >> 2;
         v51 = 4 * v48;
         v46 = VoxAllocInternal(4 * v48, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
         v49 = (uint32_t *)(v46 + 4 * v41);
@@ -836,7 +836,7 @@ int vox::VoxSoundPackXML::ResetEvent(vox::VoxSoundPackXML::Self *self, int a2)
   if ( *(uint32_t *)self != 0 && a2 >= 0 )
   {
     v4 = *(uint32_t *)(v3 + 60);
-    if ( a2 < -1227133513 * ((*(uint32_t *)(v3 + 64) - v4) >> 3) )
+    if ( a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v3 + 64) - v4)) >> 3)) )
     {
       v5 = 56 * a2;
       v6 = v4 + 56 * a2;
@@ -845,12 +845,12 @@ int vox::VoxSoundPackXML::ResetEvent(vox::VoxSoundPackXML::Self *self, int a2)
         v21 = lrand48();
         v5 = 56 * a2;
         *(uint16_t *)(v6 + 30) = v21
-                            % ((*(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + 56 * a2 + 16)
+                            % ((int32_t)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + 56 * a2 + 16)
                               - *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + 56 * a2 + 12)) >> 2);
       }
       else
       {
-        *(uint16_t *)(v6 + 30) = (*(uint32_t *)(v6 + 16) - *(uint32_t *)(v6 + 12)) >> 2;
+        *(uint16_t *)(v6 + 30) = ((int32_t)(*(uint32_t *)(v6 + 16) - *(uint32_t *)(v6 + 12))) >> 2;
       }
       while ( 1 )
       {
@@ -981,8 +981,8 @@ int vox::VoxSoundPackXML::GetEventSize(vox::VoxSoundPackXML::Self *self, int a2)
   if ( *(uint32_t *)self != 0 && a2 >= 0 )
   {
     v4 = *(uint32_t *)(v2 + 60);
-    if ( a2 < -1227133513 * ((*(uint32_t *)(v2 + 64) - v4) >> 3) )
-      return (*(uint32_t *)(v4 + 56 * a2 + 16) - *(uint32_t *)(v4 + 56 * a2 + 12)) >> 2;
+    if ( a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v2 + 64) - v4)) >> 3)) )
+      return ((int32_t)(*(uint32_t *)(v4 + 56 * a2 + 16) - *(uint32_t *)(v4 + 56 * a2 + 12))) >> 2;
   }
   return result;
 }
@@ -1017,10 +1017,10 @@ int vox::VoxSoundPackXML::GetEventCustomParam(vox::VoxSoundPackXML::Self *self, 
   if ( *(uint32_t *)self != 0 && a2 >= 0 )
   {
     v6 = *(uint32_t *)(v4 + 60);
-    if ( a2 < -1227133513 * ((*(uint32_t *)(v4 + 64) - v6) >> 3) )
+    if ( a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v4 + 64) - v6)) >> 3)) )
     {
       v7 = v6 + 56 * a2;
-      if ( *(uint32_t *)(v7 + 48) > a3 )
+      if ( (int32_t)*(uint32_t *)(v7 + 48) > a3 )
       {
         *a4 = *(const char **)(*(uint32_t *)(v7 + 52) + 4 * a3);
         return 1;
@@ -1079,7 +1079,7 @@ int vox::VoxSoundPackXML::AutoSetupGroups(vox::VoxSoundPackXML::Self *self)
   {
     VoxEngine = vox::VoxEngine::GetVoxEngine();
     result = 1;
-    if ( -858993459 * ((*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36)) >> 4) != 0 )
+    if ( -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36))) >> 4) != 0 )
     {
       v2 = 0;
       do
@@ -1101,7 +1101,7 @@ int vox::VoxSoundPackXML::AutoSetupGroups(vox::VoxSoundPackXML::Self *self)
         }
         ++v2;
       }
-      while ( v2 < -858993459 * ((*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36)) >> 4) );
+      while ( v2 < -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36))) >> 4) );
       return 1;
     }
   }
@@ -1138,7 +1138,7 @@ int vox::VoxSoundPackXML::AutoSetupBanks(vox::VoxSoundPackXML::Self *self)
   {
     VoxEngine = vox::VoxEngine::GetVoxEngine();
     result = 1;
-    if ( -1227133513 * ((*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48)) >> 2) != 0 )
+    if ( -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48))) >> 2) != 0 )
     {
       v2 = 0;
       do
@@ -1163,7 +1163,7 @@ int vox::VoxSoundPackXML::AutoSetupBanks(vox::VoxSoundPackXML::Self *self)
         }
         ++v2;
       }
-      while ( v2 < -1227133513 * ((*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48)) >> 2) );
+      while ( v2 < -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48))) >> 2) );
       return 1;
     }
   }
@@ -1180,7 +1180,7 @@ int vox::VoxSoundPackXML::GetSoundCount(vox::VoxSoundPackXML::Self *self)
 
   result = 0;
   if ( *(uint32_t *)self != 0 )
-    return -1431655765 * ((*(uint32_t *)(*(uint32_t *)self + 28) - *(uint32_t *)(*(uint32_t *)self + 24)) >> 5);
+    return -1431655765 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 28) - *(uint32_t *)(*(uint32_t *)self + 24))) >> 5);
   return result;
 }
 
@@ -1194,7 +1194,7 @@ int vox::VoxSoundPackXML::GetBankCount(vox::VoxSoundPackXML::Self *self)
 
   result = 0;
   if ( *(uint32_t *)self != 0 )
-    return -1227133513 * ((*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48)) >> 2);
+    return -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48))) >> 2);
   return result;
 }
 
@@ -1208,7 +1208,7 @@ int vox::VoxSoundPackXML::GetGroupCount(vox::VoxSoundPackXML::Self *self)
 
   result = 0;
   if ( *(uint32_t *)self != 0 )
-    return -858993459 * ((*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36)) >> 4);
+    return -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36))) >> 4);
   return result;
 }
 
@@ -1222,7 +1222,7 @@ int vox::VoxSoundPackXML::GetEventCount(vox::VoxSoundPackXML::Self *self)
 
   result = 0;
   if ( *(uint32_t *)self != 0 )
-    return -1227133513 * ((*(uint32_t *)(*(uint32_t *)self + 64) - *(uint32_t *)(*(uint32_t *)self + 60)) >> 3);
+    return -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 64) - *(uint32_t *)(*(uint32_t *)self + 60))) >> 3);
   return result;
 }
 

@@ -156,7 +156,7 @@ int hkpLinkedCollidable::sortEntries(hkpLinkedCollidable::Self *self)
       v3 = *(uint32_t *)(*((uint32_t *)self + 20) + 8 * result);
       *(uint16_t *)(v3 + 2 * (*(uint32_t *)(v3 + 20) == (uint32_t)(uintptr_t)(self)) + 4) = result++;
     }
-    while ( *((uint32_t *)self + 21) > result );
+    while ( (int32_t)(*((uint32_t *)self + 21)) > result );
   }
   return result;
 }

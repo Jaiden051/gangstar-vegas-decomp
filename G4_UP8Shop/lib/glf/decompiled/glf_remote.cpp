@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_remote.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cc15b0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cc15b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: glf::remote::Controller::Construct  (binary VA: 0xcc14a0)
 // Original: glf::remote::Controller::Controller
@@ -55,193 +62,7 @@ void glf::remote::Controller::Construct(glf::EventReceiver::Self *a1, int a2, in
 // ----------------------------------------------------------------------------
 uint16_t glf::remote::Controller::DrawEvent(int a1, uint16_t *a2)
 {
-  uint16_t *v2;
-  int v3;
-  uint16_t v4;
-  uint16_t result;
-  uint16_t v6;
-  int v7;
-  bool v8;
-  uint16_t v9;
-  int v10;
-  float v11;
-  int v12;
-  typedef float _g4_t_v13;
-  typedef float _g4_t_v14;
-  typedef float _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef bool _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef float _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int *_g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v14)) > _g4_s1 ? (24u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v15)) > _g4_s2 ? (28u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v16)) > _g4_s3 ? (32u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v17)) > _g4_s4 ? (36u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v18)) > _g4_s5 ? (40u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v19)) > _g4_s6 ? (44u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v20)) > _g4_s7 ? (48u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v21)) > _g4_s8 ? (52u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v22)) > _g4_s9 ? (56u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v23)) > _g4_s10 ? (60u + sizeof(_g4_t_v23)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v24)) > _g4_s11 ? (64u + sizeof(_g4_t_v24)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v25)) > _g4_s12 ? (68u + sizeof(_g4_t_v25)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v26)) > _g4_s13 ? (88u + sizeof(_g4_t_v26)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 52u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 56u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 60u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 64u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 68u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-
-  v26 = &a1;
-  v2 = a2;
-  v3 = a1;
-  v16 = 0;
-  v18 = 0.0;
-  v19 = 0.0;
-  v20 = 0;
-  v21 = 0;
-  v4 = a2[1];
-  v22 = 0;
-  v23 = 1;
-  v24 = 1148846080;
-  v17 = !(v4 & 1);
-  result = *a2;
-  v25 = 1065353216;
-  if ( result > 0xCBu )
-  {
-    if ( result <= 0xCDu )
-    {
-      v7 = *((uint32_t *)a2 + 5);
-      v13 = *(float *)(a1 + 8);
-      v18 = (float)((float)(v7 % 18 + 1) * 0.1f) - 1.0;
-      v19 = (float)((float)(v7 / 18) * 0.2f) - 0.6f;
-      glf::remote::Canvas::ConvertLength2Size((glf::remote::Canvas::Self *)&v14, v13);
-      v20 = LODWORD(v14);
-      v8 = *v2 != 204;
-      v21 = LODWORD(v15);
-      v24 = 1140457472;
-      v23 = 2 * v8 + 2;
-      return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-    }
-    result -= 216;
-    if ( result <= 2u )
-    {
-      glf::remote::Canvas::ConvertPosScreen2Canvas(&v14);
-      v18 = v14;
-      v19 = v15;
-      glf::remote::Canvas::ConvertLength2Size((glf::remote::Canvas::Self *)&v14, *(float *)(v3 + 8));
-      v20 = LODWORD(v14);
-      v9 = *v2;
-      v21 = LODWORD(v15);
-      v24 = 1132068864;
-      switch ( v9 )
-      {
-        case 0xD8u:
-          goto LABEL_7;
-        case 0xD9u:
-          goto LABEL_25;
-        case 0xDAu:
-          goto LABEL_27;
-        default:
-          return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-      }
-    }
-  }
-  else
-  {
-    if ( result >= 0xC8u )
-    {
-      v16 = 1;
-      glf::remote::Canvas::ConvertPosScreen2Canvas(&v14);
-      v18 = v14;
-      v19 = v15;
-      glf::remote::Canvas::ConvertLength2Size((glf::remote::Canvas::Self *)&v14, *(float *)(v3 + 8));
-      v20 = LODWORD(v14);
-      v6 = *v2;
-      v21 = LODWORD(v15);
-      v24 = 1132068864;
-      if ( v6 != 201 )
-      {
-        if ( v6 != 202 )
-        {
-          if ( v6 != 200 || (unsigned int)(*((uint32_t *)v2 + 4) - 3) <= 1 )
-            return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-LABEL_7:
-          v23 = 2;
-          return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-        }
-LABEL_25:
-        v23 = 3;
-        return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-      }
-      if ( (unsigned int)(*((uint32_t *)v2 + 4) - 3) <= 1 )
-        return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-LABEL_27:
-      v23 = 4;
-      return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-    }
-    if ( result == 100 )
-    {
-      v12 = *((uint32_t *)a2 + 1);
-      v16 = 4;
-      v20 = 1045220557;
-      v21 = 1045220557;
-      v19 = 0.7f;
-      switch ( v12 )
-      {
-        case 2:
-          v22 = 1;
-          break;
-        case 3:
-          v22 = 3;
-          break;
-        case 1:
-          v22 = 2;
-          break;
-        default:
-          break;
-      }
-      v24 = 1148846080;
-      v23 = 1;
-      return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-    }
-    if ( result == 101 )
-    {
-      v10 = *((uint32_t *)a2 + 1);
-      v11 = *(float *)(a1 + 8);
-      v16 = 3;
-      v19 = -0.8f;
-      v18 = (float)((float)(v10 + 1) * 0.2f) - 1.0;
-      glf::remote::Canvas::ConvertLength2Size((glf::remote::Canvas::Self *)&v14, v11);
-      v20 = LODWORD(v14);
-      v21 = LODWORD(v15);
-      v24 = 1148846080;
-      v23 = v10 % 5;
-      return glf::remote::Canvas::PostDrawShape(*(uint32_t *)(v3 + 8), &v16);
-    }
-  }
-  return result;
+  return (uint16_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_cc15b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1020,7 +841,7 @@ int glf::remote::Controller::Connect(glf::remote::Controller::Self *self)
     glf::Socket::ClearError(v1);
   }
   Milliseconds = glf::GetMilliseconds();
-  if ( Milliseconds < *(uint64_t *)((char *)self + 60) )
+  if ( Milliseconds < (int32_t)(*(uint64_t *)((char *)self + 60)) )
     return 0;
   *((uint32_t *)self + 15) = Milliseconds + 250;
   v4 = *((uint8_t *)self + 20) == 0;
@@ -1412,7 +1233,7 @@ LABEL_30:
       ++*((uint32_t *)self + 10);
       return;
     }
-    if ( v8 <= (*((uint32_t *)self + 13) - (int)(uintptr_t)(v29)) >> 4 )
+    if ( v8 <= ((int32_t)(*((uint32_t *)self + 13) - (int)(uintptr_t)(v29))) >> 4 )
     {
       v21 = *((double **)self + 12);
       v22 = v5 + 1 - v7;

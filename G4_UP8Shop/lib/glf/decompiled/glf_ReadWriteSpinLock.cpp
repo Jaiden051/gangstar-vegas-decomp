@@ -123,7 +123,7 @@ int glf::ReadWriteSpinLock::readLockImpl(glf::ReadWriteSpinLock::Self *self, uns
         v6 = v5 - __PAIR64__(v4, HIDWORD(v4));
         if ( SHIDWORD(v6) > 0 )
           return 0;
-        if ( v6 > a2 )
+        if ( v6 > (int32_t)a2 )
           return 0;
       }
       __sync_add_and_fetch((volatile int8_t *)self + SequentialThreadId, 1u);
@@ -221,7 +221,7 @@ int glf::ReadWriteSpinLock::writeLockImpl(glf::ReadWriteSpinLock::Self *self, un
         LODWORD(v4) = v7;
       }
       LODWORD(v5) = glf::GetMilliseconds(v13);
-      if ( (int64_t)(v5 - __PAIR64__(v4, HIDWORD(v4))) > a2 )
+      if ( (int64_t)((int64_t)(v5 - __PAIR64__(v4, HIDWORD(v4)))) > (int32_t)a2 )
       {
         *((uint8_t *)self + v3) = *((uint8_t *)self + v3 + 32);
         return 0;
@@ -243,7 +243,7 @@ int glf::ReadWriteSpinLock::writeLockImpl(glf::ReadWriteSpinLock::Self *self, un
         LODWORD(v4) = v10;
       }
       LODWORD(v9) = glf::GetMilliseconds(v14);
-      if ( (int64_t)(v9 - __PAIR64__(v4, HIDWORD(v4))) > a2 )
+      if ( (int64_t)((int64_t)(v9 - __PAIR64__(v4, HIDWORD(v4)))) > (int32_t)a2 )
         break;
     }
     glf::ReadWriteSpinLock::writeUnlock(self);

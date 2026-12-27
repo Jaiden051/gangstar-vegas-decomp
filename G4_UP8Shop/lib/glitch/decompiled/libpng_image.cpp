@@ -291,7 +291,7 @@ void png_free_data(int a1, uint32_t *a2, int a3, int a4)
           v31 = v26++;
           png_free_data(a1, a2, 0x4000, v31);
         }
-        while ( a2[12] > v26 );
+        while ( (int32_t)a2[12] > v26 );
         v4 = a2;
         v5 = a1;
         v6 = a3;
@@ -399,7 +399,7 @@ LABEL_14:
           v32 = v29++;
           png_free_data(v27, v28, 32, v32);
         }
-        while ( v28[54] > v29 );
+        while ( (int32_t)v28[54] > v29 );
         v4 = v28;
         v5 = v27;
         v6 = v37;
@@ -446,7 +446,7 @@ LABEL_17:
             v30 = v25++;
             png_free_data(v23, v24, 512, v30);
           }
-          while ( v24[48] > v25 );
+          while ( (int32_t)v24[48] > v25 );
           v4 = v24;
           v5 = v23;
           v6 = v36;
@@ -505,7 +505,7 @@ LABEL_26:
         {
           png_free(v15, v14[v17]);
           *(uint32_t *)(v16[62] + 4 * v17++) = 0;
-          if ( v16[1] <= v17 )
+          if ( (int32_t)v16[1] <= v17 )
             break;
           v14 = (void **)v16[62];
         }
@@ -2426,7 +2426,7 @@ char * png_create_read_struct_2(char *a1, int a2, int a3, int a4, int a5, int a6
   *((uint32_t *)struct_2 + 147) = 1000000;
   *((uint32_t *)struct_2 + 148) = 0;
   env = (struct __jmp_buf_tag *)png_set_longjmp_fn(struct_2, static_cast<void (*)(struct __jmp_buf_tag *, int)>(&longjmp), 40);
-  if ( setjmp(*reinterpret_cast<jmp_buf *>(env)) != 0 )
+  if ( setjmp(*g4r_jmpbuf(reinterpret_cast<const void *>(env))) != 0 )
     abort();
   png_set_mem_fn(struct_2, a5, a6, a7);
   png_set_error_fn(struct_2, a2, a3, a4);
@@ -2616,25 +2616,25 @@ void png_read_info(int a1, int a2)
             while ( 1 )
             {
               g4_strcpy_raw(&s2, "IHDR");
-              g4_strcpy_raw(&s2 + 5, "IDAT");
+              g4_strcpy_raw((char *)&s2 + 5, "IDAT");
               g4_strcpy_raw(&v10, "IEND");
-              g4_strcpy_raw(&v10 + 5, "PLTE");
+              g4_strcpy_raw((char *)&v10 + 5, "PLTE");
               g4_strcpy_raw(&v11, "bKGD");
-              g4_strcpy_raw(&v11 + 5, "cHRM");
+              g4_strcpy_raw((char *)&v11 + 5, "cHRM");
               g4_strcpy_raw(&v12, "gAMA");
-              g4_strcpy_raw(&v12 + 5, "hIST");
+              g4_strcpy_raw((char *)&v12 + 5, "hIST");
               g4_strcpy_raw(&v13, "iCCP");
-              g4_strcpy_raw(&v13 + 5, "iTXt");
+              g4_strcpy_raw((char *)&v13 + 5, "iTXt");
               g4_strcpy_raw(&v14, "oFFs");
-              g4_strcpy_raw(&v14 + 5, "pCAL");
+              g4_strcpy_raw((char *)&v14 + 5, "pCAL");
               g4_strcpy_raw(&v15, "pHYs");
-              g4_strcpy_raw(&v15 + 5, "sBIT");
+              g4_strcpy_raw((char *)&v15 + 5, "sBIT");
               g4_strcpy_raw(&v16, "sCAL");
-              g4_strcpy_raw(&v16 + 5, "sPLT");
+              g4_strcpy_raw((char *)&v16 + 5, "sPLT");
               g4_strcpy_raw(&v17, "sRGB");
-              g4_strcpy_raw(&v17 + 5, "tEXt");
+              g4_strcpy_raw((char *)&v17 + 5, "tEXt");
               g4_strcpy_raw(&v18, "tIME");
-              g4_strcpy_raw(&v18 + 5, "tRNS");
+              g4_strcpy_raw((char *)&v18 + 5, "tRNS");
               strcpy(v19, "zTXt");
               chunk_header = png_read_chunk_header(a1);
               if ( memcmp((const void *)(a1 + 264), (char *)&s2 + 5, 4u) == 0 )
@@ -3160,25 +3160,25 @@ void png_read_end(int a1, int a2)
     while ( 1 )
     {
       g4_strcpy_raw(&s2, "IHDR");
-      g4_strcpy_raw(&s2 + 5, "IDAT");
+      g4_strcpy_raw((char *)&s2 + 5, "IDAT");
       g4_strcpy_raw(&v9, "IEND");
-      g4_strcpy_raw(&v9 + 5, "PLTE");
+      g4_strcpy_raw((char *)&v9 + 5, "PLTE");
       g4_strcpy_raw(&v10, "bKGD");
-      g4_strcpy_raw(&v10 + 5, "cHRM");
+      g4_strcpy_raw((char *)&v10 + 5, "cHRM");
       g4_strcpy_raw(&v11, "gAMA");
-      g4_strcpy_raw(&v11 + 5, "hIST");
+      g4_strcpy_raw((char *)&v11 + 5, "hIST");
       g4_strcpy_raw(&v12, "iCCP");
-      g4_strcpy_raw(&v12 + 5, "iTXt");
+      g4_strcpy_raw((char *)&v12 + 5, "iTXt");
       g4_strcpy_raw(&v13, "oFFs");
-      g4_strcpy_raw(&v13 + 5, "pCAL");
+      g4_strcpy_raw((char *)&v13 + 5, "pCAL");
       g4_strcpy_raw(&v14, "pHYs");
-      g4_strcpy_raw(&v14 + 5, "sBIT");
+      g4_strcpy_raw((char *)&v14 + 5, "sBIT");
       g4_strcpy_raw(&v15, "sCAL");
-      g4_strcpy_raw(&v15 + 5, "sPLT");
+      g4_strcpy_raw((char *)&v15 + 5, "sPLT");
       g4_strcpy_raw(&v16, "sRGB");
-      g4_strcpy_raw(&v16 + 5, "tEXt");
+      g4_strcpy_raw((char *)&v16 + 5, "tEXt");
       g4_strcpy_raw(&v17, "tIME");
-      g4_strcpy_raw(&v17 + 5, "tRNS");
+      g4_strcpy_raw((char *)&v17 + 5, "tRNS");
       strcpy(v18, "zTXt");
       chunk_header = png_read_chunk_header(a1);
       if ( memcmp((const void *)(a1 + 264), &s2, 4u) == 0 )
@@ -3671,7 +3671,7 @@ LABEL_12:
           *v9 = png_malloc(a1, rowbytes);
           v3 = (uint32_t *)a2[62];
         }
-        while ( a2[1] > v7 );
+        while ( (int32_t)a2[1] > v7 );
       }
     }
     else
@@ -9494,7 +9494,7 @@ void png_decompress_chunk(int a1, int a2, unsigned int a3, size_t n, size_t *a5)
     if ( v9 <= 1 )
     {
       v10 = v25;
-      if ( *(uint32_t *)(a1 + 156) - *(uint32_t *)(a1 + 112) > 0 )
+      if ( (int32_t)(*(uint32_t *)(a1 + 156) - *(uint32_t *)(a1 + 112)) > 0 )
         v10 = v25 + *(uint32_t *)(a1 + 156) - *(uint32_t *)(a1 + 112);
       v25 = v10;
     }
@@ -10873,7 +10873,7 @@ LABEL_6:
   result = png_crc_finish(a1, 0);
   if ( result == 0 )
   {
-    if ( v8[4] < 0 )
+    if ( (int32_t)v8[4] < 0 )
     {
       v7 = v8[7] + (v8[4] << 24) + (v8[5] << 16);
       v6 = v8[6] << 8;
@@ -13934,7 +13934,7 @@ int png_set_unknown_chunk_location(int a1, int a2lo, int a2hi, int a3)
   int result;
 
   result = a2;
-  if ( (uint32_t)a2 != 0 && a1 != 0 && a2 >= 0 && SHIDWORD(a2) < *(uint32_t *)(a2 + 192) )
+  if ( (uint32_t)a2 != 0 && a1 != 0 && a2 >= 0 && SHIDWORD(a2) < (int32_t)*(uint32_t *)(a2 + 192) )
   {
     *(uint8_t *)(*(uint32_t *)(a2 + 188) + 20 * HIDWORD(a2) + 16) = a3;
     return a3;
@@ -15564,7 +15564,7 @@ LABEL_48:
     goto LABEL_49;
   }
 LABEL_47:
-  png_write_sCAL(a1, *(uint8_t *)(a2 + 220), *(uint64_t *)(a2 + 224), *(uint64_t *)(a2 + 232));
+  png_write_sCAL(a1, *(uint8_t *)(a2 + 220), COERCE_DOUBLE(*(uint64_t *)(a2 + 224)), COERCE_DOUBLE(*(uint64_t *)(a2 + 232)));
   v3 = *(uint32_t *)(a2 + 8);
   if ( (v3 & 0x80u) != 0 )
     goto LABEL_48;
@@ -15579,7 +15579,7 @@ LABEL_49:
 LABEL_14:
   if ( (v3 & 0x2000) != 0 )
   {
-    for ( i = 0; *(uint32_t *)(a2 + 216) > i; ++i )
+    for ( i = 0; (int32_t)*(uint32_t *)(a2 + 216) > i; ++i )
     {
       v14 = i;
       png_write_sPLT(a1, *(uint32_t *)(a2 + 212) + 16 * v14);
@@ -16542,7 +16542,7 @@ void * png_create_write_struct_2(char *a1, int a2, int a3, int a4, int a5, int a
   *((uint32_t *)struct_2 + 146) = 1000000;
   *((uint32_t *)struct_2 + 147) = 1000000;
   env = (struct __jmp_buf_tag *)png_set_longjmp_fn(struct_2, static_cast<void (*)(struct __jmp_buf_tag *, int)>(&longjmp), 40);
-  if ( setjmp(*reinterpret_cast<jmp_buf *>(env)) != 0 )
+  if ( setjmp(*g4r_jmpbuf(reinterpret_cast<const void *>(env))) != 0 )
     abort();
   png_set_mem_fn(struct_2, a5, a6, a7);
   png_set_error_fn(struct_2, a2, a3, a4);

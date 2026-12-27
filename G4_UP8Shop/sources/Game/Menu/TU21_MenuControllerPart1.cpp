@@ -1,5 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU21_MenuControllerPart1.h"
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_bdec30(void);
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -205,8 +211,7 @@ const char * sub_BDE430()
 // ----------------------------------------------------------------------------
 int sub_BDEC30(int a1, uint32_t *a2)
 {
-  sub_BDEC30(*a2, *a2 + dword_20DE620);
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_bdec30)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

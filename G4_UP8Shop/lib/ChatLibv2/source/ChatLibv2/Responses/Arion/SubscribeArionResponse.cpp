@@ -6,129 +6,20 @@
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1258870(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1258870(void);
+
 // ----------------------------------------------------------------------------
 // Function: chatv2::Responses::SubscribeArionResponse::Execute  (binary VA: 0x1258870)
 // Original: chatv2::Responses::SubscribeArionResponse::Execute
 // ----------------------------------------------------------------------------
 int chatv2::Responses::SubscribeArionResponse::Execute(chatv2::Responses::SubscribeArionResponse::Self *self)
 {
-  chatv2::Responses::SubscribeArionResponse::Self *v1;
-  void *v2;
-  void *v3;
-  int v4;
-  int v5;
-  int result;
-  volatile int32_t *v7;
-  volatile int32_t *v8;
-  typedef int _g4_t_v9;
-  typedef char *_g4_t_v10;
-  typedef char *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15[3];
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef volatile int32_t *_g4_t_v18;
-  typedef char _g4_t_v19[4];
-  typedef volatile int32_t *_g4_t_v20;
-  typedef chatv2::Responses::SubscribeArionResponse::Self **_g4_t_v21;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (52u + sizeof(_g4_t_v10)) > _g4_s1 ? (52u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v11)) > _g4_s2 ? (56u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v12)) > _g4_s3 ? (60u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v13)) > _g4_s4 ? (64u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v14)) > _g4_s5 ? (80u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v15)) > _g4_s6 ? (84u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v16)) > _g4_s7 ? (96u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (100u + sizeof(_g4_t_v17)) > _g4_s8 ? (100u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (104u + sizeof(_g4_t_v18)) > _g4_s9 ? (104u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (108u + sizeof(_g4_t_v19)) > _g4_s10 ? (108u + sizeof(_g4_t_v19)) : _g4_s10,
-    _g4_s12 = (112u + sizeof(_g4_t_v20)) > _g4_s11 ? (112u + sizeof(_g4_t_v20)) : _g4_s11,
-    _g4_s13 = (124u + sizeof(_g4_t_v21)) > _g4_s12 ? (124u + sizeof(_g4_t_v21)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 52u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 56u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 64u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 80u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 84u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 96u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 100u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 104u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 108u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 112u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 124u);
-
-  v21 = &self;
-  v1 = self;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), " Subscribe info arion response execute\n", (int)(uintptr_t)(&v14) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "ChatLib", (int)(uintptr_t)(&v14));
-  chatv2::Utils::Log(
-    3,
-    0,
-    &v16,
-    "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Responses/Arion/SubscribeArionResponse.cpp",
-    25,
-    v15);
-  v2 = (void *)(v16 - 12);
-  if ( (uint32_t *)(v16 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v16 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  v3 = (void *)(v15[0] - 12);
-  if ( (uint32_t *)(v15[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v15[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  v4 = *((uint32_t *)v1 + 3);
-  v13 = (char *)v1 + 24;
-  v12 = (char *)v1 + 20;
-  v11 = (char *)v1 + 28;
-  v10 = (char *)v1 + 8;
-  chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v17, (int)(uintptr_t)(*((uint32_t *)v1 + 4)));
-  v5 = v17;
-  if ( v17 == 0 )
-  {
-    __assert2(
-      "../../../../../lib/boost/smart_ptr/shared_ptr.hpp",
-      653,
-      "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = chatv2::Reque"
-      "sts::ArionRequestFactory, typename boost::detail::sp_member_access<T>::type = chatv2::Requests::ArionRequestFactory*]",
-      "px != 0");
-    v5 = v17;
-  }
-  v9 = v5;
-  result = (int)(uintptr_t)(chatv2::Requests::ArionRequestFactory::StartChannel(v19));
-  v7 = v20;
-  if ( v20 != nullptr )
-  {
-    result = __sync_fetch_and_add(v20 + 1, 0xFFFFFFFF);
-    if ( result == 1 )
-    {
-      result = G4_VCALL<int>(v7, 8, v9, v10, v11, v4, v12, v13);
-      if ( __sync_fetch_and_add(v7 + 2, 0xFFFFFFFF) == 1 )
-        result = G4_VCALL<int>(v7, 12);
-    }
-  }
-  v8 = v18;
-  if ( v18 != nullptr )
-  {
-    result = __sync_fetch_and_add(v18 + 1, 0xFFFFFFFF);
-    if ( result == 1 )
-    {
-      result = G4_VCALL<int>(v8, 8);
-      if ( __sync_fetch_and_add(v8 + 2, 0xFFFFFFFF) == 1 )
-        return G4_VCALL<int>(v8, 12);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1258870)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -834,7 +834,7 @@ gameswf::Self * gameswf::TriangleIntersector::process(void **self, gameswf::Poin
         *(uint32_t *)(v53 + 8 * v52) = *(uint32_t *)(*(uint32_t *)v165 + 8 * v52);
         *(uint32_t *)(v53 + 8 * v52++ + 4) = v54;
       }
-      while ( v52 < *((uint32_t *)a4 + 1) );
+      while ( v52 < (int32_t)(*((uint32_t *)a4 + 1)) );
     }
     return (gameswf::Self *)gameswf::array_gameswf_Point_c7983d::resize(v165, 0);
   }
@@ -854,7 +854,7 @@ gameswf::Self * gameswf::TriangleIntersector::process(void **self, gameswf::Poin
         *(uint32_t *)(v42 + 8 * v40) = *(uint32_t *)(*(uint32_t *)v140 + 8 * v40);
         *(uint32_t *)(v42 + 8 * v40++ + 4) = v41;
       }
-      while ( v40 < *((uint32_t *)a4 + 1) );
+      while ( v40 < (int32_t)(*((uint32_t *)a4 + 1)) );
       v38 = v163;
       v39 = v140;
     }

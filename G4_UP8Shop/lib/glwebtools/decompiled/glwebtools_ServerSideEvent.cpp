@@ -109,20 +109,20 @@ int glwebtools::ServerSideEvent::Clear(glwebtools::ServerSideEvent::Self *self)
   v5 = &dword_213B814;
   g4_std::string::assign_str(self, &v5);
   v1 = v5 - 3;
-  if ( v5 - 3 != dword_213B808 && __sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v5 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   *((uint8_t *)self + 6) = 0;
   v6 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 8, &v6);
   v2 = v6 - 3;
-  if ( v6 - 3 != dword_213B808 && __sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v6 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 14) = 0;
   v7 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 16, &v7);
   result = (int)(uintptr_t)(v7);
   v4 = v7 - 3;
-  if ( v7 - 3 != dword_213B808 && __sync_fetch_and_add(v7 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v7 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v7 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   *((uint8_t *)self + 22) = 0;
   *((uint32_t *)self + 6) = 0;
@@ -458,14 +458,14 @@ LABEL_9:
     g4_std::string::Rep::M_destroy(v6);
   }
   v7 = v24 - 3;
-  if ( v24 - 3 != dword_213B808 && __sync_fetch_and_add(v24 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v24 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v24 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v7);
   v29 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
   v40[0] = (uint32_t)(uintptr_t)(&off_20AB014);
   v31 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v32[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v8 = v39 - 3;
-  if ( v39 - 3 != dword_213B808 && __sync_fetch_and_add(v39 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v39 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v39 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v8);
   v32[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v37);

@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_GameloftID.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14d0920(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::GameloftID::Android_GetKeynameStore_FirstLanchMarker  (binary VA: 0x14d04f0)
 // Original: gaia::GameloftID::Android_GetKeynameStore_FirstLanchMarker
@@ -179,107 +183,7 @@ unsigned int gaia::GameloftID::Android_GetSavedGLUID_UnderKeyName(int a1, DataSh
 // ----------------------------------------------------------------------------
 int gaia::GameloftID::Android_SaveGLUID_UnderKeyName(int *a1, DataSharing::Self **a2)
 {
-  Json::Value::Self *v2;
-  Json::Value::Self *v3;
-  Json::Value::Self *v4;
-  Json::Value::Self *v5;
-  Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  void *v8;
-  void *v9;
-  typedef int _g4_t_v11;
-  typedef DataSharing::Self *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef void (**_g4_t_v15)(Json::FastWriter::Self *);
-  typedef uint8_t _g4_t_v16[8];
-  typedef uint8_t _g4_t_v17[16];
-  typedef uint8_t _g4_t_v18[16];
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[16];
-  typedef uint8_t _g4_t_v21[16];
-  typedef uint8_t _g4_t_v22[16];
-  typedef uint8_t _g4_t_v23[44];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v14)) > _g4_s3 ? (16u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v15)) > _g4_s4 ? (20u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v16)) > _g4_s5 ? (24u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v17)) > _g4_s6 ? (32u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v18)) > _g4_s7 ? (48u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v19)) > _g4_s8 ? (64u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v20)) > _g4_s9 ? (80u + sizeof(_g4_t_v20)) : _g4_s9,
-    _g4_s11 = (96u + sizeof(_g4_t_v21)) > _g4_s10 ? (96u + sizeof(_g4_t_v21)) : _g4_s10,
-    _g4_s12 = (112u + sizeof(_g4_t_v22)) > _g4_s11 ? (112u + sizeof(_g4_t_v22)) : _g4_s11,
-    _g4_s13 = (128u + sizeof(_g4_t_v23)) > _g4_s12 ? (128u + sizeof(_g4_t_v23)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 80u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 96u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 112u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 128u);
-
-  Json::Value::Construct((int)(uintptr_t)(v17), nullptr);
-  Json::FastWriter::Construct((Json::FastWriter::Self *)&v15);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), (char *)&unk_1B15112, (int)(uintptr_t)(&v11) + 1);
-  glwebtools::Codec::EncodeBase64((int)(uintptr_t)(a1 + 1), 0x10u, &v13, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&v11));
-  glwebtools::Codec::EncodeBase64(a1[6], *(uint32_t *)(a1[6] - 12), &v14, 0);
-  Json::Value::Construct((int)(uintptr_t)(v23), a1 + 5);
-  v2 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("pck_name"));
-  Json::Value::opAssign(v2, (const Json::Value::Self *)v23);
-  Json::Value::Destroy((Json::Value::Self *)v23);
-  Json::Value::Construct((int)(uintptr_t)(v22), &v13);
-  v3 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("data"));
-  Json::Value::opAssign(v3, (const Json::Value::Self *)v22);
-  Json::Value::Destroy((Json::Value::Self *)v22);
-  Json::Value::Construct((int)(uintptr_t)(v21), &v14);
-  v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("password"));
-  Json::Value::opAssign(v4, (const Json::Value::Self *)v21);
-  Json::Value::Destroy((Json::Value::Self *)v21);
-  Json::Value::Construct((Json::Value::Self *)v20, *a1);
-  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("ver"));
-  Json::Value::opAssign(v5, (const Json::Value::Self *)v20);
-  Json::Value::Destroy((Json::Value::Self *)v20);
-  Json::Value::Construct((Json::Value::Self *)v19, a1[7]);
-  v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("gen"));
-  Json::Value::opAssign(v6, (const Json::Value::Self *)v19);
-  Json::Value::Destroy((Json::Value::Self *)v19);
-  Json::Value::Construct((int)(uintptr_t)(v18), a1 + 8);
-  v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, (char *)("time"));
-  Json::Value::opAssign(v7, (const Json::Value::Self *)v18);
-  Json::Value::Destroy((Json::Value::Self *)v18);
-  Json::FastWriter::write((Json::FastWriter::Self *)&v12, (const Json::Value::Self *)&v15, (Json::Value::Self *)v17);
-  v8 = (void *)(v14 - 12);
-  if ( (uint32_t *)(v14 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-  v9 = (void *)(v13 - 12);
-  if ( (uint32_t *)(v13 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v13 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  v15 = (void (**)(Json::FastWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091B78));
-  g4_std::string::Destroy(v16);
-  Json::Writer::Destroy((Json::Writer::Self *)&v15);
-  Json::Value::Destroy((Json::Value::Self *)v17);
-  DataSharing_setSharedValue(*a2, v12);
-  { g4_std::string::Destroy(&v12); return 0; }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14d0920)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -853,7 +757,7 @@ gaia::GameloftID::Self * gaia::GameloftID::EncryptAndEncodeIDData(gaia::Gameloft
     size = v5;
     goto LABEL_5;
   }
-  v6 = glwebtools::Codec::EncodeBase64((int)(uintptr_t)(v5), (unsigned int)(uintptr_t)(n), v11, 0);
+  v6 = glwebtools::Codec::EncodeBase64_ea13d5520((int)(uintptr_t)(v5), (unsigned int)(uintptr_t)(n), v11, 0);
   size = v5;
   if ( v6 != 0 )
   {

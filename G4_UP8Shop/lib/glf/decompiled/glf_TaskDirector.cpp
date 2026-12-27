@@ -116,7 +116,7 @@ bool glf::TaskDirector::StopThread(glf::TaskDirector::Self *a1, int a2, char a3)
       ++v3;
       sub_1901920(v4, a1);
     }
-    while ( *(uint32_t *)(a2 + 128) > v3 );
+    while ( (int32_t)*(uint32_t *)(a2 + 128) > v3 );
   }
   *(uint32_t *)(a2 + 128) = 0;
   result = glf::TaskDirector::CleanUp(a1);

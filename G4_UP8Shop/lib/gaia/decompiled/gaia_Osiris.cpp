@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Osiris.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14bc320(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14bea30(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::Osiris::Destroy  (binary VA: 0x14aa7e0)
 // Original: gaia::Osiris::~Osiris
@@ -2772,134 +2781,7 @@ int gaia::Osiris::SearchGroups(gaia::BaseServiceManager::Self *a1, void **a2, in
 // ----------------------------------------------------------------------------
 int gaia::Osiris::UpdateGroup(gaia::BaseServiceManager::Self *a1, void **a2, int *a3, char **a4, char **a5, char **a6, char **a7, int a8, char **a9, int a10, int a11, Json::Value::Self *a12, Json::Value::Self *a13, gaia::GaiaRequest::Self *a14)
 {
-  char **v14;
-  int v15;
-  int v16;
-  typedef int _g4_t_i;
-  typedef gaia::ServiceRequest::Self *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef char *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36[8];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_i)) > _g4_s0 ? (0u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v19)) > _g4_s1 ? (12u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (29u + sizeof(_g4_t_v20)) > _g4_s2 ? (29u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v21)) > _g4_s3 ? (32u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v22)) > _g4_s4 ? (36u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v24)) > _g4_s6 ? (44u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v25)) > _g4_s7 ? (48u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v26)) > _g4_s8 ? (52u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v27)) > _g4_s9 ? (56u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v28)) > _g4_s10 ? (60u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v29)) > _g4_s11 ? (64u + sizeof(_g4_t_v29)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v30)) > _g4_s12 ? (68u + sizeof(_g4_t_v30)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v31)) > _g4_s13 ? (72u + sizeof(_g4_t_v31)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v32)) > _g4_s14 ? (76u + sizeof(_g4_t_v32)) : _g4_s14,
-    _g4_s16 = (80u + sizeof(_g4_t_v33)) > _g4_s15 ? (80u + sizeof(_g4_t_v33)) : _g4_s15,
-    _g4_s17 = (84u + sizeof(_g4_t_v34)) > _g4_s16 ? (84u + sizeof(_g4_t_v34)) : _g4_s16,
-    _g4_s18 = (88u + sizeof(_g4_t_v35)) > _g4_s17 ? (88u + sizeof(_g4_t_v35)) : _g4_s17,
-    _g4_s19 = (92u + sizeof(_g4_t_v36)) > _g4_s18 ? (92u + sizeof(_g4_t_v36)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 29u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 60u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 72u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 76u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 80u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 84u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 88u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 92u);
-
-  v19 = (gaia::ServiceRequest::Self *)opNew(0x98u);
-  gaia::ServiceRequest::Construct(v19, a14);
-  *((uint32_t *)v19 + 8) = 4017;
-  *((uint32_t *)v19 + 4) = 1;
-  g4_std_compat::string_assign((int)(uintptr_t)(v19) + 40, "https://", 8u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "/groups", (int)(uintptr_t)(&v20));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "/", (int)(uintptr_t)(&v20) + 1);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v23), &v24, a9);
-  g4_std::string::Destroy(&v24);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), (char *)&unk_1B15112, (int)(uintptr_t)(&v20) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "access_token=", (int)(uintptr_t)(&v21));
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v26, a4);
-  g4_std::string::Destroy(&v26);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "&name=", (int)(uintptr_t)(&v21) + 1);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v27, a5);
-  g4_std::string::Destroy(&v27);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "&category=", (int)(uintptr_t)(&v21) + 2);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v28, a6);
-  g4_std::string::Destroy(&v28);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "&description=", (int)(uintptr_t)(&v21) + 3);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v29, a7);
-  g4_std::string::Destroy(&v29);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "&member_limit=", (int)(uintptr_t)(&v22));
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v30, &a8, 0);
-  g4_std::string::Destroy(&v30);
-  v14 = (char **)(gaia::Osiris::s_OsirisGroupMembershipVector[0] + 4 * a10);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "&membership=", (int)(uintptr_t)(&v22) + 1);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v31, v14);
-  g4_std::string::Destroy(&v31);
-  if ( !Json::Value::isNull(a12) && (uint8_t)Json::Value::isArray(a12) != 0 )
-  {
-    Json::Value::toStyledString((Json::Value::Self *)&v32);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "&promote_owners=", (int)(uintptr_t)(&v22) + 2);
-    gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v33, &v32);
-    g4_std::string::Destroy(&v33);
-    g4_std::string::Destroy(&v32);
-  }
-  if ( !Json::Value::isNull(a13) && (uint8_t)Json::Value::isArray(a13) != 0 )
-  {
-    Json::Value::toStyledString((Json::Value::Self *)&v34);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "&demote_owners=", (int)(uintptr_t)(&v22) + 3);
-    gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), &v35, &v34);
-    g4_std::string::Destroy(&v35);
-    g4_std::string::Destroy(&v34);
-  }
-  if ( a11 != 0 )
-  {
-    v15 = *(uint32_t *)(a11 + 12);
-    for ( i = a11 + 4; i != v15; v15 = sub_1904890(v15) )
-    {
-      g4_std::string::append((int)(uintptr_t)(&v25), "&", 1u);
-      g4_std::string::construct_copy(v36, v15 + 16);
-      g4_std::string::append((int)(uintptr_t)(v36), "=", 1u);
-      gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v25), v36, (char **)(v15 + 20));
-      g4_std::string::Destroy(v36);
-    }
-  }
-  g4_std::string::assign_str((char *)v19 + 44, &v23);
-  g4_std::string::assign_str((char *)v19 + 48, &v25);
-  v16 = gaia::BaseServiceManager::SendCompleteRequest(a1, v19, a2, a3);
-  g4_std::string::Destroy(&v25);
-  g4_std::string::Destroy(&v23);
-  return v16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14bc320)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8, (uint32_t)(uintptr_t)a9, (uint32_t)a10, (uint32_t)a11, (uint32_t)(uintptr_t)a12, (uint32_t)(uintptr_t)a13, (uint32_t)(uintptr_t)a14);
 }
 
 // ----------------------------------------------------------------------------
@@ -3252,69 +3134,7 @@ int gaia::Osiris::ListConnections(gaia::BaseServiceManager::Self *a1, void **a2,
 // ----------------------------------------------------------------------------
 int gaia::Osiris::ViewFeed(gaia::BaseServiceManager::Self *a1, void **a2, int *a3, char **a4, char **a5, char **a6, char **a7, int a8, gaia::GaiaRequest::Self *a9)
 {
-  gaia::ServiceRequest::Self *v9;
-  int v10;
-  typedef int _g4_t_v12;
-  typedef int64_t _g4_t_v13 __attribute__((aligned(1)));
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (10u + sizeof(_g4_t_v12)) > _g4_s0 ? (10u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v14)) > _g4_s2 ? (20u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v15)) > _g4_s3 ? (24u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v16)) > _g4_s4 ? (28u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v17)) > _g4_s5 ? (32u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v18)) > _g4_s6 ? (36u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v19)) > _g4_s7 ? (40u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v20)) > _g4_s8 ? (44u + sizeof(_g4_t_v20)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 10u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
-
-  v9 = (gaia::ServiceRequest::Self *)opNew(0x98u);
-  gaia::ServiceRequest::Construct(v9, a9);
-  *((uint32_t *)v9 + 8) = 4039;
-  g4_std_compat::string_assign((int)(uintptr_t)(v9) + 40, "https://", 8u);
-  HIDWORD(v13) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "/accounts/", (int)(uintptr_t)(&v12));
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v13) + 4, &v14, a4);
-  g4_std::string::Destroy(&v14);
-  g4_std::string::append((int)(uintptr_t)(&v13) + 4, "/feed", 5u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), (char *)&unk_1B15112, (int)(uintptr_t)(&v12) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "access_token=", (int)(uintptr_t)(&v13));
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v16, a5);
-  g4_std::string::Destroy(&v16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "&sort_type=", (int)(uintptr_t)(&v13) + 1);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v17, a6);
-  g4_std::string::Destroy(&v17);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "&language=", (int)(uintptr_t)(&v13) + 2);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v18, a7);
-  g4_std::string::Destroy(&v18);
-  v20[0] = a8;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "&connection_type=", (int)(uintptr_t)(&v13) + 3);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v19, v20, 0);
-  g4_std::string::Destroy(&v19);
-  g4_std::string::assign_str((char *)v9 + 44, (char *)&v13 + 4);
-  g4_std::string::assign_str((char *)v9 + 48, &v15);
-  v10 = gaia::BaseServiceManager::SendCompleteRequest(a1, v9, a2, a3);
-  g4_std::string::Destroy(&v15);
-  g4_std::string::Destroy((char *)&v13 + 4);
-  return v10;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14bea30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8, (uint32_t)(uintptr_t)a9);
 }
 
 // ----------------------------------------------------------------------------

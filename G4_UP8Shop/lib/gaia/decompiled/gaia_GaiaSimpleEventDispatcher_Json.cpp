@@ -48,7 +48,7 @@ void gaia::GaiaSimpleEventDispatcher_Json_Value_886827::RegisterEventListener(ga
       goto LABEL_21;
     do
     {
-      while ( v4[4] >= a2 )
+      while ( (int32_t)v4[4] >= a2 )
       {
         v5 = v4;
         v4 = (uint32_t *)v4[2];
@@ -59,7 +59,7 @@ void gaia::GaiaSimpleEventDispatcher_Json_Value_886827::RegisterEventListener(ga
     }
     while ( v4 != nullptr );
 LABEL_7:
-    if ( (uint32_t *)((char *)self + 8) == v5 || v5[4] > a2 )
+    if ( (uint32_t *)((char *)self + 8) == v5 || (int32_t)v5[4] > a2 )
     {
 LABEL_21:
       v14 = a2;
@@ -233,7 +233,7 @@ LABEL_28:
   v5 = a1 + 2;
   do
   {
-    while ( v4[4] >= a2 )
+    while ( (int32_t)v4[4] >= a2 )
     {
       v5 = v4;
       v4 = (uint32_t *)v4[2];
@@ -244,10 +244,10 @@ LABEL_28:
   }
   while ( v4 != nullptr );
 LABEL_6:
-  if ( a1 + 2 == v5 || v5[4] > a2 )
+  if ( a1 + 2 == v5 || (int32_t)v5[4] > a2 )
     goto LABEL_28;
 LABEL_8:
-  v6 = (v5[6] - v5[5]) >> 2;
+  v6 = ((int32_t)(v5[6] - v5[5])) >> 2;
   v20 = -1431655765 * v6;
   v21 = (int *)opNewArray(4 * v6 + 4);
   *v21 = v20;
@@ -264,7 +264,7 @@ LABEL_8:
         goto LABEL_17;
       do
       {
-        while ( v11[4] >= a2 )
+        while ( (int32_t)v11[4] >= a2 )
         {
           v10 = (int)(uintptr_t)(v11);
           v11 = (uint32_t *)v11[2];
@@ -275,7 +275,7 @@ LABEL_8:
       }
       while ( v11 != nullptr );
 LABEL_15:
-      if ( v9 == v10 || *(uint32_t *)(v10 + 16) > a2 )
+      if ( v9 == v10 || (int32_t)*(uint32_t *)(v10 + 16) > a2 )
       {
 LABEL_17:
         v28 = a2;

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxArchive.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1056bf0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxArchive::getZipFileName  (binary VA: 0x1056380)
 // Original: vox::VoxArchive::getZipFileName
@@ -494,7 +499,7 @@ int vox::VoxArchive::collisionCheck(vox::VoxArchive::Self *self, vox::VoxArchive
         v2 = v5;
       ++v4;
     }
-    while ( *((uint32_t *)self + 7) > v4 );
+    while ( (int32_t)(*((uint32_t *)self + 7)) > v4 );
   }
   return v2;
 }
@@ -546,147 +551,7 @@ vox::VoxArchive::Self * vox::VoxArchive::Construct(
     bool a6,
     const char *a7)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)&off_208DC08;
-  vox::LinAlloc::Self *linAlloc = (vox::LinAlloc::Self *)((char *)self + 12);
-  vox::LinAlloc::LinAlloc(linAlloc);
-  uint32_t emptyRepData = (uint32_t)(uintptr_t)(g4_empty_rep_vox + 12);
-  *((uint32_t *)self + 9) = emptyRepData;
-  *((uint32_t *)self + 10) = emptyRepData;
-  *((uint32_t *)self + 12) = emptyRepData;
-  vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)((char *)self + 64));
-  *((uint8_t *)self + 4) = 0;
-  *((uint8_t *)self + 5) = a4 ? 1 : 0;
-  *((uint32_t *)self + 25) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint8_t *)self + 6) = a6 ? 1 : 0;
-  *((uint8_t *)self + 7) = a5 ? 1 : 0;
-  *((uint8_t *)self + 8) = 0;
-  *((uint32_t *)self + 16) = *(const uint32_t *)a3;
-  *((uint32_t *)self + 17) = *((const uint32_t *)a3 + 1);
-  *((uint32_t *)self + 18) = *((const uint32_t *)a3 + 2);
-  *((uint8_t *)self + 44) = 0;
-  *((uint32_t *)self + 13) = 0xFFFFFFFFu;
-  *((uint8_t *)self + 56) = 0;
-  *((uint8_t *)self + 57) = 0;
-  *((uint32_t *)self + 15) = 0;
-
-  alignas(16) uint8_t hdr[128] = {};
-  int nread = G4_VCALL<int>(a2, 8, hdr, 1, 128);
-  if ( nread != 128 || hdr[0] != 'V' || hdr[1] != 'o' || hdr[2] != 'x' )
-    return self;
-
-  uint8_t isInfoOnly = 0;
-  if ( hdr[3] == 'a' )
-  {
-    if ( hdr[4] != 'r' || hdr[5] != 'c' || hdr[6] != 'h' || hdr[7] != '2' )
-      return self;
-    isInfoOnly = 0;
-  }
-  else
-  {
-    if ( hdr[3] != 'i' || hdr[4] != 'n' || hdr[5] != 'f' || hdr[6] != 'o' || hdr[7] != '2' )
-      return self;
-    isInfoOnly = 1;
-  }
-
-  if ( (uint8_t)(hdr[12] - 1u) > 1u && a5 )
-    *((uint8_t *)self + 7) = 0;
-
-  int fileCount = vox::VoxArchive::ReadInt(self, &hdr[16]);
-  *((int *)self + 7) = fileCount;
-  vox::LinAlloc::AddSize(linAlloc, 16 * fileCount, 16);
-
-  int nameTableSize = 0;
-  if ( *((uint8_t *)self + 7) != 0 )
-  {
-    vox::LinAlloc::AddSize(linAlloc, 4 * *((int *)self + 7), 8);
-    nameTableSize = vox::VoxArchive::ReadInt(self, &hdr[20]);
-    vox::LinAlloc::AddSize(linAlloc, nameTableSize, 8);
-  }
-  if ( *((uint8_t *)self + 6) != 0 )
-    vox::LinAlloc::AddSize(linAlloc, *((int *)self + 7), 8);
-
-  if ( !vox::LinAlloc::Allocate(linAlloc) )
-    return self;
-
-  *((uint32_t *)self + 8) = (uint32_t)vox::LinAlloc::GetMem(linAlloc, 16 * *((int *)self + 7), 16);
-  int tableOffset = (*((uint8_t *)self + 5) == 0)
-    ? vox::VoxArchive::ReadInt(self, &hdr[24])
-    : vox::VoxArchive::ReadInt(self, &hdr[28]);
-  if ( tableOffset == 0 )
-    return self;
-
-  G4_VCALL<void>(a2, 12, tableOffset, 0);
-  int tableBytes = 16 * *((int *)self + 7);
-  if ( G4_VCALL<int>(a2, 8, *((uint32_t *)self + 8), 1, tableBytes) != tableBytes )
-    return self;
-
-  *((int *)self + 19) = vox::VoxArchive::ReadInt(self, &hdr[44]);
-  *((int *)self + 20) = vox::VoxArchive::ReadInt(self, &hdr[48]);
-
-  if ( *((uint8_t *)self + 7) == 0 )
-  {
-    *((uint32_t *)self + 21) = 0;
-    *((uint32_t *)self + 24) = 0;
-    *((uint32_t *)self + 22) = 0;
-  }
-  else
-  {
-    *((uint32_t *)self + 21) = (uint32_t)vox::LinAlloc::GetMem(linAlloc, 4 * *((int *)self + 7), 8);
-    int nameIdxOffset = (*((uint8_t *)self + 5) == 0)
-      ? vox::VoxArchive::ReadInt(self, &hdr[32])
-      : vox::VoxArchive::ReadInt(self, &hdr[36]);
-    G4_VCALL<void>(a2, 12, nameIdxOffset, 0);
-    int nameIdxBytes = 4 * *((int *)self + 7);
-    if ( G4_VCALL<int>(a2, 8, *((uint32_t *)self + 21), 1, nameIdxBytes) != nameIdxBytes )
-      return self;
-
-    *((uint32_t *)self + 22) = (uint32_t)vox::LinAlloc::GetMem(linAlloc, nameTableSize, 8);
-    int nameDataOffset = vox::VoxArchive::ReadInt(self, &hdr[40]);
-    G4_VCALL<void>(a2, 12, nameDataOffset, 0);
-    if ( G4_VCALL<int>(a2, 8, *((uint32_t *)self + 22), 1, nameTableSize) != nameTableSize )
-      return self;
-  }
-
-  if ( *((uint8_t *)self + 6) != 0 )
-  {
-    *((uint32_t *)self + 23) = (uint32_t)vox::LinAlloc::GetMem(linAlloc, *((int *)self + 7), 8);
-    for ( int i = 0; i < *((int *)self + 7); ++i )
-      *(uint8_t *)(uintptr_t)(*((uint32_t *)self + 23) + (uint32_t)i) = 0;
-  }
-  else
-  {
-    *((uint32_t *)self + 23) = 0;
-  }
-
-  const char *zipName = (const char *)(uintptr_t)G4_VCALL<uint32_t>(a2, 24);
-  if ( zipName != nullptr )
-    g4_vox_cow_str_assign((uint32_t *)self + 9, zipName, strlen(zipName));
-  if ( a7 != nullptr )
-    g4_vox_cow_str_assign((uint32_t *)self + 10, a7, strlen(a7));
-
-  *((uint8_t *)self + 8) = 1;
-  if ( isInfoOnly == 0 )
-    *((uint8_t *)self + 4) = 1;
-
-  int voxpackInfoOffset = vox::VoxArchive::ReadInt(self, &hdr[60]);
-  if ( voxpackInfoOffset != 0 )
-  {
-    *((uint8_t *)self + 44) = 1;
-    G4_VCALL<void>(a2, 12, voxpackInfoOffset, 0);
-    std::string packLabel;
-    char ch = 0;
-    while ( G4_VCALL<int>(a2, 8, &ch, 1, 1) == 1 && ch != 0 )
-      packLabel.push_back(ch);
-    if ( !packLabel.empty() )
-      g4_vox_cow_str_assign((uint32_t *)self + 12, packLabel.data(), packLabel.size());
-    *((int *)self + 13) = vox::VoxArchive::ReadInt(self, &hdr[96]);
-    *((int *)self + 15) = vox::VoxArchive::ReadInt(self, &hdr[100]);
-    int flags = vox::VoxArchive::ReadInt(self, &hdr[104]);
-    *((uint8_t *)self + 56) = (uint8_t)(flags & 1);
-    *((uint8_t *)self + 57) = (flags & 2) != 0 ? 1 : 0;
-  }
-  return self;
+  return (vox::VoxArchive::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1056bf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------

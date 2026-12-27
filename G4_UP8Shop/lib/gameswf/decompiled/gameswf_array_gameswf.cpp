@@ -126,7 +126,7 @@ void gameswf::array_gameswf_ASValue_3ea8a1::push_back_gameswf_ASValue_0fae14(gam
 
   v2 = *((uint32_t *)self + 1);
   v3 = v2 + 1;
-  if ( v2 + 1 > *((uint32_t *)self + 2) )
+  if ( v2 + 1 > (int32_t)(*((uint32_t *)self + 2)) )
   {
     gameswf::array_gameswf_ASValue_3ea8a1::reserve(self, v3 + (v3 >> 1));
     v2 = *((uint32_t *)self + 1);
@@ -169,7 +169,7 @@ int gameswf::array_gameswf_ASValue_3ea8a1::resize(gameswf::array<gameswf::ASValu
     }
     while ( v2 != v9 );
   }
-  if ( a2 != 0 && a2 > *((uint32_t *)self + 2) )
+  if ( a2 != 0 && a2 > (int32_t)(*((uint32_t *)self + 2)) )
     gameswf::array_gameswf_ASValue_3ea8a1::reserve(self, a2 + (a2 >> 1));
   if ( v9 < a2 )
   {
@@ -263,7 +263,7 @@ void gameswf::array_gameswf_ASValue_3ea8a1::push_back_bool_id_c12604(gameswf::ar
 
   v2 = *((uint32_t *)self + 1);
   v3 = v2 + 1;
-  if ( v2 + 1 > *((uint32_t *)self + 2) )
+  if ( v2 + 1 > (int32_t)(*((uint32_t *)self + 2)) )
   {
     gameswf::array_gameswf_ASValue_3ea8a1::reserve(self, v3 + (v3 >> 1));
     v2 = *((uint32_t *)self + 1);
@@ -1101,13 +1101,13 @@ void gameswf::array_gameswf_Path_2b740f::opAssign(gameswf::array<gameswf::Path::
           *(uint32_t *)(v19 + v18 + 8) = *(uint32_t *)(v20 + v18 + 8);
           *(uint32_t *)(v19 + v18 + 12) = *(uint32_t *)(v20 + v18 + 12);
         }
-        while ( v17 < *(uint32_t *)(v12 + 24) );
+        while ( v17 < (int32_t)*(uint32_t *)(v12 + 24) );
       }
       ++v29;
       v27 += 40;
       *(uint8_t *)(v12 + 36) = *(uint8_t *)(v11 + 36);
     }
-    while ( *((uint32_t *)self + 1) > v29 );
+    while ( (int32_t)(*((uint32_t *)self + 1)) > v29 );
   }
 }
 
@@ -1822,7 +1822,7 @@ int gameswf::array_gameswf_TextGlyphRecord_2b5322::append(gameswf::array<gameswf
           *(uint32_t *)(v16 + 40) = v20;
           *(uint32_t *)(v16 + 36) = result;
         }
-        while ( v15 < v9[1] );
+        while ( v15 < (int32_t)v9[1] );
       }
       ++v29;
       v26 += 60;
@@ -1985,7 +1985,7 @@ void gameswf::array_gameswf_Glyph_bb2b5c::opAssign(gameswf::array<gameswf::Glyph
       *(uint32_t *)(v3 + 40) = v7;
       *(uint32_t *)(v3 + 36) = v8;
     }
-    while ( *((uint32_t *)self + 1) > v2 );
+    while ( (int32_t)(*((uint32_t *)self + 1)) > v2 );
   }
 }
 
@@ -2259,7 +2259,7 @@ int gameswf::array_gameswf_ASEventDispatche_897fc7::opAssign(gameswf::array<game
       v3 = v8;
       result = v9 + 1;
     }
-    while ( *((uint32_t *)v8 + 1) > v9 + 1 );
+    while ( (int32_t)(*((uint32_t *)v8 + 1)) > v9 + 1 );
   }
   return result;
 }

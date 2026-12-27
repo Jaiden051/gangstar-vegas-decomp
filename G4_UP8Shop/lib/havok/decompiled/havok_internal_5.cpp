@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_internal_5.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17e2020(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_17c5b60(void);
@@ -5256,113 +5264,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 uint32_t * sub_17E2020(uint32_t *a1, int *a2, int a3)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  int i;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  char v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  unsigned int v24;
-  int v25;
-
-  v4 = 8;
-  if ( a3 >= 8 )
-    v4 = a3;
-  v24 = a2[1] & 0x80000000;
-  v18 = a2[2] + 1;
-  v25 = *a2;
-  v5 = (*(int (**)(uint32_t *, int))(hkContainerHeapAllocator::s_alloc + 8))(
-         (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-         12 * v4);
-  if ( v5 != 0 )
-  {
-    *a2 = v5;
-    v6 = 0;
-    v7 = 0;
-    while ( 1 )
-    {
-      ++v7;
-      *(uint8_t *)(v5 + v6 + 4) = 0;
-      v6 += 12;
-      if ( v4 <= v7 )
-        break;
-      v5 = *a2;
-    }
-    a2[2] = v4 - 1;
-    a2[1] = 0;
-    v8 = v25;
-    if ( v18 > 0 )
-    {
-      v9 = a2;
-      for ( i = 0; i != v18; ++i )
-      {
-        v17 = *(uint8_t *)(v8 + 4);
-        if ( v17 != 0 )
-        {
-          v11 = v9[2];
-          v21 = *(uint32_t *)(v8 + 8);
-          v20 = *(uint32_t *)v8;
-          v19 = v9[1];
-          v22 = v11;
-          if ( 2 * v19 > v11 )
-          {
-            sub_17E2020(2 * v11 + 2);
-            v22 = v9[2];
-            v19 = v9[1];
-          }
-          v12 = v22 & (-1640531535 * v20);
-          v13 = 12 * v12;
-          v14 = *v9 + 12 * v12;
-          if ( *(uint8_t *)(v14 + 4) != 0 )
-          {
-            while ( *(uint32_t *)v14 != v20 )
-            {
-              v12 = v22 & (v12 + 1);
-              v13 = 12 * v12;
-              v14 = *v9 + 12 * v12;
-              if ( *(uint8_t *)(v14 + 4) == 0 )
-                goto LABEL_21;
-            }
-            v15 = 0;
-          }
-          else
-          {
-LABEL_21:
-            v15 = 1;
-          }
-          v9[1] = v19 + v15;
-          *(uint32_t *)v14 = v20;
-          *(uint8_t *)(v14 + 4) = v17;
-          *(uint32_t *)(*v9 + v13 + 8) = v21;
-        }
-        v8 += 12;
-      }
-    }
-    if ( v24 == 0 )
-      (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 12))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v25,
-        12 * v18);
-    *a1 = 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = 1;
-    return a1;
-  }
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17e2020)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

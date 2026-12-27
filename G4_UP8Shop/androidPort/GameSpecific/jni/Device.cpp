@@ -8,6 +8,10 @@
 #include <sys/system_properties.h>
 #include "../../../sources/Core/Memory/GameAllocator.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_4dbf00(void);
+
 // ----------------------------------------------------------------------------
 // Function: Device::GetModel  (binary VA: 0x0)
 // Original: Device::GetModel
@@ -2317,7 +2321,7 @@ LABEL_32:
       if ( strstr(dest, "mali") != nullptr )
       {
         v10 = 3;
-        v19 = *((uint32_t *)self + 5) <= 2;
+        v19 = (int32_t)(*((uint32_t *)self + 5)) <= 2;
         *((uint32_t *)self + 6) = 3;
         if ( v19 )
         {
@@ -2342,7 +2346,7 @@ LABEL_32:
         {
           v10 = 3;
           v22 = *((uint32_t *)self + 5) == 2;
-          v19 = *((uint32_t *)self + 5) <= 2;
+          v19 = (int32_t)(*((uint32_t *)self + 5)) <= 2;
           *((uint32_t *)self + 6) = 3;
           if ( v19 )
           {
@@ -2432,7 +2436,7 @@ LABEL_47:
     v10 = 0;
     goto LABEL_19;
   }
-  v19 = *((uint32_t *)self + 5) <= 2;
+  v19 = (int32_t)(*((uint32_t *)self + 5)) <= 2;
   *((uint32_t *)self + 6) = 2;
   v10 = 2;
   if ( v19 )

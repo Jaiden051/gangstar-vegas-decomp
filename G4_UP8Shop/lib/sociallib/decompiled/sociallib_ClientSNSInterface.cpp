@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "sociallib_ClientSNSInterface.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1412fb0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1412fb0(void);
+
 // ----------------------------------------------------------------------------
 // Function: sociallib::ClientSNSInterface::getTime  (binary VA: 0x14089d0)
 // Original: sociallib::ClientSNSInterface::getTime
@@ -41,7 +48,7 @@ bool sociallib::ClientSNSInterface::isSnsSupported(int a1, int a2)
     v4 = (uint32_t *)(&unk_2119834);
     do
     {
-      while ( v3[4] >= a2 )
+      while ( (int32_t)v3[4] >= a2 )
       {
         v4 = v3;
         v3 = (uint32_t *)v3[2];
@@ -54,7 +61,7 @@ bool sociallib::ClientSNSInterface::isSnsSupported(int a1, int a2)
 LABEL_6:
     result = false;
     if ( v4 != (uint32_t *)&unk_2119834 )
-      return v4[4] <= a2;
+      return (int32_t)v4[4] <= a2;
   }
   return result;
 }
@@ -268,7 +275,7 @@ LABEL_9:
   while ( 1 )
   {
     v5 = *((uint32_t *)v3 + 2);
-    if ( *(uint32_t *)(v5 + 4) == 0 && v2 > *(uint32_t *)(v5 + 208) )
+    if ( *(uint32_t *)(v5 + 4) == 0 && v2 > (int32_t)*(uint32_t *)(v5 + 208) )
       break;
     v3 = *(char **)v3;
     if ( v4 == v3 )
@@ -658,7 +665,7 @@ sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveReq
   v5 = *(uint32_t *)(CurrentActiveRequestState + 156);
   v20 = nullptr;
   v19 = nullptr;
-  v6 = (*(uint32_t *)(v3 + 160) - v5) >> 2;
+  v6 = ((int32_t)(*(uint32_t *)(v3 + 160) - v5)) >> 2;
   v7 = -1431655765 * v6;
   if ( -1431655765 * v6 != 0 )
   {
@@ -3234,7 +3241,7 @@ void * sociallib::ClientSNSInterface::setIsInitializedTrue(int a1, int a2)
     goto LABEL_8;
   do
   {
-    while ( a2 <= v2[4] )
+    while ( a2 <= (int32_t)v2[4] )
     {
       v3 = v2;
       v2 = (uint32_t *)v2[2];
@@ -3246,7 +3253,7 @@ void * sociallib::ClientSNSInterface::setIsInitializedTrue(int a1, int a2)
   while ( v2 != nullptr );
 LABEL_6:
   result = &unk_211981C;
-  if ( v3 == (uint32_t *)&unk_211981C || a2 < v3[4] )
+  if ( v3 == (uint32_t *)&unk_211981C || a2 < (int32_t)v3[4] )
   {
 LABEL_8:
     v5[3] = a2;
@@ -3283,7 +3290,7 @@ int sociallib::ClientSNSInterface::isSnsInitialized(int a1, int a2)
     goto LABEL_8;
   do
   {
-    while ( a2 <= v2[4] )
+    while ( a2 <= (int32_t)v2[4] )
     {
       v3 = v2;
       v2 = (uint32_t *)v2[2];
@@ -3294,7 +3301,7 @@ int sociallib::ClientSNSInterface::isSnsInitialized(int a1, int a2)
   }
   while ( v2 != nullptr );
 LABEL_6:
-  if ( v3 == (uint32_t *)&unk_211981C || a2 < v3[4] )
+  if ( v3 == (uint32_t *)&unk_211981C || a2 < (int32_t)v3[4] )
   {
 LABEL_8:
     v5[3] = a2;
@@ -5360,7 +5367,7 @@ char sociallib::ClientSNSInterface::updateAllSNSWrappers(sociallib::ClientSNSInt
       goto LABEL_13;
     do
     {
-      while ( v2 <= *((uint32_t *)v4 + 4) )
+      while ( v2 <= (int32_t)(*((uint32_t *)v4 + 4)) )
       {
         v5 = v4;
         v4 = *((char **)v4 + 2);
@@ -5371,7 +5378,7 @@ char sociallib::ClientSNSInterface::updateAllSNSWrappers(sociallib::ClientSNSInt
     }
     while ( v4 != nullptr );
 LABEL_11:
-    if ( (char *)self + 8 == v5 || v2 < *((uint32_t *)v5 + 4) )
+    if ( (char *)self + 8 == v5 || v2 < (int32_t)(*((uint32_t *)v5 + 4)) )
     {
 LABEL_13:
       v7 = v5;
@@ -5486,7 +5493,7 @@ void sociallib::ClientSNSInterface::Destroy(sociallib::ClientSNSInterface::Self 
         goto LABEL_10;
       for ( i = v2; i != nullptr; i = *((char **)i + 3) )
       {
-        while ( v1 <= *((uint32_t *)i + 4) )
+        while ( v1 <= (int32_t)(*((uint32_t *)i + 4)) )
         {
           v4 = i;
           i = *((char **)i + 2);
@@ -5495,7 +5502,7 @@ void sociallib::ClientSNSInterface::Destroy(sociallib::ClientSNSInterface::Self 
         }
       }
 LABEL_8:
-      if ( v3 == v4 || v1 < *((uint32_t *)v4 + 4) )
+      if ( v3 == v4 || v1 < (int32_t)(*((uint32_t *)v4 + 4)) )
       {
 LABEL_10:
         v32 = v4;
@@ -5514,7 +5521,7 @@ LABEL_10:
           goto LABEL_19;
         do
         {
-          while ( v1 <= *((uint32_t *)v2 + 4) )
+          while ( v1 <= (int32_t)(*((uint32_t *)v2 + 4)) )
           {
             v6 = v2;
             v2 = *((char **)v2 + 2);
@@ -5525,7 +5532,7 @@ LABEL_10:
         }
         while ( v2 != nullptr );
 LABEL_17:
-        if ( v3 == v6 || v1 < *((uint32_t *)v6 + 4) )
+        if ( v3 == v6 || v1 < (int32_t)(*((uint32_t *)v6 + 4)) )
         {
 LABEL_19:
           v33 = v39;
@@ -5545,7 +5552,7 @@ LABEL_19:
           goto LABEL_29;
         do
         {
-          while ( v1 <= *((uint32_t *)v8 + 4) )
+          while ( v1 <= (int32_t)(*((uint32_t *)v8 + 4)) )
           {
             v9 = v8;
             v8 = *((char **)v8 + 2);
@@ -5556,7 +5563,7 @@ LABEL_19:
         }
         while ( v8 != nullptr );
 LABEL_27:
-        if ( v9 == v3 || v1 < *((uint32_t *)v9 + 4) )
+        if ( v9 == v3 || v1 < (int32_t)(*((uint32_t *)v9 + 4)) )
         {
 LABEL_29:
           v33 = v40;
@@ -6025,7 +6032,7 @@ LABEL_97:
       goto LABEL_25;
     do
     {
-      while ( v8 <= v7[4] )
+      while ( v8 <= (int32_t)v7[4] )
       {
         v9 = v7;
         v7 = (uint32_t *)v7[2];
@@ -6036,7 +6043,7 @@ LABEL_97:
     }
     while ( v7 != nullptr );
 LABEL_23:
-    if ( v9 == (uint32_t *)&unk_211981C || v8 < v9[4] )
+    if ( v9 == (uint32_t *)&unk_211981C || v8 < (int32_t)v9[4] )
     {
 LABEL_25:
       v33[1] = *(uint32_t *)(v6 + 16);
@@ -6327,7 +6334,7 @@ int sociallib::ClientSNSInterface::SetApiVersion(int a1, int a2, int a3)
     goto LABEL_8;
   do
   {
-    while ( a2 <= v3[4] )
+    while ( a2 <= (int32_t)v3[4] )
     {
       v4 = v3;
       v3 = (uint32_t *)v3[2];
@@ -6338,7 +6345,7 @@ int sociallib::ClientSNSInterface::SetApiVersion(int a1, int a2, int a3)
   }
   while ( v3 != nullptr );
 LABEL_6:
-  if ( (uint32_t *)(a1 + 8) == v4 || a2 < v4[4] )
+  if ( (uint32_t *)(a1 + 8) == v4 || a2 < (int32_t)v4[4] )
   {
 LABEL_8:
     v9[0] = a2;
@@ -6425,7 +6432,7 @@ int sociallib::ClientSNSInterface::handleOpenUrl(int a1, int a2, uint32_t *a3)
       goto LABEL_9;
     do
     {
-      while ( a2 <= v4[4] )
+      while ( a2 <= (int32_t)v4[4] )
       {
         v5 = v4;
         v4 = (uint32_t *)v4[2];
@@ -6436,7 +6443,7 @@ int sociallib::ClientSNSInterface::handleOpenUrl(int a1, int a2, uint32_t *a3)
     }
     while ( v4 != nullptr );
 LABEL_7:
-    if ( (uint32_t *)(a1 + 8) == v5 || a2 < v5[4] )
+    if ( (uint32_t *)(a1 + 8) == v5 || a2 < (int32_t)v5[4] )
     {
 LABEL_9:
       v9[0] = a2;
@@ -6491,7 +6498,7 @@ char sociallib::ClientSNSInterface::SetLocale(int a1, int a2, int a3)
       goto LABEL_9;
     do
     {
-      while ( a2 <= v4[4] )
+      while ( a2 <= (int32_t)v4[4] )
       {
         v5 = v4;
         v4 = (uint32_t *)v4[2];
@@ -6502,7 +6509,7 @@ char sociallib::ClientSNSInterface::SetLocale(int a1, int a2, int a3)
     }
     while ( v4 != nullptr );
 LABEL_7:
-    if ( (uint32_t *)(a1 + 8) == v5 || a2 < v5[4] )
+    if ( (uint32_t *)(a1 + 8) == v5 || a2 < (int32_t)v5[4] )
     {
 LABEL_9:
       v8 = v5;
@@ -6858,7 +6865,7 @@ LABEL_37:
           goto LABEL_56;
         do
         {
-          while ( v35 <= v34[4] )
+          while ( v35 <= (int32_t)v34[4] )
           {
             v36 = v34;
             v34 = (uint32_t *)v34[2];
@@ -6869,7 +6876,7 @@ LABEL_37:
         }
         while ( v34 != nullptr );
 LABEL_54:
-        if ( v36 == (uint32_t *)((char *)self + 8) || v35 < v36[4] )
+        if ( v36 == (uint32_t *)((char *)self + 8) || v35 < (int32_t)v36[4] )
         {
 LABEL_56:
           v55[0] = v31[4];
@@ -6944,7 +6951,7 @@ int sociallib::ClientSNSInterface::isLoggedIn(int a1, int a2)
       goto LABEL_14;
     do
     {
-      while ( a2 <= v7[4] )
+      while ( a2 <= (int32_t)v7[4] )
       {
         v8 = v7;
         v7 = (uint32_t *)v7[2];
@@ -6955,7 +6962,7 @@ int sociallib::ClientSNSInterface::isLoggedIn(int a1, int a2)
     }
     while ( v7 != nullptr );
 LABEL_12:
-    if ( v8 == (uint32_t *)(a1 + 8) || a2 < v8[4] )
+    if ( v8 == (uint32_t *)(a1 + 8) || a2 < (int32_t)v8[4] )
     {
 LABEL_14:
       v10 = v8;
@@ -7002,7 +7009,7 @@ int sociallib::ClientSNSInterface::GetAccessToken(int a1, int a2, int a3)
       goto LABEL_13;
     do
     {
-      if ( a3 <= v4[4] )
+      if ( a3 <= (int32_t)v4[4] )
       {
         v5 = v4;
         v4 = (uint32_t *)v4[2];
@@ -7013,7 +7020,7 @@ int sociallib::ClientSNSInterface::GetAccessToken(int a1, int a2, int a3)
       }
     }
     while ( v4 != nullptr );
-    if ( v5 == (uint32_t *)(a2 + 8) || a3 < v5[4] )
+    if ( v5 == (uint32_t *)(a2 + 8) || a3 < (int32_t)v5[4] )
     {
 LABEL_13:
       *(uint32_t *)&v7[1] = a3;
@@ -7061,7 +7068,7 @@ int sociallib::ClientSNSInterface::GetSecret(int a1, int a2, int a3)
       goto LABEL_13;
     do
     {
-      if ( a3 <= v4[4] )
+      if ( a3 <= (int32_t)v4[4] )
       {
         v5 = v4;
         v4 = (uint32_t *)v4[2];
@@ -7072,7 +7079,7 @@ int sociallib::ClientSNSInterface::GetSecret(int a1, int a2, int a3)
       }
     }
     while ( v4 != nullptr );
-    if ( v5 == (uint32_t *)(a2 + 8) || a3 < v5[4] )
+    if ( v5 == (uint32_t *)(a2 + 8) || a3 < (int32_t)v5[4] )
     {
 LABEL_13:
       *(uint32_t *)&v7[1] = a3;
@@ -7095,38 +7102,7 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::getRequestStateCopy(sociallib::ClientSNSInterface::Self *self, int a2)
 {
-  int *v2;
-  int *v3;
-  int *i;
-  typedef uint8_t _g4_t_v6[60];
-  typedef int _g4_t_v7[41];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (72u + sizeof(_g4_t_v7)) > _g4_s1 ? (72u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 72u);
-
-  v2 = *(int **)(a2 + 28);
-  v3 = (int *)(a2 + 28);
-  for ( i = v2; i != v3 && *(uint8_t *)(i[2] + 20) != 0; i = (int *)*i )
-    ;
-  if ( v2 == v3 || i == v3 )
-  {
-    sociallib::SNSRequestState::Construct(v6, 1, 0, 0, 1, 1, 4);
-    g4_std_compat::string_assign((int)(uintptr_t)(v7), "ClientSNSInterface ERROR: No requests to get!\n", 0x2Eu);
-  }
-  else
-  {
-    sociallib::SNSRequestState::Construct(
-      (sociallib::SNSRequestState::Self *)v6,
-      (const sociallib::SNSRequestState::Self *)i[2]);
-  }
-  sociallib::SNSRequestState::Construct(self, (const sociallib::SNSRequestState::Self *)v6);
-  sociallib::SNSRequestState::Destroy((sociallib::SNSRequestState::Self *)v6);
-  return self;
+  return (sociallib::ClientSNSInterface::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1412fb0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

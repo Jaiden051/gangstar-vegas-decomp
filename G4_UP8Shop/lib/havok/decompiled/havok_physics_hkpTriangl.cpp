@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpTriangl.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: hkpTriangleShape::staticClass  (binary VA: 0x1692b70)
 // Original: hkpTriangleShape::staticClass
@@ -76,7 +82,7 @@ int hkpTriangleShape::convertVertexIdsToVertices(float *a1, uint16_t *a2, int a3
       *(float *)(result - 12) = v7[1];
       *(float *)(result - 8) = v7[2];
       *(float *)(result - 4) = v7[3];
-      v8 = flt_1D16580[*(v4 - 1)];
+      v8 = COERCE_FLOAT(flt_1D16580[*(v4 - 1)]);
       *(float *)(result - 16) = (float)(a1[20] * v8) + *(float *)(result - 16);
       *(float *)(result - 12) = (float)(a1[21] * v8) + *(float *)(result - 12);
       *(float *)(result - 8) = (float)(a1[22] * v8) + *(float *)(result - 8);
@@ -1132,7 +1138,7 @@ g4_m128_lane<float>(v65, 0) = (float)((float)(v108 * v61) + (float)(v105 * v62))
 g4_m128_lane<float>(v66, 0) = (float)((float)(v61 * v107) + (float)(v62 * v104)) + (float)(v63 * v101);
   if ( *((uint8_t *)self + 23) != 0 )
   {
-    v76 = dword_1D1656C[v123];
+    v76 = COERCE_FLOAT(dword_1D1656C[v123]);
     hkVector4f::setTransformedInversePos((hkVector4f::Self *)v127, a5, a4);
 g4_m128_raw(v66) =g4_m128_lane<uint32_t>(v66, 0);
 g4_m128_raw(v65) =g4_m128_lane<uint32_t>(v65, 0);

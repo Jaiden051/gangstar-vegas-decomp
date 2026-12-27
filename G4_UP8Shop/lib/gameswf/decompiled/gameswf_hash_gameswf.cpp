@@ -772,7 +772,7 @@ int gameswf::hash_gameswf_StringPointer_ga_2dbc64::add(gameswf::hash<gameswf::St
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_StringPointer_ga_2dbc64::set_raw_capacity(
         a1,
@@ -1067,7 +1067,7 @@ gameswf::hash<gameswf::StringIPointer, gameswf::ASValue::Self, gameswf::string_p
             if ( v43[0] != 0 )
             {
               v12 = *(uint32_t *)v43[0];
-              if ( 3 * *(uint32_t *)v43[0] > 2 * *(uint32_t *)(v43[0] + 4) + 2 )
+              if ( (int32_t)(3 * *(uint32_t *)v43[0]) > (int32_t)(2 * *(uint32_t *)(v43[0] + 4) + 2) )
               {
                 gameswf::hash_gameswf_StringIPointer_g_5eef2f::set_raw_capacity(
                   (gameswf::hash<gameswf::StringIPointer, gameswf::ASValue::Self, gameswf::string_pointer_hash_functor<gameswf::StringIPointer>> *)v43,
@@ -1328,7 +1328,7 @@ void gameswf::hash_gameswf_StringPointer_ga_128477::set_raw_capacity(gameswf::Se
               if ( v36[0] != 0 )
               {
                 v11 = *(uint32_t *)v36[0];
-                if ( 3 * *(uint32_t *)v36[0] > 2 * *(uint32_t *)(v36[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v36[0]) > (int32_t)(2 * *(uint32_t *)(v36[0] + 4) + 2) )
                 {
                   gameswf::hash_gameswf_StringPointer_ga_128477::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<gameswf::StringPointer, gameswf::PermanentString::Self *, gameswf::string_pointer_hash_functor<gameswf::StringPointer>> *)v36),
@@ -2045,7 +2045,7 @@ int gameswf::hash_gameswf_Character_gamesw_7bf038::add(gameswf::Self **a1, uint8
   v4 = *(uint32_t *)v3;
   v5 = *((uint32_t *)v3 + 1);
   v6 = 2 * (v5 + 1);
-  if ( 3 * *(uint32_t *)v3 <= v6 )
+  if ( (int32_t)(3 * *(uint32_t *)v3) <= v6 )
     goto LABEL_3;
   if ( v6 <= 0 )
   {
@@ -2320,7 +2320,7 @@ int gameswf::hash_gameswf_TextureCache_key_883d29::add(gameswf::Self **a1, int *
     v5 = *(uint32_t *)v4;
     v36 = *((uint32_t *)v4 + 1);
     v6 = 2 * (v36 + 1);
-    if ( 3 * *(uint32_t *)v4 > v6 )
+    if ( (int32_t)(3 * *(uint32_t *)v4) > v6 )
     {
       if ( v6 <= 0 )
       {
@@ -2911,7 +2911,7 @@ void gameswf::hash_gameswf_StringIPointer_i_a6af4c::set_raw_capacity(gameswf::Se
               if ( v36[0] != 0 )
               {
                 v11 = *(uint32_t *)v36[0];
-                if ( 3 * *(uint32_t *)v36[0] > 2 * *(uint32_t *)(v36[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v36[0]) > (int32_t)(2 * *(uint32_t *)(v36[0] + 4) + 2) )
                 {
                   gameswf::hash_gameswf_StringIPointer_i_a6af4c::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<gameswf::StringIPointer, int, gameswf::string_pointer_hash_functor<gameswf::StringIPointer>> *)v36),
@@ -3083,7 +3083,7 @@ int gameswf::hash_gameswf_StringIPointer_i_a6af4c::add(gameswf::Self **a1, char 
   {
     v4 = *(uint32_t *)v3;
     v5 = 2 * *((uint32_t *)v3 + 1) + 2;
-    if ( 3 * *(uint32_t *)v3 > v5 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > v5 )
     {
       gameswf::hash_gameswf_StringIPointer_i_a6af4c::set_raw_capacity(
         a1,
@@ -3347,7 +3347,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_StringI_gameswf_d8d800::add(ga
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_StringI_gameswf_d8d800::set_raw_capacity(
         a1,
@@ -3640,7 +3640,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_String_gameswf_S_307bef::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_String_gameswf_S_307bef::set_raw_capacity(
         a1,
@@ -3912,7 +3912,7 @@ int * gameswf::hash_gameswf_StringIPointer_g_5eef2f::add(gameswf::Self **a1, cha
   v5 = *((uint32_t *)v3 + 1);
   v49 = v5 + 1;
   v6 = 2 * (v5 + 1);
-  if ( 3 * *(uint32_t *)v3 <= v6 )
+  if ( (int32_t)(3 * *(uint32_t *)v3) <= v6 )
     goto LABEL_3;
   if ( v6 <= 0 )
   {
@@ -4391,7 +4391,7 @@ gameswf::Self * gameswf::hash_gameswf_String_gameswf_a_721d21::add(gameswf::hash
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_String_gameswf_a_721d21::set_raw_capacity(
         a1,
@@ -4777,7 +4777,7 @@ int gameswf::hash_gameswf_StringI_gameswf_636a21::add(gameswf::hash<gameswf::Str
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_StringI_gameswf_636a21::set_raw_capacity(
         self,
@@ -5185,7 +5185,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_StringI_gameswf_999f64::add(ga
   {
     v4 = *(uint32_t *)v3;
     v5 = 2 * *((uint32_t *)v3 + 1) + 2;
-    if ( 3 * *(uint32_t *)v3 > v5 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > v5 )
     {
       gameswf::hash_gameswf_StringI_gameswf_999f64::set_raw_capacity(
         self,
@@ -5750,7 +5750,7 @@ unsigned int gameswf::hash_gameswf_StringI_gameswf_a0f678::add(gameswf::hash<gam
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_StringI_gameswf_a0f678::set_raw_capacity(
         self,
@@ -6100,7 +6100,7 @@ void gameswf::hash_gameswf_TextureCache_reg_11d285::set_raw_capacity(gameswf::Se
               if ( v29[0] != 0 )
               {
                 v10 = *(uint32_t *)v29[0];
-                if ( 3 * *(uint32_t *)v29[0] > 2 * *(uint32_t *)(v29[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v29[0]) > (int32_t)(2 * *(uint32_t *)(v29[0] + 4) + 2) )
                 {
                   gameswf::hash_gameswf_TextureCache_reg_11d285::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<gameswf::TextureCache::region *, gameswf::TextureCache::region *, gameswf::fixed_size_hash<gameswf::TextureCache::region *>> *)v29),
@@ -6682,7 +6682,7 @@ int * gameswf::hash_gameswf_StringI_gameswf_04f315::add(gameswf::Self **a1, char
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_StringI_gameswf_04f315::set_raw_capacity(
         a1,
@@ -7224,7 +7224,7 @@ LABEL_159:
             while ( 1 )
             {
               v172 = (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v136;
-              if ( *(uint32_t *)(*(uint32_t *)v158 + 4) < v136 )
+              if ( (int32_t)(*(uint32_t *)(*(uint32_t *)v158 + 4)) < v136 )
                 break;
               v138 = *(int *)((char *)v81 + v137);
               ++v136;
@@ -7409,7 +7409,7 @@ LABEL_173:
                 while ( 1 )
                 {
                   v159 = (gameswf::Self *)v133;
-                  if ( *(uint32_t *)(*(uint32_t *)a3 + 4) < v133 )
+                  if ( (int32_t)(*(uint32_t *)(*(uint32_t *)a3 + 4)) < v133 )
                     break;
                   v135 = *(int *)((char *)result + v134);
                   ++v133;
@@ -7729,7 +7729,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_ASBitmapData_gam_83cea1::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_ASBitmapData_gam_83cea1::set_raw_capacity(
         a1,
@@ -8107,7 +8107,7 @@ int gameswf::hash_gameswf_String_gameswf_a_5510e3::add(gameswf::hash<gameswf::St
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_String_gameswf_a_5510e3::set_raw_capacity(
         self,
@@ -8238,7 +8238,7 @@ int gameswf::hash_gameswf_String_gameswf_a_5510e3::add(gameswf::hash<gameswf::St
           *(uint8_t *)(v17 + 20) = *(uint8_t *)(v18 + 20);
           v15 = v35 + 1;
         }
-        while ( v35 + 1 < *((uint32_t *)v41 + 1) );
+        while ( v35 + 1 < (int32_t)(*((uint32_t *)v41 + 1)) );
         v14 = v47;
         v7 = v48;
       }
@@ -8534,7 +8534,7 @@ int gameswf::hash_gameswf_StringPointer_bo_ce8468::add(gameswf::Self **a1, char 
   {
     v4 = *(uint32_t *)v3;
     v5 = 2 * *((uint32_t *)v3 + 1) + 2;
-    if ( 3 * *(uint32_t *)v3 > v5 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > v5 )
     {
       gameswf::hash_gameswf_StringPointer_bo_ce8468::set_raw_capacity(
         a1,
@@ -8779,7 +8779,7 @@ int gameswf::hash_gameswf_StringPointer_in_aa74e2::add(gameswf::Self **a1, char 
   {
     v4 = *(uint32_t *)v3;
     v5 = 2 * *((uint32_t *)v3 + 1) + 2;
-    if ( 3 * *(uint32_t *)v3 > v5 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > v5 )
     {
       gameswf::hash_gameswf_StringPointer_in_aa74e2::set_raw_capacity(
         a1,
@@ -9438,7 +9438,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_String_gameswf_s_b74bac::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_String_gameswf_s_b74bac::set_raw_capacity(
         a1,
@@ -9702,7 +9702,7 @@ void * gameswf::hash_gameswf_String_gameswf_A_0f1111::add(gameswf::hash<gameswf:
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_String_gameswf_A_0f1111::set_raw_capacity(
         self,
@@ -9985,7 +9985,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_String_gameswf_s_d8b1d4::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_gameswf_String_gameswf_s_d8b1d4::set_raw_capacity(
         a1,
@@ -10237,7 +10237,7 @@ void gameswf::hash_gameswf_Font_kerning_pai_482794::set_raw_capacity(gameswf::Se
               if ( v29[0] != 0 )
               {
                 v10 = *(uint32_t *)v29[0];
-                if ( 3 * *(uint32_t *)v29[0] > 2 * *(uint32_t *)(v29[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v29[0]) > (int32_t)(2 * *(uint32_t *)(v29[0] + 4) + 2) )
                 {
                   gameswf::hash_gameswf_Font_kerning_pai_482794::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<gameswf::Font::kerning_pair, float, gameswf::fixed_size_hash<gameswf::Font::kerning_pair>> *)v29),
@@ -10578,7 +10578,7 @@ int gameswf::hash_gameswf_StringI_gameswf_7d6b46::add(gameswf::Self **a1, char *
   {
     v4 = *(uint32_t *)v3;
     v5 = 2 * *((uint32_t *)v3 + 1) + 2;
-    if ( 3 * *(uint32_t *)v3 > v5 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > v5 )
     {
       gameswf::hash_gameswf_StringI_gameswf_7d6b46::set_raw_capacity(
         a1,

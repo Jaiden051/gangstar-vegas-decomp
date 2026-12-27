@@ -219,7 +219,7 @@ int TiXmlPrinter::VisitExit(TiXmlPrinter::Self *self, const TiXmlElement::Self *
             (const char *)(*((uint32_t *)self + 4) + 8),
             **((uint32_t **)self + 4));
         }
-        while ( v7 < *((uint32_t *)self + 1) );
+        while ( v7 < (int32_t)(*((uint32_t *)self + 1)) );
       }
     }
     TiXmlString::append(v3, "</", 2u);
@@ -309,7 +309,7 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, const TiXmlUnknown::Self *a2)
       ++v3;
       TiXmlString::append(v2, (const char *)(*((uint32_t *)self + 4) + 8), **((uint32_t **)self + 4));
     }
-    while ( v3 < *((uint32_t *)self + 1) );
+    while ( v3 < (int32_t)(*((uint32_t *)self + 1)) );
   }
   TiXmlString::append(v2, "<", 1u);
   s = (const char *)(*((uint32_t *)a2 + 8) + 8);
@@ -340,7 +340,7 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, const TiXmlComment::Self *a2)
       ++v3;
       TiXmlString::append(v2, (const char *)(*((uint32_t *)self + 4) + 8), **((uint32_t **)self + 4));
     }
-    while ( v3 < *((uint32_t *)self + 1) );
+    while ( v3 < (int32_t)(*((uint32_t *)self + 1)) );
   }
   TiXmlString::append(v2, "<!--", 4u);
   s = (const char *)(*((uint32_t *)a2 + 8) + 8);
@@ -369,7 +369,7 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, const TiXmlDeclaration::Self *
       ++v3;
       TiXmlString::append(v2, (const char *)(*((uint32_t *)self + 4) + 8), **((uint32_t **)self + 4));
     }
-    while ( v3 < *((uint32_t *)self + 1) );
+    while ( v3 < (int32_t)(*((uint32_t *)self + 1)) );
   }
   G4_VCALL<void>(a2, 72, 0, 0, v2);
   TiXmlString::append(v2, (const char *)(*((uint32_t *)self + 5) + 8), **((uint32_t **)self + 5));
@@ -588,7 +588,7 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, unsigned int **a2)
     }
     else
     {
-      for ( i = 0; i < *((uint32_t *)self + 1); ++i )
+      for ( i = 0; i < (int32_t)(*((uint32_t *)self + 1)); ++i )
         TiXmlString::append(
           (TiXmlPrinter::Self *)((char *)self + 12),
           (const char *)(*((uint32_t *)self + 4) + 8),
@@ -619,7 +619,7 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, unsigned int **a2)
         (const char *)(*((uint32_t *)self + 4) + 8),
         **((uint32_t **)self + 4));
     }
-    while ( v5 < *((uint32_t *)self + 1) );
+    while ( v5 < (int32_t)(*((uint32_t *)self + 1)) );
   }
   TiXmlString::append((TiXmlPrinter::Self *)((char *)self + 12), "<![CDATA[", 9u);
   s = (const char *)(a2[8] + 2);
@@ -1929,7 +1929,7 @@ int TiXmlPrinter::VisitEnter(TiXmlPrinter::Self *self, const TiXmlElement::Self 
       ++v4;
       TiXmlString::append(v3, (const char *)(*((uint32_t *)self + 4) + 8), **((uint32_t **)self + 4));
     }
-    while ( v4 < *((uint32_t *)self + 1) );
+    while ( v4 < (int32_t)(*((uint32_t *)self + 1)) );
   }
   TiXmlString::append(v3, "<", 1u);
   s = (const char *)(*((uint32_t *)a2 + 8) + 8);

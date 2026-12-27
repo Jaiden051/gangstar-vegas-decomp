@@ -190,7 +190,7 @@ LABEL_11:
       v4 = a1;
       ++v25;
     }
-    while ( *(uint32_t *)(a1 + 16) > v25 );
+    while ( (int32_t)*(uint32_t *)(a1 + 16) > v25 );
   }
   gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)v4, v22);
   result = (int)(uintptr_t)(v22);

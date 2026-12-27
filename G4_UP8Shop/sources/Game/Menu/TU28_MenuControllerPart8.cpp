@@ -147,7 +147,7 @@ int sub_C047A0(int a1, int a2)
       sub_BDF830(a1 + 24, v14);
     }
   }
-  if ( v4 >= sub_BDF7E0(v5) )
+  if ( v4 >= (int32_t)(sub_BDF7E0(v5)) )
   {
     v6 = 3;
     if ( v4 <= 3 )

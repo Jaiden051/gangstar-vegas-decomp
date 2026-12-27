@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_CrmFatigueGroup.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14cdd30(void);
+extern "C" void g4r_14e2cd0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14e2cd0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::CrmFatigueGroup::IsImpressionExpired  (binary VA: 0x14ca220)
 // Original: gaia::CrmFatigueGroup::IsImpressionExpired
@@ -92,7 +100,7 @@ uint32_t * gaia::CrmFatigueGroup::SetImpression(gaia::CrmFatigueGroup::Self *sel
         v10 = opNew(4 * v9);
         dest = (void *)(v10 + 4 * ((v9 - v19) >> 1));
         src = *((void **)self + 11);
-        v12 = (*((uint32_t *)self + 15) + 4 - (int)(uintptr_t)(src)) >> 2;
+        v12 = ((int32_t)(*((uint32_t *)self + 15) + 4 - (int)(uintptr_t)(src))) >> 2;
         if ( v12 != 0 )
         {
           v23 = (void *)(v10 + 4 * ((v9 - v19) >> 1));
@@ -157,65 +165,7 @@ char * gaia::CrmFatigueGroup::GetName(gaia::CrmFatigueGroup::Self *self)
 // ----------------------------------------------------------------------------
 gaia::CrmFatigueGroup::Self * gaia::CrmFatigueGroup::Serialize(gaia::CrmFatigueGroup::Self *self, gaia::CrmFatigueGroup::Self *a2)
 {
-  char *Name;
-  Json::Value::Self *v3;
-  Json::Value::Self **v4;
-  Json::Value::Self *v5;
-  typedef Json::Value::Self *_g4_t_v7;
-  typedef Json::Value::Self **_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v8)) > _g4_s1 ? (24u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v10)) > _g4_s3 ? (32u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v11)) > _g4_s4 ? (48u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v12)) > _g4_s5 ? (64u + sizeof(_g4_t_v12)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 48u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 64u);
-
-  Json::Value::Construct((int)(uintptr_t)(self), nullptr);
-  Name = gaia::CrmFatigueGroup::GetName(a2);
-  Json::Value::Construct((int)(uintptr_t)(v10), Name);
-  v3 = (Json::Value::Self *)Json::Value::opIndex(self, (char *)("GroupName"));
-  Json::Value::opAssign(v3, (const Json::Value::Self *)v10);
-  Json::Value::Destroy((Json::Value::Self *)v10);
-  Json::Value::Construct((int)(uintptr_t)(v11), (uint32_t *)(uintptr_t)6);  // arrayValue
-  v4 = *((Json::Value::Self ***)a2 + 8);
-  v8 = *((Json::Value::Self ***)a2 + 10);
-  v9 = *((uint32_t *)a2 + 11);
-  while ( *((Json::Value::Self ***)a2 + 12) != v4 )
-  {
-    while ( 1 )
-    {
-      v7 = *v4++;
-      Json::Value::Construct((Json::Value::Self *)v12, (unsigned int)(uintptr_t)(v7));
-      Json::Value::append((Json::Value::Self *)v11, (const Json::Value::Self *)v12);
-      Json::Value::Destroy((Json::Value::Self *)v12);
-      if ( v4 != v8 )
-        break;
-      v4 = *(Json::Value::Self ***)(v9 + 4);
-      v8 = v4 + 128;
-      v9 += 4;
-      if ( *((Json::Value::Self ***)a2 + 12) == v4 )
-        goto LABEL_5;
-    }
-  }
-LABEL_5:
-  v5 = (Json::Value::Self *)Json::Value::opIndex(self, (char *)("ImpressionArray"));
-  Json::Value::opAssign(v5, (const Json::Value::Self *)v11);
-  Json::Value::Destroy((Json::Value::Self *)v11);
-  return self;
+  return (gaia::CrmFatigueGroup::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14cdd30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -406,7 +356,7 @@ int gaia::CrmFatigueGroup::Deserialize(gaia::CrmFatigueGroup::Self *self, const 
                 v40 = opNew(4 * v31);
                 v22 = (void *)(v40 + 4 * ((unsigned int)(v31 - v44) >> 1));
                 v23 = *((const void **)v36 + 11);
-                v24 = (*((uint32_t *)v36 + 15) + 4 - (int)(uintptr_t)(v23)) >> 2;
+                v24 = ((int32_t)(*((uint32_t *)v36 + 15) + 4 - (int)(uintptr_t)(v23))) >> 2;
                 if ( v24 != 0 )
                 {
                   memmove(v22, v23, 4 * v24);
@@ -622,206 +572,7 @@ gaia::CrmFatigueGroup::Self * gaia::CrmFatigueGroup::Construct(gaia::CrmFatigueG
 // ----------------------------------------------------------------------------
 int gaia::CrmFatigueGroup::DeleteExpiredImpressions(unsigned int **self, int a2)
 {
-  gaia::CrmFatigueGroup::Self *v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int *v9;
-  unsigned int *v10;
-  int v11;
-  unsigned int *v12;
-  int v13;
-  typedef unsigned int *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef unsigned int *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef gaia::CrmFatigueGroup::Self *_g4_t_v20;
-  typedef unsigned int *_g4_t_v21;
-  typedef unsigned int *_g4_t_v22;
-  typedef char _g4_t_v23[16];
-  typedef unsigned int *_g4_t_v24;
-  typedef unsigned int *_g4_t_v25;
-  typedef unsigned int *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef unsigned int *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef bool (*_g4_t_v32)(gaia::CrmFatigueGroup::Self *, unsigned int, int);
-  typedef int _g4_t_v33;
-  typedef gaia::CrmFatigueGroup::Self *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef unsigned int *_g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef unsigned int *_g4_t_v44;
-  typedef unsigned int *_g4_t_v45;
-  typedef unsigned int *_g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef gaia::CrmFatigueGroup::Self **_g4_t_v48;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v17)) > _g4_s2 ? (8u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v18)) > _g4_s3 ? (12u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v19)) > _g4_s4 ? (16u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v20)) > _g4_s5 ? (20u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v21)) > _g4_s6 ? (24u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v22)) > _g4_s7 ? (28u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v23)) > _g4_s8 ? (32u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v24)) > _g4_s9 ? (48u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v25)) > _g4_s10 ? (52u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v26)) > _g4_s11 ? (56u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v27)) > _g4_s12 ? (60u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v28)) > _g4_s13 ? (64u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v29)) > _g4_s14 ? (68u + sizeof(_g4_t_v29)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v30)) > _g4_s15 ? (72u + sizeof(_g4_t_v30)) : _g4_s15,
-    _g4_s17 = (76u + sizeof(_g4_t_v31)) > _g4_s16 ? (76u + sizeof(_g4_t_v31)) : _g4_s16,
-    _g4_s18 = (80u + sizeof(_g4_t_v32)) > _g4_s17 ? (80u + sizeof(_g4_t_v32)) : _g4_s17,
-    _g4_s19 = (84u + sizeof(_g4_t_v33)) > _g4_s18 ? (84u + sizeof(_g4_t_v33)) : _g4_s18,
-    _g4_s20 = (88u + sizeof(_g4_t_v34)) > _g4_s19 ? (88u + sizeof(_g4_t_v34)) : _g4_s19,
-    _g4_s21 = (92u + sizeof(_g4_t_v35)) > _g4_s20 ? (92u + sizeof(_g4_t_v35)) : _g4_s20,
-    _g4_s22 = (96u + sizeof(_g4_t_v36)) > _g4_s21 ? (96u + sizeof(_g4_t_v36)) : _g4_s21,
-    _g4_s23 = (100u + sizeof(_g4_t_v37)) > _g4_s22 ? (100u + sizeof(_g4_t_v37)) : _g4_s22,
-    _g4_s24 = (104u + sizeof(_g4_t_v38)) > _g4_s23 ? (104u + sizeof(_g4_t_v38)) : _g4_s23,
-    _g4_s25 = (108u + sizeof(_g4_t_v39)) > _g4_s24 ? (108u + sizeof(_g4_t_v39)) : _g4_s24,
-    _g4_s26 = (112u + sizeof(_g4_t_v40)) > _g4_s25 ? (112u + sizeof(_g4_t_v40)) : _g4_s25,
-    _g4_s27 = (116u + sizeof(_g4_t_v41)) > _g4_s26 ? (116u + sizeof(_g4_t_v41)) : _g4_s26,
-    _g4_s28 = (120u + sizeof(_g4_t_v42)) > _g4_s27 ? (120u + sizeof(_g4_t_v42)) : _g4_s27,
-    _g4_s29 = (124u + sizeof(_g4_t_v43)) > _g4_s28 ? (124u + sizeof(_g4_t_v43)) : _g4_s28,
-    _g4_s30 = (128u + sizeof(_g4_t_v44)) > _g4_s29 ? (128u + sizeof(_g4_t_v44)) : _g4_s29,
-    _g4_s31 = (132u + sizeof(_g4_t_v45)) > _g4_s30 ? (132u + sizeof(_g4_t_v45)) : _g4_s30,
-    _g4_s32 = (136u + sizeof(_g4_t_v46)) > _g4_s31 ? (136u + sizeof(_g4_t_v46)) : _g4_s31,
-    _g4_s33 = (140u + sizeof(_g4_t_v47)) > _g4_s32 ? (140u + sizeof(_g4_t_v47)) : _g4_s32,
-    _g4_s34 = (152u + sizeof(_g4_t_v48)) > _g4_s33 ? (152u + sizeof(_g4_t_v48)) : _g4_s33
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s34];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 52u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 56u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 60u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 64u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 68u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 72u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 76u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 80u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 84u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 88u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 92u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 96u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 100u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 104u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 108u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 112u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 116u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 120u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 124u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 128u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 132u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 136u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 140u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 152u);
-
-  v48 = (gaia::CrmFatigueGroup::Self **)&self;
-  v2 = (gaia::CrmFatigueGroup::Self *)self;
-  v19 = a2;
-  v32 = gaia::CrmFatigueGroup::IsImpressionExpired;
-  v33 = 0;
-  v34 = (gaia::CrmFatigueGroup::Self *)self;
-  v3 = (int)(uintptr_t)(*(self + 15));
-  v4 = (int)(uintptr_t)(*(self + 14));
-  v21 = *(self + 12);
-  v28 = v21;
-  v31 = v3;
-  v29 = (int)(uintptr_t)(*(self + 13));
-  v30 = v4;
-  v35 = a2;
-  v37 = v29;
-  v38 = v4;
-  v5 = (int)(uintptr_t)(*(self + 8));
-  v6 = (int)(uintptr_t)(*(self + 15));
-  v36 = v21;
-  v39 = v6;
-  v40 = v5;
-  v7 = (int)(uintptr_t)(*(self + 10));
-  v8 = (int)(uintptr_t)(*(self + 11));
-  v41 = (int)(uintptr_t)(*(self + 9));
-  v42 = v7;
-  v43 = v8;
-  g4_std::find_if_Deque_iterator_unsigned_9d8b9b(&v44);
-  v22 = v44;
-  v15 = v45;
-  v18 = v46;
-  v16 = v47;
-  if ( v21 == v44 )
-  {
-    v24 = v21;
-    v25 = v45;
-    v26 = v46;
-    v27 = v47;
-  }
-  else
-  {
-    v9 = v46;
-    v10 = v44 + 1;
-    v11 = v47;
-    if ( v44 + 1 == v46 )
-    {
-      v11 = v47 + 4;
-      v10 = *(unsigned int **)(v47 + 4);
-      v9 = v10 + 128;
-    }
-    v17 = v11;
-    v20 = v2;
-LABEL_5:
-    v12 = v9;
-    while ( v21 != v10 )
-    {
-      if ( !gaia::CrmFatigueGroup::IsImpressionExpired(v20, *v10, v19) )
-      {
-        *v22++ = *v10;
-        if ( v18 == v22 )
-        {
-          v13 = v16;
-          v16 += 4;
-          v15 = *(unsigned int **)(v13 + 4);
-          v18 = v15 + 128;
-          v22 = v15;
-        }
-      }
-      if ( v12 == ++v10 )
-      {
-        v10 = *(unsigned int **)(v17 + 4);
-        v17 += 4;
-        v9 = v10 + 128;
-        goto LABEL_5;
-      }
-    }
-    v24 = v22;
-    v25 = v15;
-    v26 = v18;
-    v27 = v16;
-  }
-  return (int)(uintptr_t)(g4_std::deque_unsigned_int_482b01::erase(v23));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14e2cd0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

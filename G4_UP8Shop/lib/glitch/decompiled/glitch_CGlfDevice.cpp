@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_CGlfDevice.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_d23680(void);
+
 // ----------------------------------------------------------------------------
 // Function: glitch::CGlfDevice::setWindowCaption  (binary VA: 0xcfd220)
 // Original: glitch::CGlfDevice::setWindowCaption
@@ -239,107 +244,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int glitch::CGlfDevice::Construct(glitch::IDevice::Self *a1, glf::App::Self *a2, uint32_t *a3)
 {
-  glitch::IDevice::Self *v3;
-  glf::App::Self *v4;
-  volatile int32_t *v5;
-  volatile int32_t *v6;
-  int Fs;
-  volatile int32_t *v8;
-  volatile int32_t *v9;
-  int result;
-  int v11;
-  unsigned int v12;
-  uint32_t *v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef volatile int32_t *_g4_t_v16;
-  typedef void *_g4_t_Instance;
-  typedef char *_g4_t_CreationSettings;
-  typedef int _g4_t_v19;
-  typedef void (*_g4_t_v20)(volatile int32_t **, void *, int, int, int, void *, char *, uint32_t);
-  typedef volatile int32_t *_g4_t_v21[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_Instance)) > _g4_s3 ? (16u + sizeof(_g4_t_Instance)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_CreationSettings)) > _g4_s4 ? (20u + sizeof(_g4_t_CreationSettings)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v19)) > _g4_s5 ? (20u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v20)) > _g4_s6 ? (24u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v21)) > _g4_s7 ? (28u + sizeof(_g4_t_v21)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 16u);
-  _g4_t_CreationSettings &CreationSettings = *reinterpret_cast<_g4_t_CreationSettings *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-
-  v21[6] = (volatile int32_t *)&a1;
-  v3 = a1;
-  v4 = a2;
-  glitch::IDevice::Construct(a1, a3);
-  *((uint32_t *)v3 + 33) = (uint32_t)(uintptr_t)(v4);
-  *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_2070888);
-  CreationSettings = glf::App::GetCreationSettings(v4);
-  v16 = (volatile int32_t *)opNew(0xCu);
-  glitch::COSOperator::Construct((glitch::COSOperator::Self *)v16, "android - GLF");
-  v5 = v16;
-  if ( v16 != nullptr )
-  {
-    sub_8B1B00(v16 + 1);
-    v5 = v16;
-  }
-  v6 = *((volatile int32_t **)v3 + 7);
-  *((uint32_t *)v3 + 7) = (uint32_t)(uintptr_t)(v5);
-  if ( v6 != nullptr )
-    sub_5459C0(v6);
-  Instance = glitch::CIrrFactory::getInstance();
-  v20 = *(void (**)(volatile int32_t **, void *, int, int, int, void *, char *, uint32_t))(*(uint32_t *)Instance + 8);
-  Fs = glf::App::GetFs(v4);
-  v20(v21, Instance, Fs, v14, v15, Instance, CreationSettings, (uint32_t)(uintptr_t)(v20));
-  v8 = v21[0];
-  if ( v21[0] != nullptr )
-    sub_8B1B00(v21[0] + 1);
-  v9 = *((volatile int32_t **)v3 + 8);
-  *((uint32_t *)v3 + 8) = (uint32_t)(uintptr_t)(v8);
-  if ( v9 != nullptr )
-    sub_5459C0(v9);
-  if ( v21[0] != nullptr )
-    sub_5459C0(v21[0]);
-  glitch::CGlfDevice::createDriver((glf::App::Self **)v3);
-  result = *((uint32_t *)v3 + 2);
-  if ( result != 0 )
-  {
-    v11 = 0;
-    v12 = *(uint32_t *)(v19 + 68) - 2;
-    if ( v12 <= 6 )
-    {
-      v13 = *(uint32_t **)(result + 304);
-      v11 = dword_1CA79C4[v12];
-      if ( v11 == v13[14] )
-        goto LABEL_15;
-    }
-    else
-    {
-      v13 = *(uint32_t **)(result + 304);
-      if ( v13[14] == 0 )
-      {
-LABEL_15:
-        glitch::IDevice::createScene(v3);
-        result = (*(int (**)(uint32_t))(**((uint32_t **)v3 + 2) + 64))(*((uint32_t *)v3 + 2));
-        *(uint8_t *)(*((uint32_t *)v3 + 9) + 39) = (result & 7) != 0;
-        return result;
-      }
-    }
-    G4_VCALL<void>(v13, 24, v11);
-    goto LABEL_15;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d23680)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

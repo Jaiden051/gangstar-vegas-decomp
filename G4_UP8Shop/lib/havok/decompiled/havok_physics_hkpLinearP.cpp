@@ -1,6 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpLinearP.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17191e0(void);
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1717820(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1717820(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpLinearParametricCurve::staticClass  (binary VA: 0x17122f0)
 // Original: hkpLinearParametricCurve::staticClass
@@ -35,7 +48,7 @@ long double hkpLinearParametricCurve::getStart()
 // ----------------------------------------------------------------------------
 long double hkpLinearParametricCurve::getEnd(hkpLinearParametricCurve::Self *self)
 {
-  return (float)(*((uint32_t *)self + 9) - 1);
+  return (float)((int32_t)(*((uint32_t *)self + 9) - 1));
 }
 
 // ----------------------------------------------------------------------------
@@ -89,72 +102,7 @@ const hkTransformf::Self * hkpLinearParametricCurve::transformPoints(hkpLinearPa
 // ----------------------------------------------------------------------------
 int hkpLinearParametricCurve::getPointsToDraw(hkpLinearParametricCurve::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2)
 {
-  hkpLinearParametricCurve::Self *v2;
-  int v3;
-  int result;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  typedef int *_g4_t_v10;
-  typedef int _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-
-  v2 = self;
-  v3 = *((uint32_t *)self + 9);
-  if ( (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) < v3 )
-  {
-    if ( *((int *)a2 + 2) >= 0 )
-    {
-      (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        *(uint32_t *)a2,
-        16 * *((uint32_t *)a2 + 2));
-      v2 = self;
-    }
-    v11 = 16 * *((uint32_t *)self + 9);
-    v10 = (int *)v2;
-    result = (*(int (**)(uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 16))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               &v11);
-    v7 = v11;
-    v2 = (hkpLinearParametricCurve::Self *)v10;
-    v8 = v11;
-    *(uint32_t *)a2 = result;
-    v9 = v8 + 15;
-    if ( v7 < 0 )
-      v7 = v9;
-    *((uint32_t *)a2 + 2) = v7 >> 4;
-    v3 = v10[9];
-  }
-  else
-  {
-    result = *(uint32_t *)a2;
-  }
-  *((uint32_t *)a2 + 1) = v3;
-  v5 = *((uint32_t *)v2 + 8);
-  v6 = 0;
-  if ( v3 > 0 )
-  {
-    do
-    {
-      *(uint32_t *)(result + v6) = *(uint32_t *)(v5 + v6);
-      *(uint32_t *)(result + v6 + 4) = *(uint32_t *)(v5 + v6 + 4);
-      *(uint32_t *)(result + v6 + 8) = *(uint32_t *)(v5 + v6 + 8);
-      *(uint32_t *)(result + v6 + 12) = *(uint32_t *)(v5 + v6 + 12);
-      v6 += 16;
-    }
-    while ( v6 != 16 * v3 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1717820)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -250,13 +198,13 @@ float * hkpLinearParametricCurve::getPoint(hkpLinearParametricCurve::Self *self,
   v4 = v3 + 106;
   v5 = (int)(v3 - 151) >> 31;
   v6 = v5 & (23 - (((LODWORD(a2) & 0x7F800000u) >> 23) - 127));
-  v7 = (LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31) & 0x7FFFFF | 0x800000)
+  v7 = (LODWORD(a2) & ~(((int32_t)((LODWORD(a2) & 0x7FFFFFFF) - 1)) >> 31) & 0x7FFFFF | 0x800000)
      & (~v5 | (-8388608 >> ((v5 & 0x17) - v6)));
   v8 = (~((int)(((LODWORD(a2) & 0x7F800000u) >> 23) - 127) >> 31)
       & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v7 + v7 - 1)) - v7 + 1)) >> v6 << (~(uint8_t)v5 & v4);
   if ( v8 < 0 )
     v8 = 0;
-  if ( v8 + 1 < *((uint32_t *)self + 9) )
+  if ( v8 + 1 < (int32_t)(*((uint32_t *)self + 9)) )
   {
     v11 = a2 - (float)v8;
     v12 = (float *)(*((uint32_t *)self + 8) + 16 * (v8 + 1));
@@ -306,7 +254,7 @@ long double hkpLinearParametricCurve::getLengthFromStart(hkpLinearParametricCurv
   v4 = v2 + 106;
   v5 = (int)(v2 - 151) >> 31;
   v6 = v5 & (23 - v3);
-  v7 = (LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31) & 0x7FFFFF | 0x800000)
+  v7 = (LODWORD(a2) & ~(((int32_t)((LODWORD(a2) & 0x7FFFFFFF) - 1)) >> 31) & 0x7FFFFF | 0x800000)
      & (~v5 | (-8388608 >> ((v5 & 0x17) - v6)));
   v8 = (~(v3 >> 31) & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v7 + v7 - 1)) - v7 + 1)) >> v6 << (~(uint8_t)v5 & v4);
   v9 = *((uint32_t *)self + 9);
@@ -554,7 +502,7 @@ signed int hkpLinearParametricCurve::getTangent(hkpLinearParametricCurve::Self *
   float v94;
 
   v3 = COERCE_FLOAT(_mm_cvtsi128_si32(g4_to_m128i(*((unsigned int *)self + 2))));
-  v4 = (2130706432 - LODWORD(v3)) & ((LODWORD(v3) ^ (LODWORD(v3) + 2139095040)) >> 31);
+  v4 = (2130706432 - LODWORD(v3)) & (((int32_t)(LODWORD(v3) ^ (LODWORD(v3) + 2139095040))) >> 31);
   v93 = *((float *)self + 2);
   v5 = ((a2 & 0x7F800000u) >> 23) - 127;
   v88 = (float)((float)(2.0 - (float)(v93 * (float)((float)(2.0 - (float)(v93 * *(float *)&v4)) * *(float *)&v4)))
@@ -717,7 +665,7 @@ g4_m128_lane<float>(v27, 0) =g4_m128_lane<float>(v27, 0) * v86;
     v92 = v56;
   }
   v57 = (float)v9 - *(float *)&a2;
-  if ( v93 > v57 && *((uint32_t *)self + 9) - 1 > v9 )
+  if ( v93 > v57 && (int32_t)(*((uint32_t *)self + 9) - 1) > v9 )
   {
     v58 = *((uint32_t *)self + 8);
     v59 = (float *)(v58 + 16 * (result + 1));
@@ -867,7 +815,7 @@ long double hkpLinearParametricCurve::getNearestPoint(hkpLinearParametricCurve::
   v7 = (int)(v4 - 151) >> 31;
   v72 = v6;
   v8 = v7 & (23 - v5);
-  v9 = (LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31) & 0x7FFFFF | 0x800000)
+  v9 = (LODWORD(a2) & ~(((int32_t)((LODWORD(a2) & 0x7FFFFFFF) - 1)) >> 31) & 0x7FFFFF | 0x800000)
      & (~v7 | (-8388608 >> ((v7 & 0x17) - v8)));
   v67 = (~(v5 >> 31) & ((((LODWORD(a2) & ~(((LODWORD(a2) & 0x7FFFFFFF) - 1) >> 31)) >> 31) | (v9 + v9 - 1)) - v9 + 1)) >> v8;
   v10 = 0;
@@ -944,7 +892,7 @@ g4_m128_raw(v14) = *(unsigned int *)v30;
     v57 = v59 - v70;
     if ( (float)((float)((float)(v65 * (float)(v62 - *(float *)g4_m128_ptr<int32_t>(v14))) + (float)(v64 * (float)(v60 - v16)))
                + (float)(v74 * (float)(v59 - v70))) <= 0.0
-      || (++v11, *((uint32_t *)self + 9) <= v11) )
+      || (++v11, (int32_t)(*((uint32_t *)self + 9)) <= v11) )
     {
       v31 = (float)v69;
       v32 = v74;
@@ -1034,7 +982,7 @@ LABEL_14:
   *((float *)a4 + 3) = v39 + v33[3];
   if ( *((uint8_t *)self + 12) != 0 )
   {
-    v41 = (float)(*((uint32_t *)self + 9) - 1);
+    v41 = (float)(int32_t)((*((uint32_t *)self + 9) - 1));
     if ( v40 < 0.25 )
     {
       return (float)((long double (*)(hkpLinearParametricCurve::Self *, uint32_t, const hkVector4f::Self *, hkVector4f::Self *))*(uint32_t *)(*(uint32_t *)self + 24))(
@@ -1192,144 +1140,7 @@ g4_m128_raw(v9) = *(unsigned int *)a2;
 // ----------------------------------------------------------------------------
 int hkpLinearParametricCurve::clone(hkpLinearParametricCurve::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
-  int address;
-  int v9;
-  int i;
-  int v11;
-  int v12; // xmm0_4
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  __m128 v18;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  unsigned int v37;
-  int v38;
-  unsigned int v39;
-  hkpLinearParametricCurve::Self *v40;
-  unsigned int v41;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v9 = (*(int (**)(uint32_t, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-         *(uint32_t *)(*(uint32_t *)address + 44),
-         64,
-         v21,
-         v22,
-         v23,
-         v24,
-         v25,
-         v26,
-         v27,
-         v28,
-         v29,
-         v30,
-         v31,
-         v32,
-         v33,
-         v34);
-  hkpLinearParametricCurve::Construct((hkpLinearParametricCurve::Self *)v9);
-  v38 = *((uint32_t *)self + 9);
-  if ( v38 > 0 )
-  {
-    v40 = (hkpLinearParametricCurve::Self *)v9;
-    for ( i = 0; i != v38; ++i )
-      hkpLinearParametricCurve::addPoint(v40, (const hkVector4f::Self *)(*((uint32_t *)self + 8) + 16 * i));
-    v9 = (int)(uintptr_t)(v40);
-  }
-  v11 = *(uint32_t *)(v9 + 52);
-  *(uint8_t *)(v9 + 12) = *((uint8_t *)self + 12);
-  *(uint32_t *)(v9 + 16) = *((uint32_t *)self + 4);
-  *(uint32_t *)(v9 + 20) = *((uint32_t *)self + 5);
-  v12 = *((uint32_t *)self + 6);
-  *(uint32_t *)(v9 + 28) = 0;
-  *(uint32_t *)(v9 + 24) = v12;
-  v13 = *((uint32_t *)self + 12);
-  if ( (v11 & 0x3FFFFFFF) >= v13 )
-  {
-    v39 = *((uint32_t *)self + 12);
-    v41 = *(uint32_t *)(v9 + 44);
-  }
-  else
-  {
-    if ( v11 >= 0 )
-    {
-      (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        *(uint32_t *)(v9 + 44),
-        4 * v11);
-      v13 = *((uint32_t *)self + 12);
-    }
-    a8 = 4 * v13;
-    v14 = (*(int (**)(uint32_t *, int *))(hkContainerHeapAllocator::s_alloc + 16))(
-            (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-            &a8);
-    v15 = a8;
-    *(uint32_t *)(v9 + 44) = v14;
-    v41 = v14;
-    *(uint32_t *)(v9 + 52) = v15 / 4;
-    v39 = *((uint32_t *)self + 12);
-    v13 = v39;
-  }
-  *(uint32_t *)(v9 + 48) = v13;
-  if ( v13 > 0 )
-  {
-    if ( (v41 >= *((uint32_t *)self + 11) + 16 || *((uint32_t *)self + 11) >= v41 + 16) && v39 > 0xB )
-    {
-      v16 = 0;
-      v37 = 0;
-      v35 = 4 * (v39 >> 2);
-      v17 = *((uint32_t *)self + 11);
-      do
-      {
-        ++v37;
-        v18 = _mm_loadh_ps((const double *)(v17 + v16 + 8));
-        _mm_storel_ps((double *)(v41 + v16), v18);
-        _mm_storeh_ps((double *)(v41 + v16 + 8), v18);
-        v16 += 16;
-      }
-      while ( v39 >> 2 > v37 );
-      if ( v39 != v35 )
-      {
-        *(uint32_t *)(v41 + 16 * (v39 >> 2)) = *(uint32_t *)(v17 + 16 * (v39 >> 2));
-        if ( v35 + 1 < (int)v39 )
-        {
-          *(uint32_t *)(v41 + 4 * (v35 + 1)) = *(uint32_t *)(v17 + 4 * (v35 + 1));
-          if ( (int)v39 > v35 + 2 )
-            *(uint32_t *)(v41 + 4 * (v35 + 2)) = *(uint32_t *)(v17 + 4 * (v35 + 2));
-        }
-      }
-    }
-    else
-    {
-      v20 = 0;
-      v36 = *((uint32_t *)self + 11);
-      do
-      {
-        *(uint32_t *)(v41 + 4 * v20) = *(uint32_t *)(v36 + 4 * v20);
-        ++v20;
-      }
-      while ( v20 != v39 );
-    }
-  }
-  *(uint32_t *)(v9 + 8) = *((uint32_t *)self + 2);
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_17191e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

@@ -9,7 +9,7 @@ void g4_std::vector_unsigned_int_SAllocator_8578e9::resize(std::vector<unsigned 
 {
   unsigned int v3;
 
-  v3 = (*((uint32_t *)self + 1) - *(uint32_t *)self) >> 2;
+  v3 = ((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 2;
   if ( a2 > v3 )
   {
     g4_std::vector_unsigned_int_SAllocator_8578e9::M_fill_insert(

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASDisplayObjectContainer.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_114e5d0(void);
+
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASDisplayObjectContainer::Destroy  (binary VA: 0x10e9b70)
 // Original: gameswf::ASDisplayObjectContainer::~ASDisplayObjectContainer
@@ -199,7 +204,7 @@ uint32_t * gameswf::ASDisplayObjectContainer::thisAlive(gameswf::ASDisplayObject
       while ( 1 )
       {
         result = *(uint32_t **)(*((uint32_t *)self + 53) + 4 * i);
-        if ( result != nullptr && *(uint32_t *)(*((uint32_t *)self + 4) + 100) > result[5] )
+        if ( result != nullptr && (int32_t)(*(uint32_t *)(*((uint32_t *)self + 4) + 100)) > (int32_t)result[5] )
           break;
         if ( ++i == v2 )
           return result;
@@ -409,7 +414,7 @@ gameswf::RefCounted::Self * gameswf::ASDisplayObjectContainer::getChildAt(int a1
     return gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a1, nullptr);
   v2 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v3 = nullptr;
-  if ( v2 >= 0 && v2 < v1[54] )
+  if ( v2 >= 0 && v2 < (int32_t)v1[54] )
     v3 = *(gameswf::ASObject::Self **)(v1[53] + 4 * v2);
   return gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a1, v3);
 }
@@ -2531,7 +2536,7 @@ int gameswf::ASDisplayObjectContainer::addChild(gameswf::ASDisplayObjectContaine
         v19 += 96;
         std::memcpy(v21, v22, 96);
       }
-      while ( v20 < *(uint32_t *)(v60 + 64) );
+      while ( v20 < (int32_t)*(uint32_t *)(v60 + 64) );
     }
     *((uint32_t *)v2 + 18) = *((uint32_t *)v2 + 19) + 56;
     if ( *((uint32_t *)v2 + 14) != 0 )
@@ -3888,7 +3893,7 @@ LABEL_27:
       v27 = *((uint32_t **)v1 + 4);
       v28 = v27[55];
       v29 = v28 + 1;
-      if ( v28 + 1 > v27[56] )
+      if ( v28 + 1 > (int32_t)v27[56] )
       {
         v53 = v28 + 1;
         gameswf::array_gameswf_BlendMode_id_db5dba::reserve(
@@ -3906,7 +3911,7 @@ LABEL_27:
       gameswf::DisplayList::display((gameswf::ASDisplayObjectContainer::Self *)((char *)v1 + 212), SBYTE1(v60), SBYTE2(v60));
       v31 = *((uint32_t **)v1 + 4);
       v32 = v31[55] - 1;
-      if ( v31[55] != 1 && v32 > v31[56] )
+      if ( v31[55] != 1 && v32 > (int32_t)v31[56] )
       {
         v54 = v31[55] - 1;
         gameswf::array_gameswf_BlendMode_id_db5dba::reserve(

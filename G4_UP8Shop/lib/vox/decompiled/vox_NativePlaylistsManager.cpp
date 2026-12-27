@@ -68,7 +68,7 @@ void vox::NativePlaylistsManager::Construct(vox::NativePlaylistsManager::Self *s
       ++*((uint32_t *)self + 2);
       if ( (uint8_t)vox::NativePlaylist::IsValid(*v4) == 0 )
         break;
-      if ( *((uint32_t *)a2 + 2) <= ++v3 )
+      if ( (int32_t)(*((uint32_t *)a2 + 2)) <= ++v3 )
         goto LABEL_8;
     }
   }
@@ -302,7 +302,7 @@ void vox::NativePlaylistsManager::SetState(vox::NativePlaylistsManager::Self *se
       v3 = *(vox::NativePlaylist::Self **)(*((uint32_t *)self + 3) + 4 * v2++);
       vox::NativePlaylist::SetState(v3, v5);
     }
-    while ( *((uint32_t *)self + 2) > v2 );
+    while ( (int32_t)(*((uint32_t *)self + 2)) > v2 );
   }
   sub_BA06B0();
 }

@@ -1,6 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASEventDispatcher.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1168350(void);
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_116a1c0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASEventDispatcher::init  (binary VA: 0x1164400)
 // Original: gameswf::ASEventDispatcher::init
@@ -89,7 +102,7 @@ LABEL_11:
               {
                 if ( *(uint8_t *)(*v10 + 2) != 0 )
                 {
-                  if ( a2 > *(uint32_t *)(v11 + 20) )
+                  if ( a2 > (int32_t)*(uint32_t *)(v11 + 20) )
                   {
                     v10[1] = 0;
                     gameswf::smart_ptr_proxy::set_ref(v10, 0);
@@ -106,7 +119,7 @@ LABEL_11:
               {
                 if ( *(uint8_t *)(v10[2] + 2) != 0 )
                 {
-                  if ( a2 > *(uint32_t *)(v9 + 20) )
+                  if ( a2 > (int32_t)*(uint32_t *)(v9 + 20) )
                   {
                     v10[3] = 0;
                     gameswf::smart_ptr_proxy::set_ref(v10 + 2, 0);
@@ -122,7 +135,7 @@ LABEL_11:
               ++v7;
               v6 += 24;
             }
-            while ( *((uint32_t *)v19 + 8) > v7 );
+            while ( (int32_t)(*((uint32_t *)v19 + 8)) > v7 );
             result = *(char **)v21;
             v4 = *(uint32_t *)(*(uint32_t *)v21 + 4);
             if ( v4 < v20 )
@@ -288,8 +301,8 @@ bool gameswf::ASEventDispatcher::hasCaptureEventListener(gameswf::ASEventDispatc
   if ( index >= 0 && self != (gameswf::ASEventDispatcher::Self *)-40 )
   {
     v4 = *((uint32_t *)self + 10);
-    if ( v4 != 0 && index <= *(uint32_t *)(v4 + 4) )
-      return *(uint32_t *)(v4 + 44 * index + 40) > 0;
+    if ( v4 != 0 && index <= (int32_t)*(uint32_t *)(v4 + 4) )
+      return (int32_t)*(uint32_t *)(v4 + 44 * index + 40) > 0;
   }
   return result;
 }
@@ -469,8 +482,8 @@ bool gameswf::ASEventDispatcher::hasEventListener(gameswf::ASEventDispatcher::Se
   if ( index >= 0 && self != (gameswf::ASEventDispatcher::Self *)-44 )
   {
     v4 = *((uint32_t *)self + 11);
-    if ( v4 != 0 && index <= *(uint32_t *)(v4 + 4) )
-      return *(uint32_t *)(v4 + 44 * index + 40) > 0;
+    if ( v4 != 0 && index <= (int32_t)*(uint32_t *)(v4 + 4) )
+      return (int32_t)*(uint32_t *)(v4 + 44 * index + 40) > 0;
   }
   return result;
 }
@@ -532,10 +545,10 @@ int gameswf::ASEventDispatcher::hasEventListener(int a1)
   index = gameswf::hash_gameswf_String_gameswf_a_5510e3::find_index(
             (gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> *)(v1 + 44),
             (const gameswf::String::Self *)v7);
-  if ( index < 0 || v1 == -44 || (v3 = *(uint32_t *)(v1 + 44)) == 0 || index > *(uint32_t *)(v3 + 4) )
+  if ( index < 0 || v1 == -44 || (v3 = *(uint32_t *)(v1 + 44)) == 0 || index > (int32_t)*(uint32_t *)(v3 + 4) )
     gameswf::ASValue::setBool(*(gameswf::ASValue::Self **)a1, 0);
   else
-    gameswf::ASValue::setBool(*(gameswf::ASValue::Self **)a1, *(uint32_t *)(v3 + 44 * index + 40) > 0);
+    gameswf::ASValue::setBool(*(gameswf::ASValue::Self **)a1, (int32_t)*(uint32_t *)(v3 + 44 * index + 40) > 0);
   return sub_59CE50((int)(uintptr_t)(v7));
 }
 
@@ -754,7 +767,7 @@ LABEL_3:
   if ( (int)(uintptr_t)(result) >= 0 && v3 != nullptr )
   {
     result = *(gameswf::Self **)v3;
-    if ( *(uint32_t *)v3 != 0 && (int)(uintptr_t)(v5) <= *((uint32_t *)result + 1) )
+    if ( *(uint32_t *)v3 != 0 && (int)(uintptr_t)(v5) <= (int32_t)(*((uint32_t *)result + 1)) )
     {
       *((uint32_t *)a2 + 20) = (uint32_t)(uintptr_t)(self);
       if ( self != nullptr )
@@ -1146,7 +1159,7 @@ char * gameswf::ASEventDispatcher::thisAlive(gameswf::ASEventDispatcher::Self *s
   int v27;
 
   result = *((char **)self + 4);
-  if ( *((uint32_t *)result + 25) > *((uint32_t *)self + 5) )
+  if ( (int32_t)(*((uint32_t *)result + 25)) > (int32_t)(*((uint32_t *)self + 5)) )
   {
     gameswf::ASObject::thisAlive(self);
     v27 = 0;
@@ -1301,264 +1314,7 @@ LABEL_33:
 // ----------------------------------------------------------------------------
 gameswf::Self * gameswf::ASEventDispatcher::removeEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4)
 {
-  gameswf::ASFunction::Self *v4;
-  gameswf::RefCounted::Self *v5;
-  int WeakProxy;
-  int v7;
-  bool v8;
-  gameswf::ASFunction::Self *v9;
-  bool v10;
-  char *v11;
-  gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> *v12;
-  int index;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  char v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v22;
-  gameswf::ASFunction::Self *v23;
-  int v24;
-  gameswf::RefCounted::Self *v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef gameswf::Self **_g4_t_v33;
-  typedef gameswf::ASFunction::Self *_g4_t_v34;
-  typedef gameswf::RefCounted::Self *_g4_t_v35;
-  typedef gameswf::ASFunction::Self *_g4_t_v36;
-  typedef gameswf::ASFunction::Self *_g4_t_v37;
-  typedef gameswf::array<gameswf::ASEventDispatcher::Entry> *_g4_t_v38;
-  typedef gameswf::Self *_g4_t_v39;
-  typedef gameswf::ASFunction::Self *_g4_t_v40;
-  typedef gameswf::Self *_g4_t_v41;
-  typedef gameswf::RefCounted::Self *_g4_t_v42;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v26)) > _g4_s0 ? (4u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v27)) > _g4_s1 ? (4u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v28)) > _g4_s2 ? (4u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v29)) > _g4_s3 ? (4u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v30)) > _g4_s4 ? (4u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v31)) > _g4_s5 ? (4u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v32)) > _g4_s6 ? (8u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v33)) > _g4_s7 ? (8u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v34)) > _g4_s8 ? (20u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (20u + sizeof(_g4_t_v35)) > _g4_s9 ? (20u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v36)) > _g4_s10 ? (24u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v37)) > _g4_s11 ? (24u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v38)) > _g4_s12 ? (28u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v39)) > _g4_s13 ? (32u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v40)) > _g4_s14 ? (36u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (40u + sizeof(_g4_t_v41)) > _g4_s15 ? (40u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (44u + sizeof(_g4_t_v42)) > _g4_s16 ? (44u + sizeof(_g4_t_v42)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 4u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 4u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 20u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 20u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 24u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 32u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 36u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 40u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 44u);
-
-  v4 = a3;
-  if ( a3 != nullptr && G4_VCALL<uint8_t>(a3, 8, 9) != 0 )
-  {
-    v5 = *((gameswf::RefCounted::Self **)a3 + 10);
-    v39 = nullptr;
-    v41 = nullptr;
-    v42 = nullptr;
-    v40 = (gameswf::ASFunction::Self *)(v5);
-    if ( v5 != nullptr )
-      goto LABEL_4;
-  }
-  else
-  {
-    v5 = (gameswf::RefCounted::Self *)(a3);
-    v4 = nullptr;
-    v39 = nullptr;
-    v41 = nullptr;
-    v42 = nullptr;
-    v40 = a3;
-    if ( a3 != nullptr )
-    {
-LABEL_4:
-      WeakProxy = gameswf::RefCounted::getWeakProxy(v5);
-      gameswf::smart_ptr_proxy::set_ref(&v39, WeakProxy);
-      if ( v4 != nullptr )
-        goto LABEL_5;
-LABEL_27:
-      v42 = nullptr;
-      goto LABEL_28;
-    }
-  }
-  gameswf::smart_ptr_proxy::set_ref(&v39, 0);
-  if ( v4 == nullptr )
-    goto LABEL_27;
-LABEL_5:
-  v42 = *((gameswf::RefCounted::Self **)v4 + 11);
-  if ( v42 != nullptr )
-  {
-    v7 = gameswf::RefCounted::getWeakProxy(v42);
-    gameswf::smart_ptr_proxy::set_ref(&v41, v7);
-    goto LABEL_7;
-  }
-LABEL_28:
-  gameswf::smart_ptr_proxy::set_ref(&v41, 0);
-LABEL_7:
-  v36 = v40;
-  if ( v40 == nullptr )
-  {
-LABEL_45:
-    v37 = nullptr;
-    goto LABEL_12;
-  }
-  if ( *((uint8_t *)v39 + 2) == 0 )
-  {
-    gameswf::smart_ptr_proxy::set_ref(&v39, 0);
-    v40 = nullptr;
-    goto LABEL_45;
-  }
-  v8 = G4_VCALL<uint8_t>(v40, 8, 11) == 0;
-  v9 = nullptr;
-  if ( !v8 )
-    v9 = v36;
-  v37 = v9;
-LABEL_12:
-  v10 = !a4;
-  v11 = (char *)self + 4 * v10 + 32;
-  v12 = (gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> *)((gameswf::ASEventDispatcher::Self *)((char *)self + 4 * v10 + 40));
-  index = gameswf::hash_gameswf_String_gameswf_a_5510e3::find_index(
-            v12,
-            a2);
-  if ( index < 0 )
-    v14 = sub_1168270(v12, a2);
-  else
-    v14 = *((uint32_t *)v11 + 2) + 44 * index + 36;
-  v38 = (gameswf::array<gameswf::ASEventDispatcher::Entry> *)v14;
-  v15 = *(uint32_t *)(v14 + 4);
-  if ( v15 > 0 )
-  {
-    v16 = 0;
-    v17 = 0;
-    do
-    {
-      while ( v37 == nullptr )
-      {
-        v22 = (uint32_t *)(*(uint32_t *)v38 + v16);
-        v34 = (gameswf::ASFunction::Self *)v22[1];
-        if ( v34 != nullptr && *(uint8_t *)(*v22 + 2) == 0 )
-        {
-          v28 = v17;
-          gameswf::smart_ptr_proxy::set_ref(v22, 0);
-          v22[1] = 0;
-          v34 = nullptr;
-          v17 = v28;
-        }
-        v23 = v40;
-        if ( v40 != nullptr && *((uint8_t *)v39 + 2) == 0 )
-        {
-          v29 = v17;
-          gameswf::smart_ptr_proxy::set_ref(&v39, 0);
-          v40 = nullptr;
-          v23 = nullptr;
-          v17 = v29;
-        }
-        if ( v34 == v23 )
-        {
-          v24 = *(uint32_t *)v38 + v16;
-          v35 = *(gameswf::RefCounted::Self **)(v24 + 12);
-          if ( v35 != nullptr && *(uint8_t *)(*(uint32_t *)(v24 + 8) + 2) == 0 )
-          {
-            v30 = v17;
-            gameswf::smart_ptr_proxy::set_ref(v24 + 8, 0);
-            *(uint32_t *)(v24 + 12) = 0;
-            v35 = nullptr;
-            v17 = v30;
-          }
-          v25 = v42;
-          if ( v42 != nullptr && *((uint8_t *)v41 + 2) == 0 )
-          {
-            v31 = v17;
-            gameswf::smart_ptr_proxy::set_ref(&v41, 0);
-            v42 = nullptr;
-            v25 = nullptr;
-            v17 = v31;
-          }
-          if ( v35 == v25 )
-          {
-            gameswf::array_gameswf_ASEventDispatche_897fc7::remove(v38, v17);
-            goto LABEL_24;
-          }
-        }
-LABEL_18:
-        v15 = *((uint32_t *)v38 + 1);
-LABEL_19:
-        ++v17;
-        v16 += 24;
-        if ( v17 >= v15 )
-          goto LABEL_24;
-      }
-      v19 = (uint32_t *)(*(uint32_t *)v38 + v16);
-      v20 = (uint32_t *)v19[1];
-      if ( v20 == nullptr )
-        goto LABEL_19;
-      if ( *(uint8_t *)(*v19 + 2) != 0 )
-      {
-        v26 = v17;
-        v18 = G4_VCALL<int>(v20, 8, 11);
-        v17 = v26;
-        if ( v18 != 0 && v20[11] == *((uint32_t *)v37 + 11) )
-        {
-          if ( *((uint32_t *)v38 + 1) == 1 )
-          {
-            gameswf::array_gameswf_ASEventDispatche_897fc7::resize(v38, 0);
-          }
-          else
-          {
-            v33 = (gameswf::Self **)(v16 + *(uint32_t *)v38);
-            sub_7E5E90(v33 + 2);
-            sub_7E5E90(v33);
-            memmove(
-              (void *)(v16 + *(uint32_t *)v38),
-              (const void *)(*(uint32_t *)v38 + 8 * (3 * v26 + 3)),
-              24 * (*((uint32_t *)v38 + 1) + ~v26));
-            --*((uint32_t *)v38 + 1);
-          }
-          break;
-        }
-        goto LABEL_18;
-      }
-      v32 = *(uint32_t *)v38 + v16;
-      v27 = v17;
-      gameswf::smart_ptr_proxy::set_ref(v32, 0);
-      v16 += 24;
-      *(uint32_t *)(v32 + 4) = 0;
-      v17 = v27 + 1;
-      v15 = *((uint32_t *)v38 + 1);
-    }
-    while ( v27 + 1 < v15 );
-  }
-LABEL_24:
-  sub_7E5E90(&v41);
-  return sub_7E5E90(&v39);
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1168350)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1650,346 +1406,7 @@ int gameswf::ASEventDispatcher::removeEventListener(int a1)
 // ----------------------------------------------------------------------------
 gameswf::Self * gameswf::ASEventDispatcher::addEventListener(gameswf::ASEventDispatcher::Self *self, const gameswf::String::Self *a2, gameswf::ASFunction::Self *a3, bool a4, int a5, bool a6)
 {
-  gameswf::ASFunction::Self *v7;
-  gameswf::RefCounted::Self *v8;
-  int WeakProxy;
-  int v10;
-  int index;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  gameswf::Self *v16;
-  char *v17;
-  uint16_t *v18;
-  bool v19;
-  uint16_t *v20;
-  int v21;
-  int v22;
-  unsigned int v23;
-  unsigned int v24;
-  uint16_t *v25;
-  uint16_t *v26;
-  unsigned int v27;
-  unsigned int v28;
-  uint16_t *v29;
-  uint16_t *v30;
-  int v31;
-  char *v32;
-  gameswf::Self **v33;
-  int v35;
-  typedef gameswf::Self **_g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef unsigned int _g4_t_v47;
-  typedef gameswf::Self **_g4_t_v48;
-  typedef unsigned int _g4_t_v49;
-  typedef gameswf::Self *_g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef uint8_t _g4_t_v52[12];
-  typedef uint16_t *_g4_t_v53;
-  typedef gameswf::ASFunction::Self *_g4_t_v54;
-  typedef uint16_t *_g4_t_v55;
-  typedef gameswf::RefCounted::Self *_g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef char _g4_t_v58;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v36)) > _g4_s0 ? (12u + sizeof(_g4_t_v36)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v37)) > _g4_s1 ? (24u + sizeof(_g4_t_v37)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v38)) > _g4_s2 ? (28u + sizeof(_g4_t_v38)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v39)) > _g4_s3 ? (32u + sizeof(_g4_t_v39)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v40)) > _g4_s4 ? (36u + sizeof(_g4_t_v40)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v41)) > _g4_s5 ? (40u + sizeof(_g4_t_v41)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v42)) > _g4_s6 ? (44u + sizeof(_g4_t_v42)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v43)) > _g4_s7 ? (48u + sizeof(_g4_t_v43)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v44)) > _g4_s8 ? (60u + sizeof(_g4_t_v44)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v45)) > _g4_s9 ? (64u + sizeof(_g4_t_v45)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v46)) > _g4_s10 ? (68u + sizeof(_g4_t_v46)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v47)) > _g4_s11 ? (72u + sizeof(_g4_t_v47)) : _g4_s11,
-    _g4_s13 = (76u + sizeof(_g4_t_v48)) > _g4_s12 ? (76u + sizeof(_g4_t_v48)) : _g4_s12,
-    _g4_s14 = (84u + sizeof(_g4_t_v49)) > _g4_s13 ? (84u + sizeof(_g4_t_v49)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v50)) > _g4_s14 ? (88u + sizeof(_g4_t_v50)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v51)) > _g4_s15 ? (92u + sizeof(_g4_t_v51)) : _g4_s15,
-    _g4_s17 = (96u + sizeof(_g4_t_v52)) > _g4_s16 ? (96u + sizeof(_g4_t_v52)) : _g4_s16,
-    _g4_s18 = (108u + sizeof(_g4_t_v53)) > _g4_s17 ? (108u + sizeof(_g4_t_v53)) : _g4_s17,
-    _g4_s19 = (112u + sizeof(_g4_t_v54)) > _g4_s18 ? (112u + sizeof(_g4_t_v54)) : _g4_s18,
-    _g4_s20 = (116u + sizeof(_g4_t_v55)) > _g4_s19 ? (116u + sizeof(_g4_t_v55)) : _g4_s19,
-    _g4_s21 = (120u + sizeof(_g4_t_v56)) > _g4_s20 ? (120u + sizeof(_g4_t_v56)) : _g4_s20,
-    _g4_s22 = (124u + sizeof(_g4_t_v57)) > _g4_s21 ? (124u + sizeof(_g4_t_v57)) : _g4_s21,
-    _g4_s23 = (128u + sizeof(_g4_t_v58)) > _g4_s22 ? (128u + sizeof(_g4_t_v58)) : _g4_s22
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 12u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 32u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 36u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 40u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 44u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 48u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 60u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 64u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 68u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 72u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 76u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 84u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 88u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 92u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 96u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 108u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 112u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 116u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 120u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 124u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 128u);
-
-  v7 = a3;
-  gameswf::ASEventDispatcher::removeEventListener(self, a2, a3, a4);
-  if ( a3 != nullptr && G4_VCALL<uint8_t>(a3, 8, 9) != 0 )
-  {
-    v8 = *((gameswf::RefCounted::Self **)a3 + 10);
-    v53 = nullptr;
-    v55 = nullptr;
-    v56 = nullptr;
-    v54 = (gameswf::ASFunction::Self *)(v8);
-    if ( v8 != nullptr )
-      goto LABEL_4;
-  }
-  else
-  {
-    v8 = (gameswf::RefCounted::Self *)(a3);
-    v7 = nullptr;
-    v53 = nullptr;
-    v55 = nullptr;
-    v56 = nullptr;
-    v54 = a3;
-    if ( a3 != nullptr )
-    {
-LABEL_4:
-      WeakProxy = gameswf::RefCounted::getWeakProxy(v8);
-      gameswf::smart_ptr_proxy::set_ref(&v53, WeakProxy);
-      if ( v7 != nullptr )
-        goto LABEL_5;
-LABEL_45:
-      v56 = nullptr;
-      goto LABEL_46;
-    }
-  }
-  gameswf::smart_ptr_proxy::set_ref(&v53, 0);
-  if ( v7 == nullptr )
-    goto LABEL_45;
-LABEL_5:
-  v56 = *((gameswf::RefCounted::Self **)v7 + 11);
-  if ( v56 != nullptr )
-  {
-    v10 = gameswf::RefCounted::getWeakProxy(v56);
-    gameswf::smart_ptr_proxy::set_ref(&v55, v10);
-    goto LABEL_7;
-  }
-LABEL_46:
-  gameswf::smart_ptr_proxy::set_ref(&v55, 0);
-LABEL_7:
-  v57 = a5;
-  v58 = (char)a6;
-  index = gameswf::hash_gameswf_String_gameswf_a_5510e3::find_index(
-            (gameswf::ASEventDispatcher::Self *)((char *)self + 4 * !a4 + 40),
-            a2);
-  if ( index < 0 )
-    v12 = sub_1168270((gameswf::ASEventDispatcher::Self *)((char *)self + 4 * !a4 + 40), a2);
-  else
-    v12 = *((uint32_t *)self + !a4 + 10) + 44 * index + 36;
-  v13 = *(uint32_t *)(v12 + 4);
-  v14 = *(uint32_t *)(v12 + 8);
-  v15 = v13 + 1;
-  if ( v13 + 1 > v14 )
-  {
-    if ( *(uint32_t *)(v12 + 12) != 0 )
-    {
-      v16 = *(gameswf::Self **)v12;
-      v50 = *(gameswf::Self **)v12;
-    }
-    else
-    {
-      v35 = v15 + (v15 >> 1);
-      *(uint32_t *)(v12 + 8) = v35;
-      if ( v35 != 0 )
-      {
-        if ( *(uint32_t *)v12 != 0 )
-        {
-          v37 = 0;
-          v50 = (gameswf::Self *)gameswf::realloc_internal(*(gameswf::Self **)v12, 24 * v35, 24 * v14);
-        }
-        else
-        {
-          v50 = (gameswf::Self *)gameswf::malloc_internal(24 * v35);
-        }
-        *(uint32_t *)v12 = (uint32_t)(uintptr_t)(v50);
-        v16 = v50;
-        v13 = *(uint32_t *)(v12 + 4);
-      }
-      else
-      {
-        if ( *(uint32_t *)v12 != 0 )
-        {
-          gameswf::free_internal(*(gameswf::Self **)v12);
-          v13 = *(uint32_t *)(v12 + 4);
-        }
-        v50 = nullptr;
-        *(uint32_t *)v12 = 0;
-        v16 = nullptr;
-      }
-    }
-  }
-  else
-  {
-    v50 = *(gameswf::Self **)v12;
-    v16 = *(gameswf::Self **)v12;
-  }
-  v17 = (char *)v16 + 24 * v13;
-  if ( v17 != nullptr )
-  {
-    v18 = v53;
-    v19 = v53 == nullptr;
-    *(uint32_t *)v17 = (uint32_t)(uintptr_t)(v53);
-    if ( !v19 )
-      ++*v18;
-    *((uint32_t *)v17 + 1) = (uint32_t)(uintptr_t)(v54);
-    v20 = v55;
-    v19 = v55 == nullptr;
-    *((uint32_t *)v17 + 2) = (uint32_t)(uintptr_t)(v55);
-    if ( !v19 )
-      ++*v20;
-    *((uint32_t *)v17 + 3) = (uint32_t)(uintptr_t)(v56);
-    *((uint32_t *)v17 + 4) = v57;
-    v17[20] = v58;
-    v50 = *(gameswf::Self **)v12;
-  }
-  *(uint32_t *)(v12 + 4) = v15;
-  v46 = (int)(uintptr_t)(v50) + 24 * v15;
-  v44 = -1431655765 * ((24 * v15) >> 3);
-  v21 = v44;
-  if ( v44 > 0 )
-  {
-    while ( 1 )
-    {
-      v22 = 24 * v21;
-      v23 = opNew(24 * v21, (const std::nothrow_t *)&std::nothrow);
-      if ( v23 != 0 )
-        break;
-      v21 >>= 1;
-      if ( v21 == 0 )
-        goto LABEL_47;
-    }
-    v45 = v21;
-    v24 = v23;
-    v48 = (gameswf::Self **)(v23 + v22);
-    if ( v23 + v22 != v23 )
-    {
-      v25 = *(uint16_t **)v50;
-      v19 = *(uint32_t *)v50 == 0;
-      *(uint32_t *)v24 = *(uint32_t *)v50;
-      if ( !v19 )
-        ++*v25;
-      *(uint32_t *)(v24 + 4) = *((uint32_t *)v50 + 1);
-      v26 = *((uint16_t **)v50 + 2);
-      *(uint32_t *)(v24 + 8) = (uint32_t)(uintptr_t)(v26);
-      if ( v26 != nullptr )
-        ++*v26;
-      v47 = v24 + 24;
-      v27 = v24;
-      *(uint32_t *)(v24 + 12) = *((uint32_t *)v50 + 3);
-      *(uint32_t *)(v24 + 16) = *((uint32_t *)v50 + 4);
-      *(uint8_t *)(v24 + 20) = *((uint8_t *)v50 + 20);
-      if ( v48 != (gameswf::Self **)(v24 + 24) )
-      {
-        v28 = v24 + 24;
-        v49 = v24;
-        do
-        {
-          if ( v28 != 0 )
-          {
-            v29 = *(uint16_t **)(v28 - 24);
-            *(uint32_t *)v28 = (uint32_t)(uintptr_t)(v29);
-            if ( v29 != nullptr )
-              ++*v29;
-            *(uint32_t *)(v28 + 4) = *(uint32_t *)(v28 - 20);
-            v30 = *(uint16_t **)(v28 - 16);
-            *(uint32_t *)(v28 + 8) = (uint32_t)(uintptr_t)(v30);
-            if ( v30 != nullptr )
-              ++*v30;
-            *(uint32_t *)(v28 + 12) = *(uint32_t *)(v28 - 12);
-            *(uint32_t *)(v28 + 16) = *(uint32_t *)(v28 - 8);
-            *(uint8_t *)(v28 + 20) = *(uint8_t *)(v28 - 4);
-          }
-          v28 += 24;
-        }
-        while ( v48 != (gameswf::Self **)v28 );
-        v27 = v24 + 8 * (((unsigned int)(uintptr_t)(v48) - v24 - 48) >> 3) + 24;
-      }
-      gameswf::smart_ptr_proxy::set_ref(v50, *(uint32_t *)v27);
-      *((uint32_t *)v50 + 1) = *(uint32_t *)(v27 + 4);
-      gameswf::smart_ptr_proxy::set_ref((char *)v50 + 8, *(uint32_t *)(v27 + 8));
-      *((uint32_t *)v50 + 3) = *(uint32_t *)(v27 + 12);
-      *((uint32_t *)v50 + 4) = *(uint32_t *)(v27 + 16);
-      *((uint8_t *)v50 + 20) = *(uint8_t *)(v27 + 20);
-    }
-    v31 = (v44 + 1) >> 1;
-    v32 = (char *)v50 + 24 * v31;
-    if ( v31 > v45 )
-    {
-      sub_11697D0((char *)v50, (int)(uintptr_t)(v50) + 24 * v31, (char *)v24, v45);
-      sub_11697D0(v32, v46, (char *)v24, v45);
-    }
-    else
-    {
-      sub_11696F0((char *)v50, (int)(uintptr_t)(v50) + 24 * v31, (char *)v24);
-      sub_11696F0(v32, v46, (char *)v24);
-    }
-    LOBYTE(v41) = 0;
-    g4_std::merge_adaptive_gameswf_ASEventDispatche_98c4ad(
-      v50,
-      v32,
-      v46,
-      -1431655765 * ((v32 - (char *)v50) >> 3),
-      -1431655765 * ((v46 - (int)(uintptr_t)(v32)) >> 3),
-      v24,
-      v45);
-    if ( (gameswf::Self **)v24 != v48 )
-    {
-      v33 = (gameswf::Self **)v24;
-      v50 = (gameswf::Self *)v24;
-      do
-      {
-        sub_7E5E90(v33 + 2);
-        v36 = v33;
-        v33 += 6;
-        sub_7E5E90(v36);
-      }
-      while ( v48 != v33 );
-    }
-  }
-  else
-  {
-LABEL_47:
-    sub_1168930((int)(uintptr_t)(v50), v46);
-    v24 = 0;
-  }
-  opDelete((void *)v24, (const std::nothrow_t *)&std::nothrow);
-  v52[0] = 0;
-  v52[1] = 0;
-  G4_VCALL<void>(self, 100, a2, v52, v37, v38, v39, v40, v41, v42, v43, &v55, &v53, v44, v45, v46, v47, v48, &std::nothrow, v49, v50, v51);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v52);
-  sub_7E5E90((gameswf::Self **)&v53); // x86 releases its two local weak refs, not args
-  return sub_7E5E90((gameswf::Self **)&v55);
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_116a1c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -2474,7 +1891,7 @@ int g4_std::move_merge_gameswf_ASEventDispatche_1a29eb(int a1, int a2, int a3, i
     v8 = a1;
     while ( 1 )
     {
-      if ( *(uint32_t *)(v5 + 16) > *(uint32_t *)(v8 + 16) )
+      if ( (int32_t)*(uint32_t *)(v5 + 16) > (int32_t)*(uint32_t *)(v8 + 16) )
       {
         gameswf::smart_ptr_proxy::set_ref((gameswf::Self **)a5, *(gameswf::Self **)v5);
         *(uint32_t *)(a5 + 4) = *(uint32_t *)(v5 + 4);

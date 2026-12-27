@@ -172,7 +172,7 @@ void gameswf::hash_int_int_gameswf_fixed_si_7a9dcf::set_raw_capacity(gameswf::Se
               if ( v24[0] != 0 )
               {
                 v10 = *(uint32_t *)v24[0];
-                if ( 3 * *(uint32_t *)v24[0] > 2 * *(uint32_t *)(v24[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v24[0]) > (int32_t)(2 * *(uint32_t *)(v24[0] + 4) + 2) )
                 {
                   gameswf::hash_int_int_gameswf_fixed_si_7a9dcf::set_raw_capacity(
                     (gameswf::hash<int, int, gameswf::fixed_size_hash<int>> *)v24,
@@ -308,7 +308,7 @@ int gameswf::hash_int_int_gameswf_fixed_si_7a9dcf::add(gameswf::Self **self, con
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_int_gameswf_fixed_si_7a9dcf::set_raw_capacity(self, 2 * *((uint32_t *)v3 + 1) + 2);
       v3 = *self;

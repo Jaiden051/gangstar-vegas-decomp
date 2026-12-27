@@ -137,7 +137,7 @@ hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, 
   v25 = *address;
   v33 = (4 * v24 + 131) & 0xFFFFFF80;
   v26 = *((char **)*address + 3);
-  if ( v33 <= *((uint32_t *)*address + 2) && (unsigned int)(uintptr_t)(&v26[v33]) <= *((uint32_t *)v25 + 4) )
+  if ( v33 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(uintptr_t)(&v26[v33]) <= *((uint32_t *)v25 + 4) )
     *((uint32_t *)v25 + 3) = (uint32_t)(uintptr_t)(&v26[v33]);
   else
     v26 = (char *)hkLifoAllocator::allocateFromNewSlab(v25, v33);
@@ -161,7 +161,7 @@ hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, 
   *(uint32_t *)&v26[v29] = -1;
   hkAgent1nMachine_Process(a1 + 16, v34, v32 + 16, v26);
   result = *address;
-  if ( v33 > *((uint32_t *)*address + 2) || *((char **)result + 3) != &v26[v33] || v26 == *((char **)result + 5) )
+  if ( v33 > (int32_t)(*((uint32_t *)*address + 2)) || *((char **)result + 3) != &v26[v33] || v26 == *((char **)result + 5) )
     return hkLifoAllocator::slowBlockFree(result, v26, v33);
   *((uint32_t *)result + 3) = (uint32_t)(uintptr_t)(v26);
   return result;

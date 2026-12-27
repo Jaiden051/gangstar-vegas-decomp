@@ -2,6 +2,17 @@
 #include "glitch_internal_3.h"
 #include <algorithm>
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_ea0200(void);
+extern "C" void g4r_ea34b0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_e924f0(void);
+
+
+
+
 // ----------------------------------------------------------------------------
 // Function: sub_E85F70  (binary VA: 0xe85f70)
 // Original: sub_E85F70
@@ -1306,7 +1317,7 @@ LABEL_6:
   if ( (int)(v5 - 2) > v77 )
   {
     v6 = *(uint32_t *)(a2 + 44);
-    if ( *(uint32_t *)(a2 + 48) - v6 <= 3 )
+    if ( (int32_t)(*(uint32_t *)(a2 + 48) - v6) <= 3 )
       goto LABEL_65;
     v83 = 0;
     while ( 1 )
@@ -1588,7 +1599,7 @@ LABEL_57:
 LABEL_63:
       ++v83;
       v6 = *(uint32_t *)(a2 + 44);
-      if ( v83 >= (*(uint32_t *)(a2 + 48) - v6) >> 2 )
+      if ( v83 >= (int32_t)((*(uint32_t *)(a2 + 48) - v6) >> 2) )
       {
         v5 = *((uint32_t *)v82 - 3);
 LABEL_65:
@@ -2491,7 +2502,7 @@ LABEL_2:
   while ( 2 )
   {
     v16 = *(uint32_t *)(a2 + 44);
-    if ( *(uint32_t *)(a2 + 48) - v16 <= 3 )
+    if ( (int32_t)(*(uint32_t *)(a2 + 48) - v16) <= 3 )
       goto LABEL_149;
     v159 = 0;
     for ( i = v3; ; i = v156 )
@@ -2633,7 +2644,7 @@ LABEL_50:
 LABEL_143:
       ++v159;
       v16 = *(uint32_t *)(a2 + 44);
-      if ( v159 >= (*(uint32_t *)(a2 + 48) - v16) >> 2 )
+      if ( v159 >= (int32_t)((*(uint32_t *)(a2 + 48) - v16) >> 2) )
       {
         v3 = v156;
         v173 = *((uint32_t *)v156 - 3);
@@ -3781,7 +3792,7 @@ LABEL_2:
   while ( 2 )
   {
     v16 = *(uint32_t *)(a2 + 44);
-    if ( *(uint32_t *)(a2 + 48) - v16 <= 3 )
+    if ( (int32_t)(*(uint32_t *)(a2 + 48) - v16) <= 3 )
       goto LABEL_149;
     v156 = 0;
     for ( i = v3; ; i = v153 )
@@ -3923,7 +3934,7 @@ LABEL_50:
 LABEL_143:
       ++v156;
       v16 = *(uint32_t *)(a2 + 44);
-      if ( v156 >= (*(uint32_t *)(a2 + 48) - v16) >> 2 )
+      if ( v156 >= (int32_t)((*(uint32_t *)(a2 + 48) - v16) >> 2) )
       {
         v3 = v153;
         v172 = *(v153 - 3);
@@ -4031,7 +4042,7 @@ LABEL_186:
                   goto LABEL_134;
                 }
 LABEL_221:
-                if ( __sync_fetch_and_add(v180 - 1, 0xFFFFFFFF) <= 0 )
+                if ( (int32_t)__sync_fetch_and_add(v180 - 1, 0xFFFFFFFF) <= 0 )
                   gll_operator_delete_arr(v106);
                 goto LABEL_186;
               }
@@ -4097,7 +4108,7 @@ LABEL_270:
 LABEL_179:
           v96 = v104;
           if ( v183 - 3 != (uint32_t *)(void *)g4_empty_rep_glm
-            && __sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
+            && (int32_t)__sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
           {
             v149 = v102;
             gll_operator_delete_arr((int)(uintptr_t)(v183 - 3));
@@ -4253,7 +4264,7 @@ LABEL_213:
 LABEL_88:
     v50 = (uint32_t *)(v157 + 12);
     if ( v183 - 3 != (uint32_t *)(void *)g4_empty_rep_glm
-      && __sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
+      && (int32_t)__sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
     {
       gll_operator_delete_arr((int)(uintptr_t)(v183 - 3));
     }
@@ -4430,7 +4441,7 @@ LABEL_217:
 LABEL_127:
         v70 = (uint32_t *)(v167 + 12);
         if ( v183 - 3 != (uint32_t *)(void *)g4_empty_rep_glm
-          && __sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
+          && (int32_t)__sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
         {
           v140 = v69;
           gll_operator_delete_arr((int)(uintptr_t)(v183 - 3));
@@ -4648,7 +4659,7 @@ LABEL_242:
     }
     v120 = v127;
     if ( v183 - 3 != (uint32_t *)(void *)g4_empty_rep_glm
-      && __sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
+      && (int32_t)__sync_fetch_and_add(v183 - 1, 0xFFFFFFFF) <= 0 )
     {
       v148 = v125;
       gll_operator_delete_arr((int)(uintptr_t)(v183 - 3));
@@ -4733,150 +4744,7 @@ using G4GlitchStr3 = std::basic_string<char, std::char_traits<char>, glitch::cor
 
 void sub_E924F0(glitch::io::CZipReader::Self *self, unsigned int poolSize)
 {
-  uint32_t file = *((uint32_t *)self + 2);
-  if (file == 0)
-    return;
-
-  bool loadedFromCache = false;
-  const char *fname = (const char *)(uintptr_t)(*(int (**)(uint32_t))(*(uint32_t *)(uintptr_t)file + 40))(file);
-  bool canCache = (fname != nullptr) && (strstr(fname, ".zip") != nullptr || strstr(fname, ".obb") != nullptr);
-  if (canCache)
-  {
-    const char *saveFolder = AndroidOS_GetSaveFolder();
-    if (saveFolder != nullptr && fname != nullptr)
-    {
-      char indexPath[1024];
-      snprintf(indexPath, sizeof(indexPath), "%s/%s.indexfile", saveFolder, fname);
-      FILE *fp = fopen(indexPath, "rb");
-      if (fp != nullptr)
-      {
-        uint32_t magic = 0;
-        int32_t cachedSize = 0;
-        int actualSize = (*(int (**)(uint32_t))(*(uint32_t *)(uintptr_t)file + 32))(file);
-        if (fread(&magic, 1, 4, fp) == 4 && fread(&cachedSize, 1, 4, fp) == 4 &&
-            magic == 0xDEADBABEu && cachedSize == actualSize)
-        {
-          loadedFromCache = true;
-          while (true)
-          {
-            G4ZipEntry3 entry;
-            memset(&entry, 0, sizeof(entry));
-            entry.zipFileName = (char *)(uintptr_t)byte_20D3E78;
-            entry.simpleFileName = (char *)(uintptr_t)byte_20D3E78;
-            entry.path = (char *)(uintptr_t)byte_20D3E78;
-
-            if (fread(&entry.header, 1, 30, fp) != 30)
-            {
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.path);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.simpleFileName);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.zipFileName);
-              break;
-            }
-            int nameLen = entry.header.filenameLen;
-            if (nameLen < 0 || nameLen > 4096)
-            {
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.path);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.simpleFileName);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.zipFileName);
-              break;
-            }
-            char nameBuf[4097];
-            if (nameLen > 0 && (int)fread(nameBuf, 1, (size_t)nameLen, fp) != nameLen)
-            {
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.path);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.simpleFileName);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.zipFileName);
-              break;
-            }
-            nameBuf[nameLen] = '\0';
-            if (fread(&entry.fileDataPos, 1, 4, fp) != 4)
-            {
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.path);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.simpleFileName);
-              g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.zipFileName);
-              break;
-            }
-
-            g4_std::basic_string_char_char_traits_char_SA_77cf59::assign((G4GlitchStr3 *)&entry.zipFileName, nameBuf, strlen(nameBuf));
-            glitch::io::CZipReader::extractFilename((int)(uintptr_t)self, (G4GlitchStr3 *)&entry.zipFileName);
-
-            uint32_t endPtr = *((uint32_t *)self + 5);
-            if (endPtr == *((uint32_t *)self + 6))
-            {
-              sub_E8CA10((G4GlitchStr3 *)((char *)self + 16), endPtr, (G4GlitchStr3 *)&entry);
-            }
-            else
-            {
-              if (endPtr != 0)
-              {
-                g4_std_compat::basic_string_ctor((G4GlitchStr3 *)(uintptr_t)endPtr, (const G4GlitchStr3 *)&entry.zipFileName);
-                g4_std_compat::basic_string_ctor((G4GlitchStr3 *)(uintptr_t)(endPtr + 4), (const G4GlitchStr3 *)&entry.simpleFileName);
-                g4_std_compat::basic_string_ctor((G4GlitchStr3 *)(uintptr_t)(endPtr + 8), (const G4GlitchStr3 *)&entry.path);
-                memcpy((void *)(uintptr_t)(endPtr + 12), &entry.fileDataPos, 34);
-                *(uint16_t *)(uintptr_t)(endPtr + 46) = 0;
-              }
-              *((uint32_t *)self + 5) = endPtr + 48;
-            }
-
-            g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.path);
-            g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.simpleFileName);
-            g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((G4GlitchStr3 *)&entry.zipFileName);
-          }
-        }
-        fclose(fp);
-      }
-    }
-  }
-
-  if (!loadedFromCache)
-    glitch::io::CZipReader::scanHeaders(self);
-
-  G4ZipEntry3 *begin = (G4ZipEntry3 *)(uintptr_t)*((uint32_t *)self + 4);
-  G4ZipEntry3 *end = (G4ZipEntry3 *)(uintptr_t)*((uint32_t *)self + 5);
-  if (end - begin > 1)
-  {
-    std::sort(begin, end, [](const G4ZipEntry3 &lhs, const G4ZipEntry3 &rhs) {
-      const char *sa = lhs.simpleFileName;
-      const char *sb = rhs.simpleFileName;
-      uint32_t la = *((const uint32_t *)sa - 3);
-      uint32_t lb = *((const uint32_t *)sb - 3);
-      uint32_t minLen = la < lb ? la : lb;
-      int cmp = minLen ? memcmp(sa, sb, minLen) : 0;
-      if (cmp == 0)
-        cmp = (int)la - (int)lb;
-      return cmp < 0;
-    });
-  }
-
-  if (poolSize > 1)
-  {
-    unsigned int wantCap = poolSize - 1;
-    int *poolBegin = *(int **)((char *)self + 28);
-    int *poolEnd = *(int **)((char *)self + 32);
-    int *poolCap = *(int **)((char *)self + 36);
-    if (wantCap > (unsigned int)(poolCap - poolBegin))
-    {
-      intptr_t curLen = poolEnd - poolBegin;
-      uint32_t newMem = sub_4EBDC0(4 * wantCap);
-      int *dst = (int *)(uintptr_t)newMem;
-      for (int *p = poolBegin; p != poolEnd; ++p, ++dst)
-      {
-        *dst = *p;
-        if (*p != 0)
-          __sync_add_and_fetch((volatile int32_t *)(uintptr_t)(*p + 4), 1);
-      }
-      for (int *p = poolBegin; p != poolEnd; ++p)
-      {
-        if (*p != 0)
-          sub_5459C0((volatile int32_t *)(uintptr_t)*p);
-      }
-      if (poolBegin != nullptr)
-        gll_operator_delete_arr((int)(uintptr_t)poolBegin);
-      *(uint32_t *)((char *)self + 28) = newMem;
-      *(uint32_t *)((char *)self + 32) = newMem + (uint32_t)(4 * curLen);
-      *(uint32_t *)((char *)self + 36) = newMem + 4 * wantCap;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_e924f0)((uint32_t)(uintptr_t)self, (uint32_t)poolSize);
 }
 
 
@@ -6198,42 +6066,7 @@ float *sub_E9F030(float *a1, float *a2, float *a3, float *a4)
 // ============================================================================
 int sub_EA0200(float *a1, float a2, __m128i a3, float a4, float a5)
 {
-  int v5;
-  __m128i v6; // xmm3
-  float v7; // xmm3_4
-  float v8; // xmm0_4
-  float v9; // xmm2_4
-  int v11;
-
-  v6 = a3;
-  v5 = 0;
-  *(float *)g4_m128_ptr<int32_t>(v6) = (float)(*(float *)g4_m128_ptr<int32_t>(a3) * *(float *)g4_m128_ptr<int32_t>(a3)) - (float)((float)(4.0 * a2) * a4);
-  if ( *(float *)g4_m128_ptr<int32_t>(v6) < 0.0 )
-    return v5;
-  v7 = fsqrt(*(float *)g4_m128_ptr<int32_t>(v6));
-  v8 = a2 + a2;
-  v9 = (float)-(float)(v7 + *(float *)g4_m128_ptr<int32_t>(a3)) / v8;
-  *(float *)g4_m128_ptr<int32_t>(v6) = (float)(v7 - *(float *)g4_m128_ptr<int32_t>(a3)) / v8;
-  if ( v9 <= *(float *)g4_m128_ptr<int32_t>(v6) )
-  {
-    v11 = _mm_cvtsi128_si32(v6);
-    *(float *)g4_m128_ptr<int32_t>(v6) = v9;
-    v9 = *(float *)&v11;
-  }
-  if ( *(float *)g4_m128_ptr<int32_t>(v6) > 0.0 && a5 > *(float *)g4_m128_ptr<int32_t>(v6) )
-  {
-    *a1 = *(float *)g4_m128_ptr<int32_t>(v6);
-    return 1;
-  }
-  else
-  {
-    if ( v9 > 0.0 && a5 > v9 )
-    {
-      *a1 = v9;
-      return 1;
-    }
-    return 0;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ea0200)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a5));
 }
 
 
@@ -7120,7 +6953,7 @@ int sub_EA13E0(int a1, int a2, int a3, int a4, int a5, int a6)
   if ( v14 > a2 )
   {
     v10 = (v14 - 1) / 2;
-    if ( *(uint32_t *)(a1 + 12 * v10 + 4) * *(uint32_t *)(a1 + 12 * v10) > a4 * a5 )
+    if ( (int32_t)(*(uint32_t *)(a1 + 12 * v10 + 4) * *(uint32_t *)(a1 + 12 * v10)) > a4 * a5 )
     {
       v11 = v14;
       while ( 1 )
@@ -7130,7 +6963,7 @@ int sub_EA13E0(int a1, int a2, int a3, int a4, int a5, int a6)
         *v12 = *v15;
         v12[1] = v15[1];
         v12[2] = v15[2];
-        if ( a2 >= v10 || a4 * a5 >= *(uint32_t *)(a1 + 12 * ((v10 - 1) / 2) + 4) * *(uint32_t *)(a1 + 12 * ((v10 - 1) / 2)) )
+        if ( a2 >= v10 || a4 * a5 >= (int32_t)(*(uint32_t *)(a1 + 12 * ((v10 - 1) / 2) + 4) * *(uint32_t *)(a1 + 12 * ((v10 - 1) / 2))) )
           break;
         v11 = v10;
         v10 = (v10 - 1) / 2;
@@ -8697,7 +8530,7 @@ LABEL_7:
 LABEL_14:
     v11 = 1;
     if ( v17 != v16 )
-      v11 = v16[4] > v6;
+      v11 = (int32_t)v16[4] > v6;
     v12 = opNew(0x1Cu);
     v13 = v12;
     if ( v12 != -16 )
@@ -8724,7 +8557,7 @@ LABEL_12:
     v16 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( *a3 > v4[4] )
+    if ( *a3 > (int32_t)v4[4] )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -9153,226 +8986,7 @@ char sub_EA34B0(
         float a12,
         float a13)
 {
-  int v13;
-  char result;
-  int v15;
-  __m128 v16; // xmm5
-  __m128 v17; // xmm2
-  __m128 v18; // xmm6
-  __m128 v19; // xmm7
-  __m128 v20; // xmm7
-  __m128 v21; // xmm2
-  __m128 v22; // xmm2
-  __m128 v23; // xmm7
-  __m128 v24; // xmm2
-  __m128 v25; // xmm2
-  __m128 v26; // xmm7
-  __m128 v27; // xmm2
-  __m128 v28; // xmm2
-  __m128 v29; // xmm7
-  __m128 v30; // xmm2
-  __m128 v31; // xmm2
-  __m128 v32; // xmm2
-  __m128 v33; // xmm4
-  __m128 v34; // xmm1
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  float v54;
-  float v55;
-  float v56;
-  float v57;
-
-  v13 = ((int (*)(uint32_t **, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(*a2)[48])(
-          a2,
-          a3,
-          v35,
-          v36,
-          v37,
-          v38,
-          v39,
-          v40,
-          v41,
-          v42,
-          v43,
-          v44,
-          v45,
-          v46,
-          v47,
-          v48,
-          v49,
-          v50,
-          v51,
-          v52);
-  if ( v13 == 0 )
-    goto LABEL_5;
-  ++*(uint32_t *)(a1 + 12);
-  v53 = v13;
-  ((void (*)(void))(*a2)[17])();
-  result = v53;
-  v15 = *(uint32_t *)(a1 + 4);
-  if ( v53 == 2 )
-  {
-    if ( a11 >= *(float *)(v15 + 108)
-      && a12 >= *(float *)(v15 + 112)
-      && a13 >= *(float *)(v15 + 116)
-      && a8 <= *(float *)(v15 + 120)
-      && a9 <= *(float *)(v15 + 124)
-      && a10 <= *(float *)(v15 + 128) )
-    {
-g4_m128_lane<int32_t>(v16, 0) = 0;
-      v17 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 20)), g4_m128_from<__m128>(0LL));
-      v18 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 16)), g4_m128_from<__m128>(0LL));
-      v19 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 12)), g4_m128_from<__m128>(0LL));
-      if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v17, g4_m128_from<__m128>(LODWORD(a13))), 0)
-                                           | LODWORD(a10) &g4_m128_lane<int32_t>(v17, 0))
-                                         * *(float *)(v15 + 20))
-                                 + *(float *)(v15 + 24))
-                         + (float)(COERCE_FLOAT(
-                                     COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v18, g4_m128_from<__m128>(LODWORD(a12))), 0))
-                                   | LODWORD(a9) &g4_m128_lane<int32_t>(v18, 0))
-                                 * *(float *)(v15 + 16)))
-                 + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v19, g4_m128_from<__m128>(LODWORD(a11))), 0) | LODWORD(a8)
-                                                                                             &g4_m128_lane<int32_t>(v19, 0))
-                         * *(float *)(v15 + 12))) <= 0.0 )
-      {
-        v20 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 36)), v16);
-        v21 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 32)), v16);
-        LODWORD(v54) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v21, g4_m128_from<__m128>(LODWORD(a12))), 0))
-                     | LODWORD(a9) &g4_m128_lane<int32_t>(v21, 0);
-        v22 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 28)), v16);
-        if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v20, g4_m128_from<__m128>(LODWORD(a13))), 0)
-                                             | LODWORD(a10) &g4_m128_lane<int32_t>(v20, 0))
-                                           * *(float *)(v15 + 36))
-                                   + *(float *)(v15 + 40))
-                           + (float)(v54 * *(float *)(v15 + 32)))
-                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v22, g4_m128_from<__m128>(LODWORD(a11))), 0) | LODWORD(a8)
-                                                                                               &g4_m128_lane<int32_t>(v22, 0))
-                           * *(float *)(v15 + 28))) <= 0.0 )
-        {
-          v23 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 52)), v16);
-          v24 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 48)), v16);
-          LODWORD(v55) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v24, g4_m128_from<__m128>(LODWORD(a12))), 0))
-                       | LODWORD(a9) &g4_m128_lane<int32_t>(v24, 0);
-          v25 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 44)), v16);
-          if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v23, g4_m128_from<__m128>(LODWORD(a13))), 0)
-                                               | LODWORD(a10) &g4_m128_lane<int32_t>(v23, 0))
-                                             * *(float *)(v15 + 52))
-                                     + *(float *)(v15 + 56))
-                             + (float)(v55 * *(float *)(v15 + 48)))
-                     + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v25, g4_m128_from<__m128>(LODWORD(a11))), 0) | LODWORD(a8)
-                                                                                                 &g4_m128_lane<int32_t>(v25, 0))
-                             * *(float *)(v15 + 44))) <= 0.0 )
-          {
-            v26 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 68)), v16);
-            v27 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 64)), v16);
-            LODWORD(v56) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v27, g4_m128_from<__m128>(LODWORD(a12))), 0))
-                         | LODWORD(a9) &g4_m128_lane<int32_t>(v27, 0);
-            v28 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 60)), v16);
-            if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v26, g4_m128_from<__m128>(LODWORD(a13))), 0)
-                                                 | LODWORD(a10) &g4_m128_lane<int32_t>(v26, 0))
-                                               * *(float *)(v15 + 68))
-                                       + *(float *)(v15 + 72))
-                               + (float)(v56 * *(float *)(v15 + 64)))
-                       + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v28, g4_m128_from<__m128>(LODWORD(a11))), 0) | LODWORD(a8) &g4_m128_lane<int32_t>(v28, 0))
-                               * *(float *)(v15 + 60))) <= 0.0 )
-            {
-              v29 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 84)), v16);
-              v30 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 80)), v16);
-              LODWORD(v57) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v30, g4_m128_from<__m128>(LODWORD(a12))), 0))
-                           | LODWORD(a9) &g4_m128_lane<int32_t>(v30, 0);
-              v31 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 76)), v16);
-              if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v29, g4_m128_from<__m128>(LODWORD(a13))), 0)
-                                                   | LODWORD(a10) &g4_m128_lane<int32_t>(v29, 0))
-                                                 * *(float *)(v15 + 84))
-                                         + *(float *)(v15 + 88))
-                                 + (float)(v57 * *(float *)(v15 + 80)))
-                         + (float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v31, g4_m128_from<__m128>(LODWORD(a11))), 0)
-                                   | LODWORD(a8) &g4_m128_lane<int32_t>(v31, 0))
-                                 * *(float *)(v15 + 76))) <= 0.0 )
-              {
-                v32 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 100)), v16);
-                v33 = _mm_cmpge_ss(g4_m128_u32(*(unsigned int *)(v15 + 96)), v16);
-                v34 = _mm_cmplt_ss(g4_m128_u32(*(unsigned int *)(v15 + 92)), v16);
-                if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v32, g4_m128_from<__m128>(LODWORD(a13))), 0)
-                                                     | LODWORD(a10) &g4_m128_lane<int32_t>(v32, 0))
-                                                   * *(float *)(v15 + 100))
-                                           + *(float *)(v15 + 104))
-                                   + (float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v33, g4_m128_from<__m128>(LODWORD(a12))), 0)
-                                             | LODWORD(a9) &g4_m128_lane<int32_t>(v33, 0))
-                                           * *(float *)(v15 + 96)))
-                           + (float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v34, g4_m128_from<__m128>(LODWORD(a8))), 0)
-                                     | LODWORD(a11) &g4_m128_lane<int32_t>(v34, 0))
-                                   * *(float *)(v15 + 92))) <= 0.0 )
-                  goto LABEL_5;
-              }
-            }
-          }
-        }
-      }
-    }
-    goto LABEL_8;
-  }
-  if ( v53 > 2 )
-  {
-    if ( v53 == 4 )
-    {
-      result = sub_EA1DA0(*(uint32_t *)(a1 + 4), (int)(uintptr_t)(&a8));
-LABEL_29:
-      if ( result != 0 )
-        goto LABEL_5;
-      goto LABEL_8;
-    }
-    if ( v53 != 5 )
-      goto LABEL_5;
-  }
-  else
-  {
-    if ( v53 != 1 )
-    {
-LABEL_5:
-      result = (*(int (**)(void))(*a2[59] + 16))();
-      *(uint8_t *)(a1 + 8) = result;
-      return result;
-    }
-    if ( *(float *)(v15 + 120) >= a8
-      && *(float *)(v15 + 124) >= a9
-      && *(float *)(v15 + 128) >= a10
-      && a11 >= *(float *)(v15 + 108)
-      && a12 >= *(float *)(v15 + 112) )
-    {
-      result = a13 >= *(float *)(v15 + 116);
-      goto LABEL_29;
-    }
-  }
-LABEL_8:
-  ++*(uint32_t *)(a1 + 16);
-  return result;
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_ea34b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 
@@ -9607,11 +9221,11 @@ LABEL_7:
           v42 = *((uint32_t *)v12 + 1);
           v37 = v5 * v4;
           v13 = v12;
-          if ( v5 * v4 < v42 * *(uint32_t *)v12 )
+          if ( v5 * v4 < (int32_t)(v42 * *(uint32_t *)v12) )
           {
             do
               v13 += 12;
-            while ( v37 < *((uint32_t *)v13 + 1) * *(uint32_t *)v13 );
+            while ( v37 < (int32_t)(*((uint32_t *)v13 + 1) * *(uint32_t *)v13) );
             v41 = *(uint32_t *)v13;
             v42 = *((uint32_t *)v13 + 1);
           }
@@ -9625,7 +9239,7 @@ LABEL_7:
               v16 = v15 - v39;
               v15 -= 12;
             }
-            while ( v37 > *(uint32_t *)&v39[v16 + 4] * *(uint32_t *)&v39[v16] );
+            while ( v37 > (int32_t)(*(uint32_t *)&v39[v16 + 4] * *(uint32_t *)&v39[v16]) );
           }
           if ( v14 <= v13 )
             break;
@@ -9730,7 +9344,7 @@ LABEL_40:
     result = (int)(uintptr_t)(v30);
 LABEL_43:
     v31 = (v24 - 1) >> 1;
-    if ( *(uint32_t *)&v22[12 * v31 + 4] * *(uint32_t *)&v22[12 * v31] > v52 * v51 )
+    if ( (int32_t)(*(uint32_t *)&v22[12 * v31 + 4] * *(uint32_t *)&v22[12 * v31]) > v52 * v51 )
     {
       while ( 1 )
       {
@@ -9740,7 +9354,7 @@ LABEL_43:
         *((uint32_t *)v32 + 1) = *(uint32_t *)(result + 4);
         *((uint32_t *)v32 + 2) = *(uint32_t *)(result + 8);
         if ( v31 == 0
-          || *(uint32_t *)&v22[12 * ((v31 - 1) >> 1) + 4] * *(uint32_t *)&v22[12 * ((v31 - 1) >> 1)] <= v52 * v51 )
+          || (int32_t)(*(uint32_t *)&v22[12 * ((v31 - 1) >> 1) + 4] * *(uint32_t *)&v22[12 * ((v31 - 1) >> 1)]) <= v52 * v51 )
         {
           break;
         }
@@ -11020,7 +10634,7 @@ float *sub_EBF630(int a1, float *a2, uint32_t *a3)
   if ( v23 != 0 )
   {
     v25 = *(uint32_t *)(*(uint32_t *)a1 + 8);
-    Stream = glitch::video::CVertexStreams::getStream(
+    Stream = glitch::video::CVertexStreams::getStream_eae88f50(
                v25,
                16,
                v25 + 20 + 16 * (*(uint8_t *)(v25 + 12) + 1),
@@ -11525,7 +11139,7 @@ int sub_ECCC40(int a1, int a2, int a3, glitch::scene::SParameterAtlasInfo *a4)
     v9 = (const glitch::scene::SParameterAtlasInfo *)(a1 + 20 * v8);
   }
   glitch::scene::SParameterAtlasInfo::Construct((glitch::scene::SParameterAtlasInfo *)v12, a4);
-  if ( v8 > a2 && (int)(uintptr_t)(v12[1]) > *(uint32_t *)(a1 + 20 * ((v8 - 1) / 2) + 4) )
+  if ( v8 > a2 && (int)(uintptr_t)(v12[1]) > (int32_t)(*(uint32_t *)(a1 + 20 * ((v8 - 1) / 2) + 4)) )
   {
     v5 = v8;
     for ( i = (v8 - 1) / 2; ; i = (i - 1) / 2 )
@@ -11533,7 +11147,7 @@ int sub_ECCC40(int a1, int a2, int a3, glitch::scene::SParameterAtlasInfo *a4)
       glitch::scene::SParameterAtlasInfo::opAssign(
         (glitch::scene::SParameterAtlasInfo *)(a1 + 20 * v5),
         (const glitch::scene::SParameterAtlasInfo *)(a1 + 20 * i));
-      if ( a2 >= i || *(uint32_t *)(a1 + 20 * ((i - 1) / 2) + 4) >= (int)(uintptr_t)(v12[1]) )
+      if ( a2 >= i || (int32_t)(*(uint32_t *)(a1 + 20 * ((i - 1) / 2) + 4)) >= (int)(uintptr_t)(v12[1]) )
         break;
       v5 = i;
     }
@@ -11659,7 +11273,7 @@ int sub_ECCDF0(int a1, int a2, int a3, glitch::scene::SParameterAtlasInfo *a4)
           v19 = *(uint8_t *)(v16 + 16);
           v23 = v19 < v27;
           if ( v19 == v27 )
-            v23 = *(uint32_t *)(v16 + 4) < (int)(uintptr_t)(v25[1]);
+            v23 = (int32_t)*(uint32_t *)(v16 + 4) < (int)(uintptr_t)(v25[1]);
         }
       }
       if ( !v23 )
@@ -11827,7 +11441,7 @@ LABEL_8:
     v12 = v30;
     while ( 1 )
     {
-      while ( v8 > *((uint32_t *)v12 + 1) )
+      while ( v8 > (int32_t)(*((uint32_t *)v12 + 1)) )
         v12 = (const glitch::scene::SParameterAtlasInfo *)((char *)v12 + 20);
       v13 = (glitch::scene::SParameterAtlasInfo *)((char *)v11 - 20);
       if ( v8 < v10 )
@@ -11850,7 +11464,7 @@ LABEL_15:
       v11 = v14;
       v14 = (glitch::scene::SParameterAtlasInfo *)((char *)v14 - 20);
     }
-    while ( v8 < *((uint32_t *)v11 + 1) );
+    while ( v8 < (int32_t)(*((uint32_t *)v11 + 1)) );
     if ( v11 > v12 )
       goto LABEL_15;
 LABEL_17:
@@ -11939,7 +11553,7 @@ LABEL_26:
           if ( v17 <= 0 )
             goto LABEL_40;
         }
-        for ( j = (v17 - 1) >> 1; *((uint32_t *)v3 + 5 * j + 1) < v35; j = (v17 - 1) >> 1 )
+        for ( j = (v17 - 1) >> 1; (int32_t)(*((uint32_t *)v3 + 5 * j + 1)) < v35; j = (v17 - 1) >> 1 )
         {
           v21 = v17;
           v17 = j;

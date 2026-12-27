@@ -1,97 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMapPoin.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16e9840(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpMapPointsToSubShapeContactMgr::addContactPointImpl  (binary VA: 0x16e9840)
 // Original: hkpMapPointsToSubShapeContactMgr::addContactPointImpl
 // ----------------------------------------------------------------------------
 int hkpMapPointsToSubShapeContactMgr::addContactPointImpl(int a1, uint32_t *a2, uint32_t *a3, int a4, int a5, int a6, int a7)
 {
-  uint32_t *v7;
-  int v9;
-  int v10;
-  signed int v11;
-  uint16_t v12;
-  int v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef signed int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[4];
-  typedef uint32_t _g4_t_v17[4];
-  typedef uint8_t _g4_t_v18[520];
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v17)) > _g4_s3 ? (32u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v18)) > _g4_s4 ? (48u + sizeof(_g4_t_v18)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-
-  v14 = a2;
-  if ( *(uint8_t *)(*a2 + 8) == 26 )
-  {
-    v12 = HIBYTE(*(uint16_t *)a6);
-    if ( *(uint8_t *)(a6 + 8) > 1u
-      && (v12 != *(uint8_t *)(a6 + 3)
-       || *(uint8_t *)(a6 + 8) > 2u
-       && (v12 != *(uint8_t *)(a6 + 5)
-        || *(uint8_t *)(a6 + 8) > 3u && v12 != *(uint8_t *)(a6 + 7))) )
-    {
-      goto LABEL_15;
-    }
-    v13 = v12;
-    v16[0] = G4_VCALL<int>(*a2, 100, v12, v18);
-    v16[3] = (uint32_t)(uintptr_t)(a2);
-    v16[1] = v13;
-    v14 = v16;
-    v16[2] = a2[2];
-  }
-  v7 = a3;
-  if ( *(uint8_t *)(*a3 + 8) != 26 )
-    return (*(int (**)(uint32_t, uint32_t *, uint32_t *, int, int, int, int))(**(uint32_t **)(a1 + 12) + 20))(
-             *(uint32_t *)(a1 + 12),
-             v14,
-             v7,
-             a4,
-             a5,
-             a6,
-             a7);
-  v9 = *(uint8_t *)(a6 + 8);
-  v10 = *(uint8_t *)(a6 + 2 * v9 + 1);
-  v15 = v9 + *(uint8_t *)(a6 + 9);
-  if ( v9 + 1 >= (unsigned int)v15
-    || (uint16_t)v10 == *(uint8_t *)(a6 + 2 * (v9 + 1) + 1)
-    && (v15 <= v9 + 2
-     || (uint16_t)v10 == *(uint8_t *)(a6 + 2 * (v9 + 2) + 1)
-     && (v15 <= v9 + 3
-      || (uint16_t)v10 == *(uint8_t *)(a6 + 2 * (v9 + 3) + 1)
-      && (v15 <= v9 + 4
-       || (uint16_t)v10 == *(uint8_t *)(a6 + 2 * (v9 + 4) + 1)
-       && ((v11 = v9 + 5, v15 <= v11) || (uint16_t)v10 == *(uint8_t *)(a6 + 2 * v11 + 1))))) )
-  {
-    v17[0] = G4_VCALL<int>(*a3, 100, v10, v18);
-    v17[3] = (uint32_t)(uintptr_t)(a3);
-    v17[1] = v10;
-    v7 = v17;
-    v17[2] = a3[2];
-    return (*(int (**)(uint32_t, uint32_t *, uint32_t *, int, int, int, int))(**(uint32_t **)(a1 + 12) + 20))(
-             *(uint32_t *)(a1 + 12),
-             v14,
-             v7,
-             a4,
-             a5,
-             a6,
-             a7);
-  }
-LABEL_15:
-  *(uint8_t *)(a1 + 16) = 1;
-  return -1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16e9840)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------

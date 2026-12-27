@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConvexS.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169fdc0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_169fbc0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpConvexShape::isConvex  (binary VA: 0x1690b80)
 // Original: hkpConvexShape::isConvex
@@ -34,91 +42,7 @@ void hkpConvexShape::Destroy(hkpConvexShape::Self *self)
 // ----------------------------------------------------------------------------
 int hkpConvexShape::castRayWithCollector(int *a1, int a2, int a3, int a4)
 {
-  int (***v4)(uint32_t, int, float *);
-  int v5; // xmm0_4
-  int v6;
-  int result;
-  float *v8;
-  float v9; // xmm2_4
-  float v10; // xmm1_4
-  float v11; // xmm0_4
-  float v12; // xmm2_4
-  float v13; // xmm5_4
-  int (**v14)(uint32_t, int, float *);
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef float _g4_t_v19;
-  typedef float _g4_t_v20;
-  typedef float _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int **_g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v16)) > _g4_s1 ? (16u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v17)) > _g4_s2 ? (24u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v18)) > _g4_s3 ? (28u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v20)) > _g4_s5 ? (36u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v21)) > _g4_s6 ? (40u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v22)) > _g4_s7 ? (44u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v23)) > _g4_s8 ? (48u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v24)) > _g4_s9 ? (60u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v25)) > _g4_s10 ? (92u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (120u + sizeof(_g4_t_v26)) > _g4_s11 ? (120u + sizeof(_g4_t_v26)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 44u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 60u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 92u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 120u);
-
-  v26 = &a1;
-  v4 = (int (***)(uint32_t, int, float *))a4;
-  v5 = *(uint32_t *)(a4 + 4);
-  v6 = *a1;
-  v23 = -1;
-  v25 = 0;
-  v24 = -1;
-  v22 = v5;
-  result = (*(int (**)(char *, int *, int, float *, int, int, char *, int))(v6 + 28))(
-             (char *)&v17 + 3,
-             a1,
-             a2,
-             &v18,
-             v15,
-             a3,
-             (char *)&v17 + 3,
-             v17);
-  if ( HIBYTE(v17) != 0 )
-  {
-    v8 = *(float **)(v16 + 8);
-    v9 = (float)(v8[1] * v18) + (float)(v8[5] * v19);
-    v10 = (float)(v8[2] * v18) + (float)(v8[6] * v19);
-    v11 = (float)(v8[3] * v18) + (float)(v8[7] * v19);
-    v18 = (float)((float)(v18 * *v8) + (float)(v19 * v8[4])) + (float)(v8[8] * v20);
-    v19 = v9 + (float)(v8[9] * v20);
-    v12 = v8[10] * v20;
-    v13 = v20 * v8[11];
-    v14 = *v4;
-    v20 = v10 + v12;
-    v21 = v11 + v13;
-    return (*v14)((uint32_t)(uintptr_t)(v4), v16, &v18);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_169fbc0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -159,46 +83,7 @@ int hkpConvexShape::getCentre(hkpConvexShape::Self *self, hkVector4f::Self *a2)
 // ----------------------------------------------------------------------------
 long double hkpConvexShape::getMaximumProjection(hkpConvexShape::Self *self, const hkVector4f::Self *a2)
 {
-  float v2; // xmm3_4
-  float v3; // xmm1_4
-  float v4; // xmm2_4
-  float v5; // xmm3_4
-  float v6; // xmm1_4
-  __m128i v7;
-  int v8;
-  float v9; // xmm3_4
-  float v10; // xmm2_4
-  float retaddr;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-
-  G4_VCALL<void>(self, 40, a2, &v13, v12);
-g4_m128_raw(v7) = *(unsigned int *)a2;
-  v2 = *((float *)a2 + 1);
-  v3 = (float)(retaddr * *(float *)g4_m128_ptr<int32_t>(v7)) + (float)(*(float *)&self * v2);
-  v4 = *((float *)a2 + 2);
-  *(float *)g4_m128_ptr<int32_t>(v7) = (float)(*(float *)g4_m128_ptr<int32_t>(v7) * *(float *)g4_m128_ptr<int32_t>(v7)) + (float)(v2 * v2);
-  v5 = 0.0;
-  v6 = v3 + (float)(*(float *)&a2 * v4);
-  *(float *)g4_m128_ptr<int32_t>(v7) = *(float *)g4_m128_ptr<int32_t>(v7) + (float)(v4 * v4);
-  if ( *(float *)g4_m128_ptr<int32_t>(v7) > 0.0 )
-  {
-    v8 = ((_mm_cvtsi128_si32(v7) + 2139095040) >> 31) & (1597463174 - (_mm_cvtsi128_si32(v7) >> 1));
-    v9 = (float)(*(float *)&v8 * 1.5)
-       - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v7)) * *(float *)&v8) * (float)(*(float *)&v8 * *(float *)&v8));
-    v10 = (float)(v9 * 1.5) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v7)) * v9) * (float)(v9 * v9));
-    v5 = (float)((float)(1.5 * v10) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v7)) * v10) * (float)(v10 * v10)))
-       * *(float *)g4_m128_ptr<int32_t>(v7);
-  }
-  return (float)((float)(v5 * *((float *)self + 4)) + v6);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_169fdc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

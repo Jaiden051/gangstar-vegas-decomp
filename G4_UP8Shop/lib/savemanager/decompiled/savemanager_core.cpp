@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "savemanager_core.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_137e940(void);
+extern "C" void g4r_1381330(void);
+extern "C" void g4r_1382810(void);
+extern "C" void g4r_13840a0(void);
+extern "C" void g4r_1385af0(void);
+extern "C" void g4r_1386100(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1381330(void);
+extern "C" void g4r_1382810(void);
+extern "C" void g4r_1385af0(void);
+
 unsigned int crc(uint8_t *a1, int a2);
 
 // ----------------------------------------------------------------------------
@@ -72,7 +86,7 @@ savemanager::CloudSave::Self * savemanager::CloudSave::Construct(savemanager::Cl
   g4_std::string::assign_str((char *)self + 36, (char *)a2 + 36);
   *((uint32_t *)self + 8) = *((uint32_t *)a2 + 8);
   g4_std::string::assign_str((char *)self + 40, (char *)a2 + 40);
-  v4 = (*((uint32_t *)a2 + 12) - *((uint32_t *)a2 + 11)) >> 2;
+  v4 = ((int32_t)(*((uint32_t *)a2 + 12) - *((uint32_t *)a2 + 11))) >> 2;
   *((uint32_t *)self + 11) = 0;
   *((uint32_t *)self + 12) = 0;
   *((uint32_t *)self + 13) = 0;
@@ -221,10 +235,10 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
   v38[1] = (uint32_t)(uintptr_t)(*(self + 8));
   g4_std::string::assign_str(&v40, self + 10);
   v3 = v40 - 3;
-  if ( v40 - 3 != dword_213B808 && __sync_fetch_and_add(v40 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v40 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v40 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v4 = v39 - 3;
-  if ( v39 - 3 != dword_213B808 && __sync_fetch_and_add(v39 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v39 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v39 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   v5 = (void *)(v38[0] - 12);
   if ( (uint32_t *)(v38[0] - 12) != dword_213B808
@@ -233,7 +247,7 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
     g4_std::string::Rep::M_destroy(v5);
   }
   v6 = v37 - 3;
-  if ( v37 - 3 != dword_213B808 && __sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v37 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v6);
   v7 = *(self + 11);
   v8 = a2[11];
@@ -468,10 +482,10 @@ int savemanager::CloudSave::SetGLUID(savemanager::CloudSave::Self *self, const g
   v8[1] = *((uint32_t *)self + 8);
   g4_std::string::assign_str(&v10, (char *)self + 40);
   v2 = v10 - 3;
-  if ( v10 - 3 != dword_213B808 && __sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v10 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   v3 = v9 - 3;
-  if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v4 = (void *)(v8[0] - 12);
   if ( (uint32_t *)(v8[0] - 12) != dword_213B808
@@ -481,7 +495,7 @@ int savemanager::CloudSave::SetGLUID(savemanager::CloudSave::Self *self, const g
   }
   result = (int)(uintptr_t)(v7);
   v6 = v7 - 3;
-  if ( v7 - 3 != dword_213B808 && __sync_fetch_and_add(v7 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v7 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v7 - 1, 0xFFFFFFFF) <= 0 )
     return ((g4_std::string::Rep::M_destroy(v6)), (int)0);
   return result;
 }
@@ -759,74 +773,7 @@ int savemanager::SaveGameManager::Initialize(int a1)
 // ----------------------------------------------------------------------------
 int savemanager::SaveGameManager::Encrypt_MAC_DES(int a1, int a2, uint32_t *a3, const void **a4)
 {
-  int v4;
-  int v5;
-  char *s;
-  void *v7;
-  int v8;
-  int i;
-  char *v10;
-  void *v11;
-  typedef int _g4_t_c;
-  typedef size_t _g4_t_v14;
-  typedef uint8_t _g4_t_v15[7];
-  typedef uint32_t _g4_t_v16[2];
-  typedef int _g4_t_v17[39];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (4u + sizeof(_g4_t_c)) > _g4_s0 ? (4u + sizeof(_g4_t_c)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v14)) > _g4_s1 ? (28u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (33u + sizeof(_g4_t_v15)) > _g4_s2 ? (33u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v16)) > _g4_s3 ? (40u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v17)) > _g4_s4 ? (48u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_c &c = *reinterpret_cast<_g4_t_c *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 33u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-
-  v4 = (*((uint32_t *)*a4 - 3) >> 3) + 1;
-  if ( (*((uint32_t *)*a4 - 3) & 7) == 0 )
-    v4 = *((uint32_t *)*a4 - 3) >> 3;
-  v5 = 8 * v4;
-  s = (char *)opNewArray(v5 + 1);
-  memset(s, 0, v5 + 1);
-  memcpy(s, *a4, *((uint32_t *)*a4 - 3));
-  v7 = (void *)opNewArray(v5 + 1);
-  memset(v7, 0, v5 + 1);
-  v8 = a3[1];
-  v16[0] = *a3;
-  v16[1] = v8;
-  DES_set_odd_parity(v16);
-  DES_set_key(v16, (int)(uintptr_t)(v17));
-  if ( v5 > 0 )
-  {
-    v14 = (size_t)v7;
-    for ( i = 0; i < v5; i += 8 )
-    {
-      c = i + v14;
-      v10 = &s[i];
-      DES_ecb_encrypt(v10, c, v17, 1);
-    }
-    v7 = (void *)v14;
-  }
-  if ( s != nullptr )
-    opDeleteArray(s);
-  g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(v15));
-  sub_193A970((int)(uintptr_t)(&v15[3]), v7, v5, (int)(uintptr_t)(&v15[1]));
-  if ( (uint8_t)glwebtools::Codec::EncodeBase64(*(uint32_t *)&v15[3], *(uint32_t *)(*(uint32_t *)&v15[3] - 12), a1, 0) == 0 )
-    g4_std_compat::string_assign(a1, &unk_1B15112, 0);
-  if ( v7 != nullptr )
-    opDeleteArray(v7);
-  v11 = (void *)(*(uint32_t *)&v15[3] - 12);
-  if ( (uint32_t *)(*(uint32_t *)&v15[3] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v15[3] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v11);
-  }
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_137e940)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1817,14 +1764,14 @@ int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self 
     g4_std::string::assign_str(&v21, Instance + 80);
     result = savemanager::SaveGameManager::SaveBufferWithGLUID(self, a2, ptr, (const gaia::GLUID::Self *)v17);
     v8 = v21 - 3;
-    if ( v21 - 3 != dword_213B808 && __sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v21 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
     {
       v13 = (gaia::GLUID::Self *)result;
       g4_std::string::Rep::M_destroy(v8);
       result = (int)(uintptr_t)(v13);
     }
     v9 = v20 - 3;
-    if ( v20 - 3 != dword_213B808 && __sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v20 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
     {
       v16 = (gaia::GLUID::Self *)result;
       g4_std::string::Rep::M_destroy(v9);
@@ -1839,7 +1786,7 @@ int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self 
       result = (int)(uintptr_t)(v15);
     }
     v11 = v18 - 3;
-    if ( v18 - 3 != dword_213B808 && __sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v18 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
     {
       v14 = (gaia::GLUID::Self *)result;
       g4_std::string::Rep::M_destroy(v11);
@@ -1946,10 +1893,10 @@ int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a
   g4_std::string::assign_str(&v37, Instance + 80);
   savemanager::CloudSave::SetGLUID(*((savemanager::CloudSave::Self **)a1 + 3), (const gaia::GLUID::Self *)v33);
   v11 = v37 - 3;
-  if ( v37 - 3 != dword_213B808 && __sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v37 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v11);
   v12 = v36 - 3;
-  if ( v36 - 3 != dword_213B808 && __sync_fetch_and_add(v36 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v36 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v36 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v12);
   v13 = (void *)(v35[0] - 12);
   if ( (uint32_t *)(v35[0] - 12) != dword_213B808
@@ -1958,7 +1905,7 @@ int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a
     g4_std::string::Rep::M_destroy(v13);
   }
   v14 = v34 - 3;
-  if ( v34 - 3 != dword_213B808 && __sync_fetch_and_add(v34 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v34 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v34 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v14);
   fwrite(a1 + 28, 4u, 1u, *((FILE **)a1 + 5));
   v32[1] = &loc_4;
@@ -2353,14 +2300,14 @@ int savemanager::SaveGameManager::LoadBuffer(savemanager::SaveGameManager::Self 
     g4_std::string::assign_str(&v20, v4 + 80);
     result = savemanager::SaveGameManager::LoadBufferWithGLUID((FILE **)self, a2, a3, (const gaia::GLUID::Self *)v16);
     v8 = v20 - 3;
-    if ( v20 - 3 != dword_213B808 && __sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v20 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
     {
       v12 = result;
       g4_std::string::Rep::M_destroy(v8);
       result = v12;
     }
     v9 = v19 - 3;
-    if ( v19 - 3 != dword_213B808 && __sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v19 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
     {
       v15 = result;
       g4_std::string::Rep::M_destroy(v9);
@@ -2375,7 +2322,7 @@ int savemanager::SaveGameManager::LoadBuffer(savemanager::SaveGameManager::Self 
       result = v14;
     }
     v11 = v17 - 3;
-    if ( v17 - 3 != dword_213B808 && __sync_fetch_and_add(v17 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v17 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v17 - 1, 0xFFFFFFFF) <= 0 )
     {
       v13 = result;
       g4_std::string::Rep::M_destroy(v11);
@@ -2617,14 +2564,14 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
         g4_std::string::assign_str(&v61, v18 + 80);
         v20 = savemanager::SaveGameManager::SaveBufferWithGLUID(a1, v49, v50, (const gaia::GLUID::Self *)v57);
         v21 = v61 - 3;
-        if ( v61 - 3 != dword_213B808 && __sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v61 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) <= 0 )
         {
           v36 = (gaia::GLUID::Self *)v20;
           g4_std::string::Rep::M_destroy(v21);
           v20 = (int)(uintptr_t)(v36);
         }
         v22 = v60 - 3;
-        if ( v60 - 3 != dword_213B808 && __sync_fetch_and_add(v60 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v60 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v60 - 1, 0xFFFFFFFF) <= 0 )
         {
           v35 = (gaia::GLUID::Self *)v20;
           g4_std::string::Rep::M_destroy(v22);
@@ -2639,7 +2586,7 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
           v20 = (int)(uintptr_t)(v34);
         }
         v24 = v58 - 3;
-        if ( v58 - 3 != dword_213B808 && __sync_fetch_and_add(v58 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v58 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v58 - 1, 0xFFFFFFFF) <= 0 )
         {
           v33 = (gaia::GLUID::Self *)v20;
           g4_std::string::Rep::M_destroy(v24);
@@ -2701,190 +2648,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int savemanager::SaveGameManager::RestoreCloudSave(glwebtools::Thread::Self **a1, uint32_t *a2, char **a3, char a4, void *a5, void *a6)
 {
-  int v6;
-  char *v8;
-  int Instance;
-  void *v10;
-  void *v11;
-  void *v12;
-  void *v13;
-  void *v14;
-  void *v15;
-  void *v16;
-  glwebtools::Thread::Self *v17;
-  void **v18;
-  Json::Value::Self *v19;
-  typedef gaia::Gaia::Self *_g4_t_v20;
-  typedef gaia::Gaia::Self *_g4_t_v21;
-  typedef void **_g4_t_v22;
-  typedef void *_g4_t_SeshatFileKey;
-  typedef glwebtools::Thread::Self *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef uint8_t _g4_t_v29[16];
-  typedef uint8_t _g4_t_v30[20];
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v20)) > _g4_s0 ? (0u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v21)) > _g4_s1 ? (0u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v22)) > _g4_s2 ? (0u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_SeshatFileKey)) > _g4_s3 ? (36u + sizeof(_g4_t_SeshatFileKey)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v24)) > _g4_s4 ? (36u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (51u + sizeof(_g4_t_v25)) > _g4_s5 ? (51u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v26)) > _g4_s6 ? (60u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v27)) > _g4_s7 ? (64u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v28)) > _g4_s8 ? (68u + sizeof(_g4_t_v28)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v29)) > _g4_s9 ? (72u + sizeof(_g4_t_v29)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v30)) > _g4_s10 ? (88u + sizeof(_g4_t_v30)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v31)) > _g4_s11 ? (108u + sizeof(_g4_t_v31)) : _g4_s11,
-    _g4_s13 = (112u + sizeof(_g4_t_v32)) > _g4_s12 ? (112u + sizeof(_g4_t_v32)) : _g4_s12,
-    _g4_s14 = (120u + sizeof(_g4_t_v33)) > _g4_s13 ? (120u + sizeof(_g4_t_v33)) : _g4_s13,
-    _g4_s15 = (124u + sizeof(_g4_t_v34)) > _g4_s14 ? (124u + sizeof(_g4_t_v34)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_SeshatFileKey &SeshatFileKey = *reinterpret_cast<_g4_t_SeshatFileKey *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 51u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 68u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 72u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 88u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 108u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 112u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 120u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 124u);
-
-  if ( a4 != 0 )
-  {
-    glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)(a1 + 15));
-    if ( a1[14] != nullptr )
-    {
-      v6 = -15;
-      if ( glwebtools::Thread::GetState(a1[14]) != 1 )
-      {
-LABEL_4:
-        glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a1 + 15));
-        return v6;
-      }
-      v17 = a1[14];
-      if ( v17 != nullptr )
-      {
-        glwebtools::Thread::Destroy(a1[14]);
-        opDelete(v17);
-      }
-      a1[14] = nullptr;
-    }
-    v18 = (void **)opNew(0x90u);
-    Json::Value::Construct((int)(uintptr_t)(v18 + 3), nullptr);
-    v18[7] = nullptr;
-    v18[8] = nullptr;
-    v18[9] = nullptr;
-    v18[10] = nullptr;
-    savemanager::CloudSave::Construct((savemanager::CloudSave::Self *)(v18 + 11));
-    v18[2] = &loc_4;
-    v18[1] = a5;
-    *v18 = a6;
-    Json::Value::Construct((int)(uintptr_t)(v29), a2);
-    v19 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v18 + 3), (char *)("saveFileName"));
-    Json::Value::opAssign(v19, (const Json::Value::Self *)v29);
-    Json::Value::Destroy((Json::Value::Self *)v29);
-    savemanager::CloudSave::opAssign((char **)v18 + 11, a3);
-    v24 = (glwebtools::Thread::Self *)opNew(0x18u);
-    glwebtools::Thread::Construct(
-      v24,
-      (void (*)(void *, void *))((int (*)(glwebtools::Thread::Self **, uint32_t *))savemanager::SaveGameManager::PerformAsyncAction),
-      a1,
-      v18,
-      "RestoreCloudSave Thread");
-    a1[14] = v24;
-    if ( v24 != nullptr )
-    {
-      v6 = 0;
-      glwebtools::Thread::Start(v24);
-      glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a1 + 15));
-      return v6;
-    }
-    savemanager::CloudSave::Destroy(v18 + 11);
-    if ( v18[7] != nullptr )
-      opDelete(v18[7]);
-    Json::Value::Destroy((Json::Value::Self *)(v18 + 3));
-    v22 = v18;
-    v6 = -14;
-    opDelete(v22);
-    goto LABEL_4;
-  }
-  v8 = a3[24];
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "storage", (int)(uintptr_t)(&v25));
-  Instance = gaia::Gaia::GetInstance(v20);
-  v6 = gaia::Gaia::Authorize(Instance, &v26, v8, 0, 0, 0);
-  v10 = (void *)(v26 - 12);
-  if ( (uint32_t *)(v26 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v26 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
-  if ( v6 == 0 )
-  {
-    gaia::Gaia::GetInstance(v21);
-    gaia::Gaia::GetJanusToken(&v27);
-    SeshatFileKey = (void *)savemanager::CloudSave::GetSeshatFileKey((savemanager::CloudSave::Self *)a3);
-    savemanager::CloudSave::GetGLUID((savemanager::CloudSave::Self *)v30, (uint32_t *)(a3));
-    v6 = savemanager::SaveGameManager::RestoreCloudSave(
-           (savemanager::SaveGameManager::Self *)a1,
-           (int)(uintptr_t)(a2),
-           (int)(uintptr_t)(&v27),
-           (const gaia::GLUID::Self *)v30,
-           (int)(uintptr_t)(SeshatFileKey));
-    v11 = (void *)(v34 - 12);
-    if ( (uint32_t *)(v34 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v11);
-    }
-    v12 = (void *)(v33 - 12);
-    if ( (uint32_t *)(v33 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v12);
-    }
-    v13 = (void *)(v32 - 12);
-    if ( (uint32_t *)(v32 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v13);
-    }
-    v14 = (void *)(v31 - 12);
-    if ( (uint32_t *)(v31 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v14);
-    }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "tempSaveFile", (int)(uintptr_t)(&v25) + 1);
-    savemanager::IStorageWrapper::Remove(a1, &v28);
-    v15 = (void *)(v28 - 12);
-    if ( (uint32_t *)(v28 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v28 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v15);
-    }
-    v16 = (void *)(v27 - 12);
-    if ( (uint32_t *)(v27 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v16);
-    }
-  }
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1381330)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -3403,7 +3167,7 @@ LABEL_26:
             }
 LABEL_4:
             v7 = v108 - 3;
-            if ( v108 - 3 != dword_213B808 && __sync_fetch_and_add(v108 - 1, 0xFFFFFFFF) <= 0 )
+            if ( v108 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v108 - 1, 0xFFFFFFFF) <= 0 )
             {
               v71 = (savemanager::CloudSave::Self *)v6;
               g4_std::string::Rep::M_destroy(v7);
@@ -3544,310 +3308,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int savemanager::SaveGameManager::RestoreCloudSave(glwebtools::Thread::Self **a1, uint32_t *a2, int a3, char **a4, char a5, void *a6, void *a7)
 {
-  int TableOfContents;
-  glwebtools::Thread::Self *v9;
-  void **v10;
-  Json::Value::Self *v11;
-  Json::Value::Self *v12;
-  Json::Value::Self *v13;
-  const Json::Value::Self *v14;
-  Json::Value::Self *v15;
-  Json::Value::Self *v16;
-  Json::Value::Self *v17;
-  Json::Value::Self *v18;
-  int v19;
-  const char *v20;
-  Json::Value::Self *v21;
-  int v22;
-  char *v23;
-  char *v24;
-  volatile int32_t *v25;
-  size_t n;
-  int Instance;
-  void *v28;
-  uint32_t *v29;
-  void *v30;
-  void *v31;
-  void *v32;
-  void *v33;
-  void *v34;
-  typedef char *_g4_t_sa;
-  typedef gaia::Gaia::Self *_g4_t_sb;
-  typedef char *_g4_t_s;
-  typedef bool _g4_t_v38;
-  typedef Json::Value::Self *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef glwebtools::Codec::Self *_g4_t_v42;
-  typedef char *_g4_t_v43;
-  typedef void *_g4_t_src;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef uint8_t _g4_t_v48[16];
-  typedef uint8_t _g4_t_v49[16];
-  typedef uint8_t _g4_t_v50[16];
-  typedef uint8_t _g4_t_v51[16];
-  typedef uint8_t _g4_t_v52[16];
-  typedef int _g4_t_v53;
-  typedef int _g4_t_dest;
-  typedef int _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef int _g4_t_v59[2];
-  typedef int _g4_t_v60;
-  typedef uint32_t *_g4_t_v61;
-  typedef unsigned int _g4_t_v62[35];
-  enum : size_t {
-    _g4_s0 = 432u,
-    _g4_s1 = (0u + sizeof(_g4_t_sa)) > _g4_s0 ? (0u + sizeof(_g4_t_sa)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_sb)) > _g4_s1 ? (0u + sizeof(_g4_t_sb)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_s)) > _g4_s2 ? (0u + sizeof(_g4_t_s)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v38)) > _g4_s3 ? (16u + sizeof(_g4_t_v38)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v39)) > _g4_s4 ? (40u + sizeof(_g4_t_v39)) : _g4_s4,
-    _g4_s6 = (51u + sizeof(_g4_t_v40)) > _g4_s5 ? (51u + sizeof(_g4_t_v40)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v41)) > _g4_s6 ? (52u + sizeof(_g4_t_v41)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v42)) > _g4_s7 ? (64u + sizeof(_g4_t_v42)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v43)) > _g4_s8 ? (68u + sizeof(_g4_t_v43)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_src)) > _g4_s9 ? (72u + sizeof(_g4_t_src)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v45)) > _g4_s10 ? (76u + sizeof(_g4_t_v45)) : _g4_s10,
-    _g4_s12 = (80u + sizeof(_g4_t_v46)) > _g4_s11 ? (80u + sizeof(_g4_t_v46)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v47)) > _g4_s12 ? (84u + sizeof(_g4_t_v47)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v48)) > _g4_s13 ? (88u + sizeof(_g4_t_v48)) : _g4_s13,
-    _g4_s15 = (104u + sizeof(_g4_t_v49)) > _g4_s14 ? (104u + sizeof(_g4_t_v49)) : _g4_s14,
-    _g4_s16 = (120u + sizeof(_g4_t_v50)) > _g4_s15 ? (120u + sizeof(_g4_t_v50)) : _g4_s15,
-    _g4_s17 = (136u + sizeof(_g4_t_v51)) > _g4_s16 ? (136u + sizeof(_g4_t_v51)) : _g4_s16,
-    _g4_s18 = (152u + sizeof(_g4_t_v52)) > _g4_s17 ? (152u + sizeof(_g4_t_v52)) : _g4_s17,
-    _g4_s19 = (168u + sizeof(_g4_t_v53)) > _g4_s18 ? (168u + sizeof(_g4_t_v53)) : _g4_s18,
-    _g4_s20 = (172u + sizeof(_g4_t_dest)) > _g4_s19 ? (172u + sizeof(_g4_t_dest)) : _g4_s19,
-    _g4_s21 = (176u + sizeof(_g4_t_v55)) > _g4_s20 ? (176u + sizeof(_g4_t_v55)) : _g4_s20,
-    _g4_s22 = (180u + sizeof(_g4_t_v56)) > _g4_s21 ? (180u + sizeof(_g4_t_v56)) : _g4_s21,
-    _g4_s23 = (184u + sizeof(_g4_t_v57)) > _g4_s22 ? (184u + sizeof(_g4_t_v57)) : _g4_s22,
-    _g4_s24 = (188u + sizeof(_g4_t_v58)) > _g4_s23 ? (188u + sizeof(_g4_t_v58)) : _g4_s23,
-    _g4_s25 = (192u + sizeof(_g4_t_v59)) > _g4_s24 ? (192u + sizeof(_g4_t_v59)) : _g4_s24,
-    _g4_s26 = (200u + sizeof(_g4_t_v60)) > _g4_s25 ? (200u + sizeof(_g4_t_v60)) : _g4_s25,
-    _g4_s27 = (204u + sizeof(_g4_t_v61)) > _g4_s26 ? (204u + sizeof(_g4_t_v61)) : _g4_s26,
-    _g4_s28 = (208u + sizeof(_g4_t_v62)) > _g4_s27 ? (208u + sizeof(_g4_t_v62)) : _g4_s27
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s28];
-  _g4_t_sa &sa = *reinterpret_cast<_g4_t_sa *>(_g4_sf + 0u);
-  _g4_t_sb &sb = *reinterpret_cast<_g4_t_sb *>(_g4_sf + 0u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 0u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 16u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 40u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 51u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 52u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 64u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 68u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 72u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 76u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 80u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 84u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 88u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 104u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 120u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 136u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 152u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 168u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 172u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 176u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 180u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 184u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 188u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 192u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 200u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 204u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 208u);
-
-  if ( a5 != 0 )
-  {
-    glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)(a1 + 15));
-    if ( a1[14] != nullptr )
-    {
-      TableOfContents = -15;
-      if ( glwebtools::Thread::GetState(a1[14]) != 1 )
-      {
-LABEL_4:
-        glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a1 + 15));
-        return TableOfContents;
-      }
-      v9 = a1[14];
-      if ( v9 != nullptr )
-      {
-        glwebtools::Thread::Destroy(a1[14]);
-        opDelete(v9);
-      }
-      a1[14] = nullptr;
-    }
-    v10 = (void **)opNew(0x90u);
-    Json::Value::Construct((int)(uintptr_t)(v10 + 3), nullptr);
-    v10[7] = nullptr;
-    v10[8] = nullptr;
-    v10[9] = nullptr;
-    v10[10] = nullptr;
-    savemanager::CloudSave::Construct((savemanager::CloudSave::Self *)(v10 + 11));
-    v10[2] = &dword_0 + 3;
-    v10[1] = a6;
-    *v10 = a7;
-    Json::Value::Construct((int)(uintptr_t)(v48), a2);
-    v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("saveFileName"));
-    Json::Value::opAssign(v11, (const Json::Value::Self *)v48);
-    Json::Value::Destroy((Json::Value::Self *)v48);
-    Json::Value::Construct((Json::Value::Self *)v49, a3);
-    v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("credentials"));
-    Json::Value::opAssign(v12, (const Json::Value::Self *)v49);
-    Json::Value::Destroy((Json::Value::Self *)v49);
-    Json::Value::Construct((int)(uintptr_t)(v50), a4);
-    v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v10 + 3), (char *)("seshatKeyValue"));
-    Json::Value::opAssign(v13, (const Json::Value::Self *)v50);
-    Json::Value::Destroy((Json::Value::Self *)v50);
-    v39 = (Json::Value::Self *)opNew(0x18u);
-    glwebtools::Thread::Construct(
-      v39,
-      (void (*)(void *, void *))((int (*)(glwebtools::Thread::Self **, uint32_t *))savemanager::SaveGameManager::PerformAsyncAction),
-      a1,
-      v10,
-      "RestoreCloudSave Thread");
-    a1[14] = (glwebtools::Thread::Self *)(v39);
-    if ( v39 != nullptr )
-    {
-      TableOfContents = 0;
-      glwebtools::Thread::Start(v39);
-      glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a1 + 15));
-      return TableOfContents;
-    }
-    savemanager::CloudSave::Destroy(v10 + 11);
-    if ( v10[7] != nullptr )
-      opDelete(v10[7]);
-    Json::Value::Destroy((Json::Value::Self *)(v10 + 3));
-    sa = (char *)v10;
-    TableOfContents = -14;
-    opDelete(sa);
-    goto LABEL_4;
-  }
-  Json::Value::Construct((int)(uintptr_t)(v51), nullptr);
-  TableOfContents = savemanager::SaveGameManager::RetrieveTableOfContents((int)(uintptr_t)(a1), (Json::Value::Self *)v51, a3);
-  if ( TableOfContents == 0 )
-  {
-    v14 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v51, (char *)("TOC"));
-    Json::Value::Construct((Json::Value::Self *)v52, v14);
-    if ( Json::Value::isMember((Json::Value::Self *)v52, a4)
-      && (v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4), Json::Value::isMember(v15, "GLUID"))
-      && (v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4),
-          v17 = (Json::Value::Self *)Json::Value::opIndex(v16, (char *)("GLUID")),
-          Json::Value::type(v17) == 4) )
-    {
-      v53 = 2;
-      v58 = (int)(uintptr_t)(&dword_213B814);
-      v59[0] = (int)(uintptr_t)(&dword_213B814);
-      v60 = (int)(uintptr_t)(&dword_213B814);
-      v61 = &dword_213B814;
-      g4_std_compat::string_assign((int)(uintptr_t)(v59), &unk_1B15112, 0);
-      g4_std_compat::string_assign((int)(uintptr_t)(&v58), &unk_1B15112, 0);
-      g4_std_compat::string_assign((int)(uintptr_t)(&v60), &unk_1B15112, 0);
-      memset(v62, 0, 0x80u);
-      dest = 0;
-      v55 = 0;
-      v56 = 0;
-      v57 = 0;
-      v59[1] = 0;
-      v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4);
-      v19 = (int)(uintptr_t)(Json::Value::opIndex(v18, (char *)("GLUID")));
-      Json::Value::asString((Json::Value::Self *)&v43, v19);
-      v20 = (const char *)strlen(v43);
-      v21 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v52, a4);
-      v22 = (int)(uintptr_t)(Json::Value::opIndex(v21, (char *)("GLUID")));
-      Json::Value::asString((Json::Value::Self *)&v42, v22);
-      glwebtools::Codec::DecodeBase64(v42, v20, (unsigned int)(uintptr_t)(v62), nullptr, v38);
-      v23 = (char *)v42 - 12;
-      if ( (uint32_t *)((char *)v42 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v42 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v23);
-      }
-      v24 = v43 - 12;
-      if ( v43 - 12 != (char *)dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v43 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v24);
-      }
-      sub_193A970((int)(uintptr_t)(&src), v62, 16, (int)(uintptr_t)(&v40));
-      v25 = (volatile int32_t *)src;
-      dest = 0;
-      v55 = 0;
-      v56 = 0;
-      v57 = 0;
-      n = 16;
-      if ( *((uint32_t *)src - 3) <= 0x10u )
-        n = *((uint32_t *)src - 3);
-      memcpy(&dest, src, n);
-      if ( v25 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v25 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy((void *)(v25 - 3));
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "storage", (int)(uintptr_t)(&v41));
-      Instance = gaia::Gaia::GetInstance(sb);
-      TableOfContents = gaia::Gaia::Authorize(Instance, &v45, a3, 0, 0, 0);
-      v28 = (void *)(v45 - 12);
-      if ( (uint32_t *)(v45 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v28);
-      }
-      if ( TableOfContents == 0 )
-      {
-        gaia::Gaia::GetInstance((gaia::Gaia::Self *)s);
-        gaia::Gaia::GetJanusToken(&v46);
-        TableOfContents = savemanager::SaveGameManager::RestoreCloudSave(
-                            (savemanager::SaveGameManager::Self *)a1,
-                            (int)(uintptr_t)(a2),
-                            (int)(uintptr_t)(&v46),
-                            (const gaia::GLUID::Self *)&v53,
-                            (int)(uintptr_t)(a4));
-        v33 = (void *)(v46 - 12);
-        if ( (uint32_t *)(v46 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v46 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v33);
-        }
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), "tempSaveFile", (int)(uintptr_t)(&v41) + 1);
-        savemanager::IStorageWrapper::Remove(a1, &v47);
-        v34 = (void *)(v47 - 12);
-        if ( (uint32_t *)(v47 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v47 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v34);
-        }
-      }
-      v29 = v61 - 3;
-      if ( v61 - 3 != dword_213B808 && __sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v29);
-      v30 = (void *)(v60 - 12);
-      if ( (uint32_t *)(v60 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v60 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v30);
-      }
-      v31 = (void *)(v59[0] - 12);
-      if ( (uint32_t *)(v59[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v59[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v31);
-      }
-      v32 = (void *)(v58 - 12);
-      if ( (uint32_t *)(v58 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v58 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v32);
-      }
-    }
-    else
-    {
-      TableOfContents = -13;
-    }
-    Json::Value::Destroy((Json::Value::Self *)v52);
-  }
-  Json::Value::Destroy((Json::Value::Self *)v51);
-  return TableOfContents;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1382810)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -4450,506 +3911,7 @@ char * savemanager::SaveGameManager::ResetCloud(savemanager::SaveGameManager::Se
 // ----------------------------------------------------------------------------
 int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager::Self *self, savemanager::CloudSave::Self *a2)
 {
-  uint32_t *v2;
-  int TableOfContents;
-  int FreeSpaceAvailableOnSeshat;
-  Json::Value::Self *v5;
-  const Json::Value::Self *v6;
-  Json::Value::Self *v7;
-  unsigned int v8;
-  char **v9;
-  Json::Value::Self *v10;
-  int v11;
-  int v12;
-  char **v13;
-  Json::Value::Self *v14;
-  Json::Value::Self *v15;
-  Json::Value::Self *v16;
-  char *v17;
-  Json::Value::Self *v18;
-  char *v19;
-  Json::Value::Self *v20;
-  char *v21;
-  Json::Value::Self *v22;
-  Json::Value::Self *v23;
-  int v24;
-  void *v25;
-  uint32_t *v26;
-  void *v27;
-  void *v28;
-  void *v29;
-  void *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  void *v34;
-  char *Data;
-  int DataLength;
-  int SeshatFileKey;
-  void *v38;
-  void *v39;
-  char *v40;
-  Json::Value::Self *v42;
-  Json::Value::Self *v43;
-  Json::Value::Self *v44;
-  int v45;
-  void *v46;
-  int v47;
-  char *Description;
-  Json::Value::Self *v49;
-  char *GameSpecificData;
-  Json::Value::Self *v51;
-  Json::Value::Self *v52;
-  int TimeStamp;
-  Json::Value::Self *v54;
-  Json::Value::Self *v55;
-  char *SaveVersion;
-  Json::Value::Self *v57;
-  char *v58;
-  Json::Value::Self *v59;
-  Json::Value::Self *v60;
-  void *v61;
-  void *v62;
-  void *v63;
-  void *v64;
-  uint32_t *v65;
-  Json::Value::Self *v66;
-  int v67;
-  void *v68;
-  char *v69;
-  void *v70;
-  typedef gaia::Gaia::Self *_g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef unsigned int _g4_t_i;
-  typedef int _g4_t_v75;
-  typedef int _g4_t_v76;
-  typedef int _g4_t_v77;
-  typedef int _g4_t_v78;
-  typedef int _g4_t_v79;
-  typedef char *_g4_t_v80;
-  typedef char _g4_t_v81[4];
-  typedef int _g4_t_v82;
-  typedef int _g4_t_v83;
-  typedef int _g4_t_v84;
-  typedef uint32_t *_g4_t_v85;
-  typedef int _g4_t_v86;
-  typedef int _g4_t_v87;
-  typedef void *_g4_t_v88;
-  typedef int _g4_t_v89;
-  typedef int _g4_t_v90;
-  typedef uint8_t _g4_t_v91[16];
-  typedef uint8_t _g4_t_v92[16];
-  typedef uint8_t _g4_t_v93[16];
-  typedef uint8_t _g4_t_v94[16];
-  typedef uint8_t _g4_t_v95[16];
-  typedef uint8_t _g4_t_v96[16];
-  typedef uint8_t _g4_t_v97[16];
-  typedef void *_g4_t_v98;
-  typedef uint32_t *_g4_t_v99;
-  typedef uint8_t _g4_t_v100[16];
-  typedef uint8_t _g4_t_v101[16];
-  typedef uint8_t _g4_t_v102[16];
-  typedef uint8_t _g4_t_v103[16];
-  typedef char _g4_t_v104[16];
-  typedef char _g4_t_s[20];
-  typedef char _g4_t_v106[4];
-  typedef uint8_t _g4_t_v107[16];
-  typedef int _g4_t_v108;
-  typedef int _g4_t_v109;
-  typedef int _g4_t_v110;
-  typedef int _g4_t_v111;
-  enum : size_t {
-    _g4_s0 = 496u,
-    _g4_s1 = (12u + sizeof(_g4_t_v71)) > _g4_s0 ? (12u + sizeof(_g4_t_v71)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v72)) > _g4_s1 ? (20u + sizeof(_g4_t_v72)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v73)) > _g4_s2 ? (28u + sizeof(_g4_t_v73)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_i)) > _g4_s3 ? (32u + sizeof(_g4_t_i)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v75)) > _g4_s4 ? (36u + sizeof(_g4_t_v75)) : _g4_s4,
-    _g4_s6 = (53u + sizeof(_g4_t_v76)) > _g4_s5 ? (53u + sizeof(_g4_t_v76)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v77)) > _g4_s6 ? (76u + sizeof(_g4_t_v77)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v78)) > _g4_s7 ? (80u + sizeof(_g4_t_v78)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v79)) > _g4_s8 ? (84u + sizeof(_g4_t_v79)) : _g4_s8,
-    _g4_s10 = (88u + sizeof(_g4_t_v80)) > _g4_s9 ? (88u + sizeof(_g4_t_v80)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v81)) > _g4_s10 ? (92u + sizeof(_g4_t_v81)) : _g4_s10,
-    _g4_s12 = (96u + sizeof(_g4_t_v82)) > _g4_s11 ? (96u + sizeof(_g4_t_v82)) : _g4_s11,
-    _g4_s13 = (100u + sizeof(_g4_t_v83)) > _g4_s12 ? (100u + sizeof(_g4_t_v83)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v84)) > _g4_s13 ? (104u + sizeof(_g4_t_v84)) : _g4_s13,
-    _g4_s15 = (108u + sizeof(_g4_t_v85)) > _g4_s14 ? (108u + sizeof(_g4_t_v85)) : _g4_s14,
-    _g4_s16 = (112u + sizeof(_g4_t_v86)) > _g4_s15 ? (112u + sizeof(_g4_t_v86)) : _g4_s15,
-    _g4_s17 = (116u + sizeof(_g4_t_v87)) > _g4_s16 ? (116u + sizeof(_g4_t_v87)) : _g4_s16,
-    _g4_s18 = (120u + sizeof(_g4_t_v88)) > _g4_s17 ? (120u + sizeof(_g4_t_v88)) : _g4_s17,
-    _g4_s19 = (124u + sizeof(_g4_t_v89)) > _g4_s18 ? (124u + sizeof(_g4_t_v89)) : _g4_s18,
-    _g4_s20 = (128u + sizeof(_g4_t_v90)) > _g4_s19 ? (128u + sizeof(_g4_t_v90)) : _g4_s19,
-    _g4_s21 = (132u + sizeof(_g4_t_v91)) > _g4_s20 ? (132u + sizeof(_g4_t_v91)) : _g4_s20,
-    _g4_s22 = (148u + sizeof(_g4_t_v92)) > _g4_s21 ? (148u + sizeof(_g4_t_v92)) : _g4_s21,
-    _g4_s23 = (164u + sizeof(_g4_t_v93)) > _g4_s22 ? (164u + sizeof(_g4_t_v93)) : _g4_s22,
-    _g4_s24 = (180u + sizeof(_g4_t_v94)) > _g4_s23 ? (180u + sizeof(_g4_t_v94)) : _g4_s23,
-    _g4_s25 = (196u + sizeof(_g4_t_v95)) > _g4_s24 ? (196u + sizeof(_g4_t_v95)) : _g4_s24,
-    _g4_s26 = (212u + sizeof(_g4_t_v96)) > _g4_s25 ? (212u + sizeof(_g4_t_v96)) : _g4_s25,
-    _g4_s27 = (228u + sizeof(_g4_t_v97)) > _g4_s26 ? (228u + sizeof(_g4_t_v97)) : _g4_s26,
-    _g4_s28 = (244u + sizeof(_g4_t_v98)) > _g4_s27 ? (244u + sizeof(_g4_t_v98)) : _g4_s27,
-    _g4_s29 = (248u + sizeof(_g4_t_v99)) > _g4_s28 ? (248u + sizeof(_g4_t_v99)) : _g4_s28,
-    _g4_s30 = (260u + sizeof(_g4_t_v100)) > _g4_s29 ? (260u + sizeof(_g4_t_v100)) : _g4_s29,
-    _g4_s31 = (276u + sizeof(_g4_t_v101)) > _g4_s30 ? (276u + sizeof(_g4_t_v101)) : _g4_s30,
-    _g4_s32 = (292u + sizeof(_g4_t_v102)) > _g4_s31 ? (292u + sizeof(_g4_t_v102)) : _g4_s31,
-    _g4_s33 = (308u + sizeof(_g4_t_v103)) > _g4_s32 ? (308u + sizeof(_g4_t_v103)) : _g4_s32,
-    _g4_s34 = (324u + sizeof(_g4_t_v104)) > _g4_s33 ? (324u + sizeof(_g4_t_v104)) : _g4_s33,
-    _g4_s35 = (340u + sizeof(_g4_t_s)) > _g4_s34 ? (340u + sizeof(_g4_t_s)) : _g4_s34,
-    _g4_s36 = (360u + sizeof(_g4_t_v106)) > _g4_s35 ? (360u + sizeof(_g4_t_v106)) : _g4_s35,
-    _g4_s37 = (364u + sizeof(_g4_t_v107)) > _g4_s36 ? (364u + sizeof(_g4_t_v107)) : _g4_s36,
-    _g4_s38 = (380u + sizeof(_g4_t_v108)) > _g4_s37 ? (380u + sizeof(_g4_t_v108)) : _g4_s37,
-    _g4_s39 = (384u + sizeof(_g4_t_v109)) > _g4_s38 ? (384u + sizeof(_g4_t_v109)) : _g4_s38,
-    _g4_s40 = (392u + sizeof(_g4_t_v110)) > _g4_s39 ? (392u + sizeof(_g4_t_v110)) : _g4_s39,
-    _g4_s41 = (396u + sizeof(_g4_t_v111)) > _g4_s40 ? (396u + sizeof(_g4_t_v111)) : _g4_s40
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s41];
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 12u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 20u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 28u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 32u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 36u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 53u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 76u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 80u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 84u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 88u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 92u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 96u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 100u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 104u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 108u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 112u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 116u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 120u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 124u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 128u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 132u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 148u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 164u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 180u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 196u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 212u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 228u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 244u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 248u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 260u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 276u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 292u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 308u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 324u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 340u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 360u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 364u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 380u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 384u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 392u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 396u);
-
-  v88 = nullptr;
-  v89 = 0;
-  v90 = 0;
-  g4_std_compat::vector_fill_insert((int)(uintptr_t)(&v88), nullptr, (int)(uintptr_t)(self) + 40);
-  v2 = (uint32_t *)(v88);
-  if ( v89 - (int)(uintptr_t)(v88) <= 3 )
-  {
-    TableOfContents = 0;
-  }
-  else
-  {
-    v75 = 0;
-    while ( 1 )
-    {
-      v73 = v2[v75];
-      Json::Value::Construct((int)(uintptr_t)(v91), nullptr);
-      TableOfContents = savemanager::SaveGameManager::RetrieveTableOfContents((int)(uintptr_t)(self), (Json::Value::Self *)v91, v73);
-      FreeSpaceAvailableOnSeshat = savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(self, &v77, &v79, &v78);
-      Json::Value::Construct((int)(uintptr_t)(v92), nullptr);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v80), "$savegamelib.objects.key", (int)(uintptr_t)(&v76));
-      if ( TableOfContents != 0 )
-      {
-        if ( TableOfContents != 404 )
-          goto LABEL_51;
-        Json::Value::Construct((int)(uintptr_t)(v93), nullptr);
-        v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
-        Json::Value::opAssign(v5, (const Json::Value::Self *)v93);
-        Json::Value::Destroy((Json::Value::Self *)v93);
-      }
-      if ( FreeSpaceAvailableOnSeshat != 0 )
-      {
-        TableOfContents = FreeSpaceAvailableOnSeshat;
-        goto LABEL_51;
-      }
-      v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
-      Json::Value::opAssign((Json::Value::Self *)v92, v6);
-      if ( Json::Value::size((Json::Value::Self *)v92) == 0 && v79 <= 0 )
-      {
-        TableOfContents = -126;
-        goto LABEL_51;
-      }
-      if ( (unsigned int)Json::Value::size((Json::Value::Self *)v92) <= 4 && v79 != 0 )
-      {
-        v47 = Json::Value::size((Json::Value::Self *)v92);
-        sprintf(v81, "%d", v47 + 1);
-        g4_std::string::append((int)(uintptr_t)(&v80), v81, strlen(v81));
-        Json::Value::Construct((int)(uintptr_t)(&v98), nullptr);
-        Description = savemanager::CloudSave::GetDescription(a2);
-        Json::Value::Construct((int)(uintptr_t)(v100), Description);
-        v49 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("Description"));
-        Json::Value::opAssign(v49, (const Json::Value::Self *)v100);
-        Json::Value::Destroy((Json::Value::Self *)v100);
-        GameSpecificData = savemanager::CloudSave::GetGameSpecificData(a2);
-        v51 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("GameSpecificData"));
-        Json::Value::opAssign(v51, (const Json::Value::Self *)GameSpecificData);
-        Json::Value::Construct((int)(uintptr_t)(v101), &v80);
-        v52 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("SeshatFileKey"));
-        Json::Value::opAssign(v52, (const Json::Value::Self *)v101);
-        Json::Value::Destroy((Json::Value::Self *)v101);
-        savemanager::CloudSave::SetSeshatFileKey((int *)a2, (int)(uintptr_t)(&v80));
-        TimeStamp = savemanager::CloudSave::GetTimeStamp(a2);
-        sprintf(s, "%ld", TimeStamp);
-        Json::Value::Construct((Json::Value::Self *)v102, s);
-        v54 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("Date"));
-        Json::Value::opAssign(v54, (const Json::Value::Self *)v102);
-        Json::Value::Destroy((Json::Value::Self *)v102);
-        v85 = &dword_213B814;
-        savemanager::CloudSave::GetGLUID((savemanager::CloudSave::Self *)v106, (uint32_t *)(a2));
-        glwebtools::Codec::EncodeBase64(v107, 16, &v85, 0);
-        Json::Value::Construct((int)(uintptr_t)(v103), &v85);
-        v55 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("GLUID"));
-        Json::Value::opAssign(v55, (const Json::Value::Self *)v103);
-        Json::Value::Destroy((Json::Value::Self *)v103);
-        SaveVersion = savemanager::CloudSave::GetSaveVersion(a2);
-        Json::Value::Construct((int)(uintptr_t)(v104), SaveVersion);
-        v57 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)&v98, (char *)("Version"));
-        Json::Value::opAssign(v57, (const Json::Value::Self *)v104);
-        Json::Value::Destroy((Json::Value::Self *)v104);
-        v58 = v80;
-        v59 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
-        v60 = (Json::Value::Self *)Json::Value::opIndex(v59, v58);
-        Json::Value::opAssign(v60, (const Json::Value::Self *)&v98);
-        v61 = (void *)(v111 - 12);
-        if ( (uint32_t *)(v111 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v111 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v61);
-        }
-        v62 = (void *)(v110 - 12);
-        if ( (uint32_t *)(v110 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v110 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v62);
-        }
-        v63 = (void *)(v109 - 12);
-        if ( (uint32_t *)(v109 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v109 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v63);
-        }
-        v64 = (void *)(v108 - 12);
-        if ( (uint32_t *)(v108 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v108 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v64);
-        }
-        v65 = v85 - 3;
-        if ( v85 - 3 != dword_213B808 && __sync_fetch_and_add(v85 - 1, 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v65);
-        Json::Value::Destroy((Json::Value::Self *)&v98);
-      }
-      else
-      {
-        *(uint32_t *)v81 = (uint32_t)(uintptr_t)(&dword_213B814);
-        Json::Value::getMemberNames((int)(uintptr_t)(&v98), (Json::Value::Self *)&v98, v92);
-        v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, (char **)v98);
-        v72 = 0;
-        if ( Json::Value::isMember(v7, "Date") )
-        {
-          v66 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, (char **)v98);
-          v67 = (int)(uintptr_t)(Json::Value::opIndex(v66, (char *)("Date")));
-          Json::Value::asString((Json::Value::Self *)&v82, v67);
-          g4_std::string::assign_str(v81, &v82);
-          v68 = (void *)(v82 - 12);
-          if ( (uint32_t *)(v82 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v82 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v68);
-          }
-          v72 = savemanager::SaveGameManager::StringToUnixTimestamp((int)(uintptr_t)(self), (const char **)v81);
-        }
-        v8 = 1;
-        for ( i = 0; v8 < Json::Value::size((Json::Value::Self *)v92); ++v8 )
-        {
-          v9 = (char **)((char *)v98 + 4 * v8);
-          v10 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, v9);
-          if ( Json::Value::isMember(v10, "Date")
-            && (v42 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, v9),
-                v43 = (Json::Value::Self *)Json::Value::opIndex(v42, (char *)("Date")),
-                Json::Value::type(v43) == 4) )
-          {
-            v44 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v92, v9);
-            v45 = (int)(uintptr_t)(Json::Value::opIndex(v44, (char *)("Date")));
-            Json::Value::asString((Json::Value::Self *)&v83, v45);
-            g4_std::string::assign_str(v81, &v83);
-            v46 = (void *)(v83 - 12);
-            if ( (uint32_t *)(v83 - 12) != dword_213B808
-              && __sync_fetch_and_add((volatile int32_t *)(v83 - 4), 0xFFFFFFFF) <= 0 )
-            {
-              g4_std::string::Rep::M_destroy(v46);
-            }
-            v11 = savemanager::SaveGameManager::StringToUnixTimestamp((int)(uintptr_t)(self), (const char **)v81);
-          }
-          else
-          {
-            v11 = 0;
-          }
-          if ( v72 >= v11 )
-          {
-            i = v8;
-            v72 = v11;
-          }
-        }
-        v12 = savemanager::CloudSave::GetTimeStamp(a2);
-        sprintf(s, "%ld", v12);
-        v13 = (char **)((char *)v98 + 4 * i);
-        v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v91, (char *)("TOC"));
-        v15 = (Json::Value::Self *)Json::Value::opIndex(v14, v13);
-        Json::Value::Construct((Json::Value::Self *)v94, s);
-        v16 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("Date"));
-        Json::Value::opAssign(v16, (const Json::Value::Self *)v94);
-        Json::Value::Destroy((Json::Value::Self *)v94);
-        v17 = savemanager::CloudSave::GetDescription(a2);
-        Json::Value::Construct((int)(uintptr_t)(v95), v17);
-        v18 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("Description"));
-        Json::Value::opAssign(v18, (const Json::Value::Self *)v95);
-        Json::Value::Destroy((Json::Value::Self *)v95);
-        v19 = savemanager::CloudSave::GetGameSpecificData(a2);
-        v20 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("GameSpecificData"));
-        Json::Value::opAssign(v20, (const Json::Value::Self *)v19);
-        v21 = savemanager::CloudSave::GetSaveVersion(a2);
-        Json::Value::Construct((int)(uintptr_t)(v96), v21);
-        v22 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("Version"));
-        Json::Value::opAssign(v22, (const Json::Value::Self *)v96);
-        Json::Value::Destroy((Json::Value::Self *)v96);
-        savemanager::CloudSave::GetGLUID((savemanager::CloudSave::Self *)v106, (uint32_t *)(a2));
-        v85 = &dword_213B814;
-        glwebtools::Codec::EncodeBase64(v107, 16, &v85, 0);
-        Json::Value::Construct((int)(uintptr_t)(v97), &v85);
-        v23 = (Json::Value::Self *)Json::Value::opIndex(v15, (char *)("GLUID"));
-        Json::Value::opAssign(v23, (const Json::Value::Self *)v97);
-        Json::Value::Destroy((Json::Value::Self *)v97);
-        v24 = (int)(uintptr_t)(Json::Value::opIndex(v15, (char *)("SeshatFileKey")));
-        Json::Value::asString((Json::Value::Self *)&v84, v24);
-        savemanager::CloudSave::SetSeshatFileKey((int *)a2, (int)(uintptr_t)(&v84));
-        v25 = (void *)(v84 - 12);
-        if ( (uint32_t *)(v84 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v84 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v25);
-        }
-        v26 = v85 - 3;
-        if ( v85 - 3 != dword_213B808 && __sync_fetch_and_add(v85 - 1, 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v26);
-        v27 = (void *)(v111 - 12);
-        if ( (uint32_t *)(v111 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v111 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v27);
-        }
-        v28 = (void *)(v110 - 12);
-        if ( (uint32_t *)(v110 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v110 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v28);
-        }
-        v29 = (void *)(v109 - 12);
-        if ( (uint32_t *)(v109 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v109 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v29);
-        }
-        v30 = (void *)(v108 - 12);
-        if ( (uint32_t *)(v108 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v108 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v30);
-        }
-        v31 = v99;
-        v32 = (uint32_t *)(v98);
-        if ( v99 != v98 )
-        {
-          do
-          {
-            v33 = (uint32_t *)(*v32 - 12);
-            if ( v33 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v32 - 4), 0xFFFFFFFF) <= 0 )
-              g4_std::string::Rep::M_destroy(v33);
-            ++v32;
-          }
-          while ( v31 != v32 );
-          v32 = (uint32_t *)(v98);
-        }
-        if ( v32 != nullptr )
-          opDelete(v32);
-        v34 = (void *)(*(uint32_t *)v81 - 12);
-        if ( (uint32_t *)(*(uint32_t *)v81 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)v81 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v34);
-        }
-      }
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v86), (char *)&unk_1B15112, (int)(uintptr_t)(&v76) + 1);
-      Data = savemanager::CloudSave::GetData(a2);
-      DataLength = savemanager::CloudSave::GetDataLength(a2);
-      glwebtools::Codec::EncodeBase64(*(uint32_t *)Data, DataLength, &v86, 0);
-      v71 = *(gaia::Gaia::Self **)(*((uint32_t *)self + 4) + 568);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v87), "me", (int)(uintptr_t)(&v76) + 2);
-      SeshatFileKey = savemanager::CloudSave::GetSeshatFileKey(a2);
-      TableOfContents = gaia::Gaia_Seshat::PutData(v71, SeshatFileKey, (int)(uintptr_t)(&v86), v73, v73, (int)(uintptr_t)(&v87), 0, 0, 0, 0);
-      v38 = (void *)(v87 - 12);
-      if ( (uint32_t *)(v87 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v87 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v38);
-      }
-      if ( TableOfContents != 0 )
-        break;
-      TableOfContents = savemanager::SaveGameManager::UploadTableOfContents((int)(uintptr_t)(self), (Json::Value::Self *)v91, v73);
-      v39 = (void *)(v86 - 12);
-      if ( (uint32_t *)(v86 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v86 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v39);
-      }
-      v40 = v80 - 12;
-      if ( v80 - 12 != (char *)dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v80 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v40);
-      }
-      Json::Value::Destroy((Json::Value::Self *)v92);
-      Json::Value::Destroy((Json::Value::Self *)v91);
-      v2 = (uint32_t *)(v88);
-      if ( ++v75 >= (v89 - (int)(uintptr_t)(v88)) >> 2 )
-        goto LABEL_35;
-    }
-    v70 = (void *)(v86 - 12);
-    if ( (uint32_t *)(v86 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v86 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v70);
-    }
-LABEL_51:
-    v69 = v80 - 12;
-    if ( v80 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v80 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v69);
-    Json::Value::Destroy((Json::Value::Self *)v92);
-    Json::Value::Destroy((Json::Value::Self *)v91);
-    v2 = (uint32_t *)(v88);
-  }
-LABEL_35:
-  if ( v2 != nullptr )
-    opDelete(v2);
-  return TableOfContents;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13840a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5295,7 +4257,7 @@ LABEL_37:
             g4_std::string::Rep::M_destroy((void *)(v38 - 3));
           savemanager::CloudSave::SetGLUID(v56, (const gaia::GLUID::Self *)&v70);
           v40 = v78 - 3;
-          if ( v78 - 3 != dword_213B808 && __sync_fetch_and_add(v78 - 1, 0xFFFFFFFF) <= 0 )
+          if ( v78 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v78 - 1, 0xFFFFFFFF) <= 0 )
             g4_std::string::Rep::M_destroy(v40);
           v41 = (void *)(v77 - 12);
           if ( (uint32_t *)(v77 - 12) != dword_213B808
@@ -5387,230 +4349,7 @@ LABEL_37:
 // ----------------------------------------------------------------------------
 int savemanager::SaveGameManager::PerformAsyncAction(glwebtools::Thread::Self **self, uint32_t *a2)
 {
-  int v2;
-  char *v3;
-  void **v4;
-  Json::Value::Self *v5;
-  int result;
-  void *v7;
-  void *v8;
-  Json::Value::Self *v9;
-  int v10;
-  Json::Value::Self *v11;
-  Json::Value::Self *v12;
-  int v13;
-  Json::Value::Self *v14;
-  int v15;
-  void *v16;
-  char *v17;
-  int v18;
-  void ***v19;
-  bool v20;
-  int v21;
-  Json::Value::Self *v22;
-  Json::Value::Self *v23;
-  glwebtools::Thread::Self **Instance;
-  typedef Json::Value::Self *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef void *_g4_t_CloudSaves;
-  typedef int _g4_t_v28;
-  typedef void *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef int _g4_t_v37[4];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v25)) > _g4_s0 ? (0u + sizeof(_g4_t_v25)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v26)) > _g4_s1 ? (44u + sizeof(_g4_t_v26)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_CloudSaves)) > _g4_s2 ? (44u + sizeof(_g4_t_CloudSaves)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v28)) > _g4_s3 ? (52u + sizeof(_g4_t_v28)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v29)) > _g4_s4 ? (60u + sizeof(_g4_t_v29)) : _g4_s4,
-    _g4_s6 = (77u + sizeof(_g4_t_v30)) > _g4_s5 ? (77u + sizeof(_g4_t_v30)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v31)) > _g4_s6 ? (84u + sizeof(_g4_t_v31)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v32)) > _g4_s7 ? (88u + sizeof(_g4_t_v32)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v33)) > _g4_s8 ? (92u + sizeof(_g4_t_v33)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v34)) > _g4_s9 ? (96u + sizeof(_g4_t_v34)) : _g4_s9,
-    _g4_s11 = (100u + sizeof(_g4_t_v35)) > _g4_s10 ? (100u + sizeof(_g4_t_v35)) : _g4_s10,
-    _g4_s12 = (104u + sizeof(_g4_t_v36)) > _g4_s11 ? (104u + sizeof(_g4_t_v36)) : _g4_s11,
-    _g4_s13 = (108u + sizeof(_g4_t_v37)) > _g4_s12 ? (108u + sizeof(_g4_t_v37)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 0u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_CloudSaves &CloudSaves = *reinterpret_cast<_g4_t_CloudSaves *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 60u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 77u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 84u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 88u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 92u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 96u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 100u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 104u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 108u);
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), (char *)&unk_1B15112, (int)(uintptr_t)(&v30));
-  v2 = a2[2];
-  switch ( v2 )
-  {
-    case 1:
-      CloudSaves = savemanager::SaveGameManager::GetCloudSaves(self, (int *)(a2 + 10), (int)(uintptr_t)(a2 + 7), 0, nullptr, nullptr);
-      v4 = (void **)(a2 + 11);
-      v5 = (Json::Value::Self *)(a2 + 3);
-      ((void (*)(uint32_t, char *, void *, uint32_t))a2[1])(a2[2], (char *)a2 + 28, CloudSaves, *a2);
-      goto LABEL_5;
-    case 2:
-      v32 = 0;
-      if ( gaia::Gaia_Pandora::getServerTimeStamp(*((uint32_t *)*(self + 4) + 139), &v32, 0, 0, 0) != 0 )
-      {
-        v2 = a2[2];
-        v26 = -5000;
-        goto LABEL_3;
-      }
-      v4 = (void **)(a2 + 11);
-      savemanager::CloudSave::SetTimeStamp((savemanager::CloudSave::Self *)(a2 + 11), v32);
-      v18 = savemanager::SaveGameManager::UploadSaveToCloud(
-              (savemanager::SaveGameManager::Self *)self,
-              (savemanager::CloudSave::Self *)(a2 + 11));
-      v19 = (void ***)a2[8];
-      v20 = v19 == (void ***)a2[9];
-      v26 = v18;
-      v33 = (int)(uintptr_t)(a2 + 11);
-      if ( v20 )
-      {
-        g4_std_compat::vector_insert_aux((int)(uintptr_t)(a2 + 7), v19, (int)(uintptr_t)(&v33));
-        v2 = a2[2];
-        v5 = (Json::Value::Self *)(a2 + 3);
-        v3 = (char *)(a2 + 7);
-      }
-      else
-      {
-        v21 = 0;
-        if ( v19 != nullptr )
-        {
-          *v19 = v4;
-          v21 = a2[8];
-        }
-        a2[8] = v21 + 4;
-        v3 = (char *)(a2 + 7);
-        v2 = a2[2];
-        v5 = (Json::Value::Self *)(a2 + 3);
-      }
-      goto LABEL_4;
-    case 3:
-      v5 = (Json::Value::Self *)(a2 + 3);
-      if ( !Json::Value::isMember((Json::Value::Self *)(a2 + 3), "saveFileName") )
-        goto LABEL_18;
-      v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName"));
-      if ( Json::Value::type(v11) != 4 )
-        goto LABEL_18;
-      if ( !Json::Value::isMember((Json::Value::Self *)(a2 + 3), "seshatKeyValue") )
-        goto LABEL_18;
-      v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("seshatKeyValue"));
-      if ( Json::Value::type(v12) != 4 )
-        goto LABEL_18;
-      v13 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("seshatKeyValue")));
-      Json::Value::asString((Json::Value::Self *)&v36, v13);
-      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("credentials"));
-      v28 = Json::Value::asInt(v14);
-      v15 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName")));
-      Json::Value::asString((Json::Value::Self *)&v35, v15);
-      v26 = savemanager::SaveGameManager::RestoreCloudSave(self, &v35, v28, &v36, 0, nullptr, nullptr);
-      v16 = (void *)(v35 - 12);
-      if ( (uint32_t *)(v35 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v16);
-      }
-      v17 = v36 - 12;
-      if ( v36 - 12 == (char *)dword_213B808 || __sync_fetch_and_add((volatile int32_t *)v36 - 1, 0xFFFFFFFF) > 0 )
-        goto LABEL_13;
-      v25 = (Json::Value::Self *)v17;
-      v4 = (void **)(a2 + 11);
-      g4_std::string::Rep::M_destroy(v25);
-      v2 = a2[2];
-      v3 = (char *)(a2 + 7);
-      goto LABEL_4;
-    case 4:
-      v5 = (Json::Value::Self *)(a2 + 3);
-      if ( Json::Value::isMember((Json::Value::Self *)(a2 + 3), "saveFileName")
-        && (v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName")),
-            Json::Value::type(v9) == 4) )
-      {
-        v10 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("saveFileName")));
-        Json::Value::asString((Json::Value::Self *)&v34, v10);
-        v4 = (void **)(a2 + 11);
-        v26 = savemanager::SaveGameManager::RestoreCloudSave(self, &v34, (char **)a2 + 11, 0, nullptr, nullptr);
-        v29 = (void *)(v34 - 12);
-        if ( (uint32_t *)(v34 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v29);
-        }
-        v2 = a2[2];
-        v3 = (char *)(a2 + 7);
-LABEL_4:
-        ((void (*)(int, char *, int, uint32_t))a2[1])(v2, v3, v26, *a2);
-      }
-      else
-      {
-LABEL_18:
-        v4 = (void **)(a2 + 11);
-        ((void (*)(uint32_t, char *, int, uint32_t))a2[1])(a2[2], (char *)a2 + 28, -22, *a2);
-      }
-LABEL_5:
-      savemanager::CloudSave::Destroy(v4);
-      if ( a2[7] != 0 )
-        opDelete((void *)a2[7]);
-      Json::Value::Destroy(v5);
-      opDelete(a2);
-      result = v31;
-      v7 = (void *)(v31 - 12);
-      if ( (uint32_t *)(v31 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        return ((g4_std::string::Rep::M_destroy(v7)), (int)0);
-      }
-      return result;
-    case 5:
-      v5 = (Json::Value::Self *)(a2 + 3);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v37), (char *)&unk_1B15112, (int)(uintptr_t)(&v30) + 1);
-      if ( Json::Value::isMember((Json::Value::Self *)(a2 + 3), "CCMessage")
-        && (v22 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("CCMessage")),
-            Json::Value::type(v22) == 7) )
-      {
-        v23 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(a2 + 3), (char *)("CCMessage"));
-        Instance = (glwebtools::Thread::Self **)savemanager::SaveGameManager::GetInstance();
-        v26 = (int)(uintptr_t)(uintptr_t)(savemanager::SaveGameManager::RestoreCustomerCareSave(Instance, v23, (int)(uintptr_t)(v37), 0, nullptr, nullptr));
-      }
-      else
-      {
-        v26 = -22;
-      }
-      v8 = (void *)(v37[0] - 12);
-      if ( (uint32_t *)(v37[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v37[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v8);
-      }
-LABEL_13:
-      v2 = a2[2];
-      v3 = (char *)(a2 + 7);
-      v4 = (void **)(a2 + 11);
-      goto LABEL_4;
-    default:
-      v26 = 0;
-LABEL_3:
-      v3 = (char *)(a2 + 7);
-      v4 = (void **)(a2 + 11);
-      v5 = (Json::Value::Self *)(a2 + 3);
-      goto LABEL_4;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1385af0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5619,397 +4358,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int savemanager::SaveGameManager::GenerateCustomerCareLink(int a1, int a2, int a3, int a4, char a5, int a6, int a7)
 {
-  void *v7;
-  void *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-  void *v13;
-  void *v14;
-  int v15;
-  void *v16;
-  void *v17;
-  void *v18;
-  void *v19;
-  void *v20;
-  char *v21;
-  void *v22;
-  uint32_t *v23;
-  void *v24;
-  void *v25;
-  char *v27;
-  uint32_t *v28;
-  void *v29;
-  void *v30;
-  typedef void *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef uint32_t *_g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef uint32_t *_g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef void *_g4_t_v47;
-  typedef uint32_t *_g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef uint32_t _g4_t_v59[42];
-  typedef char _g4_t_v60;
-  typedef char _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  enum : size_t {
-    _g4_s0 = 432u,
-    _g4_s1 = (8u + sizeof(_g4_t_v31)) > _g4_s0 ? (8u + sizeof(_g4_t_v31)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v32)) > _g4_s1 ? (20u + sizeof(_g4_t_v32)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v33)) > _g4_s2 ? (24u + sizeof(_g4_t_v33)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v34)) > _g4_s3 ? (28u + sizeof(_g4_t_v34)) : _g4_s3,
-    _g4_s5 = (38u + sizeof(_g4_t_v35)) > _g4_s4 ? (38u + sizeof(_g4_t_v35)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v36)) > _g4_s5 ? (56u + sizeof(_g4_t_v36)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v37)) > _g4_s6 ? (60u + sizeof(_g4_t_v37)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v38)) > _g4_s7 ? (64u + sizeof(_g4_t_v38)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v39)) > _g4_s8 ? (68u + sizeof(_g4_t_v39)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v40)) > _g4_s9 ? (72u + sizeof(_g4_t_v40)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v41)) > _g4_s10 ? (76u + sizeof(_g4_t_v41)) : _g4_s10,
-    _g4_s12 = (80u + sizeof(_g4_t_v42)) > _g4_s11 ? (80u + sizeof(_g4_t_v42)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v43)) > _g4_s12 ? (84u + sizeof(_g4_t_v43)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v44)) > _g4_s13 ? (88u + sizeof(_g4_t_v44)) : _g4_s13,
-    _g4_s15 = (92u + sizeof(_g4_t_v45)) > _g4_s14 ? (92u + sizeof(_g4_t_v45)) : _g4_s14,
-    _g4_s16 = (96u + sizeof(_g4_t_v46)) > _g4_s15 ? (96u + sizeof(_g4_t_v46)) : _g4_s15,
-    _g4_s17 = (100u + sizeof(_g4_t_v47)) > _g4_s16 ? (100u + sizeof(_g4_t_v47)) : _g4_s16,
-    _g4_s18 = (104u + sizeof(_g4_t_v48)) > _g4_s17 ? (104u + sizeof(_g4_t_v48)) : _g4_s17,
-    _g4_s19 = (108u + sizeof(_g4_t_v49)) > _g4_s18 ? (108u + sizeof(_g4_t_v49)) : _g4_s18,
-    _g4_s20 = (112u + sizeof(_g4_t_v50)) > _g4_s19 ? (112u + sizeof(_g4_t_v50)) : _g4_s19,
-    _g4_s21 = (116u + sizeof(_g4_t_v51)) > _g4_s20 ? (116u + sizeof(_g4_t_v51)) : _g4_s20,
-    _g4_s22 = (120u + sizeof(_g4_t_v52)) > _g4_s21 ? (120u + sizeof(_g4_t_v52)) : _g4_s21,
-    _g4_s23 = (124u + sizeof(_g4_t_v53)) > _g4_s22 ? (124u + sizeof(_g4_t_v53)) : _g4_s22,
-    _g4_s24 = (128u + sizeof(_g4_t_v54)) > _g4_s23 ? (128u + sizeof(_g4_t_v54)) : _g4_s23,
-    _g4_s25 = (132u + sizeof(_g4_t_v55)) > _g4_s24 ? (132u + sizeof(_g4_t_v55)) : _g4_s24,
-    _g4_s26 = (136u + sizeof(_g4_t_v56)) > _g4_s25 ? (136u + sizeof(_g4_t_v56)) : _g4_s25,
-    _g4_s27 = (140u + sizeof(_g4_t_v57)) > _g4_s26 ? (140u + sizeof(_g4_t_v57)) : _g4_s26,
-    _g4_s28 = (144u + sizeof(_g4_t_v58)) > _g4_s27 ? (144u + sizeof(_g4_t_v58)) : _g4_s27,
-    _g4_s29 = (148u + sizeof(_g4_t_v59)) > _g4_s28 ? (148u + sizeof(_g4_t_v59)) : _g4_s28,
-    _g4_s30 = (316u + sizeof(_g4_t_v60)) > _g4_s29 ? (316u + sizeof(_g4_t_v60)) : _g4_s29,
-    _g4_s31 = (317u + sizeof(_g4_t_v61)) > _g4_s30 ? (317u + sizeof(_g4_t_v61)) : _g4_s30,
-    _g4_s32 = (320u + sizeof(_g4_t_v62)) > _g4_s31 ? (320u + sizeof(_g4_t_v62)) : _g4_s31,
-    _g4_s33 = (324u + sizeof(_g4_t_v63)) > _g4_s32 ? (324u + sizeof(_g4_t_v63)) : _g4_s32,
-    _g4_s34 = (328u + sizeof(_g4_t_v64)) > _g4_s33 ? (328u + sizeof(_g4_t_v64)) : _g4_s33,
-    _g4_s35 = (332u + sizeof(_g4_t_v65)) > _g4_s34 ? (332u + sizeof(_g4_t_v65)) : _g4_s34
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s35];
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 20u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 24u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 28u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 38u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 56u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 60u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 64u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 68u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 72u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 76u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 96u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 100u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 104u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 108u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 112u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 116u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 120u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 124u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 128u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 132u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 136u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 140u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 144u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 148u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 316u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 317u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 320u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 324u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 328u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 332u);
-
-  g4_std_compat::string_assign(a7, "https://ingameads.gameloft.com/redir/", 0x25u);
-  g4_std::string::append(a7, "?", 1u);
-  g4_std::string::append(a7, "from=", 5u);
-  g4_std::string::append_str(a7, a2);
-  g4_std::string::append(a7, "&op=", 4u);
-  g4_std::string::append_str(a7, a3);
-  if ( a5 != 0 )
-    g4_std::string::append(a7, "&ctg=BANNED", 0xBu);
-  else
-    g4_std::string::append(a7, "&ctg=SUPPORT", 0xCu);
-  g4_std::string::append(a7, "&opref=", 7u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), (char *)&unk_1B15112, (int)(uintptr_t)(&v32));
-  gaia::GameloftID::RetrieveDeviceInfo((gaia::GameloftID::Self *)&v53);
-  g4_std::string::assign_str(&v36, &v57);
-  v7 = (void *)(v58 - 12);
-  if ( (uint32_t *)(v58 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v58 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  v8 = (void *)(v57 - 12);
-  if ( (uint32_t *)(v57 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v57 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-  v9 = (void *)(v56 - 12);
-  if ( (uint32_t *)(v56 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v56 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  v10 = (void *)(v55 - 12);
-  if ( (uint32_t *)(v55 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v55 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
-  v11 = (void *)(v54 - 12);
-  if ( (uint32_t *)(v54 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v54 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v11);
-  }
-  v12 = (void *)(v53 - 12);
-  if ( (uint32_t *)(v53 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v53 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v12);
-  }
-  Gaia_GetSerial((int)(uintptr_t)(&v37));
-  g4_std::string::assign_str(&v36, &v37);
-  g4_std::string::append_str(a7, &v36);
-  g4_std::string::append(a7, "&extra_4=", 9u);
-  v38 = &dword_213B814;
-  gaia::Gaia::GetCredentialDetails(*(gaia::Gaia::Self **)(a1 + 16), *(uint32_t *)(a1 + 40), 2, (gaia::Gaia::Self *)&v38);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), (char *)&unk_1B15112, (int)(uintptr_t)(&v32) + 1);
-  glwebtools::Codec::EncodeUrlRFC3986(&v38, &v39);
-  g4_std::string::append_str(a7, &v39);
-  getMacAddress((int)(uintptr_t)(&v40));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), (char *)&unk_1B15112, (int)(uintptr_t)(&v32) + 2);
-  g4_std::string::append(a7, "&Extra_8=", 9u);
-  if ( *(v40 - 3) != 0 )
-  {
-    memset(v59, 0, 0x80u);
-    std::memcpy(v59, "G4m3l0ft_s3cr3t0", 16);
-    savemanager::SaveGameManager::Encrypt_MAC_DES((int)(uintptr_t)(&v42), a1, v59, (const void **)&v40);
-    g4_std::string::assign_str(&v41, &v42);
-    v30 = (void *)(v42 - 12);
-    if ( (uint32_t *)(v42 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v42 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v30);
-    }
-  }
-  g4_std::string::append_str(a7, &v41);
-  g4_std::string::append(a7, "&Extra_13=", 0xAu);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), (char *)&unk_1B15112, (int)(uintptr_t)(&v32) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), (char *)&unk_1B15112, (int)(uintptr_t)(&v33));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "1.8.2", (int)(uintptr_t)(&v33) + 1);
-  glwebtools::Codec::EncodeUrlRFC3986(&v45, &v43);
-  v13 = (void *)(v45 - 12);
-  if ( (uint32_t *)(v45 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v13);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "f", (int)(uintptr_t)(&v33) + 2);
-  glwebtools::Codec::EncodeUrlRFC3986(&v46, &v44);
-  v14 = (void *)(v46 - 12);
-  if ( (uint32_t *)(v46 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v46 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v14);
-  }
-  g4_std::string::append_str(a7, &v43);
-  g4_std::string::append_str(a7, &v44);
-  if ( a5 != 0 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), (char *)&unk_1B15112, (int)(uintptr_t)(&v33) + 3);
-    sub_1900810(&v59[13]);
-    v59[41] = 0;
-    v60 = 0;
-    v61 = 0;
-    v62 = 0;
-    v63 = 0;
-    v64 = 0;
-    v59[13] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-    v65 = 0;
-    v59[0] = (uint32_t)(uintptr_t)(&off_20AAF2C);
-    *(uint32_t *)((char *)v59 + (uint32_t)*(&off_20AAF2C - 3)) = (uint32_t)(uintptr_t)(&off_20AAF40);
-    v59[1] = 0;
-    sub_19119D0((char *)v59 + *(uint32_t *)(v59[0] - 12), 0);
-    v59[2] = (uint32_t)(uintptr_t)(&off_20AAEEC);
-    *(uint32_t *)((char *)&v59[2] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-    sub_19119D0((char *)&v59[2] + *(uint32_t *)(v59[2] - 12), 0);
-    v59[0] = (uint32_t)(uintptr_t)(&off_20AAF6C);
-    *(uint32_t *)((char *)v59 + (uint32_t)*(&off_20AAF6C - 3)) = (uint32_t)(uintptr_t)(&off_20AAF94);
-    memset(&v59[4], 0, 24);
-    v59[0] = (uint32_t)(uintptr_t)(&off_20AAFEC);
-    v59[13] = (uint32_t)(uintptr_t)(&off_20AB014);
-    v59[2] = ((uint32_t)(uintptr_t)&off_20AB000);
-    v59[3] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-    sub_1903A70(&v59[10]);
-    v59[11] = 0;
-    v59[3] = (uint32_t)(uintptr_t)(&off_20AADA8);
-    sub_193A970((int)(uintptr_t)(&v59[12]), v47, *((uint32_t *)v47 - 3), (int)(uintptr_t)(&v35));
-    v59[11] = 24;
-    sub_1931CD0(&v59[3], v59[12], 0, 0);
-    sub_19119D0(&v59[13], &v59[3]);
-    v27 = (char *)v47 - 12;
-    if ( (char *)v47 - 12 != (char *)dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)v47 - 1, 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v27);
-    }
-    g4_std::ostream::op_shl_int(&v59[2], a6);
-    g4_std::string::append(a7, "&Extra_14=", 0xAu);
-    v48 = &dword_213B814;
-    if ( v59[8] != 0 )
-    {
-      if ( v59[8] > v59[6] )
-      {
-        sub_11A9950(&v52, (uint8_t *)v59[7], (uint8_t *)v59[8]);
-        g4_std::string::assign_str(&v48, &v52);
-        v31 = (void *)(v52 - 12);
-        if ( (uint32_t *)(v52 - 12) == dword_213B808
-          || __sync_fetch_and_add((volatile int32_t *)(v52 - 4), 0xFFFFFFFF) > 0 )
-        {
-          goto LABEL_31;
-        }
-      }
-      else
-      {
-        sub_11A9950(&v51, (uint8_t *)v59[7], (uint8_t *)v59[6]);
-        g4_std::string::assign_str(&v48, &v51);
-        v31 = (void *)(v51 - 12);
-        if ( (uint32_t *)(v51 - 12) == dword_213B808
-          || __sync_fetch_and_add((volatile int32_t *)(v51 - 4), 0xFFFFFFFF) > 0 )
-        {
-          goto LABEL_31;
-        }
-      }
-      g4_std::string::Rep::M_destroy(v31);
-    }
-    else
-    {
-      g4_std::string::assign_str(&v48, &v59[12]);
-    }
-LABEL_31:
-    g4_std::string::append_str(a7, &v48);
-    v28 = v48 - 3;
-    if ( v48 - 3 != dword_213B808 && __sync_fetch_and_add(v48 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v28);
-    v59[0] = (uint32_t)(uintptr_t)(&off_20AAFEC);
-    v59[13] = (uint32_t)(uintptr_t)(&off_20AB014);
-    v59[2] = ((uint32_t)(uintptr_t)&off_20AB000);
-    v59[3] = (uint32_t)(uintptr_t)(&off_20AADA8);
-    v29 = (void *)(v59[12] - 12);
-    if ( (uint32_t *)(v59[12] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v59[12] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v29);
-    }
-    v59[3] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-    sub_1902180(&v59[10]);
-    v59[0] = (uint32_t)(uintptr_t)(&off_20AAF6C);
-    *(uint32_t *)((char *)v59 + (uint32_t)*(&off_20AAF6C - 3)) = (uint32_t)(uintptr_t)(&off_20AAF94);
-    v59[2] = (uint32_t)(uintptr_t)(&off_20AAEEC);
-    *(uint32_t *)((char *)&v59[2] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-    v59[0] = (uint32_t)(uintptr_t)(&off_20AAF2C);
-    *(uint32_t *)((char *)v59 + (uint32_t)*(&off_20AAF2C - 3)) = (uint32_t)(uintptr_t)(&off_20AAF40);
-    v59[1] = 0;
-    v59[13] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-    sub_1900B90(&v59[13]);
-  }
-  identifiers::GetCurrentHDIDFV((identifiers::Self *)&v49);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v50), (char *)&unk_1B15112, (int)(uintptr_t)(&v34));
-  v15 = *(uint32_t *)(v49 - 12);
-  if ( v15 != 0 )
-    glwebtools::Codec::EncodeBase64(v49, v15, &v50, 0);
-  g4_std::string::append(a7, "&Extra_15=", 0xAu);
-  g4_std::string::append_str(a7, &v50);
-  v16 = (void *)(v50 - 12);
-  if ( (uint32_t *)(v50 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v50 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v16);
-  }
-  v17 = (void *)(v49 - 12);
-  if ( (uint32_t *)(v49 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v49 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v17);
-  }
-  v18 = (void *)(v44 - 12);
-  if ( (uint32_t *)(v44 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v44 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v18);
-  }
-  v19 = (void *)(v43 - 12);
-  if ( (uint32_t *)(v43 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v43 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v19);
-  }
-  v20 = (void *)(v41 - 12);
-  if ( (uint32_t *)(v41 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v41 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v20);
-  }
-  v21 = (char *)(v40 - 3);
-  if ( v40 - 3 != dword_213B808 && __sync_fetch_and_add(v40 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v21);
-  v22 = (void *)(v39 - 12);
-  if ( (uint32_t *)(v39 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v22);
-  }
-  v23 = v38 - 3;
-  if ( v38 - 3 != dword_213B808 && __sync_fetch_and_add(v38 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v23);
-  v24 = (void *)(v37 - 12);
-  if ( (uint32_t *)(v37 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v24);
-  }
-  v25 = (void *)(v36 - 12);
-  if ( (uint32_t *)(v36 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v25);
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1386100)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -6215,7 +4564,7 @@ int savemanager::IStorageWrapper::GetFileWithPath(int a1, void (***a2)(int *), i
     g4_std::string::construct_from_cstr(a1, nullptr, (int)(uintptr_t)(&v10) + 1);
   }
   v5 = v12 - 3;
-  if ( v12 - 3 != dword_213B808 && __sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v12 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v5);
   v6 = (void *)(v11 - 12);
   if ( (uint32_t *)(v11 - 12) != dword_213B808
@@ -6500,7 +4849,7 @@ int savemanager::IStorageWrapper::char2pathString_t(int a1, const char **a2, int
     else
     {
       v6 = 1;
-      if ( __sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
+      if ( (int32_t)__sync_fetch_and_add(v16 - 1, 0xFFFFFFFF) <= 0 )
         sub_194E070(v11);
     }
   }

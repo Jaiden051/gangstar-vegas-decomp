@@ -1,6 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_core.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_f32860(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_f34730(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cd7190(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_d238f0(void);
@@ -68,36 +79,7 @@ int * glitch::getInitializationSteps()
 // ----------------------------------------------------------------------------
 bool glitch::init()
 {
-  int v0;
-  int v2;
-  int *InitializationSteps;
-  int v4;
-  int *v5;
-
-  v0 = glitch::InitializationCount;
-  if ( glitch::InitializationCount == 0 )
-  {
-    v2 = 0;
-    glitch::thread::this_thread::init();
-    glf::Thread::AddStartExitHandlers(
-      (glf::Thread::Self *)glitch::thread::this_thread::init,
-      (void (*)(void *))glitch::thread::this_thread::uninit,
-      nullptr);
-    InitializationSteps = glitch::getInitializationSteps();
-    v4 = (InitializationSteps[1] - *InitializationSteps) >> 2;
-    if ( v4 > 0 )
-    {
-      do
-      {
-        v5 = glitch::getInitializationSteps();
-        (*(void (**)(int))(*v5 + 4 * v2++))(1);
-      }
-      while ( v2 != v4 );
-    }
-    v0 = glitch::InitializationCount;
-  }
-  glitch::InitializationCount = v0 + 1;
-  return v0 == 0;
+  return (bool)reinterpret_cast<uint32_t (*)()>(&g4r_cd7190)();
 }
 
 // ----------------------------------------------------------------------------
@@ -358,7 +340,7 @@ LABEL_17:
           v12[v40] = 0;
         }
         v24 = v12 - 3;
-        if ( *(v12 - 1) >= 0 )
+        if ( (int32_t)*(v12 - 1) >= 0 )
           goto LABEL_20;
         goto LABEL_25;
       }
@@ -2652,7 +2634,7 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -2817,7 +2799,7 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>,unsigned short,false,glitch::video::detail::materialrenderermanager::SProperties::Self,glitch::core::detail::sidedcollection::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -2841,7 +2823,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::size(
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::getMaxID(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2986,7 +2968,7 @@ void * glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self,unsigned short,false,glitch::video::detail::globalmaterialparametermanager::SPropeties::Self,glitch::video::detail::globalmaterialparametermanager::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -3123,7 +3105,7 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>,unsigned short,false,glitch::video::detail::SLookupTableProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -3200,7 +3182,7 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>,unsigned short,false,glitch::core::detail::sidedcollection::SEmptyProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -3321,7 +3303,7 @@ glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, 
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::getMaxID(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 
@@ -3674,7 +3656,7 @@ int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::renam
 
   result = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) )
   {
     v26 = *(glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::CEntry::Self **)(v5 + 4 * a2);
     if ( v26 != nullptr )
@@ -3964,7 +3946,7 @@ glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITextu
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::getMaxID(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 
@@ -4193,7 +4175,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::renam
 
   result = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) )
   {
     v26 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v5 + 4 * a2);
     if ( v26 != nullptr )
@@ -4692,7 +4674,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::renam
 
   result = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) )
   {
     v26 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v5 + 4 * a2);
     if ( v26 != nullptr )
@@ -4965,7 +4947,7 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>,unsigned short,false,glitch::video::detail::texturemanager::STextureProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -5119,7 +5101,7 @@ glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITextu
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::getMaxID(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 
@@ -5350,7 +5332,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::renam
 
   result = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) )
   {
     v26 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v5 + 4 * a2);
     if ( v26 != nullptr )
@@ -5682,7 +5664,7 @@ glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShade
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::getMaxID(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 
@@ -6022,7 +6004,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::renam
 
   result = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) )
   {
     v26 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v5 + 4 * a2);
     if ( v26 != nullptr )
@@ -6284,7 +6266,7 @@ glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShade
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getMaxID(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 
@@ -6627,7 +6609,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::renam
 
   result = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) )
   {
     v26 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v5 + 4 * a2);
     if ( v26 != nullptr )
@@ -7986,7 +7968,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v3 + 4 * a2);
     if ( v5 != nullptr )
@@ -8205,7 +8187,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v3 + 4 * a2);
     if ( v5 != nullptr )
@@ -8458,7 +8440,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_b180ec::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v3 + 4 * a2);
     if ( v5 != nullptr )
@@ -8782,7 +8764,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v3 + 4 * a2);
     if ( v5 != nullptr )
@@ -9075,7 +9057,7 @@ int glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(uint32_t *)(v3 + 4 * a2);
     if ( v5 != 0 && (*(uint32_t *)(v5 + 8) == 1 || a3) )
@@ -9359,7 +9341,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(uint32_t *)(v3 + 4 * a2);
     if ( v5 != 0 )
@@ -10261,7 +10243,7 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::ge
 
   v2 = *((uint32_t *)self + 5);
   result = &glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>,unsigned short,false,glitch::core::detail::sidedcollection::SEmptyProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::Invalid;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v2) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v2)) >> 2) )
   {
     v4 = *(uint32_t *)(v2 + 4 * a2);
     if ( v4 != 0 )
@@ -10415,7 +10397,7 @@ glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDa
 // ----------------------------------------------------------------------------
 int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::getMaxID(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self)
 {
-  return ((*((uint32_t *)self + 6) - *((uint32_t *)self + 5)) >> 2) - 1;
+  return (((int32_t)(*((uint32_t *)self + 6) - *((uint32_t *)self + 5))) >> 2) - 1;
 }
 
 
@@ -10652,7 +10634,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::renam
   v17 = a4;
   v4 = 0;
   v5 = *((uint32_t *)self + 5);
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v5) >> 2) && *(uint32_t *)(v5 + 4 * a2) != 0 )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v5)) >> 2) && *(uint32_t *)(v5 + 4 * a2) != 0 )
   {
     v21 = 0;
     LOBYTE(v15) = 0;
@@ -11583,7 +11565,7 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::remov
 
   v3 = *((uint32_t *)self + 5);
   result = 0;
-  if ( a2 < (unsigned int)((*((uint32_t *)self + 6) - v3) >> 2) )
+  if ( a2 < (unsigned int)(((int32_t)(*((uint32_t *)self + 6) - v3)) >> 2) )
   {
     v5 = *(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry **)(v3 + 4 * a2);
     if ( v5 != nullptr )
@@ -13008,7 +12990,7 @@ unsigned int glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::getDat
 // ----------------------------------------------------------------------------
 int glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::getNextFreeBlockHandle(glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::Self *self, unsigned int a2, unsigned int a3)
 {
-  return *(uint32_t *)glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::getDataForHandle(self, a2, a3)
+  return *(uint32_t *)glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::getDataForHandle_eaf320f0(self, a2, a3)
        & 0xFFFFFFF;
 }
 
@@ -13020,7 +13002,7 @@ glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::Self * glitch::core
 {
   int v4;
 
-  v4 = *(uint32_t *)(glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::getDataForHandle(a2, a3, a4) + 8);
+  v4 = *(uint32_t *)(glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::getDataForHandle_eaf320f0(a2, a3, a4) + 8);
   *(uint32_t *)self = a4;
   *((uint32_t *)self + 1) = v4;
   return self;
@@ -13446,332 +13428,7 @@ char * glitch::core::detail::SSharedStringHeapEntry::commit(const char ***self)
 // ----------------------------------------------------------------------------
 int * glitch::core::detail::SSharedStringHeapEntry::SData::get(glitch::core::detail::SSharedStringHeapEntry::SData::Self *self, const char *a3)
 {
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v3;
-  unsigned int v4;
-  int i;
-  volatile int32_t **v6;
-  volatile int32_t *v7;
-  char *v9;
-  unsigned int v10;
-  char v11;
-  int v12;
-  unsigned int v13;
-  int v14;
-  const char ***v15;
-  int *v16;
-  int v17;
-  unsigned int v18;
-  const char **v19;
-  const char ***v20;
-  int v21;
-  unsigned int v22;
-  unsigned int v23;
-  unsigned int v24;
-  unsigned int v25;
-  __m128d v26;
-  uint32_t **j;
-  uint32_t *v28;
-  uint32_t **v29;
-  const char ****v30;
-  const char **v31;
-  const char **v32;
-  unsigned int v33;
-  const char **v34;
-  const char **v35;
-  const char *v36;
-  int v37;
-  bool v38;
-  int v39;
-  uint32_t *v40;
-  unsigned int v41;
-  __m128d v42;
-  unsigned int v43;
-  typedef const char ***_g4_t_v44;
-  typedef const char **_g4_t_v45;
-  typedef const char **_g4_t_v46;
-  typedef unsigned int _g4_t_v47;
-  typedef unsigned int _g4_t_v48;
-  typedef const char **_g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef glf::ReadWriteSpinLock::Self *_g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef uint32_t *_g4_t_v53;
-  typedef unsigned int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef volatile int32_t **_g4_t_v56;
-  typedef char **_g4_t_v57;
-  typedef char *_g4_t_v58;
-  typedef char _g4_t_s1[24];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v44)) > _g4_s0 ? (4u + sizeof(_g4_t_v44)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v45)) > _g4_s1 ? (8u + sizeof(_g4_t_v45)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v46)) > _g4_s2 ? (8u + sizeof(_g4_t_v46)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v47)) > _g4_s3 ? (12u + sizeof(_g4_t_v47)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v48)) > _g4_s4 ? (12u + sizeof(_g4_t_v48)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v49)) > _g4_s5 ? (20u + sizeof(_g4_t_v49)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v50)) > _g4_s6 ? (20u + sizeof(_g4_t_v50)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v51)) > _g4_s7 ? (24u + sizeof(_g4_t_v51)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v52)) > _g4_s8 ? (28u + sizeof(_g4_t_v52)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v53)) > _g4_s9 ? (28u + sizeof(_g4_t_v53)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v54)) > _g4_s10 ? (28u + sizeof(_g4_t_v54)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v55)) > _g4_s11 ? (32u + sizeof(_g4_t_v55)) : _g4_s11,
-    _g4_s13 = (40u + sizeof(_g4_t_v56)) > _g4_s12 ? (40u + sizeof(_g4_t_v56)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v57)) > _g4_s13 ? (56u + sizeof(_g4_t_v57)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v58)) > _g4_s14 ? (60u + sizeof(_g4_t_v58)) : _g4_s14,
-    _g4_s16 = (64u + sizeof(_g4_t_s1)) > _g4_s15 ? (64u + sizeof(_g4_t_s1)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 4u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 8u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 8u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 12u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 12u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 20u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 20u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 24u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 28u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 28u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 28u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 32u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 40u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 56u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 60u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 64u);
-
-  v55 = dword_20E1AD0;
-  if ( self == nullptr )
-    return nullptr;
-  if ( *(uint8_t *)self != 0 )
-  {
-    v58 = (char *)self;
-    *(uint32_t *)s1 = 0;
-    v51 = (glf::ReadWriteSpinLock::Self *)(dword_20E1AD0 + 24);
-    glf::ReadWriteSpinLock::readLockImpl((glf::ReadWriteSpinLock::Self *)(dword_20E1AD0 + 24), 0xFFFFFFFF);
-    v57 = &v58;
-    v3 = self;
-    v4 = 0;
-    for ( i = *(uint8_t *)self; *(uint8_t *)v3 != 0; LOBYTE(i) = *(uint8_t *)v3 )
-    {
-      v3 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)((char *)v3 + 1);
-      v4 ^= (char)i + (v4 << 6) - 1640531527 + (v4 >> 2);
-    }
-    sub_F21C70((int **)&v56, (uint32_t *)v55, v4, (const char ***)&v57);
-    v6 = v56;
-    if ( v56 != nullptr )
-    {
-      __sync_add_and_fetch(*v56, 1u);
-      v7 = *v6;
-      glf::ReadWriteSpinLock::readUnlock(v51);
-      return (int *)v7;
-    }
-    v7 = nullptr;
-    glf::ReadWriteSpinLock::readUnlock(v51);
-    if ( (uint8_t)(uintptr_t)(a3) == 0 )
-      return (int *)v7;
-    glf::ReadWriteSpinLock::writeLockImpl(v51, 0xFFFFFFFF);
-    v9 = s1;
-    if ( *(uint32_t *)s1 == 0 )
-      v9 = v58;
-    v10 = 0;
-    v11 = *v9;
-    if ( *v9 != 0 )
-    {
-      do
-      {
-        ++v9;
-        v12 = v11 + (v10 << 6) - 1640531527 + (v10 >> 2);
-        v11 = *v9;
-        v10 ^= v12;
-      }
-      while ( *v9 != 0 );
-      v13 = *(uint32_t *)(v55 + 4);
-      v14 = v55;
-      v52 = v10 % v13;
-    }
-    else
-    {
-      v14 = v55;
-      v52 = 0;
-      v13 = *(uint32_t *)(v55 + 4);
-    }
-    v15 = nullptr;
-    if ( *(uint32_t *)(v14 + 8) != 0 )
-    {
-      v16 = *(int **)(*(uint32_t *)(v14 + 20) + 4 * v52);
-      if ( v16 != nullptr )
-      {
-        v17 = *v16;
-        if ( v17 != 0 )
-          v15 = (const char ***)(v17 - 4);
-      }
-    }
-    if ( *(uint32_t *)s1 != 0 )
-    {
-      while ( v15 != nullptr )
-      {
-        v18 = (unsigned int)(uintptr_t)(v15[2]);
-        if ( v10 == v18 )
-        {
-          v31 = *v15;
-          if ( (*v15)[1] != nullptr )
-          {
-            v38 = v31 == (const char **)&v58;
-          }
-          else
-          {
-            v46 = *v15;
-            v48 = v13;
-            v39 = strcmp(s1, *v31);
-            v31 = v46;
-            v38 = v39 == 0;
-            v13 = v48;
-          }
-          if ( v38 )
-            goto LABEL_39;
-          v19 = v15[1];
-          if ( v19 == nullptr )
-            break;
-        }
-        else
-        {
-          if ( v18 % v13 != v52 )
-            break;
-          v19 = v15[1];
-          if ( v19 == nullptr )
-            break;
-        }
-        v15 = (const char ***)(v19 - 1);
-      }
-    }
-    else if ( v15 != nullptr )
-    {
-      v33 = (unsigned int)(uintptr_t)(v15[2]);
-      if ( v10 == v33 )
-        goto LABEL_46;
-LABEL_42:
-      if ( v33 % v13 == v52 )
-      {
-        while ( 1 )
-        {
-          v34 = v15[1];
-          if ( v34 == nullptr )
-            break;
-          v15 = (const char ***)(v34 - 1);
-          if ( v15 == nullptr )
-            break;
-          v33 = (unsigned int)(uintptr_t)(v15[2]);
-          if ( v10 != v33 )
-            goto LABEL_42;
-LABEL_46:
-          v35 = *v15;
-          if ( (*v15)[1] != nullptr )
-            v36 = (const char *)(v35 + 1);
-          else
-            v36 = *v35;
-          v45 = *v15;
-          v47 = v13;
-          v37 = strcmp(v58, v36);
-          v31 = v45;
-          v13 = v47;
-          if ( v37 == 0 )
-            goto LABEL_39;
-        }
-      }
-    }
-    v20 = (const char ***)sub_4EBDC0(0xCu);
-    v15 = v20;
-    if ( v20 != nullptr )
-    {
-      v20[1] = nullptr;
-      v20[2] = nullptr;
-      *v20 = (const char **)&v58;
-    }
-    v21 = v55;
-    v22 = *(uint32_t *)(v55 + 8);
-    v23 = v22 + 1;
-    if ( *(uint32_t *)(v55 + 20) != 0 )
-    {
-      if ( v23 > *(uint32_t *)(v55 + 16) )
-      {
-        v24 = (v22 >> 1) + v22;
-        if ( v24 >= v23 )
-          v23 = v24;
-        v25 = sub_F21AE0(v23, *(float *)(v55 + 12), g4_to_m128d(0));
-        v21 = v55;
-        if ( v25 != *(uint32_t *)(v55 + 4) )
-        {
-          sub_F21440(v55, v25, v26);
-          v49 = (const char **)v10;
-          v53 = (uint32_t *)(*(uint32_t *)(v55 + 20) + 4 * *(uint32_t *)(v55 + 4));
-          for ( j = (uint32_t **)v53; ; j = (uint32_t **)v28 )
-          {
-            v28 = *j;
-            if ( *j == nullptr )
-              break;
-            while ( 1 )
-            {
-              v29 = (uint32_t **)(*(uint32_t *)(v55 + 20) + 4 * (v28[1] % *(uint32_t *)(v55 + 4)));
-              if ( *v29 == nullptr )
-                break;
-              *v53 = *v28;
-              *v28 = **v29;
-              **v29 = (uint32_t)(uintptr_t)(v28);
-              v28 = (uint32_t *)*v53;
-              if ( *v53 == 0 )
-                goto LABEL_35;
-            }
-            v40 = v53;
-            v53 = v28;
-            *v29 = v40;
-          }
-LABEL_35:
-          v10 = (unsigned int)(uintptr_t)(v49);
-          v21 = v55;
-        }
-      }
-    }
-    else
-    {
-      v41 = sub_F21AE0(v23, *(float *)(v55 + 12), g4_to_m128d(0));
-      v43 = *(uint32_t *)(v55 + 4);
-      if ( v41 >= v43 )
-        v43 = v41;
-      sub_F21440(v55, v43, v42);
-      v21 = v55;
-    }
-    v15[2] = (const char **)v10;
-    v54 = *(uint32_t *)(v21 + 4);
-    v50 = *(uint32_t *)(v55 + 20);
-    v30 = (const char ****)(v50 + 4 * (v10 % v54));
-    if ( *v30 != nullptr )
-    {
-      v15[1] = **v30;
-      **v30 = (const char **)(v15 + 1);
-    }
-    else
-    {
-      v44 = (const char ***)(v50 + 4 * v54);
-      if ( *v44 != nullptr )
-        *(uint32_t *)(v50 + 4 * ((unsigned int)(uintptr_t)(*v44)[1] % v54)) = (uint32_t)(uintptr_t)(v15 + 1);
-      *v30 = v44;
-      v15[1] = *v44;
-      *v44 = (const char **)(v15 + 1);
-    }
-    ++*(uint32_t *)(v55 + 8);
-    glitch::core::detail::SSharedStringHeapEntry::commit(v15);
-    v31 = *v15;
-LABEL_39:
-    __sync_add_and_fetch((volatile int32_t *)v31, 1u);
-    v32 = *v15;
-    glf::ReadWriteSpinLock::writeUnlock(v51);
-    return (int *)v32;
-  }
-  else
-  {
-    __sync_add_and_fetch(&dword_20E1AD4, 1u);
-    return (int *)(&dword_20E1AD4);
-  }
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_f32860)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -15030,222 +14687,7 @@ unsigned int * glitch::core::IStatic3DTree::getTraversalStatistics(glitch::core:
 // ----------------------------------------------------------------------------
 int glitch::core::IStatic3DTree::intersect(int a1, float *a2, float *a3, char a4, int a5, float *a6)
 {
-  int result;
-  int v7;
-  float *v8;
-  float v9; // xmm2_4
-  float v10; // xmm1_4
-  float v11; // xmm0_4
-  float v12; // xmm3_4
-  float v13; // xmm3_4
-  float v14;
-  float v15; // xmm3_4
-  float v16; // xmm5_4
-  float v17;
-  float v18;
-  float v19; // xmm0_4
-  float v20; // xmm2_4
-  float v21; // xmm1_4
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  float v26; // xmm0_4
-  int v27;
-  int v28;
-  typedef int _g4_t_v29;
-  typedef float _g4_t_v30;
-  typedef float _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef float _g4_t_v33;
-  typedef float _g4_t_v34;
-  typedef float _g4_t_v35;
-  typedef float _g4_t_v36;
-  typedef float _g4_t_v37;
-  typedef float _g4_t_v38;
-  typedef float _g4_t_v39;
-  typedef float _g4_t_v40;
-  typedef float _g4_t_v41;
-  typedef uint32_t _g4_t_v42[199];
-  enum : size_t {
-    _g4_s0 = 928u,
-    _g4_s1 = (0u + sizeof(_g4_t_v29)) > _g4_s0 ? (0u + sizeof(_g4_t_v29)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v30)) > _g4_s1 ? (4u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v31)) > _g4_s2 ? (8u + sizeof(_g4_t_v31)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v32)) > _g4_s3 ? (12u + sizeof(_g4_t_v32)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v33)) > _g4_s4 ? (16u + sizeof(_g4_t_v33)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v34)) > _g4_s5 ? (20u + sizeof(_g4_t_v34)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v35)) > _g4_s6 ? (24u + sizeof(_g4_t_v35)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v36)) > _g4_s7 ? (32u + sizeof(_g4_t_v36)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v37)) > _g4_s8 ? (36u + sizeof(_g4_t_v37)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v38)) > _g4_s9 ? (40u + sizeof(_g4_t_v38)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v39)) > _g4_s10 ? (48u + sizeof(_g4_t_v39)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v40)) > _g4_s11 ? (52u + sizeof(_g4_t_v40)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v41)) > _g4_s12 ? (56u + sizeof(_g4_t_v41)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v42)) > _g4_s13 ? (64u + sizeof(_g4_t_v42)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 0u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 12u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 20u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 24u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 32u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 36u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 40u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 48u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 52u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 56u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 64u);
-
-  result = 0;
-  v7 = *(uint32_t *)(a1 + 32);
-  if ( *(uint32_t *)(a1 + 36) != v7 )
-  {
-    v8 = (float *)(a1 + 4);
-    if ( a6 != nullptr )
-      v8 = a6;
-    v9 = *a2;
-    v10 = a2[1];
-    v11 = a2[2];
-    v33 = *a2;
-    v34 = v10;
-    v35 = v11;
-    if ( a4 != 0 )
-    {
-      v15 = a3[2] - v11;
-      v16 = *a3 - v9;
-      v30 = 1.0;
-      v37 = a3[1] - v10;
-      v38 = v15;
-      v36 = v16;
-    }
-    else
-    {
-      v36 = *a3;
-      v37 = a3[1];
-      v38 = a3[2];
-      v30 = 3.4028235e38f;
-    }
-    v42[0] = v36 < 0.0;
-    if ( fabs(v36) <= 0.000001f )
-    {
-      result = 0;
-      if ( v33 < *v8 || v33 > v8[3] )
-        return result;
-      v17 = 3.4028235e38f;
-      if ( v36 < 0.0 )
-        v17 = -3.4028235e38f;
-      v39 = v17;
-      v31 = 0.0;
-    }
-    else
-    {
-      v12 = (float)(v8[3 * (v36 < 0.0)] - v33) * (float)(1.0 / v36);
-      v39 = 1.0 / v36;
-      v31 = fmaxf(v12, 0.0);
-      result = 0;
-      v30 = fminf((float)(v8[3 * (v36 >= 0.0)] - v33) * (float)(1.0 / v36), v30);
-      if ( v31 > v30 )
-        return result;
-    }
-    v42[1] = v37 < 0.0;
-    if ( fabs(v37) <= 0.000001f )
-    {
-      result = 0;
-      if ( v34 < v8[1] || v34 > v8[4] )
-        return result;
-      v18 = 3.4028235e38f;
-      if ( v37 < 0.0 )
-        v18 = -3.4028235e38f;
-      v40 = v18;
-    }
-    else
-    {
-      v13 = (float)(v8[3 * (v37 < 0.0) + 1] - v34) * (float)(1.0 / v37);
-      v40 = 1.0 / v37;
-      v31 = fmaxf(v13, v31);
-      result = 0;
-      v30 = fminf((float)(v8[3 * (v37 >= 0.0) + 1] - v34) * (float)(1.0 / v37), v30);
-      if ( v31 > v30 )
-        return result;
-    }
-    v42[2] = v38 < 0.0;
-    if ( fabs(v38) > 0.000001f )
-    {
-      v19 = (float)(v8[3 * (v38 < 0.0) + 2] - v35) * (float)(1.0 / v38);
-      v41 = 1.0 / v38;
-      v31 = fmaxf(v19, v31);
-      result = 0;
-      v30 = fminf((float)(v8[3 * (v38 >= 0.0) + 2] - v35) * (float)(1.0 / v38), v30);
-      if ( v31 > v30 )
-        return result;
-    }
-    else
-    {
-      result = 0;
-      if ( v35 < v8[2] || v35 > v8[5] )
-        return result;
-      v14 = 3.4028235e38f;
-      if ( v38 < 0.0 )
-        v14 = -3.4028235e38f;
-      v41 = v14;
-    }
-    v20 = v30;
-    v32 = 0;
-    v21 = v31;
-    while ( 1 )
-    {
-      while ( 1 )
-      {
-        v22 = *(uint32_t *)v7;
-        if ( (*(uint32_t *)v7 & 3) == 3 )
-          break;
-        while ( 1 )
-        {
-          ++**(uint32_t **)(a1 + 48);
-          v23 = *(uint32_t *)v7 & 3;
-          v24 = v42[v23];
-          v25 = v7 + 8 * (*(int *)v7 >> 2);
-          v26 = (float)(*(float *)(v7 + 4) - *(&v33 + v23)) * *(&v39 + v23);
-          v27 = 8 * (1 - v24);
-          v7 = v25 + v27;
-          if ( v21 > v26 )
-            break;
-          v7 = v25 + 8 * v24;
-          if ( v26 > v20 )
-            break;
-          v28 = v32++;
-          v29 = 3 * v28;
-          v28 *= 12;
-          *(float *)((char *)&v42[5] + v28) = v20;
-          v20 = v26;
-          *(float *)((char *)&v42[4] + v28) = v26;
-          *(uint32_t *)((char *)&v42[3] + v28) = v25 + v27;
-          v22 = *(uint32_t *)v7;
-          if ( (*(uint32_t *)v7 & 3) == 3 )
-            goto LABEL_35;
-        }
-      }
-LABEL_35:
-      if ( v22 != 3 )
-      {
-        ++*(uint32_t *)(*(uint32_t *)(a1 + 48) + 4);
-        *(uint32_t *)(*(uint32_t *)(a1 + 48) + 8) += *(int *)v7 >> 2;
-        if ( G4_VCALL<uint8_t>(a1, 12, *(uint32_t *)(v7 + 4), *(int *)v7 >> 2, &v33, &v36, fmaxf(v21 - *(float *)(a1 + 28), v31), fminf(v20 + *(float *)(a1 + 28), v30), a5, v29) != 0 )
-          return 1;
-      }
-      if ( v32 == 0 )
-        return 0;
-      --v32;
-      v21 = *(float *)&v42[3 * v32 + 4];
-      v20 = *(float *)&v42[3 * v32 + 5];
-      v7 = v42[3 * v32 + 3];
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_f34730)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -16413,7 +15855,7 @@ int glitch::core::CProcessBufferHeap::alloc(glitch::core::CProcessBufferHeap::Se
     glitch::core::CProcessBufferHeap::setSize(self, *((uint32_t *)self + 3), false);
   v2 = *((int **)self + 2);
   v3 = ((a2 + 3) >> 2) + 2;
-  if ( v3 <= (*((uint32_t *)self + 1) - (int)(uintptr_t)(v2)) >> 2 )
+  if ( v3 <= (int32_t)((*((uint32_t *)self + 1) - (int)(uintptr_t)(v2)) >> 2) )
   {
     *v2 = v3;
     v5 = *((uint32_t *)self + 2) + 4 * v3;
@@ -16616,7 +16058,7 @@ int glitch::core::getProcessBufferHeapAvailableMemory()
   int ProcessBufferHeap;
 
   ProcessBufferHeap = glitch::core::getProcessBufferHeap();
-  return 4 * ((*(uint32_t *)(ProcessBufferHeap + 4) - *(uint32_t *)(ProcessBufferHeap + 8)) >> 2) - 8;
+  return 4 * (((int32_t)(*(uint32_t *)(ProcessBufferHeap + 4) - *(uint32_t *)(ProcessBufferHeap + 8))) >> 2) - 8;
 }
 
 // ----------------------------------------------------------------------------
@@ -22569,7 +22011,7 @@ LABEL_76:
         if ( v167 == *((int **)v166 + 12) )
         {
           v255 = 4;
-          v176 = ((int)(uintptr_t)(v167) - *((uint32_t *)v166 + 10)) >> 2;
+          v176 = ((int32_t)((int)(uintptr_t)(v167) - *((uint32_t *)v166 + 10))) >> 2;
           if ( v176 != 0 )
           {
             v255 = 0xFFFFFFFC;
@@ -22581,7 +22023,7 @@ LABEL_76:
               v255 = v177;
             }
           }
-          v187 = ((int)(uintptr_t)(v167) - *((uint32_t *)v166 + 10)) >> 2;
+          v187 = ((int32_t)((int)(uintptr_t)(v167) - *((uint32_t *)v166 + 10))) >> 2;
           v178 = sub_4EBDC0(v255);
           v212 = v178 + 4;
           v179 = (int *)(v178 + 4 * v187);
@@ -22754,7 +22196,7 @@ g4_m128_lane<float>(v97, 0) =g4_m128_lane<float>(v96, 0) -g4_m128_lane<float>(v9
                 v108 = (int)(uintptr_t)(&v236[6 * (2 - n) + 23]);
                 do
                 {
-                  while ( *(uint32_t *)(v106 + 16) >= v107 )
+                  while ( (int32_t)*(uint32_t *)(v106 + 16) >= v107 )
                   {
                     v108 = v106;
                     v106 = *(uint32_t *)(v106 + 8);
@@ -22765,7 +22207,7 @@ g4_m128_lane<float>(v97, 0) =g4_m128_lane<float>(v96, 0) -g4_m128_lane<float>(v9
                 }
                 while ( v106 != 0 );
 LABEL_109:
-                if ( v105 != v108 && *(uint32_t *)(v108 + 16) <= v107 )
+                if ( v105 != v108 && (int32_t)*(uint32_t *)(v108 + 16) <= v107 )
                   v105 = v108;
               }
               v109 = *(uint32_t *)(v105 + 20);
@@ -22876,13 +22318,13 @@ LABEL_119:
                 v116 = *v206;
                 while ( 1 )
                 {
-                  while ( v116 > v114[4] )
+                  while ( v116 > (int32_t)v114[4] )
                   {
                     v114 = (uint32_t *)v114[3];
                     if ( v114 == nullptr )
                       goto LABEL_132;
                   }
-                  if ( v116 >= v114[4] )
+                  if ( v116 >= (int32_t)v114[4] )
                     break;
                   v115 = v114;
                   v114 = (uint32_t *)v114[2];
@@ -22899,7 +22341,7 @@ LABEL_132:
                 {
                   do
                   {
-                    while ( v116 < v156[4] )
+                    while ( v116 < (int32_t)v156[4] )
                     {
                       v115 = v156;
                       v156 = (uint32_t *)v156[2];
@@ -22918,7 +22360,7 @@ LABEL_199:
                   v157 = (uint32_t *)v114[2];
                   do
                   {
-                    if ( v116 <= v157[4] )
+                    if ( v116 <= (int32_t)v157[4] )
                     {
                       v115 = v157;
                       v157 = (uint32_t *)v157[2];
@@ -22969,13 +22411,13 @@ LABEL_133:
                 v123 = v206[1];
                 while ( 1 )
                 {
-                  while ( v122[4] < v123 )
+                  while ( (int32_t)v122[4] < v123 )
                   {
                     v122 = (uint32_t *)v122[3];
                     if ( v122 == nullptr )
                       goto LABEL_144;
                   }
-                  if ( v122[4] <= v123 )
+                  if ( (int32_t)v122[4] <= v123 )
                     break;
                   v121 = v122;
                   v122 = (uint32_t *)v122[2];
@@ -22992,7 +22434,7 @@ LABEL_144:
                 {
                   do
                   {
-                    while ( v158[4] > v123 )
+                    while ( (int32_t)v158[4] > v123 )
                     {
                       v121 = v158;
                       v158 = (uint32_t *)v158[2];
@@ -23011,7 +22453,7 @@ LABEL_211:
                   v159 = (uint32_t *)v122[2];
                   do
                   {
-                    if ( v159[4] >= v123 )
+                    if ( (int32_t)v159[4] >= v123 )
                     {
                       v121 = v159;
                       v159 = (uint32_t *)v159[2];
@@ -23130,7 +22572,7 @@ LABEL_151:
   v83[13] = 0.0;
   v138 = a1[1];
   v139 = *((uint32_t *)v138 + 10);
-  if ( *((uint32_t *)v138 + 11) - v139 > 3 )
+  if ( (int32_t)(*((uint32_t *)v138 + 11) - v139) > 3 )
   {
     v140 = 0;
     do
@@ -23141,10 +22583,10 @@ LABEL_151:
       v138 = a1[1];
       v139 = *((uint32_t *)v138 + 10);
     }
-    while ( v140 < (*((uint32_t *)v138 + 11) - v139) >> 2 );
+    while ( v140 < (int32_t)((*((uint32_t *)v138 + 11) - v139) >> 2) );
   }
   v142 = nullptr;
-  v42 = *((uint32_t *)v138 + 13) <= 1;
+  v42 = (int32_t)(*((uint32_t *)v138 + 13)) <= 1;
   v268 = 0;
   v269 = nullptr;
   v272 = 0;
@@ -23224,7 +22666,7 @@ LABEL_175:
         v142 = v269;
         v147 = a1[1];
       }
-      while ( *((uint32_t *)v147 + 13) > v254 );
+      while ( (int32_t)(*((uint32_t *)v147 + 13)) > v254 );
     }
   }
   g4_std::Rb_tree_int_pair_int_const_quick_a43f1c::M_erase(
@@ -24347,7 +23789,7 @@ int glitch::core::CQuickHull3D::buildPlanar(int a1, float *a2, float *a3, float 
     v110 = 0.0;
     v104 = 0;
     v23 = *(float **)(v21 + 160);
-    v24 = -1431655765 * ((*(uint32_t *)(v21 + 164) - (int)(uintptr_t)(v23)) >> 2);
+    v24 = -1431655765 * (((int32_t)(*(uint32_t *)(v21 + 164) - (int)(uintptr_t)(v23))) >> 2);
     goto LABEL_11;
   }
   v100 = ((715827883 * ((unsigned int)((char *)a3 - (char *)(a2 + 3)) >> 2)) & 0x3FFFFFFF) + 1;
@@ -24445,7 +23887,7 @@ LABEL_13:
   }
   v114 = 0;
   v34 = *(uint32_t *)(v21 + 172);
-  v35 = (*(uint32_t *)(v21 + 176) - v34) >> 2;
+  v35 = ((int32_t)(*(uint32_t *)(v21 + 176) - v34)) >> 2;
   if ( v104 > v35 )
   {
     g4_std::vector_int_SAllocator_int_memor_e19a78::M_fill_insert(
@@ -24462,7 +23904,7 @@ LABEL_13:
   }
   v114 = 0;
   v36 = *(uint32_t *)(v21 + 184);
-  v37 = (*(uint32_t *)(v21 + 188) - v36) >> 2;
+  v37 = ((int32_t)(*(uint32_t *)(v21 + 188) - v36)) >> 2;
   if ( v104 > v37 )
   {
     g4_std::vector_int_SAllocator_int_memor_e19a78::M_fill_insert(
@@ -24488,7 +23930,7 @@ LABEL_13:
   v38 = *(uint32_t **)(a1 + 4);
   memset(v120, 0, sizeof(v120));
   v105 = v38[49];
-  v39 = -1431655765 * ((v38[50] - v105) >> 2);
+  v39 = -1431655765 * (((int32_t)(v38[50] - v105)) >> 2);
   if ( v111 > v39 )
   {
     g4_std::vector_vector3d_float_SAllocato_a26dcf::M_fill_insert(
@@ -24653,7 +24095,7 @@ LABEL_13:
         v92 = (char *)v76;
         if ( v76 == (int *)v75[13] )
         {
-          v78 = ((int)(uintptr_t)(v76) - v75[11]) >> 2;
+          v78 = ((int32_t)((int)(uintptr_t)(v76) - v75[11])) >> 2;
           v97 = 4;
           v98 = v78;
           if ( v78 != 0 )
@@ -24731,7 +24173,7 @@ LABEL_13:
       while ( v112 != 0 );
     }
     v49 = 1;
-    *(uint32_t *)(*(uint32_t *)(v5 + 4) + 40) = (*(uint32_t *)(*(uint32_t *)(v5 + 4) + 48)
+    *(uint32_t *)(*(uint32_t *)(v5 + 4) + 40) = (int32_t)(*(uint32_t *)(*(uint32_t *)(v5 + 4) + 48)
                                            - *(uint32_t *)(*(uint32_t *)(v5 + 4) + 44)) >> 2;
     *(uint8_t *)(*(uint32_t *)(v5 + 4) + 136) = 1;
   }
@@ -26402,7 +25844,7 @@ LABEL_167:
                         if ( v509 == (int *)(uintptr_t)(v511 - 1) )
                         {
                           v291 = v512;
-                          if ( (unsigned int)(v504 - (((int)(uintptr_t)(v512) - LODWORD(v503)) >> 2)) <= 1 )
+                          if ( (unsigned int)(v504 - (((int32_t)((int)(uintptr_t)(v512) - LODWORD(v503))) >> 2)) <= 1 )
                           {
                             v478 = v512 - v508 + 1;
                             v418 = v512 - v508 + 2;
@@ -26486,13 +25928,13 @@ LABEL_167:
                             {
                               while ( 1 )
                               {
-                                while ( v237 > *((uint32_t *)v238 + 4) )
+                                while ( v237 > (int32_t)(*((uint32_t *)v238 + 4)) )
                                 {
                                   v238 = *((float **)v238 + 3);
                                   if ( v238 == nullptr )
                                     goto LABEL_189;
                                 }
-                                if ( v237 >= *((uint32_t *)v238 + 4) )
+                                if ( v237 >= (int32_t)(*((uint32_t *)v238 + 4)) )
                                   break;
                                 v239 = v238;
                                 v238 = *((float **)v238 + 2);
@@ -26510,7 +25952,7 @@ LABEL_189:
                               {
                                 do
                                 {
-                                  while ( v237 < *((uint32_t *)v281 + 4) )
+                                  while ( v237 < (int32_t)(*((uint32_t *)v281 + 4)) )
                                   {
                                     v239 = v281;
                                     v281 = *((float **)v281 + 2);
@@ -26526,7 +25968,7 @@ LABEL_262:
                               v239 = v238;
                               while ( v282 != nullptr )
                               {
-                                while ( v237 <= *((uint32_t *)v282 + 4) )
+                                while ( v237 <= (int32_t)(*((uint32_t *)v282 + 4)) )
                                 {
                                   v239 = v282;
                                   v282 = *((float **)v282 + 2);
@@ -27751,7 +27193,7 @@ void glitch::core::IStatic3DTree::split(int a1, float *a2, int a3, float *a4, in
   v126[1] = v11;
   v126[2] = v12;
   if ( v52
-    || (v13 = *((uint32_t *)a2 + 1), (a6 - a5) >> 2 <= *(uint32_t *)(v13 + 4))
+    || (v13 = *((uint32_t *)a2 + 1), (a6 - a5) >> 2 <= (int32_t)*(uint32_t *)(v13 + 4))
     || (v17 = a2[7]) > v10 && v17 > v11 && v17 > v12 )
   {
     glitch::core::IStatic3DTree::makeLeaf((uint32_t *)a1, (unsigned int *)a3, a5, a6, (a6 - a5) >> 2, a4, a7);
@@ -27898,7 +27340,7 @@ LABEL_27:
       v20 = a2;
       v13 = *((uint32_t *)a2 + 1);
     }
-    if ( (signed int)--v107 <= *(uint32_t *)(*((uint32_t *)a2 + 1) + 4) )
+    if ( (signed int)--v107 <= (int32_t)(*(uint32_t *)(*((uint32_t *)a2 + 1) + 4)) )
       goto LABEL_31;
     goto LABEL_26;
   }
@@ -27946,7 +27388,7 @@ LABEL_96:
       {
         if ( v86 == *(float *)v84 )
         {
-          if ( (v119 & 3) >= (*(uint32_t *)(v84 + 4) & 3) )
+          if ( (v119 & 3) >= ((int32_t)(*(uint32_t *)(v84 + 4) & 3)) )
           {
 LABEL_101:
             v83 += 8;
@@ -28125,7 +27567,7 @@ LABEL_31:
 LABEL_64:
   v115 = v101 + LODWORD(v103);
   v63 = a3 - *(uint32_t *)(a1 + 32);
-  v118 = ((*(uint32_t *)(a1 + 36) - 8 - a3) >> 3) + 1;
+  v118 = (((int32_t)(*(uint32_t *)(a1 + 36) - 8 - a3)) >> 3) + 1;
   *(uint32_t *)a3 = v105 | (4 * v118);
   *(float *)(a3 + 4) = v102;
   v64 = *(uint32_t *)(a1 + 44);
@@ -28267,7 +27709,7 @@ LABEL_121:
     (int)(uintptr_t)(v122),
     (int)(uintptr_t)(v76),
     a7 + 1,
-    LODWORD(a8),
+    COERCE_FLOAT(LODWORD(a8)),
     (float)((float)((float)v106 / (float)(v115 + v106)) * (float)(a9 - a8)) + a8);
   glitch::core::IStatic3DTree::split(
     a1,
@@ -28278,7 +27720,7 @@ LABEL_121:
     (int)(uintptr_t)(v79),
     a7 + 1,
     (float)((float)((float)v106 / (float)(v115 + v106)) * (float)(a9 - a8)) + a8,
-    LODWORD(a9));
+    COERCE_FLOAT(LODWORD(a9)));
   v90 = a2[10];
   if ( a9 != v90 && (a9 == 1.0 || (float)(a9 - v90) >= *(float *)(*((uint32_t *)a2 + 1) + 16)) )
   {
@@ -28512,7 +27954,7 @@ void glitch::core::IStatic3DTree::build(int a1, int a2, int a3, int a4, int a5)
       *(uint32_t *)(v5 + 16) = (uint32_t)(uintptr_t)(&v32[16 * v41]);
       *(uint32_t *)(v5 + 20) = (uint32_t)(uintptr_t)(&v32[32 * v41]);
       v33 = *(uint32_t *)(a1 + 32);
-      v34 = (*(uint32_t *)(a1 + 36) - v33) >> 3;
+      v34 = ((int32_t)(*(uint32_t *)(a1 + 36) - v33)) >> 3;
       if ( v34 != 0 )
       {
         if ( v34 > 1 )

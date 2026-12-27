@@ -719,7 +719,7 @@ LABEL_79:
           {
             obje = (void *)(uintptr_t)map_pair.key;
             v46 = sub_19048E0(v53);
-            if ( (int)(uintptr_t)(obje) >= *(uint32_t *)(v46 + 16) )
+            if ( (int)(uintptr_t)(obje) >= (int32_t)*(uint32_t *)(v46 + 16) )
               goto LABEL_80;
             if ( v53[3] != 0 )
             {
@@ -736,7 +736,7 @@ LABEL_79:
         objd = (void *)(uintptr_t)map_pair.key;
         v45 = sub_1904940(v53);
         v44 = v53;
-        if ( (int)(uintptr_t)(objd) > *(uint32_t *)(v45 + 16) )
+        if ( (int)(uintptr_t)(objd) > (int32_t)*(uint32_t *)(v45 + 16) )
         {
           if ( *(uint32_t *)(v45 + 12) != 0 )
           {

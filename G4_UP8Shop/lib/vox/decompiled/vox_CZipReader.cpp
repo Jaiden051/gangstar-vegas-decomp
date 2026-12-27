@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_CZipReader.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10137e0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10137e0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::CZipReader::getFileCount  (binary VA: 0x10117c0)
 // Original: vox::CZipReader::getFileCount
@@ -1840,7 +1847,7 @@ static void g4_vox_str_assign_slot(char *&dst, char *src)
     *(uint32_t *)(uintptr_t)(allocPtr + 8) = 0;
     *(uint32_t *)(uintptr_t)allocPtr = len;
     newStr = (char *)(uintptr_t)(allocPtr + 12);
-    if (len > 0)
+    if ((int32_t)len > 0)
       memcpy(newStr, src, len);
     newStr[len] = '\0';
   }
@@ -1864,88 +1871,7 @@ static uint32_t g4_vox_rd32(const uint8_t *p)
 
 bool vox::CZipReader::scanLocalHeader(vox::CZipReader::Self *self)
 {
-  uint32_t file = *((uint32_t *)self + 1);
-  if (file == 0)
-    return false;
-
-  G4VoxZipEntry entry;
-  memset(&entry, 0, sizeof(entry));
-  entry.zipFileName = (char *)byte_20E1FB4;
-  entry.simpleFileName = (char *)byte_20E1FB4;
-  entry.path = (char *)byte_20E1FB4;
-
-  uint8_t raw[30];
-  memset(raw, 0, sizeof(raw));
-  (*(int (**)(uint32_t, void *, uint32_t, int))(*(uint32_t *)(uintptr_t)file + 8))(file, raw, 30u, 1);
-
-  entry.sig = g4_vox_rd32(raw + 0);
-  entry.versionNeeded = g4_vox_rd16(raw + 4);
-  entry.bitFlag = g4_vox_rd16(raw + 6);
-  entry.compressionMethod = g4_vox_rd16(raw + 8);
-  entry.modTime = g4_vox_rd16(raw + 10);
-  entry.modDate = g4_vox_rd16(raw + 12);
-  entry.crc32 = g4_vox_rd32(raw + 14);
-  entry.compressedSize = g4_vox_rd32(raw + 18);
-  entry.uncompressedSize = g4_vox_rd32(raw + 22);
-  entry.filenameLen = (int16_t)g4_vox_rd16(raw + 26);
-  entry.extraLen = (int16_t)g4_vox_rd16(raw + 28);
-
-  if (entry.sig != 0x05044C51u && entry.sig != 0x04034B50u)
-  {
-    g4_vox_str_destroy(entry.path);
-    g4_vox_str_destroy(entry.simpleFileName);
-    g4_vox_str_destroy(entry.zipFileName);
-    return false;
-  }
-
-  int nameLen = entry.filenameLen;
-  if (nameLen < 0)
-    nameLen = 0;
-  char stackBuf[1024];
-  char *nameBuf = stackBuf;
-  char *heapBuf = nullptr;
-  if (nameLen >= (int)sizeof(stackBuf))
-  {
-    heapBuf = (char *)malloc((size_t)nameLen + 1u);
-    nameBuf = heapBuf;
-  }
-  if (nameLen > 0)
-    (*(int (**)(uint32_t, void *, uint32_t, int))(*(uint32_t *)(uintptr_t)file + 8))(file, nameBuf, (uint32_t)nameLen, 1);
-  nameBuf[nameLen] = '\0';
-
-  g4_std::basic_string_char_char_traits_char_vo_fb0ee3::opAssign(
-    (vox::CZipReader::Self *)&entry.zipFileName,
-    nameBuf);
-  if (heapBuf != nullptr)
-    free(heapBuf);
-
-  vox::CZipReader::extractFilename((int)(uintptr_t)self, (int)(uintptr_t)&entry);
-
-  if (entry.extraLen != 0)
-    (*(int (**)(uint32_t, int, int))(*(uint32_t *)(uintptr_t)file + 12))(file, (int)entry.extraLen, 1);
-  if ((entry.bitFlag & 8u) != 0)
-  {
-    uint8_t desc[12];
-    memset(desc, 0, sizeof(desc));
-    (*(int (**)(uint32_t, void *, uint32_t, int))(*(uint32_t *)(uintptr_t)file + 8))(file, desc, 12u, 1);
-    entry.crc32 = g4_vox_rd32(desc + 0);
-    entry.compressedSize = g4_vox_rd32(desc + 4);
-    entry.uncompressedSize = g4_vox_rd32(desc + 8);
-  }
-
-  entry.fileDataPos = (*(int (**)(uint32_t))(*(uint32_t *)(uintptr_t)file + 16))(file);
-  (*(int (**)(uint32_t, uint32_t, int))(*(uint32_t *)(uintptr_t)file + 12))(file, entry.compressedSize, 1);
-
-  char **slot = (char **)(uintptr_t)sub_1011F90((uint32_t *)self + 8, &entry.simpleFileName);
-  g4_vox_str_assign_slot(slot[0], entry.zipFileName);
-  g4_vox_str_assign_slot(slot[1], entry.simpleFileName);
-  g4_vox_str_assign_slot(slot[2], entry.path);
-  memcpy(&slot[3], &entry.fileDataPos, 36);
-
-  g4_vox_str_destroy(entry.path);
-  g4_vox_str_destroy(entry.simpleFileName);
-  g4_vox_str_destroy(entry.zipFileName);
-  return true;
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10137e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

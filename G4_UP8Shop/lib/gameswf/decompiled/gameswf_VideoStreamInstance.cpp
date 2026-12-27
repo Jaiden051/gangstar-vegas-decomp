@@ -10,7 +10,7 @@ int gameswf::VideoStreamInstance::clearRefs(gameswf::VideoStreamInstance::Self *
   int v2;
 
   v2 = *((uint32_t *)self + 55);
-  if ( v2 != 0 && *(uint32_t *)(v2 + 20) < a2 )
+  if ( v2 != 0 && (int32_t)*(uint32_t *)(v2 + 20) < a2 )
   {
     gameswf::RefCounted::dropRef(*((gameswf::RefCounted::Self **)self + 55));
     *((uint32_t *)self + 55) = 0;

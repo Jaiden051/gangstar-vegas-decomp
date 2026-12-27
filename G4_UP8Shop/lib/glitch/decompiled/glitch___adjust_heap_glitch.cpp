@@ -76,7 +76,7 @@ int g4_std::adjust_heap_SEvent_int_SEvent_a959a1(int a1, int a2, int a3, float a
     if ( a4 == *(float *)result )
       goto LABEL_22;
 LABEL_16:
-    for ( i = !v13 && !v14; i; i = (*(uint32_t *)(result + 4) & 3) < (a5 & 3) )
+    for ( i = !v13 && !v14; i; i = ((int32_t)(*(uint32_t *)(result + 4) & 3)) < (a5 & 3) )
     {
       v16 = *(float *)result;
       *(uint32_t *)(v6 + 8 * v20 + 4) = *(uint32_t *)(result + 4);

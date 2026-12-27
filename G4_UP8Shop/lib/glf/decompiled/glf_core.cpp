@@ -2,6 +2,20 @@
 #include "glf_core.h"
 #include <android/log.h>
 
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_c84040(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_c84040(void);
+extern "C" void g4r_c84ae0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_c73480(void);
@@ -1984,7 +1998,7 @@ int64_t glf::GetTicks()
   _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 8u);
 
   clock_gettime(1, &tp);
-  return (int64_t)((double)tp.tv_nsec * 0.001 + (double)tp.tv_sec * 1000000.0);
+  return (int64_t)((int64_t)((double)tp.tv_nsec * 0.001 + (double)tp.tv_sec * 1000000.0));
 }
 
 // ----------------------------------------------------------------------------
@@ -2420,56 +2434,7 @@ glf::core::CZipReader::Self * glf::core::CZipReader::Construct(
 
 int glf::core::CZipReader::scanLocalHeader(glf::core::CZipReader::Self *self)
 {
-  uint32_t stream = *((uint32_t *)self + 1);
-  if (stream == 0)
-    return 0;
-
-  G4GlfZipEntry entry;
-  memset(&entry, 0, sizeof(entry));
-  entry.zipFileName = (char *)&dword_213B814;
-  entry.simpleFileName = (char *)&dword_213B814;
-  entry.path = (char *)&dword_213B814;
-
-  (*(void (**)(uint32_t, void *, int))(*(uint32_t *)(uintptr_t)stream + 12))(stream, &entry.header, 30);
-  int result = 0;
-  if (entry.header.sig == 0x05044C51u || entry.header.sig == 0x04034B50u)
-  {
-    int nameLen = entry.header.filenameLen;
-    if (nameLen < 0)
-      nameLen = 0;
-    char stackBuf[1024];
-    char *nameBuf = stackBuf;
-    char *heapBuf = nullptr;
-    if (nameLen >= (int)sizeof(stackBuf))
-    {
-      heapBuf = (char *)malloc((size_t)nameLen + 1u);
-      nameBuf = heapBuf;
-    }
-    if (nameLen > 0)
-      (*(void (**)(uint32_t, char *, int))(*(uint32_t *)(uintptr_t)stream + 12))(stream, nameBuf, nameLen);
-    nameBuf[nameLen] = '\0';
-
-    g4_std_compat::string_assign((int)(uintptr_t)&entry.zipFileName, nameBuf, strlen(nameBuf));
-    if (heapBuf != nullptr)
-      free(heapBuf);
-
-    glf::core::CZipReader::extractFilename((int)(uintptr_t)self, (int)(uintptr_t)&entry.zipFileName);
-    if (entry.header.extraLen != 0)
-      (*(void (**)(uint32_t, int, int))(*(uint32_t *)(uintptr_t)stream + 60))(stream, (int)entry.header.extraLen, 1);
-    if ((entry.header.bitFlag & 8u) != 0)
-      (*(void (**)(uint32_t, void *, int))(*(uint32_t *)(uintptr_t)stream + 12))(stream, &entry.header.crc32, 12);
-
-    entry.fileDataPos = (*(int (**)(uint32_t))(*(uint32_t *)(uintptr_t)stream + 64))(stream);
-    (*(void (**)(uint32_t, uint32_t, int))(*(uint32_t *)(uintptr_t)stream + 60))(stream, entry.header.compressedSize, 1);
-
-    g4_glf_insert_entry(self, entry);
-    result = 1;
-  }
-
-  g4_glf_str_destroy(entry.path);
-  g4_glf_str_destroy(entry.simpleFileName);
-  g4_glf_str_destroy(entry.zipFileName);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c84040)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2690,36 +2655,7 @@ glf::core::CZipReader::Self * glf::core::CZipReader::ExportHeader(glf::core::CZi
 // ----------------------------------------------------------------------------
 int glf::core::CZipReader::ImportHeader(glf::core::CZipReader::Self *self, glf::IOStream::Self *a2)
 {
-  if (self == nullptr || a2 == nullptr)
-    return 0;
-
-  G4GlfZipEntry entry;
-  memset(&entry, 0, sizeof(entry));
-  entry.zipFileName = (char *)&dword_213B814;
-  entry.simpleFileName = (char *)&dword_213B814;
-  entry.path = (char *)&dword_213B814;
-
-  int32_t fileCount = 0;
-  G4_VCALL<void>(a2, 12, &fileCount, 4);
-  for (int32_t i = 0; i < fileCount; ++i)
-  {
-    int32_t nameLen = 0;
-    G4_VCALL<void>(a2, 12, &nameLen, 4);
-    if (nameLen < 0 || nameLen > 1023)
-      break;
-    G4_VCALL<void>(a2, 12, byte_20DEE20, nameLen);
-    byte_20DEE20[nameLen] = 0;
-    g4_std_compat::string_assign((int)(uintptr_t)&entry.zipFileName, byte_20DEE20, strlen((const char *)byte_20DEE20));
-    G4_VCALL<void>(a2, 12, &entry.fileDataPos, 4);
-    G4_VCALL<void>(a2, 12, &entry.header, 30);
-    glf::core::CZipReader::extractFilename((int)(uintptr_t)self, (int)(uintptr_t)&entry.zipFileName);
-    g4_glf_insert_entry(self, entry);
-  }
-
-  g4_glf_str_destroy(entry.path);
-  g4_glf_str_destroy(entry.simpleFileName);
-  g4_glf_str_destroy(entry.zipFileName);
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c84ae0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3270,7 +3206,7 @@ glf::core::FromVoxLinAlloc::Self * glf::core::FromVoxLinAlloc::AddSize(glf::core
   glf::core::FromVoxLinAlloc::Self *result;
 
   result = self;
-  if ( *((uint32_t *)self + 3) < a3 )
+  if ( (int32_t)(*((uint32_t *)self + 3)) < a3 )
     *((uint32_t *)self + 3) = a3;
   *((uint32_t *)self + 2) = a2 + ((*((uint32_t *)self + 2) - 1) | (a3 - 1)) + 1;
   return result;

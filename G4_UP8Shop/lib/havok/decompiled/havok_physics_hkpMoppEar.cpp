@@ -366,7 +366,7 @@ LABEL_62:
         case 39:
         case 40:
           result += 1073741786;
-          if ( a2[result + 4] >= (int)(uint8_t)v38 || a2[result] < (int)(uint8_t)v5 )
+          if ( (int32_t)a2[result + 4] >= (int)(uint8_t)v38 || (int32_t)a2[result] < (int)(uint8_t)v5 )
             return result;
           v4 = (uint8_t)(uintptr_t)v37;
           v5 = a3[4];
@@ -380,10 +380,10 @@ LABEL_62:
         case 43:
           v11 = 4 * result - 164;
           result = (a3[5] << 8) + (a3[4] << 16) + a3[6];
-          if ( *(uint32_t *)(a1 + v11 + 32) > result )
+          if ( (int32_t)*(uint32_t *)(a1 + v11 + 32) > result )
             return result;
           result = (uint8_t)(uintptr_t)v37 + ((uint8_t)v5 << 16) + ((uint8_t)v38 << 8);
-          if ( *(uint32_t *)(a1 + v11 + 16) < result )
+          if ( (int32_t)*(uint32_t *)(a1 + v11 + 16) < result )
             return result;
           v4 = a3[7];
           v5 = a3[8];

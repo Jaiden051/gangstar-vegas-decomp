@@ -1,6 +1,21 @@
 #include "Core/Utils/DecompTypes.h"
 #include "oi_core.h"
 
+
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1540ea0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_153c460(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_153c7b0(void);
@@ -618,7 +633,7 @@ int oi::ItemPrice::Clear(oi::ItemPrice::Self *self)
   g4_std::string::assign_str((char *)self + 4, &v3);
   result = (int)(uintptr_t)(v3);
   v2 = v3 - 3;
-  if ( v3 - 3 != dword_213B808 && __sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v3 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v3 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 10) = 0;
   *(uint64_t *)((char *)self + 12) = 0;
@@ -664,149 +679,7 @@ int oi::ItemPrice::ToJsonString(int a1, int a2)
 // ----------------------------------------------------------------------------
 int oi::ItemPrice::write(oi::ItemPrice::Self *self, glwebtools::JsonWriter::Self *a2)
 {
-  int v2;
-  int v3;
-  void *v4;
-  void *v5;
-  char isObject;
-  double *v7;
-  int v8;
-  void *v9;
-  void *v10;
-  glwebtools::Json::Value::Self *Root;
-  glwebtools::Json::Value::Self *v13;
-  glwebtools::Json::Value::Self *v14;
-  glwebtools::Json::Value::Self *v15;
-  const glwebtools::Json::Value::Self *v16;
-  glwebtools::Json::Value::Self *v17;
-  glwebtools::Json::Value::Self *v18;
-  typedef double *_g4_t_v19;
-  typedef double *_g4_t_v20;
-  typedef const glwebtools::Json::Value::Self *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef double *_g4_t_v26;
-  typedef int _g4_t_v27[4];
-  typedef int _g4_t_v28[3];
-  typedef uint8_t _g4_t_v29[16];
-  typedef uint8_t _g4_t_v30[16];
-  typedef uint8_t _g4_t_v31[32];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v19)) > _g4_s0 ? (12u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v20)) > _g4_s1 ? (12u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (30u + sizeof(_g4_t_v22)) > _g4_s3 ? (30u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v23)) > _g4_s4 ? (36u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v24)) > _g4_s5 ? (40u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v25)) > _g4_s6 ? (52u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v26)) > _g4_s7 ? (56u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v27)) > _g4_s8 ? (68u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v28)) > _g4_s9 ? (84u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (96u + sizeof(_g4_t_v29)) > _g4_s10 ? (96u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (112u + sizeof(_g4_t_v30)) > _g4_s11 ? (112u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (128u + sizeof(_g4_t_v31)) > _g4_s12 ? (128u + sizeof(_g4_t_v31)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 30u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 52u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 56u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 68u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 84u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 96u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 112u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 128u);
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "currency", (int)(uintptr_t)(&v22));
-  v24 = (char *)self + 4;
-  g4_std::string::construct_copy(v27, &v23);
-  v2 = (int)(uintptr_t)(v24);
-  v27[1] = (int)(uintptr_t)(v24);
-  if ( v24[6] != 0 )
-  {
-    if ( (uint8_t)glwebtools::JsonWriter::isObject(a2) == 0 )
-    {
-      glwebtools::Json::Value::Construct((int)(uintptr_t)(v29), (uint32_t *)(uintptr_t)7);  // objectValue
-      Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-      glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v29);
-      glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v29);
-    }
-    glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v31);
-    v3 = -2147483646;
-    if ( *(uint8_t *)(v2 + 6) != 0 )
-      v3 = glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v31, v2);
-    if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v3) )
-    {
-      v16 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v31);
-      v17 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-      v18 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v17, (char **)v27);
-      glwebtools::Json::Value::opAssign(v18, v16);
-    }
-    glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v31);
-  }
-  v4 = (void *)(v27[0] - 12);
-  if ( (uint32_t *)(v27[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v27[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  v5 = (void *)(v23 - 12);
-  if ( (uint32_t *)(v23 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "price", (int)(uintptr_t)(&v22) + 1);
-  v26 = (double *)((char *)self + 12);
-  g4_std::string::construct_copy(v28, &v25);
-  v28[1] = (int)(uintptr_t)(v26);
-  if ( *((uint8_t *)v26 + 10) != 0 )
-  {
-    v19 = v26;
-    isObject = glwebtools::JsonWriter::isObject(a2);
-    v7 = v19;
-    if ( isObject == 0 )
-    {
-      glwebtools::Json::Value::Construct((int)(uintptr_t)(v30), (uint32_t *)(uintptr_t)7);  // objectValue
-      v15 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-      glwebtools::Json::Value::opAssign(v15, (const glwebtools::Json::Value::Self *)v30);
-      glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v30);
-      v7 = v19;
-    }
-    v20 = v7;
-    glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v31);
-    v8 = -2147483646;
-    if ( *((uint8_t *)v20 + 10) != 0 )
-      v8 = glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v31, *v20);
-    if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v8) )
-    {
-      v21 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v31);
-      v13 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-      v14 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v13, (char **)v28);
-      glwebtools::Json::Value::opAssign(v14, v21);
-    }
-    glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v31);
-  }
-  v9 = (void *)(v28[0] - 12);
-  if ( (uint32_t *)(v28[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v28[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  v10 = (void *)(v25 - 12);
-  if ( (uint32_t *)(v25 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v25 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_153c460)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -970,7 +843,7 @@ int oi::ItemPrice::totalSize(oi::ItemPrice::Self *self)
 // ----------------------------------------------------------------------------
 int oi::ItemPriceArray::Size(oi::ItemPriceArray::Self *self)
 {
-  return -1431655765 * ((*((uint32_t *)self + 2) - *((uint32_t *)self + 1)) >> 3);
+  return -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - *((uint32_t *)self + 1))) >> 3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1014,7 +887,7 @@ int oi::ItemPriceArray::GetCurrency(oi::ItemPriceArray::Self *self, unsigned int
 
   v2 = *((uint32_t *)self + 1);
   result = 0;
-  if ( a2 < -1431655765 * ((*((uint32_t *)self + 2) - v2) >> 3) )
+  if ( a2 < -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v2)) >> 3) )
     return oi::ItemPrice::GetCurrency((oi::ItemPrice::Self *)(v2 + 24 * a2));
   return result;
 }
@@ -1030,7 +903,7 @@ long double oi::ItemPriceArray::GetPrice(oi::ItemPriceArray::Self *self, unsigne
 
   result = 0.0;
   v3 = *((uint32_t *)self + 1);
-  if ( a2 < -1431655765 * ((*((uint32_t *)self + 2) - v3) >> 3) )
+  if ( a2 < -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 3) )
     return oi::ItemPrice::GetPrice((oi::ItemPrice::Self *)(v3 + 24 * a2));
   return result;
 }
@@ -1054,7 +927,7 @@ long double oi::ItemPriceArray::GetPrice(int a1, char **a2)
   if ( *a2 != nullptr )
   {
     v4 = *(uint32_t *)(a1 + 4);
-    if ( -1431655765 * ((*(uint32_t *)(a1 + 8) - v4) >> 3) != 0 )
+    if ( -1431655765 * (((int32_t)(*(uint32_t *)(a1 + 8) - v4)) >> 3) != 0 )
     {
       v5 = 0;
       v6 = 0;
@@ -1067,7 +940,7 @@ long double oi::ItemPriceArray::GetPrice(int a1, char **a2)
         v4 = *(uint32_t *)(a1 + 4);
         ++v6;
         v5 += 24;
-        if ( v6 >= -1431655765 * ((*(uint32_t *)(a1 + 8) - v4) >> 3) )
+        if ( v6 >= -1431655765 * (((int32_t)(*(uint32_t *)(a1 + 8) - v4)) >> 3) )
           break;
         v3 = *a2;
       }
@@ -1110,7 +983,7 @@ int oi::ItemPriceArray::totalSize(oi::ItemPriceArray::Self *self)
 
   v7 = 0;
   v1 = *((uint32_t *)self + 1);
-  if ( -1431655765 * ((*((uint32_t *)self + 2) - v1) >> 3) != 0 )
+  if ( -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v1)) >> 3) != 0 )
   {
     v2 = 0;
     v3 = 0;
@@ -1123,7 +996,7 @@ int oi::ItemPriceArray::totalSize(oi::ItemPriceArray::Self *self)
       v1 = *((uint32_t *)self + 1);
       v7 += v4;
     }
-    while ( v3 < -1431655765 * ((*((uint32_t *)self + 2) - v1) >> 3) );
+    while ( v3 < -1431655765 * (((int32_t)(*((uint32_t *)self + 2) - v1)) >> 3) );
   }
   return v7;
 }
@@ -1450,14 +1323,14 @@ int oi::PromotionOI::Clear(oi::PromotionOI::Self *self)
   v4 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v4);
   v1 = v4 - 3;
-  if ( v4 - 3 != dword_213B808 && __sync_fetch_and_add(v4 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v4 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v4 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   *((uint8_t *)self + 10) = 0;
   v5 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 12, &v5);
   result = (int)(uintptr_t)(v5);
   v3 = v5 - 3;
-  if ( v5 - 3 != dword_213B808 && __sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v5 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   *((uint8_t *)self + 18) = 0;
   return result;
@@ -1693,7 +1566,7 @@ int oi::StoreOfflineItem::write()
 // ----------------------------------------------------------------------------
 int oi::StoreOfflineItemArray::GetItemCount(oi::StoreOfflineItemArray::Self *self)
 {
-  return -286331153 * ((*((uint32_t *)self + 2) - *((uint32_t *)self + 1)) >> 2);
+  return -286331153 * (((int32_t)(*((uint32_t *)self + 2) - *((uint32_t *)self + 1))) >> 2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1907,7 +1780,7 @@ uint32_t * oi::StoreOfflineItem::Clear(oi::StoreOfflineItem::Self *self)
   v8 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v8);
   v1 = v8 - 3;
-  if ( v8 - 3 != dword_213B808 && __sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v8 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v8 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   v2 = *((uint32_t **)self + 8);
   v3 = *((uint32_t **)self + 9);
@@ -2002,7 +1875,7 @@ int oi::StoreOfflineItemArray::GetItem(int a1, char **a2)
     return 0;
   v3 = *(uint32_t *)(a1 + 4);
   result = 0;
-  if ( -286331153 * ((*(uint32_t *)(a1 + 8) - v3) >> 2) != 0 )
+  if ( -286331153 * (((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) != 0 )
   {
     v5 = 0;
     v6 = 0;
@@ -2015,7 +1888,7 @@ int oi::StoreOfflineItemArray::GetItem(int a1, char **a2)
       v3 = *(uint32_t *)(a1 + 4);
       ++v6;
       v5 += 60;
-      if ( v6 >= -286331153 * ((*(uint32_t *)(a1 + 8) - v3) >> 2) )
+      if ( v6 >= -286331153 * (((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) )
         return 0;
       v2 = *a2;
     }
@@ -2075,7 +1948,7 @@ bool oi::StoreOfflineItem::HasAmountPromotion(oi::StoreOfflineItem::Self *self)
   {
     v2 = *((uint32_t *)self + 5);
     if ( v2 > 0 )
-      return *((uint32_t *)self + 3) > v2;
+      return (int32_t)(*((uint32_t *)self + 3)) > v2;
   }
   return result;
 }
@@ -2206,7 +2079,7 @@ int oi::StoreOfflineItem::GetCategory(oi::StoreOfflineItem::Self *self, unsigned
 
   v2 = *((uint32_t *)self + 8);
   result = 0;
-  if ( a2 < (*((uint32_t *)self + 9) - v2) >> 2 )
+  if ( a2 < ((int32_t)(*((uint32_t *)self + 9) - v2)) >> 2 )
     return *(uint32_t *)(v2 + 4 * a2);
   return result;
 }
@@ -2528,7 +2401,7 @@ int oi::StoreOfflineItemArray::totalSize(oi::StoreOfflineItemArray::Self *self)
 
   v7 = 0;
   v1 = *((uint32_t *)self + 1);
-  if ( -286331153 * ((*((uint32_t *)self + 2) - v1) >> 2) != 0 )
+  if ( -286331153 * (((int32_t)(*((uint32_t *)self + 2) - v1)) >> 2) != 0 )
   {
     v2 = 0;
     v3 = 0;
@@ -2541,7 +2414,7 @@ int oi::StoreOfflineItemArray::totalSize(oi::StoreOfflineItemArray::Self *self)
       v1 = *((uint32_t *)self + 1);
       v7 += v4;
     }
-    while ( v3 < -286331153 * ((*((uint32_t *)self + 2) - v1) >> 2) );
+    while ( v3 < -286331153 * (((int32_t)(*((uint32_t *)self + 2) - v1)) >> 2) );
   }
   return v7;
 }
@@ -3236,15 +3109,15 @@ char * oi::StoreOfflineItemArray::read(oi::StoreOfflineItemArray::Self *self, co
       if ( v8 == *((const oi::StoreOfflineItem::Self **)v2 + 3) )
       {
         v30 = 60;
-        v13 = -286331153 * (((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1)) >> 2);
+        v13 = -286331153 * (((int32_t)((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1))) >> 2);
         if ( v13 != 0 )
         {
-          if ( v13 > 2 * v13 || (unsigned int)(-572662306 * (((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1)) >> 2)) > 0x4444444 )
+          if ( v13 > 2 * v13 || (unsigned int)(-572662306 * (((int32_t)((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1))) >> 2)) > 0x4444444 )
             v30 = -16;
           else
-            v30 = 8 * (((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1)) >> 2);
+            v30 = 8 * (((int32_t)((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1))) >> 2);
         }
-        v24 = (char *)(-286331153 * (((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1)) >> 2));
+        v24 = (char *)(-286331153 * (((int32_t)((int)(uintptr_t)(v8) - *((uint32_t *)v2 + 1))) >> 2));
         v26 = (oi::StoreOfflineItem::Self *)sub_4EBE70(v30, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
         v27 = (oi::StoreOfflineItem::Self *)((char *)v26 + 60);
         if ( (oi::StoreOfflineItem::Self *)((char *)v26 + 60 * (uint32_t)(uintptr_t)(v24)) != nullptr )
@@ -3420,7 +3293,7 @@ int oi::StoreOfflineItem::Construct(oi::StoreOfflineItem::Self *self, const oi::
   v40 = nullptr;
   *((uint32_t *)self + 9) = v5;
   *((uint32_t *)self + 11) = (uint32_t)(uintptr_t)(&off_2096828);
-  v10 = (*((uint32_t *)v3 + 13) - *((uint32_t *)v3 + 12)) >> 2;
+  v10 = ((int32_t)(*((uint32_t *)v3 + 13) - *((uint32_t *)v3 + 12))) >> 2;
   *((uint32_t *)self + 12) = 0;
   *((uint32_t *)self + 13) = 0;
   *((uint32_t *)self + 14) = 0;
@@ -3499,7 +3372,7 @@ int oi::StoreOfflineItem::Construct(oi::StoreOfflineItem::Self *self, const oi::
         *(uint32_t *)&v37[v35 + 4] = v19;
         v22 = v39 - (char *)v40;
         *((uint32_t *)v39 + 9) = (uint32_t)(uintptr_t)(&off_2096728);
-        result = (*(uint32_t *)(v36 + 44) - *(uint32_t *)(v36 + 40)) >> 3;
+        result = ((int32_t)(*(uint32_t *)(v36 + 44) - *(uint32_t *)(v36 + 40))) >> 3;
         v38 = (char *)v40 + 40;
         v23 = (char *)v40 + 40;
         *((uint32_t *)v39 + 10) = 0;
@@ -3560,724 +3433,7 @@ int oi::StoreOfflineItem::Construct(oi::StoreOfflineItem::Self *self, const oi::
 // ----------------------------------------------------------------------------
 oi::StoreOfflineItem::Self * oi::StoreOfflineItem::opAssign(oi::StoreOfflineItem::Self *self, const oi::StoreOfflineItem::Self *a2)
 {
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v2;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v3;
-  unsigned int v4;
-  char *v5;
-  char *v6;
-  int v7;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v8;
-  int v9;
-  uint32_t *v10;
-  oi::StoreOfflineItem::Self *v11;
-  int v12;
-  int v13;
-  char *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  char *v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int *v31;
-  int *v32;
-  int v33;
-  oi::StoreOfflineItem::Self *v34;
-  int v35;
-  unsigned int v37;
-  int v38;
-  unsigned int v39;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v40;
-  int v41;
-  uint8_t *v42;
-  char *v43;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v44;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v45;
-  int v46;
-  int v47;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v48;
-  uint32_t *v49;
-  uint32_t *v50;
-  uint32_t *v51;
-  uint8_t *v52;
-  char *v53;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v54;
-  std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *v55;
-  uint32_t *v56;
-  int v57;
-  char *v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  char *v64;
-  int v65;
-  uint32_t *v66;
-  int v67;
-  int v68;
-  int v69;
-  int v70;
-  int v71;
-  typedef size_t _g4_t_v72;
-  typedef size_t _g4_t_v73;
-  typedef size_t _g4_t_v74;
-  typedef size_t _g4_t_v75;
-  typedef std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *_g4_t_v76;
-  typedef std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *_g4_t_v77;
-  typedef std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *_g4_t_v78;
-  typedef std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *_g4_t_v79;
-  typedef std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *_g4_t_v80;
-  typedef int _g4_t_v81;
-  typedef int _g4_t_v82;
-  typedef std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *_g4_t_v83;
-  typedef int _g4_t_v84;
-  typedef int _g4_t_v85;
-  typedef int _g4_t_v86;
-  typedef int _g4_t_v87;
-  typedef int _g4_t_v88;
-  typedef int _g4_t_v89;
-  typedef int _g4_t_v90;
-  typedef int _g4_t_v91;
-  typedef int _g4_t_v92;
-  typedef int _g4_t_v93;
-  typedef int _g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef int _g4_t_v96;
-  typedef int _g4_t_v97;
-  typedef int _g4_t_v98;
-  typedef char *_g4_t_v99;
-  typedef int _g4_t_v100;
-  typedef char *_g4_t_v101;
-  typedef char *_g4_t_v102;
-  typedef int _g4_t_v103;
-  typedef unsigned int _g4_t_v104;
-  typedef int _g4_t_v105;
-  typedef int _g4_t_v106;
-  typedef uint32_t *_g4_t_v107;
-  typedef uint32_t *_g4_t_v108;
-  typedef uint32_t *_g4_t_v109;
-  typedef char *_g4_t_v110;
-  typedef int _g4_t_v111;
-  typedef char *_g4_t_v112;
-  typedef int _g4_t_v113;
-  typedef unsigned int _g4_t_v114;
-  typedef int _g4_t_v115;
-  typedef int _g4_t_v116;
-  typedef size_t _g4_t_v117;
-  typedef char _g4_t_v118;
-  typedef char _g4_t_v119;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v72)) > _g4_s0 ? (0u + sizeof(_g4_t_v72)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v73)) > _g4_s1 ? (0u + sizeof(_g4_t_v73)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v74)) > _g4_s2 ? (0u + sizeof(_g4_t_v74)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v75)) > _g4_s3 ? (0u + sizeof(_g4_t_v75)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v76)) > _g4_s4 ? (4u + sizeof(_g4_t_v76)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v77)) > _g4_s5 ? (4u + sizeof(_g4_t_v77)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v78)) > _g4_s6 ? (4u + sizeof(_g4_t_v78)) : _g4_s6,
-    _g4_s8 = (4u + sizeof(_g4_t_v79)) > _g4_s7 ? (4u + sizeof(_g4_t_v79)) : _g4_s7,
-    _g4_s9 = (4u + sizeof(_g4_t_v80)) > _g4_s8 ? (4u + sizeof(_g4_t_v80)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v81)) > _g4_s9 ? (52u + sizeof(_g4_t_v81)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v82)) > _g4_s10 ? (52u + sizeof(_g4_t_v82)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v83)) > _g4_s11 ? (52u + sizeof(_g4_t_v83)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v84)) > _g4_s12 ? (52u + sizeof(_g4_t_v84)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v85)) > _g4_s13 ? (52u + sizeof(_g4_t_v85)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v86)) > _g4_s14 ? (56u + sizeof(_g4_t_v86)) : _g4_s14,
-    _g4_s16 = (56u + sizeof(_g4_t_v87)) > _g4_s15 ? (56u + sizeof(_g4_t_v87)) : _g4_s15,
-    _g4_s17 = (56u + sizeof(_g4_t_v88)) > _g4_s16 ? (56u + sizeof(_g4_t_v88)) : _g4_s16,
-    _g4_s18 = (56u + sizeof(_g4_t_v89)) > _g4_s17 ? (56u + sizeof(_g4_t_v89)) : _g4_s17,
-    _g4_s19 = (56u + sizeof(_g4_t_v90)) > _g4_s18 ? (56u + sizeof(_g4_t_v90)) : _g4_s18,
-    _g4_s20 = (56u + sizeof(_g4_t_v91)) > _g4_s19 ? (56u + sizeof(_g4_t_v91)) : _g4_s19,
-    _g4_s21 = (56u + sizeof(_g4_t_v92)) > _g4_s20 ? (56u + sizeof(_g4_t_v92)) : _g4_s20,
-    _g4_s22 = (60u + sizeof(_g4_t_v93)) > _g4_s21 ? (60u + sizeof(_g4_t_v93)) : _g4_s21,
-    _g4_s23 = (64u + sizeof(_g4_t_v94)) > _g4_s22 ? (64u + sizeof(_g4_t_v94)) : _g4_s22,
-    _g4_s24 = (64u + sizeof(_g4_t_v95)) > _g4_s23 ? (64u + sizeof(_g4_t_v95)) : _g4_s23,
-    _g4_s25 = (64u + sizeof(_g4_t_v96)) > _g4_s24 ? (64u + sizeof(_g4_t_v96)) : _g4_s24,
-    _g4_s26 = (64u + sizeof(_g4_t_v97)) > _g4_s25 ? (64u + sizeof(_g4_t_v97)) : _g4_s25,
-    _g4_s27 = (72u + sizeof(_g4_t_v98)) > _g4_s26 ? (72u + sizeof(_g4_t_v98)) : _g4_s26,
-    _g4_s28 = (72u + sizeof(_g4_t_v99)) > _g4_s27 ? (72u + sizeof(_g4_t_v99)) : _g4_s27,
-    _g4_s29 = (72u + sizeof(_g4_t_v100)) > _g4_s28 ? (72u + sizeof(_g4_t_v100)) : _g4_s28,
-    _g4_s30 = (72u + sizeof(_g4_t_v101)) > _g4_s29 ? (72u + sizeof(_g4_t_v101)) : _g4_s29,
-    _g4_s31 = (76u + sizeof(_g4_t_v102)) > _g4_s30 ? (76u + sizeof(_g4_t_v102)) : _g4_s30,
-    _g4_s32 = (76u + sizeof(_g4_t_v103)) > _g4_s31 ? (76u + sizeof(_g4_t_v103)) : _g4_s31,
-    _g4_s33 = (76u + sizeof(_g4_t_v104)) > _g4_s32 ? (76u + sizeof(_g4_t_v104)) : _g4_s32,
-    _g4_s34 = (80u + sizeof(_g4_t_v105)) > _g4_s33 ? (80u + sizeof(_g4_t_v105)) : _g4_s33,
-    _g4_s35 = (80u + sizeof(_g4_t_v106)) > _g4_s34 ? (80u + sizeof(_g4_t_v106)) : _g4_s34,
-    _g4_s36 = (80u + sizeof(_g4_t_v107)) > _g4_s35 ? (80u + sizeof(_g4_t_v107)) : _g4_s35,
-    _g4_s37 = (80u + sizeof(_g4_t_v108)) > _g4_s36 ? (80u + sizeof(_g4_t_v108)) : _g4_s36,
-    _g4_s38 = (84u + sizeof(_g4_t_v109)) > _g4_s37 ? (84u + sizeof(_g4_t_v109)) : _g4_s37,
-    _g4_s39 = (84u + sizeof(_g4_t_v110)) > _g4_s38 ? (84u + sizeof(_g4_t_v110)) : _g4_s38,
-    _g4_s40 = (88u + sizeof(_g4_t_v111)) > _g4_s39 ? (88u + sizeof(_g4_t_v111)) : _g4_s39,
-    _g4_s41 = (88u + sizeof(_g4_t_v112)) > _g4_s40 ? (88u + sizeof(_g4_t_v112)) : _g4_s40,
-    _g4_s42 = (92u + sizeof(_g4_t_v113)) > _g4_s41 ? (92u + sizeof(_g4_t_v113)) : _g4_s41,
-    _g4_s43 = (96u + sizeof(_g4_t_v114)) > _g4_s42 ? (96u + sizeof(_g4_t_v114)) : _g4_s42,
-    _g4_s44 = (100u + sizeof(_g4_t_v115)) > _g4_s43 ? (100u + sizeof(_g4_t_v115)) : _g4_s43,
-    _g4_s45 = (104u + sizeof(_g4_t_v116)) > _g4_s44 ? (104u + sizeof(_g4_t_v116)) : _g4_s44,
-    _g4_s46 = (108u + sizeof(_g4_t_v117)) > _g4_s45 ? (108u + sizeof(_g4_t_v117)) : _g4_s45,
-    _g4_s47 = (126u + sizeof(_g4_t_v118)) > _g4_s46 ? (126u + sizeof(_g4_t_v118)) : _g4_s46,
-    _g4_s48 = (127u + sizeof(_g4_t_v119)) > _g4_s47 ? (127u + sizeof(_g4_t_v119)) : _g4_s47
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s48];
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 0u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 0u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 0u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 0u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 4u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 4u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 4u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 4u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 4u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 52u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 52u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 52u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 52u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 52u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 56u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 56u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 56u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 56u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 56u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 56u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 56u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 60u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 64u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 64u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 64u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 64u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 72u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 72u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 72u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 72u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 76u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 76u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 76u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 80u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 80u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 80u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 80u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 84u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 84u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 88u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 88u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 92u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 96u);
-  _g4_t_v115 &v115 = *reinterpret_cast<_g4_t_v115 *>(_g4_sf + 100u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 104u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 108u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 126u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 127u);
-
-  g4_std::string::assign_str((char *)self + 4, (char *)a2 + 4);
-  *((uint8_t *)self + 10) = *((uint8_t *)a2 + 10);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint8_t *)self + 18) = *((uint8_t *)a2 + 18);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  *((uint8_t *)self + 26) = *((uint8_t *)a2 + 26);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  if ( a2 != self )
-  {
-    v2 = *((std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> **)a2 + 9);
-    v3 = *((std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> **)a2 + 8);
-    v4 = (v2 - v3) >> 2;
-    v5 = *((char **)self + 8);
-    v86 = v4;
-    if ( v4 > (*((uint32_t *)self + 10) - (int)(uintptr_t)(v5)) >> 2 )
-    {
-      v100 = 0;
-      v93 = 0;
-      if ( v4 != 0 )
-      {
-        v83 = *((std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> **)a2 + 9);
-        v100 = 4 * v4;
-        v93 = sub_4EBE70(4 * v4, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-        v2 = v83;
-      }
-      if ( v3 != v2 )
-      {
-        v47 = v93;
-        v48 = v2;
-        do
-        {
-          if ( v47 != 0 )
-            g4_std::string::construct_copy(v47, v3);
-          v3 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)((char *)v3 + 4);
-          v47 += 4;
-        }
-        while ( v48 != v3 );
-      }
-      v49 = *((uint32_t **)self + 9);
-      v50 = *((uint32_t **)self + 8);
-      if ( v49 != v50 )
-      {
-        do
-        {
-          v51 = (uint32_t *)(*v50 - 12);
-          if ( v51 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v50 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            v76 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)&v118;
-            g4_std::string::Rep::M_destroy(v51);
-          }
-          ++v50;
-        }
-        while ( v49 != v50 );
-        v50 = *((uint32_t **)self + 8);
-      }
-      if ( v50 != nullptr )
-        sub_4EBEE0((int)(uintptr_t)(v50));
-      v11 = self;
-      *((uint32_t *)self + 8) = v93;
-      v12 = v93 + v100;
-      *((uint32_t *)self + 10) = v93 + v100;
-    }
-    else
-    {
-      v6 = *((char **)self + 9);
-      v7 = (v6 - v5) >> 2;
-      if ( v86 > (unsigned int)v7 )
-      {
-        v37 = (unsigned int)(uintptr_t)(v3) + 4 * v7;
-        if ( v7 > 0 )
-        {
-          v38 = (*((uint32_t *)self + 9) - (int)(uintptr_t)(v5)) >> 2;
-          do
-          {
-            v78 = v3;
-            v74 = (size_t)v5;
-            v3 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)((char *)v3 + 4);
-            v5 += 4;
-            g4_std::string::assign_str(v74, v78);
-            --v38;
-          }
-          while ( v38 != 0 );
-          v6 = *((char **)self + 9);
-          v5 = *((char **)self + 8);
-          v2 = *((std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> **)a2 + 9);
-          v37 = *((uint32_t *)a2 + 8) + ((v6 - v5) & 0xFFFFFFFC);
-        }
-        if ( v2 == (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)v37 )
-        {
-          v11 = self;
-          v12 = (int)(uintptr_t)(&v5[4 * v86]);
-        }
-        else
-        {
-          v39 = v37;
-          v40 = v2;
-          do
-          {
-            if ( v6 != nullptr )
-              g4_std::string::construct_copy(v6, v39);
-            v39 += 4;
-            v6 += 4;
-          }
-          while ( (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)v39 != v40 );
-          v11 = self;
-          v12 = *((uint32_t *)self + 8) + 4 * v86;
-        }
-      }
-      else
-      {
-        if ( v86 > 0 )
-        {
-          v102 = *((char **)self + 9);
-          v98 = *((uint32_t *)self + 8);
-          v8 = *((std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> **)a2 + 8);
-          v9 = (*((uint32_t *)a2 + 9) - (int)(uintptr_t)(v3)) >> 2;
-          do
-          {
-            v77 = v8;
-            v72 = (size_t)v5;
-            v8 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)((char *)v8 + 4);
-            v5 += 4;
-            g4_std::string::assign_str(v72, v77);
-            --v9;
-          }
-          while ( v9 != 0 );
-          v6 = v102;
-          v5 = (char *)(v98 + 4 * v86);
-        }
-        if ( v6 == v5 )
-        {
-          v11 = self;
-          v12 = *((uint32_t *)self + 8) + 4 * v86;
-        }
-        else
-        {
-          do
-          {
-            v10 = (uint32_t *)(*(uint32_t *)v5 - 12);
-            if ( v10 != dword_213B808
-              && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)v5 - 4), 0xFFFFFFFF) <= 0 )
-            {
-              v76 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)&v119;
-              g4_std::string::Rep::M_destroy(v10);
-            }
-            v5 += 4;
-          }
-          while ( v6 != v5 );
-          v11 = self;
-          v12 = *((uint32_t *)self + 8) + 4 * v86;
-        }
-      }
-    }
-    *((uint32_t *)v11 + 9) = v12;
-    v113 = *((uint32_t *)a2 + 12);
-    v13 = (*((uint32_t *)a2 + 13) - v113) >> 2;
-    v115 = *((uint32_t *)a2 + 13);
-    v116 = -991146299 * v13;
-    v87 = -991146299 * v13;
-    v14 = *((char **)v11 + 12);
-    if ( -991146299 * v13 <= (unsigned int)(-991146299 * ((*((uint32_t *)v11 + 14) - (int)(uintptr_t)(v14)) >> 2)) )
-    {
-      v112 = *((char **)v11 + 13);
-      v41 = (v112 - v14) >> 2;
-      if ( v116 > (unsigned int)(-991146299 * v41) )
-      {
-        v114 = v113 + 4 * v41;
-        v90 = -991146299 * v41;
-        if ( -991146299 * v41 > 0 )
-        {
-          v52 = *((uint8_t **)a2 + 12);
-          v53 = v14;
-          do
-          {
-            g4_std::string::assign_str(v53 + 4, v52 + 4);
-            v53[10] = v52[10];
-            g4_std::string::assign_str(v53 + 12, v52 + 12);
-            v53[18] = v52[18];
-            g4_std::vector_oi_ItemPrice_glwebtools_d78ead::opAssign(
-              (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v53 + 24),
-              (const std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v52 + 24));
-            v54 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v52 + 40);
-            v52 += 52;
-            v80 = v54;
-            v55 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v53 + 40);
-            v53 += 52;
-            g4_std::vector_oi_ItemPrice_glwebtools_d78ead::opAssign(v55, v80);
-            --v90;
-          }
-          while ( v90 != 0 );
-          v112 = *((char **)self + 13);
-          v115 = *((uint32_t *)a2 + 13);
-          v14 = *((char **)self + 12);
-          v114 = *((uint32_t *)a2 + 12) + ((v112 - v14) & 0xFFFFFFFC);
-        }
-        v104 = v114;
-        v110 = v112;
-        if ( v115 == v114 )
-        {
-          v35 = (int)(uintptr_t)(&v14[52 * v116]);
-          v34 = self;
-        }
-        else
-        {
-          do
-          {
-            if ( v110 != nullptr )
-            {
-              *(uint32_t *)v110 = ((uint32_t)(uintptr_t)&off_2096808);
-              *((uint32_t *)v110 + 1) = (uint32_t)(uintptr_t)(&dword_213B814);
-              v101 = (char *)(v110 - v112);
-              g4_std::string::assign_str(v110 + 4, v104 + 4);
-              v101[(uint32_t)(uintptr_t)(v112) + 10] = *(uint8_t *)(v104 + 10);
-              *((uint32_t *)v110 + 3) = (uint32_t)(uintptr_t)(&dword_213B814);
-              g4_std::string::assign_str(v110 + 12, v104 + 12);
-              v101[(uint32_t)(uintptr_t)(v112) + 18] = *(uint8_t *)(v104 + 18);
-              v56 = (uint32_t *)(v112 + 24);
-              v107 = (uint32_t *)(v112 + 24);
-              *((uint32_t *)v110 + 5) = (uint32_t)(uintptr_t)(&off_2096728);
-              v57 = (*(uint32_t *)(v104 + 28) - *(uint32_t *)(v104 + 24)) >> 3;
-              v58 = (char *)(v110 - v112);
-              *((uint32_t *)v110 + 6) = 0;
-              v59 = 0;
-              *(uint32_t *)((char *)v56 + (uint32_t)(uintptr_t)(v101) + 4) = 0;
-              *(uint32_t *)((char *)v56 + (uint32_t)(uintptr_t)(v101) + 8) = 0;
-              v60 = 0;
-              if ( -1431655765 * v57 != 0 )
-              {
-                v60 = 8 * v57;
-                v59 = sub_4EBE70(8 * v57, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-                v58 = (char *)(v110 - v112);
-              }
-              *(uint32_t *)((char *)v107 + (uint32_t)(uintptr_t)(v58) + 8) = v59 + v60;
-              *(uint32_t *)((char *)v107 + (uint32_t)(uintptr_t)(v58)) = v59;
-              *(uint32_t *)((char *)v107 + (uint32_t)(uintptr_t)(v58) + 4) = v59;
-              v96 = *(uint32_t *)(v104 + 28);
-              v61 = v59;
-              v62 = *(uint32_t *)(v104 + 24);
-              if ( v96 != v62 )
-              {
-                v63 = *(uint32_t *)(v104 + 24);
-                do
-                {
-                  if ( v61 != 0 )
-                  {
-                    v91 = v61 - v59;
-                    *(uint32_t *)v61 = ((uint32_t)(uintptr_t)&off_2096708);
-                    *(uint32_t *)(v61 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-                    v84 = v62;
-                    g4_std::string::assign_str(v61 + 4, v63 + 4);
-                    v62 = v84;
-                    *(uint8_t *)(v91 + v59 + 4 + 6) = *(uint8_t *)(v63 + 10);
-                    *(uint64_t *)(v61 + 12) = *(uint64_t *)(v63 + 12);
-                    *(uint8_t *)(v59 + v91 + 22) = *(uint8_t *)(v63 + 22);
-                  }
-                  v61 += 24;
-                  v63 += 24;
-                }
-                while ( v96 != v63 );
-              }
-              *(uint32_t *)((char *)v107 + (uint32_t)(uintptr_t)(v101) + 4) = v61;
-              v64 = (char *)(v110 - v112);
-              *((uint32_t *)v110 + 9) = (uint32_t)(uintptr_t)(&off_2096728);
-              v65 = (*(uint32_t *)(v104 + 44) - *(uint32_t *)(v104 + 40)) >> 3;
-              v108 = (uint32_t *)(v112 + 40);
-              v66 = (uint32_t *)(v112 + 40);
-              *((uint32_t *)v110 + 10) = 0;
-              *(uint32_t *)((char *)v66 + (uint32_t)(uintptr_t)(v101) + 4) = 0;
-              *(uint32_t *)((char *)v66 + (uint32_t)(uintptr_t)(v101) + 8) = 0;
-              v67 = 0;
-              v68 = 0;
-              if ( -1431655765 * v65 != 0 )
-              {
-                v67 = 8 * v65;
-                v68 = sub_4EBE70(8 * v65, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-                v64 = (char *)(v110 - v112);
-              }
-              *(uint32_t *)((char *)v108 + (uint32_t)(uintptr_t)(v64) + 8) = v68 + v67;
-              *(uint32_t *)((char *)v108 + (uint32_t)(uintptr_t)(v64)) = v68;
-              *(uint32_t *)((char *)v108 + (uint32_t)(uintptr_t)(v64) + 4) = v68;
-              v97 = *(uint32_t *)(v104 + 44);
-              v69 = v68;
-              v70 = *(uint32_t *)(v104 + 40);
-              if ( v97 != v70 )
-              {
-                v71 = *(uint32_t *)(v104 + 40);
-                do
-                {
-                  if ( v69 != 0 )
-                  {
-                    v92 = v69 - v68;
-                    *(uint32_t *)v69 = ((uint32_t)(uintptr_t)&off_2096708);
-                    *(uint32_t *)(v69 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-                    v85 = v70;
-                    g4_std::string::assign_str(v69 + 4, v71 + 4);
-                    v70 = v85;
-                    *(uint8_t *)(v92 + v68 + 4 + 6) = *(uint8_t *)(v71 + 10);
-                    *(uint64_t *)(v69 + 12) = *(uint64_t *)(v71 + 12);
-                    *(uint8_t *)(v68 + v92 + 22) = *(uint8_t *)(v71 + 22);
-                  }
-                  v69 += 24;
-                  v71 += 24;
-                }
-                while ( v97 != v71 );
-              }
-              *(uint32_t *)((char *)v108 + (uint32_t)(uintptr_t)(v101) + 4) = v69;
-            }
-            v104 += 52;
-            v110 += 52;
-          }
-          while ( v104 != v115 );
-          v34 = self;
-          v35 = *((uint32_t *)self + 12) + 52 * v116;
-        }
-      }
-      else
-      {
-        if ( v116 > 0 )
-        {
-          v42 = *((uint8_t **)a2 + 12);
-          v43 = v14;
-          do
-          {
-            g4_std::string::assign_str(v43 + 4, v42 + 4);
-            v43[10] = v42[10];
-            g4_std::string::assign_str(v43 + 12, v42 + 12);
-            v43[18] = v42[18];
-            g4_std::vector_oi_ItemPrice_glwebtools_d78ead::opAssign(
-              (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v43 + 24),
-              (const std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v42 + 24));
-            v44 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v42 + 40);
-            v42 += 52;
-            v79 = v44;
-            v45 = (std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *)(v43 + 40);
-            v43 += 52;
-            g4_std::vector_oi_ItemPrice_glwebtools_d78ead::opAssign(v45, v79);
-            --v87;
-          }
-          while ( v87 != 0 );
-          v14 += 52 * v116;
-        }
-        while ( v112 != v14 )
-        {
-          v46 = *(uint32_t *)v14;
-          v75 = (size_t)v14;
-          v14 += 52;
-          (*(void (**)(size_t, std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *))(v46 + 16))(
-            v75,
-            v76);
-        }
-        v34 = self;
-        v35 = *((uint32_t *)self + 12) + 52 * v116;
-      }
-    }
-    else
-    {
-      v117 = 0;
-      v111 = 0;
-      if ( v116 != 0 )
-      {
-        v117 = 4 * v13;
-        v111 = sub_4EBE70(4 * v13, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-      }
-      if ( v113 != v115 )
-      {
-        v103 = v113;
-        v109 = (uint32_t *)v111;
-        do
-        {
-          if ( v109 != nullptr )
-          {
-            *v109 = ((uint32_t)(uintptr_t)&off_2096808);
-            v109[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-            v99 = (char *)v109 - v111;
-            g4_std::string::assign_str(v109 + 1, v103 + 4);
-            v99[v111 + 10] = *(uint8_t *)(v103 + 10);
-            v109[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-            g4_std::string::assign_str(v109 + 3, v103 + 12);
-            v99[v111 + 18] = *(uint8_t *)(v103 + 18);
-            v15 = v111 + 24;
-            v105 = v111 + 24;
-            v109[5] = (uint32_t)(uintptr_t)(&off_2096728);
-            v16 = *(uint32_t *)(v103 + 28) - *(uint32_t *)(v103 + 24);
-            v109[6] = 0;
-            v17 = v16 >> 3;
-            *(uint32_t *)&v99[v15 + 4] = 0;
-            *(uint32_t *)&v99[v15 + 8] = 0;
-            v18 = 0;
-            v19 = 0;
-            if ( -1431655765 * v17 != 0 )
-            {
-              v19 = 8 * v17;
-              v18 = sub_4EBE70(8 * v17, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-            }
-            *(uint32_t *)&v99[v105 + 8] = v18 + v19;
-            *(uint32_t *)&v99[v105] = v18;
-            *(uint32_t *)&v99[v105 + 4] = v18;
-            v94 = *(uint32_t *)(v103 + 28);
-            v20 = v18;
-            v21 = *(uint32_t *)(v103 + 24);
-            if ( v94 != v21 )
-            {
-              v22 = *(uint32_t *)(v103 + 24);
-              do
-              {
-                if ( v20 != 0 )
-                {
-                  v88 = v20 - v18;
-                  *(uint32_t *)v20 = ((uint32_t)(uintptr_t)&off_2096708);
-                  *(uint32_t *)(v20 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-                  v81 = v21;
-                  g4_std::string::assign_str(v20 + 4, v22 + 4);
-                  v21 = v81;
-                  *(uint8_t *)(v88 + v18 + 4 + 6) = *(uint8_t *)(v22 + 10);
-                  *(uint64_t *)(v20 + 12) = *(uint64_t *)(v22 + 12);
-                  *(uint8_t *)(v18 + v88 + 22) = *(uint8_t *)(v22 + 22);
-                }
-                v20 += 24;
-                v22 += 24;
-              }
-              while ( v94 != v22 );
-            }
-            *(uint32_t *)&v99[v105 + 4] = v20;
-            v23 = (char *)v109 - v111;
-            v109[9] = (uint32_t)(uintptr_t)(&off_2096728);
-            v24 = (*(uint32_t *)(v103 + 44) - *(uint32_t *)(v103 + 40)) >> 3;
-            v106 = v111 + 40;
-            v25 = v111 + 40;
-            v109[10] = 0;
-            *(uint32_t *)&v99[v25 + 4] = 0;
-            *(uint32_t *)&v99[v25 + 8] = 0;
-            v26 = 0;
-            v27 = 0;
-            if ( -1431655765 * v24 != 0 )
-            {
-              v26 = 8 * v24;
-              v27 = sub_4EBE70(8 * v24, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-              v23 = (char *)v109 - v111;
-            }
-            *(uint32_t *)&v23[v106 + 8] = v27 + v26;
-            *(uint32_t *)&v23[v106] = v27;
-            *(uint32_t *)&v23[v106 + 4] = v27;
-            v95 = *(uint32_t *)(v103 + 44);
-            v28 = v27;
-            v29 = *(uint32_t *)(v103 + 40);
-            if ( v95 != v29 )
-            {
-              v30 = *(uint32_t *)(v103 + 40);
-              do
-              {
-                if ( v28 != 0 )
-                {
-                  v89 = v28 - v27;
-                  *(uint32_t *)v28 = ((uint32_t)(uintptr_t)&off_2096708);
-                  *(uint32_t *)(v28 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-                  v82 = v29;
-                  g4_std::string::assign_str(v28 + 4, v30 + 4);
-                  v29 = v82;
-                  *(uint8_t *)(v89 + v27 + 4 + 6) = *(uint8_t *)(v30 + 10);
-                  *(uint64_t *)(v28 + 12) = *(uint64_t *)(v30 + 12);
-                  *(uint8_t *)(v89 + v27 + 22) = *(uint8_t *)(v30 + 22);
-                }
-                v28 += 24;
-                v30 += 24;
-              }
-              while ( v95 != v30 );
-            }
-            *(uint32_t *)&v99[v106 + 4] = v28;
-          }
-          v103 += 52;
-          v109 += 13;
-        }
-        while ( v115 != v103 );
-      }
-      v31 = *((int **)self + 13);
-      v32 = *((int **)self + 12);
-      if ( v31 != v32 )
-      {
-        do
-        {
-          v33 = *v32;
-          v73 = (size_t)v32;
-          v32 += 13;
-          (*(void (**)(size_t, std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (glwebtools::MemHint)4>> *))(v33 + 16))(
-            v73,
-            v76);
-        }
-        while ( v31 != v32 );
-        v32 = *((int **)self + 12);
-      }
-      if ( v32 != nullptr )
-        sub_4EBEE0((int)(uintptr_t)(v32));
-      v34 = self;
-      v35 = v111 + v117;
-      *((uint32_t *)self + 12) = v111;
-      *((uint32_t *)self + 14) = v111 + v117;
-    }
-    *((uint32_t *)v34 + 13) = v35;
-  }
-  return self;
+  return (oi::StoreOfflineItem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1540ea0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4516,13 +3672,13 @@ uint32_t * oi::BillingMethod::Clear(oi::BillingMethod::Self *self)
   v4 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v4);
   v1 = v4 - 3;
-  if ( v4 - 3 != dword_213B808 && __sync_fetch_and_add(v4 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v4 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v4 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   *((uint8_t *)self + 10) = 0;
   v5 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 12, &v5);
   v2 = v5 - 3;
-  if ( v5 - 3 != dword_213B808 && __sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v5 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 18) = 0;
   oi::ItemPriceArray::Clear((oi::ItemPriceArray::Self *)((oi::BillingMethod::Self *)((char *)self + 20)));
@@ -4794,7 +3950,7 @@ int oi::BillingMethod::totalSize(oi::BillingMethod::Self *self)
 // ----------------------------------------------------------------------------
 int oi::BillingMethodArray::Size(oi::BillingMethodArray::Self *self)
 {
-  return -991146299 * ((*((uint32_t *)self + 2) - *((uint32_t *)self + 1)) >> 2);
+  return -991146299 * (((int32_t)(*((uint32_t *)self + 2) - *((uint32_t *)self + 1))) >> 2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4808,7 +3964,7 @@ int oi::BillingMethodArray::GetBillingMethod(oi::BillingMethodArray::Self *self,
 
   result = 0;
   v3 = *((uint32_t *)self + 1);
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 2) - v3) >> 2) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 2) - v3)) >> 2) )
     return v3 + 52 * a2;
   return result;
 }
@@ -4832,7 +3988,7 @@ int oi::BillingMethodArray::GetBillingMethod(int a1, const char **a2, const char
     return 0;
   v3 = *(uint32_t *)(a1 + 4);
   result = 0;
-  if ( -991146299 * ((*(uint32_t *)(a1 + 8) - v3) >> 2) != 0 )
+  if ( -991146299 * (((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) != 0 )
   {
     v5 = 0;
     while ( 1 )
@@ -4849,7 +4005,7 @@ int oi::BillingMethodArray::GetBillingMethod(int a1, const char **a2, const char
       }
       ++v5;
       v3 = *(uint32_t *)(a1 + 4);
-      if ( v5 >= -991146299 * ((*(uint32_t *)(a1 + 8) - v3) >> 2) )
+      if ( v5 >= -991146299 * (((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) )
         return 0;
     }
     return v6 + *(uint32_t *)(a1 + 4);
@@ -4909,7 +4065,7 @@ int oi::BillingMethodArray::totalSize(oi::BillingMethodArray::Self *self)
 
   v1 = 0;
   v2 = *((uint32_t *)self + 1);
-  if ( -991146299 * ((*((uint32_t *)self + 2) - v2) >> 2) != 0 )
+  if ( -991146299 * (((int32_t)(*((uint32_t *)self + 2) - v2)) >> 2) != 0 )
   {
     v3 = 0;
     do
@@ -4918,7 +4074,7 @@ int oi::BillingMethodArray::totalSize(oi::BillingMethodArray::Self *self)
       v1 += oi::BillingMethod::totalSize((oi::BillingMethod::Self *)(v4 + v2));
       v2 = *((uint32_t *)self + 1);
     }
-    while ( v3 < -991146299 * ((*((uint32_t *)self + 2) - v2) >> 2) );
+    while ( v3 < -991146299 * (((int32_t)(*((uint32_t *)self + 2) - v2)) >> 2) );
   }
   return v1;
 }
@@ -5140,7 +4296,7 @@ int oi::BillingMethodArray::read(oi::BillingMethodArray::Self *self, const glweb
     if ( v5 > 0x4EC4EC4 )
       sub_1900180("vector::reserve");
     v47 = *((uint32_t *)v48 + 1);
-    if ( v5 > -991146299 * ((*((uint32_t *)v48 + 3) - v47) >> 2) )
+    if ( v5 > -991146299 * (((int32_t)(*((uint32_t *)v48 + 3) - v47)) >> 2) )
     {
       v43 = 0;
       v44 = *((uint32_t *)v48 + 2);
@@ -5167,7 +4323,7 @@ int oi::BillingMethodArray::read(oi::BillingMethodArray::Self *self, const glweb
             g4_std::string::assign_str(v50 + 3, v59 + 12);
             v60[v49 + 18] = *(uint8_t *)(v59 + 18);
             v50[5] = (uint32_t)(uintptr_t)(&off_2096728);
-            v22 = (*(uint32_t *)(v59 + 28) - *(uint32_t *)(v59 + 24)) >> 3;
+            v22 = ((int32_t)(*(uint32_t *)(v59 + 28) - *(uint32_t *)(v59 + 24))) >> 3;
             v50[6] = 0;
             v52 = v49 + 24;
             *(uint32_t *)&v60[v52 + 4] = 0;
@@ -5208,7 +4364,7 @@ int oi::BillingMethodArray::read(oi::BillingMethodArray::Self *self, const glweb
             *(uint32_t *)&v60[v52 + 4] = v25;
             v50[9] = (uint32_t)(uintptr_t)(&off_2096728);
             v53 = v49 + 40;
-            v27 = (*(uint32_t *)(v59 + 44) - *(uint32_t *)(v59 + 40)) >> 3;
+            v27 = ((int32_t)(*(uint32_t *)(v59 + 44) - *(uint32_t *)(v59 + 40))) >> 3;
             v50[10] = 0;
             *(uint32_t *)&v60[v53 + 4] = 0;
             *(uint32_t *)&v60[v53 + 8] = 0;

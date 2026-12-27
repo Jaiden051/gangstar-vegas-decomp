@@ -618,7 +618,7 @@ uint32_t * sub_13B44D0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
   v20 = 1;
   v19 = v5;
   if ( a3 == 0 && a4 != v5 )
-    v20 = *a5 < *(uint32_t *)(a4 + 16);
+    v20 = (int32_t)(*a5) < (int32_t)*(uint32_t *)(a4 + 16);
   v6 = gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
   v7 = (uint32_t *)v6;
   if ( v6 != -16 )
@@ -626,7 +626,7 @@ uint32_t * sub_13B44D0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
     v8 = 0;
     *(uint32_t *)(v6 + 16) = *a5;
     v15 = 0;
-    v9 = (a5[2] - a5[1]) >> 2;
+    v9 = ((int32_t)(a5[2] - a5[1])) >> 2;
     v7[5] = 0;
     v7[6] = 0;
     v7[7] = 0;
@@ -723,7 +723,7 @@ LABEL_7:
 LABEL_14:
     v11 = 1;
     if ( v20 != v19 )
-      v11 = v19[4] > v6;
+      v11 = (int32_t)v19[4] > v6;
     v12 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
     if ( v12 != -16 )
     {
@@ -742,7 +742,7 @@ LABEL_12:
   {
     v14 = true;
     if ( v20 != v4 )
-      v14 = *a3 < v4[4];
+      v14 = *a3 < (int32_t)v4[4];
     v17 = v14;
     v15 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
     if ( v15 != -16 )
@@ -761,7 +761,7 @@ LABEL_12:
     v19 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( v4[4] < *a3 )
+    if ( (int32_t)v4[4] < *a3 )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -825,7 +825,7 @@ LABEL_7:
 LABEL_14:
     v11 = 1;
     if ( v19 != v17 )
-      v11 = v17[4] > v6;
+      v11 = (int32_t)v17[4] > v6;
     v12 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
     v13 = v12;
     if ( v12 != -16 )
@@ -844,7 +844,7 @@ LABEL_12:
   {
     v18 = 1;
     if ( v19 != v4 )
-      v18 = *a3 < v4[4];
+      v18 = *a3 < (int32_t)v4[4];
     v14 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
     v15 = v14;
     if ( v14 != -16 )
@@ -862,7 +862,7 @@ LABEL_12:
     v17 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( v4[4] < *a3 )
+    if ( (int32_t)v4[4] < *a3 )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -954,7 +954,7 @@ LABEL_7:
 LABEL_14:
     v26 = 1;
     if ( v23 != v22 )
-      v26 = v6 < v22[4];
+      v26 = v6 < (int32_t)v22[4];
     v11 = gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
     v12 = (uint32_t *)v11;
     if ( v11 != -16 )
@@ -1017,7 +1017,7 @@ LABEL_12:
     v22 = v4;
     v4 = (uint32_t *)sub_19048F0(v4);
     v6 = *a3;
-    if ( v4[4] < *a3 )
+    if ( (int32_t)v4[4] < *a3 )
       goto LABEL_14;
 LABEL_9:
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
@@ -1161,7 +1161,7 @@ int * sub_13B4C20(int *a1, uint32_t *a2, uint32_t *a3, int *a4)
     {
       v16 = (uint32_t *)a2[4];
       v60 = (int)(uintptr_t)(v16);
-      if ( v16[4] < *a4 )
+      if ( (int32_t)v16[4] < *a4 )
       {
         v62 = a3 == v16;
         v8 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
@@ -1182,9 +1182,9 @@ int * sub_13B4C20(int *a1, uint32_t *a2, uint32_t *a3, int *a4)
     goto LABEL_21;
   }
   v6 = *a4;
-  if ( *a4 >= a3[4] )
+  if ( *a4 >= (int32_t)a3[4] )
   {
-    if ( *a4 <= a3[4] )
+    if ( *a4 <= (int32_t)a3[4] )
     {
 LABEL_18:
       *a1 = v5;
@@ -1198,7 +1198,7 @@ LABEL_18:
     v47 = a2;
     v12 = sub_19048E0(a3);
     v4 = v47;
-    if ( v6 < *(uint32_t *)(v12 + 16) )
+    if ( v6 < (int32_t)*(uint32_t *)(v12 + 16) )
     {
       if ( a3[3] != 0 )
       {
@@ -1247,7 +1247,7 @@ LABEL_21:
     goto LABEL_6;
   v7 = sub_1904940(a3);
   v4 = a2;
-  if ( v6 > *(uint32_t *)(v7 + 16) )
+  if ( v6 > (int32_t)*(uint32_t *)(v7 + 16) )
   {
     if ( *(uint32_t *)(v7 + 12) != 0 )
     {
@@ -1322,7 +1322,7 @@ LABEL_9:
   {
     v31 = true;
     if ( v59 != v17 )
-      v31 = v6 < v17[4];
+      v31 = v6 < (int32_t)v17[4];
     v57 = v31;
     v53 = v4;
     v27 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
@@ -1348,7 +1348,7 @@ LABEL_30:
   {
     v63 = true;
     if ( v59 != v17 )
-      v63 = v6 < v17[4];
+      v63 = v6 < (int32_t)v17[4];
     v51 = v4;
     v27 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
     v28 = v51;
@@ -1503,7 +1503,7 @@ int g4_std::map_int_string_less_int_grap_ac50db::opIndex(std::map<int, std::stri
   v4 = (uint32_t *)((char *)self + 4);
   do
   {
-    while ( v2[4] >= v3 )
+    while ( (int32_t)v2[4] >= v3 )
     {
       v4 = v2;
       v2 = (uint32_t *)v2[2];
@@ -1514,7 +1514,7 @@ int g4_std::map_int_string_less_int_grap_ac50db::opIndex(std::map<int, std::stri
   }
   while ( v2 != nullptr );
 LABEL_6:
-  if ( (uint32_t *)((char *)self + 4) == v4 || (result = (int)(uintptr_t)(v4 + 5), v4[4] > v3) )
+  if ( (uint32_t *)((char *)self + 4) == v4 || (result = (int)(uintptr_t)(v4 + 5), (int32_t)v4[4] > v3) )
   {
 LABEL_8:
     v52 = v3;
@@ -1523,7 +1523,7 @@ LABEL_8:
     v6 = (char *)self + 4;
     if ( (uint32_t *)((char *)self + 4) == v4 )
     {
-      if ( *((uint32_t *)self + 5) == 0 || (v15 = *((uint32_t **)self + 4), v44 = v15, v15[4] >= v52) )
+      if ( *((uint32_t *)self + 5) == 0 || (v15 = *((uint32_t **)self + 4), v44 = v15, (int32_t)v15[4] >= v52) )
       {
 LABEL_28:
         sub_13B4810((int)(uintptr_t)(v50), self, &v52);
@@ -1549,7 +1549,7 @@ LABEL_29:
     }
     else
     {
-      if ( v52 < v4[4] )
+      if ( v52 < (int32_t)v4[4] )
       {
         v46 = *((uint32_t **)self + 3);
         if ( v46 != v4 )
@@ -1557,7 +1557,7 @@ LABEL_29:
           v34 = v52;
           v7 = sub_1904940(v4);
           v47 = (char *)v7;
-          if ( v34 > *(uint32_t *)(v7 + 16) )
+          if ( v34 > (int32_t)*(uint32_t *)(v7 + 16) )
           {
             if ( *(uint32_t *)(v7 + 12) == 0 )
             {
@@ -1614,7 +1614,7 @@ LABEL_24:
         goto LABEL_17;
       }
       result = (int)(uintptr_t)(v4 + 5);
-      if ( v52 <= v4[4] )
+      if ( v52 <= (int32_t)v4[4] )
         goto LABEL_17;
       v48 = *((uint32_t **)self + 4);
       if ( v48 != v4 )
@@ -1622,7 +1622,7 @@ LABEL_24:
         v37 = v52;
         v46 = (uint32_t *)sub_19048E0(v4);
         v6 = (char *)self + 4;
-        if ( v37 >= v46[4] )
+        if ( v37 >= (int32_t)v46[4] )
         {
           sub_13B4810((int)(uintptr_t)(v50), self, &v52);
           goto LABEL_29;
@@ -1652,7 +1652,7 @@ LABEL_16:
         }
         goto LABEL_24;
       }
-      v45 = v52 < v4[4];
+      v45 = v52 < (int32_t)v4[4];
       v24 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
       v25 = (char *)self + 4;
       v18 = v24 + 20;
@@ -1682,7 +1682,7 @@ LABEL_17:
       result = v43;
     }
     v11 = v51 - 3;
-    if ( v51 - 3 != dword_213B808 && __sync_fetch_and_add(v51 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v51 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v51 - 1, 0xFFFFFFFF) <= 0 )
     {
       v42 = result;
       g4_std::string::Rep::M_destroy(v11);
@@ -10342,7 +10342,7 @@ void grapher_getFiles(std::vector<GLFUtils::FileListEntry> *a1, char *name, bool
           if ( v8 == *((uint32_t *)a1 + 2) )
           {
             v24 = 8;
-            v12 = (v8 - *(uint32_t *)a1) >> 3;
+            v12 = ((int32_t)(v8 - *(uint32_t *)a1)) >> 3;
             if ( v12 != 0 )
             {
               if ( v12 > 2 * v12 || 2 * v12 > 0x1FFFFFFF )
@@ -10350,7 +10350,7 @@ void grapher_getFiles(std::vector<GLFUtils::FileListEntry> *a1, char *name, bool
               else
                 v24 = 16 * v12;
             }
-            v18 = (v8 - *(uint32_t *)a1) >> 3;
+            v18 = ((int32_t)(v8 - *(uint32_t *)a1)) >> 3;
             v23 = opNew(v24);
             v13 = v23 + 8;
             if ( v23 + 8 * v18 != 0 )
@@ -10862,7 +10862,7 @@ LABEL_44:
         g4_std::string::Rep::M_destroy(v26);
       }
       v27 = (char *)(v85 - 3);
-      if ( v85 - 3 != dword_213B808 && __sync_fetch_and_add(v85 - 1, 0xFFFFFFFF) <= 0 )
+      if ( v85 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v85 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v27);
       v28 = (void *)(v80 - 12);
       if ( (uint32_t *)(v80 - 12) != dword_213B808

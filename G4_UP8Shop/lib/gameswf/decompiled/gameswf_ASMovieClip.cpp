@@ -126,7 +126,7 @@ void gameswf::ASMovieClip::addFrameScript(int a1)
                                                                                   + 12 * (*(uint32_t *)(a1 + 20) - v8)));
       gameswf::SpriteInstance::addScript(v9, v6, v7);
     }
-    while ( v4 < *(uint32_t *)(a1 + 16) );
+    while ( v4 < (int32_t)*(uint32_t *)(a1 + 16) );
   }
 }
 
@@ -351,7 +351,7 @@ int gameswf::ASMovieClip::startDrag(int a1)
       goto LABEL_5;
     }
     v7 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
-    v8 = *(uint32_t *)(a1 + 16) <= 2;
+    v8 = (int32_t)*(uint32_t *)(a1 + 16) <= 2;
     v9 = v7;
     v19[0] = v9;
     if ( v8 )

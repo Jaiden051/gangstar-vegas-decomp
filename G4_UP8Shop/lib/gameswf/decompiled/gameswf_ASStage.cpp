@@ -239,7 +239,7 @@ gameswf::ASStage::Self * gameswf::ASStage::Construct(gameswf::Self **self, games
   v3 = self;
   gameswf::SpriteInstance::Construct(self, a2, a3, nullptr, nullptr, nullptr);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_2090888);
-  if ( byte_2115852 >= 0 )
+  if ( (int32_t)byte_2115852 >= 0 )
   {
     v5 = (int)(uintptr_t)(*(self + 19));
     if ( v5 == 0 )
@@ -473,7 +473,7 @@ int gameswf::ASStage::setRoot(gameswf::ASStage::Self *self, gameswf::Character::
   int v32;
 
   v2 = a2;
-  if ( byte_2115872 >= 0 )
+  if ( (int32_t)byte_2115872 >= 0 )
   {
     v6 = *((uint32_t *)a2 + 19);
     if ( v6 == 0 )

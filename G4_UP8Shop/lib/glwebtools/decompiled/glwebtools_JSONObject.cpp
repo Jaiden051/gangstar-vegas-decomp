@@ -391,7 +391,7 @@ void * glwebtools::JSONObject::opIndex(int *a1, int a2)
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
-  glwebtools::JSONObject::Find((uint32_t *)(&v3), a1, a2);
+  glwebtools::JSONObject::Find_ea13de400((uint32_t *)(&v3), a1, a2);
   result = (void *)(v3 + 4);
   if ( a1[1] == v3 )
     return &glwebtools::JSONObject::s_invalid_value;
@@ -412,7 +412,7 @@ int glwebtools::JSONObject::Get(int *a1, int a2, int a3)
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
 
-  glwebtools::JSONObject::Find((uint32_t *)(&v4), a1, a2);
+  glwebtools::JSONObject::Find_ea13de400((uint32_t *)(&v4), a1, a2);
   if ( a1[1] == v4 )
     return -2147483646;
   g4_std::string::assign_str(a3, v4 + 4);

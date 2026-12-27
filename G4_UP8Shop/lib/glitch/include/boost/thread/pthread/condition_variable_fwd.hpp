@@ -155,7 +155,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
   v1 = operator new(0x2Cu);
   *(uint32_t *)(v1 + 4) = 1;
   *(uint32_t *)(v1 + 8) = 1;
-  *(uint32_t *)v1 = off_2093588;
+  *(uint32_t *)v1 = (uint32_t)(uintptr_t)&off_2093588;
   *(uint32_t *)(v1 + 12) = 0;
   *(uint8_t *)(v1 + 16) = 0;
   v122[0] = v1;
@@ -201,7 +201,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
     v9 = operator new(0x50u);
     *(uint32_t *)(v9 + 4) = 1;
     *(uint32_t *)(v9 + 8) = 1;
-    *(uint32_t *)v9 = off_20935A8;
+    *(uint32_t *)v9 = (uint32_t)(uintptr_t)&off_20935A8;
     *(uint32_t *)(v9 + 12) = 0;
     *(uint8_t *)(v9 + 16) = 0;
     v122[0] = v9;
@@ -271,14 +271,14 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
       *(uint32_t *)(v21 + 4) = 0;
       *(uint32_t *)(v21 + 8) = 0;
       *(uint32_t *)(v21 + 12) = 0;
-      *(uint32_t *)v21 = off_20A9450;
+      *(uint32_t *)v21 = (uint32_t)(uintptr_t)&off_20A9450;
       *(uint32_t *)(v21 + 16) = 0;
       *(uint32_t *)(v21 + 20) = 0;
       v22 = pthread_mutex_init((pthread_mutex_t *)(v21 + 24), nullptr);
       if ( v22 != 0 )
       {
         sub_1235D60(&v125, v22, "boost:: mutex constructor failed in pthread_mutex_init");
-        v125 = off_2049568;
+        v125 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       v23 = pthread_mutex_init((pthread_mutex_t *)(v21 + 28), nullptr);
@@ -288,7 +288,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
           &v127,
           v23,
           "boost::condition_variable::condition_variable() constructor failed in pthread_mutex_init");
-        v127 = off_2049568;
+        v127 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       v24 = pthread_cond_init((pthread_cond_t *)(v21 + 32), nullptr);
@@ -310,14 +310,14 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
           &v126,
           v59,
           "boost::condition_variable::condition_variable() constructor failed in pthread_cond_init");
-        v126 = off_2049568;
+        v126 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       v25 = pthread_mutex_init((pthread_mutex_t *)(v21 + 36), nullptr);
       if ( v25 != 0 )
       {
         sub_1235D60(&v128, v25, "boost:: mutex constructor failed in pthread_mutex_init");
-        v128 = off_2049568;
+        v128 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       v26 = pthread_mutex_init((pthread_mutex_t *)(v21 + 40), nullptr);
@@ -327,7 +327,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
           &v130,
           v26,
           "boost::condition_variable::condition_variable() constructor failed in pthread_mutex_init");
-        v130 = off_2049568;
+        v130 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       v27 = pthread_cond_init((pthread_cond_t *)(v21 + 44), nullptr);
@@ -349,14 +349,14 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
           &v129,
           v57,
           "boost::condition_variable::condition_variable() constructor failed in pthread_cond_init");
-        v129 = off_2049568;
+        v129 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       *(uint32_t *)(v21 + 116) = v64;
       *(uint32_t *)(v21 + 68) = v21 + 60;
       *(uint32_t *)(v21 + 72) = v21 + 60;
       *(uint32_t *)(v21 + 124) = v66;
-      *(uint32_t *)v21 = off_20935C8;
+      *(uint32_t *)v21 = (uint32_t)(uintptr_t)&off_20935C8;
       *(uint32_t *)(v21 + 120) = v65;
       *(uint8_t *)(v21 + 48) = 0;
       *(uint8_t *)(v21 + 49) = 0;
@@ -381,7 +381,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
       v28 = (uint32_t *)operator new(0x10u);
       v28[1] = 1;
       v28[2] = 1;
-      *v28 = off_2093648;
+      *v28 = (uint32_t)(uintptr_t)&off_2093648;
       v28[3] = v21;
       v29 = v20[1];
       v20[1] = (int)v28;
@@ -422,7 +422,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
       if ( (uint8_t)boost::thread::start_thread_noexcept((boost::thread *)v20) == 0 )
       {
         sub_1235D60(&v120, 11, "boost::thread_resource_error");
-        v120 = off_2049568;
+        v120 = (uint32_t)(uintptr_t)&off_2049568;
         std::terminate();
       }
       v109 = v20;
@@ -430,7 +430,7 @@ int glotv3::TrackingManager::SpawnWorkers(glotv3::TrackingManager *this)
       v34 = (uint32_t *)operator new(0x10u);
       v34[1] = 1;
       v34[2] = 1;
-      *v34 = off_20935E8;
+      *v34 = (uint32_t)(uintptr_t)&off_20935E8;
       v34[3] = v20;
       v35 = v110;
       v110 = v34;
@@ -468,7 +468,7 @@ LABEL_45:
       if ( v39 != 0 )
       {
         sub_1235D60(&v131, v39, "boost: mutex lock failed in pthread_mutex_lock");
-        v131 = off_20495E0;
+        v131 = (uint32_t)(uintptr_t)&off_20495E0;
         std::terminate();
       }
       v40 = i;
@@ -489,7 +489,7 @@ LABEL_45:
       if ( v42 != 0 )
       {
         sub_1235D60(&v132, v42, "boost: mutex unlock failed in pthread_mutex_unlock");
-        v132 = off_20495E0;
+        v132 = (uint32_t)(uintptr_t)&off_20495E0;
         std::terminate();
       }
       std::string::__construct_copy(v73, &glotv3::errors::STARTED_ASIO_WORKER);

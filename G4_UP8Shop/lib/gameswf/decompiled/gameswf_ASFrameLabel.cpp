@@ -47,7 +47,7 @@ int gameswf::ASFrameLabel::getStandardMember(int a1, int a2, gameswf::ASValue::S
 
   if ( a2 == 87 )
   {
-    gameswf::ASValue::setDouble(a3, (double)(*(uint32_t *)(a1 + 40) + 1));
+    gameswf::ASValue::setDouble(a3, (double)((int32_t)(*(uint32_t *)(a1 + 40) + 1)));
     return 1;
   }
   else

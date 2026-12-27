@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpHavokSn.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1831b80(void);
+extern "C" void g4r_1831cd0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1831b80(void);
+extern "C" void g4r_1831cd0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpHavokSnapshot::ConvertListener::Destroy  (binary VA: 0x1831550)
 // Original: hkpHavokSnapshot::ConvertListener::~ConvertListener
@@ -354,73 +363,7 @@ hkClass::Self * hkpHavokSnapshot::ConvertListener::addObjectCallback(hkpHavokSna
 // ----------------------------------------------------------------------------
 int hkpHavokSnapshot::load(hkpHavokSnapshot::Self *self, hkStreamReader::Self *a2)
 {
-  int v2;
-  int v3;
-  int (*v4)(int, int, int);
-  hkClass::Self *v5;
-  int Name;
-  hkRootLevelContainer::Self *v7;
-  hkString::Self *v8;
-  int result;
-  hkString::Self *v10;
-  hkString::Self **v11;
-  typedef hkRootLevelContainer::Self *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef hkString::Self **_g4_t_v14;
-  typedef uint32_t _g4_t_v15[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v15)) > _g4_s3 ? (36u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-
-  if ( self == nullptr )
-    return 0;
-  if ( a2 == nullptr )
-    return 0;
-  v15[0] = 0;
-  v15[1] = 0;
-  v2 = hkSerializeUtil::load(self, 0, 0, 0, 0);
-  v3 = v2;
-  if ( v2 == 0 )
-    return 0;
-  v4 = *(int (**)(int, int, int))(*(uint32_t *)v2 + 32);
-  v12 = (hkRootLevelContainer::Self *)hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance;
-  v13 = (*(int (**)(void))(*hkSingleton<hkBuiltinTypeRegistry::Self>::s_instance + 20))();
-  v5 = (hkClass::Self *)hkRootLevelContainer::staticClass(v12);
-  Name = hkClass::getName(v5);
-  v7 = (hkRootLevelContainer::Self *)v4(v3, Name, v13);
-  if ( v7 == nullptr )
-    return 0;
-  v8 = (hkString::Self *)hkClass::getName((hkClass::Self *)&hkpPhysicsDataClass);
-  result = hkRootLevelContainer::findObjectByType(v7, v8, nullptr);
-  if ( result == 0 )
-  {
-    v10 = (hkString::Self *)"SnapshotSave";
-    v15[0] = (uint32_t)(uintptr_t)("hkpPhysicsData");
-    v15[1] = 0;
-    v11 = (hkString::Self **)v15;
-    while ( 1 )
-    {
-      v14 = v11;
-      result = hkRootLevelContainer::findObjectByName(v7, v10, nullptr);
-      if ( result != 0 )
-        break;
-      v11 = v14 + 1;
-      v10 = *v14;
-      if ( *v14 == nullptr )
-        return 0;
-    }
-  }
-  *(uint32_t *)a2 = v3;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1831b80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -429,122 +372,7 @@ int hkpHavokSnapshot::load(hkpHavokSnapshot::Self *self, hkStreamReader::Self *a
 // ----------------------------------------------------------------------------
 bool * hkpHavokSnapshot::save(bool *a1, int a2, int a3, int a4, char a5, int a6, uint32_t *a7)
 {
-  bool *v7;
-  uint32_t *v8;
-  char v10;
-  int v11;
-  int v12;
-  typedef uint32_t *_g4_t_v13;
-  typedef char _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[4];
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v21[8];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char _g4_t_v24;
-  typedef char _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef unsigned int _g4_t_v29;
-  typedef bool **_g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v15)) > _g4_s2 ? (8u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v16)) > _g4_s3 ? (12u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v17)) > _g4_s4 ? (16u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v18)) > _g4_s5 ? (20u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v19)) > _g4_s6 ? (24u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v20)) > _g4_s7 ? (40u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v21)) > _g4_s8 ? (44u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v22)) > _g4_s9 ? (76u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (80u + sizeof(_g4_t_v23)) > _g4_s10 ? (80u + sizeof(_g4_t_v23)) : _g4_s10,
-    _g4_s12 = (84u + sizeof(_g4_t_v24)) > _g4_s11 ? (84u + sizeof(_g4_t_v24)) : _g4_s11,
-    _g4_s13 = (85u + sizeof(_g4_t_v25)) > _g4_s12 ? (85u + sizeof(_g4_t_v25)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v26)) > _g4_s13 ? (88u + sizeof(_g4_t_v26)) : _g4_s13,
-    _g4_s15 = (92u + sizeof(_g4_t_v27)) > _g4_s14 ? (92u + sizeof(_g4_t_v27)) : _g4_s14,
-    _g4_s16 = (96u + sizeof(_g4_t_v28)) > _g4_s15 ? (96u + sizeof(_g4_t_v28)) : _g4_s15,
-    _g4_s17 = (100u + sizeof(_g4_t_v29)) > _g4_s16 ? (100u + sizeof(_g4_t_v29)) : _g4_s16,
-    _g4_s18 = (116u + sizeof(_g4_t_v30)) > _g4_s17 ? (116u + sizeof(_g4_t_v30)) : _g4_s17
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 76u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 80u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 84u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 85u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 100u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 116u);
-
-  v30 = &a1;
-  v18 = a2;
-  v17 = a3;
-  v16 = a4;
-  v7 = a1;
-  v15 = a6;
-  v8 = a7;
-  v21[1] = -65535;
-  v21[0] = ((uint32_t)(uintptr_t)&off_20A21E8);
-  if ( a7 == nullptr )
-    v8 = v21;
-  v21[2] = 0;
-  v21[3] = 0;
-  v21[4] = 0x80000000;
-  if ( (a5 & 2) != 0 )
-  {
-    v13 = v8;
-    v14 = a5 & 1;
-    v22 = 0;
-    hkStructureLayout::Construct((hkStructureLayout::Self *)&v23);
-    v24 = 0;
-    v25 = 0;
-    v26 = 0;
-    v27 = 0;
-    v28 = 0;
-    v29 = 0x80000000;
-    v10 = v14;
-    v11 = (int)(uintptr_t)(v13);
-    if ( v15 != 0 )
-    {
-      hkStructureLayout::Construct(&v20, v15);
-      v11 = (int)(uintptr_t)(v13);
-      v23 = v20;
-      v10 = v14;
-    }
-    hkSerializeUtil::savePackfile(v19, v18, v17, v16, (int)(uintptr_t)(&v22), v11, v10);
-    v12 = v29;
-    *v7 = v19[0] == 0;
-    v28 = 0;
-    if ( v12 >= 0 )
-      (*(void (**)(uint32_t *, int, int))(hkContainerHeapAllocator::s_alloc + 20))(
-        (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-        v27,
-        2 * (v12 & 0x3FFFFFFF));
-  }
-  else
-  {
-    hkSerializeUtil::saveTagfile(v19);
-    *v7 = v19[0] == 0;
-  }
-  hkpHavokSnapshot::ConvertListener::Destroy((hkpHavokSnapshot::ConvertListener::Self *)v21);
-  return v7;
+  return (bool *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1831cd0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------

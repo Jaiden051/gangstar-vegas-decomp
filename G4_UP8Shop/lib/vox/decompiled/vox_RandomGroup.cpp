@@ -42,10 +42,10 @@ int vox::RandomGroup::PeekAtNextGroupElement(uint32_t *a1, int a2)
     if ( a2 == 1 )
     {
       v4 = a1[13];
-      v5 = (a1[14] - v4) >> 3;
+      v5 = ((int32_t)(a1[14] - v4)) >> 3;
       if ( v5 > 0 )
       {
-        v6 = a1[25] % a1[21];
+        v6 = (int32_t)a1[25] % (int32_t)a1[21];
         v7 = *(uint32_t *)(v4 + 4);
         v8 = 0;
         if ( v6 >= v7 )
@@ -896,7 +896,7 @@ int vox::RandomGroup::GetActiveElementIndex(vox::RandomGroup::Self *self)
   vox::VoxThread::GetCurThreadId(v6);
   sub_BA06A0();
   v1 = *((uint32_t *)self + 8);
-  v2 = (*((uint32_t *)self + 9) - v1) >> 3;
+  v2 = ((int32_t)(*((uint32_t *)self + 9) - v1)) >> 3;
   if ( v2 <= 0 )
   {
     v3 = -1;
@@ -908,7 +908,7 @@ int vox::RandomGroup::GetActiveElementIndex(vox::RandomGroup::Self *self)
     do
     {
       v4 += *(uint32_t *)(v1 + 8 * v3 + 4);
-      if ( *((uint32_t *)self + 25) % *((uint32_t *)self + 20) < v4 )
+      if ( (int32_t)((int32_t)(*((uint32_t *)self + 25)) % (int32_t)(*((uint32_t *)self + 20))) < v4 )
         break;
       ++v3;
     }
@@ -1443,7 +1443,7 @@ int vox::RandomGroup::GetGroupElementPosition(vox::RandomGroup::Self *self)
           }
           while ( v10 != v13 );
         }
-        if ( *((uint32_t *)self + 17) < v12 )
+        if ( (int32_t)(*((uint32_t *)self + 17)) < v12 )
         {
           v36 = *(uint32_t *)(v11 + 8);
           v32 = *(uint32_t *)(v11 + 12);

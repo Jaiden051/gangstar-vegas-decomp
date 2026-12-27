@@ -1,6 +1,21 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCollisi.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16f43e0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c52f0(void);
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c3c10(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16c43e0(void);
+extern "C" void g4r_16c4620(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpCollisionFilter::staticClass  (binary VA: 0x1693980)
 // Original: hkpCollisionFilter::staticClass
@@ -497,7 +512,7 @@ int hkpCollisionDispatcher::internalRegisterCollisionAgent(int a1, int a2, int a
         if ( v26 == result )
           goto LABEL_7;
 LABEL_4:
-        if ( *(uint32_t *)(a1 + 8408) <= ++v9 )
+        if ( (int32_t)*(uint32_t *)(a1 + 8408) <= ++v9 )
           goto LABEL_8;
       }
       else
@@ -511,7 +526,7 @@ LABEL_7:
         result = hkpCollisionDispatcher::internalRegisterCollisionAgent(a1, a2, a3, v13, *v15, a6, a7, a8, v24);
         v14 = v30;
         v13 = v27;
-        if ( *(uint32_t *)(a1 + 8408) <= v9 )
+        if ( (int32_t)*(uint32_t *)(a1 + 8408) <= v9 )
         {
 LABEL_8:
           v10 = a1;
@@ -694,137 +709,7 @@ int hkpCollisionDispatcher::registerCollisionAgent2(int *a1, int a2, int a3, int
 // ----------------------------------------------------------------------------
 int hkpCollisionDispatcher::registerAgent3(int a1, int *a2, int a3, int a4)
 {
-  int v4;
-  int v5;
-  char v6;
-  int v7;
-  int v8;
-  int v10;
-  int v11;
-  char v12;
-  char v13;
-  char v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-
-  *(uint8_t *)(a1 + 8401) = 1;
-  v24 = *a2;
-  v23 = a2[1];
-  v22 = a2[2];
-  v21 = a2[3];
-  v20 = a2[4];
-  v19 = a2[5];
-  v18 = a2[6];
-  v17 = a2[7];
-  v25 = a2[8];
-  v16 = a2[9];
-  v15 = a2[10];
-  v12 = *((uint8_t *)a2 + 44);
-  v14 = *((uint8_t *)a2 + 45);
-  v13 = *((uint8_t *)a2 + 46);
-  if ( a3 == a4 )
-  {
-    v6 = *((uint8_t *)a2 + 46);
-    v5 = *(uint32_t *)(a1 + 4148);
-    v4 = a1 + 4160;
-    v7 = 0;
-  }
-  else
-  {
-    if ( v14 == 0 )
-    {
-      v10 = a1 + (*(uint32_t *)(a1 + 4148) << 6) + 6624;
-      *(uint32_t *)v10 = v24;
-      *(uint32_t *)(v10 + 4) = v23;
-      *(uint32_t *)(v10 + 8) = v22;
-      *(uint32_t *)(v10 + 12) = v21;
-      *(uint32_t *)(v10 + 16) = v20;
-      *(uint32_t *)(v10 + 20) = v19;
-      *(uint32_t *)(v10 + 24) = v18;
-      *(uint32_t *)(v10 + 28) = v17;
-      *(uint32_t *)(v10 + 32) = v25;
-      *(uint32_t *)(v10 + 36) = v16;
-      *(uint32_t *)(v10 + 40) = v15;
-      *(uint8_t *)(v10 + 45) = 0;
-      *(uint8_t *)(v10 + 44) = v12;
-      *(uint8_t *)(v10 + 46) = v13;
-      *(uint32_t *)(v10 + 48) = 2;
-      hkpCollisionDispatcher::internalRegisterCollisionAgent(
-        a1,
-        a1 + 4160,
-        *(uint32_t *)(a1 + 4148),
-        a4,
-        a3,
-        a4,
-        a3,
-        *(uint32_t *)(a1 + 8424),
-        0);
-      v4 = a1 + 4160;
-      if ( v12 != 0 )
-      {
-        hkpCollisionDispatcher::internalRegisterCollisionAgent(
-          a1,
-          a1 + 5392,
-          *(uint32_t *)(a1 + 4148),
-          a4,
-          a3,
-          a4,
-          a3,
-          *(uint32_t *)(a1 + 8428),
-          0);
-        v4 = a1 + 4160;
-      }
-      v11 = *(uint32_t *)(a1 + 4148) + 1;
-      *(uint32_t *)(a1 + 4148) = v11;
-      v5 = v11;
-      v7 = 1;
-      if ( *((uint8_t *)a2 + 46) == 0 )
-        goto LABEL_5;
-      goto LABEL_12;
-    }
-    v4 = a1 + 4160;
-    v5 = *(uint32_t *)(a1 + 4148);
-    v6 = *((uint8_t *)a2 + 46);
-    v7 = 0;
-  }
-  if ( v6 == 0 )
-  {
-LABEL_5:
-    *(uint32_t *)(a1 + 4148) = v5 + 1;
-    v8 = a1 + (v5 << 6) + 6624;
-    *(uint32_t *)v8 = v24;
-    *(uint32_t *)(v8 + 4) = v23;
-    *(uint32_t *)(v8 + 8) = v22;
-    *(uint32_t *)(v8 + 12) = v21;
-    *(uint32_t *)(v8 + 16) = v20;
-    *(uint32_t *)(v8 + 20) = v19;
-    *(uint32_t *)(v8 + 24) = v18;
-    *(uint32_t *)(v8 + 28) = v17;
-    *(uint32_t *)(v8 + 32) = v25;
-    *(uint32_t *)(v8 + 36) = v16;
-    *(uint32_t *)(v8 + 40) = v15;
-    *(uint32_t *)(v8 + 48) = v7;
-    *(uint8_t *)(v8 + 44) = v12;
-    *(uint8_t *)(v8 + 45) = v14;
-    *(uint8_t *)(v8 + 46) = v13;
-    goto LABEL_6;
-  }
-LABEL_12:
-  --v5;
-LABEL_6:
-  hkpCollisionDispatcher::internalRegisterCollisionAgent(a1, v4, v5, a3, a4, a3, a4, *(uint32_t *)(a1 + 8424), 0);
-  if ( v12 != 0 )
-    hkpCollisionDispatcher::internalRegisterCollisionAgent(a1, a1 + 5392, v5, a3, a4, a3, a4, *(uint32_t *)(a1 + 8428), 0);
-  return v5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c3c10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1141,99 +1026,7 @@ uint32_t * hkpCollisionDispatcher::registerContactMgrFactoryWithAll(hkpCollision
 // ----------------------------------------------------------------------------
 void hkpCollisionDispatcher::getClosestPoints(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  typedef uint32_t _g4_t_v7[2];
-  typedef uint32_t _g4_t_v8[12];
-  typedef uint32_t _g4_t_v9[20];
-  typedef uint8_t _g4_t_v10[25];
-  typedef int16_t _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[12];
-  typedef uint8_t _g4_t_v14[25];
-  typedef int16_t _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[15];
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v9)) > _g4_s2 ? (64u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (144u + sizeof(_g4_t_v10)) > _g4_s3 ? (144u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (169u + sizeof(_g4_t_v11)) > _g4_s4 ? (169u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (172u + sizeof(_g4_t_v12)) > _g4_s5 ? (172u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (176u + sizeof(_g4_t_v13)) > _g4_s6 ? (176u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (224u + sizeof(_g4_t_v14)) > _g4_s7 ? (224u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (249u + sizeof(_g4_t_v15)) > _g4_s8 ? (249u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (252u + sizeof(_g4_t_v16)) > _g4_s9 ? (252u + sizeof(_g4_t_v16)) : _g4_s9,
-    _g4_s11 = (256u + sizeof(_g4_t_v17)) > _g4_s10 ? (256u + sizeof(_g4_t_v17)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 64u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 144u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 169u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 172u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 176u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 224u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 249u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 252u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 256u);
-
-  hkpCollisionFilter::Construct((hkpCollisionFilter::Self *)v8);
-  v9[4] = (uint32_t)(uintptr_t)(v8);
-  v8[8] = 1;
-  v7[1] = -65535;
-  v8[0] = ((uint32_t)(uintptr_t)&off_20992C8);
-  v9[2] = 0;
-  v8[2] = ((uint32_t)(uintptr_t)&off_2099300);
-  v8[3] = ((uint32_t)(uintptr_t)&off_2099314);
-  v8[5] = ((uint32_t)(uintptr_t)&off_2099344);
-  v8[4] = (uint32_t)(uintptr_t)(&off_2099330);
-  v7[0] = ((uint32_t)(uintptr_t)&off_209B8C8);
-  v9[0] = a1;
-  v9[5] = (uint32_t)(uintptr_t)(v7);
-  *(uint32_t *)v10 = a2;
-  *(uint32_t *)&v10[8] = a3;
-  v9[3] = a6;
-  *(uint32_t *)&v10[12] = 0;
-  *(uint32_t *)&v10[4] = -1;
-  v10[16] = 0;
-  *(uint32_t *)&v10[20] = 0;
-  v10[24] = 0;
-  v12 = 0;
-  v11 = -129;
-  hkpCollidable::BoundingVolumeData::BoundingVolumeData((hkpCollidable::BoundingVolumeData::Self *)v13);
-  *(uint32_t *)v14 = a4;
-  *(uint32_t *)&v14[8] = a5;
-  v13[11] = -1082130432;
-  LOBYTE(v11) = -20;
-  v10[17] = 8;
-  *(uint16_t *)&v10[18] = 0;
-  *(uint32_t *)&v14[12] = 0;
-  *(uint32_t *)&v14[4] = -1;
-  v14[16] = 0;
-  *(uint32_t *)&v14[20] = 0;
-  v14[24] = 0;
-  v16 = 0;
-  v15 = -129;
-  hkpCollidable::BoundingVolumeData::BoundingVolumeData((hkpCollidable::BoundingVolumeData::Self *)v17);
-  v17[11] = -1082130432;
-  LOBYTE(v15) = -20;
-  v14[17] = 8;
-  *(uint16_t *)&v14[18] = 0;
-  (*(void (**)(uint8_t *, uint8_t *, uint32_t *, int))(a1
-                                                       + 20
-                                                       * *(uint8_t *)(*(uint8_t *)(a4 + 8)
-                                                                            + a1
-                                                                            + 35 * *(uint8_t *)(a2 + 8)
-                                                                            + 416)
-                                                       + 2876))(
-    v10,
-    v14,
-    v9,
-    a7);
-  v7[0] = ((uint32_t)(uintptr_t)&off_2054CB8);
-  hkpNullCollisionFilter::Destroy((hkpNullCollisionFilter::Self *)v8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c43e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -1242,99 +1035,7 @@ void hkpCollisionDispatcher::getClosestPoints(int a1, int a2, int a3, int a4, in
 // ----------------------------------------------------------------------------
 void hkpCollisionDispatcher::getPenetrations(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  typedef uint32_t _g4_t_v7[2];
-  typedef uint32_t _g4_t_v8[12];
-  typedef uint32_t _g4_t_v9[20];
-  typedef uint8_t _g4_t_v10[25];
-  typedef int16_t _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[12];
-  typedef uint8_t _g4_t_v14[25];
-  typedef int16_t _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[15];
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v9)) > _g4_s2 ? (64u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (144u + sizeof(_g4_t_v10)) > _g4_s3 ? (144u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (169u + sizeof(_g4_t_v11)) > _g4_s4 ? (169u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (172u + sizeof(_g4_t_v12)) > _g4_s5 ? (172u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (176u + sizeof(_g4_t_v13)) > _g4_s6 ? (176u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (224u + sizeof(_g4_t_v14)) > _g4_s7 ? (224u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (249u + sizeof(_g4_t_v15)) > _g4_s8 ? (249u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (252u + sizeof(_g4_t_v16)) > _g4_s9 ? (252u + sizeof(_g4_t_v16)) : _g4_s9,
-    _g4_s11 = (256u + sizeof(_g4_t_v17)) > _g4_s10 ? (256u + sizeof(_g4_t_v17)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 64u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 144u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 169u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 172u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 176u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 224u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 249u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 252u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 256u);
-
-  hkpCollisionFilter::Construct((hkpCollisionFilter::Self *)v8);
-  v9[4] = (uint32_t)(uintptr_t)(v8);
-  v8[8] = 1;
-  v7[1] = -65535;
-  v8[0] = ((uint32_t)(uintptr_t)&off_20992C8);
-  v9[2] = 0;
-  v8[2] = ((uint32_t)(uintptr_t)&off_2099300);
-  v8[3] = ((uint32_t)(uintptr_t)&off_2099314);
-  v8[5] = ((uint32_t)(uintptr_t)&off_2099344);
-  v8[4] = (uint32_t)(uintptr_t)(&off_2099330);
-  v7[0] = ((uint32_t)(uintptr_t)&off_209B8C8);
-  v9[0] = a1;
-  v9[5] = (uint32_t)(uintptr_t)(v7);
-  *(uint32_t *)v10 = a2;
-  *(uint32_t *)&v10[8] = a3;
-  v9[3] = a6;
-  *(uint32_t *)&v10[12] = 0;
-  *(uint32_t *)&v10[4] = -1;
-  v10[16] = 0;
-  *(uint32_t *)&v10[20] = 0;
-  v10[24] = 0;
-  v12 = 0;
-  v11 = -129;
-  hkpCollidable::BoundingVolumeData::BoundingVolumeData((hkpCollidable::BoundingVolumeData::Self *)v13);
-  *(uint32_t *)v14 = a4;
-  *(uint32_t *)&v14[8] = a5;
-  v13[11] = -1082130432;
-  LOBYTE(v11) = -20;
-  v10[17] = 8;
-  *(uint16_t *)&v10[18] = 0;
-  *(uint32_t *)&v14[12] = 0;
-  *(uint32_t *)&v14[4] = -1;
-  v14[16] = 0;
-  *(uint32_t *)&v14[20] = 0;
-  v14[24] = 0;
-  v16 = 0;
-  v15 = -129;
-  hkpCollidable::BoundingVolumeData::BoundingVolumeData((hkpCollidable::BoundingVolumeData::Self *)v17);
-  v17[11] = -1082130432;
-  LOBYTE(v15) = -20;
-  v14[17] = 8;
-  *(uint16_t *)&v14[18] = 0;
-  (*(void (**)(uint8_t *, uint8_t *, uint32_t *, int))(a1
-                                                       + 20
-                                                       * *(uint8_t *)(*(uint8_t *)(a4 + 8)
-                                                                            + a1
-                                                                            + 35 * *(uint8_t *)(a2 + 8)
-                                                                            + 416)
-                                                       + 2872))(
-    v10,
-    v14,
-    v9,
-    a7);
-  v7[0] = ((uint32_t)(uintptr_t)&off_2054CB8);
-  hkpNullCollisionFilter::Destroy((hkpNullCollisionFilter::Self *)v8);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16c4620)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -1789,7 +1490,7 @@ LABEL_43:
 // ----------------------------------------------------------------------------
 void hkpCollisionAgent::Destroy(hkpCollisionAgent::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c52f0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2113,7 +1814,7 @@ int hkpCollisionFilterList::init(hkpCollisionFilterList::Self *self, hkpWorld::S
       v4 = *(uint32_t *)(*((uint32_t *)self + 12) + 4 * v2++);
       result = G4_VCALL<int>(v4, 20, a2);
     }
-    while ( *((uint32_t *)self + 13) > v2 );
+    while ( (int32_t)(*((uint32_t *)self + 13)) > v2 );
   }
   return result;
 }
@@ -2206,152 +1907,7 @@ void hkpCollisionFilterList::Destroy_ea16f4340(hkpCollisionFilterList::Self *sel
 // ----------------------------------------------------------------------------
 unsigned int hkpCollisionFilterList::Construct(hkpCollisionFilter::Self *a1, int *a2, int a3, int a4)
 {
-  unsigned int result;
-  unsigned int v6;
-  int v7;
-  unsigned int v8;
-  int v9;
-  hkpCollisionFilter::Self *v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int32_t v15; // kr00_4
-  int i;
-  hkpCollisionFilter::Self *savedregs;
-  void *retaddr;
-  hkpCollisionFilter::Self *v26;
-  unsigned int v27;
-  int v28;
-  int v29;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v20)) > _g4_s3 ? (20u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v21)) > _g4_s4 ? (24u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v22)) > _g4_s5 ? (28u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v23)) > _g4_s6 ? (32u + sizeof(_g4_t_v23)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-
-  hkpCollisionFilter::Construct(a1);
-  *((uint32_t *)a1 + 12) = 0;
-  *((uint32_t *)a1 + 13) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209BB08);
-  *((uint32_t *)a1 + 14) = 0x80000000;
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_209BB40);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_209BB54);
-  *((uint32_t *)a1 + 5) = ((uint32_t)(uintptr_t)&off_209BB84);
-  *((uint32_t *)a1 + 4) = (uint32_t)(uintptr_t)(&off_209BB70);
-  *((uint32_t *)a1 + 8) = 3;
-  result = a2[1];
-  if ( (int)result <= 0 )
-  {
-    *((uint32_t *)a1 + 13) = result;
-  }
-  else
-  {
-    v23 = 4 * result;
-    result = (*(int (**)(uint32_t *, int *, int, int, int, int, int, int))(hkContainerHeapAllocator::s_alloc + 16))(
-               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-               &v23,
-               v17,
-               v18,
-               v19,
-               v20,
-               v21,
-               v22);
-    *((uint32_t *)a1 + 12) = result;
-    *((uint32_t *)a1 + 14) = a4 / 4;
-    v6 = a2[1];
-    *((uint32_t *)a1 + 13) = v6;
-    v29 = *a2;
-    if ( (int)v6 > 0 )
-    {
-      if ( (result >= v29 + 16 || *a2 >= result + 16) && v6 > 0xB )
-      {
-        savedregs = (hkpCollisionFilter::Self *)v6;
-        retaddr = nullptr;
-        v27 = v6 >> 2;
-        v7 = 4 * (v6 >> 2);
-        v8 = 0;
-        v26 = (hkpCollisionFilter::Self *)v7;
-        v9 = 0;
-        do
-        {
-          ++v8;
-          *(__m128i *)(result + v9) = *(__m128i *)(v29 + v9);
-          v9 += 16;
-        }
-        while ( v27 > v8 );
-        v10 = savedregs;
-        if ( v26 != savedregs )
-        {
-          *(uint32_t *)(result + 4 * (uint32_t)(uintptr_t)(v26)) = *(uint32_t *)(v29 + 4 * (uint32_t)(uintptr_t)(v26));
-          if ( (int)(uintptr_t)(v10) > (int)(uintptr_t)((char *)v26 + 1) )
-          {
-            *(uint32_t *)(result + 4 * ((uint32_t)(uintptr_t)(v26) + 1)) = *(uint32_t *)(v29 + 4 * ((uint32_t)(uintptr_t)(v26) + 1));
-            if ( (int)(uintptr_t)(v10) > (int)(uintptr_t)((char *)v26 + 2) )
-              *(uint32_t *)(result + 4 * ((uint32_t)(uintptr_t)(v26) + 2)) = *(uint32_t *)(v29 + 4 * ((uint32_t)(uintptr_t)(v26) + 2));
-          }
-        }
-      }
-      else
-      {
-        for ( i = 0; i != v6; ++i )
-          *(uint32_t *)(result + 4 * i) = *(uint32_t *)(v29 + 4 * i);
-      }
-      v11 = *((uint32_t *)a1 + 13);
-      if ( v11 > 0 )
-      {
-        v12 = 0;
-        do
-        {
-          while ( 1 )
-          {
-            result = *((uint32_t *)a1 + 12);
-            v13 = *(uint32_t *)(result + 4 * v12);
-            if ( *(uint16_t *)(v13 + 6) != 0 )
-              break;
-            if ( ++v12 >= v11 )
-              return result;
-          }
-          v28 = v12;
-          do
-          {
-            v15 = *(uint32_t *)(v13 + 4);
-            HIWORD(v14) = HIWORD(v15);
-            LOWORD(v14) = 0;
-            result = __sync_val_compare_and_swap(
-                       (volatile int32_t *)(v13 + 4),
-                       v15,
-                       v14 | (uint16_t)(v15 + 1));
-          }
-          while ( v15 != result );
-          v11 = *((uint32_t *)a1 + 13);
-          v12 = v28 + 1;
-        }
-        while ( v28 + 1 < v11 );
-      }
-    }
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16f43e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -395,7 +395,7 @@ LABEL_11:
         else if ( (unsigned int)(*(uint32_t *)(v43 + 4296) - 2) > 2 )
         {
           v28 = *(uint32_t *)(v43 + 4280);
-          if ( v28 != 0 && *(uint32_t *)(v28 + 532) - *(uint32_t *)(v28 + 528) > 19 )
+          if ( v28 != 0 && (int32_t)(*(uint32_t *)(v28 + 532) - *(uint32_t *)(v28 + 528)) > 19 )
             return (int)(uintptr_t)(grapher::ActorBase::FireEvent(v3, 1, v44));
         }
         if ( v46 == *(g4_cxa_guard_t **)(v43 + 4104) )

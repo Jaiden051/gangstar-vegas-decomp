@@ -1,6 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_GaiaRequest.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14d2bb0(void);
+extern "C" void g4r_14da140(void);
+extern "C" void g4r_14da1a0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14da140(void);
+extern "C" void g4r_14da1a0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::GaiaRequest::Construct  (binary VA: 0x14cf6f0)
 // Original: gaia::GaiaRequest::GaiaRequest
@@ -648,263 +658,7 @@ int gaia::GaiaRequest::SetResponse(int a1, int a2)
 // ----------------------------------------------------------------------------
 gaia::GaiaRequest::Self * gaia::GaiaRequest::Serialize(gaia::GaiaRequest::Self *self, int a2)
 {
-  Json::Value::Self *v2;
-  int *v3;
-  const Json::Value::Self *v4;
-  Json::Value::Self *v5;
-  int *v6;
-  const Json::Value::Self *v7;
-  Json::Value::Self *v8;
-  Json::Value::Self *v9;
-  const Json::Value::Self *v10;
-  Json::Value::Self *v11;
-  const Json::Value::Self *v12;
-  Json::Value::Self *v13;
-  bool *v14;
-  const Json::Value::Self *v15;
-  Json::Value::Self *v16;
-  const Json::Value::Self *v17;
-  Json::Value::Self *v18;
-  int *v19;
-  unsigned int v20;
-  int v21;
-  unsigned int v22;
-  Json::Value::Self *v23;
-  gaia::BaseJSONServiceResponse::Self *JSONMessage;
-  Json::Value::Self *v25;
-  Json::Value::Self *v26;
-  int *v27;
-  int *v28;
-  const Json::Value::Self *v29;
-  Json::Value::Self *v30;
-  Json::Value::Self *v32;
-  Json::Value::Self *v33;
-  typedef Json::Value::Self *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef void (**_g4_t_v36)(Json::FastWriter::Self *);
-  typedef uint8_t _g4_t_v37[8];
-  typedef uint8_t _g4_t_v38[16];
-  typedef uint8_t _g4_t_v39[16];
-  typedef uint8_t _g4_t_v40[16];
-  typedef uint8_t _g4_t_v41[16];
-  typedef uint8_t _g4_t_v42[16];
-  typedef uint8_t _g4_t_v43[16];
-  typedef uint8_t _g4_t_v44[16];
-  typedef uint8_t _g4_t_v45[16];
-  typedef uint8_t _g4_t_v46[16];
-  typedef uint8_t _g4_t_v47[16];
-  typedef uint8_t _g4_t_v48[16];
-  typedef uint8_t _g4_t_v49[16];
-  typedef uint8_t _g4_t_v50[16];
-  typedef uint8_t _g4_t_v51[16];
-  typedef uint8_t _g4_t_v52[16];
-  typedef uint8_t _g4_t_v53[16];
-  typedef uint8_t _g4_t_v54[16];
-  typedef uint8_t _g4_t_v55[44];
-  enum : size_t {
-    _g4_s0 = 416u,
-    _g4_s1 = (0u + sizeof(_g4_t_v34)) > _g4_s0 ? (0u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v35)) > _g4_s1 ? (16u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v36)) > _g4_s2 ? (20u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v37)) > _g4_s3 ? (24u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v38)) > _g4_s4 ? (32u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v39)) > _g4_s5 ? (48u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v40)) > _g4_s6 ? (64u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v41)) > _g4_s7 ? (80u + sizeof(_g4_t_v41)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v42)) > _g4_s8 ? (96u + sizeof(_g4_t_v42)) : _g4_s8,
-    _g4_s10 = (112u + sizeof(_g4_t_v43)) > _g4_s9 ? (112u + sizeof(_g4_t_v43)) : _g4_s9,
-    _g4_s11 = (128u + sizeof(_g4_t_v44)) > _g4_s10 ? (128u + sizeof(_g4_t_v44)) : _g4_s10,
-    _g4_s12 = (144u + sizeof(_g4_t_v45)) > _g4_s11 ? (144u + sizeof(_g4_t_v45)) : _g4_s11,
-    _g4_s13 = (160u + sizeof(_g4_t_v46)) > _g4_s12 ? (160u + sizeof(_g4_t_v46)) : _g4_s12,
-    _g4_s14 = (176u + sizeof(_g4_t_v47)) > _g4_s13 ? (176u + sizeof(_g4_t_v47)) : _g4_s13,
-    _g4_s15 = (192u + sizeof(_g4_t_v48)) > _g4_s14 ? (192u + sizeof(_g4_t_v48)) : _g4_s14,
-    _g4_s16 = (208u + sizeof(_g4_t_v49)) > _g4_s15 ? (208u + sizeof(_g4_t_v49)) : _g4_s15,
-    _g4_s17 = (224u + sizeof(_g4_t_v50)) > _g4_s16 ? (224u + sizeof(_g4_t_v50)) : _g4_s16,
-    _g4_s18 = (240u + sizeof(_g4_t_v51)) > _g4_s17 ? (240u + sizeof(_g4_t_v51)) : _g4_s17,
-    _g4_s19 = (256u + sizeof(_g4_t_v52)) > _g4_s18 ? (256u + sizeof(_g4_t_v52)) : _g4_s18,
-    _g4_s20 = (272u + sizeof(_g4_t_v53)) > _g4_s19 ? (272u + sizeof(_g4_t_v53)) : _g4_s19,
-    _g4_s21 = (288u + sizeof(_g4_t_v54)) > _g4_s20 ? (288u + sizeof(_g4_t_v54)) : _g4_s20,
-    _g4_s22 = (304u + sizeof(_g4_t_v55)) > _g4_s21 ? (304u + sizeof(_g4_t_v55)) : _g4_s21
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s22];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 0u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 32u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 48u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 64u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 80u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 96u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 112u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 128u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 144u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 160u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 176u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 192u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 208u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 224u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 240u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 256u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 272u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 288u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 304u);
-
-  v2 = (Json::Value::Self *)a2;
-  Json::FastWriter::Construct((Json::FastWriter::Self *)&v36);
-  Json::Value::Construct((int)(uintptr_t)(v38), nullptr);
-  v3 = *(int **)(a2 + 12);
-  if ( v3 != nullptr )
-  {
-    v4 = (const Json::Value::Self *)v40;
-    Json::Value::Construct((Json::Value::Self *)v40, *v3);
-  }
-  else
-  {
-    v4 = (const Json::Value::Self *)v39;
-    Json::Value::Construct((int)(uintptr_t)(v39), nullptr);
-  }
-  v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_refCount"));
-  Json::Value::opAssign(v5, v4);
-  Json::Value::Destroy(v4);
-  v6 = *(int **)(a2 + 64);
-  if ( v6 != nullptr )
-  {
-    v7 = (const Json::Value::Self *)v42;
-    Json::Value::Construct((Json::Value::Self *)v42, *v6);
-  }
-  else
-  {
-    v7 = (const Json::Value::Self *)v41;
-    Json::Value::Construct((int)(uintptr_t)(v41), nullptr);
-  }
-  v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_eResponseType"));
-  Json::Value::opAssign(v8, v7);
-  Json::Value::Destroy(v7);
-  if ( *(uint32_t *)(a2 + 4) != 0 )
-  {
-    gaia::InputOutputDataContainer::Serialize((gaia::InputOutputDataContainer::Self *)&v35, *(Json::Value::Self **)(a2 + 4));
-    Json::Value::Construct((int)(uintptr_t)(v44), &v35);
-    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("container"));
-    Json::Value::opAssign(v9, (const Json::Value::Self *)v44);
-    Json::Value::Destroy((Json::Value::Self *)v44);
-    g4_std::string::Destroy(&v35);
-    if ( *(uint32_t *)(a2 + 16) != 0 )
-    {
-LABEL_7:
-      v10 = (const Json::Value::Self *)v46;
-      Json::Value::Construct((Json::Value::Self *)v46, true);
-      goto LABEL_8;
-    }
-  }
-  else
-  {
-    Json::Value::Construct((int)(uintptr_t)(v43), nullptr);
-    v32 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("container"));
-    Json::Value::opAssign(v32, (const Json::Value::Self *)v43);
-    Json::Value::Destroy((Json::Value::Self *)v43);
-    if ( *(uint32_t *)(a2 + 16) != 0 )
-      goto LABEL_7;
-  }
-  v10 = (const Json::Value::Self *)v45;
-  Json::Value::Construct((Json::Value::Self *)v45, false);
-LABEL_8:
-  v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_callbackFct"));
-  Json::Value::opAssign(v11, v10);
-  Json::Value::Destroy(v10);
-  if ( *(uint32_t *)(a2 + 36) != 0 )
-  {
-    v12 = (const Json::Value::Self *)v48;
-    Json::Value::Construct((Json::Value::Self *)v48, true);
-  }
-  else
-  {
-    v12 = (const Json::Value::Self *)v47;
-    Json::Value::Construct((Json::Value::Self *)v47, false);
-  }
-  v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_old_callbackFct"));
-  Json::Value::opAssign(v13, v12);
-  Json::Value::Destroy(v12);
-  v14 = *(bool **)(a2 + 48);
-  if ( v14 != nullptr )
-  {
-    v15 = (const Json::Value::Self *)v50;
-    Json::Value::Construct((Json::Value::Self *)v50, *v14);
-  }
-  else
-  {
-    v15 = (const Json::Value::Self *)v49;
-    Json::Value::Construct((int)(uintptr_t)(v49), nullptr);
-  }
-  v16 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_isValid"));
-  Json::Value::opAssign(v16, v15);
-  Json::Value::Destroy(v15);
-  if ( *(uint32_t *)(a2 + 56) != 0 )
-  {
-    v17 = (const Json::Value::Self *)v52;
-    Json::Value::Construct((int)(uintptr_t)(v52), *(uint32_t **)(a2 + 56));
-  }
-  else
-  {
-    v17 = (const Json::Value::Self *)v51;
-    Json::Value::Construct((int)(uintptr_t)(v51), nullptr);
-  }
-  v18 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_stringOutput"));
-  Json::Value::opAssign(v18, v17);
-  Json::Value::Destroy(v17);
-  v19 = *(int **)(a2 + 60);
-  if ( v19 != nullptr )
-  {
-    if ( -858993459 * ((v19[1] - *v19) >> 2) != 0 )
-    {
-      v20 = 0;
-      v21 = *v19;
-      v22 = 0;
-      v23 = (Json::Value::Self *)a2;
-      do
-      {
-        v34 = v23;
-        JSONMessage = gaia::BaseJSONServiceResponse::GetJSONMessage((gaia::BaseJSONServiceResponse::Self *)(v21 + 20 * v20));
-        v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_jsonArrayOutput"));
-        ++v22;
-        v26 = (Json::Value::Self *)Json::Value::opIndex(v25, (char *)("values"));
-        Json::Value::append(v26, JSONMessage);
-        v23 = v34;
-        v20 = v22;
-        v27 = *((int **)v34 + 15);
-        v21 = *v27;
-      }
-      while ( v22 < -858993459 * ((v27[1] - *v27) >> 2) );
-      v2 = v34;
-    }
-  }
-  else
-  {
-    Json::Value::Construct((int)(uintptr_t)(v53), nullptr);
-    v33 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_jsonArrayOutput"));
-    Json::Value::opAssign(v33, (const Json::Value::Self *)v53);
-    Json::Value::Destroy((Json::Value::Self *)v53);
-  }
-  v28 = *((int **)v2 + 16);
-  if ( v28 != nullptr )
-  {
-    v29 = (const Json::Value::Self *)v55;
-    Json::Value::Construct((Json::Value::Self *)v55, *v28);
-  }
-  else
-  {
-    v29 = (const Json::Value::Self *)v54;
-    Json::Value::Construct((int)(uintptr_t)(v54), nullptr);
-  }
-  v30 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v38, (char *)("m_eResponseType"));
-  Json::Value::opAssign(v30, v29);
-  Json::Value::Destroy(v29);
-  Json::FastWriter::write(self, (const Json::Value::Self *)&v36, (Json::Value::Self *)v38);
-  Json::Value::Destroy((Json::Value::Self *)v38);
-  v36 = (void (**)(Json::FastWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091B78));
-  g4_std::string::Destroy(v37);
-  Json::Writer::Destroy((Json::Writer::Self *)&v36);
-  return self;
+  return (gaia::GaiaRequest::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14d2bb0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -913,13 +667,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 std::vector<gaia::BaseJSONServiceResponse::Self> * gaia::GaiaRequest::SetResponse(gaia::GaiaRequest::Self *self, const std::vector<gaia::BaseJSONServiceResponse::Self> *a2)
 {
-  std::vector<gaia::BaseJSONServiceResponse::Self> *v2;
-
-  v2 = *((std::vector<gaia::BaseJSONServiceResponse::Self> **)self + 15);
-  if ( v2 != nullptr )
-    g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::opAssign(v2, a2);
-  **((uint32_t **)self + 16) = 1;
-  return gaia::InputOutputDataContainer::SetResponse(*((gaia::InputOutputDataContainer::Self **)self + 1), a2);
+  return (std::vector<gaia::BaseJSONServiceResponse::Self> *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14da140)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -928,17 +676,7 @@ std::vector<gaia::BaseJSONServiceResponse::Self> * gaia::GaiaRequest::SetRespons
 // ----------------------------------------------------------------------------
 int gaia::GaiaRequest::GetResponse(gaia::GaiaRequest::Self *self, std::vector<gaia::BaseJSONServiceResponse::Self> *a2)
 {
-  int result;
-
-  result = -300;
-  if ( **((uint32_t **)self + 16) == 1 )
-  {
-    g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::opAssign(
-      a2,
-      (const std::vector<gaia::BaseJSONServiceResponse::Self> *)(*((uint32_t *)self + 1) + 88));
-    return 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14da1a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

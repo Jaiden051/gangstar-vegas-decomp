@@ -343,7 +343,7 @@ LABEL_24:
     ++v14;
     *(uint32_t *)(v16 + 4) = *(uint32_t *)(v15 + 4);
   }
-  while ( v14 < *((uint32_t *)v24 + 14) );
+  while ( v14 < (int32_t)(*((uint32_t *)v24 + 14)) );
   v5 = v24;
 LABEL_22:
   *((uint32_t *)v5 + 18) = 0;

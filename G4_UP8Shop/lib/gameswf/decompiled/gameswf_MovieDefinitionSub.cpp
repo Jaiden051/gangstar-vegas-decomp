@@ -206,7 +206,7 @@ gameswf::ASArray::Self * gameswf::MovieDefinitionSub::createFrameLabels(int a1, 
 LABEL_26:
       v33 = v5;
       v17 = *a2;
-      while ( v17 != 0 && *(uint32_t *)(v17 + 4) >= v33 )
+      while ( v17 != 0 && (int32_t)*(uint32_t *)(v17 + 4) >= v33 )
       {
         v30 = *(gameswf::Player::Self **)(a1 + 24);
         if ( v30 != nullptr )
@@ -245,7 +245,7 @@ LABEL_26:
           do
           {
             v22 = v24;
-            if ( *(uint32_t *)(*a2 + 4) < v24 )
+            if ( (int32_t)*(uint32_t *)(*a2 + 4) < v24 )
               break;
             v25 = v34;
             ++v24;
@@ -297,7 +297,7 @@ LABEL_14:
         v29 = (gameswf::ASValue::Self *)(v12);
         v12 = (const gameswf::ASValue::Self *)((char *)v12 - 12);
       }
-      if ( *(uint32_t *)(v13 + 40) < *(uint32_t *)(*((uint32_t *)v12 + 1) + 40) )
+      if ( (int32_t)*(uint32_t *)(v13 + 40) < (int32_t)(*(uint32_t *)(*((uint32_t *)v12 + 1) + 40)) )
         goto LABEL_14;
 LABEL_19:
       gameswf::ASValue::opAssign(v29, (const gameswf::ASValue::Self *)v35);

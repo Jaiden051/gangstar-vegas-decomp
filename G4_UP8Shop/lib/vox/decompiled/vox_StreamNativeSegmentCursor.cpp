@@ -19,7 +19,7 @@ bool vox::StreamNativeSegmentCursor::EndOfStream(vox::StreamNativeSegmentCursor:
   if ( *v1 != 0 )
   {
     v3 = *((uint32_t *)self + 3);
-    if ( v3 < v1[2] )
+    if ( v3 < (int32_t)v1[2] )
       v2 = v3 == -1;
   }
   v5 = v2;
@@ -58,7 +58,7 @@ int vox::StreamNativeSegmentCursor::Read(vox::StreamNativeSegmentCursor::Self *s
     {
       v7 = *((int **)self + 2);
       v8 = v7[2] - *((uint32_t *)self + 3);
-      v9 = *((uint32_t *)self + 3) + a3 <= v7[2];
+      v9 = (int32_t)(*((uint32_t *)self + 3) + a3) <= v7[2];
       v10 = *v7;
       v13 = v8;
       v11 = a3;
@@ -126,7 +126,7 @@ int vox::StreamNativeSegmentCursor::Seek(vox::StreamNativeSegmentCursor::Self *s
     }
     v6 = -1;
     if ( v4 >= 0
-      && v4 <= v3[2]
+      && v4 <= (int32_t)v3[2]
       && G4_VCALL<int>(*v3, 16, v4 + v3[1], 0) == 0 )
     {
       *((uint32_t *)self + 3) = v4;

@@ -24,7 +24,7 @@ int gameswf::ASVideo::init(int a1)
   }
   v1[106] = v3;
   result = 240;
-  if ( *(uint32_t *)(a1 + 16) > v2 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v2 )
     result = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v2)));
   v1[107] = result;
   return result;

@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_AttributeFormatter.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: glwebtools::AttributeFormatter::Assert  (binary VA: 0x1403b70)
 // Original: glwebtools::AttributeFormatter::Assert
@@ -157,7 +163,7 @@ glwebtools::AttributeFormatter::Self * glwebtools::AttributeFormatter::ToString(
   v10 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v3 = v19 - 3;
-  if ( v19 - 3 != dword_213B808 && __sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v19 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v11[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v17);
@@ -324,7 +330,7 @@ glwebtools::AttributeFormatter::Self * glwebtools::AttributeFormatter::ToString(
   v11 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v12[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v4 = v19 - 3;
-  if ( v19 - 3 != dword_213B808 && __sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v19 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   v12[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v17);
@@ -483,7 +489,7 @@ glwebtools::AttributeFormatter::Self * glwebtools::AttributeFormatter::ToString(
   v10 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v3 = v18 - 3;
-  if ( v18 - 3 != dword_213B808 && __sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v18 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v11[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v16);
@@ -642,7 +648,7 @@ glwebtools::AttributeFormatter::Self * glwebtools::AttributeFormatter::ToString(
   v10 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v3 = v18 - 3;
-  if ( v18 - 3 != dword_213B808 && __sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v18 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v11[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v16);
@@ -809,7 +815,7 @@ glwebtools::AttributeFormatter::Self * glwebtools::AttributeFormatter::ToString(
   v11 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v12[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v4 = v19 - 3;
-  if ( v19 - 3 != dword_213B808 && __sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v19 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v19 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   v12[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v17);
@@ -968,7 +974,7 @@ glwebtools::AttributeFormatter::Self * glwebtools::AttributeFormatter::ToString(
   v10 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v3 = v18 - 3;
-  if ( v18 - 3 != dword_213B808 && __sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v18 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v18 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v11[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v16);

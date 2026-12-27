@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASNetStream.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_113a330(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_113a330(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASNetStream::setBufferTime  (binary VA: 0x1136e60)
 // Original: gameswf::ASNetStream::setBufferTime
@@ -2509,169 +2516,7 @@ int gameswf::ASNetStream::waitDispatchEvents(gameswf::ASNetStream::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::ASNetStream::readStream(long double a1, gameswf::timer::Self *a2, int a3)
 {
-  gameswf::timer::Self *Ticks;
-  int v4;
-  int result;
-  gameswf::timer::Self *v6;
-  int v7;
-  char *v8;
-  int v9;
-  int v10;
-  int v11;
-  int i;
-  gameswf::timer::Self *v13;
-  int v14;
-  gameswf::timer::Self *v15;
-  int v16;
-  gameswf::timer::Self *v17;
-  int v18;
-  gameswf::timer::Self *v19;
-  int v20;
-  gameswf::timer::Self *v21;
-  gameswf::timer::Self *v22;
-  gameswf::timer::Self *v23;
-  gameswf::timer::Self *v24;
-  gameswf::timer::Self *v25;
-  gameswf::timer::Self *v26;
-  uint64_t s;
-  uint64_t sa;
-  uint64_t sb;
-  gameswf::timer::Self **v30;
-  double v31;
-  int v32;
-  double v33;
-  char v34;
-
-  Ticks = (gameswf::timer::Self *)gameswf::timer::getTicks(v21);
-  LODWORD(s) = v4;
-  a1 = gameswf::timer::ticksToSeconds(Ticks, s);
-  v33 = a1;
-  *((uint8_t *)a2 + 77) = 0;
-  *((uint32_t *)a2 + 12) = 0;
-  *((uint32_t *)a2 + 13) = 0;
-  *((uint8_t *)a2 + 78) = 0;
-  v34 = 0;
-  while ( 1 )
-  {
-    result = *(uint32_t *)(a3 + 912);
-    if ( result == 0 )
-      return result;
-    result = *((uint8_t *)a2 + 77);
-    if ( (uint8_t)result != 0 )
-      return result;
-    result = *((uint8_t *)a2 + 76);
-    if ( (uint8_t)result == 0 )
-      return result;
-    v6 = (gameswf::timer::Self *)gameswf::timer::getTicks(v22);
-    LODWORD(sa) = v7;
-    a1 = gameswf::timer::ticksToSeconds(v6, sa);
-    v31 = a1;
-    if ( v34 != *((uint8_t *)a2 + 78) )
-    {
-      v8 = "NetStream.Pause.Notify";
-      if ( *((uint8_t *)a2 + 78) == 0 )
-        v8 = "NetStream.Unpause.Notify";
-      gameswf::ASNetStream::setStatus((gameswf::ASNetStream::Self *)(a2), "status", (gameswf::Self *)v8);
-    }
-    v34 = *((uint8_t *)a2 + 78);
-    if ( v34 != 0 )
-    {
-      gameswf::timer::sleep((gameswf::timer::Self *)&dword_64, sb);
-      v17 = (gameswf::timer::Self *)gameswf::timer::getTicks(v26);
-      LODWORD(sb) = v18;
-      a1 = gameswf::timer::ticksToSeconds(v17, sb);
-      v33 = v33 - v31 + (double)a1;
-    }
-    else
-    {
-      if ( *((double *)a2 + 10) >= 0.0 )
-      {
-        v23 = nullptr;
-        (*(void (**)(uint32_t))(*(uint32_t *)a3 + 16))((uint32_t)(uintptr_t)(a3));
-        *((uint64_t *)a2 + 10) = 0xBFF0000000000000LL;
-      }
-      while ( *(uint32_t *)(a3 + 912) != 0 )
-      {
-        if ( *(uint32_t *)(a3 + 924) != 0 )
-          goto LABEL_28;
-        if ( (int)ogg_stream_packetout(a3 + 464, a3 + 24) <= 0 )
-          break;
-        if ( (int)th_decode_packetin(*(uint32_t *)(a3 + 908), a3 + 24, a3 + 928) >= 0 )
-        {
-          a1 = th_granule_time(*(uint32_t *)(a3 + 908), *(uint32_t *)(a3 + 928), *(uint32_t *)(a3 + 932));
-          *(double *)(a3 + 936) = a1;
-          *(uint32_t *)(a3 + 924) = 1;
-          ++*(uint32_t *)(a3 + 56);
-          *((double *)a2 + 6) = a1;
-        }
-      }
-      if ( *(uint32_t *)(a3 + 924) != 0 )
-        goto LABEL_28;
-      v23 = **(gameswf::timer::Self ***)a3;
-      if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)a3 + 28))((uint32_t)(uintptr_t)(a3)) == 0 )
-        goto LABEL_38;
-      if ( *((uint32_t *)a2 + 22) == 0 )
-      {
-        gameswf::ASNetStream::setStatus((gameswf::ASNetStream::Self *)(a2), "status", (gameswf::Self *)"NetStream.Play.Stop");
-        result = gameswf::ASNetStream::waitDispatchEvents((gameswf::ASNetStream::Self *)(a2));
-        if ( *((double *)a2 + 10) < 0.0 )
-          return result;
-LABEL_38:
-        v9 = *(uint32_t *)(a3 + 924);
-        goto LABEL_20;
-      }
-      if ( *((int *)a2 + 22) > 0 )
-        --*((uint32_t *)a2 + 22);
-      v23 = nullptr;
-      (*(void (**)(uint32_t))(*(uint32_t *)a3 + 16))((uint32_t)(uintptr_t)(a3));
-      v9 = *(uint32_t *)(a3 + 924);
-LABEL_20:
-      if ( v9 == 0 )
-      {
-        v30 = *(gameswf::timer::Self ***)a3;
-        v10 = (int)(uintptr_t)(ogg_sync_buffer(a3 + 60, 4096));
-        HIDWORD(sa) = (uint32_t)(uintptr_t)(*v30);
-        v11 = ((int (*)(int, int))v30[2])(v10, 4096);
-        ogg_sync_wrote(a3 + 60, v11);
-        v32 = a3 + 88;
-        for ( i = ogg_sync_pageout(a3 + 60, a3 + 88); i > 0; i = ogg_sync_pageout(a3 + 60, v32) )
-        {
-          if ( *(uint32_t *)(a3 + 912) != 0 )
-            ogg_stream_pagein(a3 + 464, v32);
-        }
-LABEL_26:
-        *(uint32_t *)(a3 + 924) = 0;
-        continue;
-      }
-LABEL_28:
-      if ( v31 - v33 >= *(double *)(a3 + 936) )
-      {
-        v19 = (gameswf::timer::Self *)gameswf::timer::getTicks(v23);
-        LODWORD(sb) = v20;
-        a1 = gameswf::timer::ticksToSeconds(v19, sb);
-        *(uint32_t *)(a3 + 924) = 0;
-        v33 = (double)a1 - *(double *)(a3 + 936);
-      }
-      else
-      {
-        gameswf::ASNetStream::writeFrame((int)(uintptr_t)(a2), a3);
-        v13 = (gameswf::timer::Self *)gameswf::timer::getTicks(v24);
-        LODWORD(sb) = v14;
-        a1 = gameswf::timer::ticksToSeconds(v13, sb);
-        if ( 0.0010000000474974513 - v33 + (double)a1 >= *(double *)(a3 + 936) )
-          goto LABEL_26;
-        do
-        {
-          gameswf::timer::sleep((gameswf::timer::Self *)((char *)&dword_0 + 1), sa);
-          v15 = (gameswf::timer::Self *)gameswf::timer::getTicks(v25);
-          LODWORD(sa) = v16;
-          a1 = gameswf::timer::ticksToSeconds(v15, sa);
-        }
-        while ( 0.0010000000474974513 - v33 + (double)a1 < *(double *)(a3 + 936) );
-        *(uint32_t *)(a3 + 924) = 0;
-      }
-    }
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_113a330)((uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

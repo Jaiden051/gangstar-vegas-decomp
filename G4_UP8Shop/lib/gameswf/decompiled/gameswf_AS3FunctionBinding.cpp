@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_AS3FunctionBinding.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_106f430(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::AS3FunctionBinding::thisAlive  (binary VA: 0x106eec0)
 // Original: gameswf::AS3FunctionBinding::thisAlive
@@ -44,13 +49,13 @@ int gameswf::AS3FunctionBinding::clearRefs(gameswf::RefCounted::Self **self, int
 
   gameswf::ASObject::clearRefs((gameswf::ASObject::Self *)self, a2);
   v2 = (int)(uintptr_t)(*(self + 10));
-  if ( v2 != 0 && a2 > *(uint32_t *)(v2 + 20) )
+  if ( v2 != 0 && a2 > (int32_t)*(uint32_t *)(v2 + 20) )
   {
     gameswf::RefCounted::dropRef(*(self + 10));
     *(self + 10) = nullptr;
   }
   result = (int)(uintptr_t)(*(self + 11));
-  if ( result != 0 && a2 > *(uint32_t *)(result + 20) )
+  if ( result != 0 && a2 > (int32_t)*(uint32_t *)(result + 20) )
   {
     result = gameswf::RefCounted::dropRef(*(self + 11));
     *(self + 11) = nullptr;
@@ -67,94 +72,7 @@ int gameswf::AS3FunctionBinding::clearRefs(gameswf::RefCounted::Self **self, int
 // ============================================================================
 int gameswf::AS3FunctionBinding::opCall(int a1, int *a2)
 {
-  gameswf::RefCounted::Self *v2;
-  int v3;
-  int v4;
-  int v5;
-  int v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef gameswf::RefCounted::Self *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v11)) > _g4_s3 ? (20u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v12)) > _g4_s4 ? (24u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v13)) > _g4_s5 ? (28u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v14)) > _g4_s6 ? (32u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v15)) > _g4_s7 ? (36u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v16)) > _g4_s8 ? (40u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v17)) > _g4_s9 ? (44u + sizeof(_g4_t_v17)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v18)) > _g4_s10 ? (48u + sizeof(_g4_t_v18)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-
-  v13 = a2[6];
-  v2 = *(gameswf::RefCounted::Self **)(a1 + 44);
-  v12 = a2[5];
-  v3 = a2[3];
-  v4 = a2[4];
-  LOWORD(v14) = 5;
-  v15 = v2;
-  if ( v2 != nullptr )
-  {
-    v11 = v4;
-    v10 = v3;
-    gameswf::RefCounted::addRef(v2);
-    v5 = *a2;
-    v18[4] = v11;
-    v18[5] = v12;
-    v18[6] = v13;
-    v18[0] = v5;
-    v18[2] = (uint32_t)(uintptr_t)(&v14);
-    v18[3] = v10;
-  }
-  else
-  {
-    v18[4] = v4;
-    v7 = *a2;
-    v18[5] = v12;
-    v18[0] = v7;
-    v18[3] = v3;
-    v18[6] = v13;
-    v18[2] = (uint32_t)(uintptr_t)(&v14);
-  }
-  v18[1] = (uint32_t)(uintptr_t)(v15);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v14);
-  return (*(int (**)(uint32_t, uint32_t *, int, int, int, int, int, int, int, gameswf::RefCounted::Self *, int, int))(**(uint32_t **)(a1 + 40) + 104))(
-           *(uint32_t *)(a1 + 40),
-           v18,
-           v8,
-           v9,
-           v10,
-           v11,
-           v12,
-           v13,
-           v14,
-           v15,
-           v16,
-           v17);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_106f430)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 // ----------------------------------------------------------------------------
 // Function: gameswf::AS3FunctionBinding::is  (binary VA: 0x1079870)

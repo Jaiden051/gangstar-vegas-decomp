@@ -6,6 +6,17 @@
 #include "GameUtils.h"
 #include "../../../sources/Core/Memory/GameAllocator.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_4c4e80(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_4c2dc0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_4c2dc0(void);
+
 // ----------------------------------------------------------------------------
 // Function: GameUtils_GetGameName  (binary VA: 0x4c17e0)
 // Original: GameUtils_GetGameName
@@ -548,31 +559,7 @@ GameUtils::Self * GameUtils::getInjectedSerialKey(GameUtils::Self *self)
 // ----------------------------------------------------------------------------
 int GameUtils::showCantGoBack(GameUtils::Self *self)
 {
-  int v1;
-  int result;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  v3 = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v3, 65542) == -2 )
-  {
-    v1 = 1;
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v3, 0);
-  }
-  else
-  {
-    v1 = 0;
-  }
-  sub_4BFF00(v3, GameUtils::mClassGLGame, GameUtils::mshowCantGoBack, self != nullptr);
-  result = v1;
-  if ( (uint8_t)v1 != 0 )
-    return G4_VCALL<int>(AndroidOS_JavaVM, 20);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_4c2dc0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

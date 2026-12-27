@@ -245,7 +245,7 @@ LABEL_5:
                   v34,
                   (int)(uintptr_t)(v36),
                   (grapher::ActorContext::Self *)v37);
-          sub_983620(v24, LODWORD(v12), SHIBYTE(v29));
+          sub_983620(v24, COERCE_FLOAT(LODWORD(v12)), SHIBYTE(v29));
           v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
           *(float *)&v19 = sub_838060(
                              (int)(uintptr_t)(a1),

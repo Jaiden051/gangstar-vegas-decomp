@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASLoaderManager.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_117d580(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASLoaderManager::Construct  (binary VA: 0x117d4f0)
 // Original: gameswf::ASLoaderManager::ASLoaderManager
@@ -36,177 +41,7 @@ pthread_mutex_t ** gameswf::ASLoaderManager::Construct(gameswf::ASLoaderManager:
 // ----------------------------------------------------------------------------
 void gameswf::ASLoaderManager::Destroy(gameswf::ASLoaderManager::Self *self)
 {
-  glf::TaskManager::Self *v1;
-  int v2;
-  glf::task_detail::Self **v3;
-  glf::TaskDirector::Self *Instance;
-  int32_t v5;
-  int v6;
-  int i;
-  int v8;
-  int v9;
-  int32_t v10;
-  gameswf::Self *v11;
-  bool v12;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  gameswf::Self *v16;
-  gameswf::Self *v17;
-  glf::TaskManager::Self *v18;
-  int v19;
-  void *v20;
-  char v21;
-
-  do
-  {
-    while ( 1 )
-    {
-      v1 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-LABEL_38:
-        while ( __sync_val_compare_and_swap(&dword_20D5430, (int32_t)(uintptr_t)(v1), 1) != 0 )
-          glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1));
-        v1 = (glf::TaskManager::Self *)dword_20D5420;
-        if ( dword_20D5420 == 0 )
-        {
-          v1 = (glf::TaskManager::Self *)opNew(0xE8u);
-          glf::TaskManager::Construct(v1);
-          _mm_mfence();
-          dword_20D5420 = (int)(uintptr_t)(v1);
-        }
-        dword_20D5430 = 0;
-      }
-      v2 = glf::TaskManager::Pop(v1);
-      v3 = (glf::task_detail::Self **)v2;
-      if ( v2 == 0 )
-        break;
-      while ( 1 )
-      {
-        v21 = *(uint8_t *)(v2 + 24);
-        glf::Task::Start(v3);
-        if ( v21 == 0 )
-          break;
-        (*((void (**)(glf::task_detail::Self **))*v3 + 1))(v3);
-        v1 = (glf::TaskManager::Self *)dword_20D5420;
-        if ( dword_20D5420 == 0 )
-          goto LABEL_38;
-        v2 = glf::TaskManager::Pop((glf::TaskManager::Self *)dword_20D5420);
-        v3 = (glf::task_detail::Self **)v2;
-        if ( v2 == 0 )
-          goto LABEL_6;
-      }
-    }
-LABEL_6:
-    Instance = (glf::TaskDirector::Self *)glf::TaskDirector::GetInstance();
-  }
-  while ( (uint8_t)glf::TaskDirector::ConsumeRegisteredHandler(Instance) != 0 );
-  while ( 1 )
-  {
-    v5 = dword_20D5420;
-    if ( dword_20D5420 == 0 )
-      break;
-    if ( *(uint32_t *)(dword_20D5420 + 224) == 0 )
-      goto LABEL_11;
-LABEL_8:
-    glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1));
-  }
-  while ( __sync_val_compare_and_swap(&dword_20D5430, v5, 1) != 0 )
-    glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1));
-  v18 = (glf::TaskManager::Self *)dword_20D5420;
-  if ( dword_20D5420 == 0 )
-  {
-    v18 = (glf::TaskManager::Self *)opNew(0xE8u);
-    glf::TaskManager::Construct(v18);
-    _mm_mfence();
-    dword_20D5420 = (int)(uintptr_t)(v18);
-  }
-  v19 = *((uint32_t *)v18 + 56);
-  dword_20D5430 = 0;
-  if ( v19 != 0 )
-    goto LABEL_8;
-LABEL_11:
-  v6 = *((uint32_t *)self + 4);
-  if ( v6 > 0 )
-  {
-    for ( i = 0; i < v6; ++i )
-    {
-      v8 = *(uint32_t *)(*((uint32_t *)self + 3) + 4 * i);
-      if ( v8 != 0 )
-      {
-        v9 = *(uint32_t *)(v8 + 28);
-        if ( v9 != 0 )
-        {
-          while ( 1 )
-          {
-            v10 = *(uint32_t *)(v9 + 4);
-            _mm_mfence();
-            if ( v10 == 2 )
-            {
-              if ( *(uint16_t *)(v9 + 32) == 0xFFFF )
-                goto LABEL_17;
-              glitch::video::ITexture::removeFromTextureManager((glitch::video::ITexture::Self *)v9);
-            }
-            else
-            {
-              if ( v10 == 1 )
-              {
-                G4_VCALL<void>(v9, 4, v20);
-                break;
-              }
-LABEL_17:
-              if ( v10 == __sync_val_compare_and_swap((volatile int32_t *)(v9 + 4), v10, v10 - 1) )
-                break;
-            }
-          }
-        }
-        v11 = *(gameswf::Self **)(v8 + 20);
-        if ( v11 != nullptr )
-        {
-          v12 = (*(uint16_t *)v11)-- == 1;
-          if ( v12 )
-            gameswf::free_internal(v11);
-        }
-        if ( *(uint8_t *)v8 == 0xFF && (*(uint8_t *)(v8 + 19) & 1) != 0 )
-          gameswf::free_internal(*(gameswf::Self **)(v8 + 12));
-        v20 = nullptr;
-        gameswf::free_internal((gameswf::Self *)v8);
-        v6 = *((uint32_t *)self + 4);
-      }
-    }
-  }
-  if ( v6 < 0 )
-  {
-    v13 = 4 * v6;
-    do
-    {
-      v14 = (uint32_t *)(*((uint32_t *)self + 3) + v13);
-      if ( v14 != nullptr )
-        *v14 = 0;
-      v13 += 4;
-      ++v6;
-    }
-    while ( v6 != 0 );
-  }
-  v15 = *((uint32_t *)self + 6);
-  *((uint32_t *)self + 4) = 0;
-  if ( v15 == 0 )
-  {
-    v16 = *((gameswf::Self **)self + 3);
-    *((uint32_t *)self + 5) = 0;
-    if ( v16 != nullptr )
-      gameswf::free_internal(v16);
-    *((uint32_t *)self + 3) = 0;
-  }
-  glf::Mutex::Destroy((pthread_mutex_t **)self + 2);
-  v17 = *(gameswf::Self **)self;
-  if ( *(uint32_t *)self != 0 )
-  {
-    v12 = (*(uint16_t *)v17)-- == 1;
-    if ( v12 )
-      gameswf::free_internal(v17);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_117d580)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

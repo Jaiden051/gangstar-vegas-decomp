@@ -6,141 +6,21 @@
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fd04b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::AmbienceFileParams::Construct  (binary VA: 0xfd04b0)
 // Original: vox::AmbienceFileParams::AmbienceFileParams
 // ----------------------------------------------------------------------------
 vox::AmbienceFileParams::Self * vox::AmbienceFileParams::Construct(char ***self, const char **a2)
 {
-  vox::AmbienceFileParams::Self *v2;
-  size_t v3;
-  char *v4;
-  vox::AmbienceFileParams::Self *result;
-  vox::AmbienceFileParams::Self *v6;
-  char *v7;
-  char *v8;
-  size_t v9;
-  uint32_t *v10;
-  char **v11;
-  typedef char **_g4_t_v12;
-  typedef char *_g4_t_dest;
-  typedef char **_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[9];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_dest)) > _g4_s1 ? (12u + sizeof(_g4_t_dest)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v14)) > _g4_s2 ? (44u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (55u + sizeof(_g4_t_v15)) > _g4_s3 ? (55u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v16)) > _g4_s4 ? (56u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 55u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 56u);
-
-  v2 = (vox::AmbienceFileParams::Self *)self;
-  *self = nullptr;
-  *(self + 5) = nullptr;
-  *(self + 6) = nullptr;
-  *(self + 9) = nullptr;
-  *(self + 7) = (char **)(self + 5);
-  *(self + 8) = (char **)(self + 5);
-  if ( *a2 != nullptr )
-  {
-    v3 = strlen(*a2);
-    v4 = (char *)VoxAllocInternal(
-                   v3 + 1,
-                   0,
-                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/ambiences/vox_ambiences.cpp"),
-                   (int)(uintptr_t)("AmbienceFileParams"),
-                   85);
-    v2 = (vox::AmbienceFileParams::Self *)self;
-    *self = (char **)v4;
-    if ( v4 != nullptr )
-    {
-      strcpy(v4, *a2);
-      v2 = (vox::AmbienceFileParams::Self *)self;
-    }
-  }
-  *((uint32_t *)v2 + 1) = (uint32_t)(uintptr_t)(a2[1]);
-  *((uint32_t *)v2 + 2) = (uint32_t)(uintptr_t)(a2[2]);
-  result = (vox::AmbienceFileParams::Self *)a2[3];
-  *((uint32_t *)v2 + 3) = (uint32_t)(uintptr_t)(result);
-  v6 = (vox::AmbienceFileParams::Self *)a2[7];
-  if ( v6 != (vox::AmbienceFileParams::Self *)(a2 + 5) )
-  {
-    while ( 1 )
-    {
-      v7 = (char *)VoxAllocInternal(
-                     0x10u,
-                     0,
-                     (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/ambiences/vox_ambiences.cpp"),
-                     (int)(uintptr_t)("AmbienceFileParams"),
-                     108);
-      *(uint32_t *)v7 = 0;
-      *((uint32_t *)v7 + 1) = 0;
-      *((uint32_t *)v7 + 2) = 0;
-      *((uint32_t *)v7 + 3) = 0;
-      v8 = v7;
-      v9 = strlen(*((const char **)v6 + 4));
-      dest = (char *)VoxAllocInternal(
-                       v9 + 1,
-                       0,
-                       (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/ambiences/vox_ambiences.cpp"),
-                       (int)(uintptr_t)("AmbienceFileParams"),
-                       112);
-      if ( dest != nullptr )
-        break;
-LABEL_15:
-      result = (vox::AmbienceFileParams::Self *)sub_19048E0(v6);
-      v6 = result;
-      if ( a2 + 5 == (const char **)result )
-        return result;
-    }
-    strcpy(dest, *((const char **)v6 + 4));
-    dest[v9] = 0;
-    v10 = *((uint32_t **)v6 + 5);
-    *(uint32_t *)v8 = *v10;
-    *((uint32_t *)v8 + 1) = v10[1];
-    *((uint32_t *)v8 + 2) = v10[2];
-    *((uint32_t *)v8 + 3) = v10[3];
-    v11 = *(self + 6);
-    if ( v11 != nullptr )
-    {
-      v12 = (char **)(self + 5);
-      do
-      {
-        while ( (uint8_t)vox::c8stringcompare::opCall((int)(uintptr_t)(self + 4), v11[4], dest) == 0 )
-        {
-          v12 = v11;
-          v11 = (char **)v11[2];
-          if ( v11 == nullptr )
-            goto LABEL_11;
-        }
-        v11 = (char **)v11[3];
-      }
-      while ( v11 != nullptr );
-LABEL_11:
-      if ( v12 != (char **)(self + 5) && (uint8_t)vox::c8stringcompare::opCall((int)(uintptr_t)(&v15), dest, v12[4]) == 0 )
-        goto LABEL_14;
-    }
-    else
-    {
-      v12 = (char **)(self + 5);
-    }
-    v16[0] = (uint32_t)(uintptr_t)(dest);
-    v16[1] = 0;
-    sub_FCF9A0(v12, v16);
-    v12 = v14;
-LABEL_14:
-    v12[5] = v8;
-    goto LABEL_15;
-  }
-  return result;
+  return (vox::AmbienceFileParams::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd04b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -248,7 +128,7 @@ vox::AmbienceFileParams::Self * vox::AmbienceInternal::Construct(int a1, int a2)
               v11 = *(char ****)(a1 + 8);
               if ( v11 == *(char ****)(a1 + 12) )
               {
-                v12 = ((int)(uintptr_t)(v11) - *(uint32_t *)(a1 + 4)) >> 2;
+                v12 = ((int32_t)((int)(uintptr_t)(v11) - *(uint32_t *)(a1 + 4))) >> 2;
                 v29 = 4;
                 v26 = v12;
                 if ( v12 != 0 )

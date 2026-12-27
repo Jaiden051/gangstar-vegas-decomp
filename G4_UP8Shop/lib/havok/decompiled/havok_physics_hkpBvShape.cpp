@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpBvShape.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16f48a0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16f47f0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16f47f0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpBvShape::staticClass  (binary VA: 0x16b6690)
 // Original: hkpBvShape::staticClass
@@ -38,42 +50,7 @@ char * hkpBvShape::getContainer(hkpBvShape::Self *self)
 // ----------------------------------------------------------------------------
 int hkpBvShape::castRayWithCollector(int a1, int a2, int a3, int a4)
 {
-  int *address;
-  int v5;
-  int *v6;
-  uint32_t *v7;
-  uint64_t v8; // rax
-  uint64_t v9; // rax
-  int v10;
-  uint32_t *v11;
-  uint32_t v13[11];
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v5 = *address;
-  v6 = address;
-  v7 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v7) < *(uint32_t *)(*address + 12) )
-  {
-    *v7 = (uint32_t)(uintptr_t)("TtrcBvShape");
-    v8 = __rdtsc();
-    v7[1] = v8;
-    *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v7 + 3);
-  }
-  v13[2] = *(uint32_t *)(a3 + 8);
-  v13[3] = a3;
-  v13[1] = 0;
-  v13[0] = *(uint32_t *)(a1 + 24);
-  LODWORD(v9) = G4_VCALL<int>(v13[0], 32, a2, v13, a4);
-  v10 = *v6;
-  v11 = *(uint32_t **)(*v6 + 4);
-  if ( (unsigned int)(uintptr_t)(v11) < *(uint32_t *)(*v6 + 12) )
-  {
-    *v11 = (uint32_t)(uintptr_t)("Et");
-    v9 = __rdtsc();
-    v11[1] = v9;
-    *(uint32_t *)(v10 + 4) = (uint32_t)(uintptr_t)(v11 + 3);
-  }
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f47f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -82,64 +59,7 @@ int hkpBvShape::castRayWithCollector(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 uint8_t * hkpBvShape::castRay(uint8_t *a1, int a2, int a3, int a4)
 {
-  int *address;
-  int v5;
-  uint32_t *v6;
-  uint64_t v7; // rax
-  int v8;
-  int v9;
-  uint32_t *v10;
-  uint64_t v11; // rax
-  int v13;
-  int v14;
-  int v15;
-  int *v16;
-  int *v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v5 = *address;
-  v16 = address;
-  v6 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v6) < *(uint32_t *)(*address + 12) )
-  {
-    *v6 = (uint32_t)(uintptr_t)("TtrcBvShape");
-    v7 = __rdtsc();
-    v6[1] = v7;
-    *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v6 + 3);
-  }
-  ++*(uint32_t *)(a4 + 64);
-  (*(void (**)(uint8_t *, uint32_t, int, int, int, int, int, int *, int, int, int, int))(**(uint32_t **)(a2 + 24)
-                                                                                             + 28))(
-    a1,
-    *(uint32_t *)(a2 + 24),
-    a3,
-    a4,
-    v13,
-    v14,
-    v15,
-    v16,
-    v18,
-    v19,
-    v20,
-    v21);
-  v8 = *(uint32_t *)(a4 + 64);
-  *(uint32_t *)(a4 + 64) = v8 - 1;
-  if ( *a1 != 0 )
-    *(uint32_t *)(a4 + 4 * v8 + 28) = 0;
-  v9 = *v17;
-  v10 = *(uint32_t **)(*v17 + 4);
-  if ( (unsigned int)(uintptr_t)(v10) < *(uint32_t *)(*v17 + 12) )
-  {
-    *v10 = (uint32_t)(uintptr_t)("Et");
-    v11 = __rdtsc();
-    v10[1] = v11;
-    *(uint32_t *)(v9 + 4) = (uint32_t)(uintptr_t)(v10 + 3);
-  }
-  return a1;
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f48a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

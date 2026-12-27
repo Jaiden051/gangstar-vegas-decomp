@@ -65,7 +65,7 @@ int iap::PairedStringMapWriter::write(iap::PairedStringMapWriter::Self *self, gl
       glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v15);
     }
     glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v16);
-    v3 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v16, v11);
+    v3 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)v16, v11);
     if ( glwebtools::IsOperationSuccess(v3) )
     {
       v10 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v16);

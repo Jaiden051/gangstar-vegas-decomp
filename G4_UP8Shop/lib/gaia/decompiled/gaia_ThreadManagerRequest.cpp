@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_ThreadManagerRequest.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14d3990(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14d3990(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::ThreadManagerRequest::GetAsyncRequest  (binary VA: 0x14d3830)
 // Original: gaia::ThreadManagerRequest::GetAsyncRequest
@@ -113,35 +120,7 @@ int gaia::ThreadManagerRequest::GetGaiaServiceIdentifier(gaia::ThreadManagerRequ
 // ----------------------------------------------------------------------------
 int gaia::ThreadManagerRequest::TriggerCallback(gaia::ThreadManagerRequest::Self *self)
 {
-  int result;
-  typedef uint8_t _g4_t_v2[5];
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (7u + sizeof(_g4_t_v2)) > _g4_s0 ? (7u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 7u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  result = *((uint32_t *)self + 1);
-  if ( result != 0 )
-  {
-    if ( result == 1 )
-    {
-      gaia::GaiaRequest::SetResponseCode(*((gaia::GaiaRequest::Self **)self + 3), 606);
-      return gaia::Gaia::CompleteAsyncAction(*((gaia::Gaia::Self **)self + 3));
-    }
-  }
-  else
-  {
-    *(uint32_t *)&v2[1] = 606;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-    gaia::Gaia::CompleteAsyncAction(*((uint32_t **)self + 2), (int)(uintptr_t)(&v3), &v2[1]);
-    { g4_std::string::Destroy(&v3); return 0; }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_14d3990)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

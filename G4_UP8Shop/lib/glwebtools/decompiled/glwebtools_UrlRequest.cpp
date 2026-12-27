@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_UrlRequest.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13f2d00(void);
+extern "C" void g4r_13f33c0(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/glwebtools/decompiled/glwebtools_UrlRequest.cpp
 // Library: glwebtools | Module: glwebtools_UrlRequest
@@ -259,26 +264,7 @@ int glwebtools::UrlRequest::Reset(glwebtools::UrlRequest::Self *self)
 // ----------------------------------------------------------------------------
 int glwebtools::UrlRequest::AddHeaders(glwebtools::UrlRequest::Self *self, const char *a2, const char *a3)
 {
-  int v3;
-  glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  v3 = -2147483647;
-  Instance = glwebtools::HandleManager::GetInstance();
-  v6 = nullptr;
-  if ( Instance != nullptr )
-  {
-    glwebtools::HandleManager::GetObjectPointer(Instance, *((uint32_t *)self + 1), (void **)&v6);
-    if ( v6 != nullptr )
-      return glwebtools::UrlRequestCore::AddHeaders(v6, a2, a3);
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13f2d00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -611,26 +597,7 @@ int glwebtools::UrlRequest::AddData(glwebtools::UrlRequest::Self *self, const st
 // ----------------------------------------------------------------------------
 int glwebtools::UrlRequest::AddData(glwebtools::UrlRequest::Self *self, const char *a2, const char *a3)
 {
-  int v3;
-  glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  v3 = -2147483647;
-  Instance = glwebtools::HandleManager::GetInstance();
-  v6 = nullptr;
-  if ( Instance != nullptr )
-  {
-    glwebtools::HandleManager::GetObjectPointer(Instance, *((uint32_t *)self + 1), (void **)&v6);
-    if ( v6 != nullptr )
-      return glwebtools::UrlRequestCore::AddData(v6, a2, a3);
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13f33c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

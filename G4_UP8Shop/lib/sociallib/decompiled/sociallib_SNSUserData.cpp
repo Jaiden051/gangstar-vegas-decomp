@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "sociallib_SNSUserData.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1442370(void);
+
+
+
+
 // ============================================================================
 // G4_UP8Shop/lib/sociallib/decompiled/sociallib_SNSUserData.cpp
 // Library: sociallib | Module: sociallib_SNSUserData
@@ -435,7 +441,7 @@ sociallib::SNSUserData::Self * sociallib::SNSUserData::GetFirstName(sociallib::S
   else
     g4_std::string::construct_from_cstr((int)(uintptr_t)(self), (char *)&unk_1B15112, (int)(uintptr_t)(&v12));
   v4 = v14 - 3;
-  if ( v14 - 3 != dword_213B808 && __sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v14 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v4);
   v5 = v16;
   v6 = (char *)v15;
@@ -538,50 +544,7 @@ void (**sociallib::SNSUserData::Construct(
         sociallib::SNSUserData::Self *self,
         const std::map<std::string,std::string> *a2))(sociallib::CDynamicMemoryStream::Self * self)
 {
-  char *v2;
-  void (**result)(sociallib::CDynamicMemoryStream::Self *);
-  uint32_t *v4;
-  uint32_t *i;
-
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 5) = 0;
-  v2 = (char *)self + 4;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 4);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 4);
-  result = sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
-             (sociallib::SNSUserData::Self *)((char *)self + 28),
-             nullptr,
-             0);
-  if ( a2 != (const std::map<std::string, std::string> *)(uintptr_t)(self) )
-  {
-    std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-      (int)(uintptr_t)(self),
-      *((void **)self + 2));
-    *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v2);
-    *((uint32_t *)self + 2) = 0;
-    *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v2);
-    *((uint32_t *)self + 5) = 0;
-    result = *((void (***)(sociallib::CDynamicMemoryStream::Self *))a2 + 2);
-    if ( result != nullptr )
-    {
-      v4 = g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_copy(
-             (int)(uintptr_t)(self),
-             result,
-             (int)(uintptr_t)(self) + 4);
-      *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(v4);
-      for ( i = v4; i[2] != 0; i = (uint32_t *)i[2] )
-        ;
-      *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(i);
-      while ( v4[3] != 0 )
-        v4 = (uint32_t *)v4[3];
-      *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v4);
-      result = *((void (***)(sociallib::CDynamicMemoryStream::Self *))a2 + 5);
-      *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(result);
-    }
-  }
-  *((uint8_t *)self + 24) = 0;
-  return result;
+  return reinterpret_cast<decltype(sociallib::SNSUserData::Construct(self, a2))>(reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1442370)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2));
 }
 // ----------------------------------------------------------------------------
 // Function: sociallib::SNSUserData::SetIfUnavailable  (binary VA: 0x1442440)
@@ -700,13 +663,13 @@ LABEL_11:
   if ( v22 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v22 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy((void *)v15);
   v16 = v21 - 3;
-  if ( v21 - 3 != dword_213B808 && __sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v21 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v16);
 LABEL_17:
   g4_std::string::assign_str(v18 + 20, &v20);
   result = (int)(uintptr_t)(v20);
   v13 = v20 - 3;
-  if ( v20 - 3 != dword_213B808 && __sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v20 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
     return ((g4_std::string::Rep::M_destroy(v13)), (int)0);
   return result;
 }

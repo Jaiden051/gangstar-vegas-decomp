@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_EmitterObj.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1030a10(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10288e0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10288e0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::EmitterObj::Destroy  (binary VA: 0x10215e0)
 // Original: vox::EmitterObj::~EmitterObj
@@ -153,395 +165,7 @@ vox::EmitterObj::Self * vox::EmitterObj::ForceStateChanged(vox::EmitterObj::Self
 // ----------------------------------------------------------------------------
 void vox::EmitterObj::ProcessNativeData(vox::EmitterObj::Self *self, float a2)
 {
-  vox::EmitterObj::Self *v2;
-  vox::VoxNativeSubDecoder::Self **v3;
-  uint32_t *v4;
-  vox::EmitterObj::Self *v5;
-  char *v6;
-  char v7;
-  char *v8;
-  uint32_t *v9;
-  char *v10;
-  int v11;
-  int v12;
-  int *v13;
-  uint32_t *v14;
-  float v15; // xmm0_4
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  char *v28;
-  int v29;
-  char *v30;
-  int *v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  unsigned int v39;
-  unsigned int v40;
-  int v41;
-  int v42;
-  typedef int _g4_t_v43;
-  typedef char *_g4_t_v44;
-  typedef char *_g4_t_v45;
-  typedef char *_g4_t_v46;
-  typedef char *_g4_t_v47;
-  typedef unsigned int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef void *_g4_t_v51;
-  typedef char *_g4_t_v52;
-  typedef char *_g4_t_v53;
-  typedef unsigned int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v43)) > _g4_s0 ? (8u + sizeof(_g4_t_v43)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v44)) > _g4_s1 ? (12u + sizeof(_g4_t_v44)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v45)) > _g4_s2 ? (12u + sizeof(_g4_t_v45)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v46)) > _g4_s3 ? (12u + sizeof(_g4_t_v46)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v47)) > _g4_s4 ? (12u + sizeof(_g4_t_v47)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v48)) > _g4_s5 ? (16u + sizeof(_g4_t_v48)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v49)) > _g4_s6 ? (16u + sizeof(_g4_t_v49)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v50)) > _g4_s7 ? (16u + sizeof(_g4_t_v50)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v51)) > _g4_s8 ? (20u + sizeof(_g4_t_v51)) : _g4_s8,
-    _g4_s10 = (24u + sizeof(_g4_t_v52)) > _g4_s9 ? (24u + sizeof(_g4_t_v52)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v53)) > _g4_s10 ? (24u + sizeof(_g4_t_v53)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v54)) > _g4_s11 ? (24u + sizeof(_g4_t_v54)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v55)) > _g4_s12 ? (28u + sizeof(_g4_t_v55)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v56)) > _g4_s13 ? (32u + sizeof(_g4_t_v56)) : _g4_s13,
-    _g4_s15 = (44u + sizeof(_g4_t_v57)) > _g4_s14 ? (44u + sizeof(_g4_t_v57)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 8u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 12u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 12u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 12u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 12u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 16u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 16u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 16u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 20u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 24u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 24u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 24u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 28u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 32u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 44u);
-
-  v2 = self;
-  v3 = *((vox::VoxNativeSubDecoder::Self ***)self + 89);
-  if ( v3 != nullptr )
-  {
-    if ( (uint8_t)vox::DecoderNativeCursor::IsInError(*((vox::VoxNativeSubDecoder::Self ***)self + 89)) != 0 )
-    {
-      v28 = *((char **)self + 104);
-      v53 = (char *)self + 416;
-      if ( v28 != (char *)self + 416 )
-      {
-        while ( 1 )
-        {
-          v29 = *((uint32_t *)v28 + 2);
-          v30 = *(char **)v28;
-          if ( (uint32_t *)(v29 - 12) != (uint32_t *)(g4_empty_rep_vox)
-            && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            VoxFreeInternal((void *)(v29 - 12));
-          }
-          VoxFreeInternal(v28);
-          if ( v30 == v53 )
-            break;
-          v28 = v30;
-        }
-        v2 = self;
-      }
-      v31 = *((int **)v2 + 106);
-      *((uint32_t *)v2 + 104) = (uint32_t)(uintptr_t)(v53);
-      *((uint32_t *)v2 + 105) = (uint32_t)(uintptr_t)(v53);
-      if ( *(v31 - 1) > 0 )
-      {
-        v32 = VoxAllocInternal(0xDu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        *(uint32_t *)(v32 + 4) = 0;
-        *(uint32_t *)(v32 + 8) = 0;
-        v33 = *((uint32_t *)v2 + 106);
-        if ( (uint32_t *)(v33 - 12) != (uint32_t *)(g4_empty_rep_vox)
-          && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          v49 = v32;
-          VoxFreeInternal((void *)(v33 - 12));
-          v32 = v49;
-        }
-        v31 = (int *)(v32 + 12);
-        *((uint32_t *)v2 + 106) = (uint32_t)(uintptr_t)(v31);
-      }
-      if ( v31 - 3 != (int *)(g4_empty_rep_vox) )
-      {
-        *(v31 - 1) = 0;
-        *(v31 - 3) = 0;
-        *(uint8_t *)v31 = 0;
-      }
-      goto LABEL_43;
-    }
-    if ( *(uint32_t *)(*((uint32_t *)self + 106) - 12) == 0 )
-    {
-      v4 = *((uint32_t **)self + 104);
-      if ( (uint32_t *)((char *)self + 416) != v4 )
-      {
-        v5 = *((vox::EmitterObj::Self **)self + 104);
-        do
-          v5 = *(vox::EmitterObj::Self **)v5;
-        while ( (vox::EmitterObj::Self *)((char *)self + 416) != v5 );
-        v6 = (char *)v4[2];
-        if ( *((int *)v6 - 1) < 0 )
-        {
-          v39 = *((uint32_t *)v6 - 3);
-          v54 = *((uint32_t *)v6 - 2);
-          if ( v39 > 0x3FFFFFFC )
-            sub_1900180("basic_string::_S_create");
-          if ( v39 > v54 && v39 < 2 * v54 )
-            v39 = 2 * v54;
-          if ( v39 + 29 > 0x1000 && v54 < v39 )
-          {
-            v40 = v39 + 4096 - (((uint16_t)v39 + 29) & 0xFFF);
-            v39 = 1073741820;
-            if ( v40 <= 0x3FFFFFFC )
-              v39 = v40;
-          }
-          v47 = v6;
-          v48 = v39;
-          v41 = VoxAllocInternal(
-                  v39 + 13,
-                  0,
-                  (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                  (int)(uintptr_t)("internal_new"),
-                  181);
-          *(uint32_t *)(v41 + 8) = 0;
-          *(uint32_t *)(v41 + 4) = v48;
-          v52 = (char *)v41;
-          v43 = 0;
-          v51 = (void *)(v41 + 12);
-          v42 = *((uint32_t *)v47 - 3);
-          if ( v42 != 0 )
-          {
-            if ( v42 == 1 )
-              *(uint8_t *)(v41 + 12) = *v47;
-            else
-              memcpy(v51, v47, *((uint32_t *)v47 - 3));
-            v43 = *((uint32_t *)v47 - 3);
-          }
-          if ( v52 != (char *)g4_empty_rep_vox )
-          {
-            *((uint32_t *)v52 + 2) = 0;
-            *(uint32_t *)v52 = v43;
-            v52[v43 + 12] = 0;
-          }
-          v6 = (char *)v51;
-        }
-        else
-        {
-          v52 = v6 - 12;
-          if ( v6 - 12 != (char *)g4_empty_rep_vox )
-            __sync_add_and_fetch((volatile int32_t *)v6 - 1, 1u);
-        }
-        v44 = v6;
-        v7 = vox::DecoderNativeCursor::IsStateChangeValid(v3, v6);
-        v8 = v44;
-        if ( v7 != 0 )
-        {
-          vox::DecoderNativeCursor::SetInteractiveMusicState(v3, v44);
-          *((uint8_t *)self + 412) = 1;
-          v8 = v44;
-        }
-        v9 = *((uint32_t **)self + 104);
-        v45 = v8;
-        sub_1901940(v9);
-        v10 = v45;
-        v11 = v9[2];
-        if ( (uint32_t *)(v11 - 12) != (uint32_t *)(g4_empty_rep_vox)
-          && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          VoxFreeInternal((void *)(v11 - 12));
-          v10 = v45;
-        }
-        v46 = v10;
-        VoxFreeInternal(v9);
-        if ( v52 != (char *)g4_empty_rep_vox
-          && __sync_fetch_and_add((volatile int32_t *)v46 - 1, 0xFFFFFFFF) <= 0 )
-        {
-          VoxFreeInternal(v52);
-        }
-      }
-      goto LABEL_14;
-    }
-    vox::DecoderNativeCursor::SetInteractiveMusicState(v3, *((char **)self + 106));
-    v13 = *((int **)self + 106);
-    if ( v13 > (int *)&unk_1B15112 || (char *)v13 + *(v13 - 3) < (char *)&unk_1B15112 )
-    {
-      if ( *(v13 - 1) <= 0 )
-        goto LABEL_59;
-    }
-    else if ( *(v13 - 1) <= 0 )
-    {
-      if ( v13 - 3 == (int *)(g4_empty_rep_vox) )
-        goto LABEL_14;
-      goto LABEL_60;
-    }
-    v34 = VoxAllocInternal(0xDu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    *(uint32_t *)(v34 + 4) = 0;
-    *(uint32_t *)(v34 + 8) = 0;
-    v35 = *((uint32_t *)self + 106);
-    if ( (uint32_t *)(v35 - 12) != (uint32_t *)(g4_empty_rep_vox)
-      && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      v50 = v34;
-      VoxFreeInternal((void *)(v35 - 12));
-      v34 = v50;
-    }
-    v13 = (int *)(v34 + 12);
-    *((uint32_t *)self + 106) = (uint32_t)(uintptr_t)(v13);
-LABEL_59:
-    if ( v13 - 3 == (int *)(g4_empty_rep_vox) )
-    {
-LABEL_14:
-      if ( *((uint8_t *)self + 412) == 0 )
-        goto LABEL_15;
-      v22 = *((uint32_t *)self + 89);
-      v57 = 0;
-      v56 = 0;
-      v23 = G4_VCALL<int>(v22, 36);
-      v24 = *((uint32_t *)self + 87);
-      if ( v23 <= v24 )
-        v24 = v23;
-      (*(void (**)(uint32_t, int, int *, int *))(**((uint32_t **)self + 88) + 80))(
-        *((uint32_t *)self + 88),
-        v23 - v24,
-        &v56,
-        &v57);
-      v25 = v57;
-      if ( v57 <= 0 )
-      {
-        if ( v24 > 0 )
-        {
-          (*(void (**)(uint32_t, int))(**((uint32_t **)self + 89) + 40))(*((uint32_t *)self + 89), v24);
-          *((uint32_t *)self + 87) -= v24;
-        }
-        *((uint8_t *)self + 412) = 0;
-LABEL_15:
-        if ( *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)) == 0 )
-          goto LABEL_31;
-        if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 88) + 40))(*((uint32_t *)self + 88)) != 0
-          || *((uint32_t *)self + 86) <= *((uint32_t *)self + 87)
-          || (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 89) + 24))(*((uint32_t *)self + 89)) == 0 )
-        {
-          if ( *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)) == 0 )
-            goto LABEL_31;
-          if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 88) + 40))(*((uint32_t *)self + 88)) != 0 )
-          {
-            if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 89) + 24))(*((uint32_t *)self + 89)) != 0 )
-            {
-              v36 = *((uint32_t *)self + 86);
-              v18 = *((uint32_t *)self + 87);
-              if ( v36 > v18 )
-              {
-                v18 = *((uint32_t *)self + 87)
-                    + (*(int (**)(uint32_t, int, int))(**((uint32_t **)self + 89) + 16))(
-                        *((uint32_t *)self + 89),
-                        *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)) + v18,
-                        v36 - v18);
-                *((uint32_t *)self + 87) = v18;
-              }
-            }
-            else
-            {
-              v18 = *((uint32_t *)self + 87);
-            }
-            if ( v18 > 0 )
-            {
-              (*(void (**)(uint32_t, uint32_t, int))(**((uint32_t **)self + 88) + 44))(
-                *((uint32_t *)self + 88),
-                *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)),
-                v18);
-              v19 = *((uint32_t *)self + 84);
-              *((uint32_t *)self + 87) = 0;
-              v20 = (v19 + 1) % *((uint32_t *)self + 85);
-              v21 = *((uint32_t *)self + 81);
-              *((uint32_t *)self + 84) = v20;
-              v12 = *(uint32_t *)(v21 + 4 * v20);
-LABEL_20:
-              if ( v12 != 0 )
-                return;
-LABEL_31:
-              *((uint32_t *)self + 49) = -1;
-              return;
-            }
-          }
-        }
-        else
-        {
-          v14 = *((uint32_t **)self + 89);
-          v15 = (float)(v14[1] * ((int)v14[3] >> 3) * v14[2]) * a2;
-          v55 = *((uint32_t *)self + 87);
-          v16 = *((uint32_t *)self + 86) - v55;
-          if ( (int)v15 <= v16 )
-            v16 = (int)v15;
-          v17 = v16 - v16 % (v14[1] * ((int)v14[3] >> 3));
-          if ( v17 > 0 )
-            *((uint32_t *)self + 87) += G4_VCALL<int>(v14, 16, v55 + *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)), v17);
-        }
-        v12 = *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84));
-        goto LABEL_20;
-      }
-      v26 = *((uint32_t *)self + 84);
-      if ( v26 < v56 )
-        v27 = *((uint32_t *)self + 85) + v26 - v56;
-      else
-        v27 = v26 - v56;
-      *((uint32_t *)self + 84) = v27;
-      (*(void (**)(uint32_t, int))(**((uint32_t **)self + 89) + 40))(*((uint32_t *)self + 89), v24 + v25);
-      if ( *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)) != 0
-        && (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 88) + 40))(*((uint32_t *)self + 88)) != 0
-        && (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 89) + 24))(*((uint32_t *)self + 89)) != 0 )
-      {
-        v37 = (*(int (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 89) + 16))(
-                *((uint32_t *)self + 89),
-                *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)),
-                *((uint32_t *)self + 86));
-        if ( v37 > 0 )
-        {
-          (*(void (**)(uint32_t, uint32_t, int))(**((uint32_t **)self + 88) + 44))(
-            *((uint32_t *)self + 88),
-            *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)),
-            v37);
-          v38 = *((uint32_t *)self + 84);
-          *((uint32_t *)self + 87) = 0;
-          *((uint32_t *)self + 84) = (v38 + 1) % *((uint32_t *)self + 85);
-        }
-      }
-LABEL_43:
-      *((uint8_t *)v2 + 412) = 0;
-      return;
-    }
-LABEL_60:
-    *(v13 - 1) = 0;
-    *(v13 - 3) = 0;
-    *(uint8_t *)v13 = 0;
-    goto LABEL_14;
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_10288e0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -568,7 +192,7 @@ int vox::EmitterObj::ProcessNonNativeData(vox::EmitterObj::Self *self, float a2)
     if ( *(uint32_t *)(result + 4 * *((uint32_t *)self + 84)) == 0 )
       goto LABEL_15;
     if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 88) + 40))(*((uint32_t *)self + 88)) != 0
-      || *((uint32_t *)self + 86) <= *((uint32_t *)self + 87)
+      || (int32_t)(*((uint32_t *)self + 86)) <= (int32_t)(*((uint32_t *)self + 87))
       || (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 89) + 24))(*((uint32_t *)self + 89)) == 0 )
     {
       result = *((uint32_t *)self + 81);
@@ -602,7 +226,7 @@ int vox::EmitterObj::ProcessNonNativeData(vox::EmitterObj::Self *self, float a2)
             v5);
           v6 = *((uint32_t *)self + 84);
           *((uint32_t *)self + 87) = 0;
-          v7 = (v6 + 1) % *((uint32_t *)self + 85);
+          v7 = (v6 + 1) % (int32_t)(*((uint32_t *)self + 85));
           v8 = *((uint32_t *)self + 81);
           *((uint32_t *)self + 84) = v7;
           result = *(uint32_t *)(v8 + 4 * v7);
@@ -619,10 +243,10 @@ LABEL_15:
     {
       v9 = *((uint32_t **)self + 89);
       v10 = *((uint32_t *)self + 87);
-      v11 = (int)(float)((float)(v9[1] * ((int)v9[3] >> 3) * v9[2]) * a2);
-      if ( v11 > *((uint32_t *)self + 86) - v10 )
+      v11 = (int)(float)((float)(int32_t)((v9[1] * ((int)v9[3] >> 3) * v9[2])) * a2);
+      if ( v11 > (int32_t)(*((uint32_t *)self + 86) - v10) )
         v11 = *((uint32_t *)self + 86) - v10;
-      v12 = v11 - v11 % (v9[1] * ((int)v9[3] >> 3));
+      v12 = v11 - v11 % (int32_t)((v9[1] * ((int)v9[3] >> 3)));
       if ( v12 > 0 )
         *((uint32_t *)self + 87) += G4_VCALL<int>(v9, 16, *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)) + v10, v12);
     }
@@ -653,8 +277,8 @@ LABEL_15:
           *((uint32_t *)self + 88),
           *(uint32_t *)(*((uint32_t *)self + 81) + 4 * *((uint32_t *)self + 84)),
           result);
-        result = (*((uint32_t *)self + 84) + 1) / *((uint32_t *)self + 85);
-        *((uint32_t *)self + 84) = (*((uint32_t *)self + 84) + 1) % *((uint32_t *)self + 85);
+        result = ((int32_t)(*((uint32_t *)self + 84) + 1)) / (int32_t)(*((uint32_t *)self + 85));
+        *((uint32_t *)self + 84) = ((int32_t)(*((uint32_t *)self + 84) + 1)) % (int32_t)(*((uint32_t *)self + 85));
       }
     }
   }
@@ -2816,7 +2440,7 @@ void vox::EmitterObj::Construct(vox::EmitterObj::Self *self, int64_t a2, const v
 }
 
 // ----------------------------------------------------------------------------
-// Function: vox::EmitterObj::Serialize  (binary VA: 0x1030a10)
+// Function: vox::EmitterObj::Serialize  (binary VA: 0x1031bb0)
 // Original: vox::EmitterObj::Serialize
 // ----------------------------------------------------------------------------
 int vox::EmitterObj::Serialize(vox::EmitterObj::Self *a1, uint32_t *a2, int a3, int a4, char *a5, char *a6)
@@ -3912,7 +3536,7 @@ LABEL_16:
       v34 = *((uint32_t **)self + 89);
       v23 = v34[4];
       *((uint32_t *)self + 86) = v23;
-      v15 = v23 * (v34[3] * v34[1] / 8);
+      v15 = v23 * ((int32_t)(v34[3] * (int32_t)v34[1]) / 8);
       *((uint32_t *)self + 86) = v15;
     }
     else
@@ -3921,9 +3545,9 @@ LABEL_16:
       if ( v13 <= 0 )
         v13 = 1;
       v34 = *((uint32_t **)self + 89);
-      v14 = v34[2] * v13 / 1000;
+      v14 = (int32_t)(v34[2] * (int32_t)v13) / 1000;
       *((uint32_t *)self + 86) = v14;
-      v15 = v34[3] * v34[1] / 8 * v14;
+      v15 = (int32_t)(v34[3] * (int32_t)v34[1]) / 8 * v14;
       *((uint32_t *)self + 86) = v15;
     }
     if ( v15 <= 0 )

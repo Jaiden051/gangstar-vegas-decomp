@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_io2.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_ccd8a0(void);
@@ -407,7 +413,7 @@ int glf::io2::FileDevice::Close(glf::io2::FileDevice::Self *self)
 // ----------------------------------------------------------------------------
 int glf::io2::FileDevice::GetMapCount(glf::io2::FileDevice::Self *self)
 {
-  return -1431655765 * ((*((uint32_t *)self + 10) - *((uint32_t *)self + 9)) >> 3);
+  return -1431655765 * (((int32_t)(*((uint32_t *)self + 10) - *((uint32_t *)self + 9))) >> 3);
 }
 
 // ----------------------------------------------------------------------------
@@ -490,7 +496,7 @@ int glf::io2::FileDevice::Map(uint32_t *a1, int a2, int a3, int64_t a4, int64_t 
   memset(&a9, 0, 0x18u);
   a9 = a5;
   a10 = a6;
-  if ( a5 % (unsigned int)v40 != 0 || (v41 = a5, a6 % (unsigned int)v42 != 0) )
+  if ( a5 % (unsigned int)(int32_t)v40 != 0 || (v41 = a5, a6 % (unsigned int)(int32_t)v42 != 0) )
   {
     a9 = (unsigned int)a5 & -G4_VCALL<int>(a1, 96);
     v17 = G4_VCALL<int>(a1, 100);
@@ -1084,7 +1090,7 @@ int glf::io2::FilePosix::OpenFileDesc(int a1, char *file, char a3)
   if ( (a3 & 4) != 0 )
     oflag = v4;
   glf::fs2::FileSystem::Get((glf::fs2::FileSystem::Self *)&v14);
-  Metrics = glf::fs2::FileSystem::GetMetrics(v14);
+  Metrics = glf::fs2::FileSystem::GetMetrics_eac99f00(v14);
   v9 = v14;
   v10 = Metrics;
   if ( v14 != nullptr )

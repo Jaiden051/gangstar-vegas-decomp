@@ -30,7 +30,7 @@ uint32_t * gameswf::ASArray::thisAlive(gameswf::ASArray::Self *self)
   int v4;
 
   result = *((uint32_t **)self + 4);
-  if ( result[25] > *((uint32_t *)self + 5) )
+  if ( (int32_t)result[25] > (int32_t)(*((uint32_t *)self + 5)) )
   {
     result = (uint32_t *)gameswf::ASObject::thisAlive(self);
     v4 = *((uint32_t *)self + 16);
@@ -43,7 +43,7 @@ uint32_t * gameswf::ASArray::thisAlive(gameswf::ASArray::Self *self)
         if ( *(uint8_t *)result == 5 )
         {
           result = (uint32_t *)result[1];
-          if ( result != nullptr && *(uint32_t *)(*((uint32_t *)self + 4) + 100) > result[5] )
+          if ( result != nullptr && (int32_t)(*(uint32_t *)(*((uint32_t *)self + 4) + 100)) > (int32_t)result[5] )
             result = (uint32_t *)G4_VCALL<int>(result, 76);
         }
         v2 += 12;
@@ -720,7 +720,7 @@ int gameswf::ASArray::indexOf(int a1)
   if ( *(uint32_t *)(a1 + 16) == 2 )
     v4 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
   v5 = -1.0;
-  if ( v4 < v1[16] )
+  if ( v4 < (int32_t)v1[16] )
   {
     v6 = 12 * v4;
     do
@@ -733,7 +733,7 @@ int gameswf::ASArray::indexOf(int a1)
       ++v4;
       v6 += 12;
     }
-    while ( v1[16] > v4 );
+    while ( (int32_t)v1[16] > v4 );
     v5 = -1.0;
   }
 LABEL_11:
@@ -1099,7 +1099,7 @@ int gameswf::ASArray::getMemberByIndex(gameswf::ASArray::Self *self, int a2, gam
   int result;
 
   result = 0;
-  if ( a2 >= 0 && a2 < *((uint32_t *)self + 16) )
+  if ( a2 >= 0 && a2 < (int32_t)(*((uint32_t *)self + 16)) )
   {
     gameswf::ASValue::opAssign(a3, (const gameswf::ASValue::Self *)(*((uint32_t *)self + 15) + 12 * a2));
     return 1;
@@ -1195,7 +1195,7 @@ int gameswf::ASArray::push(int a1)
       v3 = *(uint32_t *)(a1 + 20) - v2++;
       gameswf::ASArray::push((gameswf::ASArray::Self *)v1, (const gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * v3));
     }
-    while ( *(uint32_t *)(a1 + 16) > v2 );
+    while ( (int32_t)*(uint32_t *)(a1 + 16) > v2 );
   }
   return gameswf::ASValue::setDouble(*(gameswf::ASValue::Self **)a1, (double)v1[16]);
 }
@@ -1536,7 +1536,7 @@ int gameswf::ASArray::setMemberByIndex(gameswf::ASArray::Self *self, int a2, con
   result = 0;
   if ( a2 >= 0 )
   {
-    if ( a2 >= *((uint32_t *)self + 16) )
+    if ( a2 >= (int32_t)(*((uint32_t *)self + 16)) )
       gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::ASArray::Self *)((char *)self + 60), a2 + 1);
     gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(*((uint32_t *)self + 15) + 12 * a2), a3);
     return 1;
@@ -1744,7 +1744,7 @@ LABEL_8:
       {
         v6 = v3 - v5++;
         result = gameswf::ASArray::push(v1, (const gameswf::ASValue::Self *)(v4 + 12 * v6));
-        if ( a1[4] <= v5 )
+        if ( (int32_t)a1[4] <= v5 )
           break;
         v3 = a1[5];
         v4 = *(uint32_t *)a1[3];
@@ -1908,7 +1908,7 @@ gameswf::Self * gameswf::ASArray::unshift(int a1)
       v8 = *(uint32_t *)(v6 + 20) - v7++;
       gameswf::ASArray::push(v18, (const gameswf::ASValue::Self *)(**(uint32_t **)(v6 + 12) + 12 * v8));
     }
-    while ( *(uint32_t *)(v6 + 16) > v7 );
+    while ( (int32_t)*(uint32_t *)(v6 + 16) > v7 );
     v1 = v6;
     v2 = v18;
   }
@@ -2235,7 +2235,7 @@ LABEL_11:
       gameswf::ASValue::opAssign(v29, v30);
       v20 = v34;
     }
-    while ( v22 < v34[1] );
+    while ( v22 < (int32_t)v34[1] );
   }
   gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a1, v38);
   gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)&v46, 0);

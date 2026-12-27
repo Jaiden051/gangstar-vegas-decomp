@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSingleB.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_184bb00(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_184bb00(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSingleBodyConstraintViewer::getProcessTag  (binary VA: 0x184b460)
 // Original: hkpSingleBodyConstraintViewer::getProcessTag
@@ -173,7 +180,7 @@ int hkpSingleBodyConstraintViewer::Construct(uint32_t *a1, uint32_t *a2)
       hkpWorld::addWorldPostSimulationListener(v4, (hkpWorldPostSimulationListener::Self *)(a1 + 10));
       result = a1[9];
     }
-    while ( v3 < *(uint32_t *)(result + 112) );
+    while ( v3 < (int32_t)*(uint32_t *)(result + 112) );
   }
   return result;
 }
@@ -270,7 +277,7 @@ void hkpSingleBodyConstraintViewer::Destroy(hkpSingleBodyConstraintViewer::Self 
       hkpWorld::removeWorldPostSimulationListener(v3, (hkpSingleBodyConstraintViewer::Self *)((char *)self + 40));
       v1 = *((uint32_t *)self + 9);
     }
-    while ( v2 < *(uint32_t *)(v1 + 112) );
+    while ( v2 < (int32_t)*(uint32_t *)(v1 + 112) );
   }
   *((uint32_t *)self + 11) = (uint32_t)(uintptr_t)(&off_2054DE8);
   *((uint32_t *)self + 10) = ((uint32_t)(uintptr_t)&off_209E868);
@@ -343,45 +350,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 hkpSingleBodyConstraintViewer::Self * hkpSingleBodyConstraintViewer::consumeCommand(hkDisplaySerializeIStream::Self **self, uint8_t a2)
 {
-  hkDisplaySerializeIStream::Self **v2;
-  hkpSingleBodyConstraintViewer::Self *result;
-  uint64_t v8; // 0:kr00_8.8
-  typedef int64_t _g4_t_v4;
-  typedef uint8_t _g4_t_v5[9];
-  typedef int64_t _g4_t_v6;
-  typedef uint32_t _g4_t_v7[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v5)) > _g4_s1 ? (15u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v7)) > _g4_s3 ? (32u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-
-  v7[6] = (uint32_t)(uintptr_t)(&self);
-  v2 = self;
-  if ( a2 == 0xB0 )
-  {
-    hkDisplaySerializeIStream::readQuadVector4(*(self + 4), (hkVector4f::Self *)v7);
-    hkIArchive::readArrayGeneric(v2[4], &v6, 8, 1);
-    v4 = v6;
-    result = (hkpSingleBodyConstraintViewer::Self *)hkIArchive::isOk((hkIArchive::Self *)v5);
-    if ( v5[0] != 0 )
-    {
-      LODWORD(v8) = (uint32_t)(uintptr_t)(v2);
-      HIDWORD(v8) = v4;
-      return hkpSingleBodyConstraintViewer::pickObject(
-               (hkpSingleBodyConstraintViewer::Self *)v5,
-               v8,
-               (const hkVector4f::Self *)HIDWORD(v4));
-    }
-  }
-  return result;
+  return (hkpSingleBodyConstraintViewer::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_184bb00)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 

@@ -322,7 +322,7 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
         }
         else
         {
-          v6 = ((*((uint32_t *)self + 48) + v5 * v4) >> 14) - 7;
+          v6 = (((int32_t)(*((uint32_t *)self + 48) + v5 * v4)) >> 14) - 7;
           v22 = v6;
           if ( v6 > 0 )
             vox::DriverCallbackInterface::FillBuffer(self, (int16_t *)(*((uint32_t *)self + 49) + 32), v6);
@@ -465,7 +465,7 @@ int vox::DriverAndroid::InitOSL(vox::DriverAndroid::Self *self)
         (*(void (**)(uint32_t, uint8_t *))(**((uint32_t **)self + 52) + 8))(*((uint32_t *)self + 52), v10);
         v2 = 722534400.0 / (double)vox::DriverAndroid::m_externalSampleRate[0] + 0.5;
         *((uint32_t *)self + 47) = (int)v2;
-        n = 4 * ((*((uint32_t *)self + 57) * (int)v2 - 1) >> 14) + 40;
+        n = 4 * (((int32_t)(*((uint32_t *)self + 57) * (int)v2 - 1)) >> 14) + 40;
         s = (void *)VoxAllocInternal(
                       n,
                       0,

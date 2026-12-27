@@ -1918,7 +1918,7 @@ void vox::ReverbHQC::Update(vox::ReverbHQC::Self *self, const int *a2, int *s, i
     {
       v6 = *((uint32_t *)self + 4);
       v7 = *((uint32_t *)self + 75);
-      v8 = i[1] + *i + ((v6 * (*((uint32_t *)self + 5) - (i[1] + *i))) >> 14);
+      v8 = i[1] + *i + (((int32_t)(v6 * (*((uint32_t *)self + 5) - (i[1] + *i)))) >> 14);
       v9 = *((uint32_t *)self + 6) - v8;
       *((uint32_t *)self + 5) = v8;
       v10 = v6 * v9;
@@ -1927,16 +1927,16 @@ void vox::ReverbHQC::Update(vox::ReverbHQC::Self *self, const int *a2, int *s, i
       v13 = *((uint32_t *)self + 8);
       *((uint32_t *)self + 6) = v12;
       *(uint32_t *)(v13 + 4 * v11) = v12;
-      v14 = (*(uint32_t *)(*((uint32_t *)self + 20)
+      v14 = (int32_t)(*(uint32_t *)(*((uint32_t *)self + 20)
                        + 4 * (*((uint32_t *)self + 19) & (*((uint32_t *)self + 75) - *((uint32_t *)self + 27))))
            * *((uint32_t *)self + 15)) >> 14;
-      v48 = (*(uint32_t *)(*((uint32_t *)self + 22)
+      v48 = (int32_t)(*(uint32_t *)(*((uint32_t *)self + 22)
                        + 4 * (*((uint32_t *)self + 21) & (*((uint32_t *)self + 75) - *((uint32_t *)self + 28))))
            * *((uint32_t *)self + 16)) >> 14;
-      v50 = (*(uint32_t *)(*((uint32_t *)self + 24)
+      v50 = (int32_t)(*(uint32_t *)(*((uint32_t *)self + 24)
                        + 4 * (*((uint32_t *)self + 23) & (*((uint32_t *)self + 75) - *((uint32_t *)self + 29))))
            * *((uint32_t *)self + 17)) >> 14;
-      v53 = (*(uint32_t *)(*((uint32_t *)self + 26)
+      v53 = (int32_t)(*(uint32_t *)(*((uint32_t *)self + 26)
                        + 4 * (*((uint32_t *)self + 25) & (*((uint32_t *)self + 75) - *((uint32_t *)self + 30))))
            * *((uint32_t *)self + 18)) >> 14;
       v15 = *(uint32_t *)(*((uint32_t *)self + 8) + 4 * (*((uint32_t *)self + 7) & (v7 - *((uint32_t *)self + 9))))
@@ -1954,51 +1954,51 @@ void vox::ReverbHQC::Update(vox::ReverbHQC::Self *self, const int *a2, int *s, i
       v60 = *(uint32_t *)(v17 + 4 * (v16 & (v7 - *((uint32_t *)self + 13))));
       v18 = *((uint32_t *)self + 75);
       v19 = *((uint32_t *)self + 58);
-      v20 = ((*((uint32_t *)self + 32) * *(uint32_t *)(v17 + 4 * (v16 & (v7 - *((uint32_t *)self + 10))))) >> 14)
+      v20 = (((int32_t)(*((uint32_t *)self + 32) * *(uint32_t *)(v17 + 4 * (v16 & (v7 - *((uint32_t *)self + 10)))))) >> 14)
           + ((*(uint32_t *)(*((uint32_t *)self + 56) + 4 * (*((uint32_t *)self + 55) & (v18 - *((uint32_t *)self + 63))))
             * *((uint32_t *)self + 51)) >> 12);
       v21 = v54 * *((uint32_t *)self + 32);
-      v22 = v20 + ((*((uint32_t *)self + 67) * (*((uint32_t *)self + 71) - v20)) >> 12);
+      v22 = v20 + (((int32_t)(*((uint32_t *)self + 67) * (*((uint32_t *)self + 71) - v20))) >> 12);
       v23 = *((uint32_t *)self + 52);
       *((uint32_t *)self + 71) = v22;
       v51 = v22;
-      v24 = (*(uint32_t *)(v19 + 4 * (*((uint32_t *)self + 57) & (v18 - *((uint32_t *)self + 64)))) * v23) >> 12;
+      v24 = ((int32_t)(*(uint32_t *)(v19 + 4 * (*((uint32_t *)self + 57) & (v18 - *((uint32_t *)self + 64)))) * v23)) >> 12;
       v25 = *((uint32_t *)self + 60);
       v26 = (v21 >> 14) + v24;
       v27 = *((uint32_t *)self + 59) & (v18 - *((uint32_t *)self + 65));
-      v28 = v26 + ((*((uint32_t *)self + 68) * (*((uint32_t *)self + 72) - v26)) >> 12);
+      v28 = v26 + (((int32_t)(*((uint32_t *)self + 68) * (*((uint32_t *)self + 72) - v26))) >> 12);
       v29 = *((uint32_t *)self + 53);
       *((uint32_t *)self + 72) = v28;
       v55 = v28;
-      v30 = ((*(uint32_t *)(v25 + 4 * v27) * v29) >> 12) + ((v57 * *((uint32_t *)self + 32)) >> 14);
-      v58 = v30 + ((*((uint32_t *)self + 69) * (*((uint32_t *)self + 73) - v30)) >> 12);
+      v30 = (((int32_t)(*(uint32_t *)(v25 + 4 * v27) * v29)) >> 12) + (((int32_t)(v57 * *((uint32_t *)self + 32))) >> 14);
+      v58 = v30 + (((int32_t)(*((uint32_t *)self + 69) * (*((uint32_t *)self + 73) - v30))) >> 12);
       *((uint32_t *)self + 73) = v58;
       v31 = *((uint32_t *)self + 42);
       v32 = ((*(uint32_t *)(*((uint32_t *)self + 62) + 4 * (*((uint32_t *)self + 61) & (v18 - *((uint32_t *)self + 66))))
             * *((uint32_t *)self + 54)) >> 12)
-          + ((v60 * *((uint32_t *)self + 32)) >> 14);
+          + (((int32_t)(v60 * *((uint32_t *)self + 32))) >> 14);
       v33 = v18 - *((uint32_t *)self + 48);
-      v34 = v32 + ((*((uint32_t *)self + 70) * (*((uint32_t *)self + 74) - v32)) >> 12);
+      v34 = v32 + (((int32_t)(*((uint32_t *)self + 70) * (*((uint32_t *)self + 74) - v32))) >> 12);
       v35 = *((uint32_t *)self + 36);
       *((uint32_t *)self + 74) = v34;
       v61 = v34;
       v36 = *((uint32_t *)self + 41);
-      v45 = (*(uint32_t *)(v31 + 4 * (v36 & v33)) * v35) >> 12;
+      v45 = ((int32_t)(*(uint32_t *)(v31 + 4 * (v36 & v33)) * v35)) >> 12;
       v37 = *((uint32_t *)self + 33);
       v46 = v45 - ((v37 * v51) >> 12);
       *(uint32_t *)(v31 + 4 * (v36 & v18)) = v51 + ((v46 * v37) >> 12);
       v38 = *((uint32_t *)self + 45);
       v39 = *((uint32_t *)self + 46);
       v40 = ((*(uint32_t *)(v39 + 4 * (v38 & (*((uint32_t *)self + 75) - *((uint32_t *)self + 50)))) * *((uint32_t *)self + 38)) >> 12)
-          - ((*((uint32_t *)self + 33) * v55) >> 12);
-      *(uint32_t *)(v39 + 4 * (v38 & *((uint32_t *)self + 75))) = v55 + ((v40 * *((uint32_t *)self + 33)) >> 12);
-      v41 = ((*(uint32_t *)(*((uint32_t *)self + 40)
+          - (((int32_t)(*((uint32_t *)self + 33) * v55)) >> 12);
+      *(uint32_t *)(v39 + 4 * (v38 & *((uint32_t *)self + 75))) = v55 + (((int32_t)(v40 * *((uint32_t *)self + 33))) >> 12);
+      v41 = ((int32_t)(*(uint32_t *)(*((uint32_t *)self + 40)
                         + 4 * (*((uint32_t *)self + 39) & (*((uint32_t *)self + 75) - *((uint32_t *)self + 47))))
             * *((uint32_t *)self + 35)) >> 12)
-          - ((*((uint32_t *)self + 33) * v58) >> 12);
-      *(uint32_t *)(*((uint32_t *)self + 40) + 4 * (*((uint32_t *)self + 39) & *((uint32_t *)self + 75))) = v58 + ((v41 * *((uint32_t *)self + 33)) >> 12);
+          - (((int32_t)(*((uint32_t *)self + 33) * v58)) >> 12);
+      *(uint32_t *)(*((uint32_t *)self + 40) + 4 * (*((uint32_t *)self + 39) & *((uint32_t *)self + 75))) = v58 + (((int32_t)(v41 * *((uint32_t *)self + 33))) >> 12);
       v42 = *((uint32_t *)self + 33);
-      v49 = ((*(uint32_t *)(*((uint32_t *)self + 44)
+      v49 = ((int32_t)(*(uint32_t *)(*((uint32_t *)self + 44)
                         + 4 * (*((uint32_t *)self + 43) & (*((uint32_t *)self + 75) - *((uint32_t *)self + 49))))
             * *((uint32_t *)self + 37)) >> 12)
           - ((v42 * v61) >> 12);
@@ -2010,7 +2010,7 @@ void vox::ReverbHQC::Update(vox::ReverbHQC::Self *self, const int *a2, int *s, i
       *(uint32_t *)(*((uint32_t *)self + 58) + 4 * (*((uint32_t *)self + 75) & *((uint32_t *)self + 57))) = v56;
       *(uint32_t *)(*((uint32_t *)self + 60) + 4 * (*((uint32_t *)self + 75) & *((uint32_t *)self + 59))) = v49 + ((v52 * (-v46 - v40 - v41)) >> 11);
       *(uint32_t *)(*((uint32_t *)self + 62) + 4 * ((*((uint32_t *)self + 75))++ & *((uint32_t *)self + 61))) = v59;
-      *v64 = (*i * *((uint32_t *)self + 76)
+      *v64 = (int32_t)(*i * *((uint32_t *)self + 76)
             + *((uint32_t *)self + 77) * ((*((uint32_t *)self + 31) * v56 + *((uint32_t *)self + 14) * v65) >> 12)) >> 12;
       v43 = i[1] * *((uint32_t *)self + 76);
       i += 2;

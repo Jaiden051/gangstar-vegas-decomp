@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpFirstPe.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: hkpFirstPersonGun::staticClass  (binary VA: 0x182ac20)
 // Original: hkpFirstPersonGun::staticClass

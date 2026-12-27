@@ -325,7 +325,7 @@ hkLifoAllocator::Self * hkpMultithreadedVehicleManager::stepVehicleArraySynchron
   v9 = v6 & 0xFFFFFF80;
   v12 = address;
   v10 = *((char **)*address + 3);
-  if ( v9 <= *((uint32_t *)*address + 2) && (unsigned int)(uintptr_t)(&v10[v9]) <= *((uint32_t *)v8 + 4) )
+  if ( v9 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(uintptr_t)(&v10[v9]) <= *((uint32_t *)v8 + 4) )
     *((uint32_t *)v8 + 3) = (uint32_t)(uintptr_t)(&v10[v9]);
   else
     v10 = (char *)hkLifoAllocator::allocateFromNewSlab(v8, v9);
@@ -340,7 +340,7 @@ hkLifoAllocator::Self * hkpMultithreadedVehicleManager::stepVehicleArraySynchron
     hkpMultithreadedVehicleManager::stepVehiclesUsingJobResults((uint32_t *)(a1), a3, (int)(uintptr_t)(v10));
   }
   result = *v12;
-  if ( v9 > *((uint32_t *)*v12 + 2) || *((char **)result + 3) != &v10[v9] || v10 == *((char **)result + 5) )
+  if ( v9 > (int32_t)(*((uint32_t *)*v12 + 2)) || *((char **)result + 3) != &v10[v9] || v10 == *((char **)result + 5) )
     return hkLifoAllocator::slowBlockFree(result, v10, v9);
   *((uint32_t *)result + 3) = (uint32_t)(uintptr_t)(v10);
   return result;
@@ -410,7 +410,7 @@ int hkpMultithreadedVehicleManager::stepVehiclesSynchronously(hkpEntity::Self *a
     v13 = *address;
     v14 = (4 * v21 + 127) & 0xFFFFFF80;
     v8 = *((char **)*address + 3);
-    if ( v14 <= *((uint32_t *)*address + 2) && (unsigned int)(uintptr_t)(&v8[v14]) <= *((uint32_t *)v13 + 4) )
+    if ( v14 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(uintptr_t)(&v8[v14]) <= *((uint32_t *)v13 + 4) )
       *((uint32_t *)v13 + 3) = (uint32_t)(uintptr_t)(&v8[v14]);
     else
       v8 = (char *)hkLifoAllocator::allocateFromNewSlab(v13, (4 * v21 + 127) & 0xFFFFFF80);
@@ -439,7 +439,7 @@ int hkpMultithreadedVehicleManager::stepVehiclesSynchronously(hkpEntity::Self *a
   v10 = *v7;
   v18 = v9;
   v11 = (4 * v21 + 127) & 0xFFFFFF80;
-  if ( v11 > *((uint32_t *)v10 + 2) || *((char **)v10 + 3) != &v20[v11] || v20 == *((char **)v10 + 5) )
+  if ( v11 > (int32_t)(*((uint32_t *)v10 + 2)) || *((char **)v10 + 3) != &v20[v11] || v20 == *((char **)v10 + 5) )
     hkLifoAllocator::slowBlockFree(v10, v20, (4 * v21 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v10 + 3) = (uint32_t)(uintptr_t)(v20);

@@ -484,6 +484,36 @@ extern "C" {
   void g4_relfn_20992(void) __asm__("_Z10sub_6552B0iiii");
   void g4_relfn_20993(void) __asm__("_Z10sub_655300iiiii");
   void g4_relfn_20994(void) __asm__("_Z10sub_655370iiiii");
+  void g4_relva_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPcz");
+  void g4_relva_157eec0(void) __asm__("_ZN8hkString8snprintfEPNS_4SelfEjPcz");
+  void g4_relva_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
+  void g4_relva_c88120(void) __asm__("_ZN3glf7Console5PrintEPNS0_4SelfEz");
+  void g4_relva_c88010(void) __asm__("_ZN3glf7Console7PrintlnEPNS0_4SelfEz");
+  void g4_relva_e00f60(void) __asm__("_Z10sub_E00F60iPcz");
+  void g4_relva_1571af0(void) __asm__("_ZN11hkStringBuf6printfEPNS_4SelfEPcz");
+  void g4_relva_13403e0(void) __asm__("_ZN6glotv35Event10addKeyPairEiPPhPNS_10EventValue4SelfE");
+  void g4_relva_1553580(void) __asm__("_ZN10hkOArchive7write32EPNS_4SelfEz");
+  void g4_relva_15535c0(void) __asm__("_ZN10hkOArchive8write32uEPNS_4SelfEz");
+  void g4_relva_9d78d0(void) __asm__("_Z10sub_9D78D0iPjffh");
+  void g4_relva_aaa7e0(void) __asm__("_ZN7xmldata11DataManager8LogErrorEPcz");
+  void g4_relva_ade030(void) __asm__("_ZN7xmldata11DataManager4LoadEPiPKci");
+  void g4_relva_198fa00(void) __asm__("_Z10BIO_printfiiiPcz");
+  void g4_relva_1a4db10(void) __asm__("_Z10Curl_failfiPcz");
+  void g4_relva_1a4e200(void) __asm__("_Z10Curl_infofiPcz");
+  void g4_relva_4bff00(void) __asm__("_Z10sub_4BFF00iiiz");
+  void g4_relva_4c17b0(void) __asm__("_Z10sub_4C17B0iiiz");
+  void g4_relva_5f5650(void) __asm__("_Z10sub_5F5650PN3glf4SelfEPcz");
+  void g4_relva_198faa0(void) __asm__("_Z12BIO_snprintfPKviPcz");
+  void g4_relva_1a4d200(void) __asm__("_Z13curl_maprintfPcz");
+  void g4_relva_1a4bd80(void) __asm__("_Z14curl_msnprintfiiiz");
+  void g4_relva_1a64f90(void) __asm__("_Z16Curl_add_bufferfPPcS_z");
+  void g4_relva_13041a0(void) __asm__("_Z20ssl2_set_certificatePjiiz");
+  void g4_relva_15635d0(void) __asm__("_ZN11hkStringPtr6printfEPNS_4SelfEPcz");
+  void g4_relva_1537d70(void) __asm__("_ZN3iap6IAPLog7LogInfoEiiiPPKcz");
+  void g4_relva_10a6840(void) __asm__("_ZN7gameswf6logMsgEPNS_4SelfEz");
+  void g4_relva_1a4d400(void) __asm__("_Z13curl_mfprintfiPcz");
+  void g4_relva_19b0b50(void) __asm__("_Z18ERR_add_error_dataiz");
+  void g4_relva_afd420(void) __asm__("_Z10sub_AFD420iPcz");
   void g4_relfn_0(void) __asm__("_Z10DSA_verifyiiiPcii");
   void g4_relfn_1(void) __asm__("_Z10ECDSA_signiiicPji");
   void g4_relfn_10(void) __asm__("_Z10n_ssl3_macPjPhi");
@@ -30464,6 +30494,8 @@ extern "C" int g4_hk_peekstream_peek(void *, void *, int);
 struct G4FnMapEntry { uint32_t orig_va; const void *target; };
 static const G4FnMapEntry kFnMap[] = {
   { 0x4bf520u, reinterpret_cast<const void *>(&g4_relfn_9777) },
+  { 0x4bff00u, reinterpret_cast<const void *>(&g4_relva_4bff00) },
+  { 0x4c17b0u, reinterpret_cast<const void *>(&g4_relva_4c17b0) },
   { 0x4c8ad0u, reinterpret_cast<const void *>(&g4_relfn_18) },
   { 0x4d0d00u, reinterpret_cast<const void *>(&g4_relfn_19) },
   { 0x4db110u, reinterpret_cast<const void *>(&g4_relfn_20) },
@@ -31318,6 +31350,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x5f1360u, reinterpret_cast<const void *>(&g4_relfn_861) },
   { 0x5f1640u, reinterpret_cast<const void *>(&g4_relfn_862) },
   { 0x5f18d0u, reinterpret_cast<const void *>(&g4_relfn_863) },
+  { 0x5f5650u, reinterpret_cast<const void *>(&g4_relva_5f5650) },
   { 0x5f6940u, reinterpret_cast<const void *>(&g4_relfn_864) },
   { 0x5f69a0u, reinterpret_cast<const void *>(&g4_relfn_865) },
   { 0x5f6bc0u, reinterpret_cast<const void *>(&g4_relfn_866) },
@@ -36022,6 +36055,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x9d7500u, reinterpret_cast<const void *>(&g4_relfn_5434) },
   { 0x9d75b0u, reinterpret_cast<const void *>(&g4_relfn_5435) },
   { 0x9d75f0u, reinterpret_cast<const void *>(&g4_relfn_5436) },
+  { 0x9d78d0u, reinterpret_cast<const void *>(&g4_relva_9d78d0) },
   { 0x9da090u, reinterpret_cast<const void *>(&g4_relfn_5437) },
   { 0x9dbc20u, reinterpret_cast<const void *>(&g4_relfn_5438) },
   { 0x9dcd00u, reinterpret_cast<const void *>(&g4_relfn_5439) },
@@ -36853,6 +36887,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xaa0a20u, reinterpret_cast<const void *>(&g4_relfn_6257) },
   { 0xaa0af0u, reinterpret_cast<const void *>(&g4_relfn_19816) },
   { 0xaa1450u, reinterpret_cast<const void *>(&g4_relfn_19818) },
+  { 0xaaa7e0u, reinterpret_cast<const void *>(&g4_relva_aaa7e0) },
   { 0xab9ad0u, reinterpret_cast<const void *>(&g4_relfn_6258) },
   { 0xab9e50u, reinterpret_cast<const void *>(&g4_relfn_6259) },
   { 0xabb5a0u, reinterpret_cast<const void *>(&g4_relfn_6260) },
@@ -36918,6 +36953,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xadc100u, reinterpret_cast<const void *>(&g4_relfn_6318) },
   { 0xadc530u, reinterpret_cast<const void *>(&g4_relfn_6319) },
   { 0xadcdd0u, reinterpret_cast<const void *>(&g4_relfn_6320) },
+  { 0xade030u, reinterpret_cast<const void *>(&g4_relva_ade030) },
   { 0xaf0e90u, reinterpret_cast<const void *>(&g4_relfn_6321) },
   { 0xaf4660u, reinterpret_cast<const void *>(&g4_relfn_6322) },
   { 0xaf46e0u, reinterpret_cast<const void *>(&g4_relfn_6323) },
@@ -37268,6 +37304,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xafc710u, reinterpret_cast<const void *>(&g4_relfn_6668) },
   { 0xafc770u, reinterpret_cast<const void *>(&g4_relfn_6669) },
   { 0xafc7d0u, reinterpret_cast<const void *>(&g4_relfn_6670) },
+  { 0xafd420u, reinterpret_cast<const void *>(&g4_relva_afd420) },
   { 0xafd740u, reinterpret_cast<const void *>(&g4_relfn_6671) },
   { 0xafd8c0u, reinterpret_cast<const void *>(&g4_relfn_6672) },
   { 0xafdf70u, reinterpret_cast<const void *>(&g4_relfn_6673) },
@@ -38400,6 +38437,8 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xc86650u, reinterpret_cast<const void *>(&g4_relfn_14020) },
   { 0xc86660u, reinterpret_cast<const void *>(&g4_relfn_14021) },
   { 0xc86670u, reinterpret_cast<const void *>(&g4_relfn_14017) },
+  { 0xc88010u, reinterpret_cast<const void *>(&g4_relva_c88010) },
+  { 0xc88120u, reinterpret_cast<const void *>(&g4_relva_c88120) },
   { 0xc8fdd0u, reinterpret_cast<const void *>(&g4_relfn_13759) },
   { 0xc8fde0u, reinterpret_cast<const void *>(&g4_relfn_13761) },
   { 0xc8fe10u, reinterpret_cast<const void *>(&g4_relfn_13760) },
@@ -39149,6 +39188,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd1f400u, reinterpret_cast<const void *>(&g4_relfn_20206) },
   { 0xd1f440u, reinterpret_cast<const void *>(&g4_relfn_20207) },
   { 0xd1f740u, reinterpret_cast<const void *>(&g4_relfn_20208) },
+  { 0xd1f810u, reinterpret_cast<const void *>(&g4_relva_d1f810) },
   { 0xd218c0u, reinterpret_cast<const void *>(&g4_relfn_16882) },
   { 0xd21ab0u, reinterpret_cast<const void *>(&g4_relfn_18058) },
   { 0xd21c90u, reinterpret_cast<const void *>(&g4_relfn_20660) },
@@ -41239,6 +41279,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xdff030u, reinterpret_cast<const void *>(&g4_relfn_16724) },
   { 0xdff2b0u, reinterpret_cast<const void *>(&g4_relfn_16510) },
   { 0xe00ea0u, reinterpret_cast<const void *>(&g4_relfn_16542) },
+  { 0xe00f60u, reinterpret_cast<const void *>(&g4_relva_e00f60) },
   { 0xe012a0u, reinterpret_cast<const void *>(&g4_relfn_16522) },
   { 0xe013a0u, reinterpret_cast<const void *>(&g4_relfn_16580) },
   { 0xe01530u, reinterpret_cast<const void *>(&g4_CImageLoaderPng_loadTextureHeader) },
@@ -43466,6 +43507,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x10a4920u, reinterpret_cast<const void *>(&g4_relfn_18660) },
   { 0x10a4ca0u, reinterpret_cast<const void *>(&g4_relfn_18880) },
   { 0x10a6720u, reinterpret_cast<const void *>(&g4_relfn_7664) },
+  { 0x10a6840u, reinterpret_cast<const void *>(&g4_relva_10a6840) },
   { 0x10a69a0u, reinterpret_cast<const void *>(&g4_relfn_19011) },
   { 0x10a6a30u, reinterpret_cast<const void *>(&g4_relfn_19010) },
   { 0x10a6a70u, reinterpret_cast<const void *>(&g4_relfn_19012) },
@@ -45434,6 +45476,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x1303ed0u, reinterpret_cast<const void *>(&g4_relfn_12) },
   { 0x1303f90u, reinterpret_cast<const void *>(&g4_relfn_7652) },
   { 0x1304170u, reinterpret_cast<const void *>(&g4_relfn_8156) },
+  { 0x13041a0u, reinterpret_cast<const void *>(&g4_relva_13041a0) },
   { 0x1304400u, reinterpret_cast<const void *>(&g4_relfn_9598) },
   { 0x13066b0u, reinterpret_cast<const void *>(&g4_relfn_8157) },
   { 0x130b090u, reinterpret_cast<const void *>(&g4_relfn_9732) },
@@ -45550,6 +45593,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x133afe0u, reinterpret_cast<const void *>(&g4_relfn_8169) },
   { 0x133d770u, reinterpret_cast<const void *>(&g4_relfn_18403) },
   { 0x133d8a0u, reinterpret_cast<const void *>(&g4_relfn_18402) },
+  { 0x13403e0u, reinterpret_cast<const void *>(&g4_relva_13403e0) },
   { 0x1342780u, reinterpret_cast<const void *>(&g4_relfn_8170) },
   { 0x1342ea0u, reinterpret_cast<const void *>(&g4_relfn_8171) },
   { 0x1345200u, reinterpret_cast<const void *>(&g4_relfn_8172) },
@@ -46533,6 +46577,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x1534e60u, reinterpret_cast<const void *>(&g4_relfn_8245) },
   { 0x1536980u, reinterpret_cast<const void *>(&g4_relfn_8246) },
   { 0x1537ca0u, reinterpret_cast<const void *>(&g4_relfn_8247) },
+  { 0x1537d70u, reinterpret_cast<const void *>(&g4_relva_1537d70) },
   { 0x1539b40u, reinterpret_cast<const void *>(&g4_relfn_8248) },
   { 0x1539b90u, reinterpret_cast<const void *>(&g4_relfn_14225) },
   { 0x1539c70u, reinterpret_cast<const void *>(&g4_relfn_14227) },
@@ -46683,6 +46728,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x154f5b0u, reinterpret_cast<const void *>(&g4_relfn_19872) },
   { 0x154f5d0u, reinterpret_cast<const void *>(&g4_relfn_19874) },
   { 0x154f650u, reinterpret_cast<const void *>(&g4_relfn_19873) },
+  { 0x1550170u, reinterpret_cast<const void *>(&g4_relva_1550170) },
   { 0x1550a60u, reinterpret_cast<const void *>(&g4_relfn_11027) },
   { 0x1550a70u, reinterpret_cast<const void *>(&g4_relfn_11028) },
   { 0x1550a90u, reinterpret_cast<const void *>(&g4_relfn_11023) },
@@ -46706,6 +46752,8 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x1551550u, reinterpret_cast<const void *>(&g4_relfn_10776) },
   { 0x15524d0u, reinterpret_cast<const void *>(&g4_relfn_10016) },
   { 0x1552550u, reinterpret_cast<const void *>(&g4_relfn_10015) },
+  { 0x1553580u, reinterpret_cast<const void *>(&g4_relva_1553580) },
+  { 0x15535c0u, reinterpret_cast<const void *>(&g4_relva_15535c0) },
   { 0x1553b50u, reinterpret_cast<const void *>(&g4_relfn_12533) },
   { 0x1553b80u, reinterpret_cast<const void *>(&g4_relfn_12524) },
   { 0x1553bb0u, reinterpret_cast<const void *>(&g4_relfn_12727) },
@@ -46772,6 +46820,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x15617b0u, reinterpret_cast<const void *>(&g4_relfn_10296) },
   { 0x1562270u, reinterpret_cast<const void *>(&g4_relfn_12998) },
   { 0x15622b0u, reinterpret_cast<const void *>(&g4_relfn_12997) },
+  { 0x15635d0u, reinterpret_cast<const void *>(&g4_relva_15635d0) },
   { 0x1564b00u, reinterpret_cast<const void *>(&g4_relfn_10627) },
   { 0x1564b10u, reinterpret_cast<const void *>(&g4_relfn_10625) },
   { 0x1564b20u, reinterpret_cast<const void *>(&g4_relfn_10624) },
@@ -46785,6 +46834,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x15668a0u, reinterpret_cast<const void *>(&g4_relfn_10438) },
   { 0x1570bc0u, reinterpret_cast<const void *>(&g4_relfn_11878) },
   { 0x1570c50u, reinterpret_cast<const void *>(&g4_relfn_11876) },
+  { 0x1571af0u, reinterpret_cast<const void *>(&g4_relva_1571af0) },
   { 0x1574030u, reinterpret_cast<const void *>(&g4_relfn_11861) },
   { 0x1574040u, reinterpret_cast<const void *>(&g4_relfn_11868) },
   { 0x1574050u, reinterpret_cast<const void *>(&g4_relfn_11862) },
@@ -46844,6 +46894,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x157c7f0u, reinterpret_cast<const void *>(&g4_relfn_8275) },
   { 0x157d460u, reinterpret_cast<const void *>(&g4_relfn_8276) },
   { 0x157ed70u, reinterpret_cast<const void *>(&g4_relfn_8277) },
+  { 0x157eec0u, reinterpret_cast<const void *>(&g4_relva_157eec0) },
   { 0x157fb30u, reinterpret_cast<const void *>(&g4_relfn_10003_f157fb30) },
   { 0x1581100u, reinterpret_cast<const void *>(&g4_relfn_12054) },
   { 0x1581150u, reinterpret_cast<const void *>(&g4_relfn_12053) },
@@ -50953,6 +51004,8 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x198e170u, reinterpret_cast<const void *>(&g4_relfn_9592) },
   { 0x198e6c0u, reinterpret_cast<const void *>(&g4_relfn_9700) },
   { 0x198e700u, reinterpret_cast<const void *>(&g4_relfn_9706) },
+  { 0x198fa00u, reinterpret_cast<const void *>(&g4_relva_198fa00) },
+  { 0x198faa0u, reinterpret_cast<const void *>(&g4_relva_198faa0) },
   { 0x198fae0u, reinterpret_cast<const void *>(&g4_relfn_9055) },
   { 0x198fb20u, reinterpret_cast<const void *>(&g4_relfn_9056) },
   { 0x198fba0u, reinterpret_cast<const void *>(&g4_relfn_9057) },
@@ -51140,6 +51193,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x19af9a0u, reinterpret_cast<const void *>(&g4_relfn_9178) },
   { 0x19afa50u, reinterpret_cast<const void *>(&g4_relfn_9179) },
   { 0x19afb10u, reinterpret_cast<const void *>(&g4_relfn_9180) },
+  { 0x19b0b50u, reinterpret_cast<const void *>(&g4_relva_19b0b50) },
   { 0x19b2170u, reinterpret_cast<const void *>(&g4_relfn_9181) },
   { 0x19b2210u, reinterpret_cast<const void *>(&g4_relfn_9182) },
   { 0x19b22b0u, reinterpret_cast<const void *>(&g4_relfn_9183) },
@@ -51606,8 +51660,13 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x1a493c0u, reinterpret_cast<const void *>(&g4_relfn_9529) },
   { 0x1a4ae30u, reinterpret_cast<const void *>(&g4_relfn_9601) },
   { 0x1a4ae70u, reinterpret_cast<const void *>(&g4_relfn_9731) },
+  { 0x1a4bd80u, reinterpret_cast<const void *>(&g4_relva_1a4bd80) },
+  { 0x1a4d200u, reinterpret_cast<const void *>(&g4_relva_1a4d200) },
+  { 0x1a4d400u, reinterpret_cast<const void *>(&g4_relva_1a4d400) },
+  { 0x1a4db10u, reinterpret_cast<const void *>(&g4_relva_1a4db10) },
   { 0x1a4dfe0u, reinterpret_cast<const void *>(&g4_relfn_9637) },
   { 0x1a4e0c0u, reinterpret_cast<const void *>(&g4_relfn_9638) },
+  { 0x1a4e200u, reinterpret_cast<const void *>(&g4_relva_1a4e200) },
   { 0x1a606c0u, reinterpret_cast<const void *>(&g4_relfn_9530) },
   { 0x1a60e50u, reinterpret_cast<const void *>(&g4_relfn_9531) },
   { 0x1a60ea0u, reinterpret_cast<const void *>(&g4_relfn_9532) },
@@ -51620,6 +51679,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x1a63ad0u, reinterpret_cast<const void *>(&g4_relfn_9618) },
   { 0x1a63ca0u, reinterpret_cast<const void *>(&g4_relfn_9537) },
   { 0x1a64120u, reinterpret_cast<const void *>(&g4_relfn_9683) },
+  { 0x1a64f90u, reinterpret_cast<const void *>(&g4_relva_1a64f90) },
   { 0x1a65500u, reinterpret_cast<const void *>(&g4_relfn_9892) },
   { 0x1a76dc0u, reinterpret_cast<const void *>(&g4_relfn_10392) },
   { 0x1a76de0u, reinterpret_cast<const void *>(&g4_relfn_10391) },
@@ -52980,6 +53040,15 @@ extern "C" const void *g4_recovered_fn_target_collada_nodes(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_skinning(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_physics(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_vehicle(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_shims(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_dispatch(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_narrowphase(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_glitch(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_bulk(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_flagged(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_slots(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_gameplay(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_mislabelled(uint32_t va);
 extern "C" const void *g4_recovered_thunk_target(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
@@ -52993,6 +53062,15 @@ static const void *lookup_fn_target(uint32_t orig_va) {
   if (const void *r = g4_recovered_fn_target_skinning(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_physics(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_vehicle(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_shims(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_dispatch(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_narrowphase(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_glitch(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_bulk(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_flagged(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_slots(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_gameplay(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_mislabelled(orig_va)) return r;
   // this-adjusting thunks: the lift missed most of them, and in others it
   // dropped the struct-return pointer and adjusted that instead of this.
   if (const void *r = g4_recovered_thunk_target(orig_va)) return r;
@@ -53076,6 +53154,9 @@ extern "C" jmp_buf *g4r_jmpbuf(const void *x86_buf) {
   return &s.buf;
 }
 
+// longjmp for code that receives it as a function pointer (libpng) and passes an x86 jmp_buf.
+extern "C" void g4r_longjmp(void *x86_buf, int val) { longjmp(*g4r_jmpbuf(x86_buf), val); }
+
 extern "C" void *g4r_data_bad(uint32_t va) {
   __android_log_print(ANDROID_LOG_ERROR, "G4Recovered", "data VA 0x%x outside images", va);
   return reinterpret_cast<void *>(static_cast<uintptr_t>(va));
@@ -53137,7 +53218,7 @@ extern "C" void G4_ApplyRelocationsAndStringInit() {
     { 0x82390u, reinterpret_cast<uintptr_t>(&_ctype_) },
     { 0x823c4u, reinterpret_cast<uintptr_t>(&_toupper_tab_) },
     { 0x895fcu, reinterpret_cast<uintptr_t>(&fputc) },
-    { 0x848c8u, reinterpret_cast<uintptr_t>(&longjmp) },
+    { 0x848c8u, reinterpret_cast<uintptr_t>(&g4r_longjmp) },
     { 0x83b6cu, reinterpret_cast<uintptr_t>(&__sF) },
     { 0x895f0u, reinterpret_cast<uintptr_t>(&calloc) },
     { 0x9f928u, reinterpret_cast<uintptr_t>(&calloc) },

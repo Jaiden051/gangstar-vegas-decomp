@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_Gaia_Pandora.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1448690(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1448690(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::Gaia_Pandora::GetServiceUrl  (binary VA: 0x1448140)
 // Original: gaia::Gaia_Pandora::GetServiceUrl
@@ -157,10 +164,10 @@ int gaia::Gaia_Pandora::GetPandoraUrl(gaia::Gaia_Pandora::Self *self, gaia::Gaia
         gaia::GaiaRequest::SetResponseCode(a2, started);
         gaia::GaiaRequest::GetResponse(a2, &v15);
         v6 = v15 - 3;
-        if ( v15 - 3 != dword_213B808 && __sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v15 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v6);
         v7 = v14 - 3;
-        if ( v14 - 3 != dword_213B808 && __sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v14 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v7);
       }
     }
@@ -189,190 +196,7 @@ int gaia::Gaia_Pandora::GetPandoraUrl(gaia::Gaia_Pandora::Self *self, gaia::Gaia
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Pandora::GetServiceUrl(gaia::Gaia_Pandora::Self *self, gaia::GaiaRequest::Self *a2)
 {
-  void *v2;
-  void *v3;
-  Json::Value::Self *v4;
-  int v5;
-  int v6;
-  void *v7;
-  void *v8;
-  Json::Value::Self *v9;
-  int Instance;
-  int ServiceUrl;
-  int result;
-  void *v13;
-  char *v14;
-  Json::Value::Self *v15;
-  typedef char *_g4_t_v16;
-  typedef char *_g4_t_v17;
-  typedef char *_g4_t_started;
-  typedef char *_g4_t_v19;
-  typedef void *_g4_t_v20;
-  typedef char _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef Json::Value::Self *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint8_t _g4_t_v34[96];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v17)) > _g4_s1 ? (0u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_started)) > _g4_s2 ? (0u + sizeof(_g4_t_started)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v19)) > _g4_s3 ? (0u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v20)) > _g4_s4 ? (8u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v21)) > _g4_s5 ? (8u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (12u + sizeof(_g4_t_v22)) > _g4_s6 ? (12u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (30u + sizeof(_g4_t_v23)) > _g4_s7 ? (30u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v24)) > _g4_s8 ? (32u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v25)) > _g4_s9 ? (36u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v26)) > _g4_s10 ? (44u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v27)) > _g4_s11 ? (48u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v28)) > _g4_s12 ? (52u + sizeof(_g4_t_v28)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v29)) > _g4_s13 ? (56u + sizeof(_g4_t_v29)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v30)) > _g4_s14 ? (60u + sizeof(_g4_t_v30)) : _g4_s14,
-    _g4_s16 = (64u + sizeof(_g4_t_v31)) > _g4_s15 ? (64u + sizeof(_g4_t_v31)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v32)) > _g4_s16 ? (68u + sizeof(_g4_t_v32)) : _g4_s16,
-    _g4_s18 = (72u + sizeof(_g4_t_v33)) > _g4_s17 ? (72u + sizeof(_g4_t_v33)) : _g4_s17,
-    _g4_s19 = (76u + sizeof(_g4_t_v34)) > _g4_s18 ? (76u + sizeof(_g4_t_v34)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_started &started = *reinterpret_cast<_g4_t_started *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 30u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 68u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 72u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 76u);
-
-  gaia::Gaia::GetInstance();
-  if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "serviceName", (int)(uintptr_t)(&v23));
-    gaia::GaiaRequest::ValidateMandatoryParam(a2, (int)(uintptr_t)(&v26), 4);
-    v2 = (void *)(v26 - 12);
-    if ( (uint32_t *)(v26 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v26 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v2);
-    }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "accountType", (int)(uintptr_t)(&v23) + 1);
-    gaia::GaiaRequest::ValidateOptionalParam(a2, (int)(uintptr_t)(&v27), 1);
-    v3 = (void *)(v27 - 12);
-    if ( (uint32_t *)(v27 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v3);
-    }
-    if ( (uint8_t)gaia::GaiaRequest::isValid(a2) != 0 )
-    {
-      if ( (uint8_t)gaia::GaiaRequest::isAsyncOperation(a2) != 0 )
-      {
-        gaia::GaiaRequest::SetOperationCode(a2, 3002);
-        gaia::Gaia::GetInstance();
-        gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v34, a2);
-        started = (char *)gaia::Gaia::StartWorkerThread((const gaia::GaiaRequest::Self *)v34);
-        gaia::GaiaRequest::Destroy((gaia::GaiaRequest::Self *)v34);
-        return (int)(uintptr_t)(started);
-      }
-      else
-      {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), (char *)&unk_1B15112, (int)(uintptr_t)(&v24));
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), (char *)&unk_1B15112, (int)(uintptr_t)(&v24) + 1);
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "accountType", (int)(uintptr_t)(&v24) + 2);
-        v4 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(a2, &v30);
-        v5 = Json::Value::type(v4);
-        v20 = (void *)(v30 - 12);
-        if ( (uint32_t *)(v30 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          v19 = (char *)v5;
-          g4_std::string::Rep::M_destroy(v20);
-          v5 = (int)(uintptr_t)(v19);
-        }
-        v21 = 0;
-        if ( v5 == 1 )
-        {
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "accountType", (int)(uintptr_t)(&v24) + 3);
-          v15 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(a2, &v31);
-          v22 = Json::Value::asInt(v15);
-          g4_std::string::Destroy(&v31);
-          v21 = 1;
-        }
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "serviceName", (int)(uintptr_t)(&v25));
-        v6 = gaia::GaiaRequest::opIndex(a2, &v32);
-        Json::Value::asString((Json::Value::Self *)&v33, v6);
-        g4_std::string::assign_str(&v28, &v33);
-        v7 = (void *)(v33 - 12);
-        if ( (uint32_t *)(v33 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v7);
-        }
-        v8 = (void *)(v32 - 12);
-        if ( (uint32_t *)(v32 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v8);
-        }
-        v9 = v28;
-        Instance = gaia::Gaia::GetInstance();
-        if ( v21 != 0 )
-          ServiceUrl = gaia::Pandora::GetServiceUrl(*(uint32_t *)(Instance + 48), v22, v9, (int)(uintptr_t)(&v29), (int)(uintptr_t)(a2), 0, 0, 0);
-        else
-          ServiceUrl = gaia::Pandora::GetServiceUrl(*(uint32_t *)(Instance + 48), v9, (int)(uintptr_t)(&v29), (int)(uintptr_t)(a2), 0, 0, 0);
-        v16 = (char *)ServiceUrl;
-        gaia::GaiaRequest::SetResponseCode(a2, ServiceUrl);
-        gaia::GaiaRequest::SetResponse(a2, &v29);
-        result = (int)(uintptr_t)(v16);
-        v13 = (void *)(v29 - 12);
-        if ( (uint32_t *)(v29 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v13);
-          result = (int)(uintptr_t)(v16);
-        }
-        v14 = (char *)v28 - 12;
-        if ( (uint32_t *)((char *)v28 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)v28 - 1, 0xFFFFFFFF) <= 0 )
-        {
-          v17 = (char *)result;
-          g4_std::string::Rep::M_destroy(v14);
-          return (int)(uintptr_t)(v17);
-        }
-      }
-    }
-    else
-    {
-      return gaia::GaiaRequest::GetResponseCode(a2);
-    }
-  }
-  else
-  {
-    gaia::GaiaRequest::SetResponseCode(a2, -21);
-    return -21;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1448690)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

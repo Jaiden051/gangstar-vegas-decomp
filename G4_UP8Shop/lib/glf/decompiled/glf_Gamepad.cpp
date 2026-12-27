@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_Gamepad.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_cb4040(void);
@@ -267,7 +279,7 @@ int glf::Gamepad::RaiseButtonEvent(glf::Gamepad::Self *self, int a2, bool a3)
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
 
   result = a3;
-  if ( a2 >= 0 && a2 < *((uint32_t *)self + 1) )
+  if ( a2 >= 0 && a2 < (int32_t)(*((uint32_t *)self + 1)) )
   {
     v5[1] = 0;
     v5[0] = 209 - a3;

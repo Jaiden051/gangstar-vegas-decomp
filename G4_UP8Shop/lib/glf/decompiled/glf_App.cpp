@@ -173,7 +173,7 @@ int glf::App::Update(glf::App::Self *self)
 
   glf::AppEventReceiver::Update((glf::AppEventReceiver::Self *)(*((uint32_t *)self + 195) + 8));
   v1 = *(uint32_t **)(*((uint32_t *)self + 195) + 52);
-  if ( v1 != nullptr && v1[60] >= v1[61] && v1[65] == 0 )
+  if ( v1 != nullptr && (int32_t)v1[60] >= (int32_t)v1[61] && v1[65] == 0 )
   {
     (*(void (**)(uint32_t))(*v1 + 4))(*(uint32_t *)(*((uint32_t *)self + 195) + 52));
     *(uint32_t *)(*((uint32_t *)self + 195) + 52) = 0;
@@ -470,7 +470,7 @@ int glf::App::ReserveContext(glf::App::Self *self)
   {
     v3 = *((uint32_t *)self + 25);
     v1 = HasContext;
-    if ( v3 < *((uint32_t *)self + 42) )
+    if ( v3 < (int32_t)(*((uint32_t *)self + 42)) )
     {
       v9 = *((uint32_t *)self + 195);
       v8 = *((char **)self + v3 + 24);
@@ -1529,7 +1529,7 @@ int glf::App::Init(glf::App::Self *a1, uint32_t *a2)
   v4 = 0;
   v106 = (glf::PropertyMap::Self *)glf::PropertyMap::sThis;
   v122[0] = (int)(uintptr_t)(&dword_213B814);
-  while ( v4 < *(uint32_t *)(glf::GetGlobals(v63) + 576) )
+  while ( v4 < (int32_t)(*(uint32_t *)(glf::GetGlobals(v63) + 576)) )
   {
     v5 = *(const char **)(*(uint32_t *)(glf::GetGlobals(v64) + 580) + 4 * v4++);
     srcc = (char *)v5;
@@ -2054,7 +2054,7 @@ LABEL_70:
     v46 = (uint32_t *)v45[80];
     if ( v46 == (uint32_t *)v45[81] )
     {
-      v53 = ((int)(uintptr_t)(v46) - v45[79]) >> 3;
+      v53 = ((int32_t)((int)(uintptr_t)(v46) - v45[79])) >> 3;
       v114 = 8;
       v108 = v53;
       if ( v53 != 0 )
@@ -2086,7 +2086,7 @@ LABEL_70:
       }
       v109 = (glf::PropertyMap::Self *)&desta[v56 + 8];
       v58 = 0;
-      v59 = (v45[80] - (int)(uintptr_t)(v54)) >> 3;
+      v59 = ((int32_t)(v45[80] - (int)(uintptr_t)(v54))) >> 3;
       if ( v59 != 0 )
       {
         v92 = 8 * v59;

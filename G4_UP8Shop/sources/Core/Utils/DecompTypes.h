@@ -1018,8 +1018,11 @@ typedef int (*__compar_fn_t)(const void *, const void *);
 struct __jmp_buf_tag;
 template <typename... Args>
 inline auto __errno(Args...) -> decltype(::__errno()) { return ::__errno(); }
+// Native jmp_buf for a 40-byte x86 one inside game data (the ARM jmp_buf does not fit in it).
+// Shared with the recovered C code: setjmp and longjmp must both go through it.
+extern "C" jmp_buf *g4r_jmpbuf(const void *x86_buf);
 inline void longjmp(struct __jmp_buf_tag *env, int val) {
-    ::longjmp(reinterpret_cast<long *>(env), val);
+    ::longjmp(*g4r_jmpbuf(env), val);
 }
 #if defined(__ANDROID__) || defined(__linux__)
 #  include <sys/vfs.h>

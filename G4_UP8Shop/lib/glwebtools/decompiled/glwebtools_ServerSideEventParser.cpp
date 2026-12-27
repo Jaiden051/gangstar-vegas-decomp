@@ -432,10 +432,10 @@ int glwebtools::ServerSideEventParser::PushField(int a1, uint32_t *a2)
       }
     }
     v3 = v10 - 3;
-    if ( v10 - 3 != dword_213B808 && __sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v10 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v3);
     v4 = v9 - 3;
-    if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v4);
   }
   return v2;

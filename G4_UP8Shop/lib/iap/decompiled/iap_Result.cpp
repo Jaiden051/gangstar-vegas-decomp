@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_Result.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1515370(void);
+
 // ----------------------------------------------------------------------------
 // Function: iap::Result::Destroy  (binary VA: 0x1514f20)
 // Original: iap::Result::~Result
@@ -186,146 +190,7 @@ int iap::Result::read(iap::Result::Self *self, const glwebtools::JsonReader::Sel
 // ----------------------------------------------------------------------------
 glwebtools::Self * iap::Result::write(iap::Result::Self *self, glwebtools::JsonWriter::Self *a2)
 {
-  int *v2;
-  glwebtools::Self *v3;
-  void *v4;
-  void *v5;
-  void *v7;
-  void *v8;
-  const glwebtools::Json::Value::Self *v9;
-  glwebtools::Json::Value::Self *v10;
-  glwebtools::Json::Value::Self *v11;
-  glwebtools::Json::Value::Self *Root;
-  char isObject;
-  int v14;
-  const glwebtools::Json::Value::Self *v15;
-  glwebtools::Json::Value::Self *v16;
-  glwebtools::Json::Value::Self *v17;
-  glwebtools::Json::Value::Self *v18;
-  typedef char *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int *_g4_t_v23;
-  typedef int _g4_t_v24[4];
-  typedef int _g4_t_v25;
-  typedef char *_g4_t_v26;
-  typedef int _g4_t_v27[3];
-  typedef uint8_t _g4_t_v28[16];
-  typedef uint8_t _g4_t_v29[16];
-  typedef uint8_t _g4_t_v30[32];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v19)) > _g4_s0 ? (12u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v20)) > _g4_s1 ? (12u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (30u + sizeof(_g4_t_v21)) > _g4_s2 ? (30u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v22)) > _g4_s3 ? (36u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v23)) > _g4_s4 ? (40u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v24)) > _g4_s5 ? (52u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v25)) > _g4_s6 ? (68u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v26)) > _g4_s7 ? (72u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v27)) > _g4_s8 ? (84u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v28)) > _g4_s9 ? (96u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (112u + sizeof(_g4_t_v29)) > _g4_s10 ? (112u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (128u + sizeof(_g4_t_v30)) > _g4_s11 ? (128u + sizeof(_g4_t_v30)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 30u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 68u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 72u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 84u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 112u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 128u);
-
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "iap_error", (int)(uintptr_t)(&v21));
-  v23 = (int *)((char *)self + 4);
-  g4_std::string::construct_copy(v24, &v22);
-  v2 = v23;
-  v24[1] = (int)(uintptr_t)(v23);
-  if ( (uint8_t)glwebtools::JsonWriter::isObject(a2) == 0 )
-  {
-    glwebtools::Json::Value::Construct((int)(uintptr_t)(v28), (uint32_t *)(uintptr_t)7);  // objectValue
-    Root = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-    glwebtools::Json::Value::opAssign(Root, (const glwebtools::Json::Value::Self *)v28);
-    glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v28);
-  }
-  glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v30);
-  v3 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v30, *v2);
-  if ( glwebtools::IsOperationSuccess(v3) )
-  {
-    v9 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v30);
-    v10 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-    v11 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v10, (char **)v24);
-    glwebtools::Json::Value::opAssign(v11, v9);
-    v3 = nullptr;
-  }
-  glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v30);
-  v4 = (void *)(v24[0] - 12);
-  if ( (uint32_t *)(v24[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v24[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  v5 = (void *)(v22 - 12);
-  if ( (uint32_t *)(v22 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  if ( v3 == nullptr )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "iap_error_string", (int)(uintptr_t)(&v21) + 3);
-    v26 = (char *)self + 8;
-    g4_std::string::construct_copy(v27, &v25);
-    v27[1] = (int)(uintptr_t)(v26);
-    if ( v26[6] != 0 )
-    {
-      v19 = v26;
-      isObject = glwebtools::JsonWriter::isObject(a2);
-      v14 = (int)(uintptr_t)(v19);
-      if ( isObject == 0 )
-      {
-        glwebtools::Json::Value::Construct((int)(uintptr_t)(v29), (uint32_t *)(uintptr_t)7);  // objectValue
-        v18 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-        glwebtools::Json::Value::opAssign(v18, (const glwebtools::Json::Value::Self *)v29);
-        glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v29);
-        v14 = (int)(uintptr_t)(v19);
-      }
-      v20 = v14;
-      glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v30);
-      v3 = nullptr;
-      if ( *(uint8_t *)(v20 + 6) != 0 )
-        v3 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v30, v20);
-      if ( glwebtools::IsOperationSuccess(v3) )
-      {
-        v15 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v30);
-        v16 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a2);
-        v17 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v16, (char **)v27);
-        glwebtools::Json::Value::opAssign(v17, v15);
-        v3 = nullptr;
-      }
-      glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v30);
-    }
-    v7 = (void *)(v27[0] - 12);
-    if ( (uint32_t *)(v27[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v27[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v7);
-    }
-    v8 = (void *)(v25 - 12);
-    if ( (uint32_t *)(v25 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v25 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v8);
-    }
-  }
-  return v3;
+  return (glwebtools::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1515370)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

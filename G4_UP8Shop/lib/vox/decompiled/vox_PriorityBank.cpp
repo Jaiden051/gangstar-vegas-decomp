@@ -79,7 +79,7 @@ unsigned int vox::PriorityBank::Construct(int a1, int a2, int a3)
     v3 = 32;
   }
   v6 = *(uint32_t **)(a1 + 28);
-  result = -1431655765 * ((*(uint32_t *)(a1 + 36) - (int)(uintptr_t)(v6)) >> 2);
+  result = -1431655765 * (((int32_t)(*(uint32_t *)(a1 + 36) - (int)(uintptr_t)(v6))) >> 2);
   if ( result < v3 )
   {
     v8 = *(uint32_t **)(a1 + 32);
@@ -176,7 +176,7 @@ char vox::PriorityBank::CanAddEmitter(long double Attenuation, vox::PriorityBank
   float v50;
 
 LABEL_1:
-  if ( *((int32_t *)self + 1) > a4 )
+  if ( (int32_t)(*((int32_t *)self + 1)) > a4 )
     return 0;
   while ( 1 )
   {
@@ -184,7 +184,7 @@ LABEL_1:
     if ( v6 == nullptr )
       break;
     v7 = *((uint32_t *)self + 7);
-    v8 = -1431655765 * ((*((uint32_t *)self + 8) - v7) >> 2);
+    v8 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v7)) >> 2);
     if ( *((uint32_t *)self + 2) > v8 )
       goto LABEL_27;
     v9 = *((uint32_t *)self + 3);
@@ -198,7 +198,7 @@ LABEL_1:
         if ( v8 == 0 )
           return 0;
         v48 = *((vox::PriorityBank::Self **)self + 4);
-        v41 = -1431655765 * ((*((uint32_t *)self + 8) - v7) >> 2);
+        v41 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v7)) >> 2);
         v19 = a4;
         v20 = 0;
         v21 = 0;
@@ -221,7 +221,7 @@ LABEL_1:
         if ( v8 == 0 )
           return 0;
         v48 = *((vox::PriorityBank::Self **)self + 4);
-        v40 = -1431655765 * ((*((uint32_t *)self + 8) - v7) >> 2);
+        v40 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v7)) >> 2);
         v14 = a4 + 1;
         v15 = 0;
         v16 = 0;
@@ -256,7 +256,7 @@ LABEL_27:
     {
       v45 = self;
       v10 = 0;
-      v11 = -1431655765 * ((*((uint32_t *)self + 8) - v7) >> 2);
+      v11 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v7)) >> 2);
       v47 = -1;
       v39 = a5;
       v12 = 0;
@@ -280,7 +280,7 @@ LABEL_27:
         if ( *((uint8_t *)v45 + 20) != 0 )
           a4 = *((uint32_t *)v45 + 6);
         self = *((vox::PriorityBank::Self **)v45 + 4);
-        if ( *((int32_t *)self + 1) <= a4 )
+        if ( (int32_t)(*((int32_t *)self + 1)) <= a4 )
           continue;
       }
     }
@@ -288,7 +288,7 @@ LABEL_27:
   }
   v23 = *((uint32_t *)self + 7);
   result = 1;
-  v24 = -1431655765 * ((*((uint32_t *)self + 8) - v23) >> 2);
+  v24 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v23)) >> 2);
   if ( *((uint32_t *)self + 2) <= v24 )
   {
     v25 = *((uint32_t *)self + 3);
@@ -303,7 +303,7 @@ LABEL_27:
         {
           if ( v24 == 0 )
             return result;
-          v43 = -1431655765 * ((*((uint32_t *)self + 8) - v23) >> 2);
+          v43 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v23)) >> 2);
           v28 = a4;
           v29 = 0;
           v30 = 0;
@@ -353,7 +353,7 @@ LABEL_27:
           }
           if ( v24 == 0 )
             return result;
-          v44 = -1431655765 * ((*((uint32_t *)self + 8) - v23) >> 2);
+          v44 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v23)) >> 2);
           v33 = a4 + 1;
           v34 = 0;
           v35 = 0;
@@ -641,13 +641,13 @@ int vox::PriorityBank::AddEmitter(long double a1, vox::PriorityBank::Self *self,
   _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 172u);
 
   result = 0;
-  if ( a3 == nullptr || *((int32_t *)self + 1) > a5 )
+  if ( a3 == nullptr || (int32_t)(*((int32_t *)self + 1)) > a5 )
     return result;
   v6 = *((vox::PriorityBank::Self **)self + 4);
   v7 = *((vox::EmitterObj::Self ***)self + 7);
   if ( v6 != nullptr )
   {
-    v8 = -1431655765 * ((*((uint32_t *)self + 8) - (int)(uintptr_t)(v7)) >> 2);
+    v8 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - (int)(uintptr_t)(v7))) >> 2);
     if ( *((uint32_t *)self + 2) > v8 )
     {
       v9 = a5;
@@ -704,7 +704,7 @@ LABEL_47:
               v62 = v35;
               v11 += 12;
             }
-            while ( v34 != -1431655765 * ((*((uint32_t *)self + 8) - (int)(uintptr_t)(v7)) >> 2) );
+            while ( v34 != -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - (int)(uintptr_t)(v7))) >> 2) );
             result = 0;
             v15 = self;
             if ( v62 != -1 )
@@ -756,7 +756,7 @@ LABEL_47:
               v63 = v41;
               v11 += 12;
             }
-            while ( v40 != -1431655765 * ((*((uint32_t *)self + 8) - (int)(uintptr_t)(v7)) >> 2) );
+            while ( v40 != -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - (int)(uintptr_t)(v7))) >> 2) );
             result = 0;
             v15 = self;
             if ( v63 != -1 )
@@ -794,7 +794,7 @@ LABEL_47:
           Attenuation = vox::EmitterObj::GetAttenuation(a1, a3);
           v13 = *((uint32_t *)self + 7);
           v60 = Attenuation;
-          v57 = -1431655765 * ((*((uint32_t *)self + 8) - v13) >> 2);
+          v57 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v13)) >> 2);
           result = 0;
           if ( v57 != 0 )
           {
@@ -1033,7 +1033,7 @@ LABEL_47:
         v22 = vox::EmitterObj::GetAttenuation(a1, a3);
         v23 = *((uint32_t *)self + 7);
         v61 = v22;
-        v59 = -1431655765 * ((*((uint32_t *)self + 8) - v23) >> 2);
+        v59 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v23)) >> 2);
         result = 0;
         if ( v59 != 0 )
         {
@@ -1397,11 +1397,11 @@ LABEL_25:
     }
   }
   v17 = *(uint32_t *)(a1 + 28);
-  v49 = (char *)(-1431655765 * ((*(uint32_t *)(a1 + 32) - v17) >> 2));
+  v49 = (char *)(-1431655765 * (((int32_t)(*(uint32_t *)(a1 + 32) - v17)) >> 2));
   if ( (a3 & 0x20) != 0 )
   {
     v18 = 0;
-    if ( -1431655765 * ((*(uint32_t *)(a1 + 32) - v17) >> 2) != 0 )
+    if ( -1431655765 * (((int32_t)(*(uint32_t *)(a1 + 32) - v17)) >> 2) != 0 )
     {
       v19 = 0;
       v20 = nullptr;

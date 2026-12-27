@@ -776,7 +776,7 @@ char gameswf::button_character_definition::read(long double a1, __m128 a2, games
               v21 += 96;
               std::memcpy(v23, v24, 96);
             }
-            while ( v22 < *((uint32_t *)v82 + 21) );
+            while ( v22 < (int32_t)(*((uint32_t *)v82 + 21)) );
             *((uint32_t *)v82 + 24) = v95;
           }
           else
@@ -1016,7 +1016,7 @@ char gameswf::button_character_definition::read(long double a1, __m128 a2, games
               v44 += 96;
               std::memcpy(v46, v47, 96);
             }
-            while ( v45 < *((uint32_t *)v85 + 21) );
+            while ( v45 < (int32_t)(*((uint32_t *)v85 + 21)) );
             *((uint32_t *)v85 + 24) = v95;
           }
           else

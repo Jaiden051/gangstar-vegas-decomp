@@ -325,7 +325,7 @@ LABEL_52:
 LABEL_40:
             if ( v24 - 3 != dword_213B808 )
             {
-              if ( __sync_fetch_and_add(v24 - 1, 0xFFFFFFFF) > 0 )
+              if ( (int32_t)__sync_fetch_and_add(v24 - 1, 0xFFFFFFFF) > 0 )
               {
                 v78 = *(char **)&v82[3];
 LABEL_29:

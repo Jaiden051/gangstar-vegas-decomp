@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_BillingMethodAndroid.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_153a1d0(void);
@@ -90,7 +102,7 @@ iap::BillingMethodAndroid::Self * iap::BillingMethodAndroid::Construct(iap::Bill
   g4_std::string::assign_str((char *)self + 116, (char *)a2 + 116);
   *((uint8_t *)self + 122) = *((uint8_t *)a2 + 122);
   result = nullptr;
-  v14 = (*((uint32_t *)a2 + 32) - *((uint32_t *)a2 + 31)) >> 3;
+  v14 = ((int32_t)(*((uint32_t *)a2 + 32) - *((uint32_t *)a2 + 31))) >> 3;
   *((uint32_t *)self + 31) = 0;
   *((uint32_t *)self + 32) = 0;
   *((uint32_t *)self + 33) = 0;
@@ -143,13 +155,13 @@ glwebtools::JSONObject::Self * iap::BillingMethodAndroid::Clear(glwebtools::JSON
   v5 = &dword_213B814;
   g4_std::string::assign_str(self + 27, &v5);
   v1 = v5 - 3;
-  if ( v5 - 3 != dword_213B808 && __sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v5 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v5 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v1);
   *((uint8_t *)self + 114) = 0;
   v4 = &dword_213B814;
   g4_std::string::assign_str(self + 29, &v4);
   v2 = v4 - 3;
-  if ( v4 - 3 != dword_213B808 && __sync_fetch_and_add(v4 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v4 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v4 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v2);
   *((uint8_t *)self + 122) = 0;
   return glwebtools::JSONObject::Clear(self + 31);
@@ -310,7 +322,7 @@ int iap::BillingMethodAndroid::write(iap::BillingMethodAndroid::Self *self, glwe
       glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v31);
       v4 = -2147483646;
       if ( *(uint8_t *)(v19 + 6) != 0 )
-        v4 = glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v31, v19);
+        v4 = glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)v31, v19);
       if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v4) )
       {
         v20 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v31);
@@ -352,7 +364,7 @@ int iap::BillingMethodAndroid::write(iap::BillingMethodAndroid::Self *self, glwe
       glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v31);
       v10 = nullptr;
       if ( *(uint8_t *)(v6 + 6) != 0 )
-        v10 = (glwebtools::Self *)glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v31, v6);
+        v10 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)v31, v6);
       if ( glwebtools::IsOperationSuccess(v10) )
       {
         v14 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v31);

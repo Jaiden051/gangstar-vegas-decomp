@@ -367,7 +367,7 @@ void gameswf::ASLocalConnection::send(uint32_t *a1)
         v69 = v23;
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v57);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v58);
-        if ( v54 >= v55[4] )
+        if ( v54 >= (int32_t)v55[4] )
           break;
         v16 = v54;
       }
@@ -399,7 +399,7 @@ void gameswf::ASLocalConnection::send(uint32_t *a1)
         gameswf::LocalConnectionManager::send(Root + 276, &v59);
         v31 = v46;
       }
-      while ( v32 < *(uint32_t *)(v46 + 28) );
+      while ( v32 < (int32_t)*(uint32_t *)(v46 + 28) );
     }
     v27 = v69;
     if ( v69 <= 0 )

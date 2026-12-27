@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderStbVorbisCursor.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fea080(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fea080(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderStbVorbisCursor::HasData  (binary VA: 0xfe93d0)
 // Original: vox::DecoderStbVorbisCursor::HasData
@@ -387,53 +394,7 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 void vox::DecoderStbVorbisCursor::Construct(int a1, int a2, vox::StreamCursorInterface::Self *a3)
 {
-  int v3;
-  typedef vox::StreamCursorInterface::Self *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[9];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v5)) > _g4_s1 ? (36u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v6)) > _g4_s2 ? (40u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 36u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 40u);
-
-  *(uint32_t *)(a1 + 20) = a2;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(a3);
-  *(uint8_t *)(a1 + 28) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208CFC8);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint8_t *)(a1 + 40) = 0;
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  *(uint32_t *)(a1 + 16) = 0;
-  v3 = (int)(uintptr_t)(stb_vorbis_open_file(a3, 0, (int)(uintptr_t)(&v5), 0));
-  *(uint32_t *)(a1 + 32) = v3;
-  if ( v3 != 0 )
-  {
-    stb_vorbis_get_info(v6);
-    *(uint32_t *)(a1 + 12) = 16;
-    *(uint32_t *)(a1 + 4) = v6[1];
-    *(uint32_t *)(a1 + 8) = v6[0];
-    *(uint32_t *)(a1 + 16) = stb_vorbis_stream_length_in_samples(*(uint32_t *)(a1 + 32));
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 4) = 0;
-    *(uint32_t *)(a1 + 8) = 0;
-    *(uint32_t *)(a1 + 12) = 0;
-    *(uint32_t *)(a1 + 16) = 0;
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fea080)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

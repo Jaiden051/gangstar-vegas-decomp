@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_Controller.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_15310a0(void);
+extern "C" void g4r_1531140(void);
+extern "C" void g4r_1531330(void);
+extern "C" void g4r_1531ed0(void);
+extern "C" void g4r_15320a0(void);
+extern "C" void g4r_15321c0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1531330(void);
+extern "C" void g4r_1531ed0(void);
+extern "C" void g4r_15321c0(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/iap/decompiled/iap_Controller.cpp
 // Library: iap | Module: iap_Controller
@@ -41,22 +55,7 @@ struct iap::Controller::Self *iap::Controller::Controller(iap::Controller::Self 
 // ----------------------------------------------------------------------------
 int iap::Controller::Initialize(iap::Controller::Self *self, const char *a2)
 {
-  int i;
-  uint32_t v4[8];
-
-  iap::ServiceRegistry::Begin((iap::ServiceRegistry::Self *)v4, (int)(uintptr_t)(self) + 24);
-  for ( i = v4[0]; ; i = sub_1904890(i) )
-  {
-    iap::ServiceRegistry::End((iap::ServiceRegistry::Self *)v4, (int)(uintptr_t)(self) + 24);
-    if ( i == v4[0] )
-      break;
-    (*(void (**)(uint32_t, uint32_t, const char *))(**(uint32_t **)(i + 20) + 8))(
-      *(uint32_t *)(i + 20),
-      *(uint32_t *)(i + 16),
-      a2);
-  }
-  *((uint8_t *)self + 96) = 1;
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15310a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -74,20 +73,7 @@ int iap::Controller::IsInitialized(iap::Controller::Self *self)
 // ----------------------------------------------------------------------------
 int iap::Controller::UpdateSettings(iap::Controller::Self *self, const glwebtools::CustomAttribute::Self *a2)
 {
-  int i;
-  uint32_t v4[8];
-
-  iap::ServiceRegistry::Begin((iap::ServiceRegistry::Self *)v4, (int)(uintptr_t)(self) + 24);
-  for ( i = v4[0]; ; i = sub_1904890(i) )
-  {
-    iap::ServiceRegistry::End((iap::ServiceRegistry::Self *)v4, (int)(uintptr_t)(self) + 24);
-    if ( i == v4[0] )
-      break;
-    (*(void (**)(uint32_t, const glwebtools::CustomAttribute::Self *))(**(uint32_t **)(i + 20) + 20))(
-      *(uint32_t *)(i + 20),
-      a2);
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1531140)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -185,148 +171,7 @@ int iap::Controller::IsRunning(iap::Controller::Self *self, const unsigned int *
 // ----------------------------------------------------------------------------
 int iap::Controller::IsRuleSetAvailable(iap::Controller::Self *self, const char *a2)
 {
-  int v2;
-  char *v3;
-  const char *Name;
-  const char *v5;
-  const char *v6;
-  const char *v7;
-  iap::Rule::Action::Self *v8;
-  char *ServiceName;
-  int Service;
-  void *v11;
-  uint8_t (*v12)(uint32_t, int);
-  int RequestName;
-  void *v14;
-  typedef int _g4_t_v16;
-  typedef iap::Rule::Action::Self *_g4_t_i;
-  typedef iap::Controller::Self *_g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef iap::Rule::Action::Self *_g4_t_v20[2];
-  typedef uint8_t _g4_t_v21[7];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint8_t _g4_t_v24[8];
-  typedef uint32_t *_g4_t_v25;
-  typedef iap::Controller::Self **_g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_i)) > _g4_s1 ? (8u + sizeof(_g4_t_i)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v19)) > _g4_s3 ? (20u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v20)) > _g4_s4 ? (24u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (33u + sizeof(_g4_t_v21)) > _g4_s5 ? (33u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v22)) > _g4_s6 ? (40u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v23)) > _g4_s7 ? (44u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v24)) > _g4_s8 ? (48u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v25)) > _g4_s9 ? (56u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (84u + sizeof(_g4_t_v26)) > _g4_s10 ? (84u + sizeof(_g4_t_v26)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 33u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 84u);
-
-  v2 = 0;
-  v26 = &self;
-  v18 = self;
-  if ( a2 != nullptr )
-  {
-    iap::RuleSet::Construct((iap::RuleSet::Self *)&v23, a2);
-    v3 = *((char **)v18 + 16);
-    if ( v3 == nullptr )
-      goto LABEL_17;
-    v19 = (char *)v18 + 60;
-    do
-    {
-      while ( 1 )
-      {
-        Name = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)&v23);
-        v5 = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)(v3 + 16));
-        if ( strcmp(v5, Name) < 0 )
-          break;
-        v19 = v3;
-        v3 = *((char **)v3 + 2);
-        if ( v3 == nullptr )
-          goto LABEL_7;
-      }
-      v3 = *((char **)v3 + 3);
-    }
-    while ( v3 != nullptr );
-LABEL_7:
-    if ( (char *)v18 + 60 == v19
-      || (v6 = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)(v19 + 16)),
-          v7 = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)&v23),
-          strcmp(v7, v6) < 0) )
-    {
-LABEL_17:
-      v2 = 0;
-    }
-    else
-    {
-      iap::RuleSet::Begin((iap::RuleSet::Self *)v20);
-      for ( i = v20[0]; ; i = (iap::Rule::Action::Self *)sub_19048E0(i) )
-      {
-        iap::RuleSet::End((iap::RuleSet::Self *)v20);
-        if ( i == v20[0] )
-          break;
-        iap::Rule::Begin((iap::Rule::Self *)v20);
-        v8 = v20[0];
-        while ( 1 )
-        {
-          iap::Rule::End((iap::Rule::Self *)v20);
-          if ( v8 == v20[0] )
-            break;
-          ServiceName = (char *)iap::Rule::Action::GetServiceName(v8);
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), ServiceName, (int)(uintptr_t)(v21));
-          Service = iap::ServiceRegistry::GetService((int)(uintptr_t)(v18) + 24, (void **)&v22, &v21[3]);
-          v11 = (void *)(v22 - 12);
-          if ( (uint32_t *)(v22 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            v16 = Service;
-            g4_std::string::Rep::M_destroy(v11);
-            Service = v16;
-          }
-          if ( Service != 0
-            || (v12 = *(uint8_t (**)(uint32_t, int))(**(uint32_t **)&v21[3] + 32),
-                RequestName = iap::Rule::Action::GetRequestName(v8),
-                v12(*(uint32_t *)&v21[3], RequestName) == 0) )
-          {
-            v2 = 0;
-            goto LABEL_18;
-          }
-          v8 = (iap::Rule::Action::Self *)((char *)v8 + 8);
-          if ( (*(uint8_t (**)(uint32_t))(**(uint32_t **)&v21[3] + 16))(*(uint32_t *)&v21[3]) == 0 )
-          {
-            v2 = 0;
-            goto LABEL_18;
-          }
-        }
-      }
-      v2 = 1;
-    }
-LABEL_18:
-    g4_std::Rb_tree_iap_Rule_iap_Rule_Identi_1dae33::M_erase(
-      (int)(uintptr_t)(v24),
-      v25);
-    v14 = (void *)(v23 - 12);
-    if ( (uint32_t *)(v23 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v14);
-    }
-  }
-  return v2;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1531330)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -512,7 +357,7 @@ LABEL_41:
           v36[10] = v49[7];
           v19 = (int *)v49[8];
           v34 = (int *)v49[9];
-          v20 = (v49[9] - v49[8]) >> 3;
+          v20 = ((int32_t)(v49[9] - v49[8])) >> 3;
           v36[11] = 0;
           v36[12] = 0;
           v36[13] = 0;
@@ -721,83 +566,7 @@ int iap::Controller::ProcessEvent(int ***self, const iap::Event::Self *a2)
 // ----------------------------------------------------------------------------
 int iap::Controller::Update(int ***self)
 {
-  int i;
-  int v2;
-  int v3;
-  char *v4;
-  int v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef char *_g4_t_v9;
-  typedef char *_g4_t_v10;
-  typedef uint32_t _g4_t_v11[4];
-  typedef iap::EventData::Self *_g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v10)) > _g4_s3 ? (20u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v11)) > _g4_s4 ? (28u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v12)) > _g4_s5 ? (44u + sizeof(_g4_t_v12)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-
-  iap::ServiceRegistry::Begin((iap::ServiceRegistry::Self *)v11, (int)(uintptr_t)(self + 6));
-  for ( i = v11[0]; ; i = sub_1904890(i) )
-  {
-    iap::ServiceRegistry::End((iap::ServiceRegistry::Self *)v11, (int)(uintptr_t)(self + 6));
-    if ( i == v11[0] )
-      break;
-    v2 = *(uint32_t *)(i + 20);
-    G4_VCALL<void>(v2, 40);
-    if ( G4_VCALL<uint8_t>(v2, 44) != 0 )
-    {
-      iap::Event::Construct((iap::Event::Self *)v12);
-      v3 = G4_VCALL<int>(v2, 48, v12);
-      if ( v3 < 0 || (v3 = iap::Controller::ProcessEvent(self, (const iap::Event::Self *)v12)) < 0 )
-      {
-        v8 = v3;
-        iap::Event::Destroy(v12);
-        return v8;
-      }
-      iap::Event::Destroy(v12);
-    }
-  }
-  v4 = (char *)*(self + 20);
-  v9 = (char *)(self + 20);
-  while ( v4 != v9 )
-  {
-    while ( (uint8_t)iap::Command::HasEvent((iap::Command::Self *)(v4 + 8)) == 0 )
-    {
-      v4 = *(char **)v4;
-      if ( v4 == v9 )
-        return 0;
-    }
-    iap::Event::Construct((iap::Event::Self *)v12);
-    iap::Command::PopEvent((iap::Command::Self *)(v4 + 8), (iap::Event::Self *)v12);
-    v6 = sub_4EBE70(0xCu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    if ( v6 != -8 )
-    {
-      v7 = v6;
-      iap::Event::Construct((iap::Event::Self *)(v6 + 8), (const iap::Event::Self *)v12);
-      v6 = v7;
-    }
-    sub_1901920(v6, self + 22);
-    v10 = *(char **)v4;
-    sub_1901940(v4);
-    iap::Command::Destroy((iap::Command::Self *)(v4 + 8));
-    sub_4EBEE0((int)(uintptr_t)(v4));
-    iap::Event::Destroy(v12);
-    v4 = v10;
-  }
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1531ed0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -806,77 +575,7 @@ int iap::Controller::Update(int ***self)
 // ----------------------------------------------------------------------------
 int iap::Controller::Shutdown(iap::Controller::Self *self)
 {
-  iap::ServiceRegistry::Self *v1;
-  int i;
-  int v3;
-  char *v4;
-  iap::EventData::Self **v5;
-  char *v6;
-  typedef char *_g4_t_v8;
-  typedef char *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-
-  v1 = (iap::ServiceRegistry::Self *)((iap::Controller::Self *)((char *)self + 24));
-  iap::ServiceRegistry::Begin((iap::ServiceRegistry::Self *)v10, (int)(uintptr_t)(self) + 24);
-  for ( i = v10[0]; ; i = sub_1904890(i) )
-  {
-    iap::ServiceRegistry::End((iap::ServiceRegistry::Self *)v10, (int)(uintptr_t)(v1));
-    if ( i == v10[0] )
-      break;
-    (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(i + 20) + 12))(*(uint32_t *)(i + 20), 0);
-  }
-  iap::ServiceRegistry::Clear(v1);
-  g4_std::Rb_tree_iap_RuleSet_iap_RuleSet_86d84f::M_erase(
-    (int)(uintptr_t)(self) + 56,
-    *((uint32_t **)self + 16));
-  v3 = *((uint32_t *)self + 20);
-  *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)((char *)self + 60);
-  *((uint32_t *)self + 18) = (uint32_t)(uintptr_t)((char *)self + 60);
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 19) = 0;
-  v8 = (char *)self + 80;
-  if ( (iap::Controller::Self *)v3 != (iap::Controller::Self *)((char *)self + 80) )
-  {
-    while ( 1 )
-    {
-      v4 = *(char **)v3;
-      iap::Command::Destroy((iap::Command::Self *)(v3 + 8));
-      sub_4EBEE0(v3);
-      if ( v4 == v8 )
-        break;
-      v3 = (int)(uintptr_t)(v4);
-    }
-  }
-  v5 = *((iap::EventData::Self ***)self + 22);
-  *((uint32_t *)self + 20) = (uint32_t)(uintptr_t)(v8);
-  *((uint32_t *)self + 21) = (uint32_t)(uintptr_t)(v8);
-  v9 = (char *)self + 88;
-  if ( v5 != (iap::EventData::Self **)((char *)self + 88) )
-  {
-    while ( 1 )
-    {
-      v6 = (char *)*v5;
-      iap::Event::Destroy(v5 + 2);
-      sub_4EBEE0((int)(uintptr_t)(v5));
-      if ( v6 == v9 )
-        break;
-      v5 = (iap::EventData::Self **)v6;
-    }
-  }
-  *((uint8_t *)self + 96) = 0;
-  *((uint32_t *)self + 22) = (uint32_t)(uintptr_t)(v9);
-  *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)(v9);
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_15320a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -885,252 +584,7 @@ int iap::Controller::Shutdown(iap::Controller::Self *self)
 // ----------------------------------------------------------------------------
 int iap::Controller::AddRuleSet(iap::Controller::Self *self, const iap::RuleSet::Self *a2)
 {
-  iap::Controller::Self *v2;
-  char IsValid;
-  int v4;
-  iap::Rule::Action::Self *j;
-  char *ServiceName;
-  bool IsServiceRegistered;
-  void *v8;
-  char *v9;
-  bool HasService;
-  char *v11;
-  int v12;
-  void *v13;
-  char *v15;
-  char *v16;
-  char v17;
-  const char *s2;
-  const char *s1;
-  const char *v20;
-  const char *v21;
-  int v22;
-  const char *v23;
-  const char *v24;
-  uint32_t *v25;
-  int v26;
-  int v27;
-  int m;
-  const char *Name;
-  const char *v30;
-  int v31;
-  int k;
-  typedef bool _g4_t_v33;
-  typedef bool _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef void *_g4_t_v36;
-  typedef char *_g4_t_v37;
-  typedef char *_g4_t_v38;
-  typedef unsigned int _g4_t_v39;
-  typedef iap::Rule::Action::Self *_g4_t_i;
-  typedef iap::Rule::Action::Self *_g4_t_v41[4];
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v33)) > _g4_s0 ? (12u + sizeof(_g4_t_v33)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v34)) > _g4_s1 ? (12u + sizeof(_g4_t_v34)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v35)) > _g4_s2 ? (12u + sizeof(_g4_t_v35)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v36)) > _g4_s3 ? (16u + sizeof(_g4_t_v36)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v37)) > _g4_s4 ? (16u + sizeof(_g4_t_v37)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v38)) > _g4_s5 ? (20u + sizeof(_g4_t_v38)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v39)) > _g4_s6 ? (20u + sizeof(_g4_t_v39)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_i)) > _g4_s7 ? (24u + sizeof(_g4_t_i)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v41)) > _g4_s8 ? (28u + sizeof(_g4_t_v41)) : _g4_s8,
-    _g4_s10 = (46u + sizeof(_g4_t_v42)) > _g4_s9 ? (46u + sizeof(_g4_t_v42)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v43)) > _g4_s10 ? (48u + sizeof(_g4_t_v43)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v44)) > _g4_s11 ? (52u + sizeof(_g4_t_v44)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v45)) > _g4_s12 ? (56u + sizeof(_g4_t_v45)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v46)) > _g4_s13 ? (60u + sizeof(_g4_t_v46)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 12u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 16u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 20u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 20u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 24u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 28u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 46u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 48u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 52u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 56u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 60u);
-
-  v2 = self;
-  IsValid = iap::RuleSet::IsValid(a2);
-  v4 = -2147483646;
-  if ( IsValid == 0 )
-    return v4;
-  iap::RuleSet::Begin((iap::RuleSet::Self *)v41);
-  for ( i = v41[0]; ; i = (iap::Rule::Action::Self *)sub_19048E0(i) )
-  {
-    iap::RuleSet::End((iap::RuleSet::Self *)v41);
-    if ( i == v41[0] )
-      break;
-    iap::Rule::Begin((iap::Rule::Self *)v41);
-    for ( j = v41[0]; ; j = (iap::Rule::Action::Self *)((char *)j + 8) )
-    {
-      iap::Rule::End((iap::Rule::Self *)v41);
-      if ( j == v41[0] )
-        break;
-      ServiceName = (char *)iap::Rule::Action::GetServiceName(j);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), ServiceName, (int)(uintptr_t)(&v42));
-      IsServiceRegistered = iap::ServiceFactoryRegistry::IsServiceRegistered((int)(uintptr_t)(self), (void **)&v44);
-      v8 = (void *)(v44 - 12);
-      if ( (uint32_t *)(v44 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v44 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        v33 = IsServiceRegistered;
-        g4_std::string::Rep::M_destroy(v8);
-        IsServiceRegistered = v33;
-      }
-      if ( !IsServiceRegistered )
-        return -2147483641;
-      v9 = (char *)iap::Rule::Action::GetServiceName(j);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), v9, (int)(uintptr_t)(&v42) + 1);
-      HasService = iap::ServiceRegistry::HasService((int)(uintptr_t)(self) + 24, (void **)&v45);
-      v36 = (void *)(v45 - 12);
-      if ( (uint32_t *)(v45 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        v34 = HasService;
-        g4_std::string::Rep::M_destroy(v36);
-        HasService = v34;
-      }
-      if ( !HasService )
-      {
-        v11 = (char *)iap::Rule::Action::GetServiceName(j);
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v46), v11, (int)(uintptr_t)(&v43));
-        v12 = iap::ServiceRegistry::AddService((uint32_t *)self + 6, (void **)v46);
-        v13 = (void *)(v46[0] - 12);
-        if ( (uint32_t *)(v46[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v46[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          v35 = v12;
-          g4_std::string::Rep::M_destroy(v13);
-          v12 = v35;
-        }
-        if ( v12 < 0 )
-          return -2147483641;
-      }
-    }
-  }
-  v15 = *((char **)self + 16);
-  v37 = (char *)self + 60;
-  if ( v15 == nullptr )
-  {
-    v15 = (char *)self + 60;
-LABEL_24:
-    if ( *((char **)v2 + 17) == v15 )
-    {
-      LOBYTE(v39) = 1;
-      if ( v37 != v15 )
-      {
-        Name = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)(v15 + 16));
-        v30 = (const char *)iap::RuleSet::GetName(a2);
-        v39 = (unsigned int)strcmp(v30, Name) >> 31;
-      }
-      v25 = (uint32_t *)sub_4EBE70(0x2Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-      if ( v25 == (uint32_t *)-16 )
-        goto LABEL_38;
-      g4_std::string::construct_copy(v25 + 4, a2);
-      v25[6] = 0;
-      v25[7] = 0;
-      v25[10] = 0;
-      v25[8] = (uint32_t)(uintptr_t)(v25 + 6);
-      v25[9] = (uint32_t)(uintptr_t)(v25 + 6);
-      v31 = *((uint32_t *)a2 + 3);
-      if ( v31 == 0 )
-        goto LABEL_38;
-      v27 = (int)(uintptr_t)(g4_std::Rb_tree_iap_Rule_iap_Rule_Identi_1dae33::M_copy(
-              v25 + 5,
-              v31,
-              v25 + 6));
-      v25[7] = v27;
-      for ( k = v27; *(uint32_t *)(k + 8) != 0; k = *(uint32_t *)(k + 8) )
-        ;
-      v25[8] = k;
-      while ( *(uint32_t *)(v27 + 12) != 0 )
-        v27 = *(uint32_t *)(v27 + 12);
-      goto LABEL_37;
-    }
-    v38 = (char *)sub_19048F0(v15);
-    goto LABEL_26;
-  }
-  while ( 1 )
-  {
-    s2 = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)(v15 + 16));
-    s1 = (const char *)iap::RuleSet::GetName(a2);
-    if ( strcmp(s1, s2) < 0 )
-    {
-      v16 = *((char **)v15 + 2);
-      v17 = 1;
-    }
-    else
-    {
-      v16 = *((char **)v15 + 3);
-      v17 = 0;
-    }
-    if ( v16 == nullptr )
-      break;
-    v15 = v16;
-  }
-  v2 = self;
-  if ( v17 != 0 )
-    goto LABEL_24;
-  v38 = v15;
-LABEL_26:
-  v20 = (const char *)iap::RuleSet::GetName(a2);
-  v21 = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)(v38 + 16));
-  v22 = strcmp(v21, v20);
-  v4 = 0;
-  if ( v22 < 0 )
-  {
-    LOBYTE(v39) = 1;
-    if ( v37 != v15 )
-    {
-      v23 = (const char *)iap::RuleSet::GetName((iap::RuleSet::Self *)(v15 + 16));
-      v24 = (const char *)iap::RuleSet::GetName(a2);
-      v39 = (unsigned int)strcmp(v24, v23) >> 31;
-    }
-    v25 = (uint32_t *)sub_4EBE70(0x2Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    if ( v25 != (uint32_t *)-16 )
-    {
-      g4_std::string::construct_copy(v25 + 4, a2);
-      v25[6] = 0;
-      v25[7] = 0;
-      v25[10] = 0;
-      v25[8] = (uint32_t)(uintptr_t)(v25 + 6);
-      v25[9] = (uint32_t)(uintptr_t)(v25 + 6);
-      v26 = *((uint32_t *)a2 + 3);
-      if ( v26 == 0 )
-        goto LABEL_38;
-      v27 = (int)(uintptr_t)(g4_std::Rb_tree_iap_Rule_iap_Rule_Identi_1dae33::M_copy(
-              v25 + 5,
-              v26,
-              v25 + 6));
-      v25[7] = v27;
-      for ( m = v27; *(uint32_t *)(m + 8) != 0; m = *(uint32_t *)(m + 8) )
-        ;
-      v25[8] = m;
-      while ( *(uint32_t *)(v27 + 12) != 0 )
-        v27 = *(uint32_t *)(v27 + 12);
-LABEL_37:
-      v25[9] = v27;
-      v25[10] = *((uint32_t *)a2 + 6);
-    }
-LABEL_38:
-    sub_1904970(v39, v25, v15, v37);
-    ++*((uint32_t *)v2 + 19);
-    return 0;
-  }
-  return v4;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15321c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

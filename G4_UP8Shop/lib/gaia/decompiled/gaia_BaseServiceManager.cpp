@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_BaseServiceManager.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14ba110(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::BaseServiceManager::setServerDate  (binary VA: 0x14a9f00)
 // Original: gaia::BaseServiceManager::setServerDate
@@ -225,13 +229,13 @@ void gaia::BaseServiceManager::Destroy(gaia::BaseServiceManager::Self *self)
       ++v2;
       glwebtools::UrlConnection::Release((glwebtools::UrlConnection::Self *)(*((uint32_t *)self + 36) + v5));
     }
-    while ( *((uint32_t *)self + 34) > v2 );
+    while ( (int32_t)(*((uint32_t *)self + 34)) > v2 );
   }
   v6 = *((uint32_t *)self + 7);
   for ( i = *((int **)self + 5);
         ((v6 - (int)(uintptr_t)(i)) >> 2)
-      + ((((*((uint32_t *)self + 12) - *((uint32_t *)self + 8)) >> 2) - 1) << 7)
-      + ((*((uint32_t *)self + 9) - *((uint32_t *)self + 10)) >> 2) != 0;
+      + (((((int32_t)(*((uint32_t *)self + 12) - *((uint32_t *)self + 8))) >> 2) - 1) << 7)
+      + (((int32_t)(*((uint32_t *)self + 9) - *((uint32_t *)self + 10))) >> 2) != 0;
         i = *((int **)self + 5) )
   {
     v8 = *i;
@@ -426,7 +430,7 @@ int gaia::BaseServiceManager::CancelRequest(int a1, unsigned int a2)
       }
       ++v3;
     }
-    while ( *(uint32_t *)(a1 + 136) > v3 );
+    while ( (int32_t)*(uint32_t *)(a1 + 136) > v3 );
   }
 LABEL_3:
   glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a1 + 124));
@@ -517,7 +521,7 @@ gaia::ServiceRequest::Self * gaia::BaseServiceManager::UpdateRunningRequests(gai
       ++v7;
       v8 += 8;
     }
-    while ( *((uint32_t *)self + 34) > v7 );
+    while ( (int32_t)(*((uint32_t *)self + 34)) > v7 );
   }
   return result;
 }
@@ -536,9 +540,9 @@ gaia::ServiceRequest::Self * gaia::BaseServiceManager::GetNextRequest(gaia::Base
 
   v1 = nullptr;
   v2 = *((gaia::ServiceRequest::Self ***)self + 5);
-  if ( ((*((uint32_t *)self + 7) - (int)(uintptr_t)(v2)) >> 2)
-     + ((*((uint32_t *)self + 9) - *((uint32_t *)self + 10)) >> 2)
-     + ((((*((uint32_t *)self + 12) - *((uint32_t *)self + 8)) >> 2) - 1) << 7) != 0 )
+  if ( (((int32_t)(*((uint32_t *)self + 7) - (int)(uintptr_t)(v2))) >> 2)
+     + (((int32_t)(*((uint32_t *)self + 9) - *((uint32_t *)self + 10))) >> 2)
+     + (((((int32_t)(*((uint32_t *)self + 12) - *((uint32_t *)self + 8))) >> 2) - 1) << 7) != 0 )
   {
     while ( 1 )
     {
@@ -568,9 +572,9 @@ gaia::ServiceRequest::Self * gaia::BaseServiceManager::GetNextRequest(gaia::Base
       gaia::Condition::Release((pthread_mutex_t *)((char *)v1 + 4));
       gaia::ServiceRequest::Drop(v1);
       v2 = *((gaia::ServiceRequest::Self ***)self + 5);
-      if ( ((*((uint32_t *)self + 7) - (int)(uintptr_t)(v2)) >> 2)
-         + ((*((uint32_t *)self + 9) - *((uint32_t *)self + 10)) >> 2)
-         + ((((*((uint32_t *)self + 12) - *((uint32_t *)self + 8)) >> 2) - 1) << 7) == 0 )
+      if ( (((int32_t)(*((uint32_t *)self + 7) - (int)(uintptr_t)(v2))) >> 2)
+         + (((int32_t)(*((uint32_t *)self + 9) - *((uint32_t *)self + 10))) >> 2)
+         + (((((int32_t)(*((uint32_t *)self + 12) - *((uint32_t *)self + 8))) >> 2) - 1) << 7) == 0 )
         return nullptr;
     }
   }
@@ -727,7 +731,7 @@ LABEL_4:
         return result;
       ++i;
     }
-    if ( *((uint32_t *)self + 35) > v2 )
+    if ( (int32_t)(*((uint32_t *)self + 35)) > v2 )
     {
       v16 = v2;
       do
@@ -779,7 +783,7 @@ LABEL_4:
           break;
         v16 = *((uint32_t *)self + 34);
       }
-      while ( v16 < *((uint32_t *)self + 35) );
+      while ( v16 < (int32_t)(*((uint32_t *)self + 35)) );
     }
   }
   return result;
@@ -829,14 +833,14 @@ void gaia::BaseServiceManager::DeleteUnusedConnections(gaia::BaseServiceManager:
           v8 = *((uint32_t *)self + 37);
           v9 = *(uint32_t *)(v8 + 4 * v6++);
           *(uint32_t *)(v8 + 4 * v7++) = v9;
-          if ( *((uint32_t *)self + 34) <= v6 )
+          if ( (int32_t)(*((uint32_t *)self + 34)) <= v6 )
             goto LABEL_12;
         }
         else
         {
           v11 = (glwebtools::UrlConnection::Self *)(*((uint32_t *)self + 36) + 8 * v6++);
           glwebtools::UrlConnection::Release(v11);
-          if ( *((uint32_t *)self + 34) <= v6 )
+          if ( (int32_t)(*((uint32_t *)self + 34)) <= v6 )
           {
 LABEL_12:
             *((uint32_t *)self + 34) = v7;
@@ -854,7 +858,7 @@ LABEL_12:
         v12 = (glwebtools::UrlConnection::Self *)(*((uint32_t *)self + 36) + 8 * v10++);
         glwebtools::UrlConnection::Release(v12);
       }
-      while ( *((uint32_t *)self + 34) > v10 );
+      while ( (int32_t)(*((uint32_t *)self + 34)) > v10 );
     }
   }
   *((uint32_t *)self + 34) = 1;
@@ -1070,357 +1074,7 @@ int gaia::BaseServiceManager::SendCompleteRequest(gaia::BaseServiceManager::Self
 // ----------------------------------------------------------------------------
 int gaia::BaseServiceManager::ParseMessages(char *a1, int a2, Json::ValueIterator::Self **a3, int a4)
 {
-  Json::ValueIterator::Self **v4;
-  unsigned int v5;
-  const Json::Value::Self *v6;
-  const Json::Value::Self *v7;
-  Json::ValueIterator::Self *v8;
-  Json::ValueIterator::Self *v9;
-  Json::ValueIterator::Self *v10;
-  const Json::Value::Self *v11;
-  Json::ValueIterator::Self *v12;
-  Json::ValueIterator::Self *v13;
-  Json::ValueIterator::Self *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  void *v22;
-  void **v23;
-  unsigned int v24;
-  void *v25;
-  void *v26;
-  void **v27;
-  unsigned int v28;
-  void *v29;
-  Json::Value::Self *v31;
-  Json::ValueIterator::Self *v32;
-  int v33;
-  int v34;
-  typedef gaia::BaseJSONServiceResponse::Self *_g4_t_v35;
-  typedef Json::Value::Self *_g4_t_v36;
-  typedef Json::ValueIterator::Self *_g4_t_v37;
-  typedef Json::ValueIterator::Self *_g4_t_v38;
-  typedef Json::ValueIterator::Self *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef uint8_t _g4_t_v47[2];
-  typedef uint8_t _g4_t_v48[8];
-  typedef uint8_t _g4_t_v49[8];
-  typedef uint8_t _g4_t_v50[16];
-  typedef uint8_t _g4_t_v51[16];
-  typedef uint8_t _g4_t_v52[16];
-  typedef uint8_t _g4_t_v53[16];
-  typedef int _g4_t_v54;
-  typedef void *_g4_t_v55[5];
-  typedef unsigned int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef void *_g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef unsigned int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef Json::ValueIterator::Self *_g4_t_v64;
-  typedef char _g4_t_v65[24];
-  typedef char _g4_t_v66[36];
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (0u + sizeof(_g4_t_v35)) > _g4_s0 ? (0u + sizeof(_g4_t_v35)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v36)) > _g4_s1 ? (32u + sizeof(_g4_t_v36)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v37)) > _g4_s2 ? (36u + sizeof(_g4_t_v37)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v38)) > _g4_s3 ? (36u + sizeof(_g4_t_v38)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v39)) > _g4_s4 ? (40u + sizeof(_g4_t_v39)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v40)) > _g4_s5 ? (44u + sizeof(_g4_t_v40)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v41)) > _g4_s6 ? (44u + sizeof(_g4_t_v41)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v42)) > _g4_s7 ? (48u + sizeof(_g4_t_v42)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v43)) > _g4_s8 ? (48u + sizeof(_g4_t_v43)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v44)) > _g4_s9 ? (52u + sizeof(_g4_t_v44)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v45)) > _g4_s10 ? (56u + sizeof(_g4_t_v45)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v46)) > _g4_s11 ? (60u + sizeof(_g4_t_v46)) : _g4_s11,
-    _g4_s13 = (74u + sizeof(_g4_t_v47)) > _g4_s12 ? (74u + sizeof(_g4_t_v47)) : _g4_s12,
-    _g4_s14 = (76u + sizeof(_g4_t_v48)) > _g4_s13 ? (76u + sizeof(_g4_t_v48)) : _g4_s13,
-    _g4_s15 = (84u + sizeof(_g4_t_v49)) > _g4_s14 ? (84u + sizeof(_g4_t_v49)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v50)) > _g4_s15 ? (92u + sizeof(_g4_t_v50)) : _g4_s15,
-    _g4_s17 = (108u + sizeof(_g4_t_v51)) > _g4_s16 ? (108u + sizeof(_g4_t_v51)) : _g4_s16,
-    _g4_s18 = (124u + sizeof(_g4_t_v52)) > _g4_s17 ? (124u + sizeof(_g4_t_v52)) : _g4_s17,
-    _g4_s19 = (140u + sizeof(_g4_t_v53)) > _g4_s18 ? (140u + sizeof(_g4_t_v53)) : _g4_s18,
-    _g4_s20 = (156u + sizeof(_g4_t_v54)) > _g4_s19 ? (156u + sizeof(_g4_t_v54)) : _g4_s19,
-    _g4_s21 = (160u + sizeof(_g4_t_v55)) > _g4_s20 ? (160u + sizeof(_g4_t_v55)) : _g4_s20,
-    _g4_s22 = (180u + sizeof(_g4_t_v56)) > _g4_s21 ? (180u + sizeof(_g4_t_v56)) : _g4_s21,
-    _g4_s23 = (196u + sizeof(_g4_t_v57)) > _g4_s22 ? (196u + sizeof(_g4_t_v57)) : _g4_s22,
-    _g4_s24 = (200u + sizeof(_g4_t_v58)) > _g4_s23 ? (200u + sizeof(_g4_t_v58)) : _g4_s23,
-    _g4_s25 = (208u + sizeof(_g4_t_v59)) > _g4_s24 ? (208u + sizeof(_g4_t_v59)) : _g4_s24,
-    _g4_s26 = (216u + sizeof(_g4_t_v60)) > _g4_s25 ? (216u + sizeof(_g4_t_v60)) : _g4_s25,
-    _g4_s27 = (220u + sizeof(_g4_t_v61)) > _g4_s26 ? (220u + sizeof(_g4_t_v61)) : _g4_s26,
-    _g4_s28 = (224u + sizeof(_g4_t_v62)) > _g4_s27 ? (224u + sizeof(_g4_t_v62)) : _g4_s27,
-    _g4_s29 = (228u + sizeof(_g4_t_v63)) > _g4_s28 ? (228u + sizeof(_g4_t_v63)) : _g4_s28,
-    _g4_s30 = (236u + sizeof(_g4_t_v64)) > _g4_s29 ? (236u + sizeof(_g4_t_v64)) : _g4_s29,
-    _g4_s31 = (240u + sizeof(_g4_t_v65)) > _g4_s30 ? (240u + sizeof(_g4_t_v65)) : _g4_s30,
-    _g4_s32 = (264u + sizeof(_g4_t_v66)) > _g4_s31 ? (264u + sizeof(_g4_t_v66)) : _g4_s31
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s32];
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 32u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 36u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 36u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 40u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 44u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 44u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 48u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 48u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 52u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 56u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 60u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 74u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 76u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 84u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 92u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 108u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 124u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 140u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 156u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 160u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 180u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 196u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 200u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 208u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 216u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 220u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 224u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 228u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 236u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 240u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 264u);
-
-  v4 = a3;
-  if ( a1 == nullptr )
-    return -22;
-  Json::Features::strictMode((Json::Features::Self *)v47);
-  Json::Reader::Construct((Json::Reader::Self *)v55, (const Json::Features::Self *)v47);
-  Json::Value::Construct((int)(uintptr_t)(v50), nullptr);
-  v44 = -12;
-  if ( (uint8_t)Json::Reader::parse((Json::Reader::Self *)v55, a1, &a1[a2], (Json::Value::Self *)v50, true) != 0 )
-  {
-    if ( (uint8_t)Json::Value::isArray((Json::Value::Self *)v50) != 0 )
-    {
-      v5 = Json::Value::size((Json::Value::Self *)v50);
-      if ( v5 > 0xCCCCCCC )
-        sub_1900180("vector::reserve");
-      v6 = (const Json::Value::Self *)(*a3);
-      if ( v5 > -858993459 * ((a3[2] - *a3) >> 2) )
-      {
-        v7 = (const Json::Value::Self *)(a3[1]);
-        v40 = 0;
-        v37 = nullptr;
-        v42 = -858993459 * ((((char *)v7 - (char *)v6)) >> 2);
-        if ( v5 != 0 )
-        {
-          v40 = 20 * v5;
-          v37 = (Json::ValueIterator::Self *)opNew(20 * v5);
-        }
-        if ( v6 != v7 )
-        {
-          v8 = v37;
-          do
-          {
-            if ( v8 != nullptr )
-            {
-              Json::Value::Construct(v8, v6);
-              *((uint32_t *)v8 + 4) = *((uint32_t *)v6 + 4);
-            }
-            v6 = (const Json::Value::Self *)((char *)v6 + 20);
-            v8 = (Json::ValueIterator::Self *)((char *)v8 + 20);
-          }
-          while ( v7 != v6 );
-          v4 = a3;
-        }
-        v9 = v4[1];
-        v10 = *v4;
-        if ( v9 != *v4 )
-        {
-          do
-          {
-            v35 = (gaia::BaseJSONServiceResponse::Self *)(v10);
-            v10 = (Json::ValueIterator::Self *)((char *)v10 + 20);
-            gaia::BaseJSONServiceResponse::Destroy(v35);
-          }
-          while ( v9 != v10 );
-          v10 = *v4;
-        }
-        if ( v10 != nullptr )
-          opDelete(v10);
-        *v4 = v37;
-        v4[1] = (Json::ValueIterator::Self *)((char *)v37 + 20 * v42);
-        v4[2] = (Json::ValueIterator::Self *)((char *)v37 + v40);
-      }
-      Json::Value::begin((Json::Value::Self *)v48, v50);
-      while ( 1 )
-      {
-        Json::Value::end((Json::Value::Self *)v49, (int)(uintptr_t)(v50));
-        if ( Json::ValueIteratorBase::isEqual((Json::ValueIteratorBase::Self *)v48, (const Json::ValueIteratorBase::Self *)v49) != 0 )
-          break;
-        v11 = (const Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v48);
-        Json::Value::Construct((Json::Value::Self *)v51, v11);
-        gaia::BaseJSONServiceResponse::Construct((Json::Value::Self *)v53, (Json::Value::Self *)v51, a4);
-        Json::Value::Destroy((Json::Value::Self *)v51);
-        v12 = v4[1];
-        if ( v12 == v4[2] )
-        {
-          g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::M_insert_aux((int)(uintptr_t)(v4), v4[1], (Json::Value::Self *)v53);
-        }
-        else
-        {
-          v13 = nullptr;
-          if ( v12 != nullptr )
-          {
-            v36 = (Json::Value::Self *)(v4[1]);
-            Json::Value::Construct(v36, (const Json::Value::Self *)v53);
-            *((uint32_t *)v36 + 4) = v54;
-            v13 = v4[1];
-          }
-          v4[1] = (Json::ValueIterator::Self *)((char *)v13 + 20);
-        }
-        gaia::BaseJSONServiceResponse::Destroy((gaia::BaseJSONServiceResponse::Self *)v53);
-        Json::ValueIterator::Construct((Json::ValueIterator::Self *)v53, (const Json::ValueIterator::Self *)v48);
-        Json::ValueIteratorBase::increment((Json::ValueIteratorBase::Self *)v48);
-      }
-      v44 = 0;
-    }
-    else
-    {
-      Json::Value::Construct((Json::Value::Self *)v52, (const Json::Value::Self *)v50);
-      gaia::BaseJSONServiceResponse::Construct((Json::Value::Self *)v53, (Json::Value::Self *)v52, a4);
-      Json::Value::Destroy((Json::Value::Self *)v52);
-      v31 = (Json::Value::Self *)(a3[1]);
-      if ( v31 == (Json::Value::Self *)(uintptr_t)(a3[2]) )
-      {
-        g4_std::vector_gaia_BaseJSONServiceResp_48cd2f::M_insert_aux((int)(uintptr_t)(a3), v31, (Json::Value::Self *)v53);
-      }
-      else
-      {
-        v32 = nullptr;
-        if ( v31 != nullptr )
-        {
-          Json::Value::Construct(v31, (const Json::Value::Self *)v53);
-          *((uint32_t *)v31 + 4) = v54;
-          v32 = a3[1];
-        }
-        a3[1] = (Json::ValueIterator::Self *)((char *)v32 + 20);
-      }
-      gaia::BaseJSONServiceResponse::Destroy((gaia::BaseJSONServiceResponse::Self *)v53);
-      v44 = 0;
-    }
-  }
-  Json::Value::Destroy((Json::Value::Self *)v50);
-  g4_std::string::Destroy(v66);
-  g4_std::string::Destroy(v65);
-  v45 = v63;
-  v41 = v59;
-  v43 = v62;
-  v14 = (Json::ValueIterator::Self *)(v61 + 4);
-  v38 = v64;
-  v46 = v60;
-  v39 = (Json::ValueIterator::Self *)v61;
-  if ( (unsigned int)(uintptr_t)(v64) > v61 + 4 )
-  {
-    do
-    {
-      v15 = *(uint32_t *)v14;
-      v16 = *(uint32_t *)v14 + 500;
-      do
-      {
-        v17 = v15 + 12;
-        v15 += 20;
-        g4_std::string::Destroy(v17);
-      }
-      while ( v15 != v16 );
-      v14 = (Json::ValueIterator::Self *)((char *)v14 + 4);
-    }
-    while ( v38 > v14 );
-  }
-  if ( v38 == v39 )
-  {
-    if ( v43 != v41 )
-    {
-      v33 = v41;
-      do
-      {
-        v34 = v33 + 12;
-        v33 += 20;
-        g4_std::string::Destroy(v34);
-      }
-      while ( v43 != v33 );
-    }
-  }
-  else
-  {
-    if ( v41 != v46 )
-    {
-      v18 = v41;
-      do
-      {
-        v19 = v18 + 12;
-        v18 += 20;
-        g4_std::string::Destroy(v19);
-      }
-      while ( v46 != v18 );
-    }
-    if ( v43 != v45 )
-    {
-      v20 = v45;
-      do
-      {
-        v21 = v20 + 12;
-        v20 += 20;
-        g4_std::string::Destroy(v21);
-      }
-      while ( v43 != v20 );
-    }
-  }
-  v22 = v58;
-  if ( v58 != nullptr )
-  {
-    v23 = (void **)v61;
-    v24 = (unsigned int)(uintptr_t)(v64) + 4;
-    if ( (unsigned int)(uintptr_t)(v64) + 4 > v61 )
-    {
-      do
-      {
-        v25 = *v23++;
-        opDelete(v25);
-      }
-      while ( v24 > (unsigned int)(uintptr_t)(v23) );
-      v22 = v58;
-    }
-    opDelete(v22);
-  }
-  v26 = v55[0];
-  if ( v55[0] != nullptr )
-  {
-    v27 = (void **)v56;
-    v28 = v57 + 4;
-    if ( v57 + 4 > v56 )
-    {
-      do
-      {
-        v29 = *v27++;
-        opDelete(v29);
-      }
-      while ( v28 > (unsigned int)(uintptr_t)(v27) );
-      v26 = v55[0];
-    }
-    opDelete(v26);
-  }
-  return v44;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14ba110)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -2084,7 +1738,7 @@ LABEL_20:
         v22 = *(uint32_t *)(*((uint32_t *)v2 + 37) + 4 * v21);
         if ( v22 != 0 && *(uint32_t *)(v22 + 32) == v3 )
           break;
-        if ( *((uint32_t *)v2 + 34) <= ++v21 )
+        if ( (int32_t)(*((uint32_t *)v2 + 34)) <= ++v21 )
           goto LABEL_35;
       }
       gaia::Condition::Acquire((pthread_mutex_t *)(v22 + 4));
@@ -2093,7 +1747,7 @@ LABEL_20:
       v28 = (glwebtools::UrlConnection::Self *)(*((uint32_t *)v2 + 36) + 8 * v21++);
       glwebtools::UrlConnection::CancelRequest(v28);
     }
-    while ( *((uint32_t *)v2 + 34) > v21 );
+    while ( (int32_t)(*((uint32_t *)v2 + 34)) > v21 );
   }
 LABEL_35:
   v23 = v36[0];
@@ -2363,7 +2017,7 @@ LABEL_8:
       result = *((uint32_t *)v4 + 37);
       *(uint32_t *)(result + 4 * v25++) = 0;
     }
-    while ( *((uint32_t *)v4 + 34) > v25 );
+    while ( (int32_t)(*((uint32_t *)v4 + 34)) > v25 );
   }
   return result;
 }

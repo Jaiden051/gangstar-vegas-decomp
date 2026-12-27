@@ -624,7 +624,7 @@ void sub_96F440(int a1, int *a2)
   uint32_t v124[16];
 
   glf::FileStreamImpl::FileStreamImpl((glf::IOStream::Self *)v124, *a2, 1);
-  v124[0] = off_2048D28;
+  v124[0] = (uint32_t)(uintptr_t)&off_2048D28;
   sub_A46990(v123, v124, 0, 0);
   if ( (uint8_t)glf::Stream::IsOpened((glf::Stream *)v124) != 0 )
   {
@@ -1256,7 +1256,7 @@ LABEL_87:
     glf::FileStreamImpl::Close((glf::FileStreamImpl *)v124);
   }
   sub_A188C0(v123);
-  v124[0] = off_2048D28;
+  v124[0] = (uint32_t)(uintptr_t)&off_2048D28;
   glf::FileStreamImpl::~FileStreamImpl((glf::FileStreamImpl *)v124);
 }
 

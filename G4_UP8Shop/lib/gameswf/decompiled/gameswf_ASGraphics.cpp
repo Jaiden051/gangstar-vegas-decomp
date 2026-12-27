@@ -206,7 +206,7 @@ int gameswf::ASGraphics::beginFill(int a1)
     v7[3] = -1;
     v7[2] = (int)v6;
     v7[0] = (unsigned int)(int)v6 >> 16;
-    v3 = *(uint32_t *)(a1 + 16) <= 1;
+    v3 = (int32_t)*(uint32_t *)(a1 + 16) <= 1;
     v7[1] = (uint16_t)(int)v6 >> 8;
     if ( !v3 )
     {
@@ -364,7 +364,7 @@ int gameswf::ASGraphics::lineStyle(int a1)
       v14[2] = (int)v9;
       LOWORD(v4) = v13;
       v14[0] = (unsigned int)(int)v9 >> 16;
-      v10 = *(uint32_t *)(a1 + 16) <= 2;
+      v10 = (int32_t)*(uint32_t *)(a1 + 16) <= 2;
       v14[1] = (uint16_t)(int)v9 >> 8;
       if ( !v10 )
       {

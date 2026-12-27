@@ -485,8 +485,8 @@ void sociallib::GLWTManager::Destroy(sociallib::GLWTManager::Self *self)
     v1 = *((uint32_t *)self + 11);
     v2 = *((uint32_t ***)self + 9);
     if ( ((v1 - (int)(uintptr_t)(v2)) >> 2)
-       + ((((*((uint32_t *)self + 16) - *((uint32_t *)self + 12)) >> 2) - 1) << 7)
-       + ((*((uint32_t *)self + 13) - *((uint32_t *)self + 14)) >> 2) == 0 )
+       + (((((int32_t)(*((uint32_t *)self + 16) - *((uint32_t *)self + 12))) >> 2) - 1) << 7)
+       + (((int32_t)(*((uint32_t *)self + 13) - *((uint32_t *)self + 14))) >> 2) == 0 )
       break;
     v3 = *v2;
     if ( *v2 != nullptr )

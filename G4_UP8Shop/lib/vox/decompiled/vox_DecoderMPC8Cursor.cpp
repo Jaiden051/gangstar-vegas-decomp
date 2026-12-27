@@ -1,6 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_DecoderMPC8Cursor.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fdfd30(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::HasData  (binary VA: 0xfdf960)
 // Original: vox::DecoderMPC8Cursor::HasData
@@ -72,17 +80,7 @@ int vox::DecoderMPC8Cursor::Seek(vox::DecoderMPC8Cursor::Self *self, unsigned in
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::Destroy(vox::DecoderMPC8Cursor::Self *self)
 {
-  vox::VoxThread::Self *v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CDC8);
-  vox::VoxThread::GetCurThreadId(v1);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 11) != 0 )
-    mpc_demux_exit(*((uint32_t *)self + 11));
-  if ( *((uint32_t *)self + 18) != 0 )
-    VoxFreeInternal(*((void **)self + 18));
-  sub_BA06B0();
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CD28);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_fdfd30)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

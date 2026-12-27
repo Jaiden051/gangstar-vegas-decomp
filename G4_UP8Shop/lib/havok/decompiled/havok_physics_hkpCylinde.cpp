@@ -702,7 +702,7 @@ g4_m128_lane<float>(v46, 0) = (float)(2.0
   }
   if (g4_m128_lane<float>(v27, 0) < v31 )
   {
-    v54 = ((LODWORD(v31) + 2139095040) >> 31) & (1597463174 - (SLODWORD(v31) >> 1));
+    v54 = (((int32_t)(LODWORD(v31) + 2139095040)) >> 31) & (1597463174 - (SLODWORD(v31) >> 1));
 g4_m128_raw(v55) = 0x3FC00000u;
     v56 = (float)(*(float *)&v54 * 1.5)
         - (float)((float)((float)(v31 * 0.5) * *(float *)&v54) * (float)(*(float *)&v54 * *(float *)&v54));
@@ -1137,7 +1137,7 @@ g4_m128_raw(v12) = 0;
   if ( v61 != 0.0 )
   {
     v56 =g4_m128_lane<int32_t>(v12, 0);
-    v47 = COERCE_FLOAT((2130706432 - LODWORD(v61)) & ((LODWORD(v61) ^ (LODWORD(v61) + 2139095040)) >> 31))
+    v47 = COERCE_FLOAT((2130706432 - LODWORD(v61)) & (((int32_t)(LODWORD(v61) ^ (LODWORD(v61) + 2139095040))) >> 31))
         * (float)(2.0
                 - (float)(v61
                         * COERCE_FLOAT((2130706432 - LODWORD(v61)) & ((LODWORD(v61) ^ (LODWORD(v61) + 2139095040)) >> 31))));

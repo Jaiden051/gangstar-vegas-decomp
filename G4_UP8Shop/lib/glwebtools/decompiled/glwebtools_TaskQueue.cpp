@@ -15,11 +15,11 @@ int glwebtools::TaskQueue::PushTask(glwebtools::TaskQueue::Self *self, const glw
   if ( *(glwebtools::TaskQueue::Self **)self != self )
   {
     v3 = *((uint32_t *)a2 + 4);
-    if ( v3 <= *((uint32_t *)v2 + 6) )
+    if ( v3 <= (int32_t)(*((uint32_t *)v2 + 6)) )
     {
       do
         v2 = *(glwebtools::TaskQueue::Self **)v2;
-      while ( self != v2 && v3 <= *((uint32_t *)v2 + 6) );
+      while ( self != v2 && v3 <= (int32_t)(*((uint32_t *)v2 + 6)) );
     }
   }
   v4 = (uint32_t *)opNew(0x1Cu);

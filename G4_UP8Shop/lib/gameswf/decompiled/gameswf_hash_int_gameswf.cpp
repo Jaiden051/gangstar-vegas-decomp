@@ -414,7 +414,7 @@ int gameswf::hash_int_gameswf_inst_info_av_de57da::add(gameswf::Self **self, con
     v4 = *(uint32_t *)v3;
     v88 = *((uint32_t *)v3 + 1);
     v5 = 2 * (v88 + 1);
-    if ( 3 * *(uint32_t *)v3 > v5 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > v5 )
     {
       if ( v5 <= 0 )
       {
@@ -604,7 +604,7 @@ int gameswf::hash_int_gameswf_inst_info_av_de57da::add(gameswf::Self **self, con
         *(uint32_t *)(*v42 + 4 * result) = *(uint32_t *)(*((uint32_t *)a3 + 1) + 4 * result);
         ++result;
       }
-      while ( result < v42[1] );
+      while ( result < (int32_t)v42[1] );
     }
     else
     {
@@ -657,7 +657,7 @@ int gameswf::hash_int_gameswf_inst_info_av_de57da::add(gameswf::Self **self, con
           *(uint32_t *)(*v73 + 4 * v65) = *(uint32_t *)(*v43 + 4 * v65);
           ++v65;
         }
-        while ( v65 < v73[1] );
+        while ( v65 < (int32_t)v73[1] );
       }
       else
       {
@@ -769,7 +769,7 @@ int gameswf::hash_int_gameswf_inst_info_av_de57da::add(gameswf::Self **self, con
           *(uint32_t *)(*v76 + 4 * v38) = *(uint32_t *)(*v16 + 4 * v38);
           ++v38;
         }
-        while ( v38 < v76[1] );
+        while ( v38 < (int32_t)v76[1] );
       }
       else
       {
@@ -1086,7 +1086,7 @@ void gameswf::hash_int_gameswf_Matrix_games_7fc502::set_raw_capacity(gameswf::Se
               if ( v24[0] != 0 )
               {
                 v10 = *(uint32_t *)v24[0];
-                if ( 3 * *(uint32_t *)v24[0] > 2 * *(uint32_t *)(v24[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v24[0]) > (int32_t)(2 * *(uint32_t *)(v24[0] + 4) + 2) )
                 {
                   gameswf::hash_int_gameswf_Matrix_games_7fc502::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<int, gameswf::Matrix::Self *, gameswf::fixed_size_hash<int>> *)v24),
@@ -1222,7 +1222,7 @@ gameswf::Matrix::Self * gameswf::hash_int_gameswf_Matrix_games_7fc502::add(games
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_Matrix_games_7fc502::set_raw_capacity(
         self,
@@ -1402,7 +1402,7 @@ void gameswf::hash_int_gameswf_CxForm_games_02d26a::set_raw_capacity(gameswf::Se
               if ( v24[0] != 0 )
               {
                 v10 = *(uint32_t *)v24[0];
-                if ( 3 * *(uint32_t *)v24[0] > 2 * *(uint32_t *)(v24[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v24[0]) > (int32_t)(2 * *(uint32_t *)(v24[0] + 4) + 2) )
                 {
                   gameswf::hash_int_gameswf_CxForm_games_02d26a::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<int, gameswf::CxForm::Self *, gameswf::fixed_size_hash<int>> *)v24),
@@ -1538,7 +1538,7 @@ gameswf::CxForm::Self * gameswf::hash_int_gameswf_CxForm_games_02d26a::add(games
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_CxForm_games_02d26a::set_raw_capacity(
         self,
@@ -1940,7 +1940,7 @@ gameswf::Self * gameswf::hash_int_gameswf_String_games_d90fc8::set_raw_capacity(
         if ( v43[0] != 0 )
         {
           v13 = *(uint32_t *)v43[0];
-          if ( 3 * *(uint32_t *)v43[0] > 2 * *(uint32_t *)(v43[0] + 4) + 2 )
+          if ( (int32_t)(3 * *(uint32_t *)v43[0]) > (int32_t)(2 * *(uint32_t *)(v43[0] + 4) + 2) )
           {
             gameswf::hash_int_gameswf_String_games_d90fc8::set_raw_capacity(
               (gameswf::hash<int, gameswf::String::Self, gameswf::fixed_size_hash<int>> *)v43,
@@ -2345,7 +2345,7 @@ gameswf::RefCounted::Self * gameswf::hash_int_gameswf_smart_ptr_ga_761876::add(g
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_smart_ptr_ga_761876::set_raw_capacity(
         self,
@@ -2576,7 +2576,7 @@ gameswf::RefCounted::Self * gameswf::hash_int_gameswf_smart_ptr_ga_27591b::add(g
   if ( *self != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_smart_ptr_ga_27591b::set_raw_capacity(
         self,
@@ -2805,7 +2805,7 @@ gameswf::RefCounted::Self * gameswf::hash_int_gameswf_smart_ptr_ga_d68a93::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_smart_ptr_ga_d68a93::set_raw_capacity(
         a1,
@@ -3033,7 +3033,7 @@ gameswf::RefCounted::Self * gameswf::hash_int_gameswf_smart_ptr_ga_15e0f8::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_smart_ptr_ga_15e0f8::set_raw_capacity(
         a1,
@@ -3296,7 +3296,7 @@ gameswf::RefCounted::Self * gameswf::hash_int_gameswf_smart_ptr_ga_c7a3f0::add(g
   if ( *a1 != nullptr )
   {
     v4 = *(uint32_t *)v3;
-    if ( 3 * *(uint32_t *)v3 > 2 * *((uint32_t *)v3 + 1) + 2 )
+    if ( (int32_t)(3 * *(uint32_t *)v3) > (int32_t)(2 * *((uint32_t *)v3 + 1) + 2) )
     {
       gameswf::hash_int_gameswf_smart_ptr_ga_c7a3f0::set_raw_capacity(
         a1,

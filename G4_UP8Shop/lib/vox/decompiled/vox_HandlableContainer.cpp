@@ -70,7 +70,7 @@ void vox::HandlableContainer::Add(vox::HandlableContainer::Self *self, vox::Hand
       v6 = *((char **)self + 2);
       do
       {
-        while ( v53 <= *((uint64_t *)v6 + 2) )
+        while ( v53 <= (int32_t)(*((uint64_t *)v6 + 2)) )
         {
           v5 = v6;
           v6 = *((char **)v6 + 2);
@@ -84,7 +84,7 @@ LABEL_8:
       v44 = v5;
       if ( v43 != v5 )
       {
-        if ( v53 >= *((uint64_t *)v5 + 2) )
+        if ( v53 >= (int32_t)(*((uint64_t *)v5 + 2)) )
           goto LABEL_16;
         v50 = *((char **)self + 3);
         if ( v50 == v5 )
@@ -115,7 +115,7 @@ LABEL_8:
         v9 = v37;
         LODWORD(v52) = v30;
         HIDWORD(v52) = HIDWORD(v53);
-        if ( v52 > *(uint64_t *)(v7 + 16) )
+        if ( v52 > (int32_t)*(uint64_t *)(v7 + 16) )
         {
           if ( *(uint32_t *)(v7 + 12) != 0 )
           {
@@ -197,7 +197,7 @@ LABEL_22:
 LABEL_44:
         v47 = 1;
         if ( v43 != v9 )
-          v47 = v53 < *((uint64_t *)v9 + 2);
+          v47 = v53 < (int32_t)(*((uint64_t *)v9 + 2));
         v32 = v53;
         v38 = v9;
         v21 = (char *)VoxAllocInternal(
@@ -221,7 +221,7 @@ LABEL_44:
     if ( *((uint32_t *)self + 5) != 0 )
     {
       v46 = *((char **)self + 4);
-      if ( v53 > *((uint64_t *)v46 + 2) )
+      if ( v53 > (int32_t)(*((uint64_t *)v46 + 2)) )
       {
         v31 = *((uint32_t *)a2 + 1);
         v18 = (char *)VoxAllocInternal(
@@ -252,7 +252,7 @@ LABEL_16:
       while ( 1 )
       {
         v17 = *((uint32_t *)v5 + 5);
-        if ( v53 >= *((uint64_t *)v5 + 2) )
+        if ( v53 >= (int32_t)(*((uint64_t *)v5 + 2)) )
         {
           v15 = *((char **)v5 + 3);
           v16 = 0;
@@ -277,7 +277,7 @@ LABEL_50:
           goto LABEL_16;
         v23 = true;
         if ( v43 != v46 )
-          v23 = v53 < *((uint64_t *)v46 + 2);
+          v23 = v53 < (int32_t)(*((uint64_t *)v46 + 2));
         v33 = v53;
         v39 = v23;
         v18 = (char *)VoxAllocInternal(
@@ -305,7 +305,7 @@ LABEL_50:
     {
       v27 = true;
       if ( v43 != v5 )
-        v27 = v53 < *((uint64_t *)v5 + 2);
+        v27 = v53 < (int32_t)(*((uint64_t *)v5 + 2));
       v36 = *((uint32_t *)a2 + 1);
       v41 = v27;
       v28 = (char *)VoxAllocInternal(
@@ -355,7 +355,7 @@ int vox::HandlableContainer::Find(vox::HandlableContainer::Self *self, int64_t a
     v4 = (char *)self + 4;
     do
     {
-      while ( *((uint64_t *)v3 + 2) >= a2 )
+      while ( (int32_t)(*((uint64_t *)v3 + 2)) >= a2 )
       {
         v4 = v3;
         v3 = *((char **)v3 + 2);
@@ -366,7 +366,7 @@ int vox::HandlableContainer::Find(vox::HandlableContainer::Self *self, int64_t a
     }
     while ( v3 != nullptr );
 LABEL_7:
-    if ( (char *)self + 4 == v4 || *((uint64_t *)v4 + 2) > a2 )
+    if ( (char *)self + 4 == v4 || (int32_t)(*((uint64_t *)v4 + 2)) > a2 )
       return 0;
     else
       return *((uint32_t *)v4 + 6);
@@ -391,7 +391,7 @@ int vox::HandlableContainer::Erase(vox::HandlableContainer::Self *self, int64_t 
     v3 = (char *)self + 4;
     do
     {
-      while ( *(uint64_t *)(result + 16) >= a2 )
+      while ( (int32_t)*(uint64_t *)(result + 16) >= a2 )
       {
         v3 = (char *)result;
         result = *(uint32_t *)(result + 8);
@@ -402,7 +402,7 @@ int vox::HandlableContainer::Erase(vox::HandlableContainer::Self *self, int64_t 
     }
     while ( result != 0 );
 LABEL_7:
-    if ( (char *)self + 4 != v3 && *((uint64_t *)v3 + 2) <= a2 )
+    if ( (char *)self + 4 != v3 && (int32_t)(*((uint64_t *)v3 + 2)) <= a2 )
     {
       v4 = *((void (****)(uint32_t))v3 + 6);
       if ( v4 != nullptr )
@@ -435,7 +435,7 @@ int vox::HandlableContainer::Detach(vox::HandlableContainer::Self *self, int64_t
   v3 = (char *)self + 4;
   do
   {
-    while ( *((uint64_t *)v2 + 2) >= a2 )
+    while ( (int32_t)(*((uint64_t *)v2 + 2)) >= a2 )
     {
       v3 = v2;
       v2 = *((char **)v2 + 2);
@@ -446,7 +446,7 @@ int vox::HandlableContainer::Detach(vox::HandlableContainer::Self *self, int64_t
   }
   while ( v2 != nullptr );
 LABEL_7:
-  if ( (char *)self + 4 == v3 || *((uint64_t *)v3 + 2) > a2 )
+  if ( (char *)self + 4 == v3 || (int32_t)(*((uint64_t *)v3 + 2)) > a2 )
     return 0;
   v6 = *((uint32_t *)v3 + 6);
   v5 = (void *)sub_1904AE0(v3, (char *)self + 4);

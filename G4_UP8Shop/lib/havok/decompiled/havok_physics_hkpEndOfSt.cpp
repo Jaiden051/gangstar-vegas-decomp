@@ -594,8 +594,8 @@ int hkpEndOfStepCallbackUtil::postSimulationCallback(hkpEndOfStepCallbackUtil::S
       v42 = (*(int (**)(uint32_t *, uint32_t *))(hkContainerHeapAllocator::s_alloc + 16))(
               (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
               v114);
-      v43 = v114[0] / 16;
-      if ( v114[0] / 16 != 0 )
+      v43 = (int32_t)v114[0] / 16;
+      if ( (int32_t)v114[0] / 16 != 0 )
       {
         v108 = *((uint32_t *)v111 + 12);
 LABEL_53:
@@ -698,8 +698,8 @@ LABEL_90:
           v53 = (*(int (**)(uint32_t *, uint32_t *))(hkContainerHeapAllocator::s_alloc + 16))(
                   (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
                   v114);
-          v54 = v114[0] / 12;
-          if ( v114[0] / 12 != 0 )
+          v54 = (int32_t)v114[0] / 12;
+          if ( (int32_t)v114[0] / 12 != 0 )
           {
             v109 = *((uint32_t *)v111 + 12);
             goto LABEL_72;
@@ -820,7 +820,7 @@ LABEL_4:
       hkAlgorithm::quickSortRecursive_363f56(
         *((uint32_t *)v111 + 8),
         0,
-        v93 - 1);
+        v93 - 1, 0);
       v5 = *((uint32_t *)v111 + 9);
       v6 = *((hkpConstraintInstance::Self **)v111 + 8);
     }
@@ -963,7 +963,7 @@ LABEL_4:
         *(uint32_t *)(v39 - 8) = v41[1];
         *(uint32_t *)(v39 - 4) = v41[2];
       }
-      while ( *((uint32_t *)v111 + 9) > v40 );
+      while ( (int32_t)(*((uint32_t *)v111 + 9)) > v40 );
       v100 = *((hkpEndOfStepCallbackUtil::Collision::Self **)v111 + 6);
     }
     *((uint32_t *)v111 + 9) = 0;
@@ -1023,8 +1023,8 @@ LABEL_36:
                 v70 = (*(int (**)(uint32_t *, uint32_t *))(hkContainerHeapAllocator::s_alloc + 16))(
                         (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
                         v114),
-                v72 = v114[0] / 12,
-                v114[0] / 12 == 0) )
+                v72 = (int32_t)v114[0] / 12,
+                (int32_t)v114[0] / 12 == 0) )
           {
             v72 = 0x80000000;
           }

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_UserProfile.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14e4a10(void);
+extern "C" void g4r_14e4cb0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::UserProfile::GetStandardProfileString  (binary VA: 0x14d4a00)
 // Original: gaia::UserProfile::GetStandardProfileString
@@ -195,7 +200,7 @@ unsigned int gaia::UserProfile::EncodeData(long double a1, int a2, Json::Value::
                           n,
                           (unsigned int)(uintptr_t)(&unk_20C68BC)) != 0 )
   {
-    v6 = glwebtools::Codec::EncodeBase64((int)(uintptr_t)(v5), (unsigned int)(uintptr_t)(n), a4, 0);
+    v6 = glwebtools::Codec::EncodeBase64_ea13d5520((int)(uintptr_t)(v5), (unsigned int)(uintptr_t)(n), a4, 0);
     free(v5);
     v11 = v6 == 0 ? 0xFFFFFFF5 : 0;
   }
@@ -1448,105 +1453,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int gaia::UserProfile::MergeProfile(long double a1, gaia::UserProfile::Self *a2, Json::Value::Self *a3, char a4, int a5, int a6, int a7, uint32_t *a8)
 {
-  int result;
-  int v9;
-  long double v10; // fst7
-  unsigned int refreshed;
-  uint32_t *v12;
-  Json::Value::Self *v13;
-  Json::Value::Self *v14;
-  Json::Value::Self *v15;
-  gaia::ThreadManager::Self *Instance;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef uint16_t _g4_t_v20[3];
-  typedef int _g4_t_v21;
-  typedef uint8_t _g4_t_v22[16];
-  typedef uint8_t _g4_t_v23[16];
-  typedef uint8_t _g4_t_v24[44];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (22u + sizeof(_g4_t_v20)) > _g4_s3 ? (22u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v21)) > _g4_s4 ? (28u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v22)) > _g4_s5 ? (32u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v23)) > _g4_s6 ? (48u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v24)) > _g4_s7 ? (64u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 22u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 64u);
-
-  result = -28;
-  if ( *((uint8_t *)a2 + 36) != 0 )
-  {
-    if ( a4 != 0 )
-    {
-      v12 = (uint32_t *)opNew(0x44u);
-      *v12 = a6;
-      v12[1] = a5;
-      v12[2] = 1022;
-      Json::Value::Construct((int)(uintptr_t)(v12 + 3), nullptr);
-      v12[7] = 0;
-      v12[8] = 0;
-      Json::Value::Construct((int)(uintptr_t)(v12 + 9), nullptr);
-      v12[13] = 0;
-      v12[14] = 0;
-      v12[15] = 0;
-      v12[16] = 0;
-      v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("newProfile"));
-      Json::Value::opAssign(v13, a3);
-      Json::Value::Construct((Json::Value::Self *)v22, a7);
-      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("visibility"));
-      Json::Value::opAssign(v14, (const Json::Value::Self *)v22);
-      Json::Value::Destroy((Json::Value::Self *)v22);
-      Json::Value::Construct((int)(uintptr_t)(v23), a8);
-      v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("selector"));
-      Json::Value::opAssign(v15, (const Json::Value::Self *)v23);
-      Json::Value::Destroy((Json::Value::Self *)v23);
-      Instance = gaia::ThreadManager::GetInstance();
-      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v12));
-    }
-    else
-    {
-      Json::Value::Construct((Json::Value::Self *)v24, a3);
-      gaia::UserProfile::ValidateProfile(a2, (Json::Value::Self *)v24);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "merge", (int)(uintptr_t)(v20) + 1);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20[1]), "me", (int)(uintptr_t)(v20));
-      v17 = *((uint32_t *)a2 + 8);
-      v9 = gaia::Gaia::GetInstance();
-      v18 = gaia::Gaia_Seshat::SetProfile(
-              a1,
-              *(gaia::Gaia::Self **)(v9 + 568),
-              v17,
-              (Json::Value::Self *)v24,
-              a7,
-              &v20[1],
-              a8,
-              &v21,
-              0,
-              0,
-              0);
-      g4_std::string::Destroy(&v20[1]);
-      g4_std::string::Destroy(&v21);
-      refreshed = v18;
-      if ( v18 == 0 )
-        refreshed = gaia::UserProfile::RefreshProfile(v10, a2, 0, 0, 0);
-      v19 = refreshed;
-      Json::Value::Destroy((Json::Value::Self *)v24);
-      return v19;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14e4a10)((uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)(uintptr_t)a8);
 }
 
 // ----------------------------------------------------------------------------
@@ -1555,105 +1462,7 @@ int gaia::UserProfile::MergeProfile(long double a1, gaia::UserProfile::Self *a2,
 // ----------------------------------------------------------------------------
 int gaia::UserProfile::UpdateProfile(long double a1, gaia::UserProfile::Self *a2, Json::Value::Self *a3, char a4, int a5, int a6, int a7, char **a8)
 {
-  int result;
-  int v9;
-  long double v10; // fst7
-  unsigned int refreshed;
-  uint32_t *v12;
-  Json::Value::Self *v13;
-  Json::Value::Self *v14;
-  Json::Value::Self *v15;
-  gaia::ThreadManager::Self *Instance;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef uint16_t _g4_t_v20[3];
-  typedef int _g4_t_v21;
-  typedef uint8_t _g4_t_v22[16];
-  typedef uint8_t _g4_t_v23[16];
-  typedef uint8_t _g4_t_v24[44];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (22u + sizeof(_g4_t_v20)) > _g4_s3 ? (22u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v21)) > _g4_s4 ? (28u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v22)) > _g4_s5 ? (32u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v23)) > _g4_s6 ? (48u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v24)) > _g4_s7 ? (64u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 22u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 64u);
-
-  result = -28;
-  if ( *((uint8_t *)a2 + 36) != 0 )
-  {
-    if ( a4 != 0 )
-    {
-      v12 = (uint32_t *)opNew(0x44u);
-      *v12 = a6;
-      v12[1] = a5;
-      v12[2] = 1021;
-      Json::Value::Construct((int)(uintptr_t)(v12 + 3), nullptr);
-      v12[7] = 0;
-      v12[8] = 0;
-      Json::Value::Construct((int)(uintptr_t)(v12 + 9), nullptr);
-      v12[13] = 0;
-      v12[14] = 0;
-      v12[15] = 0;
-      v12[16] = 0;
-      v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("newProfile"));
-      Json::Value::opAssign(v13, a3);
-      Json::Value::Construct((Json::Value::Self *)v22, a7);
-      v14 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("visibility"));
-      Json::Value::opAssign(v14, (const Json::Value::Self *)v22);
-      Json::Value::Destroy((Json::Value::Self *)v22);
-      Json::Value::Construct((int)(uintptr_t)(v23), a8);
-      v15 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)(v12 + 3), (char *)("selector"));
-      Json::Value::opAssign(v15, (const Json::Value::Self *)v23);
-      Json::Value::Destroy((Json::Value::Self *)v23);
-      Instance = gaia::ThreadManager::GetInstance();
-      return gaia::ThreadManager::pushTask((int)(uintptr_t)(Instance), (int)(uintptr_t)(v12));
-    }
-    else
-    {
-      Json::Value::Construct((Json::Value::Self *)v24, a3);
-      gaia::UserProfile::AddNewProfile((int)(uintptr_t)(a2), (Json::Value::Self *)v24, a8);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), (char *)&unk_1B15112, (int)(uintptr_t)(v20) + 1);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20[1]), "me", (int)(uintptr_t)(v20));
-      v17 = *((uint32_t *)a2 + 8);
-      v9 = gaia::Gaia::GetInstance();
-      v18 = gaia::Gaia_Seshat::SetProfile(
-              a1,
-              *(gaia::Gaia::Self **)(v9 + 568),
-              v17,
-              (Json::Value::Self *)v24,
-              a7,
-              &v20[1],
-              a8,
-              &v21,
-              0,
-              0,
-              0);
-      g4_std::string::Destroy(&v20[1]);
-      g4_std::string::Destroy(&v21);
-      refreshed = v18;
-      if ( v18 == 0 )
-        refreshed = gaia::UserProfile::RefreshProfile(v10, a2, 0, 0, 0);
-      v19 = refreshed;
-      Json::Value::Destroy((Json::Value::Self *)v24);
-      return v19;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14e4cb0)((uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)(uintptr_t)a8);
 }
 
 // ----------------------------------------------------------------------------

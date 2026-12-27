@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpMotorAc.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1829100(void);
+
+
+
+
 // ----------------------------------------------------------------------------
 // Function: hkpMotorAction::staticClass  (binary VA: 0x1823910)
 // Original: hkpMotorAction::staticClass
@@ -26,72 +32,7 @@ void hkpMotorAction::Destroy(hkpMotorAction::Self *self)
 // ----------------------------------------------------------------------------
 int hkpMotorAction::applyAction(int a1, const hkMatrix3f::Self *a2, int a3)
 {
-  uint32_t *v3;
-  float v4; // xmm4_4
-  float v5; // xmm3_4
-  float v6; // xmm2_4
-  float v7; // xmm0_4
-  int result;
-  int v16;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef float _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[16];
-  typedef int _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v11)) > _g4_s2 ? (16u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v12)) > _g4_s3 ? (20u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v13)) > _g4_s4 ? (32u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v14)) > _g4_s5 ? (48u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v15)) > _g4_s6 ? (64u + sizeof(_g4_t_v15)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 64u);
-
-  if ( *(uint8_t *)(a1 + 56) != 0 )
-  {
-    v3 = *(uint32_t **)(a1 + 24);
-    hkVector4f::setRotatedInverseDir((hkVector4f::Self *)v13, (const hkMatrix3f::Self *)(v3 + 60), (const hkVector4f::Self *)(v3 + 112));
-    v4 = *(float *)(a1 + 32);
-    v5 = *(float *)(a1 + 36);
-    v6 = *(float *)(a1 + 40);
-    v7 = (float)(*(float *)(a1 + 48)
-               - (float)((float)((float)(v13[0] * v4) + (float)(v13[1] * v5)) + (float)(v13[2] * v6)))
-       * *(float *)(a1 + 52);
-    (*(void (**)(uint32_t *, int *, int, int, int, int, uint32_t *, uint32_t *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(v3[56] + 36))(
-      v3 + 56,
-      &v15,
-      v9,
-      v10,
-      v11,
-      v12,
-      v3 + 60,
-      v3 + 56,
-      LODWORD(v13[0]),
-      LODWORD(v13[1]),
-      LODWORD(v13[2]),
-      LODWORD(v13[3]),
-      v4 * v7,
-      v5 * v7,
-      v6 * v7,
-      v7 * *(float *)(a1 + 44));
-    hkVector4f::setRotatedDir((hkVector4f::Self *)v14, a2, (const hkVector4f::Self *)v14);
-    v16 = *((uint32_t *)a2 + 2);
-    hkpEntity::activate((hkpEntity::Self *)v3);
-    return (*(int (**)(int, int, uint8_t *))(v3[56] + 116))(a3, v16, v14);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1829100)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

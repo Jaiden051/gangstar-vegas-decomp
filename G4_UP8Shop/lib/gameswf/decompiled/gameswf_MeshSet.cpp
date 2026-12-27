@@ -530,12 +530,12 @@ int gameswf::MeshSet::display(int a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, 
           v12 = *(gameswf::LineStrip::Self **)(v7[4] + 4 * v11++);
           gameswf::LineStrip::display(v12, (const gameswf::BaseLineStyle::Self *)(*a5 + 108 * *(uint32_t *)v12), 1.0);
         }
-        while ( v7[5] > v11 );
+        while ( (int32_t)v7[5] > v11 );
       }
       result = a1;
       ++v13;
     }
-    while ( *(uint32_t *)(a1 + 8) > v13 );
+    while ( (int32_t)*(uint32_t *)(a1 + 8) > v13 );
   }
   return result;
 }
@@ -602,12 +602,12 @@ int gameswf::MeshSet::display(int a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, 
           v13 = *(gameswf::LineStrip::Self **)(v8[4] + 4 * v12++);
           gameswf::LineStrip::display(v13, (const gameswf::BaseLineStyle::Self *)(*a5 + 16 * *(uint32_t *)v13), a6);
         }
-        while ( v8[5] > v12 );
+        while ( (int32_t)v8[5] > v12 );
       }
       result = a1;
       ++v14;
     }
-    while ( *(uint32_t *)(a1 + 8) > v14 );
+    while ( (int32_t)*(uint32_t *)(a1 + 8) > v14 );
   }
   return result;
 }

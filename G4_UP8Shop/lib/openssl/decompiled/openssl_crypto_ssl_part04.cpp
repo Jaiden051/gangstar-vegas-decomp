@@ -519,7 +519,7 @@ LABEL_10:
       ERR_put_error(33, 105, 112, (int)(uintptr_t)(&unk_1B15112), 0);
       goto LABEL_3;
   }
-  while ( v10 < sk_num(v8) )
+  while ( v10 < (int32_t)(sk_num(v8)) )
   {
     v11 = (int *)sk_value(v8, v10);
     if ( sub_19C9400((uint32_t **)&v41, v11) == 0 )
@@ -576,7 +576,7 @@ LABEL_3:
       goto LABEL_3;
   }
   v39 = (uint32_t *)(v4);
-  for ( i = 0; i < sk_num(v37); ++i )
+  for ( i = 0; i < (int32_t)(sk_num(v37)); ++i )
   {
     v34 = sk_value(v37, i);
     pubkey = (uint32_t *)X509_get_pubkey(*(uint32_t *)(v34 + 16));
@@ -791,7 +791,7 @@ LABEL_8:
   v32 = nullptr;
   if ( v6 != 0 )
   {
-    for ( i = 0; i < sk_num(v6); ++i )
+    for ( i = 0; i < (int32_t)(sk_num(v6)); ++i )
     {
       v31 = (int *)sk_value(v6, i);
       v8 = (int)(uintptr_t)(BIO_f_md());
@@ -831,7 +831,7 @@ LABEL_20:
     {
       while ( 1 )
       {
-        if ( v25 >= sk_num(v35) )
+        if ( v25 >= (int32_t)(sk_num(v35)) )
         {
           v9 = nullptr;
           ERR_put_error(33, 112, 115, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -852,7 +852,7 @@ LABEL_20:
     {
       while ( 1 )
       {
-        if ( v25 >= sk_num(v35) )
+        if ( v25 >= (int32_t)(sk_num(v35)) )
           goto LABEL_60;
         v29 = sk_value(v35, v25);
         if ( sub_19C8F60(&v38, v39, v29, a2) > 0 )
@@ -1035,7 +1035,7 @@ int PKCS7_get_issuer_and_serial(int a1, int a2)
       if ( v4 != 0 )
       {
         sk_value(v4, 0);
-        if ( sk_num(v4) > a2 )
+        if ( (int32_t)(sk_num(v4)) > a2 )
           return *(uint32_t *)(sk_value(v4, a2) + 4);
       }
     }
@@ -1133,7 +1133,7 @@ int PKCS7_dataFinal(uint32_t *a1, int **a2)
 LABEL_6:
         if ( v5 != 0 )
         {
-          for ( i = 0; i < sk_num(v5); ++i )
+          for ( i = 0; i < (int32_t)(sk_num(v5)); ++i )
           {
             v7 = sk_value(v5, i);
             v8 = (uint32_t *)v7;
@@ -1465,7 +1465,7 @@ int PKCS7_set_signed_attributes(int a1, int a2)
   {
     while ( 1 )
     {
-      if ( v2 >= sk_num(a2) )
+      if ( v2 >= (int32_t)(sk_num(a2)) )
         return 1;
       v5 = sk_value(a2, v2);
       v6 = X509_ATTRIBUTE_dup(v5);
@@ -1500,7 +1500,7 @@ int PKCS7_set_attributes(int a1, int a2)
   {
     while ( 1 )
     {
-      if ( v2 >= sk_num(a2) )
+      if ( v2 >= (int32_t)(sk_num(a2)) )
         return 1;
       v5 = sk_value(a2, v2);
       v6 = X509_ATTRIBUTE_dup(v5);
@@ -1777,7 +1777,7 @@ bool PKCS7_add_signer(int a1, int a2)
     v11 = *(uint32_t *)(v4 + 16);
     v6 = *(uint32_t *)(v4 + 4);
     v7 = OBJ_obj2nid(**(uint32_t **)(a2 + 8));
-    while ( v5 < sk_num(v6) )
+    while ( v5 < (int32_t)(sk_num(v6)) )
     {
       v8 = (int *)sk_value(v6, v5);
       if ( OBJ_obj2nid(*v8) == v7 )
@@ -7086,7 +7086,7 @@ LABEL_15:
     else
     {
       v6 = 2;
-      if ( *(uint32_t *)(a1 + 80) >= v39 )
+      if ( (int32_t)*(uint32_t *)(a1 + 80) >= v39 )
         v6 = 20;
       *(uint32_t *)(a1 + 104) = v3;
       *(uint32_t *)(a1 + 100) = v6;
@@ -7194,7 +7194,7 @@ LABEL_48:
         ++v46;
         v36 = 0;
       }
-      if ( ++v7 >= *(uint32_t *)(a1 + 80) )
+      if ( ++v7 >= (int32_t)*(uint32_t *)(a1 + 80) )
       {
         v1 = v52;
         goto LABEL_96;
@@ -11554,7 +11554,7 @@ int ASN1_ENUMERATED_set(int a1, int a2)
   uint8_t v15[33];
 
   v2 = a2;
-  v3 = *(uint32_t *)a1 <= 4;
+  v3 = (int32_t)(*(uint32_t *)a1) <= 4;
   *(uint32_t *)(a1 + 4) = 10;
   if ( v3 )
   {
@@ -11821,7 +11821,7 @@ int ASN1_GENERALIZEDTIME_check(int *a1)
           if ( v2 < v4 )
             return 0;
           v6 = v5 + 2 * (5 * v18 - 240) - 48;
-          if ( v6 < dword_1D2DEA0[result] || v6 > dword_1D2DEE0[result] )
+          if ( v6 < (int32_t)dword_1D2DEA0[result] || v6 > (int32_t)dword_1D2DEE0[result] )
             return 0;
           if ( ++result == 7 )
             goto LABEL_25;
@@ -13205,7 +13205,7 @@ int ASN1_UTCTIME_check(int *a1)
       if ( v2 < v4 )
         return 0;
       v6 = v5 + 2 * (5 * v12 - 240) - 48;
-      if ( v6 < dword_1D2E140[result] || v6 > dword_1D2E160[result] )
+      if ( v6 < (int32_t)dword_1D2E140[result] || v6 > (int32_t)dword_1D2E160[result] )
         return 0;
       if ( ++result == 6 )
         goto LABEL_15;
@@ -13697,7 +13697,7 @@ int ASN1_TYPE_get_octetstring(uint32_t *a1, void *dest, int a3)
   if ( *a1 == 4 && (v4 = a1[1]) != 0 )
   {
     v5 = *(uint32_t *)v4;
-    if ( a3 > *(uint32_t *)v4 )
+    if ( a3 > (int32_t)(*(uint32_t *)v4) )
       n = *(uint32_t *)v4;
     memcpy(dest, *(const void **)(v4 + 8), n);
   }
@@ -14775,7 +14775,7 @@ LABEL_9:
         ++v10;
         BIO_printf(v11, (int)(uintptr_t)("%s%02X"), (int)(uintptr_t)(v4), "%s%02X", v12, v11);
         v13 = *(uint32_t **)(v3 + 12);
-        if ( *v13 <= v10 )
+        if ( (int32_t)*v13 <= v10 )
           break;
         v11 = *(uint8_t *)(v13[2] + v10);
         v12 = ":";

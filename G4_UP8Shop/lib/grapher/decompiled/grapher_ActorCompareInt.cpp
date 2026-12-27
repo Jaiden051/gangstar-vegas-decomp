@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorCompareInt.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13a15f0(void);
+
+
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorCompareInt::Destroy  (binary VA: 0x139ff60)
 // Original: grapher::ActorCompareInt::~ActorCompareInt
@@ -258,54 +263,7 @@ void (**grapher::ActorCompareInt::ActorCompareInt(
 // ----------------------------------------------------------------------------
 int grapher::ActorCompareInt::Event(grapher::ActorContext::Self *a1, grapher::ActorCompareInt::Self *self, int a3, grapher::ActorContext::Self *a4)
 {
-  int result;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorContext::Self *v6;
-  grapher::ActorVariable::Self *v7;
-  grapher::ActorContext::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  grapher::ActorContext::Self *v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  grapher::ActorContext::Self *v26;
-
-  result = a3;
-  if ( a3 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
-    v6 = sub_837200((int)(uintptr_t)(self), Variable, a4, v9, v11, v13, v15, v17, v20, v22, v24, a1);
-    v7 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 1);
-    v8 = sub_837200((int)(uintptr_t)(self), v7, a4, v10, v12, v14, v16, v18, v21, v23, v25, v26);
-    if ( v6 == v8 )
-    {
-      grapher::ActorBase::FireEvent(self, 1, a4);
-      grapher::ActorBase::FireEvent(self, 2, a4);
-      return (int)(uintptr_t)(grapher::ActorBase::FireEvent(self, 6, a4));
-    }
-    v19 = v8;
-    grapher::ActorBase::FireEvent(self, 4, a4);
-    if ( (int)(uintptr_t)(v6) >= (int)(uintptr_t)(v19) )
-    {
-      grapher::ActorBase::FireEvent(self, 3, a4);
-      return (int)(uintptr_t)(grapher::ActorBase::FireEvent(self, 6, a4));
-    }
-    grapher::ActorBase::FireEvent(self, 5, a4);
-    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(self, 2, a4));
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a15f0)((uint32_t)(uintptr_t)self, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 

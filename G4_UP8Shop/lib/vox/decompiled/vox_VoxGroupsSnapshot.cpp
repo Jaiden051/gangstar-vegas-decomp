@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxGroupsSnapshot.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_105bdb0(void);
+extern "C" void g4r_105e1d0(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/vox/decompiled/vox_VoxGroupsSnapshot.cpp
 // Library: vox | Module: vox_VoxGroupsSnapshot
@@ -73,7 +78,7 @@ void vox::VoxGroupsSnapshot::Destroy(vox::VoxGroupsSnapshot::Self *self)
 bool vox::VoxGroupsSnapshot::IsActive(vox::VoxGroupsSnapshot::Self *self)
 {
   if ( *((uint32_t *)self + 1) != 0 )
-    return *((uint32_t *)self + 8) > 0;
+    return (int32_t)(*((uint32_t *)self + 8)) > 0;
   else
     return (float)(*((float *)self + 4) + *((float *)self + 6)) > *((float *)self + 7);
 }
@@ -281,66 +286,7 @@ void vox::VoxGroupsSnapshot::UpdateGroupId(vox::VoxGroupsSnapshot::Self *self, c
 // ----------------------------------------------------------------------------
 int vox::VoxGroupsSnapshot::UpdateGroupSettings(vox::VoxGroupsSnapshot::Self *self, const vox::JsonObject::Self *a2)
 {
-  int result;
-  int v3;
-  int v4;
-  int v5;
-  bool v6;
-  float *v7;
-  float v8; // xmm0_4
-  float v9; // xmm0_4
-  int v10;
-
-  result = vox::JsonObject::opIndex(a2, "label");
-  v3 = result;
-  if ( result != 0 && *(uint32_t *)(result + 24) == 3 )
-  {
-    result = vox::JsonObject::opIndex(a2, "volume");
-    v4 = result;
-    if ( result != 0 )
-    {
-      v5 = *(uint32_t *)(result + 24);
-      v6 = v5 == 4;
-      result = v5 - 4;
-      if ( v6 || result == 1 )
-      {
-        result = vox::JsonObject::opIndex(a2, "transition_time");
-        v10 = result;
-        if ( result != 0 )
-        {
-          v7 = *((float **)self + 9);
-          if ( v7 != (float *)((char *)self + 36) )
-          {
-            while ( 1 )
-            {
-              result = g4_std::string::compare((int)(uintptr_t)(v7 + 2), *(char **)(v3 + 20));
-              if ( result == 0 )
-                break;
-              v7 = *(float **)v7;
-              if ( (float *)((char *)self + 36) == v7 )
-                return result;
-            }
-            if ( *(uint32_t *)(v4 + 24) == 5 )
-              v8 = *(float *)(v4 + 20);
-            else
-              v8 = (float)*(int *)(v4 + 20);
-            result = v10;
-            v7[4] = v8;
-            if ( *(uint32_t *)(v10 + 24) == 5 )
-              v9 = *(float *)(v10 + 20);
-            else
-              v9 = (float)*(int *)(v10 + 20);
-            v7[5] = v9;
-          }
-        }
-        else
-        {
-          return -4;
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_105bdb0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -703,216 +649,7 @@ LABEL_44:
 // ----------------------------------------------------------------------------
 int vox::VoxGroupsSnapshot::SetSnapshotData(char **self, const vox::JsonObject::Self *a2, vox::GroupManager::Self *a3)
 {
-  int v3;
-  char *v4;
-  int v5;
-  char *v6;
-  int v7;
-  const char *v9;
-  size_t v10;
-  int v11;
-  const char *v12;
-  int v13;
-  int v14;
-  int v15;
-  float v16; // xmm0_4
-  int v17;
-  int v18;
-  float v19; // xmm0_4
-  int v20;
-  const char *v21;
-  int v22;
-  vox::JsonObject::Self *v23;
-  int v24;
-  int v25;
-  void *v26;
-  size_t v27;
-  int v28;
-  int v29;
-  float v30; // xmm0_4
-  int v31;
-  int v32;
-  float v33; // xmm0_4
-  float *v34;
-  typedef char *_g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_GroupId;
-  typedef float _g4_t_v39;
-  typedef float _g4_t_v40;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v35)) > _g4_s0 ? (4u + sizeof(_g4_t_v35)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v36)) > _g4_s1 ? (12u + sizeof(_g4_t_v36)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v37)) > _g4_s2 ? (32u + sizeof(_g4_t_v37)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_GroupId)) > _g4_s3 ? (36u + sizeof(_g4_t_GroupId)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v39)) > _g4_s4 ? (40u + sizeof(_g4_t_v39)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v40)) > _g4_s5 ? (44u + sizeof(_g4_t_v40)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 4u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 12u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 32u);
-  _g4_t_GroupId &GroupId = *reinterpret_cast<_g4_t_GroupId *>(_g4_sf + 36u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 40u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 44u);
-
-  v3 = 0;
-  if ( a2 != nullptr )
-  {
-    vox::VoxGroupsSnapshot::Reset((vox::VoxGroupsSnapshot::Self *)self);
-    v4 = *(self + 9);
-    v36 = (char *)(self + 9);
-    if ( v4 != (char *)(self + 9) )
-    {
-      while ( 1 )
-      {
-        v5 = *((uint32_t *)v4 + 2);
-        v6 = *(char **)v4;
-        if ( (uint32_t *)(v5 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy((void *)(v5 - 12));
-        }
-        VoxFreeInternal(v4);
-        if ( v6 == v36 )
-          break;
-        v4 = v6;
-      }
-    }
-    v3 = 0;
-    *(self + 9) = v36;
-    *(self + 10) = v36;
-    v7 = vox::JsonObject::opIndex(a2, "label");
-    if ( v7 != 0 && *(uint32_t *)(v7 + 24) == 3 )
-    {
-      v9 = *(const char **)(v7 + 20);
-      if ( v9 != nullptr )
-      {
-        v10 = strlen(*(const char **)(v7 + 20));
-        g4_std::basic_string_char_char_traits_char_vo_fb0ee3::assign(
-          (void **)self,
-          v9,
-          v10);
-        v11 = vox::JsonObject::opIndex(a2, "transition_type");
-        if ( v11 != 0 && *(uint32_t *)(v11 + 24) == 3 )
-        {
-          v12 = *(const char **)(v11 + 20);
-          if ( v12 != nullptr )
-          {
-            *(self + 1) = (char *)(strcmp(v12, "event") == 0);
-            v13 = vox::JsonObject::opIndex(a2, "freeze_gameplay_timer");
-            if ( v13 != 0 && *(uint32_t *)(v13 + 24) == 6 )
-              *((uint8_t *)self + 8) = *(uint32_t *)(v13 + 20) != 0;
-            if ( *(self + 1) == nullptr )
-            {
-              v14 = vox::JsonObject::opIndex(a2, "cooldown");
-              v3 = 0;
-              if ( v14 == 0 )
-                return v3;
-              v15 = *(uint32_t *)(v14 + 24);
-              if ( (unsigned int)(v15 - 4) > 1 )
-                return v3;
-              v16 = v15 == 5 ? *(float *)(v14 + 20) : (float)*(int *)(v14 + 20);
-              *((float *)self + 3) = v16;
-              v17 = vox::JsonObject::opIndex(a2, "duration");
-              v3 = 0;
-              if ( v17 == 0 )
-                return v3;
-              v18 = *(uint32_t *)(v17 + 24);
-              if ( (unsigned int)(v18 - 4) > 1 )
-                return v3;
-              v19 = v18 == 5 ? *(float *)(v17 + 20) : (float)*(int *)(v17 + 20);
-              *((float *)self + 4) = v19;
-              v20 = vox::JsonObject::opIndex(a2, "timer_type");
-              v3 = 0;
-              if ( v20 == 0 )
-                return v3;
-              if ( *(uint32_t *)(v20 + 24) != 3 )
-                return v3;
-              v21 = *(const char **)(v20 + 20);
-              if ( v21 == nullptr )
-                return v3;
-              *(self + 5) = (char *)(strcmp(v21, "gameplay") != 0);
-            }
-            v22 = vox::JsonObject::opIndex(a2, "groups");
-            v3 = 0;
-            if ( v22 != 0 && *(uint32_t *)(v22 + 24) == 2 )
-            {
-              v23 = *(vox::JsonObject::Self **)(v22 + 8);
-              v3 = 1;
-              if ( v23 != nullptr )
-              {
-                do
-                {
-                  if ( *((uint32_t *)v23 + 6) == 1 )
-                  {
-                    v37 = (int)(uintptr_t)(&dword_213B814);
-                    v24 = vox::JsonObject::opIndex(v23, "label");
-                    v25 = v24;
-                    if ( v24 == 0 )
-                      goto LABEL_38;
-                    if ( *(uint32_t *)(v24 + 24) != 3 )
-                      goto LABEL_38;
-                    v35 = *(char **)(v24 + 20);
-                    v27 = strlen(v35);
-                    g4_std_compat::string_assign((int)(uintptr_t)(&v37), v35, v27);
-                    GroupId = vox::GroupManager::GetGroupId(a3, *(char **)(v25 + 20));
-                    v28 = vox::JsonObject::opIndex(v23, "volume");
-                    if ( v28 == 0 )
-                      goto LABEL_38;
-                    v29 = *(uint32_t *)(v28 + 24);
-                    if ( (unsigned int)(v29 - 4) > 1 )
-                      goto LABEL_38;
-                    v30 = v29 == 5 ? *(float *)(v28 + 20) : (float)*(int *)(v28 + 20);
-                    v39 = v30;
-                    v31 = vox::JsonObject::opIndex(v23, "transition_time");
-                    if ( v31 != 0 && (unsigned int)((v32 = *(uint32_t *)(v31 + 24)) - 4) <= 1 )
-                    {
-                      if ( v32 == 5 )
-                        v33 = *(float *)(v31 + 20);
-                      else
-                        v33 = (float)*(int *)(v31 + 20);
-                      v40 = v33;
-                      v34 = (float *)VoxAllocInternal(
-                                       0x18u,
-                                       0,
-                                       (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                                       (int)(uintptr_t)("internal_new"),
-                                       181);
-                      if ( v34 != (float *)-8 )
-                      {
-                        g4_std::string::construct_copy(v34 + 2, &v37);
-                        *((uint32_t *)v34 + 3) = GroupId;
-                        v34[4] = v39;
-                        v34[5] = v40;
-                      }
-                      sub_1901920(v34, v36);
-                      g4_std::string::Destroy(&v37);
-                    }
-                    else
-                    {
-LABEL_38:
-                      v26 = (void *)(v37 - 12);
-                      if ( (uint32_t *)(v37 - 12) != dword_213B808
-                        && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-                      {
-                        g4_std::string::Rep::M_destroy(v26);
-                      }
-                    }
-                  }
-                  v23 = *((vox::JsonObject::Self **)v23 + 1);
-                }
-                while ( v23 != nullptr );
-                return 1;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_105e1d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 

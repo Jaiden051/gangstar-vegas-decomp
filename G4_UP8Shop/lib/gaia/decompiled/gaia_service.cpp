@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_service.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14e6ce0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14e6ce0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gaia::ComparePriorities  (binary VA: 0x14d3b20)
 // Original: gaia::ComparePriorities
@@ -285,7 +292,7 @@ int gaia::DownloadApplistEtag()
   _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 364u);
 
   gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v9);
-  Json::Value::Construct((int)(uintptr_t)(v8), &dword_211A2D0);
+  Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v8), &dword_211A2D0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v5[1]), "asset_name", (int)(uintptr_t)(v5));
   v0 = (Json::Value::Self *)gaia::GaiaRequest::opIndex((int)(uintptr_t)(v9), (char **)&v5[1]);
   Json::Value::opAssign(v0, (const Json::Value::Self *)v8);
@@ -648,7 +655,7 @@ gaia::Self * gaia::ParseApplistJsonFile(gaia::Self *self)
   g4_std::string::Destroy(&v30);
   Json::Value::Construct((int)(uintptr_t)(v31), nullptr);
   Json::Reader::Construct((Json::Reader::Self *)v32);
-  v2 = Json::Reader::parse((const char **)v32, (int)(uintptr_t)(&v44), (Json::Value::Self *)v31, 1);
+  v2 = Json::Reader::parse_ea119f4b0((const char **)v32, (int)(uintptr_t)(&v44), (Json::Value::Self *)v31, 1);
   if ( sub_190AC60(v46) == 0 )
     sub_1911530((char *)&v44 + *(uint32_t *)(v44 - 12), *(int *)((char *)&v44 + *(uint32_t *)(v44 - 12) + 20) | 4);
   if ( v2 != 0 )
@@ -903,7 +910,7 @@ int gaia::DownloadApplistJson()
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 44u);
 
   gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v8);
-  Json::Value::Construct((int)(uintptr_t)(v7), &dword_211A2D0);
+  Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v7), &dword_211A2D0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v4[1]), "asset_name", (int)(uintptr_t)(v4));
   v0 = (Json::Value::Self *)gaia::GaiaRequest::opIndex((int)(uintptr_t)(v8), (char **)&v4[1]);
   Json::Value::opAssign(v0, (const Json::Value::Self *)v7);
@@ -1568,96 +1575,7 @@ int gaia::ReportInstalledApps(uint32_t **a1)
 // ----------------------------------------------------------------------------
 gaia::Self * gaia::JsonToBundleMap(gaia::Self *self, const Json::Value::Self *a2)
 {
-  unsigned int v2;
-  const Json::Value::Self *v3;
-  const Json::Value::Self *v4;
-  int v5;
-  Json::Value::Self *v6;
-  int v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  typedef uint32_t *_g4_t_v11;
-  typedef uint32_t *_g4_t_v12;
-  typedef char _g4_t_v13[4];
-  typedef uint32_t _g4_t_v14[2];
-  typedef char _g4_t_v15[4];
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[44];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v14)) > _g4_s3 ? (20u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v15)) > _g4_s4 ? (28u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v16)) > _g4_s5 ? (32u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v17)) > _g4_s6 ? (48u + sizeof(_g4_t_v17)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-
-  v2 = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 4);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 4);
-  v3 = (const Json::Value::Self *)Json::Value::opIndex(a2, "apps");
-  Json::Value::Construct((Json::Value::Self *)v16, v3);
-  if ( Json::Value::size((Json::Value::Self *)v16) != 0 )
-  {
-    do
-    {
-      v4 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v16, v2);
-      Json::Value::Construct((Json::Value::Self *)v17, v4);
-      v5 = (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v17, "identifier"));
-      Json::Value::asString((Json::Value::Self *)v13, v5);
-      v6 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v17, "ecomm_id");
-      v7 = Json::Value::asInt(v6);
-      v8 = *((uint32_t **)self + 2);
-      v9 = (uint32_t *)((char *)self + 4);
-      if ( v8 == nullptr )
-        goto LABEL_9;
-      do
-      {
-        while ( v7 <= v8[4] )
-        {
-          v9 = v8;
-          v8 = (uint32_t *)v8[2];
-          if ( v8 == nullptr )
-            goto LABEL_7;
-        }
-        v8 = (uint32_t *)v8[3];
-      }
-      while ( v8 != nullptr );
-LABEL_7:
-      if ( (uint32_t *)((char *)self + 4) == v9 || v7 < v9[4] )
-      {
-LABEL_9:
-        v14[1] = v7;
-        v14[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        g4_std::string::construct_copy(v15, v14);
-        g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_insert_unique(&v12);
-        v11 = v12;
-        g4_std::string::Destroy(v15);
-        g4_std::string::Destroy(v14);
-        v9 = v11;
-      }
-      ++v2;
-      g4_std::string::assign_str(v9 + 5, v13);
-      g4_std::string::Destroy(v13);
-      Json::Value::Destroy((Json::Value::Self *)v17);
-    }
-    while ( v2 < Json::Value::size((Json::Value::Self *)v16) );
-  }
-  Json::Value::Destroy((Json::Value::Self *)v16);
-  return self;
+  return (gaia::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14e6ce0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_FileSystemInterface.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10093c0(void);
+extern "C" void g4r_100c7f0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::FileSystemInterface::CloseArchiveFile  (binary VA: 0x10086a0)
 // Original: vox::FileSystemInterface::_CloseArchiveFile
@@ -16,7 +22,7 @@ int vox::FileSystemInterface::CloseArchiveFile(vox::FileSystemInterface::Self *s
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::GetArchiveCount(vox::FileSystemInterface::Self *self)
 {
-  return (*(uint32_t *)(*((uint32_t *)self + 2) + 12) - *(uint32_t *)(*((uint32_t *)self + 2) + 8)) >> 2;
+  return ((int32_t)(*(uint32_t *)(*((uint32_t *)self + 2) + 12) - *(uint32_t *)(*((uint32_t *)self + 2) + 8))) >> 2;
 }
 
 // ----------------------------------------------------------------------------
@@ -100,7 +106,7 @@ int vox::FileSystemInterface::RemoveArchive(vox::FileSystemInterface::Self *self
       ++v6;
       v3 = *(uint32_t *)(v7 + 8);
     }
-    while ( v6 < (*(uint32_t *)(v7 + 12) - v3) >> 2 );
+    while ( v6 < ((int32_t)(*(uint32_t *)(v7 + 12) - v3)) >> 2 );
     return -(v16 == 0);
   }
   return result;
@@ -143,7 +149,7 @@ void vox::FileSystemInterface::Destroy(vox::FileSystemInterface::Self *self)
       v2 = *((uint32_t **)self + 2);
       ++v5;
       v3 = (uint32_t *)v2[2];
-      if ( v5 >= (v2[3] - (int)(uintptr_t)(v3)) >> 2 )
+      if ( v5 >= ((int32_t)(v2[3] - (int)(uintptr_t)(v3))) >> 2 )
         break;
       v4 = v2[2];
     }
@@ -293,59 +299,7 @@ int vox::FileSystemInterface::GetArchiveVoxpackInfo(vox::FileSystemInterface::Se
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::GetArchiveVoxpackInfo(vox::FileSystemInterface::Self *self, char *a2, vox::FileArchive::VoxpackInfo *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  unsigned int v6;
-  vox::FileSystemInterface::Self *v7;
-  int v8;
-  const char *v9;
-  int v10;
-  char *s1;
-  char *s2;
-  vox::FileSystemInterface::Self *v14;
-
-  v3 = 0;
-  s2 = (char *)vox::VoxThread::GetCurThreadId((vox::VoxThread::Self *)s1);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  if ( a2 != nullptr )
-  {
-    v4 = *((uint32_t *)self + 2);
-    v5 = *(uint32_t *)(v4 + 8);
-    if ( (unsigned int)(*(uint32_t *)(v4 + 12) - v5) >> 2 != 0 )
-    {
-      v6 = 0;
-      v7 = self;
-      do
-      {
-        v14 = v7;
-        v9 = (const char *)(*(int (**)(uint32_t, char *))(**(uint32_t **)(v5 + 4 * v6) + 20))(
-                             *(uint32_t *)(v5 + 4 * v6),
-                             s2);
-        v10 = strcasecmp(a2, v9);
-        v7 = v14;
-        if ( v10 == 0 )
-        {
-          v3 = (*(int (**)(uint32_t, vox::FileArchive::VoxpackInfo *))(**(uint32_t **)(*(uint32_t *)(*((uint32_t *)v14 + 2) + 8)
-                                                                                         + 4 * v6)
-                                                                           + 36))(
-                 *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v14 + 2) + 8) + 4 * v6),
-                 a3);
-          goto LABEL_7;
-        }
-        v8 = *((uint32_t *)v14 + 2);
-        ++v6;
-        v5 = *(uint32_t *)(v8 + 8);
-      }
-      while ( v6 < (*(uint32_t *)(v8 + 12) - v5) >> 2 );
-      v3 = 0;
-    }
-  }
-LABEL_7:
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_10093c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -482,7 +436,7 @@ int vox::FileSystemInterface::AddArchive(int a1, vox::FileInterface::Self *a2, c
     v13 = *(vox::CZipReader::Self ***)(v12 + 12);
     if ( v13 != *(vox::CZipReader::Self ***)(v12 + 16) )
       goto LABEL_6;
-    v21 = ((int)(uintptr_t)(v13) - *(uint32_t *)(v12 + 8)) >> 2;
+    v21 = ((int32_t)((int)(uintptr_t)(v13) - *(uint32_t *)(v12 + 8))) >> 2;
     v46 = 4;
     v47 = v21;
     if ( v21 != 0 )
@@ -569,7 +523,7 @@ LABEL_28:
   v13 = *(vox::CZipReader::Self ***)(v12 + 12);
   if ( v13 == *(vox::CZipReader::Self ***)(v12 + 16) )
   {
-    v29 = ((int)(uintptr_t)(v13) - *(uint32_t *)(v12 + 8)) >> 2;
+    v29 = ((int32_t)((int)(uintptr_t)(v13) - *(uint32_t *)(v12 + 8))) >> 2;
     v46 = 4;
     v50 = v29;
     if ( v29 != 0 )
@@ -1372,7 +1326,7 @@ LABEL_31:
   v17 = *(vox::VoxFolderArchive::Self ***)(v16 + 12);
   if ( v17 == *(vox::VoxFolderArchive::Self ***)(v16 + 16) )
   {
-    v28 = ((int)(uintptr_t)(v17) - *(uint32_t *)(v16 + 8)) >> 2;
+    v28 = ((int32_t)((int)(uintptr_t)(v17) - *(uint32_t *)(v16 + 8))) >> 2;
     v69 = 4;
     v71 = v28;
     if ( v28 != 0 )
@@ -2379,69 +2333,7 @@ int vox::FileSystemInterface::AddArchive(vox::FileSystemInterface::Self *self, c
 // ----------------------------------------------------------------------------
 int vox::FileSystemInterface::SetArchive(vox::FileSystemInterface::Self *self, const char *a2, bool a3, bool a4, bool a5)
 {
-  int v5;
-  int v6;
-  unsigned int v7;
-  void (***v8)(uint32_t, int);
-  int v9;
-  int v10;
-  unsigned int v11;
-  int v12;
-  typedef vox::FileArchive::FileRange::Self *_g4_t_v14;
-  typedef int _g4_t_CurThreadId;
-  typedef uint32_t _g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_CurThreadId)) > _g4_s1 ? (4u + sizeof(_g4_t_CurThreadId)) : _g4_s1,
-    _g4_s3 = (84u + sizeof(_g4_t_v16)) > _g4_s2 ? (84u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_CurThreadId &CurThreadId = *reinterpret_cast<_g4_t_CurThreadId *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 84u);
-
-  CurThreadId = vox::VoxThread::GetCurThreadId(v14);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  if ( a2 != nullptr )
-  {
-    v5 = *((uint32_t *)self + 2);
-    v6 = *(uint32_t *)(v5 + 8);
-    if ( (unsigned int)(*(uint32_t *)(v5 + 12) - v6) >> 2 != 0 )
-    {
-      v7 = 0;
-      do
-      {
-        v8 = *(void (****)(uint32_t, int))(v6 + 4 * v7);
-        v9 = 4 * v7;
-        if ( v8 != nullptr )
-        {
-          (**v8)((uint32_t)(uintptr_t)(v8), CurThreadId);
-          VoxFreeInternal(*(void **)(*(uint32_t *)(*((uint32_t *)self + 2) + 8) + 4 * v7));
-          v9 = 4 * v7;
-          v6 = *(uint32_t *)(*((uint32_t *)self + 2) + 8);
-        }
-        *(uint32_t *)(v6 + v9) = 0;
-        v10 = *((uint32_t *)self + 2);
-        ++v7;
-        v6 = *(uint32_t *)(v10 + 8);
-        v11 = (*(uint32_t *)(v10 + 12) - v6) >> 2;
-      }
-      while ( v7 < v11 );
-      if ( v11 != 0 )
-        *(uint32_t *)(v10 + 12) = v6;
-    }
-    vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)v16);
-    v12 = G4_VCALL<int>(self, 80, a2, a3, a4, a5, v16[0], v16[1], v16[2], a2);
-  }
-  else
-  {
-    v12 = -1;
-  }
-  vox::Mutex::Unlock((vox::FileSystemInterface::Self *)((char *)self + 12));
-  sub_BA06B0();
-  return v12;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_100c7f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

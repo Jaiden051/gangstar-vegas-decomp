@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxNativeSubDecoderMSADPCM.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_ffc430(void);
@@ -383,7 +395,7 @@ int vox::VoxNativeSubDecoderMSADPCM::Seek(int a1, int a2, uint32_t *a3)
   if ( a2 < 0 )
     v3 = a3[4];
   v4 = -1;
-  if ( v3 <= *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 24) + 4) + v13 + 8) )
+  if ( v3 <= (int32_t)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 24) + 4) + v13 + 8)) )
   {
     v15 = v3 / *(int16_t *)(*(uint32_t *)(a1 + 420) + 2);
     v5 = v15 * *(int16_t *)(a1 + 16);
@@ -547,7 +559,7 @@ LABEL_22:
         {
           v18 = (uint32_t *)(**((uint32_t **)a1 + 11) + 12 * *(uint32_t *)a4);
           v19 = *(uint32_t *)(a4 + 4) == 1;
-          *(uint32_t *)(a4 + 20) = *(uint32_t *)(*v18 + 4 * ((v18[1] - *v18) >> 2) - 4);
+          *(uint32_t *)(a4 + 20) = *(uint32_t *)(*v18 + 4 * (((int32_t)(v18[1] - *v18)) >> 2) - 4);
           if ( v19 )
 LABEL_32:
             vox::VoxNativeSubDecoder::UpdateSegmentsStates(a1);
@@ -724,7 +736,7 @@ LABEL_25:
         if ( *((uint32_t *)self + 80) == 1 )
         {
           v20 = (uint32_t *)(**((uint32_t **)self + 11) + 12 * *((uint32_t *)self + 72));
-          *((uint32_t *)self + 77) = *(uint32_t *)(*v20 + 4 * ((v20[1] - *v20) >> 2) - 4);
+          *((uint32_t *)self + 77) = *(uint32_t *)(*v20 + 4 * (((int32_t)(v20[1] - *v20)) >> 2) - 4);
         }
         vox::VoxNativeSubDecoder::UpdateSegmentsStates(self);
       }
@@ -928,7 +940,7 @@ LABEL_18:
         {
           v21 = (uint32_t *)(**((uint32_t **)a1 + 11) + 12 * *(uint32_t *)a3);
           v22 = *(uint32_t *)(a3 + 4) == 1;
-          *(uint32_t *)(a3 + 20) = *(uint32_t *)(*v21 + 4 * ((v21[1] - *v21) >> 2) - 4);
+          *(uint32_t *)(a3 + 20) = *(uint32_t *)(*v21 + 4 * (((int32_t)(v21[1] - *v21)) >> 2) - 4);
           if ( !v22 )
             goto LABEL_16;
         }
@@ -1073,7 +1085,7 @@ LABEL_21:
         if ( *((uint32_t *)self + 80) == 1 )
         {
           v21 = (uint32_t *)(**((uint32_t **)self + 11) + 12 * *((uint32_t *)self + 72));
-          *((uint32_t *)self + 77) = *(uint32_t *)(*v21 + 4 * ((v21[1] - *v21) >> 2) - 4);
+          *((uint32_t *)self + 77) = *(uint32_t *)(*v21 + 4 * (((int32_t)(v21[1] - *v21)) >> 2) - 4);
         }
         vox::VoxNativeSubDecoder::UpdateSegmentsStates(self);
       }

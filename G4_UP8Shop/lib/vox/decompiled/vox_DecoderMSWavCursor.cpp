@@ -354,7 +354,7 @@ bool vox::DecoderMSWavCursor::ValidateTrackParams(int a1, uint32_t *a2)
   sub_BA06A0();
   v2 = false;
   if ( a2[2] == 16 && a2[3] != 0 && (unsigned int)(*a2 - 1) <= 1 )
-    v2 = a2[1] > 0;
+    v2 = (int32_t)a2[1] > 0;
   v5 = v2;
   sub_BA06B0();
   return v5;
@@ -490,7 +490,7 @@ int vox::DecoderMSWavCursor::ParseFile(vox::DecoderMSWavCursor::Self *self)
               *((uint32_t *)v27 + 8) + 20,
               16);
             v4 = v27;
-            if ( src[1] < 0
+            if ( (int32_t)src[1] < 0
               || (unsigned int)((v12 = *(uint32_t *)(*((uint32_t *)v27 + 8) + 16)) + 8) > 0x18
               && (v13 = (*(int (**)(uint32_t, int, int))(**((uint32_t **)v27 + 6) + 16))(
                           *((uint32_t *)v27 + 6),
@@ -560,7 +560,7 @@ LABEL_26:
                 goto LABEL_18;
               }
             }
-            if ( src[1] < 0 )
+            if ( (int32_t)src[1] < 0 )
               goto LABEL_26;
             v28 = v20;
             v21 = (*(int (**)(uint32_t, uint32_t, int))(**((uint32_t **)v20 + 6) + 16))(
@@ -576,7 +576,7 @@ LABEL_26:
           }
           else
           {
-            if ( src[1] < 0 )
+            if ( (int32_t)src[1] < 0 )
               goto LABEL_26;
             v9 = (*(int (**)(uint32_t, uint32_t, int))(**((uint32_t **)v27 + 6) + 16))(
                    *((uint32_t *)v27 + 6),

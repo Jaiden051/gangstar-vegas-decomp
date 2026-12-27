@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "sociallib_NumberPhonebookSNSWrapper.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14280a0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14280a0(void);
+
 // ----------------------------------------------------------------------------
 // Function: sociallib::NumberPhonebookSNSWrapper::isLoggedIn  (binary VA: 0x1427a50)
 // Original: sociallib::NumberPhonebookSNSWrapper::isLoggedIn
@@ -328,173 +335,7 @@ void sociallib::NumberPhonebookSNSWrapper::getUserNames(sociallib::NumberPhonebo
 // ----------------------------------------------------------------------------
 int sociallib::NumberPhonebookSNSWrapper::sendMessageTo(sociallib::NumberPhonebookSNSWrapper::Self *self, sociallib::SNSRequestState::Self *a2)
 {
-  char BoolParam; // si
-  char *v3;
-  unsigned int v4;
-  char *v5;
-  void *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  int result;
-  void *v11;
-  void *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  void *v16;
-  typedef int _g4_t_v17;
-  typedef char _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef char _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef void *_g4_t_v23;
-  typedef uint8_t *_g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v17)) > _g4_s0 ? (12u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (19u + sizeof(_g4_t_v18)) > _g4_s1 ? (19u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v19)) > _g4_s2 ? (20u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (21u + sizeof(_g4_t_v20)) > _g4_s3 ? (21u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v21)) > _g4_s4 ? (28u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v22)) > _g4_s5 ? (32u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v23)) > _g4_s6 ? (36u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v24)) > _g4_s7 ? (40u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 19u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 21u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-
-  sociallib::SNSRequestState::getParamListSize(a2);
-  sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v21, (int)(uintptr_t)(a2));
-  sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v23, (int)(uintptr_t)(a2));
-  sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v22, (int)(uintptr_t)(a2));
-  sociallib::SNSRequestState::getParamType(a2);
-  BoolParam = sociallib::SNSRequestState::getBoolParam(a2);
-  sociallib::SNSRequestState::getParamType(a2);
-  sociallib::SNSRequestState::getIntParam(a2);
-  if ( BoolParam != 0 )
-  {
-    sociallib::SNSWrapperBase::isHtmlUnsupportedError(self, a2);
-    v12 = (void *)(v22 - 12);
-    if ( (uint32_t *)(v22 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v12);
-    }
-    v13 = (uint32_t *)(v24);
-    v14 = (uint32_t *)(v23);
-    if ( v24 != v23 )
-    {
-      do
-      {
-        v15 = (uint32_t *)(*v14 - 12);
-        if ( v15 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v14 - 4), 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v15);
-        ++v14;
-      }
-      while ( v13 != v14 );
-      v14 = (uint32_t *)(v23);
-    }
-    if ( v14 != nullptr )
-      opDelete(v14);
-    result = v21;
-    v16 = (void *)(v21 - 12);
-    if ( (uint32_t *)(v21 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v21 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      return ((g4_std::string::Rep::M_destroy(v16)), (int)0);
-    }
-  }
-  else
-  {
-    v3 = (char *)v23;
-    if ( (unsigned int)(v24 - (uint8_t *)v23) >> 2 != 0 )
-    {
-      v4 = 0;
-      do
-      {
-        v5 = &v3[4 * v4];
-        if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-          sub_19397C0(&v3[4 * v4]);
-        v18 = 32;
-        if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-        {
-          sub_19397C0(v5);
-          if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-            sub_19397C0(v5);
-        }
-        g4_std::remove_gnu_cxx_normal_iterator_2782df(&v17);
-        sub_1939370(&v17);
-        if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-          sub_19397C0(v5);
-        v19 = 40;
-        if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-        {
-          sub_19397C0(v5);
-          if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-            sub_19397C0(v5);
-        }
-        g4_std::remove_gnu_cxx_normal_iterator_2782df(&v17);
-        sub_1939370(&v17);
-        if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-          sub_19397C0(v5);
-        v20 = 41;
-        if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-        {
-          sub_19397C0(v5);
-          if ( *(int *)(*(uint32_t *)v5 - 4) >= 0 )
-            sub_19397C0(v5);
-        }
-        ++v4;
-        g4_std::remove_gnu_cxx_normal_iterator_2782df(&v17);
-        sub_1939370(&v17);
-        v3 = (char *)v23;
-      }
-      while ( v4 < (v24 - (uint8_t *)v23) >> 2 );
-    }
-    sociallib::SNSWrapperBase::requestNotSupported(self, a2);
-    v6 = (void *)(v22 - 12);
-    if ( (uint32_t *)(v22 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v6);
-    }
-    v7 = (uint32_t *)(v24);
-    v8 = (uint32_t *)(v23);
-    if ( v24 != v23 )
-    {
-      do
-      {
-        v9 = (uint32_t *)(*v8 - 12);
-        if ( v9 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v8 - 4), 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v9);
-        ++v8;
-      }
-      while ( v7 != v8 );
-      v8 = (uint32_t *)(v23);
-    }
-    if ( v8 != nullptr )
-      opDelete(v8);
-    result = v21;
-    v11 = (void *)(v21 - 12);
-    if ( (uint32_t *)(v21 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v21 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      return ((g4_std::string::Rep::M_destroy(v11)), (int)0);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14280a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

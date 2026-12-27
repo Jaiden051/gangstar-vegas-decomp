@@ -127,9 +127,9 @@ grapher::ActorProperty::Self * grapher::ActorProperty::opAssign(grapher::ActorPr
     dest = *((char **)self + 1);
     *((uint8_t *)self + 16) = *((uint8_t *)a2 + 16);
     v11 = *((uint32_t *)a2 + 2);
-    v3 = (v11 - *((uint32_t *)a2 + 1)) >> 2;
+    v3 = ((int32_t)(v11 - *((uint32_t *)a2 + 1))) >> 2;
     src = *((char **)a2 + 1);
-    if ( v3 <= (*((uint32_t *)self + 3) - (int)(uintptr_t)(dest)) >> 2 )
+    if ( v3 <= ((int32_t)(*((uint32_t *)self + 3) - (int)(uintptr_t)(dest))) >> 2 )
     {
       v17 = *((uint8_t **)self + 2);
       v12 = (v17 - (uint8_t *)(dest)) >> 2;
@@ -280,7 +280,7 @@ void grapher::ActorProperty::DeleteDefaultVariable(grapher::ActorProperty::Self 
   if ( *((uint8_t *)self + 16) != 0 )
   {
     v1 = *((unsigned int ***)self + 1);
-    if ( (*((uint32_t *)self + 2) - (int)(uintptr_t)(v1)) >> 2 == 1 )
+    if ( ((int32_t)(*((uint32_t *)self + 2) - (int)(uintptr_t)(v1))) >> 2 == 1 )
     {
       v2 = **v1;
       if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
@@ -427,7 +427,7 @@ int grapher::ActorProperty::Serialize(int a1, int a2)
   uint32_t *v5;
   uint32_t v6[8];
 
-  v6[0] = (*(uint32_t *)(a1 + 8) - *(uint32_t *)(a1 + 4)) >> 2;
+  v6[0] = ((int32_t)(*(uint32_t *)(a1 + 8) - *(uint32_t *)(a1 + 4))) >> 2;
   sub_192C9E0(a2, v6, 4);
   v2 = *(uint32_t *)(a1 + 4);
   result = *(uint32_t *)(a1 + 8) - v2;
@@ -440,7 +440,7 @@ int grapher::ActorProperty::Serialize(int a1, int a2)
       v6[0] = *v5;
       sub_192C9E0(a2, v6, 4);
       v2 = *(uint32_t *)(a1 + 4);
-      result = (*(uint32_t *)(a1 + 8) - v2) >> 2;
+      result = ((int32_t)(*(uint32_t *)(a1 + 8) - v2)) >> 2;
     }
     while ( v4 < result );
   }
@@ -513,7 +513,7 @@ int grapher::ActorProperty::SetActorName(int a1, int a2)
       {
         g4_std::string::Rep::M_destroy(v4);
       }
-      result = (*(uint32_t *)(a1 + 8) - *(uint32_t *)(a1 + 4)) >> 2;
+      result = ((int32_t)(*(uint32_t *)(a1 + 8) - *(uint32_t *)(a1 + 4))) >> 2;
     }
   }
   return result;

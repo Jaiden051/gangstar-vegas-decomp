@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpReportC.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17780d0(void);
+extern "C" void g4r_1778200(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpReportContactMgr::reserveContactPointsImpl  (binary VA: 0x1777c20)
 // Original: hkpReportContactMgr::reserveContactPointsImpl
@@ -221,73 +225,7 @@ uint32_t * hkpReportContactMgr::removeToiImpl(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int hkpReportContactMgr::addToiImpl(int *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int *a9, uint8_t *a10)
 {
-  int result;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[7];
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v14)) > _g4_s3 ? (44u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v15)) > _g4_s4 ? (48u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v16)) > _g4_s5 ? (52u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v17)) > _g4_s6 ? (56u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v18)) > _g4_s7 ? (60u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v19)) > _g4_s8 ? (64u + sizeof(_g4_t_v19)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-
-  v13[2] = 0;
-  v13[6] = (uint32_t)(uintptr_t)(a10);
-  v16 = a1;
-  v15 = 0;
-  a10[12] = 0;
-  a10[14] = 0;
-  a10[13] = 0;
-  a10[15] = 1;
-  v14 = *a9;
-  v13[0] = a2;
-  v19 = a6;
-  v13[1] = a3;
-  v13[4] = a7;
-  v13[5] = a8;
-  v17 = a4;
-  v18 = a5;
-  v12 = a1[5];
-  v11 = a1[4];
-  hkpWorldCallbackUtil::fireContactPointAdded(a1[3], (int)(uintptr_t)(v13));
-  if ( *(uint16_t *)(v11 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointAddedInternal(v11, v13);
-  if ( *(uint16_t *)(v12 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointAddedInternal(v12, v13);
-  result = v15;
-  if ( v15 == 1 )
-  {
-    G4_VCALL<void>(a1, 40, *(uint32_t *)(a5 + 4), a10);
-    return v15;
-  }
-  else
-  {
-    *a9 = v14;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17780d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)(uintptr_t)a9, (uint32_t)(uintptr_t)a10);
 }
 
 // ----------------------------------------------------------------------------
@@ -296,138 +234,7 @@ int hkpReportContactMgr::addToiImpl(int *a1, int a2, int a3, int a4, int a5, int
 // ----------------------------------------------------------------------------
 int hkpReportContactMgr::addContactPointImpl(int a1, int a2, int a3, int a4, int a5, int a6, float *a7)
 {
-  float *v7;
-  int v8;
-  float v9; // xmm3_4
-  float v10; // xmm2_4
-  float v11; // xmm7_4
-  float v12; // xmm4_4
-  float v13; // xmm0_4
-  float v14; // xmm3_4
-  int v15;
-  int16_t v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef float *_g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef float *_g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef float _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v21)) > _g4_s3 ? (24u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v22)) > _g4_s4 ? (28u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v23)) > _g4_s5 ? (32u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v24)) > _g4_s6 ? (36u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v25)) > _g4_s7 ? (40u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v26)) > _g4_s8 ? (44u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v27)) > _g4_s9 ? (48u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v28)) > _g4_s10 ? (52u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v29)) > _g4_s11 ? (56u + sizeof(_g4_t_v29)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v30)) > _g4_s12 ? (60u + sizeof(_g4_t_v30)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v31)) > _g4_s13 ? (64u + sizeof(_g4_t_v31)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v32)) > _g4_s14 ? (68u + sizeof(_g4_t_v32)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v33)) > _g4_s15 ? (72u + sizeof(_g4_t_v33)) : _g4_s15,
-    _g4_s17 = (76u + sizeof(_g4_t_v34)) > _g4_s16 ? (76u + sizeof(_g4_t_v34)) : _g4_s16,
-    _g4_s18 = (80u + sizeof(_g4_t_v35)) > _g4_s17 ? (80u + sizeof(_g4_t_v35)) : _g4_s17,
-    _g4_s19 = (84u + sizeof(_g4_t_v36)) > _g4_s18 ? (84u + sizeof(_g4_t_v36)) : _g4_s18,
-    _g4_s20 = (88u + sizeof(_g4_t_v37)) > _g4_s19 ? (88u + sizeof(_g4_t_v37)) : _g4_s19,
-    _g4_s21 = (92u + sizeof(_g4_t_v38)) > _g4_s20 ? (92u + sizeof(_g4_t_v38)) : _g4_s20
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s21];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 68u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 72u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 76u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 80u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 84u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 88u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 92u);
-
-  v7 = *(float **)(a1 + 16);
-  v8 = *(uint32_t *)(a1 + 20);
-  v9 = a7[1] - *(float *)(v8 + 324);
-  v10 = *a7 - *(float *)(v8 + 320);
-  v11 = *a7 - v7[80];
-  v12 = a7[2];
-  v22 = a7[1] - v7[81];
-  v13 = (float)((float)((float)((float)((float)(*(float *)(v8 + 452) * (float)(v12 - *(float *)(v8 + 328)))
-                                      - (float)(*(float *)(v8 + 456) * v9))
-                              + *(float *)(v8 + 432))
-                      - (float)((float)((float)(v7[113] * (float)(v12 - v7[82])) - (float)(v22 * v7[114])) + v7[108]))
-              * a7[4])
-      + (float)((float)((float)((float)((float)(*(float *)(v8 + 456) * v10)
-                                      - (float)((float)(v12 - *(float *)(v8 + 328)) * *(float *)(v8 + 448)))
-                              + *(float *)(v8 + 436))
-                      - (float)((float)((float)(v7[114] * v11) - (float)((float)(v12 - v7[82]) * v7[112])) + v7[109]))
-              * a7[5]);
-  v14 = (float)((float)((float)((float)(v9 * *(float *)(v8 + 448)) - (float)(v10 * *(float *)(v8 + 452)))
-                      + *(float *)(v8 + 440))
-              - (float)((float)((float)(v22 * v7[112]) - (float)(v11 * v7[113])) + v7[110]))
-      * a7[6];
-  v23 = a2;
-  v27 = a7;
-  v24 = a3;
-  v28 = a6;
-  v34 = a5;
-  v15 = *(uint32_t *)(a1 + 8);
-  v33 = a4;
-  v16 = 0;
-  v25 = 1;
-  v29 = 0;
-  v32 = a1;
-  v30 = v13 + v14;
-  v31 = 0;
-  LOWORD(v35) = 0;
-  if ( v15 == 0 )
-    v16 = *(uint16_t *)(a1 + 18);
-  v21 = v7;
-  HIWORD(v35) = v16;
-  hkpWorldCallbackUtil::fireContactPointAdded(*(uint32_t *)(a1 + 12), (int)(uintptr_t)(&v23));
-  if ( *((uint16_t *)v21 + 258) != 0 )
-    hkpEntityCallbackUtil::fireContactPointAddedInternal(v21, &v23);
-  if ( *(uint16_t *)(v8 + 516) != 0 )
-    hkpEntityCallbackUtil::fireContactPointAddedInternal(v8, &v23);
-  if ( v31 == 1 )
-  {
-    G4_VCALL<void>(a1, 28, 0, *(uint32_t *)(a5 + 4), v18, v19, v20, v21, &v23, v23, v24, v25, v26, v27, v28, v29, COERCE_FLOAT(LODWORD(v30)), 1, v32, v33, v34, v35, v36, v37, v38);
-    return -1;
-  }
-  else
-  {
-    *(uint16_t *)(a1 + 24) = HIWORD(v35);
-    return 0;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1778200)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------

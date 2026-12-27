@@ -1,6 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpEntity.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1731a00(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1731860(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1731860(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpEntity::getMotionState  (binary VA: 0x1731670)
 // Original: hkpEntity::getMotionState
@@ -16,44 +26,7 @@ int hkpEntity::getMotionState()
 // ----------------------------------------------------------------------------
 void hkpEntity::Construct(hkpEntity::Self *self, const hkpShape::Self *a2)
 {
-  hkpWorldObject::Construct(self, a2, 1);
-  *((uint32_t *)self + 35) = 1056964608;
-  *((uint32_t *)self + 36) = 1053609165;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209EF88);
-  *((uint16_t *)self + 69) = 0;
-  *((uint32_t *)self + 42) = 0;
-  *((uint16_t *)self + 86) = 0;
-  *((uint16_t *)self + 87) = 0x8000;
-  *((uint32_t *)self + 44) = 0;
-  *((uint32_t *)self + 45) = 0;
-  *((uint32_t *)self + 46) = 0x80000000;
-  *((uint32_t *)self + 47) = 0;
-  *((uint32_t *)self + 48) = 0;
-  *((uint32_t *)self + 49) = 0x80000000;
-  *((uint32_t *)self + 53) = 0;
-  *((uint16_t *)self + 108) = 0;
-  *((uint8_t *)self + 218) = 3;
-  *((uint8_t *)self + 219) = 1;
-  hkpMotion::Construct((hkpEntity::Self *)((char *)self + 224));
-  *((uint32_t *)self + 126) = 0;
-  *((uint32_t *)self + 128) = 0;
-  *((uint32_t *)self + 56) = ((uint32_t)(uintptr_t)&off_209EA08);
-  *((uint16_t *)self + 258) = 0;
-  *((uint16_t *)self + 259) = 0x8000;
-  *((uint32_t *)self + 130) = 0;
-  *((uint16_t *)self + 262) = 0;
-  *((uint16_t *)self + 263) = 0x8000;
-  *((uint32_t *)self + 132) = 0;
-  *((uint16_t *)self + 82) = -1;
-  *((uint32_t *)self + 50) = 0;
-  *((uint32_t *)self + 133) = 0;
-  *((uint32_t *)self + 37) = 0;
-  *((uint32_t *)self + 52) = -1;
-  *((uint32_t *)self + 40) = 0;
-  *((uint8_t *)self + 205) = 0;
-  *((uint32_t *)self + 39) = 0;
-  *((uint32_t *)self + 38) = 1065353216;
-  *((uint32_t *)self + 134) = -1;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1731860)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -66,83 +39,7 @@ void hkpEntity::Construct(hkpEntity::Self *self, const hkpShape::Self *a2)
 // Alternative name is '_ZN9hkpEntityC1E24hkFinishLoadedObjectFlag'
 void (**hkpEntity::Construct(int a1, int a2))(hkpKeyframedRigidMotion::Self * self)
 {
-  void (**result)(hkpKeyframedRigidMotion::Self *);
-  bool v3; // cc
-
-  hkpWorldObject::Construct(a1, a2);
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209EF88);
-  *(uint16_t *)(a1 + 172) = 0;
-  *(uint16_t *)(a1 + 174) = 0x8000;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0x80000000;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0x80000000;
-  *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_209F268);
-  if ( a2 != 0 )
-  {
-    *(uint16_t *)(a1 + 510) = 16256;
-    result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209EA08));
-    v3 = *(uint8_t *)(a1 + 232) <= 7u;
-    *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_209EA08);
-    *(uint32_t *)(a1 + 512) = 0;
-    *(uint16_t *)(a1 + 516) = 0;
-    *(uint16_t *)(a1 + 518) = 0x8000;
-    *(uint32_t *)(a1 + 520) = 0;
-    *(uint16_t *)(a1 + 524) = 0;
-    *(uint16_t *)(a1 + 526) = 0x8000;
-    if ( v3 )
-    {
-      result = (void (**)(hkpKeyframedRigidMotion::Self *))((char *)dword_20B9FF4
-                                                                    + (uint32_t)jpt_1731B09[*(uint8_t *)(a1 + 232)]);
-      switch ( *(uint8_t *)(a1 + 232) )
-      {
-        case 0:
-        case 1:
-          return result;
-        case 2:
-          result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A0408));
-          *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_20A0408);
-          break;
-        case 3:
-          result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A0168));
-          *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_20A0168);
-          break;
-        case 4:
-          result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209FB68));
-          *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_209FB68);
-          break;
-        case 5:
-          result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A06A8));
-          *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_20A06A8);
-          break;
-        case 6:
-          result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209EEE8));
-          *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_209EEE8);
-          break;
-        case 7:
-          result = (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209F728));
-          *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_209F728);
-          break;
-        default:
-          abort();
-      }
-    }
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 512) = 0;
-    *(uint16_t *)(a1 + 516) = 0;
-    *(uint32_t *)(a1 + 224) = ((uint32_t)(uintptr_t)&off_209EA08);
-    *(uint16_t *)(a1 + 518) = 0x8000;
-    *(uint32_t *)(a1 + 520) = 0;
-    *(uint16_t *)(a1 + 524) = 0;
-    *(uint16_t *)(a1 + 526) = 0x8000;
-    return (void (**)(hkpKeyframedRigidMotion::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209EA08));
-  }
-  return result;
+  return reinterpret_cast<decltype(hkpEntity::Construct(a1, a2))>(reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1731a00)((uint32_t)a1, (uint32_t)a2));
 }
 // ----------------------------------------------------------------------------
 // Function: hkpEntity::updateCachedAabb  (binary VA: 0x1731bf0)
@@ -1149,7 +1046,7 @@ void hkpEntity::deactivate(hkpEntity::Self *self)
         *(uint32_t *)(v6 + 492) = 2139095022;
         v1 = *((uint32_t *)self + 50);
       }
-      while ( *(uint32_t *)(v1 + 80) > v5 );
+      while ( (int32_t)*(uint32_t *)(v1 + 80) > v5 );
     }
     hkpWorldOperationUtil::markIslandInactive(*((hkpWorldOperationUtil::Self **)self + 2), (hkpWorld::Self *)v1, v7);
   }
@@ -1307,7 +1204,7 @@ int hkpEntity::getAllConstraints(hkpEntity::Self *a1, int *a2)
   v7 = v6;
   v8 = a1;
   v9 = 4 * v7;
-  for ( result = 0; *((uint32_t *)a1 + 45) > result; v9 += 4 )
+  for ( result = 0; (int32_t)(*((uint32_t *)a1 + 45)) > result; v9 += 4 )
   {
     v11 = *(uint32_t *)(*((uint32_t *)v8 + 44) + 4 * result++);
     *(uint32_t *)(*a2 + v9) = v11;

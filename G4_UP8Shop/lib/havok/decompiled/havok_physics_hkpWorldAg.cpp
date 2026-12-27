@@ -218,7 +218,7 @@ int hkpWorldAgentUtil::invalidateTim(int a1, uint32_t *a2)
   int v3;
   int result;
 
-  for ( i = 0; *(uint32_t *)(a1 + 100) > i; result = hkAgentNnMachine_InvalidateTimInAgent(v3, a2) )
+  for ( i = 0; (int32_t)*(uint32_t *)(a1 + 100) > i; result = hkAgentNnMachine_InvalidateTimInAgent(v3, a2) )
     v3 = *(uint32_t *)(*(uint32_t *)(a1 + 96) + 8 * i++);
   return result;
 }

@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorCompareBool.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13a1880(void);
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorCompareBool::Destroy  (binary VA: 0x139fe80)
 // Original: grapher::ActorCompareBool::~ActorCompareBool
@@ -207,20 +211,7 @@ void (**grapher::ActorCompareBool::ActorCompareBool(
 // ----------------------------------------------------------------------------
 void grapher::ActorCompareBool::Event(grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6)
 {
-  grapher::ActorVariable::Self *Variable;
-  char v7; // bp
-  grapher::ActorVariable::Self *v8;
-
-  if ( a5 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
-    v7 = sub_837730((int)(uintptr_t)(self), Variable, a6, 0, 0, 0, 0, 0, 0, 0);
-    v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 1);
-    if ( v7 == (uint8_t)sub_837730((int)(uintptr_t)(self), v8, a6, 0, 0, 0, 0, 0, 0, 0) )
-      grapher::ActorBase::FireEvent(self, 1, a6);
-    else
-      grapher::ActorBase::FireEvent(self, 2, a6);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a1880)((uint32_t)(uintptr_t)self, (uint32_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 

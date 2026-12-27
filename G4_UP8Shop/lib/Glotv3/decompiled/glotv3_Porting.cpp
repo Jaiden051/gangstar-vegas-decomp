@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_Porting.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_131c190(void);
+
 // ----------------------------------------------------------------------------
 // Function: glotv3::Porting::Encrypt  (binary VA: 0x131bd20)
 // Original: glotv3::Porting::Encrypt
@@ -27,127 +31,7 @@ int glotv3::Porting::Decrypt(int a1, int a2)
 // ----------------------------------------------------------------------------
 int glotv3::Porting::EncryptXXTEAEncodeBase64(glwebtools::Codec::Self **a1, uint32_t *a2)
 {
-  glwebtools::Codec::Self **v2;
-  glotv3::TrackingManager::Self *v3;
-  unsigned int GGID;
-  volatile int32_t *v5;
-  char *v6;
-  int v7;
-  glwebtools::Codec::Self *v8;
-  int v9;
-  glwebtools::Codec::Self *v10;
-  int v11;
-  __m128d v13;
-  __m128d v14;
-  int v15;
-  typedef unsigned int _g4_t_v16;
-  typedef const unsigned int *_g4_t_v17;
-  typedef unsigned int _g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef unsigned int _g4_t_EncryptedXXTEADataSize;
-  typedef uint32_t *_g4_t_v21;
-  typedef glotv3::TrackingManager::Self *_g4_t_v22;
-  typedef volatile int32_t *_g4_t_v23;
-  typedef unsigned int _g4_t_v24[7];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v17)) > _g4_s1 ? (20u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v18)) > _g4_s2 ? (32u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v19)) > _g4_s3 ? (36u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_EncryptedXXTEADataSize)) > _g4_s4 ? (40u + sizeof(_g4_t_EncryptedXXTEADataSize)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v21)) > _g4_s5 ? (44u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v22)) > _g4_s6 ? (56u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v23)) > _g4_s7 ? (60u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v24)) > _g4_s8 ? (64u + sizeof(_g4_t_v24)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_EncryptedXXTEADataSize &EncryptedXXTEADataSize = *reinterpret_cast<_g4_t_EncryptedXXTEADataSize *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 56u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 60u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 64u);
-
-  v24[6] = (unsigned int)(uintptr_t)(&a1);
-  v2 = a1;
-  v21 = a2;
-  if ( *((uint32_t *)*a1 - 3) == 0 )
-  {
-    v11 = 1;
-    g4_std::string::clear(a2, 0, *(uint32_t *)(*a2 - 12), 0);
-    return v11;
-  }
-  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&v22);
-  v3 = v22;
-  if ( v22 == nullptr )
-  {
-    __assert2(
-      "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-      653,
-      "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Track"
-      "ingManager, typename boost::detail::sp_member_access<T>::type = glotv3::TrackingManager::Self*]",
-      "px != 0");
-    v3 = v22;
-  }
-  GGID = glotv3::TrackingManager::GetGGID(v3);
-  v5 = v23;
-  if ( v23 != nullptr && __sync_fetch_and_add(v23 + 1, 0xFFFFFFFF) == 1 )
-  {
-    v18 = GGID;
-    G4_VCALL<void>(v5, 8);
-    GGID = v18;
-    if ( __sync_fetch_and_add(v5 + 2, 0xFFFFFFFF) == 1 )
-    {
-      G4_VCALL<void>(v5, 12);
-      GGID = v18;
-    }
-  }
-  v24[0] = GGID;
-  v6 = nullptr;
-  v24[1] = GGID * GGID;
-  v7 = ~GGID;
-  v24[3] = 4242 * GGID;
-  v8 = *v2;
-  v24[2] = v7;
-  EncryptedXXTEADataSize = (unsigned int)(uintptr_t)(glwebtools::Codec::GetEncryptedXXTEADataSize(*((glwebtools::Codec::Self **)v8 - 3), v16));
-  v9 = 0;
-  if ( EncryptedXXTEADataSize != 0 )
-  {
-    v9 = opNew(EncryptedXXTEADataSize);
-    v6 = (char *)v9;
-  }
-  v19 = &v6[EncryptedXXTEADataSize - v9];
-  memset(v6, 0, (size_t)v19);
-  v10 = *v2;
-  v11 = 0;
-  if ( (uint8_t)glwebtools::Codec::EncryptXXTEA(v10, *((uint32_t *)v10 - 3), v6, v19, (unsigned int)(uintptr_t)(v24), v17) != 0 )
-  {
-    g4_std::string::clear(v21, 0, *(uint32_t *)(*v21 - 12), 0);
-    v13 = g4_to_m128d(0);
-    g4_m128_lane_ref<double>(v13, 0) = (double)EncryptedXXTEADataSize * 1.4;
-    v14 = _mm_cmple_pd(G4_BITCAST<__m128d>(xmmword_1C7C210), v13);
-    sub_1939B80(
-      v21,
-      _mm_cvtsi128_si32(
-        _mm_xor_si128(
-          _mm_cvttpd_epi32(_mm_sub_pd(v13, _mm_and_pd(G4_BITCAST<__m128d>(xmmword_1C7C210), v14))),
-          _mm_slli_epi32(G4_BITCAST<__m128i>(v14), 0x1Fu))));
-    v15 = glwebtools::Codec::EncodeBase64(v6, v19, v21, 0);
-    LOBYTE(v15) = (uint8_t)v15 != 0;
-    v11 = v15;
-    if ( v6 == nullptr )
-      return v11;
-  }
-  else if ( v6 == nullptr )
-  {
-    return v11;
-  }
-  opDelete(v6);
-  return v11;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_131c190)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -463,7 +347,7 @@ LABEL_57:
     if ( v61 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v36);
     v37 = v58 - 3;
-    if ( v58 - 3 != dword_213B808 && __sync_fetch_and_add(v58 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v58 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v58 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v37);
     goto LABEL_38;
   }
@@ -571,7 +455,7 @@ LABEL_47:
   if ( v63 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v63 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy((void *)v39);
   v40 = v59 - 3;
-  if ( v59 - 3 != dword_213B808 && __sync_fetch_and_add(v59 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v59 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v59 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v40);
 LABEL_53:
   g4_std::string::construct_copy(v48, v50 + 20);
@@ -1666,7 +1550,7 @@ LABEL_84:
         v80 = v32;
         g4_std::string::assign_str(v77, &v80);
         v33 = v80 - 3;
-        if ( v80 - 3 != dword_213B808 && __sync_fetch_and_add(v80 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v80 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v80 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v33);
         v34 = v20 + 1;
         v35 = &dword_213B814;
@@ -1696,7 +1580,7 @@ LABEL_84:
         v81 = v35;
         g4_std::string::assign_str(v78, &v81);
         v36 = v81 - 3;
-        if ( v81 - 3 != dword_213B808 && __sync_fetch_and_add(v81 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v81 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v81 - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v36);
       }
       else
@@ -1773,7 +1657,7 @@ LABEL_74:
     if ( v82 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v82 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v44);
     v45 = v79 - 3;
-    if ( v79 - 3 != dword_213B808 && __sync_fetch_and_add(v79 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v79 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v79 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v45);
 LABEL_80:
     g4_std::string::assign_str(v60 + 20, v78);
@@ -1801,7 +1685,7 @@ LABEL_25:
     result = v56;
   }
   v11 = v75 - 3;
-  if ( v75 - 3 != dword_213B808 && __sync_fetch_and_add(v75 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v75 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v75 - 1, 0xFFFFFFFF) <= 0 )
   {
     v57 = result;
     g4_std::string::Rep::M_destroy(v11);

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpAngular.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_182b8d0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpAngularDashpotAction::staticClass  (binary VA: 0x1823c30)
 // Original: hkpAngularDashpotAction::staticClass
@@ -16,157 +21,7 @@ void * hkpAngularDashpotAction::staticClass()
 // ----------------------------------------------------------------------------
 int hkpAngularDashpotAction::applyAction(int a1, int a2)
 {
-  float *v2;
-  float v3; // xmm0_4
-  int v4;
-  int v5;
-  float v6; // xmm2_4
-  float v7; // xmm4_4
-  float v8; // xmm7_4
-  float v9; // xmm3_4
-  float v10; // xmm6_4
-  float v11; // xmm1_4
-  float v12; // xmm5_4
-  float v13; // xmm0_4
-  float v14; // xmm4_4
-  float v15; // xmm7_4
-  float v16; // xmm2_4
-  float v17; // xmm7_4
-  float v18; // xmm1_4
-  float v19; // xmm5_4
-  float v20; // xmm1_4
-  float v21; // xmm3_4
-  float v22; // xmm4_4
-  float v23; // xmm2_4
-  float v24; // xmm3_4
-  float v25; // xmm7_4
-  float v26; // xmm6_4
-  float v27; // xmm4_4
-  float v28; // xmm1_4
-  float v29; // xmm0_4
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef float _g4_t_v35;
-  typedef float _g4_t_v36;
-  typedef float _g4_t_v37;
-  typedef float _g4_t_v38;
-  typedef float _g4_t_v39;
-  typedef float _g4_t_v40;
-  typedef float _g4_t_v41;
-  typedef float _g4_t_v42;
-  typedef float _g4_t_v43;
-  typedef float _g4_t_v44;
-  typedef float _g4_t_v45;
-  typedef float _g4_t_v46;
-  typedef int *_g4_t_v47;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v31)) > _g4_s0 ? (4u + sizeof(_g4_t_v31)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v32)) > _g4_s1 ? (8u + sizeof(_g4_t_v32)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v33)) > _g4_s2 ? (12u + sizeof(_g4_t_v33)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v34)) > _g4_s3 ? (16u + sizeof(_g4_t_v34)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v35)) > _g4_s4 ? (28u + sizeof(_g4_t_v35)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v36)) > _g4_s5 ? (32u + sizeof(_g4_t_v36)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v37)) > _g4_s6 ? (36u + sizeof(_g4_t_v37)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v38)) > _g4_s7 ? (40u + sizeof(_g4_t_v38)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v39)) > _g4_s8 ? (44u + sizeof(_g4_t_v39)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v40)) > _g4_s9 ? (48u + sizeof(_g4_t_v40)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v41)) > _g4_s10 ? (52u + sizeof(_g4_t_v41)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v42)) > _g4_s11 ? (56u + sizeof(_g4_t_v42)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v43)) > _g4_s12 ? (60u + sizeof(_g4_t_v43)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v44)) > _g4_s13 ? (64u + sizeof(_g4_t_v44)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v45)) > _g4_s14 ? (68u + sizeof(_g4_t_v45)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v46)) > _g4_s15 ? (72u + sizeof(_g4_t_v46)) : _g4_s15,
-    _g4_s17 = (84u + sizeof(_g4_t_v47)) > _g4_s16 ? (84u + sizeof(_g4_t_v47)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 28u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 32u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 36u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 40u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 44u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 48u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 52u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 56u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 60u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 64u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 68u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 72u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 84u);
-
-  v47 = &a1;
-  v2 = (float *)a1;
-  v3 = *(float *)(a1 + 36);
-  v4 = *(uint32_t *)(a1 + 28);
-  v5 = *(uint32_t *)(a1 + 24);
-  v6 = *(float *)(v4 + 356);
-  v7 = *(float *)(v4 + 352);
-  v8 = *(float *)(v4 + 364);
-  v37 = 200.0 * *(float *)(a2 + 8);
-  v9 = (float)(*(float *)(a1 + 44) * v8)
-     - (float)((float)((float)(*(float *)(a1 + 32) * v7) + (float)(v6 * v3))
-             + (float)(*(float *)(v4 + 360) * *(float *)(a1 + 40)));
-  v10 = -(float)((float)((float)((float)(v2[10] * v6) - (float)(*(float *)(v4 + 360) * v3)) + (float)(v2[8] * v8))
-               + (float)(v2[11] * v7));
-  v11 = -(float)((float)((float)((float)(*(float *)(v4 + 360) * v2[8]) - (float)(v2[10] * v7)) + (float)(v8 * v3))
-               + (float)(v2[11] * v6));
-  v34 = a1;
-  v12 = *(float *)(v5 + 356);
-  v13 = -(float)((float)((float)((float)(v3 * v7) - (float)(v6 * *(float *)(a1 + 32)))
-                       + (float)(v8 * *(float *)(a1 + 40)))
-               + (float)(*(float *)(v4 + 360) * *(float *)(a1 + 44)));
-  v14 = (float)(*(float *)(v5 + 352) * v10) + (float)(v11 * v12);
-  v15 = *(float *)(v5 + 352) * v13;
-  v39 = (float)((float)((float)(v13 * v12) - (float)(*(float *)(v5 + 360) * v11)) + (float)(*(float *)(v5 + 364) * v10))
-      + (float)(*(float *)(v5 + 352) * v9);
-  v16 = (float)((float)(*(float *)(v5 + 360) * v10) - v15) + (float)(*(float *)(v5 + 364) * v11);
-  v17 = v9 * v12;
-  v18 = (float)(v11 * *(float *)(v5 + 352)) - (float)(v12 * v10);
-  v19 = *(float *)(v5 + 448) - *(float *)(v4 + 448);
-  v35 = *(float *)(v5 + 460) - *(float *)(v4 + 460);
-  v40 = v16 + v17;
-  v20 = (float)(v18 + (float)(*(float *)(v5 + 364) * v13)) + (float)(*(float *)(v5 + 360) * v9);
-  v21 = (float)(v9 * *(float *)(v5 + 364)) - (float)(v14 + (float)(v13 * *(float *)(v5 + 360)));
-  v22 = *(float *)(v5 + 452) - *(float *)(v4 + 452);
-  v23 = *(float *)(v5 + 456) - *(float *)(v4 + 456);
-  v41 = v20;
-  v42 = v21;
-  v36 = v22;
-  hkQuaternionf::getAngleSr((hkQuaternionf::Self *)&v38, (int)(uintptr_t)(&v39));
-  if ( v38 <= 0.001f )
-  {
-    v27 = 0.0;
-    v26 = 0.0;
-    v25 = 0.0;
-    v24 = 0.0;
-  }
-  else
-  {
-    v24 = v39 * v38;
-    v25 = v40 * v38;
-    v26 = v41 * v38;
-    v27 = v38 * v42;
-  }
-  v28 = *(float *)(v34 + 48) * v37;
-  v29 = v37 * *(float *)(v34 + 52);
-  v43 = (float)(v24 * v28) + (float)(v19 * v29);
-  v44 = (float)(v25 * v28) + (float)(v36 * v29);
-  v45 = (float)(v26 * v28) + (float)(v23 * v29);
-  v46 = (float)(v28 * v27) + (float)(v29 * v35);
-  hkpEntity::activate((hkpEntity::Self *)v4);
-  G4_VCALL<void>(v4 + 224, 104, &v43, v31, v32, v33, v34, COERCE_FLOAT(LODWORD(v19)), COERCE_FLOAT(LODWORD(v23)), COERCE_FLOAT(LODWORD(v35)), COERCE_FLOAT(LODWORD(v36)), COERCE_FLOAT(LODWORD(v37)), COERCE_FLOAT(LODWORD(v38)), COERCE_FLOAT(LODWORD(v39)), COERCE_FLOAT(LODWORD(v40)), COERCE_FLOAT(LODWORD(v41)), COERCE_FLOAT(LODWORD(v42)));
-  v43 = -v43;
-  v44 = -v44;
-  v45 = -v45;
-  v46 = -v46;
-  hkpEntity::activate((hkpEntity::Self *)v5);
-  return G4_VCALL<int>(v5 + 224, 104, &v43);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_182b8d0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

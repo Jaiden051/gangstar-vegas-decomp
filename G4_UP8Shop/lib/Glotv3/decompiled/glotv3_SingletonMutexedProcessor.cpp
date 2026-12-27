@@ -1,6 +1,21 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glotv3_SingletonMutexedProcessor.h"
 
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13583e0(void);
+extern "C" void g4r_1359350(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13583e0(void);
+extern "C" void g4r_1359350(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_134eb60(void);
@@ -43,8 +58,6 @@ int glotv3::SingletonMutexedProcessor::RemoveEmptyAsyncs(const char **self)
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v7,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -459,8 +472,6 @@ int * glotv3::SingletonMutexedProcessor::GetEventDescriptor(glotv3::SingletonMut
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v12,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -2354,8 +2365,6 @@ glotv3::SingletonMutexedProcessor::Self *glotv3::SingletonMutexedProcessor::Fini
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v40,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -2465,8 +2474,6 @@ LABEL_12:
     if ( v9 != 0 )
     {
       boost::lock_error::Construct(
-        v10,
-        (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
         (boost::lock_error::Self *)v42,
         v9,
         "boost: mutex lock failed in pthread_mutex_lock");
@@ -2512,8 +2519,6 @@ LABEL_12:
     if ( v15 != 0 )
     {
       boost::lock_error::Construct(
-        v16,
-        (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
         (boost::lock_error::Self *)v44,
         v15,
         "boost: mutex lock failed in pthread_mutex_lock");
@@ -2763,8 +2768,6 @@ glotv3::SingletonMutexedProcessor::Self *glotv3::SingletonMutexedProcessor::TryT
           if ( v11 != 0 )
           {
             boost::lock_error::Construct(
-              v12,
-              (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
               (boost::lock_error::Self *)v55,
               v11,
               "boost: mutex lock failed in pthread_mutex_lock");
@@ -2816,8 +2819,6 @@ glotv3::SingletonMutexedProcessor::Self *glotv3::SingletonMutexedProcessor::TryT
           if ( v15 != 0 )
           {
             boost::lock_error::Construct(
-              v16,
-              (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
               (boost::lock_error::Self *)v57,
               v15,
               "boost: mutex lock failed in pthread_mutex_lock");
@@ -2864,8 +2865,6 @@ glotv3::SingletonMutexedProcessor::Self *glotv3::SingletonMutexedProcessor::TryT
           if ( v21 != 0 )
           {
             boost::lock_error::Construct(
-              v22,
-              (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
               (boost::lock_error::Self *)v59,
               v21,
               "boost: mutex lock failed in pthread_mutex_lock");
@@ -3025,8 +3024,6 @@ void glotv3::SingletonMutexedProcessor::PurgeBufferQueue(glotv3::SingletonMutexe
     if ( v2 != 0 )
     {
       boost::lock_error::Construct(
-        v3,
-        (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
         (boost::lock_error::Self *)v13,
         v2,
         "boost: mutex lock failed in pthread_mutex_lock");
@@ -3685,672 +3682,7 @@ LABEL_16:
 // ============================================================================
 void glotv3::SingletonMutexedProcessor::Transmit(glotv3::SingletonMutexedProcessor::Self *a1, glotv3::EventList::Self **a2)
 {
-  glotv3::EventList::Self *v2;
-  glotv3::EventList::Self *v3;
-  uint32_t *Events;
-  uint32_t *v5;
-  int v6;
-  volatile int32_t *v7;
-  int v8;
-  glotv3::EventList::Self *v9;
-  uint8_t *v10;
-  char *v11;
-  uint32_t *v12;
-  int v13;
-  glotv3::EventList::Self *v14;
-  glotv3::EventList::Self *v15;
-  int v16;
-  unsigned int v17;
-  uint8_t *v18;
-  char v19;
-  int v20;
-  uint32_t *i;
-  bool v22;
-  const char *v23;
-  const char *v24;
-  int v25;
-  uint8_t *v26;
-  const char *v27;
-  unsigned int v28;
-  const char *v29;
-  int Member;
-  uint8_t *v31;
-  const char *v32;
-  int v33;
-  uint32_t *v34;
-  unsigned int v35;
-  int v36;
-  int v37;
-  uint8_t *v38;
-  unsigned int v39;
-  const char *v40;
-  int v41;
-  char **v42;
-  int v43;
-  int v44;
-  int v45;
-  typedef uint32_t *_g4_t_obj;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef glotv3::SingletonMutexedProcessor::Self *_g4_t_v49;
-  typedef glotv3::SingletonMutexedProcessor::Self *_g4_t_v50;
-  typedef unsigned int _g4_t_v51;
-  typedef int *_g4_t_v52;
-  typedef unsigned int _g4_t_v53;
-  typedef unsigned int _g4_t_v54;
-  typedef int *_g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef uint32_t _g4_t_v58[4];
-  typedef int _g4_t_v59[4];
-  typedef int _g4_t_v60[4];
-  typedef uint32_t _g4_t_v61[3];
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef char _g4_t_v64[4];
-  typedef char _g4_t_v65[4];
-  typedef char _g4_t_v66[4];
-  typedef char _g4_t_v67[4];
-  typedef char _g4_t_v68[4];
-  typedef char _g4_t_v69[4];
-  typedef char _g4_t_v70[4];
-  typedef int _g4_t_v71;
-  typedef volatile int32_t *_g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef volatile int32_t *_g4_t_v74;
-  typedef int _g4_t_v75;
-  typedef volatile int32_t *_g4_t_v76;
-  typedef int _g4_t_v77;
-  typedef volatile int32_t *_g4_t_v78;
-  typedef void *_g4_t_v79;
-  typedef uint8_t *_g4_t_v80;
-  typedef int _g4_t_v81;
-  typedef uint8_t _g4_t_v82[8];
-  typedef uint32_t _g4_t_v83[11];
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (0u + sizeof(_g4_t_obj)) > _g4_s0 ? (0u + sizeof(_g4_t_obj)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v47)) > _g4_s1 ? (12u + sizeof(_g4_t_v47)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v48)) > _g4_s2 ? (12u + sizeof(_g4_t_v48)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v49)) > _g4_s3 ? (16u + sizeof(_g4_t_v49)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v50)) > _g4_s4 ? (16u + sizeof(_g4_t_v50)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v51)) > _g4_s5 ? (20u + sizeof(_g4_t_v51)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v52)) > _g4_s6 ? (24u + sizeof(_g4_t_v52)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v53)) > _g4_s7 ? (28u + sizeof(_g4_t_v53)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v54)) > _g4_s8 ? (28u + sizeof(_g4_t_v54)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v55)) > _g4_s9 ? (32u + sizeof(_g4_t_v55)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v56)) > _g4_s10 ? (32u + sizeof(_g4_t_v56)) : _g4_s10,
-    _g4_s12 = (54u + sizeof(_g4_t_v57)) > _g4_s11 ? (54u + sizeof(_g4_t_v57)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v58)) > _g4_s12 ? (56u + sizeof(_g4_t_v58)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v59)) > _g4_s13 ? (72u + sizeof(_g4_t_v59)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v60)) > _g4_s14 ? (88u + sizeof(_g4_t_v60)) : _g4_s14,
-    _g4_s16 = (104u + sizeof(_g4_t_v61)) > _g4_s15 ? (104u + sizeof(_g4_t_v61)) : _g4_s15,
-    _g4_s17 = (116u + sizeof(_g4_t_v62)) > _g4_s16 ? (116u + sizeof(_g4_t_v62)) : _g4_s16,
-    _g4_s18 = (120u + sizeof(_g4_t_v63)) > _g4_s17 ? (120u + sizeof(_g4_t_v63)) : _g4_s17,
-    _g4_s19 = (124u + sizeof(_g4_t_v64)) > _g4_s18 ? (124u + sizeof(_g4_t_v64)) : _g4_s18,
-    _g4_s20 = (128u + sizeof(_g4_t_v65)) > _g4_s19 ? (128u + sizeof(_g4_t_v65)) : _g4_s19,
-    _g4_s21 = (132u + sizeof(_g4_t_v66)) > _g4_s20 ? (132u + sizeof(_g4_t_v66)) : _g4_s20,
-    _g4_s22 = (136u + sizeof(_g4_t_v67)) > _g4_s21 ? (136u + sizeof(_g4_t_v67)) : _g4_s21,
-    _g4_s23 = (140u + sizeof(_g4_t_v68)) > _g4_s22 ? (140u + sizeof(_g4_t_v68)) : _g4_s22,
-    _g4_s24 = (144u + sizeof(_g4_t_v69)) > _g4_s23 ? (144u + sizeof(_g4_t_v69)) : _g4_s23,
-    _g4_s25 = (148u + sizeof(_g4_t_v70)) > _g4_s24 ? (148u + sizeof(_g4_t_v70)) : _g4_s24,
-    _g4_s26 = (152u + sizeof(_g4_t_v71)) > _g4_s25 ? (152u + sizeof(_g4_t_v71)) : _g4_s25,
-    _g4_s27 = (156u + sizeof(_g4_t_v72)) > _g4_s26 ? (156u + sizeof(_g4_t_v72)) : _g4_s26,
-    _g4_s28 = (168u + sizeof(_g4_t_v73)) > _g4_s27 ? (168u + sizeof(_g4_t_v73)) : _g4_s27,
-    _g4_s29 = (172u + sizeof(_g4_t_v74)) > _g4_s28 ? (172u + sizeof(_g4_t_v74)) : _g4_s28,
-    _g4_s30 = (184u + sizeof(_g4_t_v75)) > _g4_s29 ? (184u + sizeof(_g4_t_v75)) : _g4_s29,
-    _g4_s31 = (188u + sizeof(_g4_t_v76)) > _g4_s30 ? (188u + sizeof(_g4_t_v76)) : _g4_s30,
-    _g4_s32 = (192u + sizeof(_g4_t_v77)) > _g4_s31 ? (192u + sizeof(_g4_t_v77)) : _g4_s31,
-    _g4_s33 = (196u + sizeof(_g4_t_v78)) > _g4_s32 ? (196u + sizeof(_g4_t_v78)) : _g4_s32,
-    _g4_s34 = (200u + sizeof(_g4_t_v79)) > _g4_s33 ? (200u + sizeof(_g4_t_v79)) : _g4_s33,
-    _g4_s35 = (204u + sizeof(_g4_t_v80)) > _g4_s34 ? (204u + sizeof(_g4_t_v80)) : _g4_s34,
-    _g4_s36 = (208u + sizeof(_g4_t_v81)) > _g4_s35 ? (208u + sizeof(_g4_t_v81)) : _g4_s35,
-    _g4_s37 = (220u + sizeof(_g4_t_v82)) > _g4_s36 ? (220u + sizeof(_g4_t_v82)) : _g4_s36,
-    _g4_s38 = (228u + sizeof(_g4_t_v83)) > _g4_s37 ? (228u + sizeof(_g4_t_v83)) : _g4_s37
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s38];
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 0u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 12u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 12u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 16u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 16u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 20u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 24u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 28u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 28u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 32u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 32u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 54u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 56u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 72u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 88u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 104u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 116u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 120u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 124u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 128u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 132u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 136u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 140u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 144u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 148u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 152u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 156u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 168u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 172u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 184u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 188u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 192u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 196u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 200u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 204u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 208u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 220u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 228u);
-
-  v83[7] = (uint32_t)(uintptr_t)(&a1);
-  v49 = a1;
-  v52 = (int *)a2;
-  v2 = *a2;
-  if ( *a2 == nullptr )
-  {
-    __assert2(
-      "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-      653,
-      "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Event"
-      "List, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-      "px != 0");
-    v2 = (glotv3::EventList::Self *)*v52;
-  }
-  if ( glotv3::EventList::getCount(v2) != 0 )
-  {
-    v3 = (glotv3::EventList::Self *)*v52;
-    if ( *v52 == 0 )
-    {
-      __assert2(
-        "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-        653,
-        "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Eve"
-        "ntList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-        "px != 0");
-      v3 = (glotv3::EventList::Self *)*v52;
-    }
-    Events = (uint32_t *)glotv3::EventList::getEvents(v3);
-    v5 = Events;
-    if ( Events[3] == 4 )
-    {
-      v48 = Events[1];
-      if ( v48 != 0 )
-      {
-        v20 = 4;
-        v54 = 0;
-        for ( i = v5; ; v20 = i[3] )
-        {
-          v58[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-          v27 = (const char *)(uintptr_t)(glotv3::Event::keyType);
-          if ( v20 != 4 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              579,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "IsArray ()");
-          v28 = v54;
-          if ( i[1] <= v54 )
-          {
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              580,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "index < data_.a.size");
-            v28 = v54;
-          }
-          v56 = 16 * v28;
-          if ( rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::FindMember(
-                 (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(16 * v28 + *i),
-                 v27) == 0 )
-            goto LABEL_40;
-          v29 = (const char *)(uintptr_t)(glotv3::Event::keyType);
-          if ( i[3] != 4 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              579,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "IsArray ()");
-          if ( i[1] <= v54 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              580,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "index < data_.a.size");
-          Member = rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::FindMember(
-                     (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(*i + v56),
-                     v29);
-          v31 = (uint8_t *)(Member + 16);
-          if ( Member == 0 )
-          {
-            v31 = (uint8_t *)(&g4_rapidjson_NullValue);
-            if ( LOBYTE(g4_guard_d940a9bded[0]) == 0 )
-            {
-              v44 = _cxa_guard_acquire(g4_guard_d940a9bded);
-              v31 = (uint8_t *)(&g4_rapidjson_NullValue);
-              if ( v44 != 0 )
-              {
-                *(uintptr_t *)(unk_2116354) = (uintptr_t)(0);
-                _cxa_guard_release(g4_guard_d940a9bded);
-                __cxa_atexit(
-                  (void (*)(void *))g4_dtor_thunk<rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>,
-                  &g4_rapidjson_NullValue,
-                  &unk_20D1280);
-                v31 = (uint8_t *)(&g4_rapidjson_NullValue);
-              }
-            }
-          }
-          if ( (v31[13] & 8) != 0 )
-          {
-            v32 = (const char *)(uintptr_t)(glotv3::Event::keyType);
-            if ( i[3] != 4 )
-              __assert2(
-                "../../../../../lib/rapidjson/document.h",
-                579,
-                "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](r"
-                "apidjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, ra"
-                "pidjson::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::Siz"
-                "eType = unsigned int]",
-                "IsArray ()");
-            if ( i[1] <= v54 )
-              __assert2(
-                "../../../../../lib/rapidjson/document.h",
-                580,
-                "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](r"
-                "apidjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, ra"
-                "pidjson::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::Siz"
-                "eType = unsigned int]",
-                "index < data_.a.size");
-            v33 = rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::FindMember(
-                    (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(*i + v56),
-                    v32);
-            v34 = (uint32_t *)(v33 + 16);
-            if ( v33 == 0 )
-            {
-              v34 = (uint32_t *)(&g4_rapidjson_NullValue);
-              if ( LOBYTE(g4_guard_d940a9bded[0]) == 0 )
-              {
-                v45 = _cxa_guard_acquire(g4_guard_d940a9bded);
-                v34 = (uint32_t *)(&g4_rapidjson_NullValue);
-                if ( v45 != 0 )
-                {
-                  *(uintptr_t *)(unk_2116354) = (uintptr_t)(0);
-                  _cxa_guard_release(g4_guard_d940a9bded);
-                  __cxa_atexit(
-                    (void (*)(void *))g4_dtor_thunk<rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>,
-                    &g4_rapidjson_NullValue,
-                    &unk_20D1280);
-                  v34 = (uint32_t *)(&g4_rapidjson_NullValue);
-                }
-              }
-            }
-            if ( (*((uint8_t *)v34 + 13) & 8) == 0 )
-            {
-              obj = v34;
-              __assert2(
-                "../../../../../lib/rapidjson/document.h",
-                685,
-                "unsigned int rapidjson::GenericValue<Encoding, Allocator>::GetUint() const [with Encoding = rapidjson::U"
-                "TF8<>, Allocator = rapidjson::MemoryPoolAllocator<>]",
-                "flags_ & kUintFlag");
-              v34 = obj;
-            }
-            v35 = *v34;
-            do
-              v36 = pthread_mutex_lock((pthread_mutex_t *)&glotv3::Utils::s_ToStringMutex);
-            while ( v36 == 4 );
-            if ( v36 != 0 )
-            {
-              boost::lock_error::Construct(
-                v37,
-                (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
-                (boost::lock_error::Self *)v83,
-                v36,
-                "boost: mutex lock failed in pthread_mutex_lock");
-              std::terminate();
-            }
-            v38 = v82;
-            v60[0] = (int)(uintptr_t)(&dword_213B814);
-            while ( 1 )
-            {
-              v39 = v35 % 0xA + 48;
-              v35 /= 0xAu;
-              *(v38 - 1) = v39;
-              if ( v35 == 0 )
-                break;
-              --v38;
-            }
-            sub_193A9B0((int)(uintptr_t)(v60), 0, *(uint32_t *)(v60[0] - 12), v38 - 1, v82 - (v38 - 1));
-            sub_1321760((pthread_mutex_t *)&glotv3::Utils::s_ToStringMutex);
-            g4_std::string::assign_str(v58, v60);
-            g4_std::string::Destroy(v60);
-          }
-          else
-          {
-LABEL_40:
-            g4_std_compat::string_assign((int)(uintptr_t)(v58), &a0[2], 1u);
-          }
-          v22 = i[3] == 4;
-          v23 = (const char *)(uintptr_t)(glotv3::Event::keyUuid);
-          v59[0] = (int)(uintptr_t)(&dword_213B814);
-          if ( !v22 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              579,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "IsArray ()");
-          if ( i[1] <= v54 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              580,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "index < data_.a.size");
-          if ( rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::FindMember(
-                 (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(*i + v56),
-                 v23) == 0 )
-            goto LABEL_52;
-          v24 = (const char *)(uintptr_t)(glotv3::Event::keyUuid);
-          if ( i[3] != 4 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              579,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "IsArray ()");
-          if ( i[1] <= v54 )
-            __assert2(
-              "../../../../../lib/rapidjson/document.h",
-              580,
-              "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](rap"
-              "idjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidj"
-              "son::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeType = unsigned int]",
-              "index < data_.a.size");
-          v25 = rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::FindMember(
-                  (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(*i + v56),
-                  v24);
-          v26 = (uint8_t *)(v25 + 16);
-          if ( v25 == 0 )
-          {
-            v26 = (uint8_t *)(&g4_rapidjson_NullValue);
-            if ( LOBYTE(g4_guard_d940a9bded[0]) == 0 )
-            {
-              v43 = _cxa_guard_acquire(g4_guard_d940a9bded);
-              v26 = (uint8_t *)(&g4_rapidjson_NullValue);
-              if ( v43 != 0 )
-              {
-                *(uintptr_t *)(unk_2116354) = (uintptr_t)(0);
-                _cxa_guard_release(g4_guard_d940a9bded);
-                __cxa_atexit(
-                  (void (*)(void *))g4_dtor_thunk<rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>,
-                  &g4_rapidjson_NullValue,
-                  &unk_20D1280);
-                v26 = (uint8_t *)(&g4_rapidjson_NullValue);
-              }
-            }
-          }
-          if ( (v26[14] & 0x10) != 0 )
-          {
-            v40 = (const char *)(uintptr_t)(glotv3::Event::keyUuid);
-            if ( i[3] != 4 )
-              __assert2(
-                "../../../../../lib/rapidjson/document.h",
-                579,
-                "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](r"
-                "apidjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, ra"
-                "pidjson::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::Siz"
-                "eType = unsigned int]",
-                "IsArray ()");
-            if ( i[1] <= v54 )
-              __assert2(
-                "../../../../../lib/rapidjson/document.h",
-                580,
-                "rapidjson::GenericValue<Encoding, Allocator>& rapidjson::GenericValue<Encoding, Allocator>::operator[](r"
-                "apidjson::SizeType) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::MemoryPoolAllocator<>, ra"
-                "pidjson::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::Siz"
-                "eType = unsigned int]",
-                "index < data_.a.size");
-            v41 = rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::FindMember(
-                    (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(*i + v56),
-                    v40);
-            v42 = (char **)(v41 + 16);
-            if ( v41 == 0 )
-            {
-              v42 = (char **)&g4_rapidjson_NullValue;
-              if ( LOBYTE(g4_guard_d940a9bded[0]) == 0
-                && _cxa_guard_acquire(g4_guard_d940a9bded) != 0 )
-              {
-                *(uintptr_t *)(unk_2116354) = (uintptr_t)(0);
-                _cxa_guard_release(g4_guard_d940a9bded);
-                __cxa_atexit(
-                  (void (*)(void *))g4_dtor_thunk<rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>,
-                  &g4_rapidjson_NullValue,
-                  &unk_20D1280);
-              }
-            }
-            if ( (*((uint8_t *)v42 + 14) & 0x10) == 0 )
-              __assert2(
-                "../../../../../lib/rapidjson/document.h",
-                775,
-                "const Ch* rapidjson::GenericValue<Encoding, Allocator>::GetString() const [with Encoding = rapidjson::UT"
-                "F8<>, Allocator = rapidjson::MemoryPoolAllocator<>, rapidjson::GenericValue<Encoding, Allocator>::Ch = char]",
-                "IsString ()");
-            g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v62), *v42, (int)(uintptr_t)(&v57));
-            g4_std::string::assign_str(v59, &v62);
-            g4_std::string::Destroy(&v62);
-          }
-          else
-          {
-LABEL_52:
-            g4_std_compat::string_assign((int)(uintptr_t)(v59), &a0[2], 1u);
-          }
-          if ( *v52 == 0 )
-            __assert2(
-              "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-              653,
-              "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv"
-              "3::EventList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-              "px != 0");
-          glotv3::EventList::getUUID((glotv3::EventList::Self *)v68);
-          g4_std_compat::string_construct_copy(v67, &glotv3::errors::PACKAGE_WITH_EVENT_UUID);
-          g4_std::string::append_str(v67, v68);
-          g4_std_compat::string_construct_copy(v66, v67);
-          g4_std::string::append_str(v66, &glotv3::system::HASHTAG);
-          g4_std_compat::string_construct_copy(v65, v66);
-          g4_std::string::append_str(v65, v58);
-          g4_std_compat::string_construct_copy(v64, v65);
-          g4_std::string::append_str(v64, &glotv3::system::HASHTAG);
-          g4_std_compat::string_construct_copy(&v63, v64);
-          g4_std::string::append_str(&v63, v59);
-          glotv3::Glotv3Logger::WriteLog(&v63);
-          g4_std::string::Destroy(&v63);
-          g4_std::string::Destroy(v64);
-          g4_std::string::Destroy(v65);
-          g4_std::string::Destroy(v66);
-          g4_std::string::Destroy(v67);
-          g4_std::string::Destroy(v68);
-          g4_std::string::Destroy(v59);
-          g4_std::string::Destroy(v58);
-          if ( ++v54 == v48 )
-            break;
-        }
-      }
-    }
-    v71 = 0;
-    v72 = nullptr;
-    glotv3::SingletonMutexedProcessor::TryToAcquireNetworkWorker(
-      (glotv3::SingletonMutexedProcessor::Self *)&v77,
-      (pthread_mutex_t *)v49);
-    v6 = v77;
-    v7 = nullptr;
-    v75 = v77;
-    v76 = v78;
-    if ( v78 != nullptr )
-    {
-      __sync_add_and_fetch(v78 + 1, 1);
-      v6 = v75;
-      v7 = v76;
-    }
-    v8 = v71;
-    v71 = v6;
-    v75 = v8;
-    v76 = v72;
-    v72 = v7;
-    boost::detail::shared_count::Destroy(&v76);
-    boost::detail::shared_count::Destroy(&v78);
-    if ( v71 == 0 )
-    {
-      v73 = *v52;
-      v74 = (volatile int32_t *)v52[1];
-      if ( v74 != nullptr )
-        __sync_add_and_fetch(v74 + 1, 1);
-      glotv3::SingletonMutexedProcessor::PushbackFromLeftovers(v49, (glotv3::EventList::Self **)&v73);
-      boost::detail::shared_count::Destroy(&v74);
-      goto LABEL_26;
-    }
-    v79 = nullptr;
-    v80 = nullptr;
-    v81 = 0;
-    v9 = (glotv3::EventList::Self *)*v52;
-    if ( *v52 == 0 )
-    {
-      __assert2(
-        "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-        646,
-        "typename boost::detail::sp_dereference<T>::type boost::shared_ptr<T>::operator*() const [with T = glotv3::EventL"
-        "ist, typename boost::detail::sp_dereference<T>::type = glotv3::EventList::Self&]",
-        "px != 0");
-      v9 = (glotv3::EventList::Self *)*v52;
-    }
-    glotv3::EventList::serializeToJson(v9, (int)(uintptr_t)(&v79));
-    if ( *v52 == 0 )
-      __assert2(
-        "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-        653,
-        "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Eve"
-        "ntList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-        "px != 0");
-    glotv3::EventList::getGameVersionString((glotv3::EventList::Self *)v69);
-    if ( *v52 == 0 )
-      __assert2(
-        "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-        653,
-        "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Eve"
-        "ntList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-        "px != 0");
-    glotv3::EventList::getUUID((glotv3::EventList::Self *)v70);
-    v10 = v80;
-    v11 = (char *)v79;
-    if ( v80 == v79 )
-    {
-      v12 = &dword_213B814;
-LABEL_18:
-      v13 = v71;
-      v61[0] = (uint32_t)(uintptr_t)(v12);
-      if ( v71 == 0 )
-      {
-        __assert2(
-          "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-          653,
-          "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::A"
-          "syncHTTPClient, typename boost::detail::sp_member_access<T>::type = glotv3::AsyncHTTPClient::Self*]",
-          "px != 0");
-        v13 = v71;
-      }
-      glotv3::AsyncHTTPClient::AsyncRequest(v13, v61, v70, v69);
-      g4_std::string::Destroy(v61);
-      g4_std::string::Destroy(v70);
-      g4_std::string::Destroy(v69);
-      v14 = (glotv3::EventList::Self *)*v52;
-      if ( *v52 == 0 )
-      {
-        __assert2(
-          "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-          653,
-          "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::E"
-          "ventList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-          "px != 0");
-        v14 = (glotv3::EventList::Self *)*v52;
-      }
-      glotv3::EventList::clear(v14);
-      v15 = (glotv3::EventList::Self *)*v52;
-      if ( *v52 == 0 )
-      {
-        __assert2(
-          "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-          653,
-          "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::E"
-          "ventList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-          "px != 0");
-        v15 = (glotv3::EventList::Self *)*v52;
-      }
-      glotv3::EventList::reset(v15);
-      if ( v79 != nullptr )
-        operator delete(v79);
-LABEL_26:
-      boost::detail::shared_count::Destroy(&v72);
-      return;
-    }
-    v47 = v80 - (uint8_t *)v79;
-    v55 = (int *)sub_1938930(v80 - (uint8_t *)v79, 0);
-    v12 = (uint32_t *)(v55 + 3);
-    v51 = v10 - (uint8_t *)(v11);
-    v53 = (unsigned int)(v10 - (uint8_t *)(v11)) >> 4;
-    v50 = (glotv3::SingletonMutexedProcessor::Self *)(16 * v53);
-    if ( 16 * v53 != 0 && (v12 > (uint32_t *)v11 + 4 || v11 > (char *)v55 + 28) && v51 > 0xF )
-    {
-      v16 = 0;
-      v17 = 0;
-      do
-      {
-        ++v17;
-        *(__m128i *)&v12[v16] = *(__m128i *)&v11[v16 * 4];
-        v16 += 4;
-      }
-      while ( v53 > v17 );
-      v11 = &v11[(uint32_t)(uintptr_t)(v50)];
-      v18 = (uint8_t *)((char *)v50 + (uint32_t)(uintptr_t)(v12));
-      if ( (glotv3::SingletonMutexedProcessor::Self *)v51 == v50 )
-      {
-LABEL_33:
-        if ( v55 != (int *)(uintptr_t)(dword_213B808) )
-        {
-          v55[2] = 0;
-          *v55 = v47;
-          *((uint8_t *)v55 + v47 + 12) = 0;
-        }
-        goto LABEL_18;
-      }
-    }
-    else
-    {
-      v18 = (uint8_t *)(v55 + 3);
-    }
-    do
-    {
-      v19 = *v11++;
-      *v18++ = v19;
-    }
-    while ( v10 != (uint8_t *)(uintptr_t)(v11) );
-    goto LABEL_33;
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_13583e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -4407,340 +3739,7 @@ int glotv3::SingletonMutexedProcessor::ReadAndTransmitEvents(
         int *a3,
         glotv3::EventList::Self **a4)
 {
-  int *v4;
-  void **v5;
-  int v6;
-  int v7;
-  void **v8;
-  void **v9;
-  int *v10;
-  char v11; // si
-  uint32_t *v12;
-  int v13;
-  glotv3::Event::Self *v14;
-  int v15;
-  glotv3::EventList::Self *v16;
-  void *v17;
-  int v19;
-  int v20;
-  int *v21;
-  int v22;
-  uint32_t *i;
-  typedef int _g4_t_v24;
-  typedef glotv3::SingletonMutexedProcessor::Self *_g4_t_v25;
-  typedef int *_g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef glotv3::EventList::Self **_g4_t_v28;
-  typedef const char *_g4_t_v29[2];
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef char _g4_t_v32[4];
-  typedef int _g4_t_v33;
-  typedef char _g4_t_v34[4];
-  typedef int _g4_t_v35;
-  typedef glotv3::EventList::Self *_g4_t_v36;
-  typedef glotv3::EventList::Self *_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef volatile int32_t *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef volatile int32_t *_g4_t_v41;
-  typedef glotv3::EventList::Self *_g4_t_v42;
-  typedef glotv3::EventList::Self *_g4_t_v43;
-  typedef char _g4_t_v44[4];
-  typedef void *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef void *_g4_t_v49;
-  typedef uint32_t _g4_t_v50[1095];
-  enum : size_t {
-    _g4_s0 = 4560u,
-    _g4_s1 = (4u + sizeof(_g4_t_v24)) > _g4_s0 ? (4u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v25)) > _g4_s1 ? (12u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v26)) > _g4_s2 ? (16u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v27)) > _g4_s3 ? (16u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v28)) > _g4_s4 ? (20u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v29)) > _g4_s5 ? (24u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v30)) > _g4_s6 ? (32u + sizeof(_g4_t_v30)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v31)) > _g4_s7 ? (36u + sizeof(_g4_t_v31)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v32)) > _g4_s8 ? (40u + sizeof(_g4_t_v32)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v33)) > _g4_s9 ? (44u + sizeof(_g4_t_v33)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v34)) > _g4_s10 ? (48u + sizeof(_g4_t_v34)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v35)) > _g4_s11 ? (52u + sizeof(_g4_t_v35)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v36)) > _g4_s12 ? (56u + sizeof(_g4_t_v36)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v37)) > _g4_s13 ? (60u + sizeof(_g4_t_v37)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v38)) > _g4_s14 ? (64u + sizeof(_g4_t_v38)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v39)) > _g4_s15 ? (68u + sizeof(_g4_t_v39)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v40)) > _g4_s16 ? (72u + sizeof(_g4_t_v40)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v41)) > _g4_s17 ? (76u + sizeof(_g4_t_v41)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v42)) > _g4_s18 ? (80u + sizeof(_g4_t_v42)) : _g4_s18,
-    _g4_s20 = (84u + sizeof(_g4_t_v43)) > _g4_s19 ? (84u + sizeof(_g4_t_v43)) : _g4_s19,
-    _g4_s21 = (88u + sizeof(_g4_t_v44)) > _g4_s20 ? (88u + sizeof(_g4_t_v44)) : _g4_s20,
-    _g4_s22 = (92u + sizeof(_g4_t_v45)) > _g4_s21 ? (92u + sizeof(_g4_t_v45)) : _g4_s21,
-    _g4_s23 = (96u + sizeof(_g4_t_v46)) > _g4_s22 ? (96u + sizeof(_g4_t_v46)) : _g4_s22,
-    _g4_s24 = (100u + sizeof(_g4_t_v47)) > _g4_s23 ? (100u + sizeof(_g4_t_v47)) : _g4_s23,
-    _g4_s25 = (104u + sizeof(_g4_t_v48)) > _g4_s24 ? (104u + sizeof(_g4_t_v48)) : _g4_s24,
-    _g4_s26 = (108u + sizeof(_g4_t_v49)) > _g4_s25 ? (108u + sizeof(_g4_t_v49)) : _g4_s25,
-    _g4_s27 = (116u + sizeof(_g4_t_v50)) > _g4_s26 ? (116u + sizeof(_g4_t_v50)) : _g4_s26
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s27];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 4u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 16u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 20u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 24u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 36u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 40u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 44u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 48u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 52u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 56u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 60u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 64u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 68u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 72u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 76u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 96u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 100u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 104u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 108u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 116u);
-
-  v50[1091] = (uint32_t)(uintptr_t)(&a1);
-  v25 = a1;
-  v4 = a3;
-  v24 = a2;
-  v28 = a4;
-  v29[0] = (const char *)&dword_213B814;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-      g4_std::string::assign_str(v29, (char *)a1 + 28);
-  }
-  else
-  {
-    g4_std::string::assign_str(v29, (char *)a1 + 24);
-  }
-  v26 = v4;
-  v44[0] = 0;
-  v5 = (void **)&unk_1C81A60;
-  v6 = 38;
-LABEL_4:
-  while ( 1 )
-  {
-    v7 = v6 >> 1;
-    v8 = &v5[v6 >> 1];
-    if ( (unsigned int)(uintptr_t)(*v8) > 0xA )
-      break;
-    v5 = v8 + 1;
-    v6 = v6 - v7 - 1;
-    if ( v6 <= 0 )
-      goto LABEL_10;
-  }
-  while ( v7 > 0 )
-  {
-    v9 = &v5[v7 >> 1];
-    if ( (unsigned int)(uintptr_t)(*v9) <= 0xA )
-    {
-      v5 = v9 + 1;
-      v6 = v7 - (v7 >> 1) - 1;
-      if ( v6 > 0 )
-        goto LABEL_4;
-      break;
-    }
-    v7 >>= 1;
-  }
-LABEL_10:
-  v10 = v26;
-  v46 = 0;
-  v47 = 1065353216;
-  v48 = 0;
-  v49 = nullptr;
-  if ( v5 == (void **)jpt_628CA1 )
-    v5 = (void **)&unk_1C81AF4;
-  v45 = *v5;
-  glotv3::Reader::Construct((glotv3::Reader::Self *)v50, (int)(uintptr_t)(v29));
-  v27 = 1;
-  while ( 1 )
-  {
-    v38 = *v10;
-    v39 = (volatile int32_t *)v10[1];
-    if ( v39 != nullptr )
-      __sync_add_and_fetch(v39 + 1, 1);
-    v11 = glotv3::Reader::ReadNext(v50, &v38);
-    boost::detail::shared_count::Destroy(&v39);
-    if ( v11 == 0 )
-      break;
-    v12 = (uint32_t *)sub_134C470((int)(uintptr_t)(v10));
-    glotv3::Event::getUUID((glotv3::Event::Self *)&v30, v12);
-    if ( *(int *)(boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::string const,int>>,std::string,int,boost::hash<std::string>,std::equal_to<std::string>>>::opIndex(
-                    (boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::string const, int>>, std::string, int, boost::hash<std::string>, std::equal_to<std::string>>> *)v44,
-                    (const void **)&v30)
-                + 4) <= 0 )
-    {
-      v13 = boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::string const,int>>,std::string,int,boost::hash<std::string>,std::equal_to<std::string>>>::opIndex(
-              (boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::string const, int>>, std::string, int, boost::hash<std::string>, std::equal_to<std::string>>> *)v44,
-              (const void **)&v30);
-      ++*(uint32_t *)(v13 + 4);
-      if ( v27 != 0 )
-      {
-        if ( v24 != 0 )
-        {
-          if ( v24 == 1 )
-          {
-            if ( *v28 == nullptr )
-              __assert2(
-                "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-                653,
-                "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glo"
-                "tv3::EventList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-                "px != 0");
-            glotv3::EventList::getUUID((glotv3::EventList::Self *)v34);
-            g4_std_compat::string_construct_copy(&v35, &glotv3::errors::ADDING_STREAMED_TO_PACKAGE_UUID);
-            g4_std::string::append_str(&v35, v34);
-            glotv3::Glotv3Logger::WriteLog(&v35);
-            g4_std::string::Destroy(&v35);
-            g4_std::string::Destroy(v34);
-          }
-        }
-        else
-        {
-          if ( *v28 == nullptr )
-            __assert2(
-              "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-              653,
-              "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv"
-              "3::EventList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-              "px != 0");
-          glotv3::EventList::getUUID((glotv3::EventList::Self *)v32);
-          g4_std_compat::string_construct_copy(&v33, &glotv3::errors::ADDING_PRIORITY_TO_PACKAGE_UUID);
-          g4_std::string::append_str(&v33, v32);
-          glotv3::Glotv3Logger::WriteLog(&v33);
-          g4_std::string::Destroy(&v33);
-          g4_std::string::Destroy(v32);
-        }
-      }
-      v14 = (glotv3::Event::Self *)sub_134C470((int)(uintptr_t)(v10));
-      if ( glotv3::Event::getEventType(v14) == 51856 )
-      {
-        v20 = sub_134C470((int)(uintptr_t)(v10));
-        glotv3::Event::removeKeyPair(v20, &glotv3::Event::keyPreviousTimeOnDevice);
-      }
-      v15 = sub_134C470((int)(uintptr_t)(v10));
-      if ( glotv3::Event::hasKeyPair(v15, &glotv3::Event::keyPromotedBatch) )
-      {
-        v19 = sub_134C470((int)(uintptr_t)(v10));
-        glotv3::Event::removeKeyPair(v19, &glotv3::Event::keyPromotedBatch);
-      }
-      v40 = *v10;
-      v41 = (volatile int32_t *)v10[1];
-      if ( v41 != nullptr )
-        __sync_add_and_fetch(v41 + 1, 1);
-      v16 = *v28;
-      if ( *v28 == nullptr )
-      {
-        __assert2(
-          "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
-          653,
-          "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::E"
-          "ventList, typename boost::detail::sp_member_access<T>::type = glotv3::EventList::Self*]",
-          "px != 0");
-        v16 = *v28;
-      }
-      glotv3::EventList::addEvent(v16, &v40);
-      boost::detail::shared_count::Destroy(&v41);
-      v42 = *v28;
-      v43 = v28[1];
-      if ( v43 != nullptr )
-        __sync_add_and_fetch((volatile int32_t *)v43 + 1, 1);
-      v27 = glotv3::SingletonMutexedProcessor::TransmitOnMaximum(v25, (int)(uintptr_t)(&v42));
-      boost::detail::shared_count::Destroy((volatile int32_t **)&v43);
-      g4_std::string::Destroy(&v30);
-    }
-    else
-    {
-      g4_std_compat::string_construct_copy(&v31, &glotv3::errors::DUPLICATION_OF_EVENTS);
-      g4_std::string::append_str(&v31, &v30);
-      glotv3::Glotv3Logger::WriteLog(&v31);
-      g4_std::string::Destroy(&v31);
-      g4_std::string::Destroy(&v30);
-    }
-  }
-  v36 = *v28;
-  v37 = v28[1];
-  if ( v37 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)v37 + 1, 1);
-  glotv3::SingletonMutexedProcessor::Transmit(v25, &v36);
-  boost::detail::shared_count::Destroy((volatile int32_t **)&v37);
-  glotv3::Reader::Destroy((glotv3::Reader::Self *)v50);
-  v17 = v49;
-  if ( v49 != nullptr )
-  {
-    if ( v46 != 0 )
-    {
-      v21 = (int *)((char *)v49 + 4 * (uint32_t)(uintptr_t)(v45));
-      v22 = *v21;
-      if ( *v21 != 0 )
-        goto LABEL_51;
-      __assert2(
-        "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-        529,
-        "std::size_t boost::unordered::detail::table<Types>::delete_nodes(boost::unordered::detail::table<Types>::link_po"
-        "inter, boost::unordered::detail::table<Types>::link_pointer) [with Types = boost::unordered::detail::map<std::al"
-        "locator<std::pair<const std::basic_string<char>, int> >, std::basic_string<char>, int, boost::hash<std::basic_st"
-        "ring<char> >, std::equal_to<std::basic_string<char> > >, std::size_t = unsigned int, boost::unordered::detail::t"
-        "able<Types>::link_pointer = boost::unordered::detail::ptr_bucket*]",
-        "prev->next_ != end");
-      v22 = *v21;
-      if ( *v21 != 0 )
-        goto LABEL_51;
-      for ( i = nullptr; ; i = (uint32_t *)(v22 - 8) )
-      {
-        *v21 = i[2];
-        g4_std::string::Destroy(i);
-        operator delete(i);
-        --v46;
-        v22 = *v21;
-        if ( *v21 == 0 )
-          break;
-LABEL_51:
-        ;
-      }
-      v17 = v49;
-      if ( v49 == nullptr )
-      {
-        __assert2(
-          "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-          234,
-          "boost::unordered::detail::table<Types>::bucket_pointer boost::unordered::detail::table<Types>::get_bucket(std:"
-          ":size_t) const [with Types = boost::unordered::detail::map<std::allocator<std::pair<const std::basic_string<ch"
-          "ar>, int> >, std::basic_string<char>, int, boost::hash<std::basic_string<char> >, std::equal_to<std::basic_str"
-          "ing<char> > >, boost::unordered::detail::table<Types>::bucket_pointer = boost::unordered::detail::ptr_bucket*,"
-          " std::size_t = unsigned int]",
-          "buckets_");
-        v17 = v49;
-      }
-    }
-    operator delete(v17);
-    v49 = nullptr;
-    v48 = 0;
-  }
-  if ( v46 != 0 )
-    __assert2(
-      "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-      559,
-      "void boost::unordered::detail::table<Types>::delete_buckets() [with Types = boost::unordered::detail::map<std::all"
-      "ocator<std::pair<const std::basic_string<char>, int> >, std::basic_string<char>, int, boost::hash<std::basic_strin"
-      "g<char> >, std::equal_to<std::basic_string<char> > >]",
-      "!size_");
-  glotv3::Fs::RemovePath(v29);
-  return ((g4_std::string::Destroy(v29)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1359350)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 
@@ -4949,8 +3948,6 @@ int glotv3::SingletonMutexedProcessor::PushbackFromCrash(glotv3::SingletonMutexe
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v64,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -5372,8 +4369,6 @@ int glotv3::SingletonMutexedProcessor::PushbackFromUnsent(const char **self)
   if ( v3 != 0 )
   {
     boost::lock_error::Construct(
-      v4,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v40,
       v3,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -6146,8 +5141,6 @@ int glotv3::SingletonMutexedProcessor::DetectCurrentToken(glotv3::SingletonMutex
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v31,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -6774,7 +5767,7 @@ int glotv3::SingletonMutexedProcessor::AsyncWriter(glotv3::SingletonMutexedProce
     {
       do
       {
-        current_thread_data = (pthread_mutex_t *)boost::detail::get_current_thread_data(v67);
+        current_thread_data = (pthread_mutex_t *)boost::detail::get_current_thread_data();
         v83 = current_thread_data;
         if ( current_thread_data != nullptr && ((g4_glibc_pthread_mutex_t *)(current_thread_data))[4].__size[16] != 0 )
         {
@@ -7531,8 +6524,6 @@ int glotv3::SingletonMutexedProcessor::DetectCurrentSession(glotv3::SingletonMut
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v31,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -7813,8 +6804,6 @@ int glotv3::SingletonMutexedProcessor::DetectDevice(glotv3::SingletonMutexedProc
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v60,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -7856,8 +6845,6 @@ int glotv3::SingletonMutexedProcessor::DetectDevice(glotv3::SingletonMutexedProc
   if ( v5 != 0 )
   {
     boost::lock_error::Construct(
-      v6,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v62,
       v5,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -8971,7 +7958,7 @@ int glotv3::SingletonMutexedProcessor::AsyncNetwork(glotv3::SingletonMutexedProc
     {
       while ( 1 )
       {
-        current_thread_data = (pthread_mutex_t *)boost::detail::get_current_thread_data(v139);
+        current_thread_data = (pthread_mutex_t *)boost::detail::get_current_thread_data();
         v207 = current_thread_data;
         if ( current_thread_data != nullptr && ((g4_glibc_pthread_mutex_t *)(current_thread_data))[4].__size[16] != 0 )
         {

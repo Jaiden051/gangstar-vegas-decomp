@@ -67,7 +67,7 @@ int gameswf::ASPackage::thisAlive(gameswf::ASPackage::Self *self)
       do
       {
         v2 = v16;
-        if ( v16 > *(uint32_t *)(v1 + 4) )
+        if ( v16 > (int32_t)*(uint32_t *)(v1 + 4) )
           break;
         v17 = *(uint32_t *)(v1 + v15);
         ++v16;
@@ -80,7 +80,7 @@ int gameswf::ASPackage::thisAlive(gameswf::ASPackage::Self *self)
 LABEL_4:
       while ( v1 != 0 )
       {
-        if ( v2 > *(uint32_t *)(v1 + 4) )
+        if ( v2 > (int32_t)*(uint32_t *)(v1 + 4) )
           break;
         (*(void (**)(uint32_t))(**(uint32_t **)(v1 + 32 * v2 + 36) + 76))(*(uint32_t *)(v1 + 32 * v2 + 36));
         v1 = *(uint32_t *)v24;
@@ -95,7 +95,7 @@ LABEL_4:
           while ( 1 )
           {
             v20 = v21;
-            if ( *(uint32_t *)(*(uint32_t *)v24 + 4) < v21 )
+            if ( (int32_t)(*(uint32_t *)(*(uint32_t *)v24 + 4)) < v21 )
               break;
             v23 = *(uint32_t *)(v1 + v22);
             ++v21;
@@ -133,7 +133,7 @@ LABEL_4:
     {
 LABEL_17:
       result = *(uint32_t *)v7;
-      while ( result != 0 && v6 <= *(uint32_t *)(result + 4) )
+      while ( result != 0 && v6 <= (int32_t)*(uint32_t *)(result + 4) )
       {
         v14 = result + 40 * v6 + 8;
         if ( *(uint8_t *)(v14 + 28) == 5 )
@@ -217,7 +217,7 @@ int gameswf::ASPackage::hasFunction(gameswf::ASPackage::Self *self, const gamesw
   {
     v4 = *((uint32_t *)self + 11);
     if ( v4 != 0 )
-      LOBYTE(v3) = index <= *(uint32_t *)(v4 + 4);
+      LOBYTE(v3) = index <= (int32_t)*(uint32_t *)(v4 + 4);
   }
   return v3;
 }

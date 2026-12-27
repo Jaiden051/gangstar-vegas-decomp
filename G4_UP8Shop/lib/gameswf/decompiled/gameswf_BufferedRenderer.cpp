@@ -434,7 +434,7 @@ LABEL_74:
     v7 = v49;
     *((uint32_t *)v49 + 16) = (uint32_t)(uintptr_t)(v51);
     glitch::video::IBuffer::reset(*((glitch::video::IBuffer::Self **)v49 + 9), 0xC000u, v51, true);
-    v41 = *((uint32_t *)v49 + 4) <= 2047;
+    v41 = (int32_t)(*((uint32_t *)v49 + 4)) <= 2047;
     *((uint32_t *)v49 + 3) = 2048;
     if ( v41 )
       goto LABEL_74;
@@ -741,8 +741,8 @@ int gameswf::BufferedRenderer::queueIndexedTriangles(gameswf::BufferedRenderer::
 
   v5 = self;
   v6 = (uint32_t *)(*((uint32_t *)self + 12) + 20 * *((uint32_t *)self + 2));
-  if ( v6[3] + v6[1] + a3 >= *((uint32_t *)self + 3)
-    || (signed int)(v6[4] + v6[2] + a5) > *((uint32_t *)self + 4)
+  if ( (int32_t)(v6[3] + v6[1] + a3) >= (int32_t)(*((uint32_t *)self + 3))
+    || (signed int)(v6[4] + v6[2] + a5) > (int32_t)(*((uint32_t *)self + 4))
     || *v6 != 6 )
   {
     if ( *((uint32_t *)self + 13) != 0 )
@@ -755,7 +755,7 @@ int gameswf::BufferedRenderer::queueIndexedTriangles(gameswf::BufferedRenderer::
     v30 = a5 + v6[2] + v6[4];
     v7 = a3 + v6[1] + v6[3];
     v35 = v7;
-    if ( v7 > *((uint32_t *)self + 3) )
+    if ( v7 > (int32_t)(*((uint32_t *)self + 3)) )
     {
       v29 = 24 * v7;
       v21 = (char *)opNewArray(24 * v7);
@@ -787,7 +787,7 @@ int gameswf::BufferedRenderer::queueIndexedTriangles(gameswf::BufferedRenderer::
       glitch::video::IBuffer::reset(*((glitch::video::IBuffer::Self **)v5 + 9), v29, v21, true);
       *((uint32_t *)v5 + 3) = v35;
     }
-    if ( *((uint32_t *)v5 + 4) < v30 )
+    if ( (int32_t)(*((uint32_t *)v5 + 4)) < v30 )
     {
       v20 = (void *)opNewArray(2 * v30);
       *((uint32_t *)v5 + 17) = (uint32_t)(uintptr_t)(v20);
@@ -1082,7 +1082,7 @@ int gameswf::BufferedRenderer::queueBuffer(int a1, uint32_t *a2, int a3, int a4)
     *(uint32_t *)(a1 + 12) = v42;
   }
   v6 = a1;
-  if ( *(uint32_t *)(a1 + 16) < v42 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) < v42 )
   {
     v27 = (void *)opNewArray(2 * v42);
     *(uint32_t *)(a1 + 68) = (uint32_t)(uintptr_t)(v27);

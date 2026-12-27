@@ -124,7 +124,7 @@ int gameswf::ASBitmap::clearRefs(gameswf::RefCounted::Self **self, int a2)
 
   gameswf::Character::clearRefs((gameswf::Character::Self *)self, a2);
   result = (int)(uintptr_t)(*(self + 53));
-  if ( result != 0 && a2 > *(uint32_t *)(result + 20) )
+  if ( result != 0 && a2 > (int32_t)*(uint32_t *)(result + 20) )
   {
     result = gameswf::RefCounted::dropRef(*(self + 53));
     *(self + 53) = nullptr;

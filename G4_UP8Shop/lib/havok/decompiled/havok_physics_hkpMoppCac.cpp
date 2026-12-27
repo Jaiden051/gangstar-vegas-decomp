@@ -226,7 +226,7 @@ hkLifoAllocator::Self * hkpMoppCachedShapeMediator::addConvexShape(uint32_t *a1,
   v5 = *address;
   v24 = (16 * v23 + 127) & 0xFFFFFF80;
   v6 = *((uint32_t *)*address + 3);
-  if ( v24 <= *((uint32_t *)*address + 2) && (unsigned int)(v24 + v6) <= *((uint32_t *)v5 + 4) )
+  if ( v24 <= (int32_t)(*((uint32_t *)*address + 2)) && (unsigned int)(v24 + v6) <= *((uint32_t *)v5 + 4) )
     *((uint32_t *)v5 + 3) = v24 + v6;
   else
     v6 = hkLifoAllocator::allocateFromNewSlab(v5, v24);
@@ -290,7 +290,7 @@ hkLifoAllocator::Self * hkpMoppCachedShapeMediator::addConvexShape(uint32_t *a1,
     while ( v11 != a5 );
   }
   result = *address;
-  if ( v24 > *((uint32_t *)*address + 2) || *((uint32_t *)result + 3) != v24 + v6 || v6 == *((uint32_t *)result + 5) )
+  if ( v24 > (int32_t)(*((uint32_t *)*address + 2)) || *((uint32_t *)result + 3) != v24 + v6 || v6 == *((uint32_t *)result + 5) )
     return hkLifoAllocator::slowBlockFree(result, (char *)v6, v24);
   *((uint32_t *)result + 3) = v6;
   return result;

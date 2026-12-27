@@ -1,6 +1,14 @@
 #include "Core/Memory/GameAllocator.h"
 #include <cstdlib>
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_5254f0(void);
+
 // ----------------------------------------------------------------------------
 // Function: nullsub_14  (binary VA: 0x523788)
 // Original: nullsub_14
@@ -949,9 +957,9 @@ int sub_524DA0(int a1, int a2)
 
   *(uint32_t *)(a1 + 168) = a2;
   v2 = *(uint32_t *)(a1 + 328);
-  if ( (unsigned int)(((((*(uint32_t *)(a1 + 356) - *(uint32_t *)(a1 + 340)) >> 2) - 1) << 7)
-                    + ((*(uint32_t *)(a1 + 344) - *(uint32_t *)(a1 + 348)) >> 2)
-                    + ((*(uint32_t *)(a1 + 336) - v2) >> 2)) > 0x14 )
+  if ( (unsigned int)((((((int32_t)(*(uint32_t *)(a1 + 356) - *(uint32_t *)(a1 + 340))) >> 2) - 1) << 7)
+                    + (((int32_t)(*(uint32_t *)(a1 + 344) - *(uint32_t *)(a1 + 348))) >> 2)
+                    + (((int32_t)(*(uint32_t *)(a1 + 336) - v2)) >> 2)) > 0x14 )
   {
     if ( v2 == *(uint32_t *)(a1 + 336) - 4 )
     {
@@ -1267,21 +1275,7 @@ void sub_5253B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_5254F0(int a1)
 {
-  uint8_t *v1;
-
-  if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
-  {
-    sub_56E5D0(&unk_20D2580);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2560);
-    __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D2584 == 0 )
-    v1 = (uint8_t *)(&unk_20D2580);
-  if ( v1[5] == 0 )
-    return sub_524DA0(a1, 19);
-  sub_581BD0(v1);
-  return sub_524DA0(a1, 8);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5254f0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

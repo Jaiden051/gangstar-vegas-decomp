@@ -468,7 +468,7 @@ LABEL_26:
             v39 = LODWORD(v37) + (v6 << v36);
             v40 = (uint8_t)v156;
             v156 = v38;
-            v41 = (float)(LODWORD(v154) + (v40 << v36));
+            v41 = (float)(int32_t)((LODWORD(v154) + (v40 << v36)));
             v42 = (uint8_t)v155;
             *(float *)&v155 = 0.0;
             v43 = (float)v39 * v35;
@@ -682,7 +682,7 @@ LABEL_26:
             v43 = (float)v83 * v80;
             v85 = a3[6];
             v155 = a3[4] + ((uint8_t)v155 << 8);
-            v44 = (float)(LODWORD(v154) + (v84 << v81)) * v80;
+            v44 = (float)(int32_t)((LODWORD(v154) + (v84 << v81))) * v80;
             v45 = v155;
             v149 = v85 + (a3[5] << 8);
             v46 = a3 + 7;
@@ -717,7 +717,7 @@ LABEL_41:
             v90 = (float)(v155 + ((uint8_t)v156 << v88)) * v87;
             v91 = *((uint32_t *)a1 + 45);
             v92 = (float)v89 * v87;
-            if ( v91 != 0 && v91 <= *((uint32_t *)a1 + 43) )
+            if ( v91 != 0 && v91 <= (int32_t)(*((uint32_t *)a1 + 43)) )
             {
               LOBYTE(v156) = 0;
             }
@@ -757,7 +757,7 @@ LABEL_41:
             v11 = a3[6] + (a3[4] << 16) + (a3[5] << 8);
             v12 = *((uint32_t *)a1 + 45);
             v13 = (float)v11 * v9;
-            if ( v12 != 0 && v12 <= *((uint32_t *)a1 + 43) )
+            if ( v12 != 0 && v12 <= (int32_t)(*((uint32_t *)a1 + 43)) )
             {
               v14 = 0;
             }

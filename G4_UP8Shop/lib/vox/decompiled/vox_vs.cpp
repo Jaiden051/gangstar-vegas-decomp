@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_vs.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_fce3b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::vs::VSStreamCursor::Size  (binary VA: 0xfcce90)
 // Original: vox::vs::VSStreamCursor::Size
@@ -65,7 +70,7 @@ bool vox::vs::VSBufferStreamCursor::EndOfStream(vox::vs::VSBufferStreamCursor::S
   sub_BA06A0();
   v1 = true;
   if ( *((uint32_t *)self + 6) != 0 )
-    v1 = *((uint32_t *)self + 2) >= *((uint32_t *)self + 4) - 1;
+    v1 = (int32_t)(*((uint32_t *)self + 2)) >= (int32_t)(*((uint32_t *)self + 4) - 1);
   v4 = v1;
   sub_BA06B0();
   return v4;
@@ -178,7 +183,7 @@ int vox::vs::VSFileStreamCursor::Seek(vox::vs::VSFileStreamCursor::Self *self, i
         v4 = a2;
     }
     v5 = -1;
-    if ( v4 >= 0 && v4 <= *((uint32_t *)self + 4) )
+    if ( v4 >= 0 && v4 <= (int32_t)(*((uint32_t *)self + 4)) )
     {
       v6 = G4_VCALL<int>(v3, 16, CurThreadId);
       *((uint32_t *)self + 2) = v4;
@@ -291,7 +296,7 @@ bool vox::vs::VSFileStreamCursor::EndOfStream(vox::vs::VSFileStreamCursor::Self 
       *((uint32_t *)self + 2) = v4;
       v3 = v7;
     }
-    v2 = *((uint32_t *)self + 4) - 1 <= v4;
+    v2 = (int32_t)(*((uint32_t *)self + 4) - 1) <= v4;
   }
   v8 = v2;
   vox::Mutex::Unlock(v3);
@@ -328,7 +333,7 @@ int vox::vs::VSBufferStreamCursor::Seek(vox::vs::VSBufferStreamCursor::Self *sel
         v3 = a2;
     }
     v4 = -1;
-    if ( v3 >= 0 && v3 <= *((uint32_t *)self + 4) )
+    if ( v3 >= 0 && v3 <= (int32_t)(*((uint32_t *)self + 4)) )
     {
       *((uint32_t *)self + 2) = v3;
       v4 = 0;
@@ -574,7 +579,7 @@ int vox::vs::VSBufferPool::CreateBuffer(vox::vs::VSBufferPool::Self *self, size_
     v7 = *(uint32_t **)(*(uint32_t *)self + 8);
     do
     {
-      while ( v3 <= v7[4] )
+      while ( v3 <= (int32_t)v7[4] )
       {
         v6 = v7;
         v7 = (uint32_t *)v7[2];
@@ -588,7 +593,7 @@ LABEL_8:
     v49 = v6;
     if ( (uint32_t *)v47 != v6 )
     {
-      if ( v3 < v6[4] )
+      if ( v3 < (int32_t)v6[4] )
       {
         v55 = (uint32_t *)v4[3];
         if ( v55 == v6 )
@@ -619,7 +624,7 @@ LABEL_8:
         v8 = sub_1904940(v6);
         v54 = v8;
         v9 = v40;
-        if ( v3 > *(uint32_t *)(v8 + 16) )
+        if ( v3 > (int32_t)*(uint32_t *)(v8 + 16) )
         {
           if ( *(uint32_t *)(v8 + 12) != 0 )
           {
@@ -675,7 +680,7 @@ LABEL_16:
         }
         while ( 1 )
         {
-          if ( v3 < v5[4] )
+          if ( v3 < (int32_t)v5[4] )
           {
             v20 = (uint32_t *)v5[2];
             v21 = 1;
@@ -700,7 +705,7 @@ LABEL_16:
 LABEL_40:
             v52 = true;
             if ( (uint32_t *)v47 != v5 )
-              v52 = v3 < v5[4];
+              v52 = v3 < (int32_t)v5[4];
             v43 = v9;
             v37 = v2;
             v23 = (uint32_t *)VoxAllocInternal(
@@ -746,7 +751,7 @@ LABEL_18:
   {
     v17 = (uint32_t *)v4[4];
     v50 = v17;
-    if ( v3 > v17[4] )
+    if ( v3 > (int32_t)v17[4] )
     {
       v18 = v47 == (uint32_t)(uintptr_t)(v17);
 LABEL_29:
@@ -804,7 +809,7 @@ LABEL_46:
         goto LABEL_17;
       v18 = true;
       if ( (uint32_t *)v47 != v50 )
-        v18 = v3 < v50[4];
+        v18 = v3 < (int32_t)v50[4];
       goto LABEL_29;
     }
   }
@@ -816,7 +821,7 @@ LABEL_46:
   {
     v53 = 1;
     if ( (uint32_t *)v47 != v6 )
-      v53 = v3 < v6[4];
+      v53 = v3 < (int32_t)v6[4];
     v46 = *(uint32_t *)self;
     v39 = v2;
     v28 = (uint32_t *)VoxAllocInternal(
@@ -876,7 +881,7 @@ int vox::vs::VSBufferPool::GetBuffer(vox::vs::VSBufferPool::Self *self, int a2)
       v6 = v5;
       do
       {
-        while ( v3[4] >= a2 )
+        while ( (int32_t)v3[4] >= a2 )
         {
           v6 = v3;
           v3 = (uint32_t *)v3[2];
@@ -888,7 +893,7 @@ int vox::vs::VSBufferPool::GetBuffer(vox::vs::VSBufferPool::Self *self, int a2)
       while ( v3 != nullptr );
 LABEL_7:
       v4 = 0;
-      if ( v5 != v6 && v6[4] <= a2 )
+      if ( v5 != v6 && (int32_t)v6[4] <= a2 )
       {
         ++v6[6];
         v4 = v6[5];
@@ -933,7 +938,7 @@ int vox::vs::VSBufferPool::ReleaseBuffer(vox::vs::VSBufferPool::Self *self, int 
       v11 = v2 + 1;
       do
       {
-        while ( v4[4] >= a2 )
+        while ( (int32_t)v4[4] >= a2 )
         {
           v5 = v4;
           v4 = (uint32_t *)v4[2];
@@ -944,7 +949,7 @@ int vox::vs::VSBufferPool::ReleaseBuffer(vox::vs::VSBufferPool::Self *self, int 
       }
       while ( v4 != nullptr );
 LABEL_7:
-      if ( v11 != v5 && v5[4] <= a2 && v5[6]-- == 1 )
+      if ( v11 != v5 && (int32_t)v5[4] <= a2 && v5[6]-- == 1 )
       {
         v10 = v5;
         VoxFreeInternal((void *)v5[5]);
@@ -1093,47 +1098,7 @@ char * vox::vs::VSStream::GetVersion(vox::vs::VSStream::Self *self)
 namespace vox { namespace vs { namespace VSStream { int ParseHeader(vox::vs::VSStream::Self *self); } } }
 int vox::vs::VSStream::ParseHeader(vox::vs::VSStream::Self *self)
 {
-  pthread_t tid = vox::VoxThread::GetCurThreadId();
-  sub_BA06A0("VSStream::ParseExtensionHeader", tid);
-  pthread_mutex_t **mtx = (pthread_mutex_t **)((char *)self + 48);
-  vox::Mutex::Lock(mtx);
-
-  uint32_t file = *((uint32_t *)self + 2);
-  if ( G4_VCALL<int>(file, 16) != 0 )
-    G4_VCALL<void>(file, 12, 0, 0);
-
-  uint8_t ok = 0;
-  uint32_t magic = 0;
-  uint32_t reserved = 0;
-  if ( G4_VCALL<int>(file, 8, &magic, 4, 1) != 0
-    && G4_VCALL<int>(file, 8, &reserved, 4, 1) != 0
-    && magic == 0x73767856u )
-  {
-    G4_VCALL<void>(file, 8, (char *)self + 32, 8, 1);
-    if ( (uint8_t)vox::vs::VSVersions::IsVersionValid((vox::vs::VSVersions::Self *)((char *)self + 32)) != 0 )
-    {
-      G4_VCALL<void>(file, 8, (char *)self + 44, 4, 1);
-      G4_VCALL<void>(file, 8, (char *)self + 40, 4, 1);
-      uint32_t hdrSize = *((uint32_t *)self + 11);
-      *((uint32_t *)self + 5) = hdrSize;
-      int buf = VoxAllocInternal(
-        hdrSize,
-        0,
-        (int)(uintptr_t)"F:/G4/G4_UP8Shop/lib/vox/Plugins/VehicleSounds/vehicle_sounds_common.cpp",
-        (int)(uintptr_t)"ParseHeader",
-        396);
-      *((uint32_t *)self + 7) = (uint32_t)buf;
-      if ( buf != 0 )
-      {
-        G4_VCALL<void>(file, 12, 0, 0);
-        G4_VCALL<void>(file, 8, *((uint32_t *)self + 7), *((uint32_t *)self + 5), 1);
-        ok = 1;
-      }
-    }
-  }
-  vox::Mutex::Unlock(mtx);
-  sub_BA06B0("VSStream::ParseExtensionHeader", tid);
-  return ok;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fce3b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1222,7 +1187,7 @@ size_t vox::vs::VSStream::Read(vox::vs::VSStream::Self *self, void *a2, size_t n
   vox::VoxThread::GetCurThreadId(dest);
   sub_BA06A0();
   v4 = *((uint32_t *)self + 7);
-  if ( v4 != 0 && *((uint32_t *)self + 4) == 0 && (signed int)((v5 = *((uint32_t *)self + 6)) + n) <= *((uint32_t *)self + 5) )
+  if ( v4 != 0 && *((uint32_t *)self + 4) == 0 && (signed int)((v5 = *((uint32_t *)self + 6)) + n) <= (int32_t)(*((uint32_t *)self + 5)) )
   {
     memcpy(a2, (const void *)(v5 + v4), n);
     *((uint32_t *)self + 6) += n;
@@ -1254,7 +1219,7 @@ int vox::vs::VSStream::ReadByte(vox::vs::VSStream::Self *self, uint8_t *a2)
   if ( v2 != 0 && *((uint32_t *)self + 4) == 0 )
   {
     v4 = *((uint32_t *)self + 6);
-    if ( v4 < *((uint32_t *)self + 5) )
+    if ( v4 < (int32_t)(*((uint32_t *)self + 5)) )
     {
       *a2 = *(uint8_t *)(v2 + v4);
       v3 = 1;
@@ -1285,7 +1250,7 @@ int vox::vs::VSStream::ReadFloat(vox::vs::VSStream::Self *self, float *a2)
   if ( v2 != 0 && *((uint32_t *)self + 4) == 0 )
   {
     v6 = *((uint32_t *)self + 6);
-    if ( v6 + 3 < *((uint32_t *)self + 5) )
+    if ( v6 + 3 < (int32_t)(*((uint32_t *)self + 5)) )
     {
       *a2 = *(float *)(v2 + v6);
       v3 = 1;
@@ -1315,7 +1280,7 @@ int vox::vs::VSStream::ReadInt(vox::vs::VSStream::Self *self, int *a2)
   if ( v3 != 0 && *((uint32_t *)self + 4) == 0 )
   {
     v4 = *((uint32_t *)self + 6);
-    if ( v4 + 3 < *((uint32_t *)self + 5) )
+    if ( v4 + 3 < (int32_t)(*((uint32_t *)self + 5)) )
     {
       v2 = 1;
       *a2 = (*(uint8_t *)(v3 + v4 + 3) << 24)
@@ -1347,7 +1312,7 @@ int vox::vs::VSStream::ReadShort(vox::vs::VSStream::Self *self, int16_t *a2)
   if ( v2 != 0 && *((uint32_t *)self + 4) == 0 )
   {
     v3 = *((uint32_t *)self + 6);
-    if ( v3 + 1 < *((uint32_t *)self + 5) )
+    if ( v3 + 1 < (int32_t)(*((uint32_t *)self + 5)) )
     {
       v6 = 1;
       *a2 = *(uint8_t *)(v2 + v3) + (*(uint8_t *)(v2 + v3 + 1) << 8);
@@ -1376,7 +1341,7 @@ int vox::vs::VSStream::ReadUnsignedInt(vox::vs::VSStream::Self *self, unsigned i
   if ( v3 != 0 && *((uint32_t *)self + 4) == 0 )
   {
     v4 = *((uint32_t *)self + 6);
-    if ( v4 + 3 < *((uint32_t *)self + 5) )
+    if ( v4 + 3 < (int32_t)(*((uint32_t *)self + 5)) )
     {
       v2 = 1;
       *a2 = (*(uint8_t *)(v3 + v4 + 3) << 24)

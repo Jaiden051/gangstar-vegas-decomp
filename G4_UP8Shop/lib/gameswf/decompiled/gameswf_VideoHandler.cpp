@@ -142,7 +142,7 @@ int gameswf::VideoHandler::updateVideo(int a1, uint32_t *a2)
         v4 *= 2;
         *(uint32_t *)(a1 + i * 2 + 140) = v4;
       }
-      while ( a2[i + 4] > v4 );
+      while ( (int32_t)a2[i + 4] > v4 );
     }
     *(uint32_t *)(a1 + i * 2 + 144) = 1;
     if ( (int)a2[i + 5] > 1 )
@@ -153,7 +153,7 @@ int gameswf::VideoHandler::updateVideo(int a1, uint32_t *a2)
         v5 *= 2;
         *(uint32_t *)(a1 + i * 2 + 144) = v5;
       }
-      while ( a2[i + 5] > v5 );
+      while ( (int32_t)a2[i + 5] > v5 );
     }
   }
   v6 = *(uint32_t *)(a1 + 44);

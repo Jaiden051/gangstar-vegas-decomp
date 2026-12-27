@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASObject.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_10b1b00(void);
@@ -499,7 +511,7 @@ LABEL_21:
         v15 = v13 + v24;
         if ( *(uint8_t *)(v13 + v24 + 12) == 5 && (v9 = *(uint32_t *)(v15 + 16)) != 0 )
         {
-          if ( *(uint32_t *)(v9 + 20) >= a2 )
+          if ( (int32_t)*(uint32_t *)(v9 + 20) >= a2 )
             goto LABEL_15;
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v15 + 12));
           *(uint8_t *)(v15 + 12) = 0;
@@ -512,7 +524,7 @@ LABEL_21:
         {
           if ( gameswf::ASValue::toProperty((gameswf::ASValue::Self *)(v15 + 12)) != 0
             && gameswf::ASValue::getPropertyTarget((gameswf::ASValue::Self *)(*(uint32_t *)v22 + v24 + 12)) != 0
-            && a2 > *(uint32_t *)(gameswf::ASValue::getPropertyTarget((gameswf::ASValue::Self *)(*(uint32_t *)v22 + v24 + 12)) + 20) )
+            && a2 > (int32_t)(*(uint32_t *)(gameswf::ASValue::getPropertyTarget((gameswf::ASValue::Self *)(*(uint32_t *)v22 + v24 + 12)) + 20)) )
           {
             gameswf::ASValue::setPropertyTarget((gameswf::ASValue::Self *)(*(uint32_t *)v22 + v24 + 12), nullptr);
           }
@@ -551,7 +563,7 @@ LABEL_15:
       v7 = (gameswf::ASValue::Self *)(*((uint32_t *)self + 8) + v5);
       if ( *(uint8_t *)v7 == 5 && (v19 = *((uint32_t *)v7 + 1)) != 0 )
       {
-        if ( a2 > *(uint32_t *)(v19 + 20) )
+        if ( a2 > (int32_t)*(uint32_t *)(v19 + 20) )
         {
           v21 = (uint8_t *)(*((uint32_t *)self + 8) + v5);
           gameswf::ASValue::dropRefs(v7);
@@ -564,7 +576,7 @@ LABEL_41:
       {
         if ( gameswf::ASValue::toProperty(v7) != 0
           && gameswf::ASValue::getPropertyTarget((gameswf::ASValue::Self *)(*((uint32_t *)self + 8) + v5)) != 0
-          && a2 > *(uint32_t *)(gameswf::ASValue::getPropertyTarget((gameswf::ASValue::Self *)(*((uint32_t *)self + 8) + v5)) + 20) )
+          && a2 > (int32_t)(*(uint32_t *)(gameswf::ASValue::getPropertyTarget((gameswf::ASValue::Self *)(*((uint32_t *)self + 8) + v5)) + 20)) )
         {
           gameswf::ASValue::setPropertyTarget((gameswf::ASValue::Self *)(*((uint32_t *)self + 8) + v5), nullptr);
           goto LABEL_41;
@@ -636,7 +648,7 @@ LABEL_10:
           v9 = *(uint32_t *)v18;
           do
           {
-            if ( v9 == 0 || *(uint32_t *)(v9 + 4) < v4 )
+            if ( v9 == 0 || (int32_t)*(uint32_t *)(v9 + 4) < v4 )
               return result;
             v10 = 24 * v4 + 8 + v9;
             v11 = *(gameswf::Self **)(v10 + 8);
@@ -791,7 +803,7 @@ int gameswf::ASObject::dump(gameswf::ASObject::Self *self, gameswf::String::Self
 LABEL_21:
       v16 = *(uint32_t *)v10;
       v51 = 24 * v9 + 8;
-      while ( v16 != 0 && *(uint32_t *)(v16 + 4) >= v9 )
+      while ( v16 != 0 && (int32_t)*(uint32_t *)(v16 + 4) >= v9 )
       {
         v17 = v51 + v16;
         v18 = (gameswf::ASValue::Self *)(v17 + 12);
@@ -944,7 +956,7 @@ LABEL_33:
             while ( 1 )
             {
               v24 = v25;
-              if ( *(uint32_t *)(*(uint32_t *)v10 + 4) < v25 )
+              if ( (int32_t)(*(uint32_t *)(*(uint32_t *)v10 + 4)) < v25 )
                 break;
               v27 = *(uint32_t *)(v16 + v26);
               ++v25;
@@ -1003,7 +1015,7 @@ int gameswf::ASObject::thisAlive(gameswf::ASObject::Self *self)
   if ( result != 0 )
   {
     result = *(uint32_t *)(result + 100);
-    if ( result > *((uint32_t *)self + 5) )
+    if ( result > (int32_t)(*((uint32_t *)self + 5)) )
     {
       v3 = *((uint32_t *)self + 3);
       *((uint32_t *)self + 5) = result;
@@ -1041,7 +1053,7 @@ LABEL_19:
             if ( *(uint8_t *)(v13 + v20 + 12) == 5 )
             {
               v19 = *(uint32_t **)(v13 + v20 + 16);
-              if ( v19 != nullptr && *(uint32_t *)(*((uint32_t *)self + 4) + 100) > v19[5] )
+              if ( v19 != nullptr && (int32_t)(*(uint32_t *)(*((uint32_t *)self + 4) + 100)) > (int32_t)v19[5] )
               {
                 (*(void (**)(uint32_t))(*v19 + 76))(*(uint32_t *)(v13 + v20 + 16));
                 v13 = *(uint32_t *)v21;
@@ -3003,7 +3015,7 @@ int gameswf::ASObject::setMemberByName(gameswf::ASObject::Self *self, const game
   v16 = v12;
   StaticString = v11;
   v5 = v16;
-  if ( v8 < 0 || v16 == nullptr || (v17 = *((uint32_t *)self + 3)) == 0 || *(uint32_t *)(v17 + 4) < v8 )
+  if ( v8 < 0 || v16 == nullptr || (v17 = *((uint32_t *)self + 3)) == 0 || (int32_t)*(uint32_t *)(v17 + 4) < v8 )
   {
 LABEL_38:
     v46 = (int)(uintptr_t)(v5);

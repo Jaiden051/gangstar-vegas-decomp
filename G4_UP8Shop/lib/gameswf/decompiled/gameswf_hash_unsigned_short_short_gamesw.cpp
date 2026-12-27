@@ -132,7 +132,7 @@ void gameswf::hash_unsigned_short_short_gam_63649f::set_raw_capacity(gameswf::Se
               if ( v31[0] != 0 )
               {
                 v10 = *(uint32_t *)v31[0];
-                if ( 3 * *(uint32_t *)v31[0] > 2 * *(uint32_t *)(v31[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v31[0]) > (int32_t)(2 * *(uint32_t *)(v31[0] + 4) + 2) )
                 {
                   gameswf::hash_unsigned_short_short_gam_63649f::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<unsigned short, short, gameswf::Font::simple_code_hash<unsigned short>> *)v31),

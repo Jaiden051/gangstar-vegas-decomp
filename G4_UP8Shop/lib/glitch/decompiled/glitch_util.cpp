@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_util.h"
 
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: glitch::util::edgeComp  (binary VA: 0xcd0cb0)
 // Original: glitch::util::edgeComp
@@ -2729,7 +2731,7 @@ int glitch::util::SStringPool::resolve(__m128d a1, glitch::util::SStringPool::Se
 // ----------------------------------------------------------------------------
 bool glitch::util::SMagicReverseSortPolicy_util_SDimensionArrayId_c651dc::rectangleSort(uint32_t *a1, uint32_t *a2)
 {
-  return a1[1] * *a1 > a2[1] * *a2;
+  return (int32_t)(a1[1] * *a1) > (int32_t)(a2[1] * *a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2785,7 +2787,7 @@ LABEL_60:
     if ( *((uint8_t *)v5 + 24) != 0 )
       return result;
     v36 = *v5;
-    if ( *v5 < a3 )
+    if ( (int32_t)*v5 < a3 )
       return result;
     v23 = v5[1];
     if ( v23 < a4 )
@@ -2837,7 +2839,7 @@ LABEL_60:
     v25[4] = 0;
     v25[5] = 0;
     a2[5] = (uint32_t)(uintptr_t)(v25);
-    if ( *a2 - a3 <= a2[1] - a4 )
+    if ( (int32_t)(*a2 - a3) <= (int32_t)(a2[1] - a4) )
     {
       *(uint32_t *)(a2[4] + 4) = a4;
       *(uint32_t *)(a2[5] + 12) = a2[3] + a4;
@@ -3007,7 +3009,7 @@ LABEL_41:
           v18[4] = 0;
           v18[5] = 0;
           v35[5] = (uint32_t)(uintptr_t)(v18);
-          if ( *v35 - a3 <= v35[1] - a4 )
+          if ( (int32_t)(*v35 - a3) <= (int32_t)(v35[1] - a4) )
           {
             *(uint32_t *)(v35[4] + 4) = a4;
             *(uint32_t *)(v35[5] + 12) = v35[3] + a4;

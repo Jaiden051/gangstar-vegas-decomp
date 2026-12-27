@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpWorldLi.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad2490(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpWorldLinearCaster::Destroy  (binary VA: 0x1ad2470)
 // Original: hkpWorldLinearCaster::~hkpWorldLinearCaster
@@ -16,41 +19,7 @@ void hkpWorldLinearCaster::Destroy(hkpWorldLinearCaster::Self *self)
 // ----------------------------------------------------------------------------
 long double hkpWorldLinearCaster::addBroadPhaseHandle(hkpWorldLinearCaster::Self *self, const hkpBroadPhaseHandle *a2)
 {
-  int *v2;
-  typedef int _g4_t_v4;
-  typedef uint8_t _g4_t_v5[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v5)) > _g4_s1 ? (15u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-
-  v2 = (int *)((char *)a2 + *((char *)a2 + 5));
-  v4 = *v2;
-  if ( *v2 != 0 && *((int **)self + 5) != v2 )
-  {
-    // x86 0x1ad24d0: filter->isCollisionEnabled(sret=v5, this=filter, collA=self[5], collB=v2)
-    uint32_t g4_filter = *((uint32_t *)self + 2);
-    (*(void (**)(uint8_t *, uint32_t, uint32_t, int *))(*(uint32_t *)(uintptr_t)g4_filter + 8))(
-        v5, g4_filter, *((uint32_t *)self + 5), v2);
-    if ( v5[0] != 0 )
-      (*(void (**)(uint32_t, int *, char *, uint32_t, uint32_t))(*((uint32_t *)self + 8)
-                                                                 + 20
-                                                                 * *(uint8_t *)(*(uint8_t *)(v4 + 8)
-                                                                                      + 35 * *((uint32_t *)self + 6)
-                                                                                      + *((uint32_t *)self + 8)
-                                                                                      + 416)
-                                                                 + 2880))(
-        *((uint32_t *)self + 5),
-        v2,
-        (char *)self + 32,
-        *((uint32_t *)self + 3),
-        *((uint32_t *)self + 4));
-  }
-  return *(float *)(*((uint32_t *)self + 3) + 4);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_1ad2490)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

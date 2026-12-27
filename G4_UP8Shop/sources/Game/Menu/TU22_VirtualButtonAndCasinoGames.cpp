@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU22_VirtualButtonAndCasinoGames.h"
 
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_bdf6f0(void);
+
 // ----------------------------------------------------------------------------
 // Function: sub_BDF5F0  (binary VA: 0xbdf5f0)
 // Original: sub_BDF5F0
@@ -35,8 +41,7 @@ int sub_BDF5F0()
 // ----------------------------------------------------------------------------
 int sub_BDF6F0(int a1, uint32_t *a2)
 {
-  sub_BDF6F0(*a2, *a2 + dword_20DE650);
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_bdf6f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

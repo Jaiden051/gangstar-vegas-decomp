@@ -51,8 +51,8 @@ std::vector<iap::Rule::Action::Self, glwebtools::SAllocator<iap::Rule::Action::S
     v3 = *(char **)self;
     v4 = *((uint32_t *)a2 + 1);
     v5 = *(uint32_t *)a2;
-    v34 = (v4 - *(uint32_t *)a2) >> 3;
-    if ( v34 <= (unsigned int)((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 3) )
+    v34 = ((int32_t)(v4 - *(uint32_t *)a2)) >> 3;
+    if ( v34 <= (unsigned int)(((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 3) )
     {
       v14 = *((char **)self + 1);
       v15 = (v14 - v3) >> 3;
@@ -61,7 +61,7 @@ std::vector<iap::Rule::Action::Self, glwebtools::SAllocator<iap::Rule::Action::S
         v22 = v5 + 8 * v15;
         if ( v15 > 0 )
         {
-          v23 = (*((uint32_t *)self + 1) - (int)(uintptr_t)(v3)) >> 3;
+          v23 = ((int32_t)(*((uint32_t *)self + 1) - (int)(uintptr_t)(v3))) >> 3;
           do
           {
             g4_std::string::assign_str(v3, v5);
@@ -109,7 +109,7 @@ std::vector<iap::Rule::Action::Self, glwebtools::SAllocator<iap::Rule::Action::S
         {
           v38 = *((char **)self + 1);
           v33 = *(uint32_t *)self;
-          v16 = (*((uint32_t *)a2 + 1) - *(uint32_t *)a2) >> 3;
+          v16 = ((int32_t)(*((uint32_t *)a2 + 1) - *(uint32_t *)a2)) >> 3;
           do
           {
             g4_std::string::assign_str(v3, v5);
@@ -787,11 +787,11 @@ std::vector<oi::ItemPrice::Self, glwebtools::SAllocator<oi::ItemPrice::Self, (gl
   {
     v3 = *(uint32_t *)a2;
     v33 = *((uint32_t *)a2 + 1);
-    v4 = (v33 - *(uint32_t *)a2) >> 3;
+    v4 = ((int32_t)(v33 - *(uint32_t *)a2)) >> 3;
     v5 = *(uint32_t *)self;
     v36 = -1431655765 * v4;
     v29 = -1431655765 * v4;
-    if ( -1431655765 * v4 > (unsigned int)(-1431655765 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 3)) )
+    if ( -1431655765 * v4 > (unsigned int)(-1431655765 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 3)) )
     {
       v39 = 0;
       v37 = 0;
@@ -1444,17 +1444,17 @@ void g4_std::vector_oi_BillingMethod_glwebto_98e51d::M_insert_aux(uint32_t *a1, 
     return;
   }
   v33 = (uint32_t *)*a1;
-  if ( -991146299 * (((int)(uintptr_t)(v3) - *a1) >> 2) != 0 )
+  if ( -991146299 * (((int32_t)((int)(uintptr_t)(v3) - *a1)) >> 2) != 0 )
   {
-    v34 = -1982292598 * (((int)(uintptr_t)(v3) - *a1) >> 2);
-    if ( -991146299 * (((int)(uintptr_t)(v109) - *a1) >> 2) > v34 || v34 > 0x4EC4EC4 )
+    v34 = -1982292598 * (((int32_t)((int)(uintptr_t)(v3) - *a1)) >> 2);
+    if ( -991146299 * (((int32_t)((int)(uintptr_t)(v109) - *a1)) >> 2) > v34 || v34 > 0x4EC4EC4 )
     {
       v76 = 0xFFFFFFF4;
       v35 = -991146299 * ((a2 - (uint8_t *)v33) >> 2);
     }
     else
     {
-      v76 = 2 * (((int)(uintptr_t)(v109) - *a1) >> 2);
+      v76 = 2 * (((int32_t)((int)(uintptr_t)(v109) - *a1)) >> 2);
       v35 = -991146299 * ((a2 - (uint8_t *)v33) >> 2);
       if ( v34 == 0 )
       {
@@ -1529,7 +1529,7 @@ LABEL_43:
     }
     v118[7] = v45;
     v118[9] = (uint32_t)(uintptr_t)(&off_2096728);
-    v47 = (*(uint32_t *)(a3 + 44) - *(uint32_t *)(a3 + 40)) >> 3;
+    v47 = ((int32_t)(*(uint32_t *)(a3 + 44) - *(uint32_t *)(a3 + 40))) >> 3;
     v48 = 0;
     v118[10] = 0;
     v118[11] = 0;
@@ -1585,7 +1585,7 @@ LABEL_43:
         g4_std::string::assign_str(v89 + 12, v95 + 12);
         *((uint8_t *)v81 + (uint32_t)(uintptr_t)(v107) + 18) = *(uint8_t *)(v95 + 18);
         *((uint32_t *)v89 + 5) = (uint32_t)(uintptr_t)(&off_2096728);
-        v52 = (*(uint32_t *)(v95 + 28) - *(uint32_t *)(v95 + 24)) >> 3;
+        v52 = ((int32_t)(*(uint32_t *)(v95 + 28) - *(uint32_t *)(v95 + 24))) >> 3;
         *((uint32_t *)v89 + 6) = 0;
         v87 = v81 + 6;
         *(uint32_t *)((char *)v87 + (uint32_t)(uintptr_t)(v107) + 4) = 0;
@@ -1626,7 +1626,7 @@ LABEL_43:
         *(uint32_t *)((char *)v87 + (uint32_t)(uintptr_t)(v107) + 4) = v55;
         *((uint32_t *)v89 + 9) = (uint32_t)(uintptr_t)(&off_2096728);
         v88 = v81 + 10;
-        v57 = (*(uint32_t *)(v95 + 44) - *(uint32_t *)(v95 + 40)) >> 3;
+        v57 = ((int32_t)(*(uint32_t *)(v95 + 44) - *(uint32_t *)(v95 + 40))) >> 3;
         *((uint32_t *)v89 + 10) = 0;
         *(uint32_t *)((char *)v88 + (uint32_t)(uintptr_t)(v107) + 4) = 0;
         *(uint32_t *)((char *)v88 + (uint32_t)(uintptr_t)(v107) + 8) = 0;
@@ -1689,7 +1689,7 @@ LABEL_43:
         g4_std::string::assign_str(v90 + 3, v96 + 12);
         v108[v86 + 18] = v96[18];
         v90[5] = (uint32_t)(uintptr_t)(&off_2096728);
-        v62 = (*((uint32_t *)v96 + 7) - *((uint32_t *)v96 + 6)) >> 3;
+        v62 = ((int32_t)(*((uint32_t *)v96 + 7) - *((uint32_t *)v96 + 6))) >> 3;
         v90[6] = 0;
         v82 = v86 + 24;
         *(uint32_t *)&v108[v82 + 4] = 0;
@@ -1730,7 +1730,7 @@ LABEL_43:
         *(uint32_t *)&v108[v82 + 4] = v65;
         v90[9] = (uint32_t)(uintptr_t)(&off_2096728);
         v83 = v86 + 40;
-        v67 = (*((uint32_t *)v96 + 11) - *((uint32_t *)v96 + 10)) >> 3;
+        v67 = ((int32_t)(*((uint32_t *)v96 + 11) - *((uint32_t *)v96 + 10))) >> 3;
         v90[10] = 0;
         *(uint32_t *)&v108[v83 + 4] = 0;
         *(uint32_t *)&v108[v83 + 8] = 0;

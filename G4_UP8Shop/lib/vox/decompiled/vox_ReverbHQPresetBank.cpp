@@ -72,7 +72,7 @@ int vox::ReverbHQPresetBank::getPreset(vox::ReverbHQPresetBank::Self *self, int 
   v4 = a3;
   if ( v3 != 0 )
   {
-    if ( a2 >= 0 && *(uint32_t *)self > a2 )
+    if ( a2 >= 0 && (int32_t)(*(uint32_t *)self) > a2 )
     {
       v5 = (char *)(v3 + 92 * a2);
       v6 = 89;

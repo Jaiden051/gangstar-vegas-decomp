@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_StreamCFileCursor.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_103b300(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_103b300(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::StreamCFileCursor::Read  (binary VA: 0x103b190)
 // Original: vox::StreamCFileCursor::Read
@@ -71,54 +78,7 @@ bool vox::StreamCFileCursor::EndOfStream(vox::StreamCFileCursor::Self *self)
 // ----------------------------------------------------------------------------
 void vox::StreamCFileCursor::Init(vox::StreamCFileCursor::Self *self)
 {
-  uint32_t *v1;
-  vox::FileSystemStdio::Self *Instance;
-  int v3;
-  int v4;
-  vox::FileSystemStdio::Self *v5;
-  int v6;
-
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v1 = *((uint32_t **)self + 1);
-  if ( v1 != nullptr && *((uint32_t *)self + 2) == 0 )
-  {
-    v6 = v1[2];
-    Instance = vox::FileSystemInterface::GetInstance();
-    if ( Instance != nullptr && v6 != 0 )
-    {
-      v5 = Instance;
-      v3 = G4_VCALL<int>(Instance, 8, v6, 6);
-      *((uint32_t *)self + 2) = v3;
-      if ( v3 != 0 )
-      {
-        if ( G4_VCALL<int>(v1, 16) == -2 )
-        {
-          (*(void (**)(uint32_t, uint32_t, int))(**((uint32_t **)self + 2) + 12))(*((uint32_t *)self + 2), 0, 2);
-          v4 = (*(int (**)(uint32_t))(**((uint32_t **)self + 2) + 16))(*((uint32_t *)self + 2));
-          v1[1] = v4;
-          if ( v4 <= 0 )
-          {
-            G4_VCALL<void>(v5, 12, *((uint32_t *)self + 2));
-            *((uint32_t *)self + 2) = 0;
-          }
-          else
-          {
-            (*(void (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 2) + 12))(
-              *((uint32_t *)self + 2),
-              0,
-              0);
-            *((uint8_t *)self + 16) = 1;
-          }
-        }
-        else
-        {
-          *((uint8_t *)self + 16) = 1;
-        }
-      }
-    }
-  }
-  sub_BA06B0();
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_103b300)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

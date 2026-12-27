@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part05.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_dd0310(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_dd56a0(void);
@@ -4106,31 +4111,7 @@ uint32_t * glitch::collada::animation_track::CVirtualEx_collada_animation_track_
 // ----------------------------------------------------------------------------
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_f8f63d::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<glitch::core::quaternion::Self, glitch::collada::animation_track::CSceneNodeQuaternionMixin<float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4)
 {
-  unsigned int v4;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef __m128 _g4_t_v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v9)) > _g4_s3 ? (32u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-
-g4_m128_raw(v8) = xmmword_1C7C230;
-  v4 = sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  if ( (unsigned int)(uintptr_t)(&v8) > v4 + 16 || v4 > (unsigned int)(uintptr_t)(&v9) )
-    v8 = _mm_loadh_ps((const double *)(v4 + 8));
-  else
-    v8 = *(__m128 *)v4;
-  return G4_VCALL<int>(a4, 176, &v8, v6, v7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_dd0310)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

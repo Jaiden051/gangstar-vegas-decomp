@@ -1,6 +1,36 @@
 #include "Core/Utils/DecompTypes.h"
 #include "boost_runtime_part02.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_18f8f70(void);
+extern "C" void g4r_18f9000(void);
+extern "C" void g4r_18f9090(void);
+extern "C" void g4r_18f9460(void);
+extern "C" void g4r_18f9500(void);
+extern "C" void g4r_18f95a0(void);
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1346e90(void);
+extern "C" void g4r_14a9620(void);
+extern "C" void g4r_14a9cb0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1354f10(void);
+extern "C" void g4r_14ea020(void);
+extern "C" void g4r_14ec420(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1354f10(void);
+
+
 namespace {
 typedef uint64_t __attribute__((aligned(4))) g4_u64_a4;
 struct g4_x86_epoll_event {
@@ -1559,7 +1589,7 @@ LABEL_8:
       v24 = a2 + 12;
       if ( a2 + 12 != *(uint32_t *)(a1 + 16) )
       {
-        v15 = (*(uint32_t *)(a1 + 24) - *(uint32_t *)(a1 + 20)) >> 2;
+        v15 = ((int32_t)(*(uint32_t *)(a1 + 24) - *(uint32_t *)(a1 + 20))) >> 2;
         event.data.fd = *(uint32_t *)(a2 + 4);
         *(uint32_t *)(a2 + 20) = -1431655765 * v15;
         v16 = *(uint32_t *)a2;
@@ -6006,7 +6036,7 @@ static int g4_sp_counted_pda_2_get_deleter(
 static char * g4_sp_counted_pda_3_get_untyped_deleter(
         boost::detail::sp_counted_impl_pda<glotv3::EventOfError::Self *, boost::detail::sp_ms_deleter<glotv3::EventOfError::Self>, boost::pool_allocator<glotv3::Event::Self, glotv3::event_new_delete, boost::mutex::Self, 128u, 0u>> *self)
 {
-  return (char *)self + 16;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1346e90)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -8899,272 +8929,7 @@ int boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allo
         boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::string const, int>>, std::string, int, boost::hash<std::string>, std::equal_to<std::string>>> *a1,
         const void **a2)
 {
-  unsigned int v2;
-  char *v3;
-  int v4;
-  int v5;
-  int v6;
-  unsigned int v7;
-  int v8;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  unsigned int v12;
-  unsigned int v13;
-  int v14;
-  int v15;
-  uint32_t **v16;
-  unsigned int v17;
-  uint32_t *v18;
-  int v19;
-  int v20;
-  uint32_t **v21;
-  int v22;
-  int v23;
-  int *v24;
-  int v26;
-  int *v27;
-  int v28;
-  unsigned int v29;
-  int v30;
-  int v31;
-  uint32_t *v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef uint32_t **_g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef uint8_t _g4_t_v37[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v33)) > _g4_s0 ? (4u + sizeof(_g4_t_v33)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v34)) > _g4_s1 ? (4u + sizeof(_g4_t_v34)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v35)) > _g4_s2 ? (8u + sizeof(_g4_t_v35)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v36)) > _g4_s3 ? (12u + sizeof(_g4_t_v36)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v37)) > _g4_s4 ? (28u + sizeof(_g4_t_v37)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 4u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 4u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 8u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 12u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 28u);
-
-  v2 = 0;
-  v36 = 0;
-  v3 = (char *)*a2;
-  v4 = (int)(uintptr_t)(*a2) + *((uint32_t *)*a2 - 3);
-  if ( *a2 != (const void *)v4 )
-  {
-    do
-    {
-      v5 = *v3++;
-      v2 ^= (v2 << 6) + ((unsigned int)(v2) >> 2) - 1640531527 + v5;
-    }
-    while ( v3 != (char *)v4 );
-    v36 = v2 % *((uint32_t *)a1 + 1);
-  }
-  v6 = 0;
-  if ( *((uint32_t *)a1 + 2) != 0 )
-  {
-    v26 = *((uint32_t *)a1 + 5);
-    if ( v26 == 0 )
-    {
-      __assert2(
-        "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-        234,
-        "boost::unordered::detail::table<Types>::bucket_pointer boost::unordered::detail::table<Types>::get_bucket(std::s"
-        "ize_t) const [with Types = boost::unordered::detail::map<std::allocator<std::pair<const std::basic_string<char>,"
-        " int> >, std::basic_string<char>, int, boost::hash<std::basic_string<char> >, std::equal_to<std::basic_string<ch"
-        "ar> > >, boost::unordered::detail::table<Types>::bucket_pointer = boost::unordered::detail::ptr_bucket*, std::si"
-        "ze_t = unsigned int]",
-        "buckets_");
-      v26 = *((uint32_t *)a1 + 5);
-    }
-    v6 = 0;
-    v27 = *(int **)(v26 + 4 * v36);
-    if ( v27 != nullptr )
-    {
-      v28 = *v27;
-      if ( v28 != 0 )
-        v6 = v28 - 8;
-    }
-  }
-  while ( v6 != 0 )
-  {
-    v7 = *(uint32_t *)(v6 + 12);
-    if ( v2 != v7 )
-    {
-      if ( v7 % *((uint32_t *)a1 + 1) != v36 )
-        break;
-LABEL_8:
-      v8 = *(uint32_t *)(v6 + 8);
-      if ( v8 == 0 )
-        break;
-      goto LABEL_40;
-    }
-    if ( *((uint32_t *)*a2 - 3) != *(uint32_t *)(*(uint32_t *)v6 - 12) )
-      goto LABEL_8;
-    if ( memcmp(*a2, *(const void **)v6, *((uint32_t *)*a2 - 3)) == 0 )
-      return v6;
-    v8 = *(uint32_t *)(v6 + 8);
-    if ( v8 == 0 )
-      break;
-LABEL_40:
-    v6 = v8 - 8;
-  }
-  g4_std_compat::string_construct_copy(v37, a2);
-  v9 = (int)(uintptr_t)(operator new(0x10u));
-  v6 = v9;
-  if ( v9 != 0 )
-  {
-    *(uint32_t *)(v9 + 8) = 0;
-    *(uint32_t *)(v9 + 12) = 0;
-    g4_std_compat::string_construct_copy(v9, v37);
-  }
-  if ( v6 != -4 )
-    *(uint32_t *)(v6 + 4) = 0;
-  g4_std::string::Destroy(v37);
-  v10 = *((uint32_t *)a1 + 2);
-  v11 = v10 + 1;
-  if ( *((uint32_t *)a1 + 5) != 0 )
-  {
-    if ( v11 > *((uint32_t *)a1 + 4) )
-    {
-      v12 = (v10 >> 1) + v10;
-      if ( v12 >= v11 )
-        v11 = v12;
-      v13 = sub_134C6F0((float *)a1 + 3, v11);
-      if ( v13 != *((uint32_t *)a1 + 1) )
-      {
-        if ( *((uint32_t *)a1 + 5) == 0 )
-          __assert2(
-            "../../../../../lib/glitch/include/boost/unordered/detail/unique.hpp",
-            591,
-            "void boost::unordered::detail::table_impl<Types>::rehash_impl(std::size_t) [with Types = boost::unordered::d"
-            "etail::map<std::allocator<std::pair<const std::basic_string<char>, int> >, std::basic_string<char>, int, boo"
-            "st::hash<std::basic_string<char> >, std::equal_to<std::basic_string<char> > >, std::size_t = unsigned int]",
-            "this->buckets_");
-        boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::string const,int>>,std::string,int,boost::hash<std::string>,std::equal_to<std::string>>>::create_buckets(
-          a1,
-          v13);
-        v14 = *((uint32_t *)a1 + 5);
-        v15 = *((uint32_t *)a1 + 1);
-        if ( v14 == 0 )
-        {
-          __assert2(
-            "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-            234,
-            "boost::unordered::detail::table<Types>::bucket_pointer boost::unordered::detail::table<Types>::get_bucket(st"
-            "d::size_t) const [with Types = boost::unordered::detail::map<std::allocator<std::pair<const std::basic_strin"
-            "g<char>, int> >, std::basic_string<char>, int, boost::hash<std::basic_string<char> >, std::equal_to<std::bas"
-            "ic_string<char> > >, boost::unordered::detail::table<Types>::bucket_pointer = boost::unordered::detail::ptr_"
-            "bucket*, std::size_t = unsigned int]",
-            "buckets_");
-          v14 = *((uint32_t *)a1 + 5);
-        }
-        v16 = (uint32_t **)(v14 + 4 * v15);
-        v17 = v2;
-        while ( 1 )
-        {
-          v18 = *v16;
-          if ( *v16 == nullptr )
-            break;
-          while ( 1 )
-          {
-            v19 = v18[1] % *((uint32_t *)a1 + 1);
-            v20 = *((uint32_t *)a1 + 5);
-            if ( v20 == 0 )
-            {
-              v33 = v18[1] % *((uint32_t *)a1 + 1);
-              v35 = v16;
-              __assert2(
-                "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-                234,
-                "boost::unordered::detail::table<Types>::bucket_pointer boost::unordered::detail::table<Types>::get_bucke"
-                "t(std::size_t) const [with Types = boost::unordered::detail::map<std::allocator<std::pair<const std::bas"
-                "ic_string<char>, int> >, std::basic_string<char>, int, boost::hash<std::basic_string<char> >, std::equal"
-                "_to<std::basic_string<char> > >, boost::unordered::detail::table<Types>::bucket_pointer = boost::unorder"
-                "ed::detail::ptr_bucket*, std::size_t = unsigned int]",
-                "buckets_");
-              v16 = v35;
-              v19 = v33;
-              v20 = *((uint32_t *)a1 + 5);
-            }
-            v21 = (uint32_t **)(v20 + 4 * v19);
-            if ( *v21 == nullptr )
-              break;
-            *v16 = (uint32_t *)*v18;
-            *v18 = **v21;
-            **v21 = (uint32_t)(uintptr_t)(v18);
-            v18 = *v16;
-            if ( *v16 == nullptr )
-              goto LABEL_28;
-          }
-          *v21 = (uint32_t *)(v16);
-          v16 = (uint32_t **)v18;
-        }
-LABEL_28:
-        v2 = v17;
-      }
-    }
-  }
-  else
-  {
-    v29 = sub_134C6F0((float *)a1 + 3, v11);
-    if ( v29 < *((uint32_t *)a1 + 1) )
-      v29 = *((uint32_t *)a1 + 1);
-    boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::string const,int>>,std::string,int,boost::hash<std::string>,std::equal_to<std::string>>>::create_buckets(
-      a1,
-      v29);
-  }
-  if ( v6 == 0 )
-    __assert2(
-      "../../../../../lib/glitch/include/boost/unordered/detail/buckets.hpp",
-      383,
-      "boost::unordered::detail::node_constructor<NodeAlloc>::node_pointer boost::unordered::detail::node_constructor<Nod"
-      "eAlloc>::release() [with NodeAlloc = std::allocator<boost::unordered::detail::ptr_node<std::pair<const std::basic_"
-      "string<char>, int> > >, boost::unordered::detail::node_constructor<NodeAlloc>::node_pointer = boost::unordered::de"
-      "tail::ptr_node<std::pair<const std::basic_string<char>, int> >*]",
-      "node_ && node_constructed_");
-  *(uint32_t *)(v6 + 12) = v2;
-  v22 = v2 % *((uint32_t *)a1 + 1);
-  v23 = *((uint32_t *)a1 + 5);
-  if ( v23 == 0 )
-  {
-    v34 = v2 % *((uint32_t *)a1 + 1);
-    __assert2(
-      "../../../../../lib/glitch/include/boost/unordered/detail/table.hpp",
-      234,
-      "boost::unordered::detail::table<Types>::bucket_pointer boost::unordered::detail::table<Types>::get_bucket(std::siz"
-      "e_t) const [with Types = boost::unordered::detail::map<std::allocator<std::pair<const std::basic_string<char>, int"
-      "> >, std::basic_string<char>, int, boost::hash<std::basic_string<char> >, std::equal_to<std::basic_string<char> > "
-      ">, boost::unordered::detail::table<Types>::bucket_pointer = boost::unordered::detail::ptr_bucket*, std::size_t = unsigned int]",
-      "buckets_");
-    v22 = v34;
-    v23 = *((uint32_t *)a1 + 5);
-  }
-  v24 = (int *)(v23 + 4 * v22);
-  if ( *v24 != 0 )
-  {
-    *(uint32_t *)(v6 + 8) = *(uint32_t *)*v24;
-    *(uint32_t *)*v24 = v6 + 8;
-  }
-  else
-  {
-    v30 = sub_134C680((uint32_t *)a1 + 5, *((uint32_t *)a1 + 1));
-    v31 = v6 + 8;
-    if ( *(uint32_t *)v30 != 0 )
-    {
-      v32 = (uint32_t *)sub_134C680((uint32_t *)a1 + 5, *(uint32_t *)(*(uint32_t *)v30 + 4) % *((uint32_t *)a1 + 1));
-      v31 = v6 + 8;
-      *v32 = v6 + 8;
-    }
-    *v24 = v30;
-    *(uint32_t *)(v6 + 8) = *(uint32_t *)v30;
-    *(uint32_t *)v30 = v31;
-  }
-  ++*((uint32_t *)a1 + 2);
-  return v6;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1354f10)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 
@@ -9314,8 +9079,6 @@ static int g4_sp_counted_pda_32_destroy(
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v15,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -9362,8 +9125,6 @@ static int g4_sp_counted_pda_32_destroy(
   if ( v8 != 0 )
   {
     boost::lock_error::Construct(
-      v9,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v17,
       v8,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -9481,8 +9242,6 @@ static int g4_sp_counted_pda_33_destroy(
   if ( v2 != 0 )
   {
     boost::lock_error::Construct(
-      v3,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v15,
       v2,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -9529,8 +9288,6 @@ static int g4_sp_counted_pda_33_destroy(
   if ( v8 != 0 )
   {
     boost::lock_error::Construct(
-      v9,
-      (int)(uintptr_t)("boost: mutex lock failed in pthread_mutex_lock"),
       (boost::lock_error::Self *)v17,
       v8,
       "boost: mutex lock failed in pthread_mutex_lock");
@@ -14222,117 +13979,7 @@ int boost::random::detail::fill_array_real<48,44497u,boost::uuids::detail::gener
         int a3,
         int a4)
 {
-  int i;
-  int v5;
-  int v6;
-  bool v7;
-  double v8; // xmm0_8
-  int v9;
-  double v10; // xmm1_8
-  int v11;
-  double v12; // xmm0_8
-  int v13;
-  int result;
-  int v15;
-  unsigned int v16;
-  int v17;
-  int v18;
-  typedef unsigned int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint8_t _g4_t_v23[8];
-  typedef uint8_t _g4_t_v24[36];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (22u + sizeof(_g4_t_v20)) > _g4_s1 ? (22u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v21)) > _g4_s2 ? (24u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v22)) > _g4_s3 ? (28u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v23)) > _g4_s4 ? (32u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v24)) > _g4_s5 ? (40u + sizeof(_g4_t_v24)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 22u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-
-  for ( i = 0; i != 44497; ++i )
-  {
-    v15 = *a1;
-    v16 = a1[1];
-    if ( a2 == *a1 && a3 == v16 )
-    {
-      g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v21), "Not enough elements in call to seed.", (int)(uintptr_t)(&v20));
-      sub_1904220(v23, &v21);
-      boost::exception_detail::throw_exception_<std::invalid_argument>(
-        v23,
-        "void boost::random::detail::fill_array_real(Iter&, Iter, RealType (&)[n]) [with int w = 48, unsigned int n = 444"
-        "97u, Iter = boost::uuids::detail::generator_iterator<boost::uuids::detail::seed_rng>, RealType = double]",
-        "../../../../../lib/glitch/include/boost/random/detail/seed_impl.hpp",
-        376);
-    }
-    v17 = *(uint32_t *)(v15 + 20);
-    v18 = v17 + 1;
-    if ( v17 > 4 )
-    {
-      v19 = a1[1];
-      boost::uuids::detail::seed_rng::sha1_random_digest_((FILE **)v15);
-      v18 = 1;
-      v17 = 0;
-      v16 = v19;
-    }
-    v5 = *(uint32_t *)(v15 + 4 * v17);
-    *(uint32_t *)(v15 + 20) = v18;
-    v6 = *a1;
-    v7 = a2 == *a1;
-    a1[1] = v5;
-    if ( v7 && a3 == v5 )
-    {
-      g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v22), "Not enough elements in call to seed.", (int)(uintptr_t)(&v20) + 1);
-      sub_1904220(v24, &v22);
-      boost::exception_detail::throw_exception_<std::invalid_argument>(
-        v24,
-        "void boost::random::detail::fill_array_real(Iter&, Iter, RealType (&)[n]) [with int w = 48, unsigned int n = 444"
-        "97u, Iter = boost::uuids::detail::generator_iterator<boost::uuids::detail::seed_rng>, RealType = double]",
-        "../../../../../lib/glitch/include/boost/random/detail/seed_impl.hpp",
-        381);
-    }
-    v8 = (double)(uint16_t)v5;
-    v9 = *(uint32_t *)(v6 + 20);
-    v10 = (double)v16 * 3.552713678800501e-15;
-    v11 = v9 + 1;
-    v12 = v8 * 0.0000152587890625 + v10;
-    if ( v9 > 4 )
-    {
-      boost::uuids::detail::seed_rng::sha1_random_digest_((FILE **)v6);
-      v11 = 1;
-      v9 = 0;
-    }
-    v13 = *(uint32_t *)(v6 + 4 * v9);
-    *(uint32_t *)(v6 + 20) = v11;
-    a1[1] = v13;
-    if ( v12 < 0.0 )
-      __assert2(
-        "../../../../../lib/glitch/include/boost/random/detail/seed_impl.hpp",
-        385,
-        "void boost::random::detail::fill_array_real(Iter&, Iter, RealType (&)[n]) [with int w = 48, unsigned int n = 444"
-        "97u, Iter = boost::uuids::detail::generator_iterator<boost::uuids::detail::seed_rng>, RealType = double]",
-        "val >= 0");
-    if ( v12 >= 1.0 )
-      __assert2(
-        "../../../../../lib/glitch/include/boost/random/detail/seed_impl.hpp",
-        386,
-        "void boost::random::detail::fill_array_real(Iter&, Iter, RealType (&)[n]) [with int w = 48, unsigned int n = 444"
-        "97u, Iter = boost::uuids::detail::generator_iterator<boost::uuids::detail::seed_rng>, RealType = double]",
-        "val < 1");
-    result = a4;
-    *(double *)(a4 + 8 * i) = v12;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14a9620)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 
@@ -14346,54 +13993,7 @@ unsigned int boost::random::detail::seed_array_real<48,44497u,boost::random::det
         unsigned int **a1,
         int a2)
 {
-  char *v2;
-  uint32_t *v3;
-  uint64_t v4; // rax
-  int i;
-  unsigned int result;
-  double v7; // xmm0_8
-  typedef uint32_t _g4_t_v8[88994];
-  typedef char _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 356080u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (355984u + sizeof(_g4_t_v9)) > _g4_s1 ? (355984u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 355984u);
-
-  v2 = (char *)v8;
-  do
-  {
-    v3 = *a1;
-    v4 = 16807 * (uint64_t)**a1 % 0x7FFFFFFF;
-    *(uint32_t *)v2 = v4;
-    v2 += 4;
-    *v3 = v4;
-  }
-  while ( v2 != &v9 );
-  for ( i = 0; i != 44497; ++i )
-  {
-    result = v8[2 * i] + 0x80000000;
-    v7 = (double)LOWORD(v8[2 * i + 1]) * 0.0000152587890625 + (double)(unsigned int)v8[2 * i] * 3.552713678800501e-15;
-    if ( v7 < 0.0 )
-      __assert2(
-                 "../../../../../lib/glitch/include/boost/random/detail/seed_impl.hpp",
-                 350,
-                 "void boost::random::detail::seed_array_real_impl(const uint_least32_t*, RealType (&)[n]) [with int w = "
-                 "48, unsigned int n = 44497u, RealType = double, uint_least32_t = unsigned int]",
-                 "val >= 0");
-    if ( v7 >= 1.0 )
-      __assert2(
-                 "../../../../../lib/glitch/include/boost/random/detail/seed_impl.hpp",
-                 351,
-                 "void boost::random::detail::seed_array_real_impl(const uint_least32_t*, RealType (&)[n]) [with int w = "
-                 "48, unsigned int n = 44497u, RealType = double, uint_least32_t = unsigned int]",
-                 "val < 1");
-    *(double *)(a2 + 8 * i) = v7;
-  }
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_14a9cb0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 
@@ -14723,7 +14323,7 @@ int boost::detail::sp_counted_impl_pd<std::string *,boost::detail::sp_ms_deleter
 char *boost::detail::sp_counted_impl_pd<std::string *,boost::detail::sp_ms_deleter<std::string>>::get_untyped_deleter(
         boost::detail::sp_counted_impl_pd<std::string *, boost::detail::sp_ms_deleter<std::string>> *self)
 {
-  return (char *)self + 16;
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_14ea020)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -15179,274 +14779,7 @@ glotv3::Event::Self **boost::make_shared_19a5e0(glotv3::Event::Self **a1)
 // ============================================================================
 static int g4_compat_def_21(size_t **a1, size_t *a2, size_t *a3)
 {
-  size_t **v3;
-  size_t *v4;
-  size_t *v5;
-  size_t v6;
-  size_t *v7;
-  uint32_t *v8;
-  char *v9;
-  int v10;
-  char *v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  bool v15;
-  uint32_t *v16;
-  int result;
-  size_t *v18;
-  unsigned int v19;
-  unsigned int v20;
-  int v21;
-  int v22;
-  size_t *v23;
-  size_t v24;
-  size_t *v25;
-  size_t *v26;
-  size_t *v27;
-  size_t v28;
-  char *v29;
-  size_t *v30;
-  uint32_t *v31;
-  size_t v32;
-  unsigned int v33;
-  char *v34;
-  char *v35;
-  char *v36;
-  uint32_t *v37;
-  int v38;
-  size_t *v39;
-  char *v40;
-  uint32_t *v41;
-  size_t *v42;
-  size_t *v43;
-  unsigned int v44;
-  int v45;
-  size_t v46;
-  int v47;
-
-  v3 = a1;
-  v4 = a1[1];
-  if ( v4 != a1[2] )
-  {
-    v5 = nullptr;
-    if ( v4 != nullptr )
-    {
-      *v4 = *(v4 - 2);
-      v6 = *(v4 - 1);
-      v4[1] = v6;
-      if ( v6 != 0 )
-        ++*(uint32_t *)(v6 + 4);
-      v5 = a1[1];
-    }
-    v7 = v5 + 2;
-    a1[1] = v7;
-    v8 = (uint32_t *)a3[1];
-    v39 = v7;
-    v46 = *a3;
-    v41 = v8;
-    if ( v8 != nullptr )
-    {
-      ++v8[1];
-      v39 = a1[1];
-    }
-    if ( ((char *)(v39 - 4) - (char *)a2) >> 3 > 0 )
-    {
-      v9 = (char *)(v39 - 2);
-      v45 = ((char *)(v39 - 4) - (char *)a2) >> 3;
-      v10 = (int)(uintptr_t)(v39 - 3);
-      do
-      {
-        while ( 1 )
-        {
-          v9 -= 8;
-          v11 = (char *)(v9 - (char *)v39);
-          v12 = *((uint32_t *)v9 - 2);
-          v13 = *((uint32_t *)v9 - 1);
-          if ( v13 != 0 )
-            ++*(uint32_t *)(v13 + 4);
-          *(uint32_t *)v9 = v12;
-          v14 = *(uint32_t **)&v11[v10 + 16];
-          *(uint32_t *)&v11[v10 + 16] = v13;
-          if ( v14 != nullptr )
-          {
-            v15 = v14[1]-- == 1;
-            if ( v15 )
-            {
-              v38 = v10;
-              (*(void (**)(uint32_t *))(*v14 + 8))(v14);
-              v15 = v14[2]-- == 1;
-              v10 = v38;
-              if ( v15 )
-                break;
-            }
-          }
-          if ( --v45 == 0 )
-            goto LABEL_17;
-        }
-        (*(void (**)(int, uint32_t *))(*v14 + 12))(v38, v14);
-        v15 = v45-- == 1;
-        v10 = v38;
-      }
-      while ( !v15 );
-    }
-LABEL_17:
-    if ( v41 != nullptr )
-      ++v41[1];
-    v16 = (uint32_t *)a2[1];
-    *a2 = v46;
-    a2[1] = (size_t)v41;
-    if ( v16 != nullptr )
-    {
-      v15 = v16[1]-- == 1;
-      if ( v15 )
-      {
-        (*(void (**)(uint32_t *))(*v16 + 8))(v16);
-        v15 = v16[2]-- == 1;
-        if ( v15 )
-          (*(void (**)(uint32_t *))(*v16 + 12))(v16);
-      }
-    }
-    result = (int)(uintptr_t)(v41);
-    if ( v41 != nullptr )
-    {
-      result = v41[1] - 1;
-      v15 = v41[1] == 1;
-      v41[1] = result;
-      if ( v15 )
-      {
-        (*(void (**)(uint32_t *))(*v41 + 8))(v41);
-        result = v41[2] - 1;
-        v15 = v41[2] == 1;
-        v41[2] = result;
-        if ( v15 )
-          return (*(int (**)(uint32_t *))(*v41 + 12))(v41);
-      }
-    }
-    return result;
-  }
-  v18 = *a1;
-  v19 = ((char *)v4 - (char *)*a1) >> 3;
-  if ( v19 == 0 )
-  {
-    v47 = 2;
-    v21 = ((char *)a2 - (char *)v18) >> 3;
-    v22 = (int)(uintptr_t)(operator new(8u));
-    goto LABEL_32;
-  }
-  v20 = 2 * v19;
-  if ( v19 > 2 * v19 || v20 > 0x1FFFFFFF )
-  {
-    v47 = -2;
-    v21 = ((char *)a2 - (char *)v18) >> 3;
-LABEL_31:
-    v22 = (int)(uintptr_t)(operator new(v47 * 4));
-LABEL_32:
-    v43 = (size_t *)v22;
-    v44 = v22 + 8;
-    goto LABEL_33;
-  }
-  v21 = ((char *)a2 - (char *)v18) >> 3;
-  v47 = 4 * v19;
-  if ( v20 != 0 )
-    goto LABEL_31;
-  v44 = 8;
-  v43 = nullptr;
-LABEL_33:
-  v23 = &v43[2 * v21];
-  if ( v23 != nullptr )
-  {
-    *v23 = *a3;
-    v24 = a3[1];
-    v23[1] = v24;
-    if ( v24 != 0 )
-      ++*(uint32_t *)(v24 + 4);
-  }
-  v25 = *a1;
-  if ( *a1 != a2 )
-  {
-    v26 = *a1;
-    v27 = v43;
-    do
-    {
-      if ( v27 != nullptr )
-      {
-        *v27 = *v26;
-        v28 = v26[1];
-        v27[1] = v28;
-        if ( v28 != 0 )
-          ++*(uint32_t *)(v28 + 4);
-      }
-      v26 += 2;
-      v27 += 2;
-    }
-    while ( v26 != a2 );
-    v44 = (unsigned int)(uintptr_t)(&v43[2 * ((unsigned int)((char *)a2 - (char *)(v25 + 2)) >> 3) + 4]);
-  }
-  v29 = (char *)a1[1];
-  if ( v29 != (char *)a2 )
-  {
-    v30 = a2;
-    v31 = (uint32_t *)v44;
-    do
-    {
-      if ( v31 != nullptr )
-      {
-        *v31 = *v30;
-        v32 = v30[1];
-        v31[1] = v32;
-        if ( v32 != 0 )
-          ++*(uint32_t *)(v32 + 4);
-      }
-      v30 += 2;
-      v31 += 2;
-    }
-    while ( v29 != (char *)v30 );
-    v33 = v44 + 8 * ((unsigned int)(v29 - (char *)(a2 + 2)) >> 3) + 8;
-    v29 = (char *)a1[1];
-    v44 = v33;
-  }
-  v34 = (char *)*a1;
-  if ( *a1 != (size_t *)v29 )
-  {
-    v35 = (char *)*a1;
-    v40 = v34 + 4;
-    v36 = v29;
-    v42 = *a1;
-    do
-    {
-      while ( 1 )
-      {
-        v37 = *(uint32_t **)&v40[v35 - (char *)v42];
-        if ( v37 != nullptr )
-        {
-          v15 = v37[1]-- == 1;
-          if ( v15 )
-          {
-            (*(void (**)(uint32_t *))(*v37 + 8))(v37);
-            v15 = v37[2]-- == 1;
-            if ( v15 )
-              break;
-          }
-        }
-        v35 += 8;
-        if ( v35 == v36 )
-          goto LABEL_57;
-      }
-      v35 += 8;
-      (*(void (**)(uint32_t *))(*v37 + 12))(v37);
-    }
-    while ( v35 != v36 );
-LABEL_57:
-    v3 = a1;
-    v34 = (char *)*a1;
-  }
-  if ( v34 != nullptr )
-    operator delete(v34);
-  *v3 = v43;
-  v3[1] = (size_t *)v44;
-  v3[2] = &v43[v47];
-  return (int)(uintptr_t)(&v43[v47]);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_14ec420)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 
@@ -15758,19 +15091,7 @@ void g4_noop_dtor(boost::exception *self)
 static void g4_boost_err_dtor_5(
         boost::exception_detail::error_info_injector<boost::lock_error::Self> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A9508);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A951C);
-  g4_noop_dtor((boost::exception_detail::error_info_injector<boost::lock_error::Self> *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2048428);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  sub_1903D80(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18f8f70)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -15795,19 +15116,7 @@ static void g4_thunk_126(
 static void g4_boost_err_dtor_6(
         boost::exception_detail::error_info_injector<boost::thread_resource_error> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A9468);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A947C);
-  g4_noop_dtor((boost::exception_detail::error_info_injector<boost::thread_resource_error> *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2048428);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  sub_1903D80(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18f9000)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -15832,19 +15141,7 @@ static void g4_thunk_127(
 static void g4_boost_err_dtor_7(
         boost::exception_detail::error_info_injector<boost::condition_error::Self> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A95A8);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A95BC);
-  g4_noop_dtor((boost::exception_detail::error_info_injector<boost::condition_error::Self> *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2048428);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  sub_1903D80(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18f9090)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -15868,20 +15165,7 @@ static void g4_thunk_128(
 static void g4_boost_err_dtor_8(
         boost::exception_detail::error_info_injector<boost::thread_resource_error> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A9468);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A947C);
-  g4_noop_dtor((boost::exception_detail::error_info_injector<boost::thread_resource_error> *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2048428);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  sub_1903D80(self);
-  operator delete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18f9460)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -15905,20 +15189,7 @@ static void g4_thunk_129(
 static void g4_boost_err_dtor_9(
         boost::exception_detail::error_info_injector<boost::lock_error::Self> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A9508);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A951C);
-  g4_noop_dtor((boost::exception_detail::error_info_injector<boost::lock_error::Self> *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2048428);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  sub_1903D80(self);
-  operator delete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18f9500)((uint32_t)(uintptr_t)self);
 }
 
 
@@ -15942,20 +15213,7 @@ static void g4_thunk_130(
 static void g4_boost_err_dtor_10(
         boost::exception_detail::error_info_injector<boost::condition_error::Self> *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A95A8);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A95BC);
-  g4_noop_dtor((boost::exception_detail::error_info_injector<boost::condition_error::Self> *)((char *)self + 20));
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2048428);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  sub_1903D80(self);
-  operator delete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_18f95a0)((uint32_t)(uintptr_t)self);
 }
 
 

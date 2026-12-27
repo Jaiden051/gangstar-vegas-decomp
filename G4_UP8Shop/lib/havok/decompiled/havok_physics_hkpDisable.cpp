@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpDisable.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1822680(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1822680(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpDisableEntityCollisionFilter::staticClass  (binary VA: 0x1822470)
 // Original: hkpDisableEntityCollisionFilter::staticClass
@@ -102,90 +109,7 @@ void hkpDisableEntityCollisionFilter::entityDeletedCallback()
 // ----------------------------------------------------------------------------
 void hkpDisableEntityCollisionFilter::Destroy(hkpDisableEntityCollisionFilter::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  hkpDisableEntityCollisionFilter::Self **v6;
-  int v7;
-  int v8;
-  int v9;
-  int address;
-  int v11;
-
-  v1 = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A14A8);
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_20A14E8);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_20A14FC);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_20A1518);
-  *((uint32_t *)self + 5) = ((uint32_t)(uintptr_t)&off_20A152C);
-  v2 = *((uint32_t *)self + 14);
-  *((uint32_t *)self + 12) = ((uint32_t)(uintptr_t)&off_20A1540);
-  if ( v2 > 0 )
-  {
-    do
-    {
-      while ( 1 )
-      {
-        v11 = 4 * v1;
-        v3 = *(uint32_t *)(*((uint32_t *)self + 13) + 4 * v1);
-        v4 = *(uint32_t *)(v3 + 532);
-        if ( v4 == 0 )
-        {
-          address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-          v4 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                 *(uint32_t *)(*(uint32_t *)address + 44),
-                 16);
-          *(uint32_t *)v4 = 0;
-          *(uint16_t *)(v4 + 4) = 0;
-          *(uint16_t *)(v4 + 6) = 0x8000;
-          *(uint32_t *)(v4 + 8) = 0;
-          *(uint16_t *)(v4 + 12) = 0;
-          *(uint16_t *)(v4 + 14) = 0x8000;
-          *(uint32_t *)(v3 + 532) = v4;
-        }
-        v5 = *(uint16_t *)(v4 + 12);
-        v6 = *(hkpDisableEntityCollisionFilter::Self ***)(v4 + 8);
-        if ( (uint16_t)v5 != 0 )
-          break;
-LABEL_9:
-        if ( *((uint32_t *)self + 14) <= ++v1 )
-          goto LABEL_10;
-      }
-      if ( *v6 != (hkpDisableEntityCollisionFilter::Self *)((char *)self + 48) )
-      {
-        v7 = v5 - 1;
-        v8 = 0;
-        while ( v8 != v7 )
-        {
-          if ( v6[++v8] == (hkpDisableEntityCollisionFilter::Self *)((char *)self + 48) )
-            goto LABEL_13;
-        }
-        goto LABEL_9;
-      }
-LABEL_13:
-      ++v1;
-      hkpEntity::removeEntityListener(*(uint32_t *)(*((uint32_t *)self + 13) + v11), (int)(uintptr_t)(self) + 48);
-    }
-    while ( *((uint32_t *)self + 14) > v1 );
-  }
-LABEL_10:
-  v9 = *((uint32_t *)self + 15);
-  *((uint32_t *)self + 14) = 0;
-  if ( v9 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)self + 13),
-      4 * v9);
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 15) = 0x80000000;
-  *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&off_2054D80);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(&off_2054D98);
-  *((uint32_t *)self + 3) = ((uint32_t)(uintptr_t)&off_2054DB0);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(&off_2054DD0);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1822680)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

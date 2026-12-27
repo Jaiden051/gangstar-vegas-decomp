@@ -331,7 +331,7 @@ int sub_C5B030(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
   if ( *(uint32_t *)(result + 4284) == 0
     && ((unsigned int)(*(uint32_t *)(result + 4296) - 2) <= 2
      || (v5 = *(uint32_t *)(result + 4280)) == 0
-     || *(uint32_t *)(v5 + 532) - *(uint32_t *)(v5 + 528) <= 19
+     || (int32_t)(*(uint32_t *)(v5 + 532) - *(uint32_t *)(v5 + 528)) <= 19
      || (v6 = (uint8_t)sub_986060(result) == 0, result = *((uint32_t *)a1 + 14), v6))
     || *(uint8_t *)(result + 3205) != 0 )
   {
@@ -541,7 +541,7 @@ LABEL_59:
   if ( (unsigned int)(*(uint32_t *)(v5 + 4296) - 2) > 2 )
   {
     v14 = *(uint32_t **)(v5 + 4280);
-    if ( v14 != nullptr && v14[133] - v14[132] > 19 && v91 == v14 && a2 == 3 )
+    if ( v14 != nullptr && (int32_t)(v14[133] - v14[132]) > 19 && v91 == v14 && a2 == 3 )
     {
       sub_9B7730(v5);
       sub_9B71D0((uint32_t *)v5, nullptr, 1);
@@ -575,7 +575,7 @@ LABEL_59:
   if ( G4_VCALL<int>(v5, 456) != 0 )
   {
     *(float *)&v83 = ((long double (*)(uint32_t *))*(uint32_t *)(*v91 + 216))(v91);
-    if ( *(float *)&v83 < 0.0 && v91[133] - v91[132] > 19 )
+    if ( *(float *)&v83 < 0.0 && (int32_t)(v91[133] - v91[132]) > 19 )
     {
       v29 = 0;
       do
@@ -586,7 +586,7 @@ LABEL_59:
         *(float *)&v83 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)v31 + 668))(v31);
         v86[3] = *(float *)&v83 * 0.2777778f;
       }
-      while ( v29 < -858993459 * ((v91[133] - v91[132]) >> 2) );
+      while ( v29 < (int32_t)(-858993459 * ((v91[133] - v91[132]) >> 2)) );
       v3 = a1;
     }
   }

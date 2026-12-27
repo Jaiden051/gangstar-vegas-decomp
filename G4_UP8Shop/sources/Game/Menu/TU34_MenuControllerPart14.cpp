@@ -77,7 +77,7 @@ size_t sub_C20800(uint32_t *a1, void *dest, size_t a3)
 
   n = a3;
   v4 = a1[6];
-  if ( (signed int)(v4 + a3) > a1[4] )
+  if ( (signed int)(v4 + a3) > (int32_t)a1[4] )
     n = a1[4] - v4;
   memcpy(dest, (const void *)(a1[3] + v4), n);
   a1[6] += n;
@@ -228,7 +228,7 @@ LABEL_8:
       }
       else if ( *(uint8_t *)(a1 + 28) != 0 && (*(uint8_t *)(a1 + 8) & 2) != 0 )
       {
-        if ( v4 > *(uint32_t *)(a1 + 20) )
+        if ( v4 > (int32_t)*(uint32_t *)(a1 + 20) )
         {
           sub_C208E0(a1, v4);
           result = *(uint32_t *)(a1 + 16);
@@ -258,9 +258,9 @@ int sub_C20B10(int a1, int a2, int a3)
   size_t v11;
 
   v3 = a3 + *(uint32_t *)(a1 + 24);
-  if ( v3 <= *(uint32_t *)(a1 + 16) )
+  if ( v3 <= (int32_t)*(uint32_t *)(a1 + 16) )
     goto LABEL_4;
-  if ( v3 <= *(uint32_t *)(a1 + 20) )
+  if ( v3 <= (int32_t)*(uint32_t *)(a1 + 20) )
   {
     *(uint32_t *)(a1 + 16) = v3;
     goto LABEL_4;
@@ -313,9 +313,9 @@ size_t sub_C20C00(int a1, void *src, size_t n)
 
   v3 = *(uint32_t *)(a1 + 24);
   v4 = v3 + n;
-  if ( (signed int)(v3 + n) <= *(uint32_t *)(a1 + 16) )
+  if ( (signed int)(v3 + n) <= (int32_t)*(uint32_t *)(a1 + 16) )
     goto LABEL_7;
-  if ( v4 <= *(uint32_t *)(a1 + 20) )
+  if ( v4 <= (int32_t)*(uint32_t *)(a1 + 20) )
   {
     *(uint32_t *)(a1 + 16) = v4;
 LABEL_7:
@@ -362,7 +362,7 @@ void sub_C20CF0(int a1, signed int a2)
   void *v5;
 
   v2 = a2;
-  if ( *(uint32_t *)(a1 + 20) < a2 )
+  if ( (int32_t)*(uint32_t *)(a1 + 20) < a2 )
   {
     v3 = a2;
     if ( a2 <= 0 )

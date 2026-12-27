@@ -604,7 +604,7 @@ bool glf::Socket::IsConnected(glf::Socket::Self *self)
 
   result = false;
   if ( *((int *)self + 6) <= 0 )
-    return *((uint32_t *)self + 4) > 0;
+    return (int32_t)(*((uint32_t *)self + 4)) > 0;
   return result;
 }
 

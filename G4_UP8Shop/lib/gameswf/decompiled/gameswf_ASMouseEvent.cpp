@@ -172,7 +172,7 @@ char gameswf::ASMouseEvent::init(int a1)
   sub_59CE50((int)(uintptr_t)(&v28));
   LOBYTE(v8) = 0;
   v9 = v26;
-  if ( *(uint32_t *)(v1 + 16) > v26 )
+  if ( (int32_t)*(uint32_t *)(v1 + 16) > v26 )
   {
     LOBYTE(v8) = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12) + 12
                                                                                       * (*(uint32_t *)(v1 + 20) - v26)));
@@ -181,10 +181,10 @@ char gameswf::ASMouseEvent::init(int a1)
     v25 = v23;
   }
   *(uint8_t *)(v2 + 60) = v8;
-  if ( *(uint32_t *)(v1 + 16) <= v9
+  if ( (int32_t)*(uint32_t *)(v1 + 16) <= v9
     || (LOBYTE(v8) = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12)
                                                                  + 12 * (*(uint32_t *)(v1 + 20) - v9))),
-        *(uint32_t *)(v1 + 16) <= v25) )
+        (int32_t)*(uint32_t *)(v1 + 16) <= v25) )
   {
     v10 = 0.0;
     v11 = 0.0;
@@ -192,7 +192,7 @@ char gameswf::ASMouseEvent::init(int a1)
   else
   {
     v8 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12) + 12 * (*(uint32_t *)(v1 + 20) - v25)));
-    v18 = *(uint32_t *)(v1 + 16) <= v24;
+    v18 = (int32_t)*(uint32_t *)(v1 + 16) <= v24;
     v27 = v8;
     if ( v18 )
     {

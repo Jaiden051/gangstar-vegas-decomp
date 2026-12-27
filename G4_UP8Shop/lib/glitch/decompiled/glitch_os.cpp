@@ -189,7 +189,7 @@ int glitch::os::Randomizer::rand()
   glitch::os::Randomizer::Seed[0] = 3791 * (glitch::os::Randomizer::Seed[0] / -52774)
                                   + 40692 * (glitch::os::Randomizer::Seed[0] % 52774);
   result = glitch::os::Randomizer::Seed[0];
-  if ( glitch::os::Randomizer::Seed[0] < 0 )
+  if ( (int32_t)(glitch::os::Randomizer::Seed[0]) < 0 )
   {
     result = glitch::os::Randomizer::Seed[0] + 2147483399;
     glitch::os::Randomizer::Seed[0] += 2147483399;

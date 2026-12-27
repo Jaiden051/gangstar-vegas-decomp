@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpSimpleM.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1aed040(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1aed040(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpSimpleMeshShape::setWeldingInfo  (binary VA: 0x1aec830)
 // Original: hkpSimpleMeshShape::setWeldingInfo
@@ -34,7 +41,7 @@ int hkpSimpleMeshShape::initWeldingInfo(int a1, char a2)
       v4 = result++;
       *(uint16_t *)(*(uint32_t *)(a1 + 36) + 16 * v4 + 12) = 0;
     }
-    while ( *(uint32_t *)(a1 + 40) > result );
+    while ( (int32_t)*(uint32_t *)(a1 + 40) > result );
   }
   return result;
 }
@@ -149,7 +156,7 @@ g4_m128_raw(v17) = LODWORD(v37);
       v25 = *(float *)g4_m128_ptr<int32_t>(v17);
       v26 = fmaxf(i, v19);
       *((float *)a4 + 7) = v26;
-      if ( *((uint32_t *)self + 7) <= v5 )
+      if ( (int32_t)(*((uint32_t *)self + 7)) <= v5 )
         break;
       v37 = *(float *)&v20;
       v6 = _mm_cvtsi128_si32(v21);
@@ -300,7 +307,7 @@ int hkpSimpleMeshShape::getFirstKey(hkpSimpleMeshShape::Self *self)
     LODWORD(v7) = hkDefaultTriangleDegeneracyTolerance;
     if ( !hkcdTriangleUtil::isDegenerate(v6, (float *)(*((uint32_t *)self + 6) + v3), v4, &v7) )
       break;
-    if ( *((uint32_t *)self + 10) <= ++v1 )
+    if ( (int32_t)(*((uint32_t *)self + 10)) <= ++v1 )
       return -1;
   }
   return v1;
@@ -331,7 +338,7 @@ int hkpSimpleMeshShape::getNextKey(hkpSimpleMeshShape::Self *self, unsigned int 
   _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
 
   v8 = a2 + 1;
-  if ( (signed int)(a2 + 1) >= *((uint32_t *)self + 10) )
+  if ( (signed int)(a2 + 1) >= (int32_t)(*((uint32_t *)self + 10)) )
     return -1;
   for ( i = 16 * (a2 + 1); ; i += 16 )
   {
@@ -342,7 +349,7 @@ int hkpSimpleMeshShape::getNextKey(hkpSimpleMeshShape::Self *self, unsigned int 
     LODWORD(v9) = hkDefaultTriangleDegeneracyTolerance;
     if ( !hkcdTriangleUtil::isDegenerate(v7, (float *)(*((uint32_t *)self + 6) + v4), v5, &v9) )
       break;
-    if ( *((uint32_t *)self + 10) <= ++v8 )
+    if ( (int32_t)(*((uint32_t *)self + 10)) <= ++v8 )
       return -1;
   }
   return v8;
@@ -404,20 +411,7 @@ void hkpSimpleMeshShape::Destroy_ea1aecf00(hkpSimpleMeshShape::Self *self)
 // ----------------------------------------------------------------------------
 void hkpSimpleMeshShape::Construct(hkpSimpleMeshShape::Self *self, float a2)
 {
-  hkpShapeCollection::Construct((int)(uintptr_t)(self), 27, 4);
-  *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_20B1ED4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1E68);
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 8) = 0x80000000;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0x80000000;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0x80000000;
-  *((float *)self + 15) = a2;
-  *((uint8_t *)self + 64) = 6;
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_1aed040)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
 
 

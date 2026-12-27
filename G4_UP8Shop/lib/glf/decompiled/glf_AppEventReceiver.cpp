@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_AppEventReceiver.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_c6d1d0(void);
@@ -85,7 +97,7 @@ int glf::AppEventReceiver::Increment(glf::AppEventReceiver::Self *self, const ch
   v15[1] = 2;
   glf::PropertyMap::SetProperty(v10, (const char **)&v14, v15, 0);
   v6 = v17 - 3;
-  if ( v17 - 3 != dword_213B808 && __sync_fetch_and_add(v17 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v17 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v17 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v6);
   result = v14;
   v8 = (void *)(v14 - 12);
@@ -361,7 +373,7 @@ int glf::AppEventReceiver::Update(glf::AppEventReceiver::Self *self)
   v12 = &dword_213B814;
   glf::PropertyMap::SetProperty(v8, v10, v11, 0);
   v3 = v12 - 3;
-  if ( v12 - 3 != dword_213B808 && __sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v12 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v12 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v3);
   v4 = (char *)(v10[0] - 12);
   if ( (uint32_t *)v10[0] - 3 != dword_213B808

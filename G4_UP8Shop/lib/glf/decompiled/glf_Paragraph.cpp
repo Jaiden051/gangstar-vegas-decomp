@@ -240,7 +240,7 @@ int glf::Paragraph::draw(glf::Paragraph::Self *self, int a2, int a3)
         a3 += *(uint32_t *)(glf::DebugDisplay::sDebugDisplay[0] + 20);
       ++v4;
     }
-    while ( v4 < (*((uint32_t *)self + 1) - result) >> 4 );
+    while ( v4 < ((int32_t)(*((uint32_t *)self + 1) - result)) >> 4 );
   }
   return result;
 }

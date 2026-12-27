@@ -763,7 +763,7 @@ LABEL_57:
           }
           while ( 1 )
           {
-            v36 = ((uint32_t)v26[1] & 3) < (v66 & 3);
+            v36 = ((int32_t)((uint32_t)v26[1] & 3)) < (v66 & 3);
 LABEL_58:
             if ( !v36 )
               break;
@@ -853,7 +853,7 @@ LABEL_77:
         }
         while ( 1 )
         {
-          v50 = (*(uint32_t *)(result + 4) & 3) < (v67 & 3);
+          v50 = ((int32_t)(*(uint32_t *)(result + 4) & 3)) < (v67 & 3);
 LABEL_78:
           if ( !v50 )
             break;

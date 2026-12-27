@@ -1075,7 +1075,7 @@ int gameswf::FinalShape::mergeSegment(int a1, int a2)
           *(uint32_t *)(v59 + 8 * v58) = *(uint32_t *)(*v69 + 8 * v58);
           *(uint32_t *)(v59 + 8 * v58++ + 4) = v60;
         }
-        while ( v58 < *(uint32_t *)(v85 + 8) );
+        while ( v58 < (int32_t)*(uint32_t *)(v85 + 8) );
         return 1;
       }
       return result;

@@ -1,6 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_crypto_ssl_part02.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_19ae670(void);
@@ -3262,7 +3274,7 @@ uint32_t * BN_copy(uint32_t *a1, uint32_t *a2)
   if ( a1 != a2 )
   {
     v2 = a2[1];
-    if ( v2 > a1[2] )
+    if ( v2 > (int32_t)a1[2] )
     {
       if ( bn_expand2((int)(uintptr_t)(a1), a2[1]) == 0 )
         return nullptr;
@@ -3626,9 +3638,9 @@ int BN_cmp(int *a1, uint32_t *a2)
     v4 = a1[1];
     v5 = v2 == 0 ? -1 : 1;
     result = v2 == 0 ? 1 : -1;
-    if ( v4 <= a2[1] )
+    if ( v4 <= (int32_t)a2[1] )
     {
-      if ( v4 < a2[1] )
+      if ( v4 < (int32_t)a2[1] )
         return v5;
       v6 = v4 - 1;
       if ( v6 < 0 )
@@ -3681,7 +3693,7 @@ int BN_set_bit(uint32_t *a1, int a2)
     v5 = a2 >> 5;
     if ( a2 >> 5 >= v4 )
     {
-      if ( v5 < a1[2] )
+      if ( v5 < (int32_t)a1[2] )
         goto LABEL_4;
       v8 = bn_expand2((int)(uintptr_t)(a1), v5 + 1);
       v2 = a2;
@@ -3719,7 +3731,7 @@ int BN_clear_bit(uint32_t *a1, int a2)
   int v4;
 
   result = 0;
-  if ( a2 >= 0 && a2 >> 5 < a1[1] )
+  if ( a2 >= 0 && a2 >> 5 < (int32_t)a1[1] )
   {
     LOBYTE(result) = 1;
     *(uint32_t *)(*a1 + 4 * (a2 >> 5)) &= ~(result << a2);
@@ -3751,7 +3763,7 @@ int BN_is_bit_set(uint32_t *a1, int a2)
   int result;
 
   result = 0;
-  if ( a2 >= 0 && a2 >> 5 < a1[1] )
+  if ( a2 >= 0 && a2 >> 5 < (int32_t)a1[1] )
     return (*(uint32_t *)(*a1 + 4 * (a2 >> 5)) >> a2) & 1;
   return result;
 }
@@ -3770,7 +3782,7 @@ int BN_mask_bits(uint32_t *a1, int a2)
   if ( a2 >= 0 )
   {
     v3 = a2 >> 5;
-    if ( a2 >> 5 < a1[1] )
+    if ( a2 >> 5 < (int32_t)a1[1] )
     {
       if ( (a2 & 0x1F) != 0 )
       {
@@ -3905,7 +3917,7 @@ LABEL_4:
         v32 = 0;
         while ( 2 )
         {
-          if ( v32 >= sk_num(section) )
+          if ( v32 >= (int32_t)(sk_num(section)) )
             return 1;
           v7 = sk_value(section, v32);
           s = *(char **)(v7 + 4);
@@ -3915,7 +3927,7 @@ LABEL_4:
             n = v9 - s;
           else
             n = strlen(s);
-          for ( i = 0; i < sk_num(dword_21405A8); ++i )
+          for ( i = 0; i < (int32_t)(sk_num(dword_21405A8)); ++i )
           {
             v11 = (uint32_t *)sk_value(dword_21405A8, i);
             if ( strncmp((const char *)v11[1], s, n) == 0 )

@@ -56,7 +56,7 @@ int64_t vox::FileArchive::FileRange::Subset(int64_t self, int a2)
     }
     else
     {
-      if ( v3 < HIDWORD(self) + a2 )
+      if ( v3 < (int32_t)(HIDWORD(self) + a2) )
         *(uint32_t *)(self + 8) = v3 - HIDWORD(self);
       else
         *(uint32_t *)(self + 8) = a2;

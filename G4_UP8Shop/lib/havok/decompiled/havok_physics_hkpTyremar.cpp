@@ -220,7 +220,7 @@ void * hkpTyremarksWheel::setNumPoints(hkpTyremarksWheel::Self *self, void *a2)
       std::memcpy(result, v6, 32);
       ++*((uint32_t *)self + 5);
     }
-    while ( *((uint32_t *)self + 3) > v3 );
+    while ( (int32_t)(*((uint32_t *)self + 3)) > v3 );
   }
   return result;
 }
@@ -231,7 +231,7 @@ void * hkpTyremarksWheel::setNumPoints(hkpTyremarksWheel::Self *self, void *a2)
 // ----------------------------------------------------------------------------
 int hkpTyremarksWheel::getTyremarkPoint(hkpTyremarksWheel::Self *self, int a2)
 {
-  return *((uint32_t *)self + 4) + 32 * ((a2 + *((uint32_t *)self + 2)) % *((uint32_t *)self + 3));
+  return *((uint32_t *)self + 4) + 32 * (((int32_t)(a2 + *((uint32_t *)self + 2))) % (int32_t)(*((uint32_t *)self + 3)));
 }
 
 // ----------------------------------------------------------------------------
@@ -293,9 +293,9 @@ int hkpTyremarksWheel::addTyremarkPoint(hkpTyremarksWheel::Self *self, hkpTyrema
 
   v2 = *((uint32_t *)self + 2);
   v3 = *((uint32_t *)self + 4);
-  result = (v2 + *((uint32_t *)self + 3) - 1) / *((uint32_t *)self + 3);
+  result = ((int32_t)(v2 + *((uint32_t *)self + 3) - 1)) / (int32_t)(*((uint32_t *)self + 3));
   if ( *((float *)a2 + 7) != 0.0
-    || *(float *)(v3 + 32 * ((v2 + *((uint32_t *)self + 3) - 1) % *((uint32_t *)self + 3)) + 28) != 0.0 )
+    || *(float *)(v3 + 32 * (((int32_t)(v2 + *((uint32_t *)self + 3) - 1)) % (int32_t)(*((uint32_t *)self + 3))) + 28) != 0.0 )
   {
     v5 = (uint32_t *)(v3 + 32 * v2);
     *v5 = *(uint32_t *)a2;
@@ -306,8 +306,8 @@ int hkpTyremarksWheel::addTyremarkPoint(hkpTyremarksWheel::Self *self, hkpTyrema
     v5[5] = *((uint32_t *)a2 + 5);
     v5[6] = *((uint32_t *)a2 + 6);
     v5[7] = *((uint32_t *)a2 + 7);
-    result = (*((uint32_t *)self + 2) + 1) / *((uint32_t *)self + 3);
-    *((uint32_t *)self + 2) = (*((uint32_t *)self + 2) + 1) % *((uint32_t *)self + 3);
+    result = ((int32_t)(*((uint32_t *)self + 2) + 1)) / (int32_t)(*((uint32_t *)self + 3));
+    *((uint32_t *)self + 2) = ((int32_t)(*((uint32_t *)self + 2) + 1)) % (int32_t)(*((uint32_t *)self + 3));
   }
   return result;
 }
@@ -527,7 +527,7 @@ void hkpTyremarksInfo::Construct(hkpTyremarksInfo::Self *self, const hkpVehicleD
       address = v13;
       *(uint32_t *)(*((uint32_t *)v11 + 4) + 4 * v7++) = (uint32_t)(uintptr_t)(v9);
     }
-    while ( *((uint32_t *)v11 + 5) > v7 );
+    while ( (int32_t)(*((uint32_t *)v11 + 5)) > v7 );
   }
 }
 

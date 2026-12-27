@@ -363,7 +363,7 @@ LABEL_16:
       gameswf::Strcpy_s((gameswf::Self *)((char *)v27 + v23), v15, v14);
       v32 |= 0x7FFFFFu;
     }
-    while ( *(uint32_t *)(v1 + 16) > v10 );
+    while ( (int32_t)*(uint32_t *)(v1 + 16) > v10 );
   }
   result = gameswf::ASValue::setString(*(const gameswf::String::Self ***)v1, (const gameswf::String::Self *)&v28);
   if ( LOBYTE(v33[0]) == 0xFF && (v36 & 1) != 0 )
@@ -426,7 +426,7 @@ char * gameswf::ASString::fromCharCode(int a1)
                    _mm_cvttpd_epi32(_mm_sub_pd(G4_BITCAST<__m128d>(v5), _mm_and_pd(G4_BITCAST<__m128d>(xmmword_1C7C210), v3))),
                    _mm_slli_epi32(G4_BITCAST<__m128i>(v3), 0x1Fu))));
     }
-    while ( *(uint32_t *)(a1 + 16) > v1 );
+    while ( (int32_t)*(uint32_t *)(a1 + 16) > v1 );
   }
   result = gameswf::ASValue::setString(*(const gameswf::String::Self ***)a1, (const gameswf::String::Self *)v6);
   if ( v6[0] == 0xFF && (v10 & 1) != 0 )

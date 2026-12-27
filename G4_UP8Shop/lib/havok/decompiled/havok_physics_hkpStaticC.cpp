@@ -1,6 +1,30 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpStaticC.h"
 
+
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16ee680(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_172d530(void);
+extern "C" void g4r_180d1a0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_172d530(void);
+extern "C" void g4r_180d1a0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16eebb0(void);
+extern "C" void g4r_16eec00(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_1812020(void);
@@ -12,105 +36,7 @@ void g4r_1812020(void);
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundAgent::staticLinearCast(float a1, float a2, float a3, float a4, float a5)
 {
-  float v5; // xmm3_4
-  float v6; // xmm5_4
-  float v7; // xmm4_4
-  const hkpShape::Self *v8;
-  typedef float _g4_t_v10;
-  typedef float *_g4_t_v11;
-  typedef hkpStaticCompoundShape::Self *_g4_t_v12;
-  typedef float _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[64];
-  typedef float _g4_t_v15;
-  typedef float _g4_t_v16;
-  typedef float _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef float _g4_t_v19;
-  typedef float _g4_t_v20;
-  typedef float _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef float _g4_t_v25;
-  typedef float _g4_t_v26;
-  typedef float _g4_t_v27;
-  typedef float _g4_t_v28;
-  typedef float _g4_t_v29;
-  typedef float _g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v13)) > _g4_s3 ? (32u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v14)) > _g4_s4 ? (48u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (112u + sizeof(_g4_t_v15)) > _g4_s5 ? (112u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (116u + sizeof(_g4_t_v16)) > _g4_s6 ? (116u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (120u + sizeof(_g4_t_v17)) > _g4_s7 ? (120u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (124u + sizeof(_g4_t_v18)) > _g4_s8 ? (124u + sizeof(_g4_t_v18)) : _g4_s8,
-    _g4_s10 = (128u + sizeof(_g4_t_v19)) > _g4_s9 ? (128u + sizeof(_g4_t_v19)) : _g4_s9,
-    _g4_s11 = (132u + sizeof(_g4_t_v20)) > _g4_s10 ? (132u + sizeof(_g4_t_v20)) : _g4_s10,
-    _g4_s12 = (136u + sizeof(_g4_t_v21)) > _g4_s11 ? (136u + sizeof(_g4_t_v21)) : _g4_s11,
-    _g4_s13 = (140u + sizeof(_g4_t_v22)) > _g4_s12 ? (140u + sizeof(_g4_t_v22)) : _g4_s12,
-    _g4_s14 = (144u + sizeof(_g4_t_v23)) > _g4_s13 ? (144u + sizeof(_g4_t_v23)) : _g4_s13,
-    _g4_s15 = (148u + sizeof(_g4_t_v24)) > _g4_s14 ? (148u + sizeof(_g4_t_v24)) : _g4_s14,
-    _g4_s16 = (152u + sizeof(_g4_t_v25)) > _g4_s15 ? (152u + sizeof(_g4_t_v25)) : _g4_s15,
-    _g4_s17 = (156u + sizeof(_g4_t_v26)) > _g4_s16 ? (156u + sizeof(_g4_t_v26)) : _g4_s16,
-    _g4_s18 = (160u + sizeof(_g4_t_v27)) > _g4_s17 ? (160u + sizeof(_g4_t_v27)) : _g4_s17,
-    _g4_s19 = (164u + sizeof(_g4_t_v28)) > _g4_s18 ? (164u + sizeof(_g4_t_v28)) : _g4_s18,
-    _g4_s20 = (168u + sizeof(_g4_t_v29)) > _g4_s19 ? (168u + sizeof(_g4_t_v29)) : _g4_s19,
-    _g4_s21 = (172u + sizeof(_g4_t_v30)) > _g4_s20 ? (172u + sizeof(_g4_t_v30)) : _g4_s20
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s21];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 112u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 116u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 120u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 124u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 128u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 132u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 136u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 140u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 144u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 148u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 152u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 156u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 160u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 164u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 168u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 172u);
-
-  v11 = *(float **)(LODWORD(a1) + 8);
-  hkTransformf::setInverse((hkTransformf::Self *)&v15, *(const hkTransformf::Self **)(LODWORD(a2) + 8));
-  hkTransformf::setMul((hkTransformf::Self *)v14, (const hkTransformf::Self *)&v15, *(const hkTransformf::Self **)(LODWORD(a1) + 8));
-  v5 = v11[12] + *(float *)(LODWORD(a3) + 80);
-  v6 = v11[13] + *(float *)(LODWORD(a3) + 84);
-  v12 = *(hkpStaticCompoundShape::Self **)LODWORD(a2);
-  v7 = v11[14] + *(float *)(LODWORD(a3) + 88);
-  v13[1] = (float)((float)((float)(v16 * v5) + (float)(v20 * v6)) + (float)(v24 * v7)) + v28;
-  v13[2] = (float)((float)((float)(v17 * v5) + (float)(v21 * v6)) + (float)(v25 * v7)) + v29;
-  v13[3] = (float)((float)((float)(v18 * v5) + (float)(v22 * v6)) + (float)(v26 * v7)) + v30;
-  v13[0] = (float)((float)((float)(v5 * v15) + (float)(v6 * v19)) + (float)(v7 * v23)) + v27;
-  v16 = 1.0;
-  v15 = COERCE_FLOAT(&off_209C190);
-  v18 = a2;
-  v10 = *(float *)(LODWORD(a3) + 12);
-  v8 = *(const hkpShape::Self **)LODWORD(a1);
-  v20 = a4;
-  v17 = a1;
-  v19 = a3;
-  v21 = a5;
-  return hkpStaticCompoundShape::castAabb(
-           v12,
-           v8,
-           (const hkTransformf::Self *)v14,
-           (const hkVector4f::Self *)v13,
-           (hkpAabbCastCollector::Self *)&v15,
-           v10);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ee680)(COERCE_UNSIGNED_INT(a1), COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3), COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5));
 }
 
 // ----------------------------------------------------------------------------
@@ -187,15 +113,7 @@ void hkpStaticCompoundAgent::Construct(hkpStaticCompoundAgent::Self *self, hkpCo
 // ----------------------------------------------------------------------------
 hkpStaticCompoundAgent::Self * hkpStaticCompoundAgent::createShapeVsStaticCompoundAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int address;
-  hkpStaticCompoundAgent::Self *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (hkpStaticCompoundAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                   *(uint32_t *)(*(uint32_t *)address + 44),
-                                   64);
-  hkpStaticCompoundAgent::Construct(v5, a4);
-  return v5;
+  return (hkpStaticCompoundAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eebb0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -204,15 +122,7 @@ hkpStaticCompoundAgent::Self * hkpStaticCompoundAgent::createShapeVsStaticCompou
 // ----------------------------------------------------------------------------
 hkpStaticCompoundAgent::Self * hkpStaticCompoundAgent::createStaticCompoundVsShapeAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4)
 {
-  int address;
-  hkpStaticCompoundAgent::Self *v5;
-
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v5 = (hkpStaticCompoundAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                                   *(uint32_t *)(*(uint32_t *)address + 44),
-                                   64);
-  hkpStaticCompoundAgent::Construct(v5, a4);
-  return v5;
+  return (hkpStaticCompoundAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eec00)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -685,16 +595,7 @@ void hkpStaticCompoundShapeBreakableMaterial::Destroy_ea172d410(hkpStaticCompoun
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundShapeBreakableMaterial::Construct(uint32_t *a1, int a2, int a3)
 {
-  int v3;
-  int result;
-
-  hkpBreakableMultiMaterial::Construct(a1, a2, a3);
-  *a1 = ((uint32_t)(uintptr_t)&off_209E9A8);
-  v3 = a1[3];
-  LOBYTE(v3) = v3 & 0xF;
-  result = v3 | 0x20;
-  a1[3] = result;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_172d530)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 
@@ -788,7 +689,7 @@ int hkpStaticCompoundShape::getFirstKey(hkpStaticCompoundShape::Self *self)
     v2 = G4_VCALL<int>(v3, 12);
     if ( v2 != -1 )
       break;
-    if ( *((uint32_t *)self + 9) <= ++v1 )
+    if ( (int32_t)(*((uint32_t *)self + 9)) <= ++v1 )
       return -1;
   }
   return v2 | (v1 << *((uint8_t *)self + 24));
@@ -824,7 +725,7 @@ int hkpStaticCompoundShape::getNextKey(hkpStaticCompoundShape::Self *self, unsig
   v7 = (v2 + 1) << 6;
   do
   {
-    if ( (signed int)++v3 >= *((uint32_t *)self + 9) )
+    if ( (signed int)++v3 >= (int32_t)(*((uint32_t *)self + 9)) )
       return -1;
     v8 = (*(int (**)(uint32_t))(**(uint32_t **)(*((uint32_t *)self + 8) + v7 + 48) + 64))(*(uint32_t *)(*((uint32_t *)self + 8) + v7 + 48));
     if ( v8 == 0 )
@@ -857,7 +758,7 @@ int hkpStaticCompoundShape::calcSizeForSpu(int a1, int a2)
       break;
     ++v2;
     *(uint32_t *)(v3 + 12) = (v4 >> 4 << 7) | *(uint32_t *)(v3 + 12) & 0xC0FFF87F | 0x3F000000;
-    if ( *(uint32_t *)(a1 + 36) <= v2 )
+    if ( (int32_t)*(uint32_t *)(a1 + 36) <= v2 )
       return 112;
   }
   return -1;
@@ -878,80 +779,7 @@ void hkpStaticCompoundShape_Internals::AabbCastQuery::AabbCastCollectorWrapper::
 // ----------------------------------------------------------------------------
 int hkpStaticCompoundShape::getNumChildShapes(hkpStaticCompoundShape::Self *self)
 {
-  int v1;
-  unsigned int v2;
-  unsigned int v3;
-  int v4;
-  unsigned int v5;
-  int v6;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-
-  v10[0] = 0;
-  v10[1] = 0;
-  v10[2] = -1;
-  if ( *((int *)self + 9) <= 0 )
-  {
-    v9 = 0;
-  }
-  else
-  {
-    v1 = 0;
-    v9 = 0;
-    do
-    {
-      while ( 1 )
-      {
-        v2 = *(uint32_t *)(*((uint32_t *)self + 8) + (v1 << 6) + 48);
-        v3 = hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(
-               (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v10,
-               v2,
-               0xFFFFFFFF);
-        if ( v3 == -1 )
-          break;
-        v9 += v3;
-        if ( *((uint32_t *)self + 9) <= ++v1 )
-          goto LABEL_8;
-      }
-      v4 = G4_VCALL<int>(v2, 64);
-      if ( v4 != 0 )
-      {
-        v5 = G4_VCALL<int>(v4, 8);
-        v6 = v5;
-      }
-      else
-      {
-        v5 = 1;
-        v6 = 1;
-      }
-      v8 = v6;
-      ++v1;
-      hkMapBase_unsigned_long_unsigned_l_393416::insert(
-        (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v10,
-        (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc,
-        v2,
-        v5);
-      v9 += v8;
-    }
-    while ( *((uint32_t *)self + 9) > v1 );
-  }
-LABEL_8:
-  hkMapBase_unsigned_long_unsigned_l_393416::clearAndDeallocate(
-    (hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *)v10,
-    (hkMemoryAllocator::Self *)&hkContainerHeapAllocator::s_alloc);
-  hkMapBase_unsigned_long_unsigned_l_393416::Destroy();
-  return v9;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_180d1a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -992,7 +820,7 @@ long double hkpStaticCompoundShape::getMaximumProjection(long double a1, hkpStat
       v8 = hkpStaticCompoundShape_Internals::getTransformedMaximumProjection(v5[12], (const hkpShape::Self *)v9, a3, v7);
       v4 = fmaxf(v8, v4);
     }
-    while ( *((uint32_t *)self + 9) > v3 );
+    while ( (int32_t)(*((uint32_t *)self + 9)) > v3 );
   }
   return v4;
 }
@@ -1577,7 +1405,7 @@ int hkpStaticCompoundShape::enableAllInstancesAndShapeKeys(hkpStaticCompoundShap
       *(uint32_t *)(result + 44) = 1056964608;
       *(uint32_t *)(result + 12) = v4 & 0x78F | 0x3F000000;
     }
-    while ( *((uint32_t *)self + 9) > v2 );
+    while ( (int32_t)(*((uint32_t *)self + 9)) > v2 );
   }
   return result;
 }
@@ -1721,7 +1549,7 @@ int hkpStaticCompoundShape::queryAabb(uint8_t **self, const hkAabb::Self *a2, hk
   v14 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
   v15 = *v14;
   v16 = v14;
-  v17 = *((uint32_t *)*v14 + 2) <= 3071;
+  v17 = (int32_t)(*((uint32_t *)*v14 + 2)) <= 3071;
   v18 = *((char **)*v14 + 3);
   if ( v17 || (unsigned int)(uintptr_t)(v18 + 3072) > *((uint32_t *)v15 + 4) )
     v18 = (char *)hkLifoAllocator::allocateFromNewSlab(v15, 3072);
@@ -1740,7 +1568,7 @@ int hkpStaticCompoundShape::queryAabb(uint8_t **self, const hkAabb::Self *a2, hk
   v20 = *v16;
   v30 = v19;
   v21 = (48 * v33 + 127) & 0xFFFFFF80;
-  if ( v21 > *((uint32_t *)v20 + 2) || *((char **)v20 + 3) != &v32[v21] || v32 == *((char **)v20 + 5) )
+  if ( v21 > (int32_t)(*((uint32_t *)v20 + 2)) || *((char **)v20 + 3) != &v32[v21] || v32 == *((char **)v20 + 5) )
     hkLifoAllocator::slowBlockFree(v20, v32, (48 * v33 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v20 + 3) = (uint32_t)(uintptr_t)(v32);
@@ -1911,7 +1739,7 @@ int hkpStaticCompoundShape::queryAabbImpl(uint8_t **self, const hkAabb::Self *a2
   v15 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
   v16 = *v15;
   v17 = v15;
-  v18 = *((uint32_t *)*v15 + 2) <= 3071;
+  v18 = (int32_t)(*((uint32_t *)*v15 + 2)) <= 3071;
   v19 = *((char **)*v15 + 3);
   if ( v18 || (unsigned int)(uintptr_t)(v19 + 3072) > *((uint32_t *)v16 + 4) )
     v19 = (char *)hkLifoAllocator::allocateFromNewSlab(v16, 3072);
@@ -1930,7 +1758,7 @@ int hkpStaticCompoundShape::queryAabbImpl(uint8_t **self, const hkAabb::Self *a2
   v21 = *v17;
   v32 = v20;
   v22 = (48 * v35 + 127) & 0xFFFFFF80;
-  if ( v22 > *((uint32_t *)v21 + 2) || *((char **)v21 + 3) != &v34[v22] || v34 == *((char **)v21 + 5) )
+  if ( v22 > (int32_t)(*((uint32_t *)v21 + 2)) || *((char **)v21 + 3) != &v34[v22] || v34 == *((char **)v21 + 5) )
     hkLifoAllocator::slowBlockFree(v21, v34, (48 * v35 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v21 + 3) = (uint32_t)(uintptr_t)(v34);
@@ -2232,7 +2060,7 @@ LABEL_14:
   v29 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
   v30 = *v29;
   v31 = v29;
-  v32 = *((uint32_t *)*v29 + 2) <= 3071;
+  v32 = (int32_t)(*((uint32_t *)*v29 + 2)) <= 3071;
   v33 = *((char **)*v29 + 3);
   if ( v32 || (unsigned int)(uintptr_t)(v33 + 3072) > *((uint32_t *)v30 + 4) )
     v33 = (char *)hkLifoAllocator::allocateFromNewSlab(v30, 3072);
@@ -2251,7 +2079,7 @@ LABEL_14:
   v35 = *v31;
   v61 = v34;
   v36 = (48 * v64 + 127) & 0xFFFFFF80;
-  if ( v36 > *((uint32_t *)v35 + 2) || *((char **)v35 + 3) != &v63[v36] || v63 == *((char **)v35 + 5) )
+  if ( v36 > (int32_t)(*((uint32_t *)v35 + 2)) || *((char **)v35 + 3) != &v63[v36] || v63 == *((char **)v35 + 5) )
     hkLifoAllocator::slowBlockFree(v35, v63, (48 * v64 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v35 + 3) = (uint32_t)(uintptr_t)(v63);
@@ -2681,7 +2509,7 @@ g4_m128_raw(v20) = 0;
   v32 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
   v33 = *v32;
   v34 = v32;
-  v35 = *((uint32_t *)*v32 + 2) <= 3071;
+  v35 = (int32_t)(*((uint32_t *)*v32 + 2)) <= 3071;
   v36 = *((char **)*v32 + 3);
   if ( v35 || (unsigned int)(uintptr_t)(v36 + 3072) > *((uint32_t *)v33 + 4) )
     v36 = (char *)hkLifoAllocator::allocateFromNewSlab(v33, 3072);
@@ -2700,7 +2528,7 @@ g4_m128_raw(v20) = 0;
   v115 = v37;
   v38 = *v34;
   v39 = (48 * v118 + 127) & 0xFFFFFF80;
-  if ( v39 > *((uint32_t *)*v34 + 2) || *((char **)v38 + 3) != &v117[v39] || v117 == *((char **)v38 + 5) )
+  if ( v39 > (int32_t)(*((uint32_t *)*v34 + 2)) || *((char **)v38 + 3) != &v117[v39] || v117 == *((char **)v38 + 5) )
     hkLifoAllocator::slowBlockFree(v38, v117, (48 * v118 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v38 + 3) = (uint32_t)(uintptr_t)(v117);
@@ -2740,7 +2568,7 @@ g4_m128_raw(v77) = *(unsigned int *)(v40 + 40);
         v81 = (float)(2.0 - (float)(*(float *)(v40 + 40) * v80)) * v80;
         v107 = 2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v77) * v81);
         v82 = (2130706432 - *(uint32_t *)(v40 + 44))
-            & ((*(uint32_t *)(v40 + 44) ^ (*(uint32_t *)(v40 + 44) + 2139095040)) >> 31);
+            & (((int32_t)(*(uint32_t *)(v40 + 44) ^ (*(uint32_t *)(v40 + 44) + 2139095040))) >> 31);
         v83 = v137;
         v84 = (float)(v79 * v110) * v137[1];
         v85 = (float)(2.0
@@ -3066,7 +2894,7 @@ g4_m128_raw(v11) = 0;
   v23 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
   v24 = *v23;
   v25 = v23;
-  v26 = *((uint32_t *)*v23 + 2) <= 3071;
+  v26 = (int32_t)(*((uint32_t *)*v23 + 2)) <= 3071;
   v27 = *((char **)*v23 + 3);
   if ( v26 || (unsigned int)(uintptr_t)(v27 + 3072) > *((uint32_t *)v24 + 4) )
     v27 = (char *)hkLifoAllocator::allocateFromNewSlab(v24, 3072);
@@ -3085,7 +2913,7 @@ g4_m128_raw(v11) = 0;
   v29 = *v25;
   v49 = v28;
   v30 = (48 * v52 + 127) & 0xFFFFFF80;
-  if ( v30 > *((uint32_t *)v29 + 2) || *((char **)v29 + 3) != &v51[v30] || v51 == *((char **)v29 + 5) )
+  if ( v30 > (int32_t)(*((uint32_t *)v29 + 2)) || *((char **)v29 + 3) != &v51[v30] || v51 == *((char **)v29 + 5) )
     hkLifoAllocator::slowBlockFree(v29, v51, (48 * v52 + 127) & 0xFFFFFF80);
   else
     *((uint32_t *)v29 + 3) = (uint32_t)(uintptr_t)(v51);
@@ -3366,7 +3194,7 @@ int hkpStaticCompoundShape::bake(long double a1, hkpStaticCompoundShape::Self *s
   v108[67] = (uint32_t)(uintptr_t)(&self);
   v82 = self;
   v2 = *((uint32_t *)self + 9);
-  if ( v2 < (*((uint32_t *)self + 10) & 0x3FFFFFFF) )
+  if ( v2 < ((int32_t)(*((uint32_t *)self + 10) & 0x3FFFFFFF)) )
   {
     v3 = self;
     hkArrayUtil::reduce(&hkContainerHeapAllocator::s_alloc, (int *)self + 8, 64, 0, *((uint32_t *)self + 9));
@@ -3602,7 +3430,7 @@ g4_m128_lane<int32_t>(v92, 3) = v74;
       v4 = v82;
       ++v83;
     }
-    while ( *((uint32_t *)v82 + 9) > v83 );
+    while ( (int32_t)(*((uint32_t *)v82 + 9)) > v83 );
     hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_40926f::rebuildBranchSAH(&v85, &v89,g4_m128_lane<int32_t>(v92, 3), 1, 32, 16);
   }
   if ( v85 != 0 ||g4_m128_lane<int32_t>(v92, 3) == 0 )

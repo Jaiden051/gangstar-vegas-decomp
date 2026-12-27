@@ -385,7 +385,7 @@ LABEL_7:
     v33[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
     v26[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
     v16 = v32 - 3;
-    if ( v32 - 3 != dword_213B808 && __sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v32 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v16);
     v26[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
     sub_1902180(v30);
@@ -742,7 +742,7 @@ int glotv3::Fs::ReadDirectory(const char **a1, int a2)
             v44 = v24;
             v26 = (void *)(v24 + 4 * ((v32 - v41) >> 1));
             v43 = *(const void **)(a2 + 20);
-            v27 = (*(uint32_t *)(a2 + 36) + 4 - (int)(uintptr_t)(v43)) >> 2;
+            v27 = ((int32_t)(*(uint32_t *)(a2 + 36) + 4 - (int)(uintptr_t)(v43))) >> 2;
             if ( v27 != 0 )
             {
               v37 = v26;

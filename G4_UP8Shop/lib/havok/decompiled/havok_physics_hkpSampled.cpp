@@ -190,7 +190,7 @@ uint32_t * hkpSampledHeightFieldShape::getCoarseMinMax(hkpSampledHeightFieldShap
   uint32_t *v10;
 
   result = (uint32_t *)(*((uint32_t *)self + 4) + 20 * (a2 - *((uint32_t *)self + 7)));
-  if ( result[3] > a3 )
+  if ( (int32_t)result[3] > a3 )
   {
     v7 = result[4];
     if ( v7 > a4 )

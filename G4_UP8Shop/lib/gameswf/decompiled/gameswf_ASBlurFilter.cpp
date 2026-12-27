@@ -101,7 +101,7 @@ int gameswf::ASBlurFilter::init(int a1)
   }
   *(float *)(v1 + 124) = v4;
   v5 = 4.0;
-  if ( *(uint32_t *)(a1 + 16) > v3 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v3 )
   {
     v7 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v3)));
     v3 = v2;
@@ -109,7 +109,7 @@ int gameswf::ASBlurFilter::init(int a1)
   }
   *(float *)(v1 + 128) = v5;
   result = 1;
-  if ( *(uint32_t *)(a1 + 16) > v3 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v3 )
     result = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v3)));
   *(uint32_t *)(v1 + 132) = result;
   return result;

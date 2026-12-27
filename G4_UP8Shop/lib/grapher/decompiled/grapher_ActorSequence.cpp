@@ -1,18 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorSequence.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13af720(void);
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorSequence::Event  (binary VA: 0x13af720)
 // Original: grapher::ActorSequence::Event
 // ----------------------------------------------------------------------------
 int grapher::ActorSequence::Event(grapher::ActorSequence::Self *self, int a2, grapher::ActorContext::Self *a3)
 {
-  int result;
-
-  result = a2;
-  if ( a2 == 0 )
-    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(self, 1, a3));
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13af720)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

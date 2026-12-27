@@ -598,7 +598,7 @@ void chatv2::Utils::SyncQueue_shared_ptr_chatv2_Connec_02c069::ForEach(int a1, u
     if ( v17 != (uint32_t *)(*(uint32_t *)(a1 + 32) - 8) )
       break;
     v18 = *(uint32_t *)(a1 + 36);
-    if ( (unsigned int)(*(uint32_t *)(a1 + 4) - ((v18 - *(uint32_t *)a1) >> 2)) <= 1 )
+    if ( (unsigned int)(*(uint32_t *)(a1 + 4) - (((int32_t)(v18 - *(uint32_t *)a1)) >> 2)) <= 1 )
     {
       g4_std_compat::deque_reallocate_map(
         (std::deque<boost::shared_ptr<chatv2::Connectivity::HTTPRequest::Self>> *)a1,

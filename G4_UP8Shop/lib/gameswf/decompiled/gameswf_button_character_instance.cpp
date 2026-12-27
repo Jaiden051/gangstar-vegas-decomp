@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_button_character_instance.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1185060(void);
+extern "C" void g4r_1185260(void);
+
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::button_character_instance::hasKeypressEvent  (binary VA: 0x11840b0)
 // Original: gameswf::button_character_instance::hasKeypressEvent
@@ -534,7 +541,7 @@ LABEL_10:
             ++v21;
             v22 += 20;
           }
-          while ( *((uint32_t *)v5 + 13) > v21 );
+          while ( (int32_t)(*((uint32_t *)v5 + 13)) > v21 );
           v3 = (gameswf::RefCounted::Self *)self;
           gameswf::RefCounted::dropRef(v5);
           goto LABEL_10;
@@ -612,7 +619,7 @@ LABEL_35:
                   break;
                 ++v17;
                 v19 += 20;
-                if ( *((uint32_t *)v5 + 13) <= v17 )
+                if ( (int32_t)(*((uint32_t *)v5 + 13)) <= v17 )
                   goto LABEL_40;
               }
               ++v17;
@@ -622,7 +629,7 @@ LABEL_35:
               v18 = 1;
               v16 = v29;
             }
-            while ( *((uint32_t *)v5 + 13) > v17 );
+            while ( (int32_t)(*((uint32_t *)v5 + 13)) > v17 );
 LABEL_40:
             v36 = v18;
             v3 = (gameswf::RefCounted::Self *)self;
@@ -678,27 +685,7 @@ LABEL_11:
 // ============================================================================
 int gameswf::button_character_instance::getRootMovie(gameswf::button_character_instance::Self *self)
 {
-  int v1;
-  gameswf::Self *v2;
-  void *v5;
-
-  v1 = *((uint32_t *)self + 14);
-  if ( v1 != 0 )
-  {
-    v2 = *((gameswf::Self **)self + 13);
-    if ( *((uint8_t *)v2 + 2) == 0 )
-    {
-      if ( (*(uint16_t *)v2)-- == 1 )
-      {
-        v5 = nullptr;
-        gameswf::free_internal(v2);
-      }
-      *((uint32_t *)self + 13) = 0;
-      *((uint32_t *)self + 14) = 0;
-      v1 = 0;
-    }
-  }
-  return (*(int (**)(int, void *))(*(uint32_t *)v1 + 308))(v1, v5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1185060)((uint32_t)(uintptr_t)self);
 }
 
 

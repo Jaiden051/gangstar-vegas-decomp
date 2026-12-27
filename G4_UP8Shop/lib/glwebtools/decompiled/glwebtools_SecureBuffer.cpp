@@ -26,7 +26,7 @@ glwebtools::SecureBuffer::Self * glwebtools::SecureBuffer::encrypt(glwebtools::S
     glwebtools::Codec::EncodeBase64Custom((int)(uintptr_t)(a2), a3, (int)(uintptr_t)(&v6), (int)(uintptr_t)(v7));
     g4_std::string::construct_copy(self, &v6);
     v5 = v6 - 3;
-    if ( v6 - 3 != dword_213B808 && __sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v6 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v5);
   }
   else

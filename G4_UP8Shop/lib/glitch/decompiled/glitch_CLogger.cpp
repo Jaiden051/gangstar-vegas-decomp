@@ -36,7 +36,7 @@ int glitch::CLogger::log(uint32_t *a1, wchar_t *a2, int a3)
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
 
-  if ( a3 >= a1[2] )
+  if ( a3 >= (int32_t)a1[2] )
   {
     glitch::core::stringw2stringc((glitch::core::Self *)&v5, a2);
     G4_VCALL<void>(a1, 20, v5, a3);
@@ -89,7 +89,7 @@ int glitch::CLogger::log(int a1, const wchar_t *a2, wchar_t *a3, int a4)
   v4 = a1;
   v5 = a4;
   result = (int)(uintptr_t)(a3);
-  if ( a4 >= *(uint32_t *)(a1 + 8) )
+  if ( a4 >= (int32_t)*(uint32_t *)(a1 + 8) )
   {
     v9 = a3;
     glitch::core::stringw2stringc((glitch::core::Self *)v10, a2);
@@ -148,7 +148,7 @@ void glitch::CLogger::log(int a1, glf::Console::Self *a2, int a3)
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
 
-  if ( a3 >= *(uint32_t *)(a1 + 8) )
+  if ( a3 >= (int32_t)*(uint32_t *)(a1 + 8) )
   {
     glitch::CLogEvent::Construct((glitch::CLogEvent::Self *)&v5);
     v6 = a2;
@@ -165,7 +165,7 @@ void glitch::CLogger::log(int a1, glf::Console::Self *a2, int a3)
 // ----------------------------------------------------------------------------
 void glitch::CLogger::vlogf(int a1, int a2, glf::Console::Self *a3, void *a4)
 {
-  if ( a2 >= *(uint32_t *)(a1 + 8) )
+  if ( a2 >= (int32_t)*(uint32_t *)(a1 + 8) )
     sub_CD6CF0(a2, a3, a4);
 }
 

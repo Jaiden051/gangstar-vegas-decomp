@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gaia_ThreadManagerService.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_14e9060(void);
+
 static void g4_thunk_PerformAsyncActionDataContainerPtr(void *arg0, void *arg1) {
   gaia::Gaia::PerformAsyncActionDataContainerPtr(0.0L, (gaia::Gaia::Self *)arg0, (gaia::GaiaRequest::Self *)arg1);
 }
@@ -39,7 +44,7 @@ int gaia::ThreadManagerService::AddRequest(gaia::ThreadManagerService::Self *sel
   src = *((uint32_t **)self + 4);
   if ( src == *((uint32_t **)self + 5) )
   {
-    v5 = ((int)(uintptr_t)(src) - *((uint32_t *)self + 3)) >> 2;
+    v5 = ((int32_t)((int)(uintptr_t)(src) - *((uint32_t *)self + 3))) >> 2;
     v6 = 4;
     if ( v5 != 0 )
     {
@@ -48,14 +53,14 @@ int gaia::ThreadManagerService::AddRequest(gaia::ThreadManagerService::Self *sel
         v6 = 8 * v5;
     }
     v15 = v6;
-    v18 = ((int)(uintptr_t)(src) - *((uint32_t *)self + 3)) >> 2;
+    v18 = ((int32_t)((int)(uintptr_t)(src) - *((uint32_t *)self + 3))) >> 2;
     dest = (char *)opNew(v6);
     v7 = v15;
     v8 = &dest[4 * v18];
     if ( v8 != nullptr )
       *(uint32_t *)v8 = (uint32_t)(uintptr_t)(a2);
     v9 = 0;
-    v10 = ((int)(uintptr_t)(src) - *((uint32_t *)self + 3)) >> 2;
+    v10 = ((int32_t)((int)(uintptr_t)(src) - *((uint32_t *)self + 3))) >> 2;
     if ( v10 != 0 )
     {
       v19 = 4 * v10;
@@ -65,7 +70,7 @@ int gaia::ThreadManagerService::AddRequest(gaia::ThreadManagerService::Self *sel
     }
     v21 = &dest[v9 + 4];
     v11 = 0;
-    v12 = (*((uint32_t *)self + 4) - (int)(uintptr_t)(src)) >> 2;
+    v12 = ((int32_t)(*((uint32_t *)self + 4) - (int)(uintptr_t)(src))) >> 2;
     if ( v12 != 0 )
     {
       v16 = v7;
@@ -110,7 +115,7 @@ unsigned int gaia::ThreadManagerService::CanStartRequest(gaia::ThreadManagerServ
 
   v1 = 0;
   glwebtools::Mutex::Lock((gaia::ThreadManagerService::Self *)((char *)self + 24));
-  if ( *((uint32_t *)self + 2) < *((uint32_t *)self + 1) )
+  if ( (int32_t)(*((uint32_t *)self + 2)) < (int32_t)(*((uint32_t *)self + 1)) )
   {
     v2 = (unsigned int)(*((uint32_t *)self + 4) - *((uint32_t *)self + 3)) >> 2;
     LOBYTE(v2) = v2 != 0;
@@ -170,7 +175,7 @@ int gaia::ThreadManagerService::CheckThreadsStatus(gaia::ThreadManagerService::S
           v17 = (uint32_t *)(v2 + *((uint32_t *)self + 11));
           if ( v6 == *((uint32_t **)self + 5) )
           {
-            v8 = ((int)(uintptr_t)(v6) - *((uint32_t *)self + 3)) >> 2;
+            v8 = ((int32_t)((int)(uintptr_t)(v6) - *((uint32_t *)self + 3))) >> 2;
             v26 = 4;
             v23 = v8;
             if ( v8 != 0 )
@@ -188,7 +193,7 @@ int gaia::ThreadManagerService::CheckThreadsStatus(gaia::ThreadManagerService::S
             if ( v24 != nullptr )
               *(uint32_t *)v24 = *v17;
             v10 = 0;
-            v11 = ((int)(uintptr_t)(v19) - *((uint32_t *)self + 3)) >> 2;
+            v11 = ((int32_t)((int)(uintptr_t)(v19) - *((uint32_t *)self + 3))) >> 2;
             if ( v11 != 0 )
             {
               v20 = 4 * v11;
@@ -198,7 +203,7 @@ int gaia::ThreadManagerService::CheckThreadsStatus(gaia::ThreadManagerService::S
             }
             v25 = &dest[v10 + 4];
             v12 = 0;
-            v13 = (*((uint32_t *)self + 4) - (int)(uintptr_t)(src)) >> 2;
+            v13 = ((int32_t)(*((uint32_t *)self + 4) - (int)(uintptr_t)(src))) >> 2;
             if ( v13 != 0 )
             {
               v21 = 4 * v13;
@@ -249,7 +254,7 @@ int gaia::ThreadManagerService::CheckThreadsStatus(gaia::ThreadManagerService::S
       }
       ++v1;
     }
-    while ( *((uint32_t *)self + 1) > v1 );
+    while ( (int32_t)(*((uint32_t *)self + 1)) > v1 );
   }
   return (int)(uintptr_t)(glwebtools::Mutex::Unlock((gaia::ThreadManagerService::Self *)((char *)self + 24)));
 }
@@ -277,7 +282,7 @@ int gaia::ThreadManagerService::GetNumberOfRequest(gaia::ThreadManagerService::S
   int v1;
 
   glwebtools::Mutex::Lock((gaia::ThreadManagerService::Self *)((char *)self + 24));
-  v1 = *((uint32_t *)self + 2) + ((*((uint32_t *)self + 4) - *((uint32_t *)self + 3)) >> 2);
+  v1 = *((uint32_t *)self + 2) + (((int32_t)(*((uint32_t *)self + 4) - *((uint32_t *)self + 3))) >> 2);
   glwebtools::Mutex::Unlock((gaia::ThreadManagerService::Self *)((char *)self + 24));
   return v1;
 }
@@ -310,7 +315,7 @@ int gaia::ThreadManagerService::CancelAllIdleRequests(gaia::ThreadManagerService
       v1 = *((uint32_t *)self + 3);
       ++v2;
     }
-    while ( v2 < (*((uint32_t *)self + 4) - v1) >> 2 );
+    while ( v2 < ((int32_t)(*((uint32_t *)self + 4) - v1)) >> 2 );
   }
   *((uint32_t *)self + 4) = v1;
   return (int)(uintptr_t)(glwebtools::Mutex::Unlock((gaia::ThreadManagerService::Self *)((char *)self + 24)));
@@ -344,7 +349,7 @@ int gaia::ThreadManagerService::DiscardAllPendingRequests(gaia::ThreadManagerSer
       v1 = *((uint32_t *)self + 3);
       ++v2;
     }
-    while ( v2 < (*((uint32_t *)self + 4) - v1) >> 2 );
+    while ( v2 < ((int32_t)(*((uint32_t *)self + 4) - v1)) >> 2 );
   }
   *((uint32_t *)self + 4) = v1;
   return (int)(uintptr_t)(glwebtools::Mutex::Unlock((gaia::ThreadManagerService::Self *)((char *)self + 24)));
@@ -470,7 +475,7 @@ int gaia::ThreadManagerService::CancelIdleRequestForOpCode(gaia::ThreadManagerSe
         *v10 = 0;
         v2 = *((gaia::ThreadManagerRequest::Self ***)self + 3);
         ++v5;
-        v3 = (*((uint32_t *)self + 4) - (int)(uintptr_t)(v2)) >> 2;
+        v3 = ((int32_t)(*((uint32_t *)self + 4) - (int)(uintptr_t)(v2))) >> 2;
         if ( v5 >= v3 )
           goto LABEL_12;
       }
@@ -520,7 +525,7 @@ int gaia::ThreadManagerService::CancelIdleRequestForOpCode(gaia::ThreadManagerSe
         v30 = v7 + 4;
       }
       ++v5;
-      v3 = (*((uint32_t *)self + 4) - (int)(uintptr_t)(v2)) >> 2;
+      v3 = ((int32_t)(*((uint32_t *)self + 4) - (int)(uintptr_t)(v2))) >> 2;
     }
     while ( v5 < v3 );
   }
@@ -529,7 +534,7 @@ LABEL_12:
   {
     v11 = v30;
     v12 = (v30 - (char *)(src)) >> 2;
-    v13 = (*((uint32_t *)self + 5) - (int)(uintptr_t)(v2)) >> 2;
+    v13 = ((int32_t)(*((uint32_t *)self + 5) - (int)(uintptr_t)(v2))) >> 2;
     if ( v12 > v13 )
     {
       if ( v12 != 0 )
@@ -603,7 +608,7 @@ int gaia::ThreadManagerService::IsRequestForOpCode(gaia::ThreadManagerService::S
          || *(uint32_t *)(*((uint32_t *)self + 11) + 4 * v2) == 0
          || gaia::ThreadManagerRequest::GetOperationCode(*(gaia::ThreadManagerRequest::Self **)(*((uint32_t *)self + 11) + 4 * v2)) != a2 )
     {
-      if ( *((uint32_t *)self + 1) <= ++v2 )
+      if ( (int32_t)(*((uint32_t *)self + 1)) <= ++v2 )
         goto LABEL_7;
     }
     goto LABEL_11;
@@ -617,7 +622,7 @@ LABEL_7:
     while ( a2 != gaia::ThreadManagerRequest::GetOperationCode(*(gaia::ThreadManagerRequest::Self **)(v3 + 4 * v5)) )
     {
       v3 = *((uint32_t *)self + 3);
-      if ( ++v5 >= (unsigned int)((*((uint32_t *)self + 4) - v3) >> 2) )
+      if ( ++v5 >= (unsigned int)(((int32_t)(*((uint32_t *)self + 4) - v3)) >> 2) )
       {
         v4 = 0;
         goto LABEL_12;
@@ -681,7 +686,7 @@ void gaia::ThreadManagerService::Construct(gaia::ThreadManagerService::Self *sel
   src = *((const void **)self + 3);
   if ( (unsigned int)(*((uint32_t *)self + 5) - (uint32_t)(uintptr_t)(src)) <= 0x18F )
   {
-    n = (*((uint32_t *)self + 4) - (int)(uintptr_t)(src)) >> 2;
+    n = ((int32_t)(*((uint32_t *)self + 4) - (int)(uintptr_t)(src))) >> 2;
     dest = (char *)opNew(0x190u);
     v6 = dest;
     if ( n != 0 )
@@ -710,149 +715,7 @@ void gaia::ThreadManagerService::Construct(gaia::ThreadManagerService::Self *sel
 // ----------------------------------------------------------------------------
 int gaia::ThreadManagerService::StartRequest(gaia::ThreadManagerService::Self *self)
 {
-  int v1;
-  void *v2;
-  void *v3;
-  gaia::ThreadManagerRequest::Self **dest;
-  char *v5;
-  const void *src;
-  gaia::ThreadManagerRequest::Self *v7;
-  int RequestType;
-  void *AsyncRequest;
-  uint32_t *v10;
-  int v11;
-  int v12;
-  glwebtools::Thread::Self **v13;
-  void *GaiaRequest;
-  void *v16;
-  glwebtools::Mutex::Self *v17;
-  glwebtools::Thread::Self *v18;
-  glwebtools::Thread::Self *v19;
-  int v20;
-
-  v17 = (glwebtools::Mutex::Self *)((gaia::ThreadManagerService::Self *)((char *)self + 24));
-  glwebtools::Mutex::Lock((gaia::ThreadManagerService::Self *)((char *)self + 24));
-  v18 = *((glwebtools::Thread::Self **)self + 3);
-  v1 = (*((uint32_t *)self + 4) - (int)(uintptr_t)(v18)) >> 2;
-  v20 = *((uint32_t *)self + 4);
-  if ( v1 == 0 || *((uint32_t *)self + 2) >= *((uint32_t *)self + 1) )
-    return glwebtools::Mutex::Unlock(v17);
-  if ( v1 > 0 )
-  {
-    while ( 1 )
-    {
-      v2 = (void *)opNew(4 * v1, (const std::nothrow_t *)&std::nothrow);
-      if ( v2 != nullptr )
-        break;
-      v1 >>= 1;
-      if ( v1 == 0 )
-        goto LABEL_26;
-    }
-    v16 = v2;
-    g4_std::stable_sort_adaptive_Request(
-      v18,
-      v20,
-      v2,
-      v1,
-      (int)(uintptr_t)(gaia::ComparePriorities));
-    v3 = v16;
-  }
-  else
-  {
-LABEL_26:
-    g4_std_compat::inplace_stable_sort(
-      v18,
-      v20,
-      (int)(uintptr_t)(gaia::ComparePriorities));
-    v3 = nullptr;
-  }
-  opDelete(v3, (const std::nothrow_t *)&std::nothrow);
-  dest = *((gaia::ThreadManagerRequest::Self ***)self + 3);
-  v5 = *((char **)self + 4);
-  src = dest + 1;
-  v7 = *dest;
-  if ( v5 != (char *)(dest + 1) )
-    goto LABEL_14;
-  while ( 1 )
-  {
-    *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v5 - 4);
-    if ( (uint8_t)gaia::ThreadManagerRequest::IsCanceled(v7) == 0 )
-      break;
-    gaia::ThreadManagerRequest::TriggerCallback(v7);
-    if ( v7 != nullptr )
-      G4_VCALL<void>(v7, 4);
-    v5 = *((char **)self + 4);
-    dest = *((gaia::ThreadManagerRequest::Self ***)self + 3);
-    if ( (unsigned int)(v5 - (char *)dest) >> 2 == 0 )
-      return glwebtools::Mutex::Unlock(v17);
-    src = dest + 1;
-    v7 = *dest;
-    if ( v5 != (char *)(dest + 1) )
-    {
-LABEL_14:
-      if ( (v5 - (char *)((uint8_t *)src)) >> 2 != 0 )
-      {
-        memmove(dest, src, 4 * ((v5 - (char *)((uint8_t *)src)) >> 2));
-        v5 = *((char **)self + 4);
-      }
-    }
-  }
-  RequestType = gaia::ThreadManagerRequest::GetRequestType(v7);
-  if ( RequestType != 0 )
-  {
-    if ( RequestType == 1 )
-    {
-      GaiaRequest = (void *)gaia::ThreadManagerRequest::GetGaiaRequest(v7);
-      v19 = (glwebtools::Thread::Self *)opNew(0x18u);
-      glwebtools::Thread::Construct(
-        v19,
-        g4_thunk_PerformAsyncActionDataContainerPtr,
-        self,
-        GaiaRequest,
-        "Thread from ThreadManager");
-    }
-    else
-    {
-      v19 = nullptr;
-    }
-  }
-  else
-  {
-    AsyncRequest = (void *)gaia::ThreadManagerRequest::GetAsyncRequest(v7);
-    v19 = (glwebtools::Thread::Self *)opNew(0x18u);
-    glwebtools::Thread::Construct(
-      v19,
-      g4_thunk_PerformAsyncAction,
-      self,
-      AsyncRequest,
-      "Thread from ThreadManager");
-  }
-  glwebtools::Thread::Start(v19);
-  if ( *((int *)self + 1) > 0 )
-  {
-    v10 = *((uint32_t **)self + 8);
-    if ( *v10 != 0 )
-    {
-      v11 = 0;
-      while ( ++v11 != *((uint32_t *)self + 1) )
-      {
-        v12 = 4 * v11;
-        v13 = (glwebtools::Thread::Self **)&v10[v11];
-        if ( *v13 == nullptr )
-          goto LABEL_29;
-      }
-    }
-    else
-    {
-      v13 = *((glwebtools::Thread::Self ***)self + 8);
-      v12 = 0;
-LABEL_29:
-      *v13 = v19;
-      *(uint32_t *)(*((uint32_t *)self + 11) + v12) = (uint32_t)(uintptr_t)(v7);
-    }
-  }
-  ++*((uint32_t *)self + 2);
-  return glwebtools::Mutex::Unlock(v17);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_14e9060)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

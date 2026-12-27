@@ -620,7 +620,7 @@ char * gameswf::TextShaper::DoShape(gameswf::TextShaper::Self *self, const games
       v12 = FaceIdByWChar;
       if ( v11 == *((int **)self + 7) )
       {
-        v24 = ((int)(uintptr_t)(v11) - *((uint32_t *)self + 5)) >> 2;
+        v24 = ((int32_t)((int)(uintptr_t)(v11) - *((uint32_t *)self + 5))) >> 2;
         v55 = 4;
         v81 = v24;
         if ( v24 != 0 )
@@ -648,7 +648,7 @@ char * gameswf::TextShaper::DoShape(gameswf::TextShaper::Self *self, const games
         }
         v93 = &v92[dest + 4];
         v29 = nullptr;
-        v30 = (*((uint32_t *)self + 6) - (int)(uintptr_t)(v11)) >> 2;
+        v30 = ((int32_t)(*((uint32_t *)self + 6) - (int)(uintptr_t)(v11))) >> 2;
         if ( v30 != 0 )
         {
           v62 = v12;
@@ -724,7 +724,7 @@ char * gameswf::TextShaper::DoShape(gameswf::TextShaper::Self *self, const games
           }
           v76 = 0;
           v88 = &v87[v44 + 2];
-          v46 = (*((uint32_t *)self + 12) - (int)(uintptr_t)(v17)) >> 1;
+          v46 = ((int32_t)(*((uint32_t *)self + 12) - (int)(uintptr_t)(v17))) >> 1;
           if ( v46 != 0 )
           {
             v72 = (uint16_t *)v44;
@@ -781,7 +781,7 @@ char * gameswf::TextShaper::DoShape(gameswf::TextShaper::Self *self, const games
           }
           v83 = &v77[n + 4];
           v51 = 0;
-          v52 = (*((uint32_t *)self + 6) - (int)(uintptr_t)(v49)) >> 2;
+          v52 = ((int32_t)(*((uint32_t *)self + 6) - (int)(uintptr_t)(v49))) >> 2;
           if ( v52 != 0 )
           {
             v51 = 4 * v52;

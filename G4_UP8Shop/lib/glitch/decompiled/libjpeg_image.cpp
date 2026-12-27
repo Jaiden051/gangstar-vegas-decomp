@@ -1,5 +1,28 @@
 #include "Core/Utils/DecompTypes.h"
 #include "libjpeg_image.h"
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_f8df10(void);
+extern "C" void g4r_f93220(void);
+extern "C" void g4r_f93bc0(void);
+extern "C" void g4r_f95dc0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_f83560(void);
+extern "C" void g4r_f8fc00(void);
+extern "C" void g4r_f8fde0(void);
+extern "C" void g4r_f8ff70(void);
+extern "C" void g4r_f99b80(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_f83560(void);
+extern "C" void g4r_f8fc00(void);
+extern "C" void g4r_f8fde0(void);
+extern "C" void g4r_f8ff70(void);
+extern "C" void g4r_f99b80(void);
 extern "C" int g4_noop_ret0();
 
 // ----------------------------------------------------------------------------
@@ -334,43 +357,7 @@ int jpeg_start_compress(uint32_t *a1, char a2)
 // ----------------------------------------------------------------------------
 int jpeg_write_scanlines(uint32_t *a1, int a2, unsigned int a3)
 {
-  int v3;
-  int v4;
-  unsigned int v5;
-  int v6;
-  int result;
-  uint32_t v8[4];
-
-  if ( a1[5] != 101 )
-  {
-    *(uint32_t *)(*a1 + 20) = 20;
-    *(uint32_t *)(*a1 + 24) = a1[5];
-    G4_VCALL<void>(a1, 0);
-  }
-  if ( a1[51] >= a1[8] )
-  {
-    *(uint32_t *)(*a1 + 20) = 123;
-    G4_VCALL<void>(a1, 4, -1);
-  }
-  v3 = a1[2];
-  if ( v3 != 0 )
-  {
-    *(uint32_t *)(v3 + 4) = a1[51];
-    *(uint32_t *)(a1[2] + 8) = a1[8];
-    (*(void (**)(uint32_t *))a1[2])(a1);
-  }
-  v4 = a1[78];
-  if ( *(uint8_t *)(v4 + 12) != 0 )
-    (*(void (**)(uint32_t *))(v4 + 4))(a1);
-  v5 = a1[8] - a1[51];
-  v6 = a1[79];
-  v8[0] = 0;
-  if ( a3 <= v5 )
-    v5 = a3;
-  (*(void (**)(uint32_t *, int, uint32_t *, unsigned int))(v6 + 4))(a1, a2, v8, v5);
-  result = v8[0];
-  a1[51] += v8[0];
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_f83560)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -508,7 +495,7 @@ int (*jinit_c_main_controller(int a1, char a2))(int a1, int a2)
           v3 += 84;
           v5[v4++ + 6] = result;
         }
-        while ( *(uint32_t *)(a1 + 56) > v4 );
+        while ( (int32_t)*(uint32_t *)(a1 + 56) > v4 );
       }
     }
   }
@@ -616,7 +603,7 @@ int jinit_c_master_control(int a1, char a2)
       if ( v5 < v6 )
         v5 = v6;
       *(uint32_t *)(a1 + 212) = v5;
-      if ( v4 < *(uint32_t *)(v3 + 12) )
+      if ( v4 < (int32_t)*(uint32_t *)(v3 + 12) )
         v4 = *(uint32_t *)(v3 + 12);
       v3 += 84;
       *(uint32_t *)(a1 + 216) = v4;
@@ -637,7 +624,7 @@ int jinit_c_master_control(int a1, char a2)
         *(uint8_t *)(v8 + 48) = 1;
         v8 += 84;
       }
-      while ( v9 < *(uint32_t *)(a1 + 56) );
+      while ( v9 < (int32_t)*(uint32_t *)(a1 + 56) );
       v4 = *(uint32_t *)(a1 + 216);
     }
     v4 *= 8;
@@ -795,7 +782,7 @@ int jpeg_add_quant_table(uint32_t *a1, unsigned int a2, int a3, int a4, char a5)
   v7 = 0;
   while ( 1 )
   {
-    v9 = (*(uint32_t *)(a3 + 4 * v7) * a4 + 50) / 100;
+    v9 = (int32_t)((*(uint32_t *)(a3 + 4 * v7) * a4 + 50)) / 100;
     if ( v9 <= 0 )
     {
       LOWORD(v9) = 1;
@@ -932,7 +919,7 @@ uint32_t * jpeg_set_colorspace(int a1, int a2)
           result[6] = 0;
           ++v11;
         }
-        while ( *(uint32_t *)(a1 + 56) > v11 );
+        while ( (int32_t)*(uint32_t *)(a1 + 56) > v11 );
       }
       break;
     case 1:
@@ -1242,7 +1229,7 @@ uint32_t * jpeg_set_defaults(int a1)
     *(uint8_t *)(a1 + ii + 132) = 1;
     *(uint8_t *)(a1 + ii + 148) = 5;
   }
-  v18 = *(uint32_t *)(a1 + 52) <= 8;
+  v18 = (int32_t)*(uint32_t *)(a1 + 52) <= 8;
   *(uint32_t *)(a1 + 168) = 0;
   *(uint32_t *)(a1 + 164) = 0;
   *(uint8_t *)(a1 + 172) = 0;
@@ -1333,7 +1320,7 @@ LABEL_28:
     goto LABEL_28;
 LABEL_5:
   result = (int *)a1[87];
-  if ( result == nullptr || v2 > a1[88] )
+  if ( result == nullptr || v2 > (int32_t)a1[88] )
   {
     v19 = 10;
     v20 = (int (**)(uint32_t *, uint32_t, int))a1[1];
@@ -1653,183 +1640,7 @@ int (**jinit_phuff_encoder(int a1))(int a1, char a2)
 // ----------------------------------------------------------------------------
 int jinit_c_prep_controller(int a1, char a2)
 {
-  int result;
-  int v3;
-  int v4;
-  int v5;
-  unsigned int v6;
-  char *v7;
-  char *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  unsigned int v39;
-  int v40;
-  int v41;
-  unsigned int v42;
-  unsigned int v43;
-  int v44;
-  unsigned int v45;
-  uint32_t *v46;
-  unsigned int v47;
-  unsigned int v48;
-
-  if ( a2 != 0 )
-  {
-    *(uint32_t *)(*(uint32_t *)a1 + 20) = 4;
-    (**(void (***)(int))a1)(a1);
-  }
-  v46 = (uint32_t *)(**(int (***)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(a1 + 4))(
-                    a1,
-                    1,
-                    64,
-                    v10,
-                    v11,
-                    v12,
-                    v13,
-                    v14,
-                    v15,
-                    v16,
-                    v17,
-                    v18,
-                    v19,
-                    v20,
-                    v21,
-                    v22,
-                    v23,
-                    v24,
-                    v25,
-                    v26,
-                    v27,
-                    v28,
-                    v29,
-                    v30,
-                    v31,
-                    v32,
-                    v33,
-                    v34);
-  *(uint32_t *)(a1 + 320) = (uint32_t)(uintptr_t)(v46);
-  *v46 = (uint32_t)(uintptr_t)(sub_F8D920);
-  if ( *(uint8_t *)(*(uint32_t *)(a1 + 336) + 8) != 0 )
-  {
-    v46[1] = (uint32_t)(uintptr_t)(sub_F8D980);
-    v37 = *(uint32_t *)(a1 + 320);
-    v47 = *(uint32_t *)(a1 + 216);
-    v6 = (**(int (***)(int, int, int))(a1 + 4))(a1, 1, 4 * v47 * 5 * *(uint32_t *)(a1 + 56));
-    result = *(uint32_t *)(a1 + 56);
-    v44 = *(uint32_t *)(a1 + 64);
-    if ( result <= 0 )
-      return result;
-    v40 = 20 * v47;
-    v38 = 4 * v47;
-    v45 = v6 + 16 * v47;
-    v41 = 0;
-    v43 = v6 + 16 * (v47 + 1);
-    v36 = 8 * v47;
-    v42 = v6 + 16;
-    while ( 1 )
-    {
-      v7 = (char *)(*(int (**)(int, int, int, unsigned int))(*(uint32_t *)(a1 + 4) + 8))(
-                     a1,
-                     1,
-                     *(uint32_t *)(a1 + 212) * 8 * *(uint32_t *)(v44 + 28) / *(uint32_t *)(v44 + 8),
-                     3 * v47);
-      v39 = v6 + v38;
-      memcpy((void *)(v6 + v38), v7, 12 * v47);
-      result = v47;
-      if ( (int)v47 > 0 )
-      {
-        v8 = &v7[v36];
-        if ( 4 * (v47 >> 2) != 0
-          && ((unsigned int)(uintptr_t)(v7) > v43 || v45 > (unsigned int)(uintptr_t)(v7 + 16))
-          && (v6 > v43 || v45 > v42)
-          && (v6 > (unsigned int)(uintptr_t)(v7 + 16) || (unsigned int)(uintptr_t)(v7) > v42)
-          && ((unsigned int)(uintptr_t)(v8) > v43 || v45 > (unsigned int)(uintptr_t)(&v7[v36 + 16]))
-          && ((unsigned int)(uintptr_t)(v8) > v42 || (unsigned int)(uintptr_t)(&v7[v36 + 16]) < v6)
-          && v47 > 8 )
-        {
-          v9 = 0;
-          v48 = 0;
-          do
-          {
-            *(__m128i *)(v6 + v9) = *(__m128i *)&v8[v9];
-            ++v48;
-            *(__m128i *)(v45 + v9) = *(__m128i *)&v7[v9];
-            v9 += 16;
-          }
-          while ( v47 >> 2 > v48 );
-          result = 4 * (v47 >> 2);
-          if ( v47 == result )
-            goto LABEL_17;
-        }
-        else
-        {
-          result = 0;
-        }
-        do
-        {
-          *(uint32_t *)(v6 + 4 * result) = *(uint32_t *)&v7[8 * v47 + 4 * result];
-          *(uint32_t *)(v6 + 16 * v47 + 4 * result) = *(uint32_t *)&v7[4 * result];
-          ++result;
-        }
-        while ( (int)v47 > result );
-      }
-LABEL_17:
-      v6 += v40;
-      v44 += 84;
-      *(uint32_t *)(v37 + 4 * v41 + 8) = v39;
-      v45 += v40;
-      v42 += v40;
-      v43 += v40;
-      if ( ++v41 >= *(uint32_t *)(a1 + 56) )
-        return result;
-    }
-  }
-  result = (int)(uintptr_t)(sub_F8DC50);
-  v46[1] = (uint32_t)(uintptr_t)(sub_F8DC50);
-  if ( *(int *)(a1 + 56) > 0 )
-  {
-    v3 = 0;
-    v4 = *(uint32_t *)(a1 + 64);
-    do
-    {
-      v5 = *(uint32_t *)(a1 + 212) * 8 * *(uint32_t *)(v4 + 28) / *(uint32_t *)(v4 + 8);
-      v35 = v3;
-      v4 += 84;
-      result = (*(int (**)(int, int, int, uint32_t))(*(uint32_t *)(a1 + 4) + 8))(a1, 1, v5, *(uint32_t *)(a1 + 216));
-      v46[v35 + 2] = result;
-      v3 = v35 + 1;
-    }
-    while ( *(uint32_t *)(a1 + 56) > v35 + 1 );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_f8df10)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1885,7 +1696,7 @@ void * jinit_downsampler(uint32_t *a1)
           if ( a1[54] != 2 * v5 )
           {
 LABEL_6:
-            if ( v4 % v6 != 0 || a1[54] % *(uint32_t *)(v2 + 12) != 0 )
+            if ( v4 % v6 != 0 || (int32_t)a1[54] % (int32_t)*(uint32_t *)(v2 + 12) != 0 )
             {
               *(uint32_t *)(*a1 + 20) = 38;
               result = (void *)G4_VCALL<int>(a1, 0);
@@ -1913,7 +1724,7 @@ LABEL_6:
 LABEL_9:
         ++v3;
         v2 += 84;
-        if ( a1[14] <= v3 )
+        if ( (int32_t)a1[14] <= v3 )
           goto LABEL_14;
       }
       if ( a1[44] == 0 )
@@ -1926,7 +1737,7 @@ LABEL_9:
       v2 += 84;
       *(uint32_t *)(v7 + 4 * v3 + 12) = (uint32_t)(uintptr_t)(sub_F8E350);
       *(uint8_t *)(v7 + 8) = 1;
-      if ( a1[14] <= ++v3 )
+      if ( (int32_t)a1[14] <= ++v3 )
       {
 LABEL_14:
         if ( v8 == 0 && a1[44] != 0 )
@@ -2301,118 +2112,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int jpeg_start_decompress(int a1)
 {
-  int v1;
-  int v2;
-  unsigned int v3;
-  int v4;
-  unsigned int v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  switch ( v1 )
-  {
-    case 202:
-      jinit_master_decompress(a1);
-      if ( *(uint8_t *)(a1 + 64) != 0 )
-      {
-        *(uint32_t *)(a1 + 20) = 207;
-        return 1;
-      }
-      *(uint32_t *)(a1 + 20) = 203;
-      break;
-    case 203:
-      break;
-    case 204:
-LABEL_7:
-      if ( *(uint8_t *)(*(uint32_t *)(a1 + 384) + 8) != 0 )
-      {
-        v3 = *(uint32_t *)(a1 + 120);
-        do
-        {
-          while ( *(uint32_t *)(a1 + 96) <= v3 )
-          {
-            (*(void (**)(int))(*(uint32_t *)(a1 + 384) + 4))(a1);
-            (**(void (***)(int))(a1 + 384))(a1);
-            v7 = *(uint32_t *)(a1 + 384);
-            *(uint32_t *)(a1 + 120) = 0;
-            if ( *(uint8_t *)(v7 + 8) == 0 )
-              goto LABEL_33;
-            v3 = 0;
-          }
-          v4 = *(uint32_t *)(a1 + 8);
-          v5 = v3;
-          if ( v4 != 0 )
-          {
-            *(uint32_t *)(v4 + 4) = v3;
-            *(uint32_t *)(*(uint32_t *)(a1 + 8) + 8) = *(uint32_t *)(a1 + 96);
-            (**(void (***)(int))(a1 + 8))(a1);
-            v5 = *(uint32_t *)(a1 + 120);
-          }
-          (*(void (**)(int, uint32_t, int, uint32_t))(*(uint32_t *)(a1 + 388) + 4))(a1, 0, a1 + 120, 0);
-          v3 = *(uint32_t *)(a1 + 120);
-        }
-        while ( v5 != v3 );
-        return 0;
-      }
-LABEL_33:
-      *(uint32_t *)(a1 + 20) = 206 - (*(uint8_t *)(a1 + 65) == 0);
-      return 1;
-    default:
-      *(uint32_t *)(*(uint32_t *)a1 + 20) = 20;
-      *(uint32_t *)(*(uint32_t *)a1 + 24) = *(uint32_t *)(a1 + 20);
-      (**(void (***)(int))a1)(a1);
-      v2 = *(uint32_t *)(a1 + 20);
-LABEL_5:
-      if ( v2 != 204 )
-      {
-        (**(void (***)(int))(a1 + 384))(a1);
-        *(uint32_t *)(a1 + 120) = 0;
-        *(uint32_t *)(a1 + 20) = 204;
-      }
-      goto LABEL_7;
-  }
-  v2 = 203;
-  if ( *(uint8_t *)(*(uint32_t *)(a1 + 400) + 16) != 0 )
-  {
-    v8 = *(uint32_t *)(a1 + 8);
-LABEL_20:
-    if ( v8 != 0 )
-LABEL_21:
-      (*(void (**)(int))v8)(a1);
-    while ( 1 )
-    {
-      v9 = (**(int (***)(int))(a1 + 400))(a1);
-      if ( v9 == 0 )
-        return 0;
-      if ( v9 == 2 )
-      {
-        v2 = *(uint32_t *)(a1 + 20);
-        break;
-      }
-      v8 = *(uint32_t *)(a1 + 8);
-      if ( v8 != 0 )
-      {
-        if ( v9 != 1 && v9 != 3 )
-          goto LABEL_20;
-        v10 = *(uint32_t *)(v8 + 4) + 1;
-        *(uint32_t *)(v8 + 4) = v10;
-        v8 = *(uint32_t *)(a1 + 8);
-        v11 = *(uint32_t *)(v8 + 8);
-        if ( v10 < v11 )
-          goto LABEL_20;
-        *(uint32_t *)(v8 + 8) = *(uint32_t *)(a1 + 284) + v11;
-        v8 = *(uint32_t *)(a1 + 8);
-        if ( v8 != 0 )
-          goto LABEL_21;
-      }
-    }
-  }
-  *(uint32_t *)(a1 + 132) = *(uint32_t *)(a1 + 124);
-  goto LABEL_5;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_f8fc00)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2421,41 +2121,7 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 int jpeg_read_scanlines(uint32_t *a1, int a2, int a3)
 {
-  unsigned int v3;
-  int v4;
-  int v5;
-  int result;
-  uint32_t v7[4];
-
-  if ( a1[5] != 205 )
-  {
-    *(uint32_t *)(*a1 + 20) = 20;
-    *(uint32_t *)(*a1 + 24) = a1[5];
-    G4_VCALL<void>(a1, 0);
-  }
-  v3 = a1[30];
-  if ( v3 >= a1[24] )
-  {
-    *(uint32_t *)(*a1 + 20) = 123;
-    G4_VCALL<void>(a1, 4, -1);
-    return 0;
-  }
-  else
-  {
-    v4 = a1[2];
-    if ( v4 != 0 )
-    {
-      *(uint32_t *)(v4 + 4) = v3;
-      *(uint32_t *)(a1[2] + 8) = a1[24];
-      (*(void (**)(uint32_t *))a1[2])(a1);
-    }
-    v5 = a1[97];
-    v7[0] = 0;
-    (*(void (**)(uint32_t *, int, uint32_t *, int))(v5 + 4))(a1, a2, v7, a3);
-    result = v7[0];
-    a1[30] += v7[0];
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_f8fde0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2514,69 +2180,7 @@ unsigned int jpeg_read_raw_data(uint32_t *a1, int a2, unsigned int a3)
 // ----------------------------------------------------------------------------
 int jpeg_start_output(int a1, int a2)
 {
-  int v2;
-  int v3;
-  unsigned int v4;
-  int v5;
-  unsigned int v6;
-  int v8;
-
-  v2 = a2;
-  v3 = *(uint32_t *)(a1 + 20);
-  if ( v3 != 204 && v3 != 207 )
-  {
-    *(uint32_t *)(*(uint32_t *)a1 + 20) = 20;
-    *(uint32_t *)(*(uint32_t *)a1 + 24) = *(uint32_t *)(a1 + 20);
-    (**(void (***)(int))a1)(a1);
-    v3 = *(uint32_t *)(a1 + 20);
-  }
-  if ( a2 <= 0 )
-    v2 = 1;
-  if ( *(uint8_t *)(*(uint32_t *)(a1 + 400) + 17) != 0 && v2 > *(uint32_t *)(a1 + 124) )
-    v2 = *(uint32_t *)(a1 + 124);
-  *(uint32_t *)(a1 + 132) = v2;
-  if ( v3 != 204 )
-  {
-    (**(void (***)(int))(a1 + 384))(a1);
-    *(uint32_t *)(a1 + 120) = 0;
-    *(uint32_t *)(a1 + 20) = 204;
-  }
-  if ( *(uint8_t *)(*(uint32_t *)(a1 + 384) + 8) != 0 )
-  {
-    v4 = *(uint32_t *)(a1 + 120);
-    do
-    {
-      while ( *(uint32_t *)(a1 + 96) <= v4 )
-      {
-        (*(void (**)(int))(*(uint32_t *)(a1 + 384) + 4))(a1);
-        (**(void (***)(int))(a1 + 384))(a1);
-        v8 = *(uint32_t *)(a1 + 384);
-        *(uint32_t *)(a1 + 120) = 0;
-        if ( *(uint8_t *)(v8 + 8) == 0 )
-          goto LABEL_20;
-        v4 = 0;
-      }
-      v5 = *(uint32_t *)(a1 + 8);
-      v6 = v4;
-      if ( v5 != 0 )
-      {
-        *(uint32_t *)(v5 + 4) = v4;
-        *(uint32_t *)(*(uint32_t *)(a1 + 8) + 8) = *(uint32_t *)(a1 + 96);
-        (**(void (***)(int))(a1 + 8))(a1);
-        v6 = *(uint32_t *)(a1 + 120);
-      }
-      (*(void (**)(int, uint32_t, int, uint32_t))(*(uint32_t *)(a1 + 388) + 4))(a1, 0, a1 + 120, 0);
-      v4 = *(uint32_t *)(a1 + 120);
-    }
-    while ( v4 != v6 );
-    return 0;
-  }
-  else
-  {
-LABEL_20:
-    *(uint32_t *)(a1 + 20) = 206 - (*(uint8_t *)(a1 + 65) == 0);
-    return 1;
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_f8ff70)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2605,7 +2209,7 @@ int jpeg_finish_output(int a1)
   *(uint32_t *)(*(uint32_t *)a1 + 20) = 20;
   *(uint32_t *)(*(uint32_t *)a1 + 24) = *(uint32_t *)(a1 + 20);
   (**(void (***)(int))a1)(a1);
-  while ( *(uint32_t *)(a1 + 124) <= *(uint32_t *)(a1 + 132) )
+  while ( (int32_t)*(uint32_t *)(a1 + 124) <= (int32_t)*(uint32_t *)(a1 + 132) )
   {
     v2 = *(uint32_t *)(a1 + 400);
     if ( *(uint8_t *)(v2 + 17) != 0 )
@@ -2749,118 +2353,7 @@ int jpeg_resync_to_restart(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int jinit_marker_reader(unsigned int a1)
 {
-  unsigned int v1;
-  uint32_t *v2;
-  unsigned int v3;
-  int v4;
-  unsigned int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int result;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  char *retaddr;
-  int v20;
-  unsigned int v21;
-  uint32_t *v22;
-  unsigned int v23;
-  int v24;
-
-  v22 = (uint32_t *)(**(int (***)(unsigned int, uint32_t, int, int, int, int, int, int, int, int, int, int))(a1 + 4))(
-                    a1,
-                    0,
-                    168,
-                    v10,
-                    v11,
-                    v12,
-                    v13,
-                    v14,
-                    v15,
-                    v16,
-                    v17,
-                    v18);
-  *(uint32_t *)(a1 + 404) = (uint32_t)(uintptr_t)(v22);
-  *v22 = (uint32_t)(uintptr_t)(sub_F91260);
-  v22[1] = (uint32_t)(uintptr_t)(sub_F91EF0);
-  v22[2] = (uint32_t)(uintptr_t)(sub_F91960);
-  v22[6] = (uint32_t)(uintptr_t)(sub_F91160);
-  v22[23] = 0;
-  v1 = -((uint8_t)(((uint8_t)(uintptr_t)(v22) + 28) & 0xF) >> 2) & 3;
-  if ( v1 != 0 )
-  {
-    v2 = v22;
-    v3 = 0;
-    do
-    {
-      ++v3;
-      v2[7] = (uint32_t)(uintptr_t)(sub_F91160);
-      v2[24] = 0;
-      v24 = 16 - v3;
-      ++v2;
-    }
-    while ( v1 > v3 );
-  }
-  else
-  {
-    v24 = 16;
-    v3 = 0;
-  }
-  v21 = 16 - v1;
-  v23 = (16 - v1) >> 2;
-  v20 = 4 * v23;
-  if ( 4 * v23 == 0 )
-    goto LABEL_8;
-  a1 = v3;
-  retaddr = (char *)&v22[v1 + 7];
-  v4 = (int)(uintptr_t)(&v22[v1 + 24]);
-  v5 = 0;
-  v6 = 0;
-  do
-  {
-    ++v5;
-    *(uint32_t *)&retaddr[v6] = (uint32_t)(uintptr_t)(sub_F91160);
-    *(uint32_t *)&retaddr[v6 + 4] = (uint32_t)(uintptr_t)(sub_F91160);
-    *(uint32_t *)&retaddr[v6 + 8] = (uint32_t)(uintptr_t)(sub_F91160);
-    *(uint32_t *)&retaddr[v6 + 12] = (uint32_t)(uintptr_t)(sub_F91160);
-    *(__m128i *)(v4 + v6) = g4_m128_from<__m128i>(0LL);
-    v6 += 16;
-  }
-  while ( v5 < v23 );
-  v24 -= v20;
-  v3 = v20 + a1;
-  if ( v21 != v20 )
-  {
-LABEL_8:
-    v7 = &v22[v3 + 7];
-    v8 = v24;
-    do
-    {
-      --v8;
-      *v7 = (uint32_t)(uintptr_t)(sub_F91160);
-      v7[17] = 0;
-      ++v7;
-    }
-    while ( v8 != 0 );
-  }
-  v22[7] = (uint32_t)(uintptr_t)(sub_F91710);
-  v22[21] = (uint32_t)(uintptr_t)(sub_F91710);
-  result = *(uint32_t *)(a1 + 404);
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 380) = 0;
-  *(uint8_t *)(result + 12) = 0;
-  *(uint8_t *)(result + 13) = 0;
-  *(uint32_t *)(result + 20) = 0;
-  *(uint32_t *)(result + 160) = 0;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_f93220)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -3146,429 +2639,7 @@ int jpeg_new_colormap(int a1)
 // ----------------------------------------------------------------------------
 int jinit_master_decompress(int a1)
 {
-  int v1;
-  int v2;
-  uint16_t *v3;
-  unsigned int v4;
-  uint16_t *v5;
-  unsigned int v6;
-  unsigned int i;
-  int v8;
-  __m128i *v9;
-  __m128i v10;
-  unsigned int v11;
-  __m128i v12;
-  __m128i v13;
-  __m128i v14;
-  __m128i v15;
-  __m128i v16;
-  __m128i v17;
-  __m128i v18;
-  __m128i v19;
-  __m128i v20;
-  __m128i v21;
-  __m128i v22;
-  __m128i v23;
-  __m128i v24;
-  __m128i v25;
-  __m128i v26;
-  __m128i v27;
-  __m128i v28;
-  __m128i v29;
-  int v30;
-  unsigned int v31;
-  int v32;
-  int v33;
-  __m128i *v34;
-  unsigned int v35;
-  uint8_t *v36;
-  unsigned int v37;
-  uint16_t *v38;
-  uint16_t *v39;
-  uint16_t *v40;
-  char *v41;
-  unsigned int v42;
-  int v43;
-  uint16_t *v44;
-  char *v45;
-  bool v46;
-  int v47;
-  int v48;
-  char v49;
-  int v50;
-  int result;
-  int v52;
-  char v53;
-  uint32_t *v54;
-  int v55;
-  char v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  int v68;
-  unsigned int v69;
-  unsigned int v70;
-  unsigned int v71;
-  unsigned int v72;
-  int v73;
-
-  v1 = (**(int (***)(int, int, int, int, int, int, int, int, int, int, int, int))(a1 + 4))(
-         a1,
-         1,
-         28,
-         v57,
-         v58,
-         v59,
-         v60,
-         v61,
-         v62,
-         v63,
-         v64,
-         v65);
-  *(uint32_t *)(a1 + 384) = v1;
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(sub_F93620);
-  *(uint32_t *)(v1 + 4) = (uint32_t)(uintptr_t)(sub_F935F0);
-  *(uint8_t *)(v1 + 8) = 0;
-  v66 = *(uint32_t *)(a1 + 384);
-  jpeg_calc_output_dimensions((uint32_t *)a1);
-  v2 = (**(int (***)(int, int, int))(a1 + 4))(a1, 1, 1408);
-  v73 = v2;
-  v3 = (uint16_t *)v2;
-  *(uint32_t *)(a1 + 288) = v2 + 256;
-  v4 = 256;
-  if ( (v2 & 1) != 0 )
-  {
-    v3 = (uint16_t *)(v2 + 1);
-    *(uint8_t *)v2 = 0;
-    LOWORD(v4) = 255;
-    if ( ((v2 + 1) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (v2 & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v3 = 0;
-  v4 -= 2;
-  ++v3;
-LABEL_3:
-  memset(v3, 0, 4 * (v4 >> 2));
-  v5 = &v3[2 * (v4 >> 2)];
-  if ( (v4 & 2) != 0 )
-    *v5++ = 0;
-  if ( (v4 & 1) != 0 )
-    *(uint8_t *)v5 = 0;
-  v6 = -(v2 + 256) & 0xF;
-  if ( v6 != 0 )
-  {
-    for ( i = 0; i < v6; v8 = 256 - i )
-    {
-      *(uint8_t *)(v73 + i + 256) = i;
-      ++i;
-    }
-  }
-  else
-  {
-    v8 = 256;
-    i = 0;
-  }
-  v71 = 256 - v6;
-  v69 = (256 - v6) >> 4;
-  v67 = 16 * v69;
-  if ( 16 * v69 == 0 )
-    goto LABEL_102;
-g4_m128_lane<int64_t>(v10, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(i), _mm_cvtsi32_si128(i + 1)), 0);
-  v9 = (__m128i *)(v73 + v6 + 256);
-g4_m128_lane<int64_t>(v10, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(i + 2), _mm_cvtsi32_si128(i + 3)), 0);
-  v11 = 0;
-  while ( 1 )
-  {
-    v12 = v10;
-    v13 = _mm_add_epi32(v10, G4_BITCAST<__m128i>(xmmword_1C7C400));
-    v14 = _mm_unpackhi_epi16(v10, v13);
-    v15 = _mm_add_epi32(v13, G4_BITCAST<__m128i>(xmmword_1C7C400));
-    v16 = _mm_unpacklo_epi16(v10, v13);
-    v17 = _mm_unpacklo_epi16(v16, v14);
-    v18 = _mm_unpackhi_epi16(v16, v14);
-    v19 = _mm_add_epi32(v15, G4_BITCAST<__m128i>(xmmword_1C7C400));
-    v20 = _mm_unpacklo_epi16(v17, v18);
-    v21 = v15;
-    v22 = _mm_unpacklo_epi16(v15, v19);
-    v23 = _mm_unpackhi_epi16(v21, v19);
-    v24 = _mm_unpacklo_epi16(_mm_unpacklo_epi16(v22, v23), _mm_unpackhi_epi16(v22, v23));
-    v25 = _mm_unpackhi_epi8(v20, v24);
-    v26 = _mm_unpacklo_epi8(v20, v24);
-    v27 = _mm_unpacklo_epi8(v26, v25);
-    v28 = _mm_unpackhi_epi8(v26, v25);
-    ++v11;
-    *v9++ = _mm_unpacklo_epi8(_mm_unpacklo_epi8(v27, v28), _mm_unpackhi_epi8(v27, v28));
-    v29 = _mm_add_epi32(v12, G4_BITCAST<__m128i>(xmmword_1C7C440));
-    if ( v11 >= v69 )
-      break;
-    v10 = v29;
-  }
-  i += v67;
-  v8 -= v67;
-  if ( v71 != v67 )
-  {
-LABEL_102:
-    do
-    {
-      --v8;
-      *(uint8_t *)(v73 + i + 256) = i;
-      ++i;
-    }
-    while ( v8 != 0 );
-  }
-  v30 = v73 + 384;
-  v31 = -v73 & 0xF;
-  if ( v31 != 0 )
-  {
-    v32 = 128;
-    do
-    {
-      *(uint8_t *)(v30 + v32++) = -1;
-      v33 = 512 - v32;
-    }
-    while ( v31 > v32 - 128 );
-  }
-  else
-  {
-    v33 = 384;
-    v32 = 128;
-  }
-  v72 = 384 - v31;
-  v70 = (384 - v31) >> 4;
-  v68 = 16 * v70;
-  if ( 16 * v70 == 0 )
-    goto LABEL_23;
-  v34 = (__m128i *)(v30 + v31 + 128);
-  v35 = 0;
-  do
-  {
-    ++v35;
-    *v34++ = g4_m128_from<__m128i>(-1LL);
-  }
-  while ( v35 < v70 );
-  v32 += v68;
-  v33 -= v68;
-  if ( v72 != v68 )
-  {
-LABEL_23:
-    v36 = (uint8_t *)(v30 + v32);
-    do
-    {
-      --v33;
-      *v36++ = -1;
-    }
-    while ( v33 != 0 );
-  }
-  v37 = 384;
-  v38 = (uint16_t *)(v73 + 896);
-  if ( ((v73 + 896) & 1) != 0 )
-  {
-    LOBYTE(v37) = 127;
-    v38 = (uint16_t *)(v73 + 897);
-    *(uint8_t *)(v73 + 896) = 0;
-    if ( ((v73 + 897) & 2) == 0 )
-      goto LABEL_27;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v38) & 2) == 0 )
-  {
-    goto LABEL_27;
-  }
-  *v38 = 0;
-  v37 -= 2;
-  ++v38;
-LABEL_27:
-  memset(v38, 0, 4 * (v37 >> 2));
-  v39 = &v38[2 * (v37 >> 2)];
-  if ( (v37 & 2) != 0 )
-    *v39++ = 0;
-  if ( (v37 & 1) != 0 )
-    *(uint8_t *)v39 = 0;
-  v40 = (uint16_t *)(v73 + 1280);
-  v41 = *(char **)(a1 + 288);
-  v42 = 128;
-  if ( ((v73 + 1280) & 1) != 0 )
-  {
-    v40 = (uint16_t *)(v73 + 1281);
-    v56 = *v41++;
-    *(uint8_t *)(v73 + 1280) = v56;
-    v42 = 127;
-    if ( ((v73 + 1281) & 2) == 0 )
-      goto LABEL_33;
-  }
-  else if ( (v73 & 2) == 0 )
-  {
-    goto LABEL_33;
-  }
-  v42 -= 2;
-  *v40 = *(uint16_t *)v41;
-  v41 += 2;
-  ++v40;
-LABEL_33:
-  v43 = 0;
-  std::memcpy(v40, v41, 4 * (v42 >> 2));
-  v45 = &v41[4 * (v42 >> 2)];
-  v44 = &v40[2 * (v42 >> 2)];
-  if ( (v42 & 2) != 0 )
-  {
-    *v44 = *(uint16_t *)v45;
-    v43 = 1;
-  }
-  if ( (v42 & 1) != 0 )
-    LOBYTE(v44[v43]) = v45[v43 * 2];
-  v46 = false;
-  *(uint32_t *)(v66 + 12) = 0;
-  if ( *(uint8_t *)(a1 + 72) == 0
-    && *(uint8_t *)(a1 + 266) == 0
-    && *(uint32_t *)(a1 + 40) == 3
-    && *(uint32_t *)(a1 + 36) == 3
-    && *(uint32_t *)(a1 + 44) == 2
-    && *(uint32_t *)(a1 + 100) == 3 )
-  {
-    v54 = *(uint32_t **)(a1 + 196);
-    if ( v54[2] == 2 && v54[23] == 1 && v54[44] == 1 && (int)v54[3] <= 2 && v54[24] == 1 && v54[45] == 1 )
-    {
-      v55 = v54[9];
-      if ( v55 == *(uint32_t *)(a1 + 280) && v55 == v54[30] )
-        v46 = v55 == v54[51];
-    }
-  }
-  *(uint8_t *)(v66 + 16) = v46;
-  *(uint32_t *)(v66 + 20) = 0;
-  *(uint32_t *)(v66 + 24) = 0;
-  v47 = a1;
-  if ( *(uint8_t *)(a1 + 74) == 0 )
-  {
-    *(uint8_t *)(a1 + 88) = 0;
-    *(uint8_t *)(a1 + 89) = 0;
-    *(uint8_t *)(a1 + 90) = 0;
-    goto LABEL_63;
-  }
-  v48 = a1;
-  if ( *(uint8_t *)(a1 + 64) == 0 )
-  {
-    *(uint8_t *)(a1 + 88) = 0;
-    *(uint8_t *)(a1 + 89) = 0;
-    *(uint8_t *)(a1 + 90) = 0;
-  }
-  if ( *(uint8_t *)(a1 + 65) != 0 )
-  {
-    *(uint32_t *)(*(uint32_t *)a1 + 20) = 47;
-    (**(void (***)(int))a1)(a1);
-    v48 = a1;
-    if ( *(uint32_t *)(a1 + 100) != 3 )
-      goto LABEL_45;
-  }
-  else if ( *(uint32_t *)(a1 + 100) != 3 )
-  {
-LABEL_45:
-    *(uint8_t *)(v48 + 88) = 1;
-    *(uint8_t *)(v48 + 89) = 0;
-    *(uint8_t *)(v48 + 90) = 0;
-    *(uint32_t *)(v48 + 116) = 0;
-    goto LABEL_46;
-  }
-  if ( *(uint32_t *)(v48 + 116) != 0 )
-  {
-    *(uint8_t *)(v48 + 89) = 1;
-    v53 = *(uint8_t *)(v48 + 88);
-  }
-  else
-  {
-    if ( *(uint8_t *)(v48 + 80) == 0 )
-    {
-      *(uint8_t *)(v48 + 88) = 1;
-LABEL_46:
-      jinit_1pass_quantizer(a1);
-      *(uint32_t *)(v66 + 20) = *(uint32_t *)(a1 + 424);
-      v47 = a1;
-      if ( (*(uint32_t *)(a1 + 88) & 0xFFFF00) != 0 )
-        goto LABEL_47;
-LABEL_63:
-      if ( *(uint8_t *)(v47 + 65) != 0 )
-        goto LABEL_48;
-      goto LABEL_64;
-    }
-    *(uint8_t *)(v48 + 90) = 1;
-    v53 = *(uint8_t *)(v48 + 88);
-  }
-  if ( v53 != 0 )
-    goto LABEL_46;
-  v47 = a1;
-  if ( (*(uint32_t *)(a1 + 88) & 0xFFFF00) == 0 )
-    goto LABEL_63;
-LABEL_47:
-  jinit_2pass_quantizer(v47);
-  *(uint32_t *)(v66 + 24) = *(uint32_t *)(a1 + 424);
-  v47 = a1;
-  if ( *(uint8_t *)(a1 + 65) == 0 )
-  {
-LABEL_64:
-    if ( *(uint8_t *)(v66 + 16) != 0 )
-    {
-      jinit_merged_upsampler(a1);
-    }
-    else
-    {
-      jinit_color_deconverter(a1);
-      jinit_upsampler(a1);
-    }
-    jinit_d_post_controller(a1, *(uint8_t *)(a1 + 90));
-    v47 = a1;
-  }
-LABEL_48:
-  jinit_inverse_dct(v47);
-  if ( *(uint8_t *)(a1 + 201) != 0 )
-  {
-    *(uint32_t *)(*(uint32_t *)a1 + 20) = 1;
-    (**(void (***)(int))a1)(a1);
-  }
-  else if ( *(uint8_t *)(a1 + 200) != 0 )
-  {
-    jinit_phuff_decoder(a1);
-  }
-  else
-  {
-    jinit_huff_decoder(a1);
-  }
-  v49 = 1;
-  if ( *(uint8_t *)(*(uint32_t *)(a1 + 400) + 16) == 0 )
-    v49 = *(uint8_t *)(a1 + 64) != 0;
-  jinit_d_coef_controller(a1, v49);
-  v50 = a1;
-  if ( *(uint8_t *)(a1 + 65) == 0 )
-  {
-    jinit_d_main_controller(a1, 0);
-    v50 = a1;
-  }
-  (*(void (**)(int))(*(uint32_t *)(v50 + 4) + 24))(v50);
-  (*(void (**)(int))(*(uint32_t *)(a1 + 400) + 8))(a1);
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 && *(uint8_t *)(a1 + 64) == 0 && *(uint8_t *)(*(uint32_t *)(a1 + 400) + 16) != 0 )
-  {
-    if ( *(uint8_t *)(a1 + 200) != 0 )
-      v52 = 3 * *(uint32_t *)(a1 + 36) + 2;
-    else
-      v52 = *(uint32_t *)(a1 + 36);
-    *(uint32_t *)(result + 4) = 0;
-    *(uint32_t *)(*(uint32_t *)(a1 + 8) + 8) = *(uint32_t *)(a1 + 284) * v52;
-    *(uint32_t *)(*(uint32_t *)(a1 + 8) + 12) = 0;
-    result = 3 - (*(uint8_t *)(a1 + 90) == 0);
-    *(uint32_t *)(*(uint32_t *)(a1 + 8) + 16) = result;
-    ++*(uint32_t *)(v66 + 12);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_f93bc0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -3640,92 +2711,7 @@ int jinit_merged_upsampler(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * jinit_phuff_decoder(int a1)
 {
-  uint32_t *v1;
-  uint32_t *result;
-  unsigned int v3;
-  int i;
-  unsigned int v5;
-  __m128i *v6;
-  unsigned int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  char *retaddr;
-  int v14;
-  unsigned int v15;
-  int v16;
-
-  v1 = (uint32_t *)(**(int (***)(int, int, int, int, int, int, int, int))(a1 + 4))(
-                   a1,
-                   1,
-                   64,
-                   v8,
-                   v9,
-                   v10,
-                   v11,
-                   v12);
-  *(uint32_t *)(a1 + 408) = (uint32_t)(uintptr_t)(v1);
-  *v1 = (uint32_t)(uintptr_t)(sub_F94B00);
-  v1[11] = 0;
-  v1[12] = 0;
-  v1[13] = 0;
-  v1[14] = 0;
-  v16 = (**(int (***)(int, int, uint32_t))(a1 + 4))(a1, 1, *(uint32_t *)(a1 + 36) << 8);
-  retaddr = nullptr;
-  *(uint32_t *)(a1 + 140) = v16;
-  result = *(uint32_t **)(a1 + 36);
-  if ( (int)(uintptr_t)(result) > 0 )
-  {
-    do
-    {
-      result = (uint32_t *)v16;
-      v3 = -((uint8_t)(v16 & 0xF) >> 2) & 3;
-      if ( v3 != 0 )
-      {
-        for ( i = 63; ; --i )
-        {
-          *result++ = -1;
-          if ( v3 <= 64 - i )
-            break;
-        }
-      }
-      else
-      {
-        i = 64;
-      }
-      v15 = 64 - v3;
-      v5 = (64 - v3) >> 2;
-      v14 = 4 * v5;
-      if ( 4 * v5 == 0 )
-        goto LABEL_16;
-      v6 = (__m128i *)(v16 + 4 * v3);
-      v7 = 0;
-      do
-      {
-        ++v7;
-        *v6++ = g4_m128_from<__m128i>(-1LL);
-      }
-      while ( v7 < v5 );
-      i -= v14;
-      result += 4 * v5;
-      if ( v15 != v14 )
-      {
-LABEL_16:
-        do
-        {
-          --i;
-          *result++ = -1;
-        }
-        while ( i != 0 );
-      }
-      ++retaddr;
-      v16 += 256;
-    }
-    while ( (&dword_24)[v5] > (int)(uintptr_t)(retaddr) );
-  }
-  return result;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_f95dc0)((uint32_t)a1);
 }
 
 
@@ -3827,7 +2813,7 @@ uint32_t *(*jinit_upsampler(int a1))(int *a1, int a2, uint32_t *a3, int a4, int 
   }
   v19 = false;
   if ( *(uint8_t *)(a1 + 72) != 0 )
-    v19 = *(uint32_t *)(a1 + 280) > 1;
+    v19 = (int32_t)*(uint32_t *)(a1 + 280) > 1;
   v2 = *(uint32_t *)(a1 + 196);
   if ( *(int *)(a1 + 36) > 0 )
   {
@@ -3839,7 +2825,7 @@ uint32_t *(*jinit_upsampler(int a1))(int *a1, int a2, uint32_t *a3, int a4, int 
       v4 = *(uint32_t *)(v2 + 36);
       v10 = *(uint32_t *)(a1 + 280);
       v17 = *(uint32_t *)(v2 + 8);
-      v13 = v4 * *(uint32_t *)(v2 + 12) / v10;
+      v13 = v4 * (int32_t)*(uint32_t *)(v2 + 12) / v10;
       v15 = *(uint32_t *)(a1 + 272);
       v16 = *(uint32_t *)(a1 + 276);
       v3[25] = v13;
@@ -3905,7 +2891,7 @@ LABEL_8:
       ++v14;
       result = (uint32_t *(*)(int *, int, uint32_t *, int, int, uint32_t *, int))v12;
     }
-    while ( *(uint32_t *)(a1 + 36) > (int)(uintptr_t)(v12) );
+    while ( (int32_t)*(uint32_t *)(a1 + 36) > (int)(uintptr_t)(v12) );
   }
   return result;
 }
@@ -4010,284 +2996,7 @@ const char * jinit_memory_mgr(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int jinit_1pass_quantizer(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  int i;
-  int v4;
-  int j;
-  int v6;
-  int v7;
-  int v8;
-  char k; // di
-  int v10;
-  int v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  int m;
-  int v16;
-  int v17;
-  int n;
-  int ii;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int result;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int64_t v35; // rax
-  int v36;
-  int jj;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  uint8_t *v47;
-  int v48;
-  char v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  uint32_t *v58;
-  int v59;
-  int v60;
-
-  v1 = (uint32_t *)(*(int (**)(uint32_t *, int, int))a1[1])(a1, 1, 88);
-  a1[106] = (uint32_t)(uintptr_t)(v1);
-  *v1 = (uint32_t)(uintptr_t)(sub_F99750);
-  v1[17] = 0;
-  v1[13] = 0;
-  v1[2] = ((uint32_t)(uintptr_t)(&g4_noop_ret0));
-  v1[3] = (uint32_t)(uintptr_t)(sub_F993A0);
-  if ( (int)a1[25] > 4 )
-  {
-    *(uint32_t *)(*a1 + 20) = 55;
-    *(uint32_t *)(*a1 + 24) = 4;
-    G4_VCALL<void>(a1, 0);
-  }
-  v43 = a1[21];
-  if ( v43 > 256 )
-  {
-    *(uint32_t *)(*a1 + 20) = 57;
-    *(uint32_t *)(*a1 + 24) = 256;
-    G4_VCALL<void>(a1, 0);
-    v43 = a1[21];
-  }
-  v2 = a1[25];
-  v58 = (uint32_t *)a1[106];
-  for ( i = 1; ; ++i )
-  {
-    v4 = i + 1;
-    if ( v2 > 1 )
-    {
-      for ( j = 1; j != v2; ++j )
-        v4 *= i + 1;
-    }
-    if ( v4 > v43 )
-      break;
-  }
-  if ( i == 1 )
-  {
-    *(uint32_t *)(*a1 + 20) = 56;
-    *(uint32_t *)(*a1 + 24) = v4;
-    G4_VCALL<void>(a1, 0);
-  }
-  v46 = 1;
-  if ( v2 > 0 )
-  {
-    v6 = 0;
-    v7 = 1;
-    do
-    {
-      v58[v6++ + 8] = i;
-      v7 *= i;
-    }
-    while ( v6 != v2 );
-    v46 = v7;
-  }
-  do
-  {
-    v8 = 0;
-    for ( k = 0; v2 > v8; k = 1 )
-    {
-      v10 = v8;
-      if ( a1[11] == 2 )
-        v10 = dword_1CBD740[v8];
-      v11 = v10 + 8;
-      v42 = v58[v11];
-      if ( (v42 + 1) * (v46 / v42) > v43 )
-        break;
-      ++v8;
-      v46 = (v42 + 1) * (v46 / v42);
-      v58[v11] = v42 + 1;
-    }
-  }
-  while ( k != 0 );
-  v48 = v46;
-  v12 = (uint32_t *)*a1;
-  if ( a1[25] == 3 )
-  {
-    v12[6] = v46;
-    v12[7] = v58[8];
-    v12[8] = v58[9];
-    v12[9] = v58[10];
-    *(uint32_t *)(*a1 + 20) = 94;
-  }
-  else
-  {
-    v12[5] = 95;
-    *(uint32_t *)(*a1 + 24) = v46;
-  }
-  G4_VCALL<void>(a1, 4, 1);
-  v13 = (*(int (**)(uint32_t *, int, int, uint32_t))(a1[1] + 8))(a1, 1, v46, a1[25]);
-  v44 = a1[25];
-  if ( v44 > 0 )
-  {
-    v14 = 0;
-    for ( m = v46; ; m = v17 )
-    {
-      v16 = v58[v14 + 8];
-      v17 = m / v16;
-      if ( v16 > 0 )
-      {
-        v54 = v16 - 1;
-        v50 = 0;
-        v56 = 255 * v16;
-        v60 = (v16 - 1) >> 1;
-        v52 = 0;
-        do
-        {
-          for ( n = v50; n < v48; n += v46 )
-          {
-            if ( v17 > 0 )
-            {
-              for ( ii = 0; ii != v17; ++ii )
-              {
-                v20 = *(uint32_t *)(v13 + 4 * v14) + ii;
-                *(uint8_t *)(v20 + n) = (v60 + v52) / v54;
-              }
-            }
-          }
-          v52 += 255;
-          v50 += v17;
-        }
-        while ( v52 != v56 );
-        v44 = a1[25];
-      }
-      if ( ++v14 >= v44 )
-        break;
-      v46 = v17;
-    }
-  }
-  v21 = 766;
-  v58[4] = v13;
-  v58[5] = v48;
-  v22 = a1[106];
-  v53 = v22;
-  v23 = 0;
-  if ( a1[19] == 1 )
-    v23 = 510;
-  else
-    v21 = 256;
-  v57 = v23;
-  *(uint8_t *)(v22 + 28) = a1[19] == 1;
-  v24 = (*(int (**)(uint32_t *, int, int, uint32_t))(a1[1] + 8))(a1, 1, v21, a1[25]);
-  *(uint32_t *)(v22 + 24) = v24;
-  v25 = v24;
-  v59 = *(uint32_t *)(v22 + 20);
-  result = a1[25];
-  if ( result > 0 )
-  {
-    v55 = 0;
-    v27 = v22;
-    while ( 1 )
-    {
-      v28 = *(uint32_t *)(v27 + 4 * v55 + 32);
-      v29 = v59 / v28;
-      v59 /= v28;
-      if ( v57 != 0 )
-      {
-        *(uint32_t *)(v25 + 4 * v55) += 255;
-        v25 = *(uint32_t *)(v53 + 24);
-      }
-      v47 = *(uint8_t **)(v25 + 4 * v55);
-      v51 = v28 - 1;
-      v45 = 2 * (v28 - 1);
-      v49 = v29;
-      v30 = 0;
-      v31 = 0;
-      v32 = (v28 + 254) / v45;
-      do
-      {
-        if ( v32 < v30 )
-        {
-          v33 = v31 + 1;
-          v34 = v51 + 510 * (v31 + 1) + 255;
-          while ( 1 )
-          {
-            v35 = v34;
-            v34 += 510;
-            v36 = v35 / v45;
-            if ( v36 >= v30 )
-              break;
-            ++v33;
-          }
-          v31 = v33;
-          v32 = v36;
-        }
-        v47[v30++] = v31 * v49;
-      }
-      while ( v30 != 256 );
-      if ( v57 != 0 )
-      {
-        for ( jj = 1; jj != 256; ++jj )
-        {
-          v47[-jj] = *v47;
-          v47[jj + 255] = v47[255];
-        }
-      }
-      ++v55;
-      result = a1[25];
-      if ( v55 >= result )
-        break;
-      v27 = v53;
-      v25 = *(uint32_t *)(v53 + 24);
-    }
-  }
-  if ( a1[19] == 2 && result > 0 )
-  {
-    v38 = 2 * a1[23] + 4;
-    v39 = 0;
-    v40 = a1[106];
-    do
-    {
-      v41 = v38;
-      result = (*(int (**)(uint32_t *, int, int))(a1[1] + 4))(a1, 1, v38);
-      *(uint32_t *)(v40 + 4 * v39++ + 68) = result;
-      v38 = v41;
-    }
-    while ( v39 < a1[25] );
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_f99b80)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -4485,7 +3194,7 @@ int jinit_c_coef_controller(int a1, char a2, int a3, uint32_t *a4)
         v4 = v37;
         ++v7;
       }
-      while ( v37[14] > v7 );
+      while ( (int32_t)v37[14] > v7 );
     }
   }
   else
@@ -5352,7 +4061,7 @@ int (*jinit_d_coef_controller(int a1, char a2))(uint32_t *a1, int a2)
         *(uint32_t *)(v41 + 4 * v35 + 72) = v39(a1, 1, 1, v4);
         v3 = v35 + 1;
       }
-      while ( *(uint32_t *)(a1 + 36) > v35 + 1 );
+      while ( (int32_t)*(uint32_t *)(a1 + 36) > v35 + 1 );
     }
     *(uint32_t *)(v41 + 4) = (uint32_t)(uintptr_t)(sub_FBEC80);
     *(uint32_t *)(v41 + 12) = (uint32_t)(uintptr_t)(sub_FBF750);
@@ -5595,7 +4304,7 @@ LABEL_4:
             *(uint8_t *)(*(uint32_t *)(a1 + 196) + v6 + 48) = 0;
             v6 += 84;
           }
-          while ( *(uint32_t *)(a1 + 36) > (int)(uintptr_t)(result) );
+          while ( (int32_t)*(uint32_t *)(a1 + 36) > (int)(uintptr_t)(result) );
           if ( *(uint8_t *)(a1 + 74) == 0 )
             goto LABEL_9;
           goto LABEL_16;
@@ -5653,7 +4362,7 @@ int (*jinit_inverse_dct(int a1))(uint32_t *a1)
   v7 = *(uint32_t *)(a1 + 196);
   if ( *(int *)(a1 + 36) > 0 )
   {
-    for ( i = 0; *(uint32_t *)(a1 + 36) > i; ++i )
+    for ( i = 0; (int32_t)*(uint32_t *)(a1 + 36) > i; ++i )
     {
       v4 = (**(int (***)(int, int, int))(a1 + 4))(a1, 1, 256);
       v5 = (uint16_t *)v4;
@@ -6151,7 +4860,7 @@ int jpeg_huff_decode(int a1, int a2, int a3, int a4, int a5)
   }
   v8 = v5 - a5;
   v9 = ((1 << a5) - 1) & (v7 >> v8);
-  if ( v9 > *(uint32_t *)(a4 + 4 * a5) )
+  if ( v9 > (int32_t)*(uint32_t *)(a4 + 4 * a5) )
   {
     v10 = v8;
     while ( 1 )
@@ -6166,7 +4875,7 @@ int jpeg_huff_decode(int a1, int a2, int a3, int a4, int a5)
       --v10;
       ++v6;
       v9 = (2 * v9) | (v7 >> v10) & 1;
-      if ( *(uint32_t *)(a4 + 4 * v6) >= v9 )
+      if ( (int32_t)*(uint32_t *)(a4 + 4 * v6) >= v9 )
       {
         v8 = v10;
         break;
@@ -6265,7 +4974,7 @@ int jinit_d_main_controller(int a1, char a2)
       do
       {
         v15 = v6;
-        v16 = *(uint32_t *)(v6 + 36) * *(uint32_t *)(v6 + 12) / *(uint32_t *)(a1 + 280);
+        v16 = (int32_t)(*(uint32_t *)(v6 + 36) * *(uint32_t *)(v6 + 12)) / (int32_t)*(uint32_t *)(a1 + 280);
         v9 = (**(int (***)(int, int, int))(a1 + 4))(a1, 1, 4 * v21 * v16) + 4 * v16;
         *(uint32_t *)(*(uint32_t *)(v8 + 56) + 4 * v7) = v9;
         *(uint32_t *)(*(uint32_t *)(v8 + 60) + 4 * v7++) = v9 + 4 * v18 * v16;
@@ -6291,12 +5000,12 @@ int jinit_d_main_controller(int a1, char a2)
     while ( 1 )
     {
       v11 = v5[9];
-      v13 = v19 * (v11 * v5[3] / v17);
+      v13 = v19 * ((int32_t)(v11 * (int32_t)v5[3]) / v17);
       v12 = v5[7] * v11;
       v5 += 21;
       result = (*(int (**)(int, int, int, int))(*(uint32_t *)(a1 + 4) + 8))(a1, 1, v12, v13);
       v20[v10++ + 2] = result;
-      if ( *(uint32_t *)(a1 + 36) <= v10 )
+      if ( (int32_t)*(uint32_t *)(a1 + 36) <= v10 )
         break;
       v17 = *(uint32_t *)(a1 + 280);
     }

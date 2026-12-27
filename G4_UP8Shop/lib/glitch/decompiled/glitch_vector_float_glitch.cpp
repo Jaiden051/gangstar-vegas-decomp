@@ -38,7 +38,7 @@ uint32_t * g4_std::vector_float_SAllocator_float_m_63bc30::push_back(std::vector
   v2 = *((float **)self + 1);
   if ( v2 == *((float **)self + 2) )
   {
-    v5 = ((int)(uintptr_t)(v2) - *(uint32_t *)self) >> 2;
+    v5 = ((int32_t)((int)(uintptr_t)(v2) - *(uint32_t *)self)) >> 2;
     v6 = 4;
     if ( v5 != 0 )
     {
@@ -47,7 +47,7 @@ uint32_t * g4_std::vector_float_SAllocator_float_m_63bc30::push_back(std::vector
         v6 = 8 * v5;
     }
     v13 = v6;
-    v14 = ((int)(uintptr_t)(v2) - *(uint32_t *)self) >> 2;
+    v14 = ((int32_t)((int)(uintptr_t)(v2) - *(uint32_t *)self)) >> 2;
     v7 = (uint32_t *)sub_4EBDC0(v6);
     v17 = v7;
     v8 = v13;
@@ -133,9 +133,9 @@ std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HIN
   dest = *(uint8_t **)self;
   v2 = *((uint32_t **)a2 + 1);
   src = *(uint32_t **)a2;
-  v4 = ((int)(uintptr_t)(v2) - *(uint32_t *)a2) >> 2;
+  v4 = ((int32_t)((int)(uintptr_t)(v2) - *(uint32_t *)a2)) >> 2;
   v13 = v4;
-  if ( v4 > (*((uint32_t *)self + 2) - *(uint32_t *)self) >> 2 )
+  if ( v4 > ((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 2 )
   {
     v10 = 0;
     v14 = 0;

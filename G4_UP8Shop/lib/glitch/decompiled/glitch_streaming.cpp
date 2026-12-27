@@ -1,6 +1,20 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_streaming.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cd9790(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cdcba0(void);
+extern "C" void g4r_cdcd20(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_cdcba0(void);
+extern "C" void g4r_cdcd20(void);
+
 // ----------------------------------------------------------------------------
 // Function: glitch::streaming::CBaseStreamingManager::update  (binary VA: 0xcd0310)
 // Original: glitch::streaming::CBaseStreamingManager::update
@@ -113,13 +127,13 @@ unsigned int glitch::streaming::CCommandEmitter::emitAll(uint32_t *a1, int a2, i
   unsigned int result;
   unsigned int i;
 
-  result = 678152731 * ((a1[2] - a1[1]) >> 2);
+  result = 678152731 * (((int32_t)(a1[2] - a1[1])) >> 2);
   if ( result != 0 )
   {
     for ( i = 0; i < result; ++i )
     {
       G4_VCALL<void>(a1, 12, a2, i, a3, a4);
-      result = 678152731 * ((a1[2] - a1[1]) >> 2);
+      result = 678152731 * (((int32_t)(a1[2] - a1[1])) >> 2);
     }
   }
   return result;
@@ -176,13 +190,13 @@ unsigned int glitch::streaming::CLodEmitter::emitAll(uint32_t *a1, int a2, int a
   unsigned int result;
   unsigned int i;
 
-  result = -286331153 * ((a1[8] - a1[7]) >> 2);
+  result = -286331153 * (((int32_t)(a1[8] - a1[7])) >> 2);
   if ( result != 0 )
   {
     for ( i = 0; i < result; ++i )
     {
       G4_VCALL<void>(a1, 12, a2, i, a3, a4);
-      result = -286331153 * ((a1[8] - a1[7]) >> 2);
+      result = -286331153 * (((int32_t)(a1[8] - a1[7])) >> 2);
     }
   }
   return result;
@@ -272,7 +286,7 @@ unsigned int glitch::streaming::CModifierEmitterBase::emitAll(uint32_t *a1, int 
     for ( i = 0; i < result; ++i )
     {
       G4_VCALL<void>(a1, 12, a2, i, a3, a4);
-      result = (a1[2] - a1[1]) >> 6;
+      result = ((int32_t)(a1[2] - a1[1])) >> 6;
     }
   }
   return result;
@@ -2472,183 +2486,7 @@ void glitch::streaming::CLodStreamingModule::setEnable()
 // ----------------------------------------------------------------------------
 volatile int32_t * glitch::streaming::CLodEmitter::Construct(uint32_t *a1, int *a2, int a3)
 {
-  int v3;
-  void **v4;
-  int v5;
-  int v6;
-  void **v7;
-  void **v8;
-  void *v9;
-  int v10;
-  bool v11;
-  void **v12;
-  int v13;
-  int v14;
-  void **v15;
-  void **v16;
-  uint32_t *v17;
-  void *v18;
-  int v19;
-  volatile int32_t *v20;
-  volatile int32_t *v21;
-  volatile int32_t *result;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int *_g4_t_v28;
-  typedef volatile int32_t *_g4_t_v29[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v24)) > _g4_s1 ? (8u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v25)) > _g4_s2 ? (12u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v26)) > _g4_s3 ? (16u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v27)) > _g4_s4 ? (20u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v28)) > _g4_s5 ? (24u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v29)) > _g4_s6 ? (28u + sizeof(_g4_t_v29)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-
-  v29[6] = (volatile int32_t *)&a1;
-  v3 = a3;
-  v28 = a2;
-  v26 = a1;
-  *a1 = ((uint32_t)(uintptr_t)&off_206ED68);
-  *((uint8_t *)v26 + 4) = 0;
-  v27 = v3;
-  v4 = (void **)&unk_1C81A60;
-  v5 = 38;
-LABEL_2:
-  while ( 1 )
-  {
-    v6 = v5 >> 1;
-    v7 = &v4[v5 >> 1];
-    if ( (unsigned int)(uintptr_t)(*v7) > 0xA )
-      break;
-    v4 = v7 + 1;
-    v5 = v5 - v6 - 1;
-    if ( v5 <= 0 )
-      goto LABEL_8;
-  }
-  while ( v6 > 0 )
-  {
-    v8 = &v4[v6 >> 1];
-    if ( (unsigned int)(uintptr_t)(*v8) <= 0xA )
-    {
-      v4 = v8 + 1;
-      v5 = v6 - (v6 >> 1) - 1;
-      if ( v5 > 0 )
-        goto LABEL_2;
-      break;
-    }
-    v6 >>= 1;
-  }
-LABEL_8:
-  if ( v4 == (void **)jpt_628CA1 )
-    v4 = (void **)&unk_1C81AF4;
-  v9 = *v4;
-  v26[3] = 0;
-  v26[2] = (uint32_t)(uintptr_t)(v9);
-  v26[4] = 1065353216;
-  v26[5] = 0;
-  v26[6] = 0;
-  v26[7] = 0;
-  v26[8] = 0;
-  v26[9] = 0;
-  v26[10] = 0;
-  v26[11] = 0;
-  v10 = *v28;
-  v11 = *v28 == 0;
-  v26[12] = *v28;
-  if ( !v11 )
-    __sync_add_and_fetch((volatile int32_t *)(v10 + 4), 1u);
-  v26[13] = 2139095039;
-  v26[14] = 2139095039;
-  v26[15] = 2139095039;
-  v26[16] = -8388609;
-  v26[17] = -8388609;
-  v26[18] = -8388609;
-  v26[19] = 0;
-  v26[20] = 0;
-  v26[21] = 0;
-  *((uint8_t *)v26 + 88) = 0;
-  v12 = (void **)&unk_1C81A60;
-  v13 = 38;
-LABEL_13:
-  while ( 1 )
-  {
-    v14 = v13 >> 1;
-    v15 = &v12[v13 >> 1];
-    if ( (unsigned int)(uintptr_t)(*v15) > 0xA )
-      break;
-    v12 = v15 + 1;
-    v13 = v13 - v14 - 1;
-    if ( v13 <= 0 )
-      goto LABEL_19;
-  }
-  while ( v14 > 0 )
-  {
-    v16 = &v12[v14 >> 1];
-    if ( (unsigned int)(uintptr_t)(*v16) <= 0xA )
-    {
-      v12 = v16 + 1;
-      v13 = v14 - (v14 >> 1) - 1;
-      if ( v13 > 0 )
-        goto LABEL_13;
-      break;
-    }
-    v14 >>= 1;
-  }
-LABEL_19:
-  v17 = v26;
-  if ( v12 == (void **)jpt_628CA1 )
-    v12 = (void **)&unk_1C81AF4;
-  v18 = *v12;
-  v26[24] = 0;
-  v26[23] = (uint32_t)(uintptr_t)(v18);
-  v26[25] = 1065353216;
-  v26[26] = 0;
-  v26[27] = 0;
-  sub_CD39B0(v26 + 28, "B_lod");
-  sub_CD39B0(v26 + 29, "A_prelod");
-  v19 = v26[12];
-  v26[30] = v27;
-  *((uint8_t *)v26 + 124) = 0;
-  (*(void (**)(volatile int32_t **, int, int, int, int, uint32_t *, int, uint32_t *))(*(uint32_t *)v19 + 24))(
-    v29,
-    v19,
-    v23,
-    v24,
-    v25,
-    v26,
-    v27,
-    v26);
-  v20 = v29[0];
-  if ( v29[0] != nullptr )
-    __sync_add_and_fetch(v29[0] + 1, 1u);
-  v21 = (volatile int32_t *)v17[10];
-  v17[10] = (uint32_t)(uintptr_t)(v20);
-  if ( v21 != nullptr )
-    sub_5459C0(v21);
-  result = v29[0];
-  if ( v29[0] != nullptr )
-    result = (volatile int32_t *)sub_5459C0(v29[0]);
-  v17[16] = -8388609;
-  v17[17] = -8388609;
-  v17[18] = -8388609;
-  v17[13] = 2139095039;
-  v17[14] = 2139095039;
-  v17[15] = 2139095039;
-  return result;
+  return (volatile int32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_cd9790)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3554,7 +3392,7 @@ unsigned int glitch::streaming::detail::SInPlaceMetaDataPolicy::getDataForHandle
 // ----------------------------------------------------------------------------
 int glitch::streaming::detail::SInPlaceMetaDataPolicy::getNextFreeBlockHandle(glitch::streaming::detail::SInPlaceMetaDataPolicy::Self *self, unsigned int a2, unsigned int a3)
 {
-  return *(uint32_t *)glitch::streaming::detail::SInPlaceMetaDataPolicy::getDataForHandle(self, a2, a3) & 0xFFFFFFF;
+  return *(uint32_t *)glitch::streaming::detail::SInPlaceMetaDataPolicy::getDataForHandle_eacda6d0(self, a2, a3) & 0xFFFFFFF;
 }
 
 // ----------------------------------------------------------------------------
@@ -3565,7 +3403,7 @@ glitch::streaming::detail::SInPlaceMetaDataPolicy::Self * glitch::streaming::det
 {
   int v4;
 
-  v4 = *(uint32_t *)(glitch::streaming::detail::SInPlaceMetaDataPolicy::getDataForHandle(a2, a3, a4) + 8);
+  v4 = *(uint32_t *)(glitch::streaming::detail::SInPlaceMetaDataPolicy::getDataForHandle_eacda6d0(a2, a3, a4) + 8);
   *(uint32_t *)self = a4;
   *((uint32_t *)self + 1) = v4;
   return self;
@@ -3973,7 +3811,7 @@ void glitch::streaming::detail::fillBatchInfo(uint32_t *a1, int a2, int a3, int 
           for ( j = 0; j != 30; ++j )
             *(uint8_t *)(((uint32_t *)v8[2]
                       - 153391689
-                      * ((56 * v43
+                      * ((int32_t)(56 * v43
                         + *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v8[2] + 1) + 24) + v46 + 4)
                         - *(uint32_t *)(*((uint32_t *)v8[2] + 1) + 28)) >> 3))[2]
                      + j
@@ -4065,7 +3903,7 @@ void glitch::streaming::CBatchStreamingModule::addObjects(int a1, int a2, uint8_
   while ( v6 != v13[0] )
   {
     v7 = sub_CD12F0(v13);
-    glitch::streaming::CBatchStreamingModule::addSingleObject(a1, v7, v12, a4, v9, v10, v11, v12);
+    glitch::streaming::CBatchStreamingModule::addSingleObject(a1, v7, v12, a4);
     sub_CD1350(v13);
   }
 }
@@ -4123,7 +3961,7 @@ void glitch::streaming::CBatchStreamingModule::addObjects(glitch::streaming::CBa
       v9 = v5 + 4;
       v8 = v5[2];
       v5 += 5;
-      glitch::streaming::CBatchStreamingModule::addSingleObject(self, v8, v6, v9, v10, v11, v12, v14);
+      glitch::streaming::CBatchStreamingModule::addSingleObject(self, v8, v6, v9);
     }
     while ( v12 != (const glitch::streaming::SCommandAndRegisterer::Self *)v5 );
   }
@@ -4320,131 +4158,7 @@ void glitch::streaming::CModifierEmitterBase::Destroy_eacdba30(glitch::streaming
 // ----------------------------------------------------------------------------
 unsigned int glitch::streaming::CLoadBDAEModule::removeObjects(uint32_t *a1, int a2, size_t *a3)
 {
-  int v3;
-  size_t v4;
-  size_t *v5;
-  unsigned int result;
-  int v7; // et2
-  int v8;
-  unsigned int v9;
-  unsigned int v10;
-  unsigned int v11;
-  bool v12;
-  typedef int _g4_t_v13;
-  typedef void *_g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  typedef glitch::core::Self *_g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef glitch::core::Self *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef char _g4_t_v22[4];
-  typedef uint32_t _g4_t_v23[10];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v14)) > _g4_s1 ? (0u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v15)) > _g4_s2 ? (4u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v16)) > _g4_s3 ? (16u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v17)) > _g4_s4 ? (20u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v18)) > _g4_s5 ? (24u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v19)) > _g4_s6 ? (28u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v20)) > _g4_s7 ? (32u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v21)) > _g4_s8 ? (36u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v22)) > _g4_s9 ? (40u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v23)) > _g4_s10 ? (44u + sizeof(_g4_t_v23)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 36u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-
-  v23[6] = (uint32_t)(uintptr_t)(&a1);
-  v3 = a2;
-  v18 = a1;
-  v16 = nullptr;
-  v4 = *a3;
-  v5 = a3 + 1;
-  v23[0] = v4;
-  if ( v4 != 0 )
-  {
-    v16 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v4, v13);
-    v4 = v23[0];
-  }
-  v17 = v4 / 0x14;
-  result = uncompress(v16, v23, v5, v3 - 4);
-  if ( v17 == 0 )
-    goto LABEL_17;
-  v19 = 0;
-  v20 = v16;
-  do
-  {
-LABEL_8:
-    v9 = 0;
-    v10 = *((uint32_t *)v20 + 1);
-    v11 = v18[3];
-    v20 = (glitch::core::Self *)((char *)v20 + 20);
-    result = (unsigned int)(uintptr_t)(v18);
-    v21 = v10 % v11;
-    if ( v18[4] != 0 )
-    {
-      result = *(uint32_t *)(v18[7] + 4 * v21);
-      if ( result != 0 )
-      {
-        result = *(uint32_t *)result;
-        if ( result != 0 )
-          v9 = result - 12;
-      }
-    }
-    while ( 1 )
-    {
-      if ( v9 == 0 )
-      {
-LABEL_7:
-        if ( ++v19 == v17 )
-          goto LABEL_17;
-        goto LABEL_8;
-      }
-      result = *(uint32_t *)(v9 + 16);
-      if ( v10 == result )
-        break;
-      v7 = result % v11;
-      result /= v11;
-      if ( v21 != v7 )
-        goto LABEL_7;
-LABEL_6:
-      v8 = *(uint32_t *)(v9 + 12);
-      if ( v8 == 0 )
-        goto LABEL_7;
-      v9 = v8 - 12;
-    }
-    if ( v10 != *(uint32_t *)v9 )
-      goto LABEL_6;
-    result = *(uint32_t *)(v9 + 8) - 1;
-    v12 = *(uint32_t *)(v9 + 8) == 1;
-    *(uint32_t *)(v9 + 8) = result;
-    if ( !v12 )
-      goto LABEL_7;
-    (*(void (**)(uint32_t, void *, unsigned int))(**(uint32_t **)(v9 + 4) + 140))(*(uint32_t *)(v9 + 4), v14, v15);
-    v15 = v9;
-    v14 = v18 + 2;
-    result = (unsigned int)(uintptr_t)(boost::unordered::unordered_map_unsigned_int_pair_intrus_cc631b::erase(v22));
-    ++v19;
-  }
-  while ( v19 != v17 );
-LABEL_17:
-  if ( v16 != nullptr )
-    return ((glitch::core::releaseProcessBuffer(v16, v14)), (unsigned int)0);
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_cdcba0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4453,91 +4167,7 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 unsigned int glitch::streaming::CLoadBDAEModule::removeObjects(glitch::streaming::CLoadBDAEModule::Self *self, const glitch::streaming::SCommandAndRegisterer::Self *a2, const glitch::streaming::SCommandAndRegisterer::Self *a3)
 {
-  unsigned int result;
-  int v4; // et2
-  int v5;
-  char *v6;
-  glitch::streaming::CLoadBDAEModule::Self *v7;
-  unsigned int v8;
-  int v9;
-  bool v10;
-  typedef char *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef const glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v13;
-  typedef char _g4_t_v14[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v13)) > _g4_s2 ? (24u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v14)) > _g4_s3 ? (28u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-
-  result = (unsigned int)(uintptr_t)(a2);
-  if ( a2 == a3 )
-    return result;
-  v13 = a2;
-  do
-  {
-LABEL_6:
-    v6 = nullptr;
-    v7 = *((glitch::streaming::CLoadBDAEModule::Self **)v13 + 1);
-    v8 = *((uint32_t *)self + 3);
-    result = (unsigned int)(uintptr_t)(self);
-    v9 = (unsigned int)(uintptr_t)(v7) % v8;
-    if ( *((uint32_t *)self + 4) != 0 )
-    {
-      result = *(uint32_t *)(*((uint32_t *)self + 7) + 4 * v9);
-      if ( result != 0 )
-      {
-        result = *(uint32_t *)result;
-        if ( result != 0 )
-          v6 = (char *)(result - 12);
-      }
-    }
-    while ( 1 )
-    {
-      if ( v6 == nullptr )
-      {
-LABEL_5:
-        v13 = (const glitch::streaming::SCommandAndRegisterer::Self *)((char *)v13 + 20);
-        if ( a3 == v13 )
-          return result;
-        goto LABEL_6;
-      }
-      result = *((uint32_t *)v6 + 4);
-      if ( v7 == (glitch::streaming::CLoadBDAEModule::Self *)result )
-        break;
-      v4 = result % v8;
-      result /= v8;
-      if ( v9 != v4 )
-        goto LABEL_5;
-LABEL_4:
-      v5 = *((uint32_t *)v6 + 3);
-      if ( v5 == 0 )
-        goto LABEL_5;
-      v6 = (char *)(v5 - 12);
-    }
-    if ( v7 != *(glitch::streaming::CLoadBDAEModule::Self **)v6 )
-      goto LABEL_4;
-    result = *((uint32_t *)v6 + 2) - 1;
-    v10 = *((uint32_t *)v6 + 2) == 1;
-    *((uint32_t *)v6 + 2) = result;
-    if ( !v10 )
-      goto LABEL_5;
-    (*(void (**)(uint32_t, char *, char *))(**((uint32_t **)v6 + 1) + 140))(*((uint32_t *)v6 + 1), v11, v12);
-    v12 = v6;
-    v11 = (char *)self + 8;
-    result = (unsigned int)(uintptr_t)(boost::unordered::unordered_map_unsigned_int_pair_intrus_cc631b::erase(v14));
-    v13 = (const glitch::streaming::SCommandAndRegisterer::Self *)((char *)v13 + 20);
-  }
-  while ( a3 != v13 );
-  return result;
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_cdcd20)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -5069,10 +4699,10 @@ glitch::streaming::CLodEmitter::SLodLevel::Self * glitch::streaming::CLodEmitter
     v3 = *(glitch::streaming::SStreamingItemDesc::Self **)self;
     v4 = *((const glitch::streaming::SStreamingItemDesc::Self **)a2 + 1);
     v5 = *(const glitch::streaming::SStreamingItemDesc::Self **)a2;
-    v6 = ((int)(uintptr_t)(v4) - *(uint32_t *)a2) >> 2;
+    v6 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)a2)) >> 2;
     v36 = -991146299 * v6;
     v40 = -991146299 * v6;
-    if ( -991146299 * v6 <= (unsigned int)(-991146299 * ((*((uint32_t *)self + 2) - *(uint32_t *)self) >> 2)) )
+    if ( -991146299 * v6 <= (unsigned int)(-991146299 * (((int32_t)(*((uint32_t *)self + 2) - *(uint32_t *)self)) >> 2)) )
     {
       v19 = *((glitch::streaming::SStreamingItemDesc::Self **)self + 1);
       v20 = (((char *)v19 - (char *)v3)) >> 2;

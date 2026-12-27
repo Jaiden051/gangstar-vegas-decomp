@@ -129,7 +129,7 @@ g4_m128_raw(v6) = 0;
       while ( v3 > v5 );
       v11 =g4_m128_lane<uint64_t>(_mm_add_epi64(v6, _mm_srli_si128(v6, 8)), 0);
       if ( v10 == v4 )
-        return v11 / v10;
+        return v11 / (int32_t)v10;
     }
     else
     {
@@ -139,7 +139,7 @@ g4_m128_raw(v6) = 0;
     do
       v11 += *((uint64_t *)self + ++v4);
     while ( v10 > v4 );
-    return v11 / v10;
+    return v11 / (int32_t)v10;
   }
   return v1;
 }

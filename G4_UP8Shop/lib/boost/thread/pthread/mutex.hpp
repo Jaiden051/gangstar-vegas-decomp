@@ -29,7 +29,7 @@ void chatv2::Core::ChatLibEngine::~ChatLibEngine(chatv2::Core::ChatLibEngine::Se
     if ( v1 == pthread_self() )
     {
       sub_1235D60(&v7, 35, "boost thread: trying joining itself");
-      v7 = off_2049568;
+      v7 = (uint32_t)(uintptr_t)&off_2049568;
       std::terminate();
     }
     boost::thread::join_noexcept((chatv2::Core::ChatLibEngine::Self *)((char *)this + 8));

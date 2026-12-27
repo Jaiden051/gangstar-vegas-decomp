@@ -1,6 +1,22 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConvexL.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16ea0e0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16ea870(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16eb000(void);
+extern "C" void g4r_16eb400(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16eb450(void);
+
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_16c9700(void);
@@ -100,7 +116,7 @@ int hkpConvexListShape::getSupportingVertex(int a1, float *a2, float *a3)
       }
       ++v4;
     }
-    while ( *(uint32_t *)(v10 + 72) > v4 );
+    while ( (int32_t)*(uint32_t *)(v10 + 72) > v4 );
     v6 = v8 << 8;
   }
   result = (v6 + *((uint16_t *)a3 + 6)) | 0x3F000000;
@@ -179,7 +195,7 @@ int hkpConvexListShape::getNumCollisionSpheres(hkpConvexListShape::Self *self)
     v3 = *(uint32_t *)(*((uint32_t *)self + 17) + 4 * v1++);
     v2 += G4_VCALL<int>(v3, 52);
   }
-  while ( *((uint32_t *)self + 18) > v1 );
+  while ( (int32_t)(*((uint32_t *)self + 18)) > v1 );
   return v2;
 }
 
@@ -196,7 +212,7 @@ hkSphere::Self * hkpConvexListShape::getCollisionSpheres(hkpConvexListShape::Sel
 
   v2 = 0;
   for ( i = a2;
-        *((uint32_t *)self + 18) > v2;
+        (int32_t)(*((uint32_t *)self + 18)) > v2;
         i = (hkSphere::Self *)((char *)v6 + 16 * G4_VCALL<int>(v4, 52)) )
   {
     v6 = i;
@@ -233,7 +249,7 @@ int hkpConvexListShape::getNextKey(hkpConvexListShape::Self *self, unsigned int 
   int result;
 
   result = -1;
-  if ( (signed int)(a2 + 1) < *((uint32_t *)self + 18) )
+  if ( (signed int)(a2 + 1) < (int32_t)(*((uint32_t *)self + 18)) )
     return a2 + 1;
   return result;
 }
@@ -604,7 +620,7 @@ void hkpConvexListShape::setUseCachedAabb(hkpConvexListShape::Self *self, bool a
         v6 = fmaxf(v6, v12[6]);
         v7 = fmaxf(v7, v12[7]);
       }
-      while ( *((uint32_t *)self + 18) > v8 );
+      while ( (int32_t)(*((uint32_t *)self + 18)) > v8 );
     }
     *((float *)self + 12) = (float)(v4 + v2) * 0.5;
     *((float *)self + 8) = (float)(v4 - v2) * 0.5;
@@ -768,122 +784,7 @@ void hkpConvexListAgent::updateShapeCollectionFilter(int a1, int a2, uint32_t *a
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::staticLinearCast(int a1, uint32_t *a2, int a3, int a4, int a5)
 {
-  int *address;
-  int v6;
-  uint32_t *v7;
-  uint64_t v8; // rax
-  int v9;
-  uint32_t *v10;
-  uint64_t v11; // rax
-  float v12; // xmm1_4
-  float v13; // xmm1_4
-  int v14;
-  float v15; // xmm1_4
-  uint64_t v16; // rax
-  int v17;
-  uint32_t *v18;
-  typedef int *_g4_t_v20;
-  typedef uint32_t _g4_t_v21[4];
-  typedef uint32_t _g4_t_v22[2];
-  typedef char _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint32_t _g4_t_v25[6];
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef float _g4_t_v29[31];
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (12u + sizeof(_g4_t_v20)) > _g4_s0 ? (12u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v21)) > _g4_s1 ? (16u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v22)) > _g4_s2 ? (32u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v23)) > _g4_s3 ? (40u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v24)) > _g4_s4 ? (76u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v25)) > _g4_s5 ? (80u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (104u + sizeof(_g4_t_v26)) > _g4_s6 ? (104u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (108u + sizeof(_g4_t_v27)) > _g4_s7 ? (108u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (112u + sizeof(_g4_t_v28)) > _g4_s8 ? (112u + sizeof(_g4_t_v28)) : _g4_s8,
-    _g4_s10 = (128u + sizeof(_g4_t_v29)) > _g4_s9 ? (128u + sizeof(_g4_t_v29)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 76u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 80u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 104u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 108u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 112u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 128u);
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v6 = *address;
-  v20 = address;
-  v7 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v7) < *(uint32_t *)(*address + 12) )
-  {
-    *v7 = (uint32_t)(uintptr_t)("LtCvsListAgent");
-    v7[3] = (uint32_t)(uintptr_t)("StcheckHull");
-    v8 = __rdtsc();
-    v7[1] = v8;
-    *(uint32_t *)(v6 + 4) = (uint32_t)(uintptr_t)(v7 + 4);
-  }
-  v22[1] = 2139095022;
-  v23 = 0;
-  v22[0] = ((uint32_t)(uintptr_t)&off_209BD10);
-  v24 = 2139095022;
-  hkpIterativeLinearCastAgent::staticLinearCast(a1, (int)(uintptr_t)(a2), a3, (int)(uintptr_t)(v22), (int)(uintptr_t)(v22));
-  if ( v23 != 0 )
-  {
-    v9 = *v20;
-    v10 = *(uint32_t **)(*v20 + 4);
-    if ( (unsigned int)(uintptr_t)(v10) < *(uint32_t *)(*v20 + 12) )
-    {
-      *v10 = (uint32_t)(uintptr_t)("Stchild");
-      v11 = __rdtsc();
-      v10[1] = v11;
-      *(uint32_t *)(v9 + 4) = (uint32_t)(uintptr_t)(v10 + 3);
-    }
-    std::memcpy(v29, (const void *)a3, 112);
-    v25[1] = 2139095022;
-    v12 = *(float *)(a3 + 80);
-    v25[0] = ((uint32_t)(uintptr_t)&off_209B830);
-    v29[20] = -v12;
-    v13 = *(float *)(a3 + 84);
-    v25[4] = *(uint32_t *)(a3 + 80);
-    v14 = *(uint32_t *)(a3 + 84);
-    v29[21] = -v13;
-    v25[5] = v14;
-    v26 = *(uint32_t *)(a3 + 88);
-    v27 = *(uint32_t *)(a3 + 92);
-    LODWORD(v29[22]) = v26 ^ 0x80000000;
-    v15 = *(float *)(a3 + 92);
-    v28 = a4;
-    v29[23] = -v15;
-    if ( a5 != 0 )
-    {
-      v21[1] = 2139095022;
-      v21[0] = ((uint32_t)(uintptr_t)&off_209B818);
-      v21[2] = a5;
-      hkpShapeCollectionAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v29), (int)(uintptr_t)(v25), (int)(uintptr_t)(v21));
-    }
-    else
-    {
-      hkpShapeCollectionAgent::staticLinearCast(a2, a1, (int)(uintptr_t)(v29), (int)(uintptr_t)(v25), 0);
-    }
-  }
-  LODWORD(v16) = (uint32_t)(uintptr_t)(v20);
-  v17 = *v20;
-  v18 = *(uint32_t **)(*v20 + 4);
-  if ( (unsigned int)(uintptr_t)(v18) < *(uint32_t *)(*v20 + 12) )
-  {
-    *v18 = (uint32_t)(uintptr_t)("lt");
-    v16 = __rdtsc();
-    v18[1] = v16;
-    *(uint32_t *)(v17 + 4) = (uint32_t)(uintptr_t)(v18 + 3);
-  }
-  return v16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ea0e0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -1005,208 +906,7 @@ int hkpConvexListAgent::getPenetrations(int a1, int a2, uint32_t *a3, int a4, in
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::staticGetClosestPoints(int a1, uint32_t *a2, int a3, uint32_t *a4)
 {
-  int *address;
-  int v5;
-  int *v6;
-  uint32_t *v7;
-  uint64_t v8; // rax
-  int v9;
-  uint32_t *v10;
-  void (***v11)(hkpSymmetricAgentFlipCollector::Self *);
-  uint64_t v12; // rax
-  int v13;
-  uint32_t *v14;
-  uint64_t v15; // rax
-  int v16;
-  uint32_t *v17;
-  uint64_t v18; // rax
-  int v19;
-  typedef void (**_g4_t_v21)(hkpFlagCdBodyPairCollector::Self *);
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef void (**_g4_t_v25)(hkpSymmetricAgentFlipCollector::Self *);
-  typedef int _g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef float _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef float _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef uint32_t *_g4_t_v38;
-  typedef uint32_t _g4_t_v39[8];
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef float _g4_t_v43;
-  typedef int _g4_t_v44;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v21)) > _g4_s0 ? (0u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v22)) > _g4_s1 ? (4u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v23)) > _g4_s2 ? (8u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v24)) > _g4_s3 ? (12u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v25)) > _g4_s4 ? (16u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v26)) > _g4_s5 ? (20u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v27)) > _g4_s6 ? (24u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v28)) > _g4_s7 ? (28u + sizeof(_g4_t_v28)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v29)) > _g4_s8 ? (32u + sizeof(_g4_t_v29)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v30)) > _g4_s9 ? (36u + sizeof(_g4_t_v30)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v31)) > _g4_s10 ? (40u + sizeof(_g4_t_v31)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v32)) > _g4_s11 ? (44u + sizeof(_g4_t_v32)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v33)) > _g4_s12 ? (48u + sizeof(_g4_t_v33)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v34)) > _g4_s13 ? (52u + sizeof(_g4_t_v34)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v35)) > _g4_s14 ? (56u + sizeof(_g4_t_v35)) : _g4_s14,
-    _g4_s16 = (60u + sizeof(_g4_t_v36)) > _g4_s15 ? (60u + sizeof(_g4_t_v36)) : _g4_s15,
-    _g4_s17 = (64u + sizeof(_g4_t_v37)) > _g4_s16 ? (64u + sizeof(_g4_t_v37)) : _g4_s16,
-    _g4_s18 = (68u + sizeof(_g4_t_v38)) > _g4_s17 ? (68u + sizeof(_g4_t_v38)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v39)) > _g4_s18 ? (80u + sizeof(_g4_t_v39)) : _g4_s18,
-    _g4_s20 = (112u + sizeof(_g4_t_v40)) > _g4_s19 ? (112u + sizeof(_g4_t_v40)) : _g4_s19,
-    _g4_s21 = (116u + sizeof(_g4_t_v41)) > _g4_s20 ? (116u + sizeof(_g4_t_v41)) : _g4_s20,
-    _g4_s22 = (120u + sizeof(_g4_t_v42)) > _g4_s21 ? (120u + sizeof(_g4_t_v42)) : _g4_s21,
-    _g4_s23 = (124u + sizeof(_g4_t_v43)) > _g4_s22 ? (124u + sizeof(_g4_t_v43)) : _g4_s22,
-    _g4_s24 = (128u + sizeof(_g4_t_v44)) > _g4_s23 ? (128u + sizeof(_g4_t_v44)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 36u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 40u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 44u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 48u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 52u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 56u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 60u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 64u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 68u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 80u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 112u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 116u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 120u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 124u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 128u);
-
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v5 = *address;
-  v6 = address;
-  v7 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v7) < *(uint32_t *)(*address + 12) )
-  {
-    *v7 = (uint32_t)(uintptr_t)("LtCvxList");
-    v7[3] = (uint32_t)(uintptr_t)("StcheckHull");
-    v8 = __rdtsc();
-    v7[1] = v8;
-    *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v7 + 4);
-  }
-  LOBYTE(v22) = 0;
-  v21 = (void (**)(hkpFlagCdBodyPairCollector::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209C220));
-  ((void (*)(int, uint32_t *, int, void (***)(hkpFlagCdBodyPairCollector::Self *)))hkpGskBaseAgent::staticGetPenetrations)(
-    a1,
-    a2,
-    a3,
-    &v21);
-  if ( (uint8_t)v22 != 0 )
-  {
-    v9 = *v6;
-    v10 = *(uint32_t **)(*v6 + 4);
-    if ( (unsigned int)(uintptr_t)(v10) < *(uint32_t *)(*v6 + 12) )
-    {
-      *v10 = (uint32_t)(uintptr_t)("Stchildren");
-      v15 = __rdtsc();
-      v10[1] = v15;
-      *(uint32_t *)(v9 + 4) = (uint32_t)(uintptr_t)(v10 + 3);
-    }
-    v39[1] = 2139095022;
-    v39[0] = ((uint32_t)(uintptr_t)&off_209B818);
-    v39[2] = (uint32_t)(uintptr_t)(a4);
-    v11 = (void (***)(hkpSymmetricAgentFlipCollector::Self *))v39;
-LABEL_7:
-    LODWORD(v12) = hkpShapeCollectionAgent::staticGetClosestPoints(a2, a1, a3, (int)(uintptr_t)(v11));
-    goto LABEL_8;
-  }
-  v39[1] = 2139095022;
-  v44 = 0;
-  v39[0] = ((uint32_t)(uintptr_t)&off_20998B0);
-  v43 = 3.40282e38f;
-  G4_MEM_CALL((uintptr_t)(hkpGskBaseAgent::staticGetClosestPoints), 
-    a1,
-    (int)(uintptr_t)(a2),
-    a3,
-    (int)(uintptr_t)(v39),
-    (int)(uintptr_t)(v21),
-    v22,
-    v23,
-    v24,
-    (int)(uintptr_t)(v25),
-    v26,
-    (int)(uintptr_t)(v27),
-    v28,
-    v29,
-    v30,
-    v31,
-    SLOBYTE(v32));
-  LODWORD(v12) = v44;
-  if ( v44 != 0 )
-  {
-    if ( v43 <= *(float *)(*a2 + 24) )
-    {
-      v16 = *v6;
-      v17 = *(uint32_t **)(*v6 + 4);
-      if ( (unsigned int)(uintptr_t)(v17) < *(uint32_t *)(*v6 + 12) )
-      {
-        *v17 = (uint32_t)(uintptr_t)("Stchildren");
-        v18 = __rdtsc();
-        v17[1] = v18;
-        *(uint32_t *)(v16 + 4) = (uint32_t)(uintptr_t)(v17 + 3);
-      }
-      v26 = 2139095022;
-      v25 = (void (**)(hkpSymmetricAgentFlipCollector::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209B818));
-      v27 = a4;
-      v11 = &v25;
-      goto LABEL_7;
-    }
-    v37 = a1;
-    v38 = a2;
-    v25 = (void (**)(hkpSymmetricAgentFlipCollector::Self *))v39[4];
-    v26 = v39[5];
-    v27 = (uint32_t *)v39[6];
-    v28 = v39[7];
-    v32 = v43;
-    v36 = v43;
-    v31 = v42;
-    v35 = v42;
-    v29 = v40;
-    v30 = v41;
-    v19 = *a4;
-    v33 = v40;
-    v34 = v41;
-    LODWORD(v12) = (*(int (**)(uint32_t *, void (***)(hkpSymmetricAgentFlipCollector::Self *)))(v19 + 8))(
-                     a4,
-                     &v25);
-  }
-LABEL_8:
-  v13 = *v6;
-  v14 = *(uint32_t **)(v13 + 4);
-  if ( (unsigned int)(uintptr_t)(v14) < *(uint32_t *)(v13 + 12) )
-  {
-    *v14 = (uint32_t)(uintptr_t)("lt");
-    v12 = __rdtsc();
-    v14[1] = v12;
-    *(uint32_t *)(v13 + 4) = (uint32_t)(uintptr_t)(v14 + 3);
-  }
-  return v12;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16ea870)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1397,93 +1097,7 @@ hkpGskfAgent::Self * hkpConvexListAgent::createConvexListConvexAgent(const hkTra
 // ----------------------------------------------------------------------------
 hkpGskfAgent::Self * hkpConvexListAgent::createConvexListConvexListAgent(const hkTransformf::Self **a1, const hkTransformf::Self **a2, int a3, hkpContactMgr::Self *a4)
 {
-  int v4;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  int address;
-  int v13;
-  hkpGskfAgent::Self *v14;
-  hkpContactMgr::Self *v15;
-  hkpGskfAgent::Self *v16;
-  hkpGskfAgent::Self *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-
-  if ( a4 == nullptr )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v10 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                      *(uint32_t *)(*(uint32_t *)address + 44),
-                      56);
-    v15 = nullptr;
-    goto LABEL_12;
-  }
-  v4 = (*(int (**)(uint32_t, const hkTransformf::Self **, const hkTransformf::Self **, int))(**(uint32_t **)(a3 + 20) + 20))(
-         *(uint32_t *)(a3 + 20),
-         a1,
-         a2,
-         a3);
-  switch ( v4 )
-  {
-    case 0:
-      v8 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v17 = (hkpGskfAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v8 + 44) + 8))(
-                              *(uint32_t *)(*(uint32_t *)v8 + 44),
-                              128);
-      hkpConvexListAgent::Construct(v17, a2, a1, (int *)a3, a4);
-      *(uint32_t *)v17 = ((uint32_t)(uintptr_t)&off_209B748);
-      return v17;
-    case 1:
-      v9 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v10 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v9 + 44) + 8))(
-                        *(uint32_t *)(*(uint32_t *)v9 + 44),
-                        56);
-      v15 = a4;
-LABEL_12:
-      v18 = v10;
-      hkpShapeCollectionAgent::Construct(v10, a1, (int)(uintptr_t)(a2), a3, (int)(uintptr_t)(v15));
-      return (hkpGskfAgent::Self *)v18;
-    case 2:
-      v6 = (*(int (**)(uint32_t, const hkTransformf::Self **, const hkTransformf::Self **, int))(**(uint32_t **)(a3 + 20) + 20))(
-             *(uint32_t *)(a3 + 20),
-             a2,
-             a1,
-             a3);
-      switch ( v6 )
-      {
-        case 0:
-          v7 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-          v16 = (hkpGskfAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v7 + 44) + 8))(
-                                  *(uint32_t *)(*(uint32_t *)v7 + 44),
-                                  128);
-          hkpConvexListAgent::Construct(v16, a1, a2, (int *)a3, a4);
-          return v16;
-        case 1:
-          v11 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-          v19 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v11 + 44) + 8))(
-                            *(uint32_t *)(*(uint32_t *)v11 + 44),
-                            56);
-          hkpShapeCollectionAgent::Construct(v19, a2, (int)(uintptr_t)(a1), a3, (int)(uintptr_t)(a4));
-          *v19 = ((uint32_t)(uintptr_t)&off_2099C88);
-          return (hkpGskfAgent::Self *)v19;
-        case 2:
-          v13 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-          v14 = (hkpGskfAgent::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v13 + 44) + 8))(
-                                  *(uint32_t *)(*(uint32_t *)v13 + 44),
-                                  128);
-          hkpGskfAgent::Construct(v14, a1, a2, a4);
-          *(uint32_t *)v14 = ((uint32_t)(uintptr_t)&off_209B248);
-          return v14;
-        default:
-          return nullptr;
-      }
-    default:
-      return nullptr;
-  }
+  return (hkpGskfAgent::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eb000)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1539,12 +1153,7 @@ int hkpConvexListAgent::switchToStreamMode(hkpConvexListAgent::Self *self, hkpCo
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::switchToGskMode(hkpConvexListAgent::Self *self, hkpConstraintOwner::Self *a2)
 {
-  int result;
-
-  result = hkAgent1nMachine_Destroy((char *)self + 48, *((uint32_t *)self + 29), *((uint32_t *)self + 2), a2);
-  *((uint32_t *)self + 12) = 0;
-  *((uint8_t *)self + 120) = 1;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_16eb400)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1553,534 +1162,9 @@ int hkpConvexListAgent::switchToGskMode(hkpConvexListAgent::Self *self, hkpConst
 // ----------------------------------------------------------------------------
 int hkpConvexListAgent::processCollision(hkpConvexListAgent::Self *a1, int64_t a2, int a3, int a4)
 {
-  int *address;
-  int v5;
-  uint32_t *v6;
-  uint64_t v7; // rax
-  float *v8;
-  float v9; // xmm3_4
-  int v10;
-  float v11; // xmm5_4
-  float v12; // xmm3_4
-  float v13; // xmm1_4
-  __m128i v14;
-  float v15; // xmm0_4
-  float v16; // xmm5_4
-  float v17; // xmm1_4
-  float v18; // xmm4_4
-  int v19;
-  const void *v20;
-  float v21; // xmm0_4
-  float v22; // xmm3_4
-  int v23;
-  uint32_t *v24;
-  uint64_t v25; // rax
-  int16_t v26;
-  float v27;
-  float v28; // xmm6_4
-  __m128i v29;
-  int v30;
-  int v31;
-  float v32; // xmm6_4
-  float v33; // xmm5_4
-  int v34;
-  int v35;
-  hkLifoAllocator::Self *v36;
-  unsigned int *v37;
-  unsigned int v38;
-  unsigned int v39;
-  unsigned int v40;
-  __m128i *v41;
-  unsigned int v42;
-  __m128i v43;
-  __m128i v44;
-  void *v45;
-  float v46; // xmm5_4
-  float v47; // xmm5_4
-  uint64_t v48; // rax
-  int v49;
-  uint32_t *v50;
-  int v51;
-  uint32_t *v52;
-  int32_t v53;
-  int32_t v54;
-  bool v55;
-  int i;
-  float v57; // xmm5_4
-  int j;
-  float v59; // xmm4_4
-  void *v60;
-  unsigned int v61;
-  int v62;
-  hkLifoAllocator::Self *v63;
-  uint64_t v64; // rax
-  int v65; // xmm4_4
-  int v66;
-  int v67; // xmm4_4
-  int v68;
-  typedef unsigned int _g4_t_v70;
-  typedef int _g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef float _g4_t_v73;
-  typedef unsigned int _g4_t_v74;
-  typedef int _g4_t_v75;
-  typedef int *_g4_t_v76;
-  typedef int64_t _g4_t_v77;
-  typedef hkLifoAllocator::Self **_g4_t_v78;
-  typedef int _g4_t_v79;
-  typedef int _g4_t_v80;
-  typedef signed int _g4_t_v81;
-  typedef hkpConvexListAgent::Self *_g4_t_v82;
-  typedef int _g4_t_v83;
-  typedef char _g4_t_v84[28];
-  typedef __m128i *_g4_t_v85;
-  typedef int _g4_t_v86;
-  typedef int _g4_t_v87;
-  typedef int _g4_t_v88;
-  typedef int _g4_t_v89;
-  typedef __m128i _g4_t_v90;
-  typedef int _g4_t_v91;
-  typedef char _g4_t_v92[80];
-  typedef int32_t _g4_t_v93;
-  typedef float _g4_t_v94;
-  typedef float _g4_t_v95;
-  typedef float _g4_t_v96;
-  typedef uint8_t _g4_t_v97[4108];
-  typedef uint32_t _g4_t_v98[34];
-  enum : size_t {
-    _g4_s0 = 4544u,
-    _g4_s1 = (0u + sizeof(_g4_t_v70)) > _g4_s0 ? (0u + sizeof(_g4_t_v70)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v71)) > _g4_s1 ? (4u + sizeof(_g4_t_v71)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v72)) > _g4_s2 ? (4u + sizeof(_g4_t_v72)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v73)) > _g4_s3 ? (8u + sizeof(_g4_t_v73)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v74)) > _g4_s4 ? (8u + sizeof(_g4_t_v74)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v75)) > _g4_s5 ? (16u + sizeof(_g4_t_v75)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v76)) > _g4_s6 ? (20u + sizeof(_g4_t_v76)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v77)) > _g4_s7 ? (24u + sizeof(_g4_t_v77)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v78)) > _g4_s8 ? (24u + sizeof(_g4_t_v78)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v79)) > _g4_s9 ? (32u + sizeof(_g4_t_v79)) : _g4_s9,
-    _g4_s11 = (36u + sizeof(_g4_t_v80)) > _g4_s10 ? (36u + sizeof(_g4_t_v80)) : _g4_s10,
-    _g4_s12 = (36u + sizeof(_g4_t_v81)) > _g4_s11 ? (36u + sizeof(_g4_t_v81)) : _g4_s11,
-    _g4_s13 = (40u + sizeof(_g4_t_v82)) > _g4_s12 ? (40u + sizeof(_g4_t_v82)) : _g4_s12,
-    _g4_s14 = (44u + sizeof(_g4_t_v83)) > _g4_s13 ? (44u + sizeof(_g4_t_v83)) : _g4_s13,
-    _g4_s15 = (48u + sizeof(_g4_t_v84)) > _g4_s14 ? (48u + sizeof(_g4_t_v84)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v85)) > _g4_s15 ? (76u + sizeof(_g4_t_v85)) : _g4_s15,
-    _g4_s17 = (80u + sizeof(_g4_t_v86)) > _g4_s16 ? (80u + sizeof(_g4_t_v86)) : _g4_s16,
-    _g4_s18 = (84u + sizeof(_g4_t_v87)) > _g4_s17 ? (84u + sizeof(_g4_t_v87)) : _g4_s17,
-    _g4_s19 = (88u + sizeof(_g4_t_v88)) > _g4_s18 ? (88u + sizeof(_g4_t_v88)) : _g4_s18,
-    _g4_s20 = (92u + sizeof(_g4_t_v89)) > _g4_s19 ? (92u + sizeof(_g4_t_v89)) : _g4_s19,
-    _g4_s21 = (96u + sizeof(_g4_t_v90)) > _g4_s20 ? (96u + sizeof(_g4_t_v90)) : _g4_s20,
-    _g4_s22 = (112u + sizeof(_g4_t_v91)) > _g4_s21 ? (112u + sizeof(_g4_t_v91)) : _g4_s21,
-    _g4_s23 = (128u + sizeof(_g4_t_v92)) > _g4_s22 ? (128u + sizeof(_g4_t_v92)) : _g4_s22,
-    _g4_s24 = (208u + sizeof(_g4_t_v93)) > _g4_s23 ? (208u + sizeof(_g4_t_v93)) : _g4_s23,
-    _g4_s25 = (212u + sizeof(_g4_t_v94)) > _g4_s24 ? (212u + sizeof(_g4_t_v94)) : _g4_s24,
-    _g4_s26 = (216u + sizeof(_g4_t_v95)) > _g4_s25 ? (216u + sizeof(_g4_t_v95)) : _g4_s25,
-    _g4_s27 = (220u + sizeof(_g4_t_v96)) > _g4_s26 ? (220u + sizeof(_g4_t_v96)) : _g4_s26,
-    _g4_s28 = (228u + sizeof(_g4_t_v97)) > _g4_s27 ? (228u + sizeof(_g4_t_v97)) : _g4_s27,
-    _g4_s29 = (4336u + sizeof(_g4_t_v98)) > _g4_s28 ? (4336u + sizeof(_g4_t_v98)) : _g4_s28
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s29];
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 0u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 4u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 4u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 8u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 8u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 16u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 20u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 24u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 24u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 32u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 36u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 36u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 40u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 44u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 48u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 76u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 80u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 84u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 88u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 92u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 96u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 112u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 128u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 208u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 212u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 216u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 220u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 228u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 4336u);
-
-  v98[30] = (uint32_t)(uintptr_t)(&a1);
-  v82 = a1;
-  v77 = a2;
-  v80 = a3;
-  v79 = a4;
-  address = (int *)_emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance);
-  v5 = *address;
-  v76 = address;
-  v6 = *(uint32_t **)(*address + 4);
-  if ( (unsigned int)(uintptr_t)(v6) < *(uint32_t *)(*address + 12) )
-  {
-    *v6 = (uint32_t)(uintptr_t)("LtCvxLst");
-    v6[3] = (uint32_t)(uintptr_t)("StTim");
-    v7 = __rdtsc();
-    v6[1] = v7;
-    *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v6 + 4);
-  }
-  v8 = *(float **)(HIDWORD(v77) + 8);
-  v75 = *(uint32_t *)HIDWORD(v77);
-  v9 = *(float *)(v80 + 88);
-  v10 = *(uint32_t *)(v77 + 8);
-g4_m128_raw(v14) = *(unsigned int *)(v10 + 64);
-  v11 = *(float *)(v10 + 92) * v9;
-  v12 = v9 * v8[23];
-  v13 = (float)(*(float *)(v10 + 68) - *(float *)(v10 + 84)) * v11;
-  *(float *)g4_m128_ptr<int32_t>(v14) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v14) - *(float *)(v10 + 80)) * v11)
-                          + (float)((float)(v8[20] - v8[16]) * v12);
-  v15 = (float)(*(float *)(v10 + 72) - *(float *)(v10 + 88)) * v11;
-  v16 = (float)(v11 * *(float *)(v10 + 156)) * *(float *)(v10 + 160);
-  v73 = *(float *)(v79 + 12336);
-  v17 = v13 + (float)((float)(v8[21] - v8[17]) * v12);
-  v18 = v8[22] - v8[18];
-  v71 = *(uint32_t *)v79;
-  std::memcpy(v98, (const void *)(v79 + 12304), 112);
-  HIWORD(v19) = 0;
-  v20 = *(const void **)(v79 + 12416);
-  v21 = v15 + (float)(v18 * v12);
-  v22 = (float)((float)(v12 * v8[39]) * v8[40]) + v16;
-  if ( v20 != nullptr )
-  {
-    LOWORD(v19) = 1026;
-    std::memcpy(v97, v20, 4 * v19);
-  }
-  if ( *((uint8_t *)v82 + 120) != 0 )
-    goto LABEL_34;
-  while ( 1 )
-  {
-    v23 = *v76;
-    v24 = *(uint32_t **)(*v76 + 4);
-    if ( (unsigned int)(uintptr_t)(v24) < *(uint32_t *)(*v76 + 12) )
-    {
-      *v24 = (uint32_t)(uintptr_t)("StStream");
-      v25 = __rdtsc();
-      v24[1] = v25;
-      *(uint32_t *)(v23 + 4) = (uint32_t)(uintptr_t)(v24 + 3);
-    }
-    v26 = *((uint16_t *)v82 + 61);
-    *((uint16_t *)v82 + 61) = v26 - 1;
-    if ( v26 >= 0 )
-    {
-      v27 = *((float *)v82 + 15);
-      goto LABEL_10;
-    }
-    *((uint16_t *)v82 + 61) = 25;
-    hkTransformf::setMulInverseMul(
-      (hkTransformf::Self *)&v90,
-      *(const hkTransformf::Self **)(v77 + 8),
-      *(const hkTransformf::Self **)(HIDWORD(v77) + 8));
-    v87 = *(uint32_t *)v77;
-    v85 = &v90;
-    v88 = *(uint32_t *)HIDWORD(v77);
-    v86 = *(uint32_t *)(v77 + 8);
-    v89 = *(uint32_t *)(v80 + 12);
-    hkpGsk::getClosestPoint(&v83);
-g4_m128_raw(v14) =g4_m128_lane<uint32_t>(v14, 0);
-    if ( v83 == 0 )
-    {
-      LODWORD(v27) = *((uint32_t *)v82 + 11) ^ 0x80000000;
-LABEL_10:
-      v29 = v14;
-      v28 = 0.0;
-      *(float *)g4_m128_ptr<int32_t>(v29) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v14) * *(float *)g4_m128_ptr<int32_t>(v14)) + (float)(v17 * v17))
-                              + (float)(v21 * v21);
-      if ( *(float *)g4_m128_ptr<int32_t>(v29) > 0.0 )
-      {
-        v30 = _mm_cvtsi128_si32(v29) >> 1;
-        v31 = (_mm_cvtsi128_si32(v29) + 2139095040) >> 31;
-        v32 = (float)(1.5 * COERCE_FLOAT(v31 & (1597463174 - v30)))
-            - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v29)) * COERCE_FLOAT(v31 & (1597463174 - v30)))
-                    * (float)(COERCE_FLOAT(v31 & (1597463174 - v30)) * COERCE_FLOAT(v31 & (1597463174 - v30))));
-        v33 = (float)(1.5 * v32) - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v29)) * v32) * (float)(v32 * v32));
-        v28 = (float)((float)(1.5 * v33)
-                    - (float)((float)((float)(0.5 * *(float *)g4_m128_ptr<int32_t>(v29)) * v33) * (float)(v33 * v33)))
-            * *(float *)g4_m128_ptr<int32_t>(v29);
-      }
-g4_m128_lane<int64_t>(v90, 0) = v77;
-g4_m128_lane<int32_t>(v90, 2) = 0;
-      v93 =g4_m128_lane<int32_t>(v14, 0);
-      v94 = v17;
-      *((float *)v82 + 15) = v27 - v28;
-      v34 = *((uint32_t *)v82 + 2);
-      v95 = v21;
-      v91 = v34;
-      v96 = v22;
-g4_m128_lane<int32_t>(v90, 3) = v80;
-      hkTransformf::setMulInverseMul(
-        (hkTransformf::Self *)v92,
-        *(const hkTransformf::Self **)(v77 + 8),
-        *(const hkTransformf::Self **)(HIDWORD(v77) + 8));
-      v35 = *(uint32_t *)(v75 + 72);
-      v78 = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-      v36 = *v78;
-      v81 = (4 * v35 + 131) & 0xFFFFFF80;
-      v37 = *((unsigned int **)*v78 + 3);
-      if ( v81 <= *((uint32_t *)*v78 + 2) && (unsigned int)(uintptr_t)(v37) + v81 <= *((uint32_t *)v36 + 4) )
-        *((uint32_t *)v36 + 3) = (uint32_t)(uintptr_t)((char *)v37 + v81);
-      else
-        v37 = (unsigned int *)hkLifoAllocator::allocateFromNewSlab(v36, v81);
-      if ( v35 <= 0 )
-        goto LABEL_62;
-      v38 = v35;
-      v39 = -((uint8_t)((uint8_t)(uintptr_t)(v37) & 0xF) >> 2) & 3;
-      if ( v39 > v35 )
-        v39 = v35;
-      if ( (unsigned int)v35 > 6 )
-      {
-        if ( v39 == 0 )
-        {
-          v38 = 0;
-          v40 = 0;
-          goto LABEL_26;
-        }
-        v38 = v39;
-      }
-      *v37 = 0;
-      if ( v38 <= 1 )
-      {
-        v40 = 1;
-      }
-      else
-      {
-        v37[1] = 1;
-        if ( v38 <= 2 )
-        {
-          v40 = 2;
-        }
-        else
-        {
-          v37[2] = 2;
-          if ( v38 <= 3 )
-          {
-            v40 = 3;
-          }
-          else
-          {
-            v37[3] = 3;
-            if ( v38 <= 4 )
-            {
-              v40 = 4;
-            }
-            else
-            {
-              v37[4] = 4;
-              if ( v38 <= 5 )
-              {
-                v40 = 5;
-              }
-              else
-              {
-                v37[5] = 5;
-                v40 = 6;
-              }
-            }
-          }
-        }
-      }
-      if ( v35 == v38 )
-      {
-LABEL_62:
-        v37[v35] = 0xFFFFFFFF;
-        hkAgent1nMachine_Process((int *)v82 + 12, &v90, v75 + 20, v37, (int *)v79);
-        v63 = *v78;
-        if ( v81 > *((uint32_t *)*v78 + 2)
-          || *((unsigned int **)v63 + 3) != (unsigned int *)((char *)v37 + v81)
-          || v37 == *((unsigned int **)v63 + 5) )
-        {
-          hkLifoAllocator::slowBlockFree(v63, (char *)v37, v81);
-        }
-        else
-        {
-          *((uint32_t *)v63 + 3) = (uint32_t)(uintptr_t)(v37);
-        }
-        goto LABEL_38;
-      }
-LABEL_26:
-      v70 = v35 - v38;
-      v74 = (v35 - v38) >> 2;
-      v72 = 4 * v74;
-      if ( 4 * v74 == 0 )
-        goto LABEL_81;
-      v41 = (__m128i *)&v37[v38];
-      v42 = 0;
-g4_m128_lane<int64_t>(v43, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v40), _mm_cvtsi32_si128(v40 + 1)), 0);
-g4_m128_lane<int64_t>(v43, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v40 + 2), _mm_cvtsi32_si128(v40 + 3)), 0);
-      while ( 1 )
-      {
-        *v41 = v43;
-        ++v42;
-        ++v41;
-        v44 = _mm_add_epi32(v43, G4_BITCAST<__m128i>(xmmword_1C7C400));
-        if ( v42 >= v74 )
-          break;
-        v43 = v44;
-      }
-      v40 += v72;
-      if ( v72 != v70 )
-      {
-LABEL_81:
-        v61 = v40 + 1;
-        v37[v40] = v40;
-        if ( v35 > (int)(v40 + 1) )
-        {
-          v62 = v40 + 2;
-          v37[v61] = v61;
-          if ( v35 > v62 )
-            v37[v62] = v62;
-        }
-      }
-      goto LABEL_62;
-    }
-    hkpConvexListAgent::switchToGskMode(v82, *(hkpConstraintOwner::Self **)(v79 + 4));
-    if ( v73 != *(float *)(v79 + 12336) )
-    {
-      (*(void (**)(uint32_t, uint32_t, int, int, char *))(**((uint32_t **)v82 + 2) + 40))(
-        *((uint32_t *)v82 + 2),
-        *(uint32_t *)(v79 + 4),
-        v79 + 12368,
-        (int)(uintptr_t)(v82) + 32,
-        v84);
-      v65 = v98[9];
-      *(uint32_t *)(v79 + 12304) = v98[0];
-      *(float *)(v79 + 12336) = v73;
-      v66 = v98[1];
-      *(uint32_t *)(v79 + 12340) = v65;
-      *(uint32_t *)(v79 + 12308) = v66;
-      *(uint32_t *)(v79 + 12312) = v98[2];
-      *(uint32_t *)(v79 + 12316) = v98[3];
-      *(uint32_t *)(v79 + 12320) = v98[4];
-      *(uint32_t *)(v79 + 12324) = v98[5];
-      *(uint32_t *)(v79 + 12328) = v98[6];
-      *(uint32_t *)(v79 + 12332) = v98[7];
-      *(uint32_t *)(v79 + 12352) = v98[12];
-      *(uint32_t *)(v79 + 12356) = v98[13];
-      *(uint32_t *)(v79 + 12360) = v98[14];
-      *(uint32_t *)(v79 + 12368) = v98[16];
-      *(uint32_t *)(v79 + 12372) = v98[17];
-      *(uint32_t *)(v79 + 12376) = v98[18];
-      *(uint32_t *)(v79 + 12380) = v98[19];
-      *(uint32_t *)(v79 + 12384) = v98[20];
-      *(uint32_t *)(v79 + 12388) = v98[21];
-      *(uint32_t *)(v79 + 12392) = v98[22];
-      *(uint32_t *)(v79 + 12396) = v98[23];
-      *(uint32_t *)(v79 + 12400) = v98[24];
-      *(uint32_t *)(v79 + 12404) = v98[25];
-      *(uint32_t *)(v79 + 12408) = v98[26];
-      *(uint32_t *)(v79 + 12412) = v98[27];
-    }
-    *(uint32_t *)v79 = v71;
-    v45 = *(void **)(v79 + 12416);
-    if ( v45 != nullptr )
-      std::memcpy(v45, v97, 4104);
-LABEL_34:
-    v46 = *((float *)v82 + 11);
-    if ( v46 > *(float *)(v80 + 12) )
-    {
-      v47 = v46
-          - (float)((float)((float)((float)(*((float *)v82 + 8) * *(float *)g4_m128_ptr<int32_t>(v14))
-                                  + (float)(*((float *)v82 + 9) * v17))
-                          + (float)(*((float *)v82 + 10) * v21))
-                  + v22);
-      *((float *)v82 + 11) = v47;
-      if ( v47 > *(float *)(v80 + 12) )
-        break;
-    }
-    v51 = *v76;
-    v52 = *(uint32_t **)(*v76 + 4);
-    if ( (unsigned int)(uintptr_t)(v52) < *(uint32_t *)(*v76 + 12) )
-    {
-      *v52 = (uint32_t)(uintptr_t)("StGsk");
-      v64 = __rdtsc();
-      v52[1] = v64;
-      *(uint32_t *)(v51 + 4) = (uint32_t)(uintptr_t)(v52 + 3);
-    }
-    *(int64_t *)((char *)g4_m128_ptr<int64_t>(v90) + 4) = 0x2FFFF0001LL;
-g4_m128_lane<int32_t>(v90, 0) = (int32_t)((uint32_t)(uintptr_t)&off_209B6A8);
-    v53 = *((uint32_t *)v82 + 2);
-    LOBYTE(v91) = 0;
-g4_m128_lane<int32_t>(v90, 3) = v53;
-    *((uint32_t *)v82 + 2) = (uint32_t)(uintptr_t)(&v90);
-    hkpPredGskfAgent::processCollision((int)(uintptr_t)(v82), (const hkTransformf::Self *)v77, SHIDWORD(v77), v80, (uint32_t *)v79);
-    v54 =g4_m128_lane<int32_t>(v90, 3);
-    v55 = (uint8_t)v91 == 0;
-    *((uint32_t *)v82 + 2) =g4_m128_lane<int32_t>(v90, 3);
-    if ( v55 )
-    {
-      if ( *((uint8_t *)v82 + 50) == 0 )
-        goto LABEL_38;
-      if ( *((uint8_t *)v82 + 121) != 0 )
-        goto LABEL_38;
-      for ( i = HIDWORD(v77); *(uint32_t *)(i + 12) != 0; i = *(uint32_t *)(i + 12) )
-        ;
-      v57 = *(float *)(i + 76);
-      for ( j = v77; *(uint32_t *)(j + 12) != 0; j = *(uint32_t *)(j + 12) )
-        ;
-      v59 = fminf(*(float *)(j + 76), v57);
-      if ( (float)-(float)(v59 + v59) <= *((float *)v82 + 11) )
-        goto LABEL_38;
-    }
-    if ( v73 != *(float *)(v79 + 12336) )
-    {
-      G4_VCALL<void>(v54, 40, *(uint32_t *)(v79 + 4), v79 + 12368);
-      v67 = v98[9];
-      *(uint32_t *)(v79 + 12304) = v98[0];
-      *(float *)(v79 + 12336) = v73;
-      v68 = v98[1];
-      *(uint32_t *)(v79 + 12340) = v67;
-      *(uint32_t *)(v79 + 12308) = v68;
-      *(uint32_t *)(v79 + 12312) = v98[2];
-      *(uint32_t *)(v79 + 12316) = v98[3];
-      *(uint32_t *)(v79 + 12320) = v98[4];
-      *(uint32_t *)(v79 + 12324) = v98[5];
-      *(uint32_t *)(v79 + 12328) = v98[6];
-      *(uint32_t *)(v79 + 12332) = v98[7];
-      *(uint32_t *)(v79 + 12352) = v98[12];
-      *(uint32_t *)(v79 + 12356) = v98[13];
-      *(uint32_t *)(v79 + 12360) = v98[14];
-      *(uint32_t *)(v79 + 12368) = v98[16];
-      *(uint32_t *)(v79 + 12372) = v98[17];
-      *(uint32_t *)(v79 + 12376) = v98[18];
-      *(uint32_t *)(v79 + 12380) = v98[19];
-      *(uint32_t *)(v79 + 12384) = v98[20];
-      *(uint32_t *)(v79 + 12388) = v98[21];
-      *(uint32_t *)(v79 + 12392) = v98[22];
-      *(uint32_t *)(v79 + 12396) = v98[23];
-      *(uint32_t *)(v79 + 12400) = v98[24];
-      *(uint32_t *)(v79 + 12404) = v98[25];
-      *(uint32_t *)(v79 + 12408) = v98[26];
-      *(uint32_t *)(v79 + 12412) = v98[27];
-    }
-    *(uint32_t *)v79 = v71;
-    v60 = *(void **)(v79 + 12416);
-    if ( v60 != nullptr )
-      std::memcpy(v60, v97, 4104);
-    hkpConvexListAgent::switchToStreamMode(v82, *(hkpConstraintOwner::Self **)(v79 + 4));
-g4_m128_raw(v14) =g4_m128_lane<uint32_t>(v14, 0);
-  }
-  if ( *((uint8_t *)v82 + 50) != 0 )
-    hkGskManifold_cleanup((char *)v82 + 48, *((uint32_t *)v82 + 2), *(uint32_t *)(v79 + 4));
-LABEL_38:
-  *((uint8_t *)v82 + 121) = 1;
-  LODWORD(v48) = (uint32_t)(uintptr_t)(v76);
-  v49 = *v76;
-  v50 = *(uint32_t **)(*v76 + 4);
-  if ( (unsigned int)(uintptr_t)(v50) < *(uint32_t *)(*v76 + 12) )
-  {
-    *v50 = (uint32_t)(uintptr_t)("lt");
-    v48 = __rdtsc();
-    v50[1] = v48;
-    *(uint32_t *)(v49 + 4) = (uint32_t)(uintptr_t)(v50 + 3);
-  }
-  return v48;
+  // a2 is two pointers (bodyA, bodyB) that Hex-Rays merged
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16eb450)(
+    (uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)((uint64_t)a2 >> 32), (uint32_t)a3, (uint32_t)a4);
 }
 
 

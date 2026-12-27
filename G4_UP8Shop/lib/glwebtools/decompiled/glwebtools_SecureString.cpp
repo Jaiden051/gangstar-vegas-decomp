@@ -26,7 +26,7 @@ glwebtools::SecureString::Self * glwebtools::SecureString::encrypt(glwebtools::S
     glwebtools::Codec::EncodeBase64Custom((int)(uintptr_t)(a2), a3, (int)(uintptr_t)(&v6), (int)(uintptr_t)(v7));
     g4_std::string::construct_copy(self, &v6);
     v5 = v6 - 3;
-    if ( v6 - 3 != dword_213B808 && __sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v6 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v6 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v5);
   }
   else
@@ -661,7 +661,7 @@ LABEL_5:
   v17 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v18[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v8 = v25 - 3;
-  if ( v25 - 3 != dword_213B808 && __sync_fetch_and_add(v25 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v25 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v25 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v8);
   v18[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v23);

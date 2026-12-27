@@ -28,8 +28,8 @@ uint32_t * g4_std::queue_quickhull2d_detail_SEdge_87f23c::Construct(std::queue<g
   uint32_t **v20;
   unsigned int v21;
 
-  v2 = ((*((uint32_t *)a2 + 6) - *((uint32_t *)a2 + 7)) >> 2)
-     + ((((*((uint32_t *)a2 + 9) - *((uint32_t *)a2 + 5)) >> 2) - 1) << 7);
+  v2 = (((int32_t)(*((uint32_t *)a2 + 6) - *((uint32_t *)a2 + 7))) >> 2)
+     + (((((int32_t)(*((uint32_t *)a2 + 9) - *((uint32_t *)a2 + 5))) >> 2) - 1) << 7);
   v3 = *((uint32_t *)a2 + 4) - *((uint32_t *)a2 + 2);
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 2) = 0;

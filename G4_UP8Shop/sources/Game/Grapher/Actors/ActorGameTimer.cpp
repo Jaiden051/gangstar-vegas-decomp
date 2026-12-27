@@ -406,7 +406,7 @@ LABEL_15:
       v4[13] = (uint32_t)(uintptr_t)(v11);
       sub_C4DA10((grapher::ActorBase::Self *)v4, (int)(uintptr_t)(&v11[v4[14]]), (grapher::ActorContext::Self *)v3);
       v44 = (g4_cxa_guard_t *)v4[13];
-      v12 = ((int)(uintptr_t)(v44) + v4[14]) / 1000;
+      v12 = (int32_t)(((int)(uintptr_t)(v44) + v4[14])) / 1000;
       if ( (int)(uintptr_t)(v44) > 0 )
         goto LABEL_15;
     }

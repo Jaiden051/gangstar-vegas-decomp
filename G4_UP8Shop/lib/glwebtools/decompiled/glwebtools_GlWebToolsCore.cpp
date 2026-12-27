@@ -1,6 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools_GlWebToolsCore.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13db290(void);
+extern "C" void g4r_13db960(void);
+extern "C" void g4r_13dbce0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_13db290(void);
+extern "C" void g4r_13db960(void);
+extern "C" void g4r_13dbce0(void);
+
 // ----------------------------------------------------------------------------
 // Function: glwebtools::GlWebToolsCore::Grab  (binary VA: 0x13d9b60)
 // Original: glwebtools::GlWebToolsCore::Grab
@@ -1008,232 +1019,7 @@ void glwebtools::GlWebToolsCore::Destroy_ea13db250(glwebtools::GlWebToolsCore::S
 // ----------------------------------------------------------------------------
 glwebtools::UrlConnection::Self * glwebtools::GlWebToolsCore::CreateUrlConnection(glwebtools::UrlConnection::Self *a1, glwebtools::GlWebToolsCore::Self *a2, int *a3)
 {
-  int TaskGroup;
-  glwebtools::UrlConnectionCore::Self *v4;
-  void *v5;
-  void *v6;
-  void *v7;
-  char *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  char *v12;
-  uint32_t *v14;
-  uint32_t *v15;
-  typedef glwebtools::HandleManager::Self *_g4_t_v16;
-  typedef glwebtools::HandleManager::Self *_g4_t_v17;
-  typedef glwebtools::TaskGroup::Self *_g4_t_NextCounterValue;
-  typedef glwebtools::TaskGroup::Self *_g4_t_v19;
-  typedef glwebtools::HandleManager::Self *_g4_t_Instance;
-  typedef uint32_t *_g4_t_v21;
-  typedef unsigned int _g4_t_v22;
-  typedef uint8_t _g4_t_v23[8];
-  typedef uint8_t _g4_t_v24[8];
-  typedef glwebtools::UrlConnectionCore::Self *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef char _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef void *_g4_t_v31[3];
-  typedef char _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef char _g4_t_v35;
-  typedef char _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef char _g4_t_v38;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v17)) > _g4_s1 ? (0u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_NextCounterValue)) > _g4_s2 ? (8u + sizeof(_g4_t_NextCounterValue)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v19)) > _g4_s3 ? (36u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_Instance)) > _g4_s4 ? (40u + sizeof(_g4_t_Instance)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v21)) > _g4_s5 ? (44u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v22)) > _g4_s6 ? (64u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (68u + sizeof(_g4_t_v23)) > _g4_s7 ? (68u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v24)) > _g4_s8 ? (76u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v25)) > _g4_s9 ? (84u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v26)) > _g4_s10 ? (88u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v27)) > _g4_s11 ? (92u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (96u + sizeof(_g4_t_v28)) > _g4_s12 ? (96u + sizeof(_g4_t_v28)) : _g4_s12,
-    _g4_s14 = (100u + sizeof(_g4_t_v29)) > _g4_s13 ? (100u + sizeof(_g4_t_v29)) : _g4_s13,
-    _g4_s15 = (104u + sizeof(_g4_t_v30)) > _g4_s14 ? (104u + sizeof(_g4_t_v30)) : _g4_s14,
-    _g4_s16 = (108u + sizeof(_g4_t_v31)) > _g4_s15 ? (108u + sizeof(_g4_t_v31)) : _g4_s15,
-    _g4_s17 = (120u + sizeof(_g4_t_v32)) > _g4_s16 ? (120u + sizeof(_g4_t_v32)) : _g4_s16,
-    _g4_s18 = (124u + sizeof(_g4_t_v33)) > _g4_s17 ? (124u + sizeof(_g4_t_v33)) : _g4_s17,
-    _g4_s19 = (128u + sizeof(_g4_t_v34)) > _g4_s18 ? (128u + sizeof(_g4_t_v34)) : _g4_s18,
-    _g4_s20 = (132u + sizeof(_g4_t_v35)) > _g4_s19 ? (132u + sizeof(_g4_t_v35)) : _g4_s19,
-    _g4_s21 = (133u + sizeof(_g4_t_v36)) > _g4_s20 ? (133u + sizeof(_g4_t_v36)) : _g4_s20,
-    _g4_s22 = (136u + sizeof(_g4_t_v37)) > _g4_s21 ? (136u + sizeof(_g4_t_v37)) : _g4_s21,
-    _g4_s23 = (140u + sizeof(_g4_t_v38)) > _g4_s22 ? (140u + sizeof(_g4_t_v38)) : _g4_s22
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_NextCounterValue &NextCounterValue = *reinterpret_cast<_g4_t_NextCounterValue *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 68u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 76u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 84u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 100u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 104u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 108u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 120u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 124u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 128u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 132u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 133u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 136u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 140u);
-
-  glwebtools::Mutex::Lock((glwebtools::GlWebToolsCore::Self *)((char *)a2 + 212));
-  Instance = (glwebtools::HandleManager::Self *)glwebtools::HandleManager::GetInstance(v16);
-  if ( (uint8_t)glwebtools::GlWebToolsCore::IsInitialized(a2) == 0
-    || Instance == nullptr
-    || (uint8_t)glwebtools::GlWebToolsCore::ShutdownInProgress(a2) != 0 )
-  {
-    goto LABEL_23;
-  }
-  v27 = *a3;
-  v28 = *((uint8_t *)a3 + 4);
-  v29 = a3[2];
-  v30 = a3[3];
-  g4_std::string::construct_copy(v31, a3 + 4);
-  v31[1] = (void *)a3[5];
-  v31[2] = (void *)a3[6];
-  v32 = *((uint8_t *)a3 + 28);
-  g4_std::string::construct_copy(&v33, a3 + 8);
-  g4_std::string::construct_copy(&v34, a3 + 9);
-  v35 = *((uint8_t *)a3 + 40);
-  v36 = *((uint8_t *)a3 + 41);
-  g4_std::string::construct_copy(&v37, a3 + 11);
-  v38 = *((uint8_t *)a3 + 48);
-  if ( *(uint32_t *)(v34 - 12) == 0 )
-    g4_std::string::assign_str(&v34, (char *)a2 + 208);
-  TaskGroup = (int)(uintptr_t)(a2) + 32;
-  if ( v35 != 0 || (TaskGroup = glwebtools::GlWebToolsCore::GetTaskGroup((int)(uintptr_t)(a2), v31)) != 0 )
-  {
-    v19 = (glwebtools::TaskGroup::Self *)TaskGroup;
-    v4 = (glwebtools::UrlConnectionCore::Self *)sub_4EBE70(0x70u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    glwebtools::UrlConnectionCore::Construct(v4, (const glwebtools::UrlConnection::CreationSettings::Self *)&v27, v19);
-    if ( v4 != nullptr )
-    {
-      glwebtools::UrlConnection::Construct((glwebtools::UrlConnection::Self *)v23);
-      NextCounterValue = (glwebtools::TaskGroup::Self *)glwebtools::HandleManager::GetNextCounterValue(v17);
-      v22 = 0;
-      if ( (uint8_t)glwebtools::HandleManager::RegisterNode(
-                              Instance,
-                              glwebtools::GlWebToolsCore::s_urlConnectionHandleTypeId,
-                              (unsigned int)(uintptr_t)(NextCounterValue),
-                              v4,
-                              &v22) != 0 )
-      {
-        glwebtools::UrlConnectionCore::SetToken(v4, v22);
-        glwebtools::UrlConnection::Construct((glwebtools::UrlConnection::Self *)v24, v22);
-        glwebtools::UrlConnection::opAssign((glwebtools::UrlConnection::Self *)v23, (const glwebtools::UrlConnection::Self *)v24);
-        glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v24);
-        glwebtools::UrlConnectionCore::SetIntanceName(v4, (char *)a2 + 204);
-        v14 = *((uint32_t **)a2 + 25);
-        v15 = (uint32_t *)((char *)a2 + 96);
-        if ( v14 == nullptr )
-          goto LABEL_34;
-        do
-        {
-          while ( (unsigned int)(uintptr_t)(v4) <= v14[4] )
-          {
-            v15 = v14;
-            v14 = (uint32_t *)v14[2];
-            if ( v14 == nullptr )
-              goto LABEL_32;
-          }
-          v14 = (uint32_t *)v14[3];
-        }
-        while ( v14 != nullptr );
-LABEL_32:
-        if ( (uint32_t *)((char *)a2 + 96) == v15 || (unsigned int)(uintptr_t)(v4) < v15[4] )
-        {
-LABEL_34:
-          v25 = v4;
-          v26 = 0;
-          g4_std::Rb_tree_unsigned_int_pair_unsign_2afaa6::M_insert_unique((int)(uintptr_t)&v21, (int)(uintptr_t)a2 + 92, (int *)&v25);
-          v15 = v21;
-        }
-        v15[5] = (uint32_t)(uintptr_t)(v4);
-      }
-      else
-      {
-        (**(void (***)(glwebtools::UrlConnectionCore::Self *))v4)(v4);
-        sub_4EBEE0((int)(uintptr_t)(v4));
-      }
-      glwebtools::UrlConnection::Construct(a1, (const glwebtools::UrlConnection::Self *)v23);
-      glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v23);
-      goto LABEL_11;
-    }
-    v9 = (void *)(v37 - 12);
-    if ( (uint32_t *)(v37 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v9);
-    }
-    v10 = (void *)(v34 - 12);
-    if ( (uint32_t *)(v34 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v10);
-    }
-    v11 = (void *)(v33 - 12);
-    if ( (uint32_t *)(v33 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v11);
-    }
-    v12 = (char *)v31[0] - 12;
-    if ( (char *)v31[0] - 12 != (char *)dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)v31[0] - 1, 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v12);
-    }
-LABEL_23:
-    glwebtools::UrlConnection::Construct(a1);
-    goto LABEL_24;
-  }
-  glwebtools::UrlConnection::Construct(a1);
-LABEL_11:
-  v5 = (void *)(v37 - 12);
-  if ( (uint32_t *)(v37 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  v6 = (void *)(v34 - 12);
-  if ( (uint32_t *)(v34 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v6);
-  }
-  v7 = (void *)(v33 - 12);
-  if ( (uint32_t *)(v33 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  v8 = (char *)v31[0] - 12;
-  if ( (char *)v31[0] - 12 != (char *)dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)v31[0] - 1, 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-LABEL_24:
-  glwebtools::Mutex::Unlock((glwebtools::GlWebToolsCore::Self *)((char *)a2 + 212));
-  return a1;
+  return (glwebtools::UrlConnection::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13db290)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1301,108 +1087,7 @@ glwebtools::GlWebToolsCore::Self * glwebtools::GlWebToolsCore::CreateUrlConnecti
 // ----------------------------------------------------------------------------
 glwebtools::GlWebToolsCore::Self * glwebtools::GlWebToolsCore::CreateUrlRequest(glwebtools::GlWebToolsCore::Self *self, glwebtools::UrlRequest::CreationSettings *a2, glwebtools::UrlRequest::CreationSettings *a3)
 {
-  glwebtools::UrlRequestCore::Self *v3;
-  uint32_t *v5;
-  uint32_t *v6;
-  typedef glwebtools::HandleManager::Self *_g4_t_v7;
-  typedef glwebtools::HandleManager::Self *_g4_t_v8;
-  typedef unsigned int _g4_t_NextCounterValue;
-  typedef glwebtools::HandleManager::Self *_g4_t_Instance;
-  typedef uint32_t *_g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef uint8_t _g4_t_v13[8];
-  typedef uint8_t _g4_t_v14[8];
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v15;
-  typedef int _g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v8)) > _g4_s1 ? (0u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_NextCounterValue)) > _g4_s2 ? (8u + sizeof(_g4_t_NextCounterValue)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_Instance)) > _g4_s3 ? (40u + sizeof(_g4_t_Instance)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v11)) > _g4_s4 ? (44u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v12)) > _g4_s5 ? (52u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v13)) > _g4_s6 ? (56u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v14)) > _g4_s7 ? (64u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v15)) > _g4_s8 ? (72u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v16)) > _g4_s9 ? (76u + sizeof(_g4_t_v16)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_NextCounterValue &NextCounterValue = *reinterpret_cast<_g4_t_NextCounterValue *>(_g4_sf + 8u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 52u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 56u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 72u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 76u);
-
-  glwebtools::Mutex::Lock((glwebtools::UrlRequest::CreationSettings *)((char *)a2 + 212));
-  Instance = (glwebtools::HandleManager::Self *)glwebtools::HandleManager::GetInstance(v7);
-  if ( (uint8_t)glwebtools::GlWebToolsCore::IsInitialized((glwebtools::GlWebToolsCore::Self *)(a2)) != 0
-    && Instance != nullptr
-    && (uint8_t)glwebtools::GlWebToolsCore::ShutdownInProgress((glwebtools::GlWebToolsCore::Self *)(a2)) == 0
-    && (v3 = (glwebtools::UrlRequestCore::Self *)sub_4EBE70(0x34u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0),
-        glwebtools::UrlRequestCore::Construct(v3, a3),
-        v3 != nullptr) )
-  {
-    glwebtools::UrlRequest::Construct((glwebtools::UrlRequest::Self *)v13);
-    NextCounterValue = glwebtools::HandleManager::GetNextCounterValue(v8);
-    v12 = 0;
-    if ( (uint8_t)glwebtools::HandleManager::RegisterNode(
-                            Instance,
-                            glwebtools::GlWebToolsCore::s_urlRequestHandleTypeId,
-                            NextCounterValue,
-                            v3,
-                            &v12) != 0 )
-    {
-      glwebtools::UrlRequestCore::SetToken(v3, v12);
-      glwebtools::UrlRequest::Construct((glwebtools::UrlRequest::Self *)v14, v12);
-      glwebtools::UrlRequest::opAssign((glwebtools::UrlRequest::Self *)v13, (const glwebtools::UrlRequest::Self *)v14);
-      glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v14);
-      v5 = *((uint32_t **)a2 + 31);
-      v6 = (uint32_t *)((char *)a2 + 120);
-      if ( v5 == nullptr )
-        goto LABEL_18;
-      do
-      {
-        if ( (unsigned int)(uintptr_t)(v3) <= v5[4] )
-        {
-          v6 = v5;
-          v5 = (uint32_t *)v5[2];
-        }
-        else
-        {
-          v5 = (uint32_t *)v5[3];
-        }
-      }
-      while ( v5 != nullptr );
-      if ( (uint32_t *)((char *)a2 + 120) == v6 || (unsigned int)(uintptr_t)(v3) < v6[4] )
-      {
-LABEL_18:
-        v15 = v3;
-        v16 = 0;
-        g4_std::Rb_tree_unsigned_int_pair_unsign_da1790::M_insert_unique((int)(uintptr_t)&v11, (int)(uintptr_t)a2 + 116, (int *)&v15);
-        v6 = v11;
-      }
-      v6[5] = (uint32_t)(uintptr_t)(v3);
-    }
-    else
-    {
-      (**(void (***)(glwebtools::UrlRequestCore::Self *))v3)(v3);
-      sub_4EBEE0((int)(uintptr_t)(v3));
-    }
-    glwebtools::UrlRequest::Construct(self, (const glwebtools::UrlRequest::Self *)v13);
-    glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v13);
-  }
-  else
-  {
-    glwebtools::UrlRequest::Construct(self);
-  }
-  glwebtools::Mutex::Unlock((glwebtools::UrlRequest::CreationSettings *)((char *)a2 + 212));
-  return self;
+  return (glwebtools::GlWebToolsCore::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13db960)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1432,172 +1117,7 @@ glwebtools::GlWebToolsCore::Self * glwebtools::GlWebToolsCore::CreateUrlRequest(
 // ----------------------------------------------------------------------------
 int glwebtools::GlWebToolsCore::AddTaskGroup(int a1, void **a2, glwebtools::ThreadPool::CreationSettings::Self *a3)
 {
-  int v3;
-  size_t v4;
-  size_t v5;
-  size_t n;
-  int v7;
-  int v8;
-  size_t v9;
-  size_t v10;
-  int v11;
-  int v12;
-  int v13;
-  glwebtools::Self *v15;
-  int v16;
-  size_t v17;
-  size_t v18;
-  size_t v19;
-  int v20;
-  int v21;
-  size_t v22;
-  size_t v23;
-  int v24;
-  int v25;
-  void *v26;
-  typedef void *_g4_t_s2;
-  typedef void *_g4_t_s1;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef glwebtools::TaskGroup::Self *_g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint32_t _g4_t_v34[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_s2)) > _g4_s0 ? (12u + sizeof(_g4_t_s2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_s1)) > _g4_s1 ? (12u + sizeof(_g4_t_s1)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v29)) > _g4_s2 ? (16u + sizeof(_g4_t_v29)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v30)) > _g4_s3 ? (16u + sizeof(_g4_t_v30)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v31)) > _g4_s4 ? (20u + sizeof(_g4_t_v31)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v32)) > _g4_s5 ? (24u + sizeof(_g4_t_v32)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v33)) > _g4_s6 ? (28u + sizeof(_g4_t_v33)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v34)) > _g4_s7 ? (40u + sizeof(_g4_t_v34)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 12u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 16u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 16u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 20u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 24u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 28u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 40u);
-
-  v31 = a1 + 12;
-  v3 = *(uint32_t *)(a1 + 16);
-  if ( v3 != 0 )
-  {
-    s2 = *a2;
-    v4 = *((uint32_t *)*a2 - 3);
-    v29 = a1 + 12;
-    do
-    {
-      while ( 1 )
-      {
-        v5 = *(uint32_t *)(*(uint32_t *)(v3 + 16) - 12);
-        n = v5;
-        if ( v4 <= v5 )
-          n = v4;
-        v7 = v5 - v4;
-        v8 = memcmp(*(const void **)(v3 + 16), s2, n);
-        if ( v8 != 0 )
-          v7 = v8;
-        if ( v7 < 0 )
-          break;
-        v29 = v3;
-        v3 = *(uint32_t *)(v3 + 8);
-        if ( v3 == 0 )
-          goto LABEL_10;
-      }
-      v3 = *(uint32_t *)(v3 + 12);
-    }
-    while ( v3 != 0 );
-LABEL_10:
-    if ( v29 != v31 )
-    {
-      v9 = *(uint32_t *)(*(uint32_t *)(v29 + 16) - 12);
-      v10 = v9;
-      if ( v4 <= v9 )
-        v10 = v4;
-      v11 = v4 - v9;
-      v12 = -2147483646;
-      v13 = memcmp(s2, *(const void **)(v29 + 16), v10);
-      if ( v13 == 0 )
-        v13 = v11;
-      if ( v13 >= 0 )
-        return v12;
-    }
-  }
-  v32 = (glwebtools::TaskGroup::Self *)sub_4EBE70(0x3Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-  glwebtools::TaskGroup::Construct(v32);
-  if ( v32 == nullptr )
-    return -2147483643;
-  v15 = (glwebtools::Self *)glwebtools::TaskGroup::Initialize(v32, a3);
-  if ( glwebtools::IsOperationSuccess(v15) )
-  {
-    v16 = *(uint32_t *)(a1 + 16);
-    if ( v16 == 0 )
-      goto LABEL_36;
-    s1 = *a2;
-    v17 = *((uint32_t *)*a2 - 3);
-    v30 = a1 + 12;
-    do
-    {
-      while ( 1 )
-      {
-        v18 = v17;
-        v19 = *(uint32_t *)(*(uint32_t *)(v16 + 16) - 12);
-        if ( v19 <= v17 )
-          v18 = *(uint32_t *)(*(uint32_t *)(v16 + 16) - 12);
-        v20 = v19 - v17;
-        v21 = memcmp(*(const void **)(v16 + 16), s1, v18);
-        if ( v21 != 0 )
-          v20 = v21;
-        if ( v20 < 0 )
-          break;
-        v30 = v16;
-        v16 = *(uint32_t *)(v16 + 8);
-        if ( v16 == 0 )
-          goto LABEL_29;
-      }
-      v16 = *(uint32_t *)(v16 + 12);
-    }
-    while ( v16 != 0 );
-LABEL_29:
-    if ( v31 == v30 )
-      goto LABEL_36;
-    v22 = v17;
-    v23 = *(uint32_t *)(*(uint32_t *)(v30 + 16) - 12);
-    if ( v23 <= v17 )
-      v22 = *(uint32_t *)(*(uint32_t *)(v30 + 16) - 12);
-    v24 = v17 - v23;
-    v25 = memcmp(s1, *(const void **)(v30 + 16), v22);
-    if ( v25 == 0 )
-      v25 = v24;
-    if ( v25 < 0 )
-    {
-LABEL_36:
-      g4_std::string::construct_copy(v34, a2);
-      v34[1] = 0;
-      g4_std::Rb_tree_string_pair_string_const_4d8b23::M_insert_unique((int)(uintptr_t)&v33, a1 + 8, (void **)v34);
-      v30 = v33;
-      v26 = (void *)(v34[0] - 12);
-      if ( (uint32_t *)(v34[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v34[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v26);
-      }
-    }
-    *(uint32_t *)(v30 + 20) = (uint32_t)(uintptr_t)(v32);
-    return 0;
-  }
-  else
-  {
-    glwebtools::TaskGroup::Destroy(v32);
-    sub_4EBEE0((int)(uintptr_t)(v32));
-    return (int)(uintptr_t)(v15);
-  }
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13dbce0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1896,14 +1416,14 @@ int glwebtools::GlWebToolsCore::Initialize(glwebtools::GlWebToolsCore::Self *sel
 LABEL_21:
     g4_std::string::assign_str((char *)self + 204, &v9);
     v4 = v9 - 3;
-    if ( v9 - 3 != dword_213B808 && __sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v9 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v9 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v4);
     v13 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
     v24[0] = (uint32_t)(uintptr_t)(&off_20AB014);
     v15 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
     v16[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
     v5 = v23 - 3;
-    if ( v23 - 3 != dword_213B808 && __sync_fetch_and_add(v23 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v23 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v23 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v5);
     v16[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
     sub_1902180(v21);

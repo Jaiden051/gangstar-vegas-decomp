@@ -92,7 +92,7 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   v6 = operator new(0x80u);
   *(uint32_t *)(v6 + 4) = 0;
   *(uint32_t *)(v6 + 8) = 0;
-  *(uint32_t *)v6 = off_20A9450;
+  *(uint32_t *)v6 = (uint32_t)(uintptr_t)&off_20A9450;
   *(uint32_t *)(v6 + 12) = 0;
   *(uint32_t *)(v6 + 16) = 0;
   *(uint32_t *)(v6 + 20) = 0;
@@ -100,14 +100,14 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   if ( v7 != 0 )
   {
     sub_1235D60(&v64, v7, "boost:: mutex constructor failed in pthread_mutex_init");
-    v64 = off_2049568;
+    v64 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v8 = pthread_mutex_init((pthread_mutex_t *)(v6 + 28), nullptr);
   if ( v8 != 0 )
   {
     sub_1235D60(&v66, v8, "boost::condition_variable::condition_variable() constructor failed in pthread_mutex_init");
-    v66 = off_2049568;
+    v66 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v9 = pthread_cond_init((pthread_cond_t *)(v6 + 32), nullptr);
@@ -120,21 +120,21 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
         "boost::condition_variable::condition_variable()",
         "!pthread_mutex_destroy(&internal_mutex)");
     sub_1235D60(&v65, v9, "boost::condition_variable::condition_variable() constructor failed in pthread_cond_init");
-    v65 = off_2049568;
+    v65 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v10 = pthread_mutex_init((pthread_mutex_t *)(v6 + 36), nullptr);
   if ( v10 != 0 )
   {
     sub_1235D60(&v67, v10, "boost:: mutex constructor failed in pthread_mutex_init");
-    v67 = off_2049568;
+    v67 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v11 = pthread_mutex_init((pthread_mutex_t *)(v6 + 40), nullptr);
   if ( v11 != 0 )
   {
     sub_1235D60(&v69, v11, "boost::condition_variable::condition_variable() constructor failed in pthread_mutex_init");
-    v69 = off_2049568;
+    v69 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v12 = pthread_cond_init((pthread_cond_t *)(v6 + 44), nullptr);
@@ -147,12 +147,12 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
         "boost::condition_variable::condition_variable()",
         "!pthread_mutex_destroy(&internal_mutex)");
     sub_1235D60(&v68, v12, "boost::condition_variable::condition_variable() constructor failed in pthread_cond_init");
-    v68 = off_2049568;
+    v68 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   *(uint32_t *)(v6 + 68) = v6 + 60;
   *(uint32_t *)(v6 + 72) = v6 + 60;
-  *(uint32_t *)v6 = off_2092168;
+  *(uint32_t *)v6 = (uint32_t)(uintptr_t)&off_2092168;
   *(uint32_t *)(v6 + 124) = a1;
   *(uint8_t *)(v6 + 48) = 0;
   *(uint8_t *)(v6 + 49) = 0;
@@ -178,7 +178,7 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   v13 = (volatile int32_t *)operator new(0x10u);
   *((uint32_t *)v13 + 1) = 1;
   *((uint32_t *)v13 + 2) = 1;
-  *v13 = (volatile int32_t)off_2092188;
+  *v13 = (volatile int32_t)(uint32_t)(uintptr_t)&off_2092188;
   v14 = v62;
   v15 = v62 == nullptr;
   *((uint32_t *)v13 + 3) = v6;
@@ -220,7 +220,7 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   if ( (uint8_t)boost::thread::start_thread_noexcept((boost::thread *)&v61) == 0 )
   {
     sub_1235D60(&v63, 11, "boost::thread_resource_error");
-    v63 = off_2049568;
+    v63 = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v18 = v62;
@@ -542,7 +542,7 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
   v4 = operator new(0x80u);
   *(uint32_t *)(v4 + 4) = 0;
   *(uint32_t *)(v4 + 8) = 0;
-  *(uint32_t *)v4 = off_20A9450;
+  *(uint32_t *)v4 = (uint32_t)(uintptr_t)&off_20A9450;
   *(uint32_t *)(v4 + 12) = 0;
   *(uint32_t *)(v4 + 16) = 0;
   *(uint32_t *)(v4 + 20) = 0;
@@ -627,7 +627,7 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
   *(uint32_t *)(v4 + 68) = v4 + 60;
   *(uint32_t *)(v4 + 72) = v4 + 60;
   *(uint32_t *)(v4 + 116) = v30;
-  *(uint32_t *)v4 = off_2092320;
+  *(uint32_t *)v4 = (uint32_t)(uintptr_t)&off_2092320;
   *(uint32_t *)(v4 + 120) = v31;
   *(uint32_t *)(v4 + 124) = v29;
   *(uint8_t *)(v4 + 48) = 0;
@@ -653,7 +653,7 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
   v11 = (uint32_t *)operator new(0x10u);
   v11[1] = 1;
   v11[2] = 1;
-  *v11 = off_2092348;
+  *v11 = (uint32_t)(uintptr_t)&off_2092348;
   v11[3] = v4;
   v12 = v39;
   v39 = v11;
@@ -699,7 +699,7 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
     v46[2] = 11;
     v46[3] = v21;
     v46[4] = &unk_213B814;
-    v46[0] = off_2049568;
+    v46[0] = (uint32_t)(uintptr_t)&off_2049568;
     std::terminate();
   }
   v16 = v38;

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_StoreItemLegacyArray.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_150a0b0(void);
+
 // ----------------------------------------------------------------------------
 // Function: iap::StoreItemLegacyArray::KeepItem  (binary VA: 0x1509fc0)
 // Original: iap::StoreItemLegacyArray::KeepItem
@@ -52,48 +57,7 @@ glwebtools::Self * iap::StoreItemLegacyArray::read(int (***a1)(uint32_t, uint8_t
 // ----------------------------------------------------------------------------
 void iap::StoreItemLegacyArray::Destroy(iap::StoreItemLegacyArray::Self *self)
 {
-  int v1;
-  int *v2;
-  int *v3;
-  int v4;
-  typedef int *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (31u + sizeof(_g4_t_v7)) > _g4_s2 ? (31u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 31u);
-
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2096160);
-  v1 = *((uint32_t *)self + 4);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v6 = &v7;
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
-  }
-  v2 = *((int **)self + 2);
-  v3 = *((int **)self + 1);
-  if ( v2 != v3 )
-  {
-    do
-    {
-      v4 = *v3;
-      v5 = v3;
-      v3 += 36;
-      (*(void (**)(int *, char *))(v4 + 8))(v5, v6);
-    }
-    while ( v2 != v3 );
-    v3 = *((int **)self + 1);
-  }
-  if ( v3 != nullptr )
-    sub_4EBEE0((int)(uintptr_t)(v3));
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_150a0b0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -140,7 +104,7 @@ iap::StoreItemLegacyArray::Self * iap::StoreItemLegacyArray::Construct(iap::Stor
 // ----------------------------------------------------------------------------
 int iap::StoreItemLegacyArray::GetItemCount(iap::StoreItemLegacyArray::Self *self)
 {
-  return 954437177 * ((*((uint32_t *)self + 2) - *((uint32_t *)self + 1)) >> 4);
+  return 954437177 * (((int32_t)(*((uint32_t *)self + 2) - *((uint32_t *)self + 1))) >> 4);
 }
 
 // ----------------------------------------------------------------------------
@@ -154,7 +118,7 @@ int iap::StoreItemLegacyArray::GetItem(iap::StoreItemLegacyArray::Self *self, un
 
   v2 = *((uint32_t *)self + 1);
   result = 0;
-  if ( a2 < 954437177 * ((*((uint32_t *)self + 2) - v2) >> 4) )
+  if ( a2 < 954437177 * (((int32_t)(*((uint32_t *)self + 2) - v2)) >> 4) )
     return v2 + 144 * a2;
   return result;
 }
@@ -175,7 +139,7 @@ int iap::StoreItemLegacyArray::GetItem(iap::StoreItemLegacyArray::Self *self, ch
     return 0;
   v2 = *((uint32_t *)self + 1);
   result = 0;
-  if ( 954437177 * ((*((uint32_t *)self + 2) - v2) >> 4) != 0 )
+  if ( 954437177 * (((int32_t)(*((uint32_t *)self + 2) - v2)) >> 4) != 0 )
   {
     v4 = 0;
     v5 = 0;
@@ -187,7 +151,7 @@ int iap::StoreItemLegacyArray::GetItem(iap::StoreItemLegacyArray::Self *self, ch
       v2 = *((uint32_t *)self + 1);
       ++v5;
       v4 += 144;
-      if ( v5 >= 954437177 * ((*((uint32_t *)self + 2) - v2) >> 4) )
+      if ( v5 >= 954437177 * (((int32_t)(*((uint32_t *)self + 2) - v2)) >> 4) )
         return 0;
     }
     return v4 + *((uint32_t *)self + 1);
@@ -527,16 +491,16 @@ unsigned int iap::StoreItemLegacyArray::read(iap::StoreItemLegacyArray::Self *se
         if ( v9 == *((iap::StoreItemLegacy::Self **)v6 + 3) )
         {
           v35 = 144;
-          v12 = 954437177 * (((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1)) >> 4);
+          v12 = 954437177 * (((int32_t)((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1))) >> 4);
           if ( v12 != 0 )
           {
             if ( v12 > 2 * v12 || 1908874354 * (((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1)) >> 4) > (unsigned int)(uintptr_t)(&unk_1C71C71) )
               v35 = -112;
             else
-              v35 = 32 * (((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1)) >> 4);
+              v35 = 32 * (((int32_t)((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1))) >> 4);
           }
           v25 = *((iap::StoreItemLegacy::Self **)v6 + 2);
-          v26 = 954437177 * (((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1)) >> 4);
+          v26 = 954437177 * (((int32_t)((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1))) >> 4);
           v33 = (iap::StoreItemLegacy::Self *)sub_4EBE70(v35, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
           v13 = v25;
           v31 = (iap::StoreItemLegacy::Self *)((char *)v33 + 144);

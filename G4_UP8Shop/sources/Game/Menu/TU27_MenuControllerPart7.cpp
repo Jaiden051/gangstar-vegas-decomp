@@ -142,7 +142,7 @@ int sub_C010A0(int a1, int a2, int a3)
       if ( v11 >= 0 && v11 < (unsigned int)(-1431655765 * ((dword_20DE704 - dword_20DE700) >> 2)) )
         break;
 LABEL_7:
-      if ( *(uint32_t *)(a1 + 72) <= result )
+      if ( (int32_t)*(uint32_t *)(a1 + 72) <= result )
         v9 = 0;
       *(uint32_t *)(*(uint32_t *)(a2 + 464) + v9) = v10;
 LABEL_10:
@@ -187,7 +187,7 @@ void sub_C011B0(int a1, int a2, uint32_t *a3, int *a4)
       if ( v9 >= 0 && v9 < (unsigned int)(-1431655765 * ((dword_20DE704 - dword_20DE700) >> 2)) )
         break;
 LABEL_4:
-      if ( v6 >= *(uint32_t *)(a1 + 72) )
+      if ( v6 >= (int32_t)*(uint32_t *)(a1 + 72) )
         v7 = 0;
       *(uint32_t *)(*a3 + v7) = v8;
 LABEL_7:
@@ -212,7 +212,7 @@ int sub_C01270(int a1, uint32_t *a2, int a3, uint32_t *a4, int a5)
   int result;
 
   result = 0;
-  if ( a3 >= 0 && a3 < *(uint32_t *)(a1 + 72) )
+  if ( a3 >= 0 && a3 < (int32_t)*(uint32_t *)(a1 + 72) )
     result = 4 * a3;
   *(uint32_t *)(*a2 + result) = *(uint32_t *)(*a4 + 4 * a5);
   return result;
@@ -358,7 +358,7 @@ LABEL_22:
       if ( v11 >= 0 && v11 < (unsigned int)(-1431655765 * ((dword_20DE704 - dword_20DE700) >> 2)) )
         break;
 LABEL_11:
-      if ( *(uint32_t *)(a1 + 72) <= v8 )
+      if ( (int32_t)*(uint32_t *)(a1 + 72) <= v8 )
         v9 = 0;
       *(uint32_t *)(*v19 + v9) = v10;
 LABEL_14:
@@ -433,7 +433,7 @@ LABEL_6:
       if ( v10 == -3 )
         goto LABEL_10;
     }
-    if ( *(uint32_t *)(a1 + 72) <= v8 )
+    if ( (int32_t)*(uint32_t *)(a1 + 72) <= v8 )
       v9 = 0;
     *(uint32_t *)(*v6 + v9) = v10;
 LABEL_10:
@@ -460,7 +460,7 @@ LABEL_18:
       if ( v18 >= 0 && v18 < (unsigned int)(-1431655765 * ((dword_20DE704 - dword_20DE700) >> 2)) )
         break;
 LABEL_21:
-      if ( *(uint32_t *)(a1 + 72) <= result )
+      if ( (int32_t)*(uint32_t *)(a1 + 72) <= result )
         v13 = 0;
       *(uint32_t *)(*v6 + v13) = v14;
 LABEL_24:
@@ -532,7 +532,7 @@ bool sub_C018D0(int a1)
   {
     result = true;
     v2 = dword_20DE710 + 16 * a1;
-    if ( a1 >= (dword_20DE714 - dword_20DE710) >> 4 )
+    if ( a1 >= (int32_t)((dword_20DE714 - dword_20DE710) >> 4) )
       v2 = dword_20DE710;
     if ( *(uint32_t *)(v2 + 4) != 6 )
       return *(uint32_t *)(v2 + 4) == 8;
@@ -554,7 +554,7 @@ bool sub_C01940(int a1)
   {
     result = true;
     v2 = dword_20DE710 + 16 * a1;
-    if ( a1 >= (dword_20DE714 - dword_20DE710) >> 4 )
+    if ( a1 >= (int32_t)((dword_20DE714 - dword_20DE710) >> 4) )
       v2 = dword_20DE710;
     if ( *(uint32_t *)(v2 + 4) != 7 )
       return *(uint32_t *)(v2 + 4) == 8;
@@ -635,7 +635,7 @@ bool sub_C01AB0(int a1)
   if ( a1 >= 0 )
   {
     v2 = dword_20DE710;
-    if ( a1 < (dword_20DE714 - dword_20DE710) >> 4 )
+    if ( a1 < (int32_t)((dword_20DE714 - dword_20DE710) >> 4) )
       v2 = dword_20DE710 + 16 * a1;
     return *(uint32_t *)(v2 + 4) == 5;
   }
@@ -655,7 +655,7 @@ bool sub_C01B00(int a1)
   if ( a1 >= 0 )
   {
     v2 = dword_20DE710;
-    if ( a1 < (dword_20DE714 - dword_20DE710) >> 4 )
+    if ( a1 < (int32_t)((dword_20DE714 - dword_20DE710) >> 4) )
       v2 = dword_20DE710 + 16 * a1;
     return *(uint32_t *)(v2 + 4) == 4;
   }
@@ -890,7 +890,7 @@ int sub_C01E90(int a1)
   int result;
 
   result = dword_20DE710;
-  if ( a1 >= 0 && a1 < (dword_20DE714 - dword_20DE710) >> 4 )
+  if ( a1 >= 0 && a1 < (int32_t)((dword_20DE714 - dword_20DE710) >> 4) )
     return 16 * a1 + dword_20DE710;
   return result;
 }

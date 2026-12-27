@@ -260,7 +260,7 @@ LABEL_23:
 LABEL_3:
   isFunction = gameswf::ASValue::isFunction((gameswf::ASValue::Self *)v36);
   v5 = nullptr;
-  if ( isFunction != 0 && *(uint32_t *)(v1 + 16) > v33 )
+  if ( isFunction != 0 && (int32_t)*(uint32_t *)(v1 + 16) > v33 )
   {
     v6 = *(uint32_t *)(v1 + 20) - v33;
     v7 = **(uint32_t **)(v1 + 12);
@@ -442,7 +442,7 @@ LABEL_32:
         v25 = *(uint32_t *)(v58 + 12);
         while ( v25 != 0 )
         {
-          if ( v23 > *(uint32_t *)(v25 + 4) )
+          if ( v23 > (int32_t)*(uint32_t *)(v25 + 4) )
             break;
           *(uint8_t *)(v25 + 24 * v23 + 21) = v62 | v24 & *(uint8_t *)(v25 + 24 * v23 + 21);
           result = (int)(uintptr_t)(v56);
@@ -607,7 +607,7 @@ LABEL_18:
                 result = *(uint32_t *)(v58 + 12);
                 if ( result == 0 )
                   goto LABEL_62;
-                if ( *(uint32_t *)(result + 4) < v38 )
+                if ( (int32_t)*(uint32_t *)(result + 4) < v38 )
                 {
 LABEL_87:
                   v15 = *v61;

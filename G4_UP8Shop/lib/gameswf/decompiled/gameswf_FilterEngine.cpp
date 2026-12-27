@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_FilterEngine.h"
 
+// recovered bodies (sources/Recovered)
+
+// recovered bodies (sources/Recovered)
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::FilterEngine::displayCached  (binary VA: 0x1095650)
 // Original: gameswf::FilterEngine::displayCached
@@ -123,7 +127,7 @@ int gameswf::FilterEngine::displayCached(gameswf::FilterEngine::Self *self, game
           v24[0] = 0.0;
           v24[2] = 0.0;
           v11 = *((uint32_t *)self + 13);
-          v12 = (v32 - *((uint32_t *)self + 4)) >> 4;
+          v12 = ((int32_t)(v32 - *((uint32_t *)self + 4))) >> 4;
           v13 = (float)*(int *)(v11 + 16);
           v14 = *(int *)(v11 + 16) >> 4;
           v24[1] = v29 - v28;
@@ -354,7 +358,7 @@ void gameswf::FilterEngine::collectFilteredCharacters(gameswf::FilterEngine::Sel
         v9 = *(gameswf::Character::Self **)(*((uint32_t *)a2 + 53) + 4 * v2++);
         gameswf::FilterEngine::collectFilteredCharacters(self, v9);
       }
-      while ( v2 < *((uint32_t *)a2 + 54) );
+      while ( v2 < (int32_t)(*((uint32_t *)a2 + 54)) );
     }
   }
 }
@@ -418,7 +422,7 @@ char * gameswf::FilterEngine::copy(uint32_t *a1, uint32_t *a2)
       src += v8;
       dest += v9;
     }
-    while ( v7[4] > v5 );
+    while ( (int32_t)v7[4] > v5 );
   }
   return result;
 }

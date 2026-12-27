@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_ASLoader.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_115e3d0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASLoader::init  (binary VA: 0x114d600)
 // Original: gameswf::ASLoader::init
@@ -39,7 +44,7 @@ uint32_t * gameswf::ASLoader::clearRefs(gameswf::RefCounted::Self **self, int a2
   {
     (*(void (**)(uint32_t, int))(*result + 72))((uint32_t)(uintptr_t)(*(self + 71)), a2);
     result = (uint32_t *)(*(self + 71));
-    if ( a2 > result[5] )
+    if ( a2 > (int32_t)result[5] )
     {
       result = (uint32_t *)gameswf::RefCounted::dropRef(*(self + 71));
       *(self + 71) = nullptr;
@@ -772,127 +777,7 @@ gameswf::ASLoader::Self * gameswf::ASLoader::newOp(gameswf::ASLoader::Self *self
 // ----------------------------------------------------------------------------
 int gameswf::ASLoader::loadComplete(gameswf::RefCounted::Self **a1, uint32_t *a2)
 {
-  gameswf::RefCounted::Self *Object;
-  gameswf::RefCounted::Self *v3;
-  gameswf::RefCounted::Self *v4;
-  gameswf::RefCounted::Self *v5;
-  gameswf::BitmapInfo::Self *v6;
-  gameswf::Character::Self *v7;
-  gameswf::RefCounted::Self *v8;
-  int Event;
-  typedef gameswf::Self *_g4_t_WeakProxy;
-  typedef uint32_t *_g4_t_v12;
-  typedef void (*_g4_t_v13)(gameswf::RefCounted::Self *, int);
-  typedef uint8_t _g4_t_v14[20];
-  typedef uint8_t _g4_t_v15[20];
-  typedef uint8_t _g4_t_v16[20];
-  typedef uint8_t _g4_t_v17[20];
-  typedef uint8_t _g4_t_v18[16];
-  typedef uint8_t _g4_t_v19[36];
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[48];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (8u + sizeof(_g4_t_WeakProxy)) > _g4_s0 ? (8u + sizeof(_g4_t_WeakProxy)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v12)) > _g4_s1 ? (20u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v14)) > _g4_s3 ? (48u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (68u + sizeof(_g4_t_v15)) > _g4_s4 ? (68u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (88u + sizeof(_g4_t_v16)) > _g4_s5 ? (88u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (108u + sizeof(_g4_t_v17)) > _g4_s6 ? (108u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (128u + sizeof(_g4_t_v18)) > _g4_s7 ? (128u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (148u + sizeof(_g4_t_v19)) > _g4_s8 ? (148u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (184u + sizeof(_g4_t_v20)) > _g4_s9 ? (184u + sizeof(_g4_t_v20)) : _g4_s9,
-    _g4_s11 = (192u + sizeof(_g4_t_v21)) > _g4_s10 ? (192u + sizeof(_g4_t_v21)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_WeakProxy &WeakProxy = *reinterpret_cast<_g4_t_WeakProxy *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 68u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 88u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 108u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 128u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 148u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 184u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 192u);
-
-  if ( *a2 != 0 )
-  {
-    if ( a1[68] != nullptr )
-    {
-      gameswf::RefCounted::dropRef(a1[68]);
-      a1[68] = nullptr;
-    }
-    sub_776320((gameswf::String::Self *)v15, (gameswf::Self *)"Bitmap");
-    sub_776320((gameswf::String::Self *)v14, (gameswf::Self *)"flash.display");
-    Object = (gameswf::RefCounted::Self *)gameswf::ASClassManager::createObject(
-                                      (gameswf::RefCounted::Self *)((char *)a1[4] + 236),
-                                      (const gameswf::String::Self *)v14,
-                                      (const gameswf::String::Self *)v15);
-    v3 = Object;
-    if ( Object != nullptr
-      && G4_VCALL<uint8_t>(Object, 8, 64) != 0 )
-    {
-      gameswf::RefCounted::addRef(v3);
-    }
-    else
-    {
-      v3 = nullptr;
-    }
-    sub_59CE50((int)(uintptr_t)(v14));
-    sub_59CE50((int)(uintptr_t)(v15));
-    sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"BitmapData");
-    sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"flash.display");
-    v4 = (gameswf::RefCounted::Self *)gameswf::ASClassManager::createObject(
-                                  (gameswf::RefCounted::Self *)((char *)a1[4] + 236),
-                                  (const gameswf::String::Self *)v16,
-                                  (const gameswf::String::Self *)v17);
-    v5 = v4;
-    if ( v4 != nullptr && G4_VCALL<uint8_t>(v4, 8, 65) != 0 )
-      gameswf::RefCounted::addRef(v5);
-    else
-      v5 = nullptr;
-    sub_59CE50((int)(uintptr_t)(v16));
-    sub_59CE50((int)(uintptr_t)(v17));
-    (*(void (**)(uint8_t *, uint32_t *, uint32_t *))(*gameswf::s_render_handler + 12))(
-      v19,
-      (uint32_t *)(gameswf::s_render_handler),
-      a2);
-    // x86 0x115e576: s_render_handler->vtbl[8](s_render_handler, &image)
-    v6 = (gameswf::BitmapInfo::Self *)(*(int (**)(uint32_t *, uint8_t *))(*gameswf::s_render_handler + 8))(
-      (uint32_t *)(gameswf::s_render_handler),
-      v19);
-    gameswf::ASBitmapData::setBitmapInfo(v5, v6);
-    gameswf::ASBitmap::setBitmapData(v3, v5);
-    a1[70] = v3;
-    if ( v3 != nullptr )
-      WeakProxy = (gameswf::Self *)gameswf::RefCounted::getWeakProxy(v3);
-    else
-      WeakProxy = nullptr;
-    sub_7E5ED0(a1 + 69, WeakProxy);
-    v7 = (gameswf::Character::Self *)(a1[70]);
-    if ( v7 != nullptr && *((uint8_t *)a1[69] + 2) == 0 )
-    {
-      sub_7E5ED0(a1 + 69, nullptr);
-      a1[70] = nullptr;
-      v7 = nullptr;
-    }
-    gameswf::ASDisplayObjectContainer::addChild((gameswf::ASDisplayObjectContainer::Self *)a1, v7);
-    sub_59CE50((int)(uintptr_t)(v21));
-    sub_5ED480(&v20);
-    if ( v5 != nullptr )
-      gameswf::RefCounted::dropRef(v5);
-    if ( v3 != nullptr )
-      gameswf::RefCounted::dropRef(v3);
-  }
-  v8 = a1[71];
-  v13 = *(void (**)(gameswf::RefCounted::Self *, int))(*(uint32_t *)v8 + 104);
-  sub_776320((gameswf::String::Self *)v18, (gameswf::Self *)"complete");
-  Event = gameswf::AS3Engine::getEvent((gameswf::RefCounted::Self *)((char *)a1[4] + 236), (const gameswf::String::Self *)v18);
-  v13(v8, Event);
-  return sub_59CE50((int)(uintptr_t)(v18));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_115e3d0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

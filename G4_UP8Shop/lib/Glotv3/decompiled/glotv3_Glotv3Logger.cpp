@@ -367,7 +367,7 @@ int glotv3::Glotv3Logger::WriteLog(uint32_t *a1)
     v71 = v6;
     g4_std::string::assign_str(v61, &v71);
     v8 = v71 - 3;
-    if ( v71 - 3 != dword_213B808 && __sync_fetch_and_add(v71 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v71 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v71 - 1, 0xFFFFFFFF) <= 0 )
       goto LABEL_57;
     goto LABEL_12;
   }
@@ -411,7 +411,7 @@ LABEL_11:
   v70 = v6;
   g4_std::string::assign_str(v61, &v70);
   v8 = v70 - 3;
-  if ( v70 - 3 != dword_213B808 && __sync_fetch_and_add(v70 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v70 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v70 - 1, 0xFFFFFFFF) <= 0 )
 LABEL_57:
     g4_std::string::Rep::M_destroy(v8);
 LABEL_12:
@@ -475,7 +475,7 @@ LABEL_12:
     v73 = v15;
     g4_std::string::assign_str(v62, &v73);
     v16 = v73 - 3;
-    if ( v73 - 3 != dword_213B808 && __sync_fetch_and_add(v73 - 1, 0xFFFFFFFF) <= 0 )
+    if ( v73 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v73 - 1, 0xFFFFFFFF) <= 0 )
       goto LABEL_66;
     goto LABEL_25;
   }
@@ -519,7 +519,7 @@ LABEL_64:
   v72 = v15;
   g4_std::string::assign_str(v62, &v72);
   v16 = v72 - 3;
-  if ( v72 - 3 != dword_213B808 && __sync_fetch_and_add(v72 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v72 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v72 - 1, 0xFFFFFFFF) <= 0 )
 LABEL_66:
     g4_std::string::Rep::M_destroy(v16);
 LABEL_25:
@@ -619,7 +619,7 @@ LABEL_73:
         v74 = v20;
         g4_std::string::assign_str(v66, &v74);
         v21 = v74 - 3;
-        if ( v74 - 3 != dword_213B808 && __sync_fetch_and_add(v74 - 1, 0xFFFFFFFF) <= 0 )
+        if ( v74 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v74 - 1, 0xFFFFFFFF) <= 0 )
           goto LABEL_75;
         goto LABEL_40;
       }
@@ -667,7 +667,7 @@ LABEL_39:
   v75 = v20;
   g4_std::string::assign_str(v66, &v75);
   v21 = v75 - 3;
-  if ( v75 - 3 != dword_213B808 && __sync_fetch_and_add(v75 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v75 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v75 - 1, 0xFFFFFFFF) <= 0 )
 LABEL_75:
     g4_std::string::Rep::M_destroy(v21);
 LABEL_40:
@@ -720,7 +720,7 @@ LABEL_99:
   v78 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v79[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   v27 = v86 - 3;
-  if ( v86 - 3 != dword_213B808 && __sync_fetch_and_add(v86 - 1, 0xFFFFFFFF) <= 0 )
+  if ( v86 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v86 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v27);
   v79[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
   sub_1902180(v84);

@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpTriSamp.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad42a0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1ad42a0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpTriSampledHeightFieldCollection::staticClass  (binary VA: 0x1ad3cb0)
 // Original: hkpTriSampledHeightFieldCollection::staticClass
@@ -149,31 +156,7 @@ void hkpTriSampledHeightFieldCollection::Destroy_ea1ad4230(hkpTriSampledHeightFi
 // ----------------------------------------------------------------------------
 void hkpTriSampledHeightFieldCollection::Construct(hkpTriSampledHeightFieldCollection::Self *self, const hkpSampledHeightFieldShape::Self *a2, float a3)
 {
-  int v3;
-  int32_t v4; // kr00_4
-
-  hkpShapeCollection::Construct((int)(uintptr_t)(self), 6, 2);
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_20B1AD8);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1A68);
-  *((uint32_t *)self + 10) = 0;
-  *((uint32_t *)self + 11) = 0x80000000;
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 12) = 0;
-  *((float *)self + 8) = a3;
-  *((uint32_t *)self + 13) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
-  if ( *((uint16_t *)a2 + 3) != 0 )
-  {
-    do
-    {
-      v4 = *((uint32_t *)a2 + 1);
-      HIWORD(v3) = HIWORD(v4);
-      LOWORD(v3) = 0;
-    }
-    while ( v4 != __sync_val_compare_and_swap((volatile int32_t *)a2 + 1, v4, v3 | (uint16_t)(v4 + 1)) );
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1ad42a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
 }
 
 

@@ -163,6 +163,8 @@ static inline __m128i _mm_load_si128(const void *p) { return _mm_loadu_si128(p);
 static inline void _mm_storeu_si128(void *p, __m128i a) { memcpy(p, &a, 16); }
 static inline void _mm_store_si128(void *p, __m128i a) { memcpy(p, &a, 16); }
 static inline __m128i _mm_loadl_epi64(const void *p) { __m128i r = {{0}}; memcpy(&r, p, 8); return r; }
+static inline __m128 _mm_loadh_ps(const void *p) { __m128 r; memcpy(&r, (const char *)p - 8, 16); return r; } // Hex-Rays' one-arg form of the pair movlps [p-8] / movhps [p]
+static inline __m128 _mm_loadl_ps(const void *p) { __m128 r = {{0}}; memcpy(&r, p, 8); return r; } // one-arg form as Hex-Rays prints it
 static inline void _mm_storel_epi64(void *p, __m128i a) { memcpy(p, &a, 8); }
 static inline __m128d _mm_loadl_pd(__m128d a, const double *p) { a.m128d_f64[0] = *p; return a; }
 static inline __m128d _mm_loadh_pd(__m128d a, const double *p) { a.m128d_f64[1] = *p; return a; }
@@ -186,6 +188,7 @@ static inline __m128i g4r_shuffle_epi32(__m128i a, int m) { __m128i r; for (int 
 static inline __m128d g4r_shuffle_pd(__m128d a, __m128d b, int m) { __m128d r; r.m128d_f64[0] = a.m128d_f64[m & 1]; r.m128d_f64[1] = b.m128d_f64[(m >> 1) & 1]; return r; }
 #define _mm_shuffle_pd(a, b, m) g4r_shuffle_pd((a), (b), (m))
 static inline __m128i _mm_srli_epi64(__m128i a, int n) { for (int i = 0; i < 2; ++i) a.m128i_u64[i] = n > 63 ? 0 : a.m128i_u64[i] >> n; return a; }
+static inline __m128i _mm_mul_epu32(__m128i a, __m128i b) { for (int i = 0; i < 2; ++i) a.m128i_u64[i] = (uint64_t)a.m128i_u32[2 * i] * b.m128i_u32[2 * i]; return a; }
 static inline __m128i _mm_slli_epi64(__m128i a, int n) { for (int i = 0; i < 2; ++i) a.m128i_u64[i] = n > 63 ? 0 : a.m128i_u64[i] << n; return a; }
 static inline __m128i _mm_srli_epi32(__m128i a, int n) { for (int i = 0; i < 4; ++i) a.m128i_u32[i] = n > 31 ? 0 : a.m128i_u32[i] >> n; return a; }
 static inline __m128i _mm_slli_epi32(__m128i a, int n) { for (int i = 0; i < 4; ++i) a.m128i_u32[i] = n > 31 ? 0 : a.m128i_u32[i] << n; return a; }
@@ -228,6 +231,7 @@ G4R_CAST(_mm_castpd_si128, __m128i, __m128d) G4R_CAST(_mm_castsi128_pd, __m128d,
     float g4r_f_ = (float)g4r_w_; memcpy(&g4r_d_, &g4r_f_, 4); \
   } else memcpy(&g4r_d_, &g4r_s_, sizeof(g4r_d_) < sizeof(g4r_s_) ? sizeof(g4r_d_) : sizeof(g4r_s_)); g4r_d_; })
 #define COERCE_UNSIGNED_INT(x) G4R_COERCE32(uint32_t, x)
+static inline uint64_t g4r_d2u(double d) { uint64_t u; memcpy(&u, &d, 8); return u; }
 #define COERCE_UNSIGNED_INT64(x) G4R_COERCE(uint64_t, x)
 #define COERCE_INT(x) G4R_COERCE32(int32_t, x)
 #define COERCE_INT64(x) G4R_COERCE(int64_t, x)

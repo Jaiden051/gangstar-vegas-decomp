@@ -625,7 +625,7 @@ LABEL_186:
           {
             v110 = 2;
             if ( *(int *)(v142 + 48) <= 0 )
-              v110 = 2 * (*(uint32_t *)(v142 + 60) > 0) + 1;
+              v110 = 2 * ((int32_t)*(uint32_t *)(v142 + 60) > 0) + 1;
           }
           BYTE1(v258) = v110;
           v259 = *(float *)(v142 + 24);
@@ -719,7 +719,7 @@ LABEL_186:
         while ( 1 )
         {
           v64 = v208 + v62;
-          if ( *(uint32_t *)(v208 + v62) >= (int)(uintptr_t)(v46) )
+          if ( (int32_t)*(uint32_t *)(v208 + v62) >= (int)(uintptr_t)(v46) )
           {
             if ( *(hkpStaticCompoundShape::Self **)(v208 + v62) != v46 )
               goto LABEL_66;
@@ -787,7 +787,7 @@ LABEL_66:
         while ( 1 )
         {
           v80 = v208 + v78;
-          if ( *(uint32_t *)(v208 + v78) >= v77 )
+          if ( (int32_t)*(uint32_t *)(v208 + v78) >= v77 )
           {
             if ( *(uint32_t *)(v208 + v78) != v77 )
               goto LABEL_97;
@@ -996,7 +996,7 @@ LABEL_56:
     while ( 1 )
     {
       v72 = v208 + v70;
-      if ( *(uint32_t *)(v208 + v70) >= (int)(uintptr_t)(v69) )
+      if ( (int32_t)*(uint32_t *)(v208 + v70) >= (int)(uintptr_t)(v69) )
       {
         if ( *(hkpStaticCompoundShape::Self **)(v208 + v70) != v69 )
           goto LABEL_81;
@@ -1104,11 +1104,11 @@ LABEL_81:
       if ( (*(uint8_t *)(v23[8] + v171 + 12) & 0x10) != 0 )
         v26 = v121 & 0x6F | 0x10;
       *(uint32_t *)(v163 + 12) = v121 & 0xC0FFFF80 | v26 | 0x3F000000;
-      if ( v23[12] > v185 )
+      if ( (int32_t)v23[12] > v185 )
       {
         v170 = *(uint16_t *)(v23[11] + 2 * v185);
         v27 = v167 + 1;
-        if ( *((uint32_t *)v195 + 12) >= v167 + 1 )
+        if ( (int32_t)(*((uint32_t *)v195 + 12)) >= v167 + 1 )
           v27 = *((uint32_t *)v195 + 12);
         v28 = *((uint32_t *)v195 + 13) & 0x3FFFFFFF;
         if ( v28 < v27 )
@@ -1148,7 +1148,7 @@ LABEL_81:
 LABEL_36:
     v24 = ++v185;
   }
-  while ( v23[9] > v185 );
+  while ( (int32_t)v23[9] > v185 );
   v142 = 0;
   if ( v195 != nullptr )
   {

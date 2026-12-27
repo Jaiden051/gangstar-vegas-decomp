@@ -1,6 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "iap_Command.h"
 
+
+
+
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_153aff0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_153a940(void);
@@ -323,7 +334,7 @@ int iap::Command::ProcessEvent(iap::Command::Self *self, const iap::Event::Self 
             v5 = (*(int (**)(uint32_t *, uint8_t *))(v8[0] + 8))(v8, v7);
             if ( v5 >= 0 )
             {
-              if ( v8[1] < 0
+              if ( (int32_t)v8[1] < 0
                 || (v6 = *((uint32_t *)self + 5)) >= (unsigned int)iap::Rule::GetActionCount((iap::Command::Self *)((char *)self + 4)) )
               {
                 v5 = iap::Command::PushEvent(self, *(char **)(v3 + 16), *(char **)(v3 + 12));
@@ -427,75 +438,7 @@ int iap::Command::PopEvent(iap::Command::Self *self, iap::Event::Self *a2)
 namespace iap { namespace Command { int ExecuteAction(iap::Command::Self *self, char *a2); } }
 int iap::Command::ExecuteAction(iap::Command::Self *self, char *a2)
 {
-  char *ServiceName;
-  int Service;
-  int v4;
-  int RequestName;
-  int v6;
-  int v7;
-  uint32_t v18 = 0;
-  int dummy_alloc = 0;
-  alignas(8) uint32_t v19[7] = {};
-
-  iap::Rule::Action::Construct((iap::Rule::Action::Self *)v19);
-  if ( iap::Rule::GetAction(
-         (iap::Rule::Self *)((char *)self + 4),
-         *((unsigned int *)self + 5),
-         (iap::Rule::Action::Self *)v19) < 0 )
-  {
-    iap::Command::PushError(
-      self, a2, -2147483646, (char *)"[command] Invalid action requested for this rule.",
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    v7 = -2147483646;
-  }
-  else
-  {
-    ServiceName = (char *)(uintptr_t)iap::Rule::Action::GetServiceName((iap::Rule::Action::Self *)v19);
-    sub_193A910((int)(uintptr_t)&v18, ServiceName, (int)(uintptr_t)&dummy_alloc);
-    Service = iap::ServiceRegistry::GetService(*((int *)self + 6), (void **)&v18, (uint32_t *)self + 7);
-    sub_1938B70(&v18);
-    if ( Service < 0 )
-    {
-      iap::Command::PushError(
-        self, a2, Service, (char *)"[command] Invalid service requested for this action.",
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-      v7 = Service;
-    }
-    else
-    {
-      v4 = *((uint32_t *)self + 7);
-      if ( v4 != 0 )
-      {
-        int cmdId = *(int *)self;
-        int (*runReq)(uint32_t, int, char *, int, char *) =
-          *(int (**)(uint32_t, int, char *, int, char *))(*(uint32_t *)(uintptr_t)v4 + 24);
-        RequestName = iap::Rule::Action::GetRequestName((iap::Rule::Action::Self *)v19);
-        v6 = runReq(*((uint32_t *)self + 7), RequestName, a2, cmdId, (char *)self + 32);
-        if ( v6 < 0 )
-        {
-          iap::Command::PushError(
-            self, a2, v6, (char *)"[command] Failed to run request for this action.",
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-          v7 = v6;
-        }
-        else
-        {
-          ++*((uint32_t *)self + 5);
-          v7 = 0;
-        }
-      }
-      else
-      {
-        iap::Command::PushError(
-          self, a2, Service, (char *)"[command] Invalid service registered.",
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-        v7 = -2147483646;
-      }
-    }
-  }
-  sub_1938B70(&v19[1]);
-  sub_1938B70(&v19[0]);
-  return v7;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_153aff0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

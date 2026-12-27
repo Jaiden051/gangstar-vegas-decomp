@@ -162,7 +162,7 @@ void sub_821440(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
           v7 = true;
           if ( a2 == 2 )
           {
-            v7 = v4[177] >= 0;
+            v7 = (int32_t)v4[177] >= 0;
             v6 = v7;
           }
         }

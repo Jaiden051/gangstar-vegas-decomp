@@ -2889,7 +2889,7 @@ int sub_19C0AB0(int a1)
 {
   int (**v2)(uint32_t);
 
-  if ( dword_2141D04 == 0 || sk_num(dword_2141D04) <= *(uint32_t *)a1 )
+  if ( dword_2141D04 == 0 || (int32_t)(sk_num(dword_2141D04)) <= (int32_t)(*(uint32_t *)a1) )
     return *(uint32_t *)a1 ^ lh_strhash(*(char **)(a1 + 8));
   v2 = (int (**)(uint32_t))sk_value(dword_2141D04, *(uint32_t *)a1);
   return *(uint32_t *)a1 ^ (*v2)(*(uint32_t *)(a1 + 8));
@@ -2940,7 +2940,7 @@ int sub_19C0B90(int a1, int a2)
   result = *(uint32_t *)a1 - *(uint32_t *)a2;
   if ( *(uint32_t *)a1 == *(uint32_t *)a2 )
   {
-    if ( dword_2141D04 != 0 && sk_num(dword_2141D04) > *(uint32_t *)a1 )
+    if ( dword_2141D04 != 0 && (int32_t)(sk_num(dword_2141D04)) > (int32_t)(*(uint32_t *)a1) )
     {
       v3 = sk_value(dword_2141D04, *(uint32_t *)a1);
       return (*(int (**)(uint32_t, uint32_t))(v3 + 4))(*(uint32_t *)(a1 + 8), *(uint32_t *)(a2 + 8));
@@ -3263,7 +3263,7 @@ LABEL_10:
       return result;
     case 11:
     case 13:
-      return PKCS7_dataFinal(*a2, a4[1]) > 0;
+      return (int32_t)(PKCS7_dataFinal(*a2, a4[1])) > 0;
     case 12:
       goto LABEL_10;
     default:
@@ -3309,7 +3309,7 @@ int sub_19C8EB0(int a1, unsigned int a2)
     v3 = 0;
     if ( a1 != 0 )
     {
-      while ( v3 < sk_num(a1) )
+      while ( v3 < (int32_t)(sk_num(a1)) )
       {
         v4 = (int *)sk_value(a1, v3);
         if ( OBJ_cmp(*v4, (int)(uintptr_t)(v6)) == 0 )
@@ -3433,7 +3433,7 @@ int sub_19C91E0(int *a1, int a2, int a3, int a4, int a5)
   v7 = *a1;
   if ( v7 != 0 )
   {
-    while ( v5 < sk_num(v7) )
+    while ( v5 < (int32_t)(sk_num(v7)) )
     {
       v8 = (int *)sk_value(*a1, v5);
       v9 = (char)(uintptr_t)(v8);

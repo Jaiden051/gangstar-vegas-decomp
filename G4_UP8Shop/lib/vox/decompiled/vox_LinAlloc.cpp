@@ -43,7 +43,7 @@ vox::LinAlloc::Self * vox::LinAlloc::AddSize(vox::LinAlloc::Self *self, int a2, 
   vox::LinAlloc::Self *result;
 
   result = self;
-  if ( *((uint32_t *)self + 3) < a3 )
+  if ( (int32_t)(*((uint32_t *)self + 3)) < a3 )
     *((uint32_t *)self + 3) = a3;
   *((uint32_t *)self + 2) = a2 + ((*((uint32_t *)self + 2) - 1) | (a3 - 1)) + 1;
   return result;

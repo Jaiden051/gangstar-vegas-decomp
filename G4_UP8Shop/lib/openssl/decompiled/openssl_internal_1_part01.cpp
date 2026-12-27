@@ -1,6 +1,24 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_1_part01.h"
 
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1a23640(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_19f4920(void);
+extern "C" void g4r_19f7720(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_19e9e80(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_19e9e80(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_19e5920(void);
@@ -5862,7 +5880,7 @@ int sk_insert(int a1, int a2, int a3)
   {
     v4 = *(uint32_t *)a1;
     v5 = *(uint32_t *)(a1 + 12);
-    if ( v5 <= *(uint32_t *)a1 + 1 )
+    if ( v5 <= (int32_t)(*(uint32_t *)a1 + 1) )
     {
       v6 = CRYPTO_realloc(*(void **)(a1 + 4), 8 * v5, (int)(uintptr_t)(&unk_1B15112), 0);
       if ( v6 == nullptr )
@@ -6188,7 +6206,7 @@ int sub_19DCAD0(int a1, int a2, char a3)
     {
       v4 = OBJ_bsearch_ex((int)(uintptr_t)(v8), *(uint32_t *)(a1 + 4), *(uint32_t *)a1, 4, *(int (**)(int, int))(a1 + 16), a3);
       if ( v4 != 0 )
-        return (v4 - *(uint32_t *)(a1 + 4)) >> 2;
+        return ((int32_t)(v4 - *(uint32_t *)(a1 + 4))) >> 2;
     }
     return -1;
   }
@@ -8367,7 +8385,7 @@ LABEL_9:
               goto LABEL_12;
             }
             v23[0] = policy_cache_set_mapping(v1, v6);
-            if ( v23[0] > 0 )
+            if ( (int32_t)v23[0] > 0 )
             {
 LABEL_12:
               v7 = (int *)X509_get_ext_d2i(v1, 748, v23, 0);
@@ -10249,82 +10267,7 @@ int i2a_ACCESS_DESCRIPTION(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_19E9E80(int *a1, uint32_t *a2, int a3, int a4)
 {
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  int *v10;
-  int v11;
-  uint8_t *v12;
-  int v13;
-  int v14;
-  int j;
-  int v16;
-  int v17;
-  int i;
-
-  if ( sk_num((int)(uintptr_t)(a1)) > 0 )
-    BIO_printf(v5, v6, (int)(uintptr_t)(a2), "%*s%s:\n", a3, &unk_1B15112, a4);
-  for ( i = 0; i < sk_num((int)(uintptr_t)(a1)); ++i )
-  {
-    v7 = (uint32_t *)sk_value(a1, i);
-    BIO_printf(v8, v9, (int)(uintptr_t)(a2), "%*s", a3 + 2, &unk_1B15112);
-    if ( *(uint32_t *)*v7 == 7 )
-    {
-      v10 = *(int **)(*v7 + 4);
-      v11 = *v10;
-      v12 = (uint8_t *)v10[2];
-      BIO_puts(a2, (int)(uintptr_t)("IP:"));
-      if ( v11 == 8 )
-      {
-        BIO_printf(
-          v13,
-          v14,
-          (int)(uintptr_t)(a2),
-          "%d.%d.%d.%d/%d.%d.%d.%d",
-          *v12,
-          v12[1],
-          v12[2],
-          v12[3],
-          v12[4],
-          v12[5],
-          v12[6],
-          v12[7]);
-      }
-      else
-      {
-        if ( v11 == 32 )
-        {
-          for ( j = 1; ; ++j )
-          {
-            v16 = *v12;
-            v17 = v12[1];
-            v12 += 2;
-            BIO_printf(v17, v14, (int)(uintptr_t)(a2), "%X", v17 | (v16 << 8));
-            if ( j == 8 )
-            {
-              BIO_puts(a2, (int)(uintptr_t)("/"));
-            }
-            else
-            {
-              if ( j == 16 )
-                goto LABEL_5;
-              BIO_puts(a2, (int)(uintptr_t)(":"));
-            }
-          }
-        }
-        BIO_printf(v13, v14, (int)(uintptr_t)(a2), "IP Address:<invalid>");
-      }
-    }
-    else
-    {
-      GENERAL_NAME_print(a2, *v7);
-    }
-LABEL_5:
-    BIO_puts(a2, (int)(uintptr_t)(&a0[1]));
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19e9e80)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -10442,7 +10385,7 @@ LABEL_34:
           if ( *(uint32_t *)(v14 + 4) == 0 || (v3 = 17, i2d_X509_NAME(v14, nullptr) >= 0) )
           {
             v3 = 47;
-            if ( *(uint32_t *)(v14 + 16) <= *(uint32_t *)(v13 + 16) )
+            if ( (int32_t)*(uint32_t *)(v14 + 16) <= (int32_t)*(uint32_t *)(v13 + 16) )
               return memcmp(*(const void **)(v14 + 12), *(const void **)(v13 + 12), *(uint32_t *)(v14 + 16)) != 0
                    ? 0x2F
                    : 0;
@@ -13289,7 +13232,7 @@ LABEL_5:
     v6[4] = 0;
     if ( v7 != nullptr )
     {
-      if ( n <= v6[3] )
+      if ( n <= (int32_t)v6[3] )
       {
 LABEL_17:
         src = v4;
@@ -13978,7 +13921,7 @@ LABEL_60:
         }
         else if ( v37 != nullptr )
         {
-          if ( v37 == (uint32_t *)"E0EEEEEESD_RNS0_11SAtlasArrayEPNS_5video12IVideoDriverE" )
+          if ( v37 == (uint32_t *)0x200000 )
           {
             v19 = 25;
             v28 = OBJ_nid2ln(v18);
@@ -14346,521 +14289,7 @@ int UTF8_putc(uint8_t *a1, int a2, unsigned int a3)
 // ----------------------------------------------------------------------------
 int sub_19F4920(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7)
 {
-  uint8_t *v8;
-  uint8_t *v9;
-  int v10;
-  int v11;
-  int v12;
-  const char *v13;
-  void *v14;
-  void **v15;
-  int v16;
-  char *v18;
-  int v19;
-  int v20;
-  const char *v21;
-  int v22;
-  int v23;
-  uint8_t *v24;
-  uint8_t *v25;
-  int v26;
-  int v27;
-  uint8_t *v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int *v33;
-  char *v34;
-  int v35;
-  int v36;
-  char v37;
-  int v38;
-  int v39;
-  const char *v40;
-  void **v41;
-  int v42;
-  void *v43;
-  int v44;
-  const char *v45;
-  void **v46;
-  int v47;
-  int v48;
-  const char *v49;
-  int v50;
-  const char *v51;
-  int v52;
-  int v53;
-  int v54;
-  typedef uint32_t *_g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef signed int _g4_t_v57;
-  typedef void **_g4_t_v58;
-  typedef void **_g4_t_v59;
-  typedef void **_g4_t_v60;
-  typedef int _g4_t_object;
-  typedef int _g4_t_v62;
-  typedef char *_g4_t_v64;
-  typedef int *_g4_t_v65;
-  typedef uint8_t *_g4_t_v66;
-  typedef char _g4_t_v67;
-  typedef unsigned int _g4_t_v68;
-  typedef signed int _g4_t_v69;
-  typedef uint8_t *_g4_t_v70;
-  typedef char *_g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef int _g4_t_v74;
-  typedef void *_g4_t_v75;
-  typedef uint8_t _g4_t_v76[156];
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (0u + sizeof(_g4_t_v55)) > _g4_s0 ? (0u + sizeof(_g4_t_v55)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v56)) > _g4_s1 ? (8u + sizeof(_g4_t_v56)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v57)) > _g4_s2 ? (12u + sizeof(_g4_t_v57)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v58)) > _g4_s3 ? (40u + sizeof(_g4_t_v58)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v59)) > _g4_s4 ? (40u + sizeof(_g4_t_v59)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v60)) > _g4_s5 ? (40u + sizeof(_g4_t_v60)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_object)) > _g4_s6 ? (44u + sizeof(_g4_t_object)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v62)) > _g4_s7 ? (48u + sizeof(_g4_t_v62)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v64)) > _g4_s8 ? (56u + sizeof(_g4_t_v64)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v65)) > _g4_s9 ? (56u + sizeof(_g4_t_v65)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v66)) > _g4_s10 ? (56u + sizeof(_g4_t_v66)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v67)) > _g4_s11 ? (60u + sizeof(_g4_t_v67)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v68)) > _g4_s12 ? (64u + sizeof(_g4_t_v68)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v69)) > _g4_s13 ? (68u + sizeof(_g4_t_v69)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v70)) > _g4_s14 ? (88u + sizeof(_g4_t_v70)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v71)) > _g4_s15 ? (92u + sizeof(_g4_t_v71)) : _g4_s15,
-    _g4_s17 = (96u + sizeof(_g4_t_v72)) > _g4_s16 ? (96u + sizeof(_g4_t_v72)) : _g4_s16,
-    _g4_s18 = (100u + sizeof(_g4_t_v73)) > _g4_s17 ? (100u + sizeof(_g4_t_v73)) : _g4_s17,
-    _g4_s19 = (104u + sizeof(_g4_t_v74)) > _g4_s18 ? (104u + sizeof(_g4_t_v74)) : _g4_s18,
-    _g4_s20 = (108u + sizeof(_g4_t_v75)) > _g4_s19 ? (108u + sizeof(_g4_t_v75)) : _g4_s19,
-    _g4_s21 = (112u + sizeof(_g4_t_v76)) > _g4_s20 ? (112u + sizeof(_g4_t_v76)) : _g4_s20
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s21];
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 0u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 8u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 12u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 40u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 40u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 40u);
-  _g4_t_object &object = *reinterpret_cast<_g4_t_object *>(_g4_sf + 44u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 48u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 56u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 56u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 56u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 60u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 64u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 68u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 88u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 92u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 96u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 100u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 104u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 108u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 112u);
-
-  v8 = (uint8_t *)*a2;
-  v75 = nullptr;
-  v70 = v8;
-  v68 = (unsigned int)(uintptr_t)(&v8[a3]);
-  if ( v8 >= &v8[a3] )
-  {
-    v16 = 1;
-    goto LABEL_16;
-  }
-  while ( 1 )
-  {
-    object = ASN1_get_object(&v70, &v72, &v73, &v74, a3);
-    if ( (object & 0x80u) != 0 )
-    {
-      v55 = a1;
-      v15 = nullptr;
-      v16 = 0;
-      BIO_write(v55, (int)(uintptr_t)("Error in encoding\n"), 18);
-      v14 = v75;
-      goto LABEL_12;
-    }
-    v9 = v70;
-    if ( BIO_printf((int)(uintptr_t)(a2), (int)(uintptr_t)("%5ld:"), (int)(uintptr_t)(a1), "%5ld:", &v8[a4 - *a2]) <= 0 )
-      goto LABEL_11;
-    v11 = v9 - v8;
-    v64 = (char *)v11;
-    if ( object == 33 )
-    {
-      if ( BIO_printf(v11, a5, (int)(uintptr_t)(a1), "d=%-2d hl=%ld l=inf  ", a5, v11) <= 0 )
-        goto LABEL_11;
-    }
-    else if ( BIO_printf(v10, a5, (int)(uintptr_t)(a1), "d=%-2d hl=%ld l=%4ld ", a5, v11, v72) <= 0 )
-    {
-      goto LABEL_11;
-    }
-    v67 = v74;
-    v12 = 0;
-    if ( a6 != 0 )
-      v12 = a5;
-    v13 = "cons: ";
-    if ( (object & 0x20) == 0 )
-      v13 = "prim: ";
-    v69 = v73;
-    if ( BIO_write(a1, (int)(uintptr_t)(v13), 6) <= 5 )
-      goto LABEL_11;
-    BIO_indent(a1, v12, 128);
-    if ( (v67 & 0xC0) == 0xC0 )
-    {
-      v18 = "priv [ %d ] ";
-      v57 = v69;
-      goto LABEL_25;
-    }
-    if ( v67 < 0 )
-    {
-      v18 = "cont [ %d ]";
-      v57 = v69;
-      goto LABEL_25;
-    }
-    if ( (v67 & 0x40) != 0 )
-    {
-      v18 = "appl [ %d ]";
-      v57 = v69;
-      goto LABEL_25;
-    }
-    if ( v69 > 30 )
-    {
-      v18 = "<ASN1 %d>";
-      v57 = v69;
-LABEL_25:
-      BIO_snprintf(v76, 128, v18, v57);
-      v21 = (const char *)(v76);
-      goto LABEL_26;
-    }
-    v21 = ASN1_tag2str(v69);
-LABEL_26:
-    if ( BIO_printf(v19, v20, (int)(uintptr_t)(a1), "%-18s", v21) <= 0 )
-      goto LABEL_11;
-    v62 = a3 - (uint32_t)(uintptr_t)(v64);
-    if ( (object & 0x20) != 0 )
-    {
-      v25 = &v70[v72];
-      if ( BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) <= 0 )
-        goto LABEL_11;
-      v23 = v72;
-      if ( v62 < v72 )
-      {
-        v15 = nullptr;
-        BIO_printf(v26, v62, (int)(uintptr_t)(a1), "length is greater than %ld\n", v62);
-        v16 = 0;
-        v14 = v75;
-        goto LABEL_12;
-      }
-      if ( object != 33 || v72 != 0 )
-      {
-        while ( 1 )
-        {
-          v24 = v70;
-          if ( v25 <= v70 )
-            break;
-          if ( sub_19F4920(v23, &v70[a4 - *a2], a5 + 1, a6, a7) == 0 )
-            goto LABEL_11;
-          v23 = v72;
-        }
-      }
-      else
-      {
-        v28 = v70;
-        while ( 1 )
-        {
-          v29 = sub_19F4920(v68 - (uint32_t)(uintptr_t)(v28), &v28[a4 - *a2], a5 + 1, a6, a7);
-          if ( v29 == 0 )
-            goto LABEL_11;
-          if ( v29 == 2 )
-            break;
-          v28 = v70;
-          if ( v68 <= (unsigned int)(uintptr_t)(v70) )
-            goto LABEL_75;
-        }
-        v24 = v70;
-        v23 = v72;
-      }
-      goto LABEL_55;
-    }
-    if ( v74 == 0 )
-      break;
-    v70 += v72;
-    if ( BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) <= 0 )
-      goto LABEL_11;
-    v24 = v70;
-    v23 = v72;
-LABEL_55:
-    a3 = v62 - v23;
-    if ( v8 >= v24 || v68 <= (unsigned int)(uintptr_t)(v24) )
-    {
-LABEL_75:
-      v14 = v75;
-      v15 = nullptr;
-      v16 = 1;
-      goto LABEL_12;
-    }
-    v8 = v24;
-  }
-  if ( (unsigned int)(v73 - 19) <= 1 || v73 == 22 || v73 == 26 || v73 == 18 || v73 == 12 || v73 == 23 || v73 == 24 )
-  {
-    if ( BIO_write(a1, (int)(uintptr_t)(":"), 1) <= 0 )
-      goto LABEL_11;
-    if ( v72 > 0 )
-    {
-      v27 = BIO_write(a1, (int)(uintptr_t)(v70), v72);
-      if ( v27 != v72 )
-        goto LABEL_11;
-    }
-    goto LABEL_52;
-  }
-  switch ( v73 )
-  {
-    case 6:
-      v71 = (char *)(v8);
-      if ( d2i_ASN1_OBJECT((uint32_t **)&v75, (int *)&v71, (int)(uintptr_t)(&v64[v72])) != nullptr )
-      {
-        if ( BIO_write(a1, (int)(uintptr_t)(":"), 1) <= 0 )
-          goto LABEL_11;
-        i2a_ASN1_OBJECT(a1, (int)(uintptr_t)(v75));
-      }
-      else if ( BIO_write(a1, (int)(uintptr_t)(":BAD OBJECT"), 11) <= 0 )
-      {
-        goto LABEL_11;
-      }
-      goto LABEL_52;
-    case 1:
-      v71 = (char *)(v8);
-      v32 = d2i_ASN1_BOOLEAN(0, &v71, &v64[v72]);
-      if ( v32 < 0 && BIO_write(a1, (int)(uintptr_t)("Bad boolean\n"), 12) <= 0 )
-        goto LABEL_11;
-      BIO_printf(v30, v31, (int)(uintptr_t)(a1), (char *)&off_1B8E677, v32);
-      goto LABEL_52;
-    case 30:
-      goto LABEL_52;
-    default:
-      break;
-  }
-  if ( v73 != 4 )
-  {
-    if ( v73 == 2 )
-    {
-      v71 = (char *)(v8);
-      v41 = (void **)d2i_ASN1_INTEGER(nullptr, &v71, (int)(uintptr_t)(&v64[v72]));
-      if ( v41 == nullptr )
-      {
-        v56 = 11;
-        v51 = "BAD INTEGER";
-        goto LABEL_140;
-      }
-      v58 = v41;
-      v42 = BIO_write(a1, (int)(uintptr_t)(":"), 1);
-      v41 = v58;
-      if ( v42 <= 0 )
-        goto LABEL_11;
-      if ( v58[1] == (char *)&dword_100 + 2 )
-      {
-        v53 = BIO_write(a1, (int)(uintptr_t)("-"), 1);
-        v41 = v58;
-        if ( v53 <= 0 )
-          goto LABEL_11;
-      }
-      v43 = *v41;
-      v44 = 0;
-      v45 = "%02X";
-      if ( (int)(uintptr_t)(*v41) > 0 )
-      {
-        v66 = v8;
-        v46 = v41;
-        while ( BIO_printf((int)(uintptr_t)("%02X"), (int)(uintptr_t)(v45), (int)(uintptr_t)(a1), "%02X", *((uint8_t *)v46[2] + v44)) > 0 )
-        {
-          ++v44;
-          v43 = *v46;
-          if ( (int)(uintptr_t)(*v46) <= v44 )
-          {
-LABEL_113:
-            v41 = v46;
-            v8 = v66;
-            goto LABEL_114;
-          }
-        }
-        goto LABEL_11;
-      }
-LABEL_114:
-      if ( v43 == nullptr )
-      {
-        v56 = 2;
-        v51 = "00";
-        goto LABEL_140;
-      }
-    }
-    else
-    {
-      if ( v73 != 10 )
-      {
-        if ( a7 != 0 && v72 > 0 )
-        {
-          if ( BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) <= 0 )
-            goto LABEL_11;
-          v22 = v72;
-          if ( a7 != -1 && a7 <= v72 )
-            v22 = a7;
-          if ( (int)BIO_dump_indent(a1, v70, v22, 6) <= 0 )
-            goto LABEL_11;
-          goto LABEL_53;
-        }
-LABEL_52:
-        if ( BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) <= 0 )
-          goto LABEL_11;
-LABEL_53:
-        v23 = v72;
-        v24 = &v70[v72];
-        v70 += v72;
-        if ( v73 == 0 && v74 == 0 )
-        {
-          v14 = v75;
-          v15 = nullptr;
-          v16 = 2;
-          goto LABEL_12;
-        }
-        goto LABEL_55;
-      }
-      v71 = (char *)(v8);
-      v41 = (void **)d2i_ASN1_ENUMERATED(nullptr, &v71, (int)(uintptr_t)(&v64[v72]));
-      if ( v41 != nullptr )
-      {
-        v59 = v41;
-        v47 = BIO_write(a1, (int)(uintptr_t)(":"), 1);
-        v41 = v59;
-        if ( v47 <= 0 )
-          goto LABEL_11;
-        if ( v59[1] == (char *)&dword_108 + 2 )
-        {
-          v54 = BIO_write(a1, (int)(uintptr_t)("-"), 1);
-          v41 = v59;
-          if ( v54 <= 0 )
-            goto LABEL_11;
-        }
-        v43 = *v41;
-        v48 = 0;
-        v49 = "%02X";
-        if ( (int)(uintptr_t)(*v41) > 0 )
-        {
-          v66 = v8;
-          v46 = v41;
-          while ( BIO_printf((int)(uintptr_t)("%02X"), (int)(uintptr_t)(v49), (int)(uintptr_t)(a1), "%02X", *((uint8_t *)v46[2] + v48)) > 0 )
-          {
-            ++v48;
-            v43 = *v46;
-            if ( (int)(uintptr_t)(*v46) <= v48 )
-              goto LABEL_113;
-          }
-LABEL_11:
-          v14 = v75;
-          v15 = nullptr;
-          v16 = 0;
-          goto LABEL_12;
-        }
-        goto LABEL_114;
-      }
-      v56 = 11;
-      v51 = "BAD ENUMERATED";
-LABEL_140:
-      v60 = v41;
-      v52 = BIO_write(a1, (int)(uintptr_t)(v51), v56);
-      v41 = v60;
-      if ( v52 <= 0 )
-        goto LABEL_11;
-    }
-    ASN1_STRING_free(v41);
-    goto LABEL_52;
-  }
-  v71 = (char *)(v8);
-  v33 = (int *)d2i_ASN1_OCTET_STRING(nullptr, &v71, (int)(uintptr_t)(&v64[v72]));
-  v65 = v33;
-  if ( v33 == nullptr )
-    goto LABEL_52;
-  if ( *v33 <= 0 )
-    goto LABEL_136;
-  v34 = (char *)v33[2];
-  v71 = v34;
-  v35 = *v33;
-  if ( *v33 <= 0 )
-  {
-LABEL_134:
-    if ( BIO_write(a1, (int)(uintptr_t)(":"), 1) <= 0 || BIO_write(a1, (int)(uintptr_t)(v71), *v65) <= 0 )
-      goto LABEL_104;
-LABEL_136:
-    v39 = 0;
-    goto LABEL_130;
-  }
-  v36 = 0;
-  while ( 1 )
-  {
-    v37 = v34[v36];
-    if ( v37 != 10 && (uint8_t)v37 <= 0x1Fu )
-      break;
-    if ( (uint8_t)v37 > 0x7Eu )
-      goto LABEL_98;
-LABEL_95:
-    if ( ++v36 == v35 )
-      goto LABEL_134;
-  }
-  if ( v37 == 13 || v37 == 9 )
-    goto LABEL_95;
-LABEL_98:
-  if ( a7 != 0 )
-  {
-    if ( BIO_write(a1, (int)(uintptr_t)(&a0[1]), 1) <= 0 )
-      goto LABEL_104;
-    if ( a7 == -1 )
-    {
-      v50 = *v65;
-    }
-    else
-    {
-      v50 = *v65;
-      if ( a7 <= *v65 )
-        v50 = a7;
-    }
-    if ( (int)BIO_dump_indent(a1, v71, v50, 6) <= 0 )
-      goto LABEL_104;
-    v39 = 1;
-    goto LABEL_130;
-  }
-  if ( BIO_write(a1, (int)(uintptr_t)("[HEX DUMP]:"), 11) > 0 )
-  {
-    v39 = 0;
-    if ( *v65 <= 0 )
-    {
-LABEL_130:
-      ASN1_STRING_free((void **)v65);
-      if ( v39 == 0 )
-        goto LABEL_52;
-      goto LABEL_53;
-    }
-    v40 = "%02X";
-    while ( BIO_printf((int)(uintptr_t)(v40), v38, (int)(uintptr_t)(a1), "%02X", (uint8_t)v71[v39]) > 0 )
-    {
-      if ( *v65 <= ++v39 )
-      {
-        v39 = 0;
-        goto LABEL_130;
-      }
-    }
-  }
-LABEL_104:
-  v15 = (void **)v65;
-  v14 = v75;
-  v16 = 0;
-LABEL_12:
-  if ( v14 != nullptr )
-    ASN1_OBJECT_free(v14);
-  if ( v15 != nullptr )
-    ASN1_STRING_free(v15);
-LABEL_16:
-  *a2 = (uint32_t)(uintptr_t)(v70);
-  return v16;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19f4920)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -14974,70 +14403,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int asn1_template_print_ctx(uint32_t *a1, int **a2, int a3, int *a4, int *a5)
 {
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  const char *v10;
-  int v11;
-  int result;
-  int *v13;
-  int i;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-
-  v5 = 0;
-  v6 = *a5;
-  v7 = *a4;
-  if ( (*a5 & 0x80u) != 0 )
-    v5 = *(uint32_t *)(a4[4] + 24);
-  v8 = 0;
-  if ( (v6 & 0x40) == 0 )
-    v8 = a4[3];
-  if ( (v7 & 6) == 0 )
-    return sub_19F7980(a3, a4[4], v8, v5, 0, a5);
-  if ( v8 != 0 )
-  {
-    if ( (v6 & 4) != 0 )
-    {
-      v9 = *a4 & 2;
-      v10 = "SET";
-      if ( v9 == 0 )
-        v10 = "SEQUENCE";
-      v11 = BIO_printf(a4[3], v9, (int)(uintptr_t)(a1), "%*s%s OF %s {\n", a3, &unk_1B15112, v10, a4[3]);
-      result = 0;
-      if ( v11 <= 0 )
-        return result;
-    }
-    else
-    {
-      v17 = BIO_printf(a3, v7, (int)(uintptr_t)(a1), "%*s%s:\n", a3, &unk_1B15112, v8);
-      result = 0;
-      if ( v17 <= 0 )
-        return result;
-    }
-  }
-  v13 = *a2;
-  for ( i = 0; i < sk_num((int)(uintptr_t)(v13)); ++i )
-  {
-    if ( i <= 0 || BIO_puts(a1, (int)(uintptr_t)(&a0[1])) > 0 )
-    {
-      sk_value(v13, i);
-      if ( sub_19F7980(a3 + 2, a4[4], 0, 0, 1, a5) != 0 )
-        continue;
-    }
-    return 0;
-  }
-  if ( i != 0 || (v18 = BIO_printf(v15, v16, (int)(uintptr_t)(a1), "%*s<EMPTY>\n", a3 + 2, &unk_1B15112), result = 0, v18 > 0) )
-  {
-    result = 1;
-    if ( (*(uint8_t *)a5 & 2) != 0 )
-      return BIO_printf((int)(uintptr_t)(a5), v16, (int)(uintptr_t)(a1), "%*s}\n", a3, &unk_1B15112) > 0;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_19f7720)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -15347,7 +14713,7 @@ LABEL_56:
             return false;
           ++v23;
           v24 += 5;
-          if ( *(uint32_t *)(a4 + 12) > v23 )
+          if ( (int32_t)*(uint32_t *)(a4 + 12) > v23 )
           {
             v25 = (int *)(asn1_do_adb(v65, v24, 1));
             continue;
@@ -15368,7 +14734,7 @@ LABEL_69:
         return v13;
       case 2:
         choice_selector = asn1_get_choice_selector(v9, a4);
-        if ( choice_selector < 0 || choice_selector >= *(uint32_t *)(a4 + 12) )
+        if ( choice_selector < 0 || choice_selector >= (int32_t)*(uint32_t *)(a4 + 12) )
         {
           v31 = BIO_printf(v29, v30, (int)(uintptr_t)(v8), "ERROR: selector [%d] invalid\n", choice_selector);
           goto LABEL_37;
@@ -18653,7 +18019,7 @@ int sub_19FFAB0(uint32_t *a1, int a2, int a3, int a4, int a5)
   int v15;
   int v16;
 
-  if ( a1[2] < a2 )
+  if ( (int32_t)a1[2] < a2 )
   {
     v16 = a2;
     v15 = bn_expand2((int)(uintptr_t)(a1), a2);
@@ -18755,7 +18121,7 @@ int sub_1A03880(unsigned int *a1, unsigned int **a2, uint32_t *a3)
   int v46;
 
   v3 = a3[7];
-  v43 = *a3 / 32;
+  v43 = (int32_t)*a3 / 32;
   if ( v43 == 0 || v3 == 0 )
     goto LABEL_42;
   v38 = v3 + v43;
@@ -24705,12 +24071,12 @@ int ec_GF2m_simple_group_set_curve(uint32_t *a1, uint32_t *a2, int a3, int a4)
         if ( v8 < 0 )
           v8 = v7;
         v9 = v8 >> 5;
-        v10 = v9 > a1[31] ? bn_expand2((int)(uintptr_t)(a1 + 29), v9) == 0 : a1 + 29 == nullptr;
+        v10 = v9 > (int32_t)a1[31] ? bn_expand2((int)(uintptr_t)(a1 + 29), v9) == 0 : a1 + 29 == nullptr;
         v4 = 0;
         if ( !v10 )
         {
           v11 = a1[30];
-          if ( v11 < a1[31] )
+          if ( v11 < (int32_t)a1[31] )
           {
             v12 = 4 * v11;
             do
@@ -24719,7 +24085,7 @@ int ec_GF2m_simple_group_set_curve(uint32_t *a1, uint32_t *a2, int a3, int a4)
               *(uint32_t *)(a1[29] + v12) = 0;
               v12 += 4;
             }
-            while ( a1[31] > v11 );
+            while ( (int32_t)a1[31] > v11 );
           }
           v4 = 0;
           if ( BN_GF2m_mod_arr(a1 + 34, a4, v21) != 0 )
@@ -24748,7 +24114,7 @@ int ec_GF2m_simple_group_set_curve(uint32_t *a1, uint32_t *a2, int a3, int a4)
                 *(uint32_t *)(a1[34] + v19) = 0;
                 v19 += 4;
               }
-              while ( v18 < a1[36] );
+              while ( v18 < (int32_t)a1[36] );
               return 1;
             }
           }
@@ -24811,7 +24177,7 @@ int ec_GF2m_simple_group_copy(uint32_t *a1, uint32_t *a2)
         if ( v7 < 0 )
           v7 = v6;
         v8 = v7 >> 5;
-        if ( v8 > a1[31] )
+        if ( v8 > (int32_t)a1[31] )
         {
           v20 = bn_expand2(v21, v8);
           v4 = (int)(uintptr_t)(a1 + 34);
@@ -24830,7 +24196,7 @@ int ec_GF2m_simple_group_copy(uint32_t *a1, uint32_t *a2)
           if ( v12 < 0 )
             v12 = v11;
           v13 = v12 >> 5;
-          if ( v13 > a1[36] )
+          if ( v13 > (int32_t)a1[36] )
             v14 = bn_expand2(v4, v13) == 0;
           else
             v14 = v4 == 0;
@@ -24838,7 +24204,7 @@ int ec_GF2m_simple_group_copy(uint32_t *a1, uint32_t *a2)
           if ( !v14 )
           {
             v15 = a1[30];
-            if ( a1[31] > v15 )
+            if ( (int32_t)a1[31] > v15 )
             {
               v16 = 4 * v15;
               do
@@ -24847,11 +24213,11 @@ int ec_GF2m_simple_group_copy(uint32_t *a1, uint32_t *a2)
                 *(uint32_t *)(a1[29] + v16) = 0;
                 v16 += 4;
               }
-              while ( v15 < a1[31] );
+              while ( v15 < (int32_t)a1[31] );
             }
             v17 = a1[35];
             v2 = 1;
-            if ( a1[36] > v17 )
+            if ( (int32_t)a1[36] > v17 )
             {
               v18 = 4 * v17;
               do
@@ -24860,7 +24226,7 @@ int ec_GF2m_simple_group_copy(uint32_t *a1, uint32_t *a2)
                 *(uint32_t *)(a1[34] + v18) = 0;
                 v18 += 4;
               }
-              while ( v17 < a1[36] );
+              while ( v17 < (int32_t)a1[36] );
               return 1;
             }
           }
@@ -25974,7 +25340,7 @@ int sub_1A1E3A0(int a1, int a2, int a3)
 
   v3 = *(void ***)(a1 + 32);
   result = 0;
-  if ( *((uint32_t *)*v3 + 2) <= a3 )
+  if ( (int32_t)(*((uint32_t *)*v3 + 2)) <= a3 )
   {
     if ( EVP_DigestFinal_ex(v3, a2, &v5) <= 0 )
       return -1;
@@ -26472,7 +25838,7 @@ void sub_1A23140(int a1, int a2, int a3, double a4)
   dword_2141EE0 = v5;
   if ( v5 <= 1022 )
   {
-    if ( dword_2141F00 <= 1022 && v5 > dword_2141F00 )
+    if ( (int32_t)dword_2141F00 <= 1022 && v5 > (int32_t)dword_2141F00 )
       dword_2141F00 = v5;
   }
   else
@@ -26564,156 +25930,7 @@ void * sub_1A235C0()
 // ----------------------------------------------------------------------------
 int sub_1A23640(uint8_t *a1, int a2)
 {
-  int result;
-  int i;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  int v12;
-  typedef uint32_t *_g4_t_v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef bool _g4_t_v16;
-  typedef __pid_t _g4_t_v17;
-  typedef uint32_t _g4_t_v18[2];
-  typedef uint32_t _g4_t_v19[2];
-  typedef uint32_t _g4_t_v20[3];
-  typedef uint8_t _g4_t_v21[52];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v16)) > _g4_s3 ? (28u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v17)) > _g4_s4 ? (40u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v18)) > _g4_s5 ? (44u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v19)) > _g4_s6 ? (52u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v20)) > _g4_s7 ? (60u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v21)) > _g4_s8 ? (72u + sizeof(_g4_t_v21)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 72u);
-
-  v17 = getpid();
-  result = 1;
-  if ( a2 > 0 )
-  {
-    EVP_MD_CTX_init(v21);
-    CRYPTO_lock(9, 18, &unk_1B15112, 0);
-    CRYPTO_lock(9, 19, &unk_1B15112, 0);
-    CRYPTO_THREADID_current(0, 0, (uint32_t *)(&unk_2141EC8));
-    CRYPTO_lock(10, 19, &unk_1B15112, 0);
-    dword_2141EC4 = 1;
-    if ( dword_2141ED0 == 0 )
-    {
-      RAND_poll();
-      dword_2141ED0 = 1;
-    }
-    v16 = *(double *)&qword_2141ED8 >= 32.0;
-    if ( *(double *)&qword_2141ED8 < 32.0 )
-    {
-      *(double *)&qword_2141ED8 = *(double *)&qword_2141ED8 - (double)a2;
-      if ( *(double *)&qword_2141ED8 < 0.0 )
-        qword_2141ED8 = 0;
-    }
-    if ( dword_2141EC0 == 0 )
-    {
-      for ( i = 52; i != 0; --i )
-        sub_1A23140(0, (int)(uintptr_t)("...................."), 20, 0.0);
-      if ( v16 )
-        dword_2141EC0 = 1;
-    }
-    v5 = dword_2141EE0;
-    v15 = dword_2141F00;
-    v18[1] = dword_2141EE8;
-    v19[0] = byte_2141EEC[0];
-    v19[1] = byte_2141EEC[1];
-    v20[0] = byte_2141EEC[2];
-    v20[1] = byte_2141EEC[3];
-    v20[2] = byte_2141EEC[4];
-    v6 = dword_2141EE0 + 2 * (5 * ((a2 - 1) / 10) + 5);
-    v18[0] = dword_2141EE4;
-    dword_2141EE0 = v6;
-    if ( dword_2141F00 < v6 )
-      dword_2141EE0 = v6 % dword_2141F00;
-    ++dword_2141EE4;
-    dword_2141EC4 = 0;
-    CRYPTO_lock(10, 18, &unk_1B15112, 0);
-    v7 = v19;
-    do
-    {
-      v13 = v7;
-      v8 = 10;
-      if ( a2 <= 10 )
-        v8 = a2;
-      a2 -= v8;
-      v9 = (int)(uintptr_t)(EVP_sha1());
-      EVP_DigestInit_ex(v21, v9, 0);
-      v10 = v13;
-      if ( v17 != 0 )
-      {
-        EVP_DigestUpdate(v21, &v17, 4);
-        v17 = 0;
-        v10 = v13;
-      }
-      v14 = v10;
-      EVP_DigestUpdate(v21, v10, 20);
-      EVP_DigestUpdate(v21, v18, 8);
-      EVP_DigestUpdate(v21, a1, v8);
-      if ( v5 + 10 - v15 <= 0 )
-      {
-        EVP_DigestUpdate(v21, &byte_2141F20[v5], 10);
-      }
-      else
-      {
-        EVP_DigestUpdate(v21, &byte_2141F20[v5], v15 - v5);
-        EVP_DigestUpdate(v21, byte_2141F20, v5 + 10 - v15);
-      }
-      EVP_DigestFinal_ex(v21, v14, 0);
-      v11 = 0;
-      v7 = v14;
-      do
-      {
-        byte_2141F20[v5] ^= *((uint8_t *)v14 + v11);
-        if ( v15 <= ++v5 )
-          v5 = 0;
-        if ( v8 > v11 )
-          *a1++ = *((uint8_t *)v20 + v11 + 2);
-        ++v11;
-      }
-      while ( v11 != 10 );
-    }
-    while ( a2 > 0 );
-    v12 = (int)(uintptr_t)(EVP_sha1());
-    EVP_DigestInit_ex(v21, v12, 0);
-    EVP_DigestUpdate(v21, v18, 8);
-    EVP_DigestUpdate(v21, v14, 20);
-    CRYPTO_lock(9, 18, &unk_1B15112, 0);
-    EVP_DigestUpdate(v21, &byte_2141EEC, 20);
-    EVP_DigestFinal_ex(v21, &byte_2141EEC, 0);
-    CRYPTO_lock(10, 18, &unk_1B15112, 0);
-    EVP_MD_CTX_cleanup(v21);
-    result = 1;
-    if ( !v16 )
-    {
-      ERR_put_error(36, 100, 100, &unk_1B15112, 0);
-      ERR_add_error_data(1, aYouNeedToReadT /* "You need to read the OpenSSL FAQ, http://www...." */);
-      return 0;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1a23640)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

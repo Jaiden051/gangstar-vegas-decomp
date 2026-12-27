@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_Listener.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_118c670(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::Listener::notify  (binary VA: 0x118b480)
 // Original: gameswf::Listener::notify
@@ -1248,48 +1253,7 @@ void gameswf::Listener::enumerate(gameswf::Listener::Self *self, gameswf::ASEnvi
 // ----------------------------------------------------------------------------
 void gameswf::Listener::alive(gameswf::Listener::Self *self)
 {
-  int v1;
-  int v2;
-  gameswf::Self **v3;
-  gameswf::Self *v4;
-  gameswf::Self *v5;
-  void *v7;
-
-  v1 = *((uint32_t *)self + 1);
-  if ( v1 > 0 )
-  {
-    v2 = 0;
-    while ( 1 )
-    {
-      v3 = (gameswf::Self **)(*(uint32_t *)self + 8 * v2);
-      v4 = v3[1];
-      if ( v4 == nullptr )
-        goto LABEL_4;
-      v5 = *v3;
-      if ( *((uint8_t *)*v3 + 2) != 0 )
-      {
-        (*(void (**)(gameswf::Self *, void *))(*(uint32_t *)v4 + 76))(v3[1], v7);
-        v1 = *((uint32_t *)self + 1);
-LABEL_4:
-        if ( ++v2 >= v1 )
-          return;
-      }
-      else
-      {
-        if ( (*(uint16_t *)v5)-- == 1 )
-        {
-          v7 = nullptr;
-          gameswf::free_internal(v5);
-        }
-        *v3 = nullptr;
-        v3[1] = nullptr;
-        ++v2;
-        v1 = *((uint32_t *)self + 1);
-        if ( v2 >= v1 )
-          return;
-      }
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_118c670)((uint32_t)(uintptr_t)self);
 }
 
 

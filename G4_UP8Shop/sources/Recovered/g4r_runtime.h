@@ -70,6 +70,7 @@ typedef unsigned long ulong;
 #define BYTE4(x) BYTEn(x, 4)
 #define BYTE5(x) BYTEn(x, 5)
 #define BYTE6(x) BYTEn(x, 6)
+#define BYTE8(x) BYTEn(x, 8)
 #define WORD1(x) WORDn(x, 1)
 #define WORD2(x) WORDn(x, 2)
 #define WORD3(x) WORDn(x, 3)
@@ -115,8 +116,8 @@ static inline uint64_t __ROR8__(uint64_t v, int n) { n &= 63; return n ? (v >> n
 // carry / overflow of x + y and x - y
 #define __CFADD__(x, y) ((__typeof__(x))((x) + (y)) < (__typeof__(x))(x))
 #define __CFSUB__(x, y) ((__typeof__(x))(x) < (__typeof__(x))(y))
-#define __OFADD__(x, y) __builtin_add_overflow_p((x), (y), (__typeof__((x) + (y)))0)
-#define __OFSUB__(x, y) __builtin_sub_overflow_p((x), (y), (__typeof__((x) - (y)))0)
+#define __OFADD__(x, y) ({ __typeof__((x) + (y)) _o; __builtin_add_overflow((x), (y), &_o); })
+#define __OFSUB__(x, y) ({ __typeof__((x) - (y)) _o; __builtin_sub_overflow((x), (y), &_o); })
 #define __SETS__(x) ((x) < 0)
 #define __SETP__(x, y) (__builtin_parity((uint8_t)((x) - (y))) == 0)
 #define abs32(x) ((int32_t)(x) < 0 ? -(int32_t)(x) : (int32_t)(x))
@@ -167,6 +168,16 @@ extern const uint8_t g4_rodata_image[];
 // Resolve an x86 function VA to the ARM implementation (recovered bodies first,
 // then kFnMap). Logs once and returns a ret-0 stub for unmapped VAs.
 const void *g4r_fn_lookup(uint32_t va);
+// recovered code builds x86 epoll_events (12 bytes, data at +4); ARM pads data to +8
+static inline int g4r_epoll_ctl(int epfd, int op, int fd, const void *ev)
+{
+  extern int epoll_ctl(int, int, int, void *);
+  uint32_t native[4] = {0};
+  if (!ev) return epoll_ctl(epfd, op, fd, 0);
+  native[0] = ((const uint32_t *)ev)[0];
+  __builtin_memcpy(&native[2], (const char *)ev + 4, 8);
+  return epoll_ctl(epfd, op, fd, native);
+}
 void *g4r_data_bad(uint32_t va);
 const void *g4_recovered_fn_target(uint32_t va);
 
@@ -188,6 +199,10 @@ static inline void *g4r_data(uint32_t va)
     return (void *)(g4_rodata_image + (va - G4R_RODATA_VA));
   return g4r_data_bad(va);
 }
+
+/* Itanium member pointer: bit 0 marks a vtable offset. ARM Thumb code addresses
+   also have bit 0 set, so require a small value too (see G4_PMF_IS_VIRTUAL). */
+#define G4R_PMF_VIRTUAL(p) (((uint32_t)(p) & 1u) != 0 && (uint32_t)(p) < 0x10000u)
 
 /* setjmp/longjmp on an x86 jmp_buf inside game data (FreeType gray raster).
    ARM jmp_buf is larger than the x86 one, so keep a native buffer per x86

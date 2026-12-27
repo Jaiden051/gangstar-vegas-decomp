@@ -1,6 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_enable_if_glitch.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_e5bba0(void);
+extern "C" void g4r_e60510(void);
+extern "C" void g4r_e62c70(void);
+
 // ----------------------------------------------------------------------------
 // Function: glitch::video::IVideoDriver::IFramebuffer::screen2DevicePos_int_id_adebc9  (binary VA: 0xde20c0)
 // Original: glitch::video::IVideoDriver::IFramebuffer::screen2DevicePos<int>
@@ -2816,17 +2823,7 @@ int glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::
 // ----------------------------------------------------------------------------
 int glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::getParameter_float_id_7a7507(glitch::video::CGlobalMaterialParameterManager::Self *a1, uint16_t a2, unsigned int a3, uint32_t *a4)
 {
-  uint32_t *ParameterDef;
-  int result;
-
-  ParameterDef = glitch::video::CGlobalMaterialParameterManager::getParameterDef(a1, a2);
-  result = 0;
-  if ( ParameterDef != nullptr && *((uint8_t *)ParameterDef + 9) == 5 && *((uint16_t *)ParameterDef + 6) > a3 )
-  {
-    *a4 = *(uint32_t *)(*((uint32_t *)a1 + 11) + ParameterDef[1] + 4 * a3);
-    return 1;
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e5bba0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -5808,90 +5805,7 @@ LABEL_16:
 // ----------------------------------------------------------------------------
 int glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameterCvt_video_SColorf_ea6ba4(uint32_t *a1, uint16_t a2, unsigned int a3, float *a4)
 {
-  int v4;
-  int result;
-  int v6;
-  int v7;
-  int v8;
-  uint16_t v9;
-  int v10;
-  float v11; // xmm0_4
-  float v12; // xmm1_4
-  float v13; // xmm1_4
-  float v14; // xmm1_4
-
-  v4 = a1[1];
-  result = 0;
-  if ( a2 < *(uint16_t *)(v4 + 14) )
-  {
-    v6 = *(uint32_t *)(v4 + 32) + 16 * a2;
-    if ( v6 != 0 )
-    {
-      v7 = *(uint8_t *)(v6 + 9);
-      if ( (glitch::video::detail::SShaderParameterTypeInspection::Convertions[v7] & 0x40000) != 0
-        && *(uint16_t *)(v6 + 12) > a3 )
-      {
-        v8 = (int)(uintptr_t)(a1) + *(uint32_t *)(v6 + 4) + 48;
-        switch ( v7 )
-        {
-          case 8:
-            v11 = *(float *)v8;
-            if ( *(float *)v8 != *a4
-              || *(float *)(v8 + 4) != a4[1]
-              || *(float *)(v8 + 8) != a4[2]
-              || *(float *)(v8 + 12) != a4[3] )
-            {
-              a1[5] = -1;
-              a1[6] = 15;
-              a1[3] = -1;
-              a1[4] = 15;
-              v11 = *a4;
-            }
-            *(float *)v8 = v11;
-            *(float *)(v8 + 4) = a4[1];
-            *(float *)(v8 + 8) = a4[2];
-            *(float *)(v8 + 12) = a4[3];
-            return 1;
-          case 17:
-            LOBYTE(v9) = (int)(float)(255.0 * *a4);
-            HIBYTE(v9) = (int)(float)(a4[1] * 255.0);
-            v10 = ((int)(float)(a4[3] * 255.0) << 24) | ((uint8_t)(int)(float)(a4[2] * 255.0) << 16) | v9;
-            if ( *(uint32_t *)v8 != v10 )
-            {
-              a1[5] = -1;
-              a1[6] = 15;
-              a1[3] = -1;
-              a1[4] = 15;
-            }
-            *(uint32_t *)v8 = v10;
-            return 1;
-          case 18:
-            if ( (float)(*(float *)v8 + 0.000001f) < *a4
-              || *a4 < (float)(*(float *)v8 - 0.000001f)
-              || (v12 = a4[1], (float)(*(float *)(v8 + 4) + 0.000001f) < v12)
-              || v12 < (float)(*(float *)(v8 + 4) - 0.000001f)
-              || (v13 = a4[2], (float)(*(float *)(v8 + 8) + 0.000001f) < v13)
-              || v13 < (float)(*(float *)(v8 + 8) - 0.000001f)
-              || (v14 = a4[3], (float)(*(float *)(v8 + 12) + 0.000001f) < v14)
-              || v14 < (float)(*(float *)(v8 + 12) - 0.000001f) )
-            {
-              a1[5] = -1;
-              a1[6] = 15;
-              a1[3] = -1;
-              a1[4] = 15;
-            }
-            *(float *)v8 = *a4;
-            *(float *)(v8 + 4) = a4[1];
-            *(float *)(v8 + 8) = a4[2];
-            *(float *)(v8 + 12) = a4[3];
-            return 1;
-          default:
-            return 1;
-        }
-      }
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e60510)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -7838,26 +7752,7 @@ int glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::
 // ----------------------------------------------------------------------------
 int glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::getParameter_vector3d_float_ee07cf(int a1, uint16_t a2, unsigned int a3, uint32_t *a4)
 {
-  int result;
-  int v5;
-  int v6;
-  uint32_t *v7;
-
-  result = 0;
-  v5 = *(uint32_t *)(a1 + 4);
-  if ( a2 < *(uint16_t *)(v5 + 14) )
-  {
-    v6 = *(uint32_t *)(v5 + 32) + 16 * a2;
-    if ( v6 != 0 && *(uint8_t *)(v6 + 9) == 7 && *(uint16_t *)(v6 + 12) > a3 )
-    {
-      v7 = (uint32_t *)(a1 + *(uint32_t *)(v6 + 4) + 12 * a3 + 48);
-      *a4 = *v7;
-      a4[1] = v7[1];
-      a4[2] = v7[2];
-      return 1;
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_e62c70)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

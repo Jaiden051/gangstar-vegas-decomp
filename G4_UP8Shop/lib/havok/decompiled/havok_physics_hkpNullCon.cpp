@@ -1,13 +1,17 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpNullCon.h"
 
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17331c0(void);
+extern "C" void g4r_17331f0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpNullContactMgr::addContactPointImpl  (binary VA: 0x17331c0)
 // Original: hkpNullContactMgr::addContactPointImpl
 // ----------------------------------------------------------------------------
 int hkpNullContactMgr::addContactPointImpl()
 {
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_17331c0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -34,7 +38,7 @@ void hkpNullContactMgr::processContactImpl()
 // ----------------------------------------------------------------------------
 int hkpNullContactMgr::addToiImpl()
 {
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_17331f0)();
 }
 
 // ----------------------------------------------------------------------------

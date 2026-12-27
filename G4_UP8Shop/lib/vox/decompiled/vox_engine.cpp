@@ -1,6 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_engine.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_103dee0(void);
+
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderRawFactory  (binary VA: 0xfdf570)
 // Original: vox::DecoderRawFactory
@@ -1697,7 +1701,7 @@ LABEL_75:
         v77 = *((char **)v451 + 12);
         sc = -1227133513 * v407;
         v427 = (vox::EventXMLDef::Self *)(-1227133513 * v407);
-        if ( -1227133513 * v407 <= (unsigned int)(-1227133513 * ((*((uint32_t *)v451 + 14) - (int)(uintptr_t)(v77)) >> 2)) )
+        if ( -1227133513 * v407 <= (unsigned int)(-1227133513 * (((int32_t)(*((uint32_t *)v451 + 14) - (int)(uintptr_t)(v77))) >> 2)) )
         {
           s1i = *((char **)v451 + 13);
           v302 = (s1i - v77) >> 2;
@@ -2186,7 +2190,7 @@ LABEL_232:
               if ( v416 != nullptr )
               {
                 v120 = *((uint32_t *)v376 + 12);
-                sf = (char *)(-1227133513 * ((*((uint32_t *)v376 + 13) - v120) >> 2));
+                sf = (char *)(-1227133513 * (((int32_t)(*((uint32_t *)v376 + 13) - v120)) >> 2));
                 if ( sf != nullptr )
                 {
                   v121 = 0;
@@ -2223,7 +2227,7 @@ LABEL_248:
               if ( v417 != nullptr )
               {
                 v403 = *((char **)v377 + 9);
-                v400 = (char *)(-858993459 * ((*((uint32_t *)v377 + 10) - (int)(uintptr_t)(v403)) >> 4));
+                v400 = (char *)(-858993459 * (((int32_t)(*((uint32_t *)v377 + 10) - (int)(uintptr_t)(v403))) >> 4));
                 if ( v400 != nullptr )
                 {
                   v126 = nullptr;
@@ -2617,7 +2621,7 @@ LABEL_248:
                           ++v198;
                           v197 = *((uint32_t *)v385 + 6) + v477;
                         }
-                        while ( *(uint32_t *)(v197 + 88) > v198 );
+                        while ( (int32_t)*(uint32_t *)(v197 + 88) > v198 );
                         v187 = v385;
                       }
                     }
@@ -2772,9 +2776,9 @@ LABEL_248:
           v429 = *((vox::EventXMLDef::Self **)v451 + 15);
           v401 = -1227133513 * v203;
           v478 = -1227133513 * v203;
-          if ( -1227133513 * v203 <= (unsigned int)(-1227133513 * ((*((uint32_t *)v451 + 17) - (int)(uintptr_t)(v429)) >> 3)) )
+          if ( -1227133513 * v203 <= (unsigned int)(-1227133513 * (((int32_t)(*((uint32_t *)v451 + 17) - (int)(uintptr_t)(v429))) >> 3)) )
           {
-            v306 = (*((uint32_t *)v451 + 16) - (int)(uintptr_t)(v429)) >> 3;
+            v306 = ((int32_t)(*((uint32_t *)v451 + 16) - (int)(uintptr_t)(v429))) >> 3;
             v411 = *((char **)v451 + 16);
             if ( v401 > (unsigned int)(-1227133513 * v306) )
             {
@@ -3210,7 +3214,7 @@ LABEL_248:
         v232 = (((char *)v432 - (char *)(vox::EventXMLDef::Self *)v231)) >> 3;
         v482 = v232;
         v233 = *((char **)v451 + 18);
-        if ( v232 > (unsigned int)((*((uint32_t *)v451 + 20) - (int)(uintptr_t)(v233)) >> 3) )
+        if ( v232 > (unsigned int)(((int32_t)(*((uint32_t *)v451 + 20) - (int)(uintptr_t)(v233))) >> 3) )
         {
           v234 = 0;
           s1h = 0;
@@ -3389,7 +3393,7 @@ LABEL_466:
                   if ( v252 == *(int **)(v251 + 20) )
                   {
                     v397 = 4;
-                    v289 = ((int)(uintptr_t)(v252) - *(uint32_t *)(v251 + 12)) >> 2;
+                    v289 = ((int32_t)((int)(uintptr_t)(v252) - *(uint32_t *)(v251 + 12))) >> 2;
                     if ( v289 != 0 )
                     {
                       if ( v289 > 2 * v289 || 2 * v289 > 0x3FFFFFFF )
@@ -3398,7 +3402,7 @@ LABEL_466:
                         v397 = 8 * v289;
                     }
                     v387 = *(vox::VoxSoundPackXMLInternalData::Self **)(v251 + 16);
-                    v392 = ((int)(uintptr_t)(v252) - *(uint32_t *)(v251 + 12)) >> 2;
+                    v392 = ((int32_t)((int)(uintptr_t)(v252) - *(uint32_t *)(v251 + 12))) >> 2;
                     v395 = (char *)VoxAllocInternal(
                                      v397,
                                      0,
@@ -3467,7 +3471,7 @@ LABEL_466:
               {
                 v256 = (int)(uintptr_t)(::atoi(v255));
                 v257 = *((uint32_t *)v451 + 15) + v483;
-                v258 = (*(uint32_t *)(v257 + 16) - *(uint32_t *)(v257 + 12)) >> 2;
+                v258 = ((int32_t)(*(uint32_t *)(v257 + 16) - *(uint32_t *)(v257 + 12))) >> 2;
                 if ( v256 < v258 )
                   LOWORD(v258) = v256;
                 *(uint16_t *)(v257 + 26) = v258;
@@ -3559,7 +3563,7 @@ LABEL_466:
                     ++v276;
                     v275 = *((uint32_t *)v451 + 15) + v483;
                   }
-                  while ( *(uint32_t *)(v275 + 48) > v276 );
+                  while ( (int32_t)*(uint32_t *)(v275 + 48) > v276 );
                 }
 LABEL_463:
                 if ( *(uint16_t *)(v275 + 24) == 2 )
@@ -3573,12 +3577,12 @@ LABEL_463:
             {
 LABEL_522:
               *(uint16_t *)(v275 + 30) = lrand48()
-                                    % ((*(uint32_t *)(*((uint32_t *)v451 + 15) + v483 + 16)
+                                    % ((int32_t)(*(uint32_t *)(*((uint32_t *)v451 + 15) + v483 + 16)
                                       - *(uint32_t *)(*((uint32_t *)v451 + 15) + v483 + 12)) >> 2);
               goto LABEL_465;
             }
 LABEL_464:
-            *(uint16_t *)(v275 + 30) = (*(uint32_t *)(v275 + 16) - *(uint32_t *)(v275 + 12)) >> 2;
+            *(uint16_t *)(v275 + 30) = ((int32_t)(*(uint32_t *)(v275 + 16) - *(uint32_t *)(v275 + 12))) >> 2;
 LABEL_465:
             ++v419;
             v239 = (TiXmlElement::Self *)TiXmlNode::NextSiblingElement((TiXmlNode::Self *)sm);
@@ -3595,7 +3599,7 @@ LABEL_465:
       v102 = (s1d - v101) >> 3;
       v476 = v102;
       v103 = *((char **)v451 + 21);
-      if ( v102 > (unsigned int)((*((uint32_t *)v451 + 23) - (int)(uintptr_t)(v103)) >> 3) )
+      if ( v102 > (unsigned int)(((int32_t)(*((uint32_t *)v451 + 23) - (int)(uintptr_t)(v103))) >> 3) )
       {
         v104 = 0;
         v420 = nullptr;
@@ -3697,7 +3701,7 @@ LABEL_231:
     s1 = -858993459 * v25;
     s = (char *)(-858993459 * v25);
     v26 = *((char **)v451 + 9);
-    if ( -858993459 * v25 > (unsigned int)(-858993459 * ((*((uint32_t *)v451 + 11) - (int)(uintptr_t)(v26)) >> 4)) )
+    if ( -858993459 * v25 > (unsigned int)(-858993459 * (((int32_t)(*((uint32_t *)v451 + 11) - (int)(uintptr_t)(v26))) >> 4)) )
     {
       v402 = nullptr;
       v406 = nullptr;
@@ -4388,240 +4392,7 @@ const char * vox::StateToString(vox::Self *self)
 // ----------------------------------------------------------------------------
 int vox::GetEmitterInfoFromJson(vox::Self *self, const vox::JsonObject::Self *a2)
 {
-  vox::VoxEngine::Self *VoxEngine;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  float v37; // xmm0_4
-  float v38; // xmm0_4
-  float v39; // xmm0_4
-  float v40; // xmm0_4
-  float v41; // xmm0_4
-  float v42; // xmm0_4
-  float v43; // xmm0_4
-  float v44; // xmm0_4
-  float v45; // xmm0_4
-  float v46; // xmm0_4
-  float v47; // xmm0_4
-  float v48; // xmm0_4
-  float v49; // xmm0_4
-  float v50; // xmm0_4
-  float v51; // xmm0_4
-  float v52; // xmm0_4
-
-  VoxEngine = vox::VoxEngine::GetVoxEngine();
-  v3 = vox::JsonObject::opIndex(self, (const char *)&off_1B23754);
-  if ( v3 != 0 && *(uint32_t *)(v3 + 24) == 4 )
-    *((uint32_t *)a2 + 34) = *(uint32_t *)(v3 + 20);
-  v4 = vox::JsonObject::opIndex(self, "bank");
-  if ( v4 != 0 && *(uint32_t *)(v4 + 24) == 3 )
-    *((uint32_t *)a2 + 10) = vox::VoxEngine::GetPriorityBankIdFromName(VoxEngine, *(char **)(v4 + 20));
-  v5 = vox::JsonObject::opIndex(self, "group");
-  if ( v5 != 0 && *(uint32_t *)(v5 + 24) == 3 )
-    *((uint32_t *)a2 + 9) = vox::VoxEngine::GetGroupId(VoxEngine, *(char **)(v5 + 20));
-  v6 = vox::JsonObject::opIndex(self, "randomoffset");
-  if ( v6 != 0 && *(uint32_t *)(v6 + 24) == 3 )
-    *((uint8_t *)a2 + 30) = strcasecmp(*(const char **)(v6 + 20), "yes") == 0;
-  v7 = vox::JsonObject::opIndex(self, "priority");
-  if ( v7 != 0 && *(uint32_t *)(v7 + 24) == 4 )
-    *((uint32_t *)a2 + 11) = *(uint32_t *)(v7 + 20);
-  v8 = vox::JsonObject::opIndex(self, "loop");
-  if ( v8 != 0 && *(uint32_t *)(v8 + 24) == 3 )
-    *((uint8_t *)a2 + 29) = strcasecmp(*(const char **)(v8 + 20), "yes") == 0;
-  v9 = vox::JsonObject::opIndex(self, "delay");
-  if ( v9 != 0 )
-  {
-    v10 = *(uint32_t *)(v9 + 24);
-    if ( (unsigned int)(v10 - 4) <= 1 )
-    {
-      if ( v10 == 4 )
-        v42 = (float)*(int *)(v9 + 20);
-      else
-        v42 = *(float *)(v9 + 20);
-      *((float *)a2 + 8) = v42;
-    }
-  }
-  v11 = vox::JsonObject::opIndex(self, "3dmode");
-  if ( v11 != 0 && *(uint32_t *)(v11 + 24) == 3 )
-    *((uint8_t *)a2 + 48) = strcasecmp(*(const char **)(v11 + 20), "yes") == 0;
-  v12 = vox::JsonObject::opIndex(self, "refdist");
-  if ( v12 != 0 )
-  {
-    v13 = *(uint32_t *)(v12 + 24);
-    if ( (unsigned int)(v13 - 4) <= 1 )
-    {
-      if ( v13 == 4 )
-        v46 = (float)*(int *)(v12 + 20);
-      else
-        v46 = *(float *)(v12 + 20);
-      *((float *)a2 + 15) = v46;
-    }
-  }
-  v14 = vox::JsonObject::opIndex(self, "maxdist");
-  if ( v14 != 0 )
-  {
-    v15 = *(uint32_t *)(v14 + 24);
-    if ( (unsigned int)(v15 - 4) <= 1 )
-    {
-      if ( v15 == 4 )
-        v45 = (float)*(int *)(v14 + 20);
-      else
-        v45 = *(float *)(v14 + 20);
-      *((float *)a2 + 14) = v45;
-    }
-  }
-  v16 = vox::JsonObject::opIndex(self, "rolloff");
-  if ( v16 != 0 )
-  {
-    v17 = *(uint32_t *)(v16 + 24);
-    if ( (unsigned int)(v17 - 4) <= 1 )
-    {
-      if ( v17 == 4 )
-        v44 = (float)*(int *)(v16 + 20);
-      else
-        v44 = *(float *)(v16 + 20);
-      *((float *)a2 + 16) = v44;
-    }
-  }
-  v18 = vox::JsonObject::opIndex(self, "killonresume");
-  if ( v18 != 0 && *(uint32_t *)(v18 + 24) == 3 )
-    *((uint8_t *)a2 + 120) = strcasecmp(*(const char **)(v18 + 20), "yes") == 0;
-  v19 = vox::JsonObject::opIndex(self, "defaultmusicstate");
-  if ( v19 != 0 && *(uint32_t *)(v19 + 24) == 3 )
-    *((uint32_t *)a2 + 33) = *(uint32_t *)(v19 + 20);
-  v20 = vox::JsonObject::opIndex(self, "fadeonplay");
-  if ( v20 != 0 )
-  {
-    v21 = *(uint32_t *)(v20 + 24);
-    if ( (unsigned int)(v21 - 4) <= 1 )
-    {
-      if ( v21 == 4 )
-        v43 = (float)*(int *)(v20 + 20);
-      else
-        v43 = *(float *)(v20 + 20);
-      *((float *)a2 + 31) = v43;
-    }
-  }
-  v22 = vox::JsonObject::opIndex(self, "fadeonstop");
-  if ( v22 != 0 )
-  {
-    v23 = *(uint32_t *)(v22 + 24);
-    if ( (unsigned int)(v23 - 4) <= 1 )
-    {
-      if ( v23 == 4 )
-        v41 = (float)*(int *)(v22 + 20);
-      else
-        v41 = *(float *)(v22 + 20);
-      *((float *)a2 + 32) = v41;
-    }
-  }
-  v24 = vox::JsonObject::opIndex(self, "pitch");
-  if ( v24 != 0 )
-  {
-    v25 = *(uint32_t *)(v24 + 24);
-    if ( (unsigned int)(v25 - 4) <= 1 )
-    {
-      if ( v25 == 4 )
-        v39 = (float)*(int *)(v24 + 20) * 0.00083333335f;
-      else
-        v39 = 0.00083333335f * *(float *)(v24 + 20);
-      v40 = pow(2.0, v39);
-      *((float *)a2 + 4) = v40;
-    }
-  }
-  v26 = vox::JsonObject::opIndex(self, "minpitchmod");
-  if ( v26 != 0 )
-  {
-    v27 = *(uint32_t *)(v26 + 24);
-    if ( (unsigned int)(v27 - 4) <= 1 )
-    {
-      v52 = v27 == 4 ? (float)*(int *)(v26 + 20) : *(float *)(v26 + 20);
-      *((float *)a2 + 5) = v52;
-      if ( v52 != 0.0 )
-        *((uint8_t *)a2 + 28) = 1;
-    }
-  }
-  v28 = vox::JsonObject::opIndex(self, "maxpitchmod");
-  if ( v28 != 0 )
-  {
-    v29 = *(uint32_t *)(v28 + 24);
-    if ( (unsigned int)(v29 - 4) <= 1 )
-    {
-      v51 = v29 == 4 ? (float)*(int *)(v28 + 20) : *(float *)(v28 + 20);
-      *((float *)a2 + 6) = v51;
-      if ( v51 != 0.0 )
-        *((uint8_t *)a2 + 28) = 1;
-    }
-  }
-  v30 = vox::JsonObject::opIndex(self, "volume");
-  if ( v30 != 0 )
-  {
-    v31 = *(uint32_t *)(v30 + 24);
-    if ( (unsigned int)(v31 - 4) <= 1 )
-    {
-      v49 = v31 == 4 ? (float)*(int *)(v30 + 20) * 0.16666667f : 0.16666667f * *(float *)(v30 + 20);
-      v50 = pow(2.0, v49);
-      *(float *)a2 = v50;
-      if ( v50 < 0.001f )
-        *(uint32_t *)a2 = 0;
-    }
-  }
-  v32 = vox::JsonObject::opIndex(self, "mingainmod");
-  if ( v32 != 0 )
-  {
-    v33 = *(uint32_t *)(v32 + 24);
-    if ( (unsigned int)(v33 - 4) <= 1 )
-    {
-      v47 = v33 == 4 ? (float)*(int *)(v32 + 20) * 0.16666667f : 0.16666667f * *(float *)(v32 + 20);
-      v48 = pow(2.0, v47);
-      *((float *)a2 + 1) = v48;
-      if ( v48 != 1.0 )
-        *((uint8_t *)a2 + 12) = 1;
-    }
-  }
-  v34 = vox::JsonObject::opIndex(self, "maxgainmod");
-  if ( v34 == 0 )
-    return 0;
-  v35 = *(uint32_t *)(v34 + 24);
-  if ( (unsigned int)(v35 - 4) > 1 )
-    return 0;
-  v37 = v35 == 4 ? (float)*(int *)(v34 + 20) * 0.16666667f : 0.16666667f * *(float *)(v34 + 20);
-  v38 = pow(2.0, v37);
-  *((float *)a2 + 2) = v38;
-  if ( v38 == 1.0 )
-    return 0;
-  *((uint8_t *)a2 + 12) = 1;
-  return 0;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_103dee0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

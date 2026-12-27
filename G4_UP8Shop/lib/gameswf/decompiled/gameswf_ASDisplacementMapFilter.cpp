@@ -245,7 +245,7 @@ LABEL_13:
       v7 = 0;
   }
   *(uint32_t *)(v1 + 48) = v7;
-  if ( *(uint32_t *)(a1 + 16) <= v4 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) <= v4 )
   {
     v24 = v23;
     v23 = v22;
@@ -270,7 +270,7 @@ LABEL_17:
 LABEL_18:
   *(uint32_t *)(v1 + 56) = v9;
   v10 = nullptr;
-  if ( *(uint32_t *)(a1 + 16) > v3 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v3 )
   {
     v10 = (gameswf::ASBitmapDataChannel::Self *)gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12)
                                                                                      + 12 * (*(uint32_t *)(a1 + 20) - v3)));
@@ -280,7 +280,7 @@ LABEL_18:
   }
   *(uint16_t *)(v1 + 44) = gameswf::ASBitmapDataChannel::channelToIndex(v10);
   v11 = nullptr;
-  if ( *(uint32_t *)(a1 + 16) > v3 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v3 )
   {
     v11 = (gameswf::ASBitmapDataChannel::Self *)gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12)
                                                                                      + 12 * (*(uint32_t *)(a1 + 20) - v3)));
@@ -289,7 +289,7 @@ LABEL_18:
   }
   *(uint16_t *)(v1 + 46) = gameswf::ASBitmapDataChannel::channelToIndex(v11);
   v12 = 0.0;
-  if ( *(uint32_t *)(a1 + 16) > v3 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v3 )
   {
     v14 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v3)));
     v3 = v22;
@@ -297,7 +297,7 @@ LABEL_18:
   }
   *(float *)(v1 + 60) = v12;
   v13 = 0.0;
-  if ( *(uint32_t *)(a1 + 16) > v3 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v3 )
     v13 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v3)));
   *(float *)(v1 + 64) = v13;
   *(uint32_t *)(v1 + 68) = 1065353216;

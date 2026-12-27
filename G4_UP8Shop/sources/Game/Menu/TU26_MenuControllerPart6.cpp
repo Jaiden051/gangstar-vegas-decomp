@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU26_MenuControllerPart6.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_c00080(void);
+
 // ----------------------------------------------------------------------------
 // Function: sub_BFEF90  (binary VA: 0xbfef90)
 // Original: sub_BFEF90
@@ -530,59 +535,7 @@ int sub_BFFFC0(int a1)
 // ----------------------------------------------------------------------------
 int * sub_C00080(int a1, int a2)
 {
-  int *result;
-  uint8_t *v3;
-  float v4; // xmm0_4
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  float v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int *v18;
-
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    v18 = (int *)(&dword_20D49A0);
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D49A8 == 0 )
-    result = (int *)(&dword_20D49A0);
-  if ( *((uint8_t *)result + 72) == 0 )
-  {
-    result = *(int **)(a1 + 4);
-    if ( result[274] > 0 )
-    {
-      result = (int *)result[276];
-      v3 = (uint8_t *)*result;
-      if ( *result != 0 )
-      {
-        if ( G4_VCALL<int>(v3, 456) != 0 && (v3[1873] & 8) != 0 )
-        {
-          result = (int *)G4_VCALL<int>(v3, 572, *(uint32_t *)(a2 + 8), *(uint32_t *)(a2 + 12), v5, v6, v7, v8, v9, v10, v12, v13, v14, v15, v16, v17, v18);
-          v3[1916] = 0;
-        }
-        else
-        {
-          v11 = *(float *)(a2 + 8);
-          v4 = fabs(sin(v11)) * *(float *)(a2 + 12);
-          G4_VCALL<void>(v3, 404, v11 < 0.0, LODWORD(v4));
-          return (int *)G4_VCALL<int>(v3, 412, *(uint32_t *)(a2 + 8), *(uint32_t *)(a2 + 12));
-        }
-      }
-    }
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c00080)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

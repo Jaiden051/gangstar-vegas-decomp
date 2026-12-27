@@ -1,6 +1,65 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU12_GrapherActorsBatch1.h"
 
+
+
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_82ab40(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_82cf90(void);
+extern "C" void g4r_82d060(void);
+extern "C" void g4r_82d0e0(void);
+extern "C" void g4r_82d430(void);
+
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_8347d0(void);
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_81f960(void);
+extern "C" void g4r_821180(void);
+extern "C" void g4r_821440(void);
+extern "C" void g4r_8229e0(void);
+extern "C" void g4r_822cb0(void);
+extern "C" void g4r_82c8e0(void);
+extern "C" void g4r_831500(void);
+extern "C" void g4r_8316b0(void);
+extern "C" void g4r_831770(void);
+extern "C" void g4r_831970(void);
+extern "C" void g4r_831a20(void);
+extern "C" void g4r_831b50(void);
+extern "C" void g4r_831c50(void);
+extern "C" void g4r_832340(void);
+extern "C" void g4r_8329e0(void);
+extern "C" void g4r_832a70(void);
+extern "C" void g4r_832ca0(void);
+extern "C" void g4r_832f30(void);
+extern "C" void g4r_8331c0(void);
+extern "C" void g4r_833400(void);
+extern "C" void g4r_833630(void);
+extern "C" void g4r_8339e0(void);
+extern "C" void g4r_833e50(void);
+extern "C" void g4r_834050(void);
+extern "C" void g4r_834a80(void);
+extern "C" void g4r_834ce0(void);
+extern "C" void g4r_835340(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_82c060(void);
+extern "C" void g4r_82e600(void);
+extern "C" void g4r_831fa0(void);
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_82c060(void);
+extern "C" void g4r_82e600(void);
+extern "C" void g4r_831fa0(void);
+
 // recovered from x86 (sources/Recovered)
 extern "C" {
 void g4r_837200(void);
@@ -821,7 +880,7 @@ int * sub_81F660(int *a1, int *a2, int a3, int a4)
   {
     v24 = sub_801D60(a2[3], (int)(uintptr_t)("stageWidth"), (int)(uintptr_t)("stage"), 0, 0);
     v7 = sub_B97E20(v6);
-    v8 = (float)v24 / (float)(*(uint32_t *)(*(uint32_t *)(v7 + 304) + 48) + *(uint32_t *)(*(uint32_t *)(v7 + 304) + 12));
+    v8 = (float)(int32_t)(v24 / (float)(*(uint32_t *)(*(uint32_t *)(v7 + 304) + 48) + *(uint32_t *)(*(uint32_t *)(v7 + 304) + 12)));
     v21 = a2[21];
     v20 = a2[20];
     v19 = a2[3];
@@ -843,14 +902,14 @@ int * sub_81F660(int *a1, int *a2, int a3, int a4)
     v31 = 0.0;
     sub_801FD0(v12, (int)(uintptr_t)(&v28));
     v14 = sub_B97E20(v13);
-    v22 = (float)(*(uint32_t *)(*(uint32_t *)(v14 + 304) + 52) + *(uint32_t *)(*(uint32_t *)(v14 + 304) + 16))
+    v22 = (float)(int32_t)((*(uint32_t *)(*(uint32_t *)(v14 + 304) + 52) + *(uint32_t *)(*(uint32_t *)(v14 + 304) + 16)))
         / (float)(v31 - v29);
     v23 = (float)sub_801D60(a2[3], (int)(uintptr_t)("stageHeight"), (int)(uintptr_t)("stage"), 0, 0) * v22;
     v16 = sub_B97E20(v15);
     v17 = a2[26];
     v18 = (int)(float)((float)((float)((float)(v23
-                                             - (float)(*(uint32_t *)(*(uint32_t *)(v16 + 304) + 52)
-                                                     + *(uint32_t *)(*(uint32_t *)(v16 + 304) + 16)))
+                                             - (float)(int32_t)((*(uint32_t *)(*(uint32_t *)(v16 + 304) + 52)
+                                                     + *(uint32_t *)(*(uint32_t *)(v16 + 304) + 16))))
                                      * 0.5)
                              + (float)a4)
                      / v22);
@@ -885,51 +944,7 @@ int sub_81F900(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_81F960_ea81f960(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-
-  v3 = sub_857260(a1, 0, a3);
-  switch ( a2 )
-  {
-    case 1:
-      v18 = v3;
-      v8 = sub_8F0680(v4);
-      sub_9A5670(v8 + 2296, v18);
-      v10 = sub_8F0680(v9);
-      sub_98F350(v10, 0);
-      v12 = sub_8F0680(v11);
-      sub_98C400(v12);
-      v14 = sub_8F0680(v13);
-      sub_9D6B10(v14);
-      v16 = sub_8F0680(v15);
-      sub_90DA60(v16, v18, 0);
-      break;
-    case 2:
-      v7 = sub_8F0680(v4);
-      sub_9A5670(v7 + 2296, 0);
-      break;
-    case 0:
-      v17 = v3;
-      v5 = sub_8F0680(v4);
-      sub_90DA60(v5, v17, 1);
-      break;
-    default:
-      break;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 3, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_81f960)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1133,11 +1148,11 @@ int16_t sub_81FDE0(int a1, int a2)
       v23 = 0.0;
       sub_801FD0(v4, (int)(uintptr_t)(&v20));
       v6 = sub_B97E20(v5);
-      v15 = (float)(*(uint32_t *)(*(uint32_t *)(v6 + 304) + 52) + *(uint32_t *)(*(uint32_t *)(v6 + 304) + 16))
+      v15 = (float)(int32_t)((*(uint32_t *)(*(uint32_t *)(v6 + 304) + 52) + *(uint32_t *)(*(uint32_t *)(v6 + 304) + 16)))
           / (float)(v23 - v21);
       v16 = (float)sub_801D60(*(uint32_t *)(a1 + 12), (int)(uintptr_t)("stageHeight"), (int)(uintptr_t)("stage"), 0, 0) * v15;
       v8 = sub_B97E20(v7);
-      v17 = (float)(v16 - (float)(*(uint32_t *)(*(uint32_t *)(v8 + 304) + 52) + *(uint32_t *)(*(uint32_t *)(v8 + 304) + 16)))
+      v17 = (float)(v16 - (float)(int32_t)((*(uint32_t *)(*(uint32_t *)(v8 + 304) + 52) + *(uint32_t *)(*(uint32_t *)(v8 + 304) + 16))))
           * 0.5;
       v9 = sub_801D60(*(uint32_t *)(a1 + 12), (int)(uintptr_t)("stageWidth"), (int)(uintptr_t)("stage"), 0, 0);
       v11 = sub_B97E20(v10);
@@ -2011,195 +2026,7 @@ void sub_820FD0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void sub_821180_ea821180(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  uint32_t *v3;
-  int v4;
-  int *v5;
-  int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *k;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *j;
-  uint32_t *v14;
-  uint32_t *i;
-  typedef int _g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef uint32_t _g4_t_v22[4];
-  typedef uint32_t *_g4_t_v23;
-  typedef uint32_t **_g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v17)) > _g4_s1 ? (4u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v18)) > _g4_s2 ? (4u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v19)) > _g4_s3 ? (8u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v20)) > _g4_s4 ? (8u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v21)) > _g4_s5 ? (8u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v22)) > _g4_s6 ? (16u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v23)) > _g4_s7 ? (32u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v24)) > _g4_s8 ? (36u + sizeof(_g4_t_v24)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-
-  v22[0] = (uint32_t)(uintptr_t)(v22);
-  v22[1] = (uint32_t)(uintptr_t)(v22);
-  v23 = (uint32_t *)(&v23);
-  v24 = &v23;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(&v23), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v3 = v23;
-  if ( v23 != (uint32_t *)(uintptr_t)(&v23) )
-  {
-    do
-    {
-      v4 = v3[2];
-      if ( v4 != 0 )
-      {
-        v16 = v3[2];
-        v19 = v3;
-        v5 = (int *)(*(int (**)(int))(*(uint32_t *)v4 + 16))(v16);
-        v3 = v19;
-        if ( v5 != nullptr )
-        {
-          while ( v5 != (int *)(uintptr_t)(&dword_20D70F4) )
-          {
-            v5 = (int *)v5[1];
-            if ( v5 == nullptr )
-              goto LABEL_10;
-          }
-          v6 = opNew(0xCu);
-          if ( v6 != -8 )
-            *(uint32_t *)(v6 + 8) = v16;
-          sub_1901920(v6, v22);
-          v3 = v19;
-        }
-      }
-LABEL_10:
-      v3 = (uint32_t *)*v3;
-    }
-    while ( v3 != (uint32_t *)(uintptr_t)(&v23) );
-    v7 = v23;
-    if ( v23 != (uint32_t *)(uintptr_t)(&v23) )
-    {
-      while ( 1 )
-      {
-        v8 = (uint32_t *)*v7;
-        opDelete(v7);
-        if ( v8 == (uint32_t *)(uintptr_t)(&v23) )
-          break;
-        v7 = v8;
-      }
-    }
-  }
-  switch ( a2 )
-  {
-    case 1:
-      v23 = (uint32_t *)(&v23);
-      v24 = &v23;
-      sub_820400(a1, 1, (int)(uintptr_t)(&v23), (int)(uintptr_t)(a3));
-      v14 = (uint32_t *)v22[0];
-      for ( i = v23; v14 != v22; v14 = (uint32_t *)*v14 )
-      {
-        if ( v14[2] != 0 && i != (uint32_t *)(uintptr_t)(&v23) )
-        {
-          do
-          {
-            if ( i[2] != 0 )
-            {
-              v18 = v14;
-              sub_8EB330(v14[2], i[2]);
-              v14 = v18;
-            }
-            i = (uint32_t *)*i;
-          }
-          while ( i != (uint32_t *)(uintptr_t)(&v23) );
-          i = v23;
-        }
-      }
-      if ( i != (uint32_t *)(uintptr_t)(&v23) )
-      {
-        while ( 1 )
-        {
-          v21 = (uint32_t *)*i;
-          opDelete(i);
-          if ( v21 == (uint32_t *)(uintptr_t)(&v23) )
-            break;
-          i = v21;
-        }
-      }
-      break;
-    case 2:
-      v23 = (uint32_t *)(&v23);
-      v24 = &v23;
-      sub_820400(a1, 1, (int)(uintptr_t)(&v23), (int)(uintptr_t)(a3));
-      v12 = (uint32_t *)v22[0];
-      for ( j = v23; v12 != v22; v12 = (uint32_t *)*v12 )
-      {
-        if ( v12[2] != 0 && j != (uint32_t *)(uintptr_t)(&v23) )
-        {
-          do
-          {
-            if ( j[2] != 0 )
-            {
-              v17 = v12;
-              sub_8EB3E0(v12[2], j[2]);
-              v12 = v17;
-            }
-            j = (uint32_t *)*j;
-          }
-          while ( j != (uint32_t *)(uintptr_t)(&v23) );
-          j = v23;
-        }
-      }
-      if ( j != (uint32_t *)(uintptr_t)(&v23) )
-      {
-        while ( 1 )
-        {
-          v20 = (uint32_t *)*j;
-          opDelete(j);
-          if ( v20 == (uint32_t *)(uintptr_t)(&v23) )
-            break;
-          j = v20;
-        }
-      }
-      break;
-    case 0:
-      for ( k = (uint32_t *)v22[0]; k != v22; k = (uint32_t *)*k )
-      {
-        if ( k[2] != 0 )
-          sub_8EB500(k[2]);
-      }
-      break;
-    default:
-      break;
-  }
-  grapher::ActorBase::FireEvent(a1, 3, a3);
-  v10 = (uint32_t *)v22[0];
-  if ( (uint32_t *)v22[0] != v22 )
-  {
-    while ( 1 )
-    {
-      v11 = (uint32_t *)*v10;
-      opDelete(v10);
-      if ( v11 == v22 )
-        break;
-      v10 = v11;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_821180)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2208,64 +2035,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 void sub_821440_ea821440(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  void **i;
-  uint8_t *v4;
-  int *v5;
-  bool v6;
-  bool v7;
-  void **v8;
-  void **v9;
-  void *v10[9];
-
-  v10[0] = v10;
-  v10[1] = v10;
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v10), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  for ( i = (void **)v10[0]; i != v10; i = (void **)*i )
-  {
-    v4 = (uint8_t *)(i[2]);
-    if ( v4 != nullptr )
-    {
-      v5 = (int *)(*(int (**)(void *))(*(uint32_t *)v4 + 16))(i[2]);
-      if ( v5 != nullptr )
-      {
-        while ( v5 != (int *)(uintptr_t)(&dword_20D68D0) )
-        {
-          v5 = (int *)v5[1];
-          if ( v5 == nullptr )
-            goto LABEL_11;
-        }
-        v6 = false;
-        v7 = false;
-        if ( a2 != 1 )
-        {
-          LOBYTE(v6) = 1;
-          v7 = true;
-          if ( a2 == 2 )
-          {
-            v7 = v4[177] >= 0;
-            v6 = v7;
-          }
-        }
-        v4[1011] = v7;
-        G4_VCALL<void>(v4, 40, 0x8000, v6);
-      }
-    }
-LABEL_11:
-    ;
-  }
-  grapher::ActorBase::FireEvent(a1, 3, a3);
-  v8 = (void **)v10[0];
-  if ( v10[0] != v10 )
-  {
-    while ( 1 )
-    {
-      v9 = (void **)*v8;
-      opDelete(v8);
-      if ( v9 == v10 )
-        break;
-      v8 = v9;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_821440)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -2624,7 +2394,7 @@ uint32_t * sub_821FB0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
     v7 = 0;
     *(uint32_t *)(v5 + 16) = *a5;
     v8 = 0;
-    v9 = (a5[2] - a5[1]) >> 2;
+    v9 = ((int32_t)(a5[2] - a5[1])) >> 2;
     v6[5] = 0;
     v6[6] = 0;
     v6[7] = 0;
@@ -2984,19 +2754,7 @@ LABEL_19:
 // ----------------------------------------------------------------------------
 int sub_8229E0_ea8229e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v3;
-
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v3 = (int *)(&dword_20D4AC0);
-  sub_AB55E0((int)(uintptr_t)(v3), a2 == 0);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8229e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3054,39 +2812,7 @@ int sub_822AC0(int *a1)
 // ----------------------------------------------------------------------------
 int sub_822CB0_ea822cb0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v4;
-  int *v5;
-
-  if ( a2 != 0 )
-  {
-    if ( a2 == 1 )
-    {
-      if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-      {
-        sub_ADB4E0(&dword_20D4AC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-        __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-      }
-      v5 = nullptr;
-      if ( byte_20D4AC4 == 0 )
-        v5 = (int *)(&dword_20D4AC0);
-      sub_AB4BF0((int)(uintptr_t)(v5));
-    }
-  }
-  else
-  {
-    if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-    {
-      sub_ADB4E0(&dword_20D4AC0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-      __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D4AC4 == 0 )
-      v4 = (int *)(&dword_20D4AC0);
-    sub_AB4E60((int)(uintptr_t)(v4));
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_822cb0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -6354,7 +6080,7 @@ int sub_829DB0(int *a1, int a2)
           v29 = v27[1];
           v30 = v27[2];
           sub_930080(*(uint32_t *)(a1[13] + 4 * i), &v28);
-          result = -858993459 * ((*(uint32_t *)(a1[16] + 532) - *(uint32_t *)(a1[16] + 528)) >> 2);
+          result = -858993459 * (((int32_t)(*(uint32_t *)(a1[16] + 532) - *(uint32_t *)(a1[16] + 528))) >> 2);
         }
         while ( (int)(uintptr_t)(v6) < result );
       }
@@ -6903,44 +6629,7 @@ int sub_82AAE0(int a1)
 // ----------------------------------------------------------------------------
 void sub_82AB40()
 {
-  int *v0;
-  int *v1;
-  int *v2;
-  uint8_t v3[44];
-
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v0 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v0 = (int *)(&dword_20D5240);
-  sub_99C9A0(v0);
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  *((uint8_t *)v1 + 24) = 0;
-  sub_B9D390(dword_20DDDC0, 1);
-  byte_20BADDC = 1;
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v2 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v3, (int)(uintptr_t)(v2), (glf::Self *)"menu_cutscene_skip", 1028443341);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v3);
+  reinterpret_cast<void (*)()>(&g4r_82ab40)();
 }
 
 // ----------------------------------------------------------------------------
@@ -7709,108 +7398,7 @@ unsigned int sub_82BF00(uint32_t *a1, int a2, char *a3, int a4, char a5)
 // ----------------------------------------------------------------------------
 void sub_82C060(int a1, int a2, int a3)
 {
-  g4_cxa_guard_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  bool v9;
-  uint8_t *v10;
-  int v11;
-  typedef uint8_t _g4_t_v12;
-  typedef float _g4_t_v13;
-  typedef void *_g4_t_obj;
-  typedef g4_cxa_guard_t *_g4_t_v15;
-  typedef bool _g4_t_v16;
-  typedef float _g4_t_v17;
-  typedef float _g4_t_v18;
-  typedef float _g4_t_v19[2];
-  typedef float _g4_t_v20;
-  typedef float _g4_t_v21;
-  typedef uint8_t _g4_t_v22[4];
-  typedef float _g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v13)) > _g4_s1 ? (44u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (72u + sizeof(_g4_t_obj)) > _g4_s2 ? (72u + sizeof(_g4_t_obj)) : _g4_s2,
-    _g4_s4 = (100u + sizeof(_g4_t_v15)) > _g4_s3 ? (100u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (100u + sizeof(_g4_t_v16)) > _g4_s4 ? (100u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (124u + sizeof(_g4_t_v17)) > _g4_s5 ? (124u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (128u + sizeof(_g4_t_v18)) > _g4_s6 ? (128u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (132u + sizeof(_g4_t_v19)) > _g4_s7 ? (132u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (140u + sizeof(_g4_t_v20)) > _g4_s8 ? (140u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (144u + sizeof(_g4_t_v21)) > _g4_s9 ? (144u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (148u + sizeof(_g4_t_v22)) > _g4_s10 ? (148u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (152u + sizeof(_g4_t_v23)) > _g4_s11 ? (152u + sizeof(_g4_t_v23)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 72u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 100u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 100u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 124u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 128u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 132u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 140u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 144u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 148u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 152u);
-
-  if ( *(uint32_t *)(a3 + 8) != 0 )
-  {
-    v3 = *(g4_cxa_guard_t **)(a3 + 4);
-    dword_20D66D4 = 0;
-    dword_20D66D8 = 0;
-    dword_20D66DC = 0;
-    dword_20D66E0 = 0;
-    v15 = v3;
-    (*(void (**)(float *, uint32_t))(**(uint32_t **)(a3 + 8) + 52))(v19, *(uint32_t *)(a3 + 8));
-    v5 = sub_8F0680(v4);
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v5 + 52))(&v17, (uint32_t)(uintptr_t)(v5));
-    v6 = (int)(float)(fsqrt(
-                        (float)((float)((float)(v18 - v20) * (float)(v18 - v20))
-                              + (float)((float)(v17 - v19[1]) * (float)(v17 - v19[1])))
-                      + (float)((float)(v19[0] - v21) * (float)(v19[0] - v21)))
-                    * 0.01f);
-    sprintf((char *)&dword_20D66D4, "%i %s", v6, dword_20D66B0);
-    v7 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-    if ( v7 != 0 )
-      (*(void (**)(uint32_t, const char *, int *))(*(uint32_t *)v7 + 44))(
-        *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-        "distance",
-        (int *)(&dword_20D66D4));
-    (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(a3 + 8) + 52))(v22, *(uint32_t *)(a3 + 8));
-    v12 = *(uint32_t *)(*(uint32_t *)(a3 + 8) + 204) != 7;
-    v8 = *(uint32_t *)(a1 + 12);
-    v23 = (float)(*(float *)(a3 + 12) + v23) - (float)(fminf(COERCE_FLOAT(v22), 1.0) * *(float *)(a3 + 16));
-    sub_801F90(v8, (int)(uintptr_t)(obj), (int)(uintptr_t)(v15), v12, 0);
-    v16 = v13 < *(float *)(a1 + 116);
-    if ( v13 >= *(float *)(a1 + 116)
-      && sub_801D60(*(uint32_t *)(a1 + 12), (int)(uintptr_t)("arrowDirection"), *(uint32_t *)(a3 + 4), 0, 0) == 4 )
-    {
-      v11 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-      if ( v11 != 0 )
-        G4_VCALL<void>(v11, 40, "arrowDirection", -1082130432, *(uint32_t *)(a3 + 4), 0);
-    }
-    v9 = byte_20D4D70 == 0;
-    *(uint8_t *)(a3 + 20) = v16;
-    if ( v9 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-    {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-      __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-    }
-    v10 = nullptr;
-    if ( byte_20D4D84 == 0 )
-      v10 = (uint8_t *)(&unk_20D4D80);
-    if ( v10[184] != 0 || v6 <= 1000 )
-      sub_801C50(*(uint32_t *)(a1 + 12), *(uint32_t *)(a3 + 4), 1u, 0);
-    else
-      sub_801C50(*(uint32_t *)(a1 + 12), *(uint32_t *)(a3 + 4), 0, 0);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_82c060)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -7974,80 +7562,7 @@ int (**sub_82C860(uint32_t *a1, int a2, char *a3))(int)
 // ----------------------------------------------------------------------------
 char sub_82C8E0_ea82c8e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int v3;
-  uint32_t *v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int *v9;
-  int v10;
-  int v11;
-  char result;
-  int v13;
-  void *v14;
-  void *v15;
-
-  v4 = (uint32_t *)sub_8F0680(v3);
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v5 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v5 = (int *)(&dword_20D3C40);
-  v6 = v5[14];
-  if ( G4_VCALL<int>(v4, 456) != 0 )
-  {
-    v7 = v4[468];
-    v8 = v4[469];
-    if ( (v7 & 0x100) != 0 && v7 >= 0 && (v8 & 1) == 0 && (v8 & 4) == 0 )
-    {
-      v13 = *((uint32_t *)a1 + 19);
-      if ( v4[1070] != v13 )
-        sub_66CB10(v6, v13, *((uint32_t *)a1 + 20), *((uint32_t *)a1 + 22));
-    }
-  }
-  if ( v4[1075] != *((uint32_t *)a1 + 20) && v4[1070] == *((uint32_t *)a1 + 19) )
-  {
-    v15 = (void *)v4[1075];
-    grapher::ActorBase::FireEvent(a1, 5, a3);
-    v14 = v15;
-    if ( (int)v4[1072] > 0 && *((uint32_t *)a1 + 20) == 0 )
-    {
-      grapher::ActorBase::FireEvent(a1, 4, a3);
-      v14 = v15;
-    }
-    *((uint32_t *)a1 + 20) = (uint32_t)(uintptr_t)(v14);
-    *((uint32_t *)a1 + 22) = v4[1072];
-  }
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v9 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v9 = (int *)(&dword_20D3C40);
-  v10 = sub_670090((uint32_t *)v9[14]);
-  sub_836F40(a1, 6, v10, a3);
-  v11 = *((uint32_t *)a1 + 21);
-  if ( v11 != sub_66C730(v6) )
-  {
-    *((uint32_t *)a1 + 21) = sub_66C730(v6);
-    if ( !sub_66C6E0(v6) )
-      grapher::ActorBase::FireEvent(a1, 3, a3);
-  }
-  result = sub_66C720(v6);
-  if ( result != 0 )
-  {
-    grapher::ActorBase::FireEvent(a1, 2, a3);
-    return G4_VCALL<int>(a1, 28, a3);
-  }
-  return result;
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_82c8e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -8346,69 +7861,7 @@ int sub_82CB90(int a1, unsigned int a2, int a3, int a4, uint8_t a5)
 // ----------------------------------------------------------------------------
 int sub_82CF90(int a1, char a2)
 {
-  int **v3;
-  int *v4;
-  int **v5;
-  int result;
-  int *v7;
-  int *v8;
-  int *v9;
-
-  *(uint8_t *)(a1 + 69) = 0;
-  v3 = (int **)g4_std::map_unsigned_int_vector_HudE_f18177::opIndex(
-                 (std::map<unsigned int,std::vector<HudElement *, GameAllocator<HudElement *>>> *)(a1 + 16),
-                 (const unsigned int *)(a1 + 48));
-  v4 = *v3;
-  v5 = v3;
-  result = (int)(uintptr_t)(v3[1]);
-  v7 = (int *)result;
-  if ( v4 != (int *)result )
-  {
-    if ( a2 != 0 )
-    {
-      do
-      {
-        result = *v4;
-        if ( *v4 != 0 )
-        {
-          result = (*(int (**)(int))(*(uint32_t *)result + 24))(*v4);
-          v8 = (int *)*v4;
-          if ( *v4 != 0 )
-          {
-            result = (*(int (**)(int))(*v8 + 40))(*v4);
-            if ( (uint8_t)result == 0 )
-            {
-              result = G4_VCALL<int>(v8, 32);
-              if ( (uint8_t)result != 0 )
-                result = sub_7FCBE0(v8);
-            }
-          }
-          v7 = v5[1];
-        }
-        ++v4;
-      }
-      while ( v4 != v7 );
-    }
-    else
-    {
-      do
-      {
-        v9 = (int *)*v4;
-        if ( *v4 != 0 )
-        {
-          if ( (*(uint8_t (**)(int))(*v9 + 40))(*v4) == 0
-            && G4_VCALL<uint8_t>(v9, 32) != 0 )
-          {
-            sub_7FCBE0(v9);
-          }
-          result = (int)(uintptr_t)(v5[1]);
-        }
-        ++v4;
-      }
-      while ( v4 != (int *)result );
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82cf90)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -8417,45 +7870,7 @@ int sub_82CF90(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_82D060(int a1, char a2)
 {
-  int result;
-  int i;
-  int v4;
-  uint32_t *v5;
-  unsigned int v6;
-  uint32_t *v7;
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 71) != 0 )
-  {
-    for ( i = 0; i != 184; i += 4 )
-    {
-      v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + i);
-      if ( v4 != 0 )
-        *(uint32_t *)(v4 + 8) &= ~2u;
-    }
-    v5 = *(uint32_t **)(a1 + 24);
-    if ( v5 != nullptr )
-    {
-      v6 = *(uint32_t *)(a1 + 48);
-      v7 = (uint32_t *)(a1 + 20);
-      do
-      {
-        while ( v5[4] >= v6 )
-        {
-          v7 = v5;
-          v5 = (uint32_t *)v5[2];
-          if ( v5 == nullptr )
-            goto LABEL_11;
-        }
-        v5 = (uint32_t *)v5[3];
-      }
-      while ( v5 != nullptr );
-LABEL_11:
-      if ( (uint32_t *)(a1 + 20) != v7 && v7[4] <= v6 )
-        return sub_82CF90(a1, a2);
-    }
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82d060)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -8464,166 +7879,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int sub_82D0E0(int a1, char a2)
 {
-  uint32_t *v3;
-  int v4;
-  unsigned int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  int v10;
-  uint8_t v11; // si
-  int v12;
-  int v13;
-  int **v14;
-  int *v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  gameswf::Self *v20;
-  void *v21;
-  int result;
-  int v23;
-  typedef bool _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef bool _g4_t_v26;
-  typedef bool _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v24)) > _g4_s0 ? (0u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v25)) > _g4_s1 ? (28u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (34u + sizeof(_g4_t_v26)) > _g4_s2 ? (34u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v29)) > _g4_s3 ? (40u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v30)) > _g4_s4 ? (44u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v31)) > _g4_s5 ? (48u + sizeof(_g4_t_v31)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 0u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 34u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 40u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 44u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 48u);
-
-  v3 = *(uint32_t **)(a1 + 24);
-  if ( v3 != nullptr )
-  {
-    v4 = a1;
-    v5 = *(uint32_t *)(a1 + 48);
-    v6 = (uint32_t *)(v4 + 20);
-    v7 = v6;
-    do
-    {
-      while ( v3[4] >= v5 )
-      {
-        v7 = v3;
-        v3 = (uint32_t *)v3[2];
-        if ( v3 == nullptr )
-          goto LABEL_6;
-      }
-      v3 = (uint32_t *)v3[3];
-    }
-    while ( v3 != nullptr );
-LABEL_6:
-    if ( v6 != v7 && v7[4] <= v5 )
-    {
-      v26 = (v5 & 0x22) != 0;
-      *(uint8_t *)(a1 + 69) = 1;
-      v29 = false;
-      v24 = false;
-      if ( sub_8F0680(v7) != 0 )
-      {
-        v9 = sub_8F0680(v8);
-        v10 = G4_VCALL<int>(v9, 456);
-        v29 = v10 != 0;
-        v24 = v10 != 0;
-      }
-      v11 = *(uint8_t *)(sub_5BC940() + 4);
-      v12 = (int)(uintptr_t)(g4_std::map_unsigned_int_vector_HudE_f18177::opIndex(
-              (std::map<unsigned int,std::vector<HudElement *, GameAllocator<HudElement *>>> *)(a1 + 16),
-              (const unsigned int *)(a1 + 48)));
-      v14 = *(int ***)v12;
-      v30 = v12;
-      if ( *(uint32_t *)v12 != *(uint32_t *)(v12 + 4) )
-      {
-        v25 = v11;
-        do
-        {
-          v15 = *v14;
-          if ( a2 != 0 )
-            G4_VCALL<void>(v15, 16, 0);
-          sub_7FD8E0();
-          if ( G4_VCALL<uint8_t>(v15, 40, v25, v29) != 0
-            || *((uint8_t *)v15 + 60) != 0 )
-          {
-            if ( (!v26
-               || ((v23 = v15[14]) & 0x100000) == 0
-               || (v23 & *(uint32_t *)(a1 + 60)) != 0
-               || (v23 & *(uint32_t *)(a1 + 56)) != 0)
-              && G4_VCALL<uint8_t>(v15, 40) == 0 )
-            {
-              if ( *(uint8_t *)(a1 + 69) != 0 )
-              {
-                if ( G4_VCALL<uint8_t>(v15, 32) == 0 )
-                {
-                  v13 = a1;
-                  v16 = v15[14];
-                  if ( (v16 & *(uint32_t *)(a1 + 48)) != 0 || v16 == 0 )
-                    sub_7FCC60(v15);
-                }
-              }
-              else if ( G4_VCALL<uint8_t>(v15, 32) != 0 )
-              {
-                sub_7FCBE0(v15);
-              }
-            }
-          }
-          else
-          {
-            G4_VCALL<void>(v15, 44);
-          }
-          ++v14;
-        }
-        while ( v14 != *(int ***)(v30 + 4) );
-      }
-      if ( v24 )
-      {
-        if ( v26 || ((v17 = *(uint32_t *)(a1 + 48)) & 4) != 0 )
-        {
-          v18 = sub_8F0680(v13);
-          v19 = G4_VCALL<int>(v18, 456);
-          sub_82A750(a1, *(uint32_t *)(v19 + 168));
-          goto LABEL_28;
-        }
-      }
-      else
-      {
-        v17 = *(uint32_t *)(a1 + 48);
-      }
-      if ( (v17 & 1) != 0 )
-        sub_82A750(a1, -1);
-    }
-  }
-LABEL_28:
-  memset(v31, 0, 12);
-  v20 = (gameswf::Self *)off_20BB984[0];
-  if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
-  {
-    sub_793360((int)(uintptr_t)(&unk_20D2B98));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2B90);
-    __cxa_atexit((void (*)(void *))sub_77D630, &unk_20D2B98, &unk_20D1280);
-  }
-  v21 = nullptr;
-  if ( byte_20D2B9C == 0 )
-    v21 = &unk_20D2B98;
-  sub_7B8B70((int)(uintptr_t)(v21), v20, (int)(uintptr_t)(v31), 0);
-  result = v31[0];
-  if ( v31[0] != 0 )
-    return sub_4EB870(v31[0]);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82d0e0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -8632,12 +7888,7 @@ LABEL_28:
 // ----------------------------------------------------------------------------
 int sub_82D430(int a1, char a2)
 {
-  int result;
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 68) == 0 )
-    return sub_82D0E0(a1, a2);
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82d430)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9475,177 +8726,7 @@ LABEL_29:
 // ----------------------------------------------------------------------------
 int sub_82E600(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  uint8_t *v9;
-  int *v10;
-  int v11;
-  int i;
-  int result;
-  int *v14;
-  int v15;
-  int v16;
-  int v17;
-  Elf32_Sym *v18;
-  int v19;
-  int v20;
-  int v21;
-  int *v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  uint32_t *v30;
-  bool v31;
-
-  v2 = sub_8F0680(v1);
-  v3 = (uint32_t *)G4_VCALL<int>(v2, 456);
-  v5 = (uint32_t *)sub_8F0680(v4);
-  if ( (G4_VCALL<int>(v5, 456) == 0
-     || (v7 = v5[468], v8 = v5[469], (v7 & 0x100) == 0)
-     || v7 < 0
-     || (v8 & 1) != 0
-     || (v8 & 4) != 0)
-    && ((v9 = (uint8_t *)sub_8F0680(v6), G4_VCALL<int>(v9, 456) == 0)
-     || (v9[1873] & 8) == 0)
-    || v3 == nullptr
-    || (uint8_t)sub_C170A0(v3) == 0 )
-  {
-    sub_82E090((int)(uintptr_t)(a1), 1);
-    goto LABEL_6;
-  }
-  if ( *(uint32_t *)(v3[102] - 12) != 0 )
-  {
-    v15 = v3[101];
-    if ( v15 != 0 )
-    {
-      v30 = v3 + 100;
-      if ( G4_VCALL<int>(v15, 28) == 11
-        || G4_VCALL<int>(v3[101], 28) == 8
-        || G4_VCALL<int>(v3[101], 28) == 12
-        || (uint8_t)sub_836EA0(v30) != 0 )
-      {
-        v16 = *(uint32_t *)(v3[102] - 12);
-        if ( v16 == 0 )
-        {
-LABEL_36:
-          v18 = (Elf32_Sym *)&loc_4;
-          if ( (uint8_t)sub_836F00(v3) != 0 )
-          {
-            v18 = (Elf32_Sym *)&loc_4;
-            v19 = *(uint32_t *)(a1[3] + 176);
-            if ( v19 != 0 )
-            {
-              v28 = v19 + 24;
-              v29 = *(uint32_t *)(a1[3] + 176);
-              v20 = sub_801D60(a1[16], (int)(uintptr_t)("value"), v19 + 24, 0, 0);
-              v31 = v20 > 0;
-              v18 = (Elf32_Sym *)(v20 <= 0 ? 262148 : 131076);
-              v21 = -(v20 <= 0);
-              v22 = sub_5EE750();
-              v23 = (v21 & 0x20000) + 0x20000;
-              v24 = v29;
-              v25 = *(uint32_t *)(v22[16] + 4);
-              if ( v25 != 0 )
-              {
-                G4_VCALL<void>(v25, 40, "value", (float)((float)0 * 65536.0) + (float)v31, v28, 0);
-                v24 = v29;
-              }
-              *(uint32_t *)(v24 + 56) |= v23;
-            }
-          }
-          goto LABEL_41;
-        }
-        v17 = v3[101];
-        if ( v17 != 0 )
-        {
-          v18 = (Elf32_Sym *)(&stru_20004);
-          if ( (*(int (**)(uint32_t))(*(uint32_t *)v17 + 28))(v3[101]) == 11 )
-            goto LABEL_41;
-          v16 = *(uint32_t *)(v3[102] - 12);
-          if ( v16 == 0 )
-            goto LABEL_36;
-          v26 = v3[101];
-          if ( v26 != 0 )
-          {
-            v18 = (Elf32_Sym *)(&stru_80004);
-            if ( (*(int (**)(uint32_t))(*(uint32_t *)v26 + 28))(v3[101]) != 10 )
-            {
-              v16 = *(uint32_t *)(v3[102] - 12);
-              goto LABEL_46;
-            }
-LABEL_41:
-            sub_82E090((int)(uintptr_t)(a1), (int)(uintptr_t)(v18));
-            goto LABEL_6;
-          }
-        }
-LABEL_46:
-        if ( v16 == 0 )
-          goto LABEL_36;
-        v27 = v3[101];
-        if ( v27 != 0 )
-        {
-          if ( (*(int (**)(uint32_t))(*(uint32_t *)v27 + 28))(v3[101]) == 8 )
-          {
-LABEL_51:
-            v18 = (Elf32_Sym *)(&stru_40004);
-            goto LABEL_41;
-          }
-          if ( *(uint32_t *)(v3[102] - 12) == 0 )
-            goto LABEL_36;
-        }
-        if ( (uint8_t)sub_836EA0(v30) == 0 )
-          goto LABEL_36;
-        goto LABEL_51;
-      }
-    }
-  }
-  v14 = (int *)G4_VCALL<int>(v3, 16);
-  if ( v14 != nullptr )
-  {
-    if ( v14 == (int *)(uintptr_t)(&dword_20D6920) )
-    {
-LABEL_42:
-      sub_82E090((int)(uintptr_t)(a1), 32);
-      goto LABEL_6;
-    }
-    while ( 1 )
-    {
-      v14 = (int *)v14[1];
-      if ( v14 == nullptr )
-        break;
-      if ( v14 == (int *)(uintptr_t)(&dword_20D6920) )
-        goto LABEL_42;
-    }
-  }
-  sub_82E090((int)(uintptr_t)(a1), 2);
-LABEL_6:
-  v10 = *(int **)(a1[3] + 96);
-  if ( v10 != nullptr
-    && G4_VCALL<uint8_t>(v10, 40) == 0
-    && G4_VCALL<uint8_t>(v10, 32) != 0 )
-  {
-    sub_7FCBE0(v10);
-  }
-  v11 = a1[10];
-  if ( v11 != 0 )
-    G4_VCALL<void>(v11, 16, 0, 1);
-  for ( i = 0; i != 184; i += 4 )
-  {
-    result = *(uint32_t *)(a1[3] + i);
-    if ( result != 0 )
-      result = G4_VCALL<int>(result, 16, 0);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82e600)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -9781,7 +8862,7 @@ LABEL_16:
                : 1);
           if ( v17 < 0 )
             v17 = 0;
-          if ( v17 > *(uint32_t *)(a1 + 80) )
+          if ( v17 > (int32_t)*(uint32_t *)(a1 + 80) )
             v17 = *(uint32_t *)(a1 + 80);
           *(uint32_t *)(a1 + 76) = v17;
           v18 = *(int **)(*(uint32_t *)(a1 + 12) + 52);
@@ -9792,7 +8873,7 @@ LABEL_16:
             if ( v19 != 0 && *(uint32_t *)(v29 + 780) != 0 )
             {
               v20 = 1;
-              if ( *(uint32_t *)(a1 + 76) <= *(uint32_t *)(a1 + 80) / 2 )
+              if ( (int32_t)*(uint32_t *)(a1 + 76) <= (int32_t)*(uint32_t *)(a1 + 80) / 2 )
               {
                 v20 = 0;
                 if ( *(uint8_t *)(v29 + 1135) != 0 )
@@ -10970,51 +10051,7 @@ int sub_831460(int *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_831500_ea831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  bool v6;
-  int *v8;
-  uint32_t *v9;
-  typedef void *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v12)) > _g4_s2 ? (24u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-
-  v10 = (void *)sub_857260(a1, 1, a3);
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v11 = (int)(uintptr_t)(sub_837200(a1, v5, a3));
-  v6 = false;
-  if ( v4 >= 0 )
-    v6 = v4 < (unsigned int)dword_20D7EA0;
-  if ( v10 != nullptr && v6 )
-  {
-    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v10 + 52))(v12, (uint32_t)(uintptr_t)(v10));
-    if ( byte_20D2430 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2430) != 0 )
-    {
-      sub_7D1280(&dword_20D2438);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2430);
-      __cxa_atexit((void (*)(void *))sub_789DF0, &dword_20D2438, &unk_20D1280);
-    }
-    v8 = nullptr;
-    if ( byte_20D243C == 0 )
-      v8 = (int *)(&dword_20D2438);
-    v9 = sub_78A970((int)(uintptr_t)(v8), v4, v12, 1, 1u);
-    if ( v9 != nullptr && v11 >= 0 )
-      v9[31] = v11;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831500)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11023,21 +10060,7 @@ int sub_831500_ea831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int sub_8316B0_ea8316b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  int v6;
-  int v7;
-  int v9;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v9 = (int)(uintptr_t)(sub_837200(a1, v5, a3));
-  v7 = sub_8F0680(v6);
-  if ( v7 != 0 )
-    sub_8F3C20(v7, v4, v9);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8316b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11046,90 +10069,7 @@ int sub_8316B0_ea8316b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int * sub_831770_ea831770(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  int *result;
-  int v7;
-  int *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  typedef int *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef void (*_g4_t_v16)(int, int, uint8_t *);
-  typedef int _g4_t_v17[2];
-  typedef uint8_t _g4_t_v18[4];
-  typedef uint8_t _g4_t_v19[4];
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[16];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v15)) > _g4_s1 ? (8u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v16)) > _g4_s2 ? (12u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v17)) > _g4_s3 ? (24u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v18)) > _g4_s4 ? (32u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v19)) > _g4_s5 ? (36u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v20)) > _g4_s6 ? (40u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v21)) > _g4_s7 ? (44u + sizeof(_g4_t_v21)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  result = (int *)sub_837200(a1, v5, a3);
-  v8 = result;
-  if ( v4 >= 0 )
-  {
-    result = (int *)(&dword_20D7EA0);
-    if ( v4 < (unsigned int)dword_20D7EA0 )
-    {
-      if ( a2 != 0 )
-      {
-        if ( a2 == 1 )
-        {
-          v12 = sub_8F0680(v7);
-          (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(v12 + 1132) + 40))(*(uint32_t *)(v12 + 1132), v4, 0);
-        }
-        else if ( a2 == 2 )
-        {
-          v13 = sub_8F0680(v7);
-          sub_9227C0(*(uint32_t *)(v13 + 1132), v4, 0);
-        }
-      }
-      else
-      {
-        v14 = v8;
-        sub_AB7AC0((int)(uintptr_t)(v17), *(glf::Self **)(dword_20D7E90 + 276 * v4 + 104));
-        v15 = *(uint32_t *)(sub_8F0680(v9) + 1132);
-        v16 = *(void (**)(int, int, uint8_t *))(*(uint32_t *)v15 + 44);
-        v20 = v17[1];
-        g4_std::string::construct_copy(v21, v18);
-        v16(v15, v4, v19);
-        g4_std::string::Destroy(v21);
-        v11 = sub_8F0680(v10);
-        if ( v14 == (int *)-1 )
-          sub_9227C0(*(uint32_t *)(v11 + 1132), v4, 1);
-        else
-          (*(void (**)(uint32_t, int, int *))(**(uint32_t **)(v11 + 1132) + 40))(*(uint32_t *)(v11 + 1132), v4, v14);
-        g4_std::string::Destroy(v18);
-      }
-      return (int *)grapher::ActorBase::FireEvent(a1, 3, a3);
-    }
-  }
-  return result;
+  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831770)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11138,27 +10078,7 @@ int * sub_831770_ea831770(grapher::ActorBase::Self *a1, int a2, grapher::ActorCo
 // ----------------------------------------------------------------------------
 int sub_831970_ea831970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  int v5;
-  int v6;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v6 = sub_8F0680(v5);
-  if ( v6 != 0 )
-  {
-    if ( v4 == -1 )
-    {
-      if ( *(uint32_t *)(v6 + 3388) == 0 )
-        sub_91E860(v6, 1);
-    }
-    else if ( v4 > 0 )
-    {
-      sub_91EF20(v6, v4);
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831970)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11167,38 +10087,7 @@ int sub_831970_ea831970(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int sub_831A20_ea831a20(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  grapher::ActorVariable::Self *v5;
-  int v6;
-  int v7;
-  int *v8;
-  int v10;
-  int v11;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v6 = (int)(uintptr_t)(sub_837200(a1, v5, a3));
-  v7 = v6;
-  if ( byte_20D34B0 == 0 )
-  {
-    v11 = v6;
-    v10 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0);
-    v7 = v11;
-    if ( v10 != 0 )
-    {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-      v7 = v11;
-    }
-  }
-  v8 = nullptr;
-  if ( byte_20D34C4 == 0 )
-    v8 = (int *)(&dword_20D34C0);
-  sub_5B80A0((int)(uintptr_t)(v8), v4, v7);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831a20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11207,15 +10096,7 @@ int sub_831A20_ea831a20(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int sub_831B50_ea831b50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v5;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v5 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  sub_836F40(a1, 1, v5 / 1000 / 60, a3);
-  sub_836F40(a1, 2, v5 / 1000 % 60, a3);
-  sub_836F40(a1, 3, v5 % 1000, a3);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831b50)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11224,114 +10105,7 @@ int sub_831B50_ea831b50(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int sub_831C50_ea831c50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int *v6;
-  int *v7;
-  grapher::ActorVariable::Self *Variable;
-  int v9;
-  int *v10;
-  uint32_t *v11;
-  bool v12;
-  int v13;
-  uint32_t *v14;
-  bool v15;
-  int v16;
-  int v18;
-  uint32_t *v19;
-  int v20;
-  g4_cxa_guard_t *v21;
-  int v22;
-
-  if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-  {
-    sub_557B70((int)(uintptr_t)(&unk_20D2460));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-    __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D2464 == 0 )
-    v3 = (uint32_t *)(&unk_20D2460);
-  if ( sub_557AC0(1) && v3[42] != 0 )
-  {
-    v4 = sub_857260(a1, 0, a3);
-    v5 = v4;
-    if ( v4 != 0 )
-    {
-      v6 = (int *)G4_VCALL<int>(v4, 16);
-      if ( v6 != nullptr )
-      {
-        if ( v6 == (int *)(uintptr_t)(&dword_20D68D0) )
-          goto LABEL_13;
-        v7 = (int *)v6[1];
-        if ( v7 != nullptr )
-        {
-          while ( v7 != (int *)(uintptr_t)(&dword_20D68D0) )
-          {
-            v7 = (int *)v7[1];
-            if ( v7 == nullptr )
-              goto LABEL_12;
-          }
-          goto LABEL_13;
-        }
-      }
-    }
-LABEL_12:
-    v5 = 0;
-LABEL_13:
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-    v22 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-    v9 = *(uint32_t *)(v5 + 1320);
-    if ( byte_20D34B0 == 0 )
-    {
-      v20 = *(uint32_t *)(v5 + 1320);
-      v18 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0);
-      v9 = v20;
-      if ( v18 != 0 )
-      {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-        __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-        v9 = v20;
-      }
-    }
-    v10 = nullptr;
-    if ( byte_20D34C4 == 0 )
-      v10 = (int *)(&dword_20D34C0);
-    sub_5B8890((int)(uintptr_t)(v10), v9);
-    if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-    {
-      sub_557B70((int)(uintptr_t)(&unk_20D2460));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-      __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-    }
-    v11 = nullptr;
-    if ( byte_20D2464 == 0 )
-      v11 = (uint32_t *)(&unk_20D2460);
-    v19 = v11;
-    v12 = sub_557AC0(1);
-    v13 = 0;
-    if ( v12 )
-      v13 = v19[42];
-    sub_5157B0(v13, v22);
-    v21 = *(g4_cxa_guard_t **)(v5 + 1320);
-    if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-    {
-      sub_557B70((int)(uintptr_t)(&unk_20D2460));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-      __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-    }
-    v14 = nullptr;
-    if ( byte_20D2464 == 0 )
-      v14 = (uint32_t *)(&unk_20D2460);
-    v15 = sub_557AC0(1);
-    v16 = 0;
-    if ( v15 )
-      v16 = v14[42];
-    sub_513F00(v16, (int)(uintptr_t)(v21), v22);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831c50)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11340,165 +10114,7 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int sub_831FA0_ea831fa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorBase::Self *v3;
-  grapher::ActorContext::Self *v4;
-  int v5;
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v7;
-  int v8;
-  int v9;
-  grapher::ActorVariable::Self *v10;
-  int v11;
-  uint32_t *v12;
-  volatile int32_t *v13;
-  grapher::ActorVariable::Self *v14;
-  grapher::ActorVariable::Self *v15;
-  int v16;
-  float v17; // xmm0_4
-  void *v18;
-  int v20;
-  void *v21;
-  typedef int _g4_t_v22;
-  typedef volatile int32_t *_g4_t_obj;
-  typedef int _g4_t_v24;
-  typedef float _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef float _g4_t_v27;
-  typedef uint32_t *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef float _g4_t_v30[2];
-  typedef float _g4_t_v31;
-  typedef float _g4_t_v32;
-  typedef float _g4_t_v33;
-  typedef float _g4_t_v34;
-  typedef float _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef float _g4_t_v38;
-  typedef char _g4_t_v39;
-  typedef grapher::ActorBase::Self **_g4_t_v40;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_obj)) > _g4_s1 ? (4u + sizeof(_g4_t_obj)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v24)) > _g4_s2 ? (8u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v25)) > _g4_s3 ? (8u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v26)) > _g4_s4 ? (36u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v27)) > _g4_s5 ? (36u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v28)) > _g4_s6 ? (40u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v29)) > _g4_s7 ? (56u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v30)) > _g4_s8 ? (60u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v31)) > _g4_s9 ? (68u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v32)) > _g4_s10 ? (72u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v33)) > _g4_s11 ? (76u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v34)) > _g4_s12 ? (80u + sizeof(_g4_t_v34)) : _g4_s12,
-    _g4_s14 = (84u + sizeof(_g4_t_v35)) > _g4_s13 ? (84u + sizeof(_g4_t_v35)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v36)) > _g4_s14 ? (88u + sizeof(_g4_t_v36)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v37)) > _g4_s15 ? (92u + sizeof(_g4_t_v37)) : _g4_s15,
-    _g4_s17 = (96u + sizeof(_g4_t_v38)) > _g4_s16 ? (96u + sizeof(_g4_t_v38)) : _g4_s16,
-    _g4_s18 = (100u + sizeof(_g4_t_v39)) > _g4_s17 ? (100u + sizeof(_g4_t_v39)) : _g4_s17,
-    _g4_s19 = (112u + sizeof(_g4_t_v40)) > _g4_s18 ? (112u + sizeof(_g4_t_v40)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 36u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 36u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 40u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 68u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 72u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 76u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 80u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 84u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 88u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 92u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 96u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 100u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 112u);
-
-  v40 = &a1;
-  v3 = a1;
-  v4 = a3;
-  v5 = sub_857260(a1, 0, a3);
-  if ( v5 != 0 )
-  {
-    v22 = v5;
-    (*(void (**)(float *, int))(*(uint32_t *)v5 + 52))(v30, v5);
-    v31 = v31 + 10.0;
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 2);
-    v24 = (int)(uintptr_t)(sub_837200(v3, Variable, v4));
-    v7 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 1);
-    v8 = (int)(uintptr_t)(sub_837200(v3, v7, v4));
-    v32 = v30[0];
-    v36 = 1181376512;
-    v37 = 1120403456;
-    v33 = v30[1];
-    v39 = 1;
-    v34 = v31;
-    v35 = (float)v8;
-    v38 = (float)v24;
-    v9 = sub_6645E0();
-    G4_VCALL<void>(v9, 88);
-    v28 = nullptr;
-    v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 3);
-    v26 = (int)(uintptr_t)(sub_837200(v3, v10, v4));
-    v11 = v22;
-    if ( byte_20D4B60 == 0 )
-    {
-      v20 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60);
-      v11 = v22;
-      if ( v20 != 0 )
-      {
-        sub_7B3590(v21, &dword_20D4B80);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
-        __cxa_atexit((void (*)(void *))sub_7B7D00, &dword_20D4B80, &unk_20D1280);
-        v11 = v22;
-      }
-    }
-    v12 = nullptr;
-    if ( byte_20D4B84 == 0 )
-      v12 = &dword_20D4B80;
-    sub_7B30D0(&v29, (int)(uintptr_t)(v12), v26, v30, v11, &v28, 0);
-    if ( v29 != 0 )
-      sub_5459F0((int)(uintptr_t)(&v29), v29 + 4);
-    v29 = 0;
-    if ( v28 != nullptr )
-    {
-      v13 = (volatile int32_t *)((uint32_t *)((char *)v28 + *(uint32_t *)(*v28 - 16)));
-      if ( __sync_fetch_and_add(v13 + 1, 0xFFFFFFFF) == 1 )
-      {
-        obj = v13;
-        G4_VCALL<void>(v13, 8);
-        G4_VCALL<void>(obj, 4);
-      }
-    }
-    v14 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 4);
-    v27 = (float)(int)(uintptr_t)(sub_837200(v3, v14, v4));
-    v15 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 2);
-    v16 = (int)(uintptr_t)(sub_837200(v3, v15, v4));
-    v17 = (float)v16;
-    if ( byte_20D4D58 == 0 )
-    {
-      v25 = (float)v16;
-      v17 = (float)v16;
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D58) != 0 )
-      {
-        sub_8082D0((int)(uintptr_t)(&unk_20D4D60));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D58);
-        __cxa_atexit((void (*)(void *))sub_7F4170, &unk_20D4D60, &unk_20D1280);
-        v17 = v25;
-      }
-    }
-    v18 = nullptr;
-    if ( byte_20D4D64 == 0 )
-      v18 = &unk_20D4D60;
-    sub_808430((int)(uintptr_t)(v18), v30, v27, 0.0, v17, nullptr, 360, 0, 0, nullptr);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(v3, 1, v4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_831fa0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11507,190 +10123,7 @@ int sub_831FA0_ea831fa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int sub_832340_ea832340(long double a1, grapher::ActorBase::Self *a2, unsigned int a3, grapher::ActorContext::Self *a4)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int *v11;
-  int v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  int *v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  bool v21;
-  int *v22;
-  int *v23;
-  int v24;
-  int v25;
-  int v26;
-  int *v27;
-  int *v28;
-  int v29;
-  int *v30;
-  int v31;
-  int v32;
-  int *v33;
-  int *v34;
-  void *lpdso_handle;
-  uint32_t *v36;
-
-  if ( a3 <= 2 && byte_1C83210[a3] != 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
-    v6 = (int)(uintptr_t)(sub_837200(a2, Variable, a4));
-    if ( v6 == 0 )
-      v6 = -1;
-    byte_20C15B0 = 1;
-    v36 = (uint32_t *)sub_8F0680(v5);
-    if ( G4_VCALL<int>(v36, 456) != 0 )
-    {
-      v8 = v36[468];
-      v9 = v36[469];
-      if ( (v8 & 0x100) != 0 && v8 >= 0 && (v9 & 1) == 0 && (v9 & 4) == 0 )
-      {
-        v26 = sub_8F0680(v7);
-        if ( *(uint8_t *)((*(int (**)(int))(*(uint32_t *)v26 + 456))(v26) + 2073) != 0 )
-        {
-          if ( v6 < 0 )
-          {
-            if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-            {
-              sub_ADB4E0(&dword_20D4AC0);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-              __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-            }
-            v34 = nullptr;
-            lpdso_handle = nullptr;
-            if ( byte_20D4AC4 == 0 )
-              v34 = (int *)(&dword_20D4AC0);
-            sub_AC41A0(a1, (int)(uintptr_t)(v34), -1);
-          }
-          else
-          {
-            if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-            {
-              sub_ADB4E0(&dword_20D4AC0);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-              __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-            }
-            v27 = nullptr;
-            lpdso_handle = nullptr;
-            if ( byte_20D4AC4 == 0 )
-              v27 = (int *)(&dword_20D4AC0);
-            sub_AC41A0(a1, (int)(uintptr_t)(v27), v6);
-            if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-            {
-              sub_82DC00();
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-              __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-            }
-            v28 = nullptr;
-            if ( byte_20D49A8 == 0 )
-              v28 = (int *)(&dword_20D49A0);
-            v29 = *(uint32_t *)(v28[16] + 4);
-            if ( v29 != 0 )
-              G4_VCALL<void>(v29, 40, "dataIndex", (float)v6, "RadioAnimated_mc.Radio_mc", 0);
-          }
-          if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-          {
-            sub_82DC00();
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-            __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-          }
-          v30 = nullptr;
-          if ( byte_20D49A8 == 0 )
-            v30 = (int *)(&dword_20D49A0);
-          v31 = v30[3];
-          if ( v31 != 0 )
-          {
-            v32 = *(uint32_t *)(v31 + 152);
-            if ( v32 != 0 )
-              G4_VCALL<void>(v32, 16, 0, lpdso_handle);
-          }
-          if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-          {
-            sub_82DC00();
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-            __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-          }
-          v33 = nullptr;
-          if ( byte_20D49A8 == 0 )
-            v33 = (int *)(&dword_20D49A0);
-          sub_82A360(v33, *(uint32_t *)(v33[3] + 152), 1, 0);
-        }
-      }
-    }
-  }
-  else
-  {
-    if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-    {
-      sub_ADB4E0(&dword_20D4AC0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-      __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-    }
-    v11 = nullptr;
-    if ( byte_20D4AC4 == 0 )
-      v11 = (int *)(&dword_20D4AC0);
-    sub_AB5090(a1, (int)(uintptr_t)(v11));
-    byte_20C15B0 = 0;
-    v13 = (uint32_t *)sub_8F0680(v12);
-    if ( G4_VCALL<int>(v13, 456) != 0 )
-    {
-      v14 = v13[468];
-      v15 = v13[469];
-      if ( (v14 & 0x100) != 0 && v14 >= 0 && (v15 & 1) == 0 && (v15 & 4) == 0 )
-      {
-        if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-        {
-          sub_ADB4E0(&dword_20D4AC0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-          __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-        }
-        v16 = nullptr;
-        if ( byte_20D4AC4 == 0 )
-          v16 = (int *)(&dword_20D4AC0);
-        v17 = sub_AB5060((int)(uintptr_t)(v16));
-        v19 = sub_8F0680(v18);
-        v20 = G4_VCALL<int>(v19, 456);
-        v21 = byte_20D4980 == 0;
-        *(uint32_t *)(v20 + 2064) = v17;
-        if ( v21 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-        {
-          sub_82DC00();
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        }
-        v22 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v22 = (int *)(&dword_20D49A0);
-        sub_82A360(v22, *(uint32_t *)(v22[3] + 152), 0, 0);
-        if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-        {
-          sub_82DC00();
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        }
-        v23 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v23 = (int *)(&dword_20D49A0);
-        v24 = v23[3];
-        if ( v24 != 0 )
-        {
-          v25 = *(uint32_t *)(v24 + 152);
-          if ( v25 != 0 )
-            G4_VCALL<void>(v25, 16, 1);
-        }
-      }
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a2, 3, a4));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_832340)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -11699,19 +10132,7 @@ int sub_832340_ea832340(long double a1, grapher::ActorBase::Self *a2, unsigned i
 // ----------------------------------------------------------------------------
 int sub_8329E0_ea8329e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  int v5;
-  int v6;
-
-  if ( a2 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-    v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-    v6 = sub_8F0680(v5);
-    sub_90AA60(v6, v4);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8329e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11720,111 +10141,7 @@ int sub_8329E0_ea8329e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 int sub_832A70(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  uint8_t *v8;
-  int *v9;
-  int v10;
-  int v11;
-  int v13;
-  int v14;
-  int *v15;
-  int v16;
-  int v17;
-  int v18;
-  void (*v19)(uint8_t *, int);
-
-  if ( a2 == 0 )
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-    v4 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-    goto LABEL_3;
-  }
-  if ( a2 != 1 )
-  {
-LABEL_23:
-    v4 = -1;
-    if ( byte_20D34B0 != 0 )
-      goto LABEL_4;
-    goto LABEL_24;
-  }
-  v13 = sub_857260(a1, 1, a3);
-  v14 = v13;
-  v4 = -1;
-  if ( v13 != 0 )
-  {
-    v15 = (int *)G4_VCALL<int>(v13, 16);
-    if ( v15 == nullptr )
-      goto LABEL_23;
-    while ( v15 != (int *)(uintptr_t)(&dword_20D68D0) )
-    {
-      v15 = (int *)v15[1];
-      if ( v15 == nullptr )
-        goto LABEL_23;
-    }
-    if ( v14 != *(uint32_t *)(sub_8F0680(v16) + 5004) )
-      goto LABEL_23;
-    v4 = *(uint32_t *)(v14 + 1320);
-  }
-LABEL_3:
-  if ( byte_20D34B0 == 0 )
-  {
-LABEL_24:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-    {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-    }
-  }
-LABEL_4:
-  v5 = nullptr;
-  if ( byte_20D34C4 == 0 )
-    v5 = (int *)(&dword_20D34C0);
-  v6 = sub_5B5800((int)(uintptr_t)(v5), v4);
-  v8 = (uint8_t *)v6;
-  if ( v6 != 0 )
-  {
-    if ( *(uint8_t *)(v6 + 64) != 0 )
-    {
-      v9 = (int *)(**(int (***)(int))v6)(v6);
-      if ( v9 != nullptr )
-      {
-        if ( v9 == (int *)(uintptr_t)(&dword_20D6F78) )
-        {
-LABEL_16:
-          if ( v8[62] != 0 )
-            sub_8F7750(v8);
-          goto LABEL_18;
-        }
-        while ( 1 )
-        {
-          v9 = (int *)v9[1];
-          if ( v9 == nullptr )
-            break;
-          if ( v9 == (int *)(uintptr_t)(&dword_20D6F78) )
-            goto LABEL_16;
-        }
-      }
-    }
-    v19 = *(void (**)(uint8_t *, int))(*(uint32_t *)v8 + 48);
-    v10 = G4_VCALL<int>(v8, 44) - 1;
-    if ( v10 < 0 )
-      v10 = 0;
-    v19(v8, v10);
-    goto LABEL_16;
-  }
-LABEL_18:
-  if ( v4 != -1 && v4 == *(uint32_t *)(sub_8F0680(v7) + 5000) )
-  {
-    v17 = sub_8F0680(v11);
-    sub_5F76C0((uint32_t *)(v17 + 5004), 0);
-    *(uint32_t *)(sub_8F0680(v18) + 5000) = -1;
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_832a70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11833,68 +10150,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 int sub_832CA0_ea832ca0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v5;
-  void *v6;
-  int v7;
-  void *v8;
-  g4_cxa_guard_t *v9;
-
-  if ( a2 == 1 )
-  {
-    if ( byte_20D5530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5530) != 0 )
-    {
-      sub_902F90(&dword_20D5540);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5530);
-      __cxa_atexit((void (*)(void *))sub_901820, &dword_20D5540, &unk_20D1280);
-    }
-    byte_20D5570 = 1;
-  }
-  else if ( a2 <= 1 )
-  {
-    if ( a2 == 0 )
-    {
-      Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-      v9 = (g4_cxa_guard_t *)sub_837200(a1, Variable, a3);
-      v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-      v6 = (void *)sub_837200(a1, v5, a3);
-      if ( byte_20D5530 == 0 )
-      {
-        v8 = v6;
-        v7 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5530);
-        v6 = v8;
-        if ( v7 != 0 )
-        {
-          sub_902F90(&dword_20D5540);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5530);
-          __cxa_atexit((void (*)(void *))sub_901820, &dword_20D5540, &unk_20D1280);
-          v6 = v8;
-        }
-      }
-      sub_8EB600(&dword_20D5540, v6, v9);
-    }
-  }
-  else if ( a2 == 2 )
-  {
-    if ( byte_20D5530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5530) != 0 )
-    {
-      sub_902F90(&dword_20D5540);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5530);
-      __cxa_atexit((void (*)(void *))sub_901820, &dword_20D5540, &unk_20D1280);
-    }
-    byte_20D5570 = 0;
-  }
-  else if ( a2 == 3 )
-  {
-    if ( byte_20D5530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5530) != 0 )
-    {
-      sub_902F90(&dword_20D5540);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5530);
-      __cxa_atexit((void (*)(void *))sub_901820, &dword_20D5540, &unk_20D1280);
-    }
-    sub_9044C0(&dword_20D5540);
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 4, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_832ca0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11903,144 +10159,7 @@ int sub_832CA0_ea832ca0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 void sub_832F30_ea832f30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  void **v4;
-  void *v5;
-  int *v6;
-  int v7;
-  void **v8;
-  void **v9;
-  void **i;
-  uint32_t *v11;
-  grapher::ActorVariable::Self *v12;
-  uint32_t *v13;
-  void **v14;
-  void **v15;
-  typedef void *_g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef char *_g4_t_v18;
-  typedef void (*_g4_t_v19)(char *);
-  typedef grapher::ActorBase::Self *_g4_t_v20;
-  typedef grapher::ActorContext::Self *_g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef void *_g4_t_v23[4];
-  typedef void *_g4_t_v24[2];
-  typedef float _g4_t_v25[12];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v17)) > _g4_s1 ? (0u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v18)) > _g4_s2 ? (0u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v19)) > _g4_s3 ? (4u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v20)) > _g4_s4 ? (8u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v21)) > _g4_s5 ? (12u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v22)) > _g4_s6 ? (16u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v23)) > _g4_s7 ? (28u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v24)) > _g4_s8 ? (44u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v25)) > _g4_s9 ? (52u + sizeof(_g4_t_v25)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 52u);
-
-  LODWORD(v25[8]) = (uint32_t)(uintptr_t)(&a1);
-  v20 = a1;
-  v21 = a3;
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v23[0] = v23;
-  v23[1] = v23;
-  v24[0] = v24;
-  v24[1] = v24;
-  v22 = (float)(int)(uintptr_t)(sub_837200(v20, Variable, v21)) * 0.2777778f;
-  sub_8560A0(v20, 0, (int)(uintptr_t)(v24), (int)(uintptr_t)(v21), 0x7FFFFFFF);
-  v4 = (void **)v24[0];
-  if ( v24[0] != v24 )
-  {
-    do
-    {
-      v5 = v4[2];
-      if ( v5 != nullptr )
-      {
-        v16 = v4[2];
-        v6 = (int *)(*(int (**)(void *))(*(uint32_t *)v5 + 16))(v16);
-        if ( v6 != nullptr )
-        {
-          while ( v6 != (int *)(uintptr_t)(&dword_20D68D0) )
-          {
-            v6 = (int *)v6[1];
-            if ( v6 == nullptr )
-              goto LABEL_10;
-          }
-          v7 = opNew(0xCu);
-          if ( v7 != -8 )
-            *(uint32_t *)(v7 + 8) = (uint32_t)(uintptr_t)(v16);
-          sub_1901920(v7, v23);
-        }
-      }
-LABEL_10:
-      v4 = (void **)*v4;
-    }
-    while ( v4 != v24 );
-    v8 = (void **)v24[0];
-    if ( v24[0] != v24 )
-    {
-      while ( 1 )
-      {
-        v9 = (void **)*v8;
-        opDelete(v8);
-        if ( v9 == v24 )
-          break;
-        v8 = v9;
-      }
-    }
-  }
-  for ( i = (void **)v23[0]; i != v23; i = (void **)*i )
-  {
-    v11 = (uint32_t *)(i[2]);
-    if ( v11 != nullptr )
-    {
-      v11[254] &= ~0x20000000u;
-      v17 = v11;
-      sub_86F550(v11, LODWORD(v22), 0);
-      v17[254] |= 0x20000000u;
-      if ( *((uint32_t *)i[2] + 195) != 0 )
-      {
-        v12 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v20, 2);
-        if ( (uint8_t)sub_837730(v20, v12, v21) != 0 )
-        {
-          v13 = (uint32_t *)(i[2]);
-          v19 = *(void (**)(char *))(*(uint32_t *)(v13[195] + *(uint32_t *)(*(uint32_t *)v13[195] - 12)) + 96);
-          v18 = (char *)v13[195];
-          (*(void (**)(float *, uint32_t *))(*v13 + 296))(v25, v13);
-          v25[4] = (float)(v25[1] * 27.777779f) * v22;
-          v25[5] = (float)(v25[2] * 27.777779f) * v22;
-          v25[3] = (float)(27.777779f * v25[0]) * v22;
-          v19(&v18[*(uint32_t *)(*(uint32_t *)v18 - 12)]);
-        }
-      }
-    }
-  }
-  grapher::ActorBase::FireEvent(v20, 1, v21);
-  v14 = (void **)v23[0];
-  if ( v23[0] != v23 )
-  {
-    while ( 1 )
-    {
-      v15 = (void **)*v14;
-      opDelete(v14);
-      if ( v15 == v23 )
-        break;
-      v14 = v15;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_832f30)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12049,58 +10168,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int sub_8331C0_ea8331c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v4;
-  int v5;
-  grapher::ActorVariable::Self *v6;
-  int v7;
-  uint8_t v8; // si
-  int i;
-  int *v10;
-  int *v11;
-  int v13;
-  int v14;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v14 = (int)(uintptr_t)(sub_837200(a1, Variable, a3));
-  v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v5 = (int)(uintptr_t)(sub_837200(a1, v4, a3));
-  v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v8 = sub_837730(a1, v6, a3);
-  if ( v5 == 7 )
-  {
-    v13 = sub_8F0680(v7);
-    G4_VCALL<void>(v13, 744, v8);
-  }
-  if ( v8 == 0 && v14 > 0 )
-  {
-    for ( i = 0; i != v14; ++i )
-    {
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_194B4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
-        && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-      {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-        __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-      }
-      v10 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_194C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v10 = (int *)(&dword_20D34C0);
-      sub_5B6AA0(v10, v5);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_194B4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
-        && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-      {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-        __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-      }
-      v11 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_194C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v11 = (int *)(&dword_20D34C0);
-      sub_5B6F90(v11, v5);
-    }
-  }
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8331c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12109,116 +10177,7 @@ int sub_8331C0_ea8331c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 void sub_833400_ea833400(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  grapher::ActorVariable::Self *v4;
-  grapher::ActorVariable::Self *v5;
-  uint32_t *v6;
-  int v7;
-  int *v8;
-  int v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *i;
-  uint8_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  typedef int _g4_t_v16;
-  typedef uint8_t _g4_t_v17;
-  typedef uint8_t _g4_t_v18;
-  typedef uint8_t _g4_t_v19;
-  typedef uint32_t _g4_t_v20[4];
-  typedef uint32_t _g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (5u + sizeof(_g4_t_v17)) > _g4_s1 ? (5u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (6u + sizeof(_g4_t_v18)) > _g4_s2 ? (6u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (7u + sizeof(_g4_t_v19)) > _g4_s3 ? (7u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v20)) > _g4_s4 ? (16u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v21)) > _g4_s5 ? (32u + sizeof(_g4_t_v21)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 5u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 6u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 7u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v19 = sub_837730(a1, Variable, a3);
-  v4 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-  v18 = sub_837730(a1, v4, a3);
-  v5 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 3);
-  v20[0] = (uint32_t)(uintptr_t)(v20);
-  v20[1] = (uint32_t)(uintptr_t)(v20);
-  v21[0] = (uint32_t)(uintptr_t)(v21);
-  v21[1] = (uint32_t)(uintptr_t)(v21);
-  v17 = sub_837730(a1, v5, a3);
-  sub_8560A0(a1, 0, (int)(uintptr_t)(v21), (int)(uintptr_t)(a3), 0x7FFFFFFF);
-  v6 = (uint32_t *)v21[0];
-  if ( (uint32_t *)v21[0] != v21 )
-  {
-    do
-    {
-      v7 = v6[2];
-      if ( v7 != 0 )
-      {
-        v16 = v6[2];
-        v8 = (int *)(*(int (**)(int))(*(uint32_t *)v7 + 16))(v16);
-        if ( v8 != nullptr )
-        {
-          while ( v8 != (int *)(uintptr_t)(&dword_20D68D0) )
-          {
-            v8 = (int *)v8[1];
-            if ( v8 == nullptr )
-              goto LABEL_10;
-          }
-          v9 = opNew(0xCu);
-          if ( v9 != -8 )
-            *(uint32_t *)(v9 + 8) = v16;
-          sub_1901920(v9, v20);
-        }
-      }
-LABEL_10:
-      v6 = (uint32_t *)*v6;
-    }
-    while ( v6 != v21 );
-    v10 = (uint32_t *)v21[0];
-    if ( (uint32_t *)v21[0] != v21 )
-    {
-      while ( 1 )
-      {
-        v11 = (uint32_t *)*v10;
-        opDelete(v10);
-        if ( v11 == v21 )
-          break;
-        v10 = v11;
-      }
-    }
-  }
-  for ( i = (uint32_t *)v20[0]; i != v20; i = (uint32_t *)*i )
-  {
-    if ( i[2] != 0 && (uint8_t)sub_C170A0(i[2]) != 0 )
-    {
-      v13 = (uint8_t *)i[2];
-      if ( v13[1006] == 0 )
-        G4_VCALL<void>(v13, 640, v19, v18, v17);
-    }
-  }
-  grapher::ActorBase::FireEvent(a1, 1, a3);
-  v14 = (uint32_t *)v20[0];
-  if ( (uint32_t *)v20[0] != v20 )
-  {
-    while ( 1 )
-    {
-      v15 = (uint32_t *)*v14;
-      opDelete(v14);
-      if ( v15 == v20 )
-        break;
-      v14 = v15;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_833400)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12227,130 +10186,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 int sub_833630_ea833630(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int *v3;
-  int i;
-  int v5;
-  int *v6;
-  unsigned int v7;
-  int *v8;
-  grapher::ActorVariable::Self *Variable;
-  int v10;
-  int v11;
-  int *v13;
-  int v14;
-  uint16_t *v15;
-  unsigned int v16;
-  uint16_t *v17;
-
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, a1, a3);
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    dword_20D49A0 = (int)(uintptr_t)(&off_205BEE8);
-    byte_20D49A8 = 0;
-    dword_20D49A4 = (int)((uint32_t)(uintptr_t)&off_205BEFC);
-    dword_20D49BC = (int)(uintptr_t)(&dword_20D49B4);
-    dword_20D49C0 = (int)(uintptr_t)(&dword_20D49B4);
-    dword_20D49B4 = 0;
-    dword_20D49B8 = 0;
-    dword_20D49C4 = 0;
-    dword_20D49C8 = 0;
-    dword_20D49CC = 0;
-    sub_5F76C0(&dword_20D49CC, 0);
-    dword_20D49D0 = 0;
-    dword_20D49D4 = 0;
-    dword_20D49D8 = 0;
-    dword_20D49DC = 0;
-    dword_20D49E0 = 0;
-    byte_20D49E4 = 0;
-    byte_20D49E5 = 0;
-    byte_20D49E6 = 0;
-    byte_20D49E7 = 0;
-    byte_20D49E8 = 0;
-    byte_20D49E9 = 0;
-    byte_20D49EA = 0;
-    byte_20D49EB = 0;
-    v14 = sub_4EBC30(0xB8u, 1);
-    dword_20D49AC = v14;
-    v15 = (uint16_t *)v14;
-    v16 = 184;
-    if ( (v14 & 1) != 0 )
-    {
-      *(uint8_t *)v14 = 0;
-      v15 = (uint16_t *)(v14 + 1);
-      LOBYTE(v16) = -73;
-    }
-    if ( ((uint8_t)(uintptr_t)(v15) & 2) != 0 )
-    {
-      *v15 = 0;
-      v16 -= 2;
-      ++v15;
-    }
-    memset(v15, 0, 4 * (v16 >> 2));
-    v17 = &v15[2 * (v16 >> 2)];
-    if ( (v16 & 2) != 0 )
-      *v17++ = 0;
-    if ( (v16 & 1) != 0 )
-      *(uint8_t *)v17 = 0;
-    sub_5F76C0(&dword_20D49CC, 0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49CC - 11, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v3 = (int *)(&dword_20D49A0);
-  if ( *((uint8_t *)v3 + 71) != 0 )
-  {
-    for ( i = 0; i != 184; i += 4 )
-    {
-      v5 = *(uint32_t *)(v3[3] + i);
-      if ( v5 != 0 )
-        *(uint32_t *)(v5 + 8) &= ~2u;
-    }
-    v6 = (int *)v3[6];
-    if ( v6 != nullptr )
-    {
-      v7 = v3[12];
-      v8 = v3 + 5;
-      do
-      {
-        while ( v6[4] >= v7 )
-        {
-          v8 = v6;
-          v6 = (int *)v6[2];
-          if ( v6 == nullptr )
-            goto LABEL_15;
-        }
-        v6 = (int *)v6[3];
-      }
-      while ( v6 != nullptr );
-LABEL_15:
-      if ( v8 != v3 + 5 && v7 >= v8[4] )
-        sub_82CF90((int)(uintptr_t)(v3), (char)(uintptr_t)(v6));
-    }
-  }
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  if ( (uint8_t)sub_837730(a1, Variable, a3) != 0 )
-  {
-    if ( byte_20D5DA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DA0) != 0 )
-    {
-      sub_9BA6C0(&dword_20D5DA8);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DA0);
-      __cxa_atexit((void (*)(void *))sub_9657F0, &dword_20D5DA8, &unk_20D1280);
-    }
-    v13 = nullptr;
-    if ( byte_20D5DAC == 0 )
-      v13 = (int *)(&dword_20D5DA8);
-    *((uint32_t *)a1 + 13) = sub_99C000(v13, 4);
-  }
-  v11 = sub_8F0680(v10);
-  G4_VCALL<void>(v11, 76);
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_833630)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12359,82 +10195,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 char sub_8339E0_ea8339e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  int *v4;
-  unsigned int v5;
-  grapher::ActorVariable::Self *v6;
-  grapher::ActorVariable::Self *v7;
-  grapher::ActorVariable::Self *v8;
-  int *v9;
-  int *v10;
-  int v12;
-  char v13;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v4 = (int *)sub_837200(a1, Variable, a3);
-  v5 = (unsigned int)(uintptr_t)(v4);
-  if ( (int)(uintptr_t)(v4) < 0 )
-    return (char)(uintptr_t)(v4);
-  v4 = (int *)(&dword_20D93A0);
-  if ( v5 >= dword_20D93A0 )
-    return (char)(uintptr_t)(v4);
-  v6 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  v13 = sub_837730(a1, v6, a3);
-  v12 = sub_62EDB0();
-  LOBYTE(v4) = sub_62ED90();
-  if ( (uint8_t)(uintptr_t)(v4) != 0 )
-    return (char)(uintptr_t)(v4);
-  if ( v13 != 0 && *((uint32_t *)a1 + 13) != 0 && (uint8_t)sub_977A40(*((uint32_t *)a1 + 13)) == 0 || v12 == v5 )
-  {
-    if ( *((uint32_t *)a1 + 13) != 0 )
-    {
-      LOBYTE(v4) = sub_977A60(*((uint32_t *)a1 + 13));
-      if ( (uint8_t)(uintptr_t)(v4) == 0 )
-        return (char)(uintptr_t)(v4);
-    }
-    LOBYTE(v4) = sub_62F450(1);
-    if ( (uint8_t)(uintptr_t)(v4) == 0 || v12 != v5 )
-      return (char)(uintptr_t)(v4);
-    v8 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-    if ( (uint8_t)sub_837730(a1, v8, a3) != 0 )
-    {
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DC00();
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v10 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v10 = (int *)(&dword_20D49A0);
-      if ( *((uint8_t *)v10 + 68) == 0 )
-        sub_82D0E0((int)(uintptr_t)(v10), 0);
-    }
-    grapher::ActorBase::FireEvent(a1, 2, a3);
-LABEL_17:
-    LOBYTE(v4) = G4_VCALL<int>(a1, 28, a3);
-    return (char)(uintptr_t)(v4);
-  }
-  sub_64CAC0(v5);
-  sub_64C700();
-  if ( **(uint8_t **)(dword_20D9390 + 96 * v5 + 20) != 0 )
-    goto LABEL_17;
-  v7 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 1);
-  LOBYTE(v4) = sub_837730(a1, v7, a3);
-  if ( (uint8_t)(uintptr_t)(v4) != 0 )
-  {
-    if ( byte_20D5DA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DA0) != 0 )
-    {
-      sub_9BA6C0(&dword_20D5DA8);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DA0);
-      __cxa_atexit((void (*)(void *))sub_9657F0, &dword_20D5DA8, &unk_20D1280);
-    }
-    v9 = nullptr;
-    if ( byte_20D5DAC == 0 )
-      v9 = (int *)(&dword_20D5DA8);
-    LOBYTE(v4) = sub_99C110(v9, 4);
-  }
-  return (char)(uintptr_t)(v4);
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_8339e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12530,93 +10291,7 @@ int sub_833C80_ea833c80(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_833E50_ea833e50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorBase::Self *v3;
-  glf::Self *v5;
-  int *v6;
-  int v7;
-  char *v8;
-  int *v9;
-  int v10;
-  typedef glf::Self *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef char *_g4_t_obj;
-  typedef grapher::ActorContext::Self *_g4_t_v14;
-  typedef uint32_t _g4_t_v15[4];
-  typedef uint8_t _g4_t_v16[40];
-  typedef grapher::ActorBase::Self **_g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v12)) > _g4_s1 ? (0u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_obj)) > _g4_s2 ? (4u + sizeof(_g4_t_obj)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v14)) > _g4_s3 ? (12u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v15)) > _g4_s4 ? (16u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v16)) > _g4_s5 ? (32u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v17)) > _g4_s6 ? (72u + sizeof(_g4_t_v17)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 72u);
-
-  v17 = &a1;
-  v3 = a1;
-  obj = a2;
-  v14 = a3;
-
-  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
-  if ( obj != nullptr )
-  {
-    if ( obj == (char *)(uintptr_t)((uint8_t *)&dword_0 + 1) )
-    {
-      v8 = (char *)v15[0];
-      if ( byte_20D4AB0 == 0 )
-      {
-        v12 = (char *)v15[0];
-        v10 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0);
-        v8 = v12;
-        if ( v10 != 0 )
-        {
-          sub_ADB4E0(&dword_20D4AC0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-          __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-          v8 = v12;
-        }
-      }
-      v9 = nullptr;
-      if ( byte_20D4AC4 == 0 )
-        v9 = (int *)(&dword_20D4AC0);
-      sub_AC3280((int)(uintptr_t)(v9), 2, v8, 1056964608);
-    }
-  }
-  else
-  {
-    v5 = (glf::Self *)v15[0];
-    if ( byte_20D4AB0 == 0 )
-    {
-      v11 = (glf::Self *)v15[0];
-      v7 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0);
-      v5 = v11;
-      if ( v7 != 0 )
-      {
-        sub_ADB4E0(&dword_20D4AC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-        __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-        v5 = v11;
-      }
-    }
-    v6 = nullptr;
-    if ( byte_20D4AC4 == 0 )
-      v6 = (int *)(&dword_20D4AC0);
-    sub_AC4FE0((vox::EmitterHandle::Self *)v16, (int)(uintptr_t)(v6), v5, 1028443341);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v16);
-  }
-  grapher::ActorBase::FireEvent(v3, 2, v14);
-  return ((g4_std::string::Destroy(v15)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_833e50)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12625,119 +10300,7 @@ int sub_833E50_ea833e50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorCo
 // ----------------------------------------------------------------------------
 int sub_834050_ea834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  int result;
-  grapher::ActorBase::Self *v4;
-  grapher::ActorContext::Self *v5;
-  const char *v6;
-  int v7;
-  int *v8;
-  size_t v9;
-  typedef const char *_g4_t_v10;
-  typedef void *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef uint32_t _g4_t_v14[4];
-  typedef uint8_t _g4_t_v15[4];
-  typedef uint8_t _g4_t_v16[4];
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v11)) > _g4_s1 ? (4u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v12)) > _g4_s2 ? (4u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (30u + sizeof(_g4_t_v13)) > _g4_s3 ? (30u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v14)) > _g4_s4 ? (32u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v15)) > _g4_s5 ? (48u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v16)) > _g4_s6 ? (52u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v17)) > _g4_s7 ? (56u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v18)) > _g4_s8 ? (60u + sizeof(_g4_t_v18)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 30u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-
-  v18[3] = (int)(uintptr_t)(&a1);
-  result = a2;
-  v4 = a1;
-  v5 = a3;
-  if ( a2 != 0 )
-  {
-    if ( a2 == 2 )
-      return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 2, a3));
-  }
-  else
-  {
-
-    sub_837C70((uint32_t *)(v16), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "END_", (int)(uintptr_t)(&v13));
-    g4_std::string::construct_copy(v15, &v17);
-    g4_std::string::append_str(v15, v16);
-    g4_std::string::Destroy(&v17);
-    g4_std::string::Destroy(v16);
-    if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-    {
-      grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-      __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-    }
-    if ( (uint8_t)grapher::ActorManager::IsActorRegisteredForManualEvent(&unk_20D5B60, v15, v4, 2) == 0 )
-    {
-      if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-      {
-        grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-        __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-      }
-      grapher::ActorManager::RegisterActorForManualEvent(&unk_20D5B60, v15, v4, 2);
-    }
-
-    sub_837C70((uint32_t *)(v14), (int)(uintptr_t)(v4), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(v4), 0), a3, 0, 0, 0, 0, 0, 0, 0);
-    if ( g4_std::string::compare((int)(uintptr_t)(v14), "ScriptedBehaviorScript") == 0 )
-    {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), "Subject", (int)(uintptr_t)(&v13) + 1);
-      if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-      {
-        sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-        __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-      }
-      v8 = nullptr;
-      if ( byte_20D4A64 == 0 )
-        v8 = (int *)(&dword_20D4A60);
-      v11 = (void *)sub_5B44E0((int)(uintptr_t)(v8), (int)(uintptr_t)(v18), (unsigned int)(uintptr_t)(v5));
-      g4_std::string::Destroy(v18);
-      v12 = *((char **)v11 + 792);
-      v9 = strlen(v12);
-      g4_std_compat::string_assign((int)(uintptr_t)(v14), v12, v9);
-    }
-    v6 = (const char *)v14[0];
-    if ( byte_20D5B50 == 0 )
-    {
-      v10 = (const char *)v14[0];
-      v7 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50);
-      v6 = v10;
-      if ( v7 != 0 )
-      {
-        grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-        __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-        v6 = v10;
-      }
-    }
-    grapher::ActorManager::FireManualEvent((grapher::ActorManager::Self *)&unk_20D5B60, v6, v5);
-    grapher::ActorBase::FireEvent(v4, 1, v5);
-    g4_std::string::Destroy(v14);
-    return ((g4_std::string::Destroy(v15)), (int)0);
-  }
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_834050)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -12831,67 +10394,7 @@ int sub_834450_ea834450(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8347D0_ea8347d0(grapher::ActorBase::Self *a1)
 {
-  typedef uint8_t _g4_t_v2[7];
-  typedef int _g4_t_v3;
-  typedef uint8_t _g4_t_v4[4];
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (1u + sizeof(_g4_t_v2)) > _g4_s0 ? (1u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v3)) > _g4_s1 ? (8u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v4)) > _g4_s2 ? (12u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v5)) > _g4_s3 ? (16u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v6)) > _g4_s4 ? (20u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v7)) > _g4_s5 ? (24u + sizeof(_g4_t_v7)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v8)) > _g4_s6 ? (28u + sizeof(_g4_t_v8)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 1u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-
-  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "EXEC_", (int)(uintptr_t)(v2));
-  g4_std::string::construct_copy(&v2[3], &v3);
-  g4_std::string::append_str(&v2[3], v4);
-  g4_std::string::Destroy(&v3);
-  g4_std::string::Destroy(v4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v5), *(char **)&v2[3], (int)(uintptr_t)(&v2[1]));
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::RegisterActorForManualEvent(&unk_20D5B60, &v5, a1, 0);
-  g4_std::string::Destroy(&v5);
-
-  sub_837C70((uint32_t *)(&v6), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
-  v7 = (int)(uintptr_t)(&dword_213B814);
-  sub_1939B80(&v7, *(uint32_t *)(v6 - 12) + 10);
-  g4_std::string::append((int)(uintptr_t)(&v7), "COMPLETED_", 0xAu);
-  g4_std::string::append_str(&v7, &v6);
-  g4_std::string::assign_str(&v2[3], &v7);
-  g4_std::string::Destroy(&v7);
-  g4_std::string::Destroy(&v6);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), *(char **)&v2[3], (int)(uintptr_t)(&v2[2]));
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::RegisterActorForManualEvent(&unk_20D5B60, v8, a1, 2);
-  g4_std::string::Destroy(v8);
-  return ((g4_std::string::Destroy(&v2[3])), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8347d0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -12900,113 +10403,7 @@ int sub_8347D0_ea8347d0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_834A80_ea834a80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorBase::Self *v3;
-  grapher::ActorContext::Self *v4;
-  grapher::ActorVariable::Self *Variable;
-  char v7;
-  int *v8;
-  char *v9;
-  int *v10;
-  int v11;
-  typedef char *_g4_t_v12;
-  typedef char *_g4_t_obj;
-  typedef g4_cxa_guard_t *_g4_t_v14;
-  typedef uint32_t _g4_t_v15[2];
-  typedef uint8_t _g4_t_v16[32];
-  typedef int _g4_t_v17[6];
-  typedef char _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef grapher::ActorBase::Self **_g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_obj)) > _g4_s1 ? (4u + sizeof(_g4_t_obj)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v15)) > _g4_s3 ? (16u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v16)) > _g4_s4 ? (24u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v17)) > _g4_s5 ? (56u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v18)) > _g4_s6 ? (80u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (81u + sizeof(_g4_t_v19)) > _g4_s7 ? (81u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v20)) > _g4_s8 ? (84u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (88u + sizeof(_g4_t_v21)) > _g4_s9 ? (88u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v22)) > _g4_s10 ? (92u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (104u + sizeof(_g4_t_v23)) > _g4_s11 ? (104u + sizeof(_g4_t_v23)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 80u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 81u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 84u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 88u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 92u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 104u);
-
-  v23 = &a1;
-  v3 = a1;
-  v4 = a3;
-  obj = a2;
-
-  sub_837C70((uint32_t *)(v15), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a3, 0, 0, 0, 0, 0, 0, 0);
-  if ( obj != nullptr )
-  {
-    if ( obj == (char *)(uintptr_t)((uint8_t *)&dword_0 + 1) )
-    {
-      v9 = (char *)v15[0];
-      if ( byte_20D4AB0 == 0 )
-      {
-        v12 = (char *)v15[0];
-        v11 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0);
-        v9 = v12;
-        if ( v11 != 0 )
-        {
-          sub_ADB4E0(&dword_20D4AC0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-          __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-          v9 = v12;
-        }
-      }
-      v10 = nullptr;
-      if ( byte_20D4AC4 == 0 )
-        v10 = (int *)(&dword_20D4AC0);
-      sub_AC3280((int)(uintptr_t)(v10), 2, v9, 1065353216);
-    }
-  }
-  else
-  {
-    Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 1);
-    v7 = sub_837730(v3, Variable, v4);
-    memset(v17, 0, 12);
-    v17[3] = 1028443341;
-    v17[4] = 1065353216;
-    v17[5] = 1065353216;
-    v18 = v7;
-    v19 = 0;
-    v20 = 0;
-    v21 = 0;
-    v22 = 0;
-    v14 = (g4_cxa_guard_t *)v15[0];
-    if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-    {
-      sub_ADB4E0(&dword_20D4AC0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-      __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-    }
-    v8 = nullptr;
-    if ( byte_20D4AC4 == 0 )
-      v8 = (int *)(&dword_20D4AC0);
-    sub_AC3450((vox::EmitterHandle::Self *)v16, (int)(uintptr_t)(v8), 2, (glf::Self *)v14, v17);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v16);
-  }
-  grapher::ActorBase::FireEvent(v3, 2, v4);
-  return ((g4_std::string::Destroy(v15)), (int)0);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_834a80)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -13015,252 +10412,7 @@ int sub_834A80_ea834a80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorCo
 // ----------------------------------------------------------------------------
 void sub_834CE0_ea834ce0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  g4_cxa_guard_t *v3;
-  int *v4;
-  grapher::ActorVariable::Self *Variable;
-  void **i;
-  int *v7;
-  const char *v8;
-  int v9;
-  char *v10;
-  int *v11;
-  char *v12;
-  char *v13;
-  int v14;
-  char *v15;
-  int v16;
-  int v17;
-  void **v18;
-  int j;
-  grapher::ActorVariable::Self *v20;
-  char *v21;
-  void **v22;
-  int v23;
-  void **v24;
-  char *v25;
-  int *v26;
-  grapher::ActorVariable::Self *v27;
-  int v28;
-  void **v29;
-  void **v30;
-  void **v31;
-  void **v32;
-  void *v33;
-  int v34;
-  typedef float _g4_t_v35;
-  typedef grapher::ActorManager::Self *_g4_t_v36;
-  typedef grapher::ActorManager::Self *_g4_t_v37;
-  typedef grapher::ActorManager::Self *_g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef grapher::ActorContext::Self *_g4_t_v40;
-  typedef g4_cxa_guard_t *_g4_t_v41;
-  typedef char *_g4_t_needle;
-  typedef g4_cxa_guard_t *_g4_t_v43;
-  typedef uint8_t _g4_t_v44[5];
-  typedef char *_g4_t_v45;
-  typedef void *_g4_t_v46[2];
-  typedef void *_g4_t_v47[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v35)) > _g4_s0 ? (0u + sizeof(_g4_t_v35)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v36)) > _g4_s1 ? (4u + sizeof(_g4_t_v36)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v37)) > _g4_s2 ? (4u + sizeof(_g4_t_v37)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v38)) > _g4_s3 ? (4u + sizeof(_g4_t_v38)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v39)) > _g4_s4 ? (12u + sizeof(_g4_t_v39)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v40)) > _g4_s5 ? (16u + sizeof(_g4_t_v40)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v41)) > _g4_s6 ? (20u + sizeof(_g4_t_v41)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_needle)) > _g4_s7 ? (24u + sizeof(_g4_t_needle)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v43)) > _g4_s8 ? (28u + sizeof(_g4_t_v43)) : _g4_s8,
-    _g4_s10 = (47u + sizeof(_g4_t_v44)) > _g4_s9 ? (47u + sizeof(_g4_t_v44)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v45)) > _g4_s10 ? (52u + sizeof(_g4_t_v45)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v46)) > _g4_s11 ? (56u + sizeof(_g4_t_v46)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v47)) > _g4_s12 ? (64u + sizeof(_g4_t_v47)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 4u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 4u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 4u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 12u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 20u);
-  _g4_t_needle &needle = *reinterpret_cast<_g4_t_needle *>(_g4_sf + 24u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 28u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 47u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 52u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 56u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 64u);
-
-  v47[4] = &a1;
-  v3 = a1;
-  v40 = a3;
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    sub_630BF0(&dword_20D3C40);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v4 = (int *)(&dword_20D3C40);
-  v39 = v4[14];
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 5);
-  *(uint8_t *)(v39 + 48) = sub_837730(v3, Variable, v40);
-  v46[0] = v46;
-  v46[1] = v46;
-  sub_820400(v46, v40);
-  v47[0] = v47;
-  v47[1] = v47;
-  sub_8560A0(v3, 1, v47, v40, 0x7FFFFFFF);
-  for ( i = (void **)v47[0]; i != v47; i = (void **)*i )
-  {
-    v12 = (char *)G4_VCALL<int>(i[2], 44);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44[1]), v12, (int)(uintptr_t)(v44));
-    GLFUtils::ToLowerCase(&v44[1], 0, -1);
-    v36 = *(grapher::ActorManager::Self **)&v44[1];
-    v13 = (char *)(strstr(*(const char **)&v44[1], "left"));
-    v8 = (const char *)v36;
-    if ( v13 != nullptr )
-    {
-      v14 = G4_VCALL<int>(i[2], 44);
-      v15 = (char *)v14;
-      if ( byte_20D4A50 == 0 )
-      {
-        v37 = (grapher::ActorManager::Self *)v14;
-        v16 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50);
-        v15 = (char *)v37;
-        if ( v16 != 0 )
-        {
-          sub_5B3AF0(&dword_20D4A60);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-          __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-          v15 = (char *)v37;
-        }
-      }
-      v7 = nullptr;
-      if ( byte_20D4A64 == 0 )
-        v7 = (int *)(&dword_20D4A60);
-      v3[16] = sub_5C8D90((int)(uintptr_t)(v7), v15, 0);
-      v8 = *(const char **)&v44[1];
-    }
-    if ( strstr(v8, "right") != nullptr )
-    {
-      v9 = G4_VCALL<int>(i[2], 44);
-      v10 = (char *)v9;
-      if ( byte_20D4A50 == 0 )
-      {
-        v38 = (grapher::ActorManager::Self *)v9;
-        v17 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50);
-        v10 = (char *)v38;
-        if ( v17 != 0 )
-        {
-          sub_5B3AF0(&dword_20D4A60);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-          __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-          v10 = (char *)v38;
-        }
-      }
-      v11 = nullptr;
-      if ( byte_20D4A64 == 0 )
-        v11 = (int *)(&dword_20D4A60);
-      v3[17] = sub_5C8D90((int)(uintptr_t)(v11), v10, 0);
-    }
-    g4_std::string::Destroy(&v44[1]);
-  }
-  sub_66C570(v39, v3[16], v3[17]);
-  v18 = (void **)v46[0];
-  for ( j = 0; v18 != v46; ++j )
-    v18 = (void **)*v18;
-  sub_829DB0(v3, j);
-  v20 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 4);
-  v21 = (char *)sub_837200(v3, v20, v40);
-  v22 = (void **)v46[0];
-  v23 = 0;
-  needle = v21;
-  if ( v46[0] != v46 )
-  {
-    v24 = (void **)v46[0];
-    do
-    {
-      v24 = (void **)*v24;
-      ++v23;
-    }
-    while ( v24 != v46 );
-  }
-  if ( (v3[14] - v3[13]) >> 2 == v23 && v46[0] != v46 )
-  {
-    v43 = nullptr;
-    v41 = v3;
-    do
-    {
-      v33 = v22[2];
-      if ( v33 != nullptr )
-      {
-        v34 = (*(int (**)(void *))(*(uint32_t *)v33 + 456))(v22[2]);
-        if ( v34 != 0 )
-        {
-          v35 = ((long double (*)(int))*(uint32_t *)(*(uint32_t *)v34 + 668))(v34);
-          sub_67A3E0(v39, v33, *(g4_cxa_guard_t *)((char *)v43 + v41[13]), v35 * 0.2777778f, needle);
-        }
-      }
-      v22 = (void **)*v22;
-      ++v43;
-    }
-    while ( v22 != v46 );
-    v3 = v41;
-  }
-
-  sub_837C70((uint32_t *)(&v45), (int)(uintptr_t)((grapher::ActorBase::Self *)v3), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)((grapher::ActorBase::Self *)v3), 3), a3, 0, 0, 0, 0, 0, 0, 0);
-  v25 = v45;
-  if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-  {
-    sub_5B3AF0(&dword_20D4A60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-    __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-  }
-  v26 = nullptr;
-  if ( byte_20D4A64 == 0 )
-    v26 = (int *)(&dword_20D4A60);
-  v3[19] = sub_5C8D90((int)(uintptr_t)(v26), v25, 0);
-  v27 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v3, 0);
-  v28 = dword_20D9030 + 20 * (uintptr_t)sub_837200(v3, v27, v40);
-  sub_678930(v39, v3[19], (int)(uintptr_t)(needle), *(char **)(v28 + 8), *(uint32_t *)(v28 + 12), *(char **)(v28 + 16));
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::AddIntoUpdateList((grapher::ActorManager::Self *)&unk_20D5B60, (grapher::ActorBase::Self *)v3, v40);
-  v3[20] = 0;
-  v3[21] = 0;
-  v3[22] = 0;
-  grapher::ActorBase::FireEvent((grapher::ActorBase::Self *)v3, 1, v40);
-  g4_std::string::Destroy(&v45);
-  v29 = (void **)v47[0];
-  if ( v47[0] != v47 )
-  {
-    while ( 1 )
-    {
-      v30 = (void **)*v29;
-      opDelete(v29);
-      if ( v30 == v47 )
-        break;
-      v29 = v30;
-    }
-  }
-  v31 = (void **)v46[0];
-  if ( v46[0] != v46 )
-  {
-    while ( 1 )
-    {
-      v32 = (void **)*v31;
-      opDelete(v31);
-      if ( v32 == v46 )
-        break;
-      v31 = v32;
-    }
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_834ce0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -13269,13 +10421,7 @@ void sub_834CE0_ea834ce0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self
 // ----------------------------------------------------------------------------
 int sub_835340_ea835340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  grapher::ActorVariable::Self *Variable;
-  float v5;
-
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);
-  v5 = sub_838060(a1, Variable, a3);
-  sub_B9BCD0(dword_20DDDC0, LODWORD(v5));
-  return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_835340)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

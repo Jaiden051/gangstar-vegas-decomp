@@ -49,7 +49,7 @@ bool glf::WaitForTime::check(glf::WaitForTime::Self *self)
   if ( (*(uint8_t (**)(glf::WaitForTime::Self *))(*(uint32_t *)self + 8))(self) != 0 )
   {
     LODWORD(v3) = glf::GetMilliseconds(self);
-    return v3 > *(uint64_t *)((char *)self + 12) + *(uint64_t *)((char *)self + 4);
+    return v3 > (int32_t)(*(uint64_t *)((char *)self + 12) + *(uint64_t *)((char *)self + 4));
   }
   return v1;
 }

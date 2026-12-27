@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_BitmapInfoImpl.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10ca390(void);
+extern "C" void g4r_10ca4e0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::BitmapInfoImpl::p2  (binary VA: 0x10c4ff0)
 // Original: gameswf::BitmapInfoImpl::p2
@@ -714,11 +720,11 @@ void (**gameswf::BitmapInfoImpl::BitmapInfoImpl(
               v34[3] = v36;
               v34 += 4;
             }
-            while ( *((uint32_t *)v28 + 3) > v35 );
+            while ( (int32_t)(*((uint32_t *)v28 + 3)) > v35 );
           }
           srca = (gameswf::ImageBase::Self *)((char *)srca + 1);
         }
-        while ( *((uint32_t *)v28 + 4) > (int)(uintptr_t)(srca) );
+        while ( (int32_t)(*((uint32_t *)v28 + 4)) > (int)(uintptr_t)(srca) );
       }
       return result;
     case 3:
@@ -1140,73 +1146,7 @@ int gameswf::BitmapInfoImpl::unlayout(gameswf::BitmapInfoImpl::Self *self)
 // ----------------------------------------------------------------------------
 void gameswf::BitmapInfoImpl::Destroy(gameswf::BitmapInfoImpl::Self *self)
 {
-  int v1;
-  volatile int32_t *v2;
-  gameswf::Self *v3;
-  volatile int32_t *v4;
-  volatile int32_t *v5;
-  bool v6;
-  typedef void *_g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EEC8);
-  v1 = *((uint32_t *)self + 17);
-  if ( v1 != 0 )
-  {
-    *((uint32_t *)self + 17) = 0;
-    v8[0] = v1;
-    sub_5ED480(v8);
-  }
-  v2 = *((volatile int32_t **)self + 19);
-  if ( v2 != nullptr )
-  {
-    *((uint32_t *)self + 19) = 0;
-    if ( __sync_fetch_and_add(v2 + 1, 0xFFFFFFFF) == 1 )
-    {
-      G4_VCALL<void>(v2, 8);
-      G4_VCALL<void>(v2, 4);
-    }
-  }
-  v3 = *((gameswf::Self **)self + 20);
-  if ( v3 != nullptr )
-  {
-    gameswf::MemBuf::Destroy(*((gameswf::MemBuf::Self **)self + 20));
-    v7 = nullptr;
-    gameswf::free_internal(v3);
-    *((uint32_t *)self + 20) = 0;
-  }
-  v4 = *((volatile int32_t **)self + 19);
-  if ( v4 != nullptr && __sync_fetch_and_add(v4 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v4, 8, v7);
-    G4_VCALL<void>(v4, 4);
-  }
-  v5 = *((volatile int32_t **)self + 18);
-  if ( v5 != nullptr && __sync_fetch_and_add(v5 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v5, 8);
-    G4_VCALL<void>(v5, 4);
-  }
-  sub_5ED480((int *)self + 17);
-  v6 = *((uint8_t *)self + 40) == 0xFF;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EE08);
-  if ( v6 && (*((uint8_t *)self + 59) & 1) != 0 )
-  {
-    gameswf::free_internal(*((gameswf::Self **)self + 13));
-    gameswf::RefCounted::Destroy(self);
-  }
-  else
-  {
-    gameswf::RefCounted::Destroy(self);
-  }
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_10ca390)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1215,68 +1155,7 @@ void gameswf::BitmapInfoImpl::Destroy(gameswf::BitmapInfoImpl::Self *self)
 // ----------------------------------------------------------------------------
 void gameswf::BitmapInfoImpl::Destroy_ea10ca4e0(gameswf::BitmapInfoImpl::Self *self)
 {
-  int v1;
-  volatile int32_t *v2;
-  gameswf::Self *v3;
-  volatile int32_t *v4;
-  volatile int32_t *v5;
-  bool v6;
-  typedef void *_g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EEC8);
-  v1 = *((uint32_t *)self + 17);
-  if ( v1 != 0 )
-  {
-    *((uint32_t *)self + 17) = 0;
-    v8[0] = v1;
-    sub_5ED480(v8);
-  }
-  v2 = *((volatile int32_t **)self + 19);
-  if ( v2 != nullptr )
-  {
-    *((uint32_t *)self + 19) = 0;
-    if ( __sync_fetch_and_add(v2 + 1, 0xFFFFFFFF) == 1 )
-    {
-      G4_VCALL<void>(v2, 8);
-      G4_VCALL<void>(v2, 4);
-    }
-  }
-  v3 = *((gameswf::Self **)self + 20);
-  if ( v3 != nullptr )
-  {
-    gameswf::MemBuf::Destroy(*((gameswf::MemBuf::Self **)self + 20));
-    v7 = nullptr;
-    gameswf::free_internal(v3);
-    *((uint32_t *)self + 20) = 0;
-  }
-  v4 = *((volatile int32_t **)self + 19);
-  if ( v4 != nullptr && __sync_fetch_and_add(v4 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v4, 8, v7);
-    G4_VCALL<void>(v4, 4);
-  }
-  v5 = *((volatile int32_t **)self + 18);
-  if ( v5 != nullptr && __sync_fetch_and_add(v5 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v5, 8);
-    G4_VCALL<void>(v5, 4);
-  }
-  sub_5ED480((int *)self + 17);
-  v6 = *((uint8_t *)self + 40) == 0xFF;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EE08);
-  if ( v6 && (*((uint8_t *)self + 59) & 1) != 0 )
-    gameswf::free_internal(*((gameswf::Self **)self + 13));
-  gameswf::RefCounted::Destroy(self);
-  opDelete(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_10ca4e0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

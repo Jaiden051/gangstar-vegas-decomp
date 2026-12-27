@@ -1,62 +1,19 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_GlyphProvider.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_1098c60(void);
+extern "C" void g4r_1098e10(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::GlyphProvider::Construct  (binary VA: 0x1098c60)
 // Original: gameswf::GlyphProvider::GlyphProvider
 // ----------------------------------------------------------------------------
 gameswf::GlyphProvider::Self * gameswf::GlyphProvider::Construct(gameswf::GlyphProvider::Self *self, int a2, int a3, float a4)
 {
-  int v4;
-  uint32_t *v5;
-  int v6;
-  gameswf::GlyphProvider::Self *result;
-  uint32_t *v8;
-  gameswf::TextureCache::Self *v9;
-
-  *((float *)self + 1) = a4;
-  v4 = *((uint32_t *)self + 6) | 0x7FFFFF;
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 6) = v4;
-  *((uint8_t *)self + 8) = 1;
-  *((uint8_t *)self + 26) = BYTE2(v4) & 0x7F;
-  *((uint8_t *)self + 9) = 0;
-  *((uint8_t *)self + 27) = HIBYTE(v4) | 1;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  v5 = (uint32_t *)opNew(0x10u);
-  *v5 = 0;
-  v5[1] = (uint32_t)(uintptr_t)(gameswf::gameswf_ft_alloc);
-  v5[2] = (uint32_t)(uintptr_t)(gameswf::gameswf_ft_free);
-  v5[3] = (uint32_t)(uintptr_t)(gameswf::gameswf_ft_realloc);
-  v8 = v5;
-  ft_set_file_callback(
-    gameswf::gameswf_ft_fopen,
-    gameswf::gameswf_ft_fclose,
-    gameswf::gameswf_ft_fread,
-    gameswf::gameswf_ft_fseek,
-    gameswf::gameswf_ft_ftell);
-  v6 = FT_New_Library(v8, self);
-  if ( v6 != 0 )
-  {
-    fprintf(stderr, "can't init FreeType!  error = %d\n", v6);
-    exit(1);
-  }
-  result = (gameswf::GlyphProvider::Self *)FT_Add_Default_Modules(*(uint32_t *)self);
-  if ( a3 > 0 && a2 > 0 )
-  {
-    v9 = (gameswf::TextureCache::Self *)opNew(0x54u);
-    gameswf::TextureCache::Construct(v9, a2, a3, 1, false, (const char *)&unk_1B15112);
-    *((uint32_t *)v9 + 16) = 0;
-    *((uint32_t *)v9 + 17) = 0;
-    *((uint32_t *)v9 + 18) = 0;
-    *((uint32_t *)v9 + 19) = 0;
-    *((uint32_t *)v9 + 20) = (uint32_t)(uintptr_t)(self);
-    *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(v9);
-    return (gameswf::GlyphProvider::Self *)(v9);
-  }
-  return result;
+  return (gameswf::GlyphProvider::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1098c60)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -65,187 +22,7 @@ gameswf::GlyphProvider::Self * gameswf::GlyphProvider::Construct(gameswf::GlyphP
 // ----------------------------------------------------------------------------
 void gameswf::GlyphProvider::Destroy(gameswf::TextureCache::Self **self)
 {
-  gameswf::TextureCache::Self **v1;
-  int v2;
-  int v3;
-  uint8_t *v4;
-  int v5;
-  gameswf::Self *v6;
-  char *v7;
-  gameswf::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  uint32_t *v15;
-  int v16;
-  gameswf::Self *v17;
-  int v18;
-  int v19;
-  uint32_t *v20;
-  int v21;
-  gameswf::Self *v22;
-  int done;
-  gameswf::Self *v24;
-  int v25;
-  int v26;
-  int i;
-  uint32_t *v28;
-  char *format;
-
-  v1 = self;
-  if ( *(self + 9) != nullptr )
-  {
-    gameswf::TextureCache::reset(*(self + 9));
-    v2 = (int)(uintptr_t)(*(self + 9));
-    if ( v2 != 0 )
-    {
-      v3 = *(uint32_t *)(v2 + 68);
-      if ( v3 < 0 )
-      {
-        do
-        {
-          v4 = (uint8_t *)(*(uint32_t *)(v2 + 64) + v3);
-          if ( v4 != nullptr )
-            *v4 = 0;
-          ++v3;
-        }
-        while ( v3 != 0 );
-      }
-      v5 = *(uint32_t *)(v2 + 76);
-      *(uint32_t *)(v2 + 68) = 0;
-      if ( v5 == 0 )
-      {
-        v6 = *(gameswf::Self **)(v2 + 64);
-        v7 = *(char **)(v2 + 72);
-        *(uint32_t *)(v2 + 72) = 0;
-        if ( v6 != nullptr )
-        {
-          format = v7;
-          gameswf::free_internal(v6);
-        }
-        *(uint32_t *)(v2 + 64) = 0;
-      }
-      if ( *(uint32_t *)(v2 + 60) != 0 )
-      {
-        (*(void (**)(uint32_t, char *))(**(uint32_t **)(v2 + 52) + 32))(*(uint32_t *)(v2 + 52), format);
-        *(uint32_t *)(v2 + 60) = 0;
-      }
-      if ( *(uint32_t *)(v2 + 52) != 0 )
-        gameswf::RefCounted::dropRef(*(gameswf::RefCounted::Self **)(v2 + 52));
-      v8 = *(gameswf::Self **)(v2 + 48);
-      if ( v8 != nullptr )
-      {
-        if ( *((int *)v8 + 1) >= 0 )
-        {
-          v9 = 8;
-          v10 = 0;
-          v11 = *((uint32_t *)v8 + 1);
-          do
-          {
-            v12 = (uint32_t *)((char *)v8 + v9);
-            if ( *(uint32_t *)((char *)v8 + v9) != -2 )
-            {
-              *v12 = -2;
-              v12[1] = 0;
-              v8 = *(gameswf::Self **)(v2 + 48);
-            }
-            ++v10;
-            v9 += 28;
-          }
-          while ( v11 >= v10 );
-          v1 = self;
-        }
-        gameswf::free_internal(v8);
-        *(uint32_t *)(v2 + 48) = 0;
-      }
-      v13 = *(uint32_t *)(v2 + 36);
-      if ( v13 < 0 )
-      {
-        v14 = 4 * v13;
-        do
-        {
-          v15 = (uint32_t *)(*(uint32_t *)(v2 + 32) + v14);
-          if ( v15 != nullptr )
-            *v15 = 0;
-          v14 += 4;
-          ++v13;
-        }
-        while ( v13 != 0 );
-      }
-      v16 = *(uint32_t *)(v2 + 44);
-      *(uint32_t *)(v2 + 36) = 0;
-      if ( v16 == 0 )
-      {
-        v17 = *(gameswf::Self **)(v2 + 32);
-        *(uint32_t *)(v2 + 40) = 0;
-        if ( v17 != nullptr )
-          gameswf::free_internal(v17);
-        *(uint32_t *)(v2 + 32) = 0;
-      }
-      v18 = *(uint32_t *)(v2 + 20);
-      if ( v18 < 0 )
-      {
-        v19 = 16 * v18;
-        do
-        {
-          v20 = (uint32_t *)(*(uint32_t *)(v2 + 16) + v19);
-          if ( v20 != nullptr )
-          {
-            *v20 = 0;
-            v20[1] = 0;
-            v20[2] = 0;
-            v20[3] = 0;
-          }
-          v19 += 16;
-          ++v18;
-        }
-        while ( v18 != 0 );
-      }
-      v21 = *(uint32_t *)(v2 + 28);
-      *(uint32_t *)(v2 + 20) = 0;
-      if ( v21 == 0 )
-      {
-        v22 = *(gameswf::Self **)(v2 + 16);
-        *(uint32_t *)(v2 + 24) = 0;
-        if ( v22 != nullptr )
-          gameswf::free_internal(v22);
-        *(uint32_t *)(v2 + 16) = 0;
-      }
-      gameswf::free_internal((gameswf::Self *)v2);
-    }
-  }
-  done = FT_Done_FreeType(*v1);
-  if ( done != 0 )
-    fprintf(stderr, "can't close FreeType!  error = %d\n", done);
-  v24 = (gameswf::Self *)(v1[8]);
-  if ( v24 != nullptr )
-  {
-    v25 = *((uint32_t *)v24 + 1);
-    if ( v25 >= 0 )
-    {
-      v26 = 8;
-      for ( i = 0; i <= v25; ++i )
-      {
-        v28 = (uint32_t *)((char *)v24 + v26);
-        if ( *(uint32_t *)((char *)v24 + v26) != -2 )
-        {
-          *v28 = -2;
-          v28[1] = 0;
-          v24 = (gameswf::Self *)(v1[8]);
-        }
-        v26 += 16;
-      }
-    }
-    gameswf::free_internal(v24);
-    v1[8] = nullptr;
-  }
-  if ( v1[7] != nullptr )
-    gameswf::RefCounted::dropRef(v1[7]);
-  if ( *((uint8_t *)v1 + 8) == 0xFF && (*((uint8_t *)v1 + 27) & 1) != 0 )
-    gameswf::free_internal(v1[5]);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1098e10)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -348,7 +125,7 @@ int gameswf::GlyphProvider::moveToCallback(gameswf::GlyphProvider::Self *self, F
   gameswf::Canvas::moveTo(
     (gameswf::Canvas::Self *)a2[3].y,
     (float)*(int *)self * *(float *)&a2->y,
-    (float)-*((uint32_t *)self + 1) * *(float *)&a2->y);
+    (float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a2->y);
   return 0;
 }
 
@@ -361,7 +138,7 @@ int gameswf::GlyphProvider::lineToCallback(gameswf::GlyphProvider::Self *self, F
   gameswf::Canvas::lineTo(
     (gameswf::Canvas::Self *)a2[3].y,
     (float)*(int *)self * *(float *)&a2->y,
-    (float)-*((uint32_t *)self + 1) * *(float *)&a2->y);
+    (float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a2->y);
   return 0;
 }
 
@@ -374,7 +151,7 @@ int gameswf::GlyphProvider::conicToCallback(gameswf::GlyphProvider::Self *self, 
   gameswf::Canvas::curveTo(
     (gameswf::Canvas::Self *)a3[3].y,
     (float)*(int *)self * *(float *)&a3->y,
-    (float)-*((uint32_t *)self + 1) * *(float *)&a3->y,
+    (float)(int32_t)(-*((uint32_t *)self + 1)) * *(float *)&a3->y,
     (float)a2->x * *(float *)&a3->y,
     (float)-a2->y * *(float *)&a3->y);
   return 0;
@@ -392,9 +169,9 @@ int gameswf::GlyphProvider::cubicToCallback(gameswf::GlyphProvider::Self *self, 
   float v8;
 
   v4 = *(float *)&a4->y;
-  v5 = (double)(a2->y - *((uint32_t *)self + 1)) * 0.5 + (double)*((int *)self + 1);
+  v5 = (double)((int32_t)(a2->y - *((uint32_t *)self + 1))) * 0.5 + (double)*((int *)self + 1);
   v8 = (float)-v5 * v4;
-  v6 = (double)(a2->x - *(uint32_t *)self) * 0.5 + (double)*(int *)self;
+  v6 = (double)((int32_t)(a2->x - *(uint32_t *)self)) * 0.5 + (double)*(int *)self;
   gameswf::Canvas::curveTo((gameswf::Canvas::Self *)a4[3].y, v6 * v4, v8, (float)a3->x * v4, (float)-a3->y * v4);
   return 0;
 }
@@ -573,8 +350,8 @@ LABEL_5:
       v11 = opNew(0x1Cu);
       memset((void *)v11, 0, 0x1Cu);
       v12 = *(uint32_t *)(FaceById + 84);
-      v66 = *(uint32_t *)(v12 + 24) / 64 + 2;
-      v67 = *(uint32_t *)(v12 + 28) / 64 + 2;
+      v66 = (int32_t)*(uint32_t *)(v12 + 24) / 64 + 2;
+      v67 = (int32_t)*(uint32_t *)(v12 + 28) / 64 + 2;
       gameswf::TextureCache::getRegionSizeRequirement((gameswf::TextureCache::Self *)&v66, &v67, v50);
       v13 = FaceById;
       v14 = *(uint32_t *)(*(uint32_t *)(FaceById + 84) + 24);
@@ -641,13 +418,13 @@ LABEL_5:
     v24 = 0.0;
     v25 = *(uint32_t *)(v23 + 24);
     if ( v25 > 0 )
-      v24 = (float)(*(int32_t *)(v23 + 32) - 64) / (float)(v25 + 128);  // metrics.horiBearingX is a signed FT_Pos
+      v24 = (float)((int32_t)(*(int32_t *)(v23 + 32) - 64)) / (float)(v25 + 128);  // metrics.horiBearingX is a signed FT_Pos
     *(float *)(v11 + 8) = v24;
     v26 = *(uint32_t *)(v13 + 84);
     v27 = 0.0;
     v28 = *(uint32_t *)(v26 + 28);
     if ( v28 > 0 )
-      v27 = (float)((float)(*(int32_t *)(v26 + 36) + 64) / (float)(v28 + 128)) * v22;  // metrics.horiBearingY (signed)
+      v27 = (float)((float)((int32_t)(*(int32_t *)(v26 + 36) + 64)) / (float)(v28 + 128)) * v22;  // metrics.horiBearingY (signed)
     *(float *)(v11 + 16) = v27;
     *(float *)(v11 + 8) = (float)-v17 * v24;
     v29 = *(uint32_t **)(v13 + 84);

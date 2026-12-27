@@ -221,7 +221,7 @@ int vox::VoxSoundPackXMLInternalData::HashTableBinarySearch(int a1, uint32_t *a2
   unsigned int *v8;
 
   result = 0;
-  v4 = ((a2[1] - *a2) >> 3) - 1;
+  v4 = (((int32_t)(a2[1] - *a2)) >> 3) - 1;
   if ( v4 >= 0 )
   {
     v5 = *a3;
@@ -265,7 +265,7 @@ int vox::VoxSoundPackXMLInternalData::GetLowerCaseHashLabel(vox::VoxSoundPackXML
 
   v8 = strlen(s);
   v2 = *((uint32_t *)self + 24);
-  if ( v8 + 2 > *((uint32_t *)self + 25) )
+  if ( v8 + 2 > (int32_t)(*((uint32_t *)self + 25)) )
   {
     if ( v2 != 0 )
       VoxFreeInternal(*((void **)self + 24));
@@ -389,7 +389,7 @@ int vox::VoxSoundPackXMLInternalData::GetSaltedHashItem(vox::VoxSoundPackXMLInte
     v4 = vox::VoxSoundPackXMLInternalData::Hash(a1, s);
     *a4 = v4;
     v5 = *(uint32_t **)a2;
-    for ( i = (*(uint32_t *)(a2 + 4) - *(uint32_t *)a2) >> 3; i > 0; i = i - v7 - 1 )
+    for ( i = ((int32_t)(*(uint32_t *)(a2 + 4) - *(uint32_t *)a2)) >> 3; i > 0; i = i - v7 - 1 )
     {
       v7 = i;
       while ( 1 )

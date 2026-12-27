@@ -141,7 +141,7 @@ int gameswf::ASClassManager::registerGlobalString(gameswf::ASClassManager::Self 
   v16 = *(uint8_t *)a2;
   if ( *(uint8_t *)a2 == 0xFF )
   {
-    if ( *((uint32_t *)a2 + 1) - 1 > 13 )
+    if ( (int32_t)(*((uint32_t *)a2 + 1) - 1) > 13 )
       goto LABEL_26;
 LABEL_41:
     v23 = (char *)gameswf::PermanentAllocator::allocate((gameswf::PermanentAllocator::Self *)(v51 + 52), 20);

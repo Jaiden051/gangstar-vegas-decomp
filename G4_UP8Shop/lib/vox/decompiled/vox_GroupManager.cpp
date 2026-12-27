@@ -310,7 +310,7 @@ int vox::GroupManager::GetGroupId(vox::GroupManager::Self *self, char *s1)
   if ( s1 != nullptr )
   {
     v3 = *(uint32_t *)self;
-    if ( -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) != 0 )
+    if ( -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) != 0 )
     {
       v2 = 0;
       while ( 1 )
@@ -322,7 +322,7 @@ int vox::GroupManager::GetGroupId(vox::GroupManager::Self *self, char *s1)
             break;
         }
         v3 = *(uint32_t *)self;
-        if ( ++v2 >= (unsigned int)(-991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3)) )
+        if ( ++v2 >= (unsigned int)(-991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)) )
           return -1;
       }
     }
@@ -342,7 +342,7 @@ int vox::GroupManager::GetGroupName(vox::GroupManager::Self *self, unsigned int 
   unsigned int v8;
 
   v4 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     v8 = 104 * a2;
     if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
@@ -369,7 +369,7 @@ int vox::GroupManager::IsChild(vox::GroupManager::Self *self, unsigned int a2, u
   int Parent;
 
   v3 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     v3 = 1;
     if ( a2 != a3 )
@@ -405,7 +405,7 @@ bool vox::GroupManager::IsGroupValid(vox::GroupManager::Self *self, unsigned int
   bool result;
 
   result = false;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
     return vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1;
   return result;
 }
@@ -422,7 +422,7 @@ int vox::GroupManager::ReconfigureGroup(vox::GroupManager::Self *a1, unsigned in
   int v7;
 
   v3 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)a1 + 1) - *(uint32_t *)a1) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)a1 + 1) - *(uint32_t *)a1)) >> 3) )
   {
     v6 = 104 * a2;
     if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)a1)) != -1 && *(uint32_t *)a3 != 0 )
@@ -439,7 +439,7 @@ int vox::GroupManager::ReconfigureGroup(vox::GroupManager::Self *a1, unsigned in
         if ( __PAIR64__(v5, a2) != 0 )
         {
           v3 = 0;
-          if ( v5 < -991146299 * ((*((uint32_t *)a1 + 1) - *(uint32_t *)a1) >> 3) && (a2 == 0 || a2 != v5) )
+          if ( v5 < -991146299 * (((int32_t)(*((uint32_t *)a1 + 1) - *(uint32_t *)a1)) >> 3) && (a2 == 0 || a2 != v5) )
           {
             if ( a2 != 0 || (v3 = 0, v5 == 0) )
             {
@@ -467,7 +467,7 @@ int vox::GroupManager::GetEnable(vox::GroupManager::Self *self, unsigned int a2)
   int v2;
 
   v2 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3)
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)
     && vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
   {
     return vox::Group::GetEnable((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
@@ -484,7 +484,7 @@ int vox::GroupManager::SetEnable(vox::GroupManager::Self *self, unsigned int a2,
   int v4;
 
   v4 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3)
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)
     && vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
   {
     v4 = 1;
@@ -502,7 +502,7 @@ long double vox::GroupManager::GetVolume(vox::GroupManager::Self *self, unsigned
   long double result; // fst7
 
   result = 0.0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     result = (float)0.0;
     if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
@@ -521,7 +521,7 @@ int vox::GroupManager::SetVolume(vox::GroupManager::Self *self, unsigned int a2,
   unsigned int v6;
 
   v4 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     v6 = 104 * a2;
     if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1
@@ -543,7 +543,7 @@ long double vox::GroupManager::GetPitch(vox::GroupManager::Self *self, unsigned 
   long double result; // fst7
 
   result = 0.0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     result = (float)0.0;
     if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
@@ -561,7 +561,7 @@ int vox::GroupManager::SetPitch(vox::GroupManager::Self *self, unsigned int a2, 
   int v4;
 
   v4 = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3)
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)
     && vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
   {
     v4 = 1;
@@ -585,7 +585,7 @@ long double vox::GroupManager::GetEffectiveVolume(vox::GroupManager::Self *self,
   float i;
 
   v2 = 1.0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     Parent = vox::Group::GetParent((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
     FaderVolume = vox::Group::GetFaderVolume((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
@@ -616,7 +616,7 @@ long double vox::GroupManager::GetEffectivePitch(vox::GroupManager::Self *self, 
   float i;
 
   v2 = 1.0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
   {
     Parent = vox::Group::GetParent((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
     FaderPitch = vox::Group::GetFaderPitch((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
@@ -651,7 +651,7 @@ int vox::GroupManager::Update(vox::GroupManager::Self *self, float a2)
   if ( v2 != nullptr )
     vox::VoxGroupsSnapshotsManager::Update(v2, a2, self);
   result = *(uint32_t *)self;
-  if ( -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) != 0 )
+  if ( -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) != 0 )
   {
     v4 = 0;
     do
@@ -660,7 +660,7 @@ int vox::GroupManager::Update(vox::GroupManager::Self *self, float a2)
         vox::Group::Update((vox::Group::Self *)(*(uint32_t *)self + 104 * v4), a2);
       result = *(uint32_t *)self;
       ++v4;
-      v5 = -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3);
+      v5 = -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3);
     }
     while ( v4 < v5 );
     if ( v5 != 0 )
@@ -679,7 +679,7 @@ int vox::GroupManager::Update(vox::GroupManager::Self *self, float a2)
         result = *(uint32_t *)self;
         ++v6;
       }
-      while ( v6 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) );
+      while ( v6 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) );
     }
   }
   return result;
@@ -765,7 +765,7 @@ char * vox::GroupManager::GetGroupName(vox::GroupManager::Self *self, unsigned i
   char *result;
 
   result = nullptr;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
     return vox::Group::GetName((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
   return result;
 }
@@ -840,7 +840,7 @@ unsigned int vox::GroupManager::SetSnapshotControlled(vox::GroupManager::Self *s
 {
   unsigned int result;
 
-  result = -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3);
+  result = -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3);
   if ( a2 < result )
     return (unsigned int)(uintptr_t)(vox::Group::SetSnapshotControlled((vox::Group::Self *)(104 * a2 + *(uint32_t *)self), a3));
   return result;
@@ -855,7 +855,7 @@ int vox::GroupManager::IsSnapshotControlled(vox::GroupManager::Self *self, unsig
   int result;
 
   result = 0;
-  if ( a2 < -991146299 * ((*((uint32_t *)self + 1) - *(uint32_t *)self) >> 3) )
+  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
     return vox::Group::IsSnapshotControlled((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
   return result;
 }
@@ -1009,7 +1009,7 @@ int vox::GroupManager::AddGroup(uint32_t *a1, uint32_t *a2)
       v7 = *a1;
       v8 = 0;
       v4 = 0;
-      if ( -991146299 * ((a1[1] - *a1) >> 3) == 0 )
+      if ( -991146299 * (((int32_t)(a1[1] - *a1)) >> 3) == 0 )
         goto LABEL_6;
       do
       {
@@ -1018,11 +1018,11 @@ int vox::GroupManager::AddGroup(uint32_t *a1, uint32_t *a2)
         v7 = *a1;
         ++v4;
       }
-      while ( v4 < -991146299 * ((a1[1] - *a1) >> 3) );
+      while ( v4 < -991146299 * (((int32_t)(a1[1] - *a1)) >> 3) );
       if ( v4 > 0x1F4 )
         return -1;
       v8 = 104 * v4;
-      if ( -991146299 * ((a1[1] - *a1) >> 3) <= v4 )
+      if ( -991146299 * (((int32_t)(a1[1] - *a1)) >> 3) <= v4 )
       {
 LABEL_6:
         v17 = v8;
@@ -1030,7 +1030,7 @@ LABEL_6:
         v9 = v4 + 1;
         v20 = (vox::Group::Self *)a1[1];
         v10 = v17;
-        v11 = -991146299 * (((int)(uintptr_t)(v20) - *a1) >> 3);
+        v11 = -991146299 * (((int32_t)((int)(uintptr_t)(v20) - *a1)) >> 3);
         if ( v4 + 1 > v11 )
         {
           g4_std::vector_vox_Group_vox_SAllocator_af16e1::M_fill_insert(

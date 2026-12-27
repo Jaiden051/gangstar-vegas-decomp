@@ -968,7 +968,7 @@ LABEL_18:
                                          "F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\"
                                          "\\..\\lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp",
                                          (int)(uintptr_t)("GetDecoder"));
-            *(uint32_t *)v36 = off_208CF88;
+            *(uint32_t *)v36 = (uint32_t)(uintptr_t)&off_208CF88;
             *((uint32_t *)v36 + 1) = 0;
             break;
           case 6:
@@ -1065,7 +1065,7 @@ LABEL_39:
                                      "F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\."
                                      ".\\lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp",
                                      (int)(uintptr_t)("GetDecoder"));
-        *(uint32_t *)v39 = off_208CF88;
+        *(uint32_t *)v39 = (uint32_t)(uintptr_t)&off_208CF88;
         *((uint32_t *)v39 + 1) = 0;
         break;
       case 6:
@@ -5775,8 +5775,8 @@ int sub_6C13B0(uint32_t *a1, int a2)
                                  36);
         v9 = (char *)a1 + *(uint32_t *)(*a1 - 12);
         hkpUnaryAction::Construct(v7, (hkpEntity::Self *)v10, 0);
-        *(uint32_t *)v7 = off_2057828;
-        *((uint32_t *)v7 + 7) = off_205786C;
+        *(uint32_t *)v7 = (uint32_t)(uintptr_t)&off_2057828;
+        *((uint32_t *)v7 + 7) = (uint32_t)(uintptr_t)&off_205786C;
         *((uint32_t *)v7 + 8) = (uint32_t)(uintptr_t)(v9);
         hkpEntity::addEntityListener((int)(uintptr_t)v10, (int)(uintptr_t)v7 + 28);
         a1[32] = (uint32_t)(uintptr_t)(v7);
@@ -6345,7 +6345,7 @@ volatile int32_t * sub_63B030(__m128d a1, int a2)
   *(uint8_t *)(*(uint32_t *)(v2 + 88) + 8) = TechniqueID;
   v34 = sub_4EBBF0(0x2Cu, 1);
   *(uint32_t *)(v34 + 4) = 0;
-  *(uint32_t *)v34 = off_2081E88;
+  *(uint32_t *)v34 = (uint32_t)(uintptr_t)&off_2081E88;
   v35 = v66;
   v29 = v66 == nullptr;
   *(uint32_t *)(v34 + 8) = (uint32_t)(uintptr_t)(v66);

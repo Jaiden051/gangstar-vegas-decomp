@@ -1,6 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "marisa_trie.h"
 
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_128cfd0(void);
+extern "C" void g4r_128d060(void);
+extern "C" void g4r_128d570(void);
+extern "C" void g4r_128dc00(void);
+extern "C" void g4r_12908a0(void);
+extern "C" void g4r_12932a0(void);
+
 // ============================================================================
 // G4_UP8Shop/lib/harfbuzz/decompiled/marisa_trie.cpp
 // Library: harfbuzz | Module: marisa_trie
@@ -247,14 +256,7 @@ void marisa::Trie::Destroy(marisa::grimoire::trie::LoudsTrie::Self **self)
 // ----------------------------------------------------------------------------
 void marisa::Trie::save(marisa::grimoire::trie::LoudsTrie::Self **self, char *a2)
 {
-  uint8_t v2[28];
-
-  if ( *self == nullptr || a2 == nullptr )
-    abort();
-  marisa::grimoire::io::Writer::Construct((marisa::grimoire::io::Writer::Self *)v2);
-  marisa::grimoire::io::Writer::open((marisa::grimoire::io::Writer::Self *)v2, a2);
-  marisa::grimoire::trie::LoudsTrie::write(*self, (marisa::grimoire::io::Writer::Self *)v2);
-  marisa::grimoire::io::Writer::Destroy((marisa::grimoire::io::Writer::Self *)v2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_128cfd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -263,14 +265,7 @@ void marisa::Trie::save(marisa::grimoire::trie::LoudsTrie::Self **self, char *a2
 // ----------------------------------------------------------------------------
 void marisa::Trie::write(marisa::grimoire::trie::LoudsTrie::Self **self, int a2)
 {
-  uint8_t v2[28];
-
-  if ( *self == nullptr || a2 == -1 )
-    abort();
-  marisa::grimoire::io::Writer::Construct((marisa::grimoire::io::Writer::Self *)v2);
-  marisa::grimoire::io::Writer::open((marisa::grimoire::io::Writer::Self *)v2, a2);
-  marisa::grimoire::trie::LoudsTrie::write(*self, (marisa::grimoire::io::Writer::Self *)v2);
-  marisa::grimoire::io::Writer::Destroy((marisa::grimoire::io::Writer::Self *)v2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_128d060)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -487,7 +482,7 @@ void marisa::fwrite(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2)
     abort();
   marisa::grimoire::io::Writer::Construct((marisa::grimoire::io::Writer::Self *)v2);
   marisa::grimoire::io::Writer::open((marisa::grimoire::io::Writer::Self *)v2, a1);
-  marisa::grimoire::trie::LoudsTrie::write(*a2, (marisa::grimoire::io::Writer::Self *)v2);
+  marisa::grimoire::trie::LoudsTrie::write_ea1290b60(*a2, (marisa::grimoire::io::Writer::Self *)v2);
   marisa::grimoire::io::Writer::Destroy((marisa::grimoire::io::Writer::Self *)v2);
 }
 
@@ -497,15 +492,7 @@ void marisa::fwrite(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2)
 // ----------------------------------------------------------------------------
 int marisa::write(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2)
 {
-  uint8_t v3[28];
-
-  if ( *a2 == nullptr )
-    abort();
-  marisa::grimoire::io::Writer::Construct((marisa::grimoire::io::Writer::Self *)v3);
-  marisa::grimoire::io::Writer::open((marisa::grimoire::io::Writer::Self *)v3, a1);
-  marisa::grimoire::trie::LoudsTrie::write(*a2, (marisa::grimoire::io::Writer::Self *)v3);
-  marisa::grimoire::io::Writer::Destroy((marisa::grimoire::io::Writer::Self *)v3);
-  return a1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_128d570)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -545,7 +532,7 @@ int marisa::read(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2)
     abort();
   marisa::grimoire::trie::LoudsTrie::Construct(v2);
   marisa::grimoire::io::Reader::Construct((marisa::grimoire::io::Reader::Self *)v7);
-  marisa::grimoire::io::Reader::open((marisa::grimoire::io::Reader::Self *)v7, a1);
+  marisa::grimoire::io::Reader::open_ea128e580((marisa::grimoire::io::Reader::Self *)v7, a1);
   marisa::grimoire::trie::LoudsTrie::read(v3, (marisa::grimoire::io::Reader::Self *)v7);
   v4 = *a2;
   *a2 = v3;
@@ -637,7 +624,7 @@ void marisa::Trie::read(marisa::grimoire::trie::LoudsTrie::Self **self, int a2)
     abort();
   marisa::grimoire::trie::LoudsTrie::Construct(v2);
   marisa::grimoire::io::Reader::Construct((marisa::grimoire::io::Reader::Self *)v6);
-  marisa::grimoire::io::Reader::open((marisa::grimoire::io::Reader::Self *)v6, a2);
+  marisa::grimoire::io::Reader::open_ea128e4f0((marisa::grimoire::io::Reader::Self *)v6, a2);
   marisa::grimoire::trie::LoudsTrie::read(v3, (marisa::grimoire::io::Reader::Self *)v6);
   v4 = *self;
   *self = v3;
@@ -678,7 +665,7 @@ void marisa::Trie::load(marisa::grimoire::trie::LoudsTrie::Self **self, char *a2
     abort();
   marisa::grimoire::trie::LoudsTrie::Construct(v2);
   marisa::grimoire::io::Reader::Construct((marisa::grimoire::io::Reader::Self *)v6);
-  marisa::grimoire::io::Reader::open((marisa::grimoire::io::Reader::Self *)v6, a2);
+  marisa::grimoire::io::Reader::open_ea128e3d0((marisa::grimoire::io::Reader::Self *)v6, a2);
   marisa::grimoire::trie::LoudsTrie::read(v3, (marisa::grimoire::io::Reader::Self *)v6);
   v4 = *self;
   *self = v3;
@@ -720,7 +707,7 @@ void marisa::Trie::map(marisa::grimoire::trie::LoudsTrie::Self **self, void *a2,
   marisa::grimoire::trie::LoudsTrie::Construct(v3);
   marisa::grimoire::io::Mapper::Construct((marisa::grimoire::io::Mapper::Self *)v7);
   marisa::grimoire::io::Mapper::open((marisa::grimoire::io::Mapper::Self *)v7, a2, a3);
-  marisa::grimoire::trie::LoudsTrie::map(v4, (marisa::grimoire::io::Mapper::Self *)v7);
+  marisa::grimoire::trie::LoudsTrie::map_ea1294370(v4, (marisa::grimoire::io::Mapper::Self *)v7);
   v5 = *self;
   *self = v4;
   v6 = v5;
@@ -738,39 +725,7 @@ void marisa::Trie::map(marisa::grimoire::trie::LoudsTrie::Self **self, void *a2,
 // ----------------------------------------------------------------------------
 void marisa::Trie::mmap(marisa::grimoire::trie::LoudsTrie::Self **self, char *file)
 {
-  marisa::grimoire::trie::LoudsTrie::Self *v2;
-  marisa::grimoire::trie::LoudsTrie::Self *v3;
-  marisa::grimoire::trie::LoudsTrie::Self *v4;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  if ( file == nullptr )
-    abort();
-  v2 = (marisa::grimoire::trie::LoudsTrie::Self *)opNew(0x23Cu, (const std::nothrow_t *)&std::nothrow);
-  v3 = v2;
-  if ( v2 == nullptr )
-    abort();
-  marisa::grimoire::trie::LoudsTrie::Construct(v2);
-  marisa::grimoire::io::Mapper::Construct((marisa::grimoire::io::Mapper::Self *)v6);
-  marisa::grimoire::io::Mapper::open((marisa::grimoire::io::Mapper::Self *)v6, file);
-  marisa::grimoire::trie::LoudsTrie::map(v3, (marisa::grimoire::io::Mapper::Self *)v6);
-  v4 = *self;
-  *self = v3;
-  v5 = v4;
-  marisa::grimoire::io::Mapper::Destroy((marisa::grimoire::io::Mapper::Self *)v6);
-  if ( v5 != nullptr )
-  {
-    marisa::grimoire::trie::LoudsTrie::Destroy(v5);
-    opDelete(v5);
-  }
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_128dc00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)file);
 }
 
 // ----------------------------------------------------------------------------
@@ -1152,7 +1107,7 @@ void marisa::grimoire::io::Reader::open_ea128e4f0(marisa::grimoire::io::Reader::
   if ( a2 == -1 )
     abort();
   marisa::grimoire::io::Reader::Construct((marisa::grimoire::io::Reader::Self *)v2);
-  marisa::grimoire::io::Reader::open((marisa::grimoire::io::Reader::Self *)v2, a2);
+  marisa::grimoire::io::Reader::open_ea128e4e0((marisa::grimoire::io::Reader::Self *)v2, a2);
   marisa::grimoire::io::Reader::swap(self, (marisa::grimoire::io::Reader::Self *)v2);
   marisa::grimoire::io::Reader::Destroy(v2);
 }
@@ -1437,7 +1392,7 @@ void marisa::grimoire::io::Writer::open_ea128eac0(marisa::grimoire::io::Writer::
   if ( a2 == -1 )
     abort();
   marisa::grimoire::io::Writer::Construct((marisa::grimoire::io::Writer::Self *)v2);
-  marisa::grimoire::io::Writer::open((marisa::grimoire::io::Writer::Self *)v2, a2);
+  marisa::grimoire::io::Writer::open_ea128eab0((marisa::grimoire::io::Writer::Self *)v2, a2);
   marisa::grimoire::io::Writer::swap(self, (marisa::grimoire::io::Writer::Self *)v2);
   marisa::grimoire::io::Writer::Destroy(v2);
 }
@@ -2387,89 +2342,7 @@ void marisa::grimoire::trie::LoudsTrie::fill_cache(marisa::grimoire::trie::Louds
 // ----------------------------------------------------------------------------
 char marisa::grimoire::trie::LoudsTrie::write(marisa::grimoire::trie::LoudsTrie::Self *self, marisa::grimoire::io::Writer::Self *a2)
 {
-  size_t v2;
-  int v3;
-  unsigned int v4;
-  marisa::grimoire::trie::LoudsTrie::Self *v5;
-  int v6;
-  unsigned int v7;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint64_t _g4_t_ptr;
-  typedef uint64_t _g4_t_v14;
-  typedef uint32_t _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v11)) > _g4_s2 ? (8u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v12)) > _g4_s3 ? (12u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_ptr)) > _g4_s4 ? (16u + sizeof(_g4_t_ptr)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v14)) > _g4_s5 ? (24u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v15)) > _g4_s6 ? (32u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v16)) > _g4_s7 ? (40u + sizeof(_g4_t_v16)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-
-  marisa::grimoire::vector::BitVector::write(self, a2);
-  marisa::grimoire::vector::BitVector::write((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 104), a2);
-  marisa::grimoire::vector::BitVector::write((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 208), a2);
-  ptr =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(*((uint32_t *)self + 81)), 0);
-  marisa::grimoire::io::Writer::write_data(a2, (char *)&ptr, 8u);
-  v2 = *((uint32_t *)self + 81);
-  if ( v2 != 0 && *((uint32_t *)self + 80) == 0 )
-    goto LABEL_10;
-  marisa::grimoire::io::Writer::write_data(a2, *((char **)self + 80), v2);
-  marisa::grimoire::io::Writer::seek(a2, -*((uint32_t *)self + 81) & 7);
-  v3 = *((uint32_t *)self + 87);
-  v16[1] = 0;
-  v16[0] = 4 * v3;
-  marisa::grimoire::io::Writer::write_data(a2, (char *)v16, 8u);
-  v4 = *((uint32_t *)self + 87);
-  if ( v4 != 0 && *((uint32_t *)self + 86) == 0 )
-    goto LABEL_10;
-  if ( v4 > 0x3FFFFFFF )
-    goto LABEL_10;
-  marisa::grimoire::io::Writer::write_data(a2, *((char **)self + 86), 4 * v4);
-  marisa::grimoire::io::Writer::seek(a2, (-4 * *((uint32_t *)self + 87)) & 7);
-  v11 = *((uint32_t *)self + 90);
-  marisa::grimoire::io::Writer::write_data(a2, (char *)&v11, 4u);
-  v12 = *((uint32_t *)self + 91);
-  marisa::grimoire::io::Writer::write_data(a2, (char *)&v12, 4u);
-  v14 =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(*((uint32_t *)self + 92)), 0);
-  marisa::grimoire::io::Writer::write_data(a2, (char *)&v14, 8u);
-  marisa::grimoire::trie::Tail::write((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 372), a2);
-  v5 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
-  if ( v5 != nullptr )
-    marisa::grimoire::trie::LoudsTrie::write(v5, a2);
-  if ( (v6 = *((uint32_t *)self + 129),
-        v15[1] = 0,
-        v15[0] = 12 * v6,
-        marisa::grimoire::io::Writer::write_data(a2, (char *)v15, 8u),
-        (v7 = *((uint32_t *)self + 129)) != 0)
-    && *((uint32_t *)self + 128) == 0
-    || v7 > 0x15555555 )
-  {
-LABEL_10:
-    abort();
-  }
-  marisa::grimoire::io::Writer::write_data(a2, *((char **)self + 128), 12 * v7);
-  marisa::grimoire::io::Writer::seek(a2, (4 * (uint8_t)*((uint32_t *)self + 129)) & 4);
-  v9 = *((uint32_t *)self + 133);
-  marisa::grimoire::io::Writer::write_data(a2, (char *)&v9, 4u);
-  v10 = *((uint32_t *)self + 137) | *((uint32_t *)self + 134) | *((uint32_t *)self + 136);
-  return marisa::grimoire::io::Writer::write_data(a2, (char *)&v10, 4u);
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12908a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3996,761 +3869,7 @@ void marisa::grimoire::trie::LoudsTrie::clear(marisa::grimoire::trie::LoudsTrie:
 // ----------------------------------------------------------------------------
 int marisa::grimoire::trie::LoudsTrie::map(marisa::grimoire::trie::LoudsTrie::Self *self, marisa::grimoire::io::Mapper::Self *a2)
 {
-  void *v2;
-  int v3;
-  int v4;
-  unsigned int v5;
-  int v6;
-  unsigned int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  void *v24;
-  int v25;
-  int v26;
-  unsigned int v27;
-  int v28;
-  unsigned int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  void *v46;
-  int v47;
-  int v48;
-  unsigned int v49;
-  int v50;
-  unsigned int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  unsigned int *v68;
-  void *v69;
-  int v70;
-  int v71;
-  int v72;
-  unsigned int v73;
-  int v74;
-  int v75;
-  uint32_t *v76;
-  void *v77;
-  unsigned int v78;
-  int *v79;
-  void *v80;
-  int v81;
-  int v82;
-  int v83;
-  unsigned int v84;
-  int v85;
-  unsigned int v86;
-  int v87;
-  int v88;
-  unsigned int *v89;
-  void *v90;
-  int v91;
-  int v92;
-  int v93;
-  unsigned int v94;
-  int v95;
-  int v96;
-  unsigned int v97;
-  int v98;
-  unsigned int v99;
-  unsigned int v100;
-  unsigned int v101;
-  __m128i v102;
-  bool v103;
-  unsigned int v104;
-  int result;
-  __m128i v106;
-  uint64_t v107; // xmm1_8
-  g4_int128_t v108;
-  marisa::grimoire::trie::LoudsTrie::Self *v109;
-  marisa::grimoire::trie::LoudsTrie::Self *v110;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v111;
-  typedef unsigned int _g4_t_v112;
-  typedef unsigned int _g4_t_v113;
-  typedef uint64_t _g4_t_v114;
-  typedef int _g4_t_v115;
-  typedef unsigned int _g4_t_v116;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v117;
-  typedef int _g4_t_v118;
-  typedef void *_g4_t_v119;
-  typedef int _g4_t_v120;
-  typedef int _g4_t_v121;
-  typedef unsigned int _g4_t_v122;
-  typedef int _g4_t_v123;
-  typedef char _g4_t_v124;
-  typedef unsigned int _g4_t_v125;
-  typedef int _g4_t_v126;
-  typedef int _g4_t_v127;
-  typedef int _g4_t_v128;
-  typedef int _g4_t_v129;
-  typedef int _g4_t_v130;
-  typedef int _g4_t_v131;
-  typedef char _g4_t_v132;
-  typedef int _g4_t_v133;
-  typedef int _g4_t_v134;
-  typedef int _g4_t_v135;
-  typedef int _g4_t_v136;
-  typedef int _g4_t_v137;
-  typedef char _g4_t_v138;
-  typedef int _g4_t_v139;
-  typedef int _g4_t_v140;
-  typedef int _g4_t_v141;
-  typedef int _g4_t_v142;
-  typedef int _g4_t_v143;
-  typedef char _g4_t_v144;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v111)) > _g4_s0 ? (0u + sizeof(_g4_t_v111)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v112)) > _g4_s1 ? (4u + sizeof(_g4_t_v112)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v113)) > _g4_s2 ? (8u + sizeof(_g4_t_v113)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v114)) > _g4_s3 ? (8u + sizeof(_g4_t_v114)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v115)) > _g4_s4 ? (8u + sizeof(_g4_t_v115)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v116)) > _g4_s5 ? (8u + sizeof(_g4_t_v116)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v117)) > _g4_s6 ? (8u + sizeof(_g4_t_v117)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v118)) > _g4_s7 ? (24u + sizeof(_g4_t_v118)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v119)) > _g4_s8 ? (48u + sizeof(_g4_t_v119)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v120)) > _g4_s9 ? (52u + sizeof(_g4_t_v120)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v121)) > _g4_s10 ? (56u + sizeof(_g4_t_v121)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v122)) > _g4_s11 ? (60u + sizeof(_g4_t_v122)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v123)) > _g4_s12 ? (64u + sizeof(_g4_t_v123)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v124)) > _g4_s13 ? (68u + sizeof(_g4_t_v124)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v125)) > _g4_s14 ? (72u + sizeof(_g4_t_v125)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v126)) > _g4_s15 ? (76u + sizeof(_g4_t_v126)) : _g4_s15,
-    _g4_s17 = (80u + sizeof(_g4_t_v127)) > _g4_s16 ? (80u + sizeof(_g4_t_v127)) : _g4_s16,
-    _g4_s18 = (84u + sizeof(_g4_t_v128)) > _g4_s17 ? (84u + sizeof(_g4_t_v128)) : _g4_s17,
-    _g4_s19 = (88u + sizeof(_g4_t_v129)) > _g4_s18 ? (88u + sizeof(_g4_t_v129)) : _g4_s18,
-    _g4_s20 = (92u + sizeof(_g4_t_v130)) > _g4_s19 ? (92u + sizeof(_g4_t_v130)) : _g4_s19,
-    _g4_s21 = (96u + sizeof(_g4_t_v131)) > _g4_s20 ? (96u + sizeof(_g4_t_v131)) : _g4_s20,
-    _g4_s22 = (100u + sizeof(_g4_t_v132)) > _g4_s21 ? (100u + sizeof(_g4_t_v132)) : _g4_s21,
-    _g4_s23 = (104u + sizeof(_g4_t_v133)) > _g4_s22 ? (104u + sizeof(_g4_t_v133)) : _g4_s22,
-    _g4_s24 = (108u + sizeof(_g4_t_v134)) > _g4_s23 ? (108u + sizeof(_g4_t_v134)) : _g4_s23,
-    _g4_s25 = (112u + sizeof(_g4_t_v135)) > _g4_s24 ? (112u + sizeof(_g4_t_v135)) : _g4_s24,
-    _g4_s26 = (116u + sizeof(_g4_t_v136)) > _g4_s25 ? (116u + sizeof(_g4_t_v136)) : _g4_s25,
-    _g4_s27 = (120u + sizeof(_g4_t_v137)) > _g4_s26 ? (120u + sizeof(_g4_t_v137)) : _g4_s26,
-    _g4_s28 = (124u + sizeof(_g4_t_v138)) > _g4_s27 ? (124u + sizeof(_g4_t_v138)) : _g4_s27,
-    _g4_s29 = (128u + sizeof(_g4_t_v139)) > _g4_s28 ? (128u + sizeof(_g4_t_v139)) : _g4_s28,
-    _g4_s30 = (132u + sizeof(_g4_t_v140)) > _g4_s29 ? (132u + sizeof(_g4_t_v140)) : _g4_s29,
-    _g4_s31 = (136u + sizeof(_g4_t_v141)) > _g4_s30 ? (136u + sizeof(_g4_t_v141)) : _g4_s30,
-    _g4_s32 = (140u + sizeof(_g4_t_v142)) > _g4_s31 ? (140u + sizeof(_g4_t_v142)) : _g4_s31,
-    _g4_s33 = (144u + sizeof(_g4_t_v143)) > _g4_s32 ? (144u + sizeof(_g4_t_v143)) : _g4_s32,
-    _g4_s34 = (148u + sizeof(_g4_t_v144)) > _g4_s33 ? (148u + sizeof(_g4_t_v144)) : _g4_s33
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s34];
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 0u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 4u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 8u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 8u);
-  _g4_t_v115 &v115 = *reinterpret_cast<_g4_t_v115 *>(_g4_sf + 8u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 8u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 8u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 24u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 48u);
-  _g4_t_v120 &v120 = *reinterpret_cast<_g4_t_v120 *>(_g4_sf + 52u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 56u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 60u);
-  _g4_t_v123 &v123 = *reinterpret_cast<_g4_t_v123 *>(_g4_sf + 64u);
-  _g4_t_v124 &v124 = *reinterpret_cast<_g4_t_v124 *>(_g4_sf + 68u);
-  _g4_t_v125 &v125 = *reinterpret_cast<_g4_t_v125 *>(_g4_sf + 72u);
-  _g4_t_v126 &v126 = *reinterpret_cast<_g4_t_v126 *>(_g4_sf + 76u);
-  _g4_t_v127 &v127 = *reinterpret_cast<_g4_t_v127 *>(_g4_sf + 80u);
-  _g4_t_v128 &v128 = *reinterpret_cast<_g4_t_v128 *>(_g4_sf + 84u);
-  _g4_t_v129 &v129 = *reinterpret_cast<_g4_t_v129 *>(_g4_sf + 88u);
-  _g4_t_v130 &v130 = *reinterpret_cast<_g4_t_v130 *>(_g4_sf + 92u);
-  _g4_t_v131 &v131 = *reinterpret_cast<_g4_t_v131 *>(_g4_sf + 96u);
-  _g4_t_v132 &v132 = *reinterpret_cast<_g4_t_v132 *>(_g4_sf + 100u);
-  _g4_t_v133 &v133 = *reinterpret_cast<_g4_t_v133 *>(_g4_sf + 104u);
-  _g4_t_v134 &v134 = *reinterpret_cast<_g4_t_v134 *>(_g4_sf + 108u);
-  _g4_t_v135 &v135 = *reinterpret_cast<_g4_t_v135 *>(_g4_sf + 112u);
-  _g4_t_v136 &v136 = *reinterpret_cast<_g4_t_v136 *>(_g4_sf + 116u);
-  _g4_t_v137 &v137 = *reinterpret_cast<_g4_t_v137 *>(_g4_sf + 120u);
-  _g4_t_v138 &v138 = *reinterpret_cast<_g4_t_v138 *>(_g4_sf + 124u);
-  _g4_t_v139 &v139 = *reinterpret_cast<_g4_t_v139 *>(_g4_sf + 128u);
-  _g4_t_v140 &v140 = *reinterpret_cast<_g4_t_v140 *>(_g4_sf + 132u);
-  _g4_t_v141 &v141 = *reinterpret_cast<_g4_t_v141 *>(_g4_sf + 136u);
-  _g4_t_v142 &v142 = *reinterpret_cast<_g4_t_v142 *>(_g4_sf + 140u);
-  _g4_t_v143 &v143 = *reinterpret_cast<_g4_t_v143 *>(_g4_sf + 144u);
-  _g4_t_v144 &v144 = *reinterpret_cast<_g4_t_v144 *>(_g4_sf + 148u);
-
-  v119 = nullptr;
-  v120 = 0;
-  v121 = 0;
-  v122 = 0;
-  v123 = 0;
-  v124 = 0;
-  v125 = 0;
-  v126 = 0;
-  v127 = 0;
-  v128 = 0;
-  v129 = 0;
-  v130 = 0;
-  v131 = 0;
-  v132 = 0;
-  v133 = 0;
-  v134 = 0;
-  v135 = 0;
-  v136 = 0;
-  v137 = 0;
-  v138 = 0;
-  v139 = 0;
-  v140 = 0;
-  v141 = 0;
-  v142 = 0;
-  v143 = 0;
-  v144 = 0;
-  sub_1292730((int)(uintptr_t)(&v119), a2);
-  v2 = *(void **)self;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(v119);
-  v119 = v2;
-  v3 = v120;
-  v120 = *((uint32_t *)self + 1);
-  *((uint32_t *)self + 1) = v3;
-  v4 = *((uint32_t *)self + 2);
-  *((uint32_t *)self + 2) = v121;
-  v121 = v4;
-  v5 = v122;
-  v122 = *((uint32_t *)self + 3);
-  *((uint32_t *)self + 3) = v5;
-  v6 = *((uint32_t *)self + 4);
-  *((uint32_t *)self + 4) = v123;
-  v123 = v6;
-  LOBYTE(v6) = *((uint8_t *)self + 20);
-  *((uint8_t *)self + 20) = v124;
-  v124 = v6;
-  v7 = *((uint32_t *)self + 6);
-  *((uint32_t *)self + 6) = v125;
-  v125 = v7;
-  v8 = *((uint32_t *)self + 7);
-  *((uint32_t *)self + 7) = v126;
-  v126 = v8;
-  v9 = *((uint32_t *)self + 8);
-  *((uint32_t *)self + 8) = v127;
-  v127 = v9;
-  v10 = *((uint32_t *)self + 9);
-  *((uint32_t *)self + 9) = v128;
-  v128 = v10;
-  v11 = *((uint32_t *)self + 10);
-  *((uint32_t *)self + 10) = v129;
-  v129 = v11;
-  v12 = *((uint32_t *)self + 11);
-  *((uint32_t *)self + 11) = v130;
-  v130 = v12;
-  v13 = *((uint32_t *)self + 12);
-  *((uint32_t *)self + 12) = v131;
-  v131 = v13;
-  LOBYTE(v13) = *((uint8_t *)self + 52);
-  *((uint8_t *)self + 52) = v132;
-  v132 = v13;
-  v14 = *((uint32_t *)self + 14);
-  *((uint32_t *)self + 14) = v133;
-  v133 = v14;
-  v15 = *((uint32_t *)self + 15);
-  *((uint32_t *)self + 15) = v134;
-  v134 = v15;
-  v16 = *((uint32_t *)self + 16);
-  *((uint32_t *)self + 16) = v135;
-  v135 = v16;
-  v17 = *((uint32_t *)self + 17);
-  *((uint32_t *)self + 17) = v136;
-  v136 = v17;
-  v18 = *((uint32_t *)self + 18);
-  *((uint32_t *)self + 18) = v137;
-  v137 = v18;
-  LOBYTE(v18) = *((uint8_t *)self + 76);
-  *((uint8_t *)self + 76) = v138;
-  v138 = v18;
-  v19 = *((uint32_t *)self + 20);
-  *((uint32_t *)self + 20) = v139;
-  v139 = v19;
-  v20 = *((uint32_t *)self + 21);
-  *((uint32_t *)self + 21) = v140;
-  v140 = v20;
-  v21 = *((uint32_t *)self + 22);
-  *((uint32_t *)self + 22) = v141;
-  v141 = v21;
-  v22 = *((uint32_t *)self + 23);
-  *((uint32_t *)self + 23) = v142;
-  v142 = v22;
-  v23 = *((uint32_t *)self + 24);
-  *((uint32_t *)self + 24) = v143;
-  v143 = v23;
-  LOBYTE(v23) = *((uint8_t *)self + 100);
-  *((uint8_t *)self + 100) = v144;
-  v144 = v23;
-  marisa::grimoire::vector::BitVector::Destroy((marisa::grimoire::vector::BitVector::Self *)&v119);
-  v119 = nullptr;
-  v120 = 0;
-  v121 = 0;
-  v122 = 0;
-  v123 = 0;
-  v124 = 0;
-  v125 = 0;
-  v126 = 0;
-  v127 = 0;
-  v128 = 0;
-  v129 = 0;
-  v130 = 0;
-  v131 = 0;
-  v132 = 0;
-  v133 = 0;
-  v134 = 0;
-  v135 = 0;
-  v136 = 0;
-  v137 = 0;
-  v138 = 0;
-  v139 = 0;
-  v140 = 0;
-  v141 = 0;
-  v142 = 0;
-  v143 = 0;
-  v144 = 0;
-  sub_1292730((int)(uintptr_t)(&v119), a2);
-  v24 = *((void **)self + 26);
-  *((uint32_t *)self + 26) = (uint32_t)(uintptr_t)(v119);
-  v119 = v24;
-  v25 = v120;
-  v120 = *((uint32_t *)self + 27);
-  *((uint32_t *)self + 27) = v25;
-  v26 = *((uint32_t *)self + 28);
-  *((uint32_t *)self + 28) = v121;
-  v121 = v26;
-  v27 = v122;
-  v122 = *((uint32_t *)self + 29);
-  *((uint32_t *)self + 29) = v27;
-  v28 = *((uint32_t *)self + 30);
-  *((uint32_t *)self + 30) = v123;
-  v123 = v28;
-  LOBYTE(v28) = *((uint8_t *)self + 124);
-  *((uint8_t *)self + 124) = v124;
-  v124 = v28;
-  v29 = *((uint32_t *)self + 32);
-  *((uint32_t *)self + 32) = v125;
-  v125 = v29;
-  v30 = *((uint32_t *)self + 33);
-  *((uint32_t *)self + 33) = v126;
-  v126 = v30;
-  v31 = *((uint32_t *)self + 34);
-  *((uint32_t *)self + 34) = v127;
-  v127 = v31;
-  v32 = *((uint32_t *)self + 35);
-  *((uint32_t *)self + 35) = v128;
-  v128 = v32;
-  v33 = *((uint32_t *)self + 36);
-  *((uint32_t *)self + 36) = v129;
-  v129 = v33;
-  v34 = *((uint32_t *)self + 37);
-  *((uint32_t *)self + 37) = v130;
-  v130 = v34;
-  v35 = *((uint32_t *)self + 38);
-  *((uint32_t *)self + 38) = v131;
-  v131 = v35;
-  LOBYTE(v35) = *((uint8_t *)self + 156);
-  *((uint8_t *)self + 156) = v132;
-  v132 = v35;
-  v36 = *((uint32_t *)self + 40);
-  *((uint32_t *)self + 40) = v133;
-  v133 = v36;
-  v37 = *((uint32_t *)self + 41);
-  *((uint32_t *)self + 41) = v134;
-  v134 = v37;
-  v38 = *((uint32_t *)self + 42);
-  *((uint32_t *)self + 42) = v135;
-  v135 = v38;
-  v39 = *((uint32_t *)self + 43);
-  *((uint32_t *)self + 43) = v136;
-  v136 = v39;
-  v40 = *((uint32_t *)self + 44);
-  *((uint32_t *)self + 44) = v137;
-  v137 = v40;
-  LOBYTE(v40) = *((uint8_t *)self + 180);
-  *((uint8_t *)self + 180) = v138;
-  v138 = v40;
-  v41 = *((uint32_t *)self + 46);
-  *((uint32_t *)self + 46) = v139;
-  v139 = v41;
-  v42 = *((uint32_t *)self + 47);
-  *((uint32_t *)self + 47) = v140;
-  v140 = v42;
-  v43 = *((uint32_t *)self + 48);
-  *((uint32_t *)self + 48) = v141;
-  v141 = v43;
-  v44 = *((uint32_t *)self + 49);
-  *((uint32_t *)self + 49) = v142;
-  v142 = v44;
-  v45 = *((uint32_t *)self + 50);
-  *((uint32_t *)self + 50) = v143;
-  v143 = v45;
-  LOBYTE(v45) = *((uint8_t *)self + 204);
-  *((uint8_t *)self + 204) = v144;
-  v144 = v45;
-  marisa::grimoire::vector::BitVector::Destroy((marisa::grimoire::vector::BitVector::Self *)&v119);
-  v119 = nullptr;
-  v120 = 0;
-  v121 = 0;
-  v122 = 0;
-  v123 = 0;
-  v124 = 0;
-  v125 = 0;
-  v126 = 0;
-  v127 = 0;
-  v128 = 0;
-  v129 = 0;
-  v130 = 0;
-  v131 = 0;
-  v132 = 0;
-  v133 = 0;
-  v134 = 0;
-  v135 = 0;
-  v136 = 0;
-  v137 = 0;
-  v138 = 0;
-  v139 = 0;
-  v140 = 0;
-  v141 = 0;
-  v142 = 0;
-  v143 = 0;
-  v144 = 0;
-  sub_1292730((int)(uintptr_t)(&v119), a2);
-  v46 = *((void **)self + 52);
-  *((uint32_t *)self + 52) = (uint32_t)(uintptr_t)(v119);
-  v119 = v46;
-  v47 = v120;
-  v120 = *((uint32_t *)self + 53);
-  *((uint32_t *)self + 53) = v47;
-  v48 = *((uint32_t *)self + 54);
-  *((uint32_t *)self + 54) = v121;
-  v121 = v48;
-  v49 = v122;
-  v122 = *((uint32_t *)self + 55);
-  *((uint32_t *)self + 55) = v49;
-  v50 = *((uint32_t *)self + 56);
-  *((uint32_t *)self + 56) = v123;
-  v123 = v50;
-  LOBYTE(v50) = *((uint8_t *)self + 228);
-  *((uint8_t *)self + 228) = v124;
-  v124 = v50;
-  v51 = *((uint32_t *)self + 58);
-  *((uint32_t *)self + 58) = v125;
-  v125 = v51;
-  v52 = *((uint32_t *)self + 59);
-  *((uint32_t *)self + 59) = v126;
-  v126 = v52;
-  v53 = *((uint32_t *)self + 60);
-  *((uint32_t *)self + 60) = v127;
-  v127 = v53;
-  v54 = *((uint32_t *)self + 61);
-  *((uint32_t *)self + 61) = v128;
-  v128 = v54;
-  v55 = *((uint32_t *)self + 62);
-  *((uint32_t *)self + 62) = v129;
-  v129 = v55;
-  v56 = *((uint32_t *)self + 63);
-  *((uint32_t *)self + 63) = v130;
-  v130 = v56;
-  v57 = *((uint32_t *)self + 64);
-  *((uint32_t *)self + 64) = v131;
-  v131 = v57;
-  LOBYTE(v57) = *((uint8_t *)self + 260);
-  *((uint8_t *)self + 260) = v132;
-  v132 = v57;
-  v58 = *((uint32_t *)self + 66);
-  *((uint32_t *)self + 66) = v133;
-  v133 = v58;
-  v59 = *((uint32_t *)self + 67);
-  *((uint32_t *)self + 67) = v134;
-  v134 = v59;
-  v60 = *((uint32_t *)self + 68);
-  *((uint32_t *)self + 68) = v135;
-  v135 = v60;
-  v61 = *((uint32_t *)self + 69);
-  *((uint32_t *)self + 69) = v136;
-  v136 = v61;
-  v62 = *((uint32_t *)self + 70);
-  *((uint32_t *)self + 70) = v137;
-  v137 = v62;
-  LOBYTE(v62) = *((uint8_t *)self + 284);
-  *((uint8_t *)self + 284) = v138;
-  v138 = v62;
-  v63 = *((uint32_t *)self + 72);
-  *((uint32_t *)self + 72) = v139;
-  v139 = v63;
-  v64 = *((uint32_t *)self + 73);
-  *((uint32_t *)self + 73) = v140;
-  v140 = v64;
-  v65 = *((uint32_t *)self + 74);
-  *((uint32_t *)self + 74) = v141;
-  v141 = v65;
-  v66 = *((uint32_t *)self + 75);
-  *((uint32_t *)self + 75) = v142;
-  v142 = v66;
-  v67 = *((uint32_t *)self + 76);
-  *((uint32_t *)self + 76) = v143;
-  v143 = v67;
-  LOBYTE(v67) = *((uint8_t *)self + 308);
-  *((uint8_t *)self + 308) = v144;
-  v144 = v67;
-  marisa::grimoire::vector::BitVector::Destroy((marisa::grimoire::vector::BitVector::Self *)&v119);
-  v119 = nullptr;
-  v120 = 0;
-  v121 = 0;
-  v122 = 0;
-  v123 = 0;
-  v124 = 0;
-  v68 = (unsigned int *)marisa::grimoire::io::Mapper::map_data(a2, 8u);
-  v113 = *v68;
-  if ( v68[1] != 0 )
-    abort();
-  v121 = marisa::grimoire::io::Mapper::map_data(a2, *v68);
-  marisa::grimoire::io::Mapper::seek(a2, -v113 & 7);
-  v122 = v113;
-  if ( v124 != 0 )
-    abort();
-  v69 = *((void **)self + 78);
-  *((uint32_t *)self + 78) = (uint32_t)(uintptr_t)(v119);
-  v70 = v120;
-  v120 = *((uint32_t *)self + 79);
-  v71 = *((uint32_t *)self + 80);
-  *((uint32_t *)self + 79) = v70;
-  v72 = v121;
-  v121 = v71;
-  v73 = *((uint32_t *)self + 81);
-  *((uint32_t *)self + 80) = v72;
-  v122 = v73;
-  v74 = *((uint32_t *)self + 82);
-  *((uint32_t *)self + 81) = v113;
-  v75 = v123;
-  v123 = v74;
-  v119 = v69;
-  LOBYTE(v74) = *((uint8_t *)self + 332);
-  *((uint32_t *)self + 82) = v75;
-  *((uint8_t *)self + 332) = 1;
-  v124 = v74;
-  if ( v69 != nullptr )
-    opDeleteArray(v69);
-  v119 = nullptr;
-  v120 = 0;
-  v121 = 0;
-  v122 = 0;
-  v123 = 0;
-  v124 = 0;
-  v125 = 0;
-  v126 = 0;
-  v127 = 0;
-  v76 = (uint32_t *)marisa::grimoire::io::Mapper::map_data(a2, 8u);
-  LODWORD(v114) = *v76;
-  if ( v76[1] != 0 )
-    abort();
-  if ( (v114 & 3) != 0 )
-    abort();
-  HIDWORD(v114) = v76[1];
-  v118 = marisa::grimoire::io::Mapper::map_data(a2, 4 * (v114 >> 2));
-  marisa::grimoire::io::Mapper::seek(a2, -(int)v114 & 7);
-  v77 = v119;
-  v119 = nullptr;
-  v120 = 0;
-  v121 = v118;
-  v122 = v114 >> 2;
-  v123 = 0;
-  v124 = 1;
-  if ( v77 != nullptr )
-    opDeleteArray(v77);
-  v78 = *(uint32_t *)marisa::grimoire::io::Mapper::map_data(a2, 4u);
-  if ( v78 > 0x20 )
-    abort();
-  v125 = v78;
-  v126 = *(uint32_t *)marisa::grimoire::io::Mapper::map_data(a2, 4u);
-  v79 = (int *)marisa::grimoire::io::Mapper::map_data(a2, 8u);
-  v115 = *v79;
-  if ( v79[1] != 0 )
-    abort();
-  v80 = *((void **)self + 84);
-  v81 = v120;
-  *((uint32_t *)self + 84) = (uint32_t)(uintptr_t)(v119);
-  v82 = *((uint32_t *)self + 85);
-  *((uint32_t *)self + 85) = v81;
-  v120 = v82;
-  v83 = *((uint32_t *)self + 86);
-  *((uint32_t *)self + 86) = v121;
-  v121 = v83;
-  v84 = *((uint32_t *)self + 87);
-  *((uint32_t *)self + 87) = v122;
-  v122 = v84;
-  v85 = *((uint32_t *)self + 88);
-  *((uint32_t *)self + 88) = v123;
-  v123 = v85;
-  LOBYTE(v85) = *((uint8_t *)self + 356);
-  v119 = v80;
-  LOBYTE(v81) = v124;
-  v124 = v85;
-  *((uint8_t *)self + 356) = v81;
-  v86 = v125;
-  v125 = *((uint32_t *)self + 90);
-  *((uint32_t *)self + 90) = v86;
-  v87 = v126;
-  v126 = *((uint32_t *)self + 91);
-  *((uint32_t *)self + 91) = v87;
-  v88 = *((uint32_t *)self + 92);
-  *((uint32_t *)self + 92) = v115;
-  v127 = v88;
-  if ( v80 != nullptr )
-    opDeleteArray(v80);
-  marisa::grimoire::trie::Tail::map((marisa::grimoire::trie::LoudsTrie::Self *)((char *)self + 372), a2);
-  if ( *((uint32_t *)self + 59) != 0 && *((uint32_t *)self + 96) == 0 )
-  {
-    v109 = (marisa::grimoire::trie::LoudsTrie::Self *)opNew(0x23Cu, (const std::nothrow_t *)&std::nothrow);
-    v117 = v109;
-    if ( v109 != nullptr )
-    {
-      marisa::grimoire::trie::LoudsTrie::Construct(v109);
-      v110 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
-      if ( v117 == v110 )
-        goto LABEL_41;
-    }
-    else
-    {
-      v110 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
-    }
-    *((uint32_t *)self + 125) = (uint32_t)(uintptr_t)(v117);
-    if ( v110 != nullptr )
-    {
-      v111 = v110;
-      marisa::grimoire::trie::LoudsTrie::Destroy(v110);
-      opDelete(v111);
-      v117 = *((marisa::grimoire::trie::LoudsTrie::Self **)self + 125);
-    }
-    if ( v117 == nullptr )
-LABEL_41:
-      abort();
-    marisa::grimoire::trie::LoudsTrie::map(v117, a2);
-  }
-  v119 = nullptr;
-  v120 = 0;
-  v121 = 0;
-  v122 = 0;
-  v123 = 0;
-  v124 = 0;
-  v89 = (unsigned int *)marisa::grimoire::io::Mapper::map_data(a2, 8u);
-  v112 = *v89;
-  if ( v89[1] != 0 )
-    abort();
-  if ( *v89 % 0xCuLL != 0 )
-    abort();
-  v121 = marisa::grimoire::io::Mapper::map_data(a2, 12 * (v112 / 0xC));
-  marisa::grimoire::io::Mapper::seek(a2, -v112 & 7);
-  v122 = v112 / 0xC;
-  if ( v124 != 0 )
-    abort();
-  v90 = *((void **)self + 126);
-  *((uint32_t *)self + 126) = (uint32_t)(uintptr_t)(v119);
-  v91 = v120;
-  v120 = *((uint32_t *)self + 127);
-  v92 = *((uint32_t *)self + 128);
-  *((uint32_t *)self + 127) = v91;
-  v93 = v121;
-  v121 = v92;
-  v94 = *((uint32_t *)self + 129);
-  *((uint32_t *)self + 128) = v93;
-  v122 = v94;
-  v95 = *((uint32_t *)self + 130);
-  *((uint32_t *)self + 129) = v112 / 0xC;
-  v96 = v123;
-  v123 = v95;
-  v119 = v90;
-  LOBYTE(v95) = *((uint8_t *)self + 524);
-  *((uint32_t *)self + 130) = v96;
-  v124 = v95;
-  *((uint8_t *)self + 524) = 1;
-  v97 = v112 / 0xC;
-  if ( v90 != nullptr )
-  {
-    opDeleteArray(v90);
-    v97 = *((uint32_t *)self + 129);
-  }
-  *((uint32_t *)self + 132) = v97 - 1;
-  *((uint32_t *)self + 133) = *(uint32_t *)marisa::grimoire::io::Mapper::map_data(a2, 4u);
-  v98 = *(uint32_t *)marisa::grimoire::io::Mapper::map_data(a2, 4u);
-  if ( (v98 & 0xFFF00000) != 0 )
-    goto LABEL_41;
-  v99 = 3;
-  v116 = 256;
-  if ( (v98 & 0x7F) != 0 )
-    v99 = v98 & 0x7F;
-  v100 = v98 & 0xF80;
-  if ( v100 != 256 )
-  {
-    if ( v100 <= 0x100 )
-    {
-      v116 = 128;
-      if ( v100 == 128 )
-        goto LABEL_26;
-    }
-    else
-    {
-      v116 = 1024;
-      if ( v100 == 1024 )
-        goto LABEL_26;
-      v116 = 2048;
-      if ( v100 == 2048 )
-        goto LABEL_26;
-    }
-    v116 = 512;
-  }
-LABEL_26:
-  v101 = 4096;
-  v102 = _mm_cvtsi32_si128(v99);
-  if ( (v98 & 0xF000) == 0x2000 )
-    v101 = 0x2000;
-  v103 = (v98 & 0xF0000) == 0x10000;
-  v104 = 0x20000;
-  result = 0x10000;
-  v106 = _mm_cvtsi32_si128(v101);
-  if ( v103 )
-    v104 = 0x10000;
-  v107 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(v106, _mm_cvtsi32_si128(v104)), 0);
-  *(uint64_t *)&v108 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(v102, _mm_cvtsi32_si128(v116)), 0);
-  *((uint64_t *)&v108 + 1) = v107;
-  *(g4_int128_t *)((char *)self + 536) = v108;
-  return result;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_12932a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4975,7 +4094,7 @@ int marisa::grimoire::trie::LoudsTrie::read(marisa::grimoire::trie::LoudsTrie::S
   v74 = v16;
   if ( v4 != nullptr )
     opDeleteArray(v4);
-  marisa::grimoire::trie::Tail::read((marisa::grimoire::trie::Tail::Self *)(self + 93), a2);
+  marisa::grimoire::trie::Tail::read_ea12a0f10((marisa::grimoire::trie::Tail::Self *)(self + 93), a2);
   if ( *(self + 59) != nullptr && *(self + 96) == nullptr )
   {
     v17 = (marisa::grimoire::trie::LoudsTrie::Self *)opNew(0x23Cu, (const std::nothrow_t *)&std::nothrow);

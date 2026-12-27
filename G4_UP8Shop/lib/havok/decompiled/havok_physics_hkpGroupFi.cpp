@@ -1,6 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpGroupFi.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_16b3c90(void);
+extern "C" void g4r_16b3e10(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpGroupFilter::staticClass  (binary VA: 0x1696950)
 // Original: hkpGroupFilter::staticClass
@@ -128,30 +134,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *a1, unsigned int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
-  unsigned int v9;
-  unsigned int v10;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-
-  v9 = G4_VCALL<int>(a6, 20, a8, v14, v15, v16, v17, v18);
-  if ( v9 == -1 )
-  {
-    while ( *(uint32_t *)(a4 + 12) != 0 )
-      a4 = *(uint32_t *)(a4 + 12);
-    v9 = *(uint32_t *)(a4 + 28);
-  }
-  v10 = G4_VCALL<int>(a7, 20, a9);
-  if ( v10 == -1 )
-  {
-    while ( *(uint32_t *)(a5 + 12) != 0 )
-      a5 = *(uint32_t *)(a5 + 12);
-    v10 = *(uint32_t *)(a5 + 28);
-  }
-  hkpGroupFilter::isCollisionEnabled(a1, a2, v9, v10);
-  return a1;
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b3c90)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)a9);
 }
 
 // ----------------------------------------------------------------------------
@@ -183,72 +166,7 @@ hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *
 // ----------------------------------------------------------------------------
 hkpGroupFilter::Self * hkpGroupFilter::isCollisionEnabled(hkpGroupFilter::Self *a1, unsigned int a2, uint32_t *a3, uint32_t *a4, int a5, int a6, int a7)
 {
-  uint32_t *v7;
-  uint32_t *i;
-  uint32_t *v9;
-  int v10;
-  unsigned int v11;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  unsigned int v21;
-  int v22;
-  int v23;
-  int v24;
-
-  v7 = a4;
-  v21 = G4_VCALL<int>(a6, 20, a7, v15, v16, v17, v18, v19, v20, v22, v23, v24);
-  if ( v21 == -1 )
-  {
-    while ( *(uint32_t *)(a5 + 12) != 0 )
-      a5 = *(uint32_t *)(a5 + 12);
-    v21 = *(uint32_t *)(a5 + 28);
-  }
-  if ( a4[3] != 0 )
-  {
-    for ( i = (uint32_t *)a4[3]; ; i = (uint32_t *)i[3] )
-    {
-      v9 = (uint32_t *)*i;
-      v10 = *(uint32_t *)(*a3 + 4 * *(uint8_t *)(*i + 8) + 272);
-      if ( (v10 & 0x40000) != 0 )
-      {
-        v11 = (*(int (**)(uint32_t *, uint32_t))(v9[4] + 20))(v9 + 4, v7[1]);
-        goto LABEL_12;
-      }
-      if ( (v10 & 0x400000) != 0 )
-      {
-        v14 = (*(int (**)(uint32_t))(*v9 + 64))(*i);
-        v11 = G4_VCALL<int>(v14, 20, v7[1]);
-        goto LABEL_12;
-      }
-      if ( (v10 & 0x2000000) != 0 )
-      {
-        for ( i = (uint32_t *)a4[3]; i[3] != 0; i = (uint32_t *)i[3] )
-          ;
-LABEL_16:
-        v11 = i[7];
-        goto LABEL_12;
-      }
-      if ( (v10 & 0x4000000) != 0 )
-        break;
-      if ( i[3] == 0 )
-        goto LABEL_16;
-      v7 = i;
-    }
-    *(uint8_t *)a1 = 1;
-    return a1;
-  }
-  else
-  {
-    v11 = a4[7];
-LABEL_12:
-    hkpGroupFilter::isCollisionEnabled(a1, a2, v11, v21);
-    return a1;
-  }
+  return (hkpGroupFilter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16b3e10)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------

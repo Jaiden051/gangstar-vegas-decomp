@@ -450,10 +450,10 @@ glwebtools::Self * glwebtools::ServerSideEventStreamParser::PushEvent(glwebtools
       }
       glwebtools::ServerSideEventStreamParser::ClearBuffer(self);
       v7 = v15 - 3;
-      if ( v15 - 3 != dword_213B808 && __sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
+      if ( v15 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v15 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v7);
       v8 = v13 - 3;
-      if ( v13 - 3 != dword_213B808 && __sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
+      if ( v13 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v13 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v8);
       v9 = (void *)(v11 - 12);
       if ( (uint32_t *)(v11 - 12) == dword_213B808 )

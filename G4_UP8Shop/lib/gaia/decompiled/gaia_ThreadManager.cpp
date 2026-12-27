@@ -21,7 +21,7 @@ void gaia::ThreadManager::Destroy(gaia::ThreadManager::Self *self)
         (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(*((uint32_t *)self + v1 + 5));
       *((uint32_t *)self + v1++ + 5) = 0;
     }
-    while ( *((uint32_t *)self + 2) > v1 );
+    while ( (int32_t)(*((uint32_t *)self + 2)) > v1 );
   }
   glwebtools::Mutex::Destroy((gaia::ThreadManager::Self *)((char *)self + 12));
 }
@@ -260,7 +260,7 @@ gaia::ThreadManager::Self * gaia::ThreadManager::Construct(gaia::ThreadManager::
     result = (gaia::ThreadManager::Self *)(v4);
     *((uint32_t *)self + v1++ + 5) = (uint32_t)(uintptr_t)(v4);
   }
-  while ( *((uint32_t *)self + 2) > v1 );
+  while ( (int32_t)(*((uint32_t *)self + 2)) > v1 );
   return result;
 }
 
@@ -313,7 +313,7 @@ int gaia::ThreadManager::Update(gaia::ThreadManager::Self *self)
       v2 = *((gaia::ThreadManagerService::Self **)self + v1++ + 5);
       gaia::ThreadManagerService::Update(v2);
     }
-    while ( *((uint32_t *)self + 2) > v1 );
+    while ( (int32_t)(*((uint32_t *)self + 2)) > v1 );
   }
   return (int)(uintptr_t)(glwebtools::Mutex::Unlock((gaia::ThreadManager::Self *)((char *)self + 12)));
 }

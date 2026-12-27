@@ -182,7 +182,7 @@ char gameswf::ASEvent::init(int a1)
   }
   sub_59CE50((int)(uintptr_t)(&v16));
   result = 0;
-  if ( *(uint32_t *)(a1 + 16) > v15 )
+  if ( (int32_t)*(uint32_t *)(a1 + 16) > v15 )
     result = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * (*(uint32_t *)(a1 + 20) - v15)));
   *(uint8_t *)(v1 + 60) = result;
   *(uint8_t *)(v1 + 61) = 0;
@@ -223,7 +223,7 @@ LABEL_13:
       gameswf::ASValue::setObject((gameswf::ASValue::Self *)a3, v4);
       return 1;
     case 73:
-      gameswf::ASValue::setDouble((gameswf::ASValue::Self *)a3, (double)(a1[16] + 1));
+      gameswf::ASValue::setDouble((gameswf::ASValue::Self *)a3, (double)((int32_t)(a1[16] + 1)));
       return 1;
     default:
       return 0;

@@ -521,13 +521,13 @@ int gaia::DataCenterManager::GetServerDataConfigsAsync(void *a1, uint32_t *a2, u
   _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
 
   gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v15);
-  Json::Value::Construct((int)(uintptr_t)(v13), a2);
+  Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v13), a2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11[1]), "client_id", (int)(uintptr_t)(v11));
   v5 = (Json::Value::Self *)gaia::GaiaRequest::opIndex((int)(uintptr_t)(v15), (char **)&v11[1]);
   Json::Value::opAssign(v5, (const Json::Value::Self *)v13);
   g4_std::string::Destroy(&v11[1]);
   Json::Value::Destroy((Json::Value::Self *)v13);
-  Json::Value::Construct((int)(uintptr_t)(v14), a3);
+  Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v14), a3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "country", (int)(uintptr_t)(v11) + 1);
   v6 = (Json::Value::Self *)gaia::GaiaRequest::opIndex((int)(uintptr_t)(v15), (char **)&v12);
   Json::Value::opAssign(v6, (const Json::Value::Self *)v14);

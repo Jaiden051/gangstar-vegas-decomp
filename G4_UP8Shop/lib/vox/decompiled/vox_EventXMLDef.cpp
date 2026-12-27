@@ -124,7 +124,7 @@ LABEL_10:
   v8 = *((uint32_t **)a2 + 4);
   v23 = *((uint8_t **)self + 3);
   v26 = v8 - v7;
-  if ( v26 > (*((uint32_t *)self + 5) - (int)(uintptr_t)(v23)) >> 2 )
+  if ( v26 > ((int32_t)(*((uint32_t *)self + 5) - (int)(uintptr_t)(v23))) >> 2 )
   {
     v15 = 0;
     v24 = 0;

@@ -447,7 +447,7 @@ LABEL_27:
       return v5;
     }
     dest = (uint8_t *)v5[2];
-    if ( (signed int)v24 > *v5 )
+    if ( (signed int)v24 > (int32_t)*v5 )
     {
       if ( dest != nullptr )
       {
@@ -863,7 +863,7 @@ int ASN1_UNIVERSALSTRING_to_string(int a1)
         v6 = *(uint8_t **)(a1 + 8);
 LABEL_17:
         *v6 = 0;
-        v9 = *(uint32_t *)a1 / 4;
+        v9 = (int32_t)(*(uint32_t *)a1) / 4;
         *(uint32_t *)a1 = v9;
         *(uint32_t *)(a1 + 4) = ASN1_PRINTABLE_type(*(uint8_t **)(a1 + 8), v9);
         return 1;
@@ -891,7 +891,7 @@ LABEL_17:
             v8 = v3[v7];
             v7 += 4;
             *v6++ = v8;
-            if ( *(uint32_t *)a1 <= v7 )
+            if ( (int32_t)(*(uint32_t *)a1) <= v7 )
               break;
             v3 = *(uint8_t **)(a1 + 8);
           }
@@ -2242,15 +2242,15 @@ int BN_GF2m_add(uint32_t *a1, uint32_t *a2, uint32_t *a3)
   v3 = a3;
   v4 = a2;
   v5 = a3[1];
-  if ( a2[1] >= v5 )
+  if ( (int32_t)a2[1] >= v5 )
   {
     v4 = a3;
     v5 = a2[1];
     v3 = a2;
   }
-  if ( a1[2] < v5 && bn_expand2((int)(uintptr_t)(a1), v5) == 0 )
+  if ( (int32_t)a1[2] < v5 && bn_expand2((int)(uintptr_t)(a1), v5) == 0 )
     return 0;
-  for ( i = 0; v4[1] > i; ++i )
+  for ( i = 0; (int32_t)v4[1] > i; ++i )
     *(uint32_t *)(*a1 + 4 * i) = *(uint32_t *)(*v3 + 4 * i) ^ *(uint32_t *)(*v4 + 4 * i);
   v7 = v3[1];
   if ( i < v7 )
@@ -2330,7 +2330,7 @@ int BN_GF2m_mod_arr(uint32_t *a1, uint32_t *a2, uint32_t *a3)
   else
   {
     v4 = a2[1];
-    if ( v4 > a1[2] )
+    if ( v4 > (int32_t)a1[2] )
     {
       if ( bn_expand2((int)(uintptr_t)(a1), a2[1]) == 0 )
         return 0;
@@ -2380,7 +2380,7 @@ LABEL_11:
       }
       while ( v9 != 0 );
     }
-    v14 = *a3 % 32;
+    v14 = (int32_t)*a3 % 32;
     v6[v27 - j] ^= v8 >> v14;
     if ( v14 == 0 )
       goto LABEL_11;
@@ -2388,7 +2388,7 @@ LABEL_11:
 LABEL_20:
   if ( j == v27 )
   {
-    v15 = *a3 % 32;
+    v15 = (int32_t)*a3 % 32;
     v16 = &v6[j];
     v17 = *v16;
     for ( k = *v16 >> v15; k != 0; k = *v16 >> v15 )
@@ -2427,7 +2427,7 @@ LABEL_32:
           v16 = v26;
         }
       }
-      v15 = *a3 % 32;
+      v15 = (int32_t)*a3 % 32;
       v17 = *v16;
     }
   }
@@ -2474,7 +2474,7 @@ bool BN_GF2m_mod_sqr_arr(uint32_t *a1, uint32_t *a2, uint32_t *a3, int *a4)
   if ( v5 != nullptr )
   {
     v6 = a2[1];
-    if ( 2 * v6 > v5[2] )
+    if ( 2 * v6 > (int32_t)v5[2] )
     {
       if ( bn_expand2((int)(uintptr_t)(v5), 2 * v6) == 0 )
       {
@@ -2600,7 +2600,7 @@ bool BN_GF2m_mod_mul_arr(uint32_t *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4,
   if ( v6 != nullptr )
   {
     v8 = a3[1] + a2[1] + 4;
-    if ( v8 <= *((uint32_t *)v6 + 2) || bn_expand2((int)(uintptr_t)(v6), a3[1] + a2[1] + 4) != 0 )
+    if ( v8 <= (int32_t)(*((uint32_t *)v6 + 2)) || bn_expand2((int)(uintptr_t)(v6), a3[1] + a2[1] + 4) != 0 )
     {
       v7[1] = v8;
       if ( v8 > 0 )

@@ -1,31 +1,18 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_Morph2CharacterDef.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_10a69a0(void);
+
 // ----------------------------------------------------------------------------
 // Function: gameswf::Morph2CharacterDef::Destroy  (binary VA: 0x10a69a0)
 // Original: gameswf::Morph2CharacterDef::~Morph2CharacterDef
 // ----------------------------------------------------------------------------
 void gameswf::Morph2CharacterDef::Destroy(gameswf::Morph2CharacterDef::Self *self)
 {
-  gameswf::Self *v1;
-  gameswf::Self *v2;
-  void *v3;
-
-  v1 = *((gameswf::Self **)self + 33);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EAE8);
-  if ( v1 != nullptr )
-  {
-    (**(void (***)(gameswf::Self *))v1)(v1);
-    v3 = nullptr;
-    gameswf::free_internal(v1);
-  }
-  v2 = *((gameswf::Self **)self + 32);
-  if ( v2 != nullptr )
-  {
-    (**(void (***)(uint32_t, void *))v2)(*((uint32_t *)self + 32), v3);
-    gameswf::free_internal(v2);
-  }
-  gameswf::ShapeCharacterDef::Destroy(self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_10a69a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -181,7 +168,7 @@ int gameswf::Morph2CharacterDef::display(gameswf::Morph2CharacterDef::Self *self
       v2 += 84;
       gameswf::FillStyle::setLerp(v4, v29, v30, v31);
     }
-    while ( *((uint32_t *)self + 8) > v3 );
+    while ( (int32_t)(*((uint32_t *)self + 8)) > v3 );
   }
   if ( *((int *)self + 12) > 0 )
   {
@@ -208,7 +195,7 @@ int gameswf::Morph2CharacterDef::display(gameswf::Morph2CharacterDef::Self *self
         v31);
       ++v36;
     }
-    while ( *((uint32_t *)self + 12) > v36 );
+    while ( (int32_t)(*((uint32_t *)self + 12)) > v36 );
   }
   if ( *((int *)self + 16) > 0 )
   {
@@ -329,19 +316,19 @@ int gameswf::Morph2CharacterDef::display(gameswf::Morph2CharacterDef::Self *self
                                                               * v31)
                                                       + v19;
           v35 = *(gameswf::Self **)(*((uint32_t *)self + 33) + 60);
-          if ( v39 >= *((uint32_t *)v35 + 10 * v43 + 6) )
+          if ( v39 >= (int32_t)(*((uint32_t *)v35 + 10 * v43 + 6)) )
           {
             ++v43;
             v39 = 0;
           }
           v15 = ++v42;
         }
-        while ( *(uint32_t *)(v9 + 24) > v42 );
+        while ( (int32_t)*(uint32_t *)(v9 + 24) > v42 );
       }
       ++v47;
       v46 += 40;
     }
-    while ( *((uint32_t *)self + 16) > v47 );
+    while ( (int32_t)(*((uint32_t *)self + 16)) > v47 );
   }
   WorldMatrix = gameswf::Character::getWorldMatrix(a2);
   v50 = *(float *)WorldMatrix;
@@ -1365,7 +1352,7 @@ g4_m128_raw(a1) = 0;
             *(uint8_t *)(v144 + v143 + 4) = *((uint8_t *)v145 + v143 + 4);
             v143 += 5;
           }
-          while ( v260 < *((uint32_t *)v12 + 10) );
+          while ( v260 < (int32_t)(*((uint32_t *)v12 + 10)) );
         }
         else
         {
@@ -1463,7 +1450,7 @@ g4_m128_raw(a1) = 0;
             *(uint8_t *)(v137 + v136 + 4) = *((uint8_t *)v138 + v136 + 4);
             v136 += 5;
           }
-          while ( v285 < *((uint32_t *)v20 + 10) );
+          while ( v285 < (int32_t)(*((uint32_t *)v20 + 10)) );
         }
         else
         {
@@ -1486,7 +1473,7 @@ g4_m128_raw(a1) = 0;
       gameswf::FillStyle::Destroy((gameswf::FillStyle::Self *)&v312);
       ++v236;
     }
-    while ( *((uint32_t *)self + 35) > v236 );
+    while ( (int32_t)(*((uint32_t *)self + 35)) > v236 );
   }
   v23 = (uint8_t)gameswf::Stream::readU8(a3);
   if ( (uint8_t)v23 == 255 )
@@ -1599,7 +1586,7 @@ g4_m128_raw(a1) = 0;
               *(uint8_t *)(v192 + v191 + 4) = *(uint8_t *)(v193 + v191 + 4);
               v191 += 5;
             }
-            while ( v286 < *((uint32_t *)v230 + 10) );
+            while ( v286 < (int32_t)(*((uint32_t *)v230 + 10)) );
             v185 = v241;
           }
           v194 = (gameswf::RefCounted::Self *)v322[1];
@@ -1719,7 +1706,7 @@ g4_m128_raw(a1) = 0;
               *(uint8_t *)(v207 + v206 + 4) = *(uint8_t *)(v208 + v206 + 4);
               v206 += 5;
             }
-            while ( v287 < *((uint32_t *)v231 + 10) );
+            while ( v287 < (int32_t)(*((uint32_t *)v231 + 10)) );
             v200 = v243;
           }
           v209 = (gameswf::RefCounted::Self *)v338[1];
@@ -1753,7 +1740,7 @@ g4_m128_raw(a1) = 0;
         ++v233;
         v312 = (void (**)(gameswf::BaseLineStyle::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_208EB20));
       }
-      while ( *((uint32_t *)self + 36) > v233 );
+      while ( (int32_t)(*((uint32_t *)self + 36)) > v233 );
     }
   }
   else if ( v23 != 0 )
@@ -2116,7 +2103,7 @@ g4_m128_lane<float>(v152, 0) = (float)((float)(*(float *)&v300[6] * v290[2]) + (
             *(uint8_t *)(v38 + v37 + 4) = *(uint8_t *)(v39 + v37 + 4);
             v37 += 5;
           }
-          while ( v279 < *((uint32_t *)v228 + 10) );
+          while ( v279 < (int32_t)(*((uint32_t *)v228 + 10)) );
           v31 = v250;
         }
         v40 = (gameswf::RefCounted::Self *)v322[1];
@@ -2236,7 +2223,7 @@ g4_m128_lane<float>(v152, 0) = (float)((float)(*(float *)&v300[6] * v290[2]) + (
             *(uint8_t *)(v53 + v52 + 4) = *(uint8_t *)(v54 + v52 + 4);
             v52 += 5;
           }
-          while ( v280 < *((uint32_t *)v229 + 10) );
+          while ( v280 < (int32_t)(*((uint32_t *)v229 + 10)) );
           v46 = v252;
         }
         v55 = (gameswf::RefCounted::Self *)v338[1];
@@ -2270,7 +2257,7 @@ g4_m128_lane<float>(v152, 0) = (float)((float)(*(float *)&v300[6] * v290[2]) + (
       ++v232;
       v312 = (void (**)(gameswf::BaseLineStyle::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_208EB20));
     }
-    while ( *((uint32_t *)self + 36) > v232 );
+    while ( (int32_t)(*((uint32_t *)self + 36)) > v232 );
   }
   gameswf::ShapeCharacterDef::read(*((gameswf::ShapeCharacterDef::Self **)self + 32), a3, a4, false, a6);
   gameswf::Stream::align(a3);
@@ -2404,7 +2391,7 @@ g4_m128_lane<float>(v152, 0) = (float)((float)(*(float *)&v300[6] * v290[2]) + (
       v281 += 84;
       v270[10] = v66;
     }
-    while ( *((uint32_t *)self + 8) > v257 );
+    while ( (int32_t)(*((uint32_t *)self + 8)) > v257 );
   }
   v73 = *((uint32_t *)self + 12);
   v74 = *(uint32_t *)(*((uint32_t *)self + 32) + 48);
@@ -2597,7 +2584,7 @@ g4_m128_lane<float>(v152, 0) = (float)((float)(*(float *)&v300[6] * v290[2]) + (
       v259 += 40;
       *(uint32_t *)(v283 + 24) = v273;
     }
-    while ( *((uint32_t *)self + 16) > v246 );
+    while ( (int32_t)(*((uint32_t *)self + 16)) > v246 );
   }
   return result;
 }

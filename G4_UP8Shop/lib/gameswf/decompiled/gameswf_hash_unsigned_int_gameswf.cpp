@@ -126,7 +126,7 @@ void gameswf::hash_unsigned_int_gameswf_gly_965dea::set_raw_capacity(gameswf::Se
               if ( v29[0] != 0 )
               {
                 v10 = *(uint32_t *)v29[0];
-                if ( 3 * *(uint32_t *)v29[0] > 2 * *(uint32_t *)(v29[0] + 4) + 2 )
+                if ( (int32_t)(3 * *(uint32_t *)v29[0]) > (int32_t)(2 * *(uint32_t *)(v29[0] + 4) + 2) )
                 {
                   gameswf::hash_unsigned_int_gameswf_gly_965dea::set_raw_capacity(
                     (gameswf::Self **)((gameswf::hash<unsigned int, gameswf::glyph_entity *, gameswf::fixed_size_hash<unsigned int>> *)v29),

@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpDefault.h"
 
+
+
+// recovered bodies (sources/Recovered)
+extern "C" void g4r_17faca0(void);
+
 // ----------------------------------------------------------------------------
 // Function: hkpDefaultConvexListFilter::staticClass  (binary VA: 0x16d64b0)
 // Original: hkpDefaultConvexListFilter::staticClass
@@ -150,10 +155,10 @@ int hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit(int a1, int a2, int
     v16 = *(float *)(v15 + 32);
     if ( v16 != -1.0 )
       *(float *)(v15 + 32) = v16 + v14;
-    for ( i = 0; i < *(uint32_t *)(a2 + 44); ++i )
+    for ( i = 0; i < (int32_t)*(uint32_t *)(a2 + 44); ++i )
     {
       v18 = *(uint32_t *)(*(uint32_t *)(a2 + 40) + 4 * i);
-      for ( j = 0; j < *(uint32_t *)(v18 + 80); *(float *)(v20 + 316) = *(float *)(v20 + 316) + v14 )
+      for ( j = 0; j < (int32_t)*(uint32_t *)(v18 + 80); *(float *)(v20 + 316) = *(float *)(v20 + 316) + v14 )
         v20 = *(uint32_t *)(*(uint32_t *)(v18 + 76) + 4 * j++);
       hkpWorldAgentUtil::warpTime(v18, *(uint32_t *)(a3 + 4), *(uint32_t *)(a2 + 484), *(uint32_t *)(a2 + 112));
     }
@@ -254,10 +259,10 @@ int hkpDefaultWorldMaintenanceMgr::performMaintenance(int a1, hkpWorldOperationU
     v17 = *(float *)(v16 + 32);
     if ( __builtin_isnan(v17) || v17 != -1.0 )
       *(float *)(v16 + 32) = v17 + v15;
-    for ( i = 0; i < *((uint32_t *)a2 + 11); ++i )
+    for ( i = 0; i < (int32_t)(*((uint32_t *)a2 + 11)); ++i )
     {
       v19 = *(uint32_t *)(*((uint32_t *)a2 + 10) + 4 * i);
-      for ( j = 0; j < *(uint32_t *)(v19 + 80); *(float *)(v21 + 316) = *(float *)(v21 + 316) + v15 )
+      for ( j = 0; j < (int32_t)*(uint32_t *)(v19 + 80); *(float *)(v21 + 316) = *(float *)(v21 + 316) + v15 )
         v21 = *(uint32_t *)(*(uint32_t *)(v19 + 76) + 4 * j++);
       hkpWorldAgentUtil::warpTime(v19, *(uint32_t *)(a3 + 4), *((uint32_t *)a2 + 121), *((uint32_t *)a2 + 28));
     }
@@ -592,72 +597,7 @@ uint8_t * hkpDefaultToiResourceMgr::shouldHandleGivenToi(uint8_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * hkpDefaultToiResourceMgr::beginToiAndSetupResources(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
 {
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint32_t _g4_t_v14[4];
-  typedef uint32_t _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v12)) > _g4_s2 ? (12u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v13)) > _g4_s3 ? (16u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v14)) > _g4_s4 ? (20u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v15)) > _g4_s5 ? (36u + sizeof(_g4_t_v15)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-
-  hkpDefaultToiResourceMgr::shouldHandleGivenToi((uint8_t *)v14 + 3);
-  if ( HIBYTE(v14[0]) != 0 )
-  {
-    v6 = *(uint32_t *)(a2 + 12);
-    a5[7] = v6;
-    *(uint32_t *)(a2 + 8) = v6;
-    v13 = v6;
-    v7 = *(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    v15[0] = v13;
-    v8 = (*(int (**)(uint32_t, uint32_t *, int, int, int, int, int, uint32_t, uint32_t, uint32_t, uint32_t))(**(uint32_t **)(v7 + 52) + 16))(
-           *(uint32_t *)(v7 + 52),
-           v15,
-           a3,
-           v10,
-           v11,
-           v12,
-           v13,
-           v14[0],
-           v14[1],
-           v14[2],
-           v14[3]);
-    v9 = v15[0];
-    *a1 = 0;
-    *(uint32_t *)(a2 + 8) = v9;
-    a5[6] = v8;
-    a5[4] = 3;
-    a5[8] = (uint32_t)(uintptr_t)(&hkpDefaultToiResourceMgr::s_priorityClassMap);
-    a5[9] = (uint32_t)(uintptr_t)(&hkpDefaultToiResourceMgr::s_priorityClassRatios);
-    a5[5] = 4;
-    a5[2] = 1000;
-    a5[3] = 1000;
-    a5[1] = 1000;
-    *a5 = 3;
-  }
-  else
-  {
-    *a1 = 1;
-  }
-  return a1;
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_17faca0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
 }
 
 // ----------------------------------------------------------------------------

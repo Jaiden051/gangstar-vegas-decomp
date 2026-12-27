@@ -167,7 +167,7 @@ int glf::Logger::RemoveLogStream(int a1, volatile int32_t **a2)
       v2 = *(uint32_t *)(a1 + 28);
       ++v3;
     }
-    while ( v3 < (*(uint32_t *)(a1 + 32) - v2) >> 2 );
+    while ( v3 < ((int32_t)(*(uint32_t *)(a1 + 32) - v2)) >> 2 );
   }
   return glf::Mutex::Unlock((pthread_mutex_t **)(a1 + 4));
 }
@@ -727,7 +727,7 @@ int glf::Logger::VLog(int a1, char *format, int __varargs, char *a4, __gnuc_va_l
   int result;
 
   result = a1;
-  if ( *(uint32_t *)(a1 + 24) != 0 && *(uint32_t *)(a1 + 8) <= ((int)(uintptr_t)g4_va_cast<void *>(__varargs)) )
+  if ( *(uint32_t *)(a1 + 24) != 0 && (int32_t)*(uint32_t *)(a1 + 8) <= ((int)(uintptr_t)g4_va_cast<void *>(__varargs)) )
     return sub_C928C0(a1, (int)(uintptr_t)(format), ((int)(uintptr_t)g4_va_cast<void *>(__varargs)), a4, a5);
   return result;
 }
