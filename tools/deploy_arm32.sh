@@ -14,6 +14,7 @@
 #   JAVA_HOME  JDK for apksigner (default: $BW/toolchains/jdk17)
 #   BASE_APK   APK whose lib/armeabi-v7a/*.so get replaced (default: $BW/GangstarVegas_arm32_android17_aligned.apk)
 #   KEYSTORE   signing keystore, password "android" (default: $BW/debug.keystore)
+#   ROOT=1     rooted phone: overwrite the installed game's two libraries instead of reinstalling the APK
 #   PY         Python launcher (default: py -3 on Windows, else python3)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -34,6 +35,14 @@ echo "[build]"
 cmake --build "$BUILD_DIR" -j 16 > "$BW/_build_$TAG.log" 2>&1 || { grep -E "error" "$BW/_build_$TAG.log" | head -30; exit 1; }
 "$STRIP" --strip-unneeded -o "$BUILD_DIR/libGangstar4.stripped.so" "$BUILD_DIR/libGangstar4.so"
 
+if [ "${ROOT:-0}" = 1 ]; then
+echo "[push]"
+adb shell am force-stop $PKG
+MSYS_NO_PATHCONV=1 adb push "$BUILD_DIR/libGangstar4.stripped.so" /data/local/tmp/libGangstar4.so > /dev/null
+MSYS_NO_PATHCONV=1 adb push "$BUILD_DIR/libgenerator.so" /data/local/tmp/libgenerator.so > /dev/null
+# cat keeps the installed files' owner, mode and SELinux label
+MSYS_NO_PATHCONV=1 adb shell "su -c 'set -e; D=\$(dirname \$(pm path $PKG | head -1 | cut -d: -f2))/lib/arm; for f in libGangstar4.so libgenerator.so; do cat /data/local/tmp/\$f > \$D/\$f; cmp /data/local/tmp/\$f \$D/\$f; rm /data/local/tmp/\$f; done; echo Success'"
+else
 echo "[package]"
 STAGE=$BW/_deploy_stage; rm -rf "$STAGE"; mkdir -p "$STAGE/lib/armeabi-v7a"
 cp "$BUILD_DIR/libGangstar4.stripped.so" "$STAGE/lib/armeabi-v7a/libGangstar4.so"
@@ -62,8 +71,10 @@ else
   "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --out "$BW/_deploy_signed.apk" "$BW/_deploy_aligned.apk"
 fi
 
-echo "[install + run ${SECS}s]"
 adb install -r "$BW/_deploy_signed.apk" | tail -1
+fi
+
+echo "[run ${SECS}s]"
 adb logcat -c
 adb shell am force-stop $PKG
 adb shell input keyevent KEYCODE_WAKEUP  # a sleeping screen keeps the game from starting

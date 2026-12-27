@@ -11,6 +11,8 @@ Conventions of the generated code (see sources/Recovered/g4r_runtime.h):
   * imports call the real libc / libc++abi symbol via an asm label.
 """
 import json
+import os
+import subprocess
 import re
 import sys
 
@@ -189,6 +191,17 @@ ARGNAME_RE = re.compile(r"(?m)(\(|,\s|^\s+)([A-Za-z_]\w*): (?=[^\s:])")
 
 
 def clean_text(t, types, enums, protect):
+    """clean_code() on everything outside string literals (GLSL source has words like Vertex)."""
+    strs = []
+
+    def stash(m):
+        strs.append(m.group(0))
+        return '"\x01%d\x02"' % (len(strs) - 1)
+    t = clean_code(re.sub(r'"(?:[^"\\\n]|\\.)*"', stash, t), types, enums, protect)
+    return re.sub('"\x01(\\d+)\x02"', lambda m: strs[int(m.group(1))], t)
+
+
+def clean_code(t, types, enums, protect):
     t = ARGNAME_RE.sub(lambda m: m.group(1), t)
     t = re.sub(r"#\d+", "void", t)
     t = re.sub(r"\$[0-9A-Fa-f]{32}", "void", t)
@@ -220,7 +233,8 @@ def clean_text(t, types, enums, protect):
     cp = r"(\(char \*\)&?\w+(?:\[\w+\])?)"
     t = re.sub(cp + r" \+ " + cp + " - " + cp, r"\1 + (\2 - \3)", t)
     # *(_OWORD *)p = 0;  (_OWORD is a struct in C)
-    t = re.sub(r"(?m)^(\s*)(\*\((?:_OWORD|__m128[di]?) \*\)[^;=\n]+?) = 0;", r"\1__builtin_memset(&(\2), 0, 16);", t)
+    t = re.sub(r"(?m)^(\s*)(\*\(\(?(?:_OWORD|__m128[di]?) \*\)[^;=\n]+?) = 0;", r"\1__builtin_memset(&(\2), 0, 16);", t)
+    t = re.sub(r"\bfor \( (\*\(_OWORD \*\)\w+) = 0;", r"for ( __builtin_memset(&(\1), 0, 16);", t)
     return t
 
 
@@ -268,6 +282,8 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             # a small immediate. Hex-Rays prints it as a number, as dword_C8 (handled in
             # main), or under the name of whatever sits at that file offset (p, nullsub_1)
             tx = o["text"] or ""
+            if o.get("mem") and tx.startswith("loc_"):  # absolute low-memory access
+                btxt = re.sub(r"(?<![\w&])%s\b" % tx, "(*(uint32_t *)0x%xu)" % o["ea"], btxt)
             if re.match(r"(?!true$|false$)[A-Za-z_]\w*$", tx) and not re.match(r"(byte|word|dword|qword|off|unk|stru|flt|dbl|loc)_[0-9A-F]+$", tx):
                 btxt = re.sub(r"&%s\b" % re.escape(tx), "((uint8_t *)0x%xul)" % o["ea"], btxt)
                 btxt = re.sub(r"(?<![\w.>])%s\b(?!\s*\()" % re.escape(tx),
@@ -291,12 +307,19 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         alts.discard("")
         esc = "(?:" + "|".join(re.escape(a) for a in sorted(alts, key=len, reverse=True)) + ")"
         kind = o["kind"]
+        if o.get("const"):  # a plain number that happens to equal an image address
+            btxt = re.sub(r"&?\s*(?<![\w.])" + esc + r"(?![\w])", " 0x%su" % h, btxt)
+            continue
         if kind in ("code", "plt", "extern") and (o["called"] or o["used_as_value"]):
             if kind in ("plt", "extern"):
                 imp = (o.get("import") or o["name"]).lstrip(".")
                 cident = "g4imp_" + re.sub(r"\W", "_", imp)
-                glob_macros.setdefault("imp_" + cident, "extern char %s[] __asm__(\"%s\");" % (cident, imp))
-                ptr = "((void *)%s)" % cident
+                glob_macros.setdefault("imp_" + cident, "extern char %s[] __asm__(\"%s\");" % (
+                    cident, "g4r_longjmp" if imp == "longjmp" else imp))  # game data holds x86-sized jmp_bufs
+                # struct epoll_event is packed on x86 only: g4r_runtime.h converts it
+                ptr = "((void *)%s)" % ("g4r_epoll_ctl" if imp == "epoll_ctl" else cident)
+                if imp in ("_ctype_", "_tolower_tab_", "_toupper_tab_"):  # pointer variables, not functions
+                    ptr = "(*(char **)%s)" % cident
             elif h in SYMMAP and o["ea"] not in RECOVERED:
                 # direct link to the port's implementation (tools/recover/recover_symmap.py)
                 cident = "g4sym_" + h
@@ -321,6 +344,8 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
                 # other functions in the file may use the result of a callee that
                 # looks void here; reading r0 of a void call is harmless
                 pr = re.sub(r"^void \(\*\)", "int32_t (*)", pr)
+                if re.search(r"\(\*\)\((g4r_blob\d*|__m128\w*)\s*[,)]", pr):  # already passes the SSE param
+                    ptr = ptr.replace("g4pad_", "g4sym_")
                 glob_macros.setdefault(cm, "#define %s ((%s)%s)" % (cm, pr, ptr))
                 btxt = re.sub(r"(?<![\w.])" + esc + r"(?=\s*\()", cm, btxt)
             vm = "G4V_%s" % h
@@ -334,6 +359,13 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             dm = data_ident(glob_macros, o)
             btxt = re.sub(r"(?<![\w.])" + esc + r"(?![\w])", dm, btxt)
     btxt = clean_text(btxt, types, enums, protect | {k for k in glob_macros})
+
+    # 16-byte values accessed through the SSE union members
+    for lv in f["lvars"]:
+        if lv["name"] and lv["ctype"] == "g4r_blob16" and re.search(r"(?<![\w.>])%s\.m128(i?)_" % re.escape(lv["name"]), btxt):
+            lv["ctype"] = "__m128i" if re.search(r"(?<![\w.>])%s\.m128i_" % re.escape(lv["name"]), btxt) else "__m128"
+    for cm in set(re.findall(r"(G4C_\w+)\([^;\n]*\)\.m128_", btxt)):
+        glob_macros[cm] = glob_macros[cm].replace("((g4r_blob16 (*)", "((__m128 (*)")
 
     # ---- frame + declarations ----
     stk = [lv for lv in f["lvars"] if "stk" in lv]
@@ -352,7 +384,13 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         if arr:
             base, arr = "void *", ""
         pname = "g4p_" + lv["name"]
-        params.append("%s %s" % (base, pname))
+        if base in ("__int64", "unsigned __int64", "int64_t", "uint64_t") and not has_64bit_param(f["name"]):
+            # Hex-Rays merged two pointers: callers pass two words, and ARM would
+            # move a 64-bit argument to an even register
+            params += ["uint32_t %s_lo" % pname, "uint32_t %s_hi" % pname]
+            pname = "((%s)(((uint64_t)%s_hi << 32) | %s_lo))" % (base, pname, pname)
+        else:
+            params.append("%s %s" % (base, pname))
         if "stk" in lv:
             entry.append("  %s = %s;" % (lv["name"], pname))
         else:
@@ -396,18 +434,22 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     bs = "\n".join(bl)
     # (char *)p + q - r with q, r both pointers: Hex-Rays means p + (q - r)
     ptrs = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"].rstrip().endswith("*")}
+    bs = re.sub(r"(\(char \*\)\w+(?:\+\+)?) \+ (\(char \*\)\w+) - (\(char \*\)\w+)\b", r"\1 + (\2 - \3)", bs)
     bs = re.sub(r"(\(char \*\)\w+) \+ (\w+) - (\(char \*\)\w+)\b",
                 lambda m: "%s + (%s - %s)" % m.groups() if m.group(2) in ptrs else m.group(0), bs)
     bs = re.sub(r"\(char \*\)(\w+) \+ (\w+) - (\w+)\b",
                 lambda m: "(char *)%s + (%s - %s)" % m.groups() if m.group(2) in ptrs and m.group(3) in ptrs else m.group(0), bs)
+    blobs = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"].startswith("g4r_blob")}
     # struct-sized locals (g4r_blobN) that Hex-Rays reads as a scalar: take the
     # low word/dword through the macros, which work on any lvalue
     for lv in f["lvars"]:
         if lv["name"] and lv["ctype"].startswith("g4r_blob") and "[" not in lv["ctype"] and "stk" in lv:
             n = re.escape(lv["name"])
             bs = re.sub(r"\((?:unsigned )?__int16\)%s\b" % n, "LOWORD(%s)" % lv["name"], bs)
-            bs = re.sub(r"(\w+(?:\[\d+\])? = )%s;" % n, r"\g<1>LODWORD(%s);" % lv["name"], bs)
+            bs = re.sub(r"(?<!OWORD \*\))(?<!\w)(\w+)((?:\[\d+\])? = )%s;" % n, lambda m: m.group(0) if m.group(1) in blobs
+                        else "%s%sLODWORD(%s);" % (m.group(1), m.group(2), lv["name"]), bs)
             bs = re.sub(r"\(((?:unsigned )?int)\)%s\b" % n, r"(\1)LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(= )\(((?:unsigned )?\w+ \*)\)%s;" % n, r"\1(\2)LODWORD(%s);" % lv["name"], bs)
             bs = re.sub(r"(?<![\w&(])%s(?= [&|^] )" % n, "LODWORD(%s)" % lv["name"], bs)
             bs = re.sub(r"(?<= [-+] )%s\b(?![.\[])" % n, "LODWORD(%s)" % lv["name"], bs)
             bs = re.sub(r"(LODWORD\([^()]*\) = )%s," % n, r"\g<1>LODWORD(%s)," % lv["name"], bs)
@@ -415,21 +457,50 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             bs = re.sub(r"\(_DWORD\)%s\b" % n, "LODWORD(%s)" % lv["name"], bs)
             bs = re.sub(r"(__PAIR64__\([^;\n]*, )%s\)" % n, r"\g<1>LODWORD(%s))" % lv["name"], bs)
             bs = re.sub(r"(abs\()%s\)" % n, r"\g<1>(int)LODWORD(%s))" % lv["name"], bs)
+            bs = re.sub(r"\((\w+ \*)\)%s\b(?![.\[])" % n, r"(\1)LODWORD(%s)" % lv["name"], bs)
+            bs = re.sub(r"(= |\()%s(?= [-+] \d+[;)])" % n, r"\g<1>LODWORD(%s)" % lv["name"], bs)
+    # `p != ""` is a scan up to the address of a string's terminator, not a literal
+    bs = re.sub(r'\b(\w+) ([!=]=) ""', r"*\1 \2 0", bs)
     # setjmp/longjmp through the x86 PLT stubs: call the real ones on a native jmp_buf
     bs = bs.replace("G4C_4bcdbc(", "G4R_SETJMP(").replace("G4C_4bcdac(", "G4R_LONGJMP(")
     bs = re.sub(r"(= )(\w+)( - \(const wchar_t \*\))", r"\1(const wchar_t *)\2\3", bs)
-    bs = re.sub(r"COERCE_(?:_\w*|UNSIGNED_INT_)\(", "COERCE_UNSIGNED_INT(", bs)
+    bs = re.sub(r"COERCE_(?:_\w*|CONST_\w+_|UNSIGNED_INT_)\(", "COERCE_UNSIGNED_INT(", bs)
     for lv in f["lvars"]:
         if lv["name"] and lv["ctype"] == "void *":
             bs = re.sub(r"(?<![\w.>])%s->m128" % re.escape(lv["name"]), "((__m128i *)%s)->m128" % lv["name"], bs)
+            # ELF symbol fields IDA picked for a plain array of words
+            for fld, off in (("st_name", 0), ("st_value", 4), ("st_size", 8)):
+                bs = re.sub(r"(?<![\w.>])%s->%s\b" % (re.escape(lv["name"]), fld), "*((uint32_t *)%s + %d)" % (lv["name"], off // 4), bs)
+    bs = re.sub(r"&(G4D_\w+)->st_name\b", r"\1", bs)
+    bs = re.sub(r"&(G4D_\w+)\b(?![\[.])", lambda m: m.group(1) if glob_macros.get(m.group(1), "").endswith("((char *)g4r_data(0x%su))" % m.group(1)[4:]) else m.group(0), bs)
+    bs = bs.replace("__high *", "*")
+    # a double passed as two words
+    bs = re.sub(r"HIDWORD\(COERCE_UNSIGNED_INT64\(((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*)\)\)", r"(uint32_t)(g4r_d2u(\1) >> 32)", bs)
+    bs = re.sub(r"COERCE_UNSIGNED_INT64\(((?:[^()\n]|\((?:[^()\n]|\([^()\n]*\))*\))*)\)(?=,\s*\(uint32_t\)\(g4r_d2u)", r"(uint32_t)g4r_d2u(\1)", bs)
+    # p + q - r on pointers: group the difference
+    bs = re.sub(r"(\((?:_BYTE|char) \*\)\w+) \+ (\(char \*\)\w+) - ((?:\(char \*\))?\w+)", r"\1 + (\2 - \3)", bs)
     bs = convert_sse_casts(bs)
     # casts to C++ template types: only the pointer matters
-    bs = re.sub(r"\((?:\w|::)+<[^;\n]*?> ?\*\)", "(void *)", bs)
+    bs = re.sub(r"\((?:const )?(?:\w|::)+<[^;\n]*?> ?\*\)|\(const String \*\)", "(void *)", bs)
+    bs = re.sub(r"\((?:const )?hk\w+<[^;\n]*>::\w+ \*\)|\(`[^`\n]*` ?\*\)", "(void *)", bs)
+    bs = re.sub(r"\((?:const )?(?:struct )?(?:hk\w+|DIR) (\*+)\)", r"(void \1)", bs)
+    # member-function pointers: a Thumb code address has bit 0 set like a virtual one
+    bs = re.sub(r"if \( \((?:\(unsigned __int8\))?([^&|\n]+?) & 1\) != 0 \)(?=\n[^\n]*\(__cdecl \*\*\)[^\n]* - 1\))", r"if ( G4R_PMF_VIRTUAL(\1) )", bs)
     bs = re.sub(r"\bstruct void\b", "void", bs).replace("__int128", "_OWORD")
+    # a 16-byte struct passed by value that Hex-Rays loads through an SSE register
+    if "_mm_" not in bs:
+        bs = re.sub(r"(?m)^(\s*\*\()__m128[di]?( \*\)\w+[,)])", r"\1_OWORD\2", bs)
+    bs = re.sub(r"\(\*\(_OWORD \*\)(\w+) = (\(unsigned int\)[^,;\n]+), ", r"(__builtin_memset(\1, 0, 16), *(_DWORD *)\1 = \2, ", bs)
     # 16-byte stores of a narrower value (movd/movq zero-extend)
     b16 = [re.escape(lv["name"]) for lv in f["lvars"] if lv["name"] and split_decl(lv["ctype"])[0] in ("g4r_blob16", "_OWORD", "g4r_blob16 *", "_OWORD *")]
     lhs = r"\*\(_OWORD \*\)(?:\w+|\((?:[^()\n]|\([^()\n]*\))*\))"
+    # movd of an array element inside a condition
+    bs = re.sub(r"\((\*\(_OWORD \*\)\w+) = (\w+\[\w+\]),", r"(G4R_SET16(\1, \2),", bs)
     if b16:
+        # float sign flips use the low lane of a 16-byte mask
+        val16 = [re.escape(lv["name"]) for lv in f["lvars"] if lv["name"] and split_decl(lv["ctype"])[0] in ("g4r_blob16", "_OWORD")]
+        if val16:
+            bs = re.sub(r"(\^=? )(%s)\b(?!\[)" % "|".join(val16), r"\1LODWORD(\2)", bs)
         nm = "(?:%s)" % "|".join(b16)
         lhs += r"|\*%s|\*\(%s [-+] \w+\)|%s(?:\[\w+\])?" % (nm, nm, nm)
         ptr16 = {lv["name"] for lv in f["lvars"] if lv["ctype"].endswith(" *")}
@@ -443,6 +514,15 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         out.append("#undef %s" % u)
     out.append("")
     return fname
+
+
+def has_64bit_param(name):
+    """True if the mangled signature really has a 64-bit parameter, or can't tell."""
+    if not name.startswith("_Z"):
+        return True
+    exe = os.path.join(os.environ.get("G4_LLVM_BIN", ""), "llvm-cxxfilt")
+    d = subprocess.run([exe, name], capture_output=True, text=True, check=True).stdout
+    return "long long" in d or "double" in d
 
 
 NARROW_ADDR = re.compile(r"\((?:char|bool|_BOOL1|_BYTE|unsigned char|(?:unsigned |signed )?__int(?:8|16)|_WORD|short)\)(?=&)")

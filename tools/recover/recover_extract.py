@@ -27,6 +27,7 @@ import ida_auto  # noqa: E402
 import ida_bytes  # noqa: E402
 import ida_frame  # noqa: E402
 import ida_funcs  # noqa: E402
+import ida_gdl  # noqa: E402
 import ida_hexrays  # noqa: E402
 import ida_idaapi  # noqa: E402
 import ida_idp  # noqa: E402
@@ -44,6 +45,9 @@ ida_hexrays.init_hexrays_plugin()
 # Print raw (mangled) names: every callee/global becomes a valid C identifier.
 ida_ida.inf_set_demnames(ida_ida.DEMNAM_NONE if hasattr(ida_ida, "DEMNAM_NONE") else 2)
 ida_ida.inf_set_short_demnames(0) if hasattr(ida_ida, "inf_set_short_demnames") else None
+
+
+TEXT_START = 0x4bc6ac  # first byte after the ELF headers and dynamic tables
 
 
 def scalar(size, signed):
@@ -179,6 +183,18 @@ def retype_callee_at(call_ea):
     if cc:
         nt = ida_typeinf.tinfo_t()
         cc.get_func_type(nt)
+        # callees that realign esp get dozens of phantom stack args: keep the ones this call passes
+        fd = ida_typeinf.func_type_data_t()
+        words = outgoing_arg_words(call_ea)
+        if words and nt.get_func_details(fd):
+            keep = words + sum(1 for i in range(fd.size()) if fd[i].argloc.is_reg())
+            if fd.size() > max(keep, 8):
+                while fd.size() > keep:
+                    fd.pop_back()
+                if fd.get_cc() == ida_typeinf.CM_CC_SPECIALE:
+                    fd.set_cc(ida_typeinf.CM_CC_SPECIAL)
+                nt = ida_typeinf.tinfo_t()
+                nt.create_func(fd)
         cur = ida_typeinf.tinfo_t()
         if ida_nalt.get_tinfo(cur, tgt) and cur.dstr() == nt.dstr():
             ida_nalt.del_tinfo(tgt)
@@ -360,6 +376,72 @@ def fix_sp(ea):
     return None, fixes
 
 
+_read_slots = {}
+
+
+def store_operand(h):
+    """Index of the operand a plain store writes, else None (x87 stores name st first)."""
+    if re.match(r"fstp?$|fistt?p?$", idc.print_insn_mnem(h)):
+        return 1 if idc.print_operand(h, 0) in ("", "st") else 0
+    return 0 if re.match(r"mov|set", idc.print_insn_mnem(h)) else None
+
+
+def read_slots(f):
+    """Frame words the function loads or takes the address of. An outgoing arg slot is
+    never read back, so these are locals even when they sit right above the args."""
+    if f.start_ea in _read_slots:
+        return _read_slots[f.start_ea]
+    out = _read_slots[f.start_ea] = set()
+    insn = ida_ua.insn_t()
+    for h in idautils.FuncItems(f.start_ea):
+        # "lea esp, [esp-N]" is how this compiler allocates the frame, not a read
+        if not ida_ua.decode_insn(insn, h) or idc.print_operand(h, 0) == "esp":
+            continue
+        store_only = store_operand(h)
+        for k in range(3):
+            op = insn.ops[k]
+            if op.type not in (ida_ua.o_phrase, ida_ua.o_displ) or k == store_only:
+                continue
+            off = frame_off(f, h, k, op)
+            if off is not None:
+                size = max(ida_ua.get_dtype_size(op.dtype), 1)
+                out.update(range(off // 4, (off + size + 3) // 4))
+    return out
+
+
+_out_words = {}
+
+
+def outgoing_words(f):
+    """Size in words of the outgoing arg area, from the prototypes of the direct callees.
+    The compiler also uses its slots as scratch (fstp [esp]; movss xmm0, [esp]), so a
+    slot in here may be read back and still be an arg."""
+    if f.start_ea in _out_words:
+        return _out_words[f.start_ea]
+    n = 1
+    for h in idautils.FuncItems(f.start_ea):
+        if idc.print_insn_mnem(h) != "call" or idc.get_operand_type(h, 0) != ida_ua.o_near:
+            continue
+        callee, t, ftd = idc.get_operand_value(h, 0), ida_typeinf.tinfo_t(), ida_typeinf.func_type_data_t()
+        if (ida_nalt.get_tinfo(t, callee) or ida_typeinf.guess_tinfo(t, callee)) and t.get_func_details(ftd):
+            for a in ftd:
+                if a.argloc.is_stkoff():
+                    n = max(n, min((a.argloc.stkoff() + a.type.get_size() + 3) // 4, 8))
+    _out_words[f.start_ea] = n
+    return n
+
+
+def frame_off(f, h, k, op):
+    """Offset of a stack operand from the bottom of the frame, else None."""
+    if not re.match(r"(?:\w+ ptr )?\[e[sb]p", idc.print_operand(h, k)):
+        return None
+    disp = op.addr if op.type == ida_ua.o_displ else 0
+    disp = disp - (1 << 32) if disp >= 1 << 31 else disp
+    if "[esp" in idc.print_operand(h, k):
+        return disp + idc.get_spd(h) + f.frsize + f.frregs
+    return disp + f.frsize - f.fpd if f.flags & ida_funcs.FUNC_FRAME else None
+
+
 def outgoing_arg_words(call_ea):
     """Count the stack words written as outgoing args for the call at call_ea:
     'mov [esp+disp], x' since the previous call, rebased to the sp at the call.
@@ -374,7 +456,7 @@ def outgoing_arg_words(call_ea):
     def preds(h):
         # preds of h that flow into it, without call edges
         return [x for x in idautils.CodeRefsTo(h, 1)
-                if f.start_ea <= x < f.end_ea and not (idc.print_insn_mnem(x) == "call" and idc.next_head(x, f.end_ea) != h)]
+                if ida_funcs.func_contains(f, x) and not (idc.print_insn_mnem(x) == "call" and idc.next_head(x) != h)]
 
     def walk(h, seen):
         """Words stored on every path that ends just before h."""
@@ -398,18 +480,22 @@ def outgoing_arg_words(call_ea):
 
     def store(h):
         insn = ida_ua.insn_t()
-        if not idc.print_insn_mnem(h).startswith("mov") or not ida_ua.decode_insn(insn, h):
+        k = store_operand(h)
+        if k is None or not ida_ua.decode_insn(insn, h):
             return set()
-        op = insn.ops[0]
-        if op.type not in (ida_ua.o_phrase, ida_ua.o_displ) or not re.match(r"(?:\w+ ptr )?\[esp", idc.print_operand(h, 0)):
+        op = insn.ops[k]
+        if op.type not in (ida_ua.o_phrase, ida_ua.o_displ) or not re.match(r"(?:\w+ ptr )?\[esp", idc.print_operand(h, k)):
             return set()
         disp = (op.addr if op.type == ida_ua.o_displ else 0) + (idc.get_spd(h) - sp_call)
         size = max(ida_ua.get_dtype_size(op.dtype), 1)
         return set(range(disp // 4, (disp + size + 3) // 4)) if 0 <= disp < 0x40 else set()
 
     written = walk(call_ea, {call_ea})
+    base = (sp_call + f.frsize + f.frregs) // 4
+    reads = read_slots(f)
+    area = outgoing_words(f) if any(base + w in reads for w in range(len(written))) else 0
     words = 0
-    while words in written:
+    while words in written and (words < area or base + words not in reads):
         words += 1
     return words
 
@@ -427,7 +513,8 @@ def fix_call_arity(cfunc):
             ida_hexrays.ctree_visitor_t.__init__(self, ida_hexrays.CV_FAST)
 
         def visit_expr(self, e):
-            if e.op == ida_hexrays.cot_call:
+            # helper calls (casts) share the address of the real call
+            if e.op == ida_hexrays.cot_call and e.x.op != ida_hexrays.cot_helper:
                 t = ida_typeinf.tinfo_t(e.x.type)
                 if t.is_ptr():
                     t = t.get_pointed_object()
@@ -474,6 +561,55 @@ def fix_call_arity(cfunc):
     return changed
 
 
+def result_reg(call_ea, end):
+    """Which return register the caller reads after a call: "eax", "st0" or None."""
+    h = idc.next_head(call_ea)
+    while h < end:
+        m, a, b = idc.print_insn_mnem(h), idc.print_operand(h, 0), idc.print_operand(h, 1)
+        if m.startswith("fst"):
+            return None if a == "st" else "st0"
+        if not m or m in ("call", "leave") or m[0] in "jrf" or (m == "xor" and a == b):
+            return None
+        rd = "eax" in b or b in ("al", "ax") or ("[" in a and "eax" in a)
+        if rd or m == "cdq":
+            return "eax"
+        if "eax" in a or a in ("al", "ax"):
+            return None if m in ("mov", "lea", "movzx", "movsx", "pop") or m.startswith("set") else "eax"
+        h = idc.next_head(h)
+    return None
+
+
+def fix_call_returns(ea):
+    """Direct callees whose saved return type isn't the register the caller reads
+    (int typed as float, float typed as int/void): Hex-Rays drops the result."""
+    changed = False
+    for h in idautils.FuncItems(ea):
+        callee = idc.get_operand_value(h, 0)
+        if idc.print_insn_mnem(h) != "call" or idc.get_operand_type(h, 0) != ida_ua.o_near:
+            continue
+        t, ftd = ida_typeinf.tinfo_t(), ida_typeinf.func_type_data_t()
+        used = result_reg(h, idc.get_fchunk_attr(h, idc.FUNCATTR_END))
+        if not used or idc.print_insn_mnem(callee) == "mov" and "[esp" in idc.print_operand(callee, 1):
+            continue  # result unused, or the get-pc thunk
+        if not ida_nalt.get_tinfo(t, callee) or not t.get_func_details(ftd):
+            continue
+        if any(a.argloc.is_reg1() for a in ftd):
+            continue  # register args: leave alone
+        if not ftd.rettype.is_void() and ftd.rettype.is_floating() == (used == "st0"):
+            continue
+        ftd.rettype = ida_typeinf.tinfo_t(ida_typeinf.BTF_DOUBLE if used == "st0" else ida_typeinf.BT_INT32)
+        ftd.retloc = ida_typeinf.argloc_t()
+        if ftd.get_cc() != ida_typeinf.CM_CC_ELLIPSIS:
+            ftd.set_cc(ida_typeinf.CM_CC_CDECL)
+        for a in ftd:
+            a.argloc = ida_typeinf.argloc_t()
+        nt = ida_typeinf.tinfo_t()
+        if nt.create_func(ftd) and ida_typeinf.apply_tinfo(callee, nt, ida_typeinf.TINFO_DEFINITE):
+            print("return type %x: %s" % (callee, used), flush=True)
+            changed = True
+    return changed
+
+
 def fix_ptr_sub(cfunc):
     """C rejects p - q when the pointee types differ (char* vs _BYTE*); MSVC-style
     Hex-Rays output does it all the time. Cast the right operand to the left type."""
@@ -496,6 +632,59 @@ def fix_ptr_sub(cfunc):
     return n[0]
 
 
+def explicit_signs(cfunc):
+    """Hex-Rays prints `*(_DWORD *)p - 1 >= 0` for a signed test, but _DWORD is unsigned
+    in C, so the test would always hold. Cast the operand wherever C would pick an
+    unsigned operation (or float conversion) and the ctree has a signed one."""
+    H = ida_hexrays
+    signed_ops = {H.cot_sge, H.cot_sle, H.cot_sgt, H.cot_slt, H.cot_sdiv, H.cot_smod, H.cot_sshr}
+    arith = {H.cot_add, H.cot_sub, H.cot_mul, H.cot_band, H.cot_bor, H.cot_xor,
+             H.cot_sdiv, H.cot_udiv, H.cot_smod, H.cot_umod}
+    n = [0]
+
+    def untyped(t):
+        return t.dstr() in ("_DWORD", "_QWORD")
+
+    def c_unsigned(e):
+        if e.op == H.cot_num or e.type.get_size() not in (4, 8) or e.type.is_ptr() or e.type.is_floating():
+            return False
+        if e.op in arith:
+            return c_unsigned(e.x) or c_unsigned(e.y)
+        if e.op in (H.cot_neg, H.cot_bnot, H.cot_shl, H.cot_sshr, H.cot_ushr):
+            return c_unsigned(e.x)
+        if e.op == H.cot_tern:
+            return c_unsigned(e.y) or c_unsigned(e.z)
+        if e.op == H.cot_comma:
+            return c_unsigned(e.y)
+        return untyped(e.type) or e.type.is_unsigned()
+
+    def to_signed(e):
+        c = H.cexpr_t(H.cot_cast, H.cexpr_t(e))
+        c.type = ida_typeinf.tinfo_t(ida_typeinf.BT_INT64 if e.type.get_size() == 8 else ida_typeinf.BT_INT32)
+        c.ea = e.ea
+        e.swap(c)
+        n[0] += 1
+
+    class V(H.ctree_visitor_t):
+        def __init__(self):
+            super().__init__(H.CV_FAST | H.CV_POST)
+
+        def visit_expr(self, e):
+            return 0
+
+        def leave_expr(self, e):
+            if e.op in signed_ops:
+                for o in (e.x,) if e.op == H.cot_sshr else (e.x, e.y):
+                    if c_unsigned(o):
+                        to_signed(o)
+            elif e.op == H.cot_cast and c_unsigned(e.x) and (untyped(e.x.type) or not e.x.type.is_unsigned()) and \
+                    (e.type.is_floating() or e.type.get_size() == 8 > e.x.type.get_size() and not untyped(e.x.type)):
+                to_signed(e.x)
+            return 0
+    V().apply_to(cfunc.body, None)
+    return n[0]
+
+
 # i386 gcc passes register args only in eax/edx/ecx; ebx/esi/edi/ebp "args" are just
 # callee-saved pushes that Hex-Rays took for inputs (`lea ecx,[esp+4]` frames)
 GP_REGS = {"eax", "ecx", "edx", "ax", "cx", "dx", "al", "cl", "dl", "ah", "ch", "dh"}
@@ -513,17 +702,70 @@ def loc_desc(a):
     return "aloc%d" % t
 
 
-def is_phantom_loc(a):
+PC_THUNK = 0x4bf512
+_ZERO_IDIOM = {"xorps", "pxor", "xorpd", "pcmpeqb", "pcmpeqw", "pcmpeqd"}
+_xmm_live = {}
+
+
+def xmm_inputs(ea):
+    """Numbers of the xmm registers a function reads before writing them. GCC passes
+    floats to local (static) functions in xmm registers, so these are real arguments;
+    any other xmm "argument" is a Hex-Rays artifact."""
+    if ea in _xmm_live:
+        return _xmm_live[ea]
+    live = set()
+    f = ida_funcs.get_func(ea)
+    if f and f.start_ea == ea and not ida_name.get_name(ea).startswith("_Z"):
+        seen = {}
+        blocks = {b.start_ea: b for b in ida_gdl.FlowChart(f)}
+        work = [(ea, frozenset())]
+        while work:
+            start, d = work.pop()
+            if start not in blocks:
+                continue
+            b, old = blocks[start], seen.get(start)
+            d = d if old is None else old & d
+            if d == old:
+                continue
+            seen[start], done, q = d, set(d), start
+            while q < b.end_ea and q != idc.BADADDR:
+                mn = idc.print_insn_mnem(q)
+                if mn == "call":
+                    if idc.get_operand_value(q, 0) != PC_THUNK:  # it leaves xmm registers alone
+                        done |= set(range(8))
+                else:
+                    o = [idc.print_operand(q, i) for i in (0, 1)]
+                    r = [int(x[3:]) if re.fullmatch(r"xmm\d", x) else None for x in o]
+                    if r[0] is not None and o[0] == o[1] and mn in _ZERO_IDIOM:
+                        done.add(r[0])
+                    else:
+                        if r[1] is not None and r[1] not in done:
+                            live.add(r[1])
+                        if r[0] is not None:
+                            full = re.match(r"mov|cvt|sqrt|rcp|rsqrt|pshufd|lddqu", mn) and \
+                                not re.match(r"mov(hps|lps|hlps|lhps)", mn)
+                            if not full and r[0] not in done:
+                                live.add(r[0])
+                            done.add(r[0])
+                q = idc.next_head(q, b.end_ea)
+            work += [(x.start_ea, frozenset(done)) for x in b.succs()]
+    _xmm_live[ea] = live
+    return live
+
+
+def is_phantom_loc(a, live=()):
     d = loc_desc(a)
     if not d.startswith("reg:"):
         return False
     names = d[4:].split("/")
+    if any(n == "xmm%d" % i for n in names for i in live):
+        return False
     return not any(n in GP_REGS for n in names)
 
 
-def strip_fpreg_args(tif):
-    """Return a copy of a function type without args passed in xmm/st registers
-    (phantom inputs: i386 Android never passes args there), or None if unchanged."""
+def strip_fpreg_args(tif, live=()):
+    """Return a copy of a function type without phantom args in xmm/st registers
+    (`live`: the xmm registers the function really reads), or None if unchanged."""
     if tif is None or tif.empty() or not tif.is_func():
         return None
     fd = ida_typeinf.func_type_data_t()
@@ -535,10 +777,26 @@ def strip_fpreg_args(tif):
     keep.clear()
     dropped = False
     for a in fd:
-        if is_phantom_loc(a):
+        if is_phantom_loc(a, live):
             dropped = True
             continue
+        if live and loc_desc(a).startswith("reg:xmm") and a.type.get_size() != 4:
+            a.type = ida_typeinf.tinfo_t(ida_typeinf.BTF_FLOAT)  # scalar inputs only
+            dropped = True
         keep.push_back(a)
+    have = " ".join(loc_desc(a) for a in keep)
+    for n in sorted(live):  # an input Hex-Rays shows as an uninitialized local
+        if "xmm%d" % n not in have:
+            arg = ida_typeinf.funcarg_t()
+            arg.type = ida_typeinf.tinfo_t(ida_typeinf.BTF_FLOAT)
+            arg.name = "xmm%d_in" % n
+            arg.argloc.set_reg1(ida_idp.str2reg("xmm%d" % n))
+            at = sum(loc_desc(a).startswith("reg:") for a in keep)
+            rest = [ida_typeinf.funcarg_t(a) for a in keep][at:]
+            keep.resize(at)
+            for a in [arg] + rest:
+                keep.push_back(a)
+            dropped = True
     if not dropped:
         return None
     nt = ida_typeinf.tinfo_t()
@@ -557,7 +815,7 @@ def drop_phantom(ea):
         if not cc:
             return False
         cc.get_func_type(cur)
-    nt = strip_fpreg_args(cur)
+    nt = strip_fpreg_args(cur, xmm_inputs(ea))
     if nt is not None:
         return bool(ida_typeinf.apply_tinfo(ea, nt, ida_typeinf.TINFO_DEFINITE))
     return False
@@ -680,6 +938,80 @@ class Refs(ida_hexrays.ctree_visitor_t):
             else:
                 o["used_as_value"] = True
         return 0
+
+
+def absolute_reads(ea):
+    """Absolute addresses the function really loads from or stores to."""
+    return {idc.get_operand_value(h, k) for h in idautils.FuncItems(ea) for k in range(2)
+            if idc.get_operand_type(h, k) == idc.o_mem}
+
+
+def low_addr(e):
+    """Address of an lvalue rooted at a global object, else None."""
+    if e.op == ida_hexrays.cot_obj:
+        return e.obj_ea
+    if e.op == ida_hexrays.cot_idx and e.y.op == ida_hexrays.cot_num:
+        a = low_addr(e.x)
+        return None if a is None else a + e.y.numval() * e.type.get_size()
+    if e.op == ida_hexrays.cot_memref:
+        a = low_addr(e.x)
+        return None if a is None else a + e.m
+    return None
+
+
+class FoldLow(ida_hexrays.ctree_visitor_t):
+    """Turn `&byte_9[2]` back into the number 11: the code is position-independent,
+    so an absolute address inside the ELF headers is always a plain constant."""
+
+    def __init__(self, ea):
+        super().__init__(ida_hexrays.CV_FAST)
+        self.n = 0
+        self.ea = ea
+        self.imms = {idc.get_operand_value(h, k) & 0xffffffff for h in idautils.FuncItems(ea) for k in range(3)
+                     if idc.get_operand_type(h, k) == idc.o_imm}
+
+    def visit_expr(self, e):
+        a = None
+        if e.op == ida_hexrays.cot_add and e.y.op == ida_hexrays.cot_num:
+            # `&dword_0 + 3` is byte address 3 here, not 12: Hex-Rays does not scale it
+            x = e.x.x if e.x.op == ida_hexrays.cot_cast else e.x
+            is_addr = x.op == ida_hexrays.cot_ref or x.type.is_array()
+            a = low_addr(x.x if x.op == ida_hexrays.cot_ref else x) if is_addr else None
+            if a is not None:
+                a, t = a + e.y.numval(), e.type
+        if a is not None:
+            pass
+        elif e.op == ida_hexrays.cot_ref:
+            a, t = low_addr(e.x), e.type
+        elif e.op in (ida_hexrays.cot_obj, ida_hexrays.cot_idx, ida_hexrays.cot_memref) and e.type.is_array():
+            a, t = low_addr(e), ida_typeinf.tinfo_t()
+            t.create_ptr(e.type.get_array_element())
+        if a is None or a >= TEXT_START and a not in self.imms:  # PIC loads real addresses GOT-relative
+            return 0
+        if a and a not in self.imms:
+            print("LOWCONST %x: %#x is not an immediate of the function" % (self.ea, a))
+        c = ida_hexrays.cexpr_t(ida_hexrays.cot_cast, ida_hexrays.make_num(a))
+        c.type = ida_typeinf.tinfo_t(t)
+        c.ea = e.ea
+        e.swap(c)
+        self.n += 1
+        return 0
+
+
+def absolute_immediates(ea):
+    """Immediates of non-branch instructions. The library is position-independent, so
+    one that equals an image address is a plain number IDA displays as an offset."""
+    out = set()
+    for h in idautils.FuncItems(ea):
+        m = idc.print_insn_mnem(h)
+        if m == "call" or m.startswith("j"):
+            continue
+        for k in range(3):
+            if idc.get_operand_type(h, k) == idc.o_imm:
+                v = idc.get_operand_value(h, k) & 0xffffffff
+                if v.to_bytes(4, "little") in idc.get_bytes(h, idc.get_item_size(h)):
+                    out.add(v)
+    return out
 
 
 def obj_info(o):
@@ -814,9 +1146,43 @@ def fix_indirect_calls(ea):
 
 def ensure_func(ea):
     """Vtable-only leaf functions are often left as loc_/byte_ items: make them functions."""
+    if ida_bytes.get_bytes(ea, 9) == b"\x90" * 8 + b"\xc3":
+        # empty function: IDA leaves its nops as data and Hex-Rays then prints JUMPOUT
+        ida_funcs.del_func(ea)
+        ida_bytes.del_items(ea, ida_bytes.DELIT_SIMPLE, 9)
+        ida_auto.auto_make_code(ea)
+        ida_auto.auto_wait()
     f = ida_funcs.get_func(ea)
-    if f and f.start_ea == ea:
-        return
+    if f and f.start_ea != ea:
+        # IDA made ea a chunk of a function that jumps to it
+        ida_funcs.remove_func_tail(f, ea)
+    if not f or f.start_ea != ea:
+        make_func(ea)
+    take_chunks(ea)
+
+
+def take_chunks(ea):
+    """Attach the chunks reached by jumps from ea that IDA gave to another function:
+    Hex-Rays prints a jump out of the function as JUMPOUT and drops the code."""
+    f = ida_funcs.get_func(ea)
+    todo = list(idautils.FuncItems(ea)) if f else []
+    while todo:
+        h = todo.pop()
+        if idc.print_insn_mnem(h) == "call":
+            continue
+        for x in idautils.CodeRefsFrom(h, 0):
+            c = ida_funcs.get_fchunk(x)
+            if not c or not c.flags & ida_funcs.FUNC_TAIL or ida_funcs.func_contains(f, x):
+                continue
+            lo, hi, owner = c.start_ea, c.end_ea, ida_funcs.get_func(x)
+            if owner:
+                ida_funcs.remove_func_tail(owner, x)
+            if ida_funcs.append_func_tail(f, lo, hi):
+                todo += idautils.Heads(lo, hi)
+    ida_auto.auto_wait()
+
+
+def make_func(ea):
     if not ida_bytes.is_code(ida_bytes.get_flags(ea)):
         ida_bytes.del_items(ea, ida_bytes.DELIT_SIMPLE, 1)
         ida_ua.create_insn(ea)
@@ -824,8 +1190,58 @@ def ensure_func(ea):
     ida_auto.auto_wait()
 
 
+def strip_added_args():
+    """Drop the "g4xN" parameters fix_call_arity left in the database: every caller
+    that needs them adds them again."""
+    n = 0
+    for ea in idautils.Functions():
+        t = ida_typeinf.tinfo_t()
+        ftd = ida_typeinf.func_type_data_t()
+        if not ida_nalt.get_tinfo(t, ea) or not t.get_func_details(ftd):
+            continue
+        keep = len(ftd)
+        while keep and re.match(r"g4x\d+$", ftd[keep - 1].name):
+            keep -= 1
+        if keep == len(ftd):
+            continue
+        ftd.resize(keep)
+        nt = ida_typeinf.tinfo_t()
+        n += bool(nt.create_func(ftd) and ida_typeinf.apply_tinfo(ea, nt, ida_typeinf.TINFO_DEFINITE))
+    print("stripped added args from", n, "functions", flush=True)
+
+
+_typed = set()
+
+
+def restore_regparms(ea):
+    """The database can hold a stack-only type for a local function that also takes
+    eax/edx/ecx (typical when it calls itself), and Hex-Rays then drops those arguments
+    at every call. Let Hex-Rays guess the types of ea and its local callees afresh."""
+    fs = {ea} | {x for h in idautils.FuncItems(ea) if idc.print_insn_mnem(h) == "call"
+                 for x in idautils.CodeRefsFrom(h, 0)}
+    for f in fs - _typed:
+        _typed.add(f)
+        old, new = ida_typeinf.tinfo_t(), ida_typeinf.tinfo_t()
+        if f == PC_THUNK or not ida_name.get_name(f).startswith("sub_") or \
+                not ida_nalt.get_tinfo(old, f) or "@<" in str(old).split(">", 1)[-1]:
+            continue
+        ida_nalt.del_tinfo(f)
+        try:
+            c = ida_hexrays.decompile(f, flags=ida_hexrays.DECOMP_NO_CACHE)
+            regs = [c.lvars[i] for i in c.argidx if c.lvars[i].is_reg_var() and c.lvars[i].used]
+            regs = [v for v in regs if ida_hexrays.get_mreg_name(v.get_reg1(), 4) in ("eax", "edx", "ecx")]
+        except Exception:
+            regs = []
+        if regs and c.get_func_type(new):
+            ida_typeinf.apply_tinfo(f, new, ida_typeinf.TINFO_DEFINITE)
+            print("regparms %x: %s -> %s" % (f, old, new), flush=True)
+        else:
+            ida_typeinf.apply_tinfo(f, old, ida_typeinf.TINFO_DEFINITE)
+
+
 def main():
     out_path = sys.argv[2]
+    strip_added_args()
     vas = []
     for a in sys.argv[3:]:
         if a.startswith("@"):
@@ -839,6 +1255,7 @@ def main():
     for ea in vas:
         ensure_func(ea)
         rec = {"ea": ea, "name": ida_name.get_name(ea)}
+        restore_regparms(ea)
         repair_sp(ea)
         c, fixes = fix_sp(ea)
         rec["sp_fixes"] = fixes
@@ -854,6 +1271,12 @@ def main():
                 c = None
         good = c or good
         if c and fix_callee_types(c):
+            try:
+                c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
+            except Exception:
+                c = None
+        good = c or good
+        if c and fix_call_returns(ea):
             try:
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:
@@ -876,14 +1299,23 @@ def main():
             res["funcs"].append(rec)
             print("FAIL %x" % ea, flush=True)
             continue
-        if fix_ptr_sub(c):
+        low = FoldLow(ea)
+        low.apply_to(c.body, None)
+        if fix_ptr_sub(c) + explicit_signs(c) + low.n:
             c.refresh_func_ctext()
         r = Refs()
         r.apply_to(c.body, None)
         rec["text"] = "\n".join(ida_lines.tag_remove(l.line) for l in c.get_pseudocode())
         rec["lvars"] = lvar_info(c)
+        rec["warn"] = sorted({w.id for w in c.get_warnings()})
         rec["sig"] = sig_info(ea, c)
         rec["objs"] = [obj_info(o) for o in r.objs.values()]
+        nums = absolute_immediates(ea)
+        for o in rec["objs"]:
+            if o["ea"] in nums and not o["called"]:
+                o["const"] = True
+            elif o["ea"] < TEXT_START and o["ea"] in absolute_reads(ea):
+                o["mem"] = True
         rec["calls"] = r.calls
         res["funcs"].append(rec)
         print("ok %x lines=%d" % (ea, rec["text"].count("\n")), flush=True)

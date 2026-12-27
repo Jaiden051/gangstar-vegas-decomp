@@ -21,7 +21,12 @@ TOOLS = os.environ.get("G4_LLVM_BIN") or os.path.join(os.path.dirname(os.path.ab
 # x86 names with no port symbol of the same name, mapped to an equivalent one.
 # port versions adapted to the target (open flags differ between x86 and ARM; TLS)
 KEEP_PORT = {0xcc0970, 0x195fcc0}
+# these do read their leading SSE parameter (a scalar in its low lane): no padding
+REAL_SSE = {0x1623530, 0x16544a0, 0x17ce870}
 ALIASES = {
+    # constructEffect(int, int) in the port is only a zero-filling shim
+    "_ZNK6glitch7collada16CColladaDatabase15constructEffectEPNS_5video12IVideoDriverEPKcRKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE":
+        "_ZN6glitch7collada16CColladaDatabase21constructEffectByNameEiPNS1_4SelfEiPcPj",
     "_ZnwjN6glitch6memory13E_MEMORY_HINTE": "_Znwj",
     "_ZnajN6glitch6memory13E_MEMORY_HINTE": "_Znaj",
 }
@@ -294,7 +299,7 @@ def main():
                 # real args would fill the wrong ones: recover this one too
                 phantom.append("%x" % ea)
                 continue
-            res["%x" % ea] = pick[1] + ("|pad%d" % pick[4] if pick[4] else "")
+            res["%x" % ea] = pick[1] + ("|pad%d" % pick[4] if pick[4] and ea not in REAL_SSE else "")
         else:
             miss.append("%x %s (%d candidates)" % (ea, name, len(strong)))
     # the port keeps its thread-local state behind its own copy of this function;

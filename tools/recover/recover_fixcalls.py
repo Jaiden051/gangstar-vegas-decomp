@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Adapt calls in generated C whose argument layout differs from the function they reach.
+
+  recover_fixcalls.py libGangstar4.so RelocatedDataInit.cpp recovered_*.c
+
+x86 packs every argument into 4-byte stack slots, so Hex-Rays can model one callee as
+(long double@<st0>, a, b), (int64, x) or (float, int, x) and the x86 code still works. On ARM a
+phantom leading argument shifts the rest and a 64-bit one is aligned to an even register.
+Mismatched call macros go through a g4fix_ thunk that repacks the words. A call whose target was
+also regenerated links to g4r_<va> directly, not to a port function with an older signature.
+Files are edited in place; running it again changes nothing. Needs G4_LLVM_BIN.
+"""
+import os
+import re
+import subprocess
+import sys
+
+# Callees with register arguments (@<reg> in the x86 prototype) that their C definition does not
+# take, or takes in another place: va -> (number of arguments at the call, arguments to pass on).
+# None passes 0 for a register argument Hex-Rays left out of the call.
+KEEP = {
+    0x1A4B5E0: (4, [2, 3]), 0x10C5610: (5, [4]),
+    0x1354D70: (4, [2, 3]), 0xC7E6D0: (5, [4]),
+    0x17B9A00: (13, [4, 5, 6, 7, 8, 9, 10, 11, 12]), 0x1A994D0: (6, [4, 5]),
+    0x16F6F80: (10, [4, 5, 6, 7, 8]), 0x11B08F0: (5, [1, 2]), 0x134EB60: (5, [3, 4]),
+    0x13679F0: (4, [0, 1, 3]), 0x1281C10: (4, [0, 1, 3]),
+    0x1908070: (1, [None, None, 0]), 0x1A2F570: (4, [2, 3]),
+}
+# Global functions (reached by symbol or through a pointer, so plain cdecl) whose definition starts
+# with registers Hex-Rays mistook for parameters: va -> (parameters in the definition, how many to drop).
+PHANTOM = {0x1559020: (5, 1), 0x136E560: (4, 2), 0x1A2F570: (4, 2), 0x1A4B670: (6, 2), 0x135C030: (2, 1),
+           0xD312D0: (6, 4), 0x136E360: (3, 2), 0x1715310: (3, 1), 0x1727440: (3, 1)}
+CTYPE = {"W": "uint32_t", "D": "uint64_t"}
+
+
+def split(a):
+    out, d, c = [], 0, ""
+    for ch in a:
+        d += (ch in "(<[") - (ch in ")>]")
+        if ch == "," and d == 0:
+            out.append(c.strip())
+            c = ""
+        else:
+            c += ch
+    return out + [c.strip()] if c.strip() not in ("", "void") else out
+
+
+def cls(p):
+    q = re.sub(r"\b(const|volatile)\b", "", p).strip()
+    if "..." in q:
+        return "~"
+    if re.search(r"[*&(\[]", q) and "__vector" not in q:
+        return "W"
+    if re.search(r"__m128|_OWORD|xmmword|__vector", q):
+        return "V"
+    m = re.search(r"g4r_blob(\d+)", q)
+    if m:
+        return "B" + m.group(1)
+    if re.match(r"(long )?double\b|(u?int64_t|unsigned long long|long long|(unsigned )?__int64)\b", q):
+        return "D"
+    return "W"
+
+
+def shape(args):
+    return [cls(x) for x in split(args)]
+
+
+def words(c):
+    return {"W": 1, "D": 2, "V": 4}.get(c) or int(c[1:]) // 4
+
+
+def params(d):
+    """Parameter list of a demangled function name, else None."""
+    if ")" not in d:
+        return None
+    d, depth = d[:d.rindex(")")], 0
+    for i in range(len(d) - 1, -1, -1):
+        if d[i] in ")>]":
+            depth += 1
+        elif d[i] in "(<[":
+            if depth == 0:
+                return d[i + 1:]
+            depth -= 1
+    return None
+
+
+def adapt(call, real, keep=None):
+    """C argument list that passes the words of `call` as `real`, or None if no thunk is needed."""
+    if "~" in call or "~" in real or not call or not real:
+        return None
+    if keep:
+        return ", ".join("0" if k is None else "a%d" % k for k in keep)
+    # phantom SSE/x87 value, then the real arguments
+    drop = int(call[0][0] in "DB" and call[1:len(real) + 1] == real and call[:len(real)] != real)
+    if not drop:
+        n = min(len(call), len(real))
+        if [words(c) for c in call[:n]] == [words(c) for c in real[:n]]:
+            return None
+    if any(c[0] in "BV" for c in call[drop:] + real):
+        return None
+    w = []
+    for i, c in enumerate(call):
+        if i >= drop:
+            w += ["a%d" % i] if c == "W" else ["(uint32_t)a%d" % i, "(uint32_t)(a%d >> 32)" % i]
+    out, k = [], 0
+    for c in real:
+        if c == "W":
+            out.append(w[k] if k < len(w) else "0")
+        else:
+            lo, hi = (w[k:k + 2] + ["0", "0"])[:2]
+            out.append("((uint64_t)%s << 32 | %s)" % (hi, lo))
+        k += words(c)
+
+    def slots(s):  # AAPCS slot of every word
+        r, n = [], 0
+        for c in s:
+            n += n & 1 if c == "D" else 0
+            r += [n, n + 1][:words(c)]
+            n += words(c)
+        return r
+    if not drop and slots(real)[:len(slots(call))] == slots(call)[:len(slots(real))]:
+        return None
+    return ", ".join(out)
+
+
+def drop_phantoms(t):
+    """Turn the PHANTOM parameters of definitions into zeroed locals."""
+    def fix(m):
+        n, k = PHANTOM.get(int(m.group(2), 16), (0, 0))
+        a = split(m.group(3))
+        if len(a) != n:
+            return m.group(0)
+        body = m.group(4)
+        if body != ";":
+            body += "".join("  %s = 0;\n" % x for x in a[:k])
+        return "%s(%s)%s" % (m.group(1), ", ".join(a[k:]), body)
+    return re.sub(r"(?m)^((?!#|extern|//)\w[^\n;=]*?\bg4r_([0-9a-f]+))\((.*)\)(;|\r?\n\{\r?\n)", fix, t)
+
+
+def main():
+    lib, reloc, files = sys.argv[1], sys.argv[2], sys.argv[3:]
+    llvm = os.environ["G4_LLVM_BIN"]
+    nm = subprocess.run([os.path.join(llvm, "llvm-nm"), "--defined-only", lib], capture_output=True, text=True).stdout
+    names = [p[-1] for p in (l.split() for l in nm.split("\n")) if len(p) > 1 and p[-2] in "TtWw" and p[-1].startswith("_Z")]
+    dem = subprocess.run([os.path.join(llvm, "llvm-cxxfilt")], input="\n".join(names), capture_output=True, text=True).stdout.split("\n")
+    port = {n: shape(params(d)) for n, d in zip(names, dem) if params(d) is not None}
+    s = open(reloc, encoding="utf-8").read()
+    ids = dict(re.findall(r'void (g4_rel\w+)\(void\) __asm__\("(\w+)"\)', s))
+    fnmap = {int(a, 16): ids.get(b) for a, b in re.findall(r"\{ 0x([0-9a-f]+)u, reinterpret_cast<const void \*>\(&(\w+)\) \}", s)}
+    text = {f: drop_phantoms(open(f, encoding="utf-8", newline="").read()) for f in files}
+    rec = {}
+    for t in text.values():
+        for m in re.finditer(r"(?m)^(?!#|extern|//)\w[^\n;=]*?\bg4r_([0-9a-f]+)\((.*)\)\r?$", t):
+            rec[int(m.group(1), 16)] = [cls(re.sub(r"\s+g4p_\w+$", "", x)) for x in split(m.group(2))]
+    for f, t in text.items():
+        sym = dict(re.findall(r'(g4sym_\w+)\[\] __asm__\("(\w+)"\)', t))
+        nfix = [0, 0]
+        have = set(re.findall(r"^extern char (g4rx_\w+)\[\]", t, re.M))
+
+        def line(m):
+            va, tgt = int(m.group(3), 16), m.group(5)
+            pre = ""
+            if "g4fix_" in tgt or "g4pad_" in tgt:
+                return m.group(0)
+            if va in rec and re.fullmatch(r"\(\(void \*\)g4sym_\w+\)|g4r_fn\(0x\w+\)", tgt):
+                x = "g4rx_%x" % va
+                if x not in have:
+                    have.add(x)
+                    pre = 'extern char %s[] __asm__("g4r_%x");\n' % (x, va)
+                tgt = "((void *)%s)" % x
+                nfix[1] += 1
+            if not m.group(4):
+                return pre + m.group(1) + tgt
+            if va in rec:
+                real = rec[va]
+            else:
+                g = re.search(r"g4sym_\w+", tgt)
+                real = port.get(sym.get(g.group(0)) if g else fnmap.get(va))
+            call = shape(re.search(r"\(\*\)\((.*)\)$", m.group(4)[:-1]).group(1))
+            argc, keep = KEEP.get(va, (0, None))
+            args = adapt(call, real, keep if argc == len(call) else None) if real else None
+            if args is None:
+                return pre + m.group(1) + tgt
+            nfix[0] += 1
+            th = "g4fix_" + m.group(2)
+            pre += "static inline uint64_t %s(%s) { return ((uint64_t (*)(%s))%s)(%s); }\n" % (
+                th, ", ".join("%s a%d" % (CTYPE.get(c, "g4r_blob16"), i) for i, c in enumerate(call)),
+                ", ".join(CTYPE[c] for c in real), tgt, args)
+            return pre + m.group(1) + "((void *)%s)" % th
+        t2 = re.sub(r"(?m)^(#define G4[CV]_((?:([0-9a-f]+))(?:_\d+)?) \(?((?:\(.*\(\*\)\(.*\)\))?))(\(\(void \*\)\w+\)|g4r_fn\(0x\w+\))(?=\)?\r?$)", line, t)
+        if t2 != open(f, encoding="utf-8", newline="").read():
+            open(f, "w", encoding="utf-8", newline="").write(t2)
+        print("%s: %d calls adapted, %d linked to a regenerated body" % (os.path.basename(f), *nfix))
+
+
+def selftest():
+    W, D = "W", "D"
+    assert adapt([D, W, W, W], [W, W, W]) == "a1, a2, a3"
+    assert adapt([W, D, W], [W, W, W, W]) == "a0, (uint32_t)a1, (uint32_t)(a1 >> 32), a2"
+    assert adapt([W, W, W, W], [W, D, W]) == "a0, ((uint64_t)a2 << 32 | a1), a3"
+    assert adapt([W, W], [D]) is None and adapt([W, W, W], [W, W]) is None
+    assert adapt(["B16", W, W], [W, W]) == "a1, a2" and adapt(["B16", W], ["V", W]) is None
+    assert adapt([W, W], [W, W, W], [None, 0, 1]) == "0, a0, a1"
+
+
+if __name__ == "__main__":
+    selftest()
+    main()
