@@ -29679,10 +29679,10 @@ LABEL_21:
     g4_std::string::Destroy(v61);
     g4_std::string::Destroy(v60);
   }
-  glwebtools::GlWebTools::CreateUrlConnection((glwebtools::UrlConnection::Self *)v53);
+  glwebtools::GlWebTools::CreateUrlConnection((glwebtools::UrlConnection::Self *)v53, (glwebtools::GlWebToolsCore::Self **)v37, (int *)v54);
   glwebtools::UrlConnection::opAssign(v41, (const glwebtools::UrlConnection::Self *)v53);
   glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v53);
-  glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v52);
+  glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v52, (glwebtools::UrlRequest::CreationSettings **)v37);
   glwebtools::UrlRequest::opAssign(v38, (const glwebtools::UrlRequest::Self *)v52);
   glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v52);
   glwebtools::UrlRequest::SetData(v38, (glwebtools::UrlConnection::Self *)((char *)v41 + 48));
@@ -29771,10 +29771,10 @@ int sub_A47300(const char **a1)
     g4_std::string::Destroy(v13);
     g4_std::string::Destroy(v12);
   }
-  glwebtools::GlWebTools::CreateUrlConnection((glwebtools::UrlConnection::Self *)v4);
+  glwebtools::GlWebTools::CreateUrlConnection((glwebtools::UrlConnection::Self *)v4, (glwebtools::GlWebToolsCore::Self **)((uint32_t *)a1 + 21), (int *)v6);
   glwebtools::UrlConnection::opAssign((glwebtools::UrlConnection::Self *)a1, (const glwebtools::UrlConnection::Self *)v4);
   glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v4);
-  glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v5);
+  glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v5, (glwebtools::UrlRequest::CreationSettings **)((uint32_t *)a1 + 21));
   glwebtools::UrlRequest::opAssign((glwebtools::UrlRequest::Self *)(a1 + 2), (const glwebtools::UrlRequest::Self *)v5);
   glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v5);
   glwebtools::UrlRequest::SetData(
@@ -29866,10 +29866,10 @@ int sub_A474E0(glwebtools::UrlConnection::Self *a1)
     g4_std::string::Destroy(v13);
     g4_std::string::Destroy(v12);
   }
-  glwebtools::GlWebTools::CreateUrlConnection((glwebtools::UrlConnection::Self *)v4);
+  glwebtools::GlWebTools::CreateUrlConnection((glwebtools::UrlConnection::Self *)v4, (glwebtools::GlWebToolsCore::Self **)((uint32_t *)a1 + 21), (int *)v6);
   glwebtools::UrlConnection::opAssign(a1, (const glwebtools::UrlConnection::Self *)v4);
   glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v4);
-  glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v5);
+  glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v5, (glwebtools::UrlRequest::CreationSettings **)((uint32_t *)a1 + 21));
   glwebtools::UrlRequest::opAssign((glwebtools::UrlConnection::Self *)((char *)a1 + 8), (const glwebtools::UrlRequest::Self *)v5);
   glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v5);
   glwebtools::UrlRequest::SetData(
