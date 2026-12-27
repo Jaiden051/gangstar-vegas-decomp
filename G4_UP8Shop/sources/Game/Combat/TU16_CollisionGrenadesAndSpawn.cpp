@@ -29044,7 +29044,7 @@ int sub_90FE70(int a1)
   _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 156u);
   _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 160u);
 
-  G4_VCALL<void>(a1, 216);
+  v13 = (float)G4_VCALL<long double>(a1, 216);
   (*(void (**)(float *, int))(*(uint32_t *)a1 + 52))(v16, a1);
   if ( *(uint8_t *)(a1 + 2760) != 0
     && v13 > 2.0

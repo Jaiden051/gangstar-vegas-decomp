@@ -3136,7 +3136,7 @@ extern char g4rx_1734070[] __asm__("g4r_1734070");
 #define G4C_1734070 ((uint32_t (*)(int32_t *, int32_t *))((void *)g4rx_1734070))
 extern char g4rx_1734480[] __asm__("g4r_1734480");
 #define G4C_1734480 ((uint32_t (*)(int32_t *, int32_t *))((void *)g4rx_1734480))
-#define G4C_1734760 ((uint32_t (*)(int32_t *))((void *)g4sym_1734760))
+#define G4C_1734760 ((double (*)(int32_t *))((void *)g4sym_1734760))
 #define G4C_1734780 ((uint32_t (*)(int32_t *))((void *)g4sym_1734780))
 extern char g4rx_17350e0[] __asm__("g4r_17350e0");
 #define G4C_17350e0 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))((void *)g4rx_17350e0))
@@ -45691,8 +45691,7 @@ uint32_t * g4r_18a6970(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3)
                                          v11,
                                          v26) )
         {
-          (*(void (__cdecl **)(int, int))(*a3 + 64))((int)a3, i);
-          *(float *)&v26 = v3;
+          *(float *)&v26 = (float)((double (__cdecl *)(int, int))*(_DWORD *)(*a3 + 64))((int)a3, i);
           v11 = i + v28;
           ++i;
         }
@@ -73408,9 +73407,8 @@ int32_t g4r_ec9df0(uint32_t * g4p_this, uint32_t * g4p_a2)
   LODWORD(a1[17]) = &this;
   v3 = a2;
   v43 = this;
-  (*(void (__cdecl **)(int))(*a2 + 328))((int)a2);
-  (*(void (__cdecl **)(int))(*v3 + 324))((int)v3);
-  v44 = v2;
+  v46 = (float)((double (__cdecl *)(int))*(_DWORD *)(*a2 + 328))((int)a2);
+  v44 = (float)((double (__cdecl *)(int))*(_DWORD *)(*v3 + 324))((int)v3);
   v4 = (_DWORD *)(*(int (__cdecl **)(int))(*v3 + 292))((int)v3);
   G4C_ec1a70(a3, v4);
   G4C_a09c80((int)v72, 0);
@@ -73422,7 +73420,6 @@ int32_t g4r_ec9df0(uint32_t * g4p_this, uint32_t * g4p_a2)
     qmemcpy(v70, v72, sizeof(v70));
   G4C_5f87c0(a1, v70, a3);
   qmemcpy(v71, a1, sizeof(v71));
-  v46 = v2;
   v42 = G4C_4bcc2c((float)(v46 * 0.5));
   v5 = v43;
   for ( i = 0; ; i = v45 )
@@ -73757,10 +73754,8 @@ int32_t g4r_eca630(uint32_t * g4p_this, uint32_t * g4p_a2)
 #define v9 (*(int32_t (*)[3])(_g4sf + 36))
   this = g4p_this;
   a2 = g4p_a2;
-  (*(void (__cdecl **)(int))(*a2 + 320))((int)a2);
-  v8 = v2;
-  (*(void (__cdecl **)(int))(*a2 + 316))((int)a2);
-  v7 = v2;
+  v8 = (float)((double (__cdecl *)(int))*(_DWORD *)(*a2 + 320))((int)a2);
+  v7 = (float)((double (__cdecl *)(int))*(_DWORD *)(*a2 + 316))((int)a2);
   G4C_ea92f0((void *)this, v7, v8);
   G4C_ec9df0((void *)this, (void *)a2);
   v3 = *(this + 16);
@@ -146909,8 +146904,7 @@ int32_t g4r_6861a0(int32_t g4p_a1, int32_t g4p_a2)
   if ( (*(int (__cdecl **)(int))(*(_DWORD *)a2 + 8))(a2) != 0 )
   {
     v5 = (*(int (__cdecl **)(int))(*(_DWORD *)a2 + 8))(a2);
-    G4C_1734760(*(void **)(v5 + 8));
-    v4 = v2;
+    v4 = (float)G4C_1734760(*(void **)(v5 + 8));
     G4C_17404e0((void *)(v5 + 224), v4, (void *)v13);
     G4C_1581c90((void *)v12, (const void *)v13);
     v6 = v12[3];
@@ -147159,8 +147153,7 @@ uint8_t * g4r_68bfd0(uint8_t * g4p_a1, int32_t g4p_a2)
   if ( (*(int (__cdecl **)(int))(*(_DWORD *)a2 + 8))(a2) != 0 )
   {
     v13 = (*(int (__cdecl **)(int))(*(_DWORD *)a2 + 8))(a2);
-    G4C_1734760(*(void **)(v13 + 8));
-    v12 = v2;
+    v12 = (float)G4C_1734760(*(void **)(v13 + 8));
     G4C_17404e0((void *)(v13 + 224), v12, (void *)v15);
     v3 = a1;
     G4C_1566a30((void *)v15, v14);

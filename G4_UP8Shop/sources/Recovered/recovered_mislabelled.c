@@ -11069,13 +11069,12 @@ int32_t g4r_1897880(int32_t * g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_arg0)
       v86 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a2 + 52))(*a2, a2[1]);
       return G4C_1550170((int32_t *)v112, G4D_1b73362, v86, v45);
     case 3:
-      (*(void (__cdecl **)(int, int))(*(_DWORD *)*a2 + 64))(*a2, a2[1]);
+      *(float *)&v108 = (float)((double (__cdecl *)(int, int))*(_DWORD *)(*(_DWORD *)*a2 + 64))(*a2, a2[1]);
       v116 = v119;
       v46 = a1[22];
       v118 = -2147483520;
       v117 = 1;
       v119[0] = 0;
-      *(float *)&v108 = v3;
       if ( *(_BYTE *)(v46 + 1) != 0 )
       {
         G4C_1571af0((int32_t *)&v116, G4D_1b7eac7, v108);
@@ -13799,13 +13798,12 @@ int32_t g4r_1899430(int32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_arg0)
       v86 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a2 + 80))(*a2, a2[1]);
       return G4C_1550170((int32_t *)v112, G4D_1b73362, v86, v45);
     case 3:
-      (*(void (__cdecl **)(int, int))(*(_DWORD *)*a2 + 64))(*a2, a2[1]);
+      *(float *)&v108 = (float)((double (__cdecl *)(int, int))*(_DWORD *)(*(_DWORD *)*a2 + 64))(*a2, a2[1]);
       v116 = v119;
       v46 = a1[22];
       v118 = -2147483520;
       v117 = 1;
       v119[0] = 0;
-      *(float *)&v108 = v3;
       if ( *(_BYTE *)(v46 + 1) != 0 )
       {
         G4C_1571af0((unsigned int *)&v116, G4D_1b7eac7, v108);

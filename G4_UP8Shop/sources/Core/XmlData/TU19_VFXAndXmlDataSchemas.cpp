@@ -35653,6 +35653,12 @@ int sub_AF5240(int a1, int a2)
            0);
 }
 
+extern "C" long double g4_af5240_get(int a1, int a2)
+{
+  uint32_t obj = *(uint32_t *)(*(uint32_t *)(a1 + 56) + 4 * a2);
+  return (*(long double (**)(uint32_t, uint32_t))(*(uint32_t *)obj + 72))(obj, 0);
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_AF5270  (binary VA: 0xaf5270)
 // Original: sub_AF5270

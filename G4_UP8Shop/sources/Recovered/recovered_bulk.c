@@ -136570,9 +136570,8 @@ uint8_t * g4r_181e540(uint8_t * g4p_a1, int32_t g4p_a2, float * g4p_arg8, uint32
           while ( 1 )
           {
             v20 = v60;
-            (*(void (__cdecl **)(int, int, int))(*(_DWORD *)v62 + 88))((int)v62, *(_DWORD *)(v60 + 20), v14);
+            v61 = (float)((double (__cdecl *)(int, int, int))*(_DWORD *)(*(_DWORD *)v62 + 88))((int)v62, *(_DWORD *)(v60 + 20), v14);
             v21 = *(_DWORD *)(v60 + 20);
-            v61 = v8;
             v22 = v61;
             v60 = v20;
             G4R_SET16(*(_OWORD *)v23, LODWORD(v50));
@@ -136604,9 +136603,8 @@ uint8_t * g4r_181e540(uint8_t * g4p_a1, int32_t g4p_a2, float * g4p_arg8, uint32
             v34 = *(_DWORD *)(v60 + 24);
             v35 = *(_DWORD *)v62;
             v67[2] = v33 * v58;
-            (*(void (__cdecl **)(int, int, int))(v35 + 88))((int)v62, v32 + 1, v34 + 1);
+            v54 = (float)((double (__cdecl *)(int, int, int))*(_DWORD *)(v35 + 88))((int)v62, v32 + 1, v34 + 1);
             v36 = (float)*(int *)(v60 + 20) + 1.0;
-            v54 = v8;
             v68[3] = v24;
             v68[1] = v54 * v57;
             v68[0] = v36 * v56;
@@ -233605,9 +233603,8 @@ void g4r_9cbfc0(int32_t g4p_a1, uint32_t g4p_a2, float g4p_a3, int32_t g4p_a4, i
   v10 = *(_DWORD *)(a1 + 12);
   if ( v10 != 0 && *(float *)(a1 + 436) < 0.0 )
   {
-    (*(void (__cdecl **)(int))(*(_DWORD *)v10 + 324))(v10);
+    *(float *)(a1 + 436) = (float)((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)v10 + 324))(v10);
     v56 = *(_DWORD *)(a1 + 12);
-    *(float *)(a1 + 436) = v5;
     *(float *)(a1 + 440) = ((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)v56 + 324))(v56);
     v9 = G4D_20dddd1;
   }

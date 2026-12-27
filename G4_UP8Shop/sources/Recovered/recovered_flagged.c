@@ -68953,9 +68953,8 @@ double g4r_864c40(int32_t g4p_arg0, int32_t g4p_arg4)
   *(float *)&v97 = *(float *)&v97 - (float)(v95 * v10);
   *(float *)&v98 = *(float *)&v98 - (float)(v93 * v10);
   v99 = v99 - (float)(v10 * v91);
-  (*(void (__cdecl **)(int))(v11 + 216))(v86);
+  v84 = (float)((double (__cdecl *)(int))*(_DWORD *)(v11 + 216))(v86);
   v77 = 1.0;
-  v84 = v2;
   v13 = *(float *)(v86 + 972);
   v96[0] = 0;
   v14 = v13 - *(float *)(v86 + 984);
@@ -127350,7 +127349,8 @@ int32_t g4r_f44db0(uint32_t * g4p_this)
     v9 = v9 + 360.0;
   if ( v9 >= 360.0 )
     v9 = v9 - 360.0;
-  result = (*(int (__cdecl **)(int))(**(_DWORD **)(v1[58] + 228) + 328))(*(_DWORD *)(v1[58] + 228));
+  result = 0;
+  v8 = (float)((double (__cdecl *)(int))*(_DWORD *)(**(_DWORD **)(v1[58] + 228) + 328))(*(_DWORD *)(v1[58] + 228));
   if ( *((_BYTE *)v1 + 403) != 0
     || (v11 = *((float *)v1 + 109)) <= fabs(v9 - *((float *)v1 + 104))
     || v11 <= fabs(v7 - *((float *)v1 + 105))
@@ -134193,7 +134193,7 @@ int32_t g4r_1721a10(int32_t g4p_a1, int32_t g4p_a2, int32_t * g4p_a3)
 #define v44 (*(int32_t *)(_g4sf + 48))
 #define v45 (*(float *)(_g4sf + 48))
 #define v46 (*(__typeof__(double (*)(int32_t, int32_t)) *)(_g4sf + 48))
-#define v47 (*(__typeof__(void (*)(int32_t, int32_t)) *)(_g4sf + 48))
+#define v47 (*(__typeof__(double (*)(int32_t, int32_t)) *)(_g4sf + 48))
 #define v48 (*(uint32_t *)(_g4sf + 52))
 #define v49 (*(int32_t *)(_g4sf + 52))
 #define v50 (*(uint32_t *)(_g4sf + 52))
@@ -134445,9 +134445,9 @@ int32_t g4r_1721a10(int32_t g4p_a1, int32_t g4p_a2, int32_t * g4p_a3)
     v32 = *(_DWORD *)(v3 + 32);
     *(float *)&v50 = v31;
     v98[6] = v50;
-    v47 = *(void (__cdecl **)(int, int))(*(_DWORD *)v32 + 40);
+    v47 = *(double (__cdecl **)(int, int))(*(_DWORD *)v32 + 40);
     *(float *)&v51 = ((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)v32 + 36))(v32);
-    v47(*(_DWORD *)(v3 + 32), v51);
+    *(float *)&v51 = (float)v47(*(_DWORD *)(v3 + 32), v51);
     *(float *)&v98[2] = v54;
     *(float *)&v98[3] = v55;
     v98[4] = v56;
@@ -171766,9 +171766,8 @@ int32_t g4r_9cb030(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3, float g4p_a4
   v13 = *(_DWORD *)(v9 + 12);
   if ( v13 != 0 && *(float *)(v9 + 436) < 0.0 )
   {
-    (*(void (__cdecl **)(int))(*(_DWORD *)v13 + 324))(v13);
+    *(float *)(v9 + 436) = (float)((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)v13 + 324))(v13);
     v38 = *(_DWORD *)(v9 + 12);
-    *(float *)(v9 + 436) = v8;
     *(float *)(v9 + 440) = ((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)v38 + 324))(v38);
     result = G4D_20dddd1;
   }

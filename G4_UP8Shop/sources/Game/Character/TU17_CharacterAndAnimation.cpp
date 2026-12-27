@@ -46358,7 +46358,7 @@ g4_m128_raw(v93) = 0x42FA0000u;
       *(uint32_t *)(a1 + 3460) = a2[3];
       v97 = (int)(uintptr_t)(sub_97BF40(*(uint32_t *)(a1 + 600), 0));
       v98 = (uint32_t *)G4_VCALL<int>(v97, 68);
-      G4_VCALL<void>(*v98, 56);
+      v88 = G4_VCALL<long double>(*v98, 56);
       v99 = v160;
       do
         v99 = __FPREM__(v99, v88);

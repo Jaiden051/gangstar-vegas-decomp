@@ -3890,13 +3890,15 @@ LABEL_21:
     v30 = ((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)*v19 + 56))(*v19);
     v32 = v30;
     *(float *)&v31 = ((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)*v19 + 48))(*v19);
-    (*(void (__cdecl **)(int))(*(_DWORD *)*v19 + 52))(*v19);
-    (*(void (__cdecl **)(int, int, int, int, int))(**(_DWORD **)(*(_DWORD *)a1[16] + 28) + 16))(
-      *(_DWORD *)(*(_DWORD *)a1[16] + 28),
-      COERCE_INT((float)(v32 * v41) + *(float *)&v31),
-      COERCE_INT((float)(v40 * v32) + *(float *)&v31),
-      v31,
-      v31);
+    {
+      float g4_end = (float)((double (__cdecl *)(int))*(_DWORD *)(*(_DWORD *)*v19 + 52))(*v19);
+      (*(void (__cdecl **)(int, int, int, int, int))(**(_DWORD **)(*(_DWORD *)a1[16] + 28) + 16))(
+        *(_DWORD *)(*(_DWORD *)a1[16] + 28),
+        COERCE_INT((float)(v32 * v41) + *(float *)&v31),
+        COERCE_INT((float)(v40 * v32) + *(float *)&v31),
+        v31,
+        COERCE_INT(g4_end));
+    }
     v18 = (int *)a1[16];
   }
   if ( (int)(a1[17] - (_DWORD)v18) >> 2 != 0 )

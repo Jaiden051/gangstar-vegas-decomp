@@ -24392,3 +24392,21 @@ glitch::collada::ps::CBoxDomain::Self *glitch::collada::ps::CBoxDomain::Construc
   glitch::collada::ps::CBoxDomain::update(self);
   return self;
 }
+
+extern "C" long double g4_tcc_getScale(void *self)
+{
+  uint32_t *inner = *((uint32_t **)self + 6);
+  return (*(long double (**)(void *))(*(uint32_t *)inner + 84))(inner);
+}
+
+extern "C" long double g4_tcc_getCurrentClipReferenceTime(void *self)
+{
+  uint32_t *inner = *((uint32_t **)self + 6);
+  return (*(long double (**)(void *))(*(uint32_t *)inner + 64))(inner);
+}
+
+extern "C" long double g4_snab_getLength(void *self)
+{
+  uint32_t *inner = **((uint32_t ***)self + 16);
+  return (*(long double (**)(void *))(*(uint32_t *)inner + 72))(inner);
+}
