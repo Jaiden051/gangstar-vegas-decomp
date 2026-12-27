@@ -3598,7 +3598,7 @@ float * g4r_16d0830(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, uint32_
   float v18;
   float v19;
   float v20;
-  int32_t v21;
+  uint32_t v21;
   int32_t v22;
   int32_t v23;
   int32_t v24;
@@ -3616,15 +3616,14 @@ float * g4r_16d0830(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, uint32_
 #define v36 (*(uint32_t (*)[2])(_g4sf + 36))
 #define v37 (*(float * *)(_g4sf + 44))
 #define v38 (*(int32_t * *)(_g4sf + 48))
-#define v39 (*(uint8_t (*)[16])(_g4sf + 52))
-#define v40 (*(int32_t *)(_g4sf + 68))
-#define v41 (*(float (*)[50])(_g4sf + 84))
+#define v39 (*(uint32_t (*)[8])(_g4sf + 52))
+#define v40 (*(float (*)[50])(_g4sf + 84))
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
   a4 = g4p_a4;
   a5 = g4p_a5;
-  LODWORD(v41[45]) = &a1;
+  LODWORD(v40[45]) = &a1;
   v5 = a1;
   v27 = a1;
   v26 = a2;
@@ -3646,10 +3645,10 @@ float * g4r_16d0830(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, uint32_
     v34 = *v6;
     G4C_1692870((int32_t *)v39, 0.0);
     result = (float *)v26[2];
-    qmemcpy(v41, result, 176);
+    qmemcpy(v40, result, 176);
     v38 = v26;
     v12 = v34 + 32;
-    v37 = v41;
+    v37 = v40;
     if ( v28 <= 0 )
       return result;
   }
@@ -3668,41 +3667,41 @@ float * g4r_16d0830(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, uint32_
       8);
     G4C_1692870((int32_t *)v39, 0.0);
     result = (float *)v26[2];
-    qmemcpy(v41, result, 176);
+    qmemcpy(v40, result, 176);
     v38 = v26;
     v12 = v32 + 32;
-    v37 = v41;
+    v37 = v40;
   }
   v13 = 0;
   while ( 1 )
   {
     v15 = *(float *)(v12 + 4);
     v16 = *(float *)(v12 + 8);
-    v17 = (float)((float)(v41[0] * *(float *)v12) + (float)(v41[4] * v15)) + (float)(v41[8] * v16);
-    v18 = (float)((float)(v41[1] * *(float *)v12) + (float)(v41[5] * v15)) + (float)(v41[9] * v16);
-    v19 = (float)((float)(v41[2] * *(float *)v12) + (float)(v41[6] * v15)) + (float)(v41[10] * v16);
-    v20 = (float)((float)(*(float *)v12 * v41[3]) + (float)(v15 * v41[7])) + (float)(v16 * v41[11]);
-    v41[12] = v17 + result[12];
-    v41[13] = result[13] + v18;
-    v41[14] = result[14] + v19;
-    v41[15] = result[15] + v20;
-    v41[16] = result[16] + v17;
-    v41[17] = result[17] + v18;
-    v41[18] = result[18] + v19;
-    v41[19] = result[19] + v20;
-    v41[20] = v17 + result[20];
-    v41[21] = v18 + result[21];
-    v41[22] = v19 + result[22];
-    v41[23] = v20 + result[23];
+    v17 = (float)((float)(v40[0] * *(float *)v12) + (float)(v40[4] * v15)) + (float)(v40[8] * v16);
+    v18 = (float)((float)(v40[1] * *(float *)v12) + (float)(v40[5] * v15)) + (float)(v40[9] * v16);
+    v19 = (float)((float)(v40[2] * *(float *)v12) + (float)(v40[6] * v15)) + (float)(v40[10] * v16);
+    v20 = (float)((float)(*(float *)v12 * v40[3]) + (float)(v15 * v40[7])) + (float)(v16 * v40[11]);
+    v40[12] = v17 + result[12];
+    v40[13] = result[13] + v18;
+    v40[14] = result[14] + v19;
+    v40[15] = result[15] + v20;
+    v40[16] = result[16] + v17;
+    v40[17] = result[17] + v18;
+    v40[18] = result[18] + v19;
+    v40[19] = result[19] + v20;
+    v40[20] = v17 + result[20];
+    v40[21] = v18 + result[21];
+    v40[22] = v19 + result[22];
+    v40[23] = v20 + result[23];
     v21 = *(_DWORD *)(v12 + 12);
     v36[0] = v39;
     v36[1] = v13;
-    v40 = v21;
+    v39[4] = v21;
     v22 = v27[3];
     v33 = v27[4];
     v27[4] = v33 + 1;
     v29 = (_DWORD *)(v22 + 8 * v33);
-    v23 = *v30 + 35 * v39[8];
+    v23 = *v30 + 35 * LOBYTE(v39[2]);
     v24 = *(unsigned __int8 *)(*(_DWORD *)v31 + 8);
     v14 = v30[6] != 0 ? *(unsigned __int8 *)(v24 + v23 + 1641) : *(unsigned __int8 *)(v24 + v23 + 416);
     result = (float *)(*(int (__cdecl **)(int, int, int, int))(*v30 + 20 * v14 + 2868))(
@@ -3740,7 +3739,6 @@ float * g4r_16d0830(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, uint32_
 #undef v38
 #undef v39
 #undef v40
-#undef v41
 
 // x86 VA 0x16ef7e0  _ZN14hkAgent3Bridge6createERK14hkpAgent3InputP13hkpAgentEntryPv  (sp fixes: )
 uint32_t * g4r_16ef7e0(int32_t * g4p_a1, uint8_t * g4p_a2, uint32_t * g4p_a3)
@@ -4406,10 +4404,10 @@ int32_t g4r_17499e0(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, int32_
   float v11;
   float v12;
   uint32_t * v13;
-  int64_t * v14;
-  int32_t v15;
-  int32_t v16;
-  int32_t v17;
+  uint32_t * v14;
+  uint32_t v15;
+  uint32_t v16;
+  uint32_t v17;
   float v18;
   uint8_t v19[16];
   int32_t v20;
@@ -4431,38 +4429,33 @@ int32_t g4r_17499e0(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, int32_
 #define v36 (*(uint32_t * *)(_g4sf + 40))
 #define v37 (*(uint32_t * *)(_g4sf + 44))
 #define v38 (*(char *)(_g4sf + 51))
-#define v39 (*(int64_t *)(_g4sf + 52))
-#define v40 (*(int32_t *)(_g4sf + 60))
-#define v41 (*(int32_t *)(_g4sf + 64))
-#define v42 (*(int32_t *)(_g4sf + 68))
-#define v43 (*(int32_t *)(_g4sf + 72))
-#define v44 (*(int32_t *)(_g4sf + 76))
-#define v45 (*(int32_t *)(_g4sf + 84))
-#define v46 (*(int32_t *)(_g4sf + 88))
-#define v47 (*(int32_t *)(_g4sf + 92))
-#define v48 (*(int32_t *)(_g4sf + 96))
-#define v49 (*(int32_t *)(_g4sf + 100))
-#define v50 (*(int32_t *)(_g4sf + 104))
-#define v51 (*(int32_t *)(_g4sf + 108))
-#define v52 (*(int32_t *)(_g4sf + 112))
-#define v53 (*(int32_t *)(_g4sf + 116))
-#define v54 (*(int32_t *)(_g4sf + 120))
-#define v55 (*(int32_t *)(_g4sf + 124))
-#define v56 (*(int32_t *)(_g4sf + 128))
-#define v57 (*(int32_t *)(_g4sf + 132))
-#define v58 (*(float *)(_g4sf + 136))
-#define v59 (*(float *)(_g4sf + 140))
-#define v60 (*(float *)(_g4sf + 144))
-#define v61 (*(int32_t *)(_g4sf + 148))
-#define v62 (*(float *)(_g4sf + 152))
-#define v63 (*(int32_t *)(_g4sf + 156))
-#define v64 (*(uint32_t * * *)(_g4sf + 168))
+#define v39 (*(uint32_t (*)[8])(_g4sf + 52))
+#define v40 (*(uint32_t *)(_g4sf + 84))
+#define v41 (*(uint32_t *)(_g4sf + 88))
+#define v42 (*(uint32_t *)(_g4sf + 92))
+#define v43 (*(uint32_t *)(_g4sf + 96))
+#define v44 (*(uint32_t *)(_g4sf + 100))
+#define v45 (*(uint32_t *)(_g4sf + 104))
+#define v46 (*(uint32_t *)(_g4sf + 108))
+#define v47 (*(uint32_t *)(_g4sf + 112))
+#define v48 (*(uint32_t *)(_g4sf + 116))
+#define v49 (*(uint32_t *)(_g4sf + 120))
+#define v50 (*(uint32_t *)(_g4sf + 124))
+#define v51 (*(uint32_t *)(_g4sf + 128))
+#define v52 (*(int32_t *)(_g4sf + 132))
+#define v53 (*(float *)(_g4sf + 136))
+#define v54 (*(float *)(_g4sf + 140))
+#define v55 (*(float *)(_g4sf + 144))
+#define v56 (*(int32_t *)(_g4sf + 148))
+#define v57 (*(float *)(_g4sf + 152))
+#define v58 (*(uint32_t *)(_g4sf + 156))
+#define v59 (*(uint32_t * * *)(_g4sf + 168))
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
   a4 = g4p_a4;
   a5 = g4p_a5;
-  v64 = &a1;
+  v59 = &a1;
   v36 = a1;
   v37 = a2;
   v32 = a4;
@@ -4478,41 +4471,42 @@ int32_t g4r_17499e0(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, int32_
     v7[1] = v8;
     *(_DWORD *)(v30 + 4) = v7 + 3;
   }
-  v40 = 0;
+  v39[2] = 0;
   G4R_SET16(*(_OWORD *)v19, *(unsigned int *)v5);
   v9 = (float *)v37[2];
   *(float *)v19 = *(float *)v19 - v9[12];
   v10 = v5[1] - v9[13];
   v11 = v5[2] - v9[14];
   v12 = v5[3] - v9[15];
-  v61 = 872415232;
+  v56 = 872415232;
   v13 = (_DWORD *)v36[2];
-  v14 = (__int64 *)v13[28];
-  v39 = *v14;
-  v40 = *((_DWORD *)v14 + 2);
-  v42 = *((_DWORD *)v14 + 4);
-  v43 = *((_DWORD *)v14 + 5);
-  v44 = *((_DWORD *)v14 + 6);
-  v45 = *((_DWORD *)v14 + 8);
-  v46 = *((_DWORD *)v14 + 9);
-  v47 = *((_DWORD *)v14 + 10);
-  v48 = *((_DWORD *)v14 + 11);
+  v14 = (unsigned int *)v13[28];
+  v39[0] = *v14;
+  v39[1] = v14[1];
+  v39[2] = v14[2];
+  v39[4] = v14[4];
+  v39[5] = v14[5];
+  v39[6] = v14[6];
+  v40 = v14[8];
+  v41 = v14[9];
+  v42 = v14[10];
+  v43 = v14[11];
   v15 = *((_DWORD *)v5 + 5);
-  v49 = *((_DWORD *)v14 + 12);
-  v50 = *((_DWORD *)v14 + 13);
-  v51 = *((_DWORD *)v14 + 14);
-  v52 = *((_DWORD *)v14 + 15);
-  v53 = *((_DWORD *)v14 + 16);
-  v54 = *((_DWORD *)v14 + 17);
-  v55 = *((_DWORD *)v14 + 18);
-  v16 = *((_DWORD *)v14 + 19);
-  v57 = *(_DWORD *)v19;
-  v17 = *((_DWORD *)v14 + 28);
-  v58 = v10;
-  v56 = v16;
-  v63 = v17;
-  v59 = v11;
-  v60 = v12;
+  v44 = v14[12];
+  v45 = v14[13];
+  v46 = v14[14];
+  v47 = v14[15];
+  v48 = v14[16];
+  v49 = v14[17];
+  v50 = v14[18];
+  v16 = v14[19];
+  v52 = *(_DWORD *)v19;
+  v17 = v14[28];
+  v53 = v10;
+  v51 = v16;
+  v58 = v17;
+  v54 = v11;
+  v55 = v12;
   *(float *)v19 = (float)(*(float *)v19 * *(float *)v19) + (float)(v10 * v10);
   v18 = 0.0;
   *(float *)v19 = *(float *)v19 + (float)(v11 * v11);
@@ -4530,11 +4524,11 @@ int32_t g4r_17499e0(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, int32_
   v33 = v13[30];
   v35 = v13[29];
   v24 = 0;
-  v62 = v18;
-  v41 = v15;
+  v57 = v18;
+  v39[3] = v15;
   v25 = v36[49];
   v34 = v25;
-  v61 = v23;
+  v56 = v23;
   if ( v25 > 0 )
   {
     do
@@ -4551,7 +4545,7 @@ int32_t g4r_17499e0(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, int32_
                                                      + 2880))(
           (int)v37,
           v26,
-          (int)&v39,
+          (int)v39,
           v32,
           v31);
       ++v24;
@@ -4605,11 +4599,6 @@ int32_t g4r_17499e0(uint32_t * g4p_a1, uint32_t * g4p_a2, float * g4p_a3, int32_
 #undef v57
 #undef v58
 #undef v59
-#undef v60
-#undef v61
-#undef v62
-#undef v63
-#undef v64
 
 // x86 VA 0x1762b00  _ZN22hkpCachingShapePhantom24addOverlappingCollidableEP13hkpCollidable  (sp fixes: )
 __typeof__(int32_t (*)(int32_t, int32_t)) * * g4r_1762b00(uint32_t * g4p_this, __typeof__(int32_t (*)(int32_t, int32_t)) * * g4p_a2)

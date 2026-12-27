@@ -52,6 +52,9 @@ ida_ida.inf_set_short_demnames(0) if hasattr(ida_ida, "inf_set_short_demnames") 
 TEXT_START = 0x4bc6ac  # first byte after the ELF headers and dynamic tables
 
 
+LOST_WRITES = json.load(open(os.environ["G4_LOST_WRITES"])) if os.environ.get("G4_LOST_WRITES") else {}
+
+
 def scalar(size, signed):
     m = {1: "int8_t", 2: "int16_t", 4: "int32_t", 8: "int64_t"}
     t = m.get(size)
@@ -169,6 +172,34 @@ def retype_lvars(ea, cfunc):
         info.type = nt
         if ida_hexrays.modify_user_lvar_info(ea, ida_hexrays.MLI_TYPE, info):
             changed = True
+    return changed
+
+
+def cover_lost_writes(ea, cfunc):
+    """Hex-Rays drops a store to a struct on the stack when only a callee reads the field. Type the
+    local that is passed by address as an array long enough to hold it. G4_LOST_WRITES names a json
+    file: {function: [[offset of the store, offset of the local], ...]}"""
+    end = {}
+    for o, b in LOST_WRITES.get("%x" % ea, []):
+        end[b] = max(end.get(b, 0), o + 4)
+    merged = []
+    for b in sorted(end):
+        if merged and b < merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end[b])
+        else:
+            merged.append([b, end[b]])
+    changed = False
+    for b, e in merged:
+        for lv in cfunc.lvars:
+            if lv.is_stk_var() and not lv.is_arg_var and lv.location.stkoff() == b and lv.name:
+                size = max(e - b, lv.width)
+                nt = ida_typeinf.tinfo_t()
+                ida_typeinf.parse_decl(nt, None, "unsigned int[%d];" % ((size + 3) // 4), ida_typeinf.PT_SIL)
+                info = ida_hexrays.lvar_saved_info_t()
+                info.ll = lv
+                info.type = nt
+                changed |= ida_hexrays.modify_user_lvar_info(ea, ida_hexrays.MLI_TYPE, info)
+                break
     return changed
 
 
@@ -1474,6 +1505,13 @@ def main():
                 c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
             except Exception:
                 c = None
+        good = c or good
+        if c and cover_lost_writes(ea, c):
+            try:
+                c = ida_hexrays.decompile(ea, flags=ida_hexrays.DECOMP_NO_CACHE)
+            except Exception:
+                c = None
+            print("lost writes %x %s" % (ea, "covered" if c else "NOT COVERED"), flush=True)
         c = c or good
         if not c:
             rec["error"] = "decompile failed"
