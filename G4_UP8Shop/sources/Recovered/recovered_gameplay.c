@@ -95865,7 +95865,7 @@ LABEL_12:
     G4C_cb4140((void *)v4, 1u, 0.0, 0.0);
     G4C_cb4140((void *)v4, 2u, 0.0, 0.0);
     v12 = G4C_b97e00();
-    LODWORD(v13) = (*(int (__cdecl **)(int))(**(_DWORD **)(v12 + 20) + 12))(*(_DWORD *)(v12 + 20));
+    v13 = (*(int64_t (__cdecl **)(int))(**(_DWORD **)(v12 + 20) + 12))(*(_DWORD *)(v12 + 20));
     if ( (unsigned __int64)(v13 - G4D_20d48d0) > 0x27 )
     {
       G4D_20d48d0 = v13;
@@ -95898,7 +95898,7 @@ LABEL_12:
             G4C_c27dd0(v89, 1);
         }
         v14 = G4C_b97e00();
-        LODWORD(v13) = (*(int (__cdecl **)(int))(**(_DWORD **)(v14 + 20) + 12))(*(_DWORD *)(v14 + 20));
+        v13 = (*(int64_t (__cdecl **)(int))(**(_DWORD **)(v14 + 20) + 12))(*(_DWORD *)(v14 + 20));
         if ( (unsigned __int64)(v13 - G4D_20d48d8) > 0x14C )
         {
           G4D_20d48d8 = v13;
@@ -110225,7 +110225,7 @@ int32_t g4r_877630(int32_t g4p_a1)
   if ( (_DWORD *)*v12 != v12 )
   {
     v1 = G4C_b97e00();
-    LODWORD(v2) = (*(int (__cdecl **)(int))(**(_DWORD **)(v1 + 20) + 12))(*(_DWORD *)(v1 + 20));
+    v2 = (*(int64_t (__cdecl **)(int))(**(_DWORD **)(v1 + 20) + 12))(*(_DWORD *)(v1 + 20));
     v3 = *(_BYTE *)(a1 + 24) == 0;
     *(_QWORD *)(a1 + 8) = v2;
     if ( v3 || (unsigned __int64)(v2 - *(_QWORD *)(a1 + 16)) > 0x3E7 )

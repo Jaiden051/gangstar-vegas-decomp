@@ -37,9 +37,9 @@ int glotv3::Writer::CheckSanity(glotv3::Writer::Self *self)
 // Function: glotv3::Writer::size  (binary VA: 0x13651c0)
 // Original: glotv3::Writer::size
 // ----------------------------------------------------------------------------
-int glotv3::Writer::size(glotv3::Writer::Self *self)
+int64_t glotv3::Writer::size(glotv3::Writer::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13651c0)((uint32_t)(uintptr_t)self);
+  return reinterpret_cast<int64_t (*)(uint32_t)>(&g4r_13651c0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

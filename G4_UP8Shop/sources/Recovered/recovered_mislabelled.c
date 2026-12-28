@@ -8450,7 +8450,7 @@ int32_t * g4r_1898b80(int32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_arg0)
       {
         case 2:
         case 4:
-          LODWORD(v34) = (*(int (__cdecl **)(int, int))(*(_DWORD *)v70 + 52))(v70, v71);
+          v34 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)v70 + 52))(v70, v71);
           v26 = v34 != 0;
           goto LABEL_45;
         case 3:
@@ -10577,7 +10577,7 @@ int32_t g4r_1897170(int32_t * g4p_a1)
     {
       case 2:
       case 4:
-        LODWORD(v19) = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a1 + 80))(*a1, a1[1]);
+        v19 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*a1 + 80))(*a1, a1[1]);
         result = v19 != 0;
         break;
       case 3:
@@ -11066,8 +11066,7 @@ int32_t g4r_1897880(int32_t * g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_arg0)
   {
     case 2:
     case 4:
-      v86 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a2 + 52))(*a2, a2[1]);
-      return G4C_1550170((int32_t *)v112, G4D_1b73362, v86, v45);
+      { int64_t g4_v = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*a2 + 52))(*a2, a2[1]); return G4C_1550170((int32_t *)v112, G4D_1b73362, (uint32_t)g4_v, (uint32_t)((uint64_t)g4_v >> 32)); }
     case 3:
       *(float *)&v108 = (float)((double (__cdecl *)(int, int))*(_DWORD *)(*(_DWORD *)*a2 + 64))(*a2, a2[1]);
       v116 = v119;
@@ -13795,8 +13794,7 @@ int32_t g4r_1899430(int32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_arg0)
   {
     case 2:
     case 4:
-      v86 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a2 + 80))(*a2, a2[1]);
-      return G4C_1550170((int32_t *)v112, G4D_1b73362, v86, v45);
+      { int64_t g4_v = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*a2 + 80))(*a2, a2[1]); return G4C_1550170((int32_t *)v112, G4D_1b73362, (uint32_t)g4_v, (uint32_t)((uint64_t)g4_v >> 32)); }
     case 3:
       *(float *)&v108 = (float)((double (__cdecl *)(int, int))*(_DWORD *)(*(_DWORD *)*a2 + 64))(*a2, a2[1]);
       v116 = v119;

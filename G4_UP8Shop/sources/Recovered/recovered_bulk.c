@@ -6090,7 +6090,7 @@ extern char g4rx_1585cf0[] __asm__("g4r_1585cf0");
 extern char g4rx_158a480[] __asm__("g4r_158a480");
 #define G4C_158a480 ((int32_t (*)(int32_t, int32_t, int32_t, int32_t))((void *)g4rx_158a480))
 extern char g4rx_1590480[] __asm__("g4r_1590480");
-#define G4C_1590480 ((int32_t (*)(void))((void *)g4rx_1590480))
+#define G4C_1590480 ((int64_t (*)(void))((void *)g4rx_1590480))
 #define G4C_1591830 ((__typeof__(int32_t (*)(void *)) (*)(int32_t *, void *))((void *)g4sym_1591830))
 extern char g4rx_15929e0[] __asm__("g4r_15929e0");
 #define G4C_15929e0 ((int32_t (*)(int32_t *, int32_t, int32_t))((void *)g4rx_15929e0))
@@ -39524,8 +39524,7 @@ LABEL_8:
   }
   v5 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*(this + 10) + 8))(*(this + 10), a3);
   *(this + 15) += (*(int (__cdecl **)(int, int, int))(*(_DWORD *)*(this + 10) + 40))(*(this + 10), v5, a3);
-  v9 = G4C_1590480();
-  v10 = v6;
+  { int64_t g4_t = G4C_1590480(); v9 = (uint32_t)g4_t; v10 = (uint32_t)((uint64_t)g4_t >> 32); }
   v7 = G4C_15621a0((__int32)(this + 1), (__int32)v12, 128, 0);
   v11 = G4C_1561ef0((void *)(this + 2), v12, v7);
   G4C_157aa90(
@@ -173149,8 +173148,7 @@ int32_t g4r_ac3c50(int32_t g4p_arg0)
 #define v48 (*(int32_t *)(_g4sf + 284))
   arg0 = g4p_arg0;
   v1 = G4C_b97e00();
-  v2 = (*(int (__cdecl **)(int))(**(_DWORD **)(v1 + 20) + 12))(*(_DWORD *)(v1 + 20));
-  v4 = v3;
+  { int64_t g4_rt = (*(int64_t (__cdecl **)(int))(**(_DWORD **)(v1 + 20) + 12))(*(_DWORD *)(v1 + 20)); v2 = (uint32_t)g4_rt; v4 = (int32_t)((uint64_t)g4_rt >> 32); }
   v32 = G4C_5bc010(arg0 + 84);
   v33 = 44 * v32;
   v5 = (int *)(arg0 + 84);
@@ -244348,7 +244346,7 @@ LABEL_38:
             G4C_15536a0((int32_t *)a1, v119);
             break;
           case 4u:
-            LODWORD(v53) = (*(int (__cdecl **)(int, int))(*(_DWORD *)v135 + 52))(v135, v136);
+            v53 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)v135 + 52))(v135, v136);
             if ( ((unsigned int)v53 | (HIDWORD(v53) + 0x80000000)) == 0 )
             {
               G4C_1552950((int32_t *)a1, 129);
@@ -247348,7 +247346,7 @@ LABEL_200:
           {
             for ( m = ((uint8_t *)0x0ul); m != v157; m = (unsigned int *)((char *)m + 1) )
             {
-              LODWORD(v59) = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a2 + 80))(*a2, (int)m);
+              v59 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*a2 + 80))(*a2, (int)m);
               if ( ((unsigned int)v59 | (HIDWORD(v59) + 0x80000000)) != 0 )
               {
                 if ( (v59 & 0x8000000000000000LL) != 0LL )
@@ -247551,7 +247549,7 @@ LABEL_75:
                 {
                   case 2:
                   case 4:
-                    LODWORD(v107) = (*(int (__cdecl **)(int, int))(*v49 + 80))((int)v49, v52);
+                    v107 = (*(int64_t (__cdecl **)(int, int))(*v49 + 80))((int)v49, v52);
                     v100 = v107 != 0;
                     goto LABEL_146;
                   case 3:

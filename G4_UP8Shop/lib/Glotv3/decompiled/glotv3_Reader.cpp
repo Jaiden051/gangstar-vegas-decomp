@@ -396,9 +396,9 @@ LABEL_8:
 // Function: glotv3::Reader::size  (binary VA: 0x137ba30)
 // Original: glotv3::Reader::size
 // ----------------------------------------------------------------------------
-int glotv3::Reader::size(glotv3::Reader::Self *self)
+int64_t glotv3::Reader::size(glotv3::Reader::Self *self)
 {
-  int v1;
+  int64_t v1;
   typedef int _g4_t_v3;
   typedef int _g4_t_v4;
   typedef uint32_t _g4_t_v5[3];
@@ -421,7 +421,7 @@ int glotv3::Reader::size(glotv3::Reader::Self *self)
   v3 = v5[0];
   g4_sub_1914A20((uint32_t *)self, 0, 0, 2);
   sub_19135E0((uint32_t *)&v6, (uint32_t *)self);
-  v1 = v6;
+  v1 = *reinterpret_cast<int64_t *>(_g4_sf + 36u);
   g4_sub_1914A20((uint32_t *)self, v3, v4, 0);
   return v1;
 }

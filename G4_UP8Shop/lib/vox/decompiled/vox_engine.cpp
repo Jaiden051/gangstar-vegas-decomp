@@ -4336,9 +4336,9 @@ int64_t vox::DebugFilterPriorityBankToMask(vox::Self *self)
 // Function: vox::DebugFilterToMask  (binary VA: 0x103ddb0)
 // Original: vox::DebugFilterToMask
 // ----------------------------------------------------------------------------
-int vox::DebugFilterToMask(vox::Self *self, vox::Self *a2)
+uint64_t vox::DebugFilterToMask(vox::Self *self, vox::Self *a2)
 {
-  int v2;
+  uint64_t v2;
 
   if ( a2 == nullptr || self == nullptr )
     return 0;

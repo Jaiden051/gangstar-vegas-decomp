@@ -14720,7 +14720,7 @@ namespace InAppBilling {
   int charToString(InAppBilling::Self *self);
   int bundleContainsKey(InAppBilling::Self *a1, int a2);
   int bundlePutLong(InAppBilling::Self *a1, int a2, int a3, int a4);
-  int bundleReadLong(InAppBilling::Self *a1, char *a2);
+  int64_t bundleReadLong(InAppBilling::Self *a1, char *a2);
   int bundlePutInt(InAppBilling::Self *a1, int a2, int a3);
   int restoreTransactions();
   int bundleReadInt(InAppBilling::Self *a1, char *a2);
@@ -14773,7 +14773,7 @@ namespace JNIEnv {
   int CallObjectMethod(int a1, int a2, int a3, ...);
   int CallBooleanMethod(int a1, int a2, int a3, ...);
   int CallIntMethod(int a1, int a2, int a3, ...);
-  int CallLongMethod(int a1, int a2, int a3, ...);
+  int64_t CallLongMethod(int a1, int a2, int a3, ...);
   int CallVoidMethod(int a1, int a2, int a3, ...);
   int CallStaticObjectMethod(int a1, int a2, int a3, ...);
 } // namespace JNIEnv
@@ -15432,7 +15432,7 @@ namespace StructArrayImplementation {
     int asVec(int a1, uint32_t *a2);
     int asString(int a1, uint32_t *a2);
     int asArray(int a1, uint32_t *a2);
-    int asInt(int a1, uint32_t *a2);
+    int64_t asInt(int a1, uint32_t *a2);
     int asReal(int a1, uint32_t *a2);
     int asHalf(int a1, int a2, uint32_t *a3);
     int asObject(int a1, uint32_t *a2);
@@ -23795,7 +23795,7 @@ namespace glf {
     int Capacity();
     int Size(glf::FpsTracker::Self *self);
     int Append(glf::FpsTracker::Self *self, int64_t a2);
-    int Average(glf::FpsTracker::Self *self);
+    int64_t Average(glf::FpsTracker::Self *self);
     int64_t Fps(glf::FpsTracker::Self *self);
     void * GetInstance();
     int Update(glf::FpsTracker::Self *self);
@@ -24652,7 +24652,7 @@ namespace glf {
     namespace BaseStatus {
       extern uint64_t InvalidSize;
       extern uint64_t InvalidTime;
-      int ConvertTime(int64_t a1, int a2, int a3);
+      int64_t ConvertTime(int64_t a1, int a2, int a3);
     } // namespace BaseStatus
     namespace Dir {
       char * Entry(glf::fs2::Dir::Self *self);
@@ -24743,7 +24743,7 @@ namespace glf {
       glf::fs2::FileSystem::Self * Exists(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
       glf::fs2::FileSystem::Self * IsDirectory(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
       glf::fs2::FileSystem::Self * IsFile(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
-      int FileSize(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
+      int64_t FileSize(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
       int GetFileType(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
       int GetPermissions(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
       glf::RefCounted::Self * OpenTemp(glf::fs2::Path::Self *a1, int a2, char a3, char *a4, char *a5);
@@ -25540,7 +25540,7 @@ namespace glitch {
     int stop();
     int setTime(glitch::CTimer::Self *self, glitch::os::Timer::Self *a2);
     int getTime();
-    int getRealTime();
+    uint64_t getRealTime();
   } // namespace CTimer
   namespace IDevice {
     void setScreenCapture();
@@ -32093,7 +32093,7 @@ namespace glotv3 {
   namespace Reader {
     int CheckSanity(glotv3::Reader::Self *self);
     int ReadNext(glotv3::Reader::Self *a1, glotv3::Event::Self **a2);
-    int size(glotv3::Reader::Self *self);
+    int64_t size(glotv3::Reader::Self *self);
     bool IsAtEnd(glotv3::Reader::Self *self);
     int ResetReader(glotv3::Reader::Self *self);
     int Construct(glotv3::Reader::Self *a1, char **a2);
@@ -32214,7 +32214,7 @@ namespace glotv3 {
   } // namespace Utils
   namespace Writer {
     int CheckSanity(glotv3::Writer::Self *self);
-    int size(glotv3::Writer::Self *self);
+    int64_t size(glotv3::Writer::Self *self);
     int WriteNext(pthread_mutex_t *mutex, const glotv3::EventList::Self *a2);
     int WriteNext(pthread_mutex_t *mutex, glotv3::Event::Self **a2);
     int Open(pthread_mutex_t *mutex, char **a2);
@@ -37630,8 +37630,8 @@ namespace hkStatisticsProcess {
 } // namespace hkStatisticsProcess
 namespace hkStopwatch {
   long double divide64(int64_t self, int64_t a2);
-  int getTickCounter();
-  int getTicksPerSecond();
+  int64_t getTickCounter();
+  int64_t getTicksPerSecond();
   void secondsFromTicks(hkStopwatch::Self *self, uint64_t a2);
 } // namespace hkStopwatch
 namespace hkStreamReader {
@@ -49098,7 +49098,7 @@ namespace vox {
   int64_t DebugFilterDriverToMask(vox::Self *self);
   int64_t DebugFilterGroupToMask(vox::Self *self);
   int64_t DebugFilterPriorityBankToMask(vox::Self *self);
-  int DebugFilterToMask(vox::Self *self, vox::Self *a2);
+  uint64_t DebugFilterToMask(vox::Self *self, vox::Self *a2);
   const char * StateToString(vox::Self *self);
   int GetEmitterInfoFromJson(vox::Self *self, const vox::JsonObject::Self *a2);
   char * atoi(vox::Self *self, char *a2, char *a3);
@@ -66023,7 +66023,7 @@ int ABundle_ContainsKey(ABundle::Self *a1, int a2);
 int ABundle_PutBool(ABundle::Self *a1, char a2, int a3);
 int ABundle_ReadBool(ABundle::Self *a1, char *a2);
 int ABundle_PutLong(ABundle::Self *a1, int a2, int a3, int a4);
-int ABundle_ReadLong(ABundle::Self *a1, char *a2);
+int64_t ABundle_ReadLong(ABundle::Self *a1, char *a2);
 int ABundle_PutInt(ABundle::Self *a1, int a2, int a3);
 int ABundle_ReadInt(ABundle::Self *a1, char *a2);
 int ABundle_PutBArray(ABundle::Self *a1, int a2, int a3);
@@ -66103,7 +66103,7 @@ int GameUtils_SavePrefenceString(ABundle::Self *a1, ABundle::Self *a2, ABundle::
 int GameUtils_SavePrefenceBool(ABundle::Self *a1, char a2, ABundle::Self *a3);
 int GameUtils_SavePrefenceLong(ABundle::Self *a1, int a2, int a3, ABundle::Self *a4);
 int GameUtils_SavePrefenceInt(ABundle::Self *a1, int a2, ABundle::Self *a3);
-int GameUtils_ReadSharedPrefenceLong(ABundle::Self *a1, int a2, ABundle::Self *a3);
+int64_t GameUtils_ReadSharedPrefenceLong(ABundle::Self *a1, int a2, ABundle::Self *a3);
 int GameUtils_ReadSharedPrefenceInt(ABundle::Self *a1, int a2, ABundle::Self *a3);
 int GameUtils_ReadSharedPrefenceBool(ABundle::Self *a1, char a2, ABundle::Self *a3);
 int GameUtils_ReadSharedPrefenceString(int a1, ABundle::Self *a2, ABundle::Self *a3, ABundle::Self *a4);
@@ -70575,7 +70575,7 @@ int sub_16044B0(int a1, int a2);
 uint32_t * sub_1604500();
 uint32_t * sub_1617AA0();
 uint32_t * sub_1617D80();
-int hashTriangle(const hkGeometry::Triangle::Self *a1);
+uint64_t hashTriangle(const hkGeometry::Triangle::Self *a1);
 float sub_1623530(__m128i a1);
 int sub_16235C0(hkMemoryAllocator::Self *a1);
 hkMemoryAllocator::Self * sub_1623640(hkMemoryAllocator::Self *result, uint32_t *a2);
@@ -75499,7 +75499,7 @@ int oc_state_frag_recon(int a1, int a2, int a3, int a4, int a5, uint16_t a6);
 int oc_state_frag_copy_list(int a1, int a2, int a3, int a4, int a5, int a6);
 int oc_state_loop_filter_init(int a1, uint8_t *a2);
 int oc_state_loop_filter_frag_rows(int a1, int a2, int a3, int a4, int a5, int a6);
-int th_granule_frame(int a1, int64_t a2);
+int64_t th_granule_frame(int a1, int64_t a2);
 long double th_granule_time(int a1, int64_t a2);
 uint32_t * oc_pack_readinit(uint32_t *a1, int a2, int a3);
 unsigned int oc_pack_look1(unsigned int *a1);
@@ -75514,7 +75514,7 @@ int ogg_page_version(int a1);
 int ogg_page_continued(int a1);
 int ogg_page_bos(int a1);
 int ogg_page_eos(int a1);
-int ogg_page_granulepos(int a1);
+int64_t ogg_page_granulepos(int a1);
 int ogg_page_serialno(int a1);
 int ogg_page_pageno(int a1);
 int ogg_page_packets(int a1);
@@ -80523,7 +80523,7 @@ namespace ABundle {
   int PutBool(ABundle::Self *a1, uint8_t a2, int a3);
   int ReadBool(ABundle::Self *a1, char *a2);
   int PutLong(ABundle::Self *a1, int a2, int a3, int a4);
-  int ReadLong(ABundle::Self *a1, char *a2);
+  int64_t ReadLong(ABundle::Self *a1, char *a2);
   int PutInt(ABundle::Self *a1, int a2, int a3);
   int ReadInt(ABundle::Self *a1, char *a2);
   int PutBArray(ABundle::Self *a1, int a2, int a3);
@@ -99817,7 +99817,7 @@ namespace hkStackTracer { namespace CallTree {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int releaseCallStack(A1 a1, A2 a2) { return hkStackTracer::CallTree::releaseCallStack(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace hkStopwatch {
-  template <typename A1> inline int getTickCounter(A1) { return hkStopwatch::getTickCounter(); }
+  template <typename A1> inline int64_t getTickCounter(A1) { return hkStopwatch::getTickCounter(); }
 }
 namespace hkString {
   template <typename A1> inline hkString::Self * endsWith(A1 a1) { return hkString::endsWith(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<hkString::Self *>(0), g4_arg_cast<hkString::Self *>(0)); }
@@ -100610,7 +100610,7 @@ namespace glotv3 { namespace Porting {
 } }
 namespace glotv3 { namespace Reader {
   template <typename A1> inline int Construct(A1 a1) { return glotv3::Reader::Construct(g4_arg_cast<glotv3::Reader::Self *>(a1), g4_arg_cast<char **>(0)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value)), int>::type = 0> inline int size(A1 a1) { return glotv3::Reader::size(g4_arg_cast<glotv3::Reader::Self *>(a1)); }
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value)), int>::type = 0> inline int64_t size(A1 a1) { return glotv3::Reader::size(g4_arg_cast<glotv3::Reader::Self *>(a1)); }
 } }
 namespace glotv3 { namespace SingletonMutexedProcessor {
   void PurgeBufferQueue(Self *self);

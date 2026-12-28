@@ -98,9 +98,9 @@ int glf::FpsTracker::Append(glf::FpsTracker::Self *self, int64_t a2)
 // Function: glf::FpsTracker::Average  (binary VA: 0xc8baa0)
 // Original: glf::FpsTracker::Average
 // ----------------------------------------------------------------------------
-int glf::FpsTracker::Average(glf::FpsTracker::Self *self)
+int64_t glf::FpsTracker::Average(glf::FpsTracker::Self *self)
 {
-  int v1;
+  int64_t v1;
   unsigned int v2;
   unsigned int v3;
   unsigned int v4;
@@ -150,21 +150,10 @@ g4_m128_raw(v6) = 0;
 // ----------------------------------------------------------------------------
 int64_t glf::FpsTracker::Fps(glf::FpsTracker::Self *self)
 {
-  int v1;
-  unsigned int v2;
-  unsigned int v3;
-  int v4;
-  unsigned int v5;
-  int64_t result; // rax
-
-  v1 = glf::FpsTracker::Average(self);
-  v3 = v2;
-  v4 = v1;
-  v5 = v2;
-  result = 0;
-  if ( (v4 | v5) != 0 )
-    return 1000 / __SPAIR64__(v3, v4);
-  return result;
+  int64_t avg = glf::FpsTracker::Average(self);
+  if ( avg != 0 )
+    return 1000 / avg;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

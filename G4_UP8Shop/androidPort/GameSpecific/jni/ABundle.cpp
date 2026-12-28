@@ -330,9 +330,9 @@ int ABundle_PutLong(ABundle::Self *a1, int a2, int a3, int a4)
 // Function: ABundle::ReadLong  (binary VA: 0x4beb70)
 // Original: ABundle::ReadLong
 // ----------------------------------------------------------------------------
-int ABundle::ReadLong(ABundle::Self *a1, char *a2)
+int64_t ABundle::ReadLong(ABundle::Self *a1, char *a2)
 {
-  int v2;
+  int64_t v2;
   typedef int _g4_t_v4;
   typedef char _g4_t_v5;
   typedef int _g4_t_v6[4];
@@ -373,7 +373,7 @@ int ABundle::ReadLong(ABundle::Self *a1, char *a2)
 // Function: ABundle_ReadLong  (binary VA: 0x4bec90)
 // Original: ABundle_ReadLong
 // ----------------------------------------------------------------------------
-int ABundle_ReadLong(ABundle::Self *a1, char *a2)
+int64_t ABundle_ReadLong(ABundle::Self *a1, char *a2)
 {
   return ABundle::ReadLong(a1, a2);
 }

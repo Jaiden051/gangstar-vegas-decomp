@@ -4331,7 +4331,7 @@ extern char g4rx_c81720[] __asm__("g4r_c81720");
 #define G4C_c827f0 ((uint32_t (*)(void *))((void *)g4sym_c827f0))
 #define G4C_c82860 ((uint32_t (*)(void *, int64_t))((void *)g4sym_c82860))
 #define G4C_c828a0 ((uint32_t (*)(void *))((void *)g4sym_c828a0))
-#define G4C_c82940 ((uint32_t (*)(void *))((void *)g4sym_c82940))
+#define G4C_c82940 ((int64_t (*)(void))((void *)g4sym_c82940))
 #define G4C_c82cc0 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))((void *)g4sym_c82cc0))
 #define G4C_c82dd0 ((int32_t (*)(void))((void *)g4sym_c82dd0))
 #define G4C_c82e10 ((uint32_t (*)(uint16_t *))((void *)g4sym_c82e10))
@@ -45713,12 +45713,12 @@ uint32_t * g4r_18a6970(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3)
           }
           else
           {
-            v15 = (*(int (__cdecl **)(int, int))(v14 + 80))((int)a3, v12);
+            { int64_t g4_i64 = (*(int64_t (__cdecl **)(int, int))(v14 + 80))((int)a3, v12);
             result = (unsigned int *)(*(int (__cdecl **)(int, int, int, int))(*(_DWORD *)*(this + 4) + 84))(
                                        *(this + 4),
                                        j,
-                                       v15,
-                                       v16);
+                                       (uint32_t)g4_i64,
+                                       (uint32_t)((uint64_t)g4_i64 >> 32)); }
           }
           ++v12;
         }
@@ -145985,7 +145985,7 @@ LABEL_84:
     memset(v170, 0, 12);
   }
   v132 = *(float *)(a1 + 176) * *(float *)(a1 + 176);
-  MicrosecondsEv = G4C_c82940((g4r_blob32 *)v95);
+  MicrosecondsEv = (int32_t)G4C_c82940();
   *(_DWORD *)(a1 + 56) = *(_DWORD *)(a1 + 52);
   *(_DWORD *)(a1 + 68) = *(_DWORD *)(a1 + 64);
   *(_DWORD *)(a1 + 80) = *(_DWORD *)(a1 + 76);
@@ -146030,7 +146030,7 @@ LABEL_94:
       || v148 <= 100
       || *(_DWORD *)(a1 + 12) != 1
       || (v115 = v58,
-          v86 = G4C_c82940((g4r_blob32 *)v96),
+          v86 = (int32_t)G4C_c82940(),
           v148 = 0,
           v58 = v115,
           (unsigned int)(v86 - v128) <= 0x1388)
@@ -146347,7 +146347,7 @@ LABEL_156:
     break;
   }
   G4C_c81990((g4r_blob32 *)((char *)dword_0 + 1), (unsigned int)v98);
-  v128 = G4C_c82940((g4r_blob32 *)v97);
+  v128 = (int32_t)G4C_c82940();
   v62 = a1;
   v58 = v115;
   if ( *(_BYTE *)(a1 + 273) == 0 )

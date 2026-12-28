@@ -265,7 +265,7 @@ int GameUtils::getSharedPrefence(ABundle::Self *a1, int a2, ABundle::Self *a3)
 // Function: GameUtils_ReadSharedPrefenceLong  (binary VA: 0x4c2570)
 // Original: GameUtils_ReadSharedPrefenceLong
 // ----------------------------------------------------------------------------
-int GameUtils_ReadSharedPrefenceLong(ABundle::Self *a1, int a2, ABundle::Self *a3)
+int64_t GameUtils_ReadSharedPrefenceLong(ABundle::Self *a1, int a2, ABundle::Self *a3)
 {
   int v3;
   char *SharedPrefence;

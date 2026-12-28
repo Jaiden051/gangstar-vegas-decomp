@@ -215,9 +215,9 @@ int InAppBilling::bundlePutLong(InAppBilling::Self *a1, int a2, int a3, int a4)
 // Function: InAppBilling::bundleReadLong  (binary VA: 0x4d1d70)
 // Original: InAppBilling::bundleReadLong
 // ----------------------------------------------------------------------------
-int InAppBilling::bundleReadLong(InAppBilling::Self *a1, char *a2)
+int64_t InAppBilling::bundleReadLong(InAppBilling::Self *a1, char *a2)
 {
-  int v2;
+  int64_t v2;
   typedef int _g4_t_v4;
   typedef char _g4_t_v5;
   typedef int _g4_t_v6[4];

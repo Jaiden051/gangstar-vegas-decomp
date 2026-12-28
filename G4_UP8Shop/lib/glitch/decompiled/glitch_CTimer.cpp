@@ -106,7 +106,7 @@ int glitch::CTimer::getTime()
 // Function: glitch::CTimer::getRealTime  (binary VA: 0xcef5a0)
 // Original: glitch::CTimer::getRealTime
 // ----------------------------------------------------------------------------
-int glitch::CTimer::getRealTime()
+uint64_t glitch::CTimer::getRealTime()
 {
   glitch::os::Timer::Self *v1;
 

@@ -3683,7 +3683,7 @@ extern char g4rx_139da90[] __asm__("g4r_139da90");
 extern char g4rx_139daa0[] __asm__("g4r_139daa0");
 #define G4C_139daa0 ((int32_t (*)(int32_t))((void *)g4rx_139daa0))
 extern char g4rx_139dab0[] __asm__("g4r_139dab0");
-#define G4C_139dab0 ((int32_t (*)(int32_t))((void *)g4rx_139dab0))
+#define G4C_139dab0 ((int64_t (*)(int32_t))((void *)g4rx_139dab0))
 extern char g4rx_139db40[] __asm__("g4r_139db40");
 #define G4C_139db40 ((int32_t (*)(int32_t))((void *)g4rx_139db40))
 extern char g4rx_139db70[] __asm__("g4r_139db70");
@@ -14879,7 +14879,7 @@ int32_t g4r_138f1b0(int32_t g4p_a1, uint32_t * g4p_a2);
 int32_t * g4r_13959b0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 uint32_t * g4r_13974b0(uint32_t * g4p_a1);
 uint32_t g4r_13999b0(uint32_t * g4p_a1, int32_t g4p_a2);
-int32_t g4r_139dab0(int32_t g4p_a1);
+int64_t g4r_139dab0(int32_t g4p_a1);
 int32_t g4r_139e9b0(uint32_t * g4p_a1);
 int32_t g4r_138a7c0(int32_t g4p_a1, int32_t * g4p_a2, int64_t * g4p_a3);
 int32_t g4r_13905c0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
@@ -43030,8 +43030,7 @@ LABEL_103:
           {
             for ( mm = 0; mm != v145; ++mm )
             {
-              v140[2 * mm] = (*(int (__cdecl **)(int, int))(*(_DWORD *)*v7 + 80))(*v7, mm);
-              v140[2 * mm + 1] = v59;
+              *(int64_t *)&v140[2 * mm] = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*v7 + 80))(*v7, mm);
             }
           }
           goto LABEL_40;
@@ -43045,8 +43044,7 @@ LABEL_103:
           {
             for ( nn = 0; nn != v145; ++nn )
             {
-              v140[2 * nn] = (*(int (__cdecl **)(int, int))(*(_DWORD *)*v7 + 80))(*v7, nn);
-              v140[2 * nn + 1] = v62;
+              *(int64_t *)&v140[2 * nn] = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*v7 + 80))(*v7, nn);
             }
           }
           goto LABEL_40;
@@ -228094,9 +228092,7 @@ int32_t g4r_139ef00(void * * g4p_a1, int32_t * g4p_a2)
   v64 = G4C_139da80((int)a2);
   v61 = G4C_139da90((int)a2);
   v65 = G4C_139daa0((int)a2);
-  v2 = G4C_139dab0((int)a2);
-  v4 = v3;
-  v5 = v2;
+  { int64_t g4_gp = G4C_139dab0((int)a2); v2 = (int32_t)g4_gp; v5 = v2; v4 = (int32_t)(g4_gp >> 32); }
   v55 = G4C_139db40((int)a2);
   v60 = G4C_139db70((int)a2);
   v6 = -1;
@@ -230753,19 +230749,14 @@ LABEL_11:
 #undef v8
 
 // x86 VA 0x139dab0  ogg_page_granulepos  (sp fixes: )
-int32_t g4r_139dab0(int32_t g4p_a1)
+int64_t g4r_139dab0(int32_t g4p_a1)
 {
   unsigned char _g4sf[16] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x139dab0u);
 #define a1 (*(int32_t *)(_g4sf + 0))
   a1 = g4p_a1;
-  return ((*(unsigned __int8 *)(*(_DWORD *)a1 + 7)
-         | ((*(unsigned __int8 *)(*(_DWORD *)a1 + 8)
-           | ((*(unsigned __int8 *)(*(_DWORD *)a1 + 9)
-             | ((*(unsigned __int8 *)(*(_DWORD *)a1 + 10)
-               | ((*(unsigned __int8 *)(*(_DWORD *)a1 + 11) | (*(unsigned __int16 *)(*(_DWORD *)a1 + 12) << 8)) << 8)) << 8)) << 8)) << 8)) << 8)
-       | *(unsigned __int8 *)(*(_DWORD *)a1 + 6);
+  { const uint8_t *g4_p = *(const uint8_t **)a1 + 6; return (int64_t)(((uint64_t)g4_p[7] << 56) | ((uint64_t)g4_p[6] << 48) | ((uint64_t)g4_p[5] << 40) | ((uint64_t)g4_p[4] << 32) | ((uint64_t)g4_p[3] << 24) | ((uint64_t)g4_p[2] << 16) | ((uint64_t)g4_p[1] << 8) | (uint64_t)g4_p[0]); }
 }
 #undef a1
 
@@ -309301,8 +309292,7 @@ uint32_t * g4r_18c9000(uint32_t * g4p_arg0, uint32_t * g4p_a2, int32_t g4p_a3, i
       goto LABEL_3;
     case 9:
     case 10:
-      *(_DWORD *)a3 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*arg10 + 52))(*arg10, arg10[1]);
-      *(_DWORD *)(a3 + 4) = v10;
+      *(int64_t *)a3 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*arg10 + 52))(*arg10, arg10[1]);
       goto LABEL_3;
     case 11:
       v57 = ((double (__cdecl *)(int, int))*(_DWORD *)(*(_DWORD *)*arg10 + 64))(*arg10, arg10[1]);
@@ -312415,8 +312405,7 @@ uint32_t * g4r_18ca210(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int
       goto LABEL_3;
     case 9:
     case 10:
-      *(_DWORD *)a3 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*a5 + 80))(*a5, a5[1]);
-      *(_DWORD *)(a3 + 4) = v12;
+      *(int64_t *)a3 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*a5 + 80))(*a5, a5[1]);
       goto LABEL_3;
     case 11:
       v59 = ((double (__cdecl *)(int, int))*(_DWORD *)(*(_DWORD *)*a5 + 64))(*a5, a5[1]);
@@ -328570,8 +328559,7 @@ LABEL_14:
         {
           v131 = (_DWORD *)(*v134 + 8 * v72);
           v85 = v72++;
-          *v131 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*v8 + 80))(*v8, v85);
-          v131[1] = v73;
+          *(int64_t *)v131 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*v8 + 80))(*v8, v85);
         }
         goto LABEL_99;
       case 0xA:
@@ -328581,8 +328569,7 @@ LABEL_14:
         {
           v130 = (_DWORD *)(*v134 + 8 * v70);
           v84 = v70++;
-          *v130 = (*(int (__cdecl **)(int, int))(*(_DWORD *)*v8 + 80))(*v8, v84);
-          v130[1] = v71;
+          *(int64_t *)v130 = (*(int64_t (__cdecl **)(int, int))(*(_DWORD *)*v8 + 80))(*v8, v84);
         }
         goto LABEL_99;
       case 0xB:

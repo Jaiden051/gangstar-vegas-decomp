@@ -1628,9 +1628,9 @@ int StructArrayImplementation::Object::asArray(int a1, uint32_t *a2)
 // Function: StructArrayImplementation::Object::asInt  (binary VA: 0x18ae8a0)
 // Original: StructArrayImplementation::Object::asInt
 // ----------------------------------------------------------------------------
-int StructArrayImplementation::Object::asInt(int a1, uint32_t *a2)
+int64_t StructArrayImplementation::Object::asInt(int a1, uint32_t *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae8a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  return reinterpret_cast<int64_t (*)(uint32_t, uint32_t)>(&g4r_18ae8a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

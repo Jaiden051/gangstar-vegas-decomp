@@ -4546,7 +4546,7 @@ long double hkStopwatch::divide64(int64_t self, int64_t a2)
 // Function: hkStopwatch::getTickCounter  (binary VA: 0x1590480)
 // Original: hkStopwatch::getTickCounter
 // ----------------------------------------------------------------------------
-int hkStopwatch::getTickCounter()
+int64_t hkStopwatch::getTickCounter()
 {
   hkSystemClock::Self *v1;
 
@@ -4557,7 +4557,7 @@ int hkStopwatch::getTickCounter()
 // Function: hkStopwatch::getTicksPerSecond  (binary VA: 0x15904a0)
 // Original: hkStopwatch::getTicksPerSecond
 // ----------------------------------------------------------------------------
-int hkStopwatch::getTicksPerSecond()
+int64_t hkStopwatch::getTicksPerSecond()
 {
   hkSystemClock::Self *v1;
 

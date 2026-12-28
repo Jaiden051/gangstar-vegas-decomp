@@ -132,12 +132,12 @@ int JNIEnv::CallIntMethod(int a1, int a2, int a3, ...)
 // Function: JNIEnv::CallLongMethod  (binary VA: 0x4bdf50)
 // Original: _JNIEnv::CallLongMethod
 // ----------------------------------------------------------------------------
-int JNIEnv::CallLongMethod(int a1, int a2, int a3, ...)
+int64_t JNIEnv::CallLongMethod(int a1, int a2, int a3, ...)
 {
   va_list va;
 
   va_start(va, a3);
-  int r = G4_VCALL<int>(a1, 212, a2, a3, va);
+  int64_t r = G4_VCALL<int64_t>(a1, 212, a2, a3, va);
   va_end(va);
   return r;
 }

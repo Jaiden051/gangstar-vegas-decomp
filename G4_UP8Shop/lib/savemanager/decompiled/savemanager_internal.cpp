@@ -9,6 +9,7 @@
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1388270(void);
+extern "C" int64_t g4r_1399730(int32_t, int64_t);
 extern "C" void g4r_1388ab0(void);
 extern "C" void g4r_1388b00(void);
 extern "C" void g4r_1388ea0(void);
@@ -861,28 +862,9 @@ int oc_state_loop_filter_frag_rows(int a1, int a2, int a3, int a4, int a5, int a
 // Function: th_granule_frame  (binary VA: 0x1399730)
 // Original: th_granule_frame
 // ----------------------------------------------------------------------------
-int th_granule_frame(int a1, int64_t a2)
+int64_t th_granule_frame(int a1, int64_t a2)
 {
-  bool v4;
-
-  if ( a2 < 0 )
-    return -1;
-  v4 = true;
-  if ( *(uint8_t *)a1 <= 3u )
-  {
-    v4 = false;
-    if ( *(uint8_t *)a1 == 3 )
-    {
-      v4 = true;
-      if ( *(uint8_t *)(a1 + 1) <= 2u )
-      {
-        v4 = false;
-        if ( *(uint8_t *)(a1 + 1) == 2 )
-          v4 = *(uint8_t *)(a1 + 2) != 0;
-      }
-    }
-  }
-  return (a2 >> ((*(uint32_t *)(a1 + 60)) & 31)) + a2 - (a2 >> ((*(uint32_t *)(a1 + 60)) & 31) << ((*(uint32_t *)(a1 + 60)) & 31)) - v4;
+  return g4r_1399730((int32_t)a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -897,7 +879,7 @@ long double th_granule_time(int a1, int64_t a2)
   result = -1.0;
   if ( a2 >= 0 )
   {
-    LODWORD(v3) = th_granule_frame(a1, a2);
+    v3 = th_granule_frame(a1, a2);
     return (double)g4_m128_lane<int64_t>(_mm_unpacklo_epi32(
                      _mm_cvtsi32_si128((int)v3 + 1),
                      _mm_cvtsi32_si128((uint64_t)(v3 + 1) >> 32)), 0)
@@ -1019,9 +1001,9 @@ int ogg_page_eos(int a1)
 // Function: ogg_page_granulepos  (binary VA: 0x139dab0)
 // Original: ogg_page_granulepos
 // ----------------------------------------------------------------------------
-int ogg_page_granulepos(int a1)
+int64_t ogg_page_granulepos(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_139dab0)((uint32_t)a1);
+  return reinterpret_cast<int64_t (*)(uint32_t)>(&g4r_139dab0)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

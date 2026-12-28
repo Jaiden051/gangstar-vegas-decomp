@@ -5725,9 +5725,9 @@ uint32_t * sub_1617D80()
 // Function: hashTriangle  (binary VA: 0x1619640)
 // Original: hashTriangle
 // ----------------------------------------------------------------------------
-int hashTriangle(const hkGeometry::Triangle::Self *a1)
+uint64_t hashTriangle(const hkGeometry::Triangle::Self *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1619640)((uint32_t)(uintptr_t)a1);
+  return reinterpret_cast<uint64_t (*)(uint32_t)>(&g4r_1619640)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

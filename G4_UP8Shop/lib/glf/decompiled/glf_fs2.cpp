@@ -2822,9 +2822,9 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IsFile(glf::fs2::FileSystem::
 // Function: glf::fs2::FileSystem::FileSize  (binary VA: 0xc9cd10)
 // Original: glf::fs2::FileSystem::FileSize
 // ----------------------------------------------------------------------------
-int glf::fs2::FileSystem::FileSize(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2)
+int64_t glf::fs2::FileSystem::FileSize(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2)
 {
-  int v2;
+  int64_t v2;
   typedef glf::RefCounted::Self *_g4_t_v4;
   typedef uint8_t _g4_t_v5[12];
   typedef int _g4_t_v6;
@@ -2846,7 +2846,7 @@ int glf::fs2::FileSystem::FileSize(glf::fs2::FileSystem::Self *self, const glf::
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 72u);
 
   glf::fs2::FileSystem::GetStatus((glf::fs2::FileSystem::Self *)v5, self, a2);
-  v2 = v6;
+  v2 = *reinterpret_cast<int64_t *>(_g4_sf + 32u);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v8);
   if ( v7 != nullptr )
     glf::intrusive_ptr_release(v7, v4);
@@ -3109,11 +3109,11 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::ResolveFromSearchPaths(glf::f
 // Function: glf::fs2::BaseStatus::ConvertTime  (binary VA: 0xc9dd10)
 // Original: glf::fs2::BaseStatus::ConvertTime
 // ----------------------------------------------------------------------------
-int glf::fs2::BaseStatus::ConvertTime(int64_t a1, int a2, int a3)
+int64_t glf::fs2::BaseStatus::ConvertTime(int64_t a1, int a2, int a3)
 {
   int v3;
   int v4;
-  int v5;
+  int64_t v5;
 
   v3 = a2;
   v4 = a3;
@@ -3127,11 +3127,11 @@ int glf::fs2::BaseStatus::ConvertTime(int64_t a1, int a2, int a3)
     if ( v3 == 1 )
     {
       if ( v4 == 2 )
-        return (uint32_t)(uintptr_t)(((uint8_t *)(uintptr_t)0x989680u)) * a1 - 717324288;
+        return a1 * 10000000LL + 116444736000000000LL;
     }
     else if ( v3 == 2 && v4 == 1 )
     {
-      return a1 / (unsigned int)(uintptr_t)(((uint8_t *)(uintptr_t)0x989680u)) + 1240428288;
+      return a1 / 10000000LL - 11644473600LL;
     }
   }
   return v5;
