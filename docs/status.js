@@ -22,13 +22,13 @@ window.STATUS = {
   // One-line headline shown in the big Metro tile at the top.
   headline: {
     phase: "Phase 1: ARM32 on-device bring-up (live 3D gameplay)",
-    summary: "14,564 functions and 910 vtable thunks are recovered from the x86 binary. The ARM32 build boots cleanly with 0 crashes and 0 unmapped call targets through the main menu, Gyro popup (YES/NO), full RGB 3D Las Vegas intro cutscene, aerial GANGSTAR VEGAS title card, and into live 3D Mission 1 MMA octagon gameplay (upright skeletal animation, interactive HUD, 60s+ 0 crashes). Next up: wiring remaining animation/culler vslots and advancing through Mission 1 into open-world Las Vegas."
+    summary: "14,576 functions and 910 vtable thunks are recovered from the x86 binary. The ARM32 build boots cleanly with 0 crashes and 0 unmapped call targets through the main menu, Gyro popup, full RGB 3D Las Vegas intro cutscene, and live 3D Mission 1 MMA octagon gameplay (active opponent boxing AI chasing/circling, dynamic brawling camera, live virtual joystick deflection, 60s+ 0 crashes). OpenSL ES audio double-buffering & ReverbHQC shift bugs are also fixed. Next up: fixing Jason's post-spawn auto-walk & cage-corner clipping to finish Mission 1 into open-world Vegas."
   },
 
   // Quick-fact Metro tiles under the headline.
   stats: [
     { label: "Translation units",   value: "1,562" },
-    { label: "Recovered functions", value: "14,564" },
+    { label: "Recovered functions", value: "14,576" },
     { label: "Loading steps",       value: "32 / 32" },
     { label: "Main loop",           value: "30 FPS" },
     { label: "Crashes / unmapped",  value: "0 / 0" },
@@ -44,14 +44,14 @@ window.STATUS = {
     { name: "Main loop & timing",      percent: 95,  note: "Stable 30 FPS with 64-bit timers and 0 crashes / 0 unmapped targets across boot, menu, intro cutscene, and 60s+ live 3D octagon gameplay" },
     { name: "Renderer (Glitch/GLES2)", percent: 95,  note: "Full RGB 3D Las Vegas intro (lighting, shadows, traffic, Fremont St canopy, helicopter), aerial title card, and live 3D MMA octagon arena render cleanly" },
     { name: "UI (GameSWF)",            percent: 90,  note: "Main menu, Gyro popup (YES/NO), Hospital Bill (3,901 G), live gameplay HUD (joystick, Punch icon, tutorial prompt, subtitles), world map, and Video Poker render cleanly; 0 reverse REPLACE SWF errors" },
-    { name: "Touch & input",           percent: 90,  note: "Menu navigation, Gyro/Hospital Bill dialogs, cutscene skip, New Game, map, minigames, and 3D camera input work" },
-    { name: "Game logic & world",      percent: 82,  note: "Full Mission 1 intro cutscene and live 3D MMA octagon gameplay (upright Jason & opponent skeletons, dynamic camera, HUD, subtitles) run 60s+ with 0 crashes and 0 unmapped targets; next up: Mission 1 fight into open-world Vegas" },
-    { name: "Audio (Vox)",             percent: 70,  note: "OpenSL ES output, VoxSoundPackXML, PriorityBank, volume preferences, and MPC8 SV8 music streaming work; audio distortion still under investigation" },
+    { name: "Touch & input",           percent: 93,  note: "Menu navigation, dialogs, cutscene skip, live virtual joystick deflection, Punch HUD button, map, minigames, and 3D camera input work" },
+    { name: "Game logic & world",      percent: 85,  note: "Full Mission 1 intro cutscene and live 3D MMA octagon gameplay (active opponent MMA boxing AI chasing/circling, dynamic brawling camera, live joystick & HUD) run 60s+ with 0 crashes and 0 unmapped targets; fixing post-spawn auto-walk & cage-corner clipping" },
+    { name: "Audio (Vox)",             percent: 85,  note: "OpenSL ES double-buffer ping-pong fix (Android 17 882-frame chunk-scrambling root cause), ReverbHQC signed shifts, Biquad float reads, and MPC8 SV8 music streaming landed (pending ears-on listen)" },
     { name: "Online (Gaia/WebTools)",  percent: 25,  note: "Calls return safely; Glotv3 OOM spin fixed; original servers are offline" }
   ],
 
   milestones: [
-    { name: "Decompile & recover source", status: "done",     note: "1,562 core C/C++ translation units (1,581 with JNI) plus 14,564 x86-recovered functions and 910 thunks" },
+    { name: "Decompile & recover source", status: "done",     note: "1,562 core C/C++ translation units (1,581 with JNI) plus 14,576 x86-recovered functions and 910 thunks" },
     { name: "Build for Android ARM32",    status: "done",     note: "Clean --no-undefined link, 16 KB aligned, packages & signs APK" },
     { name: "Boot on device",             status: "done",     note: "Native library loads, mounts OBB, and runs with 0 crashes and 0 unmapped call targets" },
     { name: "Loading sequence",           status: "done",     note: "All 32 loading steps complete (CRM, XML, fonts, textures)" },
@@ -61,20 +61,22 @@ window.STATUS = {
     { name: "Touch input",                status: "done",     note: "Full menu/dialog touch navigation, cutscene skip, virtual keyboard, and 3D camera input work" },
     { name: "Menus & frontend",           status: "done",     note: "Age gate, main menu, Gyro popup, Continue/New Game, world map, and Hospital Bill/pause menus work" },
     { name: "3D world rendering",         status: "progress", percent: 95, note: "Full RGB 3D Las Vegas intro, aerial title card, and live 3D Mission 1 MMA octagon arena (crowd, cage, lighting, upright skinned characters) render cleanly" },
-    { name: "Gameplay",                   status: "progress", percent: 80, note: "Live 3D Mission 1 MMA octagon gameplay runs 60s+ with 0 crashes, upright skeletal animation, and HUD/subtitles; next up: combat progression into open-world Vegas" },
-    { name: "Audio",                      status: "progress", percent: 70, note: "Vox + OpenSL ES + MPC8 SV8 music and volume preferences run on hardware; investigating audio distortion and gameplay SFX/radio" },
+    { name: "Gameplay",                   status: "progress", percent: 85, note: "Live 3D Mission 1 MMA octagon gameplay runs 60s+ with 0 crashes, active opponent boxing AI chasing/circling, dynamic camera, and live joystick/HUD; fixing post-spawn auto-walk & cage-corner clipping to finish Mission 1" },
+    { name: "Audio",                      status: "progress", percent: 85, note: "Fixed OpenSL ES single-buffer chunk scrambling on Android 17, ReverbHQC unsigned shifts, Biquad float reads, and MPC7 HuffSCFI compare (pending ears-on verification on hardware)" },
     { name: "Online services",            status: "todo",     note: "Original servers are shut down; Glotv3 OOM spin fixed and calls safely stubbed" }
   ],
 
   // Current blockers holding back the next milestone.
   blockers: [
-    "Mission 1 combat & open-world progression: wiring remaining unmapped/mismapped animation and culler vslots (e.g., IParametricController::updateBlenderWeights 0xd7a150) and advancing past the octagon fight into open-world Las Vegas.",
-    "Audio distortion is still under investigation.",
+    "Mission 1 octagon movement bugs: Jason auto-walks NE after Cutscene #1 skip and clips into/outside the NE cage post on SW joystick swipe; tracing root cause and sweeping for any remaining scrambled-arg functions like sub_9D30B0.",
+    "Audio distortion fixes (OpenSL ES ping-pong buffer + ReverbHQC signed shifts) landed in Group 11L and need ears-on hardware listen to confirm clean playback.",
     "Minor visual note: 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)."
   ],
 
   // Newest entries first.
   log: [
+    { date: "2026-12-28", text: "Unlocked active MMA opponent boxing AI, chasing/circling, dynamic brawling camera, and live virtual joystick movement (Group 11M, Phone Tests 310 & 311, commit af415d75: 0 crashes, 0 unmapped call targets)! Fixed 13 of 14 scrambled sub_97C4D0 animation-graph slot args (and heap OOB writes) in sub_9D30B0 (TU17), fixed sub_97CF30 passing constant 0 instead of loop index v5 to getAnimatorNode, recovered 12 missing/mismapped VAs via tools/recover (0xd7a150 IParametricController::updateBlenderWeights, CAnimationTrackEx::getValue/applyValue 0xd661e0/0xd66460, CTriangle3DTree 0xf5c8c0/0xf5b1d0, 0x9010a0/0x902970, CCachedSceneGraphCuller 0xeb0660/0xeb0700/0xeb0220, gaia callback 0x576d30, and hkcdPlanarSolid static init 0x15b6cb0 -> 14,576 recovered functions), wired 0x15b6ac0/0x15b6ad0 nop;ret callbacks, and fixed hkpCollisionAgent::Destroy and sub_58E1B0 forwarders." },
+    { date: "2026-12-28", text: "Root-caused & fixed Android 17 audio distortion plus Havok narrowphase NaN and all remaining _mm_loadh_ps zeroing bugs (Group 11L, Phone Test 309, commit 1c3b97d8: 0 crashes, 0 unmapped targets): fixed vox::DriverAndroid::DoCallbackOSL allocating a single 4096B buffer and enqueuing the same pointer into both OpenSL ES queue slots (causing 882-frame Android 17 AudioTrack bursts to scramble every chunk at ~43 Hz), fixed 6+ unsigned lsrs #12 shifts in vox::ReverbHQC::Update (0 lsrs left in ARM32 disassembly), 4 *(double*) reads of 4-byte floats in FillBufferMono16Biquad, and MPC7 mpc_table_HuffSCFI compare; fixed 80-bit long double overflow to -NaN in g4r_1aa6720 (hkcdGskBase::handlePenetration); fixed all 36 remaining _mm_loadh_ps(__m128{}, ...) sites across CameraParameters and triangle3d<float> _M_fill_insert (0 left in repo) plus 2 ARM32 stack-arg _mm_loadh_ps(&a4) bugs in sub_8EC900/sub_8ECA10; fixed dropped this in sub_9B9E50 and UB __FPREM__ guard in sub_9D78D0; and exported/wired g4_findKeyFrameNoEx_{u8,u16,i32}." },
     { date: "2026-12-28", text: "Entered live 3D Mission 1 MMA octagon gameplay with upright skeletal animation and 0 crashes over 60s (Group 11K, Phone Test 308, commit e2bbfd92)! Restored ActorGameObjectTeleport::Update (sub_C2B3D0, 0xc2b3d0) in TU39 (had been mis-trampolined to 0xc2b300), clearing the post-Cutscene #1 FadeManager black screen; fixed a comma-operator typo in Player::Update (sub_8F2700, TU16) that wrote literal 1 into *(Player + 5484) and crashed in sub_732C30 12s into the octagon; fixed quaternion::slerp (sub_A04410, TU17) _mm_loadh_ps(__m128{}, ...) and 12-byte x86 long double copies (restoring upright Jason and opponent skeletons); applied the same verified fixes to sub_689490 (TU06) and sub_B95420 (TU20) (0 remaining 12-byte long double copy bugs in the repo); upgraded g4r_68a2b0 vtable +44 to double for ARM32 softfp; fixed Pattern-1 dropped st(0) vcalls; and wired 0x6baa50 and Boost sp_counted destroy vslots in RelocatedDataInit." },
     { date: "2026-12-28", text: "Eliminated the post-Cutscene #1 instant fall death (Group 11J, Phone Test 305, commit 01494eb0): fixed g4r_68a2b0 (0x68a2b0) discarding float dt from vtable +44 and dividing 1.0/0.0 (+INF) into hkpMotion::setLinearVelocity, which had been ejecting Jason past the +-5000m broadphase border to Z=+1500m for a 30.5s fatal fall. Also fixed custom hkStreamReader dropped-this and 4-byte hkResult stores, sub_666980 uninitialized heap guard, nativeGetPhoneCPUFreq JNI float return cast, hkpBoxBoxCollisionDetection::tryToAddPointOnEdge 1-byte this truncation, odd-offset int64_t AAPCS shifts in sub_9DCD00 and hkMoppObbVirtualMachine_queryObb, 7 plain-C++ _mm_loadh_ps local loads, and RelocatedDataInit overload mapping for CBatchStreamingModule::addObjects (0xcdb170). Jason now survives 100s+ past Cutscene #1 with 0 crashes and 0 unmapped call targets; next up is clearing the post-Cutscene #1 FadeManager black screen." },
     { date: "2026-12-28", text: "Completed ABI & codegen sweep (Groups 10B and 11A–11I) and verified on Xperia 1 III (Tests 303 & 304, commit 25949457): 0 crashes, 0 unmapped call targets, and 0 reverse REPLACE SWF errors. Fixed 1-arg _mm_loadh_ps low-half zeroing (restoring full RGB 3D Las Vegas intro cutscene colors, lighting, shadows, traffic, Fremont Street canopy, helicopter, and aerial GANGSTAR VEGAS title card), gameswf string formatting and findPreviousReplaceOrAddTag (restoring Gyro YES/NO labels and Hospital Bill 3,901 G fee text), ARM32 va_list extraction (g4_va_cast) and profile%d.gs4 formatters, 64 cot_helper float-to-int truncations in Recovered C and recover_emit.py, remaining 64-bit returns (Havok, Ogg/Theora, timers, FilePosix, JNI), GPR/SSE regparm drops, phantom-parameter/sret crashes, and narrow-parameter vtable hazards." },
