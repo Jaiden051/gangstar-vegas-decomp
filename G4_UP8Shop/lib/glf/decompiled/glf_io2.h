@@ -100,13 +100,13 @@
 // [0xcc0420] (180 bytes) glf::io2::FilePosix::MapV(long long,long long,glf::io2::FileDevice::MapMode)
 // void *glf::io2::FilePosix::MapV(glf::io2::FilePosix *a1, __off_t offset, int a3, size_t len);
 // [0xcc04e0] (122 bytes) glf::io2::FilePosix::GetSize(void)const
-// int64_t glf::io2::FilePosix::GetSize(struct stat this);
+// int64_t glf::io2::FilePosix::GetSize(glf::io2::FilePosix *this);
 // [0xcc0560] (133 bytes) glf::io2::FilePosix::Tell(void)
 // int64_t glf::io2::FilePosix::Tell(glf::io2::FilePosix *this);
 // [0xcc05f0] (148 bytes) glf::io2::FilePosix::Write(void const*,long long)
-// ssize_t glf::io2::FilePosix::Write(glf::io2::FilePosix *this, void *buf, int64_t n);
+// int64_t glf::io2::FilePosix::Write(glf::io2::FilePosix *this, void *buf, int64_t n);
 // [0xcc0690] (148 bytes) glf::io2::FilePosix::Read(void *,long long)
-// ssize_t glf::io2::FilePosix::Read(glf::io2::FilePosix *this, void *buf, int64_t nbytes);
+// int64_t glf::io2::FilePosix::Read(glf::io2::FilePosix *this, void *buf, int64_t nbytes);
 // [0xcc0730] (146 bytes) glf::io2::FilePosix::Seek(long long,glf::io2::Device::SeekDir)
 // int glf::io2::FilePosix::Seek(glf::io2::FilePosix *a1, __off_t offset, int a3, int a4);
 // [0xcc07d0] (260 bytes) glf::io2::FilePosix::Close(void)

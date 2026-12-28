@@ -25101,10 +25101,10 @@ namespace glf {
       int Construct(glf::io2::FileDevice::Self *a1, int *a2, glf::fs2::Path::Self *a3, int a4, int a5);
       int IsOpenAndUsable(glf::io2::FilePosix::Self *self);
       void * MapV(glf::io2::FilePosix::Self *a1, __off_t offset, int a3, size_t len);
-      int64_t GetSize(struct stat self);
+      int64_t GetSize(glf::io2::FilePosix::Self *self);
       int64_t Tell(glf::io2::FilePosix::Self *self);
-      ssize_t Write(glf::io2::FilePosix::Self *self, void *buf, int64_t n);
-      ssize_t Read(glf::io2::FilePosix::Self *self, void *buf, int64_t nbytes);
+      int64_t Write(glf::io2::FilePosix::Self *self, void *buf, int64_t n);
+      int64_t Read(glf::io2::FilePosix::Self *self, void *buf, int64_t nbytes);
       int Seek(glf::io2::FilePosix::Self *a1, __off_t offset, int a3, int a4);
       int Close(glf::io2::FilePosix::Self *self);
       void Destroy(glf::io2::FilePosix::Self *self);
@@ -25774,7 +25774,7 @@ namespace glitch {
     } // namespace CColladaFactory
     namespace CColladaFactoryWrapperBase {
       void Destroy(glitch::collada::CColladaFactoryWrapperBase::Self *self);
-      glitch::collada::CColladaFactoryWrapperBase::Self * createAnimator(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2);
+      glitch::collada::CColladaFactoryWrapperBase::Self * createAnimator(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, int a3);
       int createLight(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
       int useImageIDAsTextureHashName(int a1, int a2, int a3);
       int createImage(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
@@ -25807,7 +25807,7 @@ namespace glitch {
       int createMeshNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
       int createSkinNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
       int createModularSkinNode(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-      glitch::collada::CColladaFactoryWrapperBase::Self * createScene(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2);
+      glitch::collada::CColladaFactoryWrapperBase::Self * createScene(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, int a3);
       int createSkin(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
       int createLodSelector(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
       int createModularSkin(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
@@ -30323,7 +30323,7 @@ namespace glitch {
       glitch::video::CMaterial::Self ** allocate(glitch::video::CMaterial::Self **a1, volatile int32_t **a2, glitch::core::detail::SSharedStringHeapEntry::SData::Self *a3, int a4, void *a5, int a6, int a7);
       glitch::video::CMaterial::Self ** allocate(glitch::video::CMaterial::Self **a1, volatile int32_t **a2, glitch::core::detail::SSharedStringHeapEntry::SData::Self *a3, char a4);
       glitch::video::CMaterial::Self ** clone(glitch::video::CMaterial::Self **self, const char *a2, glitch::core::detail::SSharedStringHeapEntry::SData::Self *a3);
-      int getHashCode(glitch::video::CMaterial::Self *self, uint8_t a2);
+      uint64_t getHashCode(glitch::video::CMaterial::Self *self, uint8_t a2);
     } // namespace CMaterial
     namespace CMaterialRenderer {
       int getTechniqueID(glitch::video::CMaterialRenderer::Self *self, const glitch::core::SSharedString::Self *a2);
@@ -34973,7 +34973,7 @@ namespace hkDebugDisplayProcess {
   hkDebugDisplayProcess::Self * displayText(hkDebugDisplayProcess::Self *self, const char *a2, unsigned int a3, int a4, int a5);
   hkDebugDisplayProcess::Self * display3dText(hkDebugDisplayProcess::Self *self, const char *a2, const hkVector4f::Self *a3, unsigned int a4, int a5, int a6);
   hkDebugDisplayProcess::Self * displayAnnotation(hkDebugDisplayProcess::Self *self, const char *a2, int a3, int a4);
-  hkDebugDisplayProcess::Self * sendMemStatsDump(hkDebugDisplayProcess::Self *self, const char *a2, int a3);
+  hkDebugDisplayProcess::Self * sendMemStatsDump(hkDebugDisplayProcess::Self *self, const char *a2, int a3, int a4);
   hkDebugDisplayProcess::Self * holdImmediate(hkDebugDisplayProcess::Self *self, int a2);
   void Destroy(hkDebugDisplayProcess::Self *self);
   void Destroy_ea18eb420(hkDebugDisplayProcess::Self *self);
@@ -46478,7 +46478,7 @@ namespace savemanager {
     int GetFreeSpaceAvailableOnSeshat(savemanager::SaveGameManager::Self *self, int *a2, int *a3, int *a4);
     void Destroy(savemanager::SaveGameManager::Self *self);
     void Release();
-    int GetSaveFilePath(int a1);
+    int GetSaveFilePath(int a1, void (***a2)(int *), int a3);
     char * ResetCloud(savemanager::SaveGameManager::Self *self);
     int UploadSaveToCloud(savemanager::SaveGameManager::Self *self, savemanager::CloudSave::Self *a2);
     void * GetCloudSaves(glwebtools::Thread::Self **a1, int *a2, int a3, char a4, void *a5, void *a6);
@@ -63063,7 +63063,7 @@ void nullsub_333();
 uint32_t * sub_8ADA90(uint32_t *a1, uint32_t *a2);
 int sub_8ADAD0(int a1);
 int sub_8ADAF0(int a1);
-int sub_8ADB10(int a1, int a2);
+int sub_8ADB10(int a1, int a2, int a3);
 int sub_8ADB50(int a1);
 int sub_8ADB70(int a1, int a2, int a3);
 int sub_8ADB90(int a1);
@@ -63310,7 +63310,7 @@ int sub_8B3490(int a1);
 int sub_8B3570(glitch::video::CMaterialRenderer::Self *a1, glitch::core::detail::SSharedStringHeapEntry::SData::Self *a2);
 int sub_8B35E0(glitch::video::CMaterial::Self *a1, uint8_t a2);
 int sub_8B36E0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMaterialRenderer::Self **a2);
-int sub_8B3940(glitch::video::CMaterialRenderer::Self **a1);
+uint64_t sub_8B3940(glitch::video::CMaterialRenderer::Self **a1);
 char sub_8B3AD0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMaterialRenderer::Self **a2);
 float * sub_8B3E70(float *a1, float *a2);
 int sub_8B3F60(int a1, int a2, int a3, int a4);
@@ -77438,7 +77438,6 @@ int sub_71CFF0(...);
 int sub_71FE50(...);
 int sub_72D1A0(...);
 int sub_7307B0(...);
-int sub_731130(...);
 int sub_7340C0(...);
 int sub_734190(...);
 int sub_734280(...);
@@ -77450,7 +77449,7 @@ int sub_740580(...);
 int sub_743580(...);
 int sub_743610(...);
 int sub_744010(...);
-int sub_745200(...);
+int (**sub_745200(long double a1, int a2))(int);
 int sub_758640(...);
 int sub_75A540(...);
 int sub_766D90(...);
@@ -93165,7 +93164,7 @@ namespace gameswf { namespace VideoStreamDefinition {
   template <typename A1, typename A2, typename A3, typename A4> inline int read(A1 a1, A2 a2, A3 a3, A4) { return gameswf::VideoStreamDefinition::read(g4_arg_cast<gameswf::VideoStreamDefinition::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3)); }
 } }
 namespace gameswf { namespace button_character_definition {
-  template <typename A1, typename A2, typename A3, typename A4> inline char read(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::button_character_definition::read(0.0L, g4_arg_cast<__m128>(a1), g4_arg_cast<gameswf::button_character_definition::Self *>(a2), g4_arg_cast<gameswf::Stream::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(0)); }
+  template <typename A1, typename A2, typename A3, typename A4> inline char read(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::button_character_definition::read(0.0L, _mm_setzero_ps(), g4_arg_cast<gameswf::button_character_definition::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(a4)); }
 } }
 namespace gameswf { namespace button_character_instance {
   int getRoot(Self *self);
@@ -94189,7 +94188,7 @@ namespace gaia { namespace Gaia_Olympus {
 namespace gaia { namespace UserProfile {
   template <typename A1, typename A2, typename A3, typename A4> inline int DeleteCustomFields(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::UserProfile::DeleteCustomFields(0.0L, g4_arg_cast<gaia::UserProfile::Self *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4> inline unsigned int DeleteProfile(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::UserProfile::DeleteProfile(0.0L, g4_arg_cast<gaia::UserProfile::Self *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int SetProfileField(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::UserProfile::SetProfileField(g4_arg_cast<int>(a1), g4_arg_cast<long double>(a2), g4_arg_cast<gaia::UserProfile::Self *>(a3), g4_arg_cast<Json::Value::Self *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<char>(a6), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int SetProfileField(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::UserProfile::SetProfileField(0, 0.0L, g4_arg_cast<gaia::UserProfile::Self *>(a1), g4_arg_cast<Json::Value::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 } }
 namespace gameswf { namespace AS3Engine {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::AS3Engine::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value)), int>::type = 0> inline int getModel3DEvent(A1 a1, A2 a2) { return gameswf::AS3Engine::getModel3DEvent(g4_arg_cast<gameswf::AS3Engine::Self *>(a1), g4_arg_cast<gameswf::Self **>(a2)); }
@@ -96157,7 +96156,7 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::v
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline void sub_8B1790(A1 a1, A2 a2) { ::sub_8B1790(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t *>::value)), int>::type = 0> inline volatile int32_t * sub_8B1B00(A1 a1) { return ::sub_8B1B00(g4_arg_cast<volatile int32_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialRenderer::Self *>::value && g4_can_pass<A2, glitch::core::detail::SSharedStringHeapEntry::SData::Self *>::value)), int>::type = 0> inline int sub_8B3570(A1 a1, A2 a2) { return ::sub_8B3570(g4_arg_cast<glitch::video::CMaterialRenderer::Self *>(a1), g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self *>(a2)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialRenderer::Self **>::value)), int>::type = 0> inline int sub_8B3940(A1 a1) { return ::sub_8B3940(g4_arg_cast<glitch::video::CMaterialRenderer::Self **>(a1)); }
+template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialRenderer::Self **>::value)), int>::type = 0> inline uint64_t sub_8B3940(A1 a1) { return ::sub_8B3940(g4_arg_cast<glitch::video::CMaterialRenderer::Self **>(a1)); }
 template <typename A1> inline float * sub_8B3E70(A1 a1) { return ::sub_8B3E70(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(0)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline uint32_t * sub_8B4140(A1 a1) { return ::sub_8B4140(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int sub_8B4A30(A1 a1, A2 a2) { return ::sub_8B4A30(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -103053,7 +103052,7 @@ namespace glitch { namespace scene { namespace CStreamingSceneNode {
   int onAnimate(Self *self);
 } } }
 namespace glitch { namespace scene { namespace CTerrainSceneNode {
-  Self *getMaterial( Self *self, unsigned int a2);
+  Self *getMaterial( Self *self, unsigned int a2, int a3);
   int getMaterialCount(Self *self);
   char *getScale(Self *self);
   char *getRotation(Self *self);

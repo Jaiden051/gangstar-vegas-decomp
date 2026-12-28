@@ -2894,9 +2894,9 @@ void savemanager::SaveGameManager::Release()
 // Function: savemanager::SaveGameManager::GetSaveFilePath  (binary VA: 0x13839d0)
 // Original: savemanager::SaveGameManager::GetSaveFilePath
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::GetSaveFilePath(int a1)
+int savemanager::SaveGameManager::GetSaveFilePath(int a1, void (***a2)(int *), int a3)
 {
-  savemanager::IStorageWrapper::GetFileWithPath(a1);
+  savemanager::IStorageWrapper::GetFileWithPath(a1, a2, a3);
   return a1;
 }
 

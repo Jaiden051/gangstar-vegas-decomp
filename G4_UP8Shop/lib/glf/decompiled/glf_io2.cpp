@@ -796,80 +796,16 @@ void * glf::io2::FilePosix::MapV(glf::io2::FilePosix::Self *a1, __off_t offset, 
 // Function: glf::io2::FilePosix::GetSize  (binary VA: 0xcc04e0)
 // Original: glf::io2::FilePosix::GetSize
 // ----------------------------------------------------------------------------
-int64_t glf::io2::FilePosix::GetSize(struct stat self)
+int64_t glf::io2::FilePosix::GetSize(glf::io2::FilePosix::Self *self)
 {
-  int *st_dev;
-  bool v2;
-  int64_t result; // rax
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-
-  st_dev = (int *)self.st_dev;
-  v2 = (*(uint8_t (**)(uint32_t, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(*(uint32_t *)LODWORD(self.st_dev) + 84))(
-         self.st_dev,
-         v4,
-         v5,
-         v6,
-         v7,
-         v8,
-         v9,
-         v10,
-         v11,
-         v12,
-         v13,
-         v14,
-         v15,
-         v16,
-         v17,
-         v18,
-         v19,
-         v20,
-         v21,
-         v22,
-         v23,
-         v24,
-         v25,
-         v26,
-         v27,
-         v28,
-         v29,
-         v30) == 0;
-  result = -1;
-  if ( !v2 )
-  {
-    if ( (uint8_t)glf::io2::FilePosix::IsOpenAndUsable((glf::io2::FilePosix::Self *)st_dev) == 0 )
-      glf::io2::File::Awaken((glf::io2::File::Self *)st_dev);
-    v2 = fstat(st_dev[16], &self) == 0;
-    result = -1;
-    if ( v2 )
-      return *(uint64_t *)&self.st_size;
-  }
-  return result;
+  if ( G4_VCALL<uint8_t>(self, 84) == 0 )
+    return -1;
+  if ( (uint8_t)glf::io2::FilePosix::IsOpenAndUsable(self) == 0 )
+    glf::io2::File::Awaken((glf::io2::File::Self *)self);
+  struct stat st;
+  if ( fstat(*((int *)self + 16), &st) != 0 )
+    return -1;
+  return (int64_t)st.st_size;
 }
 
 // ----------------------------------------------------------------------------
@@ -897,10 +833,10 @@ int64_t glf::io2::FilePosix::Tell(glf::io2::FilePosix::Self *self)
 // Function: glf::io2::FilePosix::Write  (binary VA: 0xcc05f0)
 // Original: glf::io2::FilePosix::Write
 // ----------------------------------------------------------------------------
-ssize_t glf::io2::FilePosix::Write(glf::io2::FilePosix::Self *self, void *buf, int64_t n)
+int64_t glf::io2::FilePosix::Write(glf::io2::FilePosix::Self *self, void *buf, int64_t n)
 {
   bool v3;
-  ssize_t result;
+  int64_t result;
 
   v3 = G4_VCALL<uint8_t>(self, 84) == 0;
   result = -1;
@@ -919,10 +855,10 @@ ssize_t glf::io2::FilePosix::Write(glf::io2::FilePosix::Self *self, void *buf, i
 // Function: glf::io2::FilePosix::Read  (binary VA: 0xcc0690)
 // Original: glf::io2::FilePosix::Read
 // ----------------------------------------------------------------------------
-ssize_t glf::io2::FilePosix::Read(glf::io2::FilePosix::Self *self, void *buf, int64_t nbytes)
+int64_t glf::io2::FilePosix::Read(glf::io2::FilePosix::Self *self, void *buf, int64_t nbytes)
 {
   bool v3;
-  ssize_t result;
+  int64_t result;
 
   v3 = G4_VCALL<uint8_t>(self, 84) == 0;
   result = -1;

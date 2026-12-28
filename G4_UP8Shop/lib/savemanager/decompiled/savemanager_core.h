@@ -102,7 +102,7 @@
 // [0x1383980] (78 bytes) savemanager::SaveGameManager::Release(void)
 // void savemanager::SaveGameManager::Release();
 // [0x13839d0] (72 bytes) savemanager::SaveGameManager::GetSaveFilePath(std::string const&)
-// int savemanager::SaveGameManager::GetSaveFilePath(int a1);
+// int savemanager::SaveGameManager::GetSaveFilePath(int a1, void (***a2)(int *), int a3);
 // [0x1383a20] (1651 bytes) savemanager::SaveGameManager::ResetCloud(void)
 // char *savemanager::SaveGameManager::ResetCloud(savemanager::SaveGameManager *this);
 // [0x13840a0] (3943 bytes) savemanager::SaveGameManager::UploadSaveToCloud(savemanager::CloudSave *)

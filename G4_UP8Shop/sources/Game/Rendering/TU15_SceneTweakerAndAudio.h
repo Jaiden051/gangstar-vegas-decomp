@@ -1712,7 +1712,7 @@
 // [0x8adaf0] (27 bytes) sub_8ADAF0
 // int sub_8ADAF0(int a1);
 // [0x8adb10] (52 bytes) sub_8ADB10
-// int sub_8ADB10(int a1, int a2);
+// int sub_8ADB10(int a1, int a2, int a3);
 // [0x8adb50] (27 bytes) sub_8ADB50
 // int sub_8ADB50(int a1);
 // [0x8adb70] (17 bytes) sub_8ADB70
@@ -2236,7 +2236,7 @@
 // [0x8b36e0] (598 bytes) sub_8B36E0
 // int sub_8B36E0(glitch::video::CMaterialRenderer **a1, glitch::video::CMaterialRenderer **a2);
 // [0x8b3940] (393 bytes) sub_8B3940
-// int sub_8B3940(glitch::video::CMaterialRenderer **a1);
+// uint64_t sub_8B3940(glitch::video::CMaterialRenderer **a1);
 // [0x8b3ad0] (917 bytes) sub_8B3AD0
 // char sub_8B3AD0(glitch::video::CMaterialRenderer **a1, glitch::video::CMaterialRenderer **a2);
 // [0x8b3e70] (237 bytes) sub_8B3E70

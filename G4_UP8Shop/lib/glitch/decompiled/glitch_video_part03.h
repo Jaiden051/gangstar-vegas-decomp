@@ -690,7 +690,7 @@
 // [0xe97640] (411 bytes) unsigned int * glitch::video::CPrimitiveStream::unpackTriangles<unsigned int>(unsigned int,unsigned int *,unsigned int)const
 // char *glitch::video::CPrimitiveStream::unpackTriangles<unsigned int>( glitch::video::CPrimitiveStream *this, unsigned int a2, char *a3, unsigned int a4);
 // [0xefe030] (377 bytes) glitch::video::CMaterial::getHashCode(unsigned char)const
-// int glitch::video::CMaterial::getHashCode(glitch::video::CMaterial *this, uint8_t a2);
+// uint64_t glitch::video::CMaterial::getHashCode(glitch::video::CMaterial *this, uint8_t a2);
 // [0xf79050] (121 bytes) glitch::video::CPrimitiveStream::operator=(glitch::video::CPrimitiveStream const&)
 // glitch::video::CPrimitiveStream *glitch::video::CPrimitiveStream::operator=( volatile int32_t **this, volatile int32_t **a2);
 // [0xf7a120] (139 bytes) bool glitch::video::getMaterialParameter<glitch::core::vector2d<float>>(glitch::video::CMaterial const*,unsigned short,glitch::core::vector2d<float> &)

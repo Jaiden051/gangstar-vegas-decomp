@@ -35935,9 +35935,9 @@ int sub_8ADAF0(int a1)
 // Function: sub_8ADB10  (binary VA: 0x8adb10)
 // Original: sub_8ADB10
 // ----------------------------------------------------------------------------
-int sub_8ADB10(int a1, int a2)
+int sub_8ADB10(int a1, int a2, int a3)
 {
-  (*(void (**)(int, int, int))(**(uint32_t **)(a2 + 260) + 24))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 260)), (int)(uintptr_t)(a3));
+  (*(void (**)(int, int, int))(**(uint32_t **)(a2 + 260) + 24))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 260)), a3);
   return a1;
 }
 
@@ -40808,7 +40808,7 @@ int sub_8B36E0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMate
 // Function: sub_8B3940  (binary VA: 0x8b3940)
 // Original: sub_8B3940
 // ----------------------------------------------------------------------------
-int sub_8B3940(glitch::video::CMaterialRenderer::Self **a1)
+uint64_t sub_8B3940(glitch::video::CMaterialRenderer::Self **a1)
 {
   uint8_t Technique;
   int v2;
@@ -40880,7 +40880,7 @@ int sub_8B3940(glitch::video::CMaterialRenderer::Self **a1)
     v5 = 4 * v2;
     LOWORD(v7) = v13;
   }
-  return (*(uint32_t *)(*((uint32_t *)v4 + 10) + v5) << 16) | (uint16_t)v7;
+  return ((uint64_t)*(uint32_t *)(*((uint32_t *)v4 + 10) + v5) << 16) | (uint16_t)v7;
 }
 
 // ----------------------------------------------------------------------------

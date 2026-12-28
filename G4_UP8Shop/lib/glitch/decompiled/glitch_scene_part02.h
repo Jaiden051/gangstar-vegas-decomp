@@ -262,7 +262,7 @@
 // [0xf1be10] (14 bytes) glitch::scene::CStreamingSceneNode::getBoundingBox(void)const
 // char *glitch::scene::CStreamingSceneNode::getBoundingBox(glitch::scene::CStreamingSceneNode *this);
 // [0xf1be20] (52 bytes) glitch::scene::CTerrainSceneNode::getMaterial(unsigned int)const
-// glitch::scene::CTerrainSceneNode *glitch::scene::CTerrainSceneNode::getMaterial( glitch::scene::CTerrainSceneNode *this, unsigned int a2);
+// glitch::scene::CTerrainSceneNode *glitch::scene::CTerrainSceneNode::getMaterial( glitch::scene::CTerrainSceneNode *this, unsigned int a2, int a3);
 // [0xf1be60] (27 bytes) glitch::scene::CTerrainSceneNode::getMaterialCount(void)const
 // int glitch::scene::CTerrainSceneNode::getMaterialCount(glitch::scene::CTerrainSceneNode *this);
 // [0xf1be80] (14 bytes) glitch::scene::CTerrainSceneNode::getScale(void)const

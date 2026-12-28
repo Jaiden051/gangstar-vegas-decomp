@@ -60,7 +60,7 @@
 // [0xcfba70] (45 bytes) glitch::collada::CColladaFactoryWrapperBase::~CColladaFactoryWrapperBase()
 // void glitch::collada::CColladaFactoryWrapperBase::~CColladaFactoryWrapperBase( glitch::collada::CColladaFactoryWrapperBase *this);
 // [0xcfbaa0] (49 bytes) glitch::collada::CColladaFactoryWrapperBase::createAnimator(glitch::collada::CColladaDatabase const&)
-// glitch::collada::CColladaFactoryWrapperBase *glitch::collada::CColladaFactoryWrapperBase::createAnimator( glitch::collada::CColladaFactoryWrapperBase *this, const glitch::collada::CColladaDatabase *a2);
+// glitch::collada::CColladaFactoryWrapperBase *glitch::collada::CColladaFactoryWrapperBase::createAnimator( glitch::collada::CColladaFactoryWrapperBase *this, const glitch::collada::CColladaDatabase *a2, int a3);
 // [0xcfbae0] (57 bytes) glitch::collada::CColladaFactoryWrapperBase::createLight(glitch::collada::CColladaDatabase const&,glitch::collada::SLight *)
 // int glitch::collada::CColladaFactoryWrapperBase::createLight(int a1, int a2);
 // [0xcfbb20] (40 bytes) glitch::collada::CColladaFactoryWrapperBase::useImageIDAsTextureHashName(glitch::collada::CColladaDatabase const&,glitch::collada::SImage *)
@@ -126,7 +126,7 @@
 // [0xcfc2b0] (68 bytes) glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode(glitch::collada::CColladaDatabase const&,boost::intrusive_ptr<glitch::collada::IMesh> const&,void *)
 // int glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode(int a1, int a2);
 // [0xcfc300] (52 bytes) glitch::collada::CColladaFactoryWrapperBase::createScene(glitch::collada::CColladaDatabase const&)
-// glitch::collada::CColladaFactoryWrapperBase *glitch::collada::CColladaFactoryWrapperBase::createScene( glitch::collada::CColladaFactoryWrapperBase *this, const glitch::collada::CColladaDatabase *a2);
+// glitch::collada::CColladaFactoryWrapperBase *glitch::collada::CColladaFactoryWrapperBase::createScene( glitch::collada::CColladaFactoryWrapperBase *this, const glitch::collada::CColladaDatabase *a2, int a3);
 // [0xcfc340] (76 bytes) glitch::collada::CColladaFactoryWrapperBase::createSkin(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SController *,glitch::collada::CRootSceneNode *)
 // int glitch::collada::CColladaFactoryWrapperBase::createSkin(int a1, int a2);
 // [0xcfc390] (68 bytes) glitch::collada::CColladaFactoryWrapperBase::createLodSelector(glitch::collada::CColladaDatabase const&,glitch::collada::SController *,glitch::collada::CRootSceneNode *)

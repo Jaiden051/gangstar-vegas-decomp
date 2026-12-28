@@ -27174,7 +27174,7 @@ int sub_99B750(long double a1, uint32_t *a2)
   v2 = a2[32];
   if ( v2 != 0 )
   {
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 52))(a2[32]);
+    a1 = G4_VCALL<long double>(v2, 52);
     v3 = a2[32];
     if ( v3 != 0 )
     {

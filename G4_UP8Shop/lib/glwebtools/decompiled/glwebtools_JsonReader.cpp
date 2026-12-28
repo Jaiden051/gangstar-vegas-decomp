@@ -732,7 +732,7 @@ int glwebtools::JsonReader::read(long double a1, glwebtools::JsonReader::Self *s
       || (uint8_t)glwebtools::Json::Value::isUInt(self) != 0
       || (uint8_t)glwebtools::Json::Value::isInt(self) != 0 )
     {
-      glwebtools::Json::Value::asDouble(self);
+      a1 = glwebtools::Json::Value::asDouble(self);
       v4 = 0;
       *a3 = a1;
     }

@@ -11883,7 +11883,7 @@ char * sub_694010(long double a1, uint32_t *a2, int a3)
       v47 = v7;
       v49 = v27;
       v54 = hkpMotion::getMass((hkpMotion::Self *)(v21 + 224));
-      v19 = a1;
+      v19 = v54;
       v55 = 4;
       hkpInertiaTensorComputer::setShapeVolumeMassProperties(
         v45,
@@ -27535,9 +27535,8 @@ int sub_6B5EC0(long double a1, int a2, uint32_t *a3)
         if ( v94 != 0 )
         {
           v74 = v54;
-          hkpMotion::getMass((hkpMotion::Self *)(v89 + 224));
+          v83 = (float)hkpMotion::getMass((hkpMotion::Self *)(v89 + 224));
           v55 = (float *)v3[5];
-          v83 = a1;
           v56 = v55[2] - *(float *)(v89 + 328);
           v57 = v55[1] - *(float *)(v89 + 324);
           v58 = *v55 - *(float *)(v89 + 320);

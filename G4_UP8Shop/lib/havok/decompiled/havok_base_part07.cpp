@@ -2723,9 +2723,9 @@ hkDebugDisplayProcess::Self * hkDebugDisplayProcess::displayAnnotation(hkDebugDi
 // Function: hkDebugDisplayProcess::sendMemStatsDump  (binary VA: 0x18eb2f0)
 // Original: hkDebugDisplayProcess::sendMemStatsDump
 // ----------------------------------------------------------------------------
-hkDebugDisplayProcess::Self * hkDebugDisplayProcess::sendMemStatsDump(hkDebugDisplayProcess::Self *self, const char *a2, int a3)
+hkDebugDisplayProcess::Self * hkDebugDisplayProcess::sendMemStatsDump(hkDebugDisplayProcess::Self *self, const char *a2, int a3, int a4)
 {
-  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**((uint32_t **)a2 + 6) + 120))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
+  (*(void (**)(hkDebugDisplayProcess::Self *, int, int, int))(**((uint32_t **)a2 + 6) + 120))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 6)), a3, a4);
   return self;
 }
 

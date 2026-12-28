@@ -186,7 +186,7 @@
 // [0x18eb2a0] (62 bytes) hkDebugDisplayProcess::displayAnnotation(char const*,int,int)
 // hkDebugDisplayProcess *hkDebugDisplayProcess::displayAnnotation( hkDebugDisplayProcess *this, const char *a2, int a3, int a4);
 // [0x18eb2f0] (55 bytes) hkDebugDisplayProcess::sendMemStatsDump(char const*,int)
-// hkDebugDisplayProcess *hkDebugDisplayProcess::sendMemStatsDump( hkDebugDisplayProcess *this, const char *a2, int a3);
+// hkDebugDisplayProcess *hkDebugDisplayProcess::sendMemStatsDump( hkDebugDisplayProcess *this, const char *a2, int a3, int a4);
 // [0x18eb340] (41 bytes) hkDebugDisplayProcess::holdImmediate(void)
 // hkDebugDisplayProcess *hkDebugDisplayProcess::holdImmediate(hkDebugDisplayProcess *this, int a2);
 // [0x18eb380] (116 bytes) hkDebugDisplayProcess::~hkDebugDisplayProcess()

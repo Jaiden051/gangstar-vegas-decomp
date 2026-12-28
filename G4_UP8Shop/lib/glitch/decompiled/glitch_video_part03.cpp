@@ -17939,7 +17939,7 @@ char * glitch::video::CPrimitiveStream::unpackTriangles_unsigned_int_ea556f(glit
 // Function: glitch::video::CMaterial::getHashCode  (binary VA: 0xefe030)
 // Original: glitch::video::CMaterial::getHashCode
 // ----------------------------------------------------------------------------
-int glitch::video::CMaterial::getHashCode(glitch::video::CMaterial::Self *self, uint8_t a2)
+uint64_t glitch::video::CMaterial::getHashCode(glitch::video::CMaterial::Self *self, uint8_t a2)
 {
   int v2;
   glitch::video::CMaterialRenderer::Self *v3;
@@ -18005,7 +18005,7 @@ int glitch::video::CMaterial::getHashCode(glitch::video::CMaterial::Self *self, 
     v4 = 4 * a2;
     LOWORD(v6) = v11;
   }
-  return (*(uint32_t *)(*((uint32_t *)v3 + 10) + v4) << 16) | (uint16_t)v6;
+  return ((uint64_t)*(uint32_t *)(*((uint32_t *)v3 + 10) + v4) << 16) | (uint16_t)v6;
 }
 
 // ----------------------------------------------------------------------------

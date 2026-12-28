@@ -7286,7 +7286,7 @@ void Json::StyledStreamWriter::writeValue(long double a1, Json::StyledStreamWrit
       }
       return;
     case 3:
-      Json::Value::asDouble((Json::Value::Self *)(a3));
+      a1 = Json::Value::asDouble((Json::Value::Self *)(a3));
       sprintf((char *)&s, "%#.16g", (double)a1);
       v26 = strlen((const char *)&s) - 1;
       if ( *((uint8_t *)&s + v26) == 48 )
@@ -7827,7 +7827,7 @@ void Json::StyledWriter::writeValue(long double a1, Json::StyledWriter::Self *se
       }
       return;
     case 3:
-      Json::Value::asDouble((Json::Value::Self *)(a3));
+      a1 = Json::Value::asDouble((Json::Value::Self *)(a3));
       sprintf((char *)&s, "%#.16g", (double)a1);
       v26 = strlen((const char *)&s) - 1;
       if ( *((uint8_t *)&s + v26) == 48 )

@@ -430,9 +430,9 @@ void glitch::collada::CColladaFactoryWrapperBase::Destroy(glitch::collada::CColl
 // Function: glitch::collada::CColladaFactoryWrapperBase::createAnimator  (binary VA: 0xcfbaa0)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createAnimator
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::createAnimator(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2)
+glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::createAnimator(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, int a3)
 {
-  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int))(**((uint32_t **)a2 + 1) + 12))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), (int)(uintptr_t)(a3));
+  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int))(**((uint32_t **)a2 + 1) + 12))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), a3);
   return self;
 }
 
@@ -816,9 +816,9 @@ int glitch::collada::CColladaFactoryWrapperBase::createModularSkinNode(int a1, i
 // Function: glitch::collada::CColladaFactoryWrapperBase::createScene  (binary VA: 0xcfc300)
 // Original: glitch::collada::CColladaFactoryWrapperBase::createScene
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::createScene(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2)
+glitch::collada::CColladaFactoryWrapperBase::Self * glitch::collada::CColladaFactoryWrapperBase::createScene(glitch::collada::CColladaFactoryWrapperBase::Self *self, const glitch::collada::CColladaDatabase::Self *a2, int a3)
 {
-  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int))(**((uint32_t **)a2 + 1) + 160))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), (int)(uintptr_t)(a3));
+  (*(void (**)(glitch::collada::CColladaFactoryWrapperBase::Self *, int, int))(**((uint32_t **)a2 + 1) + 160))(self, (int)(uintptr_t)(*((uint32_t **)a2 + 1)), a3);
   return self;
 }
 

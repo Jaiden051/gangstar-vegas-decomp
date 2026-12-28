@@ -2587,7 +2587,7 @@ extern "C" {
   void g4_relfn_1183(void) __asm__("_Z10sub_66E710Pj");
   void g4_relfn_11830(void) __asm__("_ZN21hkDebugDisplayProcess15displayGeometryEii");
   void g4_relfn_11831(void) __asm__("_ZN21hkDebugDisplayProcess15displayTriangleEPNS_4SelfEPKN10hkVector4f4SelfES5_S5_jii");
-  void g4_relfn_11832(void) __asm__("_ZN21hkDebugDisplayProcess16sendMemStatsDumpEPNS_4SelfEPKci");
+  void g4_relfn_11832(void) __asm__("_ZN21hkDebugDisplayProcess16sendMemStatsDumpEPNS_4SelfEPKcii");
   void g4_relfn_11833(void) __asm__("_ZN21hkDebugDisplayProcess16setGeometryColorEPNS_4SelfEjji");
   void g4_relfn_11834(void) __asm__("_ZN21hkDebugDisplayProcess17Destroy_ea18eb420EPNS_4SelfE");
   void g4_relfn_11835(void) __asm__("_ZN21hkDebugDisplayProcess17displayAnnotationEPNS_4SelfEPKcii");
@@ -4988,7 +4988,7 @@ extern "C" {
   void g4_relfn_13979(void) __asm__("_ZN3glf3io29FilePosix6UnmapVEPNS1_4SelfEPc");
   void g4_relfn_1398(void) __asm__("_Z10sub_6845C0iPf");
   void g4_relfn_13980(void) __asm__("_ZN3glf3io29FilePosix7DestroyEPNS1_4SelfE");
-  void g4_relfn_13981(void) __asm__("_ZN3glf3io29FilePosix7GetSizeE4stat");
+  void g4_relfn_13981(void) __asm__("_ZN3glf3io29FilePosix7GetSizeEPNS1_4SelfE");
   void g4_relfn_13982(void) __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b16Destroy_eac7b770EPNS_13basic_filebufIcNSt6__ndk111char_traitsIcEEEE");
   void g4_relfn_13983(void) __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b4syncEv");
   void g4_relfn_13984(void) __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b5uflowEv");
@@ -7685,7 +7685,7 @@ extern "C" {
   void g4_relfn_16300(void) __asm__("_ZN6glitch5scene17CSkyDomeSceneNode27onRegisterSceneNodeInternalEPNS1_4SelfEPKv");
   void g4_relfn_16301(void) __asm__("_ZN6glitch5scene17CSkyDomeSceneNode5cloneEPNS1_4SelfE");
   void g4_relfn_16302(void) __asm__("_ZN6glitch5scene17CSkyDomeSceneNode7getTypeEv");
-  void g4_relfn_16303(void) __asm__("_ZN6glitch5scene17CTerrainSceneNode11getMaterialEPNS1_4SelfEj");
+  void g4_relfn_16303(void) __asm__("_ZN6glitch5scene17CTerrainSceneNode11getMaterialEPNS1_4SelfEji");
   void g4_relfn_16304(void) __asm__("_ZN6glitch5scene17CTerrainSceneNode11getPositionEPNS1_4SelfE");
   void g4_relfn_16305(void) __asm__("_ZN6glitch5scene17CTerrainSceneNode11getRotationEPNS1_4SelfE");
   void g4_relfn_16306(void) __asm__("_ZN6glitch5scene17CTerrainSceneNode11setPositionEPNS1_4SelfEPj");
@@ -9667,10 +9667,10 @@ extern "C" {
   void g4_relfn_18073(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createImageEiiiiiiiiiiii");
   void g4_relfn_18074(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createLightEiiiiiiiiiiii");
   void g4_relfn_18075(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createMorphEiiiiiiiiiiii");
-  void g4_relfn_18076(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createSceneEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfE");
+  void g4_relfn_18076(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase11createSceneEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfEi");
   void g4_relfn_18077(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase13createCoronasEiiiiiiiiiiii");
   void g4_relfn_18078(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase13getEffectNameEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfEPKcS9_S9_");
-  void g4_relfn_18079(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase14createAnimatorEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfE");
+  void g4_relfn_18079(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase14createAnimatorEPNS1_4SelfEPKNS0_16CColladaDatabase4SelfEi");
   void g4_relfn_18079_xcfc4c0(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase14createAnimatorEiiiiiiiiiiii"); // overload fixed by audit_fnmap_overloads.py
   void g4_relfn_1808(void) __asm__("_Z10sub_6B1F00PN16hkpTriggerVolume4SelfE");
   void g4_relfn_18080(void) __asm__("_ZN6glitch7collada26CColladaFactoryWrapperBase14createGeometryEiiiiiiiiiiii");
@@ -14654,7 +14654,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_4340(void) __asm__("_Z10sub_8ADA90PjS_");
   void g4_relfn_4341(void) __asm__("_Z10sub_8ADAD0i");
   void g4_relfn_4342(void) __asm__("_Z10sub_8ADAF0i");
-  void g4_relfn_4343(void) __asm__("_Z10sub_8ADB10ii");
+  void g4_relfn_4343(void) __asm__("_Z10sub_8ADB10iii");
   void g4_relfn_4344(void) __asm__("_Z10sub_8ADB50i");
   void g4_relfn_4345(void) __asm__("_Z10sub_8ADB70iii");
   void g4_relfn_4346(void) __asm__("_Z10sub_8ADB90i");

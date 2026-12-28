@@ -27082,7 +27082,7 @@ int (**sub_745200(long double a1, int a2))(int)
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 104u);
 
   v16 = &a2;
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   v2 = a1;
   *((float *)sub_656420() + 11) = (float)(v2 * (float)(1.0 - 0.3f)) + 0.3f;
   sub_6E54B0(v8);

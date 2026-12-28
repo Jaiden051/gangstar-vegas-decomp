@@ -4320,9 +4320,10 @@ char *glitch::scene::CStreamingSceneNode::getBoundingBox(glitch::scene::CStreami
 // ============================================================================
 glitch::scene::CTerrainSceneNode::Self *glitch::scene::CTerrainSceneNode::getMaterial(
         glitch::scene::CTerrainSceneNode::Self *self,
-        unsigned int a2)
+        unsigned int a2,
+        int a3)
 {
-  (*(void (**)(glitch::scene::CTerrainSceneNode::Self *, int, int))(**(uint32_t **)(a2 + 384) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 384)), (int)(uintptr_t)(a3));
+  (*(void (**)(glitch::scene::CTerrainSceneNode::Self *, int, int))(**(uint32_t **)(a2 + 384) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 384)), a3);
   return self;
 }
 

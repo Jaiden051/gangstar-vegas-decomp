@@ -10028,7 +10028,7 @@ uint32_t * hkInertiaTensorComputer::combineMassProperties(uint32_t *a1, int *a2,
 // ----------------------------------------------------------------------------
 hkInertiaTensorComputer::Self * hkInertiaTensorComputer::computeCapsuleVolumeMassProperties(int a1, int a2, int a3, int a4, hkInertiaTensorComputer::Self *self, const hkVector4f::Self *a6, const hkVector4f::Self *a7, float a8, float a9, hkMassProperties::Self *a10)
 {
-  return (hkInertiaTensorComputer::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1ab6390)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7, COERCE_UNSIGNED_INT(a8), COERCE_UNSIGNED_INT(a9));
+  return (hkInertiaTensorComputer::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, float, float, uint32_t)>(&g4r_1ab6390)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7, a8, a9, (uint32_t)(uintptr_t)a10);
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
+extern "C" void *g4r_731130(int);
+static void *g4_cb_sub_745200(int a2) { return (void *)sub_745200(0.0L, a2); }
+static void g4_cb_sub_781F80(const gameswf::ASNativeEventState::Self *evt) { sub_781F80(0, 0.0L, (int)(uintptr_t)evt); }
+static void g4_cb_sub_79F8A0(const gameswf::ASNativeEventState::Self *evt) { sub_79F8A0(0.0L, (int)(uintptr_t)evt); }
+static void g4_cb_sub_79FBC0(const gameswf::ASNativeEventState::Self *evt) { sub_79FBC0(0.0L, (int)(uintptr_t)evt); }
+static void g4_cb_sub_7A4200(const gameswf::ASNativeEventState::Self *evt) { sub_7A4200(0.0L, (int)(uintptr_t)evt); }
+static void g4_cb_sub_7A5F40(const gameswf::ASNativeEventState::Self *evt) { sub_7A5F40(0.0L, (int)(uintptr_t)evt); }
+static void g4_cb_sub_7D9480(const gameswf::ASNativeEventState::Self *evt) { sub_7D9480(0.0L, (int)(uintptr_t)evt); }
 extern "C" void g4r_7884b0(void);
 extern "C" void g4r_7887a0(void);
 extern "C" void g4r_7bca40(void);
@@ -3386,7 +3394,7 @@ int sub_77E200(long double a1, int a2)
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
 
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   v2 = nullptr;
   v3 = (gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 4 * (3 * *(uint32_t *)(a2 + 20) - 3));
   if ( (uint8_t)(*(uint8_t *)v3 - 3) <= 1u )
@@ -15681,7 +15689,7 @@ int sub_78DC40(int a1, int a2)
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v134, (int)(uintptr_t)(sub_731000));
   sub_59CE50((int)(uintptr_t)(v134));
   sub_776320((gameswf::String::Self *)v135, (gameswf::Self *)"setPlaylist");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v135, (int)(uintptr_t)(sub_731130));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v135, (int)(uintptr_t)(&g4r_731130));
   sub_59CE50((int)(uintptr_t)(v135));
   sub_776320((gameswf::String::Self *)v136, (gameswf::Self *)"setClearColor");
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v136, (int)(uintptr_t)(sub_740340));
@@ -15711,7 +15719,7 @@ int sub_78DC40(int a1, int a2)
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v144, (int)(uintptr_t)(sub_7402A0));
   sub_59CE50((int)(uintptr_t)(v144));
   sub_776320((gameswf::String::Self *)v145, (gameswf::Self *)"setCameraSensitivity");
-  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v145, (int)(uintptr_t)(sub_745200));
+  gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v145, (int)(uintptr_t)(&g4_cb_sub_745200));
   sub_59CE50((int)(uintptr_t)(v145));
   sub_776320((gameswf::String::Self *)v146, (gameswf::Self *)"getControlUseMotion");
   gameswf::ASClassHandle::overrideStaticMethod(a2, (gameswf::String::Self *)v146, (int)(uintptr_t)(sub_740260));
@@ -16749,7 +16757,7 @@ void sub_793880(int a1, int a2)
   sub_7933D0(
     a1,
     (gameswf::Self *)off_20BB904[0],
-    (void (*)(const gameswf::ASNativeEventState::Self *))sub_7A5F40,
+    g4_cb_sub_7A5F40,
     a2,
     (int)(uintptr_t)("stage"),
     0);
@@ -16784,7 +16792,7 @@ void sub_793880(int a1, int a2)
   sub_7933D0(
     a1,
     (gameswf::Self *)off_20BB8C8[0],
-    (void (*)(const gameswf::ASNativeEventState::Self *))sub_781F80,
+    g4_cb_sub_781F80,
     a2,
     (int)(uintptr_t)("stage"),
     0);
@@ -24155,7 +24163,7 @@ void sub_7A1950(int a1)
   v14 = (gameswf::Self *)off_20BB8B8[0];
   v29 = *(uint32_t *)(a1 + 40);
   v15 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v15), v14, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7D9480, v29, (int)(uintptr_t)("stage"), 0);
+  sub_7933D0((int)(uintptr_t)(v15), v14, g4_cb_sub_7D9480, v29, (int)(uintptr_t)("stage"), 0);
   v16 = *(uint32_t *)(a1 + 40);
   v17 = (gameswf::Self *)off_20BCB58;
   v30 = (char *)(uintptr_t)(off_20BB274[0]);
@@ -24349,7 +24357,7 @@ void sub_7A2000(int a1)
   v2 = *(uint32_t *)(a1 + 40);
   v11 = (char *)(uintptr_t)(off_20BB3E0[0]);
   v3 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v3), v1, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7A4200, v2, (int)(uintptr_t)(v11), 0);
+  sub_7933D0((int)(uintptr_t)(v3), v1, g4_cb_sub_7A4200, v2, (int)(uintptr_t)(v11), 0);
   v4 = *(uint32_t *)(a1 + 40);
   v5 = (gameswf::Self *)off_20BB7F0[0];
   v6 = sub_59D9B0();
@@ -24429,13 +24437,13 @@ void sub_7A2240(int a1, int a2)
 
   v6 = (gameswf::Self *)off_20BBB48[0];
   v2 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v2), v6, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79FBC0, a2, (int)(uintptr_t)("stage"), 0);
+  sub_7933D0((int)(uintptr_t)(v2), v6, g4_cb_sub_79FBC0, a2, (int)(uintptr_t)("stage"), 0);
   v7 = (gameswf::Self *)off_20BBB3C[0];
   v3 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v3), v7, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79FBC0, a2, (int)(uintptr_t)("stage"), 0);
+  sub_7933D0((int)(uintptr_t)(v3), v7, g4_cb_sub_79FBC0, a2, (int)(uintptr_t)("stage"), 0);
   v4 = (gameswf::Self *)off_20BBB44[0];
   v5 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v5), v4, (void (*)(const gameswf::ASNativeEventState::Self *))sub_79F8A0, a2, (int)(uintptr_t)("stage"), 0);
+  sub_7933D0((int)(uintptr_t)(v5), v4, g4_cb_sub_79F8A0, a2, (int)(uintptr_t)("stage"), 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -52907,7 +52915,7 @@ int (**sub_7D7AD0(long double a1, int a2))(int)
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 88u);
   _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 92u);
 
-  gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
+  a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(**(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20)));
   v2 = (float *)sub_656420();
   v3 = a1;
   v4 = byte_20D64E8 == 0;
@@ -54513,7 +54521,7 @@ int sub_7DAA50(int a1)
   v3 = (gameswf::Self *)off_20BB808[0];
   v36 = (char *)(uintptr_t)(off_20BB350[0]);
   v4 = sub_59D9B0();
-  sub_7933D0((int)(uintptr_t)(v4), v3, (void (*)(const gameswf::ASNativeEventState::Self *))sub_7A4200, v2, (int)(uintptr_t)(v36), 0);
+  sub_7933D0((int)(uintptr_t)(v4), v3, g4_cb_sub_7A4200, v2, (int)(uintptr_t)(v36), 0);
   v5 = *(uint32_t *)(a1 + 40);
   v6 = (gameswf::Self *)off_20BB800[0];
   v37 = (char *)(uintptr_t)(off_20BB350[0]);
