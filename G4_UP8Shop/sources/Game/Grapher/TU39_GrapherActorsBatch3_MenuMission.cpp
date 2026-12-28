@@ -19,7 +19,6 @@ extern "C" void g4r_c3dbe0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_c2b2c0(void);
-extern "C" void g4r_c2b300(void);
 extern "C" void g4r_c2b430(void);
 extern "C" void g4r_c2bd50(void);
 extern "C" void g4r_c2bea0(void);
@@ -419,12 +418,20 @@ int sub_C2B2C0(long double a1, grapher::ActorBase::Self *a2, int a3, grapher::Ac
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C2B3D0  (binary VA: 0xc2b300)
+// Function: sub_C2B3D0  (binary VA: 0xc2b3d0)
 // Original: sub_C2B3D0
 // ----------------------------------------------------------------------------
 int sub_C2B3D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c2b300)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+  int result;
+
+  result = sub_638F10();
+  if ( (uint8_t)result != 0 )
+  {
+    G4_VCALL<void>(a1, 28, a3);
+    return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
+  }
+  return result;
 }
 
 // ----------------------------------------------------------------------------

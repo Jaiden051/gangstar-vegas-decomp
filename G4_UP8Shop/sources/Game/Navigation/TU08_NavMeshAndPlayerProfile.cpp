@@ -340,7 +340,7 @@ long double sub_6D4000(int a1, int a2, int a3, int a4)
   if ( a2 != 0 )
   {
     v5 = result;
-    G4_VCALL<void>(a2, 500, a1, a3, LODWORD(v5), a4);
+    result = G4_VCALL<long double>(a2, 500, a1, a3, LODWORD(v5), a4);
   }
   return result;
 }
@@ -7771,7 +7771,7 @@ g4_m128_raw(v28) = *(unsigned int *)(a1 + 56);
       LODWORD(v30) = (_mm_cvtsi128_si32(v28) >> 1) + 532676608;
       result = v30;
       if ( a2 != 0 )
-        G4_VCALL<void>(a2, 496, a1, a3, COERCE_FLOAT(LODWORD(v30)), a4);
+        result = G4_VCALL<long double>(a2, 496, a1, a3, COERCE_FLOAT(LODWORD(v30)), a4);
     }
   }
   return result;

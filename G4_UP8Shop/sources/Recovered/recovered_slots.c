@@ -315420,7 +315420,7 @@ void g4r_acc270(int32_t g4p_a1, uint32_t * g4p_a2)
         v50[0] = *v4;
         v50[1] = v4[1];
         v50[2] = v4[2];
-        (*(void (__cdecl **)(int, int))(v10 + 72))((int)v9, (int)v50);
+        v2 = (*(double (__cdecl **)(int, int))(v10 + 72))((int)v9, (int)v50);
         v39 = v2;
         v2 = ((double (__cdecl *)(int))*(_DWORD *)(**(_DWORD **)(*(_DWORD *)(v3 + 32) + 4 * (_DWORD)v43) + 64))(*(_DWORD *)(*(_DWORD *)(v3 + 32) + 4 * (_DWORD)v43));
         v33 = v2;

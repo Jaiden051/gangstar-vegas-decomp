@@ -6787,7 +6787,7 @@ long double sub_96D740(int a1)
   if ( (uint8_t)sub_5EC9B0((uint32_t *)a1) == 0 )
     return *(float *)(a1 + 3172);
   v2 = G4_VCALL<int>(a1, 456);
-  G4_VCALL<void>(v2, 216);
+  result = G4_VCALL<long double>(v2, 216);
   return result;
 }
 
@@ -54706,8 +54706,7 @@ g4_m128_lane<int32_t>(v39, 0) =g4_m128_lane<int32_t>(v11, 0) ^ 0x80000000;
 g4_m128_lane<int32_t>(v39, 1) =g4_m128_lane<int32_t>(v10, 0);
 g4_m128_lane<int32_t>(v39, 3) =g4_m128_lane<int32_t>(v12, 0);
     v38 = _mm_mul_ps(_mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(v30)), g4_m128_from<__m128>(LODWORD(v30)), 0), v38);
-    *(long double *)g4_m128_ptr<float>(v40) = *(long double *)g4_m128_ptr<float>(v38);
-g4_m128_lane<int32_t>(v40, 3) =g4_m128_lane<int32_t>(v38, 3);
+    v40 = v38;
     *(__m128 *)a1 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(v29)), g4_m128_from<__m128>(LODWORD(v29)), 0), v39), v40);
     return a1;
   }
@@ -54721,14 +54720,13 @@ g4_m128_lane<float>(v35, 0) =g4_m128_lane<float>(v35, 0) * (float)(1.0 / v26);
     v27 = sinf(v32 * a10);
     _mm_storel_ps(&v34, _mm_unpacklo_ps(g4_m128_from<__m128>(LODWORD(a8)), g4_m128_from<__m128>(LODWORD(v34))));
 g4_m128_raw(v15) = LODWORD(v27);
-    v16 = _mm_loadh_ps(__m128{}, &v34);
+    v16 = _mm_loadh_ps(_mm_unpacklo_ps(g4_m128_from<__m128>(LODWORD(a6)), g4_m128_from<__m128>(LODWORD(a7))), &v34);
 g4_m128_lane<float>(v15, 0) = v27 * v31;
 g4_m128_lane<uint64_t>(v36, 0) = __PAIR64__(g4_m128_lane<uint32_t>(v11, 0),g4_m128_lane<uint32_t>(v10, 0));
 g4_m128_lane<uint64_t>(v36, 1) = __PAIR64__(g4_m128_lane<uint32_t>(v13, 0),g4_m128_lane<uint32_t>(v12, 0));
     v35 = _mm_mul_ps(_mm_shuffle_ps(g4_to_m128(g4_m128_lane<uint32_t>(G4_BITCAST<__m128>(v35), 0)),g4_to_m128(g4_m128_lane<uint32_t>(G4_BITCAST<__m128>(v35), 0)), 0), v36);
-    *(long double *)g4_m128_ptr<float>(v37) = *(long double *)g4_m128_ptr<float>(v35);
+    v37 = v35;
     v36 = v35;
-g4_m128_lane<int32_t>(v37, 3) =g4_m128_lane<int32_t>(v35, 3);
     v37 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v15, v15, 0), v16), v37);
     *(__m128 *)a1 = v37;
     return a1;
@@ -54739,7 +54737,7 @@ g4_m128_lane<int32_t>(v37, 3) =g4_m128_lane<int32_t>(v35, 3);
 g4_m128_lane<uint64_t>(v19, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v10, v11), 0);
 g4_m128_lane<uint64_t>(v19, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v12, v13), 0);
   v20 = _mm_add_ps(
-          _mm_mul_ps(_mm_sub_ps(_mm_loadh_ps(__m128{}, &v34), v19), _mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(a10)), g4_m128_from<__m128>(LODWORD(a10)), 0)),
+          _mm_mul_ps(_mm_sub_ps(_mm_loadh_ps(_mm_unpacklo_ps(g4_m128_from<__m128>(LODWORD(a6)), g4_m128_from<__m128>(LODWORD(a7))), &v34), v19), _mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(a10)), g4_m128_from<__m128>(LODWORD(a10)), 0)),
           v19);
   v21 = (float)((float)((float)(v18 * v18)
                       + (float)((float)((float)((float)(a6 -g4_m128_lane<float>(v10, 0)) * a10) +g4_m128_lane<float>(v10, 0))

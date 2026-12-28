@@ -3107,7 +3107,7 @@ long double sub_AAB370(uint32_t *a1, int a2, int a3)
   v3 = G4_VCALL<int>(a1, 48, a2);
   if ( v3 != 0 )
   {
-    G4_VCALL<void>(v3, 72, a3);
+    result = G4_VCALL<long double>(v3, 72, a3);
   }
   else
   {
@@ -4985,7 +4985,7 @@ LABEL_27:
   v12 = G4_VCALL<int>(v9, 48, v10);
   if ( v12 != 0 )
   {
-    G4_VCALL<void>(v12, 72, v11);
+    result = G4_VCALL<long double>(v12, 72, v11);
   }
   else
   {

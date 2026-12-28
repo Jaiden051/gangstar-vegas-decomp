@@ -8853,12 +8853,13 @@ static int g4_sp_counted_pda_33_destroy(
 // Symbol:    _ZN5boost6detail19sp_counted_impl_pdaIPN6glotv319EventOfDataBufferedENS0_13sp_ms_deleterIS3_EENS_14pool_allocatorINS2_5EventENS2_16event_new_deleteENS_5mutexELj128ELj0EEEE7destroyEv
 // Demangled: boost::detail::sp_counted_impl_pda<glotv3::EventOfDataBuffered *,boost::detail::sp_ms_deleter<glotv3::EventOfDataBuffered>,boost::pool_allocator<glotv3::Event,glotv3::event_new_delete,boost::mutex,128u,0u>>::destroy(void)
 // ============================================================================
+extern int sub_13560D0(uint32_t *);
 static int g4_sp_counted_pda_34_destroy(
         boost::detail::sp_counted_impl_pda<glotv3::EventOfDataBuffered::Self *, boost::detail::sp_ms_deleter<glotv3::EventOfDataBuffered::Self>, boost::pool_allocator<glotv3::Event::Self, glotv3::event_new_delete, boost::mutex::Self, 128u, 0u>> *self)
 {
   sub_134E810();
   (**(void (***)(boost::detail::sp_counted_impl_pda<glotv3::EventOfDataBuffered::Self *, boost::detail::sp_ms_deleter<glotv3::EventOfDataBuffered::Self>, boost::pool_allocator<glotv3::Event::Self, glotv3::event_new_delete, boost::mutex::Self, 128u, 0u>> *))self)(self);
-  return sub_13560D0(self);
+  return sub_13560D0((uint32_t *)self);
 }
 
 
@@ -8872,7 +8873,7 @@ static int g4_sp_counted_pda_35_destroy(
 {
   sub_134E810();
   (**(void (***)(boost::detail::sp_counted_impl_pda<glotv3::EventOfTimerFired::Self *, boost::detail::sp_ms_deleter<glotv3::EventOfTimerFired::Self>, boost::pool_allocator<glotv3::Event::Self, glotv3::event_new_delete, boost::mutex::Self, 128u, 0u>> *))self)(self);
-  return sub_13560D0(self);
+  return sub_13560D0((uint32_t *)self);
 }
 
 
@@ -8886,8 +8887,14 @@ static int g4_sp_counted_pda_36_destroy(
 {
   sub_134E810();
   (**(void (***)(boost::detail::sp_counted_impl_pda<glotv3::EventOfUserDevice::Self *, boost::detail::sp_ms_deleter<glotv3::EventOfUserDevice::Self>, boost::pool_allocator<glotv3::Event::Self, glotv3::event_new_delete, boost::mutex::Self, 128u, 0u>> *))self)(self);
-  return sub_13560D0(self);
+  return sub_13560D0((uint32_t *)self);
 }
+
+extern "C" int g4_sp_counted_pda_32_destroy_ext(void *p) { return reinterpret_cast<int (*)(void *)>(&g4_sp_counted_pda_32_destroy)(p); }
+extern "C" int g4_sp_counted_pda_33_destroy_ext(void *p) { return reinterpret_cast<int (*)(void *)>(&g4_sp_counted_pda_33_destroy)(p); }
+extern "C" int g4_sp_counted_pda_34_destroy_ext(void *p) { return reinterpret_cast<int (*)(void *)>(&g4_sp_counted_pda_34_destroy)(p); }
+extern "C" int g4_sp_counted_pda_35_destroy_ext(void *p) { return reinterpret_cast<int (*)(void *)>(&g4_sp_counted_pda_35_destroy)(p); }
+extern "C" int g4_sp_counted_pda_36_destroy_ext(void *p) { return reinterpret_cast<int (*)(void *)>(&g4_sp_counted_pda_36_destroy)(p); }
 
 
 // ============================================================================

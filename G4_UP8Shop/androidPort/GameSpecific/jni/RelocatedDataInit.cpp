@@ -11043,6 +11043,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19268(void) __asm__("_ZN7gameswf7ASColor12setTransformEi");
   void g4_relfn_19269(void) __asm__("_ZN7gameswf7ASColor17Destroy_ea1129e90EPNS0_4SelfE");
   void g4_relfn_1927(void) __asm__("_Z10sub_6BAAC0iPN9hkpEntity4SelfE");
+  int32_t g4_sub_6baa50(uint8_t *);
   void g4_relfn_19270(void) __asm__("_ZN7gameswf7ASColor2isEPNS0_4SelfEi");
   void g4_relfn_19271(void) __asm__("_ZN7gameswf7ASColor4ctorEi");
   void g4_relfn_19272(void) __asm__("_ZN7gameswf7ASColor6getRGBEi");
@@ -32444,7 +32445,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x6ba9e0u, reinterpret_cast<const void *>(&g4_relfn_1924) },
   { 0x6baa10u, reinterpret_cast<const void *>(&g4_relfn_1925) },
   { 0x6baa20u, reinterpret_cast<const void *>(&g4_relfn_1926) },
-  { 0x6baa50u, reinterpret_cast<const void *>(&g4_relfn_1927) },
+  { 0x6baa50u, reinterpret_cast<const void *>(&g4_sub_6baa50) },
   { 0x6baac0u, reinterpret_cast<const void *>(&g4_relfn_1927) },
   { 0x6baad0u, reinterpret_cast<const void *>(&g4_relfn_1928) },
   { 0x6bab00u, reinterpret_cast<const void *>(&g4_relfn_1929) },
@@ -37862,7 +37863,6 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xc2b200u, reinterpret_cast<const void *>(&g4_relfn_11790) },
   { 0xc2b230u, reinterpret_cast<const void *>(&g4_relfn_11262) },
   { 0xc2b2c0u, reinterpret_cast<const void *>(&g4_relfn_7192) },
-  { 0xc2b300u, reinterpret_cast<const void *>(&g4_relfn_7193) },
   { 0xc2b3d0u, reinterpret_cast<const void *>(&g4_relfn_7193) },
   { 0xc2b430u, reinterpret_cast<const void *>(&g4_relfn_7194) },
   { 0xc2b4b0u, reinterpret_cast<const void *>(&g4_relfn_7195) },
@@ -52942,11 +52942,21 @@ extern "C" {
   void g4_hk_18a6c80(void); void g4_hk_18a6cb0(void); void g4_hk_18a6cd0(void);
   void g4_hk_18a6cf0(void); void g4_hk_18a6d00(void); void g4_hk_18a6d50(void);
   int g4_4dc660_send_message(void *, void *, int);
+  int g4_sp_counted_pda_32_destroy_ext(void *);
+  int g4_sp_counted_pda_33_destroy_ext(void *);
+  int g4_sp_counted_pda_34_destroy_ext(void *);
+  int g4_sp_counted_pda_35_destroy_ext(void *);
+  int g4_sp_counted_pda_36_destroy_ext(void *);
 }
 
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
     case 0x4dc660u: return reinterpret_cast<const void *>(&g4_4dc660_send_message);  // SimplifiedPN::SendMessage
+    case 0x1355bd0u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_32_destroy_ext);
+    case 0x1355e50u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_33_destroy_ext);
+    case 0x1356270u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_34_destroy_ext);
+    case 0x13562a0u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_35_destroy_ext);
+    case 0x13562d0u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_36_destroy_ext);
     case 0xd54e90u: return reinterpret_cast<const void *>(&g4_animfilter_ctor_cookie);  // CAnimationFilterBase(intrusive_ptr<CAnimationTreeCookie> const&)
     case 0xd5d220u: return reinterpret_cast<const void *>(&g4_animset_prepare_handling2);  // prepareAnimationHandlingValues(float, float, cookie&, CBlendingBuffer&)
     case 0xa20bb0u: return reinterpret_cast<const void *>(&g4_loc_A20BB0);

@@ -425466,7 +425466,7 @@ uint32_t * g4r_68a2b0(uint32_t * g4p_a1)
       if ( *v3 == 0 )
         goto LABEL_5;
       v7 = (*(int (__cdecl **)(int))(*result + 264))(*v3);
-      v1 = (*(float (__cdecl **)(int))(*a1 + 44))((int)a1);
+      v1 = (*(double (__cdecl **)(int))(*a1 + 44))((int)a1);
       v8 = *(unsigned int **)(v7 + 84);
       if ( v8 == ((uint8_t *)0x0ul) )
         goto LABEL_15;
@@ -429752,7 +429752,7 @@ double g4r_aab370(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
   v3 = (*(int (__cdecl **)(int, int))(*a1 + 48))((int)a1, a2);
   if ( v3 != 0 )
   {
-    (*(void (__cdecl **)(int, int))(*(_DWORD *)v3 + 72))(v3, a3);
+    result = (*(double (__cdecl **)(int, int))(*(_DWORD *)v3 + 72))(v3, a3);
   }
   else
   {
@@ -457028,7 +457028,7 @@ double g4r_96d740(int32_t g4p_a1)
   if ( (unsigned __int8)G4C_5ec9b0((_DWORD *)a1) == 0 )
     return *(float *)(a1 + 3172);
   v2 = (*(int (__cdecl **)(int))(*(_DWORD *)a1 + 456))(a1);
-  (*(void (__cdecl **)(int))(*(_DWORD *)v2 + 216))(v2);
+  result = (*(double (__cdecl **)(int))(*(_DWORD *)v2 + 216))(v2);
   return result;
 }
 #undef a1
@@ -461382,7 +461382,7 @@ LABEL_27:
   v12 = (*(int (__cdecl **)(int, int))(*v9 + 48))((int)v9, (int)v10);
   if ( v12 != 0 )
   {
-    (*(void (__cdecl **)(int, int))(*(_DWORD *)v12 + 72))(v12, (int)v11);
+    result = (*(double (__cdecl **)(int, int))(*(_DWORD *)v12 + 72))(v12, (int)v11);
   }
   else
   {

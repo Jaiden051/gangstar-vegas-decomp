@@ -14802,10 +14802,10 @@ void sub_8F2700(int a1, int a2)
               {
                 v20 = *(uint32_t **)(v2 + 5484);
                 if ( v20 != nullptr
-                  || (v18 = (int *)(uintptr_t)((&off_1C83F74)[v14])),
+                  || (v18 = (int *)(uintptr_t)((&off_1C83F74)[v14]),
                       v20 = (uint32_t *)sub_4EBBF0(0x10u, 1),
                       sub_76C300(v20),
-                      *(uint32_t *)(v2 + 5484) = (uint32_t)(uintptr_t)(v20,
+                      *(uint32_t *)(v2 + 5484) = (uint32_t)(uintptr_t)v20,
                       v15 = v18,
                       v20 != nullptr) )
                 {
