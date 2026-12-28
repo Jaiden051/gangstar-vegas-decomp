@@ -2208,7 +2208,7 @@ extern char g4sym_adda70[] __asm__("_Z10sub_ADDA70PjiPiS0_");
 extern char g4sym_addb90[] __asm__("_Z10sub_ADDB90PjiPiS0_");
 extern char g4sym_addcb0[] __asm__("_Z10sub_ADDCB0iPi");
 extern char g4sym_adde70[] __asm__("_Z10sub_ADDE70iPi");
-extern char g4sym_af1d00[] __asm__("_Z10sub_AF1D00PjiPci");
+extern char g4sym_af1d00[] __asm__("_Z14sub_AF1D00_varPjiPcz");
 extern char g4sym_af4680[] __asm__("_Z10sub_AF4680i");
 extern char g4sym_af46a0[] __asm__("_Z10sub_AF46A0i");
 extern char g4sym_af4860[] __asm__("_Z10sub_AF4860i");
@@ -5681,7 +5681,7 @@ extern char g4rx_6f36b0[] __asm__("g4r_6f36b0");
 #define G4C_7165a0 ((int32_t (*)(int32_t *, uint32_t * *, uint32_t * *))((void *)g4sym_7165a0))
 #define G4C_716ef0 ((int32_t (*)(uint32_t *, uint32_t *))((void *)g4sym_716ef0))
 extern char g4rx_732bc0[] __asm__("g4r_732bc0");
-#define G4C_732bc0 ((int32_t (*)(int32_t, int32_t, ...))((void *)g4rx_732bc0))
+#define G4C_732bc0 ((int32_t (*)(int32_t, int32_t, int32_t, int32_t))((void *)g4rx_732bc0))
 #define G4C_732ce0 ((int32_t (*)(void))((void *)g4sym_732ce0))
 extern char g4rx_732e40[] __asm__("g4r_732e40");
 #define G4C_732e40 ((int32_t (*)(int32_t))((void *)g4rx_732e40))
@@ -6453,7 +6453,7 @@ extern char g4rx_ada580[] __asm__("g4r_ada580");
 #define G4C_addb90 ((uint32_t * (*)(uint32_t *, int32_t, int32_t *, int32_t *))((void *)g4sym_addb90))
 #define G4C_addcb0 ((int32_t (*)(int32_t, uint32_t *))((void *)g4sym_addcb0))
 #define G4C_adde70 ((int32_t (*)(int32_t, uint32_t *))((void *)g4sym_adde70))
-#define G4C_af1d00 ((int32_t (*)(uint32_t *, int32_t, char *, int32_t, int32_t))((void *)g4sym_af1d00))
+#define G4C_af1d00 ((int32_t (*)(uint32_t *, int32_t, char *, ...))((void *)g4sym_af1d00))
 #define G4C_afc570 ((int32_t (*)(int32_t))((void *)g4sym_afc570))
 #define G4C_afca30 ((uint32_t (*)(void * *, void * *))((void *)g4sym_afca30))
 #define G4C_afce00 ((int32_t * (*)(void))((void *)g4sym_afce00))

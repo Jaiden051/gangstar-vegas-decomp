@@ -9262,7 +9262,7 @@ int sub_AABC00(int a1)
 // Function: sub_AAC310  (binary VA: 0xaac310)
 // Original: sub_AAC310
 // ----------------------------------------------------------------------------
-int sub_AAC310(int a1)
+int sub_AAC310(int a1, int a2, unsigned int a3)
 {
   typedef int _g4_t_v2;
   typedef int _g4_t_v3;
@@ -9279,7 +9279,7 @@ int sub_AAC310(int a1)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "profile%d.gs4", (int)(uintptr_t)(&v2) + 1);
-  sub_A441F0((int)(uintptr_t)(v4), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(v4), (char *)"profile%d.gs4", a3 < 3u ? a3 : 0);
   g4_std::string::construct_from_cstr(a1, v4[0], (int)(uintptr_t)(&v2));
   g4_std::string::Destroy(v4);
   g4_std::string::Destroy(&v3);
@@ -9362,14 +9362,14 @@ int sub_AAC480()
   v2 = (uint8_t)sub_6ECF10(v5, *(uint32_t *)&v6[1]);
   g4_std::string::Destroy(&v6[1]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(v6) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), v7, (int)(uintptr_t)(v6));
   g4_std::string::Destroy(&v7);
   g4_std::string::Destroy(v8);
   v3 = v2 - (((uint8_t)sub_6ECF10(v5, *(uint32_t *)&v6[1]) == 0) - 1);
   g4_std::string::Destroy(&v6[1]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(v6) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), v7, (int)(uintptr_t)(v6));
   g4_std::string::Destroy(&v7);
   g4_std::string::Destroy(v8);
@@ -9410,7 +9410,7 @@ int sub_AAC6B0(int a1, int a2, int a3)
   if ( byte_20D2D0C != 0 )
     v3 = nullptr;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(v6) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", (unsigned int)a2 < 3u ? a2 : 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), v7, (int)(uintptr_t)(v6));
   g4_std::string::Destroy(&v7);
   v4 = 0;
@@ -9453,7 +9453,7 @@ int sub_AAC810(int a1, int a2, int a3)
   if ( byte_20D2D0C != 0 )
     v3 = nullptr;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(v6) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", (unsigned int)a2 < 3u ? a2 : 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), v7, (int)(uintptr_t)(v6));
   g4_std::string::Destroy(&v7);
   v4 = 0;
@@ -9496,7 +9496,7 @@ int sub_AAC970(int a1, int a2, int a3)
   if ( byte_20D2D0C != 0 )
     v3 = nullptr;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(v6) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", (unsigned int)a2 < 3u ? a2 : 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), v7, (int)(uintptr_t)(v6));
   g4_std::string::Destroy(&v7);
   v4 = 0;
@@ -9563,12 +9563,12 @@ int sub_AACB00(int a1, unsigned int a2, unsigned int a3)
   if ( a2 <= 2 && a3 <= 2 )
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "profile%d.gs4", (int)(uintptr_t)(&v5) + 1);
-    sub_A441F0((int)(uintptr_t)(&v8), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v8), (char *)"profile%d.gs4", a2);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6), v8, (int)(uintptr_t)(&v5));
     g4_std::string::Destroy(&v8);
     g4_std::string::Destroy(&v9);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), "profile%d.gs4", (int)(uintptr_t)(&v5) + 3);
-    sub_A441F0((int)(uintptr_t)(&v10), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v10), (char *)"profile%d.gs4", a3);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), v10, (int)(uintptr_t)(&v5) + 2);
     g4_std::string::Destroy(&v10);
     g4_std::string::Destroy(v11);
@@ -9657,7 +9657,7 @@ int sub_AACD80(int a1, const char **a2, unsigned int a3)
     if ( byte_20D2D0C == 0 )
       v4 = (int *)(&dword_20D2D00);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(v6) + 1);
-    sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", a3);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), v7, (int)(uintptr_t)(v6));
     g4_std::string::Destroy(&v7);
     g4_std::string::Destroy(v8);
@@ -9756,7 +9756,7 @@ int sub_AACF10()
   if ( (uint8_t)sub_6ECF10(v0, v8) != 0 )
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "profile%d.gs4", (int)(uintptr_t)(&v3) + 3);
-    sub_A441F0((int)(uintptr_t)(&v12), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v12), (char *)"profile%d.gs4", 1);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), v12, (int)(uintptr_t)(&v3) + 2);
     g4_std::string::Destroy(&v12);
     g4_std::string::Destroy(&v13);
@@ -9765,12 +9765,12 @@ int sub_AACF10()
     if ( (uint8_t)sub_6ECF10(v0, v8) == 0 )
       goto LABEL_6;
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "profile%d.gs4", (int)(uintptr_t)(&v5));
-    sub_A441F0((int)(uintptr_t)(&v16), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v16), (char *)"profile%d.gs4", 1);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v16, (int)(uintptr_t)(&v4));
     g4_std::string::Destroy(&v16);
     g4_std::string::Destroy(&v17);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), "profile%d.gs4", (int)(uintptr_t)(&v7));
-    sub_A441F0((int)(uintptr_t)(&v18), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v18), (char *)"profile%d.gs4", 2);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), v18, (int)(uintptr_t)(&v6));
     g4_std::string::Destroy(&v18);
     g4_std::string::Destroy(v19);
@@ -9795,7 +9795,7 @@ LABEL_6:
         g4_std::string::Destroy(&v16);
         g4_std::string::Destroy(&v17);
         g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), "profile%d.gs4", (int)(uintptr_t)(&v7));
-        sub_A441F0((int)(uintptr_t)(&v18), (char *)"profile%d.gs4", 0);
+        sub_A441F0((int)(uintptr_t)(&v18), (char *)"profile%d.gs4", 1);
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), v18, (int)(uintptr_t)(&v6));
         g4_std::string::Destroy(&v18);
         g4_std::string::Destroy(v19);
@@ -9904,7 +9904,7 @@ LABEL_6:
     while ( 1 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6), "profile%d.gs4", (int)(uintptr_t)(v4) + 1);
-      sub_A441F0((int)(uintptr_t)(&v5), (char *)"profile%d.gs4", 0);
+      sub_A441F0((int)(uintptr_t)(&v5), (char *)"profile%d.gs4", (unsigned int)v2 < 3u ? v2 : 0);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v4[1]), v5, (int)(uintptr_t)(v4));
       g4_std::string::Destroy(&v5);
       g4_std::string::Destroy(&v6);
@@ -9970,7 +9970,7 @@ int sub_AAD690(int a1, unsigned int a2, unsigned int a3)
 
   sub_6E55D0(v15);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "profile%d.gs4", (int)(uintptr_t)(&v5) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", a2 < 3u ? a2 : 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6) + 4, v7, (int)(uintptr_t)(&v5));
   g4_std::string::Destroy(&v7);
   g4_std::string::Destroy(&v8);
@@ -9978,12 +9978,12 @@ int sub_AAD690(int a1, unsigned int a2, unsigned int a3)
   if ( a2 <= 2 && a3 <= 2 )
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "profile%d.gs4", (int)(uintptr_t)(&v6) + 1);
-    sub_A441F0((int)(uintptr_t)(&v11), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v11), (char *)"profile%d.gs4", a2);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), v11, (int)(uintptr_t)(&v6));
     g4_std::string::Destroy(&v11);
     g4_std::string::Destroy(&v12);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "profile%d.gs4", (int)(uintptr_t)(&v6) + 3);
-    sub_A441F0((int)(uintptr_t)(&v13), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v13), (char *)"profile%d.gs4", a3);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), v13, (int)(uintptr_t)(&v6) + 2);
     g4_std::string::Destroy(&v13);
     g4_std::string::Destroy(&v14);
@@ -10040,7 +10040,7 @@ int sub_AAD8E0(int a1, unsigned int a2)
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 108u);
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "profile%d.gs4", (int)(uintptr_t)(&v6) + 1);
-  sub_A441F0((int)(uintptr_t)(&v8), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v8), (char *)"profile%d.gs4", a2 < 3u ? a2 : 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), v8, (int)(uintptr_t)(&v6));
   g4_std::string::Destroy(&v8);
   g4_std::string::Destroy(&v9);
@@ -10058,7 +10058,7 @@ LABEL_9:
   while ( 1 )
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "profile%d.gs4", (int)(uintptr_t)(&v6) + 3);
-    sub_A441F0((int)(uintptr_t)(&v11), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v11), (char *)"profile%d.gs4", v2 < 3u ? v2 : 0);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), v11, (int)(uintptr_t)(&v6) + 2);
     g4_std::string::Destroy(&v11);
     g4_std::string::Destroy(&v12);
@@ -14383,19 +14383,20 @@ int sub_AB4E60(int a1)
 // Function: sub_AB4E70  (binary VA: 0xab4e70)
 // Original: sub_AB4E70
 // ----------------------------------------------------------------------------
-uint32_t * sub_AB4E70(int a1, ...)
+uint32_t * sub_AB4E70(int a1, int a2)
 {
   uint32_t *result;
   int v2;
-  va_list va;
 
-  va_start(va, a1);
   result = nullptr;
   if ( *(uint8_t *)(a1 + 72) != 0 )
   {
     v2 = *(uint32_t *)(a1 + 76);
     if ( v2 != 0 )
-      return sub_AA73A0(v2, g4_va_cast<const char **>(va));
+    {
+      const char *s = (const char *)(uintptr_t)a2;
+      return sub_AA73A0(v2, &s);
+    }
   }
   return result;
 }
@@ -30143,7 +30144,7 @@ uint32_t * sub_AD5A50(uint32_t *a1)
     if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_18D14)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
       v2 = (int *)(&dword_20D2D00);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "profile%d.gs4", (int)(uintptr_t)(v8) + 1);
-    sub_A441F0((int)(uintptr_t)(&v9), (char *)"profile%d.gs4", 0);
+    sub_A441F0((int)(uintptr_t)(&v9), (char *)"profile%d.gs4", v1);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8[1]), v9, (int)(uintptr_t)(v8));
     g4_std::string::Destroy(&v9);
     g4_std::string::Destroy(&v10);
@@ -30536,7 +30537,7 @@ LABEL_32:
 // Function: sub_AD6370  (binary VA: 0xad6370)
 // Original: sub_AD6370
 // ----------------------------------------------------------------------------
-int sub_AD6370(int a1)
+int sub_AD6370(int a1, unsigned int a2)
 {
   int v1;
   int *v2;
@@ -30560,7 +30561,7 @@ int sub_AD6370(int a1)
 
   v1 = sub_AD5F80(a1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "profile%d.gs4", (int)(uintptr_t)(&v5) + 1);
-  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", 0);
+  sub_A441F0((int)(uintptr_t)(&v7), (char *)"profile%d.gs4", a2 < 3u ? a2 : 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6), v7, (int)(uintptr_t)(&v5));
   g4_std::string::Destroy(&v7);
   g4_std::string::Destroy(v8);

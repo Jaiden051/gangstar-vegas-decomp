@@ -868,7 +868,13 @@ inline To g4_arg_cast(From&& v) { return static_cast<To>(v); }
 
 template <typename To, typename From,
           typename std::enable_if<std::is_same<typename std::decay<To>::type, va_list>::value && !std::is_convertible<From, To>::value, int>::type = 0>
-inline To g4_arg_cast(From&& v) { (void)v; va_list _g4_va{}; return _g4_va; }
+inline To g4_arg_cast(From&& v) {
+    static_assert(sizeof(va_list) == sizeof(void *), "g4_arg_cast<va_list> assumes pointer-sized va_list");
+    uintptr_t ap = (uintptr_t)(v);
+    va_list _g4_va{};
+    __builtin_memcpy(&_g4_va, &ap, sizeof(_g4_va));
+    return _g4_va;
+}
 
 template <typename To, typename From,
           typename std::enable_if<!std::is_same<typename std::decay<From>::type, std::nullptr_t>::value && !std::is_same<typename std::decay<To>::type, va_list>::value && !g4_is_simd<typename std::decay<To>::type>::value && !(std::is_pointer<To>::value && (std::is_pointer<typename std::decay<From>::type>::value || std::is_integral<typename std::decay<From>::type>::value || std::is_floating_point<typename std::decay<From>::type>::value)) && !(std::is_pointer<To>::value && !std::is_pointer<typename std::decay<From>::type>::value && !std::is_arithmetic<typename std::decay<From>::type>::value && !std::is_convertible<From, To>::value) && !(std::is_arithmetic<To>::value && std::is_pointer<typename std::decay<From>::type>::value) && !(std::is_integral<To>::value && !std::is_same<To, bool>::value && std::is_floating_point<typename std::decay<From>::type>::value) && !(std::is_same<To, float>::value && std::is_integral<typename std::decay<From>::type>::value) && !(std::is_same<To, double>::value && std::is_integral<typename std::decay<From>::type>::value && sizeof(typename std::decay<From>::type) == 8), int>::type = 0>
@@ -1721,7 +1727,10 @@ struct Elf32_Sym {
 #endif
 template <typename Ptr>
 inline Ptr g4_va_cast(va_list& va) {
-    return reinterpret_cast<Ptr>(&va);
+    static_assert(sizeof(va_list) == sizeof(void *), "g4_va_cast assumes pointer-sized va_list");
+    void *ap = nullptr;
+    __builtin_memcpy(&ap, &va, sizeof(ap));
+    return reinterpret_cast<Ptr>(ap);
 }
 template <typename Ptr, typename T,
           typename std::enable_if<!std::is_same<typename std::decay<T>::type, va_list>::value, int>::type = 0>

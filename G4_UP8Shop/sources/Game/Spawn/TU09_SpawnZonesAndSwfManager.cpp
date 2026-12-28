@@ -8868,7 +8868,7 @@ LABEL_15:
       if ( v15 > 59 )
       {
         v20 = (char *)sub_AC5E50(v22, 12843);
-        sub_AF1D00(v22, (int)(uintptr_t)(&v36), v20, (int)v19 / 3600);
+        sub_AF1D00_var(v22, (int)(uintptr_t)(&v36), v20, (int)v19 / 3600, ((int)v19 % 3600) / 60);
         v7 = v36;
         goto LABEL_15;
       }
@@ -17895,20 +17895,19 @@ int sub_732B70(int a1, int a2, int a3, int a4)
 // Function: sub_732BC0  (binary VA: 0x732bc0)
 // Original: sub_732BC0
 // ----------------------------------------------------------------------------
-int sub_732BC0(int a1, int a2, ...)
+int sub_732BC0(int a1, int a2, uint32_t a3, uint32_t a4)
 {
   int result;
   int v3;
-  va_list va;
 
-  va_start(va, a2);
   result = ((int32_t)(*(uint32_t *)(a1 + 8) - *(uint32_t *)(a1 + 4))) >> 3;
   if ( a2 < result )
   {
     result = a2;
     if ( a2 >= 0 )
     {
-      v3 = sub_BDF7E0(g4_va_cast<char *>(va));
+      int val[2] = { (int)a3, (int)a4 };
+      v3 = sub_BDF7E0(val);
       return (int)(uintptr_t)(sub_BDF830(*(uint32_t *)(a1 + 4) + 8 * a2, v3));
     }
   }
@@ -25851,7 +25850,7 @@ LABEL_15:
   v12[0] = (uint32_t)(uintptr_t)(&dword_213B814);
 LABEL_12:
   v5 = v12;
-  sub_AF1D00(*(uint32_t **)(dword_20DDDC0 + 864), (int)(uintptr_t)(v12), "^d^s", v11);
+  sub_AF1D00_var(*(uint32_t **)(dword_20DDDC0 + 864), (int)(uintptr_t)(v12), (char *)"^d^s", v11, "<img src=\"key_icon.tga\"  width='24' height='24'/>");
   v6 = (const char *)v12[0];
 LABEL_16:
   gameswf::ASValue::setString(*(gameswf::ASValue::Self **)a1, v6);

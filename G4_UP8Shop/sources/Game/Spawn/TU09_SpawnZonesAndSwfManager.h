@@ -796,7 +796,7 @@
 // [0x732b70] (68 bytes) sub_732B70
 // int sub_732B70(int a1, int a2, int a3, int a4);
 // [0x732bc0] (111 bytes) sub_732BC0
-// int sub_732BC0(int a1, int a2, ...);
+// int sub_732BC0(int a1, int a2, uint32_t a3, uint32_t a4);
 // [0x732c30] (122 bytes) sub_732C30
 // uint32_t *sub_732C30(uint32_t *a1, int a2, int a3);
 // [0x732cb0] (22 bytes) sub_732CB0

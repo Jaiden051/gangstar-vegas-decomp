@@ -17578,7 +17578,7 @@ uint32_t * sub_8F7500(uint32_t *a1, int a2)
   {
     v6 = sub_AC5E50(v2, *(uint32_t *)(a2 + 20));
     v7 = (char *)sub_AC5E50(v2, 12786);
-    sub_AF1D00(v2, (int)(uintptr_t)(a1), v7, (int)(uintptr_t)(v6));
+    sub_AF1D00_var(v2, (int)(uintptr_t)(a1), v7, (int)(uintptr_t)(v6), *(uint32_t *)(a2 + 56) + 1);
   }
   else
   {

@@ -668,7 +668,7 @@
 // [0xaabc00] (1804 bytes) sub_AABC00
 // int sub_AABC00(int a1);
 // [0xaac310] (178 bytes) sub_AAC310
-// int sub_AAC310(int a1);
+// int sub_AAC310(int a1, int a2, unsigned int a3);
 // [0xaac3d0] (162 bytes) sub_AAC3D0
 // int sub_AAC3D0(int a1);
 // [0xaac480] (557 bytes) sub_AAC480
@@ -904,7 +904,7 @@
 // [0xab4e60] (16 bytes) sub_AB4E60
 // int sub_AB4E60(int a1);
 // [0xab4e70] (44 bytes) sub_AB4E70
-// uint32_t *sub_AB4E70(int a1, ...);
+// uint32_t *sub_AB4E70(int a1, int a2);
 // [0xab4ea0] (33 bytes) sub_AB4EA0
 // void sub_AB4EA0(int a1, char *a2);
 // [0xab4ed0] (248 bytes) sub_AB4ED0
@@ -1436,7 +1436,7 @@
 // [0xad5f80] (993 bytes) sub_AD5F80
 // int sub_AD5F80(int a1);
 // [0xad6370] (337 bytes) sub_AD6370
-// int sub_AD6370(int a1);
+// int sub_AD6370(int a1, unsigned int a2);
 // [0xad64d0] (1013 bytes) sub_AD64D0
 // void sub_AD64D0(int a1);
 // [0xad68d0] (765 bytes) sub_AD68D0

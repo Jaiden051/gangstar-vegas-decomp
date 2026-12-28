@@ -36,9 +36,9 @@
 // [0x141bee0] (152 bytes) sociallib::SNSRequestState::writeStringArrayParam(std::vector<std::string,std::allocator<std::string>> const&)
 // int sociallib::SNSRequestState::writeStringArrayParam( sociallib::SNSRequestState *this, const std::vector<std::string> *a2);
 // [0x141bf80] (99 bytes) sociallib::SNSRequestState::writeIntParam(int)
-// int sociallib::SNSRequestState::writeIntParam(sociallib::SNSRequestState *this, ...);
+// int sociallib::SNSRequestState::writeIntParam(sociallib::SNSRequestState *this, int a2);
 // [0x141bff0] (99 bytes) sociallib::SNSRequestState::writeUnsignedIntParam(unsigned int)
-// int sociallib::SNSRequestState::writeUnsignedIntParam(sociallib::SNSRequestState *this, ...);
+// int sociallib::SNSRequestState::writeUnsignedIntParam(sociallib::SNSRequestState *this, unsigned int a2);
 // [0x141c060] (115 bytes) sociallib::SNSRequestState::writeInt64Param(long long)
 // int sociallib::SNSRequestState::writeInt64Param(sociallib::SNSRequestState *this, int64_t a2);
 // [0x141c0e0] (107 bytes) sociallib::SNSRequestState::writeBoolParam(bool)

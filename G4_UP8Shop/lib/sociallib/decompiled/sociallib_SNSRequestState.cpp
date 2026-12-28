@@ -807,30 +807,26 @@ int sociallib::SNSRequestState::writeStringArrayParam(sociallib::SNSRequestState
 // Function: sociallib::SNSRequestState::writeIntParam  (binary VA: 0x141bf80)
 // Original: sociallib::SNSRequestState::writeIntParam
 // ----------------------------------------------------------------------------
-int sociallib::SNSRequestState::writeIntParam(sociallib::SNSRequestState::Self *self, ...)
+int sociallib::SNSRequestState::writeIntParam(sociallib::SNSRequestState::Self *self, int a2)
 {
   char v2[8];
-  va_list va;
 
-  va_start(va, self);
   *(uint32_t *)v2 = 3;
   sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), v2, 4u);
-  return sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), g4_va_cast<const char *>(va), 4u);
+  return sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), (const char *)&a2, 4u);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sociallib::SNSRequestState::writeUnsignedIntParam  (binary VA: 0x141bff0)
 // Original: sociallib::SNSRequestState::writeUnsignedIntParam
 // ----------------------------------------------------------------------------
-int sociallib::SNSRequestState::writeUnsignedIntParam(sociallib::SNSRequestState::Self *self, ...)
+int sociallib::SNSRequestState::writeUnsignedIntParam(sociallib::SNSRequestState::Self *self, unsigned int a2)
 {
   char v2[8];
-  va_list va;
 
-  va_start(va, self);
   *(uint32_t *)v2 = 4;
   sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), v2, 4u);
-  return sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), g4_va_cast<const char *>(va), 4u);
+  return sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), (const char *)&a2, 4u);
 }
 
 // ----------------------------------------------------------------------------

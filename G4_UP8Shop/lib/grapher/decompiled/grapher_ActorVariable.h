@@ -36,7 +36,7 @@
 // [0x13cdfe0] (707 bytes) grapher::ActorVariable::FromString(std::string)
 // char *grapher::ActorVariable::FromString(char *a1, int a2, const char **a3);
 // [0x13ce2b0] (725 bytes) grapher::ActorVariable::ParseAttributes(pugi::xml_node)
-// int grapher::ActorVariable::ParseAttributes(int a1, ...);
+// int grapher::ActorVariable::ParseAttributes(int a1, int a2);
 // [0x13ce590] (377 bytes) grapher::ActorVariable::ActorVariable(pugi::xml_node)
 // int grapher::ActorVariable::ActorVariable(grapher *a1, int a2);
 // [0x13ce710] (518 bytes) grapher::ActorVariable::ActorVariable(std::string const&,std::string const&,grapher::ActorVariable::VARIABLE_TYPE)

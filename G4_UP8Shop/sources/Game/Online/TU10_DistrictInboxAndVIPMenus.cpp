@@ -9737,7 +9737,7 @@ uint32_t * sub_786AA0(uint32_t *a1, int a2)
     }
   }
   v7 = (char *)sub_AC5E50(v9, 12845);
-  sub_AF1D00(v9, (int)(uintptr_t)(a1), v7, v2);
+  sub_AF1D00_var(v9, (int)(uintptr_t)(a1), v7, v2, v4);
   return a1;
 }
 
@@ -55278,7 +55278,7 @@ unsigned int sub_7DBE60()
       if ( byte_20D13C4 == 0 )
         v3 = &unk_20D13C0;
       sub_538070((int)(uintptr_t)(v3));
-      if ( sub_AD6370((int)(uintptr_t)(v0)) != 0 )
+      if ( sub_AD6370((int)(uintptr_t)(v0), 0) != 0 )
       {
         v6 = &v14;
         obj = (char *)sub_A449D0(12922);

@@ -1885,7 +1885,7 @@ extern char g4sym_ada7f0[] __asm__("_Z10sub_ADA7F0i");
 extern char g4sym_adaf40[] __asm__("_Z10sub_ADAF40i");
 extern char g4sym_adb4e0[] __asm__("_Z10sub_ADB4E0i");
 extern char g4sym_af1c80[] __asm__("_Z10sub_AF1C80Pj");
-extern char g4sym_af1d00[] __asm__("_Z10sub_AF1D00PjiPci");
+extern char g4sym_af1d00[] __asm__("_Z14sub_AF1D00_varPjiPcz");
 extern char g4sym_b67d00[] __asm__("_Z10sub_B67D00PKc");
 extern char g4sym_b68540[] __asm__("_Z10sub_B68540iPc");
 extern char g4sym_b68a90[] __asm__("_Z10sub_B68A90PjPhS0_");
@@ -3566,7 +3566,7 @@ extern char g4rx_718550[] __asm__("g4r_718550");
 #define G4C_71bcd0 ((int32_t (*)(int32_t, float *))((void *)g4sym_71bcd0))
 #define G4C_732b70 ((int32_t (*)(int32_t, int32_t, int32_t, int32_t))((void *)g4sym_732b70))
 extern char g4rx_732bc0[] __asm__("g4r_732bc0");
-#define G4C_732bc0 ((int32_t (*)(int32_t, int32_t, ...))((void *)g4rx_732bc0))
+#define G4C_732bc0 ((int32_t (*)(int32_t, int32_t, int32_t, int32_t))((void *)g4rx_732bc0))
 #define G4C_732c30 ((uint32_t * (*)(uint32_t *, int32_t, int32_t))((void *)g4sym_732c30))
 #define G4C_732ce0 ((int32_t (*)(void))((void *)g4sym_732ce0))
 #define G4C_733a60 ((int32_t (*)(int32_t, uint32_t))((void *)g4sym_733a60))
@@ -4498,7 +4498,7 @@ extern char g4rx_ada7f0[] __asm__("g4r_ada7f0");
 #define G4C_adb4e0 ((int32_t (*)(int32_t))((void *)g4sym_adb4e0))
 #define G4C_ade030 ((int32_t (*)())g4r_fn(0xade030u))
 #define G4C_af1c80 ((int32_t (*)(uint32_t *))((void *)g4sym_af1c80))
-#define G4C_af1d00 ((int32_t (*)())((void *)g4sym_af1d00))
+#define G4C_af1d00 ((int32_t (*)(uint32_t, int32_t, uint32_t, ...))((void *)g4sym_af1d00))
 #define G4C_b67d00 ((double (*)(char *))((void *)g4sym_b67d00))
 #define G4C_b68540 ((uint32_t (*)(int32_t, char *))((void *)g4sym_b68540))
 #define G4C_b68a90 ((uint32_t * (*)(uint32_t *, uint8_t *, uint8_t *, int32_t))((void *)g4sym_b68a90))
@@ -35187,7 +35187,7 @@ LABEL_24:
       0x80u);
     v30 = g4x0_2[0];
     v31 = (char *)G4C_ac5e50(v27, 12810);
-    G4C_af1d00(G4R_WORD(v27), (size_t **)v82, G4R_WORD(v31), (int)v30);
+    G4C_af1d00(G4R_WORD(v27), (int)v82, G4R_WORD(v31), (int)v30);
     v90 = 0;
     v91 = ((uint8_t *)0x0ul);
     v92 = 0;

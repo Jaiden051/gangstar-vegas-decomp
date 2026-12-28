@@ -489,7 +489,7 @@ LABEL_4:
 // Function: grapher::ActorVariable::ParseAttributes  (binary VA: 0x13ce2b0)
 // Original: grapher::ActorVariable::ParseAttributes
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::ParseAttributes(int a1, ...)
+int grapher::ActorVariable::ParseAttributes(int a1, int a2)
 {
   int result;
   size_t v2;
@@ -501,7 +501,6 @@ int grapher::ActorVariable::ParseAttributes(int a1, ...)
   char *v8;
   char *v9;
   void *v10;
-  va_list va;
   typedef char *_g4_t_s;
   typedef char *_g4_t_v12;
   typedef uint32_t _g4_t_v13[4];
@@ -531,7 +530,6 @@ int grapher::ActorVariable::ParseAttributes(int a1, ...)
   _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
   _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
 
-  va_start(va, a1);
   if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
   {
     grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
@@ -544,7 +542,7 @@ int grapher::ActorVariable::ParseAttributes(int a1, ...)
     sub_B7C550(&v15);
     if ( *(uint32_t *)(a1 + 12) != 0 )
     {
-      pugi::xml_node::attribute(v13, ((int)(uintptr_t)g4_va_cast<void *>(va)), (glf::Self *)"name");
+      pugi::xml_node::attribute(v13, (int)(uintptr_t)&a2, (glf::Self *)"name");
       v15 = v13[0];
       if ( pugi::xml_attribute::as_int(&v15) != -1 )
       {
@@ -552,7 +550,7 @@ int grapher::ActorVariable::ParseAttributes(int a1, ...)
         v2 = strlen(s);
         g4_std_compat::string_assign(*(uint32_t *)(a1 + 12), s, v2);
       }
-      pugi::xml_node::attribute(v13, ((int)(uintptr_t)g4_va_cast<void *>(va)), (glf::Self *)"type");
+      pugi::xml_node::attribute(v13, (int)(uintptr_t)&a2, (glf::Self *)"type");
       v15 = v13[0];
       if ( pugi::xml_attribute::as_int(&v15) != -1 )
       {
@@ -570,7 +568,7 @@ int grapher::ActorVariable::ParseAttributes(int a1, ...)
         v6 = grapher::ActorVariable::ConvertType(a1, v4);
         g4_std::string::assign_str(*(uint32_t *)(a1 + 12) + 8, v6);
       }
-      pugi::xml_node::attribute(v13, ((int)(uintptr_t)g4_va_cast<void *>(va)), (glf::Self *)"aliasof");
+      pugi::xml_node::attribute(v13, (int)(uintptr_t)&a2, (glf::Self *)"aliasof");
       v15 = v13[0];
       if ( pugi::xml_attribute::as_int(&v15) != -1 )
       {
@@ -579,12 +577,12 @@ int grapher::ActorVariable::ParseAttributes(int a1, ...)
         g4_std_compat::string_assign(*(uint32_t *)(a1 + 12) + 4, v12, v7);
       }
     }
-    pugi::xml_node::attribute(v13, ((int)(uintptr_t)g4_va_cast<void *>(va)), (glf::Self *)"value");
+    pugi::xml_node::attribute(v13, (int)(uintptr_t)&a2, (glf::Self *)"value");
     v15 = v13[0];
     result = pugi::xml_attribute::as_int(&v15);
     if ( result != -1 )
     {
-      pugi::xml_node::attribute(&v17, ((int)(uintptr_t)g4_va_cast<void *>(va)), (glf::Self *)"value");
+      pugi::xml_node::attribute(&v17, (int)(uintptr_t)&a2, (glf::Self *)"value");
       v8 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v17));
       v9 = (char *)g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), v8, (int)(uintptr_t)(&v14) + 1);
       grapher::ActorVariable::FromString(v9, a1, (const char **)v18);

@@ -730,7 +730,7 @@
 // [0x18d9080] (19 bytes) hkVisualDebugger::pollForNewClients(void)
 // hkVisualDebugger *hkVisualDebugger::pollForNewClients(hkVisualDebugger *this);
 // [0x18d90a0] (807 bytes) hkVisualDebugger::step(float)
-// hkVisualDebugger *hkVisualDebugger::step(hkVisualDebugger *this, float a2, int a3, int a4, ...);
+// hkVisualDebugger *hkVisualDebugger::step(hkVisualDebugger *this, float a2);
 // [0x18d93d0] (359 bytes) hkVisualDebugger::removeDefaultProcess(char const*)
 // int hkVisualDebugger::removeDefaultProcess(hkVisualDebugger *this, hkString *a2);
 // [0x18d9540] (29 bytes) hkProcessHandler::~hkProcessHandler()

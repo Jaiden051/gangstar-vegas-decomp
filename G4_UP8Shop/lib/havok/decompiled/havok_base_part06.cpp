@@ -6321,7 +6321,7 @@ hkVisualDebugger::Self * hkVisualDebugger::pollForNewClients(hkVisualDebugger::S
 // Function: hkVisualDebugger::step  (binary VA: 0x18d90a0)
 // Original: hkVisualDebugger::step
 // ----------------------------------------------------------------------------
-hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, float a2, int a3, int a4, ...)
+hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, float a2)
 {
   hkVisualDebugger::Self *v4;
   int v5;
@@ -6338,24 +6338,13 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
   int64_t v17;
   int v18;
   float v19;
-  int v20;
-  va_list va;
-  int v22;
-  int v23;
-  va_list va1;
   int64_t v25; // 0:esi.4,4:edi.4
   int64_t v26; // 0:esi.4,4:edi.4
 
-  va_start(va1, a4);
-  va_start(va, a4);
-  v20 = va_arg(va1, uint32_t);
-  v22 = va_arg(va1, uint32_t);
-  v23 = va_arg(va1, uint32_t);
   v4 = self;
   if ( *((uint8_t *)self + 104) != 0 )
   {
-    LODWORD(v17) = hkStopwatch::getTicksPerSecond();
-    HIDWORD(v17) = v11;
+    v17 = hkStopwatch::getTicksPerSecond();
     v25 = *(uint64_t *)((char *)self + 116);
     if ( *((uint8_t *)self + 140) != 0 )
     {
@@ -6391,8 +6380,8 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
         {
           (*(void (**)(uint32_t, float))(**(uint32_t **)(LODWORD(v19) + 4) + 60))(
             *(uint32_t *)(LODWORD(v19) + 4),
-            COERCE_FLOAT(LODWORD(v19)));
-          hkVisualDebugger::writeStep(self, v5, v19);
+            a2);
+          hkVisualDebugger::writeStep(self, v5, a2);
           v8 = v19;
         }
         if ( G4_VCALL<uint8_t>(*(uint32_t *)(LODWORD(v8) + 4) + 12, 24) == 0 )
@@ -6407,14 +6396,15 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
         (uint32_t)(uintptr_t)(hkSingleton<hkError::Self>::s_instance),
         1994630722,
         "Client Dies");
-      va_copy(va, va1);
-      hkErrStream::Construct(g4_va_cast<hkErrStream::Self *>(va), g4_va_cast<hkString::Self *>(va1), 512);
-      hkOstream::opShl(((int)(uintptr_t)g4_va_cast<void *>(va)), (hkString::Self *)"Client has died, cleaning up (host name not available at present)");
-      hkError::messageReport((hkError::Self *)0xFFFFFFFF, ((int)(uintptr_t)g4_va_cast<void *>(va1)), "hkVisualDebugger.cpp", (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_164)->st_info);
-      hkErrStream::Destroy(g4_va_cast<hkErrStream::Self *>(va));
+      char errBuf[512];
+      uint32_t errStream[3];
+      hkErrStream::Construct((hkErrStream::Self *)errStream, (hkString::Self *)errBuf, 512);
+      hkOstream::opShl((int)(uintptr_t)errStream, (hkString::Self *)"Client has died, cleaning up (host name not available at present)");
+      hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)errBuf, "hkVisualDebugger.cpp", (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_164)->st_info);
+      hkErrStream::Destroy((hkErrStream::Self *)errStream);
       (*(void (**)(uint32_t))(*hkSingleton<hkError::Self>::s_instance + 48))((uint32_t)(uintptr_t)(hkSingleton<hkError::Self>::s_instance));
       v18 = v5--;
-      hkVisualDebugger::deleteClient(g4_va_cast<hkVisualDebugger::Self *>(va1), v18);
+      hkVisualDebugger::deleteClient(self, v18);
     }
     while ( v5 != -1 );
   }

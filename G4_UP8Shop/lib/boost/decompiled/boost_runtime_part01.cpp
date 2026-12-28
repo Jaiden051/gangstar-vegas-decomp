@@ -12779,21 +12779,12 @@ LABEL_13:
 // ============================================================================
 void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf2<void,chatv2::Requests::ArionRequestFactory::Self,boost::shared_ptr<chatv2::Core::ArionChannel::Self>,boost::system::error_code::Self const&>,boost::_bi::list3<boost::_bi::value<chatv2::Requests::ArionRequestFactory::Self*>,boost::_bi::value<boost::shared_ptr<chatv2::Core::ArionChannel::Self>>,boost::arg<1>>>,void,boost::system::error_code::Self const&>::invoke(
         char ***a1,
-        int a2,
-        int a3,
-        int a4,
-        ...)
+        int a2)
 {
   char *v4;
   char **v5;
   char *v6;
   char *v7;
-  volatile int32_t *v16;
-  va_list va;
-  int v18;
-  int v19;
-  int v20;
-  va_list va1;
   typedef int _g4_t_v8;
   typedef int _g4_t_v9;
   typedef char *_g4_t_v10;
@@ -12823,12 +12814,6 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
   _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
 
-  va_start(va1, a4);
-  va_start(va, a4);
-  v16 = va_arg(va1, volatile int32_t *);
-  v18 = va_arg(va1, uint32_t);
-  v19 = va_arg(va1, uint32_t);
-  v20 = va_arg(va1, uint32_t);
   v4 = nullptr;
   v5 = *a1;
   v6 = (*a1)[4];
@@ -12858,8 +12843,8 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
     v10,
     v11,
     v12);
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va));
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va1));
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v13[1]);
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v15);
 }
 
 
@@ -12869,26 +12854,12 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
 // Demangled: boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<void,boost::_mfi::mf3<void,chatv2::Requests::ArionRequestFactory,boost::shared_ptr<chatv2::Core::ArionChannel>,std::string const&,chatv2::Core::ChannelType>,boost::_bi::list4<boost::_bi::value<chatv2::Requests::ArionRequestFactory*>,boost::_bi::value<boost::shared_ptr<chatv2::Core::ArionChannel>>,boost::_bi::value<std::string>,boost::_bi::value<chatv2::Core::ChannelType>>>,void>::invoke(boost::detail::function::function_buffer &)
 // ============================================================================
 void boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<void,boost::_mfi::mf3<void,chatv2::Requests::ArionRequestFactory::Self,boost::shared_ptr<chatv2::Core::ArionChannel::Self>,std::string const&,chatv2::Core::ChannelType>,boost::_bi::list4<boost::_bi::value<chatv2::Requests::ArionRequestFactory::Self*>,boost::_bi::value<boost::shared_ptr<chatv2::Core::ArionChannel::Self>>,boost::_bi::value<std::string>,boost::_bi::value<chatv2::Core::ChannelType>>>,void>::invoke(
-        char ***a1,
-        int a2,
-        int a3,
-        int a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8,
-        ...)
+        char ***a1)
 {
   char **v8;
   char *v9;
   char *v10;
   char *v11;
-  volatile int32_t *v23;
-  va_list va;
-  int v25;
-  int v26;
-  int v27;
-  va_list va1;
   typedef int _g4_t_v12;
   typedef int _g4_t_v13;
   typedef int _g4_t_v14;
@@ -12927,12 +12898,6 @@ void boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<void
   _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 48u);
   _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 52u);
 
-  va_start(va1, a8);
-  va_start(va, a8);
-  v23 = va_arg(va1, volatile int32_t *);
-  v25 = va_arg(va1, uint32_t);
-  v26 = va_arg(va1, uint32_t);
-  v27 = va_arg(va1, uint32_t);
   v8 = *a1;
   v17 = (int)(uintptr_t)(*a1 + 5);
   v9 = (*a1)[4];
@@ -12968,8 +12933,8 @@ void boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<void
     v17,
     v18,
     v19);
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va));
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va1));
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v20[1]);
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v22);
 }
 
 
@@ -16265,21 +16230,12 @@ LABEL_13:
 // ============================================================================
 void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf2<void,chatv2::Connectivity::TCPClient::Self,boost::system::error_code::Self const&,boost::asio::ip::basic_resolver_iterator<boost::asio::ip::tcp>>,boost::_bi::list3<boost::_bi::value<chatv2::Connectivity::TCPClient::Self*>,boost::arg<1>,boost::_bi::value<boost::asio::ip::basic_resolver_iterator<boost::asio::ip::tcp>>>>,void,boost::system::error_code::Self const&>::invoke(
         char ***a1,
-        int a2,
-        int a3,
-        int a4,
-        ...)
+        int a2)
 {
   char *v4;
   char **v5;
   char *v6;
   char *v7;
-  volatile int32_t *v16;
-  va_list va;
-  int v18;
-  int v19;
-  int v20;
-  va_list va1;
   typedef int _g4_t_v8;
   typedef char *_g4_t_v9;
   typedef int _g4_t_v10;
@@ -16309,12 +16265,6 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
   _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
 
-  va_start(va1, a4);
-  va_start(va, a4);
-  v16 = va_arg(va1, volatile int32_t *);
-  v18 = va_arg(va1, uint32_t);
-  v19 = va_arg(va1, uint32_t);
-  v20 = va_arg(va1, uint32_t);
   v4 = nullptr;
   v5 = *a1;
   v6 = (*a1)[4];
@@ -16351,8 +16301,8 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
     v6,
     v13,
     v14);
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va1));
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va));
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v15[1]);
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v4);
 }
 
 
@@ -18665,20 +18615,11 @@ LABEL_13:
 // ============================================================================
 void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf1<void,chatv2::Connectivity::HTTPClient::Self,boost::shared_ptr<chatv2::Connectivity::HTTPRequest::Self>>,boost::_bi::list2<boost::_bi::value<chatv2::Connectivity::HTTPClient::Self*>,boost::arg<1>>>,void,boost::shared_ptr<chatv2::Connectivity::HTTPRequest::Self>>::invoke(
         char **a1,
-        int *a2,
-        int a3,
-        int a4,
-        ...)
+        int *a2)
 {
   int v4;
   int v5;
   int v6;
-  volatile int32_t *v16;
-  va_list va;
-  int v18;
-  int v19;
-  int v20;
-  va_list va1;
   typedef int _g4_t_v7;
   typedef int _g4_t_v8;
   typedef int _g4_t_v9;
@@ -18711,12 +18652,6 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
   _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
 
-  va_start(va1, a4);
-  va_start(va, a4);
-  v16 = va_arg(va1, volatile int32_t *);
-  v18 = va_arg(va1, uint32_t);
-  v19 = va_arg(va1, uint32_t);
-  v20 = va_arg(va1, uint32_t);
   v4 = a2[1];
   v5 = *a2;
   v6 = 0;
@@ -18745,8 +18680,8 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
     v10,
     v11,
     v12);
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va));
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va1));
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v13[1]);
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v15);
 }
 
 
@@ -18758,20 +18693,12 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
 void boost::detail::function::void_function_obj_invoker2<boost::_bi::bind_t<void,boost::_mfi::mf3<void,chatv2::Connectivity::HTTPClient::Self,boost::system::error_code::Self const&,unsigned int,boost::shared_ptr<chatv2::Connectivity::HTTPResponse::Self>>,boost::_bi::list4<boost::_bi::value<chatv2::Connectivity::HTTPClient::Self*>,boost::arg<1>,boost::arg<2>,boost::_bi::value<boost::shared_ptr<chatv2::Connectivity::HTTPResponse::Self>>>>,void,boost::system::error_code::Self const&,unsigned int>::invoke(
         char ***a1,
         int a2,
-        int a3,
-        int a4,
-        ...)
+        int a3)
 {
   char *v4;
   char **v5;
   char *v6;
   char *v7;
-  volatile int32_t *v15;
-  va_list va;
-  int v17;
-  int v18;
-  int v19;
-  va_list va1;
   typedef int _g4_t_v8;
   typedef char *_g4_t_v9;
   typedef int _g4_t_v10;
@@ -18798,12 +18725,6 @@ void boost::detail::function::void_function_obj_invoker2<boost::_bi::bind_t<void
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 36u);
 
-  va_start(va1, a4);
-  va_start(va, a4);
-  v15 = va_arg(va1, volatile int32_t *);
-  v17 = va_arg(va1, uint32_t);
-  v18 = va_arg(va1, uint32_t);
-  v19 = va_arg(va1, uint32_t);
   v4 = nullptr;
   v5 = *a1;
   v6 = (*a1)[4];
@@ -18833,8 +18754,8 @@ void boost::detail::function::void_function_obj_invoker2<boost::_bi::bind_t<void
     v9,
     v10,
     v11);
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va));
-  boost::detail::shared_count::Destroy(g4_va_cast<volatile int32_t **>(va1));
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v12[1]);
+  boost::detail::shared_count::Destroy((volatile int32_t **)&v14);
 }
 
 

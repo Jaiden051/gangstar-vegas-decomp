@@ -33658,7 +33658,7 @@ namespace grapher {
     int Construct(int *a1, int a2, unsigned int a3, int a4);
     int ConvertType_ea13cdf10(int a1, int a2);
     char * FromString(char *a1, int a2, const char **a3);
-    int ParseAttributes(int a1, ...);
+    int ParseAttributes(int a1, int a2);
     int Construct(grapher::Self *a1, int a2);
     int Construct(grapher::Self *a1, int a2, int a3, int a4);
     grapher::ActorVariable::Self * ToString(grapher::ActorVariable::Self *self, int a2);
@@ -38412,7 +38412,7 @@ namespace hkVisualDebugger {
   int capture(hkVisualDebugger::Self *self, hkString::Self *a2);
   int capture(hkVisualDebugger::Self *self, hkMemoryTrack::Self *a2, hkMemoryTrack::Self *a3);
   hkVisualDebugger::Self * pollForNewClients(hkVisualDebugger::Self *self);
-  hkVisualDebugger::Self * step(hkVisualDebugger::Self *self, float a2, int a3, int a4, ...);
+  hkVisualDebugger::Self * step(hkVisualDebugger::Self *self, float a2);
   int removeDefaultProcess(hkVisualDebugger::Self *self, hkString::Self *a2);
 } // namespace hkVisualDebugger
 namespace hkVtableClassRegistry {
@@ -46926,8 +46926,8 @@ namespace sociallib {
     int writeParamListSize(sociallib::SNSRequestState::Self *self, ...);
     int writeStringParam(int a1, int a2);
     int writeStringArrayParam(sociallib::SNSRequestState::Self *self, const std::vector<std::string> *a2);
-    int writeIntParam(sociallib::SNSRequestState::Self *self, ...);
-    int writeUnsignedIntParam(sociallib::SNSRequestState::Self *self, ...);
+    int writeIntParam(sociallib::SNSRequestState::Self *self, int a2);
+    int writeUnsignedIntParam(sociallib::SNSRequestState::Self *self, unsigned int a2);
     int writeInt64Param(sociallib::SNSRequestState::Self *self, int64_t a2);
     int writeBoolParam(sociallib::SNSRequestState::Self *self, char a2);
     sociallib::SNSRequestState::Self * static_initSNSRequestTypeNames(sociallib::SNSRequestState::Self *self);
@@ -50707,7 +50707,7 @@ uint32_t * sub_AABA80(uint32_t *a1);
 void nullsub_454();
 int sub_AABB10(int a1, int a2);
 int sub_AABC00(int a1);
-int sub_AAC310(int a1);
+int sub_AAC310(int a1, int a2, unsigned int a3);
 int sub_AAC3D0(int a1);
 int sub_AAC480();
 int sub_AAC6B0(int a1, int a2, int a3);
@@ -50822,7 +50822,7 @@ void sub_AB4BF0(int a1);
 unsigned int sub_AB4CD0(unsigned int a1);
 unsigned int sub_AB4DA0(unsigned int a1);
 int sub_AB4E60(int a1);
-uint32_t * sub_AB4E70(int a1, ...);
+uint32_t * sub_AB4E70(int a1, int a2);
 void sub_AB4EA0(int a1, char *a2);
 void sub_AB4ED0(int a1, vox::EmitterHandle::Self *a2, char *s);
 int sub_AB4FD0(int a1, int a2);
@@ -51045,7 +51045,7 @@ void sub_AD57F0(char *a1);
 int sub_AD5890(uint32_t *a1, char *a2, char a3);
 uint32_t * sub_AD5A50(uint32_t *a1);
 int sub_AD5F80(int a1);
-int sub_AD6370(int a1);
+int sub_AD6370(int a1, unsigned int a2);
 void sub_AD64D0(int a1);
 int sub_AD68D0(int a1);
 void * sub_AD6BE0(int a1);
@@ -63849,7 +63849,7 @@ int sub_732A60();
 int sub_732A90(gameswf::ASValue::Self **a1);
 int sub_732AD0(int a1);
 int sub_732B70(int a1, int a2, int a3, int a4);
-int sub_732BC0(int a1, int a2, ...);
+int sub_732BC0(int a1, int a2, uint32_t a3, uint32_t a4);
 uint32_t * sub_732C30(uint32_t *a1, int a2, int a3);
 int sub_732CB0();
 void nullsub_220();
@@ -104532,30 +104532,16 @@ template <> struct void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mf
         int a2); };
 template <> struct void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf2<void,chatv2::Requests::ArionRequestFactory::Self,boost::shared_ptr<chatv2::Core::ArionChannel::Self>,boost::system::error_code::Self const&>,boost::_bi::list3<boost::_bi::value<chatv2::Requests::ArionRequestFactory::Self*>,boost::_bi::value<boost::shared_ptr<chatv2::Core::ArionChannel::Self>>,boost::arg<1>>>,void,boost::system::error_code::Self const&> { typedef void_function_obj_invoker1 Self; uint8_t opaque[64]; static void invoke(
         char ***a1,
-        int a2,
-        int a3,
-        int a4,
-        ...); };
+        int a2); };
 template <> struct void_function_obj_invoker0<boost::_bi::bind_t<void,boost::_mfi::mf3<void,chatv2::Requests::ArionRequestFactory::Self,boost::shared_ptr<chatv2::Core::ArionChannel::Self>,std::string const&,chatv2::Core::ChannelType>,boost::_bi::list4<boost::_bi::value<chatv2::Requests::ArionRequestFactory::Self*>,boost::_bi::value<boost::shared_ptr<chatv2::Core::ArionChannel::Self>>,boost::_bi::value<std::string>,boost::_bi::value<chatv2::Core::ChannelType>>>,void> { typedef void_function_obj_invoker0 Self; uint8_t opaque[64]; static void invoke(
-        char ***a1,
-        int a2,
-        int a3,
-        int a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8,
-        ...); };
+        char ***a1); };
 template <> struct void_function_obj_invoker2<boost::_bi::bind_t<void,boost::_mfi::mf2<void,chatv2::Connectivity::TCPClient::Self,boost::system::error_code::Self const&,unsigned int>,boost::_bi::list3<boost::_bi::value<chatv2::Connectivity::TCPClient::Self*>,boost::arg<1>,boost::arg<2>>>,void,boost::system::error_code::Self const&,unsigned int> { typedef void_function_obj_invoker2 Self; uint8_t opaque[64]; static int invoke(
         char **a1,
         int a2,
         int a3); };
 template <> struct void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf2<void,chatv2::Connectivity::TCPClient::Self,boost::system::error_code::Self const&,boost::asio::ip::basic_resolver_iterator<boost::asio::ip::tcp>>,boost::_bi::list3<boost::_bi::value<chatv2::Connectivity::TCPClient::Self*>,boost::arg<1>,boost::_bi::value<boost::asio::ip::basic_resolver_iterator<boost::asio::ip::tcp>>>>,void,boost::system::error_code::Self const&> { typedef void_function_obj_invoker1 Self; uint8_t opaque[64]; static void invoke(
         char ***a1,
-        int a2,
-        int a3,
-        int a4,
-        ...); };
+        int a2); };
 template <> struct void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf2<void,chatv2::Core::ArionExecutor::Self,boost::shared_ptr<chatv2::Requests::IArionServerRequest::Self>,boost::shared_ptr<chatv2::Connectivity::HTTPResponse::Self>>,boost::_bi::list3<boost::_bi::value<chatv2::Core::ArionExecutor::Self*>,boost::_bi::value<boost::shared_ptr<chatv2::Requests::IArionServerRequest::Self>>,boost::arg<1>>>,void,boost::shared_ptr<chatv2::Connectivity::HTTPResponse::Self>> { typedef void_function_obj_invoker1 Self; uint8_t opaque[64]; static int invoke(
         char ***a1,
         int *a2); };
@@ -104565,16 +104551,11 @@ template <> struct void_function_obj_invoker2<boost::_bi::bind_t<void,boost::_mf
         int a3); };
 template <> struct void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf1<void,chatv2::Connectivity::HTTPClient::Self,boost::shared_ptr<chatv2::Connectivity::HTTPRequest::Self>>,boost::_bi::list2<boost::_bi::value<chatv2::Connectivity::HTTPClient::Self*>,boost::arg<1>>>,void,boost::shared_ptr<chatv2::Connectivity::HTTPRequest::Self>> { typedef void_function_obj_invoker1 Self; uint8_t opaque[64]; static void invoke(
         char **a1,
-        int *a2,
-        int a3,
-        int a4,
-        ...); };
+        int *a2); };
 template <> struct void_function_obj_invoker2<boost::_bi::bind_t<void,boost::_mfi::mf3<void,chatv2::Connectivity::HTTPClient::Self,boost::system::error_code::Self const&,unsigned int,boost::shared_ptr<chatv2::Connectivity::HTTPResponse::Self>>,boost::_bi::list4<boost::_bi::value<chatv2::Connectivity::HTTPClient::Self*>,boost::arg<1>,boost::arg<2>,boost::_bi::value<boost::shared_ptr<chatv2::Connectivity::HTTPResponse::Self>>>>,void,boost::system::error_code::Self const&,unsigned int> { typedef void_function_obj_invoker2 Self; uint8_t opaque[64]; static void invoke(
         char ***a1,
         int a2,
-        int a3,
-        int a4,
-        ...); };
+        int a3); };
 } } }
 namespace boost { namespace detail {
 template <> struct sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<unsigned int,boost::_mfi::mf0<unsigned int,boost::asio::io_service>,boost::_bi::list1<boost::_bi::value<boost::asio::io_service*>>>>> {
