@@ -987,7 +987,7 @@ extern char g4sym_d856f0[] __asm__("_ZN6g4_std42lower_bound_gnu_cxx_normal_itera
 extern char g4sym_da90c0[] __asm__("_ZN6glitch7collada16CColladaDatabase20getArticulatedSystemEPNS1_4SelfEi");
 extern char g4sym_dab2a0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructAnimatorNodeEiiii");
 extern char g4sym_dab3a0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructAnimationSetEPPViPNS1_4SelfEPc");
-extern char g4sym_dab400[] __asm__("_ZN6glitch7collada16CColladaDatabase17constructIKSolverEii");
+extern char g4sym_dab400[] __asm__("_ZN6glitch7collada16CColladaDatabase17constructIKSolverEiii");
 extern char g4sym_f4a450[] __asm__("_ZN6glitch5scene10ISceneNode19getSceneNodeFromUIDEPNS1_4SelfES3_i");
 #define G4C_18fffd0 ((void (*)(char *))((void *)g4sym_18fffd0))
 #define G4C_59d630 ((int32_t (*)(int32_t))((void *)g4sym_59d630))

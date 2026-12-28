@@ -28327,7 +28327,7 @@ uint32_t * sub_521460(uint32_t *a1, uint32_t *a2)
 // Function: sub_521560  (binary VA: 0x521560)
 // Original: sub_521560
 // ----------------------------------------------------------------------------
-glitch::collada::CColladaDatabase::Self * sub_521560(glitch::collada::CColladaDatabase::Self *a1, const char *a2, int a3, int a4)
+glitch::collada::CColladaDatabase::Self * sub_521560(glitch::collada::CColladaDatabase::Self *a1, const char *a2, int a3, int a4, const char *a5)
 {
   glitch::collada::CColladaDatabase::Self *v4;
   const char *v5;
@@ -28422,7 +28422,8 @@ glitch::collada::CColladaDatabase::Self * sub_521560(glitch::collada::CColladaDa
       }
       glitch::collada::CColladaDatabase::constructAnimationPackage(
         (glitch::collada::CColladaDatabase::Self *)&v18,
-        (const char *)v4);
+        (const char *)v4,
+        (char *)a5);
       v11 = v18;
       if ( v18 != 0 )
         __sync_add_and_fetch((volatile int32_t *)(v18 + 4), 1u);

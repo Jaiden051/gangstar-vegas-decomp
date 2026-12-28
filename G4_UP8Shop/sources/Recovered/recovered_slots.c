@@ -2589,7 +2589,7 @@ extern char g4sym_da9370[] __asm__("_ZN6glitch7collada16CColladaDatabase18getExt
 extern char g4sym_da9a30[] __asm__("_ZN6glitch7collada16CColladaDatabase15getDefaultValueEPNS1_4SelfEiPi");
 extern char g4sym_da9bd0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructEffectByNameEiPNS1_4SelfEiPcPj");
 extern char g4sym_dab2a0[] __asm__("_ZN6glitch7collada16CColladaDatabase21constructAnimatorNodeEiiii");
-extern char g4sym_dab400[] __asm__("_ZN6glitch7collada16CColladaDatabase17constructIKSolverEii");
+extern char g4sym_dab400[] __asm__("_ZN6glitch7collada16CColladaDatabase17constructIKSolverEiii");
 extern char g4sym_dac060[] __asm__("_ZN6glitch7collada16CColladaDatabase7DestroyEPPPVi");
 extern char g4sym_dac130[] __asm__("_ZN6glitch7collada15CResFileManager9unloadAllEPNS1_4SelfE");
 extern char g4sym_dac7c0[] __asm__("_ZN6glitch5video9C2DDriver13get2DMaterialEPNS1_4SelfEPKN5boost13intrusive_ptrINS0_8ITexture4SelfEEEPjc");
@@ -56452,7 +56452,7 @@ double g4r_163be70(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p__1C0)
       {
         v18 = v268;
         _mm_storel_ps((double *)&v258, _mm_unpacklo_ps(g4r_to128((unsigned int)v264), g4r_to128((unsigned int)v260)));
-        *(__m128 *)v236 = _mm_loadh_ps((const double *)&v258);
+        *(__m128 *)v236 = _mm_set_ps(*(float *)&v260, *(float *)&v264, *(float *)&v265, v263);
         do
         {
           v20 = G4C_1626670(
@@ -316187,11 +316187,11 @@ int32_t g4r_164ea50(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p__1F8,
                 v64 = fmaxf(*(float *)(v68 + 20), v56[5]);
                 *(float *)&v65 = COERCE_FLOAT(_mm_cvtsi128_si32(*(__m128i *)v62));
                 _mm_storel_ps((double *)v155, _mm_unpacklo_ps(*(__m128 *)v57, *(__m128 *)v61));
-                *(__m128 *)v66 = _mm_loadh_ps((const double *)v155);
+                *(__m128 *)v66 = _mm_set_ps(*(float *)v61, *(float *)v57, v59, v58);
                 _mm_storel_ps((double *)v54, *(__m128 *)v66);
                 _mm_storeh_ps((double *)(v54 + 8), *(__m128 *)v66);
                 _mm_storel_ps((double *)v155, _mm_unpacklo_ps(*(__m128 *)v60, *(__m128 *)v63));
-                *(__m128 *)v67 = _mm_loadh_ps((const double *)v155);
+                *(__m128 *)v67 = _mm_set_ps(*(float *)v63, *(float *)v60, v64, *(float *)&v65);
                 _mm_storel_ps((double *)(v54 + 16), *(__m128 *)v67);
                 _mm_storeh_ps((double *)(v54 + 24), *(__m128 *)v67);
                 LOBYTE(v68) = v142 >= *(float *)v57 ? 4 : 0;

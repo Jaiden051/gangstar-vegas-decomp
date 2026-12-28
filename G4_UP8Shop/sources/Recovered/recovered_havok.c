@@ -42310,7 +42310,7 @@ uint32_t * g4r_1a786d0(uint32_t * g4p_a1, int32_t g4p_a2)
     *(float *)&v53 = (float)(*(float *)&v60 - v10) * (float)(*(float *)v8 - *(float *)v59);
     v62 = (float)(*(float *)v8 - *(float *)v59) * (float)(*(float *)&v57 - *(float *)v12);
     _mm_storel_ps(&v52, _mm_unpacklo_ps(*(__m128 *)v11, *(__m128 *)v12));
-    *(__m128 *)v14 = _mm_loadh_ps(&v52);
+    *(__m128 *)v14 = _mm_set_ps(*(float *)v12, *(float *)v11, v10, v9);
     v15 = *(float *)v12 + v62;
     *(__m128 *)v59 = _mm_sub_ps(
                        _mm_shuffle_ps(*(__m128 *)v8, *(__m128 *)v8, 0),
@@ -52453,11 +52453,11 @@ int32_t g4r_160dcd0(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3)
               v33 = fmaxf(*(float *)(v38 + 20), v25[5]);
               *(float *)&v34 = COERCE_FLOAT(_mm_cvtsi128_si32(*(__m128i *)v31));
               _mm_storel_ps(&v102, _mm_unpacklo_ps(*(__m128 *)v26, *(__m128 *)v30));
-              *(__m128 *)v35 = _mm_loadh_ps(&v102);
+              *(__m128 *)v35 = _mm_set_ps(*(float *)v30, *(float *)v26, v28, v27);
               _mm_storel_ps((double *)v23, *(__m128 *)v35);
               _mm_storeh_ps((double *)(v23 + 8), *(__m128 *)v35);
               _mm_storel_ps(&v102, _mm_unpacklo_ps(*(__m128 *)v29, *(__m128 *)v32));
-              *(__m128 *)v36 = _mm_loadh_ps(&v102);
+              *(__m128 *)v36 = _mm_set_ps(*(float *)v32, *(float *)v29, v33, *(float *)&v34);
               _mm_storel_ps((double *)(v23 + 16), *(__m128 *)v36);
               _mm_storeh_ps((double *)(v23 + 24), *(__m128 *)v36);
               v37 = (v89 >= v27) | (v90 >= v28 ? 2 : 0);
@@ -103934,7 +103934,7 @@ int32_t g4r_18050f0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_
       v60 = (int)v63;
       _mm_storel_ps(&v49, _mm_unpacklo_ps(g4r_to128(LODWORD(v55)), g4r_to128(LODWORD(v54))));
       v23 = 1;
-      *(__m128 *)v48 = _mm_loadh_ps(&v49);
+      *(__m128 *)v48 = _mm_set_ps(v54, v55, v56, v57);
       do
       {
         v62[0] = a1[48];
@@ -131297,11 +131297,11 @@ uint32_t g4r_160bbc0(uint32_t * g4p_this, uint32_t g4p_a2)
         v24 = fmaxf(*(float *)(v14 + 20), v17[5]);
         v25 = _mm_cvtsi128_si32(*(__m128i *)v22);
         _mm_storel_ps(v45, _mm_unpacklo_ps(*(__m128 *)v16, *(__m128 *)v21));
-        *(__m128 *)v26 = _mm_loadh_ps(v45);
+        *(__m128 *)v26 = _mm_set_ps(*(float *)v21, *(float *)v16, v19, v18);
         _mm_storel_ps((double *)v13, *(__m128 *)v26);
         _mm_storeh_ps((double *)(v13 + 8), *(__m128 *)v26);
         _mm_storel_ps(v45, _mm_unpacklo_ps(*(__m128 *)v20, *(__m128 *)v23));
-        *(__m128 *)v27 = _mm_loadh_ps(v45);
+        *(__m128 *)v27 = _mm_set_ps(*(float *)v23, *(float *)v20, v24, *(float *)&v25);
         _mm_storel_ps((double *)(v13 + 16), *(__m128 *)v27);
         _mm_storeh_ps((double *)(v13 + 24), *(__m128 *)v27);
         v28 = v38 < *(float *)v16 ? 8 : 12;
@@ -131561,11 +131561,11 @@ uint32_t g4r_160cc20(uint32_t * g4p_this, uint32_t g4p_a2, uint32_t * g4p_a3)
         v26 = fmaxf(*(float *)(v16 + 20), v18[5]);
         v27 = COERCE_FLOAT(_mm_cvtsi128_si32(*(__m128i *)v24));
         _mm_storel_ps(&v93, _mm_unpacklo_ps(*(__m128 *)v19, *(__m128 *)v23));
-        *(__m128 *)v28 = _mm_loadh_ps(&v93);
+        *(__m128 *)v28 = _mm_set_ps(*(float *)v23, *(float *)v19, v21, v20);
         _mm_storel_ps((double *)v30, *(__m128 *)v28);
         _mm_storeh_ps((double *)(v30 + 8), *(__m128 *)v28);
         _mm_storel_ps(&v93, _mm_unpacklo_ps(*(__m128 *)v22, *(__m128 *)v25));
-        *(__m128 *)v29 = _mm_loadh_ps(&v93);
+        *(__m128 *)v29 = _mm_set_ps(*(float *)v25, *(float *)v22, v26, v27);
         _mm_storel_ps((double *)(v30 + 16), *(__m128 *)v29);
         _mm_storeh_ps((double *)(v30 + 24), *(__m128 *)v29);
         LOBYTE(v30) = v80 >= *(float *)v19 ? 4 : 0;
@@ -192325,7 +192325,7 @@ uint32_t * g4r_1a780e0(uint32_t * g4p_a1, int32_t g4p_a2)
     v53 = (float)(*(float *)&v57 - v10) * (float)(*(float *)v8 - *(float *)v59);
     v62 = (float)(*(float *)v8 - *(float *)v59) * (float)(*(float *)&v58 - *(float *)v12);
     _mm_storel_ps(&v56, _mm_unpacklo_ps(*(__m128 *)v11, *(__m128 *)v12));
-    *(__m128 *)v14 = _mm_loadh_ps(&v56);
+    *(__m128 *)v14 = _mm_set_ps(*(float *)v12, *(float *)v11, v10, v9);
     *(__m128 *)v59 = _mm_sub_ps(
                        _mm_shuffle_ps(*(__m128 *)v8, *(__m128 *)v8, 0),
                        _mm_shuffle_ps(g4r_to128(*(unsigned int *)v59), g4r_to128(*(unsigned int *)v59), 0));
@@ -202249,11 +202249,11 @@ int32_t g4r_160d420(uint32_t * g4p_this, int32_t g4p_a2)
               v32 = fmaxf(*(float *)(v37 + 20), v24[5]);
               *(float *)&v33 = COERCE_FLOAT(_mm_cvtsi128_si32(*(__m128i *)v30));
               _mm_storel_ps(&v100, _mm_unpacklo_ps(*(__m128 *)v25, *(__m128 *)v29));
-              *(__m128 *)v34 = _mm_loadh_ps(&v100);
+              *(__m128 *)v34 = _mm_set_ps(*(float *)v29, *(float *)v25, v27, v26);
               _mm_storel_ps((double *)v22, *(__m128 *)v34);
               _mm_storeh_ps((double *)(v22 + 8), *(__m128 *)v34);
               _mm_storel_ps(&v100, _mm_unpacklo_ps(*(__m128 *)v28, *(__m128 *)v31));
-              *(__m128 *)v35 = _mm_loadh_ps(&v100);
+              *(__m128 *)v35 = _mm_set_ps(*(float *)v31, *(float *)v28, v32, *(float *)&v33);
               _mm_storel_ps((double *)(v22 + 16), *(__m128 *)v35);
               _mm_storeh_ps((double *)(v22 + 24), *(__m128 *)v35);
               v36 = (v83 >= v26) | (v84 >= v27 ? 2 : 0);

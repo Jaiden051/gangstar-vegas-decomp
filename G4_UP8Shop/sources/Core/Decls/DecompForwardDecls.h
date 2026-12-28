@@ -50217,7 +50217,7 @@ glitch::video::CMaterial::Self ** sub_520CC0(glitch::video::CMaterial::Self **a1
 int sub_520E30(uint32_t *a1, int a2, int a3, int a4);
 int sub_521350(int a1, uint32_t **a2, int a3);
 uint32_t * sub_521460(uint32_t *a1, uint32_t *a2);
-glitch::collada::CColladaDatabase::Self * sub_521560(glitch::collada::CColladaDatabase::Self *a1, const char *a2, int a3, int a4);
+glitch::collada::CColladaDatabase::Self * sub_521560(glitch::collada::CColladaDatabase::Self *a1, const char *a2, int a3, int a4, const char *a5);
 float * sub_5217D0(float *a1, float *a2, float *a3, float a4);
 float * sub_521A30(float *a1, float *a2, float *a3, float *a4);
 bool sub_521B40(float *a1, float a2, float *a3, float *a4);
@@ -82790,7 +82790,7 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   int constructEffectByIndex(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t *a5);
   int constructEffectByName(int a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4, uint32_t *a5);
   int constructAnimatorNode(int a1, int a2, int a3, int a4);
-  int constructIKSolver(int a1, int a2);
+  int constructIKSolver(int a1, int a2, int a3);
   void Destroy(volatile int32_t ***self);
 } } }
 namespace glitch { namespace collada { namespace CColladaFactoryWrapperBase {
@@ -95166,7 +95166,7 @@ template <typename A1> inline uint32_t * sub_520B60(A1 a1) { return ::sub_520B60
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * sub_520C10(A1 a1, A2 a2, A3 a3) { return ::sub_520C10(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterial::Self **>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline glitch::video::CMaterial::Self ** sub_520CC0(A1 a1, A2 a2, A3 a3) { return ::sub_520CC0(g4_arg_cast<glitch::video::CMaterial::Self **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<char *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_520E30(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_520E30(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-template <typename A1> inline glitch::collada::CColladaDatabase::Self * sub_521560(A1 a1) { return ::sub_521560(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<const char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+template <typename A1> inline glitch::collada::CColladaDatabase::Self * sub_521560(A1 a1) { return ::sub_521560(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<const char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<const char *>(0)); }
 template <typename A1, typename A2> inline void sub_526240(A1 a1, A2 a2) { ::sub_526240(0.0L, g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3> inline int sub_527090(A1 a1, A2, A3) { return ::sub_527090(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_527C00(A1 a1) { return ::sub_527C00(g4_arg_cast<int>(a1)); }

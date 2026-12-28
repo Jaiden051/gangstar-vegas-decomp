@@ -9401,7 +9401,7 @@ volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationSet(
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase17constructIKSolverEPKNS0_18SArticulatedSystemE
 // Demangled: glitch::collada::CColladaDatabase::constructIKSolver(glitch::collada::SArticulatedSystem const*)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2)
+int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2, int a3)
 {
   (*(void (**)(int, int, int, int))(**(uint32_t **)(a2 + 4) + 200))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 4)), (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
   return a1;

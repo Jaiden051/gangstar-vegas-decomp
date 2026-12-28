@@ -630,7 +630,7 @@
 // [0x521460] (255 bytes) sub_521460
 // uint32_t *sub_521460(uint32_t *a1, uint32_t *a2);
 // [0x521560] (621 bytes) sub_521560
-// glitch::collada::CColladaDatabase *sub_521560( glitch::collada::CColladaDatabase *a1, const char *a2, int a3, int a4);
+// glitch::collada::CColladaDatabase *sub_521560( glitch::collada::CColladaDatabase *a1, const char *a2, int a3, int a4, const char *a5);
 // [0x5217d0] (596 bytes) sub_5217D0
 // float *sub_5217D0(float *a1, float *a2, float *a3, float a4);
 // [0x521a30] (266 bytes) sub_521A30

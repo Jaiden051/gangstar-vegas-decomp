@@ -480,7 +480,7 @@ extern char g4sym_520290[] __asm__("_Z10sub_520290i");
 extern char g4sym_520300[] __asm__("_Z10sub_520300i");
 extern char g4sym_520380[] __asm__("_Z10sub_520380fff");
 extern char g4sym_520b60[] __asm__("_Z10sub_520B60PjPPKci");
-extern char g4sym_521560[] __asm__("_Z10sub_521560PN6glitch7collada16CColladaDatabase4SelfEPKcii");
+extern char g4sym_521560[] __asm__("_Z10sub_521560PN6glitch7collada16CColladaDatabase4SelfEPKciiS5_");
 extern char g4sym_522f70[] __asm__("_Z10sub_522F70ifccc");
 extern char g4sym_526240[] __asm__("_Z10sub_526240eii");
 extern char g4sym_526ce0[] __asm__("_Z10sub_526CE0ij");

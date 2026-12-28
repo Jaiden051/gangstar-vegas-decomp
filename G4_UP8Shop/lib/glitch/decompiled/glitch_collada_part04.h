@@ -652,7 +652,7 @@
 // [0xdab3a0] (92 bytes) glitch::collada::CColladaDatabase::constructAnimationSet(char const*)const
 // volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationSet( volatile int32_t **this, glitch::collada::CColladaDatabase *a2, char *a3);
 // [0xdab400] (71 bytes) glitch::collada::CColladaDatabase::constructIKSolver(glitch::collada::SArticulatedSystem const*)const
-// int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2);
+// int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2, int a3);
 // [0xdab450] (112 bytes) glitch::collada::CColladaDatabase::constructCommandNode(glitch::collada::SInstanceStreamingCommand *,glitch::video::IVideoDriver *)const
 // int glitch::collada::CColladaDatabase::constructCommandNode( int a1, glitch::collada::CColladaDatabase *a2, int *a3);
 // [0xdab4c0] (61 bytes) glitch::collada::COnDemandReader::COnDemandReader(boost::intrusive_ptr<glitch::io::IReadFile> const&)
