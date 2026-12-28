@@ -38913,28 +38913,8 @@ int sub_8B07C0(uint32_t *a1)
             v19 = i[3];
             if ( v19 != 0 )
             {
-              __sync_sub_and_fetch((volatile int32_t *)(v19 + 8), 1u);
-              v20 = *(uint32_t *)(i[3] + 8);
-              _mm_mfence();
-              if ( v20 == 0 )
-              {
-                v21 = (int *)i[3];
-                v22 = dword_20D6D30;
-                if ( byte_20D6D20 == 0 )
-                {
-                  byte_20D6D20 = 1;
-                  dword_20D6D30 = 0;
-                  dword_20D6D34 = 0;
-                  dword_20D6D38 = 0;
-                  dword_20D6D3C = 12;
-                  dword_20D6D40 = 32;
-                  dword_20D6D44 = 32;
-                  dword_20D6D48 = 0;
-                  v22 = 0;
-                }
-                *v21 = v22;
-                *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v21);
-              }
+              if ( __sync_sub_and_fetch((volatile int32_t *)(v19 + 8), 1u) == 0 )
+                g4_weakptr_pool_free((void *)(uintptr_t)v19);
             }
             if ( byte_20D6CFC == 0 )
             {
@@ -39161,71 +39141,12 @@ LABEL_42:
     if ( v7 == nullptr )
       goto LABEL_24;
 LABEL_12:
-    __sync_sub_and_fetch(v23, 1u);
-    v13 = v7[2];
-    _mm_mfence();
-    if ( v13 == 0 )
-    {
-      v14 = dword_20D6D30;
-      if ( byte_20D6D20 == 0 )
-      {
-        byte_20D6D20 = 1;
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        v14 = 0;
-      }
-      *v7 = v14;
-      dword_20D6D30 = (int)(uintptr_t)(v7);
-    }
-    __sync_sub_and_fetch(v23, 1u);
-    v15 = v7[2];
-    _mm_mfence();
-    if ( v15 == 0 )
-    {
-      v16 = dword_20D6D30;
-      if ( byte_20D6D20 == 0 )
-      {
-        byte_20D6D20 = 1;
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        v16 = 0;
-      }
-      *v7 = v16;
-      dword_20D6D30 = (int)(uintptr_t)(v7);
-    }
-    __sync_sub_and_fetch(v23, 1u);
-    v17 = v7[2];
-    _mm_mfence();
-    if ( v17 == 0 )
-    {
-      if ( byte_20D6D20 != 0 )
-      {
-        *v7 = dword_20D6D30;
-      }
-      else
-      {
-        dword_20D6D30 = 0;
-        byte_20D6D20 = 1;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        *v7 = 0;
-      }
-      dword_20D6D30 = (int)(uintptr_t)(v7);
-    }
+    if ( __sync_sub_and_fetch(v23, 1u) == 0 )
+      g4_weakptr_pool_free((void *)v7);
+    if ( __sync_sub_and_fetch(v23, 1u) == 0 )
+      g4_weakptr_pool_free((void *)v7);
+    if ( __sync_sub_and_fetch(v23, 1u) == 0 )
+      g4_weakptr_pool_free((void *)v7);
     goto LABEL_24;
   }
 LABEL_31:
@@ -39262,29 +39183,8 @@ LABEL_24:
   else if ( v7 != nullptr )
   {
 LABEL_26:
-    __sync_sub_and_fetch(v23, 1u);
-    v18 = v7[2];
-    _mm_mfence();
-    if ( v18 == 0 )
-    {
-      if ( byte_20D6D20 != 0 )
-      {
-        *v7 = dword_20D6D30;
-      }
-      else
-      {
-        dword_20D6D30 = 0;
-        byte_20D6D20 = 1;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        *v7 = 0;
-      }
-      dword_20D6D30 = (int)(uintptr_t)(v7);
-    }
+    if ( __sync_sub_and_fetch(v23, 1u) == 0 )
+      g4_weakptr_pool_free((void *)v7);
   }
   return 1;
 }
@@ -49816,28 +49716,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
                                       v4 = *(uint32_t *)(v2 + 8);
                                       if ( v3 != 0 )
                                       {
-                                        __sync_sub_and_fetch((volatile int32_t *)(v3 + 8), 1u);
-                                        v5 = *(uint32_t *)(*(uint32_t *)(v2 + 24) + 8);
-                                        _mm_mfence();
-                                        if ( v5 == 0 )
-                                        {
-                                          v6 = *(int **)(v2 + 24);
-                                          v7 = dword_20D6D30;
-                                          if ( byte_20D6D20 == 0 )
-                                          {
-                                            byte_20D6D20 = 1;
-                                            dword_20D6D30 = 0;
-                                            dword_20D6D34 = 0;
-                                            dword_20D6D38 = 0;
-                                            dword_20D6D3C = 12;
-                                            dword_20D6D40 = 32;
-                                            dword_20D6D44 = 32;
-                                            dword_20D6D48 = 0;
-                                            v7 = 0;
-                                          }
-                                          *v6 = v7;
-                                          *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v6);
-                                        }
+                                        if ( __sync_sub_and_fetch((volatile int32_t *)(v3 + 8), 1u) == 0 )
+                                          g4_weakptr_pool_free((void *)(uintptr_t)v3);
                                       }
                                       opDelete((void *)v2);
                                       if ( v4 == 0 )
@@ -49849,28 +49729,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
                                   v9 = v48[6];
                                   if ( v9 != 0 )
                                   {
-                                    __sync_sub_and_fetch((volatile int32_t *)(v9 + 8), 1u);
-                                    v10 = *(uint32_t *)(v48[6] + 8);
-                                    _mm_mfence();
-                                    if ( v10 == 0 )
-                                    {
-                                      v11 = (int *)v48[6];
-                                      v12 = dword_20D6D30;
-                                      if ( byte_20D6D20 == 0 )
-                                      {
-                                        byte_20D6D20 = 1;
-                                        dword_20D6D30 = 0;
-                                        dword_20D6D34 = 0;
-                                        dword_20D6D38 = 0;
-                                        dword_20D6D3C = 12;
-                                        dword_20D6D40 = 32;
-                                        dword_20D6D44 = 32;
-                                        dword_20D6D48 = 0;
-                                        v12 = 0;
-                                      }
-                                      *v11 = v12;
-                                      *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v11);
-                                    }
+                                    if ( __sync_sub_and_fetch((volatile int32_t *)(v9 + 8), 1u) == 0 )
+                                      g4_weakptr_pool_free((void *)(uintptr_t)v9);
                                   }
                                   opDelete(v48);
                                   if ( v8 == nullptr )
@@ -49882,28 +49742,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
                               v14 = (uint32_t *)v49[2];
                               if ( v13 != 0 )
                               {
-                                __sync_sub_and_fetch((volatile int32_t *)(v13 + 8), 1u);
-                                v15 = *(uint32_t *)(v49[6] + 8);
-                                _mm_mfence();
-                                if ( v15 == 0 )
-                                {
-                                  v16 = (int *)v49[6];
-                                  v17 = dword_20D6D30;
-                                  if ( byte_20D6D20 == 0 )
-                                  {
-                                    byte_20D6D20 = 1;
-                                    dword_20D6D30 = 0;
-                                    dword_20D6D34 = 0;
-                                    dword_20D6D38 = 0;
-                                    dword_20D6D3C = 12;
-                                    dword_20D6D40 = 32;
-                                    dword_20D6D44 = 32;
-                                    dword_20D6D48 = 0;
-                                    v17 = 0;
-                                  }
-                                  *v16 = v17;
-                                  *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v16);
-                                }
+                                if ( __sync_sub_and_fetch((volatile int32_t *)(v13 + 8), 1u) == 0 )
+                                  g4_weakptr_pool_free((void *)(uintptr_t)v13);
                               }
                               opDelete(v49);
                               if ( v14 == nullptr )
@@ -49915,28 +49755,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
                           v19 = (uint32_t *)v54[2];
                           if ( v18 != 0 )
                           {
-                            __sync_sub_and_fetch((volatile int32_t *)(v18 + 8), 1u);
-                            v20 = *(uint32_t *)(v54[6] + 8);
-                            _mm_mfence();
-                            if ( v20 == 0 )
-                            {
-                              v21 = dword_20D6D30;
-                              v22 = (int *)v54[6];
-                              if ( byte_20D6D20 == 0 )
-                              {
-                                byte_20D6D20 = 1;
-                                dword_20D6D30 = 0;
-                                dword_20D6D34 = 0;
-                                dword_20D6D38 = 0;
-                                dword_20D6D3C = 12;
-                                dword_20D6D40 = 32;
-                                dword_20D6D44 = 32;
-                                dword_20D6D48 = 0;
-                                v21 = 0;
-                              }
-                              *v22 = v21;
-                              *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v22);
-                            }
+                            if ( __sync_sub_and_fetch((volatile int32_t *)(v18 + 8), 1u) == 0 )
+                              g4_weakptr_pool_free((void *)(uintptr_t)v18);
                           }
                           opDelete(v54);
                           if ( v19 == nullptr )
@@ -49948,28 +49768,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
                       v24 = v53[6];
                       if ( v24 != 0 )
                       {
-                        __sync_sub_and_fetch((volatile int32_t *)(v24 + 8), 1u);
-                        v25 = *(uint32_t *)(v53[6] + 8);
-                        _mm_mfence();
-                        if ( v25 == 0 )
-                        {
-                          v26 = dword_20D6D30;
-                          v27 = (int *)v53[6];
-                          if ( byte_20D6D20 == 0 )
-                          {
-                            byte_20D6D20 = 1;
-                            dword_20D6D30 = 0;
-                            dword_20D6D34 = 0;
-                            dword_20D6D38 = 0;
-                            dword_20D6D3C = 12;
-                            dword_20D6D40 = 32;
-                            dword_20D6D44 = 32;
-                            dword_20D6D48 = 0;
-                            v26 = 0;
-                          }
-                          *v27 = v26;
-                          *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v27);
-                        }
+                        if ( __sync_sub_and_fetch((volatile int32_t *)(v24 + 8), 1u) == 0 )
+                          g4_weakptr_pool_free((void *)(uintptr_t)v24);
                       }
                       opDelete(v53);
                       if ( v23 == nullptr )
@@ -49981,28 +49781,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
                   v29 = v52[6];
                   if ( v29 != 0 )
                   {
-                    __sync_sub_and_fetch((volatile int32_t *)(v29 + 8), 1u);
-                    v30 = *(uint32_t *)(v52[6] + 8);
-                    _mm_mfence();
-                    if ( v30 == 0 )
-                    {
-                      v31 = dword_20D6D30;
-                      v32 = (int *)v52[6];
-                      if ( byte_20D6D20 == 0 )
-                      {
-                        byte_20D6D20 = 1;
-                        dword_20D6D30 = 0;
-                        dword_20D6D34 = 0;
-                        dword_20D6D38 = 0;
-                        dword_20D6D3C = 12;
-                        dword_20D6D40 = 32;
-                        dword_20D6D44 = 32;
-                        dword_20D6D48 = 0;
-                        v31 = 0;
-                      }
-                      *v32 = v31;
-                      *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v32);
-                    }
+                    if ( __sync_sub_and_fetch((volatile int32_t *)(v29 + 8), 1u) == 0 )
+                      g4_weakptr_pool_free((void *)(uintptr_t)v29);
                   }
                   opDelete(v52);
                   if ( v28 == nullptr )
@@ -50014,28 +49794,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
               v34 = v51[6];
               if ( v34 != 0 )
               {
-                __sync_sub_and_fetch((volatile int32_t *)(v34 + 8), 1u);
-                v35 = *(uint32_t *)(v51[6] + 8);
-                _mm_mfence();
-                if ( v35 == 0 )
-                {
-                  v36 = dword_20D6D30;
-                  v37 = (int *)v51[6];
-                  if ( byte_20D6D20 == 0 )
-                  {
-                    byte_20D6D20 = 1;
-                    dword_20D6D30 = 0;
-                    dword_20D6D34 = 0;
-                    dword_20D6D38 = 0;
-                    dword_20D6D3C = 12;
-                    dword_20D6D40 = 32;
-                    dword_20D6D44 = 32;
-                    dword_20D6D48 = 0;
-                    v36 = 0;
-                  }
-                  *v37 = v36;
-                  *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v37);
-                }
+                if ( __sync_sub_and_fetch((volatile int32_t *)(v34 + 8), 1u) == 0 )
+                  g4_weakptr_pool_free((void *)(uintptr_t)v34);
               }
               opDelete(v51);
               if ( v33 == nullptr )
@@ -50047,28 +49807,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
           v39 = v50[6];
           if ( v39 != 0 )
           {
-            __sync_sub_and_fetch((volatile int32_t *)(v39 + 8), 1u);
-            v40 = *(uint32_t *)(v50[6] + 8);
-            _mm_mfence();
-            if ( v40 == 0 )
-            {
-              v41 = dword_20D6D30;
-              v42 = (int *)v50[6];
-              if ( byte_20D6D20 == 0 )
-              {
-                byte_20D6D20 = 1;
-                dword_20D6D30 = 0;
-                dword_20D6D34 = 0;
-                dword_20D6D38 = 0;
-                dword_20D6D3C = 12;
-                dword_20D6D40 = 32;
-                dword_20D6D44 = 32;
-                dword_20D6D48 = 0;
-                v41 = 0;
-              }
-              *v42 = v41;
-              *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v42);
-            }
+            if ( __sync_sub_and_fetch((volatile int32_t *)(v39 + 8), 1u) == 0 )
+              g4_weakptr_pool_free((void *)(uintptr_t)v39);
           }
           opDelete(v50);
           if ( v38 == nullptr )
@@ -50080,28 +49820,8 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(int a1, uint32_t *
       v44 = a2[6];
       if ( v44 != 0 )
       {
-        __sync_sub_and_fetch((volatile int32_t *)(v44 + 8), 1u);
-        v45 = *(uint32_t *)(a2[6] + 8);
-        _mm_mfence();
-        if ( v45 == 0 )
-        {
-          v46 = dword_20D6D30;
-          v47 = (int *)a2[6];
-          if ( byte_20D6D20 == 0 )
-          {
-            byte_20D6D20 = 1;
-            dword_20D6D30 = 0;
-            dword_20D6D34 = 0;
-            dword_20D6D38 = 0;
-            dword_20D6D3C = 12;
-            dword_20D6D40 = 32;
-            dword_20D6D44 = 32;
-            dword_20D6D48 = 0;
-            v46 = 0;
-          }
-          *v47 = v46;
-          *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v47);
-        }
+        if ( __sync_sub_and_fetch((volatile int32_t *)(v44 + 8), 1u) == 0 )
+          g4_weakptr_pool_free((void *)(uintptr_t)v44);
       }
       opDelete(a2);
       if ( v43 == nullptr )
@@ -50282,28 +50002,8 @@ LABEL_9:
         v10 = v9[6];
         if ( v10 != 0 )
         {
-          __sync_sub_and_fetch((volatile int32_t *)(v10 + 8), 1u);
-          v11 = *(uint32_t *)(v9[6] + 8);
-          _mm_mfence();
-          if ( v11 == 0 )
-          {
-            v12 = (int *)v9[6];
-            v13 = dword_20D6D30;
-            if ( byte_20D6D20 == 0 )
-            {
-              byte_20D6D20 = 1;
-              dword_20D6D30 = 0;
-              dword_20D6D34 = 0;
-              dword_20D6D38 = 0;
-              dword_20D6D3C = 12;
-              dword_20D6D40 = 32;
-              dword_20D6D44 = 32;
-              dword_20D6D48 = 0;
-              v13 = 0;
-            }
-            *v12 = v13;
-            *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v12);
-          }
+          if ( __sync_sub_and_fetch((volatile int32_t *)(v10 + 8), 1u) == 0 )
+            g4_weakptr_pool_free((void *)(uintptr_t)v10);
         }
         opDelete(v9);
         --v5[5];
@@ -51988,28 +51688,8 @@ LABEL_85:
               v18 = v16[3];
               if ( v18 != 0 )
               {
-                __sync_sub_and_fetch((volatile int32_t *)(v18 + 8), 1u);
-                v19 = *(uint32_t *)(v16[3] + 8);
-                _mm_mfence();
-                if ( v19 == 0 )
-                {
-                  v20 = (int *)v16[3];
-                  v21 = dword_20D6D30;
-                  if ( byte_20D6D20 == 0 )
-                  {
-                    byte_20D6D20 = 1;
-                    dword_20D6D30 = 0;
-                    dword_20D6D34 = 0;
-                    dword_20D6D38 = 0;
-                    dword_20D6D3C = 12;
-                    dword_20D6D40 = 32;
-                    dword_20D6D44 = 32;
-                    dword_20D6D48 = 0;
-                    v21 = 0;
-                  }
-                  *v20 = v21;
-                  *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v20);
-                }
+                if ( __sync_sub_and_fetch((volatile int32_t *)(v18 + 8), 1u) == 0 )
+                  g4_weakptr_pool_free((void *)(uintptr_t)v18);
               }
               if ( byte_20D6CFC == 0 )
               {
@@ -52064,28 +51744,8 @@ LABEL_85:
             v30 = i[3];
             if ( v30 != 0 )
             {
-              __sync_sub_and_fetch((volatile int32_t *)(v30 + 8), 1u);
-              v31 = *(uint32_t *)(i[3] + 8);
-              _mm_mfence();
-              if ( v31 == 0 )
-              {
-                v32 = (int *)i[3];
-                v33 = dword_20D6D30;
-                if ( byte_20D6D20 == 0 )
-                {
-                  byte_20D6D20 = 1;
-                  dword_20D6D30 = 0;
-                  dword_20D6D34 = 0;
-                  dword_20D6D38 = 0;
-                  dword_20D6D3C = 12;
-                  dword_20D6D40 = 32;
-                  dword_20D6D44 = 32;
-                  dword_20D6D48 = 0;
-                  v33 = 0;
-                }
-                *v32 = v33;
-                *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1CD34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = (uint32_t)(uintptr_t)(v32);
-              }
+              if ( __sync_sub_and_fetch((volatile int32_t *)(v30 + 8), 1u) == 0 )
+                g4_weakptr_pool_free((void *)(uintptr_t)v30);
             }
             if ( byte_20D6CFC == 0 )
             {

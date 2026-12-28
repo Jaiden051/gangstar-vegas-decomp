@@ -493,6 +493,7 @@ extern char g4rx_ce19f0[] __asm__("g4r_ce19f0");
 #define G4C_ce19f0 ((int32_t (*)(int32_t, uint32_t *, int32_t, int32_t *, int32_t * *, int32_t * *, int32_t * *, int32_t, int32_t))((void *)g4rx_ce19f0))
 extern char g4rx_cf0d10[] __asm__("g4r_cf0d10");
 #define G4C_cf0d10 ((int32_t * (*)(int32_t * *))((void *)g4rx_cf0d10))
+extern void *g4_weakptr_pool_alloc(void);
 extern char g4rx_cf0e10[] __asm__("g4r_cf0e10");
 #define G4C_cf0e10 ((int32_t (*)(int32_t *))((void *)g4rx_cf0e10))
 extern char g4rx_cf1010[] __asm__("g4r_cf1010");
@@ -1185,34 +1186,7 @@ void g4r_cdaf20(int32_t g4p_a1, int32_t g4p_a2, uint16_t * g4p_a3, int32_t * g4p
   }
   if ( *a4 != 0 )
   {
-    if ( G4D_20d6d20 != 0 )
-    {
-      v4 = G4D_20d6d30;
-    }
-    else
-    {
-      G4D_20d6d20 = 1;
-      if ( &G4D_20d6d30 != ((uint8_t *)0x0ul) )
-      {
-        G4D_20d6d30 = 0;
-        G4D_20d6d34 = 0;
-        G4D_20d6d38 = 0;
-        G4D_20d6d3c = 12;
-        G4D_20d6d40 = 32;
-        G4D_20d6d44 = 32;
-        G4D_20d6d48 = 0;
-        goto LABEL_7;
-      }
-      v4 = 1179403647;
-    }
-    if ( v4 != 0 )
-    {
-      G4D_20d6d30 = *(_DWORD *)v4;
-      goto LABEL_8;
-    }
-LABEL_7:
-    v4 = (int)G4C_cd0f60(&G4D_20d6d30);
-LABEL_8:
+    v4 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v5 = ((uint8_t *)0x0ul);
     v10[0] = (int *)v4;
     if ( v4 != 0 )

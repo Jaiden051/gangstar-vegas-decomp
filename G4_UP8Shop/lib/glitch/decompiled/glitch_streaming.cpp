@@ -933,34 +933,7 @@ LABEL_9:
       if ( &a3[a2] == v9[0] )
         return result;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v5 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v5 = 1179403647;
-    }
-    if ( v5 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v5;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v5 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v5 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v6 = nullptr;
     v8[0] = v5;
     if ( v5 != 0 )
@@ -1011,34 +984,7 @@ LABEL_9:
       if ( a3 == v3 )
         return;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v4 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v4 = 1179403647;
-    }
-    if ( v4 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v4;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v4 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v4 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v5 = nullptr;
     v7[0] = v4;
     if ( v4 != 0 )
@@ -1096,34 +1042,7 @@ LABEL_9:
       if ( &a3[a2] == v9[0] )
         return result;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v5 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v5 = 1179403647;
-    }
-    if ( v5 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v5;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v5 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v5 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v6 = nullptr;
     v8[0] = v5;
     if ( v5 != 0 )
@@ -1174,34 +1093,7 @@ LABEL_9:
       if ( a3 == v3 )
         return;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v4 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v4 = 1179403647;
-    }
-    if ( v4 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v4;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v4 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v4 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v5 = nullptr;
     v7[0] = v4;
     if ( v4 != 0 )
@@ -1260,34 +1152,7 @@ LABEL_9:
       if ( &a3[a2] == v9[0] )
         return result;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v5 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v5 = 1179403647;
-    }
-    if ( v5 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v5;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v5 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v5 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v6 = nullptr;
     v8[0] = v5;
     if ( v5 != 0 )
@@ -1338,34 +1203,7 @@ LABEL_9:
       if ( a3 == v3 )
         return;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v4 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v4 = 1179403647;
-    }
-    if ( v4 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v4;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v4 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v4 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v5 = nullptr;
     v7[0] = v4;
     if ( v4 != 0 )
@@ -1423,34 +1261,7 @@ LABEL_9:
       if ( &a3[a2] == v9[0] )
         return result;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v5 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v5 = 1179403647;
-    }
-    if ( v5 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v5;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v5 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v5 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v6 = nullptr;
     v8[0] = v5;
     if ( v5 != 0 )
@@ -1501,34 +1312,7 @@ LABEL_9:
       if ( a3 == v3 )
         return;
     }
-    if ( byte_20D6D20 != 0 )
-    {
-      v4 = dword_20D6D30;
-    }
-    else
-    {
-      byte_20D6D20 = 1;
-      if ( &dword_20D6D30 != nullptr )
-      {
-        dword_20D6D30 = 0;
-        dword_20D6D34 = 0;
-        dword_20D6D38 = 0;
-        dword_20D6D3C = 12;
-        dword_20D6D40 = 32;
-        dword_20D6D44 = 32;
-        dword_20D6D48 = 0;
-        goto LABEL_5;
-      }
-      v4 = 1179403647;
-    }
-    if ( v4 != 0 )
-    {
-      dword_20D6D30 = *(uint32_t *)v4;
-      goto LABEL_6;
-    }
-LABEL_5:
-    v4 = (int)(uintptr_t)(sub_CD0F60(&dword_20D6D30));
-LABEL_6:
+    v4 = (int)(uintptr_t)g4_weakptr_pool_alloc();
     v5 = nullptr;
     v7[0] = v4;
     if ( v4 != 0 )
@@ -5069,8 +4853,7 @@ LABEL_38:
 
 int glitch::streaming::SResourceWeakPtr::decrement_impl(void *a1)
 {
-  (void)a1;
-  return 0;
+  return g4_recovered_call<int, 1>(&g4r_cf0d10, a1);
 }
 
 
