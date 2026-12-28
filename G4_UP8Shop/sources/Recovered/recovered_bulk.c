@@ -71207,12 +71207,10 @@ int32_t g4r_170a900(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t
     (int32_t *)v17,
     (const int32_t *)v5,
     (const int32_t *)a1[2]);
-  (*(void (__cdecl **)(int, int, int, int, int, int))(*(_DWORD *)*a1 + 24))(
+  (*(void (__cdecl **)(int, int, int, int))(*(_DWORD *)*a1 + 24))(
     *a1,
     (int)v17,
     *(_DWORD *)(a3 + 12),
-    (int)v16,
-    (int)a1,
     (int)v16);
   v6 = *(float *)(a3 + 84);
   v7 = *a2;
@@ -71226,13 +71224,13 @@ int32_t g4r_170a900(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t
   v15[2] = (float)((float)(v16[2] + v16[6]) * 0.5) + v9;
   v15[0] = (float)(v8 + v10) + (float)((float)(v16[0] + v16[4]) * 0.5);
   v17[1] = 1065353216;
-  v17[2] = v12;
+  v17[2] = (uint32_t)(uintptr_t)a1;
   v17[0] = G4D_209c190;
   v17[4] = a3;
   v17[5] = a4;
   v17[3] = a2;
   v17[6] = a5;
-  return (*(int (__cdecl **)(int, int, int, int))(*(_DWORD *)v7 + 80))(v7, v13, (int)v15, (int)v17);
+  return (*(int (__cdecl **)(int, int, int, int))(*(_DWORD *)v7 + 80))(v7, (int)v16, (int)v15, (int)v17);
 }
 #undef a1
 #undef a2

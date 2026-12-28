@@ -88487,7 +88487,7 @@ LABEL_5:
           *(_DWORD *)(a1 + 52) = (HIDWORD(v21) << 16) + WORD1(v21);
         }
         G4C_11ad770(a1 + 108, &v126);
-        v22 = LODWORD(v126);
+        v22 = *(_QWORD *)&v126;
         *(_DWORD *)(a1 + 24) = DWORD2(v126) - LODWORD(v126);
         v23 = HIDWORD(v126) - HIDWORD(v22);
         *(_DWORD *)(a1 + 32) = v22;
@@ -362161,7 +362161,7 @@ int32_t g4r_16d5bd0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, i
   v13 = (float)(16777216.0 / v5) + v5;
   v14 = fmaxf(v8, *((float *)a2 + 2));
   v15 = fmaxf(v5, *((float *)a2 + 3));
-  v25[0] = fmaxf(v6, *(float *)a2);
+  *(float *)&v25[0] = fmaxf(v6, *(float *)a2);
   *(float *)&v25[1] = v11;
   *(float *)&v25[2] = v14;
   *(float *)&v25[3] = v15;

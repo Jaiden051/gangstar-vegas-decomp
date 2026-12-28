@@ -14696,7 +14696,7 @@ LABEL_40:
       v49 = fabs(*(float *)&v141);
       v50 = *((float *)&v141 + 2);
       *(float *)v51 = fabs(*((float *)&v141 + 1));
-      v52 = LODWORD(v141);
+      v52 = *(_QWORD *)&v141;
       *(__m128 *)v53 = _mm_and_ps(g4r_to128(DWORD2(v141)), *(__m128 *)&G4D_1c7c1c0);
       if ( v49 > *(float *)v51 )
       {

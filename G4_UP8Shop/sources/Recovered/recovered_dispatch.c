@@ -3088,6 +3088,7 @@ int32_t g4r_16ce160(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3, int3
   v8[3] = a1;
   v5 = *a2;
   v8[1] = 0;
+  v8[0] = *(_DWORD *)(v7 + 20);
   return (*(int (__cdecl **)(int, int, int, int, int))(*a3
                                                      + 20
                                                      * *(unsigned __int8 *)(*(unsigned __int8 *)(v5 + 8)
@@ -3138,6 +3139,7 @@ int32_t g4r_16ce340(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3, int3
   v7[3] = a1;
   v4 = *a2;
   v7[1] = 0;
+  v7[0] = *(_DWORD *)(v6 + 20);
   return (*(int (__cdecl **)(int, int, int, int))(*a3
                                                 + 20
                                                 * *(unsigned __int8 *)(*(unsigned __int8 *)(v4 + 8)
@@ -3186,6 +3188,7 @@ int32_t g4r_16ce450(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3, int3
   v7[3] = a1;
   v4 = *a2;
   v7[1] = 0;
+  v7[0] = *(_DWORD *)(v6 + 20);
   return (*(int (__cdecl **)(int, int, int, int))(*a3
                                                 + 20
                                                 * *(unsigned __int8 *)(*(unsigned __int8 *)(v4 + 8)

@@ -137089,10 +137089,9 @@ LABEL_23:
               break;
             G4R_SET16(*(_OWORD *)v29, v77);
             v28 = a3[20];
-            v50 = LODWORD(v73);
+            v50 = *(_QWORD *)&v73;
             v15 = a3[21];
             v48 = v78;
-            result = (int *)HIDWORD(v73);
             v51 = *((_QWORD *)&v73 + 1);
             v47 = v28;
             *(float *)v29 = (float)(*(float *)&v77 * v28) + (float)(v78 * v15);
