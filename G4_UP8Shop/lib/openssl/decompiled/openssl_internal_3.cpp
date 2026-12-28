@@ -139,14 +139,14 @@ int hkAlgorithm::quickSortRecursive_7cb336(
     for ( j = i + 1; ; v9 = j )
     {
       v19 = v9 - 1;
-      v25(&v26);
+      reinterpret_cast<void *(*)(char *, void *, void *)>(v25)(&v26, v21, &v27);
       if ( v26 == 0 )
       {
         v10 = (uint32_t *)(v18 + 20 * v5);
         while ( 1 )
         {
           v23 = v10;
-          v25(&v26);
+          reinterpret_cast<void *(*)(char *, void *, void *)>(v25)(&v26, &v27, v10);
           v10 -= 5;
           if ( v26 == 0 )
             break;
@@ -282,14 +282,14 @@ int hkAlgorithm::quickSortRecursive_778b5a(
     for ( j = (int *)(v17 + 8 * i); ; j += 2 )
     {
       v18 = v9 - 1;
-      v22(&v23);
+      reinterpret_cast<void *(*)(char *, void *, void *)>(v22)(&v23, j, &v24);
       if ( v23 == 0 )
       {
         v10 = (int *)(v17 + 8 * v5);
         while ( 1 )
         {
           v21 = v10;
-          v22(&v23);
+          reinterpret_cast<void *(*)(char *, void *, void *)>(v22)(&v23, &v24, v10);
           v10 -= 2;
           if ( v23 == 0 )
             break;
@@ -856,7 +856,7 @@ int hkAlgorithm::quickSortRecursive_5ae545(int a1, int a2, int a3)
 LABEL_10:
     v15 = result;
   }
-  hkAlgorithm::quickSortRecursive_5ae545(v16);
+  hkAlgorithm::quickSortRecursive_5ae545(v16, v15, v4);
   result = v17;
   if ( v14 > v17 )
     goto LABEL_10;

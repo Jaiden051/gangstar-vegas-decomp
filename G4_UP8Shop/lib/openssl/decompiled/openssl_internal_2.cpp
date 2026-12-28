@@ -5716,21 +5716,23 @@ int hkAlgorithm::quickSortRecursive_40560c(
   v11 = a2;
   v10 = a3;
   v17 = a4;
+  uint32_t pivot;
   for ( i = a2; ; i = result )
   {
     v5 = v10;
+    pivot = *(uint32_t *)(v12 + 4 * ((v5 + i) >> 1));
     v6 = i + 1;
     for ( j = i + 1; ; v6 = j )
     {
       v13 = v6 - 1;
-      v17(v18);
+      reinterpret_cast<void *(*)(uint8_t *, uint32_t, uint32_t)>(v17)(v18, *(uint32_t *)(v12 + 4 * v13), pivot);
       if ( v18[0] == 0 )
       {
         v7 = (uint32_t *)(v12 + 4 * v5);
         while ( 1 )
         {
           v15 = v7--;
-          v17(v18);
+          reinterpret_cast<void *(*)(uint8_t *, uint32_t, uint32_t)>(v17)(v18, pivot, *v15);
           if ( v18[0] == 0 )
             break;
           --v5;
@@ -5828,21 +5830,23 @@ int hkAlgorithm::quickSortRecursive_c3f13a(
   v11 = a2;
   v10 = a3;
   v17 = a4;
+  uint32_t pivot;
   for ( i = a2; ; i = result )
   {
     v5 = v10;
+    pivot = *(uint32_t *)(v12 + 4 * ((v5 + i) >> 1));
     v6 = i + 1;
     for ( j = i + 1; ; v6 = j )
     {
       v13 = v6 - 1;
-      v17(v18);
+      reinterpret_cast<void *(*)(uint8_t *, uint32_t, uint32_t)>(v17)(v18, *(uint32_t *)(v12 + 4 * v13), pivot);
       if ( v18[0] == 0 )
       {
         v7 = (uint32_t *)(v12 + 4 * v5);
         while ( 1 )
         {
           v15 = v7--;
-          v17(v18);
+          reinterpret_cast<void *(*)(uint8_t *, uint32_t, uint32_t)>(v17)(v18, pivot, *v15);
           if ( v18[0] == 0 )
             break;
           --v5;
@@ -10180,14 +10184,14 @@ int hkAlgorithm::quickSortRecursive_d8fa7c(
     for ( j = i + 1; ; j = v23 )
     {
       v20 = j - 1;
-      v26(&v27);
+      reinterpret_cast<void *(*)(char *, void *, void *)>(v26)(&v27, v22, &v28);
       if ( v27 == 0 )
       {
         v10 = (uint32_t *)(16 * v5 + v19);
         while ( 1 )
         {
           v24 = v10;
-          v26(&v27);
+          reinterpret_cast<void *(*)(char *, void *, void *)>(v26)(&v27, &v28, v10);
           v10 -= 4;
           if ( v27 == 0 )
             break;
