@@ -3111,7 +3111,7 @@ int savemanager::IStorageWrapper::GetFileWithPath(int a1, void (***a2)(int *), i
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
 
-  (**a2)(&v11);
+  reinterpret_cast<void (*)(void *, void *)>(**a2)(&v11, a2);
   v12 = &dword_213B814;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "/", (int)(uintptr_t)(&v10));
   v3 = savemanager::IStorageWrapper::char2pathString_t((int)(uintptr_t)(a2), (int)(uintptr_t)(&v13), (int)(uintptr_t)(&v12));

@@ -22146,7 +22146,7 @@ LABEL_6:
       {
         v17 = v6;
         v20 = v4;
-        (*(void (**)(glitch::video::CMaterial::Self **))(*v4 + 156))(&v32);
+        (*(void (**)(glitch::video::CMaterial::Self **, uint32_t *, int))(*v4 + 156))(&v32, v4, *(int *)v30);
         v31 = v32;
         v4 = v20;
         if ( v32 != nullptr )

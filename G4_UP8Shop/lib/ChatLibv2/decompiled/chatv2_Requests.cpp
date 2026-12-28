@@ -352,7 +352,7 @@ void chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed(uint32_
           "px != 0");
         v5 = *v3;
       }
-      chatv2::Core::ArionChannel::GetType(v5);
+      auto chType = chatv2::Core::ArionChannel::GetType(v5);
       v6 = *v3;
       if ( *v3 == nullptr )
       {
@@ -364,7 +364,7 @@ void chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed(uint32_
           "px != 0");
         v6 = *v3;
       }
-      chatv2::Core::ArionChannel::GetLanguage(v6);
+      auto chLang = chatv2::Core::ArionChannel::GetLanguage(v6);
       v7 = *v3;
       if ( *v3 == nullptr )
       {
@@ -376,7 +376,7 @@ void chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed(uint32_
           "px != 0");
         v7 = *v3;
       }
-      chatv2::Core::ArionChannel::GetReconnectKey(v7);
+      auto chKey = chatv2::Core::ArionChannel::GetReconnectKey(v7);
       v8 = *v3;
       if ( *v3 == nullptr )
       {
@@ -388,8 +388,8 @@ void chatv2::Requests::ArionRequestFactory::OnChannelClientStartupFailed(uint32_
           "px != 0");
         v8 = *v3;
       }
-      chatv2::Core::ArionChannel::GetName(v8);
-      v13(&v14);
+      auto chName = chatv2::Core::ArionChannel::GetName(v8);
+      reinterpret_cast<void (*)(int *, uint32_t *, decltype(chName), decltype(chKey), decltype(chLang), decltype(chType))>(v13)(&v14, v4, chName, chKey, chLang, chType);
       v9 = v4[21];
       if ( *(uint32_t *)(v9 + 4) != 0
         && boost::function1<void,boost::shared_ptr<chatv2::Requests::IRequest::Self>>::dummy::nonnull != nullptr )

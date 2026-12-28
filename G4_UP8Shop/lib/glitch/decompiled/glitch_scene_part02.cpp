@@ -21240,9 +21240,10 @@ LABEL_8:
     v96[3] = 0;
     v97 = 1;
     v98 = 1;
-    (*((void (**)(volatile int32_t **, const boost::intrusive_ptr<glitch::io::IReadFile> **))*v86 + 22))(
+    (*((void (**)(volatile int32_t **, const boost::intrusive_ptr<glitch::io::IReadFile> **, uint32_t *))*v86 + 22))(
       &v93,
-      v86);
+      v86,
+      v96);
     v57 = (glitch::video::IBuffer::Self *)v93;
     if ( v93 != nullptr )
       __sync_add_and_fetch(v93 + 1, 1u);
@@ -21291,7 +21292,7 @@ LABEL_8:
     v102 = 0;
     v103 = 1;
     v104 = 1;
-    (*((void (**)(volatile int32_t **))v53 + 22))(&v95);
+    (*((void (**)(volatile int32_t **, const boost::intrusive_ptr<glitch::io::IReadFile> **, void *))v53 + 22))(&v95, v86, &v99);
     v64 = v95;
     if ( v95 == nullptr )
       goto LABEL_134;

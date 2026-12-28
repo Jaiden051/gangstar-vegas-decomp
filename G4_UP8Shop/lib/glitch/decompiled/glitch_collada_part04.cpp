@@ -3456,7 +3456,7 @@ static int g4_CLODMeshSceneNode_getRenderVertexCount_d81d30(
   v2 = *(volatile int32_t **)(*(uint32_t *)(*((uint32_t *)self + 79) + 12 * HIBYTE(a2)) + 4 * ((a2 & 0xFF0000) >> 16));
   if ( v2 != nullptr )
     sub_8B1B00(v2 + 1);
-  (*(void (**)(volatile int32_t **))(*v2 + 20))(v6);
+  (*(void (**)(volatile int32_t **, volatile int32_t *, uint32_t))(*v2 + 20))(v6, v2, (uint32_t)(uint16_t)a2 - 1u);
   v3 = *((glitch::video::CVertexStreams::Self **)v6[0] + 2);
   if ( v3 != nullptr )
     sub_8B1B00(*((volatile int32_t **)v6[0] + 2));

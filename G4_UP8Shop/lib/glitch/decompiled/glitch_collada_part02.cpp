@@ -20101,7 +20101,7 @@ void glitch::collada::CModularSkinnedMeshSceneNode::renderCompile(
           v62 = 1;
           v4 = *(void (**)(glitch::video::IBuffer::Self **))(v3 + 88);
           v63 = 1;
-          v4(v49);
+          reinterpret_cast<void (*)(glitch::video::IBuffer::Self **, glitch::video::IVideoDriver::Self *, void *)>(v4)(v49, v1, &v58);
           nb = (uint32_t)(uintptr_t)v2[3] * (uint16_t)glitch::video::CVertexStreams::setupStreams(v48, (int)(uintptr_t)v49, na, 0, 0);
           v38 = (glitch::core::Self *)glitch::core::allocProcessBuffer(nb, v23);
           memset(v38, 0, nb);
@@ -20117,7 +20117,7 @@ void glitch::collada::CModularSkinnedMeshSceneNode::renderCompile(
           v65 = 4;
           v68 = 0;
           v69 = 1;
-          v6(&v50);
+          reinterpret_cast<void (*)(volatile int32_t **, glitch::video::IVideoDriver::Self *, void *)>(v6)(&v50, v1, &v64);
           v43 = v2[3];
           v40 = v2[4];
           v45 = v50;

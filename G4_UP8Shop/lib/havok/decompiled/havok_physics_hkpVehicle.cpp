@@ -2434,7 +2434,7 @@ int hkpVehicleLinearCastWheelCollide::collideWheels(int *a1, int a2, int a3, int
     v6 = 0;
     do
     {
-      (*(void (**)(char *))(*v4 + 72))(&v12);
+      (*(void (**)(char *, int *, int, int, uint32_t *))(*v4 + 72))(&v12, v4, v10, v6, v13);
       v7 = *v4;
       if ( v12 != 0 )
         (*(void (**)(int *, int, int, uint32_t *, int))(v7 + 76))(v4, v10, v6, v13, v9);

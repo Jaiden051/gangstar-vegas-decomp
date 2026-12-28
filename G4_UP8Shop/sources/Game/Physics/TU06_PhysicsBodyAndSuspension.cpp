@@ -2881,7 +2881,7 @@ int sub_684EC0(uint32_t **a1, int a2, int a3)
   int result;
   uint8_t v4[13];
 
-  ((void (*)(uint8_t *))(*a1)[5])(v4);
+  ((void (*)(uint8_t *, uint32_t **))(*a1)[5])(v4, a1);
   result = 0;
   if ( v4[0] != 0 )
     return (*(int (**)(uint32_t *, int, int))(*a1[2] + 12))(a1[2], a2, a3);

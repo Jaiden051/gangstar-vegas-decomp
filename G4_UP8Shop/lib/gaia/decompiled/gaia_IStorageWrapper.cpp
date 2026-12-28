@@ -50,7 +50,7 @@ int gaia::IStorageWrapper::GetFileWithPath(int a1, void (***a2)(int *), int a3)
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
   _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
 
-  (**a2)(&v6);
+  reinterpret_cast<void (*)(void *, void *)>(**a2)(&v6, a2);
   v7 = &dword_213B814;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "/", (int)(uintptr_t)(&v5));
   v4 = gaia::IStorageWrapper::char2pathString_t((int)(uintptr_t)(a2), (int)(uintptr_t)(&v8), (int)(uintptr_t)(&v7));

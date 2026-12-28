@@ -4924,10 +4924,12 @@ uint32_t *glitch::collada::CColladaFactory::getExternalLightSceneNode(
 
   v14 = (uint32_t *)(&a1);
   v7 = a1;
-  strchr(a7, 35);
-  v8 = **(uint32_t **)(*(uint32_t *)(glitch::collada::CResFileManager::Inst + 32) + 16);
+  const char *hash = strchr(a7, 35);
+  const char *nodeName = hash ? (hash + 1) : a7;
+  uint32_t *resMgr = *(uint32_t **)(*(uint32_t *)(glitch::collada::CResFileManager::Inst + 32) + 16);
+  v8 = *resMgr;
   v13 = nullptr;
-  (*(void (**)(uint32_t **))(v8 + 24))(&v12);
+  (*(void (**)(uint32_t **, uint32_t *, const char *, uint32_t **))(v8 + 24))(&v12, resMgr, nodeName, &v13);
   if ( v13 != nullptr )
     sub_5459C0((uint32_t *)((char *)v13 + *(uint32_t *)(*v13 - 16)));
   if ( v12 == nullptr )
@@ -6420,10 +6422,12 @@ uint32_t *glitch::collada::CColladaFactory::getExternalLightSceneNode(
 
   v14 = (uint32_t *)(&a1);
   v7 = a1;
-  strchr(a7, 35);
-  v8 = **(uint32_t **)(*(uint32_t *)(glitch::collada::CResFileManager::Inst + 32) + 16);
+  const char *hash = strchr(a7, 35);
+  const char *nodeName = hash ? (hash + 1) : a7;
+  uint32_t *resMgr = *(uint32_t **)(*(uint32_t *)(glitch::collada::CResFileManager::Inst + 32) + 16);
+  v8 = *resMgr;
   v13 = nullptr;
-  (*(void (**)(uint32_t **))(v8 + 24))(&v12);
+  (*(void (**)(uint32_t **, uint32_t *, const char *, uint32_t **))(v8 + 24))(&v12, resMgr, nodeName, &v13);
   if ( v13 != nullptr )
     sub_5459C0((uint32_t *)((char *)v13 + *(uint32_t *)(*v13 - 16)));
   if ( v12 == nullptr )

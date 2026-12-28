@@ -11776,8 +11776,10 @@ int glitch::video::IVideoDriver::beginScene(glitch::video::IVideoDriver::Self *s
         goto LABEL_5;
       v11 = *(void (**)(volatile int32_t **))(*(uint32_t *)self + 96);
       v8 = (glf::App::Self *)glf::App::GetInstance();
-      glf::App::GetFrameBufferObject(v8, a2);
-      v11(v12);
+      {
+        int fbo = glf::App::GetFrameBufferObject(v8, a2);
+        reinterpret_cast<void (*)(volatile int32_t **, glitch::video::IVideoDriver::Self *, uint32_t *, int)>(v11)(v12, self, (uint32_t *)self + 2 * a2 + 105, fbo);
+      }
       g4_std_compat::g4_intrusive_assign(
         (glitch::video::IVideoDriver::Self *)((char *)self + 4 * a2 + 420),
         (const boost::intrusive_ptr<glitch::video::IVideoDriver::IFramebuffer::Self> *)v12);
