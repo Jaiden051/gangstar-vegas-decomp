@@ -3061,7 +3061,7 @@ extern char g4rx_16e0190[] __asm__("g4r_16e0190");
 extern char g4rx_16e2000[] __asm__("g4r_16e2000");
 #define G4C_16e2000 ((uint32_t (*)(uint32_t *, void *, int32_t, int32_t *, int32_t * *, char *))((void *)g4rx_16e2000))
 extern char g4rx_16e74f0[] __asm__("g4r_16e74f0");
-#define G4C_16e74f0 ((uint32_t (*)(char, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, char, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_16e74f0))
+#define G4C_16e74f0 ((int32_t (*)(float *, int32_t))((void *)g4rx_16e74f0))
 extern char g4rx_16e75d0[] __asm__("g4r_16e75d0");
 #define G4C_16e75d0 ((uint32_t (*)(uint32_t, uint32_t))((void *)g4rx_16e75d0))
 #define G4C_16e89c0 ((int32_t * (*)(int32_t *))((void *)g4sym_16e89c0))
@@ -165764,20 +165764,8 @@ int32_t g4r_16e75d0(uint32_t * g4p_a1, int32_t g4p_a2)
     v7 = 0;
     do
     {
-      G4C_16e74f0(
-        *((_BYTE *)a1 + 196) + ((_BYTE)v7 << 6),
-        a2,
-        v25,
-        v26,
-        v7 << 6,
-        v29,
-        v30,
-        v31,
-        v32,
-        v33,
-        v34,
-        _2C);
-      v8 = (_WORD *)(a1[49] + v28);
+      G4C_16e74f0((float *)(a1[49] + (v7 << 6)), a2);
+      v8 = (_WORD *)(a1[49] + (v7 << 6));
       if ( (*v8 & 6) == 0 )
         *v8 = *v8 & 0xFFF9 | 2;
       ++v7;

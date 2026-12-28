@@ -507,7 +507,7 @@ extern char g4rx_cf3850[] __asm__("g4r_cf3850");
 #define G4C_cf5640 ((int32_t * (*)(int32_t *, int32_t *))((void *)g4sym_cf5640))
 #define G4C_cf5e60 ((int32_t (*)(int32_t, int32_t *, int32_t *, int32_t *, int32_t))((void *)g4sym_cf5e60))
 extern char g4rx_cf6210[] __asm__("g4r_cf6210");
-#define G4C_cf6210 ((int32_t * (*)(int32_t, int32_t, int32_t *, int32_t *))((void *)g4rx_cf6210))
+#define G4C_cf6210 ((uint32_t (*)(uint32_t *, uint32_t *))((void *)g4rx_cf6210))
 extern char g4rx_cf62c0[] __asm__("g4r_cf62c0");
 #define G4C_cf62c0 ((int32_t (*)(int32_t *, int32_t *, int32_t *))((void *)g4rx_cf62c0))
 #define G4C_cf6a10 ((int32_t (*)(uint32_t *, int32_t *, uint32_t, int32_t *))((void *)g4sym_cf6a10))
@@ -1790,16 +1790,8 @@ LABEL_161:
       if ( v77 != ((uint8_t *)0x0ul) )
       {
         v106 = a4[1];
-        G4C_cf6210(
-          v76,
-          0,
-          (void *)v106,
-          (const void *)&v152);
-        G4C_cf6210(
-          v80,
-          v79,
-          (void *)(v106 + 12),
-          (const void *)&v155);
+        G4C_cf6210((uint32_t *)((void *)v106), (uint32_t *)((const void *)&v152));
+        G4C_cf6210((uint32_t *)((void *)(v106 + 12)), (uint32_t *)((const void *)&v155));
         v78 = a4[1];
       }
       a4[1] = v78 + 24;

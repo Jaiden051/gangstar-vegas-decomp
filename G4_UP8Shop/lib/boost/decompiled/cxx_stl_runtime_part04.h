@@ -168,11 +168,11 @@
 // [0x1942300] (981 bytes) sub_1942300
 // 0x1942300 sub_1942300
 // [0x19426e0] (90 bytes) sub_19426E0
-// int sub_19426E0(int a1);
+// uint32_t *sub_19426E0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, wchar_t a6, int64_t a7);
 // [0x1942740] (981 bytes) sub_1942740
 // 0x1942740 sub_1942740
 // [0x1942b20] (90 bytes) sub_1942B20
-// int sub_1942B20(int a1);
+// uint32_t *sub_1942B20(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, wchar_t a6, int64_t a7);
 // [0x1942b80] (152 bytes) sub_1942B80
 // int sub_1942B80(uint32_t *a1, unsigned int a2, int a3, int16_t a4, char a5);
 // [0x1942c20] (753 bytes) sub_1942C20

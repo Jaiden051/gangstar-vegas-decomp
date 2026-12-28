@@ -29824,7 +29824,7 @@ LABEL_14:
                     v25 = v102;
                     if ( v124 == -1 )
                       goto LABEL_47;
-                    sub_12C7D30(v142, 1, 0);
+                    sub_12C7D30((int)(uintptr_t)&v153, (int)(uintptr_t)&v158, v142, 1, 0);
                     v155 = 8;
                     v25 = v102;
                     while ( 2 )
@@ -29857,7 +29857,11 @@ LABEL_14:
                     v98 = &v28[(uint16_t)(v28[11] + (v28[10] << 8))];
                     if ( v28[11] + (v28[10] << 8) == 0 )
                       v98 = (uint8_t *)&unk_2116E00;
-                    v30 = sub_12D38B0(v161, v124, v136, v98, (uint16_t)(v28[7] + (v28[6] << 8)), v143);
+                    {
+                      uint16_t base_off = (uint16_t)(v28[9] + (v28[8] << 8));
+                      uint8_t *base_arr = (base_off != 0) ? &v28[base_off] : (uint8_t *)&unk_2116E00;
+                      v30 = sub_12D38B0(base_arr, (hb_font_t **)&v159, v161, v124, v136, v98, (uint16_t)(v28[7] + (v28[6] << 8)), (int)(uintptr_t)v143);
+                    }
                     v25 = v103;
                     goto LABEL_46;
                   case 5:
@@ -29921,10 +29925,12 @@ LABEL_14:
                           v154 = v28;
                           v153 = (int (*)(int, int))static_cast<bool (*)(unsigned int, uint8_t *, int)>(sub_12CB400);
                           v30 = sub_12CBC20(
-                                  v28 + 8,
+                                  (uint32_t *)&v158,
+                                  (uint16_t)(v70 + v71),
+                                  (int)(uintptr_t)(v28 + 8),
                                   (uint16_t)(v28[5] + (v28[4] << 8)),
                                   &v28[2 * (uint16_t)(v70 + v71) + 6],
-                                  &v153);
+                                  (int *)&v153);
                           v25 = v111;
                           goto LABEL_46;
                         }
@@ -30029,14 +30035,16 @@ LABEL_14:
                         v127 = &v147[2 * v118 + 4 + 2 * (uint16_t)(v83 + v84)];
                         v153 = (int (*)(int, int))static_cast<bool (*)(unsigned int, uint8_t *, int)>(sub_12CB400);
                         v30 = sub_12CC170(
-                                v28 + 4,
+                                (uint32_t *)&v158,
+                                (uint16_t)(v28[3] + (v28[2] << 8)),
+                                (int)(uintptr_t)(v28 + 4),
                                 (uint16_t)((*v147 << 8) + v147[1]),
-                                v147 + 4,
+                                (int)(uintptr_t)(v147 + 4),
                                 (uint16_t)((v147[2 * v118 + 2] << 8) + v147[2 * v118 + 3]),
-                                &v147[2 * v118 + 4],
+                                (int)(uintptr_t)(&v147[2 * v118 + 4]),
                                 (uint16_t)((*v127 << 8) + v127[1]),
                                 v127 + 2,
-                                &v153);
+                                (int *)&v153);
                         v25 = v113;
 LABEL_46:
                         if ( v30 != 0 )

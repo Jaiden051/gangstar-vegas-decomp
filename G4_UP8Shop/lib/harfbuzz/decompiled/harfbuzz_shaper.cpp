@@ -4882,7 +4882,7 @@ int hb_font_get_glyph_origin_for_direction(uint32_t *a1, int a2, int a3, uint32_
                  a5,
                  *(uint32_t *)(a1[18] + 104));
       if ( result != 0 )
-        return sub_12B1552(a4, a5);
+        return sub_12B1552(a1, a2, a4, a5);
     }
   }
   return result;
@@ -16493,7 +16493,7 @@ int OT::ChainContextFormat3::apply(OT::ChainContextFormat3::Self *self, OT::hb_a
   v10 = (uint16_t)((*v9 << 8) + v2[2 * v13 + 3]);
   v14[0] = (int)(uintptr_t)(sub_12CB400);
   return sub_12CC170(
-           a2,
+           (uint32_t *)a2,
            v12,
            (int)(uintptr_t)(self) + 4,
            v13,

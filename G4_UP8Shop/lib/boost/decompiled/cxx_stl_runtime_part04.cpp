@@ -2344,22 +2344,22 @@ wchar_t * sub_19422A0(int a1, wchar_t a2, int a3, int a4, wchar_t *s1, wchar_t *
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_19426E0  (binary VA: 0x1942300)
+// Function: sub_19426E0  (binary VA: 0x19426e0)
 // Original: sub_19426E0
 // ----------------------------------------------------------------------------
-int sub_19426E0(int a1)
+uint32_t *sub_19426E0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, wchar_t a6, int64_t a7)
 {
-  sub_1942300(a1);
+  sub_1942300(a1, a2, a3, a4, a5, a6, 0x4c, a7);
   return a1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_1942B20  (binary VA: 0x1942740)
+// Function: sub_1942B20  (binary VA: 0x1942b20)
 // Original: sub_1942B20
 // ----------------------------------------------------------------------------
-int sub_1942B20(int a1)
+uint32_t *sub_1942B20(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, wchar_t a6, int64_t a7)
 {
-  sub_1942740(a1);
+  sub_1942740(a1, a2, a3, a4, a5, a6, 0, a7);
   return a1;
 }
 

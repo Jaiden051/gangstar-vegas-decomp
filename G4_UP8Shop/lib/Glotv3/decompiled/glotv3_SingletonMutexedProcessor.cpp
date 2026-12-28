@@ -4850,7 +4850,7 @@ LABEL_25:
   __atomic_exchange_n((volatile int32_t *)v1 + 3307, v5, __ATOMIC_SEQ_CST);
   sub_18FE850((uint32_t *)v20, (int)(*((uint32_t *)v1 + 3297) + 52));
   *(double *)(*((uint32_t *)v1 + 3297) + 36) = (double)v20[0] * 0.000000001;
-  sub_135E550(&v15);
+  sub_135E550((uint32_t *)&v15);
   v17 = v15;
   v18 = v16;
   if ( v16 != nullptr )
@@ -6113,7 +6113,7 @@ LABEL_91:
           if ( v163 != 0 )
           {
             glotv3::Glotv3Logger::WriteLog(&glotv3::errors::TIMER_HAS_FIRED_DUE_TO_COMPACTION);
-            sub_135E550();
+            sub_135E550(&v266[1]);
             v285 = v266[1];
             v286[0] = v267;
             if ( v267 != 0 )

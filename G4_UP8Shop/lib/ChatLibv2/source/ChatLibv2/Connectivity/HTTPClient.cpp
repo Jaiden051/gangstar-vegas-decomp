@@ -383,7 +383,7 @@ LABEL_28:
     v52 = *((uint32_t *)self + 31);
   }
   v90 = *(void (**)(int, char *, void *, uint32_t *, int, int, int, int, int, int, int, int, int, uint32_t *, uint32_t *, uint32_t *, int, size_t, size_t, uint32_t, int, int, int, int, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, int, int, int, int))(*(uint32_t *)v52 + 8);
-  sub_1273500(chatv2::Connectivity::HTTPClient::ReadStatusLine, 0, v51);
+  sub_1273500(&v96[1], (int)(uintptr_t)chatv2::Connectivity::HTTPClient::ReadStatusLine, 0, (int)(uintptr_t)v51);
   v53 = v96[2];
   v97 = v96[1];
   v99 = v96[3];
