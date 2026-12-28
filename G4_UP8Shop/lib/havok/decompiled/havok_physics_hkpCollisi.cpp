@@ -38,7 +38,7 @@ extern "C" void g4r_177cf60(void);
 extern "C" void g4r_16f43e0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_16c52f0(void);
+extern "C" void g4r_16db5a0(void);
 
 
 
@@ -267,12 +267,12 @@ int hkpCollisionDispatcher::initCollisionQualityInfo(uint8_t *a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpCollisionAgent::Destroy  (binary VA: 0x16c52f0)
+// Function: hkpCollisionAgent::Destroy  (binary VA: 0x16db5a0)
 // Original: hkpCollisionAgent::~hkpCollisionAgent
 // ----------------------------------------------------------------------------
 void hkpCollisionAgent::Destroy(hkpCollisionAgent::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_16c52f0)((uint32_t)(uintptr_t)self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_16db5a0)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

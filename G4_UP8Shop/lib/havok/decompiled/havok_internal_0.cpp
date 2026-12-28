@@ -4365,81 +4365,10 @@ int sub_15B6B00(int a1)
 // Function: sub_15B6CB0  (binary VA: 0x15b6cb0)
 // Original: sub_15B6CB0
 // ----------------------------------------------------------------------------
+extern "C" uint32_t *g4r_15b6cb0(void);
 uint32_t * sub_15B6CB0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-
-  hkClass::Construct(
-    (hkClass::Self *)&hkcdPlanarSolidNodeStorageClass,
-    "hkcdPlanarSolidNodeStorage",
-    (const hkClass::Self *)&hkReferencedObjectClass,
-    24,
-    nullptr,
-    0,
-    nullptr,
-    0,
-    (const hkClassMember::Self *)&hkcdPlanarSolid::NodeStorage::Members,
-    2,
-    nullptr,
-    nullptr,
-    0,
-    0);
-  *(uintptr_t *)(unk_2122294) = (uintptr_t)("!hkcdPlanarSolid::NodeStorage");
-  *(uintptr_t *)(unk_2122298) = (uintptr_t)(sub_15B6A80);
-  *(uintptr_t *)(unk_212229C) = (uintptr_t)(sub_15B6AA0);
-  hkcdPlanarSolidNodeStorageTypeInfo = (uint32_t)(uintptr_t)("hkcdPlanarSolidNodeStorage");
-  *(uintptr_t *)(unk_21222A0) = (uintptr_t)(((uint32_t)(uintptr_t)&off_2098038));
-  *(uintptr_t *)(unk_21222A4) = (uintptr_t)(24);
-  hkClass::Construct(
-    (hkClass::Self *)&hkcdPlanarSolidNodeClass,
-    "hkcdPlanarSolidNode",
-    nullptr,
-    28,
-    nullptr,
-    0,
-    nullptr,
-    0,
-    (const hkClassMember::Self *)&off_2038DE0,
-    7,
-    nullptr,
-    nullptr,
-    0,
-    0);
-  hkcdPlanarSolidNodeTypeInfo = (uint32_t)(uintptr_t)("hkcdPlanarSolidNode");
-  *(uintptr_t *)(unk_2122234) = (uintptr_t)("!hkcdPlanarSolid::Node");
-  *(uintptr_t *)(unk_2122240) = (uintptr_t)(0);
-  *(uintptr_t *)(unk_2122244) = (uintptr_t)(28);
-  *(uintptr_t *)(unk_2122238) = (uintptr_t)((&g4_noop_ret0));
-  *(uintptr_t *)(unk_212223C) = (uintptr_t)((&g4_noop_ret0));
-  hkClass::Construct(
-    (hkClass::Self *)&hkcdPlanarSolidClass,
-    "hkcdPlanarSolid",
-    (const hkClass::Self *)&hkcdPlanarEntityClass,
-    24,
-    nullptr,
-    0,
-    (const hkClassEnum::Self *)&off_2038E88,
-    1,
-    (const hkClassMember::Self *)&hkcdPlanarSolid::Members,
-    3,
-    nullptr,
-    nullptr,
-    0,
-    0);
-  hkcdPlanarSolid::Construct(&v1);
-  hkcdPlanarSolidTypeInfo[1] = (uint32_t)(uintptr_t)("!hkcdPlanarSolid");
-  hkcdPlanarSolidTypeInfo[2] = (uint32_t)(uintptr_t)(sub_15B6B00);
-  hkcdPlanarSolidTypeInfo[3] = (uint32_t)(uintptr_t)(sub_15B6AE0);
-  hkcdPlanarSolidTypeInfo[0] = (uint32_t)(uintptr_t)("hkcdPlanarSolid");
-  hkcdPlanarSolidTypeInfo[4] = v1;
-  hkcdPlanarSolidTypeInfo[5] = 24;
-  return hkcdPlanarSolidTypeInfo;
+  return g4r_15b6cb0();
 }
 
 // ----------------------------------------------------------------------------

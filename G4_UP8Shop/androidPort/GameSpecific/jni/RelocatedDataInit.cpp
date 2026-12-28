@@ -35529,7 +35529,6 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x900410u, reinterpret_cast<const void *>(&g4_relfn_4906) },
   { 0x900830u, reinterpret_cast<const void *>(&g4_relfn_4907) },
   { 0x900b60u, reinterpret_cast<const void *>(&g4_relfn_4908) },
-  { 0x9010a0u, reinterpret_cast<const void *>(&g4_relfn_4909) },
   { 0x901500u, reinterpret_cast<const void *>(&g4_relfn_4909) },
   { 0x901820u, reinterpret_cast<const void *>(&g4_relfn_4910) },
   { 0x901910u, reinterpret_cast<const void *>(&g4_relfn_4911) },
@@ -35537,7 +35536,6 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x902700u, reinterpret_cast<const void *>(&g4_relfn_4913) },
   { 0x902790u, reinterpret_cast<const void *>(&g4_relfn_4914) },
   { 0x902820u, reinterpret_cast<const void *>(&g4_relfn_4915) },
-  { 0x902970u, reinterpret_cast<const void *>(&g4_relfn_4916) },
   { 0x902b40u, reinterpret_cast<const void *>(&g4_relfn_4916) },
   { 0x902ca0u, reinterpret_cast<const void *>(&g4_relfn_4917) },
   { 0x905d10u, reinterpret_cast<const void *>(&g4_relfn_4918) },
@@ -39601,8 +39599,6 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xd61430u, reinterpret_cast<const void *>(&g4_relfn_18249) },
   { 0xd61590u, reinterpret_cast<const void *>(&g4_relfn_18248) },
   { 0xd61d30u, reinterpret_cast<const void *>(&g4_relfn_17923) },
-  { 0xd661e0u, reinterpret_cast<const void *>(&g4_relfn_17924) },
-  { 0xd66460u, reinterpret_cast<const void *>(&g4_relfn_17920) },
   { 0xd6e860u, reinterpret_cast<const void *>(&g4_relfn_16813) },
   { 0xd74530u, reinterpret_cast<const void *>(&g4_relfn_18275) },
   { 0xd761a0u, reinterpret_cast<const void *>(&g4_relfn_18282) },
@@ -42627,7 +42623,6 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xf58870u, reinterpret_cast<const void *>(&g4_relfn_7643) },
   { 0xf58880u, reinterpret_cast<const void *>(&g4_relfn_7644) },
   { 0xf595b0u, reinterpret_cast<const void *>(&g4_relfn_extra_f595b0) },
-  { 0xf5c8c0u, reinterpret_cast<const void *>(&g4_relfn_16240) },
   { 0xf5e920u, reinterpret_cast<const void *>(&g4_relfn_extra_f5e920) },
   { 0xf5ecb0u, reinterpret_cast<const void *>(&g4_relfn_extra_f5ecb0) },
   { 0xf5ed60u, reinterpret_cast<const void *>(&g4_relfn_extra_f5ed60) },
@@ -52949,12 +52944,15 @@ extern "C" {
   int g4_sp_counted_pda_36_destroy_ext(void *);
 }
 
+extern "C" int g4_noop_ret0();
 extern bool g4_findKeyFrameNoEx_u8_d82f50(int, int, uint32_t *, float, int *, float *);
 extern bool g4_findKeyFrameNoEx_u16_d83080(int, int, uint32_t *, float, int *, float *);
 extern bool g4_findKeyFrameNoEx_i32_d831b0(int, int, uint32_t *, float, int *, float *);
 
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
+    case 0x15b6ac0u:
+    case 0x15b6ad0u: return reinterpret_cast<const void *>(&g4_noop_ret0);  // hkcdPlanarSolid::Node nop;ret callbacks
     case 0xd82f50u: return reinterpret_cast<const void *>(&g4_findKeyFrameNoEx_u8_d82f50);
     case 0xd83080u: return reinterpret_cast<const void *>(&g4_findKeyFrameNoEx_u16_d83080);
     case 0xd831b0u: return reinterpret_cast<const void *>(&g4_findKeyFrameNoEx_i32_d831b0);

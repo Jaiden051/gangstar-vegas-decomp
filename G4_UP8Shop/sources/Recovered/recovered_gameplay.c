@@ -2638,7 +2638,9 @@ extern char g4rx_17f2ce0[] __asm__("g4r_17f2ce0");
 #define G4C_17f2ce0 ((int32_t * (*)(int32_t *, int32_t *))((void *)g4rx_17f2ce0))
 extern char g4rx_180da10[] __asm__("g4r_180da10");
 #define G4C_180da10 ((int32_t (*)())((void *)g4rx_180da10))
-#define G4C_1815480 ((int32_t (*)(double, int32_t *))((void *)g4sym_1815480))
+extern char g4rx_1815480[] __asm__("g4r_1815480");
+static inline uint64_t g4fix_1815480(uint64_t a0, uint32_t a1) { return ((uint64_t (*)(uint32_t))((void *)g4rx_1815480))(a1); }
+#define G4C_1815480 ((int32_t (*)(double, int32_t *))((void *)g4fix_1815480))
 extern char g4rx_1816420[] __asm__("g4r_1816420");
 #define G4C_1816420 ((int32_t (*)(int32_t *, int32_t *, int32_t *))((void *)g4rx_1816420))
 extern char g4rx_1818d30[] __asm__("g4r_1818d30");

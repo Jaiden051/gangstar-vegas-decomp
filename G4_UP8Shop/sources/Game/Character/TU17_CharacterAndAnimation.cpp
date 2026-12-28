@@ -15214,8 +15214,8 @@ int sub_97CF30(int a1, uint8_t a2)
     v5 = 0;
     do
     {
+      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v8, *(uint32_t *)(a1 + 100), v5);
       ++v5;
-      glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v8, *(uint32_t *)(a1 + 100), 0);
       v6 = v8;
       v7 = *v8;
       v8[5] = v2;
@@ -43924,11 +43924,11 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
     }
     v30[5] = v85;
     v84 = v31;
-    v32 = sub_97C4D0((int)(uintptr_t)(a1), 5);
+    v32 = sub_97C4D0((int)(uintptr_t)(a1), 3);
     sub_A04A90(v32 + 10, 0, 1065353216);
-    v33 = sub_97C4D0((int)(uintptr_t)(a1), 5);
+    v33 = sub_97C4D0((int)(uintptr_t)(a1), 3);
     sub_A04A90(v33 + 10, 1, 0);
-    v34 = sub_97C4D0((int)(uintptr_t)(a1), 4);
+    v34 = sub_97C4D0((int)(uintptr_t)(a1), 3);
     sub_A04A90(v34 + 10, 2, 0);
     a5[1] = 1;
     a5[40] = 1;
@@ -43965,7 +43965,7 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
         sub_5459C0((uint32_t *)((char *)v93 + *(uint32_t *)(*v93 - 12)));
       v41 = (uint32_t *)G4_VCALL<int>(v40, 68);
       G4_VCALL<void>(*v41, 80, *((uint32_t *)a5 + 5), v73);
-      v42 = sub_97C4D0((int)(uintptr_t)(a1), 4);
+      v42 = sub_97C4D0((int)(uintptr_t)(a1), 5);
       sub_A04A90(v42 + 10, 3, 1065353216);
     }
   }
@@ -44000,7 +44000,7 @@ int sub_9D30B0(uint32_t *a1, int a2, int a3, unsigned int a4, uint8_t *a5, uint8
 LABEL_12:
         v10 = sub_97C4D0((int)(uintptr_t)(a1), 5);
         sub_A04A90(v10 + 10, 1, 0);
-        v11 = sub_97C4D0((int)(uintptr_t)(a1), 4);
+        v11 = sub_97C4D0((int)(uintptr_t)(a1), 5);
         sub_A04A90(v11 + 10, 2, 0);
         goto LABEL_13;
       }
@@ -44081,9 +44081,9 @@ LABEL_11:
     if ( v107 != nullptr )
       sub_5459C0((uint32_t *)((char *)v107 + *(uint32_t *)(*v107 - 12)));
     v64[5] = v63;
-    v65 = sub_97C4D0((int)(uintptr_t)(a1), 4);
+    v65 = sub_97C4D0((int)(uintptr_t)(a1), 1);
     sub_A04A90(v65 + 10, 0, 0);
-    v66 = sub_97C4D0((int)(uintptr_t)(a1), 3);
+    v66 = sub_97C4D0((int)(uintptr_t)(a1), 1);
     sub_A04A90(v66 + 10, 1, 1065353216);
     goto LABEL_11;
   }
@@ -44119,7 +44119,7 @@ LABEL_11:
     sub_5459C0((uint32_t *)((char *)v98 + *(uint32_t *)(*v98 - 12)));
   v52[5] = v51;
   v53 = nullptr;
-  v54 = sub_97C4D0((int)(uintptr_t)(a1), 3);
+  v54 = sub_97C4D0((int)(uintptr_t)(a1), 5);
   sub_A04A90(v54 + 10, 3, 1065353216);
   if ( (int)a1[7] >= 0 )
   {
@@ -44143,12 +44143,12 @@ LABEL_11:
 LABEL_27:
   if ( (uint8_t)sub_C018D0(*((uint32_t *)a5 + 3)) == 0 )
     goto LABEL_12;
-  v17 = sub_97C4D0((int)(uintptr_t)(a1), 3);
+  v17 = sub_97C4D0((int)(uintptr_t)(a1), 5);
   sub_A04A90(v17 + 10, 1, 1065353216);
 LABEL_13:
-  v12 = sub_97C4D0((int)(uintptr_t)(a1), 5);
+  v12 = sub_97C4D0((int)(uintptr_t)(a1), 4);
   sub_A04A90(v12 + 10, 0, 1065353216);
-  v13 = sub_97C4D0((int)(uintptr_t)(a1), 5);
+  v13 = sub_97C4D0((int)(uintptr_t)(a1), 4);
   result = sub_A04A90(v13 + 10, 1, 0);
   if ( *((int *)a5 + 9) > 0 )
   {
@@ -44160,9 +44160,9 @@ LABEL_13:
     v19 = *((uint32_t *)a5 + 9);
     a1[3] = v19;
     a1[4] = v19;
-    v20 = sub_97C4D0((int)(uintptr_t)(a1), 1);
+    v20 = sub_97C4D0((int)(uintptr_t)(a1), 4);
     sub_A04A90(v20 + 10, 0, 0);
-    v21 = sub_97C4D0((int)(uintptr_t)(a1), 1);
+    v21 = sub_97C4D0((int)(uintptr_t)(a1), 4);
     return sub_A04A90(v21 + 10, 1, 1065353216);
   }
   else if ( *((uint32_t *)a5 + 9) == 0 )

@@ -28880,8 +28880,12 @@ LABEL_52:
 // Function: sub_58E1B0  (binary VA: 0x58e1b0)
 // Original: sub_58E1B0
 // ----------------------------------------------------------------------------
+extern "C" void g4r_58e1b0(int32_t, int32_t *, uint32_t *);
 const oi::BillingMethod::Self * sub_58E1B0(int a1, int *a2, long double a3, oi::StoreOfflineItem::Self *a4)
 {
+  (void)a3;
+  g4r_58e1b0(a1, a2, reinterpret_cast<uint32_t *>(a4));
+  return nullptr;
   const oi::BillingMethod::Self *result;
   const oi::BillingMethod::Self *v5;
   oi::ItemPriceArray::Self *Prices;
