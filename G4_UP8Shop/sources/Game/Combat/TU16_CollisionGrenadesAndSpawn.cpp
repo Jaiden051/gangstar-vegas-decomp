@@ -39745,7 +39745,7 @@ LABEL_81:
 // ----------------------------------------------------------------------------
 int sub_929180(int a1, char a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_929180)((uint32_t)a1, (uint32_t)a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_929180)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -39754,7 +39754,7 @@ int sub_929180(int a1, char a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_929C50(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_929c50)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_929c50)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------

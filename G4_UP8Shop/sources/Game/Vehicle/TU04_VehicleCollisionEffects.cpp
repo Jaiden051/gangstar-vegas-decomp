@@ -2660,7 +2660,7 @@ void sub_6215D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_621650(int a1, char a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_621650)((uint32_t)a1, (uint32_t)a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_621650)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -14727,7 +14727,7 @@ int sub_63E8A0(long double a1)
 // ----------------------------------------------------------------------------
 int sub_63EA30(uint32_t *a1, char a2, int a3, long double a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_63ea30)((uint32_t)(uintptr_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_63ea30)((uint32_t)(uintptr_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------

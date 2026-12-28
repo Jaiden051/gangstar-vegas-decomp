@@ -14222,7 +14222,7 @@ int sub_F90630(int a1)
 // ----------------------------------------------------------------------------
 int sub_F90A50(int a1, char a2, char a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_f90a50)((uint32_t)a1, (uint32_t)a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_f90a50)((uint32_t)a1, (uint32_t)(uint8_t)a2, (uint32_t)(uint8_t)a3);
 }
 
 // ----------------------------------------------------------------------------

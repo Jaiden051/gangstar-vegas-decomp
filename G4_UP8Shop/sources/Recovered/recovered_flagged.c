@@ -4941,7 +4941,7 @@ extern char g4rx_63d940[] __asm__("g4r_63d940");
 extern char g4rx_63dd70[] __asm__("g4r_63dd70");
 #define G4C_63dd70 ((int32_t (*)(void * *, uint8_t, char, void *))((void *)g4rx_63dd70))
 extern char g4rx_63ea30[] __asm__("g4r_63ea30");
-#define G4C_63ea30 ((int32_t (*)(void * *))((void *)g4rx_63ea30))
+#define G4C_63ea30 ((int32_t (*)(void * *, int32_t))((void *)g4rx_63ea30))
 #define G4C_63f280 ((int32_t (*)(void * *, int32_t, int32_t))((void *)g4pad_63f280))
 #define G4C_6423b0 ((int32_t (*)(int32_t, int32_t, float *, float *))((void *)g4sym_6423b0))
 extern char g4rx_643110[] __asm__("g4r_643110");
@@ -5674,7 +5674,7 @@ extern char g4rx_9da760[] __asm__("g4r_9da760");
 extern char g4rx_9e62b0[] __asm__("g4r_9e62b0");
 #define G4C_9e62b0 ((int32_t (*)(float *, float, float))((void *)g4rx_9e62b0))
 extern char g4rx_9eace0[] __asm__("g4r_9eace0");
-#define G4C_9eace0 ((int32_t (*)(int32_t, char))((void *)g4rx_9eace0))
+#define G4C_9eace0 ((int32_t (*)(int32_t, int32_t, char))((void *)g4rx_9eace0))
 extern char g4rx_9ee090[] __asm__("g4r_9ee090");
 #define G4C_9ee090 ((uint32_t * (*)(int32_t, char))((void *)g4rx_9ee090))
 extern char g4rx_9f3aa0[] __asm__("g4r_9f3aa0");
@@ -13305,7 +13305,7 @@ int32_t g4r_5a97e0(uint32_t g4p_a1, float g4p_a2);
 void g4r_7cd9b0(uint32_t * g4p_a1);
 int32_t g4r_861a40(uint32_t * g4p_a1, uint32_t * g4p_a2, float g4p_a3, uint32_t * g4p_a4);
 void g4r_9ce370(int32_t g4p_a1, float g4p_a2);
-int32_t g4r_9eace0(int32_t g4p_eax0, int32_t g4p_arg0);
+int32_t g4r_9eace0(int32_t g4p_eax0, int32_t g4p_edx, int32_t g4p_arg0);
 void g4r_a94f30();
 uint32_t g4r_bbfad0(int32_t * g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4);
 void g4r_caf1b0(uint32_t * g4p_a1, uint32_t * g4p_a2, uint32_t g4p_a3, uint32_t * g4p_a4);
@@ -13333,7 +13333,7 @@ int32_t g4r_18daa40(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_
 int32_t g4r_18ddf40(uint32_t * g4p_this, char * g4p_a2, uint32_t * g4p_a3, uint32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
 void g4r_18decb0(uint32_t * g4p_this);
 int32_t g4r_1aed2e0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5, int32_t g4p_a6, int32_t g4p_a7);
-int32_t g4r_63ea30(void * * g4p_a1);
+int32_t g4r_63ea30(void * * g4p_a1, int32_t g4p_dl);
 void g4r_7d4500(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 int32_t g4r_865f00(uint32_t * g4p_a1);
 void g4r_9d9ed0(int32_t g4p_a1, int32_t g4p_a2);
@@ -13356,7 +13356,7 @@ void g4r_136a1b0(int32_t * g4p_a1, uint32_t * * g4p_a2, uint32_t * * g4p_a3);
 int32_t g4r_14a9620(int32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 uint32_t * * g4r_14aa000(uint32_t * * * g4p_a1, uint32_t g4p_a2, uint32_t * * g4p_a3);
 uint32_t * g4r_1595990(uint32_t * g4p_this, uint32_t * g4p_a2);
-float * g4r_179bf90(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * * g4p_a4);
+float * g4r_179bf90(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * * g4p_a4, uint8_t g4p_al);
 int32_t g4r_17f05a0(char * g4p_a1, int32_t * g4p_arg4, int32_t g4p_arg8, uint32_t * g4p_a4);
 uint32_t * g4r_188f8d0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_18d5f80(int32_t * g4p_a1, int32_t g4p_a2, float g4p_a3, int32_t g4p_a4);
@@ -73896,7 +73896,7 @@ LABEL_37:
           {
             v21 = (*(int (__cdecl **)(int))(*(_DWORD *)v2 + 428))(v2);
             if ( !G4C_5b1a50(v21) && *(_BYTE *)(v2 + 3412) == 0 )
-              G4C_9eace0(v2, 1);
+              G4C_9eace0(v2, 1, 1);
           }
         }
       }
@@ -87561,7 +87561,7 @@ void g4r_64f8f0(int32_t g4p_a1)
       return;
     }
   }
-  G4C_63ea30((const void **)a1);
+  G4C_63ea30((const void **)a1, 0);
   *(_DWORD *)(a1 + 420) = v7;
   *(_DWORD *)(a1 + 424) = 1;
   *(_BYTE *)(a1 + 450) = 0;
@@ -220952,14 +220952,14 @@ void g4r_9ce370(int32_t g4p_a1, float g4p_a2)
 #undef a2
 
 // x86 VA 0x9eace0  sub_9EACE0  (sp fixes: )
-int32_t g4r_9eace0(int32_t g4p_eax0, int32_t g4p_arg0)
+int32_t g4r_9eace0(int32_t g4p_eax0, int32_t g4p_edx, int32_t g4p_arg0)
 {
   unsigned char _g4sf[96] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x9eace0u);
   int32_t eax0 = g4p_eax0;
 #define arg0 (*(char *)(_g4sf + 80))
-  char v2;
+  char v2 = (char)g4p_edx;
   char v4;
   uint8_t v5;
   int32_t v6;
@@ -223992,13 +223992,13 @@ int32_t g4r_1aed2e0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, u
 #undef v34
 
 // x86 VA 0x63ea30  sub_63EA30  (sp fixes: )
-int32_t g4r_63ea30(void * * g4p_a1)
+int32_t g4r_63ea30(void * * g4p_a1, int32_t g4p_dl)
 {
   unsigned char _g4sf[80] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x63ea30u);
   void * * a1 = g4p_a1;
-  char v1;
+  char v1 = (char)g4p_dl;
   int32_t v3;
   int32_t v4;
   uint32_t * v5;
@@ -228153,7 +228153,7 @@ LABEL_13:
 #undef v23
 
 // x86 VA 0x179bf90  sub_179BF90  (sp fixes: )
-float * g4r_179bf90(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * * g4p_a4)
+float * g4r_179bf90(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * * g4p_a4, uint8_t g4p_al)
 {
   unsigned char _g4sf[96] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -228162,7 +228162,7 @@ float * g4r_179bf90(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * * g4
 #define a2 (*(int32_t *)(_g4sf + 84))
 #define a3 (*(int32_t *)(_g4sf + 88))
 #define a4 (*(float * * *)(_g4sf + 92))
-  uint8_t v4;
+  uint8_t v4 = g4p_al;
   int32_t v6;
   float * v7;
 #define v9 (*(float * *)(_g4sf + 8))

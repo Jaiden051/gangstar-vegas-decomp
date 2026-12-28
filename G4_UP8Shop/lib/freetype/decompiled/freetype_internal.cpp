@@ -37716,7 +37716,7 @@ int sub_11F2650(int a1)
 // ----------------------------------------------------------------------------
 int sub_11F2694(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_11f2694)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11f2694)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------

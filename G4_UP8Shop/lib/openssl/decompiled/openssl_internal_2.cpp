@@ -5329,7 +5329,7 @@ unsigned int sub_1A73350(hkClass::Self *Parent, hkMapBase<unsigned long, unsigne
     {
       DeclaredMember = (hkClassMember::Self *)hkClass::getDeclaredMember(Parent, j);
       if ( hkClassMember::getClass(DeclaredMember) != 0 )
-        sub_1A73350(a3, a4);
+        sub_1A73350((hkClass::Self *)hkClassMember::getClass(DeclaredMember), i, a3, a4);
       a4(DeclaredMember);
     }
     result = hkClass::getParent_ea154aab0(Parent);

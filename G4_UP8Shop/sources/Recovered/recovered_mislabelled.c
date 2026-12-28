@@ -1044,7 +1044,7 @@ void g4r_c7e7d0(uint32_t * g4p_a1, char * * g4p_a2, uint32_t * g4p_a3, int32_t g
 int32_t * g4r_ce6ee0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 uint32_t * g4r_ecd810(int32_t g4p_a1, uint32_t * g4p_a2, int32_t * * g4p_a3);
 void g4r_ed1090(uint32_t * g4p_this);
-int32_t g4r_f90a50(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_f90a50(int32_t g4p_a1, int32_t g4p_is_prog, int32_t g4p_a2);
 
 // x86 VA 0x1152360  _ZN7gameswf24ASDisplayObjectContainer7hitTestEffb  (sp fixes: 0x11524bb)
 int32_t g4r_1152360(uint32_t * g4p_this, float g4p_a2, float g4p_a3, int32_t g4p_a4)
@@ -16292,14 +16292,14 @@ void g4r_ed1090(uint32_t * g4p_this)
 #undef this
 
 // x86 VA 0xf90a50  sub_F90A50  (sp fixes: )
-int32_t g4r_f90a50(int32_t g4p_a1, int32_t g4p_a2)
+int32_t g4r_f90a50(int32_t g4p_a1, int32_t g4p_is_prog, int32_t g4p_a2)
 {
   unsigned char _g4sf[64] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0xf90a50u);
   int32_t a1 = g4p_a1;
 #define a2 (*(int32_t *)(_g4sf + 48))
-  char v2;
+  char v2 = (char)g4p_is_prog;
   int32_t v4;
   int32_t v5;
   uint8_t * v6;

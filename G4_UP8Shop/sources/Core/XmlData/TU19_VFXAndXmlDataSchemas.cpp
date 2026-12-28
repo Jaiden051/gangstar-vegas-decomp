@@ -19067,7 +19067,7 @@ LABEL_14:
         sub_B7F460(v15);
       }
       G4_VCALL<void>(v7, 64, &v19);
-      sub_A97B90();
+      sub_A97B90((int)(uintptr_t)&v19, (uint32_t *)v21);
     }
     pugi::xml_node::next_sibling(v10);
     v13 = v10[0];

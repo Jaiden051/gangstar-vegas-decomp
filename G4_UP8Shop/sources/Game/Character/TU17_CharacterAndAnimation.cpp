@@ -15051,7 +15051,7 @@ uint32_t * sub_97C4D0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_97C540(uint32_t *a1, uint8_t a2, int a3, uint8_t a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_97c540)((uint32_t)(uintptr_t)a1, (uint32_t)a3, (uint32_t)a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_97c540)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -15060,7 +15060,7 @@ int sub_97C540(uint32_t *a1, uint8_t a2, int a3, uint8_t a4)
 // ----------------------------------------------------------------------------
 int sub_97C840(uint32_t *a1, uint8_t a2, int a3, uint8_t a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_97c840)((uint32_t)(uintptr_t)a1, (uint32_t)a3, (uint32_t)a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_97c840)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -49934,7 +49934,7 @@ int sub_9EABA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9EACE0(int a1, char a2, char a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_9eace0)((uint32_t)a1, (uint32_t)a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9eace0)((uint32_t)a1, (uint32_t)(uint8_t)a2, (uint32_t)(uint8_t)a3);
 }
 
 // ----------------------------------------------------------------------------
