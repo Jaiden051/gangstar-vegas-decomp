@@ -1293,34 +1293,10 @@ int hkFreeList::findGarbage(hkFreeList::Self *self)
 // Function: hkFreeList::walkMemoryBlockList  (binary VA: 0x1580420)
 // Original: hkFreeList::_walkMemoryBlockList
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1580420(void);
 void hkFreeList::walkMemoryBlockList(int a1, uint32_t *a2, void (*a3)(unsigned int, int, uint32_t, int, int), int a4, int a5)
 {
-  int v5;
-  uint32_t *i;
-  unsigned int v7;
-  unsigned int v8;
-
-  if ( a2 != nullptr )
-  {
-    v5 = *(uint32_t *)(a1 + 4);
-    for ( i = a2; i != nullptr; a2 = i )
-    {
-      v7 = i[2];
-      v8 = v7 + v5 * i[3];
-      if ( v7 < v8 )
-      {
-        do
-        {
-          a3(v7, v5, 0, a4, a5);
-          v5 = *(uint32_t *)(a1 + 4);
-          v7 += v5;
-        }
-        while ( v8 > v7 );
-        i = a2;
-      }
-      i = (uint32_t *)*i;
-    }
-  }
+  reinterpret_cast<void (*)(int32_t, uint32_t *, void (*)(unsigned int, int, uint32_t, int, int), int32_t, int32_t)>(&g4r_1580420)(a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -3968,60 +3944,10 @@ int64_t hkVariantDataUtil::getInt(int a1, int a2, uint8_t *a3)
 // Function: hkVariantDataUtil::setInt  (binary VA: 0x158a810)
 // Original: hkVariantDataUtil::setInt
 // ----------------------------------------------------------------------------
+extern "C" void g4r_158a810(void);
 char * hkVariantDataUtil::setInt(char *a1, bool *a2, int64_t a3)
 {
-  char *result;
-
-  result = (char *)dword_20B9FF4 + (uint32_t)jpt_158A83B[(uint32_t)(uintptr_t)(a1)];
-  switch ( (unsigned int)(uintptr_t)(a1) )
-  {
-    case 0u:
-    case 0xBu:
-    case 0xCu:
-    case 0xDu:
-    case 0xEu:
-    case 0xFu:
-    case 0x10u:
-    case 0x11u:
-    case 0x12u:
-    case 0x13u:
-    case 0x14u:
-    case 0x15u:
-    case 0x16u:
-    case 0x17u:
-    case 0x18u:
-    case 0x19u:
-    case 0x1Au:
-    case 0x1Bu:
-    case 0x1Cu:
-    case 0x1Du:
-      return result;
-    case 1u:
-      *a2 = a3 != 0;
-      break;
-    case 2u:
-    case 3u:
-    case 4u:
-      *(uint8_t *)a2 = a3; // through a bool pointer every value became 0 or 1
-      break;
-    case 5u:
-    case 6u:
-      *(uint16_t *)a2 = a3;
-      break;
-    case 7u:
-    case 8u:
-    case 0x1Eu:
-      *(uint32_t *)a2 = a3;
-      break;
-    case 9u:
-    case 0xAu:
-      *(uint64_t *)a2 = a3;
-      break;
-    default:
-      result = a1;
-      break;
-  }
-  return result;
+  return reinterpret_cast<char *(*)(char *, uint8_t *, int64_t)>(&g4r_158a810)(a1, reinterpret_cast<uint8_t *>(a2), a3);
 }
 
 // ----------------------------------------------------------------------------

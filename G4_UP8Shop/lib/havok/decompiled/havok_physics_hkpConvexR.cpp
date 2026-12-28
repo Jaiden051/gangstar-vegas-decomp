@@ -436,75 +436,10 @@ void hkpConvexRadiusBuilder::Construct(hkpConvexRadiusBuilder::Self *self, const
 // Function: hkpConvexRadiusBuilder::buildShapeDisplay_Box  (binary VA: 0x1854cf0)
 // Original: hkpConvexRadiusBuilder::buildShapeDisplay_Box
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1854cf0(void);
 __m128 * hkpConvexRadiusBuilder::buildShapeDisplay_Box(int a1, __m128 *a2, uint32_t *a3, __m128 **a4, __m128 *a5)
 {
-  __m128 *result;
-  __m128 v6;
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  __m128 v11;
-  int address;
-  hkDisplayBox::Self *v13;
-  __m128 **v14;
-  __m128 *v15;
-  __m128 **v16;
-  __m128 v17;
-
-  result = a2;
-g4_m128_raw(v6) =g4_m128_lane<uint32_t>(a2[1], 0);
-  if (g4_m128_lane<float>(v6, 0) > *(float *)(a1 + 8) )
-  {
-g4_m128_raw(v7) =g4_m128_lane<uint32_t>(a2[2], 0);
-g4_m128_raw(v8) =g4_m128_lane<uint32_t>(a2[2], 1);
-g4_m128_lane<float>(v7, 0) =g4_m128_lane<float>(v7, 0) +g4_m128_lane<float>(v6, 0);
-g4_m128_raw(v9) =g4_m128_lane<uint32_t>(a2[2], 2);
-g4_m128_lane<float>(v8, 0) =g4_m128_lane<float>(v8, 0) +g4_m128_lane<float>(v6, 0);
-g4_m128_raw(v10) =g4_m128_lane<uint32_t>(a2[2], 3);
-g4_m128_lane<float>(v9, 0) =g4_m128_lane<float>(v9, 0) +g4_m128_lane<float>(v6, 0);
-g4_m128_lane<float>(v10, 0) =g4_m128_lane<float>(v10, 0) +g4_m128_lane<float>(v6, 0);
-    v17 = _mm_add_ps(_mm_shuffle_ps(v6, v6, 0), a2[2]);
-    if ( a5 != nullptr )
-    {
-g4_m128_lane<uint64_t>(v11, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v7, v8), 0);
-g4_m128_lane<uint64_t>(v11, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v9, v10), 0);
-      v17 = _mm_mul_ps(v11, *a5);
-    }
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v13 = (hkDisplayBox::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                            *(uint32_t *)(*(uint32_t *)address + 44),
-                            112);
-    hkDisplayBox::Construct(v13, (const hkVector4f::Self *)&v17);
-    v14 = a4;
-    *((uint32_t *)v13 + 4) = *a3;
-    *((uint32_t *)v13 + 5) = a3[1];
-    *((uint32_t *)v13 + 6) = a3[2];
-    *((uint32_t *)v13 + 7) = a3[3];
-    *((uint32_t *)v13 + 8) = a3[4];
-    *((uint32_t *)v13 + 9) = a3[5];
-    *((uint32_t *)v13 + 10) = a3[6];
-    *((uint32_t *)v13 + 11) = a3[7];
-    *((uint32_t *)v13 + 12) = a3[8];
-    *((uint32_t *)v13 + 13) = a3[9];
-    *((uint32_t *)v13 + 14) = a3[10];
-    *((uint32_t *)v13 + 15) = a3[11];
-    *((uint32_t *)v13 + 16) = a3[12];
-    *((uint32_t *)v13 + 17) = a3[13];
-    *((uint32_t *)v13 + 18) = a3[14];
-    *((uint32_t *)v13 + 19) = a3[15];
-    v15 = a4[1];
-    if ( v15 == (__m128 *)((unsigned int)(uintptr_t)(a4[2]) & 0x3FFFFFFF) )
-    {
-      hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, (hkMemoryAllocator::Self *)a4, 4, (int)(uintptr_t)(a4));
-      v14 = v16;
-      v15 = v16[1];
-    }
-    result = *v14;
-    g4_m128_lane<int32_t>(*((*v14)), (uint32_t)(uintptr_t)(v15)) = (int32_t)(uintptr_t)(v13);
-    v14[1] = (__m128 *)((char *)v14[1] + 1);
-  }
-  return result;
+  return reinterpret_cast<__m128 *>(reinterpret_cast<uint32_t *(*)(int32_t, uint32_t *, uint32_t *, uint32_t *, uint32_t *)>(&g4r_1854cf0)(a1, reinterpret_cast<uint32_t *>(a2), a3, reinterpret_cast<uint32_t *>(a4), reinterpret_cast<uint32_t *>(a5)));
 }
 
 // ----------------------------------------------------------------------------

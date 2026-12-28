@@ -283,10 +283,10 @@ gameswf::Character::Self * gameswf::Character::Construct(gameswf::Character::Sel
 // Function: gameswf::Character::getHandle  (binary VA: 0x107bf70)
 // Original: gameswf::Character::getHandle
 // ----------------------------------------------------------------------------
+extern "C" void g4r_107bf70(void);
 gameswf::Character::Self * gameswf::Character::getHandle(gameswf::Character::Self *self, gameswf::Character::Self *a2)
 {
-  gameswf::CharacterHandle::Construct(self, a2);
-  return self;
+  return reinterpret_cast<gameswf::Character::Self *>(reinterpret_cast<uint32_t *(*)(uint32_t *, int32_t)>(&g4r_107bf70)(reinterpret_cast<uint32_t *>(self), (int32_t)(uintptr_t)a2));
 }
 
 // ----------------------------------------------------------------------------

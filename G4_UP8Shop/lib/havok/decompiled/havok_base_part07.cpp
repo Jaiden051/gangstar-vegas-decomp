@@ -8649,35 +8649,10 @@ bool * hkMultiMap_unsigned_long_long_unsig_a6ffbc::isValid(bool *a1, int a2, int
 // Function: hkMultiMap_unsigned_long_long_unsig_a6ffbc::findKey  (binary VA: 0x1a75620)
 // Original: hkMultiMap<unsigned long long,unsigned long long,hkMultiMapOperations<unsigned long long>,hkContainerHeapAllocator>::findKey
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1a75620(void);
 unsigned int hkMultiMap_unsigned_long_long_unsig_a6ffbc::findKey(hkMultiMap<unsigned long long, unsigned long long, hkMultiMapOperations<unsigned long long>, hkContainerHeapAllocator::Self> *self, uint64_t a2)
 {
-  int v2;
-  unsigned int result;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint64_t v7; // 0:edx.4,4:ecx.4
-
-  v2 = *((uint32_t *)self + 2);
-  result = v2 & (-1640531535 * ((unsigned int)a2 >> 4));
-  v4 = (uint32_t *)(16 * result + *(uint32_t *)self);
-  if ( (v4[1] & *v4) == -1 )
-    return v2 + 1;
-  if ( a2 != *(uint64_t *)v4 )
-  {
-    while ( 1 )
-    {
-      result = v2 & (result + 1);
-      v5 = (uint32_t *)(*(uint32_t *)self + 16 * result);
-      HIDWORD(v7) = *v5;
-      LODWORD(v7) = v5[1];
-      if ( ((unsigned int)v7 & HIDWORD(v7)) == 0xFFFFFFFF )
-        break;
-      if ( v7 == __PAIR64__(a2, HIDWORD(a2)) )
-        return result;
-    }
-    return v2 + 1;
-  }
-  return result;
+  return reinterpret_cast<uint32_t (*)(uint32_t *, uint64_t)>(&g4r_1a75620)(reinterpret_cast<uint32_t *>(self), a2);
 }
 
 // ----------------------------------------------------------------------------

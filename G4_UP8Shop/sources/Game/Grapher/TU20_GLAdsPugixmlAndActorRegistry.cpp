@@ -21796,65 +21796,10 @@ LABEL_11:
 // Function: sub_B87B50  (binary VA: 0xb87b50)
 // Original: sub_B87B50
 // ----------------------------------------------------------------------------
+extern "C" void g4r_b87b50(void);
 long double sub_B87B50(int a1, float a2)
 {
-  float *v2;
-  float v3; // xmm4_4
-  float v4;
-  float v5; // xmm2_4
-  int v6;
-  int v7;
-  float v9; // xmm0_4
-  float v10;
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  vox::VoxThread::Self *x;
-  float v14;
-
-  vox::VoxThread::GetCurThreadId(x);
-  v2 = *(float **)(a1 + 40);
-  v3 = v2[1];
-  v4 = *v2;
-  v5 = v2[2];
-  if ( v3 <= a2 )
-  {
-    v6 = 3;
-    v7 = 1;
-    if ( (unsigned int)(-1431655765 * (((int32_t)(*(uint32_t *)(a1 + 44) - (int)(uintptr_t)(v2))) >> 2)) > 1 )
-    {
-      while ( 1 )
-      {
-        v9 = v2[v6 + 1];
-        v10 = v2[v6];
-        v11 = v2[v6 + 2];
-        if ( v9 > a2 )
-        {
-          if ( v4 == 0.0 )
-            return (float)(v5 + (float)((float)(a2 - v3) * (float)((float)(v11 - v5) / (float)(v9 - v3))));
-          if ( LODWORD(v4) == 1 )
-            break;
-        }
-        ++v7;
-        v6 += 3;
-        v5 = v11;
-        if ( v7 == -1431655765 * (((int32_t)(*(uint32_t *)(a1 + 44) - (int)(uintptr_t)(v2))) >> 2) )
-          return v5;
-        v4 = v10;
-        v3 = v9;
-      }
-      if ( v11 != v5 )
-      {
-        v14 = v2[v6 + 2];
-        v12 = (1.0 - cos((float)((float)((float)(a2 - v3) / (float)(v9 - v3)) * 3.1415927f))) * 0.5;
-        return (float)(v5 + (float)(v12 * (float)(v14 - v5)));
-      }
-    }
-    else
-    {
-      return 0.0;
-    }
-  }
-  return v5;
+  return (long double)reinterpret_cast<double (*)(int32_t, float)>(&g4r_b87b50)(a1, a2);
 }
 
 // ----------------------------------------------------------------------------

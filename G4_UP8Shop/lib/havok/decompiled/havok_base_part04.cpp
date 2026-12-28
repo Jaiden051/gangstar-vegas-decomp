@@ -3350,79 +3350,10 @@ unsigned int hkAgent1nMachine_InvalidateTim(uint32_t **a1, uint32_t *a2)
 // Function: hkAgent1nMachine_WarpTime  (binary VA: 0x16ecef0)
 // Original: hkAgent1nMachine_WarpTime
 // ----------------------------------------------------------------------------
+extern "C" void g4r_16ecef0(void);
 unsigned int hkAgent1nMachine_WarpTime(uint32_t **a1, int64_t a2, uint32_t *a3)
 {
-  int v3;
-  unsigned int result;
-  unsigned int v5;
-  int v6; // xmm0_4
-  int v7;
-  unsigned int v8;
-  void (*v9)(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t *);
-  void (*v10)(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t *);
-  uint32_t *v11;
-
-  v3 = 1;
-  result = **a1 + 16;
-  v5 = *(uint32_t *)**a1 + result;
-  while ( 1 )
-  {
-    switch ( *(uint8_t *)result )
-    {
-      case 0:
-        result += *(uint8_t *)(result + 3);
-        break;
-      case 1:
-        return result;
-      case 2:
-      case 3:
-      case 6:
-      case 0xA:
-      case 0xB:
-      case 0xE:
-        v8 = result + *(uint8_t *)(result + 3);
-        v10 = *(void (**)(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t *))(*a3
-                                                                                       + ((*(uint8_t *)(result + 1)
-                                                                                         + 104) << 6));
-        if ( v10 == nullptr )
-          goto LABEL_13;
-        v10(result, result + 16, a2, HIDWORD(a2), a3);
-        result = v8;
-        break;
-      case 4:
-      case 5:
-      case 0xC:
-      case 0xD:
-        if ( __builtin_isunordered(*(float *)&a2, *(float *)(result + 12))
-          || (v6 = HIDWORD(a2), *(float *)&a2 != *(float *)(result + 12)) )
-        {
-          v6 = -1082130432;
-        }
-        v7 = *(uint8_t *)(result + 1);
-        *(uint32_t *)(result + 12) = v6;
-        v8 = result + *(uint8_t *)(result + 3);
-        v9 = *(void (**)(unsigned int, unsigned int, uint32_t, uint32_t, uint32_t *))(*a3 + ((v7 + 104) << 6));
-        if ( v9 != nullptr )
-        {
-          v9(result, result + 32, a2, HIDWORD(a2), a3);
-          result = v8;
-        }
-        else
-        {
-LABEL_13:
-          result = v8;
-        }
-        break;
-      default:
-        break;
-    }
-    if ( result >= v5 )
-    {
-      v11 = (uint32_t *)(*a1)[v3++];
-      result = (unsigned int)(uintptr_t)(v11 + 4);
-      v5 = (unsigned int)(uintptr_t)(v11) + *v11 + 16;
-    }
-  }
+  return (unsigned int)(uintptr_t)reinterpret_cast<float *(*)(uint32_t **, int64_t, uint32_t *)>(&g4r_16ecef0)(a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4071,40 +4002,10 @@ int hkAgentNnMachine_InvalidateTimInAgent(int a1, uint32_t *a2)
 // Function: hkAgentNnMachine_WarpTimeInAgent  (binary VA: 0x1703520)
 // Original: hkAgentNnMachine_WarpTimeInAgent
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1703520(void);
 int hkAgentNnMachine_WarpTimeInAgent(int a1, int64_t a2, uint32_t *a3)
 {
-  int result;
-  uint8_t v4;
-  int (*v5)(int, int, uint32_t, uint32_t, uint32_t *);
-  int v6; // xmm0_4
-  int v7;
-  int (*v8)(int, int, uint32_t, uint32_t, uint32_t *);
-
-  result = a1;
-  v4 = *(uint8_t *)a1 - 2;
-  if ( v4 <= 0xCu )
-  {
-    if ( ((1 << ((v4) & 31)) & 0x1111) != 0 )
-    {
-      v5 = *(int (**)(int, int, uint32_t, uint32_t, uint32_t *))(*a3 + ((*(uint8_t *)(a1 + 1) + 104) << 6));
-      if ( v5 != nullptr )
-        return v5(a1, a1 + 32, a2, HIDWORD(a2), a3);
-    }
-    else if ( ((1 << ((v4) & 31)) & 0x404) != 0 )
-    {
-      if ( __builtin_isunordered(*(float *)&a2, *(float *)(a1 + 24))
-        || (v6 = HIDWORD(a2), *(float *)&a2 != *(float *)(a1 + 24)) )
-      {
-        v6 = -1082130432;
-      }
-      v7 = *(uint8_t *)(a1 + 1);
-      *(uint32_t *)(a1 + 24) = v6;
-      v8 = *(int (**)(int, int, uint32_t, uint32_t, uint32_t *))(*a3 + ((v7 + 104) << 6));
-      if ( v8 != nullptr )
-        return v8(a1, a1 + 48, a2, HIDWORD(a2), a3);
-    }
-  }
-  return result;
+  return reinterpret_cast<int32_t (*)(int32_t, int64_t, uint32_t *)>(&g4r_1703520)(a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

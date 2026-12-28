@@ -4407,28 +4407,10 @@ uint8_t * hkLargeBlockAllocator::nextBlock(uint8_t *a1, int a2, unsigned int *a3
 // Function: hkLargeBlockAllocator::walkMemory  (binary VA: 0x1575790)
 // Original: hkLargeBlockAllocator::walkMemory
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1575790(void);
 hkLargeBlockAllocator::Self * hkLargeBlockAllocator::walkMemory(hkLargeBlockAllocator::Self *self, void (*a2)(void *, unsigned int, bool, int, void *), void (*a3)(unsigned int, unsigned int, bool, uint32_t, int), int a4)
 {
-  unsigned int i;
-  typedef uint8_t _g4_t_v6[5];
-  typedef unsigned int _g4_t_v7[9];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (5u + sizeof(_g4_t_v7)) > _g4_s1 ? (5u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 5u);
-
-  hkLargeBlockAllocator::getIterator((hkLargeBlockAllocator::Self *)v7, (uint32_t *)(a2));
-  for ( i = v7[0]; v7[0] != 0; i = v7[0] )
-  {
-    a3(i + 16, *(uint32_t *)(i + 4) & 0xFFFFFFFC, (*(uint32_t *)(i + 4) & 2) != 0, 0, a4);
-    hkLargeBlockAllocator::nextBlock(v6, (int)(uintptr_t)(a2), v7);
-  }
-  *(uint32_t *)self = 0;
-  return self;
+  return reinterpret_cast<hkLargeBlockAllocator::Self *>(reinterpret_cast<uint32_t *(*)(uint32_t *, void (*)(void *, unsigned int, bool, int, void *), void (*)(unsigned int, unsigned int, bool, uint32_t, int), int32_t)>(&g4r_1575790)(reinterpret_cast<uint32_t *>(self), a2, a3, a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -4840,50 +4822,10 @@ hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * hkMapB
 // Function: hkMapBase_unsigned_long_unsigned_l_393416::remove  (binary VA: 0x1576e20)
 // Original: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long>>::remove
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1576e20(void);
 unsigned int hkMapBase_unsigned_long_unsigned_l_393416::remove(int64_t a1)
 {
-  uint32_t *self = (uint32_t *)(uintptr_t)(uint32_t)a1;
-  unsigned int result = (unsigned int)((uint64_t)a1 >> 32);
-  unsigned int v2 = result;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  unsigned int v7;
-  unsigned int v8;
-  unsigned int v9;
-
-  v3 = *self;
-  --self[1];
-  *(uint32_t *)(v3 + 8 * v2) = -1;
-  v4 = self[2];
-  v5 = *self;
-  v6 = v4 & (v4 + v2);
-  if ( *(uint32_t *)(*self + 8 * v6) != -1 )
-  {
-    do
-      v6 = v4 & (v4 + v6);
-    while ( *(uint32_t *)(v5 + 8 * v6) != -1 );
-  }
-  v9 = v4 & (v6 + 1);
-  while ( 1 )
-  {
-    result = v4 & (result + 1);
-    v7 = *(uint32_t *)(v5 + 8 * result);
-    if ( v7 == -1 )
-      break;
-    v8 = v4 & (-1640531535 * (v7 >> 4));
-    if ( (v2 >= v8 || result < v9) && (result >= v2 || result < v8 && v2 >= v8) && (v9 <= v8 || v2 >= v8) )
-    {
-      *(uint32_t *)(v5 + 8 * v2) = v7;
-      *(uint32_t *)(*self + 8 * v2 + 4) = *(uint32_t *)(*self + 8 * result + 4);
-      v2 = result;
-      *(uint32_t *)(*self + 8 * result) = -1;
-      v4 = self[2];
-      v5 = *self;
-    }
-  }
-  return result;
+  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1576e20)((uint32_t)(uint64_t)a1, (uint32_t)((uint64_t)a1 >> 32));
 }
 
 // ----------------------------------------------------------------------------
@@ -5347,37 +5289,10 @@ bool * hkMapBase_unsigned_long_long_unsig_cbedf5::isValid(bool *a1, int a2, int 
 // Function: hkMapBase_unsigned_long_long_unsig_cbedf5::findKey  (binary VA: 0x1577b10)
 // Original: hkMapBase<unsigned long long,unsigned long long,hkMapOperations<unsigned long long>>::findKey
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1577b10(void);
 unsigned int hkMapBase_unsigned_long_long_unsig_cbedf5::findKey(hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *self, uint64_t a2)
 {
-  int v2;
-  unsigned int result;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint64_t v7; // 0:edx.4,4:ecx.4
-
-  v2 = *((uint32_t *)self + 2);
-  if ( v2 <= 0 )
-    return v2 + 1;
-  result = v2 & (-1640531535 * ((unsigned int)a2 >> 4));
-  v4 = (uint32_t *)(16 * result + *(uint32_t *)self);
-  if ( (v4[1] & *v4) == -1 )
-    return v2 + 1;
-  if ( a2 != *(uint64_t *)v4 )
-  {
-    while ( 1 )
-    {
-      result = v2 & (result + 1);
-      v5 = (uint32_t *)(*(uint32_t *)self + 16 * result);
-      HIDWORD(v7) = *v5;
-      LODWORD(v7) = v5[1];
-      if ( ((unsigned int)v7 & HIDWORD(v7)) == 0xFFFFFFFF )
-        break;
-      if ( v7 == __PAIR64__(a2, HIDWORD(a2)) )
-        return result;
-    }
-    return v2 + 1;
-  }
-  return result;
+  return reinterpret_cast<uint32_t (*)(uint32_t *, uint64_t)>(&g4r_1577b10)(reinterpret_cast<uint32_t *>(self), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5622,174 +5537,30 @@ hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long 
 // Function: hkMapBase_unsigned_long_long_unsig_cbedf5::insert  (binary VA: 0x15782c0)
 // Original: hkMapBase<unsigned long long,unsigned long long,hkMapOperations<unsigned long long>>::insert
 // ----------------------------------------------------------------------------
+extern "C" void g4r_15782c0(void);
 int hkMapBase_unsigned_long_long_unsig_cbedf5::insert(hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *self, hkMemoryAllocator::Self *a2, uint64_t a3, uint64_t a4)
 {
-  hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *v4;
-  int v5;
-  uint32_t *v6;
-  unsigned int v7;
-  int result;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint8_t _g4_t_v13[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v11)) > _g4_s2 ? (20u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v12)) > _g4_s3 ? (28u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v13)) > _g4_s4 ? (36u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
-
-  v4 = self;
-  v5 = *((uint32_t *)self + 2);
-  v9 = *((uint32_t *)self + 1);
-  v12 = v5;
-  if ( 2 * v9 > v5 )
-  {
-    hkMapBase_unsigned_long_long_unsig_cbedf5::resizeTable(
-      (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)v13,
-      (hkMemoryAllocator::Self *)(self),
-      a2,
-      2 * v5 + 2);
-    v4 = self;
-    v12 = *((uint32_t *)self + 2);
-    v9 = *((uint32_t *)self + 1);
-  }
-  v10 = *(uint32_t *)v4;
-  v11 = 16 * (v12 & (-1640531535 * ((unsigned int)a3 >> 4)));
-  v6 = (uint32_t *)(v10 + v11);
-  if ( (*(uint32_t *)(v10 + v11 + 4) & *(uint32_t *)(v10 + v11)) != -1 )
-  {
-    if ( *(uint64_t *)(v10 + v11) == a3 )
-    {
-LABEL_10:
-      result = 0;
-      goto LABEL_9;
-    }
-    v7 = v12 & (-1640531535 * ((unsigned int)a3 >> 4));
-    while ( 1 )
-    {
-      v7 = v12 & (v7 + 1);
-      v11 = 16 * v7;
-      v6 = (uint32_t *)(v10 + 16 * v7);
-      if ( (v6[1] & *v6) == -1 )
-        break;
-      if ( *(uint64_t *)v6 == a3 )
-        goto LABEL_10;
-    }
-  }
-  result = 1;
-LABEL_9:
-  *((uint32_t *)self + 1) = result + v9;
-  *(uint64_t *)v6 = a3;
-  *(uint64_t *)(*(uint32_t *)self + v11 + 8) = a4;
-  return result;
+  return reinterpret_cast<int32_t (*)(uint32_t *, uint32_t *, uint64_t, uint64_t)>(&g4r_15782c0)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(a2), a3, a4);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkMapBase_unsigned_long_long_unsig_cbedf5::tryInsert  (binary VA: 0x1578400)
 // Original: hkMapBase<unsigned long long,unsigned long long,hkMapOperations<unsigned long long>>::tryInsert
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1578400(void);
 int hkMapBase_unsigned_long_long_unsig_cbedf5::tryInsert(hkMemoryAllocator::Self *a1, hkMemoryAllocator::Self *a2, uint64_t a3, uint64_t a4, uint32_t *a5)
 {
-  hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *v5;
-  int v6;
-  int result;
-  int v8;
-  uint32_t v9[7];
-
-  v5 = (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)(a1);
-  v6 = *((uint32_t *)a1 + 2);
-  if ( (int32_t)(2 * *((uint32_t *)a1 + 1)) <= v6 )
-  {
-    *a5 = 0;
-    return hkMapBase_unsigned_long_long_unsig_cbedf5::insert(v5, a2, a3, a4);
-  }
-  hkMapBase_unsigned_long_long_unsig_cbedf5::resizeTable(
-    (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)v9,
-    a1,
-    a2,
-    2 * v6 + 2);
-  v8 = v9[0];
-  v5 = (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)(a1);
-  *a5 = v9[0];
-  result = 0;
-  if ( v8 == 0 )
-    return hkMapBase_unsigned_long_long_unsig_cbedf5::insert(v5, a2, a3, a4);
-  return result;
+  return reinterpret_cast<int32_t (*)(uint32_t *, uint32_t *, uint64_t, uint64_t, uint32_t *)>(&g4r_1578400)(reinterpret_cast<uint32_t *>(a1), reinterpret_cast<uint32_t *>(a2), a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkMapBase_unsigned_long_long_unsig_cbedf5::findOrInsertKey  (binary VA: 0x15784b0)
 // Original: hkMapBase<unsigned long long,unsigned long long,hkMapOperations<unsigned long long>>::findOrInsertKey
 // ----------------------------------------------------------------------------
+extern "C" void g4r_15784b0(void);
 unsigned int hkMapBase_unsigned_long_long_unsig_cbedf5::findOrInsertKey(hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *self, hkMemoryAllocator::Self *a2, uint64_t a3, uint64_t a4)
 {
-  int v4;
-  unsigned int v5;
-  uint32_t *v6;
-  unsigned int v7;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef unsigned int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v11)) > _g4_s2 ? (16u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v12)) > _g4_s3 ? (20u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-
-  v4 = *((uint32_t *)self + 2);
-  v10 = v4;
-  if ( (int32_t)(2 * *((uint32_t *)self + 1)) > (int32_t)v4 )
-  {
-    hkMapBase_unsigned_long_long_unsig_cbedf5::resizeTable(
-      (hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *)v12,
-      (hkMemoryAllocator::Self *)(self),
-      a2,
-      2 * v4 + 2);
-    v10 = *((uint32_t *)self + 2);
-  }
-  v5 = v10 & (-1640531535 * ((unsigned int)a3 >> 4));
-  v9 = 16 * v5;
-  v6 = (uint32_t *)(*(uint32_t *)self + 16 * v5);
-  v11 = v6[1];
-  if ( __PAIR64__(a3, HIDWORD(a3)) == __PAIR64__(*v6, v11) )
-    return v5;
-  v7 = v10 & (-1640531535 * ((unsigned int)a3 >> 4));
-  if ( (*v6 & v11) != 0xFFFFFFFF )
-  {
-    do
-    {
-      v7 = v10 & (v7 + 1);
-      v9 = 16 * v7;
-      v6 = (uint32_t *)(*(uint32_t *)self + 16 * v7);
-      if ( *(uint64_t *)v6 == a3 )
-        return v7;
-    }
-    while ( (v6[1] & *v6) != -1 );
-    v5 = v7;
-  }
-  *(uint64_t *)v6 = a3;
-  *(uint64_t *)(*(uint32_t *)self + v9 + 8) = a4;
-  ++*((uint32_t *)self + 1);
-  return v5;
+  return reinterpret_cast<uint32_t (*)(uint32_t *, uint32_t *, uint64_t, uint64_t)>(&g4r_15784b0)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(a2), a3, a4);
 }
 
 // ----------------------------------------------------------------------------

@@ -27872,15 +27872,10 @@ int sub_A47710(glwebtools::UrlConnection::Self *a1)
 // Function: sub_A477A0  (binary VA: 0xa477a0)
 // Original: sub_A477A0
 // ----------------------------------------------------------------------------
+extern "C" void g4r_a477a0(void);
 int sub_A477A0(int a1)
 {
-  int ResponseCode;
-  uint8_t v2[8];
-
-  glwebtools::UrlConnection::GetUrlResponse((glwebtools::UrlConnection::Self *)v2, a1);
-  ResponseCode = glwebtools::UrlResponse::GetResponseCode((glwebtools::UrlResponse::Self *)v2);
-  glwebtools::UrlResponse::Destroy((glwebtools::UrlResponse::Self *)v2);
-  return ResponseCode;
+  return reinterpret_cast<int32_t (*)(int32_t)>(&g4r_a477a0)(a1);
 }
 
 // ----------------------------------------------------------------------------

@@ -2498,19 +2498,10 @@ long double sub_684700(uint32_t *a1)
 // Function: sub_684710  (binary VA: 0x684710)
 // Original: sub_684710
 // ----------------------------------------------------------------------------
+extern "C" void g4r_684710(void);
 long double sub_684710(int a1)
 {
-  int v1;
-  uint16_t EncodedFloat;
-  float v3; // xmm0_4
-  uint8_t v5;
-
-  v1 = G4_VCALL<int>(a1, 12);
-  EncodedFloat = hkUFloat8::getEncodedFloat((hkUFloat8::Self *)*(uint8_t *)(v1 + 410), v5);
-  v3 = 0.0;
-  if ( EncodedFloat != 0 )
-    return (float)(COERCE_FLOAT((EncodedFloat + 243712) << 12) * 100.0);
-  return v3;
+  return (long double)reinterpret_cast<double (*)(int32_t)>(&g4r_684710)(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2526,19 +2517,10 @@ long double sub_684770(uint32_t *a1)
 // Function: sub_684790  (binary VA: 0x684790)
 // Original: sub_684790
 // ----------------------------------------------------------------------------
+extern "C" void g4r_684790(void);
 long double sub_684790(int a1)
 {
-  int v1;
-  uint16_t EncodedFloat;
-  long double result; // fst7
-  uint8_t v4;
-
-  v1 = G4_VCALL<int>(a1, 12);
-  EncodedFloat = hkUFloat8::getEncodedFloat((hkUFloat8::Self *)*(uint8_t *)(v1 + 411), v4);
-  result = 0.0;
-  if ( EncodedFloat != 0 )
-    return COERCE_FLOAT((EncodedFloat + 243712) << 12);
-  return result;
+  return (long double)reinterpret_cast<double (*)(int32_t)>(&g4r_684790)(a1);
 }
 
 // ----------------------------------------------------------------------------

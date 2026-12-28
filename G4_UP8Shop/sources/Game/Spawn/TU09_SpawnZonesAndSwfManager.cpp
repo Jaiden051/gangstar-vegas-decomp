@@ -17895,23 +17895,10 @@ int sub_732B70(int a1, int a2, int a3, int a4)
 // Function: sub_732BC0  (binary VA: 0x732bc0)
 // Original: sub_732BC0
 // ----------------------------------------------------------------------------
+extern "C" void g4r_732bc0(void);
 int sub_732BC0(int a1, int a2, uint32_t a3, uint32_t a4)
 {
-  int result;
-  int v3;
-
-  result = ((int32_t)(*(uint32_t *)(a1 + 8) - *(uint32_t *)(a1 + 4))) >> 3;
-  if ( a2 < result )
-  {
-    result = a2;
-    if ( a2 >= 0 )
-    {
-      int val[2] = { (int)a3, (int)a4 };
-      v3 = sub_BDF7E0(val);
-      return (int)(uintptr_t)(sub_BDF830(*(uint32_t *)(a1 + 4) + 8 * a2, v3));
-    }
-  }
-  return result;
+  return reinterpret_cast<int32_t (*)(int32_t, int32_t, int32_t, int32_t)>(&g4r_732bc0)(a1, a2, (int32_t)a3, (int32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

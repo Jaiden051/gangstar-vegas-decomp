@@ -117,66 +117,11 @@ int sub_BFF270()
 // Function: sub_BFF300  (binary VA: 0xbff300)
 // Original: sub_BFF300
 // ----------------------------------------------------------------------------
+extern "C" void g4r_bff300(void);
 int sub_BFF300(int a1, long double a2)
 {
-  int *v3;
-  int *v4;
-  int *v5;
-  int *v6;
-  const char *v7;
-  uint8_t v9[60];
-
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v3 = (int *)(&dword_20D4AC0);
-  sub_AC4910(a2, (int)(uintptr_t)(v3), 4, 0.0);
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v4 = (int *)(&dword_20D49A0);
-  sub_82A420(v4, 1, 0);
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v5 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v5 = (int *)(&dword_20D49A0);
-  sub_82AAB0(v5);
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v6 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v6 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v9, (int)(uintptr_t)(v6), (glf::Self *)"menu_pause", 1028443341);
-  v7 = "OpenInGameMenu";
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v9);
-  if ( a1 != 0 )
-    v7 = "OpenInGameMap";
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  return (int)(uintptr_t)(grapher::ActorManager::FireManualEvent((grapher::ActorManager::Self *)&unk_20D5B60, v7, nullptr));
+  (void)a2;
+  return (int)(uintptr_t)reinterpret_cast<int32_t *(*)(int32_t)>(&g4r_bff300)(a1);
 }
 
 // ----------------------------------------------------------------------------

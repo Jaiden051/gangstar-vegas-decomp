@@ -21742,24 +21742,10 @@ char sub_9878F0(int a1)
 // Function: sub_9879B0  (binary VA: 0x9879b0)
 // Original: sub_9879B0
 // ----------------------------------------------------------------------------
+extern "C" void g4r_9879b0(void);
 int sub_9879B0(int a1, uint8_t a2)
 {
-  int result;
-  char v2;
-
-  result = a1;
-  v2 = *(uint8_t *)(a1 + 2864);
-  *(uint8_t *)(a1 + 2864) = a2;
-  if ( v2 != 0 )
-  {
-    if ( a2 == 0 )
-      *(uint32_t *)(a1 + 2868) = 0;
-  }
-  else if ( a2 != 0 )
-  {
-    *(uint32_t *)(a1 + 2868) = dword_20DDD80;
-  }
-  return result;
+  return reinterpret_cast<int32_t (*)(int64_t)>(&g4r_9879b0)((int64_t)(((uint64_t)(uint32_t)a1) | ((uint64_t)(uint32_t)a2 << 32)));
 }
 
 // ----------------------------------------------------------------------------
@@ -27587,175 +27573,11 @@ void sub_99C530(int a1)
 // Function: sub_99C580  (binary VA: 0x99c580)
 // Original: sub_99C580
 // ----------------------------------------------------------------------------
+extern "C" void g4r_99c580(void);
 int sub_99C580(int a1, long double a2, int a3)
 {
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  vox::EmitterHandle::Self *v8;
-  int v9;
-  int v10;
-  int v11;
-  int *v12;
-  void *v14;
-  int *v15;
-  int v16;
-  bool v17;
-  int *v18;
-  int *v19;
-  int v20;
-  int *v21;
-  int *v22;
-  typedef float _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef float _g4_t_v25;
-  typedef int _g4_t_v26[4];
-  typedef uint32_t _g4_t_v27[14];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v24)) > _g4_s1 ? (4u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v25)) > _g4_s2 ? (32u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v26)) > _g4_s3 ? (48u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v27)) > _g4_s4 ? (64u + sizeof(_g4_t_v27)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 4u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-
-  v27[10] = (uint32_t)(uintptr_t)(&a3);
-  v26[0] = -1051803314;
-  if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
-  {
-    sub_7B3590(v14, &dword_20D4B80);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
-    __cxa_atexit((void (*)(void *))sub_7B7D00, &dword_20D4B80, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D4B84 == 0 )
-    v4 = &dword_20D4B80;
-  sub_78CBD0(
-    (int)(uintptr_t)(v4),
-    (uint8_t (*)(int, int))sub_78C5B0,
-    (int)(uintptr_t)(v26),
-    (void (*)(int, int))sub_7B19E0,
-    0);
-  if ( *(uint32_t *)(a1 + 60) != 0 )
-  {
-    v5 = *(uint32_t *)(a1 + 128);
-    if ( v5 != 0 )
-    {
-      a2 = (*(long double (**)(uint32_t))(*(uint32_t *)v5 + 52))(*(uint32_t *)(a1 + 128));
-      v6 = *(uint32_t *)(a1 + 128);
-      if ( v6 != 0 )
-      {
-        v23 = a2;
-        v25 = a2;
-        G4_VCALL<void>(v6, 16, LODWORD(v23));
-        a2 = v25;
-      }
-      v7 = *(uint32_t *)(a1 + 132);
-      v8 = (vox::EmitterHandle::Self *)(a1 + 156);
-      if ( v7 != 0 )
-      {
-        v24 = a2;
-        G4_VCALL<void>(v7, 16, LODWORD(v24));
-      }
-      v9 = *(uint32_t *)(a1 + 20) + 1;
-      *(uint32_t *)(a1 + 20) = v9;
-      if ( v9 != 1 )
-        goto LABEL_11;
-    }
-    else
-    {
-      v8 = (vox::EmitterHandle::Self *)(a1 + 156);
-      if ( *(uint8_t *)(a1 + 192) != 0 && *(uint8_t *)(a1 + 193) != 0 )
-      {
-        v21 = sub_5F28E0();
-        if ( (uint8_t)sub_AB0DA0((int)(uintptr_t)(v21), (vox::EmitterHandle::Self *)(a1 + 156)) != 0 )
-        {
-          v22 = sub_5F28E0();
-          sub_AB2470((int)(uintptr_t)(v22), (vox::EmitterHandle::Self *)(a1 + 156));
-        }
-      }
-      v20 = *(uint32_t *)(a1 + 20);
-      *(uint8_t *)(a1 + 194) = 1;
-      *(uint32_t *)(a1 + 20) = ++v20;
-      if ( v20 != 1 )
-        goto LABEL_11;
-    }
-    if ( *(uint32_t *)(a1 + 48) != 0 )
-    {
-      sub_846AB0(*(grapher::ActorBase::Self **)(a1 + 48), *(grapher::ActorContext::Self **)(a1 + 56));
-    }
-    else if ( *(uint32_t *)(a1 + 52) != 0 )
-    {
-      sub_845570(*(uint32_t *)(a1 + 52));
-    }
-LABEL_11:
-    v10 = *(uint32_t *)(a1 + 128);
-    if ( v10 != 0 )
-      G4_VCALL<void>(v10, 80, 1065353216);
-    v11 = *(uint32_t *)(a1 + 132);
-    if ( v11 != 0 )
-      G4_VCALL<void>(v11, 80, 1065353216);
-    *(uint8_t *)(a1 + 26) = 1;
-    goto LABEL_16;
-  }
-  if ( *(uint8_t *)(a1 + 26) == 0 )
-  {
-    v8 = (vox::EmitterHandle::Self *)(a1 + 156);
-    if ( *(uint32_t *)(a1 + 16) != 2 )
-      goto LABEL_16;
-    v15 = sub_5F28E0();
-    sub_AC4FE0((vox::EmitterHandle::Self *)v27, (int)(uintptr_t)(v15), (glf::Self *)"menu_cutscene_skip", 1028443341);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v27);
-    v16 = *(uint32_t *)(a1 + 20) + 1;
-    *(uint32_t *)(a1 + 20) = v16;
-    if ( v16 == 1 )
-    {
-      if ( *(uint32_t *)(a1 + 48) != 0 )
-      {
-        sub_846AB0(*(grapher::ActorBase::Self **)(a1 + 48), *(grapher::ActorContext::Self **)(a1 + 56));
-      }
-      else if ( *(uint32_t *)(a1 + 52) != 0 )
-      {
-        sub_845570(*(uint32_t *)(a1 + 52));
-      }
-    }
-    sub_976610(a1, 1065353216);
-    v17 = byte_20D5D70 == 0;
-    *(uint8_t *)(a1 + 26) = 1;
-    if ( v17 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-    {
-      sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-      __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-    }
-    v18 = nullptr;
-    if ( byte_20D5D7C == 0 )
-      v18 = (int *)(&dword_20D5D78);
-    sub_7B8F10((int)(uintptr_t)(v18), -1, -1);
-    if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-    {
-      sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-      __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-    }
-    v19 = nullptr;
-    if ( byte_20D3C44 == 0 )
-      v19 = (int *)(&dword_20D3C40);
-    sub_677E60(v19[13], 0);
-    sub_64C700();
-  }
-  v8 = (vox::EmitterHandle::Self *)(a1 + 156);
-LABEL_16:
-  v12 = sub_5F28E0();
-  return sub_AB2FA0((int)(uintptr_t)(v12), 2, v8, 1065353216);
+  (void)a2;
+  return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_99c580)(a1, a3);
 }
 
 // ----------------------------------------------------------------------------

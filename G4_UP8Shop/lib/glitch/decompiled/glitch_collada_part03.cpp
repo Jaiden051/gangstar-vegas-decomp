@@ -3722,27 +3722,10 @@ volatile int32_t * glitch::collada::CAnimationFilterBase::Construct(glitch::coll
 // Function: glitch::collada::CAnimationFilterBase::Construct  (binary VA: 0xd54e90)
 // Original: glitch::collada::CAnimationFilterBase::CAnimationFilterBase
 // ----------------------------------------------------------------------------
+extern "C" void g4r_d54e90(void);
 volatile int32_t * glitch::collada::CAnimationFilterBase::Construct(volatile int32_t *a1, int a2)
 {
-  volatile int32_t *result;
-  int v3;
-
-  result = a1;
-  *a1 = (volatile int32_t)((uint32_t)(uintptr_t)&off_2077D20);
-  *((uint32_t *)a1 + 1) = 0;
-  *((uint32_t *)a1 + 2) = 0;
-  if ( *(uint32_t *)a2 != 0 )
-  {
-    v3 = *(uint32_t *)(*(uint32_t *)a2 + 8);
-    *((uint32_t *)a1 + 3) = v3;
-    if ( v3 != 0 )
-      return sub_8B1B00((volatile int32_t *)(v3 + 4));
-  }
-  else
-  {
-    *((uint32_t *)a1 + 3) = 0;
-  }
-  return result;
+  return reinterpret_cast<volatile int32_t *>(reinterpret_cast<int32_t *(*)(int32_t *, int32_t)>(&g4r_d54e90)(const_cast<int32_t *>(a1), a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -9689,41 +9672,10 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSet::applyAnimationValuesE
 // Function: glitch::collada::CSceneNodeAnimatorSet::prepareAnimationHandlingValues  (binary VA: 0xd5d220)
 // Original: glitch::collada::CSceneNodeAnimatorSet::prepareAnimationHandlingValues
 // ----------------------------------------------------------------------------
+extern "C" void g4r_d5d220(void);
 int glitch::collada::CSceneNodeAnimatorSet::prepareAnimationHandlingValues(int **a1, unsigned int a2, int64_t a3, int a4)
 {
-  int v4;
-  signed int v5;
-  typedef void *_g4_t_v7;
-  typedef int _g4_t_v8[2];
-  typedef int _g4_t_v9[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-
-  if ( *(uint32_t *)(a4 + 12) != 2 )
-  {
-    if ( *(uint32_t *)(a4 + 8) != 0 )
-      glitch::core::releaseProcessBuffer(*(glitch::core::Self **)(a4 + 8), v7);
-    v4 = *(uint32_t *)(a4 + 4);
-    *(uint32_t *)(a4 + 12) = 2;
-    v5 = 2 * *(uint32_t *)(v4 + 48);
-    if ( v5 > 0 )
-      *(uint32_t *)(a4 + 8) = glitch::core::allocProcessBuffer(v5, (int)(uintptr_t)(v7));
-  }
-  v8[0] = a4;
-  v8[1] = 0;
-  glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(a1, a3, (uint32_t *)(v8));
-  v9[0] = a4;
-  v9[1] = 1;
-  glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(a1, __SPAIR64__(HIDWORD(a3), a2), (uint32_t *)(v9));
-  return 2;
+  return reinterpret_cast<int32_t (*)(int32_t **, uint32_t, uint32_t, uint32_t, int32_t)>(&g4r_d5d220)(reinterpret_cast<int32_t **>(a1), a2, (uint32_t)(uint64_t)a3, (uint32_t)((uint64_t)a3 >> 32), a4);
 }
 
 // ----------------------------------------------------------------------------

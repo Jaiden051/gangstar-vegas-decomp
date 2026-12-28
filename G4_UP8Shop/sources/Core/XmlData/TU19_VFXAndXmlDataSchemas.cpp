@@ -2909,33 +2909,11 @@ int sub_A98170(int a1, int a2, int a3)
 // Function: sub_A98250  (binary VA: 0xa98250)
 // Original: sub_A98250
 // ----------------------------------------------------------------------------
+extern "C" void g4r_a98250(void);
 void sub_A98250(int a1, vox::EmitterHandle::Self *a2, long double a3, float a4)
 {
-  int v6;
-  float v7; // xmm0_4
-  typedef float _g4_t_v8;
-  typedef uint8_t _g4_t_v9[44];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-  {
-    vox::VoxEngine::GetData((vox::VoxEngine::Self *)v9, *(vox::EmitterHandle::Self **)(a1 + 8), (int)(uintptr_t)(a2));
-    v8 = vox::VoxEngine::GetDuration(*(vox::VoxEngine::Self **)(a1 + 8), (vox::DataHandle::Self *)v9);
-    vox::DataHandle::Destroy((vox::DataHandle::Self *)v9);
-    v6 = (int)(float)(fminf(a4, 1.0) * v8);
-    if ( v6 > 0 )
-    {
-      v7 = (float)(lrand48() % v6);
-      vox::VoxEngine::SetPlayCursor(*(vox::VoxEngine::Self **)(a1 + 8), a2, v7);
-    }
-  }
+  (void)a3;
+  (void)reinterpret_cast<double (*)(int32_t, uint32_t *, float)>(&g4r_a98250)(a1, reinterpret_cast<uint32_t *>(a2), a4);
 }
 
 // ----------------------------------------------------------------------------

@@ -13272,24 +13272,10 @@ int glitch::video::CImage::Construct(int a1, int a2, uint32_t *a3, char a4)
 // Function: glitch::video::CImage::Construct  (binary VA: 0xe35820)
 // Original: glitch::video::CImage::CImage
 // ----------------------------------------------------------------------------
+extern "C" void g4r_e35820(void);
 int glitch::video::CImage::Construct(int a1, int a2, uint32_t *a3)
 {
-  int v3;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2080518);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  v3 = a3[1];
-  *(uint32_t *)(a1 + 16) = *a3;
-  *(uint32_t *)(a1 + 20) = v3;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = a2;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint8_t *)(a1 + 40) = 0;
-  *(uint8_t *)(a1 + 41) = 1;
-  return glitch::video::CImage::initData((glitch::video::CImage::Self *)a1, true);
+  return reinterpret_cast<int32_t (*)(int32_t, int32_t, uint32_t *)>(&g4r_e35820)(a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -2113,43 +2113,10 @@ void * hkMemoryStreamReader::Construct(int a1, void *a2, hkMemoryAllocator::Self
 // Function: hkSubString::opEq  (binary VA: 0x1a89000)
 // Original: hkSubString::operator==
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1a89000(void);
 hkSubString::Self * hkSubString::opEq(hkSubString::Self *self, const hkSubString::Self *a2, int a3)
 {
-  uint8_t *v3;
-  uint8_t *v4;
-  int v5;
-  int v7;
-
-  v3 = *(uint8_t **)a2;
-  v4 = *(uint8_t **)a3;
-  if ( *(uint32_t *)a2 == *(uint32_t *)a3 )
-  {
-    *(uint8_t *)self = *((uint32_t *)a2 + 1) == *(uint32_t *)(a3 + 4);
-    return self;
-  }
-  else
-  {
-    v5 = *(uint32_t *)(a3 + 4) - (uint32_t)(uintptr_t)(v4);
-    if ( v5 != *((uint32_t *)a2 + 1) - (uint32_t)(uintptr_t)(v3) )
-    {
-LABEL_3:
-      *(uint8_t *)self = 0;
-      return self;
-    }
-    if ( v5 > 0 )
-    {
-      v7 = 0;
-      if ( *v3 != *v4 )
-        goto LABEL_3;
-      while ( ++v7 != v5 )
-      {
-        if ( v3[v7] != v4[v7] )
-          goto LABEL_3;
-      }
-    }
-    *(uint8_t *)self = 1;
-    return self;
-  }
+  return reinterpret_cast<hkSubString::Self *>(reinterpret_cast<uint32_t *(*)(uint32_t *, uint32_t *, int32_t)>(&g4r_1a89000)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(const_cast<hkSubString::Self *>(a2)), a3));
 }
 
 // ----------------------------------------------------------------------------
@@ -2665,38 +2632,10 @@ double * hkMatrix3d::addMul(double *a1, double *a2, double *a3)
 // Function: hkMatrix3d::isApproximatelyEqual  (binary VA: 0x1a8ed70)
 // Original: hkMatrix3d::isApproximatelyEqual
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1a8ed70(void);
 bool hkMatrix3d::isApproximatelyEqual(hkMatrix3d::Self *self, const hkMatrix3d::Self *a2, double a3)
 {
-  double v3; // xmm2_8
-  uint8_t v4;
-  int v5;
-  double v7; // xmm2_8
-  int v8;
-  double v9; // xmm2_8
-  int v10;
-
-  v3 = fabs(*((double *)self + 2) - *((double *)a2 + 2));
-  v4 = (a3 >= fabs(*(double *)self - *(double *)a2)) | (a3 >= fabs(*((double *)self + 1) - *((double *)a2 + 1)) ? 2 : 0);
-  LOBYTE(v5) = a3 >= v3 ? 4 : 0;
-  if ( a3 >= fabs(*((double *)self + 3) - *((double *)a2 + 3)) )
-    v5 = a3 < v3 ? 8 : 12;
-  if ( (((uint8_t)v5 | v4) & 7) != 7 )
-    return false;
-  v7 = fabs(*((double *)self + 6) - *((double *)a2 + 6));
-  LOBYTE(v8) = a3 >= v7 ? 4 : 0;
-  if ( a3 >= fabs(*((double *)self + 7) - *((double *)a2 + 7)) )
-    v8 = a3 < v7 ? 8 : 12;
-  if ( (v8 & 7
-      | (a3 >= fabs(*((double *)self + 4) - *((double *)a2 + 4)))
-      | (a3 >= fabs(*((double *)self + 5) - *((double *)a2 + 5)) ? 2 : 0)) != 7 )
-    return false;
-  v9 = fabs(*((double *)self + 10) - *((double *)a2 + 10));
-  LOBYTE(v10) = a3 >= v9 ? 4 : 0;
-  if ( a3 >= fabs(*((double *)self + 11) - *((double *)a2 + 11)) )
-    v10 = a3 < v9 ? 8 : 12;
-  return (v10 & 7
-        | (a3 >= fabs(*((double *)self + 8) - *((double *)a2 + 8)))
-        | (a3 >= fabs(*((double *)self + 9) - *((double *)a2 + 9)) ? 2 : 0)) == 7;
+  return reinterpret_cast<uint8_t (*)(uint32_t *, uint32_t *, double)>(&g4r_1a8ed70)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(const_cast<hkMatrix3d::Self *>(a2)), a3) != 0;
 }
 
 // ----------------------------------------------------------------------------

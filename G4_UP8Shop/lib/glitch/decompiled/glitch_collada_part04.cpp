@@ -14484,75 +14484,20 @@ LABEL_6:
 // Function: glitch::collada::CColladaDatabase::constructScene  (binary VA: 0xdc4dc0)
 // Original: glitch::collada::CColladaDatabase::constructScene
 // ----------------------------------------------------------------------------
+extern "C" void g4r_dc4dc0(void);
 glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::constructScene(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, glitch::collada::CColladaDatabase::Self *a3, unsigned int a4, volatile int32_t **a5)
 {
-  volatile int32_t **v5;
-  volatile int32_t **v6;
-  volatile int32_t *v7;
-  typedef unsigned int _g4_t_v9;
-  typedef glitch::video::IVideoDriver::Self *_g4_t_v10;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v11;
-  typedef volatile int32_t *_g4_t_v12;
-  typedef volatile int32_t **_g4_t_v13[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v12)) > _g4_s3 ? (28u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v13)) > _g4_s4 ? (32u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-
-  v13[10] = (volatile int32_t **)&self;
-  v11 = self;
-  v10 = a2;
-  v9 = a4;
-  v5 = a5;
-  if ( a5 == nullptr )
-    v5 = (volatile int32_t **)&glitch::collada::CColladaDatabase::DefaultFactory;
-  v13[1] = v5;
-  v13[0] = nullptr;
-  memset(&v13[2], 0, 12);
-  glitch::collada::CResFileManager::load(
-    (glitch::collada::CResFileManager::Self *)&v12,
-    (char *)glitch::collada::CResFileManager::Inst,
-    a3,
-    (glitch::collada::CColladaDatabase::Self *)v13,
-    0);
-  v6 = (volatile int32_t **)v12;
-  if ( v12 != nullptr )
-  {
-    sub_8B1B00(v12 + 1);
-    v7 = (volatile int32_t *)v13[0];
-    v13[0] = v6;
-    if ( v7 != nullptr )
-      sub_5459C0(v7);
-    glitch::collada::CColladaDatabase::constructScene(v11, (glitch::video::IVideoDriver::Self *)v13, v10, v9);
-    if ( v12 != nullptr )
-      sub_5459C0(v12);
-  }
-  else
-  {
-    *(uint32_t *)v11 = 0;
-  }
-  glitch::collada::CColladaDatabase::Destroy(v13);
-  return v11;
+  return reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(reinterpret_cast<uint32_t *(*)(uint32_t *, uint32_t *, char *, uint32_t, uint32_t *)>(&g4r_dc4dc0)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(a2), reinterpret_cast<char *>(a3), a4, reinterpret_cast<uint32_t *>(const_cast<int32_t **>(a5))));
 }
 
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::CColladaDatabase::constructScene  (binary VA: 0xdc4ee0)
 // Original: glitch::collada::CColladaDatabase::constructScene
 // ----------------------------------------------------------------------------
+extern "C" void g4r_dc4ee0(void);
 glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::constructScene(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, char *a3, volatile int32_t **a4)
 {
-  glitch::collada::CColladaDatabase::constructScene(self, a2, (glitch::collada::CColladaDatabase::Self *)a3, 1u, a4);
-  return self;
+  return reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(reinterpret_cast<uint32_t *(*)(uint32_t *, uint32_t *, char *, uint32_t *)>(&g4r_dc4ee0)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(a2), a3, reinterpret_cast<uint32_t *>(const_cast<int32_t **>(a4))));
 }
 
 // ----------------------------------------------------------------------------
