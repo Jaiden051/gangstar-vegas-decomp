@@ -5388,124 +5388,10 @@ int hkSimdInt_128_cf2f01::setShiftRight(hkSimdInt<128> *self, const hkSimdInt<12
 // Function: hkSimdInt_256_cd9042::setMul  (binary VA: 0x159ea50)
 // Original: hkSimdInt<256>::setMul
 // ----------------------------------------------------------------------------
+extern "C" void g4r_159ea50(void);
 uint64_t hkSimdInt_256_cd9042::setMul(hkSimdInt<256> *self, const hkSimdInt<128> *a2, int64_t a3)
 {
-  int v3;
-  uint64_t v4; // kr18_8
-  uint64_t v5; // rax
-  int64_t v8; // rax
-  bool v9;
-  bool v10; // cc
-  int v11;
-  int v12;
-  hkSimdInt<256> *v13;
-  uint64_t v15; // rax
-  int64_t v16;
-  int64_t v17;
-  unsigned int v18;
-  unsigned int v19;
-  int64_t v20;
-  uint64_t v21;
-  int64_t v22;
-  uint64_t v23;
-  int64_t v24;
-  int64_t v25;
-  int v26;
-  uint64_t v27;
-  int64_t v28;
-  uint64_t v29;
-  int64_t v30;
-  int v31;
-  uint64_t v32;
-  uint64_t v33;
-  uint64_t v34;
-  uint64_t v35;
-  uint64_t v36; // 0:esi.4,4:edi.4
-  uint64_t v37; // 0:esi.4,4:edi.4
-
-  v3 = *(uint32_t *)a2;
-  LODWORD(v17) = *((uint32_t *)a2 + 1);
-  HIDWORD(v16) = *((uint32_t *)a2 + 2);
-  LODWORD(v16) = *((uint32_t *)a2 + 3);
-  v26 = ((int)v16 >> 31) & 0xF;
-  if ( v26 == 15 )
-  {
-    v18 = (__PAIR64__(~(uint32_t)v17, ~v3) + 1) >> 32;
-    v15 = __PAIR64__(~(uint32_t)v16, ~HIDWORD(v16)) + (__PAIR64__(~(uint32_t)v17, ~v3) == -1);
-    v31 = ~HIDWORD(v16) + (__PAIR64__(~(uint32_t)v17, ~v3) == -1);
-    v3 = -v3;
-    v19 = HIDWORD(v15);
-  }
-  else
-  {
-    v18 = *((uint32_t *)a2 + 1);
-    v31 = *((uint32_t *)a2 + 2);
-    v19 = *((uint32_t *)a2 + 3);
-  }
-  v4 = __builtin_llabs(a3);
-  v23 = (unsigned int)v3 * (uint64_t)(unsigned int)v4;
-  v34 = v23 + __PAIR64__(v18 * (unsigned int)v4, 0);
-  LODWORD(v28) = v3 * v4;
-  HIDWORD(v28) = ((v23 + __PAIR64__(v18 * (unsigned int)v4, 0)) >> 32) + HIDWORD(v4) * v3;
-  v21 = (unsigned int)v4 * (uint64_t)(unsigned int)v31;
-  v5 = HIDWORD(v4) * (uint64_t)(unsigned int)v31;
-  v32 = __PAIR64__(v19, v31) * (unsigned int)v4;
-  v29 = v32 + __PAIR64__(v5, 0);
-  v20 = 1;
-  v36 = ((v19 * (uint64_t)(unsigned int)v4) >> 32) + HIDWORD(v5);
-  if ( HIDWORD(v21) <= HIDWORD(v32) )
-    v20 = HIDWORD(v21) >= HIDWORD(v32) && (unsigned int)v21 > (unsigned int)v32;
-  v22 = 1;
-  v33 = (HIDWORD(v32) > HIDWORD(v29)) + v36 + v20 + HIDWORD(v4) * (uint64_t)v19;
-  v37 = v29
-      + v18 * (uint64_t)HIDWORD(v4)
-      + ((v18 * (uint64_t)(unsigned int)v4) >> 32)
-      + ((HIDWORD(v4) * (uint64_t)(unsigned int)v3) >> 32);
-  if ( HIDWORD(v34) <= HIDWORD(v28) )
-    v22 = HIDWORD(v34) >= HIDWORD(v28) && (unsigned int)v23 > (unsigned int)v28;
-  v35 = v37 + v22 + (HIDWORD(v23) > HIDWORD(v34));
-  v8 = 1;
-  if ( HIDWORD(v35) >= HIDWORD(v29) )
-    v8 = HIDWORD(v35) <= HIDWORD(v29) && (unsigned int)v35 < (unsigned int)v29;
-  v24 = v33 + v8;
-  v9 = (v33 + v8) >> 32 < HIDWORD(v33);
-  v10 = (v33 + v8) >> 32 <= HIDWORD(v33);
-  v11 = 1;
-  if ( !v9 && (!v10 || (unsigned int)v24 >= (unsigned int)v33) )
-    v11 = 0;
-  HIDWORD(v17) = *(uint32_t *)a2;
-  v12 = v26 & ~((SHIDWORD(a3) >> 31) & 0xF | (a3 == 0 ? 0xF : 0))
-      | (SHIDWORD(a3) >> 31) & 0xF & ~(v26 | ((v17 | v16) == 0 ? 0xF : 0));
-  v27 = ~v35;
-  v30 = ~v24;
-  LODWORD(v25) = ~v11;
-  HIDWORD(v25) = -1;
-  if ( (~HIDWORD(v28) & ~(uint32_t)v28) == 0xFFFFFFFF && (HIDWORD(v27) & (unsigned int)v27) == 0xFFFFFFFF )
-  {
-    v30 = -v24;
-    v25 += v24 == 0;
-    if ( v12 == 15 )
-      goto LABEL_26;
-  }
-  else if ( v12 == 15 )
-  {
-LABEL_26:
-    *(uint64_t *)self = v30;
-    *((uint32_t *)self + 3) = HIDWORD(v25);
-    *((uint64_t *)self + 2) = -v28;
-    *((uint32_t *)self + 2) = v25;
-    v35 = v27 + (v28 == 0);
-    v13 = self;
-    goto LABEL_18;
-  }
-  *(uint64_t *)self = v24;
-  *((uint32_t *)self + 2) = v11;
-  *((uint32_t *)self + 3) = 0;
-  v13 = self;
-  *((uint64_t *)self + 2) = v28;
-LABEL_18:
-  *((uint64_t *)v13 + 3) = v35;
-  return v35;
+  return reinterpret_cast<uint64_t (*)(uint32_t *, uint32_t *, int64_t)>(&g4r_159ea50)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(const_cast<hkSimdInt<128> *>(a2)), a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -7352,86 +7238,10 @@ unsigned int hkSimdInt_128_cf2f01::countLeadingZeros(hkSimdInt<128> *self)
 // Function: hkSimdInt_128_cf2f01::setMul  (binary VA: 0x15d2570)
 // Original: hkSimdInt<128>::setMul
 // ----------------------------------------------------------------------------
+extern "C" void g4r_15d2570(void);
 uint64_t hkSimdInt_128_cf2f01::setMul(hkSimdInt<128> *self, const hkSimdInt<128> *a2, int64_t a3)
 {
-  int v3;
-  int v4;
-  unsigned int v5;
-  uint64_t v6; // rax
-  int v7;
-  int64_t v9; // rax
-  int64_t v10; // kr08_8
-  uint64_t result; // rax
-  bool v12;
-  int v13;
-  int64_t v14;
-  int64_t v15;
-  unsigned int v16;
-  uint64_t v17;
-  int64_t v18;
-  uint64_t v19;
-  int v20;
-  int64_t v21;
-  int v22;
-  uint64_t v23;
-  uint64_t v24;
-  uint64_t v25;
-  uint64_t v26; // 0:esi.4,4:edi.4
-
-  HIDWORD(v15) = *(uint32_t *)a2;
-  LODWORD(v15) = *((uint32_t *)a2 + 1);
-  v3 = *((uint32_t *)a2 + 2);
-  HIDWORD(v14) = v3;
-  LODWORD(v14) = *((uint32_t *)a2 + 3);
-  v20 = ((int)v14 >> 31) & 0xF;
-  if ( v20 == 15 )
-  {
-    v12 = __PAIR64__(~(uint32_t)v15, ~HIDWORD(v15)) == -1;
-    v16 = (__PAIR64__(~(uint32_t)v15, ~HIDWORD(v15)) + 1) >> 32;
-    v22 = ~v3 + v12;
-    v4 = -HIDWORD(v15);
-    v13 = ~(uint32_t)v14 + __CFADD__(~v3, v12);
-  }
-  else
-  {
-    v4 = *(uint32_t *)a2;
-    v16 = *((uint32_t *)a2 + 1);
-    v22 = *((uint32_t *)a2 + 2);
-    v13 = *((uint32_t *)a2 + 3);
-  }
-  v5 = __builtin_llabs(a3);
-  v25 = __builtin_llabs(a3);
-  v19 = (unsigned int)v4 * (uint64_t)v5;
-  v17 = v16 * (uint64_t)v5;
-  v6 = HIDWORD(v25) * (uint64_t)(unsigned int)v4;
-  v7 = v22;
-  v26 = v19 + __PAIR64__(v16 * v5, 0);
-  v21 = v26 + __PAIR64__(v6, 0);
-  v23 = HIDWORD(v17)
-      + (uint64_t)HIDWORD(v6)
-      + HIDWORD(v25) * (uint64_t)v16
-      + (unsigned int)v25 * (uint64_t)(unsigned int)v22;
-  HIDWORD(v6) = HIDWORD(v25) * v7 + v25 * v13;
-  v18 = 1;
-  LODWORD(v6) = 0;
-  v24 = v6 + v23;
-  if ( HIDWORD(v26) <= HIDWORD(v21) )
-    v18 = HIDWORD(v26) >= HIDWORD(v21) && (unsigned int)v26 > (unsigned int)v21;
-  v9 = v19 > v26;
-  if ( (v20 & ~((SHIDWORD(a3) >> 31) & 0xF | (a3 == 0 ? 0xF : 0))
-      | (SHIDWORD(a3) >> 31) & 0xF & ~(v20 | ((v15 | v14) == 0 ? 0xF : 0))) == 0xF )
-  {
-    result = ~(v24 + v18 + v9) + (v21 == 0);
-    v10 = -v21;
-  }
-  else
-  {
-    v10 = v21;
-    result = v24 + v18 + v9;
-  }
-  *(uint64_t *)self = v10;
-  *((uint64_t *)self + 1) = result;
-  return result;
+  return reinterpret_cast<uint64_t (*)(uint32_t *, uint32_t *, int64_t)>(&g4r_15d2570)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(const_cast<hkSimdInt<128> *>(a2)), a3);
 }
 
 // ----------------------------------------------------------------------------

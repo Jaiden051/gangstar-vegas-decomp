@@ -3533,7 +3533,7 @@ extern char g4rx_1319310[] __asm__("g4r_1319310");
 #define G4C_131add0 ((int32_t * (*)(int32_t *, int32_t *))((void *)g4sym_131add0))
 #define G4C_131b830 ((int32_t * (*)(int32_t *, uint32_t *, int32_t, void * *))((void *)g4sym_131b830))
 #define G4C_1321760 ((int32_t (*)(void *))((void *)g4sym_1321760))
-#define G4C_1321f70 ((int32_t (*)(int32_t *))((void *)g4sym_1321f70))
+#define G4C_1321f70 ((double (*)(void *))((void *)g4sym_1321f70))
 #define G4C_1321ff0 ((uint32_t (*)(int32_t *, uint8_t))((void *)g4sym_1321ff0))
 #define G4C_1322020 ((int32_t (*)(int32_t *))((void *)g4sym_1322020))
 #define G4C_1322030 ((int32_t (*)(int32_t *))((void *)g4sym_1322030))
@@ -148107,7 +148107,7 @@ void g4r_4f1630(uint8_t * g4p_a1, int32_t g4p_a2)
 #define v52 (*(void * (*)[12])(_g4sf + 1824))
 #define v53 (*(void * (*)[12])(_g4sf + 1872))
 #define v54 (*(void * (*)[19])(_g4sf + 1920))
-  G4C_1321f70((void *)G4D_20d18c0);
+  v2 = G4C_1321f70((void *)G4D_20d18c0);
   v5 = a2 + 26;
   v6 = *(_DWORD *)&a1[8 * a2 + 212];
   v7 = *(_DWORD *)&a1[8 * a2 + 216];

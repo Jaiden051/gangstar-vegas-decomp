@@ -5420,92 +5420,10 @@ hkBaseSystem::Self * hkBaseSystem::initThread(hkBaseSystem::Self *self, hkMemory
 // Function: hkBaseSystem::init  (binary VA: 0x1551950)
 // Original: hkBaseSystem::init
 // ----------------------------------------------------------------------------
+extern "C" void g4r_1551950(void);
 hkBaseSystem::Self * hkBaseSystem::init(hkBaseSystem::Self *self, hkMemoryRouter::Self *a2, void (*a3)(const char *, void *), void *a4)
 {
-  int address;
-  uint32_t *v6;
-  volatile int32_t *v7;
-  int v8;
-  int32_t v9; // kr00_4
-  int32_t v10;
-  int32_t v11; // ett
-  hkDefaultError::Self *v12;
-  volatile int32_t *v13;
-  int v14;
-  int32_t v15; // kr04_4
-  int32_t v16;
-  int32_t v17; // ett
-  typedef uint32_t *_g4_t_v18;
-  typedef hkDefaultError::Self *_g4_t_v19;
-  typedef uint8_t _g4_t_v20[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v18)) > _g4_s0 ? (0u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v19)) > _g4_s1 ? (0u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v20)) > _g4_s2 ? (8u + sizeof(_g4_t_v20)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-
-  if ( hkBaseSystemIsInitialized == 0 )
-  {
-    hkBaseSystem::initThread((hkBaseSystem::Self *)v20, a2);
-    hkReferencedObject::initializeLock();
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v6 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                     *(uint32_t *)(*(uint32_t *)address + 44),
-                     8);
-    v6[1] = -65535;
-    *v6 = ((uint32_t)(uintptr_t)&off_2096A08);
-    v7 = (volatile int32_t *)hkSingleton<hkFileSystem::Self>::s_instance;
-    if ( hkSingleton<hkFileSystem::Self>::s_instance != 0 && *(uint16_t *)(hkSingleton<hkFileSystem::Self>::s_instance + 6) != 0 )
-    {
-      v18 = v6;
-      do
-      {
-        v9 = *((uint32_t *)v7 + 1);
-        HIWORD(v8) = HIWORD(v9);
-        LOWORD(v8) = 0;
-        v10 = v8 | (uint16_t)(v9 - 1);
-        v11 = v9;
-      }
-      while ( v11 != __sync_val_compare_and_swap(v7 + 1, v11, v10) );
-      v6 = v18;
-      if ( (uint16_t)v10 == 0 )
-        G4_VCALL<void>(v7, 16);
-    }
-    hkSingleton<hkFileSystem::Self>::s_instance = v6;
-    v12 = (hkDefaultError::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                              *(uint32_t *)(*(uint32_t *)address + 44),
-                              44);
-    hkDefaultError::Construct(v12, a3, a4);
-    v13 = (volatile int32_t *)hkSingleton<hkError::Self>::s_instance;
-    if ( hkSingleton<hkError::Self>::s_instance != 0 && *(uint16_t *)(hkSingleton<hkError::Self>::s_instance + 6) != 0 )
-    {
-      v19 = v12;
-      do
-      {
-        v15 = *((uint32_t *)v13 + 1);
-        HIWORD(v14) = HIWORD(v15);
-        LOWORD(v14) = 0;
-        v16 = v14 | (uint16_t)(v15 - 1);
-        v17 = v15;
-      }
-      while ( v17 != __sync_val_compare_and_swap(v13 + 1, v17, v16) );
-      v12 = v19;
-      if ( (uint16_t)v16 == 0 )
-        G4_VCALL<void>(v13, 16);
-    }
-    hkSingleton<hkError::Self>::s_instance = (uint32_t *)(v12);
-    hkBaseSystem::initSingletons();
-    (*(void (**)(uint32_t *))(*hkSingleton<hkDummySingleton::Self>::s_instance + 20))(hkSingleton<hkDummySingleton::Self>::s_instance);
-    sub_69B360();
-    hkBaseSystemIsInitialized = 1;
-  }
-  *(uint32_t *)self = 0;
-  return self;
+  return reinterpret_cast<hkBaseSystem::Self *>(reinterpret_cast<uint32_t *(*)(uint32_t *, uint32_t *, void (*)(const char *, void *), void *)>(&g4r_1551950)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(a2), a3, a4));
 }
 
 // ----------------------------------------------------------------------------

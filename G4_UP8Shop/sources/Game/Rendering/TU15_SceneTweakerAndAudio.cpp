@@ -12799,88 +12799,10 @@ uint32_t * sub_870A10(int a1)
 // Function: sub_870B10  (binary VA: 0x870b10)
 // Original: sub_870B10
 // ----------------------------------------------------------------------------
+extern "C" void g4r_870b10(void);
 int64_t sub_870B10(int a1, char a2, float a3)
 {
-  int v3;
-  int64_t result; // xmm0_8
-  uint32_t *v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  float *v11;
-  int v12;
-
-  result = LODWORD(a3);
-  if ( a2 != 0 )
-    goto LABEL_2;
-  v11 = *(float **)(a1 + 1144);
-  if ( a3 >= 0.000001f )
-  {
-    if ( v11 != nullptr )
-    {
-      opDelete(v11);
-      *(float *)&result = a3;
-    }
-    *(uint32_t *)(a1 + 1144) = 0;
-    v11 = (float *)sub_4EBBF0(0x14u, 1);
-    result = (unsigned int)result;
-    *((uint64_t *)v11 + 1) = (unsigned int)result;
-    v11[4] = 0.0;
-    *((uint32_t *)v11 + 1) = result;
-    *(uint32_t *)v11 = result;
-    *(uint32_t *)(a1 + 1144) = (uint32_t)(uintptr_t)(v11);
-  }
-  if ( v11 == nullptr || (result = 0, *v11 <= 0.0) )
-  {
-LABEL_2:
-    v5 = *(uint32_t **)(a1 + 780);
-    v6 = v5;
-    if ( v5 != nullptr )
-    {
-      if ( *(int *)(a1 + 1096) <= 0 )
-      {
-LABEL_23:
-        (*(void (**)(int, int))(*(uint32_t *)((char *)v6 + *(uint32_t *)(*v6 - 12)) + 48))(
-          (int)(uintptr_t)(v6) + *(uint32_t *)(*v6 - 12),
-          3);
-      }
-      else
-      {
-        v7 = 0;
-        v8 = 0;
-        while ( 1 )
-        {
-          v12 = *(uint32_t *)(*(uint32_t *)(a1 + 1104) + v7);
-          if ( v12 == sub_8F0680(v3) )
-            break;
-          ++v8;
-          v7 += 20;
-          if ( v8 >= (int32_t)*(uint32_t *)(a1 + 1096) )
-          {
-            v6 = *(uint32_t **)(a1 + 780);
-            goto LABEL_23;
-          }
-        }
-      }
-      v5 = *(uint32_t **)(a1 + 780);
-    }
-    if ( v5 != nullptr )
-    {
-      v9 = *(uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 12) + 28);
-      if ( v9 != 0 )
-      {
-        v10 = *(uint32_t *)(v9 + 32);
-        if ( v10 != 0 )
-          sub_65DF70(v10, 0xF00000008LL);
-      }
-    }
-    if ( *(uint32_t *)(a1 + 1144) != 0 )
-      opDelete(*(void **)(a1 + 1144));
-    *(uint32_t *)(a1 + 1144) = 0;
-  }
-  return result;
+  return reinterpret_cast<int64_t (*)(int32_t, int32_t, float)>(&g4r_870b10)(a1, (int32_t)(unsigned char)a2, a3);
 }
 
 // ----------------------------------------------------------------------------

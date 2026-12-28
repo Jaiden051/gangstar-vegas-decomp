@@ -17368,43 +17368,10 @@ int glitch::video::detail::IMaterialParameters_video_CMaterialRenderer_1615ef::g
 // Function: glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::getParameter_intrusive_ptr_video_ITex_c4ab82  (binary VA: 0xe763f0)
 // Original: glitch::video::detail::IMaterialParameters<glitch::video::CMaterial,glitch::ISharedMemoryBlockHeader<glitch::video::CMaterial>>::getParameter<boost::intrusive_ptr<glitch::video::ITexture>>
 // ----------------------------------------------------------------------------
+extern "C" void g4r_e763f0(void);
 int glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::getParameter_intrusive_ptr_video_ITex_c4ab82(int a1, uint16_t a2, unsigned int a3, int *a4)
 {
-  int result;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-
-  result = 0;
-  v5 = *(uint32_t *)(a1 + 4);
-  if ( a2 < *(uint16_t *)(v5 + 14) )
-  {
-    v6 = *(uint32_t *)(v5 + 32) + 16 * a2;
-    if ( v6 != 0 && (unsigned int)*(uint8_t *)(v6 + 9) - 12 <= 4 && *(uint16_t *)(v6 + 12) > a3 )
-    {
-      v7 = 0;
-      v9 = *(uint32_t *)(*(uint32_t *)(v6 + 4) + a1 + 4 * a3 + 48);
-      if ( v9 != 0 )
-      {
-        __sync_add_and_fetch((volatile int32_t *)(v9 + 4), 1u);
-        v7 = v9;
-      }
-      v8 = *a4;
-      *a4 = v7;
-      v9 = v8;
-      sub_5ED480(&v9);
-      return 1;
-    }
-  }
-  return result;
+  return reinterpret_cast<int32_t (*)(int32_t, uint16_t, uint32_t, int32_t *)>(&g4r_e763f0)(a1, a2, a3, reinterpret_cast<int32_t *>(a4));
 }
 
 // ----------------------------------------------------------------------------

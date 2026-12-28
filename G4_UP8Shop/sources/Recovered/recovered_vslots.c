@@ -135700,8 +135700,7 @@ int32_t g4r_169f8a0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g
   }
   else
   {
-    G4C_1564e30(G4R_WORD(v9), 0x2000);
-    v40 = v11;
+    v40 = (uint32_t *)(uintptr_t)G4C_1564e30(G4R_WORD(v9), 0x2000);
   }
   G4C_1566cc0((void *)v42, (const void *)(a1 + 8));
   v12 = G4C_169edb0(

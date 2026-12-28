@@ -6617,80 +6617,10 @@ int sub_96D2A0(int a1, int a2, int a3)
 // Function: sub_96D3D0  (binary VA: 0x96d3d0)
 // Original: sub_96D3D0
 // ----------------------------------------------------------------------------
+extern "C" void g4r_96d3d0(void);
 int sub_96D3D0(int a1, char a2, char a3)
 {
-  int v5;
-  int v6;
-  bool v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v18;
-  bool v19;
-  bool v20;
-
-  *(uint8_t *)(a1 + 3750) = 1;
-  *(uint8_t *)(a1 + 3753) = 0;
-  v20 = (lrand48() & 1) == 0;
-  v5 = lrand48();
-  LOBYTE(v5) = (v5 & 1) == 0;
-  v6 = v5;
-  v7 = (lrand48() & 1) == 0;
-  LOBYTE(v8) = v7;
-  if ( a2 != 0 )
-  {
-    v19 = v7;
-    if ( (lrand48() & 1) != 0 )
-    {
-      if ( v20 )
-      {
-        v9 = 265;
-        v10 = (v6 << 31 >> 31) + 300;
-        v11 = (v19 << 31 >> 31) + 296;
-      }
-      else
-      {
-        v9 = 264;
-        v11 = 290;
-        v10 = (v6 << 31 >> 31) + 298;
-      }
-    }
-    else
-    {
-      *(uint8_t *)(a1 + 3753) = 1;
-      v9 = 339;
-      v10 = 332;
-      v11 = 336;
-    }
-  }
-  else if ( a3 != 0 || v20 )
-  {
-    v9 = 463;
-    v10 = (v6 << 31 >> 31) + 461;
-    v11 = (v8 << 31 >> 31) + 296;
-  }
-  else
-  {
-    v9 = 462;
-    v11 = 290;
-    v10 = (v6 << 31 >> 31) + 459;
-  }
-  v12 = a1 + 464;
-  v18 = v11;
-  v13 = sub_A04BF0();
-  sub_C01270(v13, v12, 150, v12, v18);
-  v14 = sub_A04BF0();
-  sub_C01270(v14, v12, 103, v12, v18);
-  v15 = sub_A04BF0();
-  sub_C01270(v15, v12, 6, v12, v10);
-  v16 = sub_A04BF0();
-  return sub_C01270(v16, v12, 7, v12, v9);
+  return reinterpret_cast<int32_t (*)(int32_t, int32_t, int32_t)>(&g4r_96d3d0)(a1, (int32_t)(unsigned char)a2, (int32_t)(unsigned char)a3);
 }
 
 // ----------------------------------------------------------------------------
