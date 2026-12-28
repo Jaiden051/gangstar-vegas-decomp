@@ -11167,9 +11167,9 @@ int sub_86D7D0(int a1, int a2)
 // Function: sub_86D8B0  (binary VA: 0x86d8b0)
 // Original: sub_86D8B0
 // ----------------------------------------------------------------------------
-char sub_86D8B0(int a1, int a2)
+int sub_86D8B0(int a1, int a2)
 {
-  char result;
+  int result;
   int v3;
   bool v4; // si
   typedef const char *_g4_t_v5;
@@ -11200,16 +11200,16 @@ char sub_86D8B0(int a1, int a2)
         return -1;
     }
   }
-  result = -108;
+  result = 148;
   if ( a2 != 0 )
   {
-    result = -107;
+    result = 149;
     if ( a2 != 1 )
     {
-      result = -108;
+      result = 148;
       if ( a2 != 2 )
       {
-        result = -107;
+        result = 149;
         if ( a2 != 3 )
           return -1;
       }

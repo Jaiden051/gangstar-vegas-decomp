@@ -62513,7 +62513,7 @@ int sub_86D690(int a1, int a2);
 int sub_86D6C0(int a1, int a2);
 char sub_86D6F0(int a1, int a2);
 int sub_86D7D0(int a1, int a2);
-char sub_86D8B0(int a1, int a2);
+int sub_86D8B0(int a1, int a2);
 int sub_86D990(int a1, int a2);
 int sub_86DA70(int a1, int a2);
 int sub_86DAA0(int a1, int a2);

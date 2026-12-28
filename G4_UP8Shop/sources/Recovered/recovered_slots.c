@@ -371329,7 +371329,7 @@ uint32_t g4r_17ad9e0(float * g4p_a1, int32_t g4p_a2, float * g4p_a3, uint8_t * g
   a5 = g4p_a5;
   result = (unsigned int)a5;
   if ( a5 == ((uint8_t *)0x0ul) )
-    *(float *)&result = NAN;
+    result = 0xFFFFFFFFu;
   v73 = result;
 LABEL_4:
   while ( (unsigned int)a4 < v73 )

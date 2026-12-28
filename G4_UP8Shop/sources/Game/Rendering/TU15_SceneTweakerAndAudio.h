@@ -560,7 +560,7 @@
 // [0x86d7d0] (224 bytes) sub_86D7D0
 // char sub_86D7D0(int a1, int a2);
 // [0x86d8b0] (224 bytes) sub_86D8B0
-// char sub_86D8B0(int a1, int a2);
+// int sub_86D8B0(int a1, int a2);
 // [0x86d990] (224 bytes) sub_86D990
 // char sub_86D990(int a1, int a2);
 // [0x86da70] (44 bytes) sub_86DA70
