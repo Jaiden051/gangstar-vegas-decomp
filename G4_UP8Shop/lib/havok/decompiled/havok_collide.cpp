@@ -27298,8 +27298,8 @@ g4_m128_lane<int32_t>(a2[1], 2) = v18;
       HIDWORD(v58) = (__PAIR64__(HIDWORD(v58), v32) + 1) >> 32;
       v57 += v33;
     }
-    *a2 = _mm_loadh_ps((const double *)&v57);
-    a2[1] = _mm_loadh_ps((const double *)&v54);
+    *a2 = _mm_loadh_ps(_mm_loadl_ps((const double *)&v58), (const double *)&v57);
+    a2[1] = _mm_loadh_ps(_mm_loadl_ps((const double *)&v56), (const double *)&v54);
   }
   result = a3;
   if ( a3 != nullptr )
@@ -27351,8 +27351,8 @@ g4_m128_lane<int32_t>(a3[1], 2) = v22;
       v57 += v33;
     }
     result = a3;
-    *a3 = _mm_loadh_ps((const double *)&v57);
-    a3[1] = _mm_loadh_ps((const double *)&v54);
+    *a3 = _mm_loadh_ps(_mm_loadl_ps((const double *)&v58), (const double *)&v57);
+    a3[1] = _mm_loadh_ps(_mm_loadl_ps((const double *)&v56), (const double *)&v54);
   }
   if ( a4 != nullptr )
   {
@@ -27403,8 +27403,8 @@ g4_m128_lane<int32_t>(a4[1], 2) = v25;
       v57 += v33;
     }
     result = a4;
-    *a4 = _mm_loadh_ps((const double *)&v57);
-    a4[1] = _mm_loadh_ps((const double *)&v54);
+    *a4 = _mm_loadh_ps(_mm_loadl_ps((const double *)&v58), (const double *)&v57);
+    a4[1] = _mm_loadh_ps(_mm_loadl_ps((const double *)&v56), (const double *)&v54);
   }
   if ( a5 != nullptr )
   {

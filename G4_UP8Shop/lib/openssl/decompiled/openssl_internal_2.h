@@ -78,9 +78,9 @@
 // [0x1a5c85c] (83 bytes) sub_1A5C85C
 // int sub_1A5C85C(uint32_t *a1, int a2);
 // [0x1a5c8b0] (12 bytes) curlx_ultous
-// int curlx_ultous(uint16_t a1);
+// int curlx_ultous(unsigned int a1);
 // [0x1a5c8c0] (12 bytes) curlx_ultouc
-// int curlx_ultouc(uint8_t a1);
+// int curlx_ultouc(unsigned int a1);
 // [0x1a5c8d0] (14 bytes) curlx_uztosi
 // int curlx_uztosi(int a1);
 // [0x1a5c8e0] (14 bytes) curlx_sltosi

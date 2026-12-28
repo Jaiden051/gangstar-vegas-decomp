@@ -15759,8 +15759,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_327187:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_327187::getHandledValue  (binary VA: 0xdcc4e0)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [5],glitch::collada::animation_track::CEmitterParamMixin<float,5>>>::getHandledValue
 // ----------------------------------------------------------------------------
-int glitch::collada::animation_track::CVirtualEx_collada_animation_track_327187::getHandledValue(int a1, int a2, int a3, uint8_t a4, int a5)
+int glitch::collada::animation_track::CVirtualEx_collada_animation_track_327187::getHandledValue(int a1, int a2, int a3, int a4_raw, int a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int v5;
   int result;
   int v7;

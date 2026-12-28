@@ -5519,7 +5519,7 @@ g4_m128_lane<uint64_t>(v22, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v33, v23)
                 else
                 {
                   _mm_storel_ps(&v34, _mm_unpacklo_ps(v26, G4_BITCAST<__m128>(v49)));
-                  v16 = _mm_loadh_ps(&v34);
+                  v16 = _mm_loadh_ps(__m128{}, &v34);
                   v17 = _mm_mul_ps(
                           _mm_shuffle_ps(v26, v26, 0),
                           _mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(v52)), g4_m128_from<__m128>(LODWORD(v52)), 0));
@@ -5527,7 +5527,7 @@ g4_m128_lane<uint64_t>(v22, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v33, v23)
                   v59 = _mm_sub_ps(
                           v16,
                           _mm_mul_ps(
-                            _mm_mul_ps(_mm_loadh_ps(&v34), _mm_shuffle_ps(G4_BITCAST<__m128>(a3), G4_BITCAST<__m128>(a3), 0)),
+                            _mm_mul_ps(_mm_loadh_ps(__m128{}, &v34), _mm_shuffle_ps(G4_BITCAST<__m128>(a3), G4_BITCAST<__m128>(a3), 0)),
                             _mm_add_ps(
                               _mm_add_ps(
                                 _mm_mul_ps(_mm_shuffle_ps(v24, v24, 0), _mm_shuffle_ps(v21, v21, 0)),

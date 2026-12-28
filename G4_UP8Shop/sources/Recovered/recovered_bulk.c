@@ -1406,7 +1406,7 @@ extern char g4sym_1568250[] __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPK
 extern char g4sym_15683c0[] __asm__("_ZN10hkVector4f17setTransformedPosEPNS_4SelfEPKN12hkTransformf4SelfEPKS0_");
 extern char g4sym_1568530[] __asm__("_ZN10hkVector4f17setTransformedPosEPNS_4SelfEPKN14hkQsTransformf4SelfEPKS0_");
 extern char g4sym_1568d90[] __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPKN13hkQuaternionf4SelfEPKS0_");
-extern char g4sym_15690a0[] __asm__("_ZN7hkColor12rgbFromCharsEPNS_4SelfEhhh");
+extern char g4sym_15690a0[] __asm__("_ZN7hkColor12rgbFromCharsEPNS_4SelfEiii");
 extern char g4sym_15690d0[] __asm__("_ZN7hkColor13rgbFromFloatsEPNS_4SelfEjfj");
 extern char g4sym_156a5a0[] __asm__("_ZN14hkQsTransformf22copyToTransformNoScaleEPNS_4SelfEPN12hkTransformf4SelfE");
 extern char g4sym_1570ce0[] __asm__("_ZN11hkStringBuf9ConstructEPNS_4SelfEPN8hkString4SelfE");
@@ -1985,7 +1985,7 @@ extern char g4sym_19048f0[] __asm__("_Z11sub_19048F0Pj");
 extern char g4sym_1904970[] __asm__("_Z11sub_1904970cPjS_S_");
 extern char g4sym_1904ae0[] __asm__("_Z11sub_1904AE0PjS_");
 extern char g4sym_19056d0[] __asm__("_Z11sub_19056D0PjPi");
-extern char g4sym_1905a30[] __asm__("_Z11sub_1905A30PjPih");
+extern char g4sym_1905a30[] __asm__("_Z11sub_1905A30PjPii");
 extern char g4sym_1907f60[] __asm__("_Z11sub_1907F60iPcc");
 extern char g4sym_1907fd0[] __asm__("_Z11sub_1907FD0Pj");
 extern char g4sym_19080e0[] __asm__("_Z11sub_19080E0iPcj");
@@ -5928,7 +5928,7 @@ extern char g4rx_1568530[] __asm__("g4r_1568530");
 #define G4C_1568530 ((int32_t * (*)(int32_t *, int32_t *, int32_t *))((void *)g4rx_1568530))
 extern char g4rx_1568d90[] __asm__("g4r_1568d90");
 #define G4C_1568d90 ((int32_t * (*)(int32_t *, int32_t *, int32_t *))((void *)g4rx_1568d90))
-#define G4C_15690a0 ((int32_t (*)(int32_t *, uint8_t, uint8_t, uint8_t))((void *)g4sym_15690a0))
+#define G4C_15690a0 ((int32_t (*)(int32_t *, int32_t, int32_t, int32_t))((void *)g4sym_15690a0))
 extern char g4rx_15690d0[] __asm__("g4r_15690d0");
 #define G4C_15690d0 ((int32_t (*)(int32_t *, uint32_t, float, uint32_t))((void *)g4rx_15690d0))
 extern char g4rx_156a5a0[] __asm__("g4r_156a5a0");

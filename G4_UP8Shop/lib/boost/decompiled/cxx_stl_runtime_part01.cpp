@@ -5415,13 +5415,12 @@ int sub_18FF560(int a1, uint8_t a2)
 // Symbol:    sub_18FF570
 // Demangled: sub_18FF570
 // ============================================================================
-int sub_18FF570(int a1, uint8_t a2)
+int sub_18FF570(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( (*(uint8_t *)(*(uint32_t *)(a1 + 24) + a2) & 2) != 0 )
-    return a2 - 32;
+  uint8_t c = (uint8_t)a2;
+  int result = c;
+  if ( (*(uint8_t *)(*(uint32_t *)(a1 + 24) + c) & 2) != 0 )
+    return c - 32;
   return result;
 }
 
@@ -5454,13 +5453,12 @@ uint8_t *sub_18FF590(int a1, uint8_t *a2, uint8_t *a3)
 // Symbol:    sub_18FF5D0
 // Demangled: sub_18FF5D0
 // ============================================================================
-int sub_18FF5D0(int a1, uint8_t a2)
+int sub_18FF5D0(int a1, int a2)
 {
-  int result;
-
-  result = a2;
-  if ( (*(uint8_t *)(*(uint32_t *)(a1 + 24) + a2) & 1) != 0 )
-    return a2 + 32;
+  uint8_t c = (uint8_t)a2;
+  int result = c;
+  if ( (*(uint8_t *)(*(uint32_t *)(a1 + 24) + c) & 1) != 0 )
+    return c + 32;
   return result;
 }
 
@@ -10031,8 +10029,9 @@ LABEL_2:
 // Symbol:    sub_1905A30
 // Demangled: sub_1905A30
 // ============================================================================
-uint32_t *sub_1905A30(uint32_t *a1, int *a2, uint8_t a3)
+uint32_t *sub_1905A30(uint32_t *a1, int *a2, int a3_raw)
 {
+  uint8_t a3 = (uint8_t)a3_raw;
   int v3;
   uint32_t *v5;
   uint8_t *s;
@@ -11075,9 +11074,9 @@ uint32_t *sub_1906F60(int a1, char a2, uint32_t *a3, unsigned int a4)
 // Symbol:    sub_1906FB0
 // Demangled: sub_1906FB0
 // ============================================================================
-int sub_1906FB0(int a1, uint8_t a2)
+int sub_1906FB0(int a1, int a2)
 {
-  return *(uint32_t *)(a1 + 4 * a2 + 144);
+  return *(uint32_t *)(a1 + 4 * (uint8_t)a2 + 144);
 }
 
 

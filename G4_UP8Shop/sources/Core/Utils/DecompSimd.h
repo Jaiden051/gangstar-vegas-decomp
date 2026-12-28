@@ -46,8 +46,9 @@
         }
         template <typename P>
         inline __m128 g4_mm_loadh_ps(P p) {
-            __m128 zero{};
-            return g4_mm_loadh_ps(zero, reinterpret_cast<const void*>((uintptr_t)p));
+            __m128 out;
+            std::memcpy(&out, reinterpret_cast<const char*>((uintptr_t)p) - 8, 16);
+            return out;
         }
         #define _mm_loadh_ps g4_mm_loadh_ps
     #endif
@@ -217,7 +218,7 @@ inline __m128 _mm_unpackhi_ps(__m128 a, __m128 b) { __m128 r{}; r.f32[0]=a.f32[2
 inline __m128 _mm_loadl_ps(__m128 a, const void* p) { std::memcpy(&a.f32[0], p, 8); return a; }
 template <typename P> inline __m128 _mm_loadl_ps(P p) { __m128 r{}; std::memcpy(&r.f32[0], reinterpret_cast<const void*>((uintptr_t)p), 8); return r; }
 inline __m128 _mm_loadh_ps(__m128 a, const void* p) { std::memcpy(&a.f32[2], p, 8); return a; }
-template <typename P> inline __m128 _mm_loadh_ps(P p) { __m128 r{}; std::memcpy(&r.f32[2], reinterpret_cast<const void*>((uintptr_t)p), 8); return r; }
+template <typename P> inline __m128 _mm_loadh_ps(P p) { __m128 r; std::memcpy(&r, reinterpret_cast<const char*>((uintptr_t)p) - 8, 16); return r; }
 template <typename P> inline void _mm_storel_ps(P p, __m128 a) { std::memcpy(reinterpret_cast<void*>((uintptr_t)p), &a.f32[0], 8); }
 template <typename P> inline void _mm_storeh_ps(P p, __m128 a) { std::memcpy(reinterpret_cast<void*>((uintptr_t)p), &a.f32[2], 8); }
 

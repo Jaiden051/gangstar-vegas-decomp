@@ -14745,7 +14745,8 @@ int glitch::video::IImageLoader::IDataReader::Construct(int a1, int a2, uint32_t
   *(uint8_t *)(a1 + 21) = -1;
   *(uint8_t *)(a1 + 22) = a5;
   *(uint8_t *)(a1 + 23) = a6;
-  *(uint16_t *)(a1 + 24) = a7;
+  *(uint8_t *)(a1 + 24) = (uint8_t)a7;
+  *(uint8_t *)(a1 + 25) = 0;
   return a1;
 }
 

@@ -2063,9 +2063,9 @@ hkVector4f::Self * hkVector4f::setRotatedInverseDir(hkVector4f::Self *self, cons
 // Function: hkColor::rgbFromChars  (binary VA: 0x15690a0)
 // Original: hkColor::rgbFromChars
 // ----------------------------------------------------------------------------
-int hkColor::rgbFromChars(hkColor::Self *self, uint8_t a2, uint8_t a3, uint8_t a4)
+int hkColor::rgbFromChars(hkColor::Self *self, int a2, int a3, int a4)
 {
-  return a3 + ((a2 + (((uint8_t)(uintptr_t)(self) + (a4 << 8)) << 8)) << 8);
+  return ((uint8_t)a3) + ((((uint8_t)a2) + (((uint8_t)(uintptr_t)(self) + (((uint8_t)a4) << 8)) << 8)) << 8);
 }
 
 // ----------------------------------------------------------------------------

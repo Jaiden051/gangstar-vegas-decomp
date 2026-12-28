@@ -8247,9 +8247,9 @@ int sub_1A3F460(uint32_t *a1)
 // Function: sub_1A3F4A0  (binary VA: 0x1a3f4a0)
 // Original: sub_1A3F4A0
 // ----------------------------------------------------------------------------
-int sub_1A3F4A0(int a1, uint8_t a2)
+int sub_1A3F4A0(int a1, int a2)
 {
-  return *(uint16_t *)(*(uint32_t *)(a1 + 4) + 2 * a2) & 1;
+  return *(uint16_t *)(*(uint32_t *)(a1 + 4) + 2 * (uint8_t)a2) & 1;
 }
 
 // ----------------------------------------------------------------------------

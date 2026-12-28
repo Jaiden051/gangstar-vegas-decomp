@@ -1688,7 +1688,7 @@ __asm__(
   "  b _Z10sub_71FE50i\n"
   ".thumb\n"
 );
-// sub_1905A30(...) -> sub_1905A30(unsigned int*, int*, unsigned char)
+// sub_1905A30(...) -> sub_1905A30(unsigned int*, int*, int)
 __asm__(
   ".section .text.g4_bridge_130,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -1697,7 +1697,7 @@ __asm__(
   ".globl _Z11sub_1905A30z\n"
   ".type _Z11sub_1905A30z, %function\n"
   "_Z11sub_1905A30z:\n"
-  "  b _Z11sub_1905A30PjPih\n"
+  "  b _Z11sub_1905A30PjPii\n"
   ".thumb\n"
 );
 // sub_550A70(...) -> sub_550A70(int)

@@ -260,7 +260,7 @@
 // [0x1568f10] (392 bytes) hkVector4f::setRotatedInverseDir(hkQuaternionf const&,hkVector4f const&)
 // hkVector4f *hkVector4f::setRotatedInverseDir(hkVector4f *this, const hkQuaternionf *a2, const hkVector4f *a3);
 // [0x15690a0] (36 bytes) hkColor::rgbFromChars(unsigned char,unsigned char,unsigned char,unsigned char)
-// int hkColor::rgbFromChars(hkColor *this, uint8_t a2, uint8_t a3, uint8_t a4);
+// int hkColor::rgbFromChars(hkColor *this, int a2, int a3, int a4);
 // [0x15690d0] (934 bytes) hkColor::rgbFromFloats(float,float,float,float)
 // int hkColor::rgbFromFloats(hkColor *this, unsigned int a2, float a3, unsigned int a4);
 // [0x1569480] (371 bytes) hkColor::rgbFromHSV(float,float,float,float)

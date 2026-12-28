@@ -27229,7 +27229,8 @@ int sub_A46990(int a1, int a2, char a3, uint8_t a4)
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067CE8);
   *(uint32_t *)(a1 + 4) = a2;
   *(uint8_t *)(a1 + 8) = a3;
-  *(uint16_t *)(a1 + 9) = a4;
+  *(uint8_t *)(a1 + 9) = (uint8_t)a4;
+  *(uint8_t *)(a1 + 10) = 0;
   return a1;
 }
 
@@ -48127,7 +48128,8 @@ int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, char *a4)
   v4[16] = 0;
   v4[17] = 0;
   *((uint8_t *)v4 + 72) = 0;
-  *(uint16_t *)((char *)v4 + 73) = v17;
+  *((uint8_t *)v4 + 73) = (uint8_t)v17;
+  *((uint8_t *)v4 + 74) = 0;
   if ( v13 == 0 )
     return result;
   v15 = v4;

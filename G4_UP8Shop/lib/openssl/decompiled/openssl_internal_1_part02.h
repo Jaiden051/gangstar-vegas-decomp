@@ -476,7 +476,7 @@
 // [0x1a3f460] (51 bytes) sub_1A3F460
 // int sub_1A3F460(uint32_t *a1);
 // [0x1a3f4a0] (20 bytes) sub_1A3F4A0
-// int sub_1A3F4A0(int a1, uint8_t a2);
+// int sub_1A3F4A0(int a1, int a2);
 // [0x1a3f4c0] (13 bytes) sub_1A3F4C0
 // int sub_1A3F4C0(int a1, char a2);
 // [0x1a3f4d0] (60 bytes) sub_1A3F4D0

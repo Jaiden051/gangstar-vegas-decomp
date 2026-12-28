@@ -1884,8 +1884,9 @@ LABEL_8:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_b785bf::getHandledValue  (binary VA: 0xdcda90)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4],glitch::collada::animation_track::CMixin<unsigned char,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4],glitch::video::SColor>>,3,unsigned char>>>::getHandledValue
 // ----------------------------------------------------------------------------
-char glitch::collada::animation_track::CVirtualEx_collada_animation_track_b785bf::getHandledValue(int a1, uint8_t *a2, int a3, uint8_t a4, uint8_t *a5)
+char glitch::collada::animation_track::CVirtualEx_collada_animation_track_b785bf::getHandledValue(int a1, uint8_t *a2, int a3, int a4_raw, uint8_t *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int v5;
 
   if ( a3 == 2 )
@@ -1983,8 +1984,9 @@ char glitch::collada::animation_track::CVirtualEx_collada_animation_track_b785bf
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_79fc4e::getHandledValue  (binary VA: 0xdcdc30)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [4],glitch::collada::animation_track::CMixin<float,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float [4],float [4]>>,3,float>>>::getHandledValue
 // ----------------------------------------------------------------------------
-int glitch::collada::animation_track::CVirtualEx_collada_animation_track_79fc4e::getHandledValue(int a1, float *a2, int a3, uint8_t a4, float *a5)
+int glitch::collada::animation_track::CVirtualEx_collada_animation_track_79fc4e::getHandledValue(int a1, float *a2, int a3, int a4_raw, float *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int result;
 
   if ( a3 == 2 )
@@ -6360,8 +6362,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_6abb3f:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af::getHandledValue  (binary VA: 0xdd2dc0)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4],glitch::collada::animation_track::CMixin<unsigned char,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4],glitch::video::SColor>>,-1,unsigned char>>>::getHandledValue
 // ----------------------------------------------------------------------------
-char glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af::getHandledValue(int a1, uint8_t *a2, int a3, uint8_t a4, uint8_t *a5)
+char glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af::getHandledValue(int a1, uint8_t *a2, int a3, int a4_raw, uint8_t *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int v5;
 
   if ( a3 == 2 )
@@ -6459,8 +6462,9 @@ char glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_6abb3f::getHandledValue  (binary VA: 0xdd2f60)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4],glitch::collada::animation_track::CMixin<unsigned char,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4],glitch::video::SColor>>,0,unsigned char>>>::getHandledValue
 // ----------------------------------------------------------------------------
-char glitch::collada::animation_track::CVirtualEx_collada_animation_track_6abb3f::getHandledValue(int a1, uint8_t *a2, int a3, uint8_t a4, uint8_t *a5)
+char glitch::collada::animation_track::CVirtualEx_collada_animation_track_6abb3f::getHandledValue(int a1, uint8_t *a2, int a3, int a4_raw, uint8_t *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int v5;
 
   if ( a3 == 2 )
@@ -6558,8 +6562,9 @@ char glitch::collada::animation_track::CVirtualEx_collada_animation_track_6abb3f
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_48bb76::getHandledValue  (binary VA: 0xdd3100)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4],glitch::collada::animation_track::CMixin<unsigned char,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4],glitch::video::SColor>>,1,unsigned char>>>::getHandledValue
 // ----------------------------------------------------------------------------
-char glitch::collada::animation_track::CVirtualEx_collada_animation_track_48bb76::getHandledValue(int a1, uint8_t *a2, int a3, uint8_t a4, uint8_t *a5)
+char glitch::collada::animation_track::CVirtualEx_collada_animation_track_48bb76::getHandledValue(int a1, uint8_t *a2, int a3, int a4_raw, uint8_t *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int v5;
 
   if ( a3 == 2 )
@@ -6657,8 +6662,9 @@ char glitch::collada::animation_track::CVirtualEx_collada_animation_track_48bb76
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_73dbcd::getHandledValue  (binary VA: 0xdd32a0)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<unsigned char [4],glitch::collada::animation_track::CMixin<unsigned char,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<unsigned char [4],glitch::video::SColor>>,2,unsigned char>>>::getHandledValue
 // ----------------------------------------------------------------------------
-char glitch::collada::animation_track::CVirtualEx_collada_animation_track_73dbcd::getHandledValue(int a1, uint8_t *a2, int a3, uint8_t a4, uint8_t *a5)
+char glitch::collada::animation_track::CVirtualEx_collada_animation_track_73dbcd::getHandledValue(int a1, uint8_t *a2, int a3, int a4_raw, uint8_t *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int v5;
 
   if ( a3 == 2 )
@@ -7050,8 +7056,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_73dbcd:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_4aefdd::getHandledValue  (binary VA: 0xdd3870)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [4],glitch::collada::animation_track::CMixin<float,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float [4],float [4]>>,0,float>>>::getHandledValue
 // ----------------------------------------------------------------------------
-int glitch::collada::animation_track::CVirtualEx_collada_animation_track_4aefdd::getHandledValue(int a1, float *a2, int a3, uint8_t a4, float *a5)
+int glitch::collada::animation_track::CVirtualEx_collada_animation_track_4aefdd::getHandledValue(int a1, float *a2, int a3, int a4_raw, float *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int result;
 
   if ( a3 == 2 )
@@ -7143,8 +7150,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_4aefdd:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_b57676::getHandledValue  (binary VA: 0xdd3a10)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [4],glitch::collada::animation_track::CMixin<float,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float [4],float [4]>>,-1,float>>>::getHandledValue
 // ----------------------------------------------------------------------------
-int glitch::collada::animation_track::CVirtualEx_collada_animation_track_b57676::getHandledValue(int a1, float *a2, int a3, uint8_t a4, float *a5)
+int glitch::collada::animation_track::CVirtualEx_collada_animation_track_b57676::getHandledValue(int a1, float *a2, int a3, int a4_raw, float *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int result;
 
   if ( a3 == 2 )
@@ -7236,8 +7244,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_b57676:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_8f1db7::getHandledValue  (binary VA: 0xdd3bb0)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [4],glitch::collada::animation_track::CMixin<float,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float [4],float [4]>>,1,float>>>::getHandledValue
 // ----------------------------------------------------------------------------
-int glitch::collada::animation_track::CVirtualEx_collada_animation_track_8f1db7::getHandledValue(int a1, float *a2, int a3, uint8_t a4, float *a5)
+int glitch::collada::animation_track::CVirtualEx_collada_animation_track_8f1db7::getHandledValue(int a1, float *a2, int a3, int a4_raw, float *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int result;
 
   if ( a3 == 2 )
@@ -7329,8 +7338,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_8f1db7:
 // Function: glitch::collada::animation_track::CVirtualEx_collada_animation_track_aed3b0::getHandledValue  (binary VA: 0xdd3d50)
 // Original: glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [4],glitch::collada::animation_track::CMixin<float,4,glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float [4],float [4]>>,2,float>>>::getHandledValue
 // ----------------------------------------------------------------------------
-int glitch::collada::animation_track::CVirtualEx_collada_animation_track_aed3b0::getHandledValue(int a1, float *a2, int a3, uint8_t a4, float *a5)
+int glitch::collada::animation_track::CVirtualEx_collada_animation_track_aed3b0::getHandledValue(int a1, float *a2, int a3, int a4_raw, float *a5)
 {
+  uint8_t a4 = (uint8_t)a4_raw;
   int result;
 
   if ( a3 == 2 )

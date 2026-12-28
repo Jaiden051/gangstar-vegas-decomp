@@ -1237,18 +1237,18 @@ int sub_1A5C85C(uint32_t *a1, int a2)
 // Function: curlx_ultous  (binary VA: 0x1a5c8b0)
 // Original: curlx_ultous
 // ----------------------------------------------------------------------------
-int curlx_ultous(uint16_t a1)
+int curlx_ultous(unsigned int a1)
 {
-  return a1;
+  return (uint16_t)a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: curlx_ultouc  (binary VA: 0x1a5c8c0)
 // Original: curlx_ultouc
 // ----------------------------------------------------------------------------
-int curlx_ultouc(uint8_t a1)
+int curlx_ultouc(unsigned int a1)
 {
-  return a1;
+  return (uint8_t)a1;
 }
 
 // ----------------------------------------------------------------------------

@@ -8052,9 +8052,9 @@ LABEL_9:
         v51 += v38;
       }
       HIDWORD(v35) = HIDWORD(v57);
-g4_m128_raw(v68[0]) = (g4_int128_t)_mm_loadh_ps((const double *)&v51);
+g4_m128_raw(v68[0]) = (g4_int128_t)_mm_loadh_ps(_mm_loadl_ps((const double *)&v45), (const double *)&v51);
       *(uint32_t *)a4 = v69;
-g4_m128_raw(v68[1]) = (g4_int128_t)_mm_loadh_ps((const double *)&v55);
+g4_m128_raw(v68[1]) = (g4_int128_t)_mm_loadh_ps(_mm_loadl_ps((const double *)&v59), (const double *)&v55);
       *((uint32_t *)a4 + 1) = HIDWORD(v69);
       *((uint64_t *)a4 + 1) = v70;
       *((uint64_t *)a4 + 2) = v71;

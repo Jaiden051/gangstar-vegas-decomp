@@ -27501,7 +27501,7 @@ g4_m128_lane<uint64_t>(v17, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(g4_m128_u
   _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v106), _mm_unpacklo_ps(g4_m128_from<__m128>(0), g4_m128_u32(0x3F800000u)));
   v101 = _mm_add_ps(v19, v18);
   v102 = _mm_add_ps(_mm_mul_ps(v14, v15), v18);
-  v103 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v106));
+  v103 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v106));
   v20 = sin((float)(0.017453294f * a2));
   *(double *)g4_m128_ptr<uint64_t>(v107) = v20;
 g4_m128_lane<float>(v15, 0) = v20;

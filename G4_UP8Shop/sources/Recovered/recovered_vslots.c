@@ -461,7 +461,7 @@ extern char g4sym_1568250[] __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPK
 extern char g4sym_1568330[] __asm__("_ZN10hkVector4f20setRotatedInverseDirEPNS_4SelfEPKN10hkMatrix3f4SelfEPKS0_");
 extern char g4sym_15683c0[] __asm__("_ZN10hkVector4f17setTransformedPosEPNS_4SelfEPKN12hkTransformf4SelfEPKS0_");
 extern char g4sym_1568d90[] __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPKN13hkQuaternionf4SelfEPKS0_");
-extern char g4sym_15690a0[] __asm__("_ZN7hkColor12rgbFromCharsEPNS_4SelfEhhh");
+extern char g4sym_15690a0[] __asm__("_ZN7hkColor12rgbFromCharsEPNS_4SelfEiii");
 extern char g4sym_156a530[] __asm__("_ZN14hkQsTransformf23setFromTransformNoScaleEPNS_4SelfEPKN12hkTransformf4SelfE");
 extern char g4sym_156a5a0[] __asm__("_ZN14hkQsTransformf22copyToTransformNoScaleEPNS_4SelfEPN12hkTransformf4SelfE");
 extern char g4sym_156a980[] __asm__("_ZN41hkMatrixDecompositionImpl_float_id_8c470d15decomposeMatrixEiPi");
@@ -2849,7 +2849,7 @@ extern char g4rx_15683c0[] __asm__("g4r_15683c0");
 #define G4C_15683c0 ((int32_t (*)())((void *)g4rx_15683c0))
 extern char g4rx_1568d90[] __asm__("g4r_1568d90");
 #define G4C_1568d90 ((uint32_t (*)(uint32_t, uint32_t, uint32_t))((void *)g4rx_1568d90))
-#define G4C_15690a0 ((uint32_t (*)(int32_t *, char, char, char, uint8_t))((void *)g4sym_15690a0))
+#define G4C_15690a0 ((uint32_t (*)(int32_t *, int32_t, int32_t, int32_t))((void *)g4sym_15690a0))
 extern char g4rx_156a530[] __asm__("g4r_156a530");
 #define G4C_156a530 ((uint32_t (*)(int32_t *, int32_t *))((void *)g4rx_156a530))
 extern char g4rx_156a5a0[] __asm__("g4r_156a5a0");
@@ -4776,19 +4776,19 @@ extern char g4rx_e4c230[] __asm__("g4r_e4c230");
 #define G4C_e58ef0 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e58ef0))
 #define G4C_e58f80 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e58f80))
 #define G4C_e59010 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e59010))
-#define G4C_e590a0 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e590a0))
-#define G4C_e59160 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e59160))
-#define G4C_e591e0 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e591e0))
-#define G4C_e602d0 ((uint32_t (*)(int32_t, int16_t, uint32_t, char *))((void *)g4sym_e602d0))
+#define G4C_e590a0 ((int32_t (*)(int32_t *, uint16_t, int32_t, int32_t))((void *)g4sym_e590a0))
+#define G4C_e59160 ((int32_t (*)(int32_t *, uint16_t, int32_t, int32_t))((void *)g4sym_e59160))
+#define G4C_e591e0 ((int32_t (*)(int32_t *, uint16_t, int32_t, int32_t))((void *)g4sym_e591e0))
+#define G4C_e602d0 ((uint32_t (*)(int32_t, uint16_t, uint32_t, char *))((void *)g4sym_e602d0))
 #define G4C_e6c700 ((uint32_t (*)(int32_t *, uint16_t, uint32_t, int32_t *))((void *)g4sym_e6c700))
-#define G4C_e76250 ((uint32_t (*)(uint32_t, int16_t, uint32_t, uint32_t))((void *)g4sym_e76250))
+#define G4C_e76250 ((uint32_t (*)(uint32_t, uint16_t, uint32_t, uint32_t))((void *)g4sym_e76250))
 extern char g4rx_e763f0[] __asm__("g4r_e763f0");
 #define G4C_e763f0 ((int32_t (*)())((void *)g4rx_e763f0))
 #define G4C_e76600 ((int32_t (*)())((void *)g4sym_e76600))
 #define G4C_e81350 ((uint32_t (*)(int32_t, uint32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int16_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, uint32_t *, char))((void *)g4sym_e81350))
-#define G4C_e838a0 ((int32_t (*)(int32_t *, int16_t, int32_t, int32_t))((void *)g4sym_e838a0))
+#define G4C_e838a0 ((int32_t (*)(int32_t *, uint16_t, int32_t, int32_t))((void *)g4sym_e838a0))
 extern char g4rx_e83980[] __asm__("g4r_e83980");
-#define G4C_e83980 ((int32_t (*)(int32_t *, int16_t, uint32_t, int32_t, int32_t *))((void *)g4rx_e83980))
+#define G4C_e83980 ((int32_t (*)(int32_t *, uint16_t, uint32_t, int32_t, int32_t *))((void *)g4rx_e83980))
 #define G4C_e87eb0 ((uint32_t (*)(uint32_t))((void *)g4sym_e87eb0))
 #define G4C_e88490 ((uint32_t (*)(uint32_t *, int32_t * *))((void *)g4sym_e88490))
 #define G4C_e88540 ((int32_t (*)(int32_t *))((void *)g4sym_e88540))
@@ -16470,7 +16470,7 @@ int32_t g4r_e467a0(int32_t g4p_a1, int32_t g4p_a2, int32_t * g4p_a3, int32_t g4p
 uint32_t g4r_e4c670(uint32_t * g4p_a1, int32_t g4p_g4x0, int32_t g4p_g4x1, int32_t g4p_g4x2);
 int32_t g4r_e88000(uint32_t * g4p_this);
 void g4r_fb48b0(int32_t g4p_a1, int32_t * g4p_a2, int32_t g4p_a3);
-int32_t g4r_e83980(uint32_t * g4p_a1, int16_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4, uint32_t * g4p_a5);
+int32_t g4r_e83980(uint32_t * g4p_a1, uint16_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4, uint32_t * g4p_a5);
 uint32_t * g4r_1a89000(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3);
 int32_t g4r_1281c10(int32_t g4p_a1, uint8_t * g4p_a2, uint32_t * g4p_a3);
 uint32_t g4r_cf6210(uint32_t * g4p_this, uint32_t * g4p_a2);
@@ -39353,7 +39353,7 @@ uint32_t * g4r_1836000()
   G4R_ENTER(0x1836000u);
 #define v1 (*(uint8_t *)(_g4sf + 0))
 #define v2 (*(uint32_t (*)[20])(_g4sf + 48))
-  G4D_2137310 = G4C_15690a0((void *)((char *)off_FC + 3), 255, 255, 112, v1);
+  G4D_2137310 = G4C_15690a0((void *)((char *)off_FC + 3), 255, 255, 112);
   G4D_20c8f18 = (int)G4D_20c8f28[0];
   G4C_154a9c0(
     &G4D_21372e0,
@@ -164812,13 +164812,13 @@ void g4r_fb48b0(int32_t g4p_a1, int32_t * g4p_a2, int32_t g4p_a3)
 #undef v3
 
 // x86 VA 0xe83980  _ZN6glitch5video6detail19IMaterialParametersINS0_31CGlobalMaterialParameterManagerENS1_30globalmaterialparametermanager10SEmptyBaseEE12setParameterEtjNS0_29E_SHADER_PARAMETER_VALUE_TYPEEPKv  (sp fixes: )
-int32_t g4r_e83980(uint32_t * g4p_a1, int16_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4, uint32_t * g4p_a5)
+int32_t g4r_e83980(uint32_t * g4p_a1, uint16_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4, uint32_t * g4p_a5)
 {
   unsigned char _g4sf[32] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0xe83980u);
 #define a1 (*(uint32_t * *)(_g4sf + 0))
-#define a2 (*(int16_t *)(_g4sf + 4))
+#define a2 (*(uint16_t *)(_g4sf + 4))
 #define a3 (*(uint32_t *)(_g4sf + 8))
 #define a4 (*(int32_t *)(_g4sf + 12))
 #define a5 (*(uint32_t * *)(_g4sf + 16))

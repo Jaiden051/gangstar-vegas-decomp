@@ -318,11 +318,11 @@
 // [0x18ff560] (12 bytes) sub_18FF560
 // int sub_18FF560(int a1, uint8_t a2);
 // [0x18ff570] (28 bytes) sub_18FF570
-// int sub_18FF570(int a1, uint8_t a2);
+// int sub_18FF570(int a1, int a2);
 // [0x18ff590] (58 bytes) sub_18FF590
 // uint8_t *sub_18FF590(int a1, uint8_t *a2, uint8_t *a3);
 // [0x18ff5d0] (28 bytes) sub_18FF5D0
-// int sub_18FF5D0(int a1, uint8_t a2);
+// int sub_18FF5D0(int a1, int a2);
 // [0x18ff5f0] (58 bytes) sub_18FF5F0
 // uint8_t *sub_18FF5F0(int a1, uint8_t *a2, uint8_t *a3);
 // [0x18ff630] (113 bytes) sub_18FF630
@@ -620,7 +620,7 @@
 // [0x19056d0] (853 bytes) sub_19056D0
 // uint32_t *sub_19056D0(uint32_t *a1, int *a2);
 // [0x1905a30] (805 bytes) sub_1905A30
-// uint32_t *sub_1905A30(uint32_t *a1, int *a2, uint8_t a3);
+// uint32_t *sub_1905A30(uint32_t *a1, int *a2, int a3);
 // [0x1905d60] (614 bytes) sub_1905D60
 // uint32_t *sub_1905D60(uint32_t *a1, wchar_t *s1, int a3, wchar_t c);
 // [0x1905fd0] (770 bytes) sub_1905FD0
@@ -674,7 +674,7 @@
 // [0x1906f60] (74 bytes) sub_1906F60
 // uint32_t *sub_1906F60(int a1, char a2, uint32_t *a3, unsigned int a4);
 // [0x1906fb0] (19 bytes) sub_1906FB0
-// int sub_1906FB0(int a1, uint8_t a2);
+// int sub_1906FB0(int a1, int a2);
 // [0x1906fd0] (49 bytes) sub_1906FD0
 // uint8_t *sub_1906FD0(int a1, uint8_t *a2, uint8_t *a3, uint32_t *a4);
 // [0x1907010] (100 bytes) sub_1907010

@@ -15918,7 +15918,8 @@ LABEL_6:
 int sub_97E8D0(int a1, int a2, uint8_t a3)
 {
   *(uint32_t *)(a1 + 3744) = a2;
-  *(uint16_t *)(a1 + 3748) = a3;
+  *(uint8_t *)(a1 + 3748) = (uint8_t)a3;
+  *(uint8_t *)(a1 + 3749) = 0;
   return a1;
 }
 
@@ -54719,7 +54720,7 @@ g4_m128_lane<float>(v35, 0) =g4_m128_lane<float>(v35, 0) * (float)(1.0 / v26);
     v27 = sinf(v32 * a10);
     _mm_storel_ps(&v34, _mm_unpacklo_ps(g4_m128_from<__m128>(LODWORD(a8)), g4_m128_from<__m128>(LODWORD(v34))));
 g4_m128_raw(v15) = LODWORD(v27);
-    v16 = _mm_loadh_ps(&v34);
+    v16 = _mm_loadh_ps(__m128{}, &v34);
 g4_m128_lane<float>(v15, 0) = v27 * v31;
 g4_m128_lane<uint64_t>(v36, 0) = __PAIR64__(g4_m128_lane<uint32_t>(v11, 0),g4_m128_lane<uint32_t>(v10, 0));
 g4_m128_lane<uint64_t>(v36, 1) = __PAIR64__(g4_m128_lane<uint32_t>(v13, 0),g4_m128_lane<uint32_t>(v12, 0));
@@ -54737,7 +54738,7 @@ g4_m128_lane<int32_t>(v37, 3) =g4_m128_lane<int32_t>(v35, 3);
 g4_m128_lane<uint64_t>(v19, 0) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v10, v11), 0);
 g4_m128_lane<uint64_t>(v19, 1) =g4_m128_lane<uint64_t>(_mm_unpacklo_ps(v12, v13), 0);
   v20 = _mm_add_ps(
-          _mm_mul_ps(_mm_sub_ps(_mm_loadh_ps(&v34), v19), _mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(a10)), g4_m128_from<__m128>(LODWORD(a10)), 0)),
+          _mm_mul_ps(_mm_sub_ps(_mm_loadh_ps(__m128{}, &v34), v19), _mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(a10)), g4_m128_from<__m128>(LODWORD(a10)), 0)),
           v19);
   v21 = (float)((float)((float)(v18 * v18)
                       + (float)((float)((float)((float)(a6 -g4_m128_lane<float>(v10, 0)) * a10) +g4_m128_lane<float>(v10, 0))
@@ -70630,28 +70631,28 @@ g4_m128_lane<int32_t>(v153, 0) = (int32_t)(uintptr_t)(a2) +g4_m128_lane<int32_t>
           goto LABEL_57;
         _mm_storel_ps(&v127, _mm_unpacklo_ps(v92, v93));
         _mm_storel_ps(&v144, _mm_unpacklo_ps(v90, v91));
-        v105 = _mm_loadh_ps(&v127);
+        v105 = _mm_loadh_ps(__m128{}, &v127);
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v146), _mm_unpacklo_ps(v88, v89));
         v106 = 0;
         v149 = v105;
         _mm_storel_ps(&v143, _mm_unpacklo_ps(G4_BITCAST<__m128>(v141), G4_BITCAST<__m128>(v128)));
-        v139 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v146));
+        v139 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v146));
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v147), _mm_unpacklo_ps(v93, g4_to_m128((unsigned int)(uintptr_t)(v152))));
-        v107 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v147));
+        v107 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v147));
         _mm_storel_ps(&v150, _mm_unpacklo_ps(v91, v92));
         v138 = v107;
         v108 = _mm_unpacklo_ps(G4_BITCAST<__m128>(v128), v88);
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v148), _mm_unpacklo_ps(v89, v90));
-        v109 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v148));
+        v109 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v148));
         _mm_storel_ps(&v142, v108);
         v137 = v109;
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v145), _mm_unpacklo_ps(g4_to_m128((unsigned int)(uintptr_t)(v152)), G4_BITCAST<__m128>(v141)));
-        v110 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v145));
-        v146 = _mm_loadh_ps(&v144);
-        v147 = _mm_loadh_ps(&v143);
-        v148 = _mm_loadh_ps(&v150);
+        v110 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v145));
+        v146 = _mm_loadh_ps(__m128{}, &v144);
+        v147 = _mm_loadh_ps(__m128{}, &v143);
+        v148 = _mm_loadh_ps(__m128{}, &v150);
         v111 = a2;
-        v145 = _mm_loadh_ps(&v142);
+        v145 = _mm_loadh_ps(__m128{}, &v142);
         LODWORD(v143) =g4_m128_lane<int32_t>(v88, 0);
         LODWORD(v150) =g4_m128_lane<int32_t>(v89, 0);
         LODWORD(v142) =g4_m128_lane<int32_t>(v90, 0);
@@ -70792,28 +70793,28 @@ g4_m128_raw(v27) = v129;
         v31 = _mm_unpacklo_ps(G4_BITCAST<__m128>(v132), G4_BITCAST<__m128>(v131));
         _mm_storel_ps(&v127, _mm_unpacklo_ps(G4_BITCAST<__m128>(v130), G4_BITCAST<__m128>(v129)));
         _mm_storel_ps(&v144, v31);
-        v32 = _mm_loadh_ps(&v127);
+        v32 = _mm_loadh_ps(__m128{}, &v127);
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v146), _mm_unpacklo_ps(v22, v23));
         v33 = a2;
         v34 = 0;
         v153 = v32;
         _mm_storel_ps(&v143, _mm_unpacklo_ps(G4_BITCAST<__m128>(v141), G4_BITCAST<__m128>(v128)));
-        v139 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v146));
+        v139 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v146));
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v147), _mm_unpacklo_ps(v27, g4_to_m128((unsigned int)(uintptr_t)(v152))));
-        v35 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v147));
+        v35 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v147));
         _mm_storel_ps(&v150, _mm_unpacklo_ps(v25, v26));
         v138 = v35;
         v36 = _mm_unpacklo_ps(G4_BITCAST<__m128>(v128), v22);
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v148), _mm_unpacklo_ps(v23, v24));
-        v37 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v148));
+        v37 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v148));
         _mm_storel_ps(&v142, v36);
         v137 = v37;
         _mm_storel_ps((double *)g4_m128_ptr<uint64_t>(v145), _mm_unpacklo_ps(g4_to_m128((unsigned int)(uintptr_t)(v152)), G4_BITCAST<__m128>(v141)));
-        v38 = _mm_loadh_ps((const double *)g4_m128_ptr<uint64_t>(v145));
-        v146 = _mm_loadh_ps(&v144);
-        v147 = _mm_loadh_ps(&v143);
-        v148 = _mm_loadh_ps(&v150);
-        v145 = _mm_loadh_ps(&v142);
+        v38 = _mm_loadh_ps(__m128{}, (const double *)g4_m128_ptr<uint64_t>(v145));
+        v146 = _mm_loadh_ps(__m128{}, &v144);
+        v147 = _mm_loadh_ps(__m128{}, &v143);
+        v148 = _mm_loadh_ps(__m128{}, &v150);
+        v145 = _mm_loadh_ps(__m128{}, &v142);
         LODWORD(v143) =g4_m128_lane<int32_t>(v22, 0);
         LODWORD(v150) =g4_m128_lane<int32_t>(v23, 0);
         LODWORD(v142) =g4_m128_lane<int32_t>(v24, 0);
