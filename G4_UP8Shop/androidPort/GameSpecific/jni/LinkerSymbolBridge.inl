@@ -64,7 +64,8 @@ uint32_t *g4_impl_sub_1777E30(int a1, int a2, int a3, uint32_t *a4) {
 
 uint32_t *g4_impl_sub_1B0C750(uint32_t *a1) { return a1; }
 
-int g4_impl_sub_C89D10(char *a1, char *a2, int a3) { (void)a1; (void)a2; (void)a3; return 0; }
+extern "C" int32_t g4r_c89d10(char *, char *, int32_t);
+int g4_impl_sub_C89D10(char *a1, char *a2, int a3) { return g4r_c89d10(a1, a2, a3); }
 
 static int g4_cow_strcmp(const void *s1, const void *s2) {
   uint32_t l1 = *reinterpret_cast<const uint32_t *>(static_cast<const char *>(s1) - 12);
@@ -1577,7 +1578,7 @@ __asm__(
   ".globl _Z11sub_12C27C0z\n"
   ".type _Z11sub_12C27C0z, %function\n"
   "_Z11sub_12C27C0z:\n"
-  "  b _Z11sub_12C27C0iiiPjijiiS_iS_Piiiiiiiiiiiiiiiiiiiiiiiijiiiii\n"
+  "  b g4r_12c27c0\n"
   ".thumb\n"
 );
 // sub_800FA0(...) -> sub_800FA0(int, int, char*, int, char)
@@ -2633,7 +2634,7 @@ __asm__(
   ".globl _Z11sub_18180E0z\n"
   ".type _Z11sub_18180E0z, %function\n"
   "_Z11sub_18180E0z:\n"
-  "  b _Z11sub_18180E0PiiPfP6__m128S_iiiifffifffffffi\n"
+  "  b g4r_18180e0\n"
   ".thumb\n"
 );
 // sub_18546A0(...) -> sub_18546A0(unsigned char*, hkGeometryUtility::Self*, hkTransformf::Self*, int)
@@ -3148,7 +3149,7 @@ __asm__(
   ".globl _Z11sub_1975490z\n"
   ".type _Z11sub_1975490z, %function\n"
   "_Z11sub_1975490z:\n"
-  "  b _Z11sub_1975490iiiiiiPKvhiiiiPFiiiPciEiPFiiiEPFiiijiEPFviiES5_iiiijiiijS1_S1_iiiiiiiiiiiiiiiiiiiiiii\n"
+  "  b g4r_1975490\n"
   ".thumb\n"
 );
 // sub_1976190(...) -> sub_1976190(int, unsigned int*)
@@ -4768,7 +4769,7 @@ __asm__(
   ".globl _Z10sub_B73820z\n"
   ".type _Z10sub_B73820z, %function\n"
   "_Z10sub_B73820z:\n"
-  "  b _Z10sub_B73820x\n"
+  "  b g4r_b73820\n"
   ".thumb\n"
 );
 // sub_655F30(...) -> sub_655F30()
@@ -4996,7 +4997,7 @@ __asm__(
   ".globl _Z11sub_12C0C30z\n"
   ".type _Z11sub_12C0C30z, %function\n"
   "_Z11sub_12C0C30z:\n"
-  "  b _Z11sub_12C0C30iciiiiiiiiicPjiiii\n"
+  "  b g4r_12c0c30\n"
   ".thumb\n"
 );
 // sub_12A85A0(...) -> sub_12A85A0(int, unsigned int, int, unsigned int*)
@@ -9073,7 +9074,7 @@ __asm__(
   ".globl _Z10sub_5CF850z\n"
   ".type _Z10sub_5CF850z, %function\n"
   "_Z10sub_5CF850z:\n"
-  "  b _Z10sub_5CF850PPji\n"
+  "  b g4r_5cf850\n"
   ".thumb\n"
 );
 // sub_880AB0(...) -> sub_880AB0(int, char*, int)
@@ -9454,7 +9455,7 @@ __asm__(
   ".globl _Z10sub_8A2990z\n"
   ".type _Z10sub_8A2990z, %function\n"
   "_Z10sub_8A2990z:\n"
-  "  b _Z10sub_8A2990PjS_\n"
+  "  b g4r_8a2990\n"
   ".thumb\n"
 );
 // sub_655D40(...) -> sub_655D40()
@@ -9874,7 +9875,7 @@ __asm__(
   ".globl _Z10sub_902580z\n"
   ".type _Z10sub_902580z, %function\n"
   "_Z10sub_902580z:\n"
-  "  b _Z10sub_902580PiiiiiiiiiPjiiiifff\n"
+  "  b g4r_902580\n"
   ".thumb\n"
 );
 // sub_542FF0(...) -> sub_542FF0(int)
@@ -10238,15 +10239,31 @@ G4_DEF_ARM_BRIDGE(
 );
 #undef G4_DEF_ARM_BRIDGE
 
+__asm__(
+  ".section .text.g4_bridge_stub_1886830,\"ax\",%progbits\n"
+  ".syntax unified\n"
+  ".arm\n"
+  ".balign 4\n"
+  ".globl _Z11sub_1886830z\n"
+  ".type _Z11sub_1886830z, %function\n"
+  "_Z11sub_1886830z:\n"
+  "  b g4r_1886830\n"
+  ".globl _Z11sub_1891FB0z\n"
+  ".type _Z11sub_1891FB0z, %function\n"
+  "_Z11sub_1891FB0z:\n"
+  "  b g4r_1891fb0\n"
+  ".globl _Z11sub_1892200z\n"
+  ".type _Z11sub_1892200z, %function\n"
+  "_Z11sub_1892200z:\n"
+  "  b g4r_1892200\n"
+  ".globl _Z11sub_18946B0z\n"
+  ".type _Z11sub_18946B0z, %function\n"
+  "_Z11sub_18946B0z:\n"
+  "  b g4r_18946b0\n"
+  ".thumb\n"
+);
+
 extern "C" {
-  int g4_stub_sub_1886830() __asm__("_Z11sub_1886830z");
-  int g4_stub_sub_1891FB0() __asm__("_Z11sub_1891FB0z");
-  int g4_stub_sub_1892200() __asm__("_Z11sub_1892200z");
-  int g4_stub_sub_18946B0() __asm__("_Z11sub_18946B0z");
   int g4_stub_sub_1894DE0() __asm__("_Z11sub_1894DE0z");
 }
-int g4_stub_sub_1886830() { return 0; }
-int g4_stub_sub_1891FB0() { return 0; }
-int g4_stub_sub_1892200() { return 0; }
-int g4_stub_sub_18946B0() { return 0; }
 int g4_stub_sub_1894DE0() { return 0; }

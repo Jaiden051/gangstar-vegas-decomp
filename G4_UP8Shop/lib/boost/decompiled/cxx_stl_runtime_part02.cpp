@@ -205,7 +205,7 @@ uint32_t * sub_190F0A0(uint32_t *a1, int a2, int64_t a3, int a4)
         LODWORD(v23) = ((int32_t)(*(uint32_t *)(a2 + 20) - *(uint32_t *)(a2 + 16))) >> 2;
         HIDWORD(v23) = ((int32_t)(*(uint32_t *)(a2 + 20) - *(uint32_t *)(a2 + 16))) >> 31;
       }
-      v16 = sub_19081E0(v8, 0, 1);
+      v16 = sub_19081E0(v8, (int64_t)0, 1);
       if ( (HIDWORD(v16) & (unsigned int)v16) != 0xFFFFFFFF )
       {
         a1[1] = HIDWORD(v16) + __CFADD__((uint32_t)v16, (uint32_t)v23) + HIDWORD(v23);

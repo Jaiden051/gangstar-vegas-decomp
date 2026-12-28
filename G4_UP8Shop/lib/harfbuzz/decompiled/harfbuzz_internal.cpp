@@ -560,7 +560,8 @@ LABEL_9:
 // ============================================================================
 int sub_1281C10(int a1, uint8_t *a2, int a3, uint32_t *a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1281c10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  (void)a3;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1281c10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a4);
 }
 
 

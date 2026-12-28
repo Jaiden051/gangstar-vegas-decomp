@@ -149226,7 +149226,6 @@ int32_t g4r_c0e430()
   unsigned char _g4sf[16] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0xc0e430u);
-  double v0;
   int32_t * v1;
   int32_t * v2;
   int32_t * v3;
@@ -149278,7 +149277,7 @@ int32_t g4r_c0e430()
     v31 = ((uint8_t *)0x0ul);
     if ( G4D_20d3c44 == 0 )
       v31 = &G4D_20d3c40;
-    G4C_63dd70(v0, v31, 1u, 1, -1);
+    G4C_63dd70(v31, 1u, 1, -1);
   }
   if ( G4D_20d33c0 == 0 && G4C_1952420((int32_t *)&G4D_20d33c0) != 0 )
   {
