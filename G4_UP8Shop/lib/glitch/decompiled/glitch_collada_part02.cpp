@@ -4925,7 +4925,7 @@ glitch::collada::ISkinnedMesh::Self *glitch::collada::ISkinnedMesh::getTransform
     return (glitch::collada::ISkinnedMesh::Self *)((::ISkinnedMesh *)(self));
   }
   v7 = (*(int (**)(const glitch::core::CMatrix4<float> *))(*(uint32_t *)a2 + 144))(a2);
-  glitch::core::rowMatrixProduct34<glitch::core::CMatrix4<float>,glitch::core::CMatrix4<float>,float [16]>(self, a3, v7);
+  glitch::core::rowMatrixProduct34_CMatrix4_float_CMatrix4_2ae000((int)(uintptr_t)self, (float *)(uintptr_t)a3, (float *)(uintptr_t)v7);
   return (glitch::collada::ISkinnedMesh::Self *)((::ISkinnedMesh *)(self));
 }
 
@@ -17196,7 +17196,7 @@ void glitch::collada::CCoronasSceneNode::Destroy(glitch::collada::CCoronasSceneN
 void g4_thunk_0xd44270_44(
         glitch::collada::CCoronasSceneNode::Self *self)
 {
-  glitch::collada::CCoronasSceneNode::Destroy((glitch::collada::CCoronasSceneNode::Self *)((char *)self
+  glitch::collada::CCoronasSceneNode::DestroyDeleting((glitch::collada::CCoronasSceneNode::Self *)((char *)self
                                                                                               + *(uint32_t *)(*(uint32_t *)self - 12)));
 }
 
@@ -17209,7 +17209,7 @@ void g4_thunk_0xd44270_44(
 void g4_thunk_0xd44280_46(
         glitch::collada::CCoronasSceneNode::Self *self)
 {
-  glitch::collada::CCoronasSceneNode::Destroy((glitch::collada::CCoronasSceneNode::Self *)((char *)self
+  glitch::collada::CCoronasSceneNode::DestroyDeleting((glitch::collada::CCoronasSceneNode::Self *)((char *)self
                                                                                               + *(uint32_t *)(*(uint32_t *)self - 24)));
 }
 
