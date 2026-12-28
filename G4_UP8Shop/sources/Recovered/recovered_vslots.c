@@ -91587,11 +91587,11 @@ LABEL_14:
   if ( *(_BYTE *)(v70 + 3543) != 0 )
   {
     v82[0] = *(int *)v5;
-    v82[1] = (int)v5[1];
-    v82[2] = (int)v5[2];
+    v82[1] = SLODWORD(v5[1]);
+    v82[2] = SLODWORD(v5[2]);
     v81[0] = *(int *)v4;
-    v81[1] = (int)v4[1];
-    v81[2] = (int)v4[2];
+    v81[1] = SLODWORD(v4[1]);
+    v81[2] = SLODWORD(v4[2]);
     G4C_9ba510(v70, v81, v82, v69);
   }
   result = v93[0];

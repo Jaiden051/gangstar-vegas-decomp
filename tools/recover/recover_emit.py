@@ -563,6 +563,19 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         and split_decl(lv["ctype"])[0] in ("int32_t", "int", "uint32_t", "unsigned int")
     }
     bs = fix_float_helper_stores(bs, i32_vars, u32_vars, int_arr_vars)
+    # Hex-Rays emits `(unsigned int)farr[k]`, `(_DWORD)farr[k]`, `(_BYTE)farr[k]` for raw
+    # bit copies/bit-tests on float*/float[] elements (movl/testl/testb, no cvttss2si).
+    float_ptr_vars = [
+        re.escape(lv["name"]) for lv in f["lvars"]
+        if lv["name"] and (
+            split_decl(lv["ctype"])[0] in ("float *", "const float *")
+            or (split_decl(lv["ctype"])[0] in ("float", "const float") and split_decl(lv["ctype"])[1])
+        )
+    ]
+    if float_ptr_vars:
+        fp_nm = "(?:%s)" % "|".join(float_ptr_vars)
+        bs = re.sub(r"\((?:unsigned int|_DWORD)\)(%s\[[^\n\]]+\])" % fp_nm, r"LODWORD(\1)", bs)
+        bs = re.sub(r"\(_BYTE\)(%s\[[^\n\]]+\])" % fp_nm, r"LOBYTE(\1)", bs)
     # Hex-Rays emits unsigned `idx / 0xFFFFFFFC` for negative 4-byte stride subtraction (`ptr - idx`).
     bs = re.sub(r"\b(\w+)\s*/\s*0xFFFFFFFC\b", r"-(int32_t)((\1) >> 2)", bs)
     out.extend(bs.split("\n"))

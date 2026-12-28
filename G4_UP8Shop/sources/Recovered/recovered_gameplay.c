@@ -21692,12 +21692,12 @@ void g4r_6b5320(uint32_t * g4p_a1, int32_t g4p_a2)
     (*(void (__cdecl **)(int, int))(*(_DWORD *)(v13 + 224) + 84))(v13 + 224, (int)&v47);
     v14 = (float *)a1[6];
     v42 = v14;
-    if ( ((_DWORD)v14[108] & 0x7F800000) == 0x7F800000
-      || ((_DWORD)v14[109] & 0x7F800000) == 0x7F800000
-      || ((_DWORD)v14[110] & 0x7F800000) == 0x7F800000
-      || ((_DWORD)v14[112] & 0x7F800000) == 0x7F800000
-      || ((_DWORD)v14[113] & 0x7F800000) == 0x7F800000
-      || ((_DWORD)v14[114] & 0x7F800000) == 0x7F800000 )
+    if ( (LODWORD(v14[108]) & 0x7F800000) == 0x7F800000
+      || (LODWORD(v14[109]) & 0x7F800000) == 0x7F800000
+      || (LODWORD(v14[110]) & 0x7F800000) == 0x7F800000
+      || (LODWORD(v14[112]) & 0x7F800000) == 0x7F800000
+      || (LODWORD(v14[113]) & 0x7F800000) == 0x7F800000
+      || (LODWORD(v14[114]) & 0x7F800000) == 0x7F800000 )
     {
       G4C_6b51a0((int)a1);
     }
@@ -77141,9 +77141,9 @@ LABEL_62:
       {
         if ( *((_BYTE *)v2 + 73) != 0 )
         {
-          v258[0] = (unsigned int)v2[29];
-          v258[1] = (unsigned int)v2[30];
-          v258[2] = (unsigned int)v2[31];
+          v258[0] = LODWORD(v2[29]);
+          v258[1] = LODWORD(v2[30]);
+          v258[2] = LODWORD(v2[31]);
         }
         else
         {
@@ -120675,7 +120675,7 @@ int32_t g4r_9f7790(float * g4p_arg0, int32_t g4p_a2)
   v111 = a2;
   if ( (unsigned __int8)G4C_5ec9b0(arg0) != 0 )
     goto LABEL_52;
-  if ( ((_BYTE)v2[469] & 2) != 0 )
+  if ( (LOBYTE(v2[469]) & 2) != 0 )
     goto LABEL_52;
   v3 = *((_DWORD **)v2 + 459);
   if ( v3 == ((uint8_t *)0x0ul) )

@@ -15121,7 +15121,7 @@ LABEL_20:
     *((_DWORD *)v19 + 3) = v18;
     *((_DWORD *)v19 + 4) = v135;
     *((float *)v19 + 5) = v136;
-    v12 = ((_DWORD)v11[3] & 0x3F8) == 0;
+    v12 = (LODWORD(v11[3]) & 0x3F8) == 0;
     *((_DWORD *)v11 + 10) = v16;
     if ( v12 )
     {
@@ -15194,7 +15194,7 @@ LABEL_18:
   *(__m128i *)v110 = g4r_mk128i_ones();
   do
   {
-    if ( *(_BYTE *)v37 != 0 && (((_DWORD)v37[3] & 0x3F8) != 0 || fabs(*(float *)&v140[44 * v35 + 4]) < 0.3f) )
+    if ( *(_BYTE *)v37 != 0 && ((LODWORD(v37[3]) & 0x3F8) != 0 || fabs(*(float *)&v140[44 * v35 + 4]) < 0.3f) )
     {
       v38 = v34;
       while ( v37[2] > *(float *)&v110[4 * v38 - 16] )
@@ -83981,10 +83981,10 @@ int32_t g4r_181bca0(int32_t g4p_a1, float * g4p_a2, uint32_t * g4p_a3, uint32_t 
   v14 = a2[9];
   v15 = a2[10];
   v16 = a2[11];
-  _FFFFFFF0[0] = (unsigned int)a2[12];
-  _FFFFFFF0[1] = (unsigned int)a2[13];
-  _FFFFFFF0[2] = (unsigned int)a2[14];
-  _FFFFFFF0[3] = (unsigned int)a2[15];
+  _FFFFFFF0[0] = LODWORD(a2[12]);
+  _FFFFFFF0[1] = LODWORD(a2[13]);
+  _FFFFFFF0[2] = LODWORD(a2[14]);
+  _FFFFFFF0[3] = LODWORD(a2[15]);
   if ( a5 != ((uint8_t *)0x0ul) )
   {
     v6 = *a5;

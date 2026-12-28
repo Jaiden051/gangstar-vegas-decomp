@@ -159795,9 +159795,9 @@ LABEL_4:
         }
 LABEL_9:
         v37 = *(_DWORD **)v12;
-        v69[0] = (unsigned int)v12[4];
-        v69[1] = (unsigned int)v12[5];
-        v69[2] = (unsigned int)v12[6];
+        v69[0] = LODWORD(v12[4]);
+        v69[1] = LODWORD(v12[5]);
+        v69[2] = LODWORD(v12[6]);
         result = *((_DWORD **)v12 + 7);
         v69[3] = (unsigned int)result;
         v38 = v37[8];
@@ -300948,7 +300948,7 @@ LABEL_151:
             v158 = ((uint8_t *)0x0ul);
             do
             {
-              if ( ((_DWORD)v9[5] & 0xFFFFFFFC) == 0 )
+              if ( (LODWORD(v9[5]) & 0xFFFFFFFC) == 0 )
               {
                 v132 = &v153[(9 >> (((2 * (_BYTE)v158)) & 31)) & 3];
                 v14 = v132[5];

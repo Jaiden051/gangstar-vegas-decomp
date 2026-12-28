@@ -38405,7 +38405,7 @@ LABEL_57:
               (float *)&(&v417)[4 * *((unsigned __int8 *)v391 + 3)],
               1.0,
               *v390);
-            v450[0] = (unsigned int)v353[3];
+            v450[0] = LODWORD(v353[3]);
             v450[1] = (unsigned int)v389;
             v79 = (unsigned int *)v390[1];
             v80 = *v79;
@@ -38504,7 +38504,7 @@ LABEL_57:
                   &v405,
                   1.0,
                   *v390);
-                v449[0] = (unsigned int)v247[3];
+                v449[0] = LODWORD(v247[3]);
                 *((_DWORD *)v247 + 13) = i;
                 v248 = (unsigned int *)&v390[1][4 * i];
                 v249 = v248[1];
@@ -39218,18 +39218,18 @@ LABEL_68:
           v451[23] = (unsigned int)G4V_179bf50;
           v133 = *((float *)v391 + 8);
           qmemcpy(v451, v389, 36);
-          v451[10] = (unsigned int)v389[10];
-          v451[12] = (unsigned int)v389[12];
-          v451[13] = (unsigned int)v389[13];
-          v451[14] = (unsigned int)v389[14];
+          v451[10] = LODWORD(v389[10]);
+          v451[12] = LODWORD(v389[12]);
+          v451[13] = LODWORD(v389[13]);
+          v451[14] = LODWORD(v389[14]);
           v134 = *((_DWORD *)v389 + 18);
-          v451[15] = (unsigned int)v389[15];
+          v451[15] = LODWORD(v389[15]);
           v451[18] = v134;
           v135 = v389[9];
-          v451[19] = (unsigned int)v389[19];
-          v451[20] = (unsigned int)v389[20];
-          v451[21] = (unsigned int)v389[21];
-          v451[22] = (unsigned int)v389[22];
+          v451[19] = LODWORD(v389[19]);
+          v451[20] = LODWORD(v389[20]);
+          v451[21] = LODWORD(v389[21]);
+          v451[22] = LODWORD(v389[22]);
           v136 = *((_DWORD *)v389 + 23);
           *(float *)&v451[9] = v135 * v133;
           v451[23] = v136;
@@ -52856,11 +52856,11 @@ uint32_t * g4r_1610410(uint32_t * g4p_a1, int32_t g4p_a2, float * g4p_a3, int32_
     v16[0] = a4;
     _FFFFFFD0[0] = (unsigned int)v16;
     _FFFFFFD0[4] = *(unsigned int *)a3;
-    _FFFFFFD0[5] = (unsigned int)a3[1];
-    _FFFFFFD0[6] = (unsigned int)a3[2];
-    _FFFFFFD0[7] = (unsigned int)a3[3];
-    _FFFFFFD0[8] = (unsigned int)a3[4];
-    _FFFFFFD0[9] = (unsigned int)a3[5];
+    _FFFFFFD0[5] = LODWORD(a3[1]);
+    _FFFFFFD0[6] = LODWORD(a3[2]);
+    _FFFFFFD0[7] = LODWORD(a3[3]);
+    _FFFFFFD0[8] = LODWORD(a3[4]);
+    _FFFFFFD0[9] = LODWORD(a3[5]);
     v5 = *((_DWORD *)a3 + 6);
     v6 = *((_DWORD *)a3 + 7);
     *a1 = 0;
@@ -62396,7 +62396,7 @@ LABEL_4:
   }
 LABEL_13:
   _FFFFFFD8[1] = (unsigned int)a5;
-  _FFFFFFD8[0] = (unsigned int)a2[1];
+  _FFFFFFD8[0] = LODWORD(a2[1]);
   v62 = G4C_16ca340(
           (int)a3,
           *(_DWORD *)a2,
@@ -64466,9 +64466,9 @@ int32_t g4r_17c2b30(float * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_
   v73 = a4;
   G4R_SET16(*(_OWORD *)v11, *(unsigned int *)(a2 + 16));
   *(float *)v11 = *(float *)v11 - *(float *)a2;
-  v60[1] = (unsigned int)a1[25];
+  v60[1] = LODWORD(a1[25]);
   *(float *)&v60[7] = G4D_20c89bc * v5;
-  v60[2] = (unsigned int)a1[26];
+  v60[2] = LODWORD(a1[26]);
   v12 = *((_DWORD *)a1 + 27);
   v70 = a1;
   *(float *)&v60[5] = G4D_20c89b4 * v6;
@@ -141411,7 +141411,7 @@ float * g4r_16b1140(uint32_t * g4p_a1, int32_t * g4p_a3)
     while ( 1 )
     {
       result = (float *)(a1[40] + 16 * v5);
-      if ( ((_BYTE)result[3] & 1) == 0 )
+      if ( (LOBYTE(result[3]) & 1) == 0 )
         break;
       if ( ++v5 >= v4 )
         return result;
@@ -173697,9 +173697,9 @@ LABEL_7:
   v88 = v58[6];
   v89 = v58[7];
   _FFFFFFD0[0] = *(unsigned int *)v58;
-  _FFFFFFD0[1] = (unsigned int)v58[1];
-  _FFFFFFD0[2] = (unsigned int)v58[2];
-  _FFFFFFD0[3] = (unsigned int)v58[3];
+  _FFFFFFD0[1] = LODWORD(v58[1]);
+  _FFFFFFD0[2] = LODWORD(v58[2]);
+  _FFFFFFD0[3] = LODWORD(v58[3]);
   v57 = (*(int (__cdecl **)(int, int, int, int, int, int, int, int))(*(_DWORD *)v56 + 60))(
           v56,
           (int)&v85,
@@ -177958,13 +177958,13 @@ int32_t g4r_1806ea0(int32_t g4p_a1, float * g4p_a2, int32_t g4p_a3, int32_t g4p_
     v13[0] = *(_DWORD *)(a1 + 12 * (v12 == 4) + 192);
     _FFFFFFD0[0] = (unsigned int)v13;
     _FFFFFFD0[4] = *(unsigned int *)a2;
-    _FFFFFFD0[5] = (unsigned int)a2[1];
-    _FFFFFFD0[6] = (unsigned int)a2[2];
-    _FFFFFFD0[7] = (unsigned int)a2[3];
-    _FFFFFFD0[8] = (unsigned int)a2[4];
-    _FFFFFFD0[9] = (unsigned int)a2[5];
-    _FFFFFFD0[10] = (unsigned int)a2[6];
-    _FFFFFFD0[11] = (unsigned int)a2[7];
+    _FFFFFFD0[5] = LODWORD(a2[1]);
+    _FFFFFFD0[6] = LODWORD(a2[2]);
+    _FFFFFFD0[7] = LODWORD(a2[3]);
+    _FFFFFFD0[8] = LODWORD(a2[4]);
+    _FFFFFFD0[9] = LODWORD(a2[5]);
+    _FFFFFFD0[10] = LODWORD(a2[6]);
+    _FFFFFFD0[11] = LODWORD(a2[7]);
     v4 = (unsigned int *)*address;
     v5 = *(_DWORD *)(*address + 12);
     if ( *(int *)(*address + 8) > 255 && v5 + 256 <= v4[4] )
@@ -201701,13 +201701,13 @@ int32_t g4r_1606910(int32_t g4p_a1, float * g4p_a2, int32_t g4p_a3)
   v14 = a3;
   _FFFFFFD0[0] = (unsigned int)&v14;
   _FFFFFFD0[4] = *(unsigned int *)a2;
-  _FFFFFFD0[5] = (unsigned int)a2[1];
-  _FFFFFFD0[6] = (unsigned int)a2[2];
-  _FFFFFFD0[7] = (unsigned int)a2[3];
-  _FFFFFFD0[8] = (unsigned int)a2[4];
-  _FFFFFFD0[9] = (unsigned int)a2[5];
+  _FFFFFFD0[5] = LODWORD(a2[1]);
+  _FFFFFFD0[6] = LODWORD(a2[2]);
+  _FFFFFFD0[7] = LODWORD(a2[3]);
+  _FFFFFFD0[8] = LODWORD(a2[4]);
+  _FFFFFFD0[9] = LODWORD(a2[5]);
   v4 = *((_DWORD *)a2 + 7);
-  _FFFFFFD0[10] = (unsigned int)a2[6];
+  _FFFFFFD0[10] = LODWORD(a2[6]);
   _FFFFFFD0[11] = v4;
   address = G4C_195fcc0(G4D_20c6d48);
   v6 = (unsigned int *)*address;
@@ -202638,13 +202638,13 @@ int32_t g4r_160ff40(int32_t g4p_a1, float * g4p_a2, int32_t g4p_a3)
   v14 = a3;
   _FFFFFFD0[0] = (unsigned int)&v14;
   _FFFFFFD0[4] = *(unsigned int *)a2;
-  _FFFFFFD0[5] = (unsigned int)a2[1];
-  _FFFFFFD0[6] = (unsigned int)a2[2];
-  _FFFFFFD0[7] = (unsigned int)a2[3];
-  _FFFFFFD0[8] = (unsigned int)a2[4];
-  _FFFFFFD0[9] = (unsigned int)a2[5];
+  _FFFFFFD0[5] = LODWORD(a2[1]);
+  _FFFFFFD0[6] = LODWORD(a2[2]);
+  _FFFFFFD0[7] = LODWORD(a2[3]);
+  _FFFFFFD0[8] = LODWORD(a2[4]);
+  _FFFFFFD0[9] = LODWORD(a2[5]);
   v4 = *((_DWORD *)a2 + 7);
-  _FFFFFFD0[10] = (unsigned int)a2[6];
+  _FFFFFFD0[10] = LODWORD(a2[6]);
   _FFFFFFD0[11] = v4;
   address = G4C_195fcc0(G4D_20c6d48);
   v6 = (unsigned int *)*address;
@@ -217468,7 +217468,7 @@ uint8_t * g4r_17c2250(uint8_t * g4p_a1, float * g4p_a2, int32_t g4p_a3, float * 
   *(float *)v90 = v9;
   *(float *)&v90[6] = G4D_20c89b8 * v5;
   G4R_SET16(*(_OWORD *)v12, *(unsigned int *)(a3 + 16));
-  v90[1] = (unsigned int)a2[25];
+  v90[1] = LODWORD(a2[25]);
   *(float *)v12 = *(float *)v12 - *(float *)a3;
   v13 = *((_DWORD *)a2 + 26);
   v100 = a2;
