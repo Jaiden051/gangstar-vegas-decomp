@@ -14883,7 +14883,7 @@ int ssl3_send_client_certificate(uint32_t *a1)
   int v5;
   int v6;
   int v7;
-  bool v8;
+  int v8;
   int v9;
   int v10;
   typedef int _g4_t_v11;
@@ -14935,13 +14935,13 @@ LABEL_13:
         if ( v12 != nullptr && (v10 = v11, v11 != 0) )
         {
           a1[13] = 4465;
-          LOWORD(v8) = 0;
+          v8 = 0;
           if ( SSL_use_certificate(a1, v10) != 0 )
             v8 = SSL_use_PrivateKey(a1, v12) != 0;
         }
         else
         {
-          v8 = false;
+          v8 = 0;
           ERR_put_error(20, 151, 106, &unk_1B15112, 0);
         }
       }

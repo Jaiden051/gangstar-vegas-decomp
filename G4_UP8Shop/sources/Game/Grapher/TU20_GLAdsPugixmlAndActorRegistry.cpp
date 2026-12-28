@@ -39962,125 +39962,14 @@ int sub_BBF380(__m128i a1, __m128i a2, int a3, int a4, unsigned int a5, int a6, 
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_BBFAD0  (binary VA: 0xbbf9d0)
+// Function: sub_BBFAD0  (binary VA: 0xbbfad0)
 // Original: sub_BBFAD0
 // ----------------------------------------------------------------------------
+extern "C" uint32_t g4r_bbfad0(int32_t *g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4);
 unsigned int sub_BBFAD0(__m128i a1, __m128i a2, int *a3, int a4, unsigned int a5, char a6)
 {
-  int v6;
-  int v7;
-  bool v8;
-  int v9;
-  uint32_t *v10;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  uint16_t v17;
-  int v18;
-  int v19;
-  int v20;
-  uint16_t v21;
-  char v22;
-  struct {
-    int v23;
-    int v24;
-    int v25;
-    unsigned int v26;
-    unsigned int v27;
-  } _g4_rdr = {};
-  int &v23 = _g4_rdr.v23;
-  int &v24 = _g4_rdr.v24;
-  int &v25 = _g4_rdr.v25;
-  unsigned int &v26 = _g4_rdr.v26;
-  unsigned int &v27 = _g4_rdr.v27;
-  unsigned int v28;
-  int v29;
-  unsigned int v30;
-  int v31;
-  unsigned int v32;
-
-  v26 = 0;
-  v24 = a4;
-  LOBYTE(v25) = a6;
-  *a3 = 0;
-  v23 = (int)(uintptr_t)(&off_206AF80);
-  v27 = a5;
-  sub_BC2C10((int)(uintptr_t)(&v23), &v22, 1u);
-  if ( v22 != 0 )
-  {
-    v6 = sub_4EBBF0(0x3Cu, 1);
-    *(uint32_t *)v6 = 0;
-    *(uint32_t *)(v6 + 4) = 0;
-    *(uint8_t *)(v6 + 8) = 0;
-    *(uint32_t *)(v6 + 16) = -1;
-    *(uint32_t *)(v6 + 20) = 2139095039;
-    *(uint32_t *)(v6 + 24) = 2139095039;
-    *(uint32_t *)(v6 + 28) = 2139095039;
-    *(uint32_t *)(v6 + 32) = -8388609;
-    *(uint32_t *)(v6 + 36) = -8388609;
-    *(uint32_t *)(v6 + 40) = -8388609;
-    *(uint32_t *)(v6 + 48) = -1;
-    *(uint16_t *)(v6 + 54) = -1;
-    *(uint16_t *)(v6 + 56) = 0;
-    *(uint32_t *)(v6 + 44) = 1397049157;
-    *(uint32_t *)(v6 + 12) = v24;
-    sub_BBEFC0(
-      (int)(uintptr_t)(&v23),
-      v6,
-      v12,
-      v13,
-      v14,
-      v15,
-      v16,
-      v17,
-      v18,
-      v19,
-      v20,
-      v21,
-      v23,
-      v24,
-      v25,
-      v26,
-      v27,
-      v28,
-      a1,
-      v29,
-      v30,
-      a2,
-      v31,
-      v32);
-    *a3 = v6;
-  }
-  else
-  {
-    v6 = *a3;
-  }
-  v7 = a3[7];
-  dword_20C1A60 = v7;
-  if ( v6 != 0 )
-  {
-    *(uint32_t *)(v6 + 48) = v7;
-    v8 = *(uint16_t *)(v6 + 54) == 0xFFFF;
-    v9 = a3[7];
-    *(uint32_t *)(v6 + 48) = v9;
-    dword_20C1A60 = v9;
-    if ( !v8 )
-    {
-      if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-      {
-        sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-        __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-      }
-      v10 = nullptr;
-      if ( byte_20D4D84 == 0 )
-        v10 = (uint32_t *)(&unk_20D4D80);
-      sub_5DDD20(v10, v6);
-    }
-  }
-  return v26;
+  (void)a1; (void)a2;
+  return (unsigned int)g4r_bbfad0((int32_t *)a3, (int32_t)a4, (uint32_t)a5, (int32_t)(uint8_t)a6);
 }
 
 // ----------------------------------------------------------------------------

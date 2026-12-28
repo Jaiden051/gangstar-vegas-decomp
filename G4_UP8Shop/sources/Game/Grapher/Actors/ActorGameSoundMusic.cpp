@@ -147,68 +147,14 @@ int * sub_81FAD0(int a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_833C80  (binary VA: 0x0)
+// Function: sub_833C80  (binary VA: 0x833c80)
 // Original: sub_833C80
 // ----------------------------------------------------------------------------
+extern "C" void g4r_833c80(uint32_t *g4p_a1, uint32_t *g4p_a2);
 int sub_833C80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 {
-  char *v1;
-  int *v2;
-  int v4;
-  char v5;
-  char *obj;
-  uint32_t v7[4];
-  uint32_t v8[6];
-  char v9;
-  char v10;
-  int v11;
-  char v12;
-  int v13;
-  grapher::ActorBase::Self **v14;
-
-  v14 = &a1;
-
-  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  if ( byte_20D4AC4 == 0 )
-  {
-    memset(v8, 0, 12);
-    v8[3] = 1028443341;
-    v8[4] = 1065353216;
-    v8[5] = 1065353216;
-    v9 = 0;
-    v10 = 0;
-    v11 = 0;
-    v12 = 0;
-    v13 = 0;
-    v1 = (char *)v7[0];
-    v2 = (int *)(&dword_20D4AC0);
-    if ( byte_20D4AB0 == 0 )
-    {
-      obj = (char *)v7[0];
-      v4 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0);
-      v1 = obj;
-      v5 = byte_20D4AC4;
-      if ( v4 != 0 )
-      {
-        sub_ADB4E0(&dword_20D4AC0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-        __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-        v5 = byte_20D4AC4;
-        v1 = obj;
-      }
-      v2 = nullptr;
-      if ( v5 == 0 )
-        v2 = (int *)(&dword_20D4AC0);
-    }
-    sub_AC2DB0((int)(uintptr_t)(v2), 2, v1, (int)(uintptr_t)(v8));
-  }
-  return ((g4_std::string::Destroy(v7)), (int)0);
+  g4r_833c80((uint32_t *)a1, (uint32_t *)a2);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

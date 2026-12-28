@@ -1206,7 +1206,7 @@ int grapher::ActorVariable::UnSerialize(int a1, int a2)
   {
     case 0:
       G4_VCALL<void>(v2, 12, v29, 1);
-      v23 = v29[0];
+      v23 = (*(uint8_t *)v29) != 0;
       v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
       *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C448);
       grapher::HolderT_bool_id_87484c::From(v4, &v23);

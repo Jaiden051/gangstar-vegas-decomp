@@ -464,7 +464,8 @@ namespace CTimelineController {
 } } // namespace glitch::collada
 // === end [b26_collada04_r3] ===
 
-static inline void g4_CSceneNodeAnimatorBlender_Destroy(void *, int *) {}
+extern "C" void g4r_d61e70(uint32_t *g4p_this, uint32_t *g4p_a2);
+static inline void g4_CSceneNodeAnimatorBlender_Destroy(void *self, int *vtt) { g4r_d61e70((uint32_t *)self, (uint32_t *)vtt); }
 static void g4_CModularSkinnedMeshSceneNode_Destroy_d826d0(glitch::collada::CModularSkinnedMeshSceneNode::Self *self);
 static void g4_CSkinnedMeshSceneNode_dtor_d82770(glitch::collada::CSkinnedMeshSceneNode *self);
 static void g4_CSceneNodeAnimatorTrackBlender_Destroy_d82c60(glitch::collada::CSceneNodeAnimatorTrackBlender::Self *self);

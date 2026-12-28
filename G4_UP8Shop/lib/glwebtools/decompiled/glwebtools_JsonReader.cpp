@@ -969,7 +969,7 @@ int glwebtools::JsonReader::size(glwebtools::JsonReader::Self *self)
 // ----------------------------------------------------------------------------
 glwebtools::JsonReader::Self * glwebtools::JsonReader::Construct(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2)
 {
-  return (glwebtools::JsonReader::Self *)(glwebtools::Json::Value::Construct(self, a2));
+  return (glwebtools::JsonReader::Self *)(glwebtools::Json::Value::Construct((glwebtools::Json::Value::Self *)self, a2));
 }
 
 // ----------------------------------------------------------------------------

@@ -851,7 +851,7 @@ LABEL_29:
   if ( -858993459 * ((((char *)v59 - (char *)v58)) >> 2) != 0 )
   {
     JSONMessage = gaia::BaseJSONServiceResponse::GetJSONMessage(v58);
-    Json::Value::Construct((Json::Value::Self *)v65, JSONMessage);
+    Json::Value::Construct((Json::Value::Self *)v65, (const Json::Value::Self *)JSONMessage);
     if ( Json::Value::isMember((Json::Value::Self *)v65, "_account_conflicted") )
     {
       v25 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v65, (char *)("_account_conflicted"));

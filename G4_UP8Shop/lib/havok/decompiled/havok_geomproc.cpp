@@ -188,31 +188,29 @@ template <typename T> struct hkArrayBase {
 template <typename T0, typename T1, typename T2> struct hkMapBase {
   typedef hkMapBase Self;
   uint8_t opaque[64];
-  template <typename... A> static inline int reserve(A...) { return 0; }
-  template <typename... A> static inline int getWithDefault(A...) { return 0; }
-  template <typename... A> static inline int insert(A...) { return 0; }
-  template <typename... A> static inline int clearAndDeallocate(A...) { return 0; }
-  template <typename... A> static inline int findKey(A...) { return 0; }
+  template <typename A1, typename A2, typename A3> static inline int reserve(A1 a1, A2 a2, A3 a3) { return (int)(uintptr_t)hkMapBase_unsigned_long_unsigned_l_393416::reserve(g4_arg_cast<::hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3)); } // G4_PTR32
+  template <typename A1, typename A2, typename A3> static inline unsigned int getWithDefault(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(g4_arg_cast<::hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3)); }
+  template <typename A1, typename A2, typename A3, typename A4> static inline int insert(A1 a1, A2 a2, A3 a3, A4 a4) { return hkMapBase_unsigned_long_unsigned_l_393416::insert(g4_arg_cast<::hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4)); }
+  template <typename A1, typename A2> static inline int clearAndDeallocate(A1 a1, A2 a2) { return hkMapBase_unsigned_long_unsigned_l_393416::clearAndDeallocate(g4_arg_cast<::hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
+  template <typename A1, typename A2> static inline unsigned int findKey(A1 a1, A2 a2) { return hkMapBase_unsigned_long_unsigned_l_393416::findKey(g4_arg_cast<::hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<unsigned int>(a2)); }
   template <typename... A> static inline int remove(A...) { return 0; }
   static inline void Destroy() {}
 };
 
+extern "C" int32_t g4r_1663cf0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_g4x0);
 namespace hkAlgorithm {
   template <typename... A> inline int quickSortRecursive_8a99d4(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_e3cfe4(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_571191(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_f0d2a6(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_6fe92e(A...) { return 0; }
+  template <typename A1, typename A2, typename A3> inline int quickSortRecursive_e3cfe4(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_hkgpIndexedMeshDefinitio_c07736(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+  template <typename A1, typename A2, typename A3> inline int quickSortRecursive_571191(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_hkgpIndexedMeshDefinitio_8690b8(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+  template <typename A1, typename A2, typename A3> inline int quickSortRecursive_f0d2a6(A1 a1, A2 a2, A3 a3) { return (int)g4r_1663cf0(g4_arg_cast<int32_t>(a1), g4_arg_cast<int32_t>(a2), g4_arg_cast<int32_t>(a3), 0); }
+  template <typename A1, typename A2, typename A3> inline int quickSortRecursive_6fe92e(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_hkgpMesh_hkgpMeshInterna_0eec35(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   template <typename... A> inline int quickSortRecursive_67b7b5(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_f41303(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_8c20f3(A...) { return 0; }
   template <typename... A> inline int quickSortRecursive_3cd30b(A...) { return 0; }
-  template <typename... A> inline int quickSortRecursive_89cb11(A...) { return 0; }
 }
 namespace __hkMatrix4UtilAlgo {
-  template <typename... A> inline int setInverse(A...) { return 0; }
+  template <typename A1, typename A2, typename A3, typename A4> inline int *setInverse(A1 a1, A2 a2, A3 a3, A4 a4) { return hkMatrix4UtilAlgo::setInverse(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float *>(a4)); }
 }
-template <typename... A> static inline void *g4_HashTable_SingleEdge_insert(A...) { return nullptr; }
+template <typename A1, typename A2, typename A3> static inline void *g4_HashTable_SingleEdge_insert(A1 a1, A2 a2, A3 a3) { return (void *)(uintptr_t)(uint32_t)hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<uint32_t *>(a3)); } // G4_PTR32
 namespace hkgpConvexHullImpl {
   int *clearHorizon(uint32_t *a1, int *a2, int **a3, unsigned int *a4);
 }

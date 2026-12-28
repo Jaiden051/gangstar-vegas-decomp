@@ -18824,7 +18824,7 @@ uint32_t * sub_704A60(uint32_t *a1, const char **a2)
   volatile int32_t *v24;
   volatile int32_t *v25;
   int v26;
-  bool v27;
+  uint8_t v27;
   unsigned int v28;
   unsigned int v29;
   int v30;
