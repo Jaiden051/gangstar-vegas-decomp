@@ -4343,63 +4343,13 @@ int sub_71B100(uint32_t *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_71B880  (binary VA: 0x71b530)
+// Function: sub_71B880  (binary VA: 0x71b880)
 // Original: sub_71B880
 // ----------------------------------------------------------------------------
 int sub_71B880(int *a1, int a2)
 {
-  int *v2;
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  float v5;
-  float v6; // xmm6_4
-  float v7; // xmm4_4
-  float v8; // xmm2_4
-  float v9; // xmm5_4
-  float v10; // xmm3_4
-  int result;
-  float *v12;
-  float v13[3];
-  float v14[3];
-  float v15[3];
-  float v16[15];
-  int v17;
-  int **v18;
-
-  v18 = &a1;
-  v2 = a1;
-  sub_C10EE0(a1, a2);
-  (*(void (**)(float *, int *))(*v2 + 52))(v13, v2);
-  v3 = *((float *)v2 + 163) * 0.5;
-  v15[0] = 1.0;
-  v15[1] = 1.0;
-  v15[2] = 1.0;
-  v4 = 0.5 * *((float *)v2 + 164);
-  v5 = *(float *)v2;
-  v6 = v13[0] - v3;
-  v7 = v13[1];
-  v8 = *((float *)v2 + 165);
-  v9 = v13[0] + v3;
-  v10 = v13[2];
-  v2[138] = 0;
-  *((float *)v2 + 132) = v10;
-  *((float *)v2 + 139) = v3;
-  *((float *)v2 + 130) = v6;
-  *((float *)v2 + 133) = v9;
-  *((float *)v2 + 140) = v4;
-  *((float *)v2 + 135) = v10 + v8;
-  *((float *)v2 + 141) = v8;
-  *((float *)v2 + 134) = v7 + v4;
-  *((float *)v2 + 131) = v7 - v4;
-  *((float *)v2 + 136) = -v3;
-  *((float *)v2 + 137) = -v4;
-  v12 = (float *)(*(int (**)(int *))(LODWORD(v5) + 56))(v2);
-  (*(void (**)(float *, int *))(*v2 + 52))(v14, v2);
-  sub_7178C0(v16, v14, v12, v15);
-  std::memcpy(v2 + 142, v16, 60);
-  result = v17;
-  v2[157] = v17;
-  return result;
+  extern int32_t g4r_71b880(int32_t *, int32_t) __asm__("g4r_71b880");
+  return (int)g4r_71b880((int32_t *)a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -25961,99 +25911,13 @@ int sub_741D60(int a1, gameswf::ASArray::Self *a2, int a3, int a4)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7426A0  (binary VA: 0x741f80)
+// Function: sub_7426A0  (binary VA: 0x7426a0)
 // Original: sub_7426A0
 // ----------------------------------------------------------------------------
 void sub_7426A0(int a1)
 {
-  int v1;
-  int v2;
-  void *v3;
-  int *v4;
-  int v5;
-  int *v6;
-  int v7;
-  int *v8;
-  gameswf::RefCounted::Self *v9;
-  char *obj;
-  int v11;
-  char v12;
-  char v13;
-  gameswf::RefCounted::Self *v14;
-  uint8_t v15[4];
-  char *v16;
-  uint8_t v17[20];
-  uint32_t v18[15];
-
-  v18[11] = (uint32_t)(uintptr_t)(&a1);
-  v1 = a1;
-  v2 = **(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20);
-  if ( *(uint8_t *)v2 == 5 )
-  {
-    v9 = *(gameswf::RefCounted::Self **)(v2 + 4);
-    v12 = 5;
-    v13 = 0;
-    v14 = v9;
-    if ( v9 != nullptr )
-      gameswf::RefCounted::addRef(v9);
-  }
-  else
-  {
-    v12 = 5;
-    v13 = 0;
-    v14 = nullptr;
-  }
-  gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v18, (const gameswf::ASValue::Self *)&v12);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v12);
-  v11 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(v1 + 12) + 4 * (3 * *(uint32_t *)(v1 + 20) - 3)));
-  sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"_target");
-  gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v15, (const gameswf::String::Self *)v18, (gameswf::String::Self *)v17);
-  if ( v15[0] == 3 )
-  {
-    obj = v16;
-  }
-  else if ( v15[0] == 4 )
-  {
-    obj = v16;
-  }
-  else
-  {
-    obj = (char *)(&byte_20D6378);
-    if ( byte_20D6370 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6370) != 0 )
-    {
-      dword_20D6388 |= 0x7FFFFFu;
-      byte_20D6378 = 1;
-      byte_20D6379 = 0;
-      BYTE2(dword_20D6388) &= ~0x80u;
-      HIBYTE(dword_20D6388) |= 1u;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6370);
-      __cxa_atexit((void (*)(void *))((int (*)(int))sub_59CE50), &byte_20D6378, &unk_20D1280);
-    }
-  }
-  v3 = (void *)(uintptr_t)(sub_656420());
-  sub_7D8EC0(v3, obj);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v15);
-  sub_59CE50((int)(uintptr_t)(v17));
-  if ( v11 == 2 || v11 == 0 )
-  {
-    v8 = sub_59D770();
-    sub_5B7270((int)(uintptr_t)(v8));
-  }
-  v4 = (int *)dword_20D6260;
-  if ( dword_20D6264 != dword_20D6260 )
-  {
-    do
-    {
-      v5 = *v4++;
-      v6 = sub_59D770();
-      v7 = sub_5B5800((int)(uintptr_t)(v6), v5);
-      sub_92A530(v7);
-    }
-    while ( v4 != *(int **)(&reinterpret_cast<G4Elf32Sym *>(stru_1C264)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
-    v4 = (int *)dword_20D6260;
-  }
-  dword_20D6264 = (int)(uintptr_t)(v4);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v18);
+  extern void g4r_7426a0(int32_t) __asm__("g4r_7426a0");
+  g4r_7426a0((int32_t)a1);
 }
 
 // ----------------------------------------------------------------------------

@@ -22247,87 +22247,13 @@ char * sub_900B60(int a1, uint8_t a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_901500  (binary VA: 0x9010a0)
+// Function: sub_901500  (binary VA: 0x901500)
 // Original: sub_901500
 // ----------------------------------------------------------------------------
 char * sub_901500(char *a1, uint8_t a2)
 {
-  char *v2;
-  int v3;
-  volatile int32_t v4;
-  glitch::video::CMaterialVertexAttributeMap::Self *v5;
-  int v6;
-  uint32_t *v7;
-  glf::Thread::Self *v9;
-  uint32_t *v10;
-  int v11;
-  char *v12;
-  volatile int32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  glitch::video::CMaterialVertexAttributeMap::Self *v20;
-  uint32_t *v21;
-  uint32_t *v22[7];
-
-  v22[3] = (uint32_t *)(&a1);
-  v2 = a1;
-  v12 = sub_8A4A80(a1, a2);
-  sub_8E1420(&v14, v12);
-  sub_520B60(&v15, (const char **)&v14, (int)(uintptr_t)("Helis_00-node"));
-  sub_520270((int)(uintptr_t)(v2 + 2580), (int)(uintptr_t)(v15), (int)(uintptr_t)(v2));
-  sub_5EDFE0(&v15);
-  sub_5EDFE0(&v14);
-  sub_8E1420(&v16, v12);
-  sub_520B60(&v17, (const char **)&v16, (int)(uintptr_t)("Helis_01-node"));
-  sub_520270((int)(uintptr_t)(v2 + 2644), (int)(uintptr_t)(v17), (int)(uintptr_t)(v2));
-  sub_5EDFE0(&v17);
-  sub_5EDFE0(&v16);
-  if ( (uint8_t)glf::Thread::sIsMain(v9) != 0 && (v2[176] & 1) != 0 )
-    G4_VCALL<void>(v2, 460);
-  sub_8E1420(&v18, v12);
-  sub_520B60(&v19, (const char **)&v18, (int)(uintptr_t)("water_clipping-mesh"));
-  v11 = (int)(uintptr_t)(v2 + 2536);
-  sub_520270((int)(uintptr_t)(v2 + 2536), (int)(uintptr_t)(v19), (int)(uintptr_t)(v2));
-  sub_5EDFE0(&v19);
-  sub_5EDFE0(&v18);
-  if ( (uint8_t)sub_520300((int)(uintptr_t)(v2 + 2536)) != 0 && *((uint32_t *)v2 + 636) != 0 )
-  {
-    v3 = sub_520290(v11);
-    (*(void (**)(volatile int32_t **, int))(*(uint32_t *)v3 + 288))(&v13, v3);
-    v4 = *v13;
-    v20 = nullptr;
-    (*(void (**)(volatile int32_t *))(v4 + 32))(v13);
-    v5 = v20;
-    if ( v20 != nullptr && __sync_fetch_and_add((volatile int32_t *)v20, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterialVertexAttributeMap::Destroy(v5);
-      gll_operator_delete_arr((int)(uintptr_t)(v5));
-    }
-    if ( v13 != nullptr )
-      sub_5459C0(v13);
-    v6 = sub_520290(v11);
-    G4_VCALL<void>(v6, 236, 9100);
-  }
-  sub_8E1420(&v21, v12);
-  sub_520B60(v22, (const char **)&v21, (int)(uintptr_t)("dummy_p_watertrail_boat_00-node"));
-  v10 = v22[0];
-  sub_5EDFE0(v22);
-  sub_5EDFE0(&v21);
-  if ( v10 != nullptr )
-  {
-    v7 = (uint32_t *)G4_VCALL<int>(v10, 180);
-    *((uint32_t *)v2 + 1239) = *v7;
-    *((uint32_t *)v2 + 1240) = v7[1];
-    *((uint32_t *)v2 + 1241) = v7[2];
-  }
-  sub_86D100();
-  if ( (v2[176] & 1) != 0 )
-    G4_VCALL<void>(v2, 460, 1);
-  return v12;
+  extern char *g4r_901500(uint32_t **, int32_t) __asm__("g4r_901500");
+  return g4r_901500((uint32_t **)a1, (int32_t)a2);
 }
 
 
@@ -46953,41 +46879,13 @@ LABEL_7:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_958890  (binary VA: 0x940d80)
+// Function: sub_958890  (binary VA: 0x958890)
 // Original: sub_958890
 // ----------------------------------------------------------------------------
 int sub_958890(char **a1)
 {
-  char **v1;
-  int v2; // xmm4_4
-  unsigned int v3; // xmm3_4
-  int v4;
-  __m128 v5;
-  __m128 v6;
-  int v8;
-  int v9;
-  int v10;
-  float v11;
-  float v12;
-  char v13[8];
-  float v14;
-  char ***v15;
-
-  v15 = &a1;
-  v1 = a1;
-  v8 = dword_20DA1B0;
-  v2 = *(uint32_t *)(v8 + 264 * sub_5A5890(a1[269], 0xEE949914) + 84);
-  v9 = dword_20DA1B0;
-  v3 = *(uint32_t *)(v9 + 264 * sub_5A5890(v1[269], 0xEE949914) + 88);
-  v10 = dword_20DA1B0;
-  v12 = *(float *)(v10 + 264 * sub_5A5890(v1[269], 0xEE949914) + 92);
-  (*((void (**)(char *, char **))*v1 + 55))(v13, v1);
-  v4 = dword_20DA1B0;
-g4_m128_lane<int32_t>(v5, 0) = 0;
-  v6 = _mm_cmplt_ss(g4_m128_from<__m128>(LODWORD(v14)), v5);
-  v11 = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v6, G4_BITCAST<__m128>(v3)), 0) | v2 &g4_m128_lane<int32_t>(v6, 0))
-      * fminf(fmaxf(fabs(v14) / v12, 0.0), 1.0);
-  return (int)(float)((float)(int)*(float *)(v4 + 264 * sub_5A5890(v1[269], 0xEE949914) + 40) + v11);
+  extern int32_t g4r_958890(char **) __asm__("g4r_958890");
+  return (int)g4r_958890(a1);
 }
 
 // ----------------------------------------------------------------------------

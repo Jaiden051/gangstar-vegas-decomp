@@ -26028,61 +26028,14 @@ int sub_B938A0(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B939D0  (binary VA: 0xb93940)
+// Function: sub_B939D0  (binary VA: 0xb939d0)
 // Original: sub_B939D0
 // ----------------------------------------------------------------------------
 int sub_B939D0(__m128i a1, __m128i a2, __m128i a3, int *a4, int a5, int32_t *a6, char a7)
 {
-  int v7;
-  int v9;
-  uint32_t v10;
-  int v11;
-  int v12;
-  int v13;
-  uint64_t v14;
-  int32_t v15;
-  int v16;
-  int32_t v17;
-  int v18;
-  int32_t v19;
-  int v20;
-  int32_t savedregs;
-
-  v17 = *a6;
-  v16 = 0;
-  LOBYTE(v15) = a7;
-  HIDWORD(v14) = (uint32_t)(uintptr_t)(&off_206AF60);
-  v7 = *a4;
-  if ( *a4 == 0 || *(uint16_t *)(v7 + 54) == 0xFFFF )
-  {
-    BYTE3(v14) = 0;
-    sub_BC1960((char *)&v14 + 4, (char *)&v14 + 3, 1);
-  }
-  else
-  {
-    BYTE3(v14) = -1;
-    sub_BC1960((char *)&v14 + 4, (char *)&v14 + 3, 1);
-    sub_B93260(
-      (int)(uintptr_t)(&v14) + 4,
-      (int32_t **)v7,
-      v9,
-      v10,
-      v11,
-      v12,
-      v13,
-      v14,
-      v15,
-      a1,
-      v16,
-      v17,
-      a2,
-      v18,
-      v19,
-      a3,
-      v20,
-      savedregs);
-  }
-  return v16;
+  (void)a1; (void)a2; (void)a3;
+  extern int32_t g4r_b939d0(int32_t *, int32_t, int32_t *, int32_t) __asm__("g4r_b939d0");
+  return (int)g4r_b939d0((int32_t *)a4, (int32_t)a5, (int32_t *)a6, (int32_t)(uint8_t)a7);
 }
 
 // ----------------------------------------------------------------------------
