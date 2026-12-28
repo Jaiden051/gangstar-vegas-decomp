@@ -6461,7 +6461,7 @@ extern char g4rx_16e8a10[] __asm__("g4r_16e8a10");
 extern char g4rx_16ef730[] __asm__("g4r_16ef730");
 #define G4C_16ef730 ((int32_t (*)(int32_t, char, int32_t))((void *)g4rx_16ef730))
 extern char g4rx_16f6f80[] __asm__("g4r_16f6f80");
-static inline uint64_t g4fix_16f6f80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9) { return ((uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))((void *)g4rx_16f6f80))(a4, a5, a6, a7, a8); }
+static inline uint64_t g4fix_16f6f80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9) { return ((uint64_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))((void *)g4rx_16f6f80))(a4, a5, a6, a7, a8, a9); }
 #define G4C_16f6f80 ((int32_t (*)(float, float, float, float, int32_t *, float, float, float, int32_t *, int32_t))((void *)g4fix_16f6f80))
 extern char g4rx_16fa850[] __asm__("g4r_16fa850");
 #define G4C_16fa850 ((int32_t * (*)(int32_t *, int32_t *, float *))((void *)g4rx_16fa850))

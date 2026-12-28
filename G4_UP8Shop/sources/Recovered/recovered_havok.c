@@ -167607,7 +167607,7 @@ int32_t g4r_1785180(uint32_t * g4p_this, uint32_t * g4p_a2)
   (*(void (__cdecl **)(int))(*a2 + 32))((int)a2);
   address = G4C_195fcc0(G4D_20c7054);
   v4 = *address;
-  v14 = (char)address;
+  v15 = (int32_t *)address;
   v5 = *(_DWORD **)(*address + 4);
   if ( (unsigned int)v5 < *(_DWORD *)(*address + 12) )
   {
@@ -167620,7 +167620,7 @@ int32_t g4r_1785180(uint32_t * g4p_this, uint32_t * g4p_a2)
     this,
     a2,
     34,
-    v14,
+    (char)(uintptr_t)v15,
     *(_OWORD *)v2);
   v7 = *(_DWORD *)(*(this + 12) + 28);
   if ( v7 != 0 )

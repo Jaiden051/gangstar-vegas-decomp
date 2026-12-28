@@ -4819,6 +4819,16 @@ int sub_688A20(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
     return 0;
 }
 
+extern "C" void g4r_688820(void);
+extern "C" int g4_sub_688A00_vthunk(int a1)
+{
+  return *(uint32_t *)(a1 + 104) ? (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_688820)((uint32_t)(a1 + 100)) : 0;
+}
+extern "C" int g4_sub_688A20_vthunk(int a1)
+{
+  return *(uint32_t *)(a1 + 100) ? (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_688820)((uint32_t)(a1 + 96)) : 0;
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_688A40  (binary VA: 0x688a40)
 // Original: sub_688A40
@@ -11766,15 +11776,14 @@ char * sub_694010(long double a1, uint32_t *a2, int a3)
       hkpInertiaTensorComputer::setShapeVolumeMassProperties(
         v45,
         (const hkpShape::Self *)LODWORD(v19),
-        COERCE_FLOAT(&v44),
-        v20);
-      hkReferencedObject::lockAll(v16);
+        COERCE_FLOAT(&v44));
+      hkReferencedObject::lockAll();
       v24 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
               *(uint32_t *)(*(uint32_t *)address + 44),
               544);
       hkpRigidBody::Construct((hkpRigidBody::Self *)v24, (const hkpRigidBodyCinfo::Self *)&v44);
       sub_6B4810(v45);
-      hkReferencedObject::unlockAll(v17);
+      hkReferencedObject::unlockAll();
       hkStringPtr::opAssign((hkStringPtr::Self *)(v24 + 120), (hkString::Self *)(*(uint32_t *)(v21 + 120) & 0xFFFFFFFE));
       v29 = *(uint32_t *)(a2[46] + *(uint32_t *)(*(uint32_t *)a2[46] - 12) + 28);
       v26 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(

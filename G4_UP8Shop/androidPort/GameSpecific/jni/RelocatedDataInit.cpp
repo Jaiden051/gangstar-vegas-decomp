@@ -5929,7 +5929,7 @@ extern "C" {
   void g4_relfn_14807(void) __asm__("_ZN47hkpSymmetricAgentLinearCast_hkpMoppAgent_39c28817Destroy_ea16c8eb0EP27hkpSymmetricAgentLinearCastIN12hkpMoppAgent4SelfEE");
   void g4_relfn_14808(void) __asm__("_ZN47hkpSymmetricAgentLinearCast_hkpMoppAgent_39c28821staticGetPenetrationsEiiii");
   void g4_relfn_14809(void) __asm__("_ZN47hkpSymmetricAgentLinearCast_hkpMoppAgent_39c28822staticGetClosestPointsEiiii");
-  void g4_relfn_1481(void) __asm__("_Z10sub_688A00iiiiiiiiiii");
+  void g4_relfn_1481(void) __asm__("g4_sub_688A00_vthunk");
   void g4_relfn_14810(void) __asm__("_ZN47hkpSymmetricAgentLinearCast_hkpMoppAgent_39c28827updateShapeCollectionFilterEiiiii");
   void g4_relfn_14811(void) __asm__("_ZN47hkpSymmetricAgentLinearCast_hkpMoppAgent_39c2887DestroyEP27hkpSymmetricAgentLinearCastIN12hkpMoppAgent4SelfEE");
   void g4_relfn_14812(void) __asm__("_ZN48BasicArrayImplementation_hkDataObjectImpl_144f6417Destroy_ea18a93e0EP24BasicArrayImplementationIPN16hkDataObjectImpl4SelfEE");
@@ -5940,7 +5940,7 @@ extern "C" {
   void g4_relfn_14817(void) __asm__("_ZN48BasicArrayImplementation_hkDataObjectImpl_144f647reserveEP24BasicArrayImplementationIPN16hkDataObjectImpl4SelfEEi");
   void g4_relfn_14818(void) __asm__("_ZN48BasicArrayImplementation_hkDataObjectImpl_144f647setSizeEP24BasicArrayImplementationIPN16hkDataObjectImpl4SelfEEi");
   void g4_relfn_14819(void) __asm__("_ZN48BasicArrayImplementation_hkDataObjectImpl_144f648getClassEv");
-  void g4_relfn_1482(void) __asm__("_Z10sub_688A20iiiiiiiiiii");
+  void g4_relfn_1482(void) __asm__("g4_sub_688A20_vthunk");
   void g4_relfn_14820(void) __asm__("_ZN48BasicArrayImplementation_hkDataObjectImpl_144f648getWorldEP24BasicArrayImplementationIPN16hkDataObjectImpl4SelfEE");
   void g4_relfn_14821(void) __asm__("_ZN48hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e2717Destroy_ea1640760EP16hkgpAbstractMeshIN26hkgpIndexedMeshDefinitions4EdgeENS1_6VertexENS1_8TriangleEN24hkContainerHeapAllocator4SelfEE");
   void g4_relfn_14822(void) __asm__("_ZN48hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e275resetEP16hkgpAbstractMeshIN26hkgpIndexedMeshDefinitions4EdgeENS1_6VertexENS1_8TriangleEN24hkContainerHeapAllocator4SelfEE");
