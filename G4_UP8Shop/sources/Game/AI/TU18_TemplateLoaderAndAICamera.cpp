@@ -51577,7 +51577,7 @@ LABEL_9:
     v153[1] = (uint32_t)(uintptr_t)(v16);
     v72 = v16;
     sub_A38EB0(&v134, v152, v153, (int)(uintptr_t)(&v154));
-    *((uint64_t *)v5 + 1) = (uint64_t)(uintptr_t)(v135);
+    *((uint64_t *)v5 + 1) = (uint64_t)(v135);
     v5[4] = DWORD2(v135);
     v151[0] = v9;
     v5[5] = HIDWORD(v135);

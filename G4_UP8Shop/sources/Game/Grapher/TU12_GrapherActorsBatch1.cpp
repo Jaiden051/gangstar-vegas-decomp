@@ -7202,7 +7202,7 @@ int sub_82CB90(int a1, unsigned int a2, int a3, int a4, uint8_t a5)
       {
         if ( (v6 & 0x40000) != 0 )
         {
-          v42 = (unsigned int)(uintptr_t)(&stru_40004);
+          v42 = 0x40004u;
           v32 = (int *)g4_std::map_unsigned_int_vector_HudE_f18177::opIndex(
                          (std::map<unsigned int,std::vector<HudElement *, GameAllocator<HudElement *>>> *)(a1 + 16),
                          &v42);
@@ -7224,7 +7224,7 @@ int sub_82CB90(int a1, unsigned int a2, int a3, int a4, uint8_t a5)
         }
         if ( (v6 & 0x20000) != 0 )
         {
-          v43 = (unsigned int)(uintptr_t)(&stru_20004);
+          v43 = 0x20004u;
           v29 = (int *)g4_std::map_unsigned_int_vector_HudE_f18177::opIndex(
                          (std::map<unsigned int,std::vector<HudElement *, GameAllocator<HudElement *>>> *)(a1 + 16),
                          &v43);

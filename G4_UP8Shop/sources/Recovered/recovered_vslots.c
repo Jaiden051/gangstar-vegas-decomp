@@ -128607,7 +128607,7 @@ int32_t g4r_10d1fb0(uint32_t * g4p_this)
     v49[4] = 1065353216;
     *(float *)v1 = (float)-v45;
     v6 = v43 / v44;
-    v47 = (float)-*(this + 9);
+    v47 = (float)-(int32_t)*(this + 9);
     if ( v47 >= -3.4028235e38f )
     {
       LODWORD(v46) = LODWORD(v47) & _mm_cmple_ss(g4r_to128(LODWORD(v47)), *(__m128 *)&G4D_1c7b5e0).m128_u32[0];
@@ -128634,7 +128634,7 @@ int32_t g4r_10d1fb0(uint32_t * g4p_this)
     v49[0] = 1065353216;
     v49[4] = 1065353216;
     *(float *)v1 = (float)-v8;
-    *(float *)v2 = (float)-*(this + 10);
+    *(float *)v2 = (float)-(int32_t)*(this + 10);
     v9 = v5 / v7;
     if ( *(float *)v2 >= -3.4028235e38f )
     {

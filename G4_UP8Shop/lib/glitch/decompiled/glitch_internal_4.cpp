@@ -13400,7 +13400,7 @@ unsigned int * sub_F24C20(int *a1, char *a2, unsigned int a3, unsigned int *a4)
           goto LABEL_71;
         *(uint64_t *)&v24 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v46), _mm_cvtsi32_si128(v7)), 0);
         v23 = 0;
-        *((uint64_t *)&v24 + 1) = (uint64_t)(uintptr_t)(v24);
+        *((uint64_t *)&v24 + 1) = (uint64_t)(v24);
         do
         {
           v25 = v23++;
@@ -13470,7 +13470,7 @@ LABEL_71:
           goto LABEL_72;
         v15 = 0;
         *(uint64_t *)&v16 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v46), _mm_cvtsi32_si128(v7)), 0);
-        *((uint64_t *)&v16 + 1) = (uint64_t)(uintptr_t)(v16);
+        *((uint64_t *)&v16 + 1) = (uint64_t)(v16);
         do
         {
           v17 = v15++;
@@ -14205,7 +14205,7 @@ unsigned int * sub_F257E0(int *a1, char *a2, unsigned int a3, unsigned int *a4)
           goto LABEL_71;
         *(uint64_t *)&v24 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v46), _mm_cvtsi32_si128(v7)), 0);
         v23 = 0;
-        *((uint64_t *)&v24 + 1) = (uint64_t)(uintptr_t)(v24);
+        *((uint64_t *)&v24 + 1) = (uint64_t)(v24);
         do
         {
           v25 = v23++;
@@ -14275,7 +14275,7 @@ LABEL_71:
           goto LABEL_72;
         v15 = 0;
         *(uint64_t *)&v16 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v46), _mm_cvtsi32_si128(v7)), 0);
-        *((uint64_t *)&v16 + 1) = (uint64_t)(uintptr_t)(v16);
+        *((uint64_t *)&v16 + 1) = (uint64_t)(v16);
         do
         {
           v17 = v15++;

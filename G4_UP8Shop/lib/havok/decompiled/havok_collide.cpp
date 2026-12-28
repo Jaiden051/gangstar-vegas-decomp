@@ -2099,9 +2099,9 @@ int hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(int64_t *a1, i
   *(double *)&v68[1] = v52;
   *(double *)&v68[2] = v51;
   *(double *)&v68[3] = v50;
-  v68[4] = (uint64_t)(uintptr_t)(v53);
+  v68[4] = (uint64_t)(v53);
   v68[5] = *((uint64_t *)&v54 + 1);
-  v68[6] = (uint64_t)(uintptr_t)(v54);
+  v68[6] = (uint64_t)(v54);
   v68[7] = *((uint64_t *)&v53 + 1);
   v63[0] = v55;
   v63[1] = v58;
@@ -2128,7 +2128,7 @@ int hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(int64_t *a1, i
   *(double *)&v72[3] = v51;
   *(g4_int128_t *)&v72[4] = v53;
   v73 = *((uint64_t *)&v54 + 1);
-  v74 = (int64_t)(uintptr_t)(v54);
+  v74 = (int64_t)(v54);
   v63[0] = v55;
   v63[1] = v56;
   v63[2] = v58;
@@ -26614,19 +26614,19 @@ int * hkcdPlanarGeometryPredicates::approximateEdgeDirection(int a1, int a2, int
       }
       while ( (v33 | v34) != 0 );
       hkSimdInt_128_cf2f01::setShiftLeft((hkSimdInt<128> *)&v83, (const hkSimdInt<128> *)v84, v54);
-      v35 = (int64_t)(uintptr_t)(v79);
+      v35 = (int64_t)(v79);
       v105 = *((uint64_t *)&v79 + 1);
     }
     else
     {
       v83 = v78;
-      v35 = (int64_t)(uintptr_t)(v79);
+      v35 = (int64_t)(v79);
       LODWORD(v105) = DWORD2(v79);
     }
   }
   else
   {
-    v35 = (int64_t)(uintptr_t)(v79);
+    v35 = (int64_t)(v79);
     v105 = *((uint64_t *)&v79 + 1);
     v83 = v79;
   }

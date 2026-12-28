@@ -36928,7 +36928,7 @@ LABEL_19:
       v50 = v42;
       sub_4F2650(&v51, (uint32_t *)(a1 + 112), (int *)&v48);
       v45 = DWORD2(v51);
-      v11 = (int64_t)(uintptr_t)(v51);
+      v11 = (int64_t)(v51);
       v42 = HIDWORD(v51);
       v5 = a2[2];
       v44 = *(uint32_t *)(a1 + 136);

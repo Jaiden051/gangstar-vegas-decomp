@@ -19760,7 +19760,7 @@ uint32_t ** sub_B837D0(int a1, uint32_t **a2, int a3, int a4, int *a5, int *a6, 
         ++v12;
         *(*a2)++ += ((int32_t)(*(int16_t *)(a3 + 2 * (*a6 >> 14))
                     + (((*(int16_t *)(a3 + 2 * (*a6 >> 14) + 2) - *(int16_t *)(a3 + 2 * (*a6 >> 14))) * (*a6 & 0x3FFF)) >> 14))
-                   * HIDWORD(v15)) >> 14;
+                   * SHIDWORD(v15)) >> 14;
         *a6 += a7;
         if ( v12 >= (int32_t)*(uint32_t *)(a4 + 8) )
           break;

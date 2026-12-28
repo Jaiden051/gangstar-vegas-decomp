@@ -48102,7 +48102,7 @@ LABEL_10:
       v44 = 0;
       *(uint64_t *)&v45 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v51), _mm_cvtsi32_si128(v43)), 0);
       v61 = v5;
-      *((uint64_t *)&v45 + 1) = (uint64_t)(uintptr_t)(v45);
+      *((uint64_t *)&v45 + 1) = (uint64_t)(v45);
       do
       {
         v46 = v44++;
@@ -48175,7 +48175,7 @@ LABEL_67:
         goto LABEL_47;
       *(uint64_t *)&v34 =g4_m128_lane<uint64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v51), _mm_cvtsi32_si128(v24)), 0);
       v33 = 0;
-      *((uint64_t *)&v34 + 1) = (uint64_t)(uintptr_t)(v34);
+      *((uint64_t *)&v34 + 1) = (uint64_t)(v34);
       do
       {
         v35 = v33++;

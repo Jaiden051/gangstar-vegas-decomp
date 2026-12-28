@@ -486315,7 +486315,7 @@ void g4r_82fb50(int32_t g4p_a1)
     *v70 = &G4D_205c148;
     v70[26] = *(_DWORD *)G4D_1c8e22c;
     *((_BYTE *)v70 + 101) = 0;
-    G4C_82cb90(a1, 0x23u, (int)v70, (int)"_ZN3glf7Console28FileLoggerSetManualTimestampEb", 1u);
+    G4C_82cb90(a1, 0x23u, (int)v70, 0x104002, 1u);
     v71 = (_DWORD *)G4C_4ebbf0(0x6Cu, 1);
     G4C_7fc920(
       (int)v71,
@@ -486329,7 +486329,7 @@ void g4r_82fb50(int32_t g4p_a1)
     v71[1] = G4D_205c1b4;
     v71[26] = *(_DWORD *)G4D_1c8e22c;
     *((_BYTE *)v71 + 101) = 1;
-    G4C_82cb90(a1, 0x24u, (int)v71, (int)"_ZN3glf7Console28FileLoggerSetManualTimestampEb", 1u);
+    G4C_82cb90(a1, 0x24u, (int)v71, 0x104002, 1u);
     v41 = (_DWORD *)G4C_4ebbf0(0x70u, 1);
     G4C_801520(v41, *(_DWORD *)(a1 + 64), G4D_1b2af7b);
     G4C_82cb90(a1, 0x25u, (int)v41, 917551, 0);

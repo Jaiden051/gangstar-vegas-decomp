@@ -497,74 +497,18 @@ gameswf::Root::Self * gameswf::Root::screenToLogical(gameswf::Root::Self *self, 
 }
 
 // ----------------------------------------------------------------------------
-// Function: gameswf::Root::setDisplayBounds  (binary VA: 0x10d26f0)
+// Function: gameswf::Root::setDisplayBounds  (binary VA: 0x10d3200 -> 0x10d26f0)
 // Original: gameswf::Root::setDisplayBounds
 // ----------------------------------------------------------------------------
-static int g4_root_setDisplayBounds_4(gameswf::Root::Self *self, int x, int y, int w, int h)
-{
-  if ( !self )
-    return 0;
-  float *mdef = *((float **)self + 3);
-  float mx0 = mdef ? mdef[40] : 0.0f;
-  float mx1 = mdef ? mdef[41] : 1024.0f;
-  float my0 = mdef ? mdef[42] : 0.0f;
-  float my1 = mdef ? mdef[43] : 768.0f;
-  float mw = mx1 - mx0;
-  float mh = my1 - my0;
-  if ( mw <= 0.0f ) mw = 1024.0f;
-  if ( mh <= 0.0f ) mh = 768.0f;
-  if ( w <= 0 ) w = 1;
-  if ( h <= 0 ) h = 1;
-
-  int scaleMode = *((int *)self + 37);
-  int bx = x, by = y, bw = w, bh = h;
-  float sx = (float)w / mw;
-  float sy = (float)h / mh;
-  if ( scaleMode == 0 ) { // SHOW_ALL
-    float s = (sx < sy) ? sx : sy;
-    bw = (int)(mw * s + 0.5f);
-    bh = (int)(mh * s + 0.5f);
-    bx = x + (w - bw) / 2;
-    by = y + (h - bh) / 2;
-  } else if ( scaleMode == 2 ) { // NO_BORDER
-    float s = (sx > sy) ? sx : sy;
-    bw = (int)(mw * s + 0.5f);
-    bh = (int)(mh * s + 0.5f);
-    bx = x + (w - bw) / 2;
-    by = y + (h - bh) / 2;
-  } else if ( scaleMode == 3 ) { // NO_SCALE
-    bw = (int)(mw + 0.5f);
-    bh = (int)(mh + 0.5f);
-    bx = x + (w - bw) / 2;
-    by = y + (h - bh) / 2;
-  }
-  if ( bw <= 0 ) bw = 1;
-  if ( bh <= 0 ) bh = 1;
-
-  *((int *)self + 9) = bx;
-  *((int *)self + 10) = by;
-  *((int *)self + 11) = bw;
-  *((int *)self + 12) = bh;
-  float psx = (float)bw / mw;
-  float psy = (float)bh / mh;
-  *((float *)self + 13) = (psx > psy) ? psx : psy;
-
-  float inv_sx = mw / (float)bw;
-  float inv_sy = mh / (float)bh;
-  *((float *)self + 25) = inv_sx;
-  *((float *)self + 26) = 0.0f;
-  *((float *)self + 27) = mx0 - (float)bx * inv_sx;
-  *((float *)self + 28) = 0.0f;
-  *((float *)self + 29) = inv_sy;
-  *((float *)self + 30) = my0 - (float)by * inv_sy;
-  gameswf::Matrix::setInverse((gameswf::Matrix::Self *)((char *)self + 124), (const gameswf::Matrix::Self *)((char *)self + 100));
-  return 0;
-}
-
 int gameswf::Root::setDisplayBounds(gameswf::Root::Self *a1, int a2, int a3, int a4, int a5, int a6)
 {
   *((uint32_t *)a1 + 37) = a6;
-  return g4_root_setDisplayBounds_4(a1, a2, a3, a4, a5);
+  return (int)reinterpret_cast<int32_t (*)(uint32_t, uint32_t, uint32_t, int32_t, int32_t)>(&g4r_10d26f0)(
+    (uint32_t)(uintptr_t)a1,
+    (uint32_t)a2,
+    (uint32_t)a3,
+    (int32_t)a4,
+    (int32_t)a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -574,12 +518,12 @@ int gameswf::Root::setDisplayBounds(gameswf::Root::Self *a1, int a2, int a3, int
 int gameswf::Root::setAlignMode(gameswf::Root::Self *a1, int a2)
 {
   *((uint32_t *)a1 + 38) = a2;
-  return g4_root_setDisplayBounds_4(
-           a1,
-           *((uint32_t *)a1 + 9),
-           *((uint32_t *)a1 + 10),
-           *((uint32_t *)a1 + 11),
-           *((uint32_t *)a1 + 12));
+  return (int)reinterpret_cast<int32_t (*)(uint32_t, uint32_t, uint32_t, int32_t, int32_t)>(&g4r_10d26f0)(
+    (uint32_t)(uintptr_t)a1,
+    *((uint32_t *)a1 + 9),
+    *((uint32_t *)a1 + 10),
+    *((int32_t *)a1 + 11),
+    *((int32_t *)a1 + 12));
 }
 
 // ----------------------------------------------------------------------------

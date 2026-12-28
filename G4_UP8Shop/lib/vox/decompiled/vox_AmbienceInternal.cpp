@@ -699,8 +699,8 @@ int vox::AmbienceInternal::Update(long double a1, vox::AmbienceInternal::Self *s
   vox::Mutex::Lock((vox::AmbienceInternal::Self *)((char *)self + 80));
   if ( *((uint8_t *)self + 28) != 0 && *((uint32_t *)self + 8) == 1 )
   {
-    GetTime();
-    if ( (double)a1 - *(double *)((char *)self + 52) > *((float *)self + 17) )
+    double now = (double)GetTime();
+    if ( now - *(double *)((char *)self + 52) > *((float *)self + 17) )
     {
       src = (const char *)vox::AmbienceInternal::GetRandomLabel(self);
       if ( src != nullptr )
@@ -720,7 +720,7 @@ int vox::AmbienceInternal::Update(long double a1, vox::AmbienceInternal::Self *s
           *((uint8_t *)self + 37),
           *((uint32_t *)self + 19));
         vox::AmbienceInternal::SetNextTriggerTimeInterval((char **)self);
-        *(double *)((char *)self + 52) = a1;
+        *(double *)((char *)self + 52) = now;
       }
     }
   }

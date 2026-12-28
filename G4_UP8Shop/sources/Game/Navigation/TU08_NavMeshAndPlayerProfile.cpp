@@ -20320,7 +20320,8 @@ int sub_7062E0(int a1)
   *(float *)v21 = v4 - 1.0;
   *(float *)(v21 + 4) = v5 - 1.0;
   *(float *)(v21 + 8) = v7 + 1.0;
-  *(uint64_t *)(v21 + 12) = COERCE_UNSIGNED_INT(v6 + 1.0);
+  *(float *)(v21 + 12) = v6 + 1.0f;
+  *(uint32_t *)(v21 + 16) = 0;
   *(uint32_t *)(v21 + 20) = 0;
   *(uint32_t *)(v21 + 24) = 0;
   *(uint32_t *)(v21 + 28) = 0;

@@ -47575,12 +47575,12 @@ namespace vox {
   namespace DriverCallbackSourceInterface {
     extern float s_alteredSpeedOfSound;
     extern uintptr_t s_distanceModel;
-    extern uintptr_t s_dopplerFactor;
+    extern float s_dopplerFactor;
     extern uintptr_t s_driverCallbackPeriod;
     extern uintptr_t s_driverSampleRate;
     extern uintptr_t s_enable3dSimulation;
     extern float s_listenerParameters;
-    extern uintptr_t s_tweakParameters;
+    extern float s_tweakParameters;
     int FreeDisposableData(vox::DriverCallbackSourceInterface::Self *self, int a2, int *a3, int *a4);
     void Init(vox::DriverCallbackSourceInterface::Self *self, uint32_t *a2, const vox::DriverSourceParam::Self *a3);
     void Cleanup(vox::DriverCallbackSourceInterface::Self *self);

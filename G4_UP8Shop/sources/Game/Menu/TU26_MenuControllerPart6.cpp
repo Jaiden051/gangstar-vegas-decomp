@@ -215,7 +215,7 @@ void sub_BFF790(uint32_t *a1)
   if ( v21 == 0 )
     goto LABEL_65;
   v22 = (*(int (**)(uint32_t))(*(uint32_t *)v21 + 28))(*(uint32_t *)(v1 + 404));
-  v8 = (Elf32_Sym *)(&stru_20004);
+  v8 = (Elf32_Sym *)(uintptr_t)0x20004;
   if ( v22 == 11 )
     goto LABEL_32;
   v1 = a1[1];
@@ -238,7 +238,7 @@ LABEL_66:
       if ( (*(int (**)(uint32_t))(*(uint32_t *)v23 + 28))(*(uint32_t *)(v1 + 404)) == 8 )
       {
 LABEL_74:
-        v8 = (Elf32_Sym *)(&stru_40004);
+        v8 = (Elf32_Sym *)(uintptr_t)0x40004;
         goto LABEL_32;
       }
       v1 = a1[1];
@@ -263,7 +263,7 @@ LABEL_12:
             __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
           }
           v7 = nullptr;
-          v8 = (Elf32_Sym *)&loc_4;
+          v8 = (Elf32_Sym *)(uintptr_t)0x4;
           if ( byte_20D49A8 == 0 )
             v7 = (int *)(&dword_20D49A0);
           v9 = *(uint32_t *)(v7[3] + 176);
@@ -280,7 +280,7 @@ LABEL_12:
 LABEL_77:
                 if ( sub_8715E0(v10) == 0 )
                 {
-                  v8 = (Elf32_Sym *)(&stru_20004);
+                  v8 = (Elf32_Sym *)(uintptr_t)0x20004;
                   v27 = 1065353216;
                   v26 = 0x20000;
 LABEL_26:
@@ -313,7 +313,7 @@ LABEL_26:
               }
             }
           }
-          v8 = (Elf32_Sym *)(&stru_40004);
+          v8 = (Elf32_Sym *)(uintptr_t)0x40004;
           v27 = 0;
           v26 = 0x40000;
           goto LABEL_26;
@@ -333,13 +333,13 @@ LABEL_26:
         goto LABEL_12;
       }
 LABEL_54:
-      v8 = (Elf32_Sym *)&loc_4;
+      v8 = (Elf32_Sym *)(uintptr_t)0x4;
       goto LABEL_32;
     }
     goto LABEL_74;
   }
   v25 = (*(int (**)(uint32_t))(*(uint32_t *)v24 + 28))(*(uint32_t *)(v1 + 404));
-  v8 = (Elf32_Sym *)(&stru_7FFF4 + 12);
+  v8 = (Elf32_Sym *)(uintptr_t)0x80000;
   if ( v25 != 10 )
   {
     v1 = a1[1];

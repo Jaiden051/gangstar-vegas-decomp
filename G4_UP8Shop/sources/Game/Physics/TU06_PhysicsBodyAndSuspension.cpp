@@ -12594,7 +12594,7 @@ int sub_694EE0(int a1, float *a2, float *a3)
     (*(void (**)(uint32_t, float *, g4_int128_t *))(*(uint32_t *)v7 + 20))(*(uint32_t *)(a1 + 72), a3 + 12, &v195);
     v4 = a2;
     v8 = *(float *)(a1 + 76);
-    v97 = (int64_t)(uintptr_t)(v195);
+    v97 = (int64_t)(v195);
     v98 = *((float *)&v195 + 2);
     if ( v8 > 0.0 )
       goto LABEL_5;

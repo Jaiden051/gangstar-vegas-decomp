@@ -1955,8 +1955,8 @@ void vox::ReverbHQC::Update(vox::ReverbHQC::Self *self, const int *a2, int *s, i
       v18 = *((uint32_t *)self + 75);
       v19 = *((uint32_t *)self + 58);
       v20 = (((int32_t)(*((uint32_t *)self + 32) * *(uint32_t *)(v17 + 4 * (v16 & (v7 - *((uint32_t *)self + 10)))))) >> 14)
-          + ((*(uint32_t *)(*((uint32_t *)self + 56) + 4 * (*((uint32_t *)self + 55) & (v18 - *((uint32_t *)self + 63))))
-            * *((uint32_t *)self + 51)) >> 12);
+          + (((int32_t)(*(uint32_t *)(*((uint32_t *)self + 56) + 4 * (*((uint32_t *)self + 55) & (v18 - *((uint32_t *)self + 63))))
+            * *((uint32_t *)self + 51))) >> 12);
       v21 = v54 * *((uint32_t *)self + 32);
       v22 = v20 + (((int32_t)(*((uint32_t *)self + 67) * (*((uint32_t *)self + 71) - v20))) >> 12);
       v23 = *((uint32_t *)self + 52);

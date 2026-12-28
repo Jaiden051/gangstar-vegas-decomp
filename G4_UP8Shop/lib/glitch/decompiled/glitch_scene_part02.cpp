@@ -2891,17 +2891,17 @@ int glitch::scene::CSceneManager::drawAll(
   (*(void (**)(glitch::scene::CSceneManager::Self *, uint32_t))(*(uint32_t *)self + 68))(self, *((uint32_t *)self + 4));
   if ( !a3 )
   {
-    (*(void (**)(glitch::scene::CSceneManager::Self *))(*(uint32_t *)a3 + 72))((glitch::scene::CSceneManager::Self *)(uintptr_t)(a3));
-    (*(void (**)(glitch::scene::CSceneManager::Self *, const std::vector<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, (glitch::memory::E_MEMORY_HINT)0>> *))(*(uint32_t *)a3 + 48))(
-      (glitch::scene::CSceneManager::Self *)(uintptr_t)(a3),
+    (*(void (**)(glitch::scene::CSceneManager::Self *))(*(uint32_t *)self + 72))(self);
+    (*(void (**)(glitch::scene::CSceneManager::Self *, const std::vector<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, (glitch::memory::E_MEMORY_HINT)0>> *))(*(uint32_t *)self + 48))(
+      self,
       a2);
   }
-  (*(void (**)(glitch::scene::CSceneManager::Self *))(*(uint32_t *)a3 + 84))((glitch::scene::CSceneManager::Self *)(uintptr_t)(a3));
-  result = (*(int (**)(glitch::scene::CSceneManager::Self *, uint32_t, bool))(*(uint32_t *)a3 + 76))(
-             (glitch::scene::CSceneManager::Self *)(uintptr_t)(a3),
-             *((uint32_t *)a3 + 4),
+  (*(void (**)(glitch::scene::CSceneManager::Self *))(*(uint32_t *)self + 84))(self);
+  result = (*(int (**)(glitch::scene::CSceneManager::Self *, uint32_t, bool))(*(uint32_t *)self + 76))(
+             self,
+             *((uint32_t *)self + 4),
              a4);
-  *((uint32_t *)a3 + 69) = 10;
+  *((uint32_t *)self + 69) = 10;
   return result;
 }
 

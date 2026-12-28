@@ -7352,7 +7352,7 @@ int hkSimdInt_128_cf2f01::setUnsignedDiv(hkSimdInt<128> *self, const hkSimdInt<1
   if ( (v3 | (unsigned int)v27 & v20 | v4 | HIDWORD(v27) & v16) != 0 )
   {
     v24 = *((uint64_t *)&v28 + 1);
-    v35 = (uint64_t)(uintptr_t)(v28);
+    v35 = (uint64_t)(v28);
     while ( 1 )
     {
       hkSimdInt_128_cf2f01::setShiftRight((hkSimdInt<128> *)&v31, (const hkSimdInt<128> *)&v29, v11);
@@ -7390,7 +7390,7 @@ int hkSimdInt_128_cf2f01::setUnsignedDiv(hkSimdInt<128> *self, const hkSimdInt<1
     LODWORD(v14) = (v22 + v18 < v18) + v15 + v13;
     HIDWORD(v14) = HIDWORD(v7);
     v8 = *((uint64_t *)&v28 + 1);
-    v37 = (int64_t)(uintptr_t)(v28);
+    v37 = (int64_t)(v28);
     while ( 1 )
     {
       v19 = v8 + (++v37 == 0);
@@ -7405,7 +7405,7 @@ int hkSimdInt_128_cf2f01::setUnsignedDiv(hkSimdInt<128> *self, const hkSimdInt<1
     *(uint64_t *)&v28 = v37;
     *((uint64_t *)&v28 + 1) = v19;
   }
-  *(uint64_t *)self = (uint64_t)(uintptr_t)(v28);
+  *(uint64_t *)self = (uint64_t)(v28);
   *((uint32_t *)self + 2) = DWORD2(v28);
   result = HIDWORD(v28);
   *((uint32_t *)self + 3) = HIDWORD(v28);
@@ -7651,7 +7651,7 @@ int32_t hkSimdInt_256_cd9042::computeUnsignedDivMod(hkSimdInt<256> *self, const 
     v14 = v73[2] + __PAIR64__(v12, v13) < __PAIR64__(v12, v13);
     v49 = v73[0] + v57 + (v73[3] + v56 < v56) + (v73[3] + v56 > v73[3] + v56 + v14);
     v15 = *(g4_int128_t *)v73 + v57;
-    v58 = (uint64_t)(uintptr_t)(v15);
+    v58 = (uint64_t)(v15);
 g4_m128_lane<int32_t>(v68[1], 0) = LODWORD(v73[2]) + v13;
     v44 = *((uint64_t *)&v15 + 1) + v55 + (v73[0] + v57 > v49);
     *(int64_t *)((char *)g4_m128_ptr<int64_t>(v68[1]) + 4) = __PAIR64__(v51, (v73[2] + __PAIR64__(v12, v13)) >> 32);
@@ -7802,7 +7802,7 @@ g4_m128_raw(v68[1]) = (g4_int128_t)_mm_loadh_ps(_mm_loadl_ps((const double *)&v5
       v56 = v42 + v52 + v36;
       v58 = v43 + v53 + (v58 < v52) + (v58 > v58 + v36);
       v37 = v43 + v53;
-      v57 = (uint64_t)(uintptr_t)(v37);
+      v57 = (uint64_t)(v37);
       v54 += (uint64_t)v37 > v58;
       v54 += *((uint64_t *)&v37 + 1);
       v72 = v56;

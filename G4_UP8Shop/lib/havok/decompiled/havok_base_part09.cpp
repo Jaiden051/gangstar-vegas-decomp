@@ -2460,7 +2460,7 @@ int * hkPoweredChain_ScanAndEnableMotors(uint32_t *a1, int *a2, int *a3)
     v41 = v43;
     v42 = v44;
     v43 = v45;
-    *(uint64_t *)&v44 = (uint64_t)(uintptr_t)(v46);
+    *(uint64_t *)&v44 = (uint64_t)(v46);
     v8 = a1[8] + 960 * (int16_t)((uint16_t)(uintptr_t)(result) - 1);
     *((uint64_t *)&v44 + 1) = *((uint64_t *)&v46 + 1);
     if ( result != nullptr )

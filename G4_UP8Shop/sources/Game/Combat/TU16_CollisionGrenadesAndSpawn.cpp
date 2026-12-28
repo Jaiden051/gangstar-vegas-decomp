@@ -912,7 +912,7 @@ int sub_8DBB60(int a1)
 // ----------------------------------------------------------------------------
 long double sub_8DBB90(int a1)
 {
-  G4_VCALL<void>(a1, 440, 1.0);
+  G4_VCALL<void>(a1, 440, 1.0f);
   return (float)1.0;
 }
 
@@ -47264,7 +47264,7 @@ int sub_959350(float a1, int a2, char a3)
     v48 = sub_973DD0(v54);
     v51 = *((uint32_t *)sub_5F2A60() + 4);
     v32 = sub_5F2A60();
-    sub_9CB030(v32, v51, v48, LODWORD(v47), 0, 1, 0, 1065353216);
+    sub_9CB030(v32, v51, v48, v47, 0, 1, 0, 1065353216);
     g4_std::string::Destroy(&v56);
 LABEL_21:
     v33 = *(uint32_t *)(v4 + 600);
@@ -47474,7 +47474,7 @@ int sub_9593C0(float a1, int a2, char a3)
         v35 = sub_973DD0(v38);
         v37 = *((uint32_t *)sub_5F2A60() + 4);
         v24 = sub_5F2A60();
-        sub_9CB030(v24, v37, v35, LODWORD(v34), 0, 1, 0, 1065353216);
+        sub_9CB030(v24, v37, v35, v34, 0, 1, 0, 1065353216);
         g4_std::string::Destroy(&v40);
       }
     }
@@ -48070,7 +48070,7 @@ LABEL_45:
             v27 = (char *)G4_VCALL<int>(v23, 72);
             v51 = (float)(int)*(float *)(v65 + 264 * sub_5A5890(v27, 0xEE949914) + 64);
             v28 = sub_5F2A60();
-            sub_9751A0(v28, LODWORD(v51));
+            sub_9751A0(v28, v51);
             G4_VCALL<void>(v23, 76, &v73);
             g4_std::string::Destroy(&v73);
           }
