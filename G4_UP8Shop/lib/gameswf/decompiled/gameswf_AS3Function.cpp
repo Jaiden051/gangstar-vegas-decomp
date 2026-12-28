@@ -1,7 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_AS3Function.h"
-static int g4_ps_c_global = 0;
-static int g4_trace_ops = 0;
 
 // ----------------------------------------------------------------------------
 // Function: gameswf::AS3Function::Destroy  (binary VA: 0x106f160)
@@ -1121,12 +1119,6 @@ int gameswf::AS3Function::getExceptionTarget(gameswf::AS3Function::Self *a1, gam
   uint32_t *v11;
 
   ExceptionHandlerInfo = gameswf::AS3Function::getExceptionHandlerInfo(a1, a2, a3);
-  {
-    static int g4_exc_c = 0;
-    if ( g4_exc_c++ < 30 )
-      ::__android_log_print(5, "G4_VM", "EXCEPTION #%d fn=%p pc=%d evType=%d handler=%p",
-        g4_exc_c, a1, a3, a2 ? (int)*(uint8_t *)a2 : -1, ExceptionHandlerInfo);
-  }
   if ( ExceptionHandlerInfo != nullptr )
   {
     v6 = *((uint32_t *)a4 + 1);
@@ -2416,12 +2408,6 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
     v552 = (gameswf::RefCounted::Self *)(ExceptionTarget + 1);
     v10 = *((uint32_t *)v551 + 21);
     v11 = *(uint8_t *)(v10 + ExceptionTarget);
-    if ( g4_trace_ops && g4_trace_ops < 120 ) {
-      int sp_n = *((int *)v9 + 1);
-      uint8_t topT = (sp_n > 0) ? *(uint8_t *)(*(uint32_t *)v9 + 12 * (sp_n - 1)) : 0xFF;
-      uint32_t topV = (sp_n > 0) ? *(uint32_t *)(*(uint32_t *)v9 + 12 * (sp_n - 1) + 4) : 0;
-      ::__android_log_print(4, "G4_OP", "#%d pc=%d op=0x%02x sp=%d top=(%u,0x%x)", g4_trace_ops++, ExceptionTarget, (unsigned)v11, sp_n, (unsigned)topT, topV);
-    }
     switch ( v11 )
     {
       case 2u:
@@ -3178,13 +3164,6 @@ LABEL_99:
           *(uint32_t *)(v103 + 4) = 0;
           v372 = (gameswf::RefCounted::Self *)v102;
           gameswf::ASValue::setString((gameswf::ASValue::Self *)v103, v100);
-          {
-            if ( (++g4_ps_c_global > 228 && g4_ps_c_global <= 260) && v100 ) {
-              const uint8_t *sp = (const uint8_t *)v100;
-              const char *s = (sp[0] == 0xFF) ? *(const char * const *)(sp + 12) : (const char *)(sp + 1);
-              ::__android_log_print(4, "G4_PS", "#%d '%s'", g4_ps_c_global, s ? s : "(null)");
-            }
-          }
           v102 = (int)(uintptr_t)(v372);
         }
         *((uint32_t *)v9 + 1) = v102;
@@ -3607,14 +3586,6 @@ LABEL_26:
           (const gameswf::String::Self *)(v512),
           (gameswf::ASValue::Self *)&v620,
           false);
-        {
-          static int g4_cp_c = 0;
-          if ( g4_ps_c_global >= 230 && g4_cp_c++ < 60 && v512 ) {
-            const uint8_t *sp = (const uint8_t *)v512;
-            const char *nm = (sp[0] == 0xFF) ? *(const char * const *)(sp + 12) : (const char *)(sp + 1);
-            ::__android_log_print(4, "G4_CALL", "#%d op=46 '%s' objT=%u fnT=%u nargs=%d", g4_cp_c, nm ? nm : "(null)", (unsigned)(uint8_t)v616, (unsigned)(uint8_t)v620, v573[0]);
-          }
-        }
         MultiNamespace = (const gameswf::String::Self *)gameswf::abc_def::getMultiNamespace(
                                                     *((gameswf::abc_def::Self **)v551 + 10),
                                                     v572);
@@ -3968,25 +3939,14 @@ LABEL_26:
           v284 = *((char **)v513 + 3);
         else
           v284 = (char *)v513 + 1;
-        {
-          static int g4_cpv_c = 0;
-          if ( g4_ps_c_global >= 230 && g4_cpv_c++ < 60 ) {
-            ::__android_log_print(4, "G4_CALL", "#%d op=4F '%s' objT=%u fnT=%u nargs=%d", g4_cpv_c, v284 ? v284 : "(null)", (unsigned)(uint8_t)v616, (unsigned)(uint8_t)v620, v573[0]);
-          }
-        }
-        {
-          int g4_is_lsg = (v284 && strcmp(v284, "loadSwfsGroup") == 0);
-          if ( g4_is_lsg ) g4_trace_ops = 1;
-          gameswf::call_method(
-            (gameswf::Self *)v619,
-            (const gameswf::ASValue::Self *)&v620,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
-            v573[0],
-            (int)(uintptr_t)(v646 - 1),
-            v284);
-          if ( g4_is_lsg ) g4_trace_ops = 0;
-        }
+        gameswf::call_method(
+          (gameswf::Self *)v619,
+          (const gameswf::ASValue::Self *)&v620,
+          (gameswf::ASEnvironment::Self *)&v645,
+          (const gameswf::ASValue::Self *)&v616,
+          v573[0],
+          (int)(uintptr_t)(v646 - 1),
+          v284);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v619);
         if ( v651[0] == 0 )
           goto LABEL_295;
@@ -5383,12 +5343,6 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
     v36 = 1;
   }
   v12 = *(uint32_t *)(a2 + 100);
-  {
-    static int g4_vm_c = 0;
-    if ( g4_vm_c++ < 100 || (g4_vm_c % 100) == 0 )
-      ::__android_log_print(4, "G4_VM", "call #%d fn=%p native=%x blen=%d",
-        g4_vm_c, (void *)(uintptr_t)a2, v12, (int)(*(uint32_t *)(uintptr_t)(a2 + 88) << 8) >> 8);
-  }
   if ( v12 != 0 )
     G4_VCALL<void>(v12, 104, v6);
   else

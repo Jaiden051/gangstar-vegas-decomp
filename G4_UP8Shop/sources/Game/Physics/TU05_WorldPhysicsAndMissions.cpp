@@ -5739,7 +5739,7 @@ LABEL_22:
     }
     if ( *result > 0.0 )
     {
-      result = (float *)sub_67DDF0(result, *(uint32_t *)(v2 + 32));
+      result = (float *)sub_67DDF0(result, *(float *)(v2 + 32));
 LABEL_25:
       if ( *(uint32_t *)(v2 + 4) != 18 )
         return result;

@@ -87,7 +87,7 @@ LABEL_5:
   v4 = nullptr;
   if ( byte_20D4E64 == 0 )
     v4 = &unk_20D4E60;
-  sub_9CB030(v4, v3, v2, a2, 0, 1, 0, 1065353216);
+  sub_9CB030(v4, v3, v2, COERCE_FLOAT(a2), 0, 1, 0, 1065353216);
 LABEL_8:
   if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
   {

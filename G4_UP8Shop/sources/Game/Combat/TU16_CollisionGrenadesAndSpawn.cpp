@@ -26643,7 +26643,7 @@ int sub_90B670(int a1)
         {
           v13 = *(uint32_t *)(dword_20DA1B0 + 64);
           v14 = sub_5F2A60();
-          sub_9CB030(v14, 0, v1, v13, 4, 1, 0, 1065353216);
+          sub_9CB030(v14, 0, v1, COERCE_FLOAT(v13), 4, 1, 0, 1065353216);
           v12 = *(uint32_t *)(v1 + 1972);
         }
         result = v12 + 1;
@@ -29413,7 +29413,7 @@ int sub_9101D0(uint8_t *a1, int a2)
                   v31 = 0.0;
 LABEL_30:
                   v46 = v22;
-                  sub_95FAF0(&v56, LODWORD(v31), v32);
+                  sub_95FAF0(&v56, v31, v32);
                   v22 = v46;
                   goto LABEL_21;
                 }
@@ -39461,7 +39461,7 @@ int sub_9283F0(uint32_t *a1, int64_t a2, char a3)
   v5 = v4;
   if ( v4 == 0 || !sub_5B1C10(v4) || (uint8_t)(result = sub_5B3190(v5)) != 0 || v36 != 0 )
   {
-    v37 = sub_9825A0(v3, HIDWORD(v34));
+    v37 = sub_9825A0(v3, COERCE_FLOAT(HIDWORD(v34)));
     result = G4_VCALL<int>(v3, 724);
     if ( (uint8_t)result != 0 )
     {
@@ -48108,7 +48108,7 @@ uint32_t * sub_959430()
         v7 = sub_973DD0(v3);
         v8 = *((uint32_t *)sub_5F2A60() + 4);
         v9 = sub_5F2A60();
-        sub_9CB030(v9, v8, v7, LODWORD(v11), 1, 0, 0, 1065353216);
+        sub_9CB030(v9, v8, v7, v11, 1, 0, 0, 1065353216);
         return (g4_std::string::Destroy(&v12[1]), (uint32_t *)0);
       }
     }

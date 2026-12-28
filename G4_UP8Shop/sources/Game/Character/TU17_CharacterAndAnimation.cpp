@@ -25870,7 +25870,7 @@ int sub_997090(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_997250(int a1, int a2, int a3, int a4, int a5)
 {
-  return sub_997260(a1 - 964, a2, a3, a4, a5);
+  return sub_997260(a1 - 964, a2, a3, a4, COERCE_FLOAT(a5));
 }
 
 // ----------------------------------------------------------------------------
@@ -41708,7 +41708,7 @@ int sub_9C7D90(int a1)
   int *v3;
 
   *((uint32_t *)sub_5F2A60() + 106) = 0;
-  sub_B9BCD0(dword_20DDDC0, 1065353216);
+  sub_B9BCD0(dword_20DDDC0, 1.0f);
   v1 = *(float *)(a1 + 96);
   v2 = sub_5F28E0();
   sub_AB0F40((int)(uintptr_t)(v2), v1, "g_sfx_slow_stopped", 0.05f);
@@ -46315,14 +46315,14 @@ g4_m128_raw(v93) = 0x42FA0000u;
       v138 = *(g4_int128_t *)a2;
       sub_A04410(
         v185,
-        v184[0],
-        v184[1],
-        v184[2],
-        v184[3],
-        *a2,
-        DWORD1(v138),
-        a2[2],
-        a2[3],
+        COERCE_FLOAT(v184[0]),
+        COERCE_FLOAT(v184[1]),
+        COERCE_FLOAT(v184[2]),
+        COERCE_FLOAT(v184[3]),
+        COERCE_FLOAT(a2[0]),
+        COERCE_FLOAT(a2[1]),
+        COERCE_FLOAT(a2[2]),
+        COERCE_FLOAT(a2[3]),
         fminf(
           fmaxf(
             *(float *)(a1 + 312)
@@ -47758,14 +47758,14 @@ LABEL_19:
               v20[3] = 1065353216;
               sub_A04410(
                 v20,
-                v19[0],
-                v19[1],
-                v19[2],
-                v19[3],
-g4_m128_lane<int32_t>(v18, 0),
-g4_m128_lane<int32_t>(v18, 1),
-g4_m128_lane<int32_t>(v18, 2),
-g4_m128_lane<int32_t>(v18, 3),
+                COERCE_FLOAT(v19[0]),
+                COERCE_FLOAT(v19[1]),
+                COERCE_FLOAT(v19[2]),
+                COERCE_FLOAT(v19[3]),
+g4_m128_lane<float>(v18, 0),
+g4_m128_lane<float>(v18, 1),
+g4_m128_lane<float>(v18, 2),
+g4_m128_lane<float>(v18, 3),
                 fminf(fmaxf(v15, 0.0), 1.0));
               sub_C17B30(a1, v20);
               if ( *(uint32_t *)(a1 + 168) == 22 || *(uint8_t *)(a1 + 3793) == 0 || *(int *)(a1 + 2884) < 0 )

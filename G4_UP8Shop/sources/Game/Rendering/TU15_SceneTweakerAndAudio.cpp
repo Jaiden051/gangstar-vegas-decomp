@@ -7985,7 +7985,6 @@ LABEL_4:
 // Function: sub_867A90  (binary VA: 0x867a90)
 // Original: sub_867A90
 // ----------------------------------------------------------------------------
-extern "C" int __android_log_print(int, const char *, const char *, ...);
 int sub_867A90(uint32_t *a1, int a2, int **a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_867a90)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);

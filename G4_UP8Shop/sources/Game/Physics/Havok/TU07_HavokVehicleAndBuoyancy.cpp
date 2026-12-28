@@ -4901,7 +4901,7 @@ int * sub_6C3410(int a1, int a2, int a3, float *a4)
     if ( (uint8_t)(uintptr_t)(result) != 0 )
     {
       *(float *)(a3 + 212) = 3.1415927f - *(float *)(a3 + 212);
-      sub_662870(a3 + 212, -1068953637);
+      sub_662870((float *)(a3 + 212), -3.1415927f);
       if ( *(uint8_t *)(a2 + 20) != 0 )
       {
         v5 = *(uint32_t *)(*(uint32_t *)(a3 + 132) + 4);

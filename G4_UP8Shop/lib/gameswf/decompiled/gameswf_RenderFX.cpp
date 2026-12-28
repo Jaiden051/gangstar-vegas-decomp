@@ -314,18 +314,6 @@ gameswf::RenderFX::Self * gameswf::RenderFX::findClass(gameswf::RenderFX::Self *
                                    a3,
                                    a4,
                                    true);
-  {
-    static int g4_fc_c = 0;
-    if ( g4_fc_c++ < 40 ) {
-      auto s2c = [](const void *p) -> const char * {
-        if (!p) return "(null)";
-        const uint8_t *b = (const uint8_t *)p;
-        const char *s = (b[0] == 0xFF) ? *(const char * const *)(b + 12) : (const char *)(b + 1);
-        return s ? s : "(empty)";
-      };
-      ::__android_log_print(4, "G4_FC", "#%d pkg='%s' cls='%s' -> %p", g4_fc_c, s2c(a3), s2c(a4), Class);
-    }
-  }
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(Class);
   if ( Class != nullptr )

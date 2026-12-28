@@ -1263,11 +1263,6 @@ gameswf::render_handler_glitch::Self * gameswf::render_handler_glitch::flushImpl
   gameswf::render_handler_glitch::Self *result;
 
   result = self;
-  {
-    static int g4_fl_rc = 0;
-    if ((g4_fl_rc++ % 60) == 0)
-      ::__android_log_print(4, "G4_GL", "flushImpl c=%d cnt=%u", g4_fl_rc, *((uint32_t *)self + 217));
-  }
   if ( *((uint32_t *)self + 217) != 0 )
     return (gameswf::render_handler_glitch::Self *)sub_10C6160((int)(uintptr_t)(self) + 816);
   return result;

@@ -14149,7 +14149,7 @@ int sub_697800(float *a1, float *a2, float *a3)
   v101 = a2[4];
   v114 = v19;
   v115 = (float)((float)((float)(v18 * v89) + (float)(v14 * v77)) + v15) + (float)(v17 * v96);
-  sub_696AD0(a1, &v108, &v112, LODWORD(v101), v116, v117);
+  sub_696AD0(a1, &v108, &v112, v101, v116, v117);
 g4_m128_raw(v20) = LODWORD(v117[1]);
   *(float *)g4_m128_ptr<int32_t>(v20) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v20) * *(float *)g4_m128_ptr<int32_t>(v20))
                                   + (float)(v117[0] * v117[0]))
