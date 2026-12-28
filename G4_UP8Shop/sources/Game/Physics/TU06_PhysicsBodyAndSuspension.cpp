@@ -3875,87 +3875,21 @@ int sub_6861A0(long double a1, int a2, int a3, int a4, int a5, int a6, int a7, i
 // Function: sub_6862B0  (binary VA: 0x6862b0)
 // Original: sub_6862B0
 // ----------------------------------------------------------------------------
-int sub_6862B0(int *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10, float a11, float a12, int a13, int a14, int a15, uint32_t *a16, int a17, float a18, float a19, float a20, int a21, float a22, float a23, float a24, int a25, float a26, float a27, float a28, int a29, float a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, float a46, float a47, float a48, int a49, float a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61, int a62, int a63)
+int sub_6862B0(int *a1, uint32_t *a2, float a3, int a4)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6862b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6862b0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_686700  (binary VA: 0x686700)
 // Original: sub_686700
 // ----------------------------------------------------------------------------
-int sub_686700(int a1, int a2, int a3, int a4, int a5, int a6, float a7, float a8, float a9, float a10, int a11, int a12, int a13, uint32_t *a14, int a15, float a16, float a17, float a18, int a19, float a20, float a21, float a22, int a23, float a24, float a25, float a26, int a27, float a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, float a44, float a45, float a46, int a47, float a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61)
+int sub_686700(int *a1, float a2, uint32_t *a3, int a4)
 {
-  int result;
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 10) == 1 )
-    return sub_6862B0(
-             (int *)a1,
-             a3,
-             a4,
-             a2,
-             a3,
-             a4,
-             a5,
-             a6,
-             a7,
-             a8,
-             a9,
-             a10,
-             a11,
-             a12,
-             a13,
-             a14,
-             a15,
-             a16,
-             a17,
-             a18,
-             a19,
-             a20,
-             a21,
-             a22,
-             a23,
-             a24,
-             a25,
-             a26,
-             a27,
-             a28,
-             a29,
-             a30,
-             a31,
-             a32,
-             a33,
-             a34,
-             a35,
-             a36,
-             a37,
-             a38,
-             a39,
-             a40,
-             a41,
-             a42,
-             a43,
-             a44,
-             a45,
-             a46,
-             a47,
-             a48,
-             a49,
-             a50,
-             a51,
-             a52,
-             a53,
-             a54,
-             a55,
-             a56,
-             a57,
-             a58,
-             a59,
-             a60,
-             a61);
-  return result;
+  if ( *((uint8_t *)a1 + 10) == 1 )
+    return sub_6862B0(a1, a3, a2, a4);
+  return (int)(uintptr_t)a1;
 }
 
 // ----------------------------------------------------------------------------

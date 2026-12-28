@@ -1014,7 +1014,7 @@
 // [0xb85940] (1110 bytes) sub_B85940
 // int sub_B85940(int a1, int a2);
 // [0xb85da0] (3359 bytes) sub_B85DA0
-// int sub_B85DA0(float a1, int a2, int *a3, int a4);
+// int sub_B85DA0(int a2, int *a3, int a4);
 // [0xb86ac0] (132 bytes) sub_B86AC0
 // char *sub_B86AC0(int a1, int a2);
 // [0xb86b50] (426 bytes) sub_B86B50

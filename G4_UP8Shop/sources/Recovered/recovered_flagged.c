@@ -3988,7 +3988,7 @@ extern char g4rx_17e3b40[] __asm__("g4r_17e3b40");
 extern char g4rx_17e4100[] __asm__("g4r_17e4100");
 #define G4C_17e4100 ((int32_t * (*)(int32_t *, int32_t, int32_t))((void *)g4rx_17e4100))
 extern char g4rx_17e9240[] __asm__("g4r_17e9240");
-#define G4C_17e9240 ((int32_t (*)(double, g4r_blob16, int32_t, int32_t, int32_t *, uint32_t *, uint32_t *, int32_t *, int32_t *, int32_t *))((void *)g4rx_17e9240))
+#define G4C_17e9240 ((int32_t (*)(int32_t, int32_t, int32_t *, uint32_t *, uint32_t *, int32_t *, int32_t *, int32_t *))((void *)g4rx_17e9240))
 #define G4C_17edb60 ((int32_t (*)(double, int32_t, int32_t *, int32_t *, int32_t *, int32_t *, uint32_t *))((void *)g4sym_17edb60))
 extern char g4rx_17f05a0[] __asm__("g4r_17f05a0");
 #define G4C_17f05a0 ((int32_t (*)(uint32_t *, int32_t *, int32_t *, float * *))((void *)g4rx_17f05a0))
@@ -228734,8 +228734,6 @@ int32_t g4r_17f05a0(char * g4p_a1, int32_t * g4p_arg4, int32_t g4p_arg8, uint32_
                             (int32_t *)&v293,
                             &v309) == 0
       || (v208 = G4C_17e9240(
-                   v28,
-                   *(_OWORD *)v16,
                    (int)v284,
                    (int)v271,
                    v276,

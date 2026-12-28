@@ -5618,7 +5618,7 @@ extern "C" {
   void g4_relfn_14527(void) __asm__("_ZN3vox21StreamCursorInterface4SizeEPNS0_4SelfE");
   void g4_relfn_14528(void) __asm__("_ZN3vox21StreamCursorInterface7DestroyEPNS0_4SelfE");
   void g4_relfn_14529(void) __asm__("_ZN3vox21StreamCursorInterface7ReadRefEPNS0_4SelfEPPhi");
-  void g4_relfn_1453(void) __asm__("_Z10sub_686700iiiiiiffffiiiPjifffifffifffifiiiiiiiiiiiiiiifffifiiiiiiiiiiiii");
+  void g4_relfn_1453(void) __asm__("_Z10sub_686700PifPji");
   void g4_relfn_14530(void) __asm__("_ZN3vox21StreamCursorInterface8ShutdownEv");
   void g4_relfn_14531(void) __asm__("_ZN3vox21StreamCursorInterface9SerializeEv");
   void g4_relfn_14532(void) __asm__("_ZN3vox21VoxMSWavSubDecoderPCM16Destroy_eafe8a30EPPv");
@@ -17420,7 +17420,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_6830(void) __asm__("_Z10sub_B79430v");
   void g4_relfn_6831(void) __asm__("_Z10sub_B79500ii");
   void g4_relfn_6832(void) __asm__("_Z10sub_B795E0ih");
-  void g4_relfn_6833(void) __asm__("_Z10sub_B85DA0fiPii");
+  void g4_relfn_6833(void) __asm__("_Z10sub_B85DA0iPii");
   void g4_relfn_6834(void) __asm__("_Z10sub_B86DB0iPjPi");
   uint64_t g4_relreal_6835(long double, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z10sub_B8DAB0ePN3vox9VoxThread4SelfEPji");
   void g4_relfn_6836(void) __asm__("_Z10sub_B8E9F0i");
@@ -52967,6 +52967,7 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
     case 0xe9dce0u:  // CRangedBasedLODSelector::getType
       return reinterpret_cast<const void *>(&g4_lod_rng_getType);
     case 0x5e6580u:
+    case 0xb662c0u:  // x86: 8x nop; retl
       return reinterpret_cast<const void *>(&g4_ret_const_0);
     case 0x5e65a0u:
       return reinterpret_cast<const void *>(&g4_ret_const_1);

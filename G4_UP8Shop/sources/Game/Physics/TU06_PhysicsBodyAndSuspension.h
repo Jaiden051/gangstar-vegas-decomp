@@ -394,9 +394,9 @@
 // [0x6861a0] (267 bytes) sub_6861A0
 // int sub_6861A0( long double a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, char a9, int a10, int a11, int a12, char a13, int a14, int a15, int a16, char a17, int a18, int a19, int a20, char a21);
 // [0x6862b0] (1093 bytes) sub_6862B0
-// int sub_6862B0( int *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10, float a11, float a12, int a13, int a14, int a15, uint32_t *a16, int a17, float a18, float a19, float a20, int a21, float a22, float a23, float a24, int a25, float a26, float a27, float a28, int a29, float a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, float a46, float a47, float a48, int a49, float a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61, int a62, int a63);
+// int sub_6862B0(int *a1, uint32_t *a2, float a3, int a4);
 // [0x686700] (41 bytes) sub_686700
-// int sub_686700( int a1, int a2, int a3, int a4, int a5, int a6, float a7, float a8, float a9, float a10, int a11, int a12, int a13, uint32_t *a14, int a15, float a16, float a17, float a18, int a19, float a20, float a21, float a22, int a23, float a24, float a25, float a26, int a27, float a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, float a44, float a45, float a46, int a47, float a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61);
+// int sub_686700(int *a1, float a2, uint32_t *a3, int a4);
 // [0x686730] (180 bytes) sub_686730
 // float *sub_686730(float *result, float *a2, float *a3);
 // [0x6867f0] (247 bytes) sub_6867F0

@@ -6721,7 +6721,7 @@ extern char g4rx_17e6bc0[] __asm__("g4r_17e6bc0");
 extern char g4rx_17e6df0[] __asm__("g4r_17e6df0");
 #define G4C_17e6df0 ((int32_t (*)(int32_t *, uint32_t, uint32_t, int32_t *))((void *)g4rx_17e6df0))
 extern char g4rx_17e7570[] __asm__("g4r_17e7570");
-#define G4C_17e7570 ((__typeof__(void (*)(int32_t *)) * (*)(double, int32_t, int32_t *, uint32_t *))((void *)g4rx_17e7570))
+#define G4C_17e7570 ((__typeof__(void (*)(int32_t *)) * (*)(int32_t, int32_t *, uint32_t *))((void *)g4rx_17e7570))
 extern char g4rx_17e8a90[] __asm__("g4r_17e8a90");
 static inline uint64_t g4fix_17e8a90(uint64_t a0, uint32_t a1, uint32_t a2, uint32_t a3) { return ((uint64_t (*)(uint32_t, uint32_t, uint32_t))((void *)g4rx_17e8a90))(a1, a2, a3); }
 #define G4C_17e8a90 ((int32_t (*)(double, int32_t *, int32_t *, uint32_t))((void *)g4fix_17e8a90))
@@ -44034,7 +44034,6 @@ LABEL_181:
       v165 = v202[1];
       v284 = -3.40282e38f;
       G4C_17e7570(
-        v6,
         v165,
         (int32_t *)i,
         &v280);
@@ -190339,7 +190338,6 @@ LABEL_43:
           v508 = 1;
           G4C_1623e50((int32_t *)&v495);
           G4C_17e7570(
-            v8,
             v371[1],
             (int32_t *)v61,
             &v495);
@@ -190687,7 +190685,6 @@ LABEL_138:
       v508 = 1;
       G4C_1623e50((int32_t *)&v495);
       G4C_17e7570(
-        v8,
         v371[1],
         (int32_t *)v88,
         &v495);
@@ -191147,7 +191144,6 @@ LABEL_162:
           v479 = 1;
           G4C_1623e50((int32_t *)v467);
           G4C_17e7570(
-            v8,
             v371[1],
             (int32_t *)LODWORD(v363),
             v467);
@@ -243356,7 +243352,6 @@ LABEL_31:
             v10 = *(_DWORD *)(a3[1] + 4);
             v11 = (*(int (__cdecl **)(int))(**(_DWORD **)(*(_DWORD *)(*a3 + 4) + 4) + 12))(*(_DWORD *)(*(_DWORD *)(*a3 + 4) + 4));
             G4C_17e7570(
-              v3,
               *(_DWORD *)(*a3 + 4),
               (int32_t *)(v28 - (v11 + v10)),
               v34);
@@ -246345,7 +246340,6 @@ LABEL_10:
     v27 = *(_DWORD *)(*(this + 1) + 4);
     v15 = (*(int (__cdecl **)(int))(**(_DWORD **)(*(_DWORD *)(*this + 4) + 4) + 12))(*(_DWORD *)(*(_DWORD *)(*this + 4) + 4));
     G4C_17e7570(
-      v3,
       *(_DWORD *)(*this + 4),
       (int32_t *)(v4 - (v27 + v15)),
       v29);

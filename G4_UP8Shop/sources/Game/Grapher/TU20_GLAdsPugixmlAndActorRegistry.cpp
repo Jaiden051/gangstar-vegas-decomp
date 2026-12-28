@@ -20573,8 +20573,9 @@ int sub_B85940(int a1, int a2)
 // Function: sub_B85DA0  (binary VA: 0xb85da0)
 // Original: sub_B85DA0
 // ----------------------------------------------------------------------------
-int sub_B85DA0(float a1, int a2, int *a3, int a4)
+int sub_B85DA0(int a2, int *a3, int a4)
 {
+  float a1 = 0.0f;
   int v4;
   uint32_t *v5;
   float v6; // xmm6_4

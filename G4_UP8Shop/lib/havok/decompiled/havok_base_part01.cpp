@@ -8447,7 +8447,7 @@ LABEL_4:
 int hkMonitorStreamAnalyzer::mergeTreesForCombinedThreadSummary(hkMonitorStreamAnalyzer::Self *self, hkMonitorStreamAnalyzer::Node::Self *a2, hkMonitorStreamAnalyzer::Node::Self *a3, int a4, int a5)
 {
   sub_1556FA0((int)(uintptr_t)(self), (int)(uintptr_t)(a3), *(float *)&a5);
-  return sub_1557E90(self, (int)(uintptr_t)(a2), *(float *)&a5, (int)(uintptr_t)(a3), a4);
+  return sub_1557E90((uint32_t *)self, (int)(uintptr_t)(a2), *(float *)&a5, (int)(uintptr_t)(a3), a4);
 }
 
 // ----------------------------------------------------------------------------
