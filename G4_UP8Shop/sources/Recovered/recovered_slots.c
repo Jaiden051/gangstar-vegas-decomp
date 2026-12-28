@@ -28025,7 +28025,7 @@ int32_t g4r_ec4640(float * g4p_a1, float * g4p_a2, uint8_t * g4p_a3)
               v18 = fmaxf(v33, v35);
               v15 = fminf(v34, v32);
               v17 = fminf(v35, v38);
-              v54[5] = fmaxf(fminf(*(float *)&v55[5], *(float *)&v54[5]), *(float *)&v54[5]);
+              *(float *)&v54[5] = fmaxf(fminf(*(float *)&v55[5], *(float *)&v54[5]), *(float *)&v54[5]);
               v19 = v54[5];
               *(float *)&v54[3] = v20;
               *(float *)&v54[4] = v18;
@@ -196492,8 +196492,8 @@ LABEL_551:
         v173 = 12 * v140;
         v174 = &v172[-3 * v140];
         v317 = v173;
-        v363 = &v172[v173 / 0xFFFFFFFC];
-        if ( v172 == &v172[v173 / 0xFFFFFFFC] )
+        v363 = &v172[-(int32_t)(v173 >> 2)];
+        if ( v172 == &v172[-(int32_t)(v173 >> 2)] )
         {
           v184 = a2[3];
           v183 = a2;
@@ -355097,8 +355097,8 @@ LABEL_48:
           v24 = *((_DWORD *)v91 + 8);
           v164 = *v91;
           v25 = *((unsigned __int8 **)v91 + 9);
-          v168[1] = (unsigned int)v91[1];
-          v168[0] = (unsigned int)v91[2];
+          v168[1] = LODWORD(v91[1]);
+          v168[0] = LODWORD(v91[2]);
           v146 = v91[4];
           *(float *)&v155[12] = v91[5];
           *(float *)&v155[8] = v91[6];
@@ -367067,7 +367067,7 @@ LABEL_5:
           do
           {
             v198 = v11[11];
-            v305[0] = fminf(
+            *(float *)&v305[0] = fminf(
                         v198 - *v287,
                         fmaxf(
                           (float)-v198 - *v287,
@@ -367107,7 +367107,7 @@ LABEL_5:
           {
             v297 = v11[12];
             v301 = v11[13];
-            v305[0] = (unsigned int)v11[3];
+            v305[0] = LODWORD(v11[3]);
             G4C_17ae290(
               v289,
               v11,
@@ -367280,7 +367280,7 @@ LABEL_5:
               {
                 v200 = _mm_cvtsi128_si32(*(__m128i *)v174);
                 v201 = (2130706432 - v200) & ((v200 ^ (v200 + 2139095040)) >> 31);
-                v305[0] = (unsigned int)v11[13];
+                v305[0] = LODWORD(v11[13]);
                 v172[1] = (float)((float)(2.0
                                         - (float)(*(float *)v174
                                                 * (float)((float)(2.0
@@ -367308,7 +367308,7 @@ LABEL_5:
             {
               v177 = _mm_cvtsi128_si32(*(__m128i *)v174);
               v178 = (2130706432 - v177) & ((v177 ^ (v177 + 2139095040)) >> 31);
-              v305[0] = (unsigned int)v11[12];
+              v305[0] = LODWORD(v11[12]);
               v172[1] = (float)((float)(2.0
                                       - (float)(*(float *)v174
                                               * (float)((float)(2.0
@@ -367741,7 +367741,7 @@ LABEL_100:
           {
             v233 = v64;
             v244 = v66;
-            v305[0] = fmaxf(
+            *(float *)&v305[0] = fmaxf(
                         -*v287,
                         (float)(v11[3]
                               - (float)((float)((float)((float)(v66[10] * v64[1]) + (float)(v65[10] * v259[2]))
@@ -367777,7 +367777,7 @@ LABEL_100:
           v62 = v12;
           do
           {
-            v305[0] = fminf(
+            *(float *)&v305[0] = fminf(
                         v11[11] - *v287,
                         fmaxf(
                           -*v287,
