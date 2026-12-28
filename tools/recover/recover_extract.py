@@ -1444,8 +1444,16 @@ def ensure_func(ea):
         ida_auto.auto_wait()
     f = ida_funcs.get_func(ea)
     if f and f.start_ea != ea:
-        # IDA made ea a chunk of a function that jumps to it
-        ida_funcs.remove_func_tail(f, ea)
+        # Detach any tail chunks at or past ea first (e.g., body of ea absorbed as tails of preceding func)
+        for a, _ in list(idautils.Chunks(f.start_ea)):
+            if a != f.start_ea and a >= ea:
+                ida_funcs.remove_func_tail(f, a)
+        f = ida_funcs.get_func(ea)
+    if f and f.start_ea != ea:
+        # ea is inside f's main chunk (e.g. merged with preceding function or non-virtual thunk).
+        # Delete the enclosing function so add_func(ea) claims ea cleanly without IDA re-merging across a thunk jmp.
+        ida_funcs.del_func(f.start_ea)
+        f = None
     if not f or f.start_ea != ea:
         make_func(ea)
     split_tail_callees(ea)
@@ -1683,6 +1691,11 @@ def main():
             rec["error"] = "decompile failed"
             res["funcs"].append(rec)
             print("FAIL %x" % ea, flush=True)
+            continue
+        if c.entry_ea != ea:
+            rec["error"] = "entry_ea mismatch: got 0x%x for 0x%x" % (c.entry_ea, ea)
+            res["funcs"].append(rec)
+            print("MISMATCH %x -> %x" % (ea, c.entry_ea), flush=True)
             continue
         low = FoldLow(ea)
         low.apply_to(c.body, None)
