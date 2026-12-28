@@ -197745,7 +197745,7 @@ uint32_t * g4r_1ae8520(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3, u
                 v11 = v28;
                 if ( v18 == 0 )
                 {
-                  G4C_1ae7b00(
+                  v19 = G4C_1ae7b00(
                     (int32_t *)v33,
                     (const int32_t *)v29,
                     (const int32_t *)v35,
@@ -236228,7 +236228,7 @@ void g4r_1819cf0(uint32_t * g4p_this, uint32_t g4p_a2)
     v5 = 1;
 LABEL_17:
     G4C_1819cb0(G4R_WORD(this), 1, G4R_WORD(a2), v5);
-    v6 = v7;
+    v6 = v5;
     if ( *((_BYTE *)this + 176) != 0 )
       v6 = 1;
     v2 = *(this + 14);

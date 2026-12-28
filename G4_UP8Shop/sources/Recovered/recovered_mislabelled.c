@@ -5099,9 +5099,11 @@ LABEL_38:
     {
       v28 = (int *)(v129 + 4 * (_DWORD)v90);
       (*(void (__cdecl **)(int))(*(_DWORD *)*v28 + 16))(*v28);
-      (*(void (__cdecl **)(int))(*(_DWORD *)*v28 + 16))(*v28);
-      v86 = (*(int (__cdecl **)(int))(*(_DWORD *)*v28 + 12))(*v28);
-      G4C_1550170((int32_t *)v112, G4D_1be7d20, v113);
+      {
+        int32_t v_ver = (*(int (__cdecl **)(int))(*(_DWORD *)*v28 + 16))(*v28);
+        v86 = (*(int (__cdecl **)(int))(*(_DWORD *)*v28 + 12))(*v28);
+        G4C_1550170((int32_t *)v112, G4D_1be7d20, v113, v86, v_ver);
+      }
       if ( (*(int (__cdecl **)(int))(*(_DWORD *)*v28 + 20))(*v28) != 0 )
       {
         v29 = (*(int (__cdecl **)(int))(*(_DWORD *)*v28 + 20))(*v28);

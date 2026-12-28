@@ -79178,8 +79178,7 @@ uint32_t * g4r_18d17f0(int32_t g4p_a1)
   else
   {
     v10 = (unsigned int **)address;
-    G4C_1564e30(G4R_WORD(v4), 128);
-    v6 = v7;
+    v6 = (uint32_t)G4C_1564e30(G4R_WORD(v4), 128);
     v5 = v10;
   }
   v8 = v2 & 0xF;
@@ -193796,7 +193795,7 @@ int32_t g4r_1853a40(uint32_t * g4p_this, uint32_t * g4p_a2)
           if ( v9[2] > 511 && (unsigned int)(v10 + 256) <= v9[4] )
             v9[3] = (int)(v10 + 256);
           else
-            G4C_1564e30((int)v9, 512);
+            v10 = (unsigned __int16 *)(uintptr_t)G4C_1564e30((int)v9, 512);
           v91 = v10;
           v93 = -2147483392;
           v94 = v10;

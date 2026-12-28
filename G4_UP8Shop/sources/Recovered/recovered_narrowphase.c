@@ -7933,7 +7933,7 @@ char * g4r_1706c80(float * g4p_a1, uint32_t g4p_a2, float * g4p_a3, float * g4p_
       v151 = G4C_1696710((int32_t *)*(_DWORD *)LODWORD(v200[0]));
       v152 = (float)(v151 + v148[4]) + 0.002f;
       v66 = G4C_195fcc0(G4D_20c6d48);
-      (*(void (__cdecl **)(int, __int32))(**(_DWORD **)(*v66 + 44) + 8))(*(_DWORD *)(*v66 + 44), 64);
+      v67 = (unsigned int *)(uintptr_t)(*(int (__cdecl **)(int, __int32))(**(_DWORD **)(*v66 + 44) + 8))(*(_DWORD *)(*v66 + 44), 64);
       v122 = v152;
       v153 = v67;
       G4C_1697c60(
@@ -8071,7 +8071,7 @@ LABEL_16:
         v176 = G4C_1696710((int32_t *)v114);
         v177 = (float)(v176 + v114[4]) + 0.002f;
         v115 = G4C_195fcc0(G4D_20c6d48);
-        (*(void (__cdecl **)(int, __int32))(**(_DWORD **)(*v115 + 44) + 8))(*(_DWORD *)(*v115 + 44), 64);
+        v116 = (unsigned int *)(uintptr_t)(*(int (__cdecl **)(int, __int32))(**(_DWORD **)(*v115 + 44) + 8))(*(_DWORD *)(*v115 + 44), 64);
         v126 = v177;
         v178 = v116;
         G4C_1697c60(
@@ -8143,7 +8143,7 @@ LABEL_16:
     v173 = G4C_1696710((int32_t *)v107);
     v174 = (float)(v173 + v107[4]) + 0.002f;
     v108 = G4C_195fcc0(G4D_20c6d48);
-    (*(void (__cdecl **)(int, __int32))(**(_DWORD **)(*v108 + 44) + 8))(*(_DWORD *)(*v108 + 44), 64);
+    v109 = (unsigned int *)(uintptr_t)(*(int (__cdecl **)(int, __int32))(**(_DWORD **)(*v108 + 44) + 8))(*(_DWORD *)(*v108 + 44), 64);
     v125 = v174;
     v175 = v109;
     G4C_1697c60(

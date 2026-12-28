@@ -678,7 +678,7 @@ uint32_t * sub_B65FC0(int a1, uint32_t *a2, int *a3)
   v4 = 1.0;
   if ( *(uint8_t *)(a1 + 289) != 0 )
     v4 = (float)((float)((float)v3 * 0.4272461f) + (float)*(int *)(a1 + 272)) / (float)*(int *)(a1 + 264);
-  v5 = (int)(float)((float)((float)((float)((float)((float)(int32_t)(*(int *)(a1 + 68) / (float)dword_20C1A80))
+  v5 = (int)(float)((float)((float)((float)((float)(((float)*(int *)(a1 + 68) / (float)dword_20C1A80))
                                           * *(float *)(a1 + 292))
                                   * 2.4f)
                           * (float)(2 * (dword_20C1A80 * v3 / 0x4000) + 2))
@@ -20383,96 +20383,10 @@ int sub_B85380(int a1, int a2)
 // Function: sub_B853E0  (binary VA: 0xb853e0)
 // Original: sub_B853E0
 // ----------------------------------------------------------------------------
+extern "C" void g4r_b853e0(void);
 int sub_B853E0(int a1, char *src)
 {
-  int v2;
-  int v3;
-  vox::VoxThread::Self *dest;
-  vox::VoxThread::Self *desta;
-  vox::VoxThread::Self *destb;
-  vox::VoxThread::Self *destc;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A898);
-  *(uint32_t *)(a1 + 36) = *((uint32_t *)src + 18);
-  *(uint32_t *)(a1 + 40) = *((uint32_t *)src + 17);
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = *((uint32_t *)src + 9);
-  *(uint32_t *)(a1 + 64) = *((uint32_t *)src + 10);
-  *(uint32_t *)(a1 + 68) = *((uint32_t *)src + 11);
-  *(uint32_t *)(a1 + 72) = *((uint32_t *)src + 12);
-  *(uint32_t *)(a1 + 76) = *((uint32_t *)src + 13);
-  *(uint32_t *)(a1 + 80) = *((uint32_t *)src + 14);
-  *(uint32_t *)(a1 + 84) = *((uint32_t *)src + 15);
-  *(uint32_t *)(a1 + 88) = *((uint32_t *)src + 16);
-  *(uint8_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = -1;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = -1;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint8_t *)(a1 + 224) = 1;
-  *(uint8_t *)(a1 + 226) = 0;
-  *(uint32_t *)(a1 + 228) = 0;
-  *(uint32_t *)(a1 + 232) = 0;
-  *(uint32_t *)(a1 + 236) = 0;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 252) = -1;
-  vox::Mutex::Construct((vox::Mutex::Self *)(a1 + 256));
-  vox::Mutex::Construct((vox::Mutex::Self *)(a1 + 260));
-  vox::VoxThread::GetCurThreadId(dest);
-  strcpy((char *)(a1 + 4), src);
-  *(uint8_t *)(a1 + 225) = *((uint32_t *)src + 8) != 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A8B8);
-  *(uint32_t *)(a1 + 264) = *((uint32_t *)src + 21);
-  *(uint32_t *)(a1 + 268) = *((uint32_t *)src + 22);
-  *(uint32_t *)(a1 + 272) = *((uint32_t *)src + 23);
-  *(uint32_t *)(a1 + 276) = *((uint32_t *)src + 24);
-  *(uint32_t *)(a1 + 280) = *((uint32_t *)src + 25);
-  *(uint32_t *)(a1 + 284) = *((uint32_t *)src + 26);
-  *(uint32_t *)(a1 + 292) = *((uint32_t *)src + 31);
-  vox::VoxThread::GetCurThreadId(desta);
-  *(uint8_t *)(a1 + 288) = *((uint32_t *)src + 27) != 0;
-  *(uint8_t *)(a1 + 289) = *((uint32_t *)src + 28) != 0;
-  v2 = *((uint32_t *)src + 29);
-  vox::VoxThread::GetCurThreadId(destb);
-  *(uint32_t *)(a1 + 296) = v2 != 0;
-  v3 = *((uint32_t *)src + 30);
-  vox::VoxThread::GetCurThreadId(destc);
-  *(uint8_t *)(a1 + 92) = 1;
-  *(uint32_t *)(a1 + 300) = v3 != 0;
-  return sub_B84B70(a1, src);
+  return reinterpret_cast<int32_t (*)(int32_t, char *)>(&g4r_b853e0)(a1, src);
 }
 
 // ----------------------------------------------------------------------------

@@ -44172,7 +44172,7 @@ int32_t g4r_9def80(uint32_t * g4p_eax0, char * * * g4p_a2, int32_t * g4p_a5)
       if ( (int)v51[16 * G4C_5b1820(v17) + 14] > 0 )
       {
         v18 = (*(int (__cdecl **)(int))(*a5 + 428))((int)a5);
-        G4C_5b1820(v18);
+        v51 = *(unsigned int **)v51[16 * G4C_5b1820(v18) + 13];
         (*(void (__cdecl **)(int, int))(*a5 + 52))((int)v68, (int)a5);
         v19 = G4C_5f28e0();
         G4C_ac50d0((void *)v74, (int)v19, (int32_t *)v51, v68, 1028443341);
@@ -197307,7 +197307,7 @@ int32_t g4r_9ddf90(int32_t g4p_arg0, int32_t * g4p_a2, uint8_t * g4p_a5)
       if ( (int)v41[16 * G4C_5b1820(v12) + 14] > 0 )
       {
         v13 = (*(int (__cdecl **)(int))(*(_DWORD *)a5 + 428))((int)a5);
-        G4C_5b1820(v13);
+        v41 = *(unsigned int **)v41[16 * G4C_5b1820(v13) + 13];
         (*(void (__cdecl **)(int, int))(*(_DWORD *)a5 + 52))((int)v55, (int)a5);
         v14 = G4C_5f28e0();
         G4C_ac50d0((void *)v62, (int)v14, (int32_t *)v41, v55, 1028443341);
