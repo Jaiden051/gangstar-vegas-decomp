@@ -47700,27 +47700,27 @@ size_t g4_std::vector_scene_regular_grid_strea_0c4b6d::M_insert_aux(int a1, char
       }
       while ( !v32 );
     }
-    v33 = _mm_loadh_ps(&v143);
+    v33 = _mm_loadh_ps(_mm_loadl_ps(&v142), &v143);
     _mm_storel_ps((double *)(a2 + 12), v33);
     _mm_storeh_ps((double *)(a2 + 20), v33);
     *(uint32_t *)a2 = v139;
     *((uint32_t *)a2 + 1) = v140;
-    v34 = _mm_loadh_ps(&v145);
+    v34 = _mm_loadh_ps(_mm_loadl_ps(&v144), &v145);
     _mm_storel_ps((double *)(a2 + 28), v34);
     *((uint32_t *)a2 + 2) = v141;
     _mm_storeh_ps((double *)(a2 + 36), v34);
     *((uint32_t *)a2 + 27) = v154;
     v35 = v155;
-    v36 = _mm_loadh_ps(&v147);
+    v36 = _mm_loadh_ps(_mm_loadl_ps(&v146), &v147);
     _mm_storel_ps((double *)(a2 + 44), v36);
     _mm_storeh_ps((double *)(a2 + 52), v36);
-    v37 = _mm_loadh_ps(&v149);
+    v37 = _mm_loadh_ps(_mm_loadl_ps(&v148), &v149);
     _mm_storel_ps((double *)(a2 + 60), v37);
     _mm_storeh_ps((double *)(a2 + 68), v37);
-    v38 = _mm_loadh_ps(&v151);
+    v38 = _mm_loadh_ps(_mm_loadl_ps(&v150), &v151);
     _mm_storel_ps((double *)(a2 + 76), v38);
     _mm_storeh_ps((double *)(a2 + 84), v38);
-    v39 = _mm_loadh_ps(&v153);
+    v39 = _mm_loadh_ps(_mm_loadl_ps(&v152), &v153);
     _mm_storel_ps((double *)(a2 + 92), v39);
     _mm_storeh_ps((double *)(a2 + 100), v39);
     *((uint32_t *)a2 + 28) = v35;

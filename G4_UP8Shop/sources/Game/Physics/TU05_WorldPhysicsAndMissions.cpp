@@ -10004,7 +10004,7 @@ int sub_666980(int a1)
   if ( dword_20BAD70 != -1 )
   {
     result = dword_20D90F0 + 540 * dword_20BAD70;
-    if ( *(uint8_t *)(result + 290) != 0 && *(uint32_t *)(a1 + 56) != 0 )
+    if ( *(uint8_t *)(result + 290) != 0 )
     {
       sub_666800((uint32_t *)a1);
       if ( *(uint32_t *)(a1 + 56) == 0 )

@@ -390,7 +390,7 @@ uint8_t * sub_682290(uint8_t *a1, uint32_t **a2)
   char v2;
   uint8_t v4[5];
 
-  ((void (*)(uint8_t *))(*a2)[5])(v4);
+  ((void (*)(uint8_t *, uint32_t **))(*a2)[5])(v4, a2);
   v2 = 0;
   if ( v4[0] != 0 )
     v2 = (*(int (**)(uint32_t *))(*a2[2] + 56))(a2[2]);
@@ -407,11 +407,11 @@ bool * sub_6822E0(bool *a1, uint32_t **a2, int a3, int a4)
   bool v4;
   uint8_t v6[5];
 
-  ((void (*)(uint8_t *))(*a2)[12])(v6);
+  ((void (*)(uint8_t *, uint32_t **))(*a2)[12])(v6, a2);
   v4 = true;
   if ( v6[0] != 0 )
     v4 = (*(uint8_t (**)(uint32_t *, int, int))(*a2[2] + 60))(a2[2], a3, a4) == 0;
-  *a1 = v4;
+  *(uint32_t *)a1 = (uint32_t)v4;
   return a1;
 }
 
@@ -424,7 +424,7 @@ int sub_682350(uint32_t **a1)
   int result;
   uint8_t v2[13];
 
-  ((void (*)(uint8_t *))(*a1)[12])(v2);
+  ((void (*)(uint8_t *, uint32_t **))(*a1)[12])(v2, a1);
   result = -1;
   if ( v2[0] != 0 )
     return (*(int (**)(uint32_t *))(*a1[2] + 64))(a1[2]);

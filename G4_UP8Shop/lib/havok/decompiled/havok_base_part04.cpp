@@ -5334,7 +5334,7 @@ int hkMoppFindAllVirtualMachine_getAllKeys(int a1, int a2)
 // Function: hkMoppObbVirtualMachine_queryObb  (binary VA: 0x1795f80)
 // Original: hkMoppObbVirtualMachine_queryObb
 // ----------------------------------------------------------------------------
-int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, int64_t a4)
+int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, float a4, int a5)
 {
   typedef int _g4_t_v5;
   enum : size_t {
@@ -5344,7 +5344,7 @@ int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, int64_t a4)
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
 
-  return hkpMoppObbVirtualMachine::queryObb(&v5, a1, a2, a3, COERCE_FLOAT((uint32_t)a4), HIDWORD(a4));
+  return hkpMoppObbVirtualMachine::queryObb(&v5, a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------

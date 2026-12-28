@@ -15079,7 +15079,7 @@ uint32_t * * g4r_8de270(uint32_t * * * g4p_a1, uint32_t * * * g4p_a2);
 int32_t g4r_18dcba0(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3, uint32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
 int32_t g4r_1881d00(char * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, uint32_t g4p_a4, int32_t g4p_a5);
 void g4r_64fd00(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-void g4r_9dcd00(int32_t g4p_a1, int64_t g4p_a2);
+void g4r_9dcd00(int32_t g4p_a1, int32_t g4p_a2_lo, uint32_t g4p_a2_hi);
 uint32_t * g4r_1920420(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6, int32_t g4p_a7, int64_t g4p_a8);
 void g4r_6778d0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_691400(int32_t g4p_a1, int32_t g4p_a2);
@@ -308665,7 +308665,7 @@ LABEL_9:
 #undef v22
 
 // x86 VA 0x9dcd00  sub_9DCD00  (sp fixes: )
-void g4r_9dcd00(int32_t g4p_a1, int64_t g4p_a2)
+void g4r_9dcd00(int32_t g4p_a1, int32_t g4p_a2_lo, uint32_t g4p_a2_hi)
 {
   unsigned char _g4sf[96] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -308692,7 +308692,7 @@ void g4r_9dcd00(int32_t g4p_a1, int64_t g4p_a2)
 #define v19 (*(float (*)[4])(_g4sf + 16))
 #define v20 (*(uint32_t (*)[7])(_g4sf + 32))
   a1 = g4p_a1;
-  a2 = g4p_a2;
+  a2 = (int64_t)((uint64_t)(uint32_t)g4p_a2_lo | ((uint64_t)g4p_a2_hi << 32));
   v2 = *(_DWORD *)(a1 + 1872);
   v3 = *(_DWORD *)(a1 + 1876);
   if ( v2 < 0 || (v3 & 1) != 0 || (v3 & 4) != 0 )
@@ -333870,7 +333870,7 @@ double g4r_4e69b0()
   if ( G4D_20d1738 != 0 )
   {
     PhoneCPUFreqPointer = G4C_4e2d90();
-    *(float *)PhoneCPUFreqPointer = ((double (__cdecl *)(int, int, int))*(_DWORD *)(*(_DWORD *)G4D_20d1210[0] + 540))(
+    *(float *)PhoneCPUFreqPointer = ((float (__cdecl *)(int, int, int))*(_DWORD *)(*(_DWORD *)G4D_20d1210[0] + 540))(
                                       G4D_20d1210[0],
                                       G4D_20d1644,
                                       G4D_20d1738);

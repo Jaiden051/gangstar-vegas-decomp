@@ -394,7 +394,7 @@
 // [0x1795f30] (80 bytes) hkMoppFindAllVirtualMachine_getAllKeys
 // int hkMoppFindAllVirtualMachine_getAllKeys(int a1, int a2);
 // [0x1795f80] (78 bytes) hkMoppObbVirtualMachine_queryObb
-// int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, int64_t a4);
+// int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, float a4, int a5);
 // [0x1795fd0] (60 bytes) hkMoppObbVirtualMachine_queryAabb
 // int hkMoppObbVirtualMachine_queryAabb(int a1, int a2, int a3);
 // [0x1796010] (60 bytes) hkMoppSphereVirtualMachine_querySphere

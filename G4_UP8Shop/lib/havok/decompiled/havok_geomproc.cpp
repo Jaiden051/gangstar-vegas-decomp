@@ -8040,7 +8040,7 @@ g4_m128_raw(v38) =g4_m128_lane<uint32_t>(v38, 0);
         }
         _mm_storel_ps(&v80, _mm_unpacklo_ps(v38, v44));
         _mm_storel_ps(&v81, _mm_unpacklo_ps(v40, v42));
-        v45[3] = _mm_add_ps(_mm_mul_ps(_mm_loadh_ps(&v81), _mm_shuffle_ps(v46, v46, 0)), v45[3]);
+        v45[3] = _mm_add_ps(_mm_mul_ps(_mm_loadh_ps(_mm_loadl_ps(&v80), &v81), _mm_shuffle_ps(v46, v46, 0)), v45[3]);
       }
       if (g4_m128_lane<float>(m128i_i128, 0) > v82 &&g4_m128_lane<float>(m128i_i128, 0) < 1.0 )
       {

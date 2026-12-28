@@ -27729,7 +27729,7 @@ void g4r_17b7f70(uint32_t * g4p_this);
 void g4r_16e9f70(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 void g4r_1a73f80(uint32_t * g4p_this);
 int32_t g4r_16a1f80(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t g4r_1795f80(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int64_t g4p_a4);
+int32_t g4r_1795f80(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p_a4_lo, int32_t g4p_a4_hi);
 void g4r_186ff80(uint32_t * g4p_this);
 uint32_t * g4r_184df80(uint32_t * g4p_this);
 int32_t g4r_16d1f80(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
@@ -377266,7 +377266,7 @@ int32_t g4r_16a1f80(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_
 #undef a5
 
 // x86 VA 0x1795f80  hkMoppObbVirtualMachine_queryObb  (sp fixes: )
-int32_t g4r_1795f80(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int64_t g4p_a4)
+int32_t g4r_1795f80(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p_a4_lo, int32_t g4p_a4_hi)
 {
   unsigned char _g4sf[96] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -377279,7 +377279,7 @@ int32_t g4r_1795f80(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int64_t g4p_
   a1 = g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
-  a4 = g4p_a4;
+  a4 = (int64_t)((uint64_t)g4p_a4_lo | ((uint64_t)(uint32_t)g4p_a4_hi << 32));
   return G4C_17fa090(
            &v5,
            a1,
@@ -425466,7 +425466,7 @@ uint32_t * g4r_68a2b0(uint32_t * g4p_a1)
       if ( *v3 == 0 )
         goto LABEL_5;
       v7 = (*(int (__cdecl **)(int))(*result + 264))(*v3);
-      (*(void (__cdecl **)(int))(*a1 + 44))((int)a1);
+      v1 = (*(float (__cdecl **)(int))(*a1 + 44))((int)a1);
       v8 = *(unsigned int **)(v7 + 84);
       if ( v8 == ((uint8_t *)0x0ul) )
         goto LABEL_15;

@@ -9940,6 +9940,7 @@ extern "C" {
   void g4_relfn_18317(void) __asm__("_ZN6glitch9streaming21CBaseStreamingManager14setStringTableEPNS1_4SelfEPNS_4core13SSharedString4SelfEj");
   void g4_relfn_18318(void) __asm__("_ZN6glitch9streaming21CBaseStreamingManager6updateEPNS1_4SelfE");
   void g4_relfn_18319(void) __asm__("_ZN6glitch9streaming21CBatchStreamingModule10addObjectsEPNS1_4SelfEPKNS0_21SCommandAndRegisterer4SelfES7_");
+  void g4_relfn_18319_xcdb170(void) __asm__("_ZN6glitch9streaming21CBatchStreamingModule10addObjectsEiiPhi");
   void g4_relfn_1832(void) __asm__("_Z10sub_6B2850i");
   void g4_relfn_18320(void) __asm__("_ZN6glitch9streaming21CBatchStreamingModule13decodeObjectsEv");
   void g4_relfn_18321(void) __asm__("_ZN6glitch9streaming21CBatchStreamingModule13removeObjectsEv");
@@ -15871,7 +15872,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_5436(void) __asm__("_Z10sub_9D75F0i");
   void g4_relfn_5437(void) __asm__("_Z10sub_9DA090iPf");
   void g4_relfn_5438(void) __asm__("_Z10sub_9DBC20Pj");
-  void g4_relfn_5439(void) __asm__("_Z10sub_9DCD00ix");
+  void g4_relfn_5439(void) __asm__("_Z10sub_9DCD00iij");
   void g4_relfn_544(void) __asm__("_Z10sub_5E6720i");
   void g4_relfn_5440(void) __asm__("_Z10sub_9E0500Pj");
   void g4_relfn_5441(void) __asm__("_Z10sub_9E0890i");
@@ -38851,7 +38852,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0xcd9db0u, reinterpret_cast<const void *>(&g4_relfn_18339) },
   { 0xcda200u, reinterpret_cast<const void *>(&g4_relfn_18329) },
   { 0xcda250u, reinterpret_cast<const void *>(&g4_relfn_20634) },
-  { 0xcdb170u, reinterpret_cast<const void *>(&g4_relfn_18319) },
+  { 0xcdb170u, reinterpret_cast<const void *>(&g4_relfn_18319_xcdb170) },
   { 0xcdb260u, reinterpret_cast<const void *>(&g4_relfn_18319) },
   { 0xcdb390u, reinterpret_cast<const void *>(&g4_relfn_18317) },
   { 0xcdb780u, reinterpret_cast<const void *>(&g4_relfn_18311) },

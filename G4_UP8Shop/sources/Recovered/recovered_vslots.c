@@ -3079,7 +3079,7 @@ extern char g4rx_16f4b90[] __asm__("g4r_16f4b90");
 extern char g4rx_16f52c0[] __asm__("g4r_16f52c0");
 #define G4C_16f52c0 ((int32_t (*)(uint32_t *, char))((void *)g4rx_16f52c0))
 extern char g4rx_16fc690[] __asm__("g4r_16fc690");
-#define G4C_16fc690 ((uint32_t (*)(char, uint32_t, uint32_t, uint32_t))((void *)g4rx_16fc690))
+#define G4C_16fc690 ((uint32_t (*)(int32_t, uint32_t, uint32_t, uint32_t))((void *)g4rx_16fc690))
 extern char g4rx_1703bd0[] __asm__("g4r_1703bd0");
 #define G4C_1703bd0 ((uint32_t * (*)(uint32_t *, uint32_t *, int32_t, int32_t, uint8_t *))((void *)g4rx_1703bd0))
 extern char g4rx_1707fe0[] __asm__("g4r_1707fe0");
@@ -16377,7 +16377,7 @@ int32_t g4r_15cca90(uint32_t * g4p_this);
 void g4r_15dd490(uint32_t * g4p_this, uint32_t * g4p_a2);
 int32_t g4r_1620df0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 int32_t g4r_16d5bd0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4);
-int32_t g4r_16fc8a0(char g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, char g4p_a5, char g4p_a6, float * g4p_a7, float * g4p_a8, int32_t g4p_a9);
+int32_t g4r_16fc8a0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, char g4p_a5, char g4p_a6, float * g4p_a7, float * g4p_a8, int32_t g4p_a9);
 int32_t g4r_175d2b0(int32_t g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_175d560(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t * g4p_a3);
 uint8_t * g4r_1766b10(int32_t g4p_a1, int32_t g4p_a2, char g4p_a3, int32_t g4p_a4);
@@ -159611,12 +159611,12 @@ int32_t g4r_1620df0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_
 #undef v26
 
 // x86 VA 0x16fc8a0  _ZNK27hkpBoxBoxCollisionDetection19tryToAddPointOnEdgeER17hkpBoxBoxManifoldiiiiRK10hkVector4fS4_RK13hkSimdFloat32  (sp fixes: )
-int32_t g4r_16fc8a0(char g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, char g4p_a5, char g4p_a6, float * g4p_a7, float * g4p_a8, int32_t g4p_a9)
+int32_t g4r_16fc8a0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, char g4p_a5, char g4p_a6, float * g4p_a7, float * g4p_a8, int32_t g4p_a9)
 {
   unsigned char _g4sf[256] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x16fc8a0u);
-#define a1 (*(char *)(_g4sf + 68))
+#define a1 (*(int32_t *)(_g4sf + 68))
 #define a2 (*(int32_t *)(_g4sf + 72))
 #define a3 (*(int32_t *)(_g4sf + 76))
 #define a4 (*(int32_t *)(_g4sf + 80))

@@ -47671,8 +47671,9 @@ int sub_9DCB80(int a1)
 // Function: sub_9DCD00  (binary VA: 0x9dcd00)
 // Original: sub_9DCD00
 // ----------------------------------------------------------------------------
-void sub_9DCD00(int a1, int64_t a2)
+void sub_9DCD00(int a1, int a2_lo, uint32_t a2_hi)
 {
+  int64_t a2 = (int64_t)((uint64_t)(uint32_t)a2_lo | ((uint64_t)a2_hi << 32));
   int v2;
   int v3;
   int v4;

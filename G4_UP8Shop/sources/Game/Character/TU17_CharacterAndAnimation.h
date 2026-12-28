@@ -2008,7 +2008,7 @@
 // [0x9dcb80] (373 bytes) sub_9DCB80
 // int sub_9DCB80(int a1);
 // [0x9dcd00] (1395 bytes) sub_9DCD00
-// void sub_9DCD00(int a1, int64_t a2);
+// void sub_9DCD00(int a1, int a2_lo, uint32_t a2_hi);
 // [0x9dd280] (3174 bytes) sub_9DD280
 // void sub_9DD280(int a1, int a2, int a3);
 // [0x9ddef0] (160 bytes) sub_9DDEF0

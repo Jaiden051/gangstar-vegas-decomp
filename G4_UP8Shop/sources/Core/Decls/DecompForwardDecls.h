@@ -54163,7 +54163,7 @@ void sub_9DBC20(uint32_t *a1);
 int sub_9DC080(int a1, int a2, char a3);
 int sub_9DC990(int a1);
 int sub_9DCB80(int a1);
-void sub_9DCD00(int a1, int64_t a2);
+void sub_9DCD00(int a1, int a2, uint32_t a3);
 void sub_9DD280(int a1, int a2, int a3);
 void sub_9DDEF0(int a1, int a2);
 int sub_9DDF90(int a1, int *a2, uint8_t *a3);
@@ -70194,7 +70194,7 @@ int hkCalculatePenetrationDepth(float a1, float a2, float *a3, float a4, float a
 const hkTransformf::Self * hkCalcMultiPenetrationDepth(const hkTransformf::Self *a1, const hkpConvexShape::Self *a2, const hkpConvexShape::Self **a3, int a4, const hkTransformf::Self *a5, hkContactPoint::Self **a6, int a7);
 bool hkMoppEarlyExitObbVirtualMachine_queryObb(const hkTransformf::Self *a1, const hkVector4f::Self *a2, const float *a3);
 int hkMoppFindAllVirtualMachine_getAllKeys(int a1, int a2);
-int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, int64_t a4);
+int hkMoppObbVirtualMachine_queryObb(int a1, int a2, int a3, float a4, int a5);
 int hkMoppObbVirtualMachine_queryAabb(int a1, int a2, int a3);
 int hkMoppSphereVirtualMachine_querySphere(int a1, int a2, int a3);
 int hkMoppModifyVirtualMachine_queryAabb(hkpMoppCode::Self *a1, hkAabb::Self *a2, hkpMoppModifier::Self *a3);
@@ -96520,7 +96520,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float>::value)), int>::type = 0> inline int sub_9D6E60(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_9D6E60(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint8_t>::value)), int>::type = 0> inline int sub_9D73D0(A1 a1, A2 a2) { return ::sub_9D73D0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, uint8_t>::value)), int>::type = 0> inline int sub_9D78D0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_9D78D0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float>(a4), g4_arg_cast<uint8_t>(a5)); }
-template <typename A1, typename A2, typename A3> inline void sub_9DCD00(A1 a1, A2 a2, A3 a3) { ::sub_9DCD00(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_9E0890(A1 a1) { return ::sub_9E0890(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_9E1580(A1 a1, A2 a2) { return ::sub_9E1580(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 inline void sub_9E6D90() { ::sub_9E6D90(g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
