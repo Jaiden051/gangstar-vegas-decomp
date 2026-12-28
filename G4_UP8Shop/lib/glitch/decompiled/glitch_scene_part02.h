@@ -418,7 +418,7 @@
 // [0xf232d0] (262 bytes) glitch::scene::CMeshSceneNode::onRegisterSceneNodeInternal(void const*)
 // int glitch::scene::CMeshSceneNode::onRegisterSceneNodeInternal( glitch::scene::CMeshSceneNode *this, const void *a2);
 // [0xf24360] (654 bytes) glitch::scene::ISceneNode::setVisible(bool)
-// char glitch::scene::ISceneNode::setVisible(glitch::scene::ISceneNode *this, bool a2);
+// char glitch::scene::ISceneNode::setVisible(glitch::scene::ISceneNode *this, int a2_raw);
 // [0xf24860] (160 bytes) glitch::scene::ISceneNode::setName(std::basic_string<char,std::char_traits<char>,glitch::core::SAllocator<char,(glitch::memory::E_MEMORY_HINT)0>> const&)
 // int *glitch::scene::ISceneNode::setName(glitch::scene::ISceneNode *this, int **a2);
 // [0xf25c80] (304 bytes) glitch::scene::ISceneNode::setName(char const*)

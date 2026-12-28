@@ -234,7 +234,7 @@
 // [0xcfcd60] (9 bytes) glitch::collada::IMesh::init(glitch::video::IVideoDriver *,bool,glitch::collada::SProcessBufferConfig const&,glitch::collada::SProcessBufferConfig const&)
 // void glitch::collada::IMesh::init();
 // [0xcfcd70] (21 bytes) glitch::collada::ISkinnedMesh::setIsSkinningEnabled(bool)
-// unsigned int glitch::collada::ISkinnedMesh::setIsSkinningEnabled(glitch::collada::ISkinnedMesh *this, bool a2);
+// unsigned int glitch::collada::ISkinnedMesh::setIsSkinningEnabled(glitch::collada::ISkinnedMesh *this, int a2_raw);
 // [0xcfcd90] (9 bytes) glitch::collada::ISkinnedMesh::setBoundingBox(glitch::core::aabbox3d<float> const&)
 // void glitch::collada::ISkinnedMesh::setBoundingBox();
 // [0xcfcda0] (65 bytes) glitch::collada::ISkinnedMesh::getTransformedBoundingBox(glitch::core::CMatrix4<float> const&)const
@@ -290,7 +290,7 @@
 // [0xcfdec0] (50 bytes) glitch::collada::CMesh::getSourceMesh(void)const
 // int glitch::collada::CMesh::getSourceMesh(glitch::collada::CMesh *this);
 // [0xcfdf00] (139 bytes) glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled(bool)
-// unsigned int glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled( glitch::collada::CModularSkinnedMesh *this, bool a2);
+// unsigned int glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled( glitch::collada::CModularSkinnedMesh *this, int a2_raw);
 // [0xcfeba0] (70 bytes) glitch::collada::CParametricController2DBase::~CParametricController2DBase()
 // void glitch::collada::CParametricController2DBase::~CParametricController2DBase( glitch::collada::CParametricController2DBase *this);
 // [0xcfebf0] (56 bytes) glitch::collada::CParametricController2DBase::~CParametricController2DBase()
@@ -626,7 +626,7 @@
 // [0xd0c890] (87 bytes) glitch::collada::CSkinnedMesh::needOutputBuffer(void)const
 // int glitch::collada::CSkinnedMesh::needOutputBuffer(glitch::collada::CSkinnedMesh *this);
 // [0xd0c8f0] (487 bytes) glitch::collada::CSkinnedMesh::setIsSkinningEnabled(bool)
-// unsigned int glitch::collada::CSkinnedMesh::setIsSkinningEnabled(glitch::collada::CSkinnedMesh *this, bool a2);
+// unsigned int glitch::collada::CSkinnedMesh::setIsSkinningEnabled(glitch::collada::CSkinnedMesh *this, int a2_raw);
 // [0xd0cae0] (460 bytes) glitch::collada::CSkinnedMesh::updateTechnique(unsigned int)
 // int glitch::collada::CSkinnedMesh::updateTechnique(glitch::collada::CSkinnedMesh *this, unsigned int a2);
 // [0xd0ccb0] (1356 bytes) glitch::collada::CSkinnedMesh::computeBoundingBox(void)

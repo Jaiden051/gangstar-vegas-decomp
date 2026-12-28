@@ -871,9 +871,9 @@ unsigned int gaia::Gaia::GetInitializationAndLoginStatus(int a1, int a2)
 // Function: gaia::Gaia::GetJanusToken  (binary VA: 0x1447c60)
 // Original: gaia::Gaia::GetJanusToken
 // ----------------------------------------------------------------------------
-int gaia::Gaia::GetJanusToken(int a1, int a2)
+int gaia::Gaia::GetJanusToken(int a1, int a2, int a3)
 {
-  gaia::Gaia_Janus::GetJanusToken(a1, *(glwebtools::Mutex::Self **)(a2 + 560));
+  gaia::Gaia_Janus::GetJanusToken(a1, *(glwebtools::Mutex::Self **)(a2 + 560), a3);
   return a1;
 }
 

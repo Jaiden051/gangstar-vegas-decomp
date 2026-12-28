@@ -5838,8 +5838,9 @@ int glitch::scene::CMeshSceneNode::onRegisterSceneNodeInternal(
 // Symbol:    _ZN6glitch5scene10ISceneNode10setVisibleEb
 // Demangled: glitch::scene::ISceneNode::setVisible(bool)
 // ============================================================================
-char glitch::scene::ISceneNode::setVisible(glitch::scene::ISceneNode::Self *self, bool a2)
+char glitch::scene::ISceneNode::setVisible(glitch::scene::ISceneNode::Self *self, int a2_raw)
 {
+  bool a2 = (a2_raw != 0);
   int v2;
   bool v3;
   unsigned int v4;

@@ -246,7 +246,7 @@
 // [0x11a2e50] (140 bytes) Json::Value::getComment(Json::CommentPlacement)const
 // int Json::Value::getComment(int a1, int a2, int a3);
 // [0x11a2ee0] (285 bytes) Json::Value::toStyledString(void)const
-// Json::Value *Json::Value::toStyledString(Json::Value *this);
+// Json::Value *Json::Value::toStyledString(Json::Value *this, const Json::Value *a2);
 // [0x11a3000] (103 bytes) Json::Value::begin(void)const
 // Json::Value *Json::Value::begin(Json::Value *this, uint8_t *a2);
 // [0x11a3070] (103 bytes) Json::Value::end(void)const
@@ -386,13 +386,13 @@
 // [0x11a75f0] (339 bytes) Json::operator<<(std::ostream &,Json::Value const&)
 // int Json::operator<<(long double a1, int a2, Json::Value *a3);
 // [0x11a7750] (2106 bytes) Json::StyledWriter::writeValue(Json::Value const&)
-// void Json::StyledWriter::writeValue(long double a1, Json::StyledWriter *this, const Json::Value *a3);
+// void Json::StyledWriter::writeValue(Json::StyledWriter *this, const Json::Value *a3);
 // [0x11a7f90] (386 bytes) Json::StyledWriter::isMultineArray(Json::Value const&)
-// bool Json::StyledWriter::isMultineArray( long double a1, Json::StyledWriter **this, const Json::Value *a3);
+// bool Json::StyledWriter::isMultineArray(Json::StyledWriter **this, const Json::Value *a3);
 // [0x11a8120] (763 bytes) Json::StyledWriter::writeArrayValue(Json::Value const&)
-// int Json::StyledWriter::writeArrayValue( long double a1, Json::StyledWriter *this, const Json::Value *a3);
+// int Json::StyledWriter::writeArrayValue(Json::StyledWriter *this, const Json::Value *a3);
 // [0x11a8420] (208 bytes) Json::StyledWriter::write(Json::Value const&)
-// Json::StyledWriter *Json::StyledWriter::write( long double a1, Json::StyledWriter *this, const Json::Value *a3, Json::Value *a4);
+// Json::StyledWriter *Json::StyledWriter::write(Json::StyledWriter *this, const Json::Value *a3, Json::Value *a4);
 // [0x11a84f0] (1815 bytes) Json::FastWriter::writeValue(Json::Value const&)
 // void Json::FastWriter::writeValue(Json::FastWriter *this, const Json::Value *a2);
 // [0x11a8c10] (147 bytes) Json::FastWriter::write(Json::Value const&)

@@ -2650,7 +2650,7 @@ extern char g4sym_e32ab0[] __asm__("_ZN6glitch5video27getStringsInternal_eae32ab
 extern char g4sym_e33e40[] __asm__("_ZN6glitch5video8ITexture12setMinFilterEii");
 extern char g4sym_e34120[] __asm__("_ZN6glitch5video8ITexture12setMagFilterEii");
 extern char g4sym_e34170[] __asm__("_ZN6glitch5video8ITexture7setWrapEPNS1_4SelfEci");
-extern char g4sym_e34270[] __asm__("_ZN6glitch5video8ITexture20setCompareRToTextureEPNS1_4SelfEb");
+extern char g4sym_e34270[] __asm__("_ZN6glitch5video8ITexture20setCompareRToTextureEPNS1_4SelfEi");
 extern char g4sym_e342d0[] __asm__("_ZN6glitch5video8ITexture14setCompareModeEii");
 extern char g4sym_e34320[] __asm__("_ZN6glitch5video8ITexture13setAnisotropyEPPNS1_4SelfEf");
 extern char g4sym_e34360[] __asm__("_ZN6glitch5video8ITexture10setLODBiasEPPNS1_4SelfEf");
@@ -7087,7 +7087,7 @@ extern char g4rx_e2c2e0[] __asm__("g4r_e2c2e0");
 #define G4C_e33e40 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_e33e40))
 #define G4C_e34120 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_e34120))
 #define G4C_e34170 ((uint32_t * (*)(int32_t *, int32_t, int32_t))((void *)g4sym_e34170))
-#define G4C_e34270 ((int32_t (*)(int32_t *, uint8_t))((void *)g4sym_e34270))
+#define G4C_e34270 ((int32_t (*)(int32_t *, int32_t))((void *)g4sym_e34270))
 #define G4C_e342d0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_e342d0))
 #define G4C_e34320 ((int32_t * (*)(int32_t * *, float))((void *)g4sym_e34320))
 #define G4C_e34360 ((int32_t * (*)(int32_t * *, float))((void *)g4sym_e34360))

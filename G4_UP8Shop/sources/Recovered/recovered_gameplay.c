@@ -2219,7 +2219,7 @@ extern char g4sym_e89470[] __asm__("_ZN6glitch5video14CVertexStreams12setupStrea
 extern char g4sym_e92ec0[] __asm__("_ZN6glitch2io10CZipReader9ConstructEPNS1_4SelfEPKN5boost13intrusive_ptrINS0_9IReadFileEEEbbjbb");
 extern char g4sym_f1b4c0[] __asm__("_ZN6glitch5scene19CBillboardSceneNode7setSizeEiPf");
 extern char g4sym_f1c9e0[] __asm__("_ZN6glitch5scene10ISceneNode17setRenderingLayerEPNS1_4SelfEi");
-extern char g4sym_f24360[] __asm__("_ZN6glitch5scene10ISceneNode10setVisibleEPNS1_4SelfEb");
+extern char g4sym_f24360[] __asm__("_ZN6glitch5scene10ISceneNode10setVisibleEPNS1_4SelfEi");
 extern char g4sym_f31020[] __asm__("_ZN6glitch4core23overridePrimitiveStreamEPPViPKNS_5video16CPrimitiveStream4SelfEjjPS6_j");
 extern char g4sym_f313d0[] __asm__("_ZN6glitch4core18getInstancingCountEih");
 extern char g4sym_f31620[] __asm__("_ZN6glitch4core19createVertexStreamsEPPNS_5video14CVertexStreams4SelfEiPiii");
@@ -4907,7 +4907,7 @@ extern char g4rx_e92ec0[] __asm__("g4r_e92ec0");
 #define G4C_e92ec0 ((int32_t * (*)(int32_t *, int32_t *, uint8_t, uint8_t, uint32_t, uint8_t, uint8_t))((void *)g4rx_e92ec0))
 #define G4C_f1b4c0 ((int32_t (*)(int32_t, float *))((void *)g4sym_f1b4c0))
 #define G4C_f1c9e0 ((int32_t * (*)(int32_t *, int32_t))((void *)g4sym_f1c9e0))
-#define G4C_f24360 ((char (*)(int32_t *, uint8_t))((void *)g4sym_f24360))
+#define G4C_f24360 ((char (*)(int32_t *, int32_t))((void *)g4sym_f24360))
 #define G4C_f31020 ((int32_t (*)(int32_t * *, int32_t *, uint32_t, uint32_t, int32_t *, uint32_t))((void *)g4sym_f31020))
 #define G4C_f313d0 ((int32_t (*)(int32_t, uint8_t))((void *)g4sym_f313d0))
 extern char g4rx_f31620[] __asm__("g4r_f31620");

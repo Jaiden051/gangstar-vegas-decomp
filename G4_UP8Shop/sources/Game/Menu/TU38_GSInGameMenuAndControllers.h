@@ -34,7 +34,7 @@
 // [0xc23850] (222 bytes) sub_C23850
 // void sub_C23850(uint32_t *a1, int a2);
 // [0xc23940] (868 bytes) sub_C23940
-// float sub_C23940(float result, int a2, int a3, float a4, uint8_t a5);
+// void sub_C23940(int a2, int a3, float a4, int a5_raw);
 // [0xc23cb0] (145 bytes) sub_C23CB0
 // void sub_C23CB0(uint32_t *a1);
 // [0xc24280] (95 bytes) sub_C24280

@@ -3368,7 +3368,7 @@ bool hkMatrix3d::isSymmetric(hkMatrix3d::Self *self, double a2)
 // Function: hkMatrix3d::invert  (binary VA: 0x1a8f130)
 // Original: hkMatrix3d::invert
 // ----------------------------------------------------------------------------
-hkMatrix3d::Self * hkMatrix3d::invert(hkMatrix3d::Self *self, double a2)
+hkMatrix3d::Self * hkMatrix3d::invert(hkMatrix3d::Self *self, double *a2, double eps)
 {
   hkMatrix3d::Self *result;
   double v3; // xmm6_8
@@ -3390,23 +3390,23 @@ hkMatrix3d::Self * hkMatrix3d::invert(hkMatrix3d::Self *self, double a2)
   double v19;
 
   result = self;
-  v3 = *(double *)(LODWORD(a2) + 80);
-  v17 = *(double *)(LODWORD(a2) + 40);
-  v15 = *(double *)(LODWORD(a2) + 72);
-  v14 = *(double *)(LODWORD(a2) + 64);
-  v16 = *(double *)(LODWORD(a2) + 48);
+  v3 = *(double *)((char *)a2 + 80);
+  v17 = *(double *)((char *)a2 + 40);
+  v15 = *(double *)((char *)a2 + 72);
+  v14 = *(double *)((char *)a2 + 64);
+  v16 = *(double *)((char *)a2 + 48);
   v19 = v17 * v3 - v16 * v15;
-  v13 = *(double *)(LODWORD(a2) + 32);
-  v11 = *(double *)(LODWORD(a2) + 8);
+  v13 = *(double *)((char *)a2 + 32);
+  v11 = *(double *)((char *)a2 + 8);
   v4 = v16 * v14 - v13 * v3;
-  v12 = *(double *)(LODWORD(a2) + 16);
+  v12 = *(double *)((char *)a2 + 16);
   v5 = v15 * v13 - v17 * v14;
-g4_m128_raw(v6) = (uint64_t)*(uint64_t *)LODWORD(a2);
+g4_m128_raw(v6) = (uint64_t)*(uint64_t *)a2;
   v18 = *(double *)g4_m128_ptr<int64_t>(v6);
   *(double *)g4_m128_ptr<int64_t>(v6) = *(double *)g4_m128_ptr<int64_t>(v6) * v19 + v11 * v4 + v12 * v5;
-  if ( fabs(*(double *)g4_m128_ptr<int64_t>(v6)) > *(double *)((char *)&a2 + 4)
-                                     * *(double *)((char *)&a2 + 4)
-                                     * *(double *)((char *)&a2 + 4) )
+  if ( fabs(*(double *)g4_m128_ptr<int64_t>(v6)) > eps
+                                     * eps
+                                     * eps )
   {
     *(float *)g4_m128_ptr<int32_t>(v6) = *(double *)g4_m128_ptr<int64_t>(v6);
     v7 = _mm_cvtsi128_si32(v6);
@@ -3416,18 +3416,18 @@ g4_m128_raw(v6) = (uint64_t)*(uint64_t *)LODWORD(a2);
                        * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v6) * *(float *)&v8)) * *(float *)&v8)))
        * (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v6) * *(float *)&v8)) * *(float *)&v8);
     v10 = (float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v6) * v9)) * v9);
-    *(double *)LODWORD(a2) = v19 * v10;
-    *(double *)(LODWORD(a2) + 24) = 0.0 * v10;
-    *(double *)(LODWORD(a2) + 8) = (v15 * v12 - v11 * v3) * v10;
-    *(double *)(LODWORD(a2) + 40) = (v3 * v18 - v14 * v12) * v10;
-    *(double *)(LODWORD(a2) + 56) = 0.0 * v10;
-    *(double *)(LODWORD(a2) + 88) = 0.0 * v10;
-    *(double *)(LODWORD(a2) + 16) = (v16 * v11 - v17 * v12) * v10;
-    *(double *)(LODWORD(a2) + 64) = v5 * v10;
-    *(double *)(LODWORD(a2) + 48) = (v12 * v13 - v16 * v18) * v10;
-    *(double *)(LODWORD(a2) + 80) = (v17 * v18 - v13 * v11) * v10;
-    *(double *)(LODWORD(a2) + 32) = v4 * v10;
-    *(double *)(LODWORD(a2) + 72) = (v14 * v11 - v15 * v18) * v10;
+    *(double *)a2 = v19 * v10;
+    *(double *)((char *)a2 + 24) = 0.0 * v10;
+    *(double *)((char *)a2 + 8) = (v15 * v12 - v11 * v3) * v10;
+    *(double *)((char *)a2 + 40) = (v3 * v18 - v14 * v12) * v10;
+    *(double *)((char *)a2 + 56) = 0.0 * v10;
+    *(double *)((char *)a2 + 88) = 0.0 * v10;
+    *(double *)((char *)a2 + 16) = (v16 * v11 - v17 * v12) * v10;
+    *(double *)((char *)a2 + 64) = v5 * v10;
+    *(double *)((char *)a2 + 48) = (v12 * v13 - v16 * v18) * v10;
+    *(double *)((char *)a2 + 80) = (v17 * v18 - v13 * v11) * v10;
+    *(double *)((char *)a2 + 32) = v4 * v10;
+    *(double *)((char *)a2 + 72) = (v14 * v11 - v15 * v18) * v10;
     *(uint32_t *)self = 0;
   }
   else

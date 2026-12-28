@@ -22,7 +22,7 @@
 // [0x1447b00] (135 bytes) gaia::Gaia_Janus::GetJanusToken(gaia::BaseServiceManager::Credentials,std::string &)
 // int gaia::Gaia_Janus::GetJanusToken(glwebtools::Mutex *a1, int a2, int a3);
 // [0x1447b90] (196 bytes) gaia::Gaia_Janus::GetJanusToken(gaia::BaseServiceManager::Credentials)
-// int gaia::Gaia_Janus::GetJanusToken(int a1, glwebtools::Mutex *a2);
+// int gaia::Gaia_Janus::GetJanusToken(int a1, glwebtools::Mutex *a2, int a3);
 // [0x1447cb0] (745 bytes) gaia::Gaia_Janus::AuthorizeExclusive(std::string &,std::string const&,gaia::BaseServiceManager::Credentials,std::string const&,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // char gaia::Gaia_Janus::AuthorizeExclusive( int a1, gaia::Gaia *a2, uint32_t *a3, int a4, uint32_t *a5, uint32_t *a6, char a7, int a8, int a9);
 // [0x144b040] (358 bytes) gaia::Gaia_Janus::GetJanusStatus(void)

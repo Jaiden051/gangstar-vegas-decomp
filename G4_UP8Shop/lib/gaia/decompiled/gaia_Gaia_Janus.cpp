@@ -364,7 +364,7 @@ int gaia::Gaia_Janus::GetJanusToken(glwebtools::Mutex::Self *a1, int a2, int a3)
 // Function: gaia::Gaia_Janus::GetJanusToken  (binary VA: 0x1447b90)
 // Original: gaia::Gaia_Janus::GetJanusToken
 // ----------------------------------------------------------------------------
-int gaia::Gaia_Janus::GetJanusToken(int a1, glwebtools::Mutex::Self *a2)
+int gaia::Gaia_Janus::GetJanusToken(int a1, glwebtools::Mutex::Self *a2, int a3)
 {
   typedef int _g4_t_v3;
   enum : size_t {
@@ -380,8 +380,7 @@ int gaia::Gaia_Janus::GetJanusToken(int a1, glwebtools::Mutex::Self *a2)
     glwebtools::Mutex::Lock(a2);
     if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 44) != 0 )
     {
-      gaia::Gaia::GetInstance();
-      gaia::Janus::GetJanusToken(a1);
+      gaia::Janus::GetJanusToken(a1, *(gaia::Janus::Self **)(gaia::Gaia::GetInstance() + 44), a3);
     }
     else
     {

@@ -194,7 +194,7 @@ unsigned int gaia::UserProfile::EncodeData(long double a1, int a2, Json::Value::
   g4_std::string::assign_str(a4, (char *)&v12 + 1);
   g4_std::string::Destroy((char *)&v12 + 1);
   Json::StyledWriter::Construct((Json::StyledWriter::Self *)&v14);
-  Json::StyledWriter::write(a1, (Json::StyledWriter::Self *)&v13, (const Json::Value::Self *)&v14, a3);
+  Json::StyledWriter::write((Json::StyledWriter::Self *)&v13, (const Json::Value::Self *)&v14, a3);
   n = glwebtools::Codec::GetEncryptedXXTEADataSize(*((glwebtools::Codec::Self **)v13 - 3));
   v5 = malloc((size_t)n);
   memset(v5, 0, (size_t)n);

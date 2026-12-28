@@ -8707,7 +8707,7 @@ gaia::BaseJSONServiceResponse::Self ** sub_4FBB90(uint32_t *a1)
     do
     {
       JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v6);
-      Json::Value::toStyledString((Json::Value::Self *)v45);
+      Json::Value::toStyledString((Json::Value::Self *)v45, JSONMessage);
       v8 = (Json::Value::Self *)Json::Value::opIndex(JSONMessage, "credentials");
       v40 = v8;
       for ( i = 0; i < Json::Value::size(v8); ++i )

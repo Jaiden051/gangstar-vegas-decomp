@@ -12678,8 +12678,9 @@ LABEL_3:
 // Function: glitch::video::ITexture::setCompareRToTexture  (binary VA: 0xe34270)
 // Original: glitch::video::ITexture::setCompareRToTexture
 // ----------------------------------------------------------------------------
-int glitch::video::ITexture::setCompareRToTexture(glitch::video::ITexture::Self *self, bool a2)
+int glitch::video::ITexture::setCompareRToTexture(glitch::video::ITexture::Self *self, int a2_raw)
 {
+  bool a2 = (a2_raw != 0);
   int result;
   int v3;
   int16_t v4;

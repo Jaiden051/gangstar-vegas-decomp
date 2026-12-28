@@ -56,7 +56,7 @@
 // [0x17761b0] (70 bytes) hkpSimpleConstraintContactMgr::reserveContactPointsImpl(int)
 // hkpSimpleConstraintContactMgr *hkpSimpleConstraintContactMgr::reserveContactPointsImpl( hkpSimpleConstraintContactMgr *this, int a2, int a3);
 // [0x1776200] (28 bytes) hkpSimpleConstraintContactMgr::getContactPoint(unsigned short)
-// int hkpSimpleConstraintContactMgr::getContactPoint(hkpSimpleConstraintContactMgr *this, uint16_t a2);
+// int hkpSimpleConstraintContactMgr::getContactPoint(hkpSimpleConstraintContactMgr *this, int a2_raw);
 // [0x1776220] (60 bytes) hkpSimpleConstraintContactMgr::getContactPointProperties(unsigned short)
 // int hkpSimpleConstraintContactMgr::getContactPointProperties( hkpSimpleConstraintContactMgr *this, uint16_t a2);
 // [0x1776260] (29 bytes) hkpSimpleConstraintContactMgr::Factory::~Factory()

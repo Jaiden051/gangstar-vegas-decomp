@@ -14882,10 +14882,10 @@ namespace Json {
     char writeCommentBeforeValue(Json::StyledWriter::Self *self, const Json::Value::Self *a2);
     char writeCommentAfterValueOnSameLine(Json::StyledWriter::Self *self, const Json::Value::Self *a2);
     int pushValue(int a1, int a2);
-    void writeValue(long double a1, Json::StyledWriter::Self *self, const Json::Value::Self *a3);
-    bool isMultineArray(long double a1, Json::StyledWriter::Self **self, const Json::Value::Self *a3);
-    int writeArrayValue(long double a1, Json::StyledWriter::Self *self, const Json::Value::Self *a3);
-    Json::StyledWriter::Self * write(long double a1, Json::StyledWriter::Self *self, const Json::Value::Self *a3, Json::Value::Self *a4);
+    void writeValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3);
+    bool isMultineArray(Json::StyledWriter::Self **self, const Json::Value::Self *a3);
+    int writeArrayValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3);
+    Json::StyledWriter::Self * write(Json::StyledWriter::Self *self, const Json::Value::Self *a3, Json::Value::Self *a4);
     void Destroy(Json::StyledWriter::Self *self);
     void Destroy_ea11a9720(Json::StyledWriter::Self *self);
   } // namespace StyledWriter
@@ -14961,7 +14961,7 @@ namespace Json {
     int setComment(int a1, char **a2, int a3);
     bool hasComment(int a1, int a2);
     int getComment(int a1, int a2, int a3);
-    Json::Value::Self * toStyledString(Json::Value::Self *self);
+    Json::Value::Self * toStyledString(Json::Value::Self *self, const Json::Value::Self *a2);
     Json::Value::Self * begin(Json::Value::Self *self, uint8_t *a2);
     Json::Value::Self * end(Json::Value::Self *self, int a2);
     Json::Value::Self * begin_ea11a30e0(Json::Value::Self *self, uint8_t *a2);
@@ -19370,7 +19370,7 @@ namespace gaia {
     glwebtools::GlWebTools::Self * GetGLWTInstance();
     bool IsLoggedIn(int a1, int a2);
     unsigned int GetInitializationAndLoginStatus(int a1, int a2);
-    int GetJanusToken(int a1, int a2);
+    int GetJanusToken(int a1, int a2, int a3);
     int GetServiceUrl(int a1, int a2, char *a3, int a4, char a5, int a6, int a7);
     int GetServiceUrl(gaia::Gaia_Pandora::Self **self, gaia::GaiaRequest::Self *a2);
     Json::Value::Self * InternalInitialize(gaia::BaseServiceManager::Self ***a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, char a6, int a7, int a8);
@@ -19622,7 +19622,7 @@ namespace gaia {
     int GetJanusRefreshToken(glwebtools::Mutex::Self *a1, int a2, int a3);
     int GetJanusRefreshToken(gaia::Gaia_Janus::Self *self, gaia::GaiaRequest::Self *a2);
     int GetJanusToken(glwebtools::Mutex::Self *a1, int a2, int a3);
-    int GetJanusToken(int a1, glwebtools::Mutex::Self *a2);
+    int GetJanusToken(int a1, glwebtools::Mutex::Self *a2, int a3);
     int AuthorizeExclusive(int a1, gaia::Gaia::Self *a2, uint32_t *a3, int a4, uint32_t *a5, uint32_t *a6, char a7, int a8, int a9);
     int GetJanusStatus(gaia::Gaia_Janus::Self *self);
     int ChangePassword(gaia::Gaia_Janus::Self *self, gaia::GaiaRequest::Self *a2);
@@ -25899,7 +25899,7 @@ namespace glitch {
       int updateTechnique(glitch::collada::CModularSkinnedMesh::Self *self);
       int getSourceMesh();
       int getMeshBufferCount(glitch::collada::CModularSkinnedMesh::Self *self);
-      unsigned int setIsSkinningEnabled(glitch::collada::CModularSkinnedMesh::Self *self, bool a2);
+      unsigned int setIsSkinningEnabled(glitch::collada::CModularSkinnedMesh::Self *self, int a2);
       glitch::collada::CModularSkinnedMesh::Self * getMaterialVertexAttributeMap(glitch::collada::CModularSkinnedMesh::Self *self, unsigned int a2, int a3);
       glitch::collada::CModularSkinnedMesh::Self * getMaterialByCategoryId(glitch::collada::CModularSkinnedMesh::Self *self, unsigned int a2, int a3);
       glitch::collada::CModularSkinnedMesh::Self * getMaterial(glitch::collada::CModularSkinnedMesh::Self *self, unsigned int a2, unsigned int a3);
@@ -26118,7 +26118,7 @@ namespace glitch {
       void Destroy(glitch::collada::ISceneNodeAnimator::Self *self, int *a2);
     } // namespace ISceneNodeAnimator
     namespace ISkinnedMesh {
-      unsigned int setIsSkinningEnabled(glitch::collada::ISkinnedMesh::Self *self, bool a2);
+      unsigned int setIsSkinningEnabled(glitch::collada::ISkinnedMesh::Self *self, int a2);
       void setBoundingBox();
       glitch::collada::ISkinnedMesh::Self * getTransformedBoundingBox(glitch::collada::ISkinnedMesh::Self *self, const glitch::core::CMatrix4<float> *a2);
       int setTransform(int a1, int a2, int a3, int a4);
@@ -30817,7 +30817,7 @@ namespace glitch {
       const char * setData(glitch::video::ITexture::Self *self, void *a2, bool a3, bool a4);
       int setMagFilter(int a1, int a2);
       uint32_t * setWrap(glitch::video::ITexture::Self *a1, char a2, int a3);
-      int setCompareRToTexture(glitch::video::ITexture::Self *self, bool a2);
+      int setCompareRToTexture(glitch::video::ITexture::Self *self, int a2);
       int setCompareMode(int a1, int a2);
       glitch::video::ITexture::Self * setAnisotropy(glitch::video::ITexture::Self **self, float a2);
       glitch::video::ITexture::Self * setLODBias(glitch::video::ITexture::Self **self, float a2);
@@ -36269,7 +36269,7 @@ namespace hkMatrix3d {
   bool isApproximatelyEqual(hkMatrix3d::Self *self, const hkMatrix3d::Self *a2, double a3);
   bool isApproximatelyEqualSimd(double *a1, double *a2, double *a3);
   bool isSymmetric(hkMatrix3d::Self *self, double a2);
-  hkMatrix3d::Self * invert(hkMatrix3d::Self *self, double a2);
+  hkMatrix3d::Self * invert(hkMatrix3d::Self *self, double *a2, double eps);
   hkMatrix3d::Self * invertSymmetric(hkMatrix3d::Self *self);
   hkMatrix3d::Self * add(hkMatrix3d::Self *self, const hkMatrix3d::Self *a2);
   hkMatrix3d::Self * sub(hkMatrix3d::Self *self, const hkMatrix3d::Self *a2);
@@ -43343,7 +43343,7 @@ namespace hkpSimpleConstraintContactMgr {
   char * getConstraintInstance(hkpSimpleConstraintContactMgr::Self *self);
   char * getConstraintInstance_ea17761a0(hkpSimpleConstraintContactMgr::Self *self);
   hkpSimpleConstraintContactMgr::Self * reserveContactPointsImpl(hkpSimpleConstraintContactMgr::Self *self, int a2, int a3);
-  int getContactPoint(hkpSimpleConstraintContactMgr::Self *self, uint16_t a2);
+  int getContactPoint(hkpSimpleConstraintContactMgr::Self *self, int a2);
   int getContactPointProperties(hkpSimpleConstraintContactMgr::Self *self, uint16_t a2);
   uint8_t * fireCallbacksForEarliestToi(uint8_t *a1, int a2, int a3, int a4);
   int confirmToi(int a1, int a2, int64_t a3);
@@ -59086,7 +59086,7 @@ void sub_C234B0(uint32_t *a1, int a2);
 void sub_C23610(uint32_t *a1, int a2);
 void sub_C23700(uint32_t *a1, int a2);
 void sub_C23850(uint32_t *a1, int a2);
-float sub_C23940(float result, int a2, int a3, float a4, uint8_t a5);
+void sub_C23940(int a2, int a3, float a4, int a5_raw);
 void sub_C23CB0(uint32_t *a1);
 int sub_C24280(int a1);
 void sub_C242E0(uint32_t *a1, int a2);
@@ -61511,7 +61511,7 @@ int sub_682D60();
 int sub_682D70(int a1, int a2);
 int sub_682D90(int a1, float a2, char a3);
 void sub_682EF0(int a1);
-int sub_682F40(int a1, int a2, uint8_t a3, int a4);
+int sub_682F40(int a1, int a2, int a3, int a4);
 int sub_683000(int a1, int a2);
 int sub_683010(int a1);
 int sub_683020(int a1, int a2);
@@ -61614,8 +61614,8 @@ int sub_684E50(int *a1, char a2);
 int sub_684EC0(uint32_t **a1, int a2, int a3);
 int sub_684F10(int a1, uint8_t a2);
 int32_t sub_684FC0(int a1);
-int sub_684FF0(uint32_t *a1, int a2, char a3);
-int sub_685010(int a1, int a2, uint8_t a3);
+int sub_684FF0(uint32_t *a1, int a2, int a3);
+int sub_685010(int a1, int a2, int a3);
 int sub_6850A0(uint32_t *a1, int a2, char a3);
 int sub_6850C0(int a1, int a2, char a3);
 float * sub_6850D0(int a1, float *a2, char a3);
@@ -61714,7 +61714,7 @@ int sub_68C8E0(int a1);
 float * sub_68C8F0(float *a1, int a2, float *a3);
 int sub_68CA40(int a1);
 float * sub_68CA60(float *a1, int a2, unsigned int a3, char a4);
-int sub_68CD60(int a1, uint32_t *a2, uint8_t a3, int a4, int a5);
+int sub_68CD60(int a1, uint32_t *a2, int a3, int a4, int a5);
 int sub_68D160(uint32_t *a1);
 int sub_68D170(uint32_t *a1, int a2);
 int sub_68D5B0(int a1, const char *a2, int a3, int a4, unsigned int a5);
@@ -83188,7 +83188,7 @@ namespace glitch { namespace scene { namespace ISceneNode {
   void onVisibilityChange();
   int onAnimate(glitch::scene::ISceneNode::Self *self, float a2);
   int onUpdateTime(glitch::scene::ISceneNode::Self *self, float a2);
-  char setVisible(glitch::scene::ISceneNode::Self *self, bool a2);
+  char setVisible(glitch::scene::ISceneNode::Self *self, int a2);
   unsigned int setName(glitch::scene::ISceneNode::Self *self, char *s);
   int addAnimator(int a1, int *a2);
   int removeChildInternal(int a1, int **a2);
@@ -91324,7 +91324,7 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, f
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> inline int sub_6634F0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_6634F0(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<float *>(a5)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_684D60(A1 a1) { return ::sub_684D60(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int sub_684E50(A1 a1, A2 a2) { return ::sub_684E50(g4_arg_cast<int *>(a1), g4_arg_cast<char>(a2)); }
-template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t>::value)), int>::type = 0> inline int sub_685010(A1 a1, A2 a2, A3 a3) { return ::sub_685010(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t>(a3)); }
+template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_685010(A1 a1, A2 a2, A3 a3) { return ::sub_685010(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline float * sub_6850D0(A1 a1, A2 a2, A3 a3) { return ::sub_6850D0(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_685960(A1 a1, A2 a2) { return ::sub_685960(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1> inline float * sub_69FCB0(A1 a1) { return ::sub_69FCB0(g4_arg_cast<float *>(a1), g4_arg_cast<int>(0)); }
@@ -91439,7 +91439,8 @@ namespace gaia { namespace DataCenterConfig {
 } }
 namespace gaia { namespace Gaia {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value)), int>::type = 0> inline int CompleteAsyncAction(A1 a1) { return gaia::Gaia::CompleteAsyncAction(g4_arg_cast<gaia::Gaia::Self *>(a1)); }
-  template <typename A1> inline int GetJanusToken(A1 a1) { return gaia::Gaia::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
+  template <typename A1> inline int GetJanusToken(A1 a1) { return gaia::Gaia::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), 0); }
+  template <typename A1, typename A2> inline int GetJanusToken(A1 a1, A2 a2) { return gaia::Gaia::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), 0); }
 } }
 namespace gaia { namespace GaiaRequest {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int GetResponseCode(A1 a1) { return gaia::GaiaRequest::GetResponseCode(g4_arg_cast<gaia::GaiaRequest::Self *>(a1)); }
@@ -92200,7 +92201,6 @@ namespace Json { namespace PathArgument {
   Json::PathArgument::Self *Construct(Json::PathArgument::Self *self);
 } }
 namespace Json { namespace StyledWriter {
-  template <typename A1, typename A2> inline Json::StyledWriter::Self * write(A1 a1, A2 a2) { return Json::StyledWriter::write(0.0L, g4_arg_cast<Json::StyledWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2), g4_arg_cast<Json::Value::Self *>(0)); }
 } }
 namespace Json { namespace Value {
   template <typename A1> inline Json::Value::Self * begin(A1 a1) { return Json::Value::begin(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<uint8_t *>(0)); }
@@ -92268,7 +92268,7 @@ namespace gaia { namespace Gaia_Hermes {
 } }
 namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int GetAccessToken(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::Gaia_Janus::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glwebtools::Mutex::Self *>::value) || (g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int GetJanusToken(A1 a1, A2 a2) { return gaia::Gaia_Janus::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Mutex::Self *>(a2)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int GetJanusToken(A1 a1, A2 a2) { return gaia::Gaia_Janus::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Mutex::Self *>(a2), 0); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int SetDeviceInfo(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return gaia::Gaia_Janus::SetDeviceInfo(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
 } }
 namespace gaia { namespace Gaia_Olympus {
@@ -97484,8 +97484,6 @@ namespace Json { namespace StyledStreamWriter {
   template <typename A1> inline int writeWithIndent(A1 a1) { return Json::StyledStreamWriter::writeWithIndent(g4_arg_cast<Json::StyledStreamWriter::Self *>(a1), g4_arg_cast<uint32_t *>(0)); }
 } }
 namespace Json { namespace StyledWriter {
-  template <typename A1, typename A2> inline int writeArrayValue(A1 a1, A2 a2) { return Json::StyledWriter::writeArrayValue(0.0L, g4_arg_cast<Json::StyledWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
-  template <typename A1, typename A2> inline void writeValue(A1 a1, A2 a2) { Json::StyledWriter::writeValue(0.0L, g4_arg_cast<Json::StyledWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
 } }
 namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value)), int>::type = 0> inline int isArray(A1 a1) { return Json::Value::isArray(g4_arg_cast<Json::Value::Self *>(a1)); }
@@ -98367,7 +98365,7 @@ namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int AddCredentialWithTokenRefresh(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return gaia::Gaia_Janus::AddCredentialWithTokenRefresh(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int AuthorizeExclusive(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Janus::AuthorizeExclusive(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, const void **>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int CheckForConflictingCredentials(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return gaia::Gaia_Janus::CheckForConflictingCredentials(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<const void **>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
-  template <typename A1> inline int GetJanusToken(A1 a1) { return gaia::Gaia_Janus::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Mutex::Self *>(0)); }
+  template <typename A1> inline int GetJanusToken(A1 a1) { return gaia::Gaia_Janus::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Mutex::Self *>(0), 0); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int RemoveCredential(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Janus::RemoveCredential(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
 } }
 namespace gaia { namespace Gaia_Olympus {
@@ -100362,7 +100360,7 @@ namespace glitch { namespace scene { namespace ISceneNode {
   // [Step 2: glitch::scene::ISceneNode::setScale wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline unsigned int setName(A1 a1, A2 a2) { return glitch::scene::ISceneNode::setName(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<char *>(a2)); }
   // [Step 3: glitch::scene::ISceneNode::setPosition wired at end of header]
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> inline char setVisible(A1 a1, A2 a2) { return glitch::scene::ISceneNode::setVisible(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<bool>(a2)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline char setVisible(A1 a1, A2 a2) { return glitch::scene::ISceneNode::setVisible(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<int>(a2)); }
 } } }
 namespace glitch { namespace streaming { namespace CLodCache {
   template <typename... Args> inline int Construct(Args... a) { return g4_recovered_call<int, 4>(&g4r_ce4d90, a...); }
@@ -103427,7 +103425,7 @@ namespace glitch { namespace collada { namespace CSkinnedMesh {
   unsigned int instanciateMesh( Self *self, glitch::video::IVideoDriver::Self *a2, glitch::collada::CRootSceneNode::Self *a3);
   int attach(Self *self, glitch::scene::ISceneNode::Self *a2);
   int needOutputBuffer(Self *self);
-  unsigned int setIsSkinningEnabled(Self *self, bool a2);
+  unsigned int setIsSkinningEnabled(Self *self, int a2);
   int updateTechnique(Self *self, unsigned int a2);
   int16_t computeBoundingBox(glitch::collada::detail::ISkinTechnique **self);
   glitch::collada::detail::ISkinTechnique **getBoundingBox( glitch::collada::detail::ISkinTechnique **self);

@@ -674,7 +674,7 @@
 // [0xe34170] (241 bytes) glitch::video::ITexture::setWrap(glitch::video::E_TEXTURE_COORD,glitch::video::E_TEXTURE_CLAMP)
 // uint32_t *glitch::video::ITexture::setWrap(glitch::video::ITexture *a1, char a2, int a3);
 // [0xe34270] (89 bytes) glitch::video::ITexture::setCompareRToTexture(bool)
-// int glitch::video::ITexture::setCompareRToTexture(glitch::video::ITexture *this, bool a2);
+// int glitch::video::ITexture::setCompareRToTexture(glitch::video::ITexture *this, int a2_raw);
 // [0xe342d0] (69 bytes) glitch::video::ITexture::setCompareMode(glitch::video::E_COMPARE_FUNC)
 // int glitch::video::ITexture::setCompareMode(int a1, int a2);
 // [0xe34320] (53 bytes) glitch::video::ITexture::setAnisotropy(float)

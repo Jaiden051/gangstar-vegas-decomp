@@ -4803,7 +4803,7 @@ int Json::Value::getComment(int a1, int a2, int a3)
 // Function: Json::Value::toStyledString  (binary VA: 0x11a2ee0)
 // Original: Json::Value::toStyledString
 // ----------------------------------------------------------------------------
-Json::Value::Self * Json::Value::toStyledString(Json::Value::Self *self)
+Json::Value::Self * Json::Value::toStyledString(Json::Value::Self *self, const Json::Value::Self *a2)
 {
   void *v1;
   void *v2;
@@ -4831,7 +4831,7 @@ Json::Value::Self * Json::Value::toStyledString(Json::Value::Self *self)
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
 
   Json::StyledWriter::Construct((Json::StyledWriter::Self *)&v7);
-  Json::StyledWriter::write(self, (const Json::Value::Self *)&v7);
+  Json::StyledWriter::write((Json::StyledWriter::Self *)self, (const Json::Value::Self *)&v7, (Json::Value::Self *)a2);
   v7 = (void (**)(Json::StyledWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091B90));
   v1 = (void *)(v11 - 12);
   if ( (uint32_t *)(v11 - 12) != dword_213B808
@@ -7649,8 +7649,9 @@ int Json::opShl(long double a1, int a2, Json::Value::Self *a3)
 // Function: Json::StyledWriter::writeValue  (binary VA: 0x11a7750)
 // Original: Json::StyledWriter::writeValue
 // ----------------------------------------------------------------------------
-void Json::StyledWriter::writeValue(long double a1, Json::StyledWriter::Self *self, const Json::Value::Self *a3)
+void Json::StyledWriter::writeValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3)
 {
+  long double a1 = 0.0L;
   void **v3;
   char *v4;
   char v5;
@@ -7988,7 +7989,7 @@ LABEL_11:
 // Function: Json::StyledWriter::isMultineArray  (binary VA: 0x11a7f90)
 // Original: Json::StyledWriter::isMultineArray
 // ----------------------------------------------------------------------------
-bool Json::StyledWriter::isMultineArray(long double a1, Json::StyledWriter::Self **self, const Json::Value::Self *a3)
+bool Json::StyledWriter::isMultineArray(Json::StyledWriter::Self **self, const Json::Value::Self *a3)
 {
   Json::StyledWriter::Self *v3;
   signed int v4;
@@ -8069,7 +8070,7 @@ bool Json::StyledWriter::isMultineArray(long double a1, Json::StyledWriter::Self
       do
       {
         v15 = (const Json::Value::Self *)Json::Value::opIndex(a3, v13);
-        Json::StyledWriter::writeValue(a1, v3, v15);
+        Json::StyledWriter::writeValue(v3, v15);
         v16 = *(uint32_t *)(*((uint32_t *)v3 + 1) + 4 * v13++);
         v14 += *(uint32_t *)(v16 - 12);
       }
@@ -8088,7 +8089,7 @@ bool Json::StyledWriter::isMultineArray(long double a1, Json::StyledWriter::Self
 // Function: Json::StyledWriter::writeArrayValue  (binary VA: 0x11a8120)
 // Original: Json::StyledWriter::writeArrayValue
 // ----------------------------------------------------------------------------
-int Json::StyledWriter::writeArrayValue(long double a1, Json::StyledWriter::Self *self, const Json::Value::Self *a3)
+int Json::StyledWriter::writeArrayValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11a8120)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a3);
 }
@@ -8097,13 +8098,13 @@ int Json::StyledWriter::writeArrayValue(long double a1, Json::StyledWriter::Self
 // Function: Json::StyledWriter::write  (binary VA: 0x11a8420)
 // Original: Json::StyledWriter::write
 // ----------------------------------------------------------------------------
-Json::StyledWriter::Self * Json::StyledWriter::write(long double a1, Json::StyledWriter::Self *self, const Json::Value::Self *a3, Json::Value::Self *a4)
+Json::StyledWriter::Self * Json::StyledWriter::write(Json::StyledWriter::Self *self, const Json::Value::Self *a3, Json::Value::Self *a4)
 {
   g4_std_compat::string_assign((int)(uintptr_t)(a3) + 16, &unk_1B15112, 0);
   *((uint8_t *)a3 + 32) = 0;
   g4_std_compat::string_assign((int)(uintptr_t)(a3) + 20, &unk_1B15112, 0);
   Json::StyledWriter::writeCommentBeforeValue((Json::StyledWriter::Self *)(a3), a4);
-  Json::StyledWriter::writeValue(a1, (Json::StyledWriter::Self *)(a3), a4);
+  Json::StyledWriter::writeValue((Json::StyledWriter::Self *)(a3), a4);
   Json::StyledWriter::writeCommentAfterValueOnSameLine((Json::StyledWriter::Self *)(a3), a4);
   g4_std::string::append((int)(uintptr_t)(a3) + 16, &a0[1], 1u);
   g4_std::string::construct_copy(self, (char *)a3 + 16);

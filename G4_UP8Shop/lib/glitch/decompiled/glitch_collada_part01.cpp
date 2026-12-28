@@ -1455,8 +1455,9 @@ void glitch::collada::IMesh::init_eacfcd60()
 // Function: glitch::collada::ISkinnedMesh::setIsSkinningEnabled  (binary VA: 0xcfcd70)
 // Original: glitch::collada::ISkinnedMesh::setIsSkinningEnabled
 // ----------------------------------------------------------------------------
-unsigned int glitch::collada::ISkinnedMesh::setIsSkinningEnabled(glitch::collada::ISkinnedMesh::Self *self, bool a2)
+unsigned int glitch::collada::ISkinnedMesh::setIsSkinningEnabled(glitch::collada::ISkinnedMesh::Self *self, int a2_raw)
 {
+  bool a2 = (a2_raw != 0);
   unsigned int result;
 
   result = *((uint32_t *)self + 10) & 0xFFFFFFFE | a2;
@@ -2137,8 +2138,9 @@ int glitch::collada::CMesh::getSourceMesh(glitch::collada::CMesh::Self *self)
 // Function: glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled  (binary VA: 0xcfdf00)
 // Original: glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled
 // ----------------------------------------------------------------------------
-unsigned int glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled(glitch::collada::CModularSkinnedMesh::Self *self, bool a2)
+unsigned int glitch::collada::CModularSkinnedMesh::setIsSkinningEnabled(glitch::collada::CModularSkinnedMesh::Self *self, int a2_raw)
 {
+  bool a2 = (a2_raw != 0);
   unsigned int result;
   int v3;
   int v4;
@@ -9290,8 +9292,9 @@ int glitch::collada::CSkinnedMesh::needOutputBuffer(glitch::collada::CSkinnedMes
 // Symbol:    _ZN6glitch7collada12CSkinnedMesh20setIsSkinningEnabledEb
 // Demangled: glitch::collada::CSkinnedMesh::setIsSkinningEnabled(bool)
 // ============================================================================
-unsigned int glitch::collada::CSkinnedMesh::setIsSkinningEnabled(glitch::collada::CSkinnedMesh::Self *self, bool a2)
+unsigned int glitch::collada::CSkinnedMesh::setIsSkinningEnabled(glitch::collada::CSkinnedMesh::Self *self, int a2_raw)
 {
+  bool a2 = (a2_raw != 0);
   unsigned int result;
   uint32_t **v3;
   uint32_t **v4;

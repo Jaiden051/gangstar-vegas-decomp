@@ -52,7 +52,7 @@
 // [0x1447670] (86 bytes) gaia::Gaia::GetInitializationAndLoginStatus(gaia::BaseServiceManager::Credentials)
 // unsigned int gaia::Gaia::GetInitializationAndLoginStatus(int a1, int a2);
 // [0x1447c60] (78 bytes) gaia::Gaia::GetJanusToken(gaia::BaseServiceManager::Credentials)
-// int gaia::Gaia::GetJanusToken(int a1, int a2);
+// int gaia::Gaia::GetJanusToken(int a1, int a2, int a3);
 // [0x1448300] (89 bytes) gaia::Gaia::GetServiceUrl(gaia::BaseServiceManager::Credentials,char const*,std::string &,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia::GetServiceUrl(int a1, int a2, char *a3, int a4, char a5, int a6, int a7);
 // [0x1448b30] (48 bytes) gaia::Gaia::GetServiceUrl(gaia::GaiaRequest &)

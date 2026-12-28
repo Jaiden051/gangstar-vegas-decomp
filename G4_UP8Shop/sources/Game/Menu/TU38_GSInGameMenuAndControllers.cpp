@@ -661,8 +661,10 @@ void sub_C23850(uint32_t *a1, int a2)
 // Function: sub_C23940  (binary VA: 0xc23940)
 // Original: sub_C23940
 // ----------------------------------------------------------------------------
-float sub_C23940(float result, int a2, int a3, float a4, uint8_t a5)
+void sub_C23940(int a2, int a3, float a4, int a5_raw)
 {
+  uint8_t a5 = (uint8_t)a5_raw;
+  float result = 0.0f;
   unsigned int v5;
   unsigned int v6;
   unsigned int v7;
@@ -800,7 +802,6 @@ LABEL_7:
       *(uint8_t *)(a2 + v5 + 44) = 1;
     }
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------

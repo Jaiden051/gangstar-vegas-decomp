@@ -1218,8 +1218,9 @@ void sub_682EF0(int a1)
 // Function: sub_682F40  (binary VA: 0x682f40)
 // Original: sub_682F40
 // ----------------------------------------------------------------------------
-int sub_682F40(int a1, int a2, uint8_t a3, int a4)
+int sub_682F40(int a1, int a2, int a3_raw, int a4)
 {
+  uint8_t a3 = (uint8_t)a3_raw;
   int v5;
   int v6;
   float v7; // xmm1_4
@@ -2971,8 +2972,9 @@ int32_t sub_684FC0(int a1)
 // Function: sub_684FF0  (binary VA: 0x684ff0)
 // Original: sub_684FF0
 // ----------------------------------------------------------------------------
-int sub_684FF0(uint32_t *a1, int a2, char a3)
+int sub_684FF0(uint32_t *a1, int a2, int a3_raw)
 {
+  uint8_t a3 = (uint8_t)a3_raw;
   return sub_685010((char *)a1 + *(uint32_t *)(*a1 - 144), a2, a3);
 }
 
@@ -2980,8 +2982,9 @@ int sub_684FF0(uint32_t *a1, int a2, char a3)
 // Function: sub_685010  (binary VA: 0x685010)
 // Original: sub_685010
 // ----------------------------------------------------------------------------
-int sub_685010(int a1, int a2, uint8_t a3)
+int sub_685010(int a1, int a2, int a3_raw)
 {
+  uint8_t a3 = (uint8_t)a3_raw;
   int result;
   hkpWorld::Self *v4;
 
@@ -7019,8 +7022,9 @@ float * sub_68CA60(float *a1, int a2, unsigned int a3, char a4)
 // Function: sub_68CD60  (binary VA: 0x68cd60)
 // Original: sub_68CD60
 // ----------------------------------------------------------------------------
-int sub_68CD60(int a1, uint32_t *a2, uint8_t a3, int a4, int a5)
+int sub_68CD60(int a1, uint32_t *a2, int a3_raw, int a4, int a5)
 {
+  uint8_t a3 = (uint8_t)a3_raw;
   int result;
   float v6; // xmm7_4
   float v7; // xmm0_4

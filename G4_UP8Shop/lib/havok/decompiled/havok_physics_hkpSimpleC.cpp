@@ -281,8 +281,9 @@ hkpSimpleConstraintContactMgr::Self * hkpSimpleConstraintContactMgr::reserveCont
 // Function: hkpSimpleConstraintContactMgr::getContactPoint  (binary VA: 0x1776200)
 // Original: hkpSimpleConstraintContactMgr::getContactPoint
 // ----------------------------------------------------------------------------
-int hkpSimpleConstraintContactMgr::getContactPoint(hkpSimpleConstraintContactMgr::Self *self, uint16_t a2)
+int hkpSimpleConstraintContactMgr::getContactPoint(hkpSimpleConstraintContactMgr::Self *self, int a2_raw)
 {
+  uint16_t a2 = (uint16_t)a2_raw;
   return *((uint32_t *)self + 15) + 32 * *(uint8_t *)(*((uint32_t *)self + 8) + a2) + 48;
 }
 

@@ -260,7 +260,7 @@
 // [0x1a8f080] (173 bytes) hkMatrix3d::isSymmetric(double)const
 // bool hkMatrix3d::isSymmetric(hkMatrix3d *this, double a2);
 // [0x1a8f130] (697 bytes) hkMatrix3d::invert(double)
-// hkMatrix3d *hkMatrix3d::invert(hkMatrix3d *this, double a2);
+// hkMatrix3d *hkMatrix3d::invert(hkMatrix3d *this, double *a2, double eps);
 // [0x1a8f3f0] (608 bytes) hkMatrix3d::invertSymmetric(void)
 // hkMatrix3d *hkMatrix3d::invertSymmetric(hkMatrix3d *this);
 // [0x1a8f650] (34 bytes) hkMatrix3d_invertSymmetric

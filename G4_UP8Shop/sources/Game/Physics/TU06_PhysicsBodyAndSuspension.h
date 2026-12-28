@@ -138,7 +138,7 @@
 // [0x682ef0] (66 bytes) sub_682EF0
 // void sub_682EF0(int a1);
 // [0x682f40] (181 bytes) sub_682F40
-// int sub_682F40(int a1, int a2, uint8_t a3, int a4);
+// int sub_682F40(int a1, int a2, int a3_raw, int a4);
 // [0x683000] (14 bytes) sub_683000
 // int sub_683000(int a1, int a2);
 // [0x683010] (16 bytes) sub_683010
@@ -346,9 +346,9 @@
 // [0x684fc0] (36 bytes) sub_684FC0
 // int32_t sub_684FC0(int a1);
 // [0x684ff0] (18 bytes) sub_684FF0
-// int sub_684FF0(uint32_t *a1, int a2, char a3);
+// int sub_684FF0(uint32_t *a1, int a2, int a3_raw);
 // [0x685010] (137 bytes) sub_685010
-// int sub_685010(int a1, int a2, uint8_t a3);
+// int sub_685010(int a1, int a2, int a3_raw);
 // [0x6850a0] (18 bytes) sub_6850A0
 // int sub_6850A0(uint32_t *a1, int a2, char a3);
 // [0x6850c0] (7 bytes) sub_6850C0
@@ -554,7 +554,7 @@
 // [0x68ca60] (763 bytes) sub_68CA60
 // float *sub_68CA60(float *a1, int a2, unsigned int a3, char a4);
 // [0x68cd60] (1012 bytes) sub_68CD60
-// int sub_68CD60(int a1, uint32_t *a2, uint8_t a3, int a4, int a5);
+// int sub_68CD60(int a1, uint32_t *a2, int a3_raw, int a4, int a5);
 // [0x68d160] (15 bytes) sub_68D160
 // int sub_68D160(uint32_t *a1);
 // [0x68d170] (1076 bytes) sub_68D170
