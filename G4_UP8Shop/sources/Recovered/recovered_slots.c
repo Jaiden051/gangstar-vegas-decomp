@@ -202233,7 +202233,7 @@ int32_t g4r_689a70(int32_t g4p_a1, char * g4p_s, float * g4p_a3)
 #define v25 (*(float *)(_g4sf + 24))
 #define v26 (*(float *)(_g4sf + 28))
 #define g4x0 (*(uint8_t (*)[5])(_g4sf + 43))
-#define v28 (*(uint32_t (*)[11])(_g4sf + 48))
+#define v28 (*(float (*)[11])(_g4sf + 48))
   a1 = g4p_a1;
   s = g4p_s;
   a3 = g4p_a3;
@@ -202267,9 +202267,9 @@ int32_t g4r_689a70(int32_t g4p_a1, char * g4p_s, float * g4p_a3)
                  + (float)((float)((float)((float)(v22 + v8) * v7) - v25)
                          * (float)((float)((float)(v22 + v8) * v7) - v25))) > 10.0 )
       {
-        v28[3] = 0;
+        v28[3] = 0.0f;
         v10 = (float)(v5 - v24) * v7;
-        v28[7] = 0;
+        v28[7] = 0.0f;
         v11 = (float)(v6 - v23) * v7;
         v12 = (float)(v8 - v22) * v7;
         v3 = 1;
