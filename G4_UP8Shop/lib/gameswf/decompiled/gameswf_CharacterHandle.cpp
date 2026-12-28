@@ -1222,26 +1222,10 @@ int gameswf::CharacterHandle::setInputEventHandler(gameswf::CharacterHandle::Sel
 // Function: gameswf::CharacterHandle::addEventListener  (binary VA: 0x10843c0)
 // Original: gameswf::CharacterHandle::addEventListener
 // ----------------------------------------------------------------------------
+extern "C" void g4r_10843c0(void);
 int gameswf::CharacterHandle::addEventListener(gameswf::CharacterHandle::Self *self, const gameswf::String::Self *a2, void (*a3)(const gameswf::ASNativeEventState::Self *), void *a4, bool a5, int a6)
 {
-  int result;
-  gameswf::ASEventDispatcher::Self *v7;
-  gameswf::Player::Self *v8;
-  gameswf::ASFunction::Self *v9;
-
-  result = gameswf::CharacterHandle::getCharacter(self);
-  v7 = (gameswf::ASEventDispatcher::Self *)result;
-  if ( result != 0 )
-  {
-    v8 = *(gameswf::Player::Self **)(result + 16);
-    v9 = (gameswf::ASFunction::Self *)opNew(0x34u);
-    gameswf::ASCppFunction::Construct(v9, v8, 0);
-    *(uint32_t *)v9 = ((uint32_t)(uintptr_t)&off_208E6A8);
-    *((uint32_t *)v9 + 11) = (uint32_t)(uintptr_t)(a3);
-    *((uint32_t *)v9 + 12) = (uint32_t)(uintptr_t)(a4);
-    return (int)(uintptr_t)gameswf::ASEventDispatcher::addEventListener(v7, a2, v9, a5, a6, false);
-  }
-  return result;
+  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(uint32_t *, uint32_t *, void *, void *, int32_t, int32_t)>(&g4r_10843c0)(reinterpret_cast<uint32_t *>(self), reinterpret_cast<uint32_t *>(const_cast<gameswf::String::Self *>(a2)), reinterpret_cast<void *>(a3), a4, (int32_t)a5, a6);
 }
 
 // ----------------------------------------------------------------------------

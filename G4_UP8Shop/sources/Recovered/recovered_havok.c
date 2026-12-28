@@ -5512,7 +5512,8 @@ extern char g4rx_1481440[] __asm__("g4r_1481440");
 #define G4C_1481440 ((int32_t (*)(int32_t *, int32_t, int32_t, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4rx_1481440))
 #define G4C_1482790 ((int32_t (*)(int32_t *, int32_t, char, int32_t, int32_t))((void *)g4sym_1482790))
 #define G4C_1482e30 ((int32_t (*)(double, int32_t *, int32_t, int32_t *, int32_t, uint32_t *, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4sym_1482e30))
-#define G4K_1482e30 ((int32_t (*)(int32_t *, int32_t, int32_t *, int32_t, uint32_t *, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4sym_1482e30))
+extern char g4rx_1482e30[] __asm__("g4r_1482e30");
+#define G4K_1482e30 ((int32_t (*)(int32_t *, int32_t, int32_t *, int32_t, uint32_t *, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4rx_1482e30))
 extern char g4rx_14835e0[] __asm__("g4r_14835e0");
 #define G4C_14835e0 ((char (*)(int32_t *, uint32_t *, int32_t, char, int32_t, int32_t))((void *)g4rx_14835e0))
 extern char g4rx_148c1e0[] __asm__("g4r_148c1e0");
@@ -12029,7 +12030,7 @@ extern char g4rx_c8bb80[] __asm__("g4r_c8bb80");
 #define G4C_c8bbf0 ((void * (*)(void))((void *)g4sym_c8bbf0))
 #define G4C_c8bc60 ((int32_t (*)(int32_t *))((void *)g4sym_c8bc60))
 extern char g4rx_c8e870[] __asm__("g4r_c8e870");
-#define G4C_c8e870 ((int32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_c8e870))
+#define G4C_c8e870 ((void (*)(uint32_t *, int32_t))((void *)g4rx_c8e870))
 extern char g4rx_c8fe50[] __asm__("g4r_c8fe50");
 #define G4C_c8fe50 ((int32_t (*)(int32_t *, int32_t))((void *)g4rx_c8fe50))
 extern char g4rx_c90a30[] __asm__("g4r_c90a30");
@@ -468991,13 +468992,8 @@ void g4r_c8e8a0(int32_t g4p_a1)
   v5 = 0;
   v6 = ((uint8_t *)0x0ul);
   v9 = 0;
-  G4C_c8e870(
-    v1,
-    v2,
-    (int)v4,
-    a1,
-    (int)v4);
-  G4C_c89770(v3, v6);
+  G4C_c8e870((uint32_t *)a1, (int32_t)v4);
+  G4C_c89770((int)v4, v6);
 }
 #undef a1
 #undef v4
@@ -472815,13 +472811,8 @@ LABEL_89:
   v58 = v158[0] - 3;
   if ( v158[0] - 3 != G4D_213b808 && __sync_fetch_and_add((volatile signed __int32 *)v158[0] - 1, 0xFFFFFFFF) <= 0 )
     G4C_1938af0(v58, (__int32)&v157 + 3);
-  G4C_c8e870(
-    (int)&savedregs,
-    (int)v44,
-    (int)v36,
-    (int)v114,
-    (int)&v172);
-  G4C_c89770(v59, v174);
+  G4C_c8e870((uint32_t *)v114, (int32_t)&v172);
+  G4C_c89770((int)&v172, v174);
   return G4C_c7fb80((void **)this + 23);
 }
 #undef this
