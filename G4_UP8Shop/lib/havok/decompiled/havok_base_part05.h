@@ -598,7 +598,7 @@
 // [0x18a2e40] (52 bytes) hkDataArrayNative::asString(int)const
 // unsigned int hkDataArrayNative::asString(hkDataArrayNative *this, int a2);
 // [0x18a2e80] (52 bytes) hkDataArrayNative::asReal(int)const
-// void hkDataArrayNative::asReal(hkDataArrayNative *this, int a2);
+// double hkDataArrayNative::asReal(hkDataArrayNative *this, int a2);
 // [0x18a2ec0] (59 bytes) hkDataArrayNative::asInt(int)const
 // int64_t hkDataArrayNative::asInt(hkDataArrayNative *this, int a2);
 // [0x18a2f00] (59 bytes) hkDataArrayNative::asInt64(int)const
@@ -632,7 +632,7 @@
 // [0x18a3400] (110 bytes) hkDataObjectNative::asVec(_hkDataObject_MemberHandle const*,int)
 // unsigned int hkDataObjectNative::asVec(int a1, hkClassMember *a2);
 // [0x18a3470] (81 bytes) hkDataObjectNative::asReal(_hkDataObject_MemberHandle const*)
-// void hkDataObjectNative::asReal(int a1, hkClassMember *a2);
+// double hkDataObjectNative::asReal(int a1, hkClassMember *a2);
 // [0x18a34d0] (89 bytes) hkDataObjectNative::assign(_hkDataObject_MemberHandle const*,char const*)
 // hkStringPtr *hkDataObjectNative::assign(int a1, hkClassMember *a2, hkString *a3);
 // [0x18a3530] (93 bytes) hkDataObjectNative::assign(_hkDataObject_MemberHandle const*,float)

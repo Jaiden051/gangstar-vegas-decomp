@@ -372885,7 +372885,6 @@ const void *g4_recovered_fn_target_slots(uint32_t va)
     case 0x105cfc0u: return (const void *)&g4r_105cfc0;
     case 0x159b740u: return (const void *)&g4r_159b740;
     case 0x16fbfc0u: return (const void *)&g4r_16fbfc0;
-    case 0x1942300u: return (const void *)&g4r_1942300;
     case 0x940d80u: return (const void *)&g4r_940d80;
     case 0x1642b90u: return (const void *)&g4r_1642b90;
     case 0x16d2e90u: return (const void *)&g4r_16d2e90;
@@ -372909,7 +372908,6 @@ const void *g4_recovered_fn_target_slots(uint32_t va)
     case 0x15cd4c0u: return (const void *)&g4r_15cd4c0;
     case 0x17def80u: return (const void *)&g4r_17def80;
     case 0x1880300u: return (const void *)&g4r_1880300;
-    case 0x1942740u: return (const void *)&g4r_1942740;
     case 0x1a8b400u: return (const void *)&g4r_1a8b400;
     case 0x6dee80u: return (const void *)&g4r_6dee80;
     case 0xc928c0u: return (const void *)&g4r_c928c0;

@@ -4398,7 +4398,7 @@ int gameswf::define_shape_morph_loader(gameswf::Self *self, gameswf::Stream::Sel
   }
   v8 = (gameswf::Morph2CharacterDef::Self *)opNew(0x9Cu);
   gameswf::Morph2CharacterDef::Construct(v8, v4);
-  gameswf::Morph2CharacterDef::read(v8, self, (unsigned int)(uintptr_t)(a2), true, a3);
+  gameswf::Morph2CharacterDef::read(v8, (gameswf::Stream::Self *)self, (unsigned int)(uintptr_t)(a2), true, a3);
   return G4_VCALL<int>(a3, 116, v9, v8);
 }
 

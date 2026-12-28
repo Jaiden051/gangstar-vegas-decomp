@@ -4884,7 +4884,7 @@ int sub_1991AA0(int a1, uint32_t *a2)
 // Function: sub_1991B50  (binary VA: 0x1991b50)
 // Original: sub_1991B50
 // ----------------------------------------------------------------------------
-char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
+int sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
 {
   int v4;
   uint32_t *v5;
@@ -4910,7 +4910,7 @@ char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
   switch ( a2 )
   {
     case 1:
-      LOBYTE(v7) = 0;
+      v7 = 0;
       if ( v6[5] != 0 )
       {
         v6[2] = 0;
@@ -4918,23 +4918,23 @@ char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
       }
       return v7;
     case 2:
-      LOBYTE(v7) = 1;
+      v7 = 1;
       if ( a4 != nullptr )
       {
         v9 = a4[8];
-        LOBYTE(v7) = 0;
+        v7 = 0;
         if ( *(uint32_t *)(v9 + 8) == 0 )
-          LOBYTE(v7) = *(uint32_t *)(v9 + 4) != 0;
+          v7 = *(uint32_t *)(v9 + 4) != 0;
       }
       return v7;
     case 8:
       return a1[4];
     case 9:
       a1[4] = a3;
-      LOBYTE(v7) = 1;
+      v7 = 1;
       return v7;
     case 10:
-      LOBYTE(v7) = 0;
+      v7 = 0;
       if ( *v6 != 0 )
         return *(uint32_t *)(*(uint32_t *)(*v6 + 32) + 8);
       return v7;
@@ -4942,10 +4942,10 @@ char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
       goto LABEL_9;
     case 12:
       *(uint32_t *)(a4[8] + 16) = v6[4];
-      LOBYTE(v7) = 1;
+      v7 = 1;
       return v7;
     case 13:
-      LOBYTE(v7) = 0;
+      v7 = 0;
       if ( v6[5] != 0 )
         return v6[2];
       return v7;
@@ -4953,11 +4953,11 @@ char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
       if ( *v6 != 0 )
       {
         ERR_put_error(32, 103, 123, &unk_1B15112, 0);
-        LOBYTE(v7) = 0;
+        v7 = 0;
       }
       else if ( a3 != 0 )
       {
-        LOBYTE(v7) = 1;
+        v7 = 1;
         if ( v6[4] != a3 )
         {
           v8 = (void *)v6[5];
@@ -4969,13 +4969,13 @@ char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4)
           }
           v6[4] = v4;
 LABEL_9:
-          LOBYTE(v7) = 1;
+          v7 = 1;
         }
       }
       else
       {
         ERR_put_error(32, 103, 125, &unk_1B15112, 0);
-        LOBYTE(v7) = 0;
+        v7 = 0;
       }
       return v7;
     case 137:
@@ -4985,7 +4985,7 @@ LABEL_9:
       if ( *v6 != 0 || *v17 != 0 )
       {
         ERR_put_error(32, 121, 123, &unk_1B15112, 0);
-        LOBYTE(v7) = 0;
+        v7 = 0;
         return v7;
       }
       if ( v6[5] == 0 )
@@ -5017,17 +5017,17 @@ LABEL_56:
         v17[6] = 0;
         a1[3] = 1;
         v5[3] = 1;
-        LOBYTE(v7) = 1;
+        v7 = 1;
       }
       else
       {
 LABEL_62:
         ERR_put_error(32, 121, 65, &unk_1B15112, 0);
-        LOBYTE(v7) = 0;
+        v7 = 0;
       }
       return v7;
     case 139:
-      LOBYTE(v7) = 1;
+      v7 = 1;
       if ( v6 != nullptr )
       {
         v15 = *v6;
@@ -5046,7 +5046,7 @@ LABEL_62:
       }
       return v7;
     case 140:
-      LOBYTE(v7) = 0;
+      v7 = 0;
       if ( *v6 != 0 && v6[1] == 0 )
         return v6[4] - v6[2];
       return v7;
@@ -5054,7 +5054,7 @@ LABEL_62:
       return v6[6];
     case 142:
       v6[1] = 1;
-      LOBYTE(v7) = 1;
+      v7 = 1;
       return v7;
     case 143:
       v7 = sub_1991AA0((int)(uintptr_t)(a1), a4);
@@ -5090,10 +5090,10 @@ LABEL_62:
       return v7;
     case 147:
       v6[6] = 0;
-      LOBYTE(v7) = 1;
+      v7 = 1;
       return v7;
     default:
-      LOBYTE(v7) = 0;
+      v7 = 0;
       return v7;
   }
 }

@@ -4652,7 +4652,7 @@ extern char g4rx_1173950[] __asm__("g4r_1173950");
 #define G4C_1173f90 ((int32_t * (*)(int32_t *))((void *)g4sym_1173f90))
 #define G4C_11747f0 ((int32_t (*)(int32_t))((void *)g4sym_11747f0))
 #define G4C_1174800 ((int32_t (*)(int32_t))((void *)g4sym_1174800))
-#define G4C_1174820 ((char (*)(int32_t *))((void *)g4sym_1174820))
+#define G4C_1174820 ((int32_t (*)(int32_t *))((void *)g4sym_1174820))
 #define G4C_1174840 ((int32_t * (*)(int32_t *))((void *)g4sym_1174840))
 #define G4C_1174880 ((int32_t (*)(int32_t * *))((void *)g4sym_1174880))
 #define G4C_11748e0 ((int32_t * (*)(int32_t *, int32_t))((void *)g4sym_11748e0))
@@ -4895,7 +4895,7 @@ extern char g4rx_1257f60[] __asm__("g4r_1257f60");
 #define G4C_125af50 ((int32_t (*)(int32_t, int32_t *))((void *)g4sym_125af50))
 extern char g4rx_125c550[] __asm__("g4r_125c550");
 #define G4C_125c550 ((int32_t (*)(uint32_t *, char *, uint32_t *))((void *)g4rx_125c550))
-#define G4C_125ca00 ((char (*)(int32_t *))((void *)g4sym_125ca00))
+#define G4C_125ca00 ((int32_t (*)(int32_t *))((void *)g4sym_125ca00))
 #define G4C_125cac0 ((int32_t * (*)(int32_t *))((void *)g4sym_125cac0))
 #define G4C_125d680 ((uint32_t * (*)(uint32_t *, int32_t))((void *)g4sym_125d680))
 #define G4C_125d690 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_125d690))

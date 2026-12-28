@@ -1046,9 +1046,9 @@ int hkVersionPatchManager::UidFromClassVersion::cache(hkVersionPatchManager::Uid
 // Function: hkVersionPatchManager::UidFromClassVersion::get  (binary VA: 0x18b79f0)
 // Original: hkVersionPatchManager::UidFromClassVersion::get
 // ----------------------------------------------------------------------------
-int hkVersionPatchManager::UidFromClassVersion::get(hkVersionPatchManager::UidFromClassVersion::Self *self, hkString::Self *a2)
+uint64_t hkVersionPatchManager::UidFromClassVersion::get(hkVersionPatchManager::UidFromClassVersion::Self *self, hkString::Self *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18b79f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  return reinterpret_cast<uint64_t (*)(uint32_t, uint32_t, int32_t)>(&g4r_18b79f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1091,9 +1091,9 @@ char * hkVersionPatchManager::getPatches(hkVersionPatchManager::Self *self)
 // Function: hkVersionPatchManager::getUid  (binary VA: 0x18b7f50)
 // Original: hkVersionPatchManager::getUid
 // ----------------------------------------------------------------------------
-int hkVersionPatchManager::getUid(hkVersionPatchManager::UidFromClassVersion::Self **self, hkString::Self *a2)
+uint64_t hkVersionPatchManager::getUid(hkVersionPatchManager::UidFromClassVersion::Self **self, hkString::Self *a2, int a3)
 {
-  return hkVersionPatchManager::UidFromClassVersion::get(*(self + 2), a2);
+  return hkVersionPatchManager::UidFromClassVersion::get(*(self + 2), a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1158,7 +1158,8 @@ int hkVersionPatchManager::findLastPatchIndexForUid(hkVersionPatchManager::Self 
         }
         v8 = hkVersionPatchManager::UidFromClassVersion::get(
                         *((hkVersionPatchManager::UidFromClassVersion::Self **)self + 2),
-                        v7);
+                        v7,
+                        *(int *)(v6 + 12));
         v5 = hkMapBase_unsigned_long_long_unsig_cbedf5::getWithDefault(
                v3,
                v8,
@@ -1174,7 +1175,8 @@ int hkVersionPatchManager::findLastPatchIndexForUid(hkVersionPatchManager::Self 
     {
       v10 = hkVersionPatchManager::UidFromClassVersion::get(
                        *((hkVersionPatchManager::UidFromClassVersion::Self **)self + 2),
-                       *(hkString::Self **)(v6 + 4));
+                       *(hkString::Self **)(v6 + 4),
+                       *(int *)(v6 + 12));
       v11 = hkMapBase_unsigned_long_long_unsig_cbedf5::getWithDefault(
               v3,
               v10,

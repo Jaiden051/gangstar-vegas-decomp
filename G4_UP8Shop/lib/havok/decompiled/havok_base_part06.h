@@ -60,7 +60,7 @@
 // [0x18b7980] (108 bytes) hkVersionPatchManager::UidFromClassVersion::cache(char const*)const
 // int hkVersionPatchManager::UidFromClassVersion::cache( hkVersionPatchManager::UidFromClassVersion *this, hkString *a2);
 // [0x18b79f0] (162 bytes) hkVersionPatchManager::UidFromClassVersion::get(char const*,int)const
-// int hkVersionPatchManager::UidFromClassVersion::get( hkVersionPatchManager::UidFromClassVersion *this, hkString *a2);
+// uint64_t hkVersionPatchManager::UidFromClassVersion::get( hkVersionPatchManager::UidFromClassVersion *this, hkString *a2, int a3);
 // [0x18b7aa0] (529 bytes) hkVersionPatchManager::hkVersionPatchManager(void)
 // void hkVersionPatchManager::hkVersionPatchManager(hkVersionPatchManager *this);
 // [0x18b7d10] (224 bytes) hkVersionPatchManager::clearPatches(void)
@@ -70,7 +70,7 @@
 // [0x18b7f40] (12 bytes) hkVersionPatchManager::getPatches(void)const
 // char *hkVersionPatchManager::getPatches(hkVersionPatchManager *this);
 // [0x18b7f50] (53 bytes) hkVersionPatchManager::getUid(char const*,int)const
-// int hkVersionPatchManager::getUid(hkVersionPatchManager::UidFromClassVersion **this, hkString *a2);
+// uint64_t hkVersionPatchManager::getUid(hkVersionPatchManager::UidFromClassVersion **this, hkString *a2, int a3);
 // [0x18b8330] (53 bytes) hkVersionPatchManager::getClassName(unsigned long long)const
 // int hkVersionPatchManager::getClassName(hkVersionPatchManager::UidFromClassVersion **this, uint64_t a2);
 // [0x18b8370] (53 bytes) hkVersionPatchManager::getClassVersion(unsigned long long)const

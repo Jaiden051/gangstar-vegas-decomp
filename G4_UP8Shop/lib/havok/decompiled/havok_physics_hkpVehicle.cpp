@@ -1618,13 +1618,13 @@ long double hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(hkp
 // Function: hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH  (binary VA: 0x1864420)
 // Original: hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH
 // ----------------------------------------------------------------------------
-void hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(hkpVehicleDefaultTransmission::Self *self, int64_t a2, float a3)
+long double hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(float a1, float a2, float a3, float a4)
 {
-  hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
-    (hkpVehicleDefaultTransmission::Self *)(uintptr_t)(COERCE_UNSIGNED_INT(*(float *)&self * 0.621f)),
-    *(float *)&a2,
-    *((float *)&a2 + 1),
-    a3);
+  return hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
+    (hkpVehicleDefaultTransmission::Self *)(uintptr_t)(COERCE_UNSIGNED_INT(a1 * 0.621f)),
+    a2,
+    a3,
+    a4);
 }
 
 // ----------------------------------------------------------------------------

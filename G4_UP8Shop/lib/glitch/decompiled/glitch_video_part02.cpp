@@ -15833,9 +15833,9 @@ LABEL_23:
 // Function: glitch::video::getShaderParameterValueType  (binary VA: 0xe3a830)
 // Original: glitch::video::getShaderParameterValueType
 // ----------------------------------------------------------------------------
-char glitch::video::getShaderParameterValueType(int a1, unsigned int a2)
+int glitch::video::getShaderParameterValueType(int a1, unsigned int a2)
 {
-  char result;
+  int result;
 
   result = a1;
   if ( a1 == 1 )
@@ -15855,7 +15855,7 @@ char glitch::video::getShaderParameterValueType(int a1, unsigned int a2)
     {
       return result;
     }
-    return -1;
+    return 255;
   }
   if ( a1 == 5 )
   {
@@ -15874,16 +15874,16 @@ char glitch::video::getShaderParameterValueType(int a1, unsigned int a2)
     {
       return result;
     }
-    return -1;
+    return 255;
   }
   if ( a1 != 0 )
   {
     if ( a2 != 1 )
-      return -1;
+      return 255;
   }
   else
   {
-    result = -1;
+    result = 255;
     if ( a2 == 4 )
       return 17;
   }

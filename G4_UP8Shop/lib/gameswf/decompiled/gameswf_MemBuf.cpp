@@ -5,14 +5,10 @@
 // Function: gameswf::MemBuf::capacity  (binary VA: 0x1174820)
 // Original: gameswf::MemBuf::capacity
 // ----------------------------------------------------------------------------
-char gameswf::MemBuf::capacity(gameswf::MemBuf::Self *self)
+int gameswf::MemBuf::capacity(gameswf::MemBuf::Self *self)
 {
-  char result;
-
-  result = 0;
-  if ( self != nullptr )
-    return 0;
-  return result;
+  uint32_t sz = (uint32_t)(uintptr_t)self; // G4_PTR32
+  return sz != 0 ? (int)((sz + 255u) & ~255u) : 256;
 }
 
 // ----------------------------------------------------------------------------

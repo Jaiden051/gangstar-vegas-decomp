@@ -1795,7 +1795,7 @@ int hkgpConvexHull::generateIndexedFaces(
         hkArray<int, hkContainerHeapAllocator::Self> *a4,
         char a5)
 {
-  return hkgpConvexHullImpl::generateIndexedFaces<int,int>(*(char ***)(a1 + 8), a3, a4, a2 == 0, a5 != 0);
+  return hkgpConvexHullImpl::generateIndexedFaces_int_int_c67bc2(*(char ***)(a1 + 8), a3, a4, a2 == 0, a5 != 0);
 }
 
 

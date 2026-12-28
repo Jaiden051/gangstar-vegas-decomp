@@ -15436,7 +15436,7 @@ namespace StructArrayImplementation {
     int asString(int a1, uint32_t *a2);
     int asArray(int a1, uint32_t *a2);
     int64_t asInt(int a1, uint32_t *a2);
-    int asReal(int a1, uint32_t *a2);
+    double asReal(int a1, uint32_t *a2);
     int asHalf(int a1, int a2, uint32_t *a3);
     int asObject(int a1, uint32_t *a2);
     int assign(int a1, uint32_t *a2, hkDataObject_Value::Self *a3);
@@ -16643,7 +16643,7 @@ namespace chatv2 {
     } // namespace HTTPRequest
     namespace HTTPResponse {
       namespace HTTPStatus {
-        char ToStatusEnum(chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *self);
+        int ToStatusEnum(chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *self);
       } // namespace HTTPStatus
       void Destroy(chatv2::Connectivity::HTTPResponse::Self *self);
       chatv2::Connectivity::HTTPResponse::Self * ToString(chatv2::Connectivity::HTTPResponse::Self *self, uint32_t *a2);
@@ -21966,7 +21966,7 @@ namespace gameswf {
     gameswf::Matrix::Self * concatenate(gameswf::Matrix::Self *self, const gameswf::Matrix::Self *a2);
   } // namespace Matrix
   namespace MemBuf {
-    char capacity(gameswf::MemBuf::Self *self);
+    int capacity(gameswf::MemBuf::Self *self);
     gameswf::MemBuf::Self * Construct(gameswf::MemBuf::Self *self);
     int Construct(int a1, int a2, int a3, int a4);
     void Destroy(gameswf::Self **self);
@@ -22009,7 +22009,7 @@ namespace gameswf {
     void Destroy_ea10a6a30(gameswf::Morph2CharacterDef::Self *self);
     int display(gameswf::Morph2CharacterDef::Self *self, gameswf::Character::Self *a2);
     gameswf::Morph2CharacterDef::Self * Construct(gameswf::Morph2CharacterDef::Self *self, gameswf::Player::Self *a2);
-    int read(__m128 a1, gameswf::Morph2CharacterDef::Self *self, gameswf::Stream::Self *a3, unsigned int a4, bool a5, gameswf::MovieDefinitionSub::Self *a6);
+    int read(gameswf::Morph2CharacterDef::Self *self, gameswf::Stream::Self *a3, unsigned int a4, bool a5, gameswf::MovieDefinitionSub::Self *a6);
   } // namespace Morph2CharacterDef
   namespace MovieDefImpl {
     gameswf::Root::Self * createRoot(gameswf::MovieDefImpl::Self *self);
@@ -27605,7 +27605,7 @@ namespace glitch {
 
     // [Batch 41] CSceneNode already defined above
     struct CSkinnedMeshSceneNode;
-    namespace CTimelineController { struct Self { uint8_t opaque[256]; }; Self *Construct(Self *self, int *a2); Self *Construct(Self *self); template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 2>(&g4r_dac2f0, a...); } }
+    namespace CTimelineController { struct Self { uint8_t opaque[256]; }; Self *Construct(Self *self, int *a2); Self *Construct(Self *self); void Destroy(Self *self); template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 2>(&g4r_dac2f0, a...); } }
     namespace CTimelineControllerClone { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t E_PREPARE_BUFFER_STEP;
     extern uintptr_t GlitchMotionNodeUID;
@@ -31682,7 +31682,7 @@ namespace glitch {
     glitch::video::CImageWriterPNG::Self * createImageWriterPNG();
     glitch::video::CImageWriterPVR::Self * createImageWriterPVR();
     int guessShaderParameterType(glitch::video::Self *self, const char *a2);
-    char getShaderParameterValueType(int a1, unsigned int a2);
+    int getShaderParameterValueType(int a1, unsigned int a2);
     char ** getStringsInternal_eae3a8e0();
     char ** getStringsInternal_eae3a900();
     int isValidShaderType(int a1);
@@ -32405,8 +32405,8 @@ namespace glwebtools {
     glwebtools::GlWebTools::Self * opAssign(glwebtools::GlWebTools::Self *self, const glwebtools::GlWebTools::Self *a2);
     void Destroy(glwebtools::GlWebToolsCore::Self **self);
     int Release(glwebtools::GlWebToolsCore::Self **self, glwebtools::GlWebToolsCore::Self *a2);
-    char Terminate(glwebtools::GlWebToolsCore::Self **self, glwebtools::GlWebToolsCore::Self *a2);
-    char Terminate(glwebtools::GlWebToolsCore::Self **self);
+    int Terminate(glwebtools::GlWebToolsCore::Self **self, glwebtools::GlWebToolsCore::Self *a2);
+    int Terminate(glwebtools::GlWebToolsCore::Self **self);
     glwebtools::UrlConnection::Self * CreateUrlConnection(glwebtools::UrlConnection::Self *a1, glwebtools::GlWebToolsCore::Self **a2, int *a3);
     glwebtools::GlWebTools::Self * CreateUrlConnection(glwebtools::GlWebTools::Self *self, glwebtools::GlWebToolsCore::Self **a2);
     glwebtools::GlWebTools::Self * CreateUrlRequest(glwebtools::GlWebTools::Self *self, glwebtools::UrlRequest::CreationSettings **a2, glwebtools::UrlRequest::CreationSettings *a3);
@@ -34663,7 +34663,7 @@ namespace hkDataArrayNative {
   int getSize(hkVariantDataUtil::Self **self);
   unsigned int asVec(hkDataArrayNative::Self *self, int a2);
   unsigned int asString(hkDataArrayNative::Self *self, int a2);
-  void asReal(hkDataArrayNative::Self *self, int a2);
+  double asReal(hkDataArrayNative::Self *self, int a2);
   int64_t asInt(hkDataArrayNative::Self *self, int a2);
   int64_t asInt64(hkDataArrayNative::Self *self, int a2);
   char * setAll(hkDataArrayNative::Self *self, uint8_t *a2, int a3);
@@ -34796,7 +34796,7 @@ namespace hkDataObjectNative {
   unsigned int asString(int a1, hkClassMember::Self *a2);
   int64_t asInt(int a1, hkClassMember::Self *a2);
   unsigned int asVec(int a1, hkClassMember::Self *a2);
-  void asReal(int a1, hkClassMember::Self *a2);
+  double asReal(int a1, hkClassMember::Self *a2);
   hkStringPtr::Self * assign(int a1, hkClassMember::Self *a2, hkString::Self *a3);
   int assign(int a1, hkClassMember::Self *a2, int a3);
   int assign(int a1, hkClassMember::Self *a2, int16_t a3);
@@ -38336,7 +38336,7 @@ namespace hkVersionPatchManager {
     int getName(hkVersionPatchManager::UidFromClassVersion::Self *self, uint64_t a2);
     int getVersion(hkVersionPatchManager::UidFromClassVersion::Self *self, uint64_t a2);
     int cache(hkVersionPatchManager::UidFromClassVersion::Self *self, hkString::Self *a2);
-    int get(hkVersionPatchManager::UidFromClassVersion::Self *self, hkString::Self *a2);
+    uint64_t get(hkVersionPatchManager::UidFromClassVersion::Self *self, hkString::Self *a2, int a3);
   } // namespace UidFromClassVersion
   void Destroy(hkVersionPatchManager::Self *self);
   void Destroy_ea18b7900(hkVersionPatchManager::Self *self);
@@ -38344,7 +38344,7 @@ namespace hkVersionPatchManager {
   int clearPatches(hkVersionPatchManager::Self *self);
   int clearProductPatches(hkVersionPatchManager::Self *self, hkString::Self *a2);
   char * getPatches(hkVersionPatchManager::Self *self);
-  int getUid(hkVersionPatchManager::UidFromClassVersion::Self **self, hkString::Self *a2);
+  uint64_t getUid(hkVersionPatchManager::UidFromClassVersion::Self **self, hkString::Self *a2, int a3);
   int getClassName(hkVersionPatchManager::UidFromClassVersion::Self **self, uint64_t a2);
   int getClassVersion(hkVersionPatchManager::UidFromClassVersion::Self **self, uint64_t a2);
   int findLastPatchIndexForUid(hkVersionPatchManager::Self *self, uint64_t a2, unsigned int a3);
@@ -42903,14 +42903,14 @@ namespace hkpReportContactMgr {
 } // namespace hkpReportContactMgr
 namespace hkpResponseModifier {
   extern const uint16_t tableOfAdditionalSchemaSizes[8];
-  int setInvMassScalingForContact(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, hkpConstraintOwner::Self *a6, const hkVector4f::Self *a7);
-  int setInvMassScalingForContact(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpConstraintOwner::Self *a5);
-  int setCenterOfMassDisplacementForContact(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, hkpConstraintOwner::Self *a6, const hkVector4f::Self *a7);
-  int setImpulseScalingForContact(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, hkpConstraintOwner::Self *a6, float a7);
-  int clearSurfaceVelocity(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3);
-  int setLowSurfaceViscosity(__m128i a1, hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3);
-  int disableConstraint(__m128i a1, hkpConstraintOwner::Self **self, hkpConstraintInstance::Self *a3);
-  int enableConstraint(__m128i a1, hkpResponseModifier::Self *self, hkpConstraintInstance::Self *a3);
+  int setInvMassScalingForContact(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, hkpConstraintOwner::Self *a6, const hkVector4f::Self *a7);
+  int setInvMassScalingForContact(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpConstraintOwner::Self *a5);
+  int setCenterOfMassDisplacementForContact(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, hkpConstraintOwner::Self *a6, const hkVector4f::Self *a7);
+  int setImpulseScalingForContact(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, float a6, float a7);
+  int clearSurfaceVelocity(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3);
+  int setLowSurfaceViscosity(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3);
+  int disableConstraint(hkpConstraintOwner::Self **self, hkpConstraintInstance::Self *a3);
+  int enableConstraint(hkpResponseModifier::Self *self, hkpConstraintInstance::Self *a3);
 } // namespace hkpResponseModifier
 namespace hkpRigidBody {
   void * staticClass();
@@ -44514,7 +44514,7 @@ namespace hkpVehicleDefaultTransmission {
   void Destroy_ea1864270(hkpVehicleDefaultTransmission::Self *self);
   void Construct(hkpVehicleDefaultTransmission::Self *self);
   long double calculatePrimaryTransmissionRatio(hkpVehicleDefaultTransmission::Self *self, float a2, float a3, float a4);
-  void calculatePrimaryTransmissionRatioKPH(hkpVehicleDefaultTransmission::Self *self, int64_t a2, float a3);
+  long double calculatePrimaryTransmissionRatioKPH(float a1, float a2, float a3, float a4);
   void * staticClass();
 } // namespace hkpVehicleDefaultTransmission
 namespace hkpVehicleDefaultVelocityDamper {
@@ -73920,7 +73920,7 @@ int sub_1991800(int a1);
 int sub_1991860(int a1, char *dest, unsigned int a3);
 int sub_19919B0(int a1, uint32_t *a2);
 int sub_1991AA0(int a1, uint32_t *a2);
-char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4);
+int sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4);
 int sub_1991FF0(int a1, char *a2, size_t a3);
 int sub_1992130(int a1, char *s);
 int sub_19925B0(uint32_t *a1);
@@ -87063,7 +87063,7 @@ namespace hkpReportContactMgr {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline int confirmToi(A1 a1, A2 a2, A3 a3) { return hkpReportContactMgr::confirmToi(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<char>(a3)); }
 }
 namespace hkpResponseModifier {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, __m128i>::value && g4_can_pass<A2, hkpConstraintOwner::Self **>::value && g4_can_pass<A3, hkpConstraintInstance::Self *>::value)), int>::type = 0> inline int disableConstraint(A1 a1, A2 a2, A3 a3) { return hkpResponseModifier::disableConstraint(g4_arg_cast<__m128i>(a1), g4_arg_cast<hkpConstraintOwner::Self **>(a2), g4_arg_cast<hkpConstraintInstance::Self *>(a3)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintOwner::Self **>::value && g4_can_pass<A2, hkpConstraintInstance::Self *>::value)), int>::type = 0> inline int disableConstraint(A1 a1, A2 a2) { return hkpResponseModifier::disableConstraint(g4_arg_cast<hkpConstraintOwner::Self **>(a1), g4_arg_cast<hkpConstraintInstance::Self *>(a2)); }
 }
 namespace hkpRigidBody {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRigidBody::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value)), int>::type = 0> inline int setShape(A1 a1, A2 a2) { return hkpRigidBody::setShape(g4_arg_cast<hkpRigidBody::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2)); }
@@ -88505,7 +88505,7 @@ namespace gameswf { namespace Matrix {
 } }
 namespace gameswf { namespace MemBuf {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { gameswf::MemBuf::Destroy(g4_arg_cast<gameswf::Self **>(a1)); }
-  template <typename A1, typename A2> inline char capacity(A1 a1, A2) { return gameswf::MemBuf::capacity(g4_arg_cast<gameswf::MemBuf::Self *>(a1)); }
+  template <typename A1, typename A2> inline int capacity(A1 a1, A2) { return gameswf::MemBuf::capacity(g4_arg_cast<gameswf::MemBuf::Self *>(a1)); }
 } }
 namespace gameswf { namespace MeshSet {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::MeshSet::Self *>::value && g4_can_pass<A2, const gameswf::ShapeCharacterDef::Self *>::value && g4_can_pass<A3, const gameswf::ShapeCharacterDef::Self *>::value)), int>::type = 0> inline gameswf::MeshSet::Self * Construct(A1 a1, A2 a2, A3 a3) { return gameswf::MeshSet::Construct(g4_arg_cast<gameswf::MeshSet::Self *>(a1), g4_arg_cast<const gameswf::ShapeCharacterDef::Self *>(a2), g4_arg_cast<const gameswf::ShapeCharacterDef::Self *>(a3)); }
@@ -91147,7 +91147,7 @@ namespace hkpMountedBallGun {
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> inline void (**Construct(A1 a1, A2 a2))(hkpMountedBallGun::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpResponseModifier {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, __m128i>::value && g4_can_pass<A2, hkpResponseModifier::Self *>::value && g4_can_pass<A3, hkpConstraintInstance::Self *>::value)), int>::type = 0> inline int enableConstraint(A1 a1, A2 a2, A3 a3) { return hkpResponseModifier::enableConstraint(g4_arg_cast<__m128i>(a1), g4_arg_cast<hkpResponseModifier::Self *>(a2), g4_arg_cast<hkpConstraintInstance::Self *>(a3)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpResponseModifier::Self *>::value && g4_can_pass<A2, hkpConstraintInstance::Self *>::value)), int>::type = 0> inline int enableConstraint(A1 a1, A2 a2) { return hkpResponseModifier::enableConstraint(g4_arg_cast<hkpResponseModifier::Self *>(a1), g4_arg_cast<hkpConstraintInstance::Self *>(a2)); }
 }
 namespace hkpRigidBody {
   void (**Construct(uint32_t *a1, int a2))(hkpRigidBody::Self * self);
@@ -93571,9 +93571,6 @@ namespace gameswf { namespace ArabicTextRules {
 namespace gameswf { namespace Font {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gameswf::Font::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, gameswf::MovieDefinitionSub::Self *>::value)), int>::type = 0> inline int read(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::Font::read(g4_arg_cast<gameswf::Font::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(a4)); }
 } }
-namespace gameswf { namespace Morph2CharacterDef {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int read(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::Morph2CharacterDef::read(g4_arg_cast<__m128>(a1), g4_arg_cast<gameswf::Morph2CharacterDef::Self *>(a2), g4_arg_cast<gameswf::Stream::Self *>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(0)); }
-} }
 namespace gameswf { namespace SpriteDefinition {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::SpriteDefinition::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value)), int>::type = 0> inline gameswf::Self * read(A1 a1, A2 a2) { return gameswf::SpriteDefinition::read(g4_arg_cast<gameswf::SpriteDefinition::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2)); }
 } }
@@ -94448,7 +94445,7 @@ namespace glotv3 { namespace Porting {
 } }
 namespace glwebtools { namespace GlWebTools {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::GlWebTools::Destroy(g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self **>::value)), int>::type = 0> inline char Terminate(A1 a1) { return glwebtools::GlWebTools::Terminate(g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(a1)); }
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self **>::value)), int>::type = 0> inline int Terminate(A1 a1) { return glwebtools::GlWebTools::Terminate(g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(a1)); }
 } }
 namespace hkAlgorithm {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sortList(A1 a1) { return hkAlgorithm::sortList(g4_arg_cast<uint32_t *>(a1)); }

@@ -1781,37 +1781,37 @@ int chatv2::Connectivity::HTTPRequest::AddHTTPParameter(int a1, uint32_t *a2)
 // Function: chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum  (binary VA: 0x125ca00)
 // Original: chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum
 // ----------------------------------------------------------------------------
-char chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum(chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *self)
+int chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum(chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *self)
 {
-  char result;
+  int result;
 
-  result = -109;
+  result = 403;
   if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_184)->st_shndx + 1) )
   {
     if ( (int)(uintptr_t)(self) <= 403 )
     {
-      result = -54;
+      result = 202;
       if ( self == (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&dword_C8 + 2) )
         return result;
       if ( (int)(uintptr_t)(self) <= 202 )
       {
-        result = -56;
+        result = 200;
         if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)&dword_C8 )
         {
-          result = -55;
+          result = 201;
           if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&dword_C8 + 1) )
             return -100;
         }
       }
       else
       {
-        result = -112;
+        result = 400;
         if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_184)->st_info )
         {
-          result = -111;
+          result = 401;
           if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_184)->st_other )
           {
-            result = 46;
+            result = 302;
             if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_124)->st_size + 2) )
               return -100;
           }
@@ -1820,26 +1820,26 @@ char chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum(chatv2::Connec
     }
     else
     {
-      result = -103;
+      result = 409;
       if ( self == (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_194)->st_value + 1) )
         return result;
       if ( (int)(uintptr_t)(self) > 409 )
       {
-        result = -12;
+        result = 500;
         if ( self == (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)&stru_1F4 )
           return result;
-        result = -9;
+        result = 503;
         if ( self == (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1F4)->st_name + 3) )
           return result;
-        result = -83;
+        result = 429;
         if ( self == (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1A4)->st_size + 1) )
           return result;
         return -100;
       }
-      result = -108;
+      result = 404;
       if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)&stru_194 )
       {
-        result = -104;
+        result = 408;
         if ( self != (chatv2::Connectivity::HTTPResponse::HTTPStatus::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_194)->st_value )
           return -100;
       }

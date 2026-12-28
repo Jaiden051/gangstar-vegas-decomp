@@ -194,16 +194,16 @@ int glwebtools::GlWebTools::Release(glwebtools::GlWebToolsCore::Self **self, glw
 // Function: glwebtools::GlWebTools::Terminate  (binary VA: 0x13daf70)
 // Original: glwebtools::GlWebTools::Terminate
 // ----------------------------------------------------------------------------
-char glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore::Self **self, glwebtools::GlWebToolsCore::Self *a2)
+int glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore::Self **self, glwebtools::GlWebToolsCore::Self *a2)
 {
   char IsInitialized;
-  char result;
+  int result;
 
   IsInitialized = glwebtools::GlWebTools::IsInitialized(self);
-  result = 1;
+  result = (int)0x80000001;
   if ( IsInitialized != 0 )
   {
-    result = 3;
+    result = (int)0x80000003;
     if ( *((int *)*self + 1) <= 1 )
       return glwebtools::GlWebTools::Release(self, a2);
   }
@@ -214,7 +214,7 @@ char glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore::Self **self, 
 // Function: glwebtools::GlWebTools::Terminate  (binary VA: 0x13dafd0)
 // Original: glwebtools::GlWebTools::Terminate
 // ----------------------------------------------------------------------------
-char glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore::Self **self)
+int glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore::Self **self)
 {
   return glwebtools::GlWebTools::Terminate(self, (glwebtools::GlWebToolsCore::Self *)&stru_1F4);
 }

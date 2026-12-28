@@ -16,4 +16,4 @@
 // [0x10a7210] (183 bytes) gameswf::Morph2CharacterDef::Morph2CharacterDef(gameswf::Player *)
 // gameswf::Morph2CharacterDef *gameswf::Morph2CharacterDef::Morph2CharacterDef( gameswf::Morph2CharacterDef *this, gameswf::Player *a2);
 // [0x10a72d0] (12443 bytes) gameswf::Morph2CharacterDef::read(gameswf::Stream *,int,bool,gameswf::MovieDefinitionSub *)
-// int gameswf::Morph2CharacterDef::read( __m128 a1, gameswf::Morph2CharacterDef *this, gameswf::Stream *a3, unsigned int a4, bool a5, gameswf::MovieDefinitionSub *a6);
+// int gameswf::Morph2CharacterDef::read( gameswf::Morph2CharacterDef *this, gameswf::Stream *a3, unsigned int a4, bool a5, gameswf::MovieDefinitionSub *a6);

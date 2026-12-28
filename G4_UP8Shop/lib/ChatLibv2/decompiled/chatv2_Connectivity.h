@@ -42,7 +42,7 @@
 // [0x125c4d0] (127 bytes) chatv2::Connectivity::HTTPRequest::AddHTTPParameter(boost::shared_ptr<chatv2::Connectivity::HTTPParameter>)
 // int chatv2::Connectivity::HTTPRequest::AddHTTPParameter(int a1, uint32_t *a2);
 // [0x125ca00] (185 bytes) chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum(int)
-// char chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum( chatv2::Connectivity::HTTPResponse::HTTPStatus *this);
+// int chatv2::Connectivity::HTTPResponse::HTTPStatus::ToStatusEnum( chatv2::Connectivity::HTTPResponse::HTTPStatus *this);
 // [0x125cac0] (44 bytes) chatv2::Connectivity::HTTPResponse::HTTPResponse(void)
 // struct chatv2::Connectivity::HTTPResponse *chatv2::Connectivity::HTTPResponse::HTTPResponse( chatv2::Connectivity::HTTPResponse *this);
 // [0x125caf0] (134 bytes) chatv2::Connectivity::HTTPResponse::~HTTPResponse()

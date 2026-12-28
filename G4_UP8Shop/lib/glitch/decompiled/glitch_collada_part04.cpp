@@ -6035,7 +6035,7 @@ void glitch::collada::CTimelineController::Destroy(glitch::collada::CTimelineCon
 void g4_thunk_0xd8ea80_96(
         glitch::collada::CTimelineController::Self *self)
 {
-  glitch::collada::CTimelineController::Destroy((glitch::collada::CTimelineController::Self *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 12)));
+  glitch::collada::CTimelineController::DestroyDeleting((glitch::collada::CTimelineController::Self *)((char *)self + *(uint32_t *)(*(uint32_t *)self - 12)));
 }
 
 
@@ -6046,7 +6046,7 @@ void g4_thunk_0xd8ea80_96(
 // ============================================================================
 void glitch::collada::CTimelineController::DestroyDeleting(glitch::collada::CTimelineController::Self *self)
 {
-  glitch::collada::CTimelineController::Destroy(self, (uint32_t *)&off_20795EC - 10);  // VTT + 4 (0x20795C4)
+  glitch::collada::CTimelineController::Destroy(self);
   operator delete(self);
 }
 

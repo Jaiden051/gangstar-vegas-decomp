@@ -216,7 +216,7 @@
 // [0x18643c0] (88 bytes) hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(float,float,float,float)
 // long double hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio( hkpVehicleDefaultTransmission *this, float a2, float a3, float a4);
 // [0x1864420] (82 bytes) hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(float,float,float,float)
-// void hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH( hkpVehicleDefaultTransmission *this, int64_t a2, float a3);
+// long double hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(float a1, float a2, float a3, float a4);
 // [0x18644c0] (22 bytes) hkpVehicleRayCastBatchingManager::staticClass(void)
 // void *hkpVehicleRayCastBatchingManager::staticClass();
 // [0x18645f0] (22 bytes) hkpVehicleDefaultSimulation::staticClass(void)

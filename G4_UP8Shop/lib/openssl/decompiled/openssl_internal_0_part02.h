@@ -192,7 +192,7 @@
 // [0x1991aa0] (162 bytes) sub_1991AA0
 // int sub_1991AA0(int a1, uint32_t *a2);
 // [0x1991b50] (1175 bytes) sub_1991B50
-// char sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4);
+// int sub_1991B50(uint32_t *a1, int a2, int a3, uint32_t *a4);
 // [0x1991ff0] (319 bytes) sub_1991FF0
 // int sub_1991FF0(int a1, char *a2, size_t a3);
 // [0x1992130] (68 bytes) sub_1992130

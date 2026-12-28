@@ -30,9 +30,9 @@
 // [0x13daef0] (126 bytes) glwebtools::GlWebTools::Release(unsigned int)
 // int glwebtools::GlWebTools::Release(glwebtools::GlWebToolsCore **this, glwebtools::GlWebToolsCore *a2);
 // [0x13daf70] (85 bytes) glwebtools::GlWebTools::Terminate(unsigned int)
-// char glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore **this, glwebtools::GlWebToolsCore *a2);
+// int glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore **this, glwebtools::GlWebToolsCore *a2);
 // [0x13dafd0] (42 bytes) glwebtools::GlWebTools::Terminate(void)
-// char glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore **this);
+// int glwebtools::GlWebTools::Terminate(glwebtools::GlWebToolsCore **this);
 // [0x13db770] (107 bytes) glwebtools::GlWebTools::CreateUrlConnection(glwebtools::UrlConnection::CreationSettings &)
 // glwebtools::UrlConnection *glwebtools::GlWebTools::CreateUrlConnection( glwebtools::UrlConnection *a1, glwebtools::GlWebToolsCore **a2, int *a3);
 // [0x13db8f0] (99 bytes) glwebtools::GlWebTools::CreateUrlConnection(void)

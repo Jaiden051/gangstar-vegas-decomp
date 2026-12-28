@@ -76,7 +76,7 @@ int32_t hkpTriggerVolume::collisionAddedCallback(__m128i a1, uint32_t *a2, int a
   int32_t v12;
 
   v3 = (hkpConstraintOwner::Self **)(*(int (**)(uint32_t))(**(uint32_t **)(a3 + 12) + 72))(*(uint32_t *)(a3 + 12));
-  hkpResponseModifier::disableConstraint(a1, v3, v3[2]);
+  hkpResponseModifier::disableConstraint(v3, v3[2]);
   v4 = a2[9];
   v5 = *(uint32_t *)(a3 + 4 * (1 - *(uint32_t *)a3) + 4);
   if ( v4 == (a2[10] & 0x3FFFFFFF) )

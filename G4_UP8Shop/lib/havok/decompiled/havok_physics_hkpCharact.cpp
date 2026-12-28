@@ -330,7 +330,6 @@ g4_m128_raw(v11) = *(unsigned int *)(a4 + 96);
     if ( *(float *)g4_m128_ptr<int32_t>(v11) <= 0.0 )
     {
       return hkpResponseModifier::setInvMassScalingForContact(
-               a1,
                a6,
                v10,
                *(hkpRigidBody::Self **)(result + 200),
@@ -450,7 +449,6 @@ g4_m128_raw(v28) = 0x40000000u;
         v41[3] = *(float *)g4_m128_ptr<int32_t>(v28);
       }
       return hkpResponseModifier::setInvMassScalingForContact(
-               v28,
                a6,
                (hkpDynamicsContactMgr::Self *)result,
                *(hkpRigidBody::Self **)(result + 200),

@@ -816,7 +816,7 @@
 // [0xe3a310] (1298 bytes) glitch::video::CMaterialRendererManager::SCreationContext::endTechnique(bool,unsigned short)
 // glitch::video::CMaterialRendererManager::SCreationContext *glitch::video::CMaterialRendererManager::SCreationContext::endTechnique( glitch::video::CMaterialRendererManager::SCreationContext *this, int *a2, uint16_t a3, uint16_t a4);
 // [0xe3a830] (169 bytes) glitch::video::getShaderParameterValueType(glitch::video::E_SHADER_PARAMETER_VALUE_TYPE,unsigned int)
-// char glitch::video::getShaderParameterValueType(int a1, unsigned int a2);
+// int glitch::video::getShaderParameterValueType(int a1, unsigned int a2);
 // [0xe3a8e0] (22 bytes) glitch::video::getStringsInternal(glitch::video::E_SHADER_STAGE *)
 // char **glitch::video::getStringsInternal();
 // [0xe3a900] (22 bytes) glitch::video::getStringsInternal(glitch::video::E_SHADER_TYPE *)

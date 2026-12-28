@@ -3242,9 +3242,9 @@ unsigned int hkDataArrayNative::asString(hkDataArrayNative::Self *self, int a2)
 // Function: hkDataArrayNative::asReal  (binary VA: 0x18a2e80)
 // Original: hkDataArrayNative::asReal
 // ----------------------------------------------------------------------------
-void hkDataArrayNative::asReal(hkDataArrayNative::Self *self, int a2)
+double hkDataArrayNative::asReal(hkDataArrayNative::Self *self, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_18a2e80)((uint32_t)(uintptr_t)self, (uint32_t)a2);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_18a2e80)((uint32_t)(uintptr_t)self, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3407,9 +3407,9 @@ unsigned int hkDataObjectNative::asVec(int a1, hkClassMember::Self *a2)
 // Function: hkDataObjectNative::asReal  (binary VA: 0x18a3470)
 // Original: hkDataObjectNative::asReal
 // ----------------------------------------------------------------------------
-void hkDataObjectNative::asReal(int a1, hkClassMember::Self *a2)
+double hkDataObjectNative::asReal(int a1, hkClassMember::Self *a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_18a3470)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_18a3470)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

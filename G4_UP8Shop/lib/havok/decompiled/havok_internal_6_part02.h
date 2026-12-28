@@ -320,7 +320,7 @@
 // [0x18ae8a0] (72 bytes) StructArrayImplementation::Object::asInt(_hkDataObject_MemberHandle const*)
 // int StructArrayImplementation::Object::asInt(int a1, uint32_t *a2);
 // [0x18ae8f0] (72 bytes) StructArrayImplementation::Object::asReal(_hkDataObject_MemberHandle const*)
-// int StructArrayImplementation::Object::asReal(int a1, uint32_t *a2);
+// double StructArrayImplementation::Object::asReal(int a1, uint32_t *a2);
 // [0x18ae940] (89 bytes) StructArrayImplementation::Object::asHalf(_hkDataObject_MemberHandle const*)
 // int StructArrayImplementation::Object::asHalf(int a1, int a2, uint32_t *a3);
 // [0x18ae9a0] (72 bytes) StructArrayImplementation::Object::asObject(_hkDataObject_MemberHandle const*)

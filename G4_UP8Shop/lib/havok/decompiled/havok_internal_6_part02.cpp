@@ -1637,9 +1637,9 @@ int64_t StructArrayImplementation::Object::asInt(int a1, uint32_t *a2)
 // Function: StructArrayImplementation::Object::asReal  (binary VA: 0x18ae8f0)
 // Original: StructArrayImplementation::Object::asReal
 // ----------------------------------------------------------------------------
-int StructArrayImplementation::Object::asReal(int a1, uint32_t *a2)
+double StructArrayImplementation::Object::asReal(int a1, uint32_t *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18ae8f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_18ae8f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

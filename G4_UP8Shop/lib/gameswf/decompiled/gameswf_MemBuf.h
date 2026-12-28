@@ -8,7 +8,7 @@
 #include "Core/Utils/DecompTypes.h"
 
 // [0x1174820] (25 bytes) gameswf::MemBuf::capacity(int)
-// char gameswf::MemBuf::capacity(gameswf::MemBuf *this);
+// int gameswf::MemBuf::capacity(gameswf::MemBuf *this);
 // [0x1174840] (29 bytes) gameswf::MemBuf::MemBuf(void)
 // gameswf::MemBuf *gameswf::MemBuf::MemBuf(gameswf::MemBuf *this);
 // [0x1174860] (29 bytes) gameswf::MemBuf::MemBuf(gameswf::MemBuf::read_only_enum,void const*,int)

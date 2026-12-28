@@ -64,8 +64,9 @@ gameswf::Morph2CharacterDef::Self * gameswf::Morph2CharacterDef::Construct(games
 // Function: gameswf::Morph2CharacterDef::read  (binary VA: 0x10a72d0)
 // Original: gameswf::Morph2CharacterDef::read
 // ----------------------------------------------------------------------------
-int gameswf::Morph2CharacterDef::read(__m128 a1, gameswf::Morph2CharacterDef::Self *self, gameswf::Stream::Self *a3, unsigned int a4, bool a5, gameswf::MovieDefinitionSub::Self *a6)
+int gameswf::Morph2CharacterDef::read(gameswf::Morph2CharacterDef::Self *self, gameswf::Stream::Self *a3, unsigned int a4, bool a5, gameswf::MovieDefinitionSub::Self *a6)
 {
+  __m128 a1 = {};
   int U8;
   uint8_t v7;
   uint32_t *v8;
