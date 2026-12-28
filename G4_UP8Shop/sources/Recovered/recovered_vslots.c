@@ -138937,7 +138937,7 @@ int32_t g4r_177b9a0(int32_t g4p_a1, float g4p_a2, uint32_t * g4p_a3, int32_t g4p
   v55 = v47 * *(float *)(g4x1 + 172);
   v80[6] = v54;
   v80[7] = v55;
-  *(_DWORD *)v56 = fabs(v50);
+  *(float *)v56 = fabs(v50);
   *(__m128 *)v57 = _mm_and_ps(g4r_mk128(0x7FFFFFFFuLL), *(__m128 *)v53);
   if ( v51 > *(float *)v56 )
   {
@@ -139263,7 +139263,7 @@ float * g4r_177c240(int32_t * g4p_a1, float * g4p_a2, float * g4p_a3, int32_t g4
   G4R_SET16(*(_OWORD *)v30, *((unsigned int *)v76 + 5));
   v31 = fabs(v76[4]);
   G4R_SET16(*(_OWORD *)v32, *((unsigned int *)v76 + 6));
-  *(_DWORD *)v33 = fabs(v76[5]);
+  *(float *)v33 = fabs(v76[5]);
   *(__m128 *)v34 = _mm_and_ps(g4r_mk128(0x7FFFFFFFuLL), *(__m128 *)v32);
   if ( v31 > *(float *)v33 )
   {

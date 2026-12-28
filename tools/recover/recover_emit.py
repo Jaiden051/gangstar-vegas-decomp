@@ -553,12 +553,75 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         ptr16 = set()
     bs = re.sub(r"(?m)^(\s*)(%s) = ([^;=\n]+);$" % lhs,
                 lambda m: m.group(0) if m.group(2) in ptr16 else "%sG4R_SET16(%s, %s);" % m.groups(), bs)
+    # Hex-Rays drops *(float *)/COERCE_* on cot_helper (fsqrt/fabs/fminf/fmaxf) into
+    # _DWORD/_QWORD or scalar int32_t/uint32_t locals, causing implicit float-to-int truncation.
+    i32_vars = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"] in ("int32_t", "int")}
+    u32_vars = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"] in ("uint32_t", "unsigned int")}
+    bs = fix_float_helper_stores(bs, i32_vars, u32_vars)
     out.extend(bs.split("\n"))
     out.append("}")
     for u in undef:
         out.append("#undef %s" % u)
     out.append("")
     return fname
+
+
+def _balanced_call_end(s, open_paren):
+    """Return index right after matching ')' if followed by ';', else -1."""
+    d, i, n = 0, open_paren, len(s)
+    while i < n:
+        c = s[i]
+        if c == "(":
+            d += 1
+        elif c == ")":
+            d -= 1
+            if d == 0:
+                j = i + 1
+                while j < n and s[j] in " \t\r\n":
+                    j += 1
+                return i + 1 if j < n and s[j] == ";" else -1
+        i += 1
+    return -1
+
+
+def fix_float_helper_stores(bs, i32_vars, u32_vars):
+    """Rewrite uncast fsqrt/fabs/fminf/fmaxf stores into _DWORD/_QWORD or int32/uint32 locals."""
+    def _rewrite_deref(text, pat, dst_cast):
+        out, pos = [], 0
+        for m in pat.finditer(text):
+            if m.start() < pos:
+                continue
+            if _balanced_call_end(text, m.end() - 1) < 0:
+                continue
+            out.append(text[pos:m.start()])
+            out.append("%s%s%s = %s(" % (m.group(1), dst_cast, m.group(2), m.group(3)))
+            pos = m.end()
+        out.append(text[pos:])
+        return "".join(out)
+
+    bs = _rewrite_deref(bs, re.compile(r"(?m)^([ \t]*)\*\(_DWORD \*\)([^\n=]+?) = (fsqrt|fabs|fminf|fmaxf)\("), "*(float *)")
+    bs = _rewrite_deref(bs, re.compile(r"(?m)^([ \t]*)\*\(_QWORD \*\)([^\n=]+?) = (fabs|fmin|fmax|fsqrt)\("), "*(double *)")
+
+    if i32_vars or u32_vars:
+        sc_re = re.compile(r"(?m)^([ \t]*)(\w+) = (fsqrt|fabs|fminf|fmaxf)\(")
+        out, pos = [], 0
+        for m in sc_re.finditer(bs):
+            if m.start() < pos:
+                continue
+            var = m.group(2)
+            if var not in i32_vars and var not in u32_vars:
+                continue
+            end = _balanced_call_end(bs, m.end() - 1)
+            if end < 0:
+                continue
+            coerce = "COERCE_UNSIGNED_INT" if var in u32_vars else "COERCE_INT"
+            expr = bs[m.start(3):end]
+            out.append(bs[pos:m.start()])
+            out.append("%s%s = %s((float)%s)" % (m.group(1), var, coerce, expr))
+            pos = end
+        out.append(bs[pos:])
+        bs = "".join(out)
+    return bs
 
 
 def has_64bit_param(name):
