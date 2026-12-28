@@ -8449,6 +8449,10 @@ int sub_868F10(int a1)
 {
   return (int)(uintptr_t)(sub_868F20(a1 - 4));
 }
+extern "C" int g4_sub_868F10_vthunk(int a1, volatile int32_t *a2)
+{
+  return (int)(uintptr_t)sub_868F20(a1 - 4, a2);
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_868F20  (binary VA: 0x868f20)

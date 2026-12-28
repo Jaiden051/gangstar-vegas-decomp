@@ -2439,6 +2439,13 @@ int sub_65A100(uint32_t *a1)
 {
   return sub_65A110((char *)a1 + *(uint32_t *)(*a1 - 36));
 }
+extern "C" int g4_sub_65A100_vthunk(int a1, float a2)
+{
+  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
+  int32_t bits;
+  memcpy(&bits, &a2, sizeof(bits));
+  return reinterpret_cast<int32_t (*)(float *, int32_t)>(&g4r_65a110)((float *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x24)), bits);
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_65A110  (binary VA: 0x65a110)
@@ -2469,6 +2476,11 @@ int sub_65A930(int a1)
 int sub_65A960(uint32_t *a1)
 {
   return sub_65A970((char *)a1 + *(uint32_t *)(*a1 - 36));
+}
+extern "C" int g4_sub_65A960_vthunk(int a1, float a2)
+{
+  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
+  return reinterpret_cast<int32_t (*)(float *, float)>(&g4r_65a970)((float *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x24)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5896,6 +5908,11 @@ LABEL_16:
 int sub_65FBE0(uint32_t *a1)
 {
   return ((sub_65FBF0((char *)a1 + *(uint32_t *)(*a1 - 36))), (int)0);
+}
+extern "C" void g4_sub_65FBE0_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
+  reinterpret_cast<void (*)(int32_t, int32_t)>(&g4r_65fbf0)(a1 + *(int32_t *)(vtbl - 0x24), a2);
 }
 
 // ----------------------------------------------------------------------------

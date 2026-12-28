@@ -18508,6 +18508,11 @@ int sub_5C4D00(int a1)
 {
   return (int)(uintptr_t)(sub_5C4D10(a1));
 }
+extern "C" int g4_sub_5C4D00_vthunk(int a1, int a2, float *a3)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_5C4D10((uint32_t *)a1, (int *)(uintptr_t)(a2 + *(int32_t *)(vtbl - 0x44)), a3);
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C4D10  (binary VA: 0x5c4d10)

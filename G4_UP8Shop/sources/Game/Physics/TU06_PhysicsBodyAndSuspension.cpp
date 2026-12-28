@@ -805,6 +805,11 @@ int sub_682880(int a1)
 {
   return (int)(uintptr_t)(sub_682890(a1));
 }
+extern "C" int g4_sub_682880_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_682890((float *)a1, a2 + *(int32_t *)(vtbl - 0x6c));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_682890  (binary VA: 0x682890)
@@ -834,6 +839,11 @@ float * sub_682890(float *a1, int a2)
 int sub_682910(int a1)
 {
   return (int)(uintptr_t)(sub_682920(a1));
+}
+extern "C" int g4_sub_682910_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_682920((uint32_t *)a1, a2 + *(int32_t *)(vtbl - 0x74));
 }
 
 // ----------------------------------------------------------------------------
@@ -966,6 +976,11 @@ int sub_682B50(int a1)
 {
   return (int)(uintptr_t)(sub_682B70(a1));
 }
+extern "C" int g4_sub_682B50_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_682B70((uint32_t *)a1, a2 + *(int32_t *)(vtbl - 0xd8));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_682B70  (binary VA: 0x682b70)
@@ -1004,6 +1019,11 @@ uint32_t * sub_682B70(uint32_t *a1, int a2)
 int sub_682BF0(int a1)
 {
   return (int)(uintptr_t)(sub_682C10(a1));
+}
+extern "C" int g4_sub_682BF0_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_682C10((float *)a1, a2 + *(int32_t *)(vtbl - 0xdc));
 }
 
 // ----------------------------------------------------------------------------
@@ -2691,6 +2711,11 @@ int sub_684B00(int a1)
 {
   return (int)(uintptr_t)(sub_684B30(a1));
 }
+extern "C" int g4_sub_684B00_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_684B30((float *)a1, a2 + *(int32_t *)(vtbl - 0x94));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_684B20  (binary VA: 0x684b20)
@@ -2699,6 +2724,10 @@ int sub_684B00(int a1)
 int sub_684B20(int a1)
 {
   return (int)(uintptr_t)(sub_684B30(a1));
+}
+extern "C" int g4_sub_684B20_vthunk(int a1, int a2)
+{
+  return (int)(uintptr_t)sub_684B30((float *)a1, a2 - 0x50);
 }
 
 // ----------------------------------------------------------------------------
@@ -3845,6 +3874,11 @@ int sub_686180(int a1)
 {
   return sub_6861A0(a1);
 }
+extern "C" int g4_sub_686180_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_6861a0)(a1, a2 + *(int32_t *)(vtbl - 0xf8));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_6861A0  (binary VA: 0x6861a0)
@@ -4121,6 +4155,11 @@ int sub_687100(int a1)
 {
   return (int)(uintptr_t)(sub_687120(a1));
 }
+extern "C" int g4_sub_687100_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)reinterpret_cast<float *(*)(float *, int32_t)>(&g4r_687120)((float *)a1, a2 + *(int32_t *)(vtbl - 0xf4));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_687120  (binary VA: 0x687120)
@@ -4343,6 +4382,11 @@ bool sub_687A80(int a1)
 int sub_687AE0(int a1)
 {
   return (int)(uintptr_t)(sub_687B00(a1));
+}
+extern "C" int g4_sub_687AE0_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_687B00((uint32_t *)a1, a2 + *(int32_t *)(vtbl - 0x10c));
 }
 
 // ----------------------------------------------------------------------------
@@ -6096,6 +6140,11 @@ int sub_68AF00(int a1)
 {
   return (int)(uintptr_t)(sub_68AF20(a1));
 }
+extern "C" int g4_sub_68AF00_vthunk(int a1, int a2, char a3)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)reinterpret_cast<float *(*)(float *, int32_t, char)>(&g4r_68af20)((float *)a1, a2 + *(int32_t *)(vtbl - 0xb4), a3);
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_68AF20  (binary VA: 0x68af20)
@@ -6586,6 +6635,11 @@ int sub_68BA30(int a1)
 {
   return sub_68BA50(a1);
 }
+extern "C" int g4_sub_68BA30_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)reinterpret_cast<float *(*)(float *, int32_t)>(&g4r_68ba50)((float *)a1, a2 + *(int32_t *)(vtbl - 0xa4));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_68BA50  (binary VA: 0x68ba50)
@@ -6718,6 +6772,11 @@ int sub_68BFB0(int a1)
 {
   return sub_68BFD0(a1);
 }
+extern "C" int g4_sub_68BFB0_vthunk(int a1, int a2)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)reinterpret_cast<uint8_t *(*)(uint8_t *, int32_t)>(&g4r_68bfd0)((uint8_t *)a1, a2 + *(int32_t *)(vtbl - 0xfc));
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_68BFD0  (binary VA: 0x68bfd0)
@@ -6809,6 +6868,11 @@ int sub_68C8E0(int a1)
 {
   return (int)(uintptr_t)(sub_68C8F0(a1));
 }
+extern "C" int g4_sub_68C8E0_vthunk(int a1, int a2, float *a3)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)sub_68C8F0((float *)a1, a2 + *(int32_t *)(vtbl - 0x78), a3);
+}
 
 // ----------------------------------------------------------------------------
 // Function: sub_68C8F0  (binary VA: 0x68c8f0)
@@ -6865,6 +6929,11 @@ float * sub_68C8F0(float *a1, int a2, float *a3)
 int sub_68CA40(int a1)
 {
   return (int)(uintptr_t)(sub_68CA60(a1));
+}
+extern "C" int g4_sub_68CA40_vthunk(int a1, int a2, uint32_t a3, int a4)
+{
+  uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
+  return (int)(uintptr_t)reinterpret_cast<float *(*)(float *, int32_t, uint32_t, int32_t)>(&g4r_68ca60)((float *)a1, a2 + *(int32_t *)(vtbl - 0xb0), a3, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -7013,6 +7082,13 @@ g4_m128_raw(v18) = *((unsigned int *)v8 + 33);
 int sub_68D160(uint32_t *a1)
 {
   return sub_68D170((char *)a1 + *(uint32_t *)(*a1 - 36));
+}
+extern "C" int g4_sub_68D160_vthunk(int a1, float a2)
+{
+  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
+  int32_t bits;
+  memcpy(&bits, &a2, sizeof(bits));
+  return reinterpret_cast<int32_t (*)(int32_t *, int32_t)>(&g4r_68d170)((int32_t *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x24)), bits);
 }
 
 // ----------------------------------------------------------------------------
@@ -8241,6 +8317,12 @@ int sub_68EF60(uint32_t *a1, int a2)
     }
   }
   return v2;
+}
+
+extern "C" int g4_sub_68F160_vthunk(int a1, float *a2)
+{
+  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
+  return reinterpret_cast<int32_t (*)(int32_t *, float *)>(&g4r_68f170)((int32_t *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x14)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -19801,6 +19883,11 @@ int sub_6A4720(int a1)
 int sub_6A4790(uint32_t *a1)
 {
   return (int)(uintptr_t)(sub_6A47A0((char *)a1 + *(uint32_t *)(*a1 - 36)));
+}
+extern "C" int g4_sub_6A4790_vthunk(int a1, float a2)
+{
+  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
+  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(float *, float)>(&g4r_6a47a0)((float *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x24)), a2);
 }
 
 // ----------------------------------------------------------------------------
