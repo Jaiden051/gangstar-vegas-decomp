@@ -133,7 +133,7 @@ float * hkpBvTreeAgent::LinearCastAabbCastCollector::addHit(hkpBvTreeAgent::Line
     savedregs = *((uint32_t *)v2 + 2);
     v15[133] = v11;
     v15[132] = (uint32_t)(uintptr_t)(v4);
-    (*(void (**)(char *))(v9 + 28))(&v13);
+    (*(void (**)(char *, int *, uint32_t, uint32_t, uint32_t, float *, unsigned int))(v9 + 28))(&v13, v4, v11, *((uint32_t *)v2 + 2), *((uint32_t *)v2 + 3), result, v12);
     result = v10;
     if ( v13 != 0 )
     {
@@ -275,7 +275,7 @@ uint32_t * hkpBvTreeAgent::updateShapeCollectionFilter(hkpNullAgent::Self *a1, i
       a2 = *v11;
       a1 = v26;
       retaddr = v25;
-      (*(void (**)(char *, int *, uint32_t *, int))(v14 + 28))(&v29, v13, v24, v23);
+      (*(void (**)(char *, int *, uint32_t *, int, uint32_t *, hkpNullAgent::Self *, int))(v14 + 28))(&v29, v13, v24, v23, v25, v26, *v11);
       v22 = *(uint32_t **)(*((uint32_t *)v5 + 3) + 12 * v6 + 8);
       if ( v29 != 0 )
         break;
@@ -575,7 +575,7 @@ int hkpBvTreeAgent::staticLinearCast(const hkTransformf::Self **a1, uint32_t *a2
       savedregs = v31;
       v40[133] = (uint32_t)(uintptr_t)(v5);
       v40[134] = (uint32_t)(uintptr_t)(v32);
-      (*(void (**)(char *))(v16 + 28))(&v33);
+      (*(void (**)(char *, int *, uint32_t *, const hkTransformf::Self **, uint32_t *, void *, uint32_t))(v16 + 28))(&v33, v15, v5, v32, v31, v30, (uint32_t)(uintptr_t)*v13);
       if ( v33 != 0 )
         break;
       if ( ++v13 == v28 )
@@ -786,7 +786,7 @@ int hkpBvTreeAgent::staticGetClosestPoints(const hkTransformf::Self **a1, uint32
           v46[131] = (uint32_t)(uintptr_t)(v20);
           a1 = v19;
           v46[133] = (uint32_t)(uintptr_t)(v39);
-          (*(void (**)(char *))(v21 + 28))(&v43);
+          (*(void (**)(char *, int *, uint32_t *, const hkTransformf::Self **, uint32_t *, void *, uint32_t))(v21 + 28))(&v43, v20, v41, v39, v38, v37, (uint32_t)(uintptr_t)v19);
           if ( v43 != 0 )
           {
             v22 = G4_VCALL<int>(v37, 24, v19, v46);
@@ -984,7 +984,7 @@ int hkpBvTreeAgent::staticGetPenetrations(const hkTransformf::Self **a1, uint32_
     savedregs = v27;
     v38[133] = (uint32_t)(uintptr_t)(v4);
     v38[134] = (uint32_t)(uintptr_t)(v30);
-    (*(void (**)(char *))(v15 + 28))(&v31);
+    (*(void (**)(char *, int *, uint32_t *, const hkTransformf::Self **, uint32_t *, void *, uint32_t))(v15 + 28))(&v31, v14, v4, v30, v27, v29, (uint32_t)(uintptr_t)*v12);
     if ( v31 != 0 )
     {
       v16 = G4_VCALL<int>(v29, 24, *v12, v34);

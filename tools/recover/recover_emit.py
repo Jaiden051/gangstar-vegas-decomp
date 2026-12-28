@@ -99,6 +99,8 @@ def data_ident(macros, o):
 
 
 SITE_PROTOS = {}
+SITE_RETS = {}
+FLOAT_RETS = ("float", "double", "long double")
 SYMMAP = {}
 RECOVERED = set()
 UDT_SIZES = {}
@@ -352,7 +354,10 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
             if o["called"]:
                 ps = SITE_PROTOS.get(o["ea"], o.get("site_proto"))
                 cm = "G4C_%s" % h
-                pr = proto_str(None if ps == "KR" else (ps or o.get("proto")), o.get("site_ret") or "int32_t")
+                f_ret = SITE_RETS.get(o["ea"])
+                pr = proto_str(None if ps == "KR" else (ps or o.get("proto")), f_ret or o.get("site_ret") or "int32_t")
+                if f_ret:
+                    pr = re.sub(r"^(?:void|int32_t|uint32_t) \(\*\)", "%s (*)" % f_ret, pr)
                 # other functions in the file may use the result of a callee that
                 # looks void here; reading r0 of a void call is harmless
                 pr = re.sub(r"^void \(\*\)", "int32_t (*)", pr)
@@ -742,16 +747,28 @@ def main():
     # one call macro per callee for the whole file: if functions disagree on the
     # prototype at their call sites, call it K&R style (args passed as written).
     RECOVERED.update(f["ea"] for f in d["funcs"] if "text" in f)
+    ret_prio = {}
+    def _note_float_ret(ea, r, prio):
+        if r in FLOAT_RETS and prio > ret_prio.get(ea, 0):
+            SITE_RETS[ea] = r
+            ret_prio[ea] = prio
+    for f in d["funcs"]:
+        if "text" in f:
+            _note_float_ret(f["ea"], (f.get("sig") or {}).get("ret"), 3)
     for f in d["funcs"]:
         for o in f.get("objs", []):
             if not o.get("called"):
                 continue
+            ea = o["ea"]
             sp = o.get("site_proto")
-            prev = SITE_PROTOS.get(o["ea"], "unset")
+            prev = SITE_PROTOS.get(ea, "unset")
             if prev == "unset":
-                SITE_PROTOS[o["ea"]] = sp
+                SITE_PROTOS[ea] = sp
             elif prev != sp:
-                SITE_PROTOS[o["ea"]] = "KR"
+                SITE_PROTOS[ea] = "KR"
+            _note_float_ret(ea, (o.get("proto") or {}).get("ret"), 2)
+            _note_float_ret(ea, sp.get("ret") if isinstance(sp, dict) else None, 1)
+            _note_float_ret(ea, o.get("site_ret"), 1)
     for f in d["funcs"]:
         if "text" not in f:
             continue

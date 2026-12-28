@@ -262,7 +262,7 @@ int hkpShapeCollectionAgent::updateShapeCollectionFilter(uint32_t *a1, uint32_t 
           a1 = (uint32_t *)v6;
           v40 = v29;
           v39[132] = v28;
-          (*(void (**)(char *))(v25 + 28))(&v34);
+          (*(void (**)(char *, uint32_t, int, int, uint32_t *, void *, int))(v25 + 28))(&v34, *(uint32_t *)(v28 + 16), v28, v29, v27, v33, v6);
           if ( v34 != 0 )
           {
             v35 = G4_VCALL<int>(v33, 24, v6, v39);
@@ -305,7 +305,7 @@ LABEL_17:
             v39[132] = v28;
             a1 = (uint32_t *)v6;
             v40 = v29;
-            (*(void (**)(char *))(v16 + 28))(&v34);
+            (*(void (**)(char *, uint32_t, int, int, uint32_t *, void *, int))(v16 + 28))(&v34, *(uint32_t *)(v28 + 16), v28, v29, v27, v33, v6);
             v17 = 8 * v9;
             if ( v34 == 0 )
             {
@@ -329,7 +329,7 @@ LABEL_17:
       a1 = (uint32_t *)v6;
       v40 = v29;
       v39[132] = v28;
-      (*(void (**)(char *))(v10 + 28))(&v34);
+      (*(void (**)(char *, uint32_t, int, int, uint32_t *, void *, int))(v10 + 28))(&v34, *(uint32_t *)(v28 + 16), v28, v29, v27, v33, v6);
       if ( v34 != 0 )
       {
         v35 = G4_VCALL<int>(v33, 24, v6, v39);
@@ -452,7 +452,7 @@ int hkpShapeCollectionAgent::staticGetPenetrations(uint32_t *a1, int a2, int a3,
     retaddr = v8;
     v24[133] = v21;
     v24[132] = v20;
-    (*(void (**)(char *))(v10 + 28))(&v22);
+    (*(void (**)(char *, uint32_t, int, int, uint32_t *, void *, int))(v10 + 28))(&v22, *(uint32_t *)(v20 + 16), v20, v21, v19, v8, i);
     if ( v22 != 0 )
     {
       v23[0] = G4_VCALL<int>(v8, 24, i, v24);
@@ -578,7 +578,7 @@ int hkpShapeCollectionAgent::staticLinearCast(uint32_t *a1, int a2, int a3, int 
     retaddr = v9;
     v26[133] = v23;
     v26[132] = v22;
-    (*(void (**)(char *))(v11 + 28))(&v24);
+    (*(void (**)(char *, uint32_t, int, int, uint32_t *, void *, int))(v11 + 28))(&v24, *(uint32_t *)(v22 + 16), v22, v23, v21, v9, i);
     if ( v24 != 0 )
     {
       v25[0] = G4_VCALL<int>(v9, 24, i, v26);
@@ -699,7 +699,7 @@ int hkpShapeCollectionAgent::staticGetClosestPoints(uint32_t *a1, int a2, int a3
     retaddr = v8;
     v24[133] = v21;
     v24[132] = v20;
-    (*(void (**)(char *))(v10 + 28))(&v22);
+    (*(void (**)(char *, uint32_t, int, int, uint32_t *, void *, int))(v10 + 28))(&v22, *(uint32_t *)(v20 + 16), v20, v21, v19, v8, i);
     if ( v22 != 0 )
     {
       v23[0] = G4_VCALL<int>(v8, 24, i, v24);
@@ -1039,7 +1039,7 @@ LABEL_21:
     savedregs = v11;
     v37[133] = v34 + 16;
     v37[132] = v12;
-    (*v13)(&v36);
+    (*(void (**)(char *, uint32_t, int, int, int))v13)(&v36, *(uint32_t *)(v12 + 36), v12, v35, v11);
     if ( v36 != 0 )
     {
       v14 = *(uint32_t *)(v34 + 16);

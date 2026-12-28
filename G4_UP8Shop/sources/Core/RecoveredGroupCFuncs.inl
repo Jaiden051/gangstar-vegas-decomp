@@ -432,25 +432,16 @@ uint32_t * sub_1942300(uint32_t *a1,
   volatile int32_t **v8;
   int v9;
   size_t v10;
-  void *v11;
   int *v12;
   int v13;
-  void *v14;
   uint8_t *v15;
   int v16;
   int v17;
-  void *v18;
   bool v19; // si
   int v20;
   int v21;
-  uint32_t *v23;
-  void *v24;
   int v25;
   wchar_t *v26;
-  int v27; // [esp-1Ch] [ebp-84h]
-  int v28;
-  int v29;
-  char v30[8];
   size_t v31;
   char *format; // [esp+Ch] [ebp-5Ch]
   int64_t v33;
@@ -493,75 +484,79 @@ uint32_t * sub_1942300(uint32_t *a1,
     sub_19023D0(*(uint32_t *)(a5 + 108), v38, (int)(uintptr_t)v37);
     v38 = *v8;
   }
-  v9 = *(uint32_t *)(a5 + 4);
+  v9 = *(int *)(a5 + 4);
   if ( v9 < 0 )
     v9 = 6;
-  format = (char *)(uintptr_t)(v42);
-  v31 = v9;
+  format = (char *)v42;
+  v31 = (size_t)v9;
   sub_1953DD0(a5, v42, v34);
-  v10 = v31 + 312;
-  if ( (*(uint8_t *)(a5 + 12) & 4) == 0 )
-    v10 = v31 + 30;
-  v11 = alloca(v10 + 15);
+  v10 = ((*(uint8_t *)(a5 + 12) & 4) != 0) ? (v31 + 312) : (v31 + 30);
+  char *buf1 = (char *)(((uintptr_t)alloca(v10 + 30) + 15u) & ~15u);
   v41 = sub_1901FF0();
-  n = sub_191A680((int)(uintptr_t)&v41, v30, 0, format, v31, v33);
+  double dval;
+  memcpy(&dval, &v33, sizeof(dval));
+  n = (size_t)sub_191A680((int)(uintptr_t)&v41, buf1, 0, format, (int)v31, dval);
   v12 = (int *)sub_193EB50((int)(uintptr_t)v39);
   v13 = *v12;
-  v14 = alloca(4 * n + 15);
-  *(uint32_t *)v30 = (uint32_t)(uintptr_t)(v30);
-  v37 = (wchar_t *)v30;
-  (*(void ( **)(int *, char *, char *, char *))(v13 + 44))(v12, v30, &v30[n], v30);
+  wchar_t *wbuf = (wchar_t *)(((uintptr_t)alloca(4 * n + 30) + 15u) & ~15u);
+  wchar_t *out_ptr = wbuf;
+  (*(void (**)(int *, char *, char *, wchar_t *))(v13 + 44))(v12, buf1, buf1 + n, wbuf);
   v31 = n;
-  v15 = (uint8_t *)(memchr(v30, 46, n));
-  v39 = nullptr;
-  v16 = v31;
+  v15 = (uint8_t *)memchr(buf1, '.', n);
+  wchar_t *dec_ptr = nullptr;
+  v16 = (int)v31;
   if ( v15 != nullptr )
   {
-    v39 = (wchar_t *)(*(uint32_t *)v30 + 4 * (v15 - (uint8_t *)(v30)));
-    *v39 = *((uint32_t *)v38 + 9);
+    dec_ptr = wbuf + (v15 - (uint8_t *)buf1);
+    *dec_ptr = (wchar_t)*((uint32_t *)v38 + 9);
   }
   if ( *((uint8_t *)v38 + 16) != 0 )
   {
-    if ( v39 != nullptr || v16 <= 2 || v30[1] <= 57 && (v34 = v30[2], v30[2] <= 57) && v30[1] > 47 && v30[2] > 47 )
+    if ( dec_ptr != nullptr || v16 <= 2 ||
+         ((int8_t)buf1[1] <= '9' && (int8_t)buf1[2] <= '9' && (int8_t)buf1[1] > '/' && (int8_t)buf1[2] > '/') )
     {
-      v24 = alloca(8 * v16 + 15);
-      if ( v30[0] == 43 || (LODWORD(v33) = 0, v37 = nullptr, v30[0] == 45) )
+      wchar_t *grp_buf = (wchar_t *)(((uintptr_t)alloca(8 * (size_t)v16 + 30) + 15u) & ~15u);
+      size_t off_bytes = 0;
+      int sign_cnt = 0;
+      if ( buf1[0] == '+' || buf1[0] == '-' )
       {
         --n;
-        LODWORD(v33) = 4;
-        v37 = (wchar_t *)(&dword_0 + 1);
-        *(uint32_t *)v30 = **(uint32_t **)v30;
+        off_bytes = 4;
+        sign_cnt = 1;
+        grp_buf[0] = wbuf[0];
       }
-      v29 = *((uint32_t *)v38 + 10);
-      v28 = *((uint32_t *)v38 + 3);
-      v27 = *((uint32_t *)v38 + 2);
-      format = v30;
-      sub_1940CF0(a2, v27, v28, v29);
-      v16 = (int)(uintptr_t)v37 + n;
-      v37 = (wchar_t *)format;
-      n = v16;
+      sub_1940CF0(
+        a2,
+        *((char **)v38 + 2),
+        *((int *)v38 + 3),
+        *((int *)v38 + 10),
+        dec_ptr,
+        (uint32_t *)((char *)grp_buf + off_bytes),
+        (char *)wbuf + off_bytes,
+        (uint32_t *)&n);
+      v16 = sign_cnt + (int)n;
+      out_ptr = grp_buf;
+      n = (size_t)v16;
     }
   }
-  v17 = *(uint32_t *)(a5 + 8);
+  v17 = *(int *)(a5 + 8);
   if ( v16 < v17 )
   {
-    v18 = alloca(4 * v17 + 15);
-    sub_19422A0(a2, a6, *(uint32_t *)(a5 + 8), a5, (wchar_t *)(uintptr_t)(v30), v37, (int *)&n);
-    v16 = n;
-    v37 = (wchar_t *)v30;
+    wchar_t *pad_buf = (wchar_t *)(((uintptr_t)alloca(4 * (size_t)v17 + 30) + 15u) & ~15u);
+    sub_19422A0(a2, a6, v17, a5, pad_buf, out_ptr, (int *)&n);
+    v16 = (int)n;
+    out_ptr = pad_buf;
   }
   *(uint32_t *)(a5 + 8) = 0;
-  v19 = v35;
-  if ( !v35 )
+  v19 = ((uint8_t)v35 != 0);
+  if ( !v19 )
   {
-    v20 = *v36;
-    v31 = v16;
-    v21 = (*(int ( **)(uint32_t *, wchar_t *, int))(v20 + 48))(v36, v37, v16);
-    v19 = v31 != v21;
+    v20 = (int)*v36;
+    v21 = (*(int (**)(uint32_t *, wchar_t *, int))(v20 + 48))(v36, out_ptr, v16);
+    v19 = (v16 != v21);
   }
-  v23 = v36;
-  a1[1] = v35;
-  *a1 = (uint32_t)(uintptr_t)(v23);
+  a1[0] = (uint32_t)(uintptr_t)v36;
+  a1[1] = (uint32_t)v35;
   *((uint8_t *)a1 + 4) = v19;
   return a1;
 }
@@ -579,25 +574,16 @@ uint32_t * sub_1942740(uint32_t *a1,
   volatile int32_t **v8;
   int v9;
   size_t v10;
-  void *v11;
   int *v12;
   int v13;
-  void *v14;
   uint8_t *v15;
   int v16;
   int v17;
-  void *v18;
   bool v19; // si
   int v20;
   int v21;
-  uint32_t *v23;
-  void *v24;
   int v25;
   wchar_t *v26;
-  int v27; // [esp-1Ch] [ebp-84h]
-  int v28;
-  int v29;
-  char v30[8];
   size_t v31;
   char *format; // [esp+Ch] [ebp-5Ch]
   int64_t v33;
@@ -640,75 +626,79 @@ uint32_t * sub_1942740(uint32_t *a1,
     sub_19023D0(*(uint32_t *)(a5 + 108), v38, (int)(uintptr_t)v37);
     v38 = *v8;
   }
-  v9 = *(uint32_t *)(a5 + 4);
+  v9 = *(int *)(a5 + 4);
   if ( v9 < 0 )
     v9 = 6;
-  format = (char *)(uintptr_t)(v42);
-  v31 = v9;
+  format = (char *)v42;
+  v31 = (size_t)v9;
   sub_1953DD0(a5, v42, v34);
-  v10 = v31 + 312;
-  if ( (*(uint8_t *)(a5 + 12) & 4) == 0 )
-    v10 = v31 + 30;
-  v11 = alloca(v10 + 15);
+  v10 = ((*(uint8_t *)(a5 + 12) & 4) != 0) ? (v31 + 312) : (v31 + 30);
+  char *buf1 = (char *)(((uintptr_t)alloca(v10 + 30) + 15u) & ~15u);
   v41 = sub_1901FF0();
-  n = sub_191A680((int)(uintptr_t)&v41, v30, 0, format, v31, v33);
+  double dval;
+  memcpy(&dval, &v33, sizeof(dval));
+  n = (size_t)sub_191A680((int)(uintptr_t)&v41, buf1, 0, format, (int)v31, dval);
   v12 = (int *)sub_193EB50((int)(uintptr_t)v39);
   v13 = *v12;
-  v14 = alloca(4 * n + 15);
-  *(uint32_t *)v30 = (uint32_t)(uintptr_t)(v30);
-  v37 = (wchar_t *)v30;
-  (*(void ( **)(int *, char *, char *, char *))(v13 + 44))(v12, v30, &v30[n], v30);
+  wchar_t *wbuf = (wchar_t *)(((uintptr_t)alloca(4 * n + 30) + 15u) & ~15u);
+  wchar_t *out_ptr = wbuf;
+  (*(void (**)(int *, char *, char *, wchar_t *))(v13 + 44))(v12, buf1, buf1 + n, wbuf);
   v31 = n;
-  v15 = (uint8_t *)(memchr(v30, 46, n));
-  v39 = nullptr;
-  v16 = v31;
+  v15 = (uint8_t *)memchr(buf1, '.', n);
+  wchar_t *dec_ptr = nullptr;
+  v16 = (int)v31;
   if ( v15 != nullptr )
   {
-    v39 = (wchar_t *)(*(uint32_t *)v30 + 4 * (v15 - (uint8_t *)(v30)));
-    *v39 = *((uint32_t *)v38 + 9);
+    dec_ptr = wbuf + (v15 - (uint8_t *)buf1);
+    *dec_ptr = (wchar_t)*((uint32_t *)v38 + 9);
   }
   if ( *((uint8_t *)v38 + 16) != 0 )
   {
-    if ( v39 != nullptr || v16 <= 2 || v30[1] <= 57 && (v34 = v30[2], v30[2] <= 57) && v30[1] > 47 && v30[2] > 47 )
+    if ( dec_ptr != nullptr || v16 <= 2 ||
+         ((int8_t)buf1[1] <= '9' && (int8_t)buf1[2] <= '9' && (int8_t)buf1[1] > '/' && (int8_t)buf1[2] > '/') )
     {
-      v24 = alloca(8 * v16 + 15);
-      if ( v30[0] == 43 || (LODWORD(v33) = 0, v37 = nullptr, v30[0] == 45) )
+      wchar_t *grp_buf = (wchar_t *)(((uintptr_t)alloca(8 * (size_t)v16 + 30) + 15u) & ~15u);
+      size_t off_bytes = 0;
+      int sign_cnt = 0;
+      if ( buf1[0] == '+' || buf1[0] == '-' )
       {
         --n;
-        LODWORD(v33) = 4;
-        v37 = (wchar_t *)(&dword_0 + 1);
-        *(uint32_t *)v30 = **(uint32_t **)v30;
+        off_bytes = 4;
+        sign_cnt = 1;
+        grp_buf[0] = wbuf[0];
       }
-      v29 = *((uint32_t *)v38 + 10);
-      v28 = *((uint32_t *)v38 + 3);
-      v27 = *((uint32_t *)v38 + 2);
-      format = v30;
-      sub_1940CF0(a2, v27, v28, v29);
-      v16 = (int)(uintptr_t)v37 + n;
-      v37 = (wchar_t *)format;
-      n = v16;
+      sub_1940CF0(
+        a2,
+        *((char **)v38 + 2),
+        *((int *)v38 + 3),
+        *((int *)v38 + 10),
+        dec_ptr,
+        (uint32_t *)((char *)grp_buf + off_bytes),
+        (char *)wbuf + off_bytes,
+        (uint32_t *)&n);
+      v16 = sign_cnt + (int)n;
+      out_ptr = grp_buf;
+      n = (size_t)v16;
     }
   }
-  v17 = *(uint32_t *)(a5 + 8);
+  v17 = *(int *)(a5 + 8);
   if ( v16 < v17 )
   {
-    v18 = alloca(4 * v17 + 15);
-    sub_19422A0(a2, a6, *(uint32_t *)(a5 + 8), a5, (wchar_t *)(uintptr_t)(v30), v37, (int *)&n);
-    v16 = n;
-    v37 = (wchar_t *)v30;
+    wchar_t *pad_buf = (wchar_t *)(((uintptr_t)alloca(4 * (size_t)v17 + 30) + 15u) & ~15u);
+    sub_19422A0(a2, a6, v17, a5, pad_buf, out_ptr, (int *)&n);
+    v16 = (int)n;
+    out_ptr = pad_buf;
   }
   *(uint32_t *)(a5 + 8) = 0;
-  v19 = v35;
-  if ( !v35 )
+  v19 = ((uint8_t)v35 != 0);
+  if ( !v19 )
   {
-    v20 = *v36;
-    v31 = v16;
-    v21 = (*(int ( **)(uint32_t *, wchar_t *, int))(v20 + 48))(v36, v37, v16);
-    v19 = v31 != v21;
+    v20 = (int)*v36;
+    v21 = (*(int (**)(uint32_t *, wchar_t *, int))(v20 + 48))(v36, out_ptr, v16);
+    v19 = (v16 != v21);
   }
-  v23 = v36;
-  a1[1] = v35;
-  *a1 = (uint32_t)(uintptr_t)(v23);
+  a1[0] = (uint32_t)(uintptr_t)v36;
+  a1[1] = (uint32_t)v35;
   *((uint8_t *)a1 + 4) = v19;
   return a1;
 }

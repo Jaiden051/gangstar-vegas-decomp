@@ -46667,7 +46667,7 @@ void g4_std::Rb_tree_basic_string_char_char_t_663962::M_erase(int a1, uint32_t *
 }
 
 // ----------------------------------------------------------------------------
-// Function: g4_std::vector_CCustomSceneManagerTweak_a90dd2::M_insert_aux  (binary VA: 0x8be200)
+// Function: g4_std::vector_CCustomSceneManagerTweak_a90dd2::M_insert_aux  (binary VA: 0x8bea50)
 // Original: std::vector<CCustomSceneManagerTweaker::GlitchListTweakerRange<std::vector<glitch::scene::CSceneManager::SUnsortedNodeEntry,glitch::core::SAllocator<glitch::scene::CSceneManager::SUnsortedNodeEntry,(glitch::memory::E_MEMORY_HINT)0>>> *,std::allocator<CCustomSceneManagerTweaker::GlitchListTweakerRange<std::vector<glitch::scene::CSceneManager::SUnsortedNodeEntry,glitch::core::SAllocator<glitch::scene::CSceneManager::SUnsortedNodeEntry,(glitch::memory::E_MEMORY_HINT)0>>> *>>::_M_insert_aux
 // ----------------------------------------------------------------------------
 void g4_std::vector_CCustomSceneManagerTweak_a90dd2::M_insert_aux(int a1, char *src, int *a3)

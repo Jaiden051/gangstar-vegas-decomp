@@ -2409,7 +2409,7 @@ __asm__(
   "  b _ZSt22__merge_without_bufferIN9__gnu_cxx17__normal_iteratorIPPN4gaia20ThreadManagerRequest4SelfENSt6__ndk16vectorIS5_NS7_9allocatorIS5_EEEEEEiPFbS5_S5_EEvPiSF_iiiPFhiiE\n"
   ".thumb\n"
 );
-// explicit map -> _ZN27hkpIterativeLinearCastAgent20staticLinearCast_b28EjPfS0_S0_iiiiiiijiiiiiPijjjjj11g4_int12
+// explicit map -> g4r_16f8710 (5-arg recovered hkpIterativeLinearCastAgent::staticLinearCast)
 __asm__(
   ".section .text.g4_bridge_190,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -2418,7 +2418,7 @@ __asm__(
   ".globl _ZN27hkpIterativeLinearCastAgent16staticLinearCastEjPfS0_S0_iiiiiiijiiiiiPijjjjj11g4_int128_tfiiiiiiiiiiiffffjjjjS2_ijiijS0_iiiiiij\n"
   ".type _ZN27hkpIterativeLinearCastAgent16staticLinearCastEjPfS0_S0_iiiiiiijiiiiiPijjjjj11g4_int128_tfiiiiiiiiiiiffffjjjjS2_ijiijS0_iiiiiij, %function\n"
   "_ZN27hkpIterativeLinearCastAgent16staticLinearCastEjPfS0_S0_iiiiiiijiiiiiPijjjjj11g4_int128_tfiiiiiiiiiiiffffjjjjS2_ijiijS0_iiiiiij:\n"
-  "  b _ZN27hkpIterativeLinearCastAgent20staticLinearCast_b28EjPfS0_S0_iiiiiiijiiiiiPijjjjj11g4_int128_tfiiiiiiiiiiiffffjjjjS2_ijiijS0_iiiiiij\n"
+  "  b g4r_16f8710\n"
   ".thumb\n"
 );
 // sub_77DB60(...) -> sub_77DB60(int)
