@@ -8655,19 +8655,20 @@ int sub_785640(int a1, int a2, int a3, int a4)
   switch ( a3 )
   {
     case 0:
-      return sub_AF1D00(*(uint32_t **)(dword_20DDDC0 + 864), a2, "^d ^s", a4);
+    {
+      uint32_t *v4 = *(uint32_t **)(dword_20DDDC0 + 864);
+      return sub_AF1D00_var(v4, a2, (char *)"^d ^s", a4, *(char **)((char *)v4 + 36));
+    }
     case 1:
       v6 = *(uint32_t **)(dword_20DDDC0 + 864);
-      sub_AC5E50(v6, 12785);
-      return sub_AF1D00(v6, a2, "^d ^s", a4);
+      return sub_AF1D00_var(v6, a2, (char *)"^d ^s", a4, (char *)(uintptr_t)sub_AC5E50(v6, 12785));
     case 2:
       return sub_AF1D00(*(uint32_t **)(dword_20DDDC0 + 864), a2, "^d", a4);
     case 3:
       v5 = *(uint32_t **)(dword_20DDDC0 + 864);
-      sub_AC5E50(v5, 13770);
-      return sub_AF1D00(v5, a2, "^d^s", a4);
+      return sub_AF1D00_var(v5, a2, (char *)"^d^s", a4, (char *)(uintptr_t)sub_AC5E50(v5, 13770));
     default:
-      return sub_AF1D00(*(uint32_t **)(dword_20DDDC0 + 864), a2, "^s^d", (int)(uintptr_t)("$"));
+      return sub_AF1D00_var(*(uint32_t **)(dword_20DDDC0 + 864), a2, (char *)"^s^d", "$", a4);
   }
 }
 
@@ -8677,16 +8678,17 @@ int sub_785640(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_785810(int a1, int a2, int a3)
 {
-  return sub_AF1D00(*(uint32_t **)(dword_20DDDC0 + 864), a2, "^d ^s", a3);
+  uint32_t *v3 = *(uint32_t **)(dword_20DDDC0 + 864);
+  return sub_AF1D00_var(v3, a2, (char *)"^d ^s", a3, *(char **)((char *)v3 + 36));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_785860  (binary VA: 0x785860)
 // Original: sub_785860
 // ----------------------------------------------------------------------------
-int sub_785860(int a1, int a2)
+int sub_785860(int a1, int a2, int a3)
 {
-  return sub_AF1D00(*(uint32_t **)(dword_20DDDC0 + 864), a2, "^s^d", (int)(uintptr_t)("$"));
+  return sub_AF1D00_var(*(uint32_t **)(dword_20DDDC0 + 864), a2, (char *)"^s^d", "$", a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -8698,8 +8700,7 @@ int sub_7858B0(int a1, int a2, int a3)
   uint32_t *v3;
 
   v3 = *(uint32_t **)(dword_20DDDC0 + 864);
-  sub_AC5E50(v3, 12785);
-  return sub_AF1D00(v3, a2, "^d ^s", a3);
+  return sub_AF1D00_var(v3, a2, (char *)"^d ^s", a3, (char *)(uintptr_t)sub_AC5E50(v3, 12785));
 }
 
 // ----------------------------------------------------------------------------
@@ -8711,8 +8712,7 @@ int sub_785920(int a1, int a2, int a3)
   uint32_t *v3;
 
   v3 = *(uint32_t **)(dword_20DDDC0 + 864);
-  sub_AC5E50(v3, 13770);
-  return sub_AF1D00(v3, a2, "^d^s", a3);
+  return sub_AF1D00_var(v3, a2, (char *)"^d^s", a3, (char *)(uintptr_t)sub_AC5E50(v3, 13770));
 }
 
 // ----------------------------------------------------------------------------

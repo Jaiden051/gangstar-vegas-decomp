@@ -10492,7 +10492,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_18786(void) __asm__("_ZN7gameswf14SpriteInstance20findExportedResourceEPNS0_4SelfEPKNS_6String4SelfE");
   void g4_relfn_18787(void) __asm__("_ZN7gameswf14SpriteInstance20replaceDisplayObjectEPNS0_4SelfEPPNS_9Character4SelfEPcjPKNS_6CxForm4SelfEPKNS_6Matrix4SelfEPKNS_6Effect4SelfEft");
   void g4_relfn_18788(void) __asm__("_ZN7gameswf14SpriteInstance21attachDisplayCallbackEiPNS_4SelfEii");
-  void g4_relfn_18789(void) __asm__("_ZN7gameswf14SpriteInstance27findPreviousReplaceOrAddTagEPNS0_4SelfEiit");
+  void g4_relfn_18789(void) __asm__("_ZN7gameswf14SpriteInstance27findPreviousReplaceOrAddTagEPNS0_4SelfEiii");
   void g4_relfn_1879(void) __asm__("_Z10sub_6B4D90i");
   void g4_relfn_18790(void) __asm__("_ZN7gameswf14SpriteInstance2isEPNS0_4SelfEi");
   void g4_relfn_18791(void) __asm__("_ZN7gameswf14SpriteInstance4dumpEPNS0_4SelfEPNS_6String4SelfE");

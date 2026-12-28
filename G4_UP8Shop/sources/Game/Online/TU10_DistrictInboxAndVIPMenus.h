@@ -368,7 +368,7 @@
 // [0x785810] (77 bytes) sub_785810
 // int sub_785810(int a1, int a2, int a3);
 // [0x785860] (80 bytes) sub_785860
-// int sub_785860(int a1, int a2);
+// int sub_785860(int a1, int a2, int a3);
 // [0x7858b0] (104 bytes) sub_7858B0
 // int sub_7858B0(int a1, int a2, int a3);
 // [0x785920] (104 bytes) sub_785920

@@ -7284,7 +7284,7 @@ int sub_82CB90(int a1, unsigned int a2, int a3, int a4, uint8_t a5)
 // ----------------------------------------------------------------------------
 int sub_82CF90(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82cf90)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82cf90)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7293,7 +7293,7 @@ int sub_82CF90(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_82D060(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82d060)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82d060)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7302,7 +7302,7 @@ int sub_82D060(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_82D0E0(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82d0e0)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82d0e0)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7311,7 +7311,7 @@ int sub_82D0E0(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_82D430(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_82d430)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82d430)((uint32_t)a1, (uint32_t)(uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7889,7 +7889,7 @@ LABEL_29:
 // ----------------------------------------------------------------------------
 int sub_82E090(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82e090)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_82e090)((uint32_t)a1, (uint32_t)a2, 0u);
 }
 
 // ----------------------------------------------------------------------------

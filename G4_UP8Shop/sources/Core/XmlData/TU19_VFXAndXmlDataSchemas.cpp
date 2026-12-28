@@ -33780,7 +33780,7 @@ LABEL_271:
                     if ( v182 >= v148 )
                     {
                       sub_19337B0(&v247, 24);
-                      sub_AA2D50((int)(uintptr_t)(v145), (char *)(uintptr_t)((int)(uintptr_t)(&v247)), (int)(uintptr_t)(v126));
+                      sub_AA2D50(v182, v145, (int)(uintptr_t)(&v247));
                       sub_1931AF0((uint32_t *)&v199, (int)(uintptr_t)((char *)&v247 + 12));
                       snprintf(&s, 0x20u, "%s", v199);
                       g4_std::string::Destroy(&v199);
@@ -34297,17 +34297,17 @@ LABEL_96:
               if ( v50 != 0 )
                 g4_std::ostream::op_shl_int(&v249, v50 % 1000);
               if ( v179 > 999 )
-                sub_A99BA0((int)(uintptr_t)(&v247), (const char *)(uintptr_t)(v125), (int)(uintptr_t)(v126));
+                sub_A99BA0(v179, v145, (int)(uintptr_t)(&v247));
               else
                 g4_std::ostream::op_shl_int(&v249, v179 % 1000);
             }
             if ( nf > 999 )
-              sub_A99BA0((int)(uintptr_t)(&v247), (const char *)(uintptr_t)(v125), (int)(uintptr_t)(v126));
+              sub_A99BA0(nf, v145, (int)(uintptr_t)(&v247));
             else
               g4_std::ostream::op_shl_int(&v249, nf % 1000);
           }
           if ( v43 > 999 )
-            sub_A99BA0((int)(uintptr_t)(&v247), (const char *)(uintptr_t)(v125), (int)(uintptr_t)(v126));
+            sub_A99BA0(v43, v145, (int)(uintptr_t)(&v247));
           else
             g4_std::ostream::op_shl_int(&v249, v43 % 1000);
         }

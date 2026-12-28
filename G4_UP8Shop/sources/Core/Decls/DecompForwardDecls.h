@@ -22405,7 +22405,7 @@ namespace gameswf {
   namespace SpriteInstance {
     extern uintptr_t _typeof;
     int getPlayState(gameswf::SpriteInstance::Self *self);
-    int findPreviousReplaceOrAddTag(gameswf::SpriteInstance::Self *self, int a2, int a3, uint16_t a4);
+    int findPreviousReplaceOrAddTag(gameswf::SpriteInstance::Self *self, int a2, int a3, int a4);
     int gotoLabeledFrame(gameswf::SpriteInstance::Self *self, const gameswf::StringI::Self *a2);
     void addActionBuffer();
     void callFrameActions();
@@ -51082,6 +51082,7 @@ int sub_ADDE70(int a1, int *a2);
 void sub_AF0E90(int a1);
 int sub_AF1C80(uint32_t *a1);
 int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4);
+int sub_AF1D00_var(uint32_t *a1, int a2, char *a3, ...);
 uint32_t * sub_AF4660(uint32_t *a1);
 int sub_AF4680(int a1);
 int sub_AF46A0(int a1);
@@ -59851,7 +59852,7 @@ int sub_7855C0(int *a1, int a2, int a3);
 int sub_785600(int *a1, int a2);
 int sub_785640(int a1, int a2, int a3, int a4);
 int sub_785810(int a1, int a2, int a3);
-int sub_785860(int a1, int a2);
+int sub_785860(int a1, int a2, int a3);
 int sub_7858B0(int a1, int a2, int a3);
 int sub_785920(int a1, int a2, int a3);
 int sub_785990(int a1, int a2, int a3);
@@ -95533,8 +95534,8 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, float *>::value)), int>::type = 0> inline int sub_6469C0(A1 a1) { return ::sub_6469C0(g4_arg_cast<float *>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_647100(A1 a1, A2 a2, A3 a3) { return ::sub_647100(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_64BF50(A1 a1, A2 a2) { return ::sub_64BF50(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-template <typename A1> inline char sub_64F8F0(A1 a1) { return ::sub_64F8F0(g4_arg_cast<int>(a1), g4_arg_cast<long double>(0), g4_arg_cast<int>(0)); }
-template <typename A1, typename A2, typename A3> inline char sub_64FD00(A1 a1, A2 a2, A3 a3) { return ::sub_64FD00(g4_arg_cast<int>(a1), g4_arg_cast<long double>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+template <typename A1> inline char sub_64F8F0(A1 a1) { return ::sub_64F8F0(0, 0.0L, g4_arg_cast<int>(a1)); }
+template <typename A1, typename A2, typename A3> inline char sub_64FD00(A1 a1, A2 a2, A3 a3) { return ::sub_64FD00(0, 0.0L, g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3> inline int * sub_658920(A1 a1, A2 a2, A3 a3) { return ::sub_658920(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
 template <typename A1> inline int sub_658DA0(A1 a1) { return ::sub_658DA0(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t **>::value)), int>::type = 0> inline float * sub_6605D0(A1 a1) { return ::sub_6605D0(g4_arg_cast<uint32_t **>(a1)); }

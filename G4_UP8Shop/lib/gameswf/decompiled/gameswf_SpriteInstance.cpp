@@ -30,7 +30,7 @@ int gameswf::SpriteInstance::getPlayState(gameswf::SpriteInstance::Self *self)
 // Function: gameswf::SpriteInstance::findPreviousReplaceOrAddTag  (binary VA: 0x10e1e80)
 // Original: gameswf::SpriteInstance::findPreviousReplaceOrAddTag
 // ----------------------------------------------------------------------------
-int gameswf::SpriteInstance::findPreviousReplaceOrAddTag(gameswf::SpriteInstance::Self *self, int a2, int a3, uint16_t a4)
+int gameswf::SpriteInstance::findPreviousReplaceOrAddTag(gameswf::SpriteInstance::Self *self, int a2, int a3, int a4)
 {
   int v4;
   uint32_t *v5;
@@ -61,7 +61,7 @@ LABEL_7:
       v10 = v5;
       v8 = G4_VCALL<int>(v4, 28);
       v5 = v10;
-      if ( ((a3 << 16) | a4) == v8 )
+      if ( ((a3 << 16) | (uint16_t)a4) == v8 )
         break;
       --v6;
       v7 -= 4;

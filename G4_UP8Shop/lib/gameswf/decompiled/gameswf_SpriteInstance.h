@@ -10,7 +10,7 @@
 // [0x10e1e70] (16 bytes) gameswf::SpriteInstance::getPlayState(void)const
 // int gameswf::SpriteInstance::getPlayState(gameswf::SpriteInstance *this);
 // [0x10e1e80] (152 bytes) gameswf::SpriteInstance::findPreviousReplaceOrAddTag(int,int,int)
-// int gameswf::SpriteInstance::findPreviousReplaceOrAddTag( gameswf::SpriteInstance *this, int a2, int a3, uint16_t a4);
+// int gameswf::SpriteInstance::findPreviousReplaceOrAddTag( gameswf::SpriteInstance *this, int a2, int a3, int a4);
 // [0x10e1f20] (85 bytes) gameswf::SpriteInstance::gotoLabeledFrame(gameswf::StringI const&)
 // int gameswf::SpriteInstance::gotoLabeledFrame(gameswf::SpriteInstance *this, const gameswf::StringI *a2);
 // [0x10e1f80] (9 bytes) gameswf::SpriteInstance::addActionBuffer(gameswf::ActionBuffer *)
