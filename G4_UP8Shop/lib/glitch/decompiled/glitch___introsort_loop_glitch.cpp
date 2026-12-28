@@ -660,7 +660,7 @@ LABEL_16:
       v16 = *v15;
       v17 = v5 > *v15;
       if ( *v15 == v5 )
-        v17 = ((uint32_t)v15[1] & 3u) < (*(uint32_t *)(a1 + 4) & 3u);
+        v17 = (*((uint32_t *)v15 + 1) & 3u) < (*(uint32_t *)(a1 + 4) & 3u);
       if ( !v17 )
         break;
       v15 += 2;
@@ -724,7 +724,7 @@ LABEL_42:
             v55 = 2 * v31 - 1;
             v26 = (float *)(a1 + 16 * v31);
             if ( *v26 == *(float *)v32 )
-              v29 = ((uint32_t)v26[1] & 3u) < (*(uint32_t *)(v32 + 4) & 3u);
+              v29 = (*((uint32_t *)v26 + 1) & 3u) < (*(uint32_t *)(v32 + 4) & 3u);
             else
               v29 = *(float *)v32 > *v26;
             if ( v29 )
@@ -763,7 +763,7 @@ LABEL_57:
           }
           while ( 1 )
           {
-            v36 = ((int32_t)((uint32_t)v26[1] & 3)) < (v66 & 3);
+            v36 = ((int32_t)(*((uint32_t *)v26 + 1) & 3)) < (v66 & 3);
 LABEL_58:
             if ( !v36 )
               break;

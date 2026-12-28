@@ -15027,7 +15027,7 @@ LABEL_11:
       break;
     case 3:
       v35 = *((float *)v5 + 4);
-      result = (float *)((uint32_t)result[5] & 0xFFFFFFFC);
+      result = (float *)(*((uint32_t *)result + 5) & 0xFFFFFFFC);
       if ( result != nullptr )
       {
         v35 = v35 + result[8];
@@ -15062,7 +15062,7 @@ LABEL_11:
       break;
     case 5:
       v35 = *((float *)v5 + 4);
-      result = (float *)((uint32_t)result[7] & 0xFFFFFFFC);
+      result = (float *)(*((uint32_t *)result + 7) & 0xFFFFFFFC);
       if ( result != nullptr )
       {
         v35 = v35 + result[8];
@@ -15086,7 +15086,7 @@ LABEL_11:
       break;
     case 6:
       v35 = *((float *)v5 + 4);
-      result = (float *)((uint32_t)result[6] & 0xFFFFFFFC);
+      result = (float *)(*((uint32_t *)result + 6) & 0xFFFFFFFC);
       if ( result != nullptr )
       {
         v35 = v35 + result[8];
