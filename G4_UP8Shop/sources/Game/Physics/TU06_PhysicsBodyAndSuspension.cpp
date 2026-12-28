@@ -18467,8 +18467,9 @@ int (**sub_6A08F0(int a1, int *a2))(int)
 // Function: sub_6A09A0  (binary VA: 0x6a09a0)
 // Original: sub_6A09A0
 // ----------------------------------------------------------------------------
-int sub_6A09A0(int *a1, int *a2)
+int sub_6A09A0(int *a1, int *a2, int a3)
 {
+  (void)a3;
   int v2;
   int result;
 

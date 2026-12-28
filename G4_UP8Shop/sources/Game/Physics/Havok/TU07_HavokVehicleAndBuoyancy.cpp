@@ -2137,7 +2137,7 @@ int sub_6BCD60(uint32_t *a1)
 // Function: sub_6BCDD0  (binary VA: 0x6bcdd0)
 // Original: sub_6BCDD0
 // ----------------------------------------------------------------------------
-__m128 sub_6BCDD0(int a1)
+int sub_6BCDD0(int a1)
 {
   int v1;
   __m128 v2;
@@ -2148,20 +2148,21 @@ __m128 sub_6BCDD0(int a1)
       || (g4_m128_raw(v2) = *(unsigned int *)(a1 + 156),
 g4_m128_lane<float>(v2, 0) = (float)((float)((float)(g4_m128_lane<float>(v2, 0) *g4_m128_lane<float>(v2, 0))
                                          + (float)(*(float *)(a1 + 160) * *(float *)(a1 + 160)))
-                                 + -1.0)
+                                 + -1.0f)
                          + (float)(*(float *)(a1 + 164) * *(float *)(a1 + 164)),
           result = _mm_and_ps(v2, g4_m128_u32(0x7FFFFFFFu)),
 g4_m128_lane<float>(result, 0) < 0.000001f) )
     {
       v1 = *(uint32_t *)(a1 + 132);
-      if ( (v1 == 0 || (*(uint8_t (**)(uint32_t))(*(uint32_t *)v1 + 12))(*(uint32_t *)(a1 + 132)) != 0)
-        && *(uint32_t *)(a1 + 136) != 0 )
+      if ( v1 == 0 || (*(uint8_t (**)(uint32_t))(*(uint32_t *)v1 + 12))(*(uint32_t *)(a1 + 132)) != 0 )
       {
-        sub_663A80();
+        if ( *(uint32_t *)(a1 + 136) != 0 )
+          return sub_663A80();
+        return 1;
       }
     }
   }
-  return result;
+  return 0;
 }
 
 // [Deduplicated EA block removed; canonical definition kept in dedicated module]
@@ -6983,7 +6984,7 @@ int sub_6CB9B0(int *a1, int *a2)
   int v2;
   int result;
 
-  sub_6A09A0(a1, a2 + 1);
+  sub_6A09A0(a1, a2 + 1, 0);
   sub_690A00(a1 + 1, a2 + 5);
   v2 = *a2;
   *a1 = *a2;
@@ -7006,7 +7007,7 @@ int sub_6CB9B0(int *a1, int *a2)
 int (**sub_6CBA50(int *a1, int *a2))(int)
 {
   sub_69FA90((int)(uintptr_t)(a1 + 5), a2);
-  sub_6A09A0(a1, (int *)((uint32_t)(uintptr_t)&off_2058284));
+  sub_6A09A0(a1, (int *)((uint32_t)(uintptr_t)&off_2058284), (int)(uintptr_t)a2);
   sub_690A00(a1 + 1, (int *)off_2058294);
   *a1 = (int)((uint32_t)(uintptr_t)&off_20582CC);
   a1[5] = (int)((uint32_t)(uintptr_t)&off_2058548);

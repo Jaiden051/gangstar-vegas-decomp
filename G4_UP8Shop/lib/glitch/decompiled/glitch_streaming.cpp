@@ -5067,4 +5067,10 @@ LABEL_38:
   return v3;
 }
 
+int glitch::streaming::SResourceWeakPtr::decrement_impl(void *a1)
+{
+  (void)a1;
+  return 0;
+}
+
 

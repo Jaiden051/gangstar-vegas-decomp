@@ -1222,7 +1222,7 @@ extern char g4sym_7dfbb0[] __asm__("_Z10sub_7DFBB0i");
 extern char g4sym_7e2430[] __asm__("_Z10sub_7E2430Pii");
 extern char g4sym_7e26c0[] __asm__("_Z10sub_7E26C0PijPciiicPN7gameswf7ASValue4SelfES_");
 extern char g4sym_7e2d40[] __asm__("_Z10sub_7E2D40PiPhiiihPN7gameswf7ASValue4SelfEii");
-extern char g4sym_7e36f0[] __asm__("_Z10sub_7E36F0c");
+extern char g4sym_7e36f0[] __asm__("_Z10sub_7E36F0cc");
 extern char g4sym_7e5e90[] __asm__("_Z10sub_7E5E90PPN7gameswf4SelfE");
 extern char g4sym_7e5f80[] __asm__("_Z10sub_7E5F80i");
 extern char g4sym_7e76a0[] __asm__("_Z10sub_7E76A0i");

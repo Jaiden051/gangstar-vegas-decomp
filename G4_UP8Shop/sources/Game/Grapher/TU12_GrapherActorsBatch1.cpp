@@ -8741,7 +8741,7 @@ char sub_8339E0_ea8339e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCon
 // Function: sub_833C80_ea833c80  (binary VA: 0x833c80)
 // Original: sub_833C80
 // ----------------------------------------------------------------------------
-int sub_833C80_ea833c80(grapher::ActorBase::Self *a1)
+int sub_833C80_ea833c80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 {
   char *v1;
   int *v2;
@@ -8781,7 +8781,7 @@ int sub_833C80_ea833c80(grapher::ActorBase::Self *a1)
 
   v14 = &a1;
 
-  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
   if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
   {
     sub_ADB4E0(&dword_20D4AC0);
@@ -8846,7 +8846,7 @@ int sub_834050_ea834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // Function: sub_834450_ea834450  (binary VA: 0x834450)
 // Original: sub_834450
 // ----------------------------------------------------------------------------
-int sub_834450_ea834450(grapher::ActorBase::Self *a1)
+int sub_834450_ea834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 {
   typedef uint16_t _g4_t_v2[3];
   typedef int _g4_t_v3;
@@ -8872,7 +8872,7 @@ int sub_834450_ea834450(grapher::ActorBase::Self *a1)
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
 
 
-  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "END_", (int)(uintptr_t)(v2));
   g4_std::string::construct_copy(&v2[1], &v3);
   g4_std::string::append_str(&v2[1], v4);

@@ -1358,7 +1358,7 @@ extern char g4sym_5b1c40[] __asm__("_Z10sub_5B1C40i");
 extern char g4sym_5b1c50[] __asm__("_Z10sub_5B1C50i");
 extern char g4sym_5b1c90[] __asm__("_Z10sub_5B1C90ii");
 extern char g4sym_5b2e40[] __asm__("_Z10sub_5B2E40ii");
-extern char g4sym_5b2ea0[] __asm__("_Z10sub_5B2EA0i");
+extern char g4sym_5b2ea0[] __asm__("_Z10sub_5B2EA0ii");
 extern char g4sym_5b2f90[] __asm__("_Z10sub_5B2F90i");
 extern char g4sym_5b2fc0[] __asm__("_Z10sub_5B2FC0i");
 extern char g4sym_5b2ff0[] __asm__("_Z10sub_5B2FF0PPj");
@@ -2434,7 +2434,7 @@ extern char g4sym_d13f20[] __asm__("_ZN6glitch7collada2ps28CParticleSystemGeomet
 extern char g4sym_d14130[] __asm__("_ZN6glitch7collada2ps28CParticleSystemGeometryBaker20resetSourceIteratorsEiiPjS3_S3_S3_iiii");
 extern char g4sym_d141f0[] __asm__("_ZN6glitch7collada2ps25CParticleSystemStripBaker4bakeEv");
 extern char g4sym_d14250[] __asm__("_ZN6glitch7collada2ps20IParticleSystemBaker9ConstructEPNS2_4SelfE");
-extern char g4sym_d142a0[] __asm__("_ZN6glitch7collada2ps28CParticleSystemGeometryBaker28CParticleSystemGeometryBakerEPNS2_4SelfE");
+extern char g4sym_d142a0[] __asm__("_ZN6glitch7collada2ps28CParticleSystemGeometryBaker28CParticleSystemGeometryBakerEPNS2_4SelfEi");
 extern char g4sym_d14300[] __asm__("_ZN6glitch7collada2ps29CParticleSystemBillboardBaker9ConstructEPNS2_4SelfEPNS1_15CParticleSystem4SelfEb");
 extern char g4sym_d14370[] __asm__("_ZN6glitch7collada2ps20IParticleSystemBaker29initVirtualTextureOffsetScaleEPNS2_4SelfEPNS1_15CParticleSystem4SelfE");
 extern char g4sym_d14450[] __asm__("_ZN6glitch7collada2ps20IParticleSystemBaker30applyVirtualTextureOffsetScaleEx");

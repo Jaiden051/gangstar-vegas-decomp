@@ -2534,14 +2534,16 @@ int sub_8DDF30(int a1)
 // Function: sub_8DDF60  (binary VA: 0x8ddf60)
 // Original: sub_8DDF60
 // ----------------------------------------------------------------------------
-__m128 sub_8DDF60(int a1, int a2)
+void sub_8DDF60(int a1, int a2)
 {
   __m128 result;
   if ( *(int *)(a1 + 1096) <= 0 || **(uint32_t **)(a1 + 1104) == 0 || *(uint32_t *)(a1 + 780) == 0 )
-    return sub_86B300(a1 + 2704);
+  {
+    sub_86B300(a1 + 2704);
+    return;
+  }
 g4_m128_lane<float>(result, 0) = (float)a2 * 0.001f;
   sub_86AD60(a1 + 2704,g4_m128_lane<int32_t>(result, 0));
-  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -7015,7 +7017,7 @@ long double sub_8E5AD0(uint32_t *a1, uint32_t *a2)
 // Function: sub_8E6030  (binary VA: 0x8e6030)
 // Original: sub_8E6030
 // ----------------------------------------------------------------------------
-__m128 sub_8E6030(int a1, int a2)
+void sub_8E6030(int a1, int a2)
 {
   int v2;
   int v3;
@@ -7286,7 +7288,6 @@ LABEL_6:
       *(uint32_t *)(v2 + 7896) = 0;
     }
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -24155,7 +24156,7 @@ LABEL_11:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_907CC0  (binary VA: 0x9073c0)
+// Function: sub_907CC0  (binary VA: 0x907cc0)
 // Original: sub_907CC0
 // ----------------------------------------------------------------------------
 int sub_907CC0(std::vector<int> *a1, Json::Value::Self *a2, int a3)
@@ -34253,7 +34254,7 @@ int sub_91D950(uint32_t *a1)
 // Function: sub_91DB90  (binary VA: 0x91db90)
 // Original: sub_91DB90
 // ----------------------------------------------------------------------------
-void sub_91DB90(long double a1, int a2)
+void sub_91DB90(int a2)
 {
   int Instance;
   int *v3;
@@ -34284,7 +34285,6 @@ void sub_91DB90(long double a1, int a2)
   }
   else
   {
-    (void)a1;
     double v_dbl = (double)Json::Value::asDouble((Json::Value::Self *)v13);
     v3 = sub_59D770();
     v4 = sub_7859E0(v3[20], v_dbl);

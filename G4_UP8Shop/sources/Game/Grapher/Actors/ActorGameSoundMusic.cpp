@@ -150,7 +150,7 @@ int * sub_81FAD0(int a1, int a2)
 // Function: sub_833C80  (binary VA: 0x0)
 // Original: sub_833C80
 // ----------------------------------------------------------------------------
-int sub_833C80(grapher::ActorBase::Self *a1)
+int sub_833C80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 {
   char *v1;
   int *v2;
@@ -168,7 +168,7 @@ int sub_833C80(grapher::ActorBase::Self *a1)
 
   v14 = &a1;
 
-  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
   if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
   {
     sub_ADB4E0(&dword_20D4AC0);

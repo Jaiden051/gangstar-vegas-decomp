@@ -133,7 +133,7 @@ int sub_8347D0(grapher::ActorBase::Self *a1)
 // Function: sub_834450  (binary VA: 0x0)
 // Original: sub_834450
 // ----------------------------------------------------------------------------
-int sub_834450(grapher::ActorBase::Self *a1)
+int sub_834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 {
   uint16_t v2[3];
   int v3;
@@ -143,7 +143,7 @@ int sub_834450(grapher::ActorBase::Self *a1)
   int v7[8];
 
 
-  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "END_", (int)(uintptr_t)(v2));
   g4_std::string::construct_copy(&v2[1], &v3);
   g4_std::string::append_str(&v2[1], v4);

@@ -556,13 +556,13 @@
 // [0x8339e0] (661 bytes) sub_8339E0
 // char sub_8339E0(grapher::ActorBase *a1, int a2, grapher::ActorContext *a3);
 // [0x833c80] (462 bytes) sub_833C80
-// int sub_833C80(grapher::ActorBase *a1);
+// int sub_833C80(grapher::ActorBase *a1, grapher::ActorContext *a2);
 // [0x833e50] (502 bytes) sub_833E50
 // int sub_833E50(grapher::ActorBase *a1, char *a2, grapher::ActorContext *a3);
 // [0x834050] (1011 bytes) sub_834050
 // int sub_834050(grapher::ActorBase *a1, int a2, grapher::ActorContext *a3);
 // [0x834450] (895 bytes) sub_834450
-// int sub_834450(grapher::ActorBase *a1);
+// int sub_834450(grapher::ActorBase *a1, grapher::ActorContext *a2);
 // [0x8347d0] (679 bytes) sub_8347D0
 // int sub_8347D0(grapher::ActorBase *a1);
 // [0x834a80] (606 bytes) sub_834A80

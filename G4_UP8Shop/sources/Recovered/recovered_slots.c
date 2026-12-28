@@ -2551,7 +2551,7 @@ extern char g4sym_d5f5e0[] __asm__("_ZN6glitch7collada30CSceneNodeAnimatorTrackB
 extern char g4sym_d60520[] __asm__("_ZN6glitch7collada37CSceneNodeAnimatorSynchronizedBlender16setAnimatorsModeEPji");
 extern char g4sym_d60650[] __asm__("_ZN6glitch7collada37CSceneNodeAnimatorSynchronizedBlender14adjustTimelineEPNS1_4SelfE");
 extern char g4sym_d60720[] __asm__("_ZN6glitch7collada37CSceneNodeAnimatorSynchronizedBlender19setCurrentAnimationEPNS1_4SelfEiii");
-extern char g4sym_d62640[] __asm__("_ZN6glitch7collada20IAnimationDictionary7DestroyEPNS1_4SelfE");
+extern char g4sym_d62640[] __asm__("_ZN6glitch7collada20IAnimationDictionary7DestroyEPNS1_4SelfEPi");
 extern char g4sym_d820d0[] __asm__("_ZN6glitch5video12IVideoDriver14drawMeshBufferEPNS1_4SelfEPPVi");
 extern char g4sym_d83a10[] __asm__("_ZN5boost36bind_void_collada_CMeshSceneN_a0bf4aEPjiiii");
 extern char g4sym_d83a40[] __asm__("_ZN13g4_std_compat21glitch_string_op_plusEPiPjPc");
@@ -2805,7 +2805,7 @@ extern char g4sym_f4b0f0[] __asm__("_ZN6glitch5scene10ISceneNode9ConstructEPNS_7
 extern char g4sym_f4b5a0[] __asm__("_ZN6glitch5scene14CMeshSceneNode9ConstructEPNS_7IObject4SelfEPiiPfPjS6_");
 extern char g4sym_f4e220[] __asm__("_ZN6glitch5scene15CEmptySceneNode9ConstructEPNS1_4SelfEPii");
 extern char g4sym_f4e4e0[] __asm__("_ZN6glitch5scene17CTerrainSceneNode9ConstructEiPiijiiPfPji");
-extern char g4sym_f53370[] __asm__("_ZN6glitch5scene22IShadowVolumeSceneNode7DestroyEPNS1_4SelfE");
+extern char g4sym_f53370[] __asm__("_ZN6glitch5scene22IShadowVolumeSceneNode7DestroyEPNS1_4SelfEPi");
 extern char g4sym_f59bc0[] __asm__("_Z10sub_F59BC0PjS_");
 extern char g4sym_f60c20[] __asm__("_ZN6glitch5scene10ISceneNode25setAbsoluteTransformationEPNS1_4SelfEPKNS_4core8CMatrix4IfEE");
 extern char g4sym_f63770[] __asm__("_ZN6glitch4core12CQuickHull3D13getVertexInfoEPNS1_4SelfEPii");

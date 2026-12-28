@@ -6405,7 +6405,7 @@ LABEL_122:
         g4_std::string::Destroy(v233);
         g4_std::string::Destroy(v235);
         g4_std::string::Destroy(v234);
-        glotv3::Utils::GetSHA1(v238);
+        glotv3::Utils::GetSHA1((uint32_t *)v238, (int8_t **)v222);
         g4_std::string::assign_str(v222, v238);
         g4_std::string::Destroy(v238);
         v51 = (int *)v303;

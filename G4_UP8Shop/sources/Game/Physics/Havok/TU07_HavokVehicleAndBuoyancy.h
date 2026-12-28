@@ -270,7 +270,7 @@
 // [0x6bcd60] (112 bytes) sub_6BCD60
 // int sub_6BCD60(uint32_t *a1);
 // [0x6bcdd0] (206 bytes) sub_6BCDD0
-// __m128 sub_6BCDD0(int a1);
+// int sub_6BCDD0(int a1);
 // [0x6bcea0] (7 bytes) sub_6BCEA0
 // int PhysicsHavokBuoyancyAction::removeReference_thunk(int a1);
 // [0x6bceb0] (87 bytes) sub_6BCEB0

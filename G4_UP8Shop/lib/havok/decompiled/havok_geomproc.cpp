@@ -11444,7 +11444,7 @@ LABEL_70:
         }
       }
     }
-    hkArray<hkgpMeshBase::Triangle *,hkContainerHeapAllocator::Self>::clearAndDeallocate((hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator::Self> *)&v117);
+    hkArray_hkgpMeshBase_Triangle_hk_7d54a5::clearAndDeallocate((hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator::Self> *)&v117);
     hkgpMesh::removeOrphanVertices(v87);
   }
   hkgpMesh::invalidateConvexHull(v87);
@@ -11478,7 +11478,7 @@ LABEL_70:
       12 * v115);
   v113 = 0;
   v115 = 0x80000000;
-  hkArray<hkgpMeshBase::Vertex *,hkContainerHeapAllocator::Self>::clearAndDeallocate((hkArray<hkgpMeshBase::Vertex *, hkContainerHeapAllocator::Self> *)&v110);
+  hkArray_hkgpMeshBase_Vertex_hkCo_4db4cb::clearAndDeallocate((hkArray<hkgpMeshBase::Vertex *, hkContainerHeapAllocator::Self> *)&v110);
   return 0;
 }
 

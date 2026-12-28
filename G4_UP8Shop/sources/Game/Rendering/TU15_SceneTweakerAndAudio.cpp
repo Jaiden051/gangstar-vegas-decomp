@@ -9450,7 +9450,7 @@ void sub_86AD60(int a1, int a2)
 // Function: sub_86B1A0  (binary VA: 0x86b1a0)
 // Original: sub_86B1A0
 // ----------------------------------------------------------------------------
-__m128 sub_86B1A0(int a1, int a2)
+void sub_86B1A0(int a1, int a2)
 {
   int v2;
   int v3;
@@ -9481,7 +9481,7 @@ __m128 sub_86B1A0(int a1, int a2)
   {
 g4_m128_lane<float>(result, 0) = (float)v3 * 0.001f;
     sub_86AD60(v2 + 6356,g4_m128_lane<int32_t>(result, 0));
-    return result;
+    return;
   }
   v4 = *(float **)(v2 + 6364);
 g4_m128_raw(result) = 0;
@@ -9499,7 +9499,7 @@ LABEL_4:
     v4[8] = 0.0;
     v4[11] = 0.0;
     v4[12] = 0.0;
-    return result;
+    return;
   }
   sub_8B3E70(v7, v4);
 g4_m128_raw(v6) = LODWORD(v7[1]);
@@ -9510,14 +9510,14 @@ g4_m128_lane<float>(v6, 0) = (float)((float)(g4_m128_lane<float>(v6, 0) *g4_m128
     v4 = *(float **)(v2 + 6364);
     goto LABEL_4;
   }
-  return result;
+  return;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_86B300  (binary VA: 0x86b300)
 // Original: sub_86B300
 // ----------------------------------------------------------------------------
-__m128 sub_86B300(int a1)
+void sub_86B300(int a1)
 {
   __m128 result;
   int v2;
@@ -9580,7 +9580,6 @@ LABEL_2:
     *(uint32_t *)(v3 + 44) = 0;
     *(uint32_t *)(v3 + 48) = 0;
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------

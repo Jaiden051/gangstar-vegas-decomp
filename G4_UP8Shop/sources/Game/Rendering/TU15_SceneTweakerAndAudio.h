@@ -458,9 +458,9 @@
 // [0x86ad60] (1080 bytes) sub_86AD60
 // void sub_86AD60(int a1, int a2);
 // [0x86b1a0] (340 bytes) sub_86B1A0
-// __m128 sub_86B1A0(int a1, int a2);
+// void sub_86B1A0(int a1, int a2);
 // [0x86b300] (381 bytes) sub_86B300
-// __m128 sub_86B300(int a1);
+// void sub_86B300(int a1);
 // [0x86b480] (48 bytes) sub_86B480
 // bool sub_86B480(int a1);
 // [0x86b4b0] (24 bytes) sub_86B4B0

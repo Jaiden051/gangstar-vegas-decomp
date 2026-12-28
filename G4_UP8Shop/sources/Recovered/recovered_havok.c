@@ -1211,7 +1211,7 @@ extern char g4sym_14c94f0[] __asm__("_ZN6g4_std38Rb_tree_gaia_BaseServiceManager
 extern char g4sym_14cc280[] __asm__("_ZN4gaia10CrmManager17GetSaveFolderPathEiii");
 extern char g4sym_14cc8b0[] __asm__("_ZN4gaia10CrmManager11LaunchPopupEPNS0_4SelfEPKN4Json5Value4SelfE");
 extern char g4sym_14cd160[] __asm__("_ZN4gaia10CrmManager21GetGameSpecificValuesEPNS0_4SelfE");
-extern char g4sym_14cd830[] __asm__("_ZN4gaia10CrmManager6UpdateEPNS0_4SelfE");
+extern char g4sym_14cd830[] __asm__("_ZN4gaia10CrmManager6UpdateEPNS0_4SelfEj");
 extern char g4sym_14cd870[] __asm__("_ZN4gaia10CrmManager13IsInitializedEv");
 extern char g4sym_14ce3a0[] __asm__("_ZN4gaia10CrmManager7OnPauseEePNS0_4SelfE");
 extern char g4sym_14cf160[] __asm__("_ZN4gaia9Condition7AcquireEP15pthread_mutex_t");
@@ -2808,7 +2808,7 @@ extern char g4sym_69fa90[] __asm__("_Z10sub_69FA90iPi");
 extern char g4sym_69fcb0[] __asm__("_Z10sub_69FCB0Pfi");
 extern char g4sym_69fd60[] __asm__("_Z10sub_69FD60Pfi");
 extern char g4sym_69fe40[] __asm__("_Z10sub_69FE40Pfi");
-extern char g4sym_6a09a0[] __asm__("_Z10sub_6A09A0PiS_");
+extern char g4sym_6a09a0[] __asm__("_Z10sub_6A09A0PiS_i");
 extern char g4sym_6b4810[] __asm__("_Z10sub_6B4810i");
 extern char g4sym_6b4fb0[] __asm__("_Z10sub_6B4FB0Pj");
 extern char g4sym_6b5b70[] __asm__("_Z10sub_6B5B70Pf");
@@ -2925,7 +2925,7 @@ extern char g4sym_7852b0[] __asm__("_Z10sub_7852B0i");
 extern char g4sym_785a60[] __asm__("_Z10sub_785A60i");
 extern char g4sym_785aa0[] __asm__("_Z10sub_785AA0i");
 extern char g4sym_785b80[] __asm__("_Z10sub_785B80i");
-extern char g4sym_785c40[] __asm__("_Z10sub_785C40ic");
+extern char g4sym_785c40[] __asm__("_Z10sub_785C40icPc");
 extern char g4sym_785d70[] __asm__("_Z10sub_785D70ii");
 extern char g4sym_786330[] __asm__("_Z10sub_786330i");
 extern char g4sym_7863a0[] __asm__("_Z10sub_7863A0i");
@@ -3662,7 +3662,7 @@ extern char g4sym_c76e20[] __asm__("_ZN3glf5Macro4LoadEPNS0_4SelfE");
 extern char g4sym_c76e90[] __asm__("_ZN3glf5Macro4LoadEPNS0_4SelfE");
 extern char g4sym_c77ae0[] __asm__("_ZN3glf12EventManager14DispatchEventsEPNS0_4SelfE");
 extern char g4sym_c7cee0[] __asm__("_ZN3glf11PropertyMap5Value11getAsStringEPNS1_4SelfEic");
-extern char g4sym_c7d730[] __asm__("_ZN3glf15GetRuntimeInfosEv");
+extern char g4sym_c7d730[] __asm__("_ZN3glf15GetRuntimeInfosEPv");
 extern char g4sym_c7d9c0[] __asm__("_ZN3glf11PropertyMap13GetPropertyExEPjiPPvi");
 extern char g4sym_c7dca0[] __asm__("_ZN3glf11PropertyMap11GetTypeNameEi");
 extern char g4sym_c7f070[] __asm__("_ZN3glf11PropertyMap18LoadLastPersistantEv");
@@ -3860,7 +3860,7 @@ extern char g4sym_d12790[] __asm__("_ZN6glitch7collada2ps30CParticleSystemBatchi
 extern char g4sym_d12ed0[] __asm__("_ZN6glitch7collada2ps30CParticleSystemBatchingManager22getRegisteredBatchLockEPNS2_4SelfE");
 extern char g4sym_d15220[] __asm__("_ZN6glitch7collada2ps20IParticleSystemBaker24getStaticIndexBufferLockEv");
 extern char g4sym_d1aed0[] __asm__("_ZN6glitch7collada2ps30CParticleSystemRenderDataModel16updateRenderDataEPNS2_4SelfE");
-extern char g4sym_d1b240[] __asm__("_ZN6glitch7collada2ps30CParticleSystemRenderDataModel20registerForRenderingEPNS2_4SelfEb");
+extern char g4sym_d1b240[] __asm__("_ZN6glitch7collada2ps30CParticleSystemRenderDataModel20registerForRenderingEPNS2_4SelfEbb");
 extern char g4sym_d1eed0[] __asm__("_ZN6glitch2os5Timer15getMicroSecondsEv");
 extern char g4sym_d1eef0[] __asm__("_ZN6glitch2os5Timer11getRealTimeEv");
 extern char g4sym_d1ef30[] __asm__("_ZN6glitch2os7Printer3logEii");
@@ -28284,7 +28284,7 @@ int32_t g4r_9043d0();
 int32_t g4r_b873d0(int32_t g4p_a1, int32_t g4p_a2);
 int32_t g4r_5b03d0(float * g4p_a1, int32_t g4p_a2);
 void g4r_7273d0(int32_t g4p_a1);
-int32_t g4r_b853e0(int32_t g4p_a1, char * g4p_src, int32_t g4p_v5, int32_t g4p_v6, int32_t g4p_v7, int32_t g4p_v8, int32_t g4p_v9, int32_t g4p_v10, int32_t g4p_v11, int32_t g4p_v12, int32_t g4p_v13, int32_t g4p_v14, int32_t g4p_v15, int32_t g4p_v16, int32_t g4p_v17, int32_t g4p_v18, int32_t g4p_v19, int32_t g4p_v20, int32_t g4p_v21);
+int32_t g4r_b853e0(int32_t g4p_a1, char * g4p_src);
 int32_t g4r_15943e0(uint32_t * g4p_a1, uint32_t * g4p_a2);
 int32_t g4r_81f3f0(uint32_t * g4p_a1, int32_t g4p_a2);
 int32_t g4r_b8a3f0(int32_t g4p_a1);
@@ -432513,51 +432513,17 @@ LABEL_13:
 #undef v16
 
 // x86 VA 0xb853e0  sub_B853E0  (sp fixes: )
-int32_t g4r_b853e0(int32_t g4p_a1, char * g4p_src, int32_t g4p_v5, int32_t g4p_v6, int32_t g4p_v7, int32_t g4p_v8, int32_t g4p_v9, int32_t g4p_v10, int32_t g4p_v11, int32_t g4p_v12, int32_t g4p_v13, int32_t g4p_v14, int32_t g4p_v15, int32_t g4p_v16, int32_t g4p_v17, int32_t g4p_v18, int32_t g4p_v19, int32_t g4p_v20, int32_t g4p_v21)
+int32_t g4r_b853e0(int32_t g4p_a1, char * g4p_src)
 {
   unsigned char _g4sf[80] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0xb853e0u);
 #define a1 (*(int32_t *)(_g4sf + 0))
 #define src (*(char * *)(_g4sf + 4))
-#define v5 (*(int32_t *)(_g4sf + 8))
-#define v6 (*(int32_t *)(_g4sf + 12))
-#define v7 (*(int32_t *)(_g4sf + 16))
-#define v8 (*(int32_t *)(_g4sf + 20))
-#define v9 (*(int32_t *)(_g4sf + 24))
-#define v10 (*(int32_t *)(_g4sf + 28))
-#define v11 (*(int32_t *)(_g4sf + 32))
-#define v12 (*(int32_t *)(_g4sf + 36))
-#define v13 (*(int32_t *)(_g4sf + 40))
-#define v14 (*(int32_t *)(_g4sf + 44))
-#define v15 (*(int32_t *)(_g4sf + 48))
-#define v16 (*(int32_t *)(_g4sf + 52))
-#define v17 (*(int32_t *)(_g4sf + 56))
-#define v18 (*(int32_t *)(_g4sf + 60))
-#define v19 (*(int32_t *)(_g4sf + 64))
-#define v20 (*(int32_t *)(_g4sf + 68))
-#define v21 (*(int32_t *)(_g4sf + 72))
   int32_t v2;
   int32_t v3;
   a1 = g4p_a1;
   src = g4p_src;
-  v5 = g4p_v5;
-  v6 = g4p_v6;
-  v7 = g4p_v7;
-  v8 = g4p_v8;
-  v9 = g4p_v9;
-  v10 = g4p_v10;
-  v11 = g4p_v11;
-  v12 = g4p_v12;
-  v13 = g4p_v13;
-  v14 = g4p_v14;
-  v15 = g4p_v15;
-  v16 = g4p_v16;
-  v17 = g4p_v17;
-  v18 = g4p_v18;
-  v19 = g4p_v19;
-  v20 = g4p_v20;
-  v21 = g4p_v21;
   *(_DWORD *)a1 = &G4D_206a898;
   *(_DWORD *)(a1 + 36) = *((_DWORD *)src + 18);
   *(_DWORD *)(a1 + 40) = *((_DWORD *)src + 17);
@@ -432640,44 +432606,10 @@ int32_t g4r_b853e0(int32_t g4p_a1, char * g4p_src, int32_t g4p_v5, int32_t g4p_v
   *(_DWORD *)(a1 + 300) = v3 != 0;
   return G4C_b84b70(
            G4R_WORD(a1),
-           (int)src,
-           v5,
-           v6,
-           v7,
-           v8,
-           v9,
-           v10,
-           v11,
-           v12,
-           v13,
-           v14,
-           v15,
-           v16,
-           v17,
-           v18,
-           v19,
-           v20,
-           v21);
+           (int)src);
 }
 #undef a1
 #undef src
-#undef v5
-#undef v6
-#undef v7
-#undef v8
-#undef v9
-#undef v10
-#undef v11
-#undef v12
-#undef v13
-#undef v14
-#undef v15
-#undef v16
-#undef v17
-#undef v18
-#undef v19
-#undef v20
-#undef v21
 
 // x86 VA 0x15943e0  _ZN28hkcdPlanarGeometryPrimitives17CollectionManagerIN15hkcdPlanarSolid8ArrayMgrEE19getUnusedCollectionER8hkRefPtrIS2_E  (sp fixes: )
 int32_t g4r_15943e0(uint32_t * g4p_a1, uint32_t * g4p_a2)

@@ -21910,6 +21910,19 @@ void glitch::scene::IShadowVolumeSceneNode::Destroy(
   *((uint32_t *)self + 67) = (uint32_t)(uintptr_t)(&off_20483C0);
 }
 
+// Address:   0xf53370
+// Symbol:    _ZN6glitch5scene22IShadowVolumeSceneNodeD2Ev
+void glitch::scene::IShadowVolumeSceneNode::Destroy(
+        glitch::scene::IShadowVolumeSceneNode::Self *self, int *vtt)
+{
+  uint32_t v0 = (uint32_t)vtt[0];
+  *(uint32_t *)self = v0;
+  *(uint32_t *)((char *)self + *(int32_t *)(v0 - 12)) = (uint32_t)vtt[4];
+  uint32_t v0b = *(uint32_t *)self;
+  *(uint32_t *)((char *)self + *(int32_t *)(v0b - 16)) = (uint32_t)vtt[5];
+  glitch::scene::ISceneNode::Destroy((volatile int32_t **)self, (volatile int32_t **)(vtt + 1));
+}
+
 
 // ============================================================================
 // Address:   0xf48c00 (size: 15 bytes)

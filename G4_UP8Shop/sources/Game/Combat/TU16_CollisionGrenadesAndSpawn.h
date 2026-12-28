@@ -306,7 +306,7 @@
 // [0x8ddf30] (39 bytes) sub_8DDF30
 // int sub_8DDF30(int a1);
 // [0x8ddf60] (111 bytes) sub_8DDF60
-// __m128 sub_8DDF60(int a1, int a2);
+// void sub_8DDF60(int a1, int a2);
 // [0x8ddfd0] (276 bytes) sub_8DDFD0
 // void sub_8DDFD0(int a1, int a2, int a3);
 // [0x8de0f0] (382 bytes) sub_8DE0F0
@@ -482,7 +482,7 @@
 // [0x8e5ad0] (1361 bytes) sub_8E5AD0
 // long double sub_8E5AD0(uint32_t *a1, uint32_t *a2);
 // [0x8e6030] (1720 bytes) sub_8E6030
-// __m128 sub_8E6030(int a1, int a2);
+// void sub_8E6030(int a1, int a2);
 // [0x8e66f0] (107 bytes) sub_8E66F0
 // int sub_8E66F0(int a1);
 // [0x8e6760] (488 bytes) sub_8E6760

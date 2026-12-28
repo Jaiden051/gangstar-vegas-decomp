@@ -580,15 +580,13 @@ int vox::vs::VSStream::WriteByte(vox::vs::VSStream::Self *self, uint8_t a2)
 // Function: vox::vs::VSStream::WriteInt  (binary VA: 0xfced70)
 // Original: vox::vs::VSStream::WriteInt
 // ----------------------------------------------------------------------------
-int vox::vs::VSStream::WriteInt(vox::vs::VSStream::Self *self, ...)
+int vox::vs::VSStream::WriteInt(vox::vs::VSStream::Self *self, int a2)
 {
   int v1;
   int v3;
   vox::VoxThread::Self *v4;
   int v5;
-  va_list va;
 
-  va_start(va, self);
   vox::VoxThread::GetCurThreadId(v4);
   sub_BA06A0();
   v1 = 0;
@@ -596,7 +594,7 @@ int vox::vs::VSStream::WriteInt(vox::vs::VSStream::Self *self, ...)
   {
     v3 = (*(int (**)(uint32_t, char *, int, int))(**((uint32_t **)self + 2) + 20))(
            *((uint32_t *)self + 2),
-           g4_va_cast<char *>(va),
+           (char *)&a2,
            4,
            1);
     v1 = 0;

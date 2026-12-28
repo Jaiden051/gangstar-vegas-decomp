@@ -14782,6 +14782,16 @@ void glitch::collada::IAnimationDictionary::Destroy(glitch::collada::IAnimationD
   *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)&off_20483C0;
 }
 
+// Address:   0xd62640
+// Symbol:    _ZN6glitch7collada20IAnimationDictionaryD2Ev
+void glitch::collada::IAnimationDictionary::Destroy(
+        glitch::collada::IAnimationDictionary::Self *self, int *vtt)
+{
+  uint32_t v0 = (uint32_t)vtt[0];
+  *(uint32_t *)self = v0;
+  *(uint32_t *)((char *)self + *(int32_t *)(v0 - 12)) = (uint32_t)vtt[1];
+}
+
 
 // ============================================================================
 // Address:   0xd3f7d0 (size: 50 bytes)

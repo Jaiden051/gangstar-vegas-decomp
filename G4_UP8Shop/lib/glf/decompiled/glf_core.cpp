@@ -1419,8 +1419,9 @@ int glf::opShl(int a1, int a2)
 // Function: glf::GetRuntimeInfos  (binary VA: 0xc7d730)
 // Original: glf::GetRuntimeInfos
 // ----------------------------------------------------------------------------
-void glf::GetRuntimeInfos()
+void glf::GetRuntimeInfos(void *a1)
 {
+  (void)a1;
   glf::GetTaskMemoryInfo();
   glf::GetPhysicalMemoryInfo();
   glf::GetDiskInfo();

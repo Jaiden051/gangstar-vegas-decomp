@@ -1021,8 +1021,9 @@ int gaia::CrmManager::UpdateActionList(gaia::CrmManager::Self *self)
 // Function: gaia::CrmManager::Update  (binary VA: 0x14cd830)
 // Original: gaia::CrmManager::Update
 // ----------------------------------------------------------------------------
-uint8_t * gaia::CrmManager::Update(gaia::CrmManager::Self *self)
+uint8_t * gaia::CrmManager::Update(gaia::CrmManager::Self *self, unsigned int a2)
 {
+  (void)a2;
   uint8_t *result;
 
   result = (uint8_t *)(gaia::CrmManager::s_IsInitialized);

@@ -39,6 +39,10 @@ void g4r_ce10e0(void);
 void g4r_ce19f0(void);
 void g4r_ce4d90(void);
 void g4r_ce76a0(void);
+void g4r_cf0d10(void);
+void g4r_18dc090(void);
+void *g4_weakptr_pool_alloc(void);
+void g4_weakptr_pool_free(void *);
 void g4r_cf0e10(void);
 void g4r_cf0ed0(void);
 void g4r_cf0f40(void);
@@ -194,7 +198,6 @@ template <typename T0, typename T1> struct hkArray {
   typedef hkArray Self;
   template <typename... A> static inline void Construct(A...) {}
   template <typename... A> static inline void Destroy(A...) {}
-  template <typename... A> static inline void clearAndDeallocate(A...) {}
 };
 template <typename T0, typename T1> struct hkCachedHashMap { uint8_t opaque[64]; };
 template <typename T0> struct hkMultiMapOperations;
@@ -19247,7 +19250,7 @@ namespace gaia {
     unsigned int InitPointcutList(gaia::CrmManager::Self *self);
     int popupTrackingType(Json::Value::Self *a1);
     int UpdateActionList(gaia::CrmManager::Self *self);
-    uint8_t * Update(gaia::CrmManager::Self *self);
+    uint8_t * Update(gaia::CrmManager::Self *self, unsigned int a2);
     int IsInitialized();
     gaia::CrmManager::Self * SetOnlineStatus(gaia::CrmManager::Self *self, bool a2);
     int GetOnlineStatus(gaia::CrmManager::Self *self);
@@ -25357,7 +25360,7 @@ namespace glf {
   void GetTaskMemoryInfo();
   void GetDiskInfo();
   int opShl(int a1, int a2);
-  void GetRuntimeInfos();
+  void GetRuntimeInfos(void *a1);
   void * Memset(glf::Self *self, void *c, size_t n);
   int MemCmp(glf::Self *self, void *s2, size_t n);
   void * Memcpy(glf::Self *self, void *src, size_t n);
@@ -27470,7 +27473,7 @@ namespace glitch {
         int getBuffer(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self);
         void releaseBuffer(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self);
         int updateRenderData(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self);
-        unsigned int registerForRendering(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self, bool a2);
+        unsigned int registerForRendering(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self, bool a2, bool a3);
         glitch::collada::ps::CParticleSystemBatcher * flushRendering(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self);
         glitch::collada::ps::CParticleSystemRenderDataModel::Self * updateBatchIndex(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self, unsigned int a2);
         char * applyRenderData(float *a1, char *a2, char *a3);
@@ -27523,7 +27526,7 @@ namespace glitch {
       namespace CParticleSystemEmitterModel { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 2>(&g4r_d18780, a...); } }
       namespace CParticleSystemGeometryBaker {
         struct Self { uint8_t opaque[256]; };
-        void (**CParticleSystemGeometryBaker(Self *self))(Self *__hidden self);
+        void (**CParticleSystemGeometryBaker(Self *self, int a2))(Self *__hidden self);
         int fillParticleIndexBuffer(Self *self, const glitch::scene::CMeshBuffer *a2);
         int * getSpinning(int a1, int a2, float *a3, int a4);
         uint32_t * mapSource(int a1, int a2, int a3, int a4, uint32_t *a5, int a6, uint32_t *a7);
@@ -34938,7 +34941,7 @@ namespace hkDebugDisplayHandler {
   hkDebugDisplayHandler::Self * addGeometry(hkDebugDisplayHandler::Self *self, hkDisplayGeometry *a2, unsigned int a3, int a4, unsigned int a5, int a6);
   hkDebugDisplayHandler::Self * updateGeometry(hkDebugDisplayHandler::Self *self, const hkQsTransformf::Self *a2, const hkQsTransformf::Self *a3, int a4, int a5);
   int skinGeometry(hkDebugDisplayHandler::Self *self, unsigned int *a2, int a3, const hkQsTransformf::Self *a4, const hkQsTransformf::Self *a5, const hkQsTransformf::Self *a6, hkQsTransformf::Self *a7, int a8);
-  const hkVector4f::Self * displayArrow(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
+  const hkVector4f::Self * displayArrow(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, unsigned int a4, int a5, int a6);
   const hkVector4f::Self * displayFrame(hkDebugDisplayHandler::Self *self, const hkQsTransformf::Self *a2, unsigned int a3);
   const hkVector4f::Self * displayFrame(hkDebugDisplayHandler::Self *self, const hkTransformf::Self *a2, unsigned int a3);
   float * displayStar(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, float a3);
@@ -35189,7 +35192,7 @@ namespace hkDrawUtil {
   hkDrawUtil::Self * setScale(hkDrawUtil::Self *self, float a2);
   hkMemoryAllocator::Self * displayCone(hkDrawUtil::Self *self, float a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, int a6);
   hkVector4f::Self * drawSemiCircle(hkDrawUtil::Self *self, const hkVector4f::Self *a2, hkVector4f::Self *a3, hkVector4f::Self *a4, float a5, float a6, float a7, hkVector4f::Self *a8);
-  int displayArrow(hkDrawUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4);
+  int displayArrow(hkDrawUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, unsigned int a5);
   int displayPlane(hkDrawUtil::Self *a1, hkVector4f::Self *a2, hkVector4f::Self *a3, float *a4, unsigned int a5, char a6);
   void displayAxisAngleWidget(hkDrawUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, float a6, float a7, float a8, int a9, unsigned int a10, int a11);
   int debugDisplayGeometry(uint32_t *a1, int a2);
@@ -49017,7 +49020,7 @@ namespace vox {
       int ReadChunkHeader(vox::vs::VSStream::Self *a1, unsigned int *a2);
       int Write(vox::vs::VSStream::Self *self, const void *a2, int a3);
       int WriteByte(vox::vs::VSStream::Self *self, uint8_t a2);
-      int WriteInt(vox::vs::VSStream::Self *self, ...);
+      int WriteInt(vox::vs::VSStream::Self *self, int a2);
       int WriteShort(vox::vs::VSStream::Self *self, int16_t a2);
       int Seek(int a1, int a2, int a3);
       int GetDataStartPosition(vox::vs::VSStream::Self *self);
@@ -49694,7 +49697,7 @@ void sub_85A400_ov7();
 void sub_8205F0(grapher::ActorBase::Self *a1);
 int sub_824CD0(grapher::ActorBase::Self *a1);
 int sub_8347D0(grapher::ActorBase::Self *a1);
-int sub_834450(grapher::ActorBase::Self *a1);
+int sub_834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int sub_834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_C40010(grapher::ActorBase::Self *a1);
 int sub_C461C0(grapher::ActorBase::Self *a1);
@@ -49712,7 +49715,7 @@ int sub_833E50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Se
 void sub_8206F0(grapher::ActorBase::Self *a1);
 int sub_825290(grapher::ActorBase::Self *a1);
 int * sub_81FAD0(int a1, int a2);
-int sub_833C80(grapher::ActorBase::Self *a1);
+int sub_833C80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int sub_834A80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
 void sub_8206B0(grapher::ActorBase::Self *a1);
 int sub_828950(grapher::ActorBase::Self *a1);
@@ -52244,7 +52247,7 @@ int sub_A47300(const char **a1);
 int sub_A474E0(glwebtools::UrlConnection::Self *a1);
 int sub_A476E0(glwebtools::UrlConnection::Self *a1);
 int sub_A47710(glwebtools::UrlConnection::Self *a1);
-int sub_A477A0();
+int sub_A477A0(int a1);
 const char ** sub_A47800(const char **a1, int a2);
 int sub_A47850(int a1);
 int sub_A47AB0(int a1);
@@ -54492,7 +54495,7 @@ int sub_8DDE20(int a1, const char *a2, const char *a3);
 int sub_8DDE90(int a1);
 int sub_8DDED0(int a1, int a2);
 int sub_8DDF30(int a1);
-__m128 sub_8DDF60(int a1, int a2);
+void sub_8DDF60(int a1, int a2);
 void sub_8DDFD0(int a1, int a2, int a3);
 size_t sub_8DE0F0(int *a1, uint32_t *a2);
 int sub_8DE270(int *a1, int *a2, int a3);
@@ -54579,7 +54582,7 @@ int sub_8E5560(int a1);
 int sub_8E58E0(int a1);
 float * sub_8E5A00(float *a1, float *a2);
 long double sub_8E5AD0(uint32_t *a1, uint32_t *a2);
-__m128 sub_8E6030(int a1, int a2);
+void sub_8E6030(int a1, int a2);
 int sub_8E66F0(int a1);
 int sub_8E6760(uint32_t *a1, int *a2, float *a3);
 void sub_8E6950(uint32_t *a1);
@@ -55001,7 +55004,7 @@ int sub_91D580(int a1);
 int sub_91D640(int a1);
 int sub_91D720(int a1, int a2);
 int sub_91D950(uint32_t *a1);
-void sub_91DB90(long double a1, int a2);
+void sub_91DB90(int a2);
 int sub_91DD40(int a1);
 int sub_91DEB0(int a1, int a2, int a3);
 int sub_91E860(int a1, int a2);
@@ -56211,10 +56214,10 @@ int sub_8331C0_ea8331c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 void sub_833400_ea833400(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_833630_ea833630(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 char sub_8339E0_ea8339e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_833C80_ea833c80(grapher::ActorBase::Self *a1);
+int sub_833C80_ea833c80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int sub_833E50_ea833e50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
 int sub_834050_ea834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_834450_ea834450(grapher::ActorBase::Self *a1);
+int sub_834450_ea834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int sub_8347D0_ea8347d0(grapher::ActorBase::Self *a1);
 int sub_834A80_ea834a80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
 void sub_834CE0_ea834ce0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self *a3);
@@ -59860,7 +59863,7 @@ int sub_7859E0(int a1, double a2);
 int sub_785A60(int a1);
 uint32_t ** sub_785AA0(int a1);
 void sub_785BE0(uint32_t *a1);
-void sub_785C40(int a1, char a2);
+void sub_785C40(int a1, char a2, char *a3);
 int sub_785D70(int a1, int a2);
 bool sub_785F20(int a1, int a2);
 int sub_785F40(int a1, int a2);
@@ -60445,7 +60448,7 @@ int sub_7E2D40(int *a1, uint8_t *a2, int a3, int a4, int a5, uint8_t a6, gameswf
 int sub_7E2EE0(int *a1, char *s, int a3, int a4, int a5, char a6, gameswf::ASValue::Self *a7);
 int sub_7E3320(int a1);
 int sub_7E3540(int a1);
-int sub_7E36F0(char a1);
+int sub_7E36F0(char a1, char a2);
 char sub_7E3860(int a1);
 void sub_7E3D10(uint32_t *a1, int a2);
 int sub_7E4250(int a1);
@@ -60767,7 +60770,7 @@ int sub_6BC950(uint32_t *a1, uint32_t *a2, uint32_t *a3);
 int sub_6BCA10(int a1, float a2, uint32_t *a3, int a4, int a5);
 int sub_6BCCF0(uint32_t *a1);
 int sub_6BCD60(uint32_t *a1);
-__m128 sub_6BCDD0(int a1);
+int sub_6BCDD0(int a1);
 int sub_6BCF10(uint32_t *a1);
 int sub_6BCF20(uint32_t *a1);
 int sub_6BCFA0(uint32_t *a1);
@@ -61892,7 +61895,7 @@ int sub_6A0150(int a1, char *s2);
 int sub_6A01D0(int a1, char *a2, char *a3);
 char * sub_6A04A0(uint32_t *a1, const char *s2);
 void sub_6A0580(uint32_t *a1);
-int sub_6A09A0(int *a1, int *a2);
+int sub_6A09A0(int *a1, int *a2, int a3);
 int * sub_6A0AF0(int *a1, int *a2);
 uint32_t * sub_6A0B40(uint32_t *a1, int a2, int a3);
 int sub_6A0B90(int *a1, int *a2);
@@ -62459,8 +62462,8 @@ uint32_t * sub_86AC00(int a1, int a2);
 void sub_86ACE0(int a1);
 int sub_86AD30(int a1);
 void sub_86AD60(int a1, int a2);
-__m128 sub_86B1A0(int a1, int a2);
-__m128 sub_86B300(int a1);
+void sub_86B1A0(int a1, int a2);
+void sub_86B300(int a1);
 bool sub_86B480(int a1);
 int sub_86B4B0(int a1);
 int sub_86B4D0(int a1, uint32_t *a2);
@@ -65028,7 +65031,7 @@ int sub_5B2B10(int a1, int a2);
 int64_t sub_5B2D10(int64_t a1);
 int sub_5B2D30(int a1, unsigned int *a2, float *a3);
 int sub_5B2E40(int a1, int a2);
-int sub_5B2EA0(int a1);
+int sub_5B2EA0(int a1, int a2);
 int sub_5B2F00(int a1);
 int sub_5B2F70(int a1);
 int sub_5B2F90(int a1);
@@ -83619,7 +83622,8 @@ namespace glitch { namespace scene {
 namespace glitch { namespace streaming {
   namespace SResourceWeakPtr {
     struct Self { uint8_t opaque[32]; };
-    template <typename A1> inline int decrement(A1) { return 0; }
+    int decrement_impl(void *a1);
+    template <typename A1> inline int decrement(A1 a1) { return decrement_impl((void *)(uintptr_t)a1); }
   }
 } }
 namespace glwebtools {
@@ -83759,13 +83763,7 @@ namespace boost {
       
     };
   }
-  namespace this_thread { int sleep(const boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> *a1); template <typename A> inline void sleep(A) {} }
-  namespace thread {
-    inline uintptr_t native_handle(void *) { return 0; }
-    inline int start_thread_noexcept(void *) { return 0; }
-    inline void detach(void *) {}
-    inline bool joinable(void *) { return false; }
-  }
+  namespace this_thread { int sleep(const boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> *a1); }
   namespace asio {
     template <typename... A> inline bool asio_handler_is_continuation(A... a) { return g4_recovered_call<bool, 1>(&g4r_127dcd0, a...); }
     namespace error { int get_ssl_category(); }
@@ -87850,7 +87848,7 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int *>::value)
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint8_t>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline uint8_t sub_9B4460(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_9B4460(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(a5), g4_arg_cast<int>(a6)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline void sub_9B71D0(A1 a1, A2 a2, A3 a3) { ::sub_9B71D0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_9BA6C0(A1 a1) { return ::sub_9BA6C0(g4_arg_cast<int>(a1)); }
-template <typename A1> inline void sub_9C5DF0(A1 a1) { ::sub_9C5DF0(g4_arg_cast<__m128i>(a1), g4_arg_cast<uint32_t *>(0)); }
+template <typename A1> inline void sub_9C5DF0(A1 a1) { ::sub_9C5DF0(g4_arg_cast<__m128i>(0), g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_9C9CC0(A1 a1) { return ::sub_9C9CC0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, uint8_t>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline int sub_9CB030(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::sub_9CB030(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint8_t>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_9CD3F0(A1 a1) { return ::sub_9CD3F0(g4_arg_cast<uint32_t *>(a1)); }
@@ -91771,7 +91769,7 @@ namespace hkBinaryPackfileWriter {
 }
 namespace hkDebugDisplay {
   template <typename... Args> inline int displayLine(Args...) { return 0; }
-  template <typename... Args> inline int displayArrow(Args...) { return 0; }
+  template <typename... Args> inline int displayArrow(Args... a) { return g4_recovered_call<int, 6>(&g4r_18dc090, a...); }
   template <typename... Args> inline int displayGeometry(Args...) { return 0; }
   template <typename... Args> inline int addGeometry(Args...) { return 0; }
 }
@@ -92783,7 +92781,6 @@ namespace hkDataWorldNative {
   template <typename A1> inline hkDataWorldNative::Self * getContents(A1 a1) { return hkDataWorldNative::getContents(g4_arg_cast<hkDataWorldNative::Self *>(a1), g4_arg_cast<int>(0)); }
 }
 namespace hkDebugDisplayHandler {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline const hkVector4f::Self * displayArrow(A1 a1, A2 a2, A3 a3, A4, A5, A6) { return hkDebugDisplayHandler::displayArrow(g4_arg_cast<hkDebugDisplayHandler::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline float * displayStar(A1 a1, A2 a2, A3 a3, A4, A5, A6) { return hkDebugDisplayHandler::displayStar(g4_arg_cast<hkDebugDisplayHandler::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float>(a3)); }
 }
 namespace hkDebugDisplayProcess {
@@ -96158,7 +96155,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, f
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t *>::value)), int>::type = 0> inline volatile int32_t * sub_8B1B00(A1 a1) { return ::sub_8B1B00(g4_arg_cast<volatile int32_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialRenderer::Self *>::value && g4_can_pass<A2, glitch::core::detail::SSharedStringHeapEntry::SData::Self *>::value)), int>::type = 0> inline int sub_8B3570(A1 a1, A2 a2) { return ::sub_8B3570(g4_arg_cast<glitch::video::CMaterialRenderer::Self *>(a1), g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialRenderer::Self **>::value)), int>::type = 0> inline uint64_t sub_8B3940(A1 a1) { return ::sub_8B3940(g4_arg_cast<glitch::video::CMaterialRenderer::Self **>(a1)); }
-template <typename A1> inline float * sub_8B3E70(A1 a1) { return ::sub_8B3E70(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(0)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline uint32_t * sub_8B4140(A1 a1) { return ::sub_8B4140(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int sub_8B4A30(A1 a1, A2 a2) { return ::sub_8B4A30(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, char *>::value)), int>::type = 0> inline void sub_8B6B50(A1 a1) { ::sub_8B6B50(g4_arg_cast<char *>(a1)); }
@@ -96277,7 +96273,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1> inline int sub_91D250(A1 a1) { return ::sub_91D250(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 template <typename A1> inline int sub_91D2F0(A1 a1) { return ::sub_91D2F0(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 template <typename A1> inline int sub_91D720(A1 a1) { return ::sub_91D720(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
-template <typename A1> inline void sub_91DB90(A1 a1) { ::sub_91DB90(0.0L, g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_91E860(A1 a1, A2 a2) { return ::sub_91E860(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_91EC20(A1 a1, A2 a2) { return ::sub_91EC20(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void sub_91F230(A1 a1, A2 a2) { ::sub_91F230(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -96602,7 +96597,7 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::v
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, size_t>::value)), int>::type = 0> inline int sub_A453A0(A1 a1, A2 a2) { return ::sub_A453A0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<size_t>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void sub_A453F0(A1 a1) { ::sub_A453F0(g4_arg_cast<void **>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_A45620(A1 a1) { return ::sub_A45620(g4_arg_cast<int>(a1)); }
-template <typename A1> inline int sub_A477A0(A1) { return ::sub_A477A0(); }
+template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_A477A0(A1 a1) { return ::sub_A477A0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const char **>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline const char ** sub_A47800(A1 a1, A2 a2) { return ::sub_A47800(g4_arg_cast<const char **>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_A47DB0(A1 a1) { return ::sub_A47DB0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_A47E20(A1 a1) { return ::sub_A47E20(g4_arg_cast<int>(a1)); }
@@ -98319,7 +98314,6 @@ namespace gaia { namespace CrmManager {
   template <typename A1> inline int OnPause(A1 a1) { return gaia::CrmManager::OnPause(0.0L, g4_arg_cast<gaia::CrmManager::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self **>::value)), int>::type = 0> inline int OnResume(A1 a1) { return gaia::CrmManager::OnResume(g4_arg_cast<Json::Value::Self **>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t ***>::value && g4_can_pass<A2, const void **>::value && g4_can_pass<A3, Json::Value::Self *>::value)), int>::type = 0> inline int TriggerPointCut(A1 a1, A2 a2, A3 a3) { return gaia::CrmManager::TriggerPointCut(g4_arg_cast<pthread_mutex_t ***>(a1), g4_arg_cast<const void **>(a2), g4_arg_cast<Json::Value::Self *>(a3)); }
-  template <typename A1, typename A2> inline uint8_t * Update(A1 a1, A2) { return gaia::CrmManager::Update(g4_arg_cast<gaia::CrmManager::Self *>(a1)); }
 } }
 namespace gaia { namespace Gaia {
   template <typename A1> inline int AddCredential(A1 a1) { return gaia::Gaia::AddCredential(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
@@ -100878,9 +100872,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
 namespace glotv3 { namespace TrackingManager {
   template <typename A1> inline glotv3::TrackingManager::Self * GetGameVersionString(A1 a1) { return glotv3::TrackingManager::GetGameVersionString(g4_arg_cast<glotv3::TrackingManager::Self *>(a1), g4_arg_cast<int>(0)); }
 } }
-namespace glotv3 { namespace Utils {
-  template <typename A1> inline glotv3::Utils::Self * GetSHA1(A1 a1) { return glotv3::Utils::GetSHA1(g4_arg_cast<glotv3::Utils::Self *>(a1), g4_arg_cast<int8_t **>(0)); }
-} }
 namespace glotv3 { namespace Writer {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glotv3::Writer::Destroy(g4_arg_cast<pthread_mutex_t *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t *>::value)), int>::type = 0> inline int Finish(A1 a1) { return glotv3::Writer::Finish(g4_arg_cast<pthread_mutex_t *>(a1)); }
@@ -101395,6 +101386,8 @@ namespace glitch { namespace scene { namespace ISceneNode {
   void DestroyDeleting(glitch::scene::ISceneNode::Self *self);
 } } }
 namespace glitch { namespace scene { namespace IShadowVolumeSceneNode {
+  void Destroy(glitch::scene::IShadowVolumeSceneNode::Self *self);
+  void Destroy(glitch::scene::IShadowVolumeSceneNode::Self *self, int *vtt);
   void DestroyDeleting(glitch::scene::IShadowVolumeSceneNode::Self *self);
 } } }
 namespace glitch { namespace video { namespace C2DDriver {
@@ -102861,8 +102854,8 @@ namespace glitch { namespace collada { namespace ps { namespace CParticleSystemM
   template <typename A1, typename A2, typename A3, typename A4> inline void Destroy(A1 a1, A2 a2, A3, A4) { glitch::collada::ps::CParticleSystemMotionModel::Destroy(g4_arg_cast<glitch::collada::ps::CParticleSystemMotionModel::Self *>(a1), g4_arg_cast<int *>(a2)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemRenderDataModel {
-  template <typename... Args> inline int allocate(Args...) { return 0; }
-  template <typename... Args> inline int initRenderDataModel(Args...) { return 0; }
+  void allocate(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self);
+  int initRenderDataModel(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self);
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ps::CParticleSystemRenderDataModel::Self *>::value)), int>::type = 0> inline void releaseBuffer(A1 a1) { glitch::collada::ps::CParticleSystemRenderDataModel::releaseBuffer(g4_arg_cast<glitch::collada::ps::CParticleSystemRenderDataModel::Self *>(a1)); }
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemSizeModel {
@@ -103898,7 +103891,11 @@ namespace boost { namespace thread {
   int start_thread_noexcept(void **a1, pthread_attr_t *attr);
   Self *get_thread_info(Self *self, uint32_t *a2);
   Self *joinable(Self *self);
+  template <typename A1, typename std::enable_if<!(g4_can_pass<A1, Self *>::value), int>::type = 0>
+  inline bool joinable(A1 a1) { return (uint8_t)(uintptr_t)boost::thread::joinable(g4_arg_cast<Self *>(a1)) != 0; }
   Self *detach(volatile int32_t **self);
+  template <typename A1, typename std::enable_if<!(g4_can_pass<A1, volatile int32_t **>::value), int>::type = 0>
+  inline Self *detach(A1 a1) { return boost::thread::detach(g4_arg_cast<volatile int32_t **>(a1)); }
   volatile int32_t *interrupt(Self *self);
   int interruption_requested(Self *self);
   int native_handle(Self *self);
@@ -105293,6 +105290,7 @@ namespace glitch { namespace collada { namespace CParticleSystemEmitterSceneNode
 } } }
 namespace glitch { namespace collada { namespace IAnimationDictionary {
   void Destroy(glitch::collada::IAnimationDictionary::Self *self);
+  void Destroy(glitch::collada::IAnimationDictionary::Self *self, int *vtt);
   template <typename A1, typename std::enable_if<!g4_can_pass<A1, glitch::collada::IAnimationDictionary::Self *>::value, int>::type = 0> inline void Destroy(A1 a1) { Destroy(g4_arg_cast<glitch::collada::IAnimationDictionary::Self *>(a1)); }
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemGenerationModel {

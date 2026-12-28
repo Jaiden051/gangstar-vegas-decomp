@@ -8863,7 +8863,7 @@ void sub_785BE0(uint32_t *a1)
 // Function: sub_785C40  (binary VA: 0x785c40)
 // Original: sub_785C40
 // ----------------------------------------------------------------------------
-void sub_785C40(int a1, char a2)
+void sub_785C40(int a1, char a2, char *a3)
 {
   int v2;
   uint32_t *v3;
@@ -56924,8 +56924,9 @@ int sub_7E3540(int a1)
 // Function: sub_7E36F0  (binary VA: 0x7e36f0)
 // Original: sub_7E36F0
 // ----------------------------------------------------------------------------
-int sub_7E36F0(char a1)
+int sub_7E36F0(char a1, char a2)
 {
+  (void)a2;
   uint8_t *v1;
   int result;
   int *v3;

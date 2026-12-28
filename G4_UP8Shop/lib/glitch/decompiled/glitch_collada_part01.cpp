@@ -14673,8 +14673,9 @@ glitch::collada::ps::IParticleSystemBaker::Self *glitch::collada::ps::IParticleS
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada2ps28CParticleSystemGeometryBakerC1EPNS1_15CParticleSystemE'
 void (**glitch::collada::ps::CParticleSystemGeometryBaker::CParticleSystemGeometryBaker(
-        glitch::collada::ps::CParticleSystemGeometryBaker::Self *self))(glitch::collada::ps::CParticleSystemGeometryBaker::Self *__hidden self)
+        glitch::collada::ps::CParticleSystemGeometryBaker::Self *self, int a2))(glitch::collada::ps::CParticleSystemGeometryBaker::Self *__hidden self)
 {
+  (void)a2;
   glitch::collada::ps::IParticleSystemBaker::Construct(self);
   *((uint32_t *)self + 10) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2070388);
@@ -19448,8 +19449,9 @@ int glitch::collada::ps::CParticleSystemRenderDataModel::updateRenderData(glitch
 // Function: glitch::collada::ps::CParticleSystemRenderDataModel::registerForRendering  (binary VA: 0xd1b240)
 // Original: glitch::collada::ps::CParticleSystemRenderDataModel::registerForRendering
 // ----------------------------------------------------------------------------
-unsigned int glitch::collada::ps::CParticleSystemRenderDataModel::registerForRendering(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self, bool a2)
+unsigned int glitch::collada::ps::CParticleSystemRenderDataModel::registerForRendering(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self, bool a2, bool a3)
 {
+  (void)a3;
   *((uint8_t *)self + 64) = a2;
   return glitch::collada::ps::CParticleSystemBatchingManager::registerForRendering(
            *((glitch::collada::ps::CParticleSystemBatchingManager::Self **)self + 14),

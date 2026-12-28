@@ -7734,8 +7734,9 @@ int sub_5B2E40(int a1, int a2)
 // Function: sub_5B2EA0  (binary VA: 0x5b2ea0)
 // Original: sub_5B2EA0
 // ----------------------------------------------------------------------------
-int sub_5B2EA0(int a1)
+int sub_5B2EA0(int a1, int a2)
 {
+  (void)a2;
   int result;
 
   result = dword_20D7D90 + (*(uint32_t *)(a1 + 496) << 6);

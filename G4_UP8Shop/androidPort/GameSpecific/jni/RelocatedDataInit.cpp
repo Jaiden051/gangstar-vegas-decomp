@@ -13893,11 +13893,11 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_3654(void) __asm__("_Z10sub_833400PN7grapher9ActorBase4SelfEiPNS_12ActorContext4SelfE");
   void g4_relfn_3655(void) __asm__("_Z10sub_833630PN7grapher9ActorBase4SelfEiPNS_12ActorContext4SelfE");
   void g4_relfn_3656(void) __asm__("_Z10sub_8339E0PN7grapher9ActorBase4SelfEiPNS_12ActorContext4SelfE");
-  void g4_relfn_3657(void) __asm__("_Z10sub_833C80PN7grapher9ActorBase4SelfE");
+  void g4_relfn_3657(void) __asm__("_Z10sub_833C80PN7grapher9ActorBase4SelfEPNS_12ActorContext4SelfE");
   void g4_relfn_3658(void) __asm__("_Z10sub_833E50PN7grapher9ActorBase4SelfEPcPNS_12ActorContext4SelfE");
   void g4_relfn_3659(void) __asm__("_Z10sub_834050PN7grapher9ActorBase4SelfEiPNS_12ActorContext4SelfE");
   void g4_relfn_366(void) __asm__("_Z10sub_5A7FF0v");
-  void g4_relfn_3660(void) __asm__("_Z10sub_834450PN7grapher9ActorBase4SelfE");
+  void g4_relfn_3660(void) __asm__("_Z10sub_834450PN7grapher9ActorBase4SelfEPNS_12ActorContext4SelfE");
   void g4_relfn_3661(void) __asm__("_Z10sub_8347D0PN7grapher9ActorBase4SelfE");
   void g4_relfn_3662(void) __asm__("_Z10sub_834A80PN7grapher9ActorBase4SelfEPcPNS_12ActorContext4SelfE");
   void g4_relfn_3663(void) __asm__("_Z10sub_834CE0PjiPN7grapher12ActorContext4SelfE");
@@ -35541,7 +35541,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x905d10u, reinterpret_cast<const void *>(&g4_relfn_4918) },
   { 0x9062b0u, reinterpret_cast<const void *>(&g4_relfn_4919) },
   { 0x906da0u, reinterpret_cast<const void *>(&g4_relfn_4920) },
-  { 0x9073c0u, reinterpret_cast<const void *>(&g4_relfn_4921) },
+  { 0x907cc0u, reinterpret_cast<const void *>(&g4_relfn_4921) },
   { 0x909c90u, reinterpret_cast<const void *>(&g4_relfn_4922) },
   { 0x909f70u, reinterpret_cast<const void *>(&g4_relfn_4923) },
   { 0x90a0f0u, reinterpret_cast<const void *>(&g4_relfn_4924) },

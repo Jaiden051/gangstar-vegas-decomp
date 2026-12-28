@@ -222,7 +222,7 @@ LABEL_19:
     v33 += 1000LL * (unsigned int)(uintptr_t)(self);
   }
   v27 = v33;
-  return ((boost::this_thread::sleep(&v27)), (int)0);
+  return boost::this_thread::sleep((const boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> *)&v27);
 }
 
 // ----------------------------------------------------------------------------
