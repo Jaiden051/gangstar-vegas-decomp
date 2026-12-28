@@ -26960,7 +26960,7 @@ int sub_6B5EC0(long double a1, int a2, uint32_t *a3)
       if ( *v50 == -1 || v50 >= v52 )
       {
         v88 = *((float *)a3 + 1);
-        *(float *)&v51 = NAN;
+        *(uint32_t *)&v51 = 0xFFFFFFFFu;
       }
       else
       {
@@ -26989,7 +26989,7 @@ int sub_6B5EC0(long double a1, int a2, uint32_t *a3)
         v81 = *(uint32_t *)(v89 + 12);
         v88 = *((float *)a3 + 2);
         v89 = a3[1];
-        *(float *)&v51 = NAN;
+        *(uint32_t *)&v51 = 0xFFFFFFFFu;
       }
       else
       {

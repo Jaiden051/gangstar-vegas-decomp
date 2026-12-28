@@ -13050,7 +13050,7 @@ int png_set_gAMA(int a1, float *a2, double a3)
     {
       result = png_warning(a1, "Limiting gamma to 21474.83");
       a2[10] = 21474.83f;
-      a2[63] = NAN;
+      *(uint32_t *)&a2[63] = 0x7FFFFD78u;
       *((uint32_t *)a2 + 2) |= 1u;
     }
     else

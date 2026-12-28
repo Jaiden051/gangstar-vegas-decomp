@@ -18668,7 +18668,7 @@ uint16_t * g4r_98d1d0(float * g4p_a1)
       if ( v7 > 0 )
       {
         v156[0] = 0;
-        v153 = NAN;
+        LODWORD(v153) = 0xFFFF0000u;
         v154 = -1.7014636e38f;
         v155 = -1.7146522e38f;
         v91 = v7 - 1;
@@ -66552,7 +66552,7 @@ LABEL_62:
         *(float *)&v267 = 0.0;
         v277 = -1;
         v278 = -1;
-        *(float *)&v266 = NAN;
+        LODWORD(v266) = 0xFFFFFFFFu;
         v285 = 0;
         v286 = 0;
         v176 = v111;

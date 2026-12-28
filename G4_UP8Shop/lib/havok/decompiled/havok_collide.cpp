@@ -36167,7 +36167,7 @@ g4_m128_lane<int32_t>(v457, 3) = v458[v249];
             (hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned long long, 11, 21>, hkpBvCompressedMeshShapeTreeDataRun::Self>::BuildGeometryProvider<hkpBvCompressedMeshShape_Internals::GeometryProvider> *)v369,
             v384,
 g4_m128_ptr<int32_t>(v457));
-          v373 = NAN;
+          *(uint32_t *)&v373 = 0xFFFFFFFFu;
 g4_m128_lane<int32_t>(v457, 3) =g4_m128_lane<int32_t>(v457, 2);
         }
         v202 = 0.0;

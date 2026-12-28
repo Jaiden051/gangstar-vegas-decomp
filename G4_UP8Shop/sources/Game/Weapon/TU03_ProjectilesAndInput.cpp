@@ -50625,7 +50625,7 @@ LABEL_30:
               if ( v73 != 0 )
               {
                 v21 = *(float *)(v15 + 100);
-                if ( v21 != NAN )
+                if ( *(uint32_t *)&v21 != 0xFFFFFFFFu )
                 {
                   v98 = v15 + 104;
                   v99[0] = v21;

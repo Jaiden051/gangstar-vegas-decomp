@@ -38188,7 +38188,7 @@ LABEL_92:
           {
             v46 = *(vox::vs::VSStream::Self **)(v4 + 1056);
             v206 = 0;
-            v207 = NAN;
+            *(uint32_t *)&v207 = 0xFFFFFFFFu;
             v208 = -1;
             v209 = 0;
             v210 = 0;
@@ -38505,7 +38505,7 @@ g4_m128_lane<int32_t>(v85, 0) = *(uint32_t *)(v83 + 8);
           {
             v64 = *(vox::vs::VSStream::Self **)(v4 + 1056);
             v206 = 0;
-            v207 = NAN;
+            *(uint32_t *)&v207 = 0xFFFFFFFFu;
             v208 = -1;
             v209 = 0;
             v210 = 0;

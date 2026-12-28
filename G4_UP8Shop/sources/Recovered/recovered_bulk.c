@@ -43824,10 +43824,10 @@ LABEL_62:
       12 * v236);
   v250 = 0.0;
   v251 = 0.0;
-  v252 = NAN;
+  LODWORD(v252) = 0xFFFFFFFFu;
   v258 = 0.0;
   v259 = 0.0;
-  v260 = NAN;
+  LODWORD(v260) = 0xFFFFFFFFu;
   address = G4C_195fcc0(G4D_20c6d48);
   v62 = (unsigned int *)*address;
   v63 = *(char **)(*address + 12);
@@ -191707,7 +191707,7 @@ LABEL_218:
             (void *)v371,
             v386,
             (int *)v463);
-          v375 = NAN;
+          LODWORD(v375) = 0xFFFFFFFFu;
           *(_DWORD *)&v463[12] = *(_DWORD *)&v463[8];
         }
         v203 = 0.0;
@@ -299195,7 +299195,7 @@ LABEL_6:
   if ( v9 <= 1 )
     return v5;
   *(float *)&v159 = COERCE_FLOAT(G4D_20586b8);
-  v160 = NAN;
+  LODWORD(v160) = 0xFFFF0001u;
   v161 = 0.0;
   v162 = 0.0;
   v163 = 0x80000000;

@@ -24836,7 +24836,7 @@ g4_m128_lane<float>(v55, 0) = (float)((float)(g4_m128_lane<float>(v55, 0) *g4_m1
 g4_m128_lane<int32_t>(v56, 0) = 0;
     if (g4_m128_lane<float>(v55, 0) <= 0.0 )
     {
-      v47 = NAN;
+      *(uint32_t *)&v47 = 0xFFFFFFFFu;
       v54 = -1;
     }
     *(float *)&v435 = v47;

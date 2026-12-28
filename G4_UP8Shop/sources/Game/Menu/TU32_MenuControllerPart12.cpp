@@ -5486,7 +5486,7 @@ int sub_C18D50(float *a1)
     v4 = 1;
     if ( v8 < v7 )
     {
-      a1[107] = NAN;
+      *(uint32_t *)&a1[107] = 0xFFFFFFFFu;
       return 0;
     }
   }

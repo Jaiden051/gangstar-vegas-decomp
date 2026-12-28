@@ -23986,7 +23986,7 @@ unsigned int sub_98A8E0(int a1, float a2)
     {
       v4 = v3 - 1;
       v79[0] = 0.0;
-      v76 = NAN;
+      *(uint32_t *)&v76 = 0xFFFF0000u;
       v77 = -1.7014636e38f;
       v78 = -1.7146522e38f;
       v55 = v4;

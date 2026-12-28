@@ -100887,9 +100887,9 @@ __typeof__(int32_t (*)(int32_t)) * g4r_69dbc0(uint32_t * g4p_a1, int32_t * g4p_a
   v56 = 1;
   a4[17] = 0.0;
   v45[4] = 1.0;
-  v45[5] = NAN;
+  LODWORD(v45[5]) = 0xFFFFFFFFu;
   v45[16] = 0.0;
-  v45[8] = NAN;
+  LODWORD(v45[8]) = 0xFFFFFFFFu;
   v40 = v8;
   LOBYTE(v38) = 0;
   result = (int (__cdecl **)(int))(*(int (__cdecl **)(int, int, int))(*v46 + 60))((int)v46, 0, v38);

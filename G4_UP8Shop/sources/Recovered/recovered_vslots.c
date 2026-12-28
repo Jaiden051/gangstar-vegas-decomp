@@ -129954,7 +129954,7 @@ LABEL_76:
         {
           ++v57;
           G4C_10ecc90((void *)a2);
-          v78[0] = NAN;
+          LODWORD(v78[0]) = 0xFFFFFFFFu;
           G4C_106a480((void *)v78, (void *)a2);
         }
         while ( v57 != v74 );

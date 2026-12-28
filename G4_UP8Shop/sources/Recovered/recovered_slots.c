@@ -158329,7 +158329,7 @@ int32_t * g4r_6cfea0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * g4p
         *(float *)&v277 = 0.0;
         v287 = -1;
         v288 = -1;
-        v276 = NAN;
+        LODWORD(v276) = 0xFFFFFFFFu;
         v295 = 0.0;
         v296 = 0;
         v176 = G4C_6645e0();
@@ -318784,7 +318784,7 @@ LABEL_28:
       result = v76;
       if ( v76 != ((uint8_t *)0x0ul) )
         result = (_DWORD *)G4C_5459c0((_DWORD *)((char *)v76 + *(_DWORD *)(*v76 - 12)));
-      v3[165] = NAN;
+      LODWORD(v3[165]) = 0xFFFFFFFFu;
     }
     if ( v70 == 0 )
       return result;
@@ -318821,7 +318821,7 @@ LABEL_43:
         v39 = *((_DWORD *)v3 + 460);
         if ( v59 > *(float *)(v39 + 660) && *(float *)(v39 + 1400) > 0.1f && *((_BYTE *)v3 + 3904) == 0 )
         {
-          v3[721] = NAN;
+          LODWORD(v3[721]) = 0xFFFFFFFFu;
           return (_DWORD *)G4C_9d4450((int)v3, 22, 1.0, 300, 0, 0);
         }
       }
@@ -318842,7 +318842,7 @@ LABEL_43:
           v6 = (_DWORD *)G4C_8f6840(*((_DWORD *)v3 + 151), (int)v3, 33);
           if ( v6 == ((uint8_t *)0x0ul) )
           {
-            v3[721] = NAN;
+            LODWORD(v3[721]) = 0xFFFFFFFFu;
             G4C_9d4450((int)v3, 26, 1.0, 300, 0, 0);
 LABEL_17:
             v17 = G4D_20d4d70 == 0;
@@ -318931,7 +318931,7 @@ LABEL_17:
         goto LABEL_17;
       }
       v17 = *((_DWORD *)v3 + 169) == 26;
-      v3[721] = NAN;
+      LODWORD(v3[721]) = 0xFFFFFFFFu;
       if ( !v17 )
         v6 = (int *)150;
       v75 = v6;
@@ -355412,9 +355412,9 @@ LABEL_54:
             v193 = 1.0;
             v200 = 1.0;
             v192 = COERCE_FLOAT(&G4D_20990f8);
-            v201 = NAN;
+            LODWORD(v201) = 0xFFFFFFFFu;
             v212 = 0;
-            v204 = NAN;
+            LODWORD(v204) = 0xFFFFFFFFu;
             *(float *)&v213 = 0.0;
             v169[0] = *(_DWORD *)LODWORD(v72);
             v170[3] = v169;
@@ -355455,7 +355455,7 @@ LABEL_54:
             if ( v119 != 0 )
             {
               *(float *)(*(_DWORD *)(LODWORD(v72) + 64) + 4 * (*(_DWORD *)(*(_DWORD *)(LODWORD(v72) + 64) + 64))++ + 32) = v204;
-              if ( v121 == NAN )
+              if ( LODWORD(v121) == 0xFFFFFFFFu )
               {
                 v128 = 1;
               }
@@ -355463,7 +355463,7 @@ LABEL_54:
               {
                 v122 = v205;
                 *(float *)(*(_DWORD *)(LODWORD(v72) + 64) + 4 * (*(_DWORD *)(*(_DWORD *)(LODWORD(v72) + 64) + 64))++ + 32) = v205;
-                if ( v122 == NAN )
+                if ( LODWORD(v122) == 0xFFFFFFFFu )
                 {
                   v128 = 2;
                 }
@@ -355473,7 +355473,7 @@ LABEL_54:
                   *(float *)(*(_DWORD *)(LODWORD(v72) + 64)
                            + 4 * (*(_DWORD *)(*(_DWORD *)(LODWORD(v72) + 64) + 64))++
                            + 32) = v206;
-                  if ( v123 == NAN )
+                  if ( LODWORD(v123) == 0xFFFFFFFFu )
                   {
                     v128 = 3;
                   }
@@ -355493,7 +355493,7 @@ LABEL_54:
                       *(float *)(*(_DWORD *)(LODWORD(v72) + 64)
                                + 4 * (*(_DWORD *)(*(_DWORD *)(LODWORD(v72) + 64) + 64))++
                                + 32) = v208;
-                      if ( v125 == NAN )
+                      if ( LODWORD(v125) == 0xFFFFFFFFu )
                       {
                         v128 = 5;
                       }
