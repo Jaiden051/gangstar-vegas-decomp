@@ -34358,7 +34358,7 @@ int32_t g4r_16d5af0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3)
   v15 = fminf(v8, *((float *)a2 + 5));
   v16 = fminf(v9, *((float *)a2 + 6));
   v17 = fminf(v10, *((float *)a2 + 7));
-  v20[0] = fmaxf(v4, *(float *)a2);
+  *(float *)&v20[0] = fmaxf(v4, *(float *)a2);
   *(float *)&v20[1] = v11;
   *(float *)&v20[2] = v12;
   *(float *)&v20[3] = v13;
@@ -184215,7 +184215,7 @@ LABEL_7:
       return 0;
   }
   v3 = *(_DWORD **)(v2 + 168);
-  if ( v10[v8 / 0xFFFFFFFC] != (v2 ^ v3[2] ^ v3[1]) )
+  if ( v10[-(int32_t)(v8 >> 2)] != (v2 ^ v3[2] ^ v3[1]) )
   {
     v4 = v3 + 12;
     v5 = 0;
@@ -184223,7 +184223,7 @@ LABEL_7:
     {
       v6 = v4;
       v4 += 12;
-      if ( v10[v8 / 0xFFFFFFFC] == (v2 ^ v6[2] ^ v6[1]) )
+      if ( v10[-(int32_t)(v8 >> 2)] == (v2 ^ v6[2] ^ v6[1]) )
         return *v6;
     }
     goto LABEL_7;
@@ -338296,7 +338296,7 @@ LABEL_40:
             while ( 1 )
             {
               G4C_1abc7a0((int)v63, v63[v42 / 4 + 1], v63[7], (float *)(v63[14] + 16), &v59);
-              v44 = (float *)v63[v42 / 0xFFFFFFFC + 4];
+              v44 = (float *)v63[4 - (int32_t)(v42 >> 2)];
               if ( (float)((float)((float)((float)(v59 - v44[4]) * *v44) + (float)((float)(v60 - v44[5]) * v44[1]))
                          + (float)((float)(v61 - v44[6]) * v44[2])) >= -0.001f )
                 break;
@@ -451809,7 +451809,7 @@ void g4r_6446b0(int32_t g4p_arg0, int32_t g4p_a5, float * g4p_a4, float * g4p_ar
             + (float)((float)(*argC - *a4) * (float)(*argC - *a4));
         v11 = *(float *)(v8 + 12);
         v17[2] = 1065353216;
-        v17[1] = fminf(fmaxf(fsqrt(v10 + (float)(v9 * v9)) / fmaxf(v11, 0.0), 0.0), 100.0);
+        *(float *)&v17[1] = fminf(fmaxf(fsqrt(v10 + (float)(v9 * v9)) / fmaxf(v11, 0.0), 0.0), 100.0);
         G4C_7afc20(a1, v17);
       }
     }
@@ -498230,7 +498230,7 @@ LABEL_21:
             v29[0] = &G4D_205b680;
             v18 = fminf(fmaxf(v17 / a6, -1.0), 1.0);
             LOBYTE(v29[2]) = v18 > 0.0;
-            v29[3] = fabs(v18);
+            *(float *)&v29[3] = fabs(v18);
             if ( G4D_20d5480 == 0 && G4C_1952420((int32_t *)&G4D_20d5480) != 0 )
             {
               G4C_a6bf60((int)&G4D_20d54a0);
@@ -557138,7 +557138,7 @@ int32_t g4r_18a7a50(uint32_t * g4p_this, int32_t g4p_a2, float * g4p_a3)
   {
     v4 = 4 * result * a2;
     v5 = 4 * (result + result * a2);
-    v6 = &a3[v4 / 0xFFFFFFFC];
+    v6 = &a3[-(int32_t)(v4 >> 2)];
     do
     {
       result = *(this + 3);

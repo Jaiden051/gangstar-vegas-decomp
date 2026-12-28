@@ -80400,12 +80400,12 @@ int32_t g4r_f10df0(int32_t g4p_var38_1, uint32_t * g4p_a2, uint32_t * g4p_a3, in
     if ( v49 < -858993459 * v10 )
     {
       v37 = 4 * v9;
-      v38 = &v8[v37 / 0xFFFFFFFC];
+      v38 = &v8[-(int32_t)(v37 >> 2)];
       v58 = v37;
       v39 = *(_DWORD *)(var38_1 + 4);
-      if ( v8 != &v8[v37 / 0xFFFFFFFC] )
+      if ( v8 != &v8[-(int32_t)(v37 >> 2)] )
       {
-        v60 = &v8[v37 / 0xFFFFFFFC];
+        v60 = &v8[-(int32_t)(v37 >> 2)];
         v40 = *(unsigned int **)(var38_1 + 4);
         do
         {

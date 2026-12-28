@@ -1102,17 +1102,17 @@ void g4r_18607b0(uint32_t * g4p_this, uint32_t * g4p_a2)
     (const int32_t *)v39,
     (const int32_t *)(v2 + 240));
   v41[12] = *(_DWORD *)(v2 + 428);
-  v40[20] = fabs(*(float *)(v3 + 48));
-  v40[21] = fabs(*(float *)(v3 + 52));
-  v40[22] = fabs(*(float *)(v3 + 56));
-  v40[23] = fabs(*(float *)(v3 + 60));
-  v40[16] = fabs(*(float *)(v3 + 64));
-  v40[17] = fabs(*(float *)(v3 + 68));
-  v40[18] = fabs(*(float *)(v3 + 72));
-  v40[19] = fabs(*(float *)(v3 + 76));
-  v40[12] = fabs(*(float *)(v3 + 80));
-  v40[13] = fabs(*(float *)(v3 + 84));
-  v40[14] = fabs(*(float *)(v3 + 88));
+  *(float *)&v40[20] = fabs(*(float *)(v3 + 48));
+  *(float *)&v40[21] = fabs(*(float *)(v3 + 52));
+  *(float *)&v40[22] = fabs(*(float *)(v3 + 56));
+  *(float *)&v40[23] = fabs(*(float *)(v3 + 60));
+  *(float *)&v40[16] = fabs(*(float *)(v3 + 64));
+  *(float *)&v40[17] = fabs(*(float *)(v3 + 68));
+  *(float *)&v40[18] = fabs(*(float *)(v3 + 72));
+  *(float *)&v40[19] = fabs(*(float *)(v3 + 76));
+  *(float *)&v40[12] = fabs(*(float *)(v3 + 80));
+  *(float *)&v40[13] = fabs(*(float *)(v3 + 84));
+  *(float *)&v40[14] = fabs(*(float *)(v3 + 88));
   v16 = fabs(*(float *)(v3 + 92));
   v17 = *(_DWORD *)(v3 + 128);
   v41[13] = 0;

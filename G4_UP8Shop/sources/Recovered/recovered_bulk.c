@@ -115248,14 +115248,14 @@ LABEL_12:
                                                                          g4r_mk128(0x7F7FFFEEuLL),
                                                                          *(__m128 *)&G4D_1c7c1b0))));
         *(float *)v46 = fmaxf(*(float *)v46, v32);
-        v297[0] = fminf(v43, *(float *)v33);
-        v297[4] = fmaxf(fmaxf(-3.40282e38f, v220), *(float *)v33);
-        v297[1] = fminf(fminf(3.40282e38f, v213), v233);
-        v297[5] = fmaxf(fmaxf(-3.40282e38f, v213), v233);
-        v297[6] = fmaxf(fmaxf(-3.40282e38f, v32), v209);
-        v297[2] = fminf(fminf(3.40282e38f, v32), v209);
-        v297[3] = fminf(v45, v209);
-        v297[7] = fmaxf(COERCE_FLOAT(_mm_cvtsi128_si32(*(__m128i *)v46)), v209);
+        *(float *)&v297[0] = fminf(v43, *(float *)v33);
+        *(float *)&v297[4] = fmaxf(fmaxf(-3.40282e38f, v220), *(float *)v33);
+        *(float *)&v297[1] = fminf(fminf(3.40282e38f, v213), v233);
+        *(float *)&v297[5] = fmaxf(fmaxf(-3.40282e38f, v213), v233);
+        *(float *)&v297[6] = fmaxf(fmaxf(-3.40282e38f, v32), v209);
+        *(float *)&v297[2] = fminf(fminf(3.40282e38f, v32), v209);
+        *(float *)&v297[3] = fminf(v45, v209);
+        *(float *)&v297[7] = fmaxf(COERCE_FLOAT(_mm_cvtsi128_si32(*(__m128i *)v46)), v209);
         (*(void (__cdecl **)(int, int, int))(*(_DWORD *)v254 + 76))(v254, (int)v297, (int)&v298);
         if ( v299 > 0 )
           break;
@@ -159817,13 +159817,13 @@ LABEL_9:
         }
         else
         {
-          v69[0] = fminf(fmaxf(*(float *)v69, v68[0]), v68[4]);
-          v69[1] = fminf(fmaxf(*(float *)&v69[1], v68[1]), v68[5]);
+          *(float *)&v69[0] = fminf(fmaxf(*(float *)v69, v68[0]), v68[4]);
+          *(float *)&v69[1] = fminf(fmaxf(*(float *)&v69[1], v68[1]), v68[5]);
           v51 = *(float *)v69 - v12[4];
           v52 = *(float *)&v69[1] - v12[5];
-          v69[2] = fminf(fmaxf(*(float *)&v69[2], v68[2]), v68[6]);
+          *(float *)&v69[2] = fminf(fmaxf(*(float *)&v69[2], v68[2]), v68[6]);
           v53 = (float)(*(float *)&v69[2] - v12[6]) * (float)(*(float *)&v69[2] - v12[6]);
-          v69[3] = fminf(fmaxf(*(float *)&v69[3], v68[3]), v68[7]);
+          *(float *)&v69[3] = fminf(fmaxf(*(float *)&v69[3], v68[3]), v68[7]);
           v39 = (float)((float)(v51 * v51) + (float)(v52 * v52)) + v53;
         }
         if ( v12[8] > v39 )

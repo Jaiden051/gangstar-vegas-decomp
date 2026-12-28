@@ -554,10 +554,17 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
     bs = re.sub(r"(?m)^(\s*)(%s) = ([^;=\n]+);$" % lhs,
                 lambda m: m.group(0) if m.group(2) in ptr16 else "%sG4R_SET16(%s, %s);" % m.groups(), bs)
     # Hex-Rays drops *(float *)/COERCE_* on cot_helper (fsqrt/fabs/fminf/fmaxf) into
-    # _DWORD/_QWORD or scalar int32_t/uint32_t locals, causing implicit float-to-int truncation.
+    # _DWORD/_QWORD or scalar/array int32_t/uint32_t locals, causing implicit float-to-int truncation.
     i32_vars = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"] in ("int32_t", "int")}
     u32_vars = {lv["name"] for lv in f["lvars"] if lv["name"] and lv["ctype"] in ("uint32_t", "unsigned int")}
-    bs = fix_float_helper_stores(bs, i32_vars, u32_vars)
+    int_arr_vars = {
+        lv["name"] for lv in f["lvars"]
+        if lv["name"] and split_decl(lv["ctype"])[1]
+        and split_decl(lv["ctype"])[0] in ("int32_t", "int", "uint32_t", "unsigned int")
+    }
+    bs = fix_float_helper_stores(bs, i32_vars, u32_vars, int_arr_vars)
+    # Hex-Rays emits unsigned `idx / 0xFFFFFFFC` for negative 4-byte stride subtraction (`ptr - idx`).
+    bs = re.sub(r"\b(\w+)\s*/\s*0xFFFFFFFC\b", r"-(int32_t)((\1) >> 2)", bs)
     out.extend(bs.split("\n"))
     out.append("}")
     for u in undef:
@@ -584,8 +591,8 @@ def _balanced_call_end(s, open_paren):
     return -1
 
 
-def fix_float_helper_stores(bs, i32_vars, u32_vars):
-    """Rewrite uncast fsqrt/fabs/fminf/fmaxf stores into _DWORD/_QWORD or int32/uint32 locals."""
+def fix_float_helper_stores(bs, i32_vars, u32_vars, int_arr_vars=None):
+    """Rewrite uncast fsqrt/fabs/fminf/fmaxf stores into _DWORD/_QWORD or int32/uint32 locals/arrays."""
     def _rewrite_deref(text, pat, dst_cast):
         out, pos = [], 0
         for m in pat.finditer(text):
@@ -601,6 +608,22 @@ def fix_float_helper_stores(bs, i32_vars, u32_vars):
 
     bs = _rewrite_deref(bs, re.compile(r"(?m)^([ \t]*)\*\(_DWORD \*\)([^\n=]+?) = (fsqrt|fabs|fminf|fmaxf)\("), "*(float *)")
     bs = _rewrite_deref(bs, re.compile(r"(?m)^([ \t]*)\*\(_QWORD \*\)([^\n=]+?) = (fabs|fmin|fmax|fsqrt)\("), "*(double *)")
+
+    if int_arr_vars:
+        arr_re = re.compile(r"(?m)^([ \t]*)(\w+)\[([^\n\]]+)\] = (fsqrt|fabs|fminf|fmaxf)\(")
+        out, pos = [], 0
+        for m in arr_re.finditer(bs):
+            if m.start() < pos:
+                continue
+            if m.group(2) not in int_arr_vars:
+                continue
+            if _balanced_call_end(bs, m.end() - 1) < 0:
+                continue
+            out.append(bs[pos:m.start()])
+            out.append("%s*(float *)&%s[%s] = %s(" % m.groups())
+            pos = m.end()
+        out.append(bs[pos:])
+        bs = "".join(out)
 
     if i32_vars or u32_vars:
         sc_re = re.compile(r"(?m)^([ \t]*)(\w+) = (fsqrt|fabs|fminf|fmaxf)\(")
