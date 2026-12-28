@@ -4329,7 +4329,7 @@ static void *g4_CAnimationGraph_SNode_ctor_d82e70(
 // Symbol:    _ZNK6glitch7collada18SAnimationAccessor16findKeyFrameNoExIhLi30EEEbiRKNS_3res6vectorIiEEfRiRf
 // Demangled: bool glitch::collada::SAnimationAccessor::findKeyFrameNoEx<unsigned char,30>(int,glitch::res::vector<int> const&,float,int &,float &)const
 // ============================================================================
-static bool g4_findKeyFrameNoEx_u8_d82f50(
+bool g4_findKeyFrameNoEx_u8_d82f50(
         int a1,
         int a2,
         uint32_t *a3,
@@ -4394,7 +4394,7 @@ static bool g4_findKeyFrameNoEx_u8_d82f50(
 // Symbol:    _ZNK6glitch7collada18SAnimationAccessor16findKeyFrameNoExItLi30EEEbiRKNS_3res6vectorIiEEfRiRf
 // Demangled: bool glitch::collada::SAnimationAccessor::findKeyFrameNoEx<unsigned short,30>(int,glitch::res::vector<int> const&,float,int &,float &)const
 // ============================================================================
-static bool g4_findKeyFrameNoEx_u16_d83080(
+bool g4_findKeyFrameNoEx_u16_d83080(
         int a1,
         int a2,
         uint32_t *a3,
@@ -4459,7 +4459,7 @@ static bool g4_findKeyFrameNoEx_u16_d83080(
 // Symbol:    _ZNK6glitch7collada18SAnimationAccessor16findKeyFrameNoExIiLi1000EEEbiRKNS_3res6vectorIiEEfRiRf
 // Demangled: bool glitch::collada::SAnimationAccessor::findKeyFrameNoEx<int,1000>(int,glitch::res::vector<int> const&,float,int &,float &)const
 // ============================================================================
-static bool g4_findKeyFrameNoEx_i32_d831b0(
+bool g4_findKeyFrameNoEx_i32_d831b0(
         int a1,
         int a2,
         uint32_t *a3,

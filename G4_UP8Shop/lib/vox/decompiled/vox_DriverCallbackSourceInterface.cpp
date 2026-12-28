@@ -2492,8 +2492,8 @@ void vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(vox::DriverCallb
       (float)vox::DriverCallbackSourceInterface::s_driverSampleRate);
     v13 = pow(
             (float)(1.0
-                  - (float)((float)((float)((float)((float)((*(const double *)&unk_20C2898) * 0.5) * v105) + 1.0)
-                                  * (float)((float)((float)((*(const double *)&unk_20C289C) * 0.5) * v114) + 1.0))
+                  - (float)((float)((float)((float)((float)((*(const float *)&unk_20C2898) * 0.5) * v105) + 1.0)
+                                  * (float)((float)((float)((*(const float *)&unk_20C289C) * 0.5) * v114) + 1.0))
                           * v50)),
             (*(const float *)unk_20C2894));
     vox::VoxFilter::setDistanceBandpass(
@@ -2503,8 +2503,8 @@ void vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(vox::DriverCallb
       (float)vox::DriverCallbackSourceInterface::s_driverSampleRate);
     v14 = pow(
             (float)(1.0
-                  - (float)((float)((float)((float)((float)((*(const double *)&unk_20C2898) * 0.5) * v103) + 1.0)
-                                  * (float)((float)((float)(0.5 * (*(const double *)&unk_20C289C)) * v114) + 1.0))
+                  - (float)((float)((float)((float)((float)((*(const float *)&unk_20C2898) * 0.5) * v103) + 1.0)
+                                  * (float)((float)((float)(0.5 * (*(const float *)&unk_20C289C)) * v114) + 1.0))
                           * v50)),
             (*(const float *)unk_20C2894));
     vox::VoxFilter::setDistanceBandpass(

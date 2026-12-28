@@ -11437,9 +11437,9 @@ int sub_8EC900(int a1, float a2, float a3, double a4)
   result = a1;
   v5 = *(float *)&a4 * *(float *)&a4;
   v6 = *((float *)&a4 + 1) * *((float *)&a4 + 1);
-  v7 = _mm_loadh_ps(&a4);
-  _mm_storel_ps((double *)(a1 + 52), v7);
-  _mm_storeh_ps((double *)(a1 + 60), v7);
+  *(float *)(a1 + 52) = a2;
+  *(float *)(a1 + 56) = a3;
+  memcpy((void *)(a1 + 60), &a4, 8);
   v8 = (float)((float)((float)(a3 * a3) + (float)(a2 * a2)) + v5) + v6;
   if ( v8 != 0.0 )
   {
@@ -11496,9 +11496,9 @@ int sub_8ECA00(int a1)
 int sub_8ECA10(int a1, int a2, int a3, double a4)
 {
   __m128 v4;
-  v4 = _mm_loadh_ps(&a4);
-  _mm_storel_ps((double *)(a1 + 12), v4);
-  _mm_storeh_ps((double *)(a1 + 20), v4);
+  *(int *)(a1 + 12) = a2;
+  *(int *)(a1 + 16) = a3;
+  memcpy((void *)(a1 + 20), &a4, 8);
   return a1;
 }
 

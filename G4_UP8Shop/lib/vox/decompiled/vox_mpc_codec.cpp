@@ -2127,7 +2127,7 @@ LABEL_15:
         v185 = a2[1];
         v33 = (v194[2] | (v194[1] << 8) | (*v194 << 16)) >> (((char)(uintptr_t)(v185)) & 31);
         v34 = (char *)mpc_table_HuffSCFI;
-        if ( mpc_table_HuffSCFI[0] > (uint16_t)v33 )
+        if ( *(const uint16_t *)mpc_table_HuffSCFI > (uint16_t)v33 )
         {
           do
             v34 += 4;
@@ -2143,7 +2143,7 @@ LABEL_15:
         v186 = a2[1];
         v35 = (v195[2] | (v195[1] << 8) | (*v195 << 16)) >> (((char)(uintptr_t)(v186)) & 31);
         v36 = (char *)mpc_table_HuffSCFI;
-        if ( mpc_table_HuffSCFI[0] > (uint16_t)v35 )
+        if ( *(const uint16_t *)mpc_table_HuffSCFI > (uint16_t)v35 )
         {
           do
             v36 += 4;

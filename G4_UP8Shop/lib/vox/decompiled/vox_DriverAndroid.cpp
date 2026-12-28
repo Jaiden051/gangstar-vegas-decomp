@@ -252,6 +252,8 @@ void vox::DriverAndroid::ResetAT()
 // Function: vox::DriverAndroid::DoCallbackOSL  (binary VA: 0x10559f0)
 // Original: vox::DriverAndroid::DoCallbackOSL
 // ----------------------------------------------------------------------------
+static uint32_t g4_osl_buf_slot = 0;
+
 size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
 {
   size_t result;
@@ -296,12 +298,13 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
   if ( *((uint32_t *)self + 56) != 0
     || (int)(result = *((uint32_t *)self + 57)) > 0
     && (result = VoxAllocInternal(
-                   result,
+                   2 * result,
                    0,
                    (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp"),
                    (int)(uintptr_t)("DoCallbackOSL"),
                    1069),
         *((uint32_t *)self + 56) = result,
+        g4_osl_buf_slot = 0,
         result != 0) )
   {
     (*(void (**)(uint32_t, int *))(**((uint32_t **)self + 55) + 8))(*((uint32_t *)self + 55), v24);
@@ -311,6 +314,8 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
     {
       do
       {
+        uint32_t slotBuf = *((uint32_t *)self + 56) + g4_osl_buf_slot * *((uint32_t *)self + 57);
+        g4_osl_buf_slot ^= 1u;
         v2 = *((uint32_t *)self + 57);
         v3 = v2 + 3;
         if ( v2 >= 0 )
@@ -319,7 +324,7 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
         v5 = v3 >> 2;
         if ( v4 == 0x4000 )
         {
-          vox::DriverCallbackInterface::FillBuffer(self, *((int16_t **)self + 56), v5);
+          vox::DriverCallbackInterface::FillBuffer(self, (int16_t *)(uintptr_t)slotBuf, v5);
         }
         else
         {
@@ -327,7 +332,7 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
           v22 = v6;
           if ( v6 > 0 )
             vox::DriverCallbackInterface::FillBuffer(self, (int16_t *)(*((uint32_t *)self + 49) + 32), v6);
-          v7 = *((uint32_t *)self + 56);
+          v7 = slotBuf;
           v21 = v7 + 4 * v5;
           if ( v7 < v21 )
           {
@@ -365,7 +370,7 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
         }
         result = (***((int (****)(uint32_t, uint32_t, uint32_t))self + 55))(
                    *((uint32_t *)self + 55),
-                   *((uint32_t *)self + 56),
+                   slotBuf,
                    *((uint32_t *)self + 57));
         ++v23;
       }
@@ -435,6 +440,7 @@ int vox::DriverAndroid::InitOSL(vox::DriverAndroid::Self *self)
   vox::DriverCallbackSourceInterface::SetDriverSampleRate((vox::DriverCallbackSourceInterface::Self *)&stru_AC44, c);
   vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod((vox::DriverCallbackSourceInterface::Self *)0x3CBE37DF, ca);
   *((uint32_t *)self + 56) = 0;
+  g4_osl_buf_slot = 0;
   *((uint32_t *)self + 57) = 4096;
   vox::DriverAndroid::m_externalSampleRate[0] = 44100;
   slCreateEngine((SLObjectItf *)((char *)self + 200), 0, 0, 0, 0, 0);

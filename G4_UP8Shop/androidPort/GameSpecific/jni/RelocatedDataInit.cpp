@@ -52949,8 +52949,15 @@ extern "C" {
   int g4_sp_counted_pda_36_destroy_ext(void *);
 }
 
+extern bool g4_findKeyFrameNoEx_u8_d82f50(int, int, uint32_t *, float, int *, float *);
+extern bool g4_findKeyFrameNoEx_u16_d83080(int, int, uint32_t *, float, int *, float *);
+extern bool g4_findKeyFrameNoEx_i32_d831b0(int, int, uint32_t *, float, int *, float *);
+
 static const void *lookup_manual_fn_target(uint32_t orig_va) {
   switch (orig_va) {
+    case 0xd82f50u: return reinterpret_cast<const void *>(&g4_findKeyFrameNoEx_u8_d82f50);
+    case 0xd83080u: return reinterpret_cast<const void *>(&g4_findKeyFrameNoEx_u16_d83080);
+    case 0xd831b0u: return reinterpret_cast<const void *>(&g4_findKeyFrameNoEx_i32_d831b0);
     case 0x4dc660u: return reinterpret_cast<const void *>(&g4_4dc660_send_message);  // SimplifiedPN::SendMessage
     case 0x1355bd0u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_32_destroy_ext);
     case 0x1355e50u: return reinterpret_cast<const void *>(&g4_sp_counted_pda_33_destroy_ext);

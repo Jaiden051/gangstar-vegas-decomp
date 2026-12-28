@@ -14592,7 +14592,9 @@ int32_t g4r_1aa6720(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t
     }
     goto LABEL_23;
   }
-  *(long double *)&v141 = -1.811840509522583002e4927;
+  LODWORD(v141) = -8388626;
+  DWORD1(v141) = -8388626;
+  DWORD2(v141) = -8388626;
   HIDWORD(v141) = -8388626;
   v118 = 0.0;
   v106 = 1.0;
