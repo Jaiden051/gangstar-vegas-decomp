@@ -8039,16 +8039,22 @@ LABEL_66:
                 || (v5 = 1, a1 != (uint32_t *)a2[574]) )
               {
 LABEL_31:
-                (*(void (**)(float *, uint32_t *))(*a2 + 52))(&v39, a2);
-                v31 = v39;
-                (*(void (**)(int *, int))(*a1 + 52))(&v40, (int)(uintptr_t)(a1));
-                sub_983E10(a1);
+                {
+                  float g4_pos2[3], g4_pos1[3];
+                  (*(void (**)(float *, uint32_t *))(*a2 + 52))(g4_pos2, a2);
+                  (*(void (**)(float *, uint32_t *))(*a1 + 52))(g4_pos1, a1);
+                  float g4_dx = g4_pos1[0] - g4_pos2[0];
+                  float g4_dy = g4_pos1[1] - g4_pos2[1];
+                  float g4_dz = g4_pos1[2] - g4_pos2[2];
+                  v27 = (g4_dx * g4_dx + g4_dy * g4_dy) + g4_dz * g4_dz;
+                }
+                v31 = (float)(int)sub_983E10(a1);
                 v16 = G4_VCALL<int>(a1, 428);
                 v17 = 1.0;
                 if ( sub_5B1A50(v16) )
                   v17 = 100.0;
                 v32 = (float)(int)sub_983E10(a1);
-                v18 = G4_VCALL<int>(a1, 428, 0);
+                v18 = G4_VCALL<int>(a1, 428);
                 v19 = 1.0;
                 if ( sub_5B1A50(v18) )
                   v19 = 100.0;
@@ -39487,7 +39493,7 @@ int sub_9283F0(uint32_t *a1, int64_t a2, char a3)
         {
           if ( *((uint8_t *)v3 + 1090) != 0 && *((uint8_t *)v3 + 3905) != 0 && v3[510] != 0 )
           {
-            sub_9C3A90(&v52);
+            sub_9C3A90((__m128 *)&v52, (int *)v3, COERCE_FLOAT(LODWORD(v34)));
             v39 = 0.0;
             v40 = 0.0;
             v41 = 0.0;

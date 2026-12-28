@@ -3846,7 +3846,7 @@ int32_t g4r_d607e0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g
         v48 = 4 * v43 + 3;
         G4C_d5c4a0(
           *(int ***)(a1[16] + v11),
-          __SPAIR64__(a3, (float)(v34 * v41) + v33),
+          __SPAIR64__(a3, G4R_WORD((float)(v34 * v41) + v33)),
           &v47);
         ++v43;
       }
@@ -3931,7 +3931,7 @@ LABEL_21:
       v24 = *(int ***)(a1[16] + 4 * v20++);
       G4C_d5c4a0(
         v24,
-        __SPAIR64__(a3, (float)(v41 * v23) + v35),
+        __SPAIR64__(a3, G4R_WORD((float)(v41 * v23) + v35)),
         &v47);
       ++v37;
     }
