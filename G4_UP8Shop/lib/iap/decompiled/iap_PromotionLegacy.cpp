@@ -913,11 +913,11 @@ int iap::PromotionLegacy::read(iap::PromotionLegacy::Self *self, const glwebtool
                   v17 = v61;
                 }
                 v17[1] = v18;
-                glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v97);
+                glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v97, (const glwebtools::JsonReader::Self *)v101);
                 v51 = v2;
                 while ( 1 )
                 {
-                  glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v98);
+                  glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v98, (const glwebtools::JsonReader::Self *)v101);
                   if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                                           (glwebtools::JsonReader::Iterator::Self *)v97,
                                           (const glwebtools::JsonReader::Iterator::Self *)v98) == 0 )

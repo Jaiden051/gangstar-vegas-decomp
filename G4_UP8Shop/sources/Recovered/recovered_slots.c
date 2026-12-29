@@ -91078,7 +91078,7 @@ int32_t g4r_120c940(uint32_t * g4p_a1, uint32_t g4p_a2, int32_t g4p_a3)
   a3 = g4p_a3;
   v230[0] = 0;
   v207 = *(_DWORD *)(a2 + 100);
-  result = G4C_11ade50(G4D_1b1b7d7, 0);
+  result = G4C_11ade50(a1, 0);
   v230[0] = result;
   if ( result != 0 )
     return result;
@@ -91098,7 +91098,7 @@ int32_t g4r_120c940(uint32_t * g4p_a1, uint32_t g4p_a2, int32_t g4p_a3)
     *((_DWORD *)v4 + 34828) = 0;
     *(unsigned __int32 *)((char *)(unsigned __int32 *)139316 + (_DWORD)v4) = v207;
     *((_DWORD *)v4 + 9) = v238;
-    v195 = G4D_1b1b7d7[7];
+    v195 = a1[7];
     v183 = (int)v4;
     v232[0] = 0;
     v5 = G4C_11b0660(G4R_WORD(v195), 1, 0, 1024, G4R_WORD(((uint8_t *)0x0ul)), G4R_WORD(v232));
@@ -91116,7 +91116,7 @@ int32_t g4r_120c940(uint32_t * g4p_a1, uint32_t g4p_a2, int32_t g4p_a3)
       v8 = 1024;
       while ( 2 )
       {
-        v193 = G4C_11ae5a0(G4D_1b1b7d7, &v5[v7], v8 - v7);
+        v193 = G4C_11ae5a0(a1, &v5[v7], v8 - v7);
         v9 = v7 + v193;
         while ( v215 < v9 )
         {

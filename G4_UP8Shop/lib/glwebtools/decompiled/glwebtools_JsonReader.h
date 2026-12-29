@@ -76,9 +76,9 @@
 // [0x13e0e30] (34 bytes) glwebtools::JsonReader::isArray(void)const
 // int glwebtools::JsonReader::isArray(glwebtools::JsonReader *this);
 // [0x13e0e60] (104 bytes) glwebtools::JsonReader::begin(void)const
-// glwebtools::JsonReader *glwebtools::JsonReader::begin(glwebtools::JsonReader *this);
+// glwebtools::JsonReader *glwebtools::JsonReader::begin(glwebtools::JsonReader *sret, const glwebtools::JsonReader *this);
 // [0x13e0ed0] (104 bytes) glwebtools::JsonReader::end(void)const
-// glwebtools::JsonReader *glwebtools::JsonReader::end(glwebtools::JsonReader *this);
+// glwebtools::JsonReader *glwebtools::JsonReader::end(glwebtools::JsonReader *sret, const glwebtools::JsonReader *this);
 // [0x13e0f40] (34 bytes) glwebtools::JsonReader::size(void)const
 // int glwebtools::JsonReader::size(glwebtools::JsonReader *this);
 // [0x13e0f70] (42 bytes) glwebtools::JsonReader::JsonReader(glwebtools::Json::Value const&)

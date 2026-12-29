@@ -1191,10 +1191,10 @@ int oi::ItemPriceArray::read(long double a1, oi::ItemPriceArray::Self *self, con
       *((uint32_t *)v33 + 2) = v32 + 24 * v28;
       *((uint32_t *)v33 + 3) = v32 + v27;
     }
-    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v35);
+    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v35, v30);
     while ( 1 )
     {
-      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v36);
+      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v36, v30);
       if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                               (glwebtools::JsonReader::Iterator::Self *)v35,
                               (const glwebtools::JsonReader::Iterator::Self *)v36) == 0 )
@@ -2681,10 +2681,10 @@ int oi::StoreOfflineItem::read(oi::StoreOfflineItem::Self *self, const glwebtool
         return -2147483646;
       glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v89, v62, "category");
       *((uint32_t *)v2 + 7) = glwebtools::JsonReader::size((glwebtools::JsonReader::Self *)v89);
-      glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v87);
+      glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v87, (const glwebtools::JsonReader::Self *)v89);
       while ( 1 )
       {
-        glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v88);
+        glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v88, (const glwebtools::JsonReader::Self *)v89);
         if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                                 (glwebtools::JsonReader::Iterator::Self *)v87,
                                 (const glwebtools::JsonReader::Iterator::Self *)v88) == 0 )
@@ -2964,10 +2964,10 @@ char * oi::StoreOfflineItemArray::read(oi::StoreOfflineItemArray::Self *self, co
       v2 = (oi::StoreOfflineItemArray::Self *)v29;
     }
     *((uint32_t *)v2 + 2) = v31;
-    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v34);
+    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v34, (const glwebtools::JsonReader::Self *)v36);
     while ( 1 )
     {
-      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v35);
+      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v35, (const glwebtools::JsonReader::Self *)v36);
       if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                               (glwebtools::JsonReader::Iterator::Self *)v34,
                               (const glwebtools::JsonReader::Iterator::Self *)v35) == 0 )
@@ -4321,10 +4321,10 @@ int oi::BillingMethodArray::read(oi::BillingMethodArray::Self *self, const glweb
       *((uint32_t *)v48 + 2) = v49 + 4 * ((v44 - v47) >> 2);
       *((uint32_t *)v48 + 3) = v43 + v49;
     }
-    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v68);
+    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v68, v45);
     while ( 1 )
     {
-      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v69);
+      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v69, v45);
       if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                               (glwebtools::JsonReader::Iterator::Self *)v68,
                               (const glwebtools::JsonReader::Iterator::Self *)v69) == 0 )

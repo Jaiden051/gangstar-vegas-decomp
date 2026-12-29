@@ -276,7 +276,7 @@
 // [0x5000e0] (13 bytes) sub_5000E0
 // int sub_5000E0(int a1);
 // [0x500100] (269 bytes) sub_500100
-// int sub_500100();
+// int sub_500100(uint32_t a1);
 // [0x500210] (2146 bytes) sub_500210
 // uint32_t *sub_500210(uint8_t *a1);
 // [0x500a80] (701 bytes) sub_500A80
@@ -780,7 +780,7 @@
 // [0x52c760] (2549 bytes) sub_52C760
 // int sub_52C760(uint32_t *a1, char *a2, int a3, char *a4, int a5, char *s, char *a7, int a8, char *a9);
 // [0x52d160] (1635 bytes) sub_52D160
-// void sub_52D160(int a1);
+// void sub_52D160(int a1, uint8_t *a2);
 // [0x52d7d0] (416 bytes) sub_52D7D0
 // int sub_52D7D0(int *a1, int a2);
 // [0x52d970] (645 bytes) sub_52D970

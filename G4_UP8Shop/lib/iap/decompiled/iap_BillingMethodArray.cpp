@@ -568,10 +568,10 @@ int iap::BillingMethodArray::read(long double a1, iap::BillingMethodArray::Self 
     *((uint32_t *)v47 + 2) = v49 + 108 * v43;
     *((uint32_t *)v47 + 3) = v44 + v49;
   }
-  glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v55);
+  glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v55, v46);
   while ( 1 )
   {
-    glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v56);
+    glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v56, v46);
     if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                             (glwebtools::JsonReader::Iterator::Self *)v55,
                             (const glwebtools::JsonReader::Iterator::Self *)v56) == 0 )

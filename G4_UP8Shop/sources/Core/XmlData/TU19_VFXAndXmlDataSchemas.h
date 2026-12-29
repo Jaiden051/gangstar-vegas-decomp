@@ -116,9 +116,9 @@
 // [0xa95ab0] (113 bytes) sub_A95AB0
 // void sub_A95AB0(int a1);
 // [0xa95b30] (86 bytes) sub_A95B30
-// int sub_A95B30();
+// int sub_A95B30(void *a1);
 // [0xa95b90] (114 bytes) sub_A95B90
-// int sub_A95B90(int a1);
+// int sub_A95B90(int a1, void *a2);
 // [0xa95c10] (189 bytes) sub_A95C10
 // int sub_A95C10(int a1, int a2, int a3);
 // [0xa95cd0] (65 bytes) sub_A95CD0
@@ -130,9 +130,9 @@
 // [0xa95e50] (214 bytes) sub_A95E50
 // int sub_A95E50(int a1, int a2, int a3);
 // [0xa95f30] (161 bytes) sub_A95F30
-// int sub_A95F30(int a1);
+// int sub_A95F30(int a1, int a2);
 // [0xa95fe0] (161 bytes) sub_A95FE0
-// int sub_A95FE0(int a1);
+// int sub_A95FE0(int a1, int a2);
 // [0xa96090] (693 bytes) sub_A96090
 // int sub_A96090(uint32_t *a1, int a2, int a3);
 // [0xa96350] (210 bytes) sub_A96350
@@ -140,9 +140,9 @@
 // [0xa96430] (516 bytes) sub_A96430
 // int sub_A96430(int a1, int a2, int a3);
 // [0xa96640] (138 bytes) sub_A96640
-// int sub_A96640(int a1);
+// int sub_A96640(int a1, void *a2);
 // [0xa966d0] (138 bytes) sub_A966D0
-// int sub_A966D0(int a1);
+// int sub_A966D0(int a1, void *a2);
 // [0xa96760] (96 bytes) sub_A96760
 // void sub_A96760(int a1, int a2);
 // [0xa967c0] (114 bytes) sub_A967C0
@@ -198,7 +198,7 @@
 // [0xa971c0] (258 bytes) sub_A971C0
 // uint32_t *sub_A971C0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5);
 // [0xa972d0] (145 bytes) sub_A972D0
-// int sub_A972D0();
+// int sub_A972D0(void *a1);
 // [0xa97370] (216 bytes) sub_A97370
 // int *sub_A97370(int *a1, int a2, int a3, int a4, int a5);
 // [0xa97450] (169 bytes) sub_A97450
@@ -316,11 +316,11 @@
 // [0xa9b710] (2734 bytes) sub_A9B710
 // int *sub_A9B710(int a1, int *a2, int a3);
 // [0xa9c1c0] (424 bytes) sub_A9C1C0
-// int sub_A9C1C0(int a1);
+// void sub_A9C1C0(void *a1, char **a2);
 // [0xa9c370] (440 bytes) sub_A9C370
-// int sub_A9C370(int a1);
+// void sub_A9C370(void *a1, int a2);
 // [0xa9c530] (792 bytes) sub_A9C530
-// long double sub_A9C530();
+// long double sub_A9C530(void *a1);
 // [0xa9c850] (1529 bytes) sub_A9C850
 // int sub_A9C850(int a1, float *a2);
 // [0xa9ce50] (1457 bytes) sub_A9CE50
@@ -446,19 +446,19 @@
 // [0xaa5270] (1082 bytes) sub_AA5270
 // int sub_AA5270(uint32_t *a1, int *a2);
 // [0xaa56b0] (114 bytes) sub_AA56B0
-// int sub_AA56B0(int a1);
+// int sub_AA56B0(int a1, void *a2);
 // [0xaa5730] (114 bytes) sub_AA5730
-// int sub_AA5730(int a1);
+// int sub_AA5730(int a1, void *a2);
 // [0xaa57b0] (211 bytes) sub_AA57B0
 // int sub_AA57B0(int a1);
 // [0xaa5890] (153 bytes) sub_AA5890
 // uint32_t *sub_AA5890(int a1);
 // [0xaa5ba0] (114 bytes) sub_AA5BA0
-// int sub_AA5BA0(int a1);
+// int sub_AA5BA0(int a1, void *a2);
 // [0xaa5c20] (114 bytes) sub_AA5C20
-// int sub_AA5C20(int a1);
+// int sub_AA5C20(int a1, void *a2);
 // [0xaa5ca0] (114 bytes) sub_AA5CA0
-// int sub_AA5CA0(int a1);
+// int sub_AA5CA0(int a1, void *a2);
 // [0xaa5f80] (278 bytes) sub_AA5F80
 // int (**sub_AA5F80(glf::debugger::Tweakable *a1))(int);
 // [0xaa60a0] (9 bytes) sub_AA60A0
@@ -1110,7 +1110,7 @@
 // [0xabb1f0] (934 bytes) sub_ABB1F0
 // int *sub_ABB1F0(int *a1, uint32_t *a2, int a3, int a4);
 // [0xabb5a0] (597 bytes) sub_ABB5A0
-// int sub_ABB5A0(int a1);
+// int sub_ABB5A0(int a1, void *a2);
 // [0xabb800] (1392 bytes) sub_ABB800
 // int sub_ABB800(int a1, char *s, char *a3, char *a4, char *a5);
 // [0xabbd70] (625 bytes) sub_ABBD70
@@ -1152,7 +1152,7 @@
 // [0xabe220] (122 bytes) sub_ABE220
 // bool sub_ABE220(int a1, const char **a2);
 // [0xabe2a0] (737 bytes) sub_ABE2A0
-// int sub_ABE2A0(uint32_t *a1);
+// int sub_ABE2A0(uint32_t *a1, void *a2);
 // [0xabe590] (1573 bytes) sub_ABE590
 // int sub_ABE590(int a1, char *s, char **a3, char **a4);
 // [0xabebc0] (759 bytes) sub_ABEBC0
@@ -1504,7 +1504,7 @@
 // [0xadc100] (1071 bytes) sub_ADC100
 // int sub_ADC100(int a1, char *a2, char *a3, char *a4);
 // [0xadc530] (2207 bytes) sub_ADC530
-// int sub_ADC530(int a1);
+// int sub_ADC530(int a1, void *a2);
 // [0xadcdd0] (3226 bytes) sub_ADCDD0
 // int sub_ADCDD0(int a1, int a2);
 // [0xadda70] (284 bytes) sub_ADDA70

@@ -2953,10 +2953,10 @@ unsigned int iap::AndroidBilling::RequestLimitsValidation::PrepareRequest(iap::A
               "headers");
             glwebtools::Json::Value::opAssign((glwebtools::Json::Value::Self *)v106, (const glwebtools::Json::Value::Self *)v107);
             glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v107);
-            glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v100);
+            glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v100, (const glwebtools::JsonReader::Self *)v106);
             while ( 1 )
             {
-              glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v101);
+              glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v101, (const glwebtools::JsonReader::Self *)v106);
               if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                                       (glwebtools::JsonReader::Iterator::Self *)v100,
                                       (const glwebtools::JsonReader::Iterator::Self *)v101) == 0 )
@@ -3023,13 +3023,13 @@ unsigned int iap::AndroidBilling::RequestLimitsValidation::PrepareRequest(iap::A
               "queryData");
             glwebtools::Json::Value::opAssign((glwebtools::Json::Value::Self *)v108, (const glwebtools::Json::Value::Self *)v109);
             glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v109);
-            glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v102);
+            glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v102, (const glwebtools::JsonReader::Self *)v108);
             glwebtools::JsonReader::Iterator::opAssign(
               (glwebtools::JsonReader::Iterator::Self *)v100,
               (const glwebtools::JsonReader::Iterator::Self *)v102);
             while ( 1 )
             {
-              glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v103);
+              glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v103, (const glwebtools::JsonReader::Self *)v108);
               if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                                       (glwebtools::JsonReader::Iterator::Self *)v100,
                                       (const glwebtools::JsonReader::Iterator::Self *)v103) == 0 )

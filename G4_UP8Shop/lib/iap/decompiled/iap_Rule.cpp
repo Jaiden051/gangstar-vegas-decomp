@@ -1042,10 +1042,10 @@ int iap::Rule::read(iap::Rule::Self *self, const glwebtools::JsonReader::Self *a
         v10 = v27;
       }
       v9[1] = v10;
-      glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v40);
+      glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v40, (const glwebtools::JsonReader::Self *)v42);
       while ( 1 )
       {
-        glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v41);
+        glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v41, (const glwebtools::JsonReader::Self *)v42);
         if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                                 (glwebtools::JsonReader::Iterator::Self *)v40,
                                 (const glwebtools::JsonReader::Iterator::Self *)v41) == 0 )

@@ -434,11 +434,11 @@ unsigned int iap::StoreItemLegacyArray::read(iap::StoreItemLegacyArray::Self *se
       while ( v3 != v4 );
     }
     *((uint32_t *)v36 + 2) = v34;
-    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v39);
+    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v39, (const glwebtools::JsonReader::Self *)v41);
     v6 = v36;
     while ( 1 )
     {
-      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v40);
+      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v40, (const glwebtools::JsonReader::Self *)v41);
       if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                               (glwebtools::JsonReader::Iterator::Self *)v39,
                               (const glwebtools::JsonReader::Iterator::Self *)v40) == 0 )

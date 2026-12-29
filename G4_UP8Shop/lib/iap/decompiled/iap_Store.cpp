@@ -2601,10 +2601,10 @@ int iap::Store::DownloadIcons(int a1, int a2, int a3)
     glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v22, (glwebtools::Json::Value::Self *)v21, "items");
     glwebtools::Json::Value::opAssign((glwebtools::Json::Value::Self *)v21, (const glwebtools::Json::Value::Self *)v22);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v22);
-    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v19);
+    glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v19, (const glwebtools::JsonReader::Self *)v21);
     while ( 1 )
     {
-      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v20);
+      glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v20, (const glwebtools::JsonReader::Self *)v21);
       if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                               (glwebtools::JsonReader::Iterator::Self *)v19,
                               (const glwebtools::JsonReader::Iterator::Self *)v20) == 0 )

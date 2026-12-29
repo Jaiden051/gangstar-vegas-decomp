@@ -311,14 +311,18 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
         if not tx:
             continue
         h = "%x" % o["ea"]
-        names = {tx, o.get("name") or tx}
+        is_str_lit = tx.startswith(('"', 'L"', 'u"', 'U"'))
+        names = {tx} if is_str_lit else {tx, o.get("name") or tx}
         names.discard("(null)")
         if not names:
             continue
         alts = set()
         for nm in names:
             alts |= {nm, nm.lstrip("._"), nm.lstrip("."), nm[1:] if nm.startswith("_") else nm}
+        alts -= protect
         alts.discard("")
+        if not alts:
+            continue
         esc = "(?:" + "|".join(re.escape(a) for a in sorted(alts, key=len, reverse=True)) + ")"
         kind = o["kind"]
         if o.get("const"):  # a plain number that happens to equal an image address

@@ -15,7 +15,7 @@ uint32_t * iap::PairedStringMapReader::Construct(uint32_t *a1, int a2)
 // Function: iap::PairedStringMapReader::read  (binary VA: 0x1536bc0)
 // Original: iap::PairedStringMapReader::read
 // ----------------------------------------------------------------------------
-int iap::PairedStringMapReader::read(iap::PairedStringMapReader::Self *self)
+int iap::PairedStringMapReader::read(iap::PairedStringMapReader::Self *self, const glwebtools::JsonReader::Self *a2)
 {
   size_t v1;
   size_t v2;
@@ -299,10 +299,10 @@ int iap::PairedStringMapReader::read(iap::PairedStringMapReader::Self *self)
 
   v168[6] = (uint32_t)(uintptr_t)(&self);
   v133 = self;
-  glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v166);
+  glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v166, a2);
   while ( 1 )
   {
-    glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v167);
+    glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v167, a2);
     if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                             (glwebtools::JsonReader::Iterator::Self *)v166,
                             (const glwebtools::JsonReader::Iterator::Self *)v167) == 0 )

@@ -290,10 +290,10 @@ int glwebtools::SecureString::read(glwebtools::Codec::Self **self, const glwebto
       if ( (unsigned int)glwebtools::JsonReader::size((glwebtools::JsonReader::Self *)v22) <= 2 )
       {
         v10 = v4;
-        glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v20);
+        glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v20, (const glwebtools::JsonReader::Self *)v22);
         while ( 1 )
         {
-          glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v21);
+          glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v21, (const glwebtools::JsonReader::Self *)v22);
           if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                                   (glwebtools::JsonReader::Iterator::Self *)v20,
                                   (const glwebtools::JsonReader::Iterator::Self *)v21) == 0 )

@@ -10839,12 +10839,12 @@ int32_t g4r_568140(int32_t g4p_a1, uint32_t * * g4p_a2, char * * g4p_a3, char * 
   a3 = g4p_a3;
   a4 = g4p_a4;
   a5 = g4p_a5;
-  v84 = G4D_1b1b7d7;
+  v84 = &a1;
   v47 = a2;
   v46 = a3;
   format = a4;
   v44 = a5;
-  v43 = G4D_1b1b7d7;
+  v43 = a1;
   G4C_193a910((_DWORD *)&g4x0_2 + 1, G4D_1b96460, (__int32)&g4x0);
   v5 = G4C_54a7c0();
   v6 = G4C_4fafa0((int)v5);

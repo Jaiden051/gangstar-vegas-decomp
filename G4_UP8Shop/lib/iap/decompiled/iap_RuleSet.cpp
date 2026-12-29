@@ -884,9 +884,9 @@ int iap::RuleSet::read(iap::RuleSet::Self *self, const glwebtools::JsonReader::S
   v49[4] = (uint32_t)(uintptr_t)(v49 + 1);
   v49[2] = 0;
   v49[5] = 0;
-  glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v75);
+  glwebtools::JsonReader::begin((glwebtools::JsonReader::Self *)v75, (const glwebtools::JsonReader::Self *)v80);
 LABEL_10:
-  glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v76);
+  glwebtools::JsonReader::end((glwebtools::JsonReader::Self *)v76, (const glwebtools::JsonReader::Self *)v80);
   if ( (uint8_t)glwebtools::JsonReader::Iterator::opNe(
                           (glwebtools::JsonReader::Iterator::Self *)v75,
                           (const glwebtools::JsonReader::Iterator::Self *)v76) == 0 )

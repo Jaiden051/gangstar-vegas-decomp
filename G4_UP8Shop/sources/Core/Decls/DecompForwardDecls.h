@@ -32821,8 +32821,8 @@ namespace glwebtools {
     int read(long double a1, glwebtools::JsonReader::Self *self, glwebtools::CustomArgument::Self *a3);
     int isObject(glwebtools::JsonReader::Self *self);
     int isArray(glwebtools::JsonReader::Self *self);
-    glwebtools::JsonReader::Self * begin(glwebtools::JsonReader::Self *self);
-    glwebtools::JsonReader::Self * end(glwebtools::JsonReader::Self *self);
+    glwebtools::JsonReader::Self * begin(glwebtools::JsonReader::Self *self, const glwebtools::JsonReader::Self *a2);
+    glwebtools::JsonReader::Self * end(glwebtools::JsonReader::Self *self, const glwebtools::JsonReader::Self *a2);
     int size(glwebtools::JsonReader::Self *self);
     glwebtools::JsonReader::Self * Construct(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2);
     glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, glwebtools::Json::Value::Self *a2, unsigned int a3);
@@ -45738,7 +45738,7 @@ namespace iap {
   } // namespace ItemManager
   namespace PairedStringMapReader {
     uint32_t * Construct(uint32_t *a1, int a2);
-    int read(iap::PairedStringMapReader::Self *self);
+    int read(iap::PairedStringMapReader::Self *self, const glwebtools::JsonReader::Self *a2);
   } // namespace PairedStringMapReader
   namespace PairedStringMapWriter {
     uint32_t * Construct(uint32_t *a1, int a2);
@@ -49800,13 +49800,13 @@ int sub_AA45C0(int a1, uint32_t *a2, char *s, int a4);
 int sub_AA47E0(int a1, Json::Value::Self *a2, int a3);
 int sub_AA4F60(int a1, char *s, int a3, int a4, int a5, int a6);
 int sub_AA5270(uint32_t *a1, int *a2);
-int sub_AA56B0(int a1);
-int sub_AA5730(int a1);
+int sub_AA56B0(int a1, void *a2);
+int sub_AA5730(int a1, void *a2);
 int sub_AA57B0(int a1);
 uint32_t * sub_AA5890(int a1);
-int sub_AA5BA0(int a1);
-int sub_AA5C20(int a1);
-int sub_AA5CA0(int a1);
+int sub_AA5BA0(int a1, void *a2);
+int sub_AA5C20(int a1, void *a2);
+int sub_AA5CA0(int a1, void *a2);
 void sub_AA60A0();
 void sub_AA60B0();
 void sub_AA60C0();
@@ -49895,7 +49895,7 @@ void * sub_ABD510(char **a1);
 long double sub_ABD790(char **a1);
 int sub_ABDA00(char **a1);
 int sub_ABDC70(char **a1);
-int sub_ABE2A0(uint32_t *a1);
+int sub_ABE2A0(uint32_t *a1, void *a2);
 int sub_ABE590(int a1, char *s, char **a3, char **a4);
 int sub_ABEBC0(uint32_t *a1);
 int sub_ABEEC0(int a1, char *a2);
@@ -49914,7 +49914,7 @@ int sub_AD25E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
 unsigned int sub_AD3410(int a1, unsigned int *a2, unsigned int a3);
 unsigned int sub_AD3610(int a1, unsigned int *a2, unsigned int a3);
 int sub_ADB680(int a1);
-int sub_ADC530(int a1);
+int sub_ADC530(int a1, void *a2);
 int sub_ADCDD0(int a1, int a2);
 int sub_4EE360();
 int sub_4EE460(int a1);
@@ -50047,7 +50047,7 @@ int * sub_500020(int *a1);
 uint32_t * sub_500050(uint32_t *a1, int a2, int a3);
 int sub_5000D0(int a1);
 int sub_5000E0(int a1);
-int sub_500100();
+int sub_500100(uint32_t a1);
 uint32_t * sub_500210(uint8_t *a1);
 void sub_500A80(int a1, char a2);
 int sub_500D40(int a1);
@@ -50258,7 +50258,7 @@ int sub_52BD30(uint32_t *a1, char a2);
 gaia::Gaia::Self * sub_52C280(gaia::Gaia::Self *a1);
 uint32_t * sub_52C3B0(uint32_t *a1);
 int sub_52C760(uint32_t *a1, char *a2, int a3, char *a4, int a5, char *s, char *a7, int a8, char *a9);
-void sub_52D160(int a1);
+void sub_52D160(int a1, uint8_t *a2);
 int sub_52D7D0(int *a1, int a2);
 int sub_52D970(int a1);
 int sub_52DC00(int a1);
@@ -50539,20 +50539,20 @@ int sub_A959B0(int a1, glf::Self *a2);
 int sub_A95A30(int a1, char *s);
 int sub_A95A70(int a1, char *s);
 void sub_A95AB0(int a1);
-int sub_A95B30();
-int sub_A95B90(int a1);
+int sub_A95B30(void *a1);
+int sub_A95B90(int a1, void *a2);
 int sub_A95C10(int a1, int a2, int a3);
 long double sub_A95CD0(int a1);
 int sub_A95D20(int a1);
 int sub_A95D60(int a1, int a2, int a3);
 int sub_A95E50(int a1, int a2, int a3);
-int sub_A95F30(int a1);
-int sub_A95FE0(int a1);
+int sub_A95F30(int a1, int a2);
+int sub_A95FE0(int a1, int a2);
 int sub_A96090(uint32_t *a1, int a2, int a3);
 int sub_A96350(int a1, int a2);
 int sub_A96430(int a1, int a2, int a3);
-int sub_A96640(int a1);
-int sub_A966D0(int a1);
+int sub_A96640(int a1, void *a2);
+int sub_A966D0(int a1, void *a2);
 void sub_A96760(int a1, int a2);
 int sub_A967C0(int a1, char *s);
 int sub_A96840(int a1, int a2);
@@ -50580,7 +50580,7 @@ int * sub_A96F60(int *a1, int a2, int a3, int a4, int *a5);
 int * sub_A97020(int *a1, int a2, int a3, int a4, int *a5);
 int * sub_A970E0(int *a1, int a2, int a3, int a4, uint32_t *a5);
 uint32_t * sub_A971C0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5);
-int sub_A972D0();
+int sub_A972D0(void *a1);
 int * sub_A97370(int *a1, int a2, int a3, int a4, int a5);
 uint32_t * sub_A97450(uint32_t *result, uint32_t *a2);
 void sub_A97500(int a1, uint32_t *a2);
@@ -50638,9 +50638,9 @@ void sub_A9B1F0(glf::debugger::Tweakable::Self *a1);
 bool sub_A9B2F0(int a1, unsigned int a2);
 int sub_A9B570(const char **a1, unsigned int a2);
 int * sub_A9B710(int a1, int *a2, int a3);
-int sub_A9C1C0(int a1);
-int sub_A9C370(int a1);
-long double sub_A9C530();
+void sub_A9C1C0(void *a1, char **a2);
+void sub_A9C370(void *a1, int a2);
+long double sub_A9C530(void *a1);
 int sub_A9C850(int a1, float *a2);
 int sub_A9CE50(int a1, float *a2);
 int sub_A9D410(int a1, float *a2);
@@ -50920,7 +50920,7 @@ int sub_ABA8C0(int a1, int a2);
 int sub_ABAAE0(int a1);
 void sub_ABADF0(int a1, char *a2, char *s, ...);
 int * sub_ABB1F0(int *a1, uint32_t *a2, int a3, int a4);
-int sub_ABB5A0(int a1);
+int sub_ABB5A0(int a1, void *a2);
 int sub_ABB800(int a1, char *s, char *a3, char *a4, char *a5);
 int sub_ABBD70(int a1, uint32_t *a2);
 int sub_ABBFF0(int a1, uint32_t *a2);
@@ -76223,7 +76223,7 @@ int sub_1345200(...);
 int sub_1346AE0(...);
 int sub_134A180(...);
 int sub_134B650(...);
-int sub_134C470(...);
+int sub_134C470(int a1);
 void sub_134C4CC();
 int sub_134C510(...);
 void sub_134C56D();
@@ -85611,7 +85611,7 @@ namespace hkUnionFind {
 }
 namespace iap { namespace PairedStringMapReader {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return iap::PairedStringMapReader::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2> inline int read(A1 a1, A2) { return iap::PairedStringMapReader::read(g4_arg_cast<iap::PairedStringMapReader::Self *>(a1)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::PairedStringMapReader::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> inline int read(A1 a1, A2 a2) { return iap::PairedStringMapReader::read(g4_arg_cast<iap::PairedStringMapReader::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Self *>(a2)); }
 } }
 namespace iap { namespace TransactionInfoExtended {
   template <typename A1> inline iap::TransactionInfoExtended::Self * ToString(A1 a1) { return iap::TransactionInfoExtended::ToString(g4_arg_cast<iap::TransactionInfoExtended::Self *>(a1), g4_arg_cast<int>(0)); }
@@ -86591,7 +86591,6 @@ namespace glwebtools { namespace Json { namespace ValueIterator {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value && g4_can_pass<A2, const glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline glwebtools::Json::ValueIterator::Self * opAssign(A1 a1, A2 a2) { return glwebtools::Json::ValueIterator::opAssign(g4_arg_cast<glwebtools::Json::ValueIterator::Self *>(a1), g4_arg_cast<const glwebtools::Json::ValueIterator::Self *>(a2)); }
 } } }
 namespace glwebtools { namespace JsonReader {
-  template <typename A1, typename A2, typename A3, typename A4> inline glwebtools::JsonReader::Self * begin(A1 a1, A2, A3, A4) { return glwebtools::JsonReader::begin(g4_arg_cast<glwebtools::JsonReader::Self *>(a1)); }
   template <typename A1, typename A2, typename A3> inline int isBool(A1 a1, A2, A3) { return glwebtools::JsonReader::isBool(g4_arg_cast<glwebtools::JsonReader::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline glwebtools::JsonReader::Self * opIndex(A1 a1, A2 a2, A3 a3, A4, A5) { return glwebtools::JsonReader::opIndex(g4_arg_cast<glwebtools::JsonReader::Self *>(a1), g4_arg_cast<glwebtools::Json::Value::Self *>(a2), g4_arg_cast<unsigned int>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, unsigned int *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::JSONValue::Self *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, bool *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, int *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, uint16_t *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, int16_t *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::JSONObject::Self *>::value)), int>::type = 0> inline int read(A1 a1, A2 a2) { return glwebtools::JsonReader::read(g4_arg_cast<glwebtools::JsonReader::Self *>(a1), g4_arg_cast<unsigned int *>(a2)); }
@@ -100825,8 +100824,6 @@ namespace glotv3 { namespace AsyncHTTPClient {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int8_t **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int AsyncRequest(A1 a1, A2 a2, A3 a3, A4 a4) { return glotv3::AsyncHTTPClient::AsyncRequest(g4_arg_cast<int>(a1), g4_arg_cast<int8_t **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 } }
 namespace glotv3 { namespace Event {
-  template <typename A1> inline glotv3::Event::Self * getGameVersion(A1 a1) { return glotv3::Event::getGameVersion(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1> inline uint32_t * getKeyPair(A1 a1) { return glotv3::Event::getKeyPair(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<char **>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline long double getKeyPairAsDouble(A1 a1, A2 a2) { return glotv3::Event::getKeyPairAsDouble(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline int getKeyPairAsUInt(A1 a1, A2 a2) { return glotv3::Event::getKeyPairAsUInt(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value)), int>::type = 0> inline bool hasKeyPair(A1 a1, A2 a2) { return glotv3::Event::hasKeyPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2)); }
@@ -105330,7 +105327,6 @@ namespace g4_std { namespace Rb_tree_video_CMaterial_pair_vid_63f8de {
 
 // [Batch 47] Targeted adapters
 inline void sub_134E700() { ::sub_134E700(0); }
-inline uint32_t * sub_1358000() { return ::sub_1358000(0); }
 template <typename A1> inline int sub_A44880(A1 a1) { return ::sub_A44880(g4_arg_cast<int>(a1), 0); }
 template <typename A1, typename... Rest, typename std::enable_if<!g4_can_pass<A1, uint32_t *>::value, int>::type = 0>
 inline int sub_533730(A1 a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7, int a8, int a9, char *s, int a11, int a12, int a13, unsigned int a14, int a15, int a16, int a17) {
