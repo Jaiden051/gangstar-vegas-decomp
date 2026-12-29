@@ -1,6 +1,7 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "VoxLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
@@ -41188,8 +41189,7 @@ int sub_774790(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_774840(glf::TaskThreadImpl::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059F98);
-  glf::TaskThreadImpl::Destroy(a1);
+  reinterpret_cast<SpawnZoneTaskThread *>(a1)->SpawnZoneTaskThread::~SpawnZoneTaskThread();
 }
 
 // ----------------------------------------------------------------------------
@@ -41198,8 +41198,7 @@ void sub_774840(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_774870(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A088);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU09 *>(a1)->CGameTaskTU09::~CGameTaskTU09();
 }
 
 // ----------------------------------------------------------------------------
@@ -41250,8 +41249,7 @@ int sub_774920(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 void sub_774960(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A088);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU09 *>(a1)->CGameTaskTU09::~CGameTaskTU09();
   glf::Task::opDelete(a1);
 }
 
@@ -41261,8 +41259,7 @@ void sub_774960(glf::Task::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_7749A0(glf::TaskThreadImpl::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059F98);
-  glf::TaskThreadImpl::Destroy(a1);
+  reinterpret_cast<SpawnZoneTaskThread *>(a1)->SpawnZoneTaskThread::~SpawnZoneTaskThread();
   opDelete(a1);
 }
 
@@ -41501,7 +41498,8 @@ void sub_775280(int a1, glf::TaskCondition::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_7753B0(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7753b0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_Spawn *>(a1)->glf::TaskHandlerImpl_Spawn::~TaskHandlerImpl_Spawn();
+  opDelete(a1);
 }
 
 
@@ -41513,50 +41511,7 @@ void sub_7753B0(uint32_t *a1)
 // ============================================================================
 int (**sub_775500(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A008);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D6420;
-    if ( dword_20D6420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D6430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20D6420;
-      if ( dword_20D6420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D6420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D6430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D6420;
-    if ( dword_20D6420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D6430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20D6420;
-      if ( dword_20D6420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D6420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D6430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_SpawnBase *>(a1)->glf::TaskHandlerImpl_SpawnBase::~TaskHandlerImpl_SpawnBase();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 
@@ -41568,50 +41523,7 @@ int (**sub_775500(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_775650(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A008);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D6420;
-    if ( dword_20D6420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D6430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20D6420;
-      if ( dword_20D6420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D6420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D6430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D6420;
-    if ( dword_20D6420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D6430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20D6420;
-      if ( dword_20D6420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D6420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D6430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_Spawn *>(a1)->glf::TaskHandlerImpl_Spawn::~TaskHandlerImpl_Spawn();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 // ----------------------------------------------------------------------------
@@ -41620,7 +41532,8 @@ int (**sub_775650(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7757A0(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7757a0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_SpawnBase *>(a1)->glf::TaskHandlerImpl_SpawnBase::~TaskHandlerImpl_SpawnBase();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------

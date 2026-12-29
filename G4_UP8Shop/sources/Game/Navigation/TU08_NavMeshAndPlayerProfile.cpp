@@ -1,5 +1,6 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
@@ -22198,9 +22199,7 @@ uint32_t * sub_70A0B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_70A0E0(glf::MemoryStream::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059028);
-  glf::FileStreamImpl::Destroy((glf::MemoryStream::Self *)((char *)a1 + 40));
-  glf::MemoryStream::Destroy(a1);
+  reinterpret_cast<CBufferedFileMemoryStream *>(a1)->CBufferedFileMemoryStream::~CBufferedFileMemoryStream();
 }
 
 // ----------------------------------------------------------------------------
@@ -22398,9 +22397,7 @@ void sub_70A5C0(void **a1)
 // ----------------------------------------------------------------------------
 void sub_70A620(glf::MemoryStream::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059028);
-  glf::FileStreamImpl::Destroy((glf::MemoryStream::Self *)((char *)a1 + 40));
-  glf::MemoryStream::Destroy(a1);
+  reinterpret_cast<CBufferedFileMemoryStream *>(a1)->CBufferedFileMemoryStream::~CBufferedFileMemoryStream();
   opDelete(a1);
 }
 

@@ -15800,7 +15800,7 @@ uint32_t * sub_8187E0(uint32_t *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 uint32_t * sub_818810(uint32_t *a1)
 {
-  reinterpret_cast<IGraphicHUD *>(a1)->~IGraphicHUD();
+  reinterpret_cast<IGraphicHUD *>(a1)->IGraphicHUD::~IGraphicHUD();
   return a1;
 }
 
@@ -16067,7 +16067,7 @@ void sub_818AD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_818B00(uint32_t *a1)
 {
-  reinterpret_cast<IGraphicHUD *>(a1)->~IGraphicHUD();
+  reinterpret_cast<IGraphicHUD *>(a1)->IGraphicHUD::~IGraphicHUD();
   opDelete(a1);
 }
 

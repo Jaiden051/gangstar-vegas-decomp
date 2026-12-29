@@ -1536,7 +1536,7 @@ uint32_t * sub_AA6B00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AA6B40(int a1)
 {
-  reinterpret_cast<FileListingTweaker *>(static_cast<uintptr_t>(a1))->~FileListingTweaker();
+  reinterpret_cast<FileListingTweaker *>(static_cast<uintptr_t>(a1))->FileListingTweaker::~FileListingTweaker();
   return 0;
 }
 

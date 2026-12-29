@@ -2,6 +2,7 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "TinyXmlLegacyDecls.h"
@@ -10134,74 +10135,7 @@ int sub_B75290(long double a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_B757A0(glf::App::Self *a1)
 {
-  volatile int32_t *v1;
-  volatile int32_t *v2;
-  glf::App::Self *v3;
-  glf::App::Self *v4;
-  glf::App::Self *v5;
-  glf::App::Self *v6;
-  glf::App::Self *v7;
-  glf::App::Self *v8;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA08);
-  sub_A6BCF0();
-  v1 = *((volatile int32_t **)a1 + 208);
-  *((uint32_t *)a1 + 208) = 0;
-  if ( v1 != nullptr && __sync_fetch_and_add(v1 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v1, 8);
-    G4_VCALL<void>(v1, 4);
-  }
-  g4_std::string::Destroy((char *)a1 + 1056);
-  g4_std::string::Destroy((char *)a1 + 1052);
-  glf::Mutex::Destroy((glf::App::Self *)((char *)a1 + 1044));
-  gameswf::CharacterHandle::Destroy((glf::App::Self *)((char *)a1 + 1008));
-  g4_std::string::Destroy((char *)a1 + 916);
-  g4_std::string::Destroy((char *)a1 + 908);
-  v2 = *((volatile int32_t **)a1 + 208);
-  if ( v2 != nullptr && __sync_fetch_and_add(v2 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v2, 8);
-    G4_VCALL<void>(v2, 4);
-  }
-  v3 = *((glf::App::Self **)a1 + 206);
-  if ( v3 != (glf::App::Self *)((char *)a1 + 824) )
-  {
-    while ( 1 )
-    {
-      v4 = *(glf::App::Self **)v3;
-      sub_4EB870((int)(uintptr_t)(v3));
-      if ( v4 == (glf::App::Self *)((char *)a1 + 824) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = *((glf::App::Self **)a1 + 204);
-  if ( v5 != (glf::App::Self *)((char *)a1 + 816) )
-  {
-    while ( 1 )
-    {
-      v6 = *(glf::App::Self **)v5;
-      sub_4EB870((int)(uintptr_t)(v5));
-      if ( v6 == (glf::App::Self *)((char *)a1 + 816) )
-        break;
-      v5 = v6;
-    }
-  }
-  v7 = *((glf::App::Self **)a1 + 202);
-  if ( v7 != (glf::App::Self *)((char *)a1 + 808) )
-  {
-    while ( 1 )
-    {
-      v8 = *(glf::App::Self **)v7;
-      sub_4EB870((int)(uintptr_t)(v7));
-      if ( v8 == (glf::App::Self *)((char *)a1 + 808) )
-        break;
-      v7 = v8;
-    }
-  }
-  g4_std::string::Destroy((char *)a1 + 800);
-  glf::App::Destroy(a1);
+  reinterpret_cast<Application *>(a1)->Application::~Application();
 }
 
 // ----------------------------------------------------------------------------
@@ -10210,7 +10144,7 @@ void sub_B757A0(glf::App::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_B75920(glf::App::Self *a1)
 {
-  sub_B757A0(a1);
+  reinterpret_cast<Application *>(a1)->Application::~Application();
   opDelete(a1);
 }
 
@@ -39068,7 +39002,8 @@ void ( **sub_BC1B10(uint32_t *a1))()
 // ----------------------------------------------------------------------------
 uint32_t * sub_BC1B60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  using _T = glf::task_detail::TRunnable<PhysicsUpdateTaskFunctor>;
+  reinterpret_cast<_T *>(a1)->_T::~_T();
   return a1;
 }
 
@@ -39722,7 +39657,8 @@ void sub_BC2400(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BC2430(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  using _T = glf::task_detail::TRunnable<PhysicsUpdateTaskFunctor>;
+  reinterpret_cast<_T *>(a1)->_T::~_T();
   opDelete(a1);
 }
 
@@ -40090,8 +40026,7 @@ int sub_BC2A60(int a1)
 // ----------------------------------------------------------------------------
 void sub_BC2B30(glf::TaskThreadImpl::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B090);
-  glf::TaskThreadImpl::Destroy(a1);
+  reinterpret_cast<TU20TaskThreadA *>(a1)->TU20TaskThreadA::~TU20TaskThreadA();
 }
 
 // ----------------------------------------------------------------------------
@@ -40100,8 +40035,7 @@ void sub_BC2B30(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BC2B60(glf::TaskThreadImpl::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B0A8);
-  glf::TaskThreadImpl::Destroy(a1);
+  reinterpret_cast<TU20TaskThreadB *>(a1)->TU20TaskThreadB::~TU20TaskThreadB();
 }
 
 // ----------------------------------------------------------------------------
@@ -40110,8 +40044,7 @@ void sub_BC2B60(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BC2B90(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B158);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU20 *>(a1)->CGameTaskTU20::~CGameTaskTU20();
 }
 
 // ----------------------------------------------------------------------------
@@ -47253,8 +47186,7 @@ void sub_BCFAA0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_BCFB40(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B158);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU20 *>(a1)->CGameTaskTU20::~CGameTaskTU20();
   glf::Task::opDelete(a1);
 }
 
@@ -47274,8 +47206,7 @@ void sub_BCFB80(std::exception *a1)
 // ----------------------------------------------------------------------------
 void sub_BCFBC0(glf::TaskThreadImpl::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B090);
-  glf::TaskThreadImpl::Destroy(a1);
+  reinterpret_cast<TU20TaskThreadA *>(a1)->TU20TaskThreadA::~TU20TaskThreadA();
   opDelete(a1);
 }
 
@@ -47285,8 +47216,7 @@ void sub_BCFBC0(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BCFC00(glf::TaskThreadImpl::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B0A8);
-  glf::TaskThreadImpl::Destroy(a1);
+  reinterpret_cast<TU20TaskThreadB *>(a1)->TU20TaskThreadB::~TU20TaskThreadB();
   opDelete(a1);
 }
 
@@ -47472,50 +47402,7 @@ void sub_BD02F0(int a1, glf::TaskCondition::Self *a2)
 // ============================================================================
 int (**sub_BD0420(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B028);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_AppQuitBase *>(a1)->glf::TaskHandlerImpl_AppQuitBase::~TaskHandlerImpl_AppQuitBase();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 // ----------------------------------------------------------------------------
@@ -47524,7 +47411,8 @@ int (**sub_BD0420(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_BD0570(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd0570)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_AppQuitBase *>(a1)->glf::TaskHandlerImpl_AppQuitBase::~TaskHandlerImpl_AppQuitBase();
+  opDelete(a1);
 }
 
 
@@ -47536,50 +47424,7 @@ void sub_BD0570(uint32_t *a1)
 // ============================================================================
 int (**sub_BD06C0(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B028);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5400;
-    if ( dword_20D5400 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5410, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20D5400;
-      if ( dword_20D5400 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5400 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5410 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_AppQuit *>(a1)->glf::TaskHandlerImpl_AppQuit::~TaskHandlerImpl_AppQuit();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 // ----------------------------------------------------------------------------
@@ -47588,7 +47433,8 @@ int (**sub_BD06C0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_BD0810(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd0810)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_AppQuit *>(a1)->glf::TaskHandlerImpl_AppQuit::~TaskHandlerImpl_AppQuit();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -47642,7 +47488,8 @@ void sub_BD0CE0(int a1, glf::TaskCondition::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_BD0E10(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd0e10)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20B *>(a1)->glf::TaskHandlerImpl_TU20B::~TaskHandlerImpl_TU20B();
+  opDelete(a1);
 }
 
 
@@ -47654,50 +47501,7 @@ void sub_BD0E10(uint32_t *a1)
 // ============================================================================
 int (**sub_BD0F60(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B0C8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v2);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v3);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20B *>(a1)->glf::TaskHandlerImpl_TU20B::~TaskHandlerImpl_TU20B();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 
@@ -47709,50 +47513,7 @@ int (**sub_BD0F60(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_BD10B0(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206B0C8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v2);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-    if ( dword_20DE3D0 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20DE3E0, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20DE3D0;
-      if ( dword_20DE3D0 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20DE3D0 = (int)(uintptr_t)(v3);
-      }
-      dword_20DE3E0 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20BBase *>(a1)->glf::TaskHandlerImpl_TU20BBase::~TaskHandlerImpl_TU20BBase();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 // ----------------------------------------------------------------------------
@@ -47989,7 +47750,8 @@ void sub_BD1200(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BD1620(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd1620)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20BBase *>(a1)->glf::TaskHandlerImpl_TU20BBase::~TaskHandlerImpl_TU20BBase();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -48217,50 +47979,7 @@ LABEL_12:
 // ============================================================================
 int (**sub_BD1DE0(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AFA8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20ABase *>(a1)->glf::TaskHandlerImpl_TU20ABase::~TaskHandlerImpl_TU20ABase();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 
@@ -48272,50 +47991,7 @@ int (**sub_BD1DE0(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_BD1F30(uint32_t *a1))(int)
 {
-  glf::TaskCondition::Self *v1;
-  glf::TaskManager::Self *v2;
-  glf::TaskManager::Self *v3;
-  glf::TaskManager::Self *v5;
-  glf::TaskManager::Self *v6;
-
-  v1 = (glf::TaskCondition::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AFA8);
-  if ( v1 != nullptr )
-  {
-    v2 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v5));
-      v2 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v2 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v2);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v2);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskManager::RemoveTaskCondition(v2, v1);
-    v3 = (glf::TaskManager::Self *)dword_20D5420;
-    if ( dword_20D5420 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D5430, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)(v6));
-      v3 = (glf::TaskManager::Self *)dword_20D5420;
-      if ( dword_20D5420 == 0 )
-      {
-        v3 = (glf::TaskManager::Self *)opNew(0xE8u);
-        glf::TaskManager::Construct(v3);
-        _mm_mfence();
-        dword_20D5420 = (int)(uintptr_t)(v3);
-      }
-      dword_20D5430 = 0;
-    }
-    glf::TaskCondition::RemoveTaskManager(v1, v3);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_2059FC8);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20A *>(a1)->glf::TaskHandlerImpl_TU20A::~TaskHandlerImpl_TU20A();
   return (int (**)(int))(uintptr_t)(&off_2059FC8);
 }
 // ----------------------------------------------------------------------------
@@ -48324,7 +48000,8 @@ int (**sub_BD1F30(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_BD2080(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd2080)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20ABase *>(a1)->glf::TaskHandlerImpl_TU20ABase::~TaskHandlerImpl_TU20ABase();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -48333,7 +48010,8 @@ void sub_BD2080(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BD21D0(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_bd21d0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<glf::TaskHandlerImpl_TU20A *>(a1)->glf::TaskHandlerImpl_TU20A::~TaskHandlerImpl_TU20A();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------

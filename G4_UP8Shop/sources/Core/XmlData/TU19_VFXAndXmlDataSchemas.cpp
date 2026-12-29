@@ -9,6 +9,7 @@
 #include "Game/CoreStates/DebugAndTraceManagers.h"
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "Game/Online/DataManagerReflection.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
@@ -29975,44 +29976,7 @@ int sub_ADA0A0(int a1)
 // ----------------------------------------------------------------------------
 void sub_ADA0B0(char *a1)
 {
-  bool v1;
-  uint32_t *v2;
-  int v3;
-  int i;
-  int v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069FA8);
-  v1 = a1[48] == 0;
-  *((uint32_t *)a1 + 1) = ((uint32_t)(uintptr_t)&off_2069FC0);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2069FD0);
-  if ( !v1 )
-    a1[48] = 0;
-  v2 = *((uint32_t **)a1 + 21);
-  v3 = ((int32_t)(*((uint32_t *)a1 + 22) - (int)(uintptr_t)(v2))) >> 2;
-  if ( v3 != 0 )
-  {
-    for ( i = 0; i != v3; ++i )
-    {
-      v5 = v2[i];
-      if ( v5 != 0 )
-      {
-        G4_VCALL<void>(v5, 4);
-        v2 = *((uint32_t **)a1 + 21);
-      }
-    }
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 80));
-  *((uint32_t *)a1 + 13) = ((uint32_t)(uintptr_t)&off_2068D68);
-  glf::Thread::Destroy((glf::Thread::Self *)(a1 + 52));
-  g4_std::Rb_tree_IResource_IResource_Iden_8d663d::M_erase(
-    (int)(uintptr_t)(a1 + 20),
-    *((void **)a1 + 7));
-  a1[8] = 1;
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_206A3F0);
-  *((uint32_t *)a1 + 1) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A3C8);
+  reinterpret_cast<ResourceManager *>(a1)->ResourceManager::~ResourceManager();
   opDelete(a1);
 }
 

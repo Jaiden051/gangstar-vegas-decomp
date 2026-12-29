@@ -2,6 +2,7 @@
 #include "GrapherLegacyDecls.h"
 #include "Game/CoreStates/Wave24GameManagers.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -12274,7 +12275,7 @@ int sub_671230(int a1)
 int sub_671280(uint32_t *a1)
 {
   auto *self = reinterpret_cast<AmbulanceSideMission *>(a1);
-  self->~AmbulanceSideMission();
+  self->AmbulanceSideMission::~AmbulanceSideMission();
   return 0;
 }
 
@@ -12285,7 +12286,7 @@ int sub_671280(uint32_t *a1)
 int sub_6712E0(uint32_t *a1)
 {
   auto *self = reinterpret_cast<DeliverySideMission *>(a1);
-  self->~DeliverySideMission();
+  self->DeliverySideMission::~DeliverySideMission();
   return 0;
 }
 
@@ -12296,7 +12297,7 @@ int sub_6712E0(uint32_t *a1)
 int sub_671340(uint32_t *a1)
 {
   auto *self = reinterpret_cast<SideMission *>(a1);
-  self->~SideMission();
+  self->SideMission::~SideMission();
   return 0;
 }
 
@@ -18307,8 +18308,7 @@ void sub_67DA10(int a1)
 // ----------------------------------------------------------------------------
 void sub_67DA40(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204E090);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU05 *>(a1)->CGameTaskTU05::~CGameTaskTU05();
 }
 
 // ----------------------------------------------------------------------------
@@ -18345,8 +18345,7 @@ char sub_67DA70(int a1, unsigned int a2, unsigned int a3, char a4)
 // ----------------------------------------------------------------------------
 void sub_67DB30(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204E090);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU05 *>(a1)->CGameTaskTU05::~CGameTaskTU05();
   glf::Task::opDelete(a1);
 }
 

@@ -1,5 +1,6 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyDecls.h"
@@ -36741,8 +36742,7 @@ int (**sub_8AEF70(glitch::collada::CMeshSceneNode::Self *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8AEFF0(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2063FA0);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU15 *>(a1)->CGameTaskTU15::~CGameTaskTU15();
 }
 
 // ----------------------------------------------------------------------------
@@ -37401,8 +37401,7 @@ void sub_8AF9C0(glitch::video::ITexturePolicySelector::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFA00(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2063FA0);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU15 *>(a1)->CGameTaskTU15::~CGameTaskTU15();
   glf::Task::opDelete(a1);
 }
 

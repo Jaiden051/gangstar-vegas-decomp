@@ -1,6 +1,7 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
@@ -57328,8 +57329,7 @@ bool sub_7E54F0(int a1, const char **a2)
 // ----------------------------------------------------------------------------
 void sub_7E5530(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A540);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU10 *>(a1)->CGameTaskTU10::~CGameTaskTU10();
 }
 
 // ----------------------------------------------------------------------------
@@ -57677,8 +57677,7 @@ int sub_7E59A0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_7E5A20(glf::Task::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A540);
-  glf::Task::Destroy(a1);
+  reinterpret_cast<CGameTaskTU10 *>(a1)->CGameTaskTU10::~CGameTaskTU10();
   glf::Task::opDelete(a1);
 }
 
@@ -57717,17 +57716,7 @@ void sub_7E5AD0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_7E5B10(glf::Stream::Self *a1)
 {
-  volatile int32_t *v1;
-
-  v1 = *((volatile int32_t **)a1 + 8);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A4A8);
-  if ( v1 != nullptr && __sync_fetch_and_add(v1 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v1, 8);
-    G4_VCALL<void>(v1, 4);
-  }
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206E488);
-  glf::Stream::Destroy(a1);
+  reinterpret_cast<CGlitchReadFileStream *>(a1)->CGlitchReadFileStream::~CGlitchReadFileStream();
 }
 
 // ----------------------------------------------------------------------------
@@ -57760,17 +57749,7 @@ int sub_7E5B90(int a1)
 // ----------------------------------------------------------------------------
 void sub_7E5BE0(glf::Stream::Self *a1)
 {
-  volatile int32_t *v1;
-
-  v1 = *((volatile int32_t **)a1 + 8);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A4A8);
-  if ( v1 != nullptr && __sync_fetch_and_add(v1 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v1, 8);
-    G4_VCALL<void>(v1, 4);
-  }
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206E488);
-  glf::Stream::Destroy(a1);
+  reinterpret_cast<CGlitchReadFileStream *>(a1)->CGlitchReadFileStream::~CGlitchReadFileStream();
   opDelete(a1);
 }
 

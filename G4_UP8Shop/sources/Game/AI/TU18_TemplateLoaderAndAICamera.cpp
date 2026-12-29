@@ -7,6 +7,7 @@
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Core/Utils/StreamBase.h"
 #include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/AI/TemplateData.h"
@@ -18519,13 +18520,7 @@ int sub_A38860(int a1, char a2)
 // ----------------------------------------------------------------------------
 void sub_A389F0(void **a1)
 {
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2067BF8));
-  if ( a1[10] != nullptr )
-    free(a1[10]);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 11));
-  g4_std::string::Destroy(a1 + 8);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2068D68));
-  glf::Thread::Destroy((glf::Thread::Self *)a1);
+  reinterpret_cast<VersionUpdaterThread *>(a1)->VersionUpdaterThread::~VersionUpdaterThread();
 }
 
 // ----------------------------------------------------------------------------
@@ -19167,13 +19162,7 @@ void sub_A39210(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void sub_A394C0(void **a1)
 {
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2067BF8));
-  if ( a1[10] != nullptr )
-    free(a1[10]);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 11));
-  g4_std::string::Destroy(a1 + 8);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2068D68));
-  glf::Thread::Destroy((glf::Thread::Self *)a1);
+  reinterpret_cast<VersionUpdaterThread *>(a1)->VersionUpdaterThread::~VersionUpdaterThread();
   opDelete(a1);
 }
 
@@ -53074,8 +53063,7 @@ int sub_A86A50()
 // ----------------------------------------------------------------------------
 void sub_A86A70(glf::App::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2068D28);
-  glf::App::Destroy(a1);
+  reinterpret_cast<EmptyApp *>(a1)->EmptyApp::~EmptyApp();
 }
 
 // ----------------------------------------------------------------------------
@@ -53282,8 +53270,7 @@ void sub_A86DD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A86E10(glf::Thread::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2068D68);
-  glf::Thread::Destroy(a1);
+  reinterpret_cast<GameThread4k *>(a1)->GameThread4k::~GameThread4k();
 }
 
 // ----------------------------------------------------------------------------
@@ -53303,8 +53290,7 @@ void sub_A86E40(glf::Thread::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A86E80(glf::App::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2068D28);
-  glf::App::Destroy(a1);
+  reinterpret_cast<EmptyApp *>(a1)->EmptyApp::~EmptyApp();
   opDelete(a1);
 }
 
@@ -53314,8 +53300,7 @@ void sub_A86E80(glf::App::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A86EC0(glf::Thread::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2068D68);
-  glf::Thread::Destroy(a1);
+  reinterpret_cast<GameThread4k *>(a1)->GameThread4k::~GameThread4k();
   opDelete(a1);
 }
 
@@ -53543,15 +53528,7 @@ void sub_A87550(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87600(void **a1)
 {
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2067C10));
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2067BF8));
-  if ( a1[10] != nullptr )
-    free(a1[10]);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 11));
-  g4_std::string::Destroy(a1 + 8);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2068D68));
-  glf::Thread::Destroy((glf::Thread::Self *)a1);
+  reinterpret_cast<VersionUpdaterDownloadThread *>(a1)->VersionUpdaterDownloadThread::~VersionUpdaterDownloadThread();
 }
 
 // ----------------------------------------------------------------------------
@@ -53560,15 +53537,7 @@ void sub_A87600(void **a1)
 // ----------------------------------------------------------------------------
 void sub_A87670(void **a1)
 {
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2067C10));
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2067BF8));
-  if ( a1[10] != nullptr )
-    free(a1[10]);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 11));
-  g4_std::string::Destroy(a1 + 8);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2068D68));
-  glf::Thread::Destroy((glf::Thread::Self *)a1);
+  reinterpret_cast<VersionUpdaterDownloadThread *>(a1)->VersionUpdaterDownloadThread::~VersionUpdaterDownloadThread();
   opDelete(a1);
 }
 

@@ -26499,7 +26499,7 @@ uint32_t * sub_5E6030(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6050(uint32_t *a1)
 {
-  reinterpret_cast<glitch::scene::IOnBatchEventCallback *>(a1)->~IOnBatchEventCallback();
+  reinterpret_cast<glitch::scene::IOnBatchEventCallback *>(a1)->glitch::scene::IOnBatchEventCallback::~IOnBatchEventCallback();
   return a1;
 }
 
@@ -27540,7 +27540,7 @@ int sub_5E6A90(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6AB0(uint32_t *a1)
 {
-  reinterpret_cast<glitch::scene::ILodChangeCallback *>(a1)->~ILodChangeCallback();
+  reinterpret_cast<glitch::scene::ILodChangeCallback *>(a1)->glitch::scene::ILodChangeCallback::~ILodChangeCallback();
   return a1;
 }
 
@@ -28519,7 +28519,7 @@ void sub_5E7510(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7540(uint32_t *a1)
 {
-  reinterpret_cast<glitch::scene::ILodChangeCallback *>(a1)->~ILodChangeCallback();
+  reinterpret_cast<glitch::scene::ILodChangeCallback *>(a1)->glitch::scene::ILodChangeCallback::~ILodChangeCallback();
   opDelete(a1);
 }
 
@@ -28599,7 +28599,7 @@ void sub_5E7690(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E76C0(uint32_t *a1)
 {
-  reinterpret_cast<glitch::scene::IOnBatchEventCallback *>(a1)->~IOnBatchEventCallback();
+  reinterpret_cast<glitch::scene::IOnBatchEventCallback *>(a1)->glitch::scene::IOnBatchEventCallback::~IOnBatchEventCallback();
   opDelete(a1);
 }
 
