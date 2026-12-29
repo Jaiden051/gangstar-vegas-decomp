@@ -2,6 +2,7 @@
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
+#include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/XmlMap.h"
 #include "Game/Online/SystemSingletons.h"
@@ -53526,8 +53527,7 @@ void sub_A86EC0(glf::Thread::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A86F00(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<CameraDebugs *>(a1)->CameraDebugs::~CameraDebugs();
   opDelete(a1);
 }
 
@@ -53537,8 +53537,7 @@ void sub_A86F00(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A86F40(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<OptimTweaks *>(a1)->OptimTweaks::~OptimTweaks();
   opDelete(a1);
 }
 
@@ -53548,10 +53547,7 @@ void sub_A86F40(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A86F80(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069008);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<PathFindingTweaks *>(a1)->PathFindingTweaks::~PathFindingTweaks();
   opDelete(a1);
 }
 
@@ -53561,8 +53557,7 @@ void sub_A86F80(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A86FE0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<OptimTweaks *>(a1)->OptimTweaks::~OptimTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53571,8 +53566,7 @@ void sub_A86FE0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87010(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<CameraDebugs *>(a1)->CameraDebugs::~CameraDebugs();
 }
 
 // ----------------------------------------------------------------------------
@@ -53581,8 +53575,7 @@ void sub_A87010(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87040(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<PhysicTweaks *>(a1)->PhysicTweaks::~PhysicTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53591,8 +53584,7 @@ void sub_A87040(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87070(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<WaterTweaks *>(a1)->WaterTweaks::~WaterTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53601,8 +53593,7 @@ void sub_A87070(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A870A0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<TreeTweaks *>(a1)->TreeTweaks::~TreeTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53611,8 +53602,7 @@ void sub_A870A0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A870D0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<CubeMapTweaks *>(a1)->CubeMapTweaks::~CubeMapTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53621,12 +53611,7 @@ void sub_A870D0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87100(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069288);
-  g4_std::string::Destroy((char *)a1 + 112);
-  g4_std::string::Destroy((char *)a1 + 108);
-  g4_std::string::Destroy((char *)a1 + 104);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<GlobalTweaks *>(a1)->GlobalTweaks::~GlobalTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53635,11 +53620,7 @@ void sub_A87100(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87170(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069188);
-  g4_std::string::Destroy((char *)a1 + 96);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<HUDDebugs *>(a1)->HUDDebugs::~HUDDebugs();
 }
 
 // ----------------------------------------------------------------------------
@@ -53648,10 +53629,7 @@ void sub_A87170(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A871D0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069048);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<DebuggingTweaks *>(a1)->DebuggingTweaks::~DebuggingTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53660,10 +53638,7 @@ void sub_A871D0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87220(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069008);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<PathFindingTweaks *>(a1)->PathFindingTweaks::~PathFindingTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53672,10 +53647,7 @@ void sub_A87220(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87270(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2068FC8);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<SpawnManagerTweaks *>(a1)->SpawnManagerTweaks::~SpawnManagerTweaks();
 }
 
 // ----------------------------------------------------------------------------
@@ -53684,8 +53656,7 @@ void sub_A87270(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A872C0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<CubeMapTweaks *>(a1)->CubeMapTweaks::~CubeMapTweaks();
   opDelete(a1);
 }
 
@@ -53695,8 +53666,7 @@ void sub_A872C0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87300(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<TreeTweaks *>(a1)->TreeTweaks::~TreeTweaks();
   opDelete(a1);
 }
 
@@ -53706,8 +53676,7 @@ void sub_A87300(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87340(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<PhysicTweaks *>(a1)->PhysicTweaks::~PhysicTweaks();
   opDelete(a1);
 }
 
@@ -53717,8 +53686,7 @@ void sub_A87340(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87380(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<WaterTweaks *>(a1)->WaterTweaks::~WaterTweaks();
   opDelete(a1);
 }
 
@@ -53728,10 +53696,7 @@ void sub_A87380(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A873C0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069048);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<DebuggingTweaks *>(a1)->DebuggingTweaks::~DebuggingTweaks();
   opDelete(a1);
 }
 
@@ -53741,10 +53706,7 @@ void sub_A873C0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87420(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2068FC8);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<SpawnManagerTweaks *>(a1)->SpawnManagerTweaks::~SpawnManagerTweaks();
   opDelete(a1);
 }
 
@@ -53754,11 +53716,7 @@ void sub_A87420(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87480(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069188);
-  g4_std::string::Destroy((char *)a1 + 96);
-  g4_std::string::Destroy((char *)a1 + 92);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<HUDDebugs *>(a1)->HUDDebugs::~HUDDebugs();
   opDelete(a1);
 }
 
@@ -53768,12 +53726,7 @@ void sub_A87480(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A874E0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069288);
-  g4_std::string::Destroy((char *)a1 + 112);
-  g4_std::string::Destroy((char *)a1 + 108);
-  g4_std::string::Destroy((char *)a1 + 104);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<GlobalTweaks *>(a1)->GlobalTweaks::~GlobalTweaks();
   opDelete(a1);
 }
 
@@ -53783,41 +53736,7 @@ void sub_A874E0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A87550(glf::debugger::Tweakable::Self *a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-  glf::debugger::Tweakable::Self *v2;
-  glf::debugger::Tweakable::Self *v3;
-  char *v4;
-  glf::debugger::Tweakable::Self *v5;
-  glf::debugger::Tweakable::Self **v6;
-
-  v1 = (glf::debugger::Tweakable::Self *)((char *)a1 + 188);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069248);
-  g4_std::string::Destroy((char *)a1 + 188);
-  v6 = (glf::debugger::Tweakable::Self **)((char *)a1 + 172);
-  do
-  {
-    v2 = *v6;
-    v3 = *(v6 - 1);
-    if ( *v6 != v3 )
-    {
-      do
-      {
-        v5 = v3;
-        v3 = (glf::debugger::Tweakable::Self *)((char *)v3 + 8);
-        g4_std::string::Destroy(v5);
-      }
-      while ( v2 != v3 );
-    }
-    if ( *((uint32_t *)v1 - 5) != 0 )
-      sub_4EB870(*((uint32_t *)v1 - 5));
-    v4 = (char *)v1 - 28;
-    v1 = (glf::debugger::Tweakable::Self *)((char *)v1 - 32);
-    g4_std::string::Destroy(v4);
-    v6 -= 8;
-  }
-  while ( (glf::debugger::Tweakable::Self *)((char *)a1 + 92) != v1 );
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<Cinematic *>(a1)->Cinematic::~Cinematic();
 }
 
 // ----------------------------------------------------------------------------
@@ -54092,14 +54011,9 @@ int sub_A87F70(int a1)
 // ----------------------------------------------------------------------------
 glf::debugger::Tweakable::Self * sub_A87FC0(int a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-
-  v1 = (glf::debugger::Tweakable::Self *)sub_4EBBF0(0x5Cu, 1);
-  glf::debugger::Tweakable::Construct(v1);
-  *((uint32_t *)v1 + 22) = a1;
-  *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2069088);
-  g4_std_compat::string_assign((int)(uintptr_t)(v1) + 64, "Cube Map", 8u);
-  return v1;
+  return reinterpret_cast<glf::debugger::Tweakable::Self *>(
+      new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(CubeMapTweaks), 1))))
+          CubeMapTweaks(reinterpret_cast<void *>(static_cast<uintptr_t>(a1))));
 }
 
 // ----------------------------------------------------------------------------
@@ -55263,41 +55177,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 void sub_A89750(glf::debugger::Tweakable::Self *a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-  glf::debugger::Tweakable::Self *v2;
-  glf::debugger::Tweakable::Self *v3;
-  char *v4;
-  glf::debugger::Tweakable::Self *v5;
-  glf::debugger::Tweakable::Self **v6;
-
-  v1 = (glf::debugger::Tweakable::Self *)((char *)a1 + 188);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069248);
-  g4_std::string::Destroy((char *)a1 + 188);
-  v6 = (glf::debugger::Tweakable::Self **)((char *)a1 + 172);
-  do
-  {
-    v2 = *v6;
-    v3 = *(v6 - 1);
-    if ( *v6 != v3 )
-    {
-      do
-      {
-        v5 = v3;
-        v3 = (glf::debugger::Tweakable::Self *)((char *)v3 + 8);
-        g4_std::string::Destroy(v5);
-      }
-      while ( v2 != v3 );
-    }
-    if ( *((uint32_t *)v1 - 5) != 0 )
-      sub_4EB870(*((uint32_t *)v1 - 5));
-    v4 = (char *)v1 - 28;
-    v1 = (glf::debugger::Tweakable::Self *)((char *)v1 - 32);
-    g4_std::string::Destroy(v4);
-    v6 -= 8;
-  }
-  while ( (glf::debugger::Tweakable::Self *)((char *)a1 + 92) != v1 );
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<Cinematic *>(a1)->Cinematic::~Cinematic();
   opDelete(a1);
 }
 

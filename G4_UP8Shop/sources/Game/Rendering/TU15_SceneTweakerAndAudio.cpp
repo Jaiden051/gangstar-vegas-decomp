@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
+#include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
@@ -37658,10 +37659,7 @@ void sub_8AFAC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFB10(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205E808);
-  g4_std::string::Destroy((char *)a1 + 96);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<VehicleTab *>(a1)->VehicleTab::~VehicleTab();
 }
 
 // ----------------------------------------------------------------------------
@@ -37742,10 +37740,7 @@ void sub_8AFCE0(void **a1)
 // ----------------------------------------------------------------------------
 void sub_8AFD30(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205E808);
-  g4_std::string::Destroy((char *)a1 + 96);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<VehicleTab *>(a1)->VehicleTab::~VehicleTab();
   opDelete(a1);
 }
 

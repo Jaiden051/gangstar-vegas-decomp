@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
+#include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/Online/DialogAndGPSManagers.h"
 #include "Game/Online/FactionManager.h"
 #include "Game/Online/GameplaySingletonManagers.h"
@@ -57786,8 +57787,7 @@ void sub_7E53D0(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7E5400(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<glitch::debugger::CTweakable *>(a1)->glitch::debugger::CTweakable::~CTweakable();
 }
 
 // ----------------------------------------------------------------------------
@@ -58192,8 +58192,7 @@ void sub_7E5A20(glf::Task::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_7E5A60(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<MenuTweak *>(a1)->MenuTweak::~MenuTweak();
   opDelete(a1);
 }
 
@@ -58203,8 +58202,7 @@ void sub_7E5A60(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_7E5AA0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<MenuTweak *>(a1)->MenuTweak::~MenuTweak();
 }
 
 // ----------------------------------------------------------------------------
@@ -58213,8 +58211,7 @@ void sub_7E5AA0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_7E5AD0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<glitch::debugger::CTweakable *>(a1)->glitch::debugger::CTweakable::~CTweakable();
   opDelete(a1);
 }
 

@@ -7,6 +7,7 @@
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/CoreStates/ControlHandlers.h"
 #include "Game/CoreStates/CoreSubManagers.h"
+#include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "TU17_CharacterAndAnimation.h"
 
 #include <cstring>
@@ -2403,36 +2404,7 @@ uint32_t * sub_967000(uint32_t *a1, char *s, uint32_t *a3)
 // ----------------------------------------------------------------------------
 void sub_967090(void **a1)
 {
-  void *v1;
-  int v2;
-  glf::debugger::Tweakable::Self *v3;
-
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_20678A8));
-  if ( a1[28] != nullptr )
-    opDeleteArray(a1[28]);
-  a1[28] = nullptr;
-  g4_std::string::Destroy(a1 + 80);
-  g4_std::string::Destroy(a1 + 79);
-  g4_std::string::Destroy(a1 + 78);
-  g4_std::string::Destroy(a1 + 77);
-  g4_std::string::Destroy(a1 + 76);
-  v1 = a1[24];
-  v2 = (int)(uintptr_t)(a1[23]);
-  if ( v1 != (void *)v2 )
-  {
-    do
-    {
-      v3 = (glf::debugger::Tweakable::Self *)v2;
-      v2 += 8;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != (void *)v2 );
-    v2 = (int)(uintptr_t)(a1[23]);
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_205A788));
-  glf::debugger::Tweakable::Destroy((glf::debugger::Tweakable::Self *)a1);
+  reinterpret_cast<CharacterTab *>(a1)->CharacterTab::~CharacterTab();
 }
 
 // ----------------------------------------------------------------------------
@@ -3665,36 +3637,7 @@ int sub_969500(int a1)
 // ----------------------------------------------------------------------------
 void sub_969940(void **a1)
 {
-  void *v1;
-  int v2;
-  glf::debugger::Tweakable::Self *v3;
-
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_20678A8));
-  if ( a1[28] != nullptr )
-    opDeleteArray(a1[28]);
-  a1[28] = nullptr;
-  g4_std::string::Destroy(a1 + 80);
-  g4_std::string::Destroy(a1 + 79);
-  g4_std::string::Destroy(a1 + 78);
-  g4_std::string::Destroy(a1 + 77);
-  g4_std::string::Destroy(a1 + 76);
-  v1 = a1[24];
-  v2 = (int)(uintptr_t)(a1[23]);
-  if ( v1 != (void *)v2 )
-  {
-    do
-    {
-      v3 = (glf::debugger::Tweakable::Self *)v2;
-      v2 += 8;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != (void *)v2 );
-    v2 = (int)(uintptr_t)(a1[23]);
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_205A788));
-  glf::debugger::Tweakable::Destroy((glf::debugger::Tweakable::Self *)a1);
+  reinterpret_cast<CharacterTab *>(a1)->CharacterTab::~CharacterTab();
   opDelete(a1);
 }
 
@@ -51559,8 +51502,7 @@ void sub_A03FA0(glitch::collada::CAnimationFilterBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A03FF0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<DrivingControlTab *>(a1)->DrivingControlTab::~DrivingControlTab();
   opDelete(a1);
 }
 
@@ -51570,8 +51512,7 @@ void sub_A03FF0(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A04030(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205A788);
-  glf::debugger::Tweakable::Destroy(a1);
+  reinterpret_cast<DrivingControlTab *>(a1)->DrivingControlTab::~DrivingControlTab();
 }
 
 // ----------------------------------------------------------------------------
