@@ -12,7 +12,7 @@
 // [0x17488d0] (20 bytes) sub_17488D0
 // int sub_17488D0(int (***a1)(uint32_t));
 // [0x17488f0] (57 bytes) sub_17488F0
-// void sub_17488F0(uint32_t *a1);
+// void sub_17488F0(uint32_t *a1, int a2);
 // [0x1748950] (243 bytes) sub_1748950
 // uint32_t *sub_1748950();
 // [0x1749d40] (2044 bytes) void hkAlgorithm::quickSortRecursive<hkpCollidable *,hkpAabbPhantom::OrderByUid>(hkpCollidable * *,int,int,hkpAabbPhantom::OrderByUid)

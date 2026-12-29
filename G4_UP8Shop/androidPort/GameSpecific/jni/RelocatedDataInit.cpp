@@ -1294,7 +1294,7 @@ extern "C" {
   void g4_relfn_10685(void) __asm__("_ZN15hkpGskBaseAgent17Destroy_ea16beb10EPNS_4SelfE");
   void g4_relfn_10686(void) __asm__("_ZN15hkpGskBaseAgent21staticGetPenetrationsE");
   void g4_relfn_10687(void) __asm__("_ZN15hkpGskBaseAgent22staticGetClosestPointsE");
-  void g4_relfn_10687_f16bf4e0(void) __asm__("_ZN15hkpGskBaseAgent15getClosestPointEi"); // was a data symbol; fixed by audit_fnmap_overloads.py
+  void g4_relfn_10687_f16bf4e0(void) __asm__("_ZN15hkpGskBaseAgent15getClosestPointEPcPhiiii"); // was a data symbol; fixed by audit_fnmap_overloads.py
   void g4_relfn_10688(void) __asm__("_ZN15hkpGskBaseAgent7DestroyEPNS_4SelfE");
   void g4_relfn_10689(void) __asm__("_ZN15hkpGskBaseAgent7cleanupEPNS_4SelfE");
   void g4_relfn_1069(void) __asm__("_Z10sub_653600Ph");

@@ -672,7 +672,7 @@
 // [0x1730d80] (20 bytes) sub_1730D80
 // int sub_1730D80(int (***a1)(uint32_t));
 // [0x1730da0] (45 bytes) sub_1730DA0
-// uint32_t *sub_1730DA0(uint32_t *a1);
+// uint32_t *sub_1730DA0(uint32_t *a1, int a2);
 // [0x1730e30] (516 bytes) sub_1730E30
 // void sub_1730E30();
 // [0x1731060] (244 bytes) sub_1731060

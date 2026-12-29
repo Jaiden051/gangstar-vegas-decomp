@@ -550,7 +550,7 @@
 // [0x1583080] (20 bytes) sub_1583080
 // int sub_1583080(int (***a1)(uint32_t));
 // [0x15830a0] (45 bytes) sub_15830A0
-// uint32_t *sub_15830A0(uint32_t *a1);
+// uint32_t *sub_15830A0(uint32_t *a1, int a2);
 // [0x1583110] (394 bytes) sub_1583110
 // uint32_t *sub_1583110();
 // [0x1583c70] (68 bytes) sub_1583C70
@@ -560,9 +560,9 @@
 // [0x1587280] (20 bytes) sub_1587280
 // int sub_1587280(int (***a1)(uint32_t));
 // [0x15872e0] (57 bytes) sub_15872E0
-// void sub_15872E0(uint32_t *a1);
+// void sub_15872E0(uint32_t *a1, int a2);
 // [0x1587320] (57 bytes) sub_1587320
-// void sub_1587320(uint32_t *a1);
+// void sub_1587320(uint32_t *a1, int a2);
 // [0x1587440] (560 bytes) sub_1587440
 // uint32_t *sub_1587440();
 // [0x1587678] (1 bytes) nullsub_614
@@ -590,7 +590,7 @@
 // [0x15918b0] (20 bytes) sub_15918B0
 // int sub_15918B0(int (***a1)(uint32_t));
 // [0x15918d0] (45 bytes) sub_15918D0
-// int sub_15918D0(int a1);
+// int sub_15918D0(int a1, int a2);
 // [0x1591900] (34 bytes) sub_1591900
 // void sub_1591900(hkcdPlanarCsgOperand::GeomSource *a1);
 // [0x1591930] (45 bytes) sub_1591930
@@ -600,7 +600,7 @@
 // [0x1591b30] (20 bytes) sub_1591B30
 // int sub_1591B30(int (***a1)(uint32_t));
 // [0x1591b50] (45 bytes) sub_1591B50
-// int sub_1591B50(int a1);
+// int sub_1591B50(int a1, int a2);
 // [0x1591b80] (54 bytes) sub_1591B80
 // int sub_1591B80();
 // [0x1591be0] (196 bytes) sub_1591BE0
@@ -628,7 +628,7 @@
 // [0x159a348] (1 bytes) nullsub_619
 // void nullsub_619();
 // [0x159a350] (45 bytes) sub_159A350
-// int sub_159A350(int a1);
+// int sub_159A350(int a1, int a2);
 // [0x159a400] (758 bytes) sub_159A400
 // uint32_t *sub_159A400();
 // [0x159a700] (96 bytes) sub_159A700

@@ -72,7 +72,7 @@
 // [0x18e7f30] (649 bytes) hkDrawUtil::displayOrientedRectangle(hkVector4f const&,hkVector4f const&,hkVector4f const&,float,float,unsigned int)
 // int hkDrawUtil::displayOrientedRectangle();
 // [0x18e81c0] (1147 bytes) hkDrawUtil::displayMinMaxRectangleWidget(hkTransformf const&,hkVector4f const&,float,float,float,float,hkStringPtr const&,unsigned int,int)
-// int hkDrawUtil::displayMinMaxRectangleWidget( hkDrawUtil *this, __m128 *a2, __m128 *a3, int64_t a4, unsigned int a5, unsigned int a6, const hkStringPtr *a7);
+// int hkDrawUtil::displayMinMaxRectangleWidget(hkDrawUtil *this, __m128 *a2, __m128 *a3, uint32_t a4_lo, uint32_t a4_hi, unsigned int a5, unsigned int a6, const hkStringPtr *a7, unsigned int a8, int a9);
 // [0x18e8640] (29 bytes) hkDebugDisplayHandler::~hkDebugDisplayHandler()
 // void hkDebugDisplayHandler::~hkDebugDisplayHandler(hkDebugDisplayHandler *this);
 // [0x18e8660] (13 bytes) hkDebugDisplayHandler::displayAnnotation(char const*,int,int)

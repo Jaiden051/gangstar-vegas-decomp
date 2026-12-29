@@ -34,4 +34,4 @@
 // [0x16bfd40] (506 bytes) hkpGskBaseAgent::staticGetPenetrations(hkpCdBody const&,hkpCdBody const&,hkpCollisionInput const&,hkpCdBodyPairCollector &)
 // 0x16bfd40 hkpGskBaseAgent::staticGetPenetrations(hkpCdBody const&,hkpCdBody const&,hkpCollisionInput const&,hkpCdBodyPairCollector &)
 // [0x16bff40] (80 bytes) hkpGskBaseAgent::getClosestPoint(hkpCdBody const&,hkpCdBody const&,hkpCollisionInput const&,hkpExtendedGskOut &)
-// int hkpGskBaseAgent::getClosestPoint(int a1);
+// char *hkpGskBaseAgent::getClosestPoint(char *a1, uint8_t *a2, int a3, int a4, int a5, int a6);

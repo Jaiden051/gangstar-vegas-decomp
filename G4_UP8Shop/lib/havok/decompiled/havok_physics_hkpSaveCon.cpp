@@ -197,110 +197,13 @@ uint32_t * hkpSaveContactPointsUtil::serialize1nTrack(uint32_t *a1, uint32_t *a2
 }
 
 // ----------------------------------------------------------------------------
-// Function: hkpSaveContactPointsUtil::saveContactPoints  (binary VA: 0x1850d70)
+// Function: hkpSaveContactPointsUtil::saveContactPoints  (binary VA: 0x1851180)
 // Original: hkpSaveContactPointsUtil::saveContactPoints
 // ----------------------------------------------------------------------------
 int hkpSaveContactPointsUtil::saveContactPoints(int a1, int a2, int a3, hkpPhysicsSystemWithContacts::Self *a4)
 {
-  int v4;
-  int v5;
-  int result;
-  int v7;
-  int v8;
-  int32_t v9; // kr00_4
-  int32_t v10;
-  int32_t v11; // ett
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int address;
-  int v18;
-  int v19[7];
-
-  v4 = 0;
-  v5 = *(uint32_t *)(*(uint32_t *)a2 + 16);
-  if ( *(uint8_t *)(v5 + 24) == 1 )
-    v4 = *(char *)(v5 + 16) + v5;
-  v18 = *(uint32_t *)(v4 + 8);
-  result = a3;
-  if ( a3 > 0 )
-  {
-    v7 = 0;
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    do
-    {
-      v12 = (*(int (**)(uint32_t, int, int, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-              *(uint32_t *)(*(uint32_t *)address + 44),
-              352,
-              v14,
-              v15,
-              v16);
-      *(uint32_t *)(v12 + 4) = -65535;
-      *(uint32_t *)v12 = ((uint32_t)(uintptr_t)&off_20A1B48);
-      *(uint32_t *)(v12 + 8) = 0;
-      *(uint32_t *)(v12 + 12) = 0;
-      *(uint32_t *)(v12 + 16) = -1;
-      *(uint32_t *)(v12 + 20) = -1;
-      *(uint8_t *)(v12 + 24) = 0;
-      *(uint16_t *)(v12 + 32) = 29;
-      *(uint16_t *)(v12 + 48) = 0;
-      *(uint16_t *)(v12 + 50) = 3;
-      *(uint32_t *)(v12 + 60) = 0;
-      *(uint16_t *)(v12 + 54) = 0;
-      *(uint16_t *)(v12 + 56) = 0;
-      *(uint16_t *)(v12 + 58) = 0;
-      *(uint16_t *)(v12 + 52) = 0;
-      *(uint32_t *)(v12 + 64) = 0;
-      *(uint32_t *)(v12 + 68) = 0;
-      *(uint32_t *)(v12 + 72) = 0;
-      *(uint32_t *)(v12 + 76) = 0;
-      *(uint32_t *)(v12 + 80) = 0;
-      *(uint32_t *)(v12 + 84) = 0;
-      *(uint32_t *)(v12 + 88) = 0x80000000;
-      *(uint32_t *)(v12 + 92) = 0;
-      *(uint32_t *)(v12 + 96) = 0;
-      *(uint32_t *)(v12 + 100) = 0x80000000;
-      *(uint32_t *)(v12 + 104) = 0;
-      *(uint32_t *)(v12 + 108) = 0;
-      *(uint32_t *)(v12 + 112) = 0x80000000;
-      *(uint32_t *)(v12 + 308) = 0;
-      *(uint32_t *)(v12 + 312) = 0;
-      *(uint32_t *)(v12 + 316) = 0x80000000;
-      *(uint32_t *)(v12 + 320) = 0;
-      *(uint32_t *)(v12 + 324) = 0;
-      *(uint32_t *)(v12 + 328) = 0x80000000;
-      *(uint32_t *)(v12 + 332) = 259;
-      *(uint32_t *)(v12 + 336) = 1;
-      v16 = v12;
-      v15 = *(uint32_t *)(v18 + 112);
-      v14 = *(uint32_t *)(a2 + 4 * v7);
-      v13 = a1;
-      hkpSaveContactPointsUtil::serializeCollisionEntry(v19);
-      result = v19[0];
-      if ( v19[0] == 0 )
-        result = hkpPhysicsSystemWithContacts::addContact(a4, (hkpSerializedAgentNnEntry::Self *)v12);
-      if ( *(uint16_t *)(v12 + 6) != 0 )
-      {
-        do
-        {
-          v9 = *(uint32_t *)(v12 + 4);
-          HIWORD(v8) = HIWORD(v9);
-          LOWORD(v8) = 0;
-          v10 = v8 | (uint16_t)(v9 - 1);
-          v11 = v9;
-          result = __sync_val_compare_and_swap((volatile int32_t *)(v12 + 4), v11, v10);
-        }
-        while ( v11 != result );
-        if ( (uint16_t)v10 == 0 )
-          result = G4_VCALL<int>(v12, 16, v13, v14, v15, v12);
-      }
-      ++v7;
-    }
-    while ( v7 != a3 );
-  }
-  return result;
+  extern int32_t g4r_1851180(int32_t, int32_t, int32_t, uint32_t *) __asm__("g4r_1851180");
+  return (int)g4r_1851180((int32_t)a1, (int32_t)a2, (int32_t)a3, (uint32_t *)a4);
 }
 
 // ----------------------------------------------------------------------------

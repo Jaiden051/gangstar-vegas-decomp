@@ -6570,7 +6570,7 @@ int sub_1AAFC60(int (***a1)(uint32_t))
 // ----------------------------------------------------------------------------
 int sub_1AAFC80(int a1, int a2)
 {
-  { hkMemoryMeshBody::Construct((uint32_t *)(uintptr_t)(a1)); return 0; }
+  { hkMemoryMeshBody::Construct((uint32_t *)(uintptr_t)(a1), a2); return 0; }
 }
 
 // ----------------------------------------------------------------------------
@@ -6602,7 +6602,7 @@ uint32_t * sub_1AAFCD0()
     nullptr,
     0,
     0);
-  hkMemoryMeshBody::Construct((uint32_t *)&v1);
+  hkMemoryMeshBody::Construct((uint32_t *)&v1, 0);
   hkMemoryMeshBodyTypeInfo[1] = (uint32_t)(uintptr_t)("!hkMemoryMeshBody");
   hkMemoryMeshBodyTypeInfo[2] = (uint32_t)(uintptr_t)(sub_1AAFC80);
   hkMemoryMeshBodyTypeInfo[3] = (uint32_t)(uintptr_t)(sub_1AAFC60);

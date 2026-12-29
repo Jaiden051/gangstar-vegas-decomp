@@ -178,10 +178,10 @@ float * hkpGskBaseAgent::calcSeparatingNormal(const hkTransformf::Self **self, c
 // Function: hkpGskBaseAgent::getClosestPoint  (binary VA: 0x16bff40)
 // Original: hkpGskBaseAgent::getClosestPoint
 // ----------------------------------------------------------------------------
-int hkpGskBaseAgent::getClosestPoint(int a1)
+char * hkpGskBaseAgent::getClosestPoint(char *a1, uint8_t *a2, int a3, int a4, int a5, int a6)
 {
-  hkpGskBaseAgent::_getClosestPoint(a1);
-  return a1;
+  extern char *g4r_16bff40(char *, uint8_t *, int32_t, int32_t, int32_t, int32_t) __asm__("g4r_16bff40");
+  return g4r_16bff40(a1, a2, (int32_t)a3, (int32_t)a4, (int32_t)a5, (int32_t)a6);
 }
 
 

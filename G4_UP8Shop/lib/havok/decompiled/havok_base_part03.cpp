@@ -4494,13 +4494,9 @@ int64_t hkStopwatch::getTicksPerSecond()
 // Function: hkStopwatch::secondsFromTicks  (binary VA: 0x15904c0)
 // Original: hkStopwatch::secondsFromTicks
 // ----------------------------------------------------------------------------
-void hkStopwatch::secondsFromTicks(hkStopwatch::Self *self, uint64_t a2)
+long double hkStopwatch::secondsFromTicks(uint64_t ticks)
 {
-  int64_t v2; // rax
-  hkStopwatch::Self *v3;
-
-  v2 = hkSystemClock::getTicksPerSecond(v3);
-  hkStopwatch::divide64(__SPAIR64__(a2, (unsigned int)(uintptr_t)(self)), v2);
+  return hkStopwatch::divide64((int64_t)ticks, hkSystemClock::getTicksPerSecond());
 }
 
 // ----------------------------------------------------------------------------

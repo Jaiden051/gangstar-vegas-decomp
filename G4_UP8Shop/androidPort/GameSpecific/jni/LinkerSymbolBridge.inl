@@ -560,7 +560,7 @@ __asm__(
   "  b _Z11sub_1960EF0PN4Json5Value4SelfEi\n"
   ".thumb\n"
 );
-// sub_16F57D0(...) -> sub_16F57D0(int, hkMemoryAllocator::Self*, long double, char)
+// sub_16F57D0(...) -> g4r_16f57d0
 __asm__(
   ".section .text.g4_bridge_36,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -569,7 +569,7 @@ __asm__(
   ".globl _Z11sub_16F57D0z\n"
   ".type _Z11sub_16F57D0z, %function\n"
   "_Z11sub_16F57D0z:\n"
-  "  b _Z11sub_16F57D0iPN17hkMemoryAllocator4SelfEec\n"
+  "  b g4r_16f57d0\n"
   ".thumb\n"
 );
 // sub_16F52C0(...) -> sub_16F52C0(hkpConvexVerticesShape::Self*, char, hkVector4f::Self const*, int)
@@ -596,7 +596,7 @@ __asm__(
   "  b _Z11sub_1904890i\n"
   ".thumb\n"
 );
-// sub_16F4B90(...) -> sub_16F4B90(hkpConvexVerticesShape::Self*, int, float*)
+// sub_16F4B90(...) -> g4r_16f4b90
 __asm__(
   ".section .text.g4_bridge_39,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -605,7 +605,7 @@ __asm__(
   ".globl _Z11sub_16F4B90z\n"
   ".type _Z11sub_16F4B90z, %function\n"
   "_Z11sub_16F4B90z:\n"
-  "  b _Z11sub_16F4B90PN22hkpConvexVerticesShape4SelfEiPf\n"
+  "  b g4r_16f4b90\n"
   ".thumb\n"
 );
 // sub_A732E0(...) -> sub_A732E0(int)
@@ -764,7 +764,7 @@ __asm__(
   "  b _Z10sub_5BEE10i\n"
   ".thumb\n"
 );
-// sub_1826A80(...) -> sub_1826A80(__m128*, float*, float, __m128*)
+// sub_1826A80(...) -> g4r_1826a80
 __asm__(
   ".section .text.g4_bridge_53,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -773,7 +773,7 @@ __asm__(
   ".globl _Z11sub_1826A80z\n"
   ".type _Z11sub_1826A80z, %function\n"
   "_Z11sub_1826A80z:\n"
-  "  b _Z11sub_1826A80P6__m128PffS0_\n"
+  "  b g4r_1826a80\n"
   ".thumb\n"
 );
 // sub_835490(...) -> sub_835490(int)

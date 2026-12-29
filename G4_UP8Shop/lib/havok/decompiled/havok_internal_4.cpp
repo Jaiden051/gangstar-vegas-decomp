@@ -41,10 +41,10 @@ int sub_17488D0(int (***a1)(uint32_t))
 // Function: sub_17488F0  (binary VA: 0x17488f0)
 // Original: sub_17488F0
 // ----------------------------------------------------------------------------
-void sub_17488F0(uint32_t *a1)
+void sub_17488F0(uint32_t *a1, int a2)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_209FFA8);
-  hkStringPtr::Construct();
+  extern void g4r_17488f0(uint32_t *, int32_t) __asm__("g4r_17488f0");
+  g4r_17488f0(a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

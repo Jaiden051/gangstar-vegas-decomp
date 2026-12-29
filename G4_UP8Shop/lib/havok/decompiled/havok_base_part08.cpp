@@ -8912,10 +8912,10 @@ uint32_t * hkMemoryMeshBody::Construct(uint32_t *a1, int a2, int *a3, uint32_t *
 // Function: hkMemoryMeshBody::Construct  (binary VA: 0x1ab0ea0)
 // Original: hkMemoryMeshBody::hkMemoryMeshBody
 // ----------------------------------------------------------------------------
-void hkMemoryMeshBody::Construct(uint32_t *a1)
+void hkMemoryMeshBody::Construct(uint32_t *a1, int a2)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_20B1828);
-  hkStringPtr::Construct();
+  extern void g4r_1ab0ea0(uint32_t *, int32_t) __asm__("g4r_1ab0ea0");
+  g4r_1ab0ea0(a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

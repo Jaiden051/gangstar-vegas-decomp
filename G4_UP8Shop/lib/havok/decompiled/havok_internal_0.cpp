@@ -1402,9 +1402,10 @@ int sub_1583080(int (***a1)(uint32_t))
 // Function: sub_15830A0  (binary VA: 0x15830a0)
 // Original: sub_15830A0
 // ----------------------------------------------------------------------------
-uint32_t * sub_15830A0(uint32_t *a1)
+uint32_t * sub_15830A0(uint32_t *a1, int a2)
 {
-  return hkGeometry::Construct(a1);
+  extern uint32_t *g4r_15830a0(uint32_t *, int32_t) __asm__("g4r_15830a0");
+  return g4r_15830a0(a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1503,20 +1504,20 @@ int sub_1587280(int (***a1)(uint32_t))
 // Function: sub_15872E0  (binary VA: 0x15872e0)
 // Original: sub_15872E0
 // ----------------------------------------------------------------------------
-void sub_15872E0(uint32_t *a1)
+void sub_15872E0(uint32_t *a1, int a2)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2097850);
-  hkStringPtr::Construct();
+  extern void g4r_15872e0(uint32_t *, int32_t) __asm__("g4r_15872e0");
+  g4r_15872e0(a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_1587320  (binary VA: 0x1587320)
 // Original: sub_1587320
 // ----------------------------------------------------------------------------
-void sub_1587320(uint32_t *a1)
+void sub_1587320(uint32_t *a1, int a2)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2097BC8);
-  hkStringPtr::Construct();
+  extern void g4r_1587320(uint32_t *, int32_t) __asm__("g4r_1587320");
+  g4r_1587320(a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1778,9 +1779,10 @@ int sub_15918B0(int (***a1)(uint32_t))
 // Function: sub_15918D0  (binary VA: 0x15918d0)
 // Original: sub_15918D0
 // ----------------------------------------------------------------------------
-int sub_15918D0(int a1)
+int sub_15918D0(int a1, int a2)
 {
-  return ((hkcdPlanarCsgOperand::Construct((uint32_t *)(uintptr_t)(a1))), (int)0);
+  extern int32_t g4r_15918d0(int32_t, int32_t) __asm__("g4r_15918d0");
+  return (int)g4r_15918d0((int32_t)a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1874,9 +1876,10 @@ int sub_1591B30(int (***a1)(uint32_t))
 // Function: sub_1591B50  (binary VA: 0x1591b50)
 // Original: sub_1591B50
 // ----------------------------------------------------------------------------
-int sub_1591B50(int a1)
+int sub_1591B50(int a1, int a2)
 {
-  return ((hkcdPlanarGeometryPolygonCollection::Construct((uint32_t *)(uintptr_t)(a1))), (int)0);
+  extern int32_t g4r_1591b50(int32_t, int32_t) __asm__("g4r_1591b50");
+  return (int)g4r_1591b50((int32_t)a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2288,9 +2291,10 @@ void nullsub_619()
 // Function: sub_159A350  (binary VA: 0x159a350)
 // Original: sub_159A350
 // ----------------------------------------------------------------------------
-int sub_159A350(int a1)
+int sub_159A350(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkcdShape::Construct(a1));
+  extern int32_t g4r_159a350(int32_t, int32_t) __asm__("g4r_159a350");
+  return (int)g4r_159a350((int32_t)a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

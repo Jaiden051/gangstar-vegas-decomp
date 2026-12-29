@@ -982,9 +982,10 @@ int sub_1730D80(int (***a1)(uint32_t))
 // Function: sub_1730DA0  (binary VA: 0x1730da0)
 // Original: sub_1730DA0
 // ----------------------------------------------------------------------------
-uint32_t * sub_1730DA0(uint32_t *a1)
+uint32_t * sub_1730DA0(uint32_t *a1, int a2)
 {
-  return hkpBreakableMultiMaterial::InverseMapping::Construct(a1);
+  extern uint32_t *g4r_1730da0(uint32_t *, int32_t) __asm__("g4r_1730da0");
+  return g4r_1730da0(a1, (int32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

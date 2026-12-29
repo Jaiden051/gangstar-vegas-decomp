@@ -636,7 +636,7 @@
 // [0x15904a0] (27 bytes) hkStopwatch::getTicksPerSecond(void)
 // int hkStopwatch::getTicksPerSecond();
 // [0x15904c0] (59 bytes) hkStopwatch::secondsFromTicks(unsigned long long)
-// void hkStopwatch::secondsFromTicks(hkStopwatch *this, uint64_t a2);
+// long double hkStopwatch::secondsFromTicks(uint64_t ticks);
 // [0x1590500] (29 bytes) hkLocalFrame::~hkLocalFrame()
 // void hkLocalFrame::~hkLocalFrame(hkLocalFrame *this);
 // [0x1590520] (13 bytes) hkSimpleLocalFrame::getName(void)const
