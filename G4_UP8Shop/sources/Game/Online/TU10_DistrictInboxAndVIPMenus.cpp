@@ -3,6 +3,7 @@
 #include "Game/Online/FactionManager.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Online/ItemManager.h"
+#include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
@@ -3367,87 +3368,23 @@ void sub_77E440(uint32_t *a1)
 // ============================================================================
 // Address:   0x77e4c0 (size: 349 bytes)
 // Symbol:    sub_77E4C0
-// Demangled: sub_77E4C0
+// Demangled: MenuMgr::~MenuMgr()
 // ============================================================================
 int (**sub_77E4C0(int a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  glitch::video::CMaterial::Self *v4;
-  bool v5;
-  void *v6;
-  glitch::video::CMaterial::Self *v7;
-  glitch::video::CMaterial::Self *v8;
-  glitch::video::CMaterial::Self *v10;
-  glitch::video::CMaterial::Self *v11;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A3B0);
-  v1 = *(uint32_t *)(a1 + 108);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 108));
-  v2 = *(uint32_t *)(a1 + 156);
-  *(uint32_t *)(a1 + 108) = 0;
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  *(uint32_t *)(a1 + 156) = 0;
-  v3 = a1 + 1116;
-  do
-  {
-    g4_std::string::Destroy(v3 - 4);
-    g4_std::string::Destroy(v3 - 20);
-    v10 = (glitch::video::CMaterial::Self *)(v3 - 24);
-    v3 -= 28;
-    g4_std::string::Destroy(v10);
-    g4_std::string::Destroy(v3);
-  }
-  while ( a1 + 164 != v3 );
-  g4_std::string::Destroy(a1 + 132);
-  v4 = *(glitch::video::CMaterial::Self **)(a1 + 52);
-  if ( v4 != nullptr )
-  {
-    v5 = *(uint32_t *)v4 == 2;
-    _mm_mfence();
-    if ( v5 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v4);
-    if ( __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v4);
-      gll_operator_delete_arr((int)(uintptr_t)(v4));
-    }
-  }
-  if ( *(uint32_t *)(a1 + 36) != 0 )
-    opDeleteArray(*(void **)(a1 + 36));
-  v6 = *(void **)(a1 + 20);
-  *(uint32_t *)(a1 + 36) = 0;
-  if ( v6 != nullptr )
-    opDelete(v6);
-  v7 = *(glitch::video::CMaterial::Self **)(a1 + 12);
-  v8 = *(glitch::video::CMaterial::Self **)(a1 + 8);
-  if ( v7 != v8 )
-  {
-    do
-    {
-      v11 = v8;
-      v8 = (glitch::video::CMaterial::Self *)((char *)v8 + 12);
-      g4_std::string::Destroy(v11);
-    }
-    while ( v7 != v8 );
-    v8 = *(glitch::video::CMaterial::Self **)(a1 + 8);
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  auto *self = reinterpret_cast<MenuMgr *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  self->MenuMgr::~MenuMgr();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_77E620  (binary VA: 0x77e620)
-// Original: sub_77E620
+// Original: MenuMgr::~MenuMgr() [D0]
 // ----------------------------------------------------------------------------
 void sub_77E620(void *a1)
 {
-  sub_77E4C0((int)(uintptr_t)(a1));
+  auto *self = static_cast<MenuMgr *>(a1);
+  self->MenuMgr::~MenuMgr();
   opDelete(a1);
 }
 
@@ -52138,11 +52075,11 @@ LABEL_18:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7D7730  (binary VA: 0x7d7730)
-// Original: sub_7D7730
+// Function: g4_MenuMgr_InitOwnFields (helper for 0x7d7730)
 // ----------------------------------------------------------------------------
-int sub_7D7730(int a1)
+void g4_MenuMgr_InitOwnFields(MenuMgr *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   uint32_t *v1;
   int v2;
   unsigned int v3;
@@ -52157,8 +52094,6 @@ int sub_7D7730(int a1)
   gameswf::Self *v12;
   int v14;
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A3B0);
-  *(uint8_t *)(a1 + 4) = 0;
   *(uint32_t *)(a1 + 8) = 0;
   *(uint32_t *)(a1 + 12) = 0;
   *(uint32_t *)(a1 + 16) = 0;
@@ -52271,7 +52206,17 @@ int sub_7D7730(int a1)
     gameswf::registerNativeFunction(v12, v14);
   }
   while ( v10 != (char (**)[8])&algn_20BB218[4] );
-  return sub_7962D0((uint32_t *)a1);
+  sub_7962D0((uint32_t *)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7D7730  (binary VA: 0x7d7730)
+// Original: MenuMgr::MenuMgr()
+// ----------------------------------------------------------------------------
+int sub_7D7730(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) MenuMgr(); // G4_PTR32
+  return 0;
 }
 
 

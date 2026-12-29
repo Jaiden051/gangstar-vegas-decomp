@@ -1,5 +1,6 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "Game/CoreStates/StateMachine.h"
+#include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/OnlineManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
@@ -38475,74 +38476,23 @@ void sub_542B90(std::exception *a1)
 // ============================================================================
 // Address:   0x542be0 (size: 747 bytes)
 // Symbol:    sub_542BE0
-// Demangled: sub_542BE0
+// Demangled: ProfileManager::~ProfileManager()
 // ============================================================================
 int (**sub_542BE0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CC0);
-  g4_std::string::Destroy(a1 + 876);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 860));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 856));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 852));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 848));
-  g4_std::string::Destroy(a1 + 844);
-  g4_std::string::Destroy(a1 + 840);
-  g4_std::string::Destroy(a1 + 832);
-  g4_std::string::Destroy(a1 + 828);
-  g4_std::string::Destroy(a1 + 776);
-  g4_std::string::Destroy(a1 + 760);
-  g4_std::string::Destroy(a1 + 756);
-  g4_std::string::Destroy(a1 + 716);
-  g4_std::string::Destroy(a1 + 712);
-  g4_std::string::Destroy(a1 + 668);
-  g4_std::string::Destroy(a1 + 664);
-  g4_std::string::Destroy(a1 + 660);
-  g4_std::string::Destroy(a1 + 632);
-  g4_std::string::Destroy(a1 + 616);
-  g4_std::string::Destroy(a1 + 612);
-  g4_std::string::Destroy(a1 + 572);
-  g4_std::string::Destroy(a1 + 568);
-  g4_std::string::Destroy(a1 + 524);
-  g4_std::string::Destroy(a1 + 520);
-  g4_std::string::Destroy(a1 + 516);
-  g4_std::string::Destroy(a1 + 468);
-  g4_std::string::Destroy(a1 + 452);
-  g4_std::string::Destroy(a1 + 448);
-  g4_std::string::Destroy(a1 + 408);
-  g4_std::string::Destroy(a1 + 404);
-  g4_std::string::Destroy(a1 + 360);
-  g4_std::string::Destroy(a1 + 356);
-  g4_std::string::Destroy(a1 + 352);
-  g4_std::string::Destroy(a1 + 324);
-  g4_std::string::Destroy(a1 + 308);
-  g4_std::string::Destroy(a1 + 304);
-  g4_std::string::Destroy(a1 + 264);
-  g4_std::string::Destroy(a1 + 260);
-  g4_std::string::Destroy(a1 + 216);
-  g4_std::string::Destroy(a1 + 212);
-  g4_std::string::Destroy(a1 + 208);
-  g4_std::string::Destroy(a1 + 180);
-  g4_std::string::Destroy(a1 + 164);
-  g4_std::string::Destroy(a1 + 160);
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 116);
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::string::Destroy(a1 + 68);
-  g4_std::string::Destroy(a1 + 64);
-  Json::Value::Destroy((Json::Value::Self *)(a1 + 40));
-  if ( *(uint32_t *)(a1 + 12) != 0 )
-    opDelete(*(void **)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  auto *self = reinterpret_cast<ProfileManager *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  self->ProfileManager::~ProfileManager();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_542ED0  (binary VA: 0x542ed0)
-// Original: sub_542ED0
+// Original: ProfileManager::~ProfileManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_542ED0(void *a1)
 {
-  sub_542BE0((int)(uintptr_t)(a1));
+  auto *self = static_cast<ProfileManager *>(a1);
+  self->ProfileManager::~ProfileManager();
   opDelete(a1);
 }
 

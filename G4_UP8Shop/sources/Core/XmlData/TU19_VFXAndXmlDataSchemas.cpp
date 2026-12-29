@@ -2,6 +2,7 @@
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include <cstdarg>
@@ -8518,15 +8519,12 @@ LABEL_6:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_AABC00  (binary VA: 0xaabc00)
-// Original: sub_AABC00
+// Function: g4_ProfileManager_InitOwnFields (helper for 0xaabc00)
 // ----------------------------------------------------------------------------
-int sub_AABC00(int a1)
+void g4_ProfileManager_InitOwnFields(ProfileManager *self)
 {
-  int result;
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CC0);
-  *(uint8_t *)(a1 + 4) = 0;
   *(uint32_t *)(a1 + 8) = 0;
   *(uint32_t *)(a1 + 12) = 0;
   *(uint32_t *)(a1 + 16) = 0;
@@ -8727,7 +8725,7 @@ int sub_AABC00(int a1)
   glf::Mutex::Construct(a1 + 848, 0);
   glf::Mutex::Construct(a1 + 852, 0);
   glf::Mutex::Construct(a1 + 856, 0);
-  result = (int)(uintptr_t)(glf::Mutex::Construct(a1 + 860, 0));
+  glf::Mutex::Construct(a1 + 860, 0);
   *(uint8_t *)(a1 + 864) = 0;
   *(uint8_t *)(a1 + 865) = 0;
   *(uint8_t *)(a1 + 866) = 0;
@@ -8735,7 +8733,16 @@ int sub_AABC00(int a1)
   *(uint8_t *)(a1 + 869) = 0;
   *(uint32_t *)(a1 + 872) = -1;
   *(uint32_t *)(a1 + 876) = (uint32_t)(uintptr_t)(&dword_213B814);
-  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_AABC00  (binary VA: 0xaabc00)
+// Original: ProfileManager::ProfileManager()
+// ----------------------------------------------------------------------------
+int sub_AABC00(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) ProfileManager(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -25433,11 +25440,11 @@ uint32_t * sub_ACCBA0(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_ACCC60  (binary VA: 0xaccc60)
-// Original: sub_ACCC60
+// Function: g4_MenuDebug_InitOwnFields (helper for 0xaccc60)
 // ----------------------------------------------------------------------------
-int sub_ACCC60(int a1)
+void g4_MenuDebug_InitOwnFields(MenuDebug *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   uint32_t *v2;
   char *v3;
@@ -25449,7 +25456,6 @@ int sub_ACCC60(int a1)
   unsigned int v9;
   uint16_t *v10;
   int v11;
-  int result;
   typedef uint32_t *_g4_t_v13;
   typedef uint32_t *_g4_t_v14;
   typedef uint32_t *_g4_t_v15;
@@ -25485,8 +25491,6 @@ int sub_ACCC60(int a1)
   _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 104u);
   _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 108u);
 
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20692B0);
   v18 = a1 + 12;
   v17 = a1 + 24;
   v1 = a1 + 12;
@@ -25705,9 +25709,18 @@ LABEL_11:
   g4_std_compat::string_assign(a1 + 976, "World Streaming", 0xFu);
   g4_std_compat::string_assign(a1 + 1000, "Ads Info", 8u);
   v11 = sub_4EBBF0(0x28u, 1);
-  result = (int)(uintptr_t)(sub_BBFE40(v11));
+  sub_BBFE40(v11);
   *(uint32_t *)(a1 + 1264) = v11;
-  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_ACCC60  (binary VA: 0xaccc60)
+// Original: MenuDebug::MenuDebug()
+// ----------------------------------------------------------------------------
+int sub_ACCC60(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) MenuDebug(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -25803,12 +25816,11 @@ LABEL_6:
 
 
 // ============================================================================
-// Address:   0xacdc20 (size: 1002 bytes)
-// Symbol:    sub_ACDC20
-// Demangled: sub_ACDC20
+// Helper: g4_MenuDebug_DestroyOwnFields (for 0xacdc20)
 // ============================================================================
-int (**sub_ACDC20(uint32_t *a1))(int)
+void g4_MenuDebug_DestroyOwnFields(MenuDebug *self)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(self);
   uint32_t *v1;
   int v2;
   int v3;
@@ -25841,10 +25853,8 @@ int (**sub_ACDC20(uint32_t *a1))(int)
   uint32_t *v31;
   uint32_t *v32;
   gameswf::CharacterHandle::Self *v33;
-  gameswf::CharacterHandle::Self *v34;
 
   v1 = a1;
-  *a1 = (uint32_t)(uintptr_t)(&off_20692B0);
   gameswf::CharacterHandle::opAssign((gameswf::CharacterHandle::Self *)(a1 + 307), (gameswf::Character::Self *)nullptr);
   gameswf::CharacterHandle::opAssign((gameswf::CharacterHandle::Self *)(a1 + 259), (gameswf::Character::Self *)nullptr);
   gameswf::CharacterHandle::opAssign((gameswf::CharacterHandle::Self *)(a1 + 277), (gameswf::Character::Self *)nullptr);
@@ -26002,7 +26012,6 @@ int (**sub_ACDC20(uint32_t *a1))(int)
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v1 + 268));
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 259));
   v22 = (char *)(v1 + 3);
-  v34 = (gameswf::CharacterHandle::Self *)v1;
   v33 = (gameswf::CharacterHandle::Self *)(v1 + 249);
   v23 = (char *)(v1 + 255);
   v24 = v22;
@@ -26012,17 +26021,27 @@ int (**sub_ACDC20(uint32_t *a1))(int)
     (*(void (**)(char *))(*(uint32_t *)((char *)v33  + ((uintptr_t)(v21) - (uintptr_t)(v23 ))+ 24) + 16))(v21);
   }
   while ( v24 != v21 );
-  *((uint8_t *)v34 + 4) = 1;
-  *(uint32_t *)v34 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+}
+
+// ============================================================================
+// Address:   0xacdc20 (size: 1002 bytes)
+// Symbol:    sub_ACDC20
+// Demangled: MenuDebug::~MenuDebug()
+// ============================================================================
+int (**sub_ACDC20(uint32_t *a1))(int)
+{
+  auto *self = reinterpret_cast<MenuDebug *>(a1);
+  self->MenuDebug::~MenuDebug();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_ACE010  (binary VA: 0xace010)
-// Original: sub_ACE010
+// Original: MenuDebug::~MenuDebug() [D0]
 // ----------------------------------------------------------------------------
 void sub_ACE010(uint32_t *a1)
 {
-  sub_ACDC20(a1);
+  auto *self = reinterpret_cast<MenuDebug *>(a1);
+  self->MenuDebug::~MenuDebug();
   opDelete(a1);
 }
 

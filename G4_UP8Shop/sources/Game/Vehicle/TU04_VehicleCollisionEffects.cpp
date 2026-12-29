@@ -4,6 +4,7 @@
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/CoreStates/GameStates.h"
 #include "Game/CoreStates/StateBase.h"
+#include "Game/Online/LargeCoreManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 
 #include <new>
@@ -9034,11 +9035,12 @@ char * sub_630B90(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_630BF0  (binary VA: 0x630bf0)
-// Original: sub_630BF0
+// Original: StoryManager::StoryManager()
 // ----------------------------------------------------------------------------
 int sub_630BF0(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_630bf0)((uint32_t)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) StoryManager(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -16767,120 +16769,23 @@ LABEL_40:
 // ============================================================================
 // Address:   0x6467f0 (size: 394 bytes)
 // Symbol:    sub_6467F0
-// Demangled: sub_6467F0
+// Demangled: StoryManager::~StoryManager()
 // ============================================================================
 int (**sub_6467F0(int a1))(int)
 {
-  int v1;
-  int v2;
-  void *v3;
-  void *v4;
-  int *v5;
-  int *v6;
-  int *v7;
-  int *v8;
-  int *v9;
-  int *v10;
-  int *v11;
-  int *v12;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B608);
-  v1 = *(uint32_t *)(a1 + 52);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 12))(*(uint32_t *)(a1 + 52));
-  v2 = *(uint32_t *)(a1 + 56);
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(*(uint32_t *)(a1 + 56));
-  if ( *(uint32_t *)(a1 + 44) != 0 )
-    opDeleteArray(*(void **)(a1 + 44));
-  v3 = *(void **)(a1 + 492);
-  *(uint32_t *)(a1 + 44) = 0;
-  if ( v3 != nullptr )
-  {
-    sub_8EA3E0(v3);
-    opDelete(v3);
-  }
-  v4 = *(void **)(a1 + 456);
-  *(uint32_t *)(a1 + 492) = 0;
-  if ( v4 != nullptr )
-    opDelete(v4);
-  g4_std::string::Destroy(a1 + 124);
-  v5 = *(int **)(a1 + 116);
-  v6 = *(int **)(a1 + 112);
-  if ( v5 != v6 )
-  {
-    do
-    {
-      if ( *v6 != 0 )
-        sub_4EB870(*v6);
-      v6 += 3;
-    }
-    while ( v5 != v6 );
-    v6 = *(int **)(a1 + 112);
-  }
-  if ( v6 != nullptr )
-    sub_4EB870((int)(uintptr_t)(v6));
-  v7 = *(int **)(a1 + 104);
-  v8 = *(int **)(a1 + 100);
-  if ( v7 != v8 )
-  {
-    do
-    {
-      if ( *v8 != 0 )
-        sub_4EB870(*v8);
-      v8 += 3;
-    }
-    while ( v7 != v8 );
-    v8 = *(int **)(a1 + 100);
-  }
-  if ( v8 != nullptr )
-    sub_4EB870((int)(uintptr_t)(v8));
-  v9 = *(int **)(a1 + 92);
-  v10 = *(int **)(a1 + 88);
-  if ( v9 != v10 )
-  {
-    do
-    {
-      if ( *v10 != 0 )
-        sub_4EB870(*v10);
-      v10 += 3;
-    }
-    while ( v9 != v10 );
-    v10 = *(int **)(a1 + 88);
-  }
-  if ( v10 != nullptr )
-    sub_4EB870((int)(uintptr_t)(v10));
-  v11 = *(int **)(a1 + 80);
-  v12 = *(int **)(a1 + 76);
-  if ( v11 != v12 )
-  {
-    do
-    {
-      if ( *v12 != 0 )
-        sub_4EB870(*v12);
-      v12 += 3;
-    }
-    while ( v11 != v12 );
-    v12 = *(int **)(a1 + 76);
-  }
-  if ( v12 != nullptr )
-    sub_4EB870((int)(uintptr_t)(v12));
-  if ( *(uint32_t *)(a1 + 64) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 64));
-  g4_std::Rb_tree_string_pair_string_const_352644::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  auto *self = reinterpret_cast<StoryManager *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  self->StoryManager::~StoryManager();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_646980  (binary VA: 0x646980)
-// Original: sub_646980
+// Original: StoryManager::~StoryManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_646980(void *a1)
 {
-  sub_6467F0((int)(uintptr_t)(a1));
+  auto *self = static_cast<StoryManager *>(a1);
+  self->StoryManager::~StoryManager();
   opDelete(a1);
 }
 
