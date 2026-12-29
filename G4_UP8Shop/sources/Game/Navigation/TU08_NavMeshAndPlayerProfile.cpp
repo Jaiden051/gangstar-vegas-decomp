@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Persistence/Persistence.h"
+#include "Game/Persistence/Preferences.h"
+#include "Game/Persistence/SaveGame.h"
 #include "TU08_NavMeshAndPlayerProfile.h"
+
+#include <new>
 extern "C" void g4r_6ec560(void);
 extern "C" void g4r_6ec7e0(void);
 extern "C" void g4r_6ece40(void);
@@ -347,17 +352,17 @@ long double sub_6D4000(int a1, int a2, int a3, int a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4070  (binary VA: 0x6d4070)
-// Original: sub_6D4070
+// Original: Persistence::~Persistence() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D4070(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058850);
+  reinterpret_cast<Persistence *>(a1)->Persistence::~Persistence();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4090  (binary VA: 0x6d4090)
-// Original: sub_6D4090
+// Original: Persistence::Block::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4090()
 {
@@ -366,7 +371,7 @@ int sub_6D4090()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D40A0  (binary VA: 0x6d40a0)
-// Original: sub_6D40A0
+// Original: Persistence::BlockInt::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D40A0()
 {
@@ -375,7 +380,7 @@ int sub_6D40A0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D40B0  (binary VA: 0x6d40b0)
-// Original: sub_6D40B0
+// Original: Persistence::BlockBool::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D40B0()
 {
@@ -384,7 +389,7 @@ int sub_6D40B0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D40C0  (binary VA: 0x6d40c0)
-// Original: sub_6D40C0
+// Original: Persistence::BlockFloat::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D40C0()
 {
@@ -393,7 +398,7 @@ int sub_6D40C0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D40D0  (binary VA: 0x6d40d0)
-// Original: sub_6D40D0
+// Original: Persistence::BlockIntPair::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D40D0()
 {
@@ -402,16 +407,16 @@ int sub_6D40D0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D40E0  (binary VA: 0x6d40e0)
-// Original: sub_6D40E0
+// Original: Persistence::BlockString::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D40E0(int a1)
 {
-  return *(uint32_t *)(*(uint32_t *)(a1 + 12) - 12) + 12;
+  return reinterpret_cast<const Persistence::BlockString *>(static_cast<uintptr_t>(a1))->Persistence::BlockString::Size();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D40F0  (binary VA: 0x6d40f0)
-// Original: sub_6D40F0
+// Original: Persistence::BlockRaw4::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D40F0()
 {
@@ -420,7 +425,7 @@ int sub_6D40F0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4100  (binary VA: 0x6d4100)
-// Original: sub_6D4100
+// Original: Persistence::BlockRaw16::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4100()
 {
@@ -429,16 +434,16 @@ int sub_6D4100()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4110  (binary VA: 0x6d4110)
-// Original: sub_6D4110
+// Original: Persistence::BlockHashMap::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4110(int a1)
 {
-  return 20 * *(uint32_t *)(a1 + 32) + 12;
+  return reinterpret_cast<const Persistence::BlockHashMap *>(static_cast<uintptr_t>(a1))->Persistence::BlockHashMap::Size();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4130  (binary VA: 0x6d4130)
-// Original: sub_6D4130
+// Original: SaveGame::BlockData::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4130()
 {
@@ -447,7 +452,7 @@ int sub_6D4130()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4140  (binary VA: 0x6d4140)
-// Original: sub_6D4140
+// Original: SaveGame::BlockStockItem2::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4140()
 {
@@ -456,7 +461,7 @@ int sub_6D4140()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4150  (binary VA: 0x6d4150)
-// Original: sub_6D4150
+// Original: SaveGame::BlockStockItem::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4150()
 {
@@ -465,7 +470,7 @@ int sub_6D4150()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4160  (binary VA: 0x6d4160)
-// Original: sub_6D4160
+// Original: SaveGame::BlockV3D::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4160()
 {
@@ -474,7 +479,7 @@ int sub_6D4160()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4170  (binary VA: 0x6d4170)
-// Original: sub_6D4170
+// Original: SaveGame::BlockGift::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4170()
 {
@@ -483,7 +488,7 @@ int sub_6D4170()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4180  (binary VA: 0x6d4180)
-// Original: sub_6D4180
+// Original: SaveGame::BlockGiftText::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4180()
 {
@@ -492,7 +497,7 @@ int sub_6D4180()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4190  (binary VA: 0x6d4190)
-// Original: sub_6D4190
+// Original: SaveGame::BlockMission::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D4190()
 {
@@ -501,7 +506,7 @@ int sub_6D4190()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D41A0  (binary VA: 0x6d41a0)
-// Original: sub_6D41A0
+// Original: SaveGame::BlockClanEvent::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D41A0()
 {
@@ -510,7 +515,7 @@ int sub_6D41A0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D41B0  (binary VA: 0x6d41b0)
-// Original: sub_6D41B0
+// Original: SaveGame::BlockSocialEvent::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D41B0()
 {
@@ -519,7 +524,7 @@ int sub_6D41B0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D41C0  (binary VA: 0x6d41c0)
-// Original: sub_6D41C0
+// Original: SaveGame::BlockWorldEvent::Size() const
 // ----------------------------------------------------------------------------
 int sub_6D41C0()
 {
@@ -1159,22 +1164,20 @@ bool sub_6D4A40(int a1)
 // ============================================================================
 // Address:   0x6d4a60 (size: 67 bytes)
 // Symbol:    sub_6D4A60
-// Demangled: sub_6D4A60
+// Demangled: Persistence::BlockString::~BlockString() [D1]
 // ============================================================================
 int (**sub_6D4A60(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058900);
-  g4_std::string::Destroy(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
-  return (int (**)(int))(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockString *>(a1)->Persistence::BlockString::~BlockString();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6D4AB0  (binary VA: 0x6d4ab0)
-// Original: sub_6D4AB0
+// Original: Persistence::~Persistence() [D0]
 // ----------------------------------------------------------------------------
 void sub_6D4AB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058850);
+  reinterpret_cast<Persistence *>(a1)->Persistence::~Persistence();
   opDelete(a1);
 }
 
@@ -1218,22 +1221,21 @@ int (**sub_6D4B40(int a1))(int)
 // ============================================================================
 // Address:   0x6d4b90 (size: 67 bytes)
 // Symbol:    sub_6D4B90
-// Demangled: sub_6D4B90
+// Demangled: Preferences::~Preferences() [D1]
 // ============================================================================
 int (**sub_6D4B90(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058980);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 2));
-  *a1 = (uint32_t)(uintptr_t)(&off_2058850);
-  return (int (**)(int))(uintptr_t)(&off_2058850);
+  reinterpret_cast<Preferences *>(a1)->Preferences::~Preferences();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6D4BE0  (binary VA: 0x6d4be0)
-// Original: sub_6D4BE0
+// Original: non-virtual thunk to SaveGame::~SaveGame() [D1]
 // ----------------------------------------------------------------------------
 int sub_6D4BE0(int a1)
 {
-  return sub_6D4BF0(a1 - 8);
+  reinterpret_cast<SaveGame *>(static_cast<uintptr_t>(a1) - 8u)->SaveGame::~SaveGame();
+  return 0;
 }
 
 
@@ -1241,20 +1243,12 @@ int sub_6D4BE0(int a1)
 // ============================================================================
 // Address:   0x6d4bf0 (size: 127 bytes)
 // Symbol:    sub_6D4BF0
-// Demangled: sub_6D4BF0
+// Demangled: SaveGame::~SaveGame() [D1]
 // ============================================================================
 int (**sub_6D4BF0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20589A8);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_20589B8);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 60));
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 20);
-  *(uint8_t *)(a1 + 12) = 1;
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058850);
-  return (int (**)(int))(uintptr_t)(&off_2058850);
+  reinterpret_cast<SaveGame *>(static_cast<uintptr_t>(a1))->SaveGame::~SaveGame();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6D4C70  (binary VA: 0x6d4c70)
@@ -1428,29 +1422,24 @@ int sub_6D4F90(int a1, int a2, int a3, float *a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5070  (binary VA: 0x6d5070)
-// Original: sub_6D5070
+// Original: Persistence::Block::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D5070(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  return sub_C21960(a2, v2 - 8);
+  reinterpret_cast<const Persistence::Block *>(a1)->Persistence::Block::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D50D0  (binary VA: 0x6d50d0)
-// Original: sub_6D50D0
+// Original: Persistence::Block::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D50D0(int a1, int a2)
 {
-  int result;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  result = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = result;
-  return result;
+  auto *self = reinterpret_cast<Persistence::Block *>(static_cast<uintptr_t>(a1));
+  self->Persistence::Block::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_size;
 }
 
 // ----------------------------------------------------------------------------
@@ -2172,13 +2161,11 @@ void sub_6D5FE0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6020  (binary VA: 0x6d6020)
-// Original: sub_6D6020
+// Original: Preferences::~Preferences() [D0]
 // ----------------------------------------------------------------------------
 void sub_6D6020(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058980);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 2));
-  *a1 = (uint32_t)(uintptr_t)(&off_2058850);
+  reinterpret_cast<Preferences *>(a1)->Preferences::~Preferences();
   opDelete(a1);
 }
 
@@ -2266,52 +2253,45 @@ LABEL_9:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D61F0  (binary VA: 0x6d61f0)
-// Original: sub_6D61F0
+// Original: Persistence::BlockString::~BlockString() [D0]
 // ----------------------------------------------------------------------------
 void sub_6D61F0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058900);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockString *>(a1)->Persistence::BlockString::~BlockString();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6240  (binary VA: 0x6d6240)
-// Original: sub_6D6240
+// Original: non-virtual thunk to SaveGame::~SaveGame() [D0]
 // ----------------------------------------------------------------------------
 int sub_6D6240(int a1)
 {
-  return ((sub_6D6250((void *)(a1 - 8))), (int)0);
+  auto *self = reinterpret_cast<SaveGame *>(static_cast<uintptr_t>(a1) - 8u);
+  self->SaveGame::~SaveGame();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6250  (binary VA: 0x6d6250)
-// Original: sub_6D6250
+// Original: SaveGame::~SaveGame() [D0]
 // ----------------------------------------------------------------------------
 void sub_6D6250(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20589A8);
-  a1[2] = ((uint32_t)(uintptr_t)&off_20589B8);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 15));
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 6);
-  g4_std::string::Destroy(a1 + 5);
-  *((uint8_t *)a1 + 12) = 1;
-  a1[2] = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058850);
+  reinterpret_cast<SaveGame *>(a1)->SaveGame::~SaveGame();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D62E0  (binary VA: 0x6d62e0)
-// Original: sub_6D62E0
+// Original: SaveGame::BlockSocialEvent::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D62E0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  return G4_VCALL<int>(a2, 12, a1 + 12, 140);
+  reinterpret_cast<SaveGame::BlockSocialEvent *>(static_cast<uintptr_t>(a1))->SaveGame::BlockSocialEvent::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2494,314 +2474,195 @@ int sub_6D6C60(uint32_t *a1, int a2, float *a3, float *a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6D40  (binary VA: 0x6d6d40)
-// Original: sub_6D6D40
+// Original: SaveGame::BlockData::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6D40(uint32_t *a1, int a2)
 {
-  int result;
-
-  a1[1] = sub_C21520(a2);
-  a1[2] = sub_C21520(a2);
-  a1[3] = sub_C21520(a2);
-  result = sub_C21520(a2);
-  a1[4] = result;
-  return result;
+  auto *self = reinterpret_cast<SaveGame::BlockData *>(a1);
+  self->SaveGame::BlockData::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_value;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6DA0  (binary VA: 0x6d6da0)
-// Original: sub_6D6DA0
+// Original: SaveGame::BlockGiftText::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6DA0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  return G4_VCALL<int>(a2, 12, a1 + 12, 68);
+  reinterpret_cast<SaveGame::BlockGiftText *>(static_cast<uintptr_t>(a1))->SaveGame::BlockGiftText::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6E10  (binary VA: 0x6d6e10)
-// Original: sub_6D6E10
+// Original: SaveGame::BlockGift::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6E10(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  return G4_VCALL<int>(a2, 12, a1 + 12, 212);
+  reinterpret_cast<SaveGame::BlockGift *>(static_cast<uintptr_t>(a1))->SaveGame::BlockGift::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6E80  (binary VA: 0x6d6e80)
-// Original: sub_6D6E80
+// Original: Persistence::BlockRaw16::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6E80(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  return G4_VCALL<int>(a2, 12, a1 + 12, 16);
+  reinterpret_cast<Persistence::BlockRaw16 *>(static_cast<uintptr_t>(a1))->Persistence::BlockRaw16::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6EF0  (binary VA: 0x6d6ef0)
-// Original: sub_6D6EF0
+// Original: Persistence::BlockRaw4::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6EF0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  return G4_VCALL<int>(a2, 12, a1 + 12, 4);
+  reinterpret_cast<Persistence::BlockRaw4 *>(static_cast<uintptr_t>(a1))->Persistence::BlockRaw4::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6F60  (binary VA: 0x6d6f60)
-// Original: sub_6D6F60
+// Original: SaveGame::BlockWorldEvent::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6F60(int a1, int a2)
 {
-  int v2;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  v2 = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = v2;
-  return G4_VCALL<int>(a2, 12, a1 + 12, v2);
+  reinterpret_cast<SaveGame::BlockWorldEvent *>(static_cast<uintptr_t>(a1))->SaveGame::BlockWorldEvent::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6FC0  (binary VA: 0x6d6fc0)
-// Original: sub_6D6FC0
+// Original: SaveGame::BlockClanEvent::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D6FC0(int a1, int a2)
 {
-  int v2;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  v2 = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = v2;
-  return G4_VCALL<int>(a2, 12, a1 + 12, v2);
+  reinterpret_cast<SaveGame::BlockClanEvent *>(static_cast<uintptr_t>(a1))->SaveGame::BlockClanEvent::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7020  (binary VA: 0x6d7020)
-// Original: sub_6D7020
+// Original: SaveGame::BlockMission::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D7020(uint32_t *a1, int a2)
 {
-  int result;
-
-  a1[1] = sub_C21520(a2);
-  a1[2] = sub_C21520(a2);
-  a1[3] = sub_C21520(a2);
-  a1[4] = sub_C21520(a2);
-  result = sub_C21520(a2);
-  a1[5] = result;
-  return result;
+  auto *self = reinterpret_cast<SaveGame::BlockMission *>(a1);
+  self->SaveGame::BlockMission::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_score;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7090  (binary VA: 0x6d7090)
-// Original: sub_6D7090
+// Original: Persistence::BlockIntPair::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D7090(uint32_t *a1, int a2)
 {
-  int result;
-
-  a1[1] = sub_C21520(a2);
-  a1[2] = sub_C21520(a2);
-  a1[3] = sub_C21520(a2);
-  result = sub_C21520(a2);
-  a1[4] = result;
-  return result;
+  auto *self = reinterpret_cast<Persistence::BlockIntPair *>(a1);
+  self->Persistence::BlockIntPair::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_second;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D70F0  (binary VA: 0x6d70f0)
-// Original: sub_6D70F0
+// Original: Persistence::BlockInt::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D70F0(uint32_t *a1, int a2)
 {
-  int result;
-
-  a1[1] = sub_C21520(a2);
-  a1[2] = sub_C21520(a2);
-  result = sub_C21520(a2);
-  a1[3] = result;
-  return result;
+  auto *self = reinterpret_cast<Persistence::BlockInt *>(a1);
+  self->Persistence::BlockInt::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_value;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7150  (binary VA: 0x6d7150)
-// Original: sub_6D7150
+// Original: SaveGame::BlockV3D::Read(DataStream*)
 // ----------------------------------------------------------------------------
 void sub_6D7150(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  *(float *)(a1 + 12) = sub_C21570(a2);
-  *(float *)(a1 + 16) = sub_C21570(a2);
-  *(float *)(a1 + 20) = sub_C21570(a2);
+  reinterpret_cast<SaveGame::BlockV3D *>(static_cast<uintptr_t>(a1))->SaveGame::BlockV3D::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D71C0  (binary VA: 0x6d71c0)
-// Original: sub_6D71C0
+// Original: Persistence::BlockFloat::Read(DataStream*)
 // ----------------------------------------------------------------------------
 void sub_6D71C0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  *(float *)(a1 + 12) = sub_C21570(a2);
+  reinterpret_cast<Persistence::BlockFloat *>(static_cast<uintptr_t>(a1))->Persistence::BlockFloat::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7220  (binary VA: 0x6d7220)
-// Original: sub_6D7220
+// Original: Persistence::BlockBool::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D7220(int a1, int a2)
 {
-  int result;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  result = sub_C213F0(a2);
-  *(uint8_t *)(a1 + 12) = result;
-  return result;
+  auto *self = reinterpret_cast<Persistence::BlockBool *>(static_cast<uintptr_t>(a1));
+  self->Persistence::BlockBool::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_value ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7280  (binary VA: 0x6d7280)
-// Original: sub_6D7280
+// Original: SaveGame::BlockStockItem2::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D7280(int a1, int a2)
 {
-  int result;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 12) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 16) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 20) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 24) = sub_C21520(a2);
-  *(uint8_t *)(a1 + 28) = sub_C21420(a2);
-  *(uint8_t *)(a1 + 29) = sub_C213F0(a2);
-  *(uint8_t *)(a1 + 30) = sub_C213F0(a2);
-  G4_VCALL<void>(a2, 12, a1 + 31, 24);
-  *(uint32_t *)(a1 + 56) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 60) = sub_C21520(a2);
-  result = sub_C213F0(a2);
-  *(uint8_t *)(a1 + 64) = result;
-  return result;
+  auto *self = reinterpret_cast<SaveGame::BlockStockItem2 *>(static_cast<uintptr_t>(a1));
+  self->SaveGame::BlockStockItem2::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_bool40 ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7340  (binary VA: 0x6d7340)
-// Original: sub_6D7340
+// Original: SaveGame::BlockStockItem::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6D7340(int a1, int a2)
 {
-  int result;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 12) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 16) = sub_C21520(a2);
-  *(uint8_t *)(a1 + 20) = sub_C213F0(a2);
-  result = sub_C213F0(a2);
-  *(uint8_t *)(a1 + 21) = result;
-  return result;
+  auto *self = reinterpret_cast<SaveGame::BlockStockItem *>(static_cast<uintptr_t>(a1));
+  self->SaveGame::BlockStockItem::Read(reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return self->m_unlocked ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D73C0  (binary VA: 0x6d73c0)
-// Original: sub_6D73C0
+// Original: Persistence::BlockString::Read(DataStream*)
 // ----------------------------------------------------------------------------
 void sub_6D73C0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  char * s;
-  size_t v5;
-  const char *v6;
-  char *v7;
-
-  *(uint32_t *)(a1 + 4) = sub_C21520(a2);
-  *(uint32_t *)(a1 + 8) = sub_C21520(a2);
-  v2 = sub_C21520(a2);
-  v3 = v2;
-  if ( v2 >= 0 )
-  {
-    s = (char *)((const char *)sub_4EBC30(v2 + 1, 1));
-    if ( v3 != 0 )
-    {
-      v6 = s;
-      G4_VCALL<void>(a2, 12, s, v3);
-      s = (char *)(v6);
-    }
-    s[v3] = 0;
-    v7 = (char *)s;
-    v5 = strlen(s);
-    g4_std_compat::string_assign(a1 + 12, v7, v5);
-    opDelete(v7);
-  }
+  reinterpret_cast<Persistence::BlockString *>(static_cast<uintptr_t>(a1))->Persistence::BlockString::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7490  (binary VA: 0x6d7490)
-// Original: sub_6D7490
+// Original: Persistence::SeekBlock(int)
 // ----------------------------------------------------------------------------
 int sub_6D7490(int a1, int a2)
 {
-  uint8_t *v3;
-  int result;
-  int v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-
-  v3 = *(uint8_t **)(a1 + 4);
-  v8[0] = (uint32_t)(uintptr_t)(&off_2058860);
-  result = 0;
-  if ( v3 != nullptr && v3[4] != 0 )
-  {
-    while ( 1 )
-    {
-      v5 = G4_VCALL<int>(v3, 24);
-      (*(void (**)(uint32_t *, uint32_t))(v8[0] + 8))(v8, *(uint32_t *)(a1 + 4));
-      v6 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4));
-      (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v5 - v6, 1);
-      if ( (*(int (**)(uint32_t *))(v8[0] + 16))(v8) != v6 - v5 )
-        return 0;
-      if ( v8[1] == a2 )
-        break;
-      (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v8[2] + 8, 1);
-      v3 = *(uint8_t **)(a1 + 4);
-      if ( v3 == nullptr || v3[4] == 0 )
-        return 0;
-    }
-    return 1;
-  }
-  return result;
+  return reinterpret_cast<Persistence *>(static_cast<uintptr_t>(a1))->Persistence::SeekBlock(a2) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D7590  (binary VA: 0x6d7590)
-// Original: sub_6D7590
+// Original: SaveGame::BlockData::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D7590(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C21960(a2, a1[3]);
-  return sub_C21960(a2, a1[4]);
+  reinterpret_cast<const SaveGame::BlockData *>(a1)->SaveGame::BlockData::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3310,278 +3171,189 @@ g4_m128_lane<float>(v28, 0) =g4_m128_lane<float>(v28, 0) - *(float *)LODWORD(v81
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8570  (binary VA: 0x6d8570)
-// Original: sub_6D8570
+// Original: SaveGame::BlockClanEvent::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8570(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 76);
+  reinterpret_cast<const SaveGame::BlockClanEvent *>(a1)->SaveGame::BlockClanEvent::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D85F0  (binary VA: 0x6d85f0)
-// Original: sub_6D85F0
+// Original: SaveGame::BlockWorldEvent::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D85F0(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 336);
+  reinterpret_cast<const SaveGame::BlockWorldEvent *>(a1)->SaveGame::BlockWorldEvent::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8670  (binary VA: 0x6d8670)
-// Original: sub_6D8670
+// Original: SaveGame::BlockSocialEvent::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8670(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 140);
+  reinterpret_cast<const SaveGame::BlockSocialEvent *>(a1)->SaveGame::BlockSocialEvent::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D86F0  (binary VA: 0x6d86f0)
-// Original: sub_6D86F0
+// Original: SaveGame::BlockGiftText::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D86F0(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 68);
+  reinterpret_cast<const SaveGame::BlockGiftText *>(a1)->SaveGame::BlockGiftText::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8770  (binary VA: 0x6d8770)
-// Original: sub_6D8770
+// Original: SaveGame::BlockGift::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8770(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 212);
+  reinterpret_cast<const SaveGame::BlockGift *>(a1)->SaveGame::BlockGift::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D87F0  (binary VA: 0x6d87f0)
-// Original: sub_6D87F0
+// Original: Persistence::BlockRaw16::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D87F0(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 16);
+  reinterpret_cast<const Persistence::BlockRaw16 *>(a1)->Persistence::BlockRaw16::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8870  (binary VA: 0x6d8870)
-// Original: sub_6D8870
+// Original: Persistence::BlockRaw4::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8870(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return G4_VCALL<int>(a2, 16, a1 + 3, 4);
+  reinterpret_cast<const Persistence::BlockRaw4 *>(a1)->Persistence::BlockRaw4::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D88F0  (binary VA: 0x6d88f0)
-// Original: sub_6D88F0
+// Original: SaveGame::BlockMission::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D88F0(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C21960(a2, a1[3]);
-  sub_C21960(a2, a1[4]);
-  return sub_C21960(a2, a1[5]);
+  reinterpret_cast<const SaveGame::BlockMission *>(a1)->SaveGame::BlockMission::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8980  (binary VA: 0x6d8980)
-// Original: sub_6D8980
+// Original: Persistence::BlockIntPair::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8980(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C21960(a2, a1[3]);
-  return sub_C21960(a2, a1[4]);
+  reinterpret_cast<const Persistence::BlockIntPair *>(a1)->Persistence::BlockIntPair::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8A00  (binary VA: 0x6d8a00)
-// Original: sub_6D8A00
+// Original: Persistence::BlockInt::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8A00(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return sub_C21960(a2, a1[3]);
+  reinterpret_cast<const Persistence::BlockInt *>(a1)->Persistence::BlockInt::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8A70  (binary VA: 0x6d8a70)
-// Original: sub_6D8A70
+// Original: Persistence::BlockHashMap::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D8A70(uint32_t *a1, int a2)
 {
-  int v2;
-  uint32_t *result;
-  uint32_t *v4;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  result = (uint32_t *)sub_C21960(a2, a1[8]);
-  v4 = (uint32_t *)a1[6];
-  if ( v4 != a1 + 4 )
-  {
-    do
-    {
-      G4_VCALL<void>(a2, 16, v4 + 4, 4);
-      G4_VCALL<void>(a2, 16, v4 + 5, 16);
-      result = (uint32_t *)sub_19048E0(v4);
-      v4 = result;
-    }
-    while ( result != a1 + 4 );
-  }
-  return result;
+  reinterpret_cast<const Persistence::BlockHashMap *>(a1)->Persistence::BlockHashMap::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8B20  (binary VA: 0x6d8b20)
-// Original: sub_6D8B20
+// Original: SaveGame::BlockV3D::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8B20(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C219A0(a2, a1[3]);
-  sub_C219A0(a2, a1[4]);
-  return sub_C219A0(a2, a1[5]);
+  reinterpret_cast<const SaveGame::BlockV3D *>(a1)->SaveGame::BlockV3D::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8BB0  (binary VA: 0x6d8bb0)
-// Original: sub_6D8BB0
+// Original: Persistence::BlockFloat::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8BB0(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return sub_C219A0(a2, a1[3]);
+  reinterpret_cast<const Persistence::BlockFloat *>(a1)->Persistence::BlockFloat::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8C20  (binary VA: 0x6d8c20)
-// Original: sub_6D8C20
+// Original: Persistence::BlockBool::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8C20(int a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, *(uint32_t *)(a1 + 4));
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  return sub_C218B0(a2, *(uint8_t *)(a1 + 12));
+  reinterpret_cast<const Persistence::BlockBool *>(static_cast<uintptr_t>(a1))->Persistence::BlockBool::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8C90  (binary VA: 0x6d8c90)
-// Original: sub_6D8C90
+// Original: Persistence::BlockString::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8C90(uint32_t *a1, int a2)
 {
-  int v2;
-  int result;
-
-  sub_C21960(a2, a1[1]);
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C21960(a2, *(uint32_t *)(a1[3] - 12));
-  result = a1[3];
-  if ( *(uint32_t *)(result - 12) != 0 )
-    return G4_VCALL<int>(a2, 16, result, *(uint32_t *)(result - 12));
-  return result;
+  reinterpret_cast<const Persistence::BlockString *>(a1)->Persistence::BlockString::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8D20  (binary VA: 0x6d8d20)
-// Original: sub_6D8D20
+// Original: SaveGame::BlockStockItem2::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8D20(int a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, *(uint32_t *)(a1 + 4));
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C21960(a2, *(uint32_t *)(a1 + 12));
-  sub_C21960(a2, *(uint32_t *)(a1 + 16));
-  sub_C21960(a2, *(uint32_t *)(a1 + 20));
-  sub_C21960(a2, *(uint32_t *)(a1 + 24));
-  sub_C218E0(a2, *(uint8_t *)(a1 + 28));
-  sub_C218B0(a2, *(uint8_t *)(a1 + 29));
-  sub_C218B0(a2, *(uint8_t *)(a1 + 30));
-  G4_VCALL<void>(a2, 16, a1 + 31, 24);
-  sub_C21960(a2, *(uint32_t *)(a1 + 56));
-  sub_C21960(a2, *(uint32_t *)(a1 + 60));
-  return sub_C218B0(a2, *(uint8_t *)(a1 + 64));
+  reinterpret_cast<const SaveGame::BlockStockItem2 *>(static_cast<uintptr_t>(a1))->SaveGame::BlockStockItem2::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D8E20  (binary VA: 0x6d8e20)
-// Original: sub_6D8E20
+// Original: SaveGame::BlockStockItem::Write(DataStream*) const
 // ----------------------------------------------------------------------------
 int sub_6D8E20(int a1, int a2)
 {
-  int v2;
-
-  sub_C21960(a2, *(uint32_t *)(a1 + 4));
-  v2 = G4_VCALL<int>(a1, 16);
-  sub_C21960(a2, v2 - 8);
-  sub_C21960(a2, *(uint32_t *)(a1 + 12));
-  sub_C21960(a2, *(uint32_t *)(a1 + 16));
-  sub_C218B0(a2, *(uint8_t *)(a1 + 20));
-  return sub_C218B0(a2, *(uint8_t *)(a1 + 21));
+  reinterpret_cast<const SaveGame::BlockStockItem *>(static_cast<uintptr_t>(a1))->SaveGame::BlockStockItem::Write(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5954,279 +5726,13 @@ uint16_t * sub_6DDF30(int a1, float *a2, int *a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6DE2B0  (binary VA: 0x6de2b0)
-// Original: sub_6DE2B0
+// Original: Persistence::BlockHashMap::Read(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6DE2B0(uint32_t *a1, int a2)
 {
-  int result;
-  uint32_t *v3;
-  uint32_t *v4;
-  bool v5;
-  bool v6; // cc
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef unsigned int _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef char _g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint32_t *_g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef uint32_t _g4_t_v27[3];
-  typedef uint32_t *_g4_t_v28;
-  typedef unsigned int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef unsigned int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v16)) > _g4_s2 ? (4u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v17)) > _g4_s3 ? (8u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v18)) > _g4_s4 ? (8u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v19)) > _g4_s5 ? (8u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v20)) > _g4_s6 ? (8u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (12u + sizeof(_g4_t_v21)) > _g4_s7 ? (12u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (12u + sizeof(_g4_t_v22)) > _g4_s8 ? (12u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v23)) > _g4_s9 ? (16u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (20u + sizeof(_g4_t_v24)) > _g4_s10 ? (20u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v25)) > _g4_s11 ? (24u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v26)) > _g4_s12 ? (28u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v27)) > _g4_s13 ? (32u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (44u + sizeof(_g4_t_v28)) > _g4_s14 ? (44u + sizeof(_g4_t_v28)) : _g4_s14,
-    _g4_s16 = (48u + sizeof(_g4_t_v29)) > _g4_s15 ? (48u + sizeof(_g4_t_v29)) : _g4_s15,
-    _g4_s17 = (64u + sizeof(_g4_t_v30)) > _g4_s16 ? (64u + sizeof(_g4_t_v30)) : _g4_s16,
-    _g4_s18 = (68u + sizeof(_g4_t_v31)) > _g4_s17 ? (68u + sizeof(_g4_t_v31)) : _g4_s17,
-    _g4_s19 = (72u + sizeof(_g4_t_v32)) > _g4_s18 ? (72u + sizeof(_g4_t_v32)) : _g4_s18,
-    _g4_s20 = (76u + sizeof(_g4_t_v33)) > _g4_s19 ? (76u + sizeof(_g4_t_v33)) : _g4_s19,
-    _g4_s21 = (80u + sizeof(_g4_t_v34)) > _g4_s20 ? (80u + sizeof(_g4_t_v34)) : _g4_s20,
-    _g4_s22 = (84u + sizeof(_g4_t_v35)) > _g4_s21 ? (84u + sizeof(_g4_t_v35)) : _g4_s21,
-    _g4_s23 = (88u + sizeof(_g4_t_v36)) > _g4_s22 ? (88u + sizeof(_g4_t_v36)) : _g4_s22,
-    _g4_s24 = (92u + sizeof(_g4_t_v37)) > _g4_s23 ? (92u + sizeof(_g4_t_v37)) : _g4_s23,
-    _g4_s25 = (96u + sizeof(_g4_t_v38)) > _g4_s24 ? (96u + sizeof(_g4_t_v38)) : _g4_s24
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s25];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 28u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 32u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 44u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 64u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 68u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 72u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 76u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 80u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 84u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 88u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 92u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 96u);
-
-  a1[1] = sub_C21520(a2);
-  a1[2] = sub_C21520(a2);
-  result = sub_C21520(a2);
-  v24 = result;
-  LOBYTE(v30) = 0;
-  v31 = 0;
-  v32 = 0;
-  v33 = 0;
-  if ( result > 0 )
-  {
-    v26 = 0;
-    v25 = a1 + 4;
-    do
-    {
-      G4_VCALL<void>(a2, 12, &v29, 4);
-      G4_VCALL<void>(a2, 12, &v30, 16);
-      v3 = (uint32_t *)a1[5];
-      if ( v3 == nullptr )
-        goto LABEL_27;
-      v4 = a1 + 4;
-      do
-      {
-        while ( v3[4] >= v29 )
-        {
-          v4 = v3;
-          v3 = (uint32_t *)v3[2];
-          if ( v3 == nullptr )
-            goto LABEL_8;
-        }
-        v3 = (uint32_t *)v3[3];
-      }
-      while ( v3 != nullptr );
-LABEL_8:
-      if ( v25 == v4 )
-      {
-LABEL_27:
-        v34 = v29;
-        LOBYTE(v35) = 0;
-        v36 = 0;
-        v37 = 0;
-        v38 = 0;
-        if ( a1[8] == 0 || (v10 = (uint32_t *)a1[7])[4] >= v29 )
-        {
-          sub_6DD3A0((int)(uintptr_t)(v27), a1 + 3, &v34);
-          v4 = (uint32_t *)v27[0];
-          goto LABEL_18;
-        }
-        v16 = a1[7];
-        v19 = v25 == v10;
-        v11 = (uint32_t *)opNew(0x24u);
-        v4 = v11;
-        if ( v11 != (uint32_t *)-16 )
-        {
-          v11[4] = v34;
-          v11[5] = v35;
-          v11[6] = v36;
-          v11[7] = v37;
-          v11[8] = v38;
-        }
-        sub_1904970(v19, v11, v16, v25);
-        goto LABEL_32;
-      }
-      if ( v4[4] > v29 )
-      {
-        v38 = 0;
-        v5 = v29 < v4[4];
-        v6 = v29 <= v4[4];
-        v34 = v29;
-        LOBYTE(v35) = 0;
-        v36 = 0;
-        v37 = 0;
-        v23 = a1 + 3;
-        if ( v5 )
-        {
-          if ( v4 == (uint32_t *)a1[6] )
-          {
-            sub_6D5AD0(&v28, (int)(uintptr_t)(v23), (int)(uintptr_t)(v4), (int)(uintptr_t)(v4), &v34);
-            v4 = v28;
-            goto LABEL_18;
-          }
-          v17 = v29;
-          v14 = v4;
-          v7 = (uint32_t *)sub_1904940(v4);
-          v21 = v7;
-          if ( v17 <= v7[4] )
-          {
-LABEL_34:
-            sub_6DD3A0((int)(uintptr_t)(v27), v23, &v34);
-            v4 = (uint32_t *)v27[0];
-            goto LABEL_18;
-          }
-          if ( v7[3] == 0 )
-          {
-            v20 = v25 == v7;
-            v12 = (uint32_t *)opNew(0x24u);
-            v4 = v12;
-            if ( v12 != (uint32_t *)-16 )
-            {
-              v12[4] = v34;
-              v12[5] = v35;
-              v12[6] = v36;
-              v12[7] = v37;
-              v12[8] = v38;
-            }
-            sub_1904970(v20, v12, v21, v25);
-LABEL_32:
-            ++a1[8];
-            goto LABEL_18;
-          }
-          v8 = (uint32_t *)opNew(0x24u);
-          v4 = v8;
-          if ( v8 != (uint32_t *)-16 )
-          {
-            v8[4] = v34;
-            v8[5] = v35;
-            v8[6] = v36;
-            v8[7] = v37;
-            v8[8] = v38;
-          }
-          sub_1904970(1, v8, v14, v25);
-        }
-        else
-        {
-          if ( v6 )
-            goto LABEL_18;
-          if ( v4 == (uint32_t *)a1[7] )
-          {
-            sub_6D5AD0(&v28, (int)(uintptr_t)(v23), 0, (int)(uintptr_t)(v4), &v34);
-            v4 = v28;
-            goto LABEL_18;
-          }
-          v18 = v29;
-          v15 = v4;
-          v22 = sub_19048E0(v4);
-          if ( v18 >= *(uint32_t *)(v22 + 16) )
-            goto LABEL_34;
-          if ( v4[3] == 0 )
-          {
-            v13 = (uint32_t *)opNew(0x24u);
-            v4 = v13;
-            if ( v13 != (uint32_t *)-16 )
-            {
-              v13[4] = v34;
-              v13[5] = v35;
-              v13[6] = v36;
-              v13[7] = v37;
-              v13[8] = v38;
-            }
-            sub_1904970(0, v13, v15, v25);
-            ++a1[8];
-            goto LABEL_18;
-          }
-          v9 = (uint32_t *)opNew(0x24u);
-          v4 = v9;
-          if ( v9 != (uint32_t *)-16 )
-          {
-            v9[4] = v34;
-            v9[5] = v35;
-            v9[6] = v36;
-            v9[7] = v37;
-            v9[8] = v38;
-          }
-          sub_1904970(1, v9, v22, v25);
-        }
-        ++a1[8];
-      }
-LABEL_18:
-      ++v26;
-      v4[5] = v30;
-      v4[6] = v31;
-      v4[7] = v32;
-      v4[8] = v33;
-      result = v24;
-    }
-    while ( v26 != v24 );
-  }
-  return result;
+  reinterpret_cast<Persistence::BlockHashMap *>(a1)->Persistence::BlockHashMap::Read(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9213,104 +8719,63 @@ LABEL_8:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E45E0  (binary VA: 0x6e45e0)
-// Original: sub_6E45E0
+// Original: Persistence::Persistence()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6E45E0(uint32_t *a1)
 {
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2058850);
+  new (a1) Persistence();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E4600  (binary VA: 0x6e4600)
-// Original: sub_6E4600
+// Original: Persistence::BlockString::BlockString()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6E4600(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058900);
-  a1[3] = (uint32_t)(uintptr_t)(&dword_213B814);
+  new (a1) Persistence::BlockString();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E4630  (binary VA: 0x6e4630)
-// Original: sub_6E4630
+// Original: Persistence::SetDataStream(DataStream*)
 // ----------------------------------------------------------------------------
 int sub_6E4630(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = a2;
+  reinterpret_cast<Persistence *>(static_cast<uintptr_t>(a1))->Persistence::SetDataStream(
+      reinterpret_cast<DataStream *>(static_cast<uintptr_t>(a2)));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E4640  (binary VA: 0x6e4640)
-// Original: sub_6E4640
+// Original: Persistence::WriteBlock(const Persistence::Block&)
 // ----------------------------------------------------------------------------
 bool sub_6E4640(int a1, int a2)
 {
-  bool result;
-  uint8_t *v3;
-  int v4;
-  int v5;
-
-  result = false;
-  v3 = *(uint8_t **)(a1 + 4);
-  if ( v3 != nullptr && v3[4] != 0 )
-  {
-    v4 = (*(int (**)(uint32_t))(*(uint32_t *)v3 + 24))(*(uint32_t *)(a1 + 4));
-    G4_VCALL<void>(a2, 12, *(uint32_t *)(a1 + 4));
-    v5 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4)) - v4;
-    return v5 == G4_VCALL<int>(a2, 16);
-  }
-  return result;
+  return reinterpret_cast<Persistence *>(static_cast<uintptr_t>(a1))->Persistence::WriteBlock(
+      *reinterpret_cast<const Persistence::Block *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E46B0  (binary VA: 0x6e46b0)
-// Original: sub_6E46B0
+// Original: Persistence::PeekBlock(Persistence::Block&)
 // ----------------------------------------------------------------------------
 bool sub_6E46B0(int a1, int a2)
 {
-  bool result;
-  uint8_t *v3;
-  int v4;
-  int v5;
-
-  result = false;
-  v3 = *(uint8_t **)(a1 + 4);
-  if ( v3 != nullptr && v3[4] != 0 )
-  {
-    v4 = (*(int (**)(uint32_t))(*(uint32_t *)v3 + 24))(*(uint32_t *)(a1 + 4));
-    G4_VCALL<void>(a2, 8, *(uint32_t *)(a1 + 4));
-    v5 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4));
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 4) + 20))(*(uint32_t *)(a1 + 4), v4 - v5, 1);
-    return G4_VCALL<int>(a2, 16) == v5 - v4;
-  }
-  return result;
+  return reinterpret_cast<Persistence *>(static_cast<uintptr_t>(a1))->Persistence::PeekBlock(
+      *reinterpret_cast<Persistence::Block *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E4750  (binary VA: 0x6e4750)
-// Original: sub_6E4750
+// Original: Persistence::ReadBlock(Persistence::Block&)
 // ----------------------------------------------------------------------------
 bool sub_6E4750(int a1, int a2)
 {
-  bool result;
-  uint8_t *v3;
-  int v4;
-  int v5;
-
-  result = false;
-  v3 = *(uint8_t **)(a1 + 4);
-  if ( v3 != nullptr && v3[4] != 0 )
-  {
-    v4 = (*(int (**)(uint32_t))(*(uint32_t *)v3 + 24))(*(uint32_t *)(a1 + 4));
-    G4_VCALL<void>(a2, 8, *(uint32_t *)(a1 + 4));
-    v5 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 24))(*(uint32_t *)(a1 + 4)) - v4;
-    return v5 == G4_VCALL<int>(a2, 16);
-  }
-  return result;
+  return reinterpret_cast<Persistence *>(static_cast<uintptr_t>(a1))->Persistence::ReadBlock(
+      *reinterpret_cast<Persistence::Block *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -9931,79 +9396,49 @@ LABEL_3:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E5460  (binary VA: 0x6e5460)
-// Original: sub_6E5460
+// Original: Persistence::Reset()
 // ----------------------------------------------------------------------------
 int sub_6E5460(int a1)
 {
-  uint8_t *v1;
-  int result;
-
-  v1 = *(uint8_t **)(a1 + 4);
-  result = 0;
-  if ( v1 != nullptr && v1[4] != 0 )
-  {
-    G4_VCALL<void>(v1, 20, 0, 0);
-    return 1;
-  }
-  return result;
+  return reinterpret_cast<Persistence *>(static_cast<uintptr_t>(a1))->Persistence::Reset() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E54B0  (binary VA: 0x6e54b0)
-// Original: sub_6E54B0
+// Original: Preferences::Preferences()
 // ----------------------------------------------------------------------------
 int sub_6E54B0(uint32_t *a1)
 {
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2058980);
-  return (int)(uintptr_t)(glf::Mutex::Construct(a1 + 2, 0));
+  new (a1) Preferences();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E54F0  (binary VA: 0x6e54f0)
-// Original: sub_6E54F0
+// Original: Preferences::GetDefaultFilename()
 // ----------------------------------------------------------------------------
 const char * sub_6E54F0()
 {
-  return "gangstar4.preferences";
+  return Preferences::GetDefaultFilename();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E5510  (binary VA: 0x6e5510)
-// Original: sub_6E5510
+// Original: Preferences::Exist(const char*)
 // ----------------------------------------------------------------------------
 int sub_6E5510(int a1, char *a2)
 {
-  int v2;
-  typedef int _g4_t_v4;
-  typedef uint8_t _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-
-  sub_C223C0((int)(uintptr_t)(&v4), a2, 129);
-  v2 = v5;
-  sub_C21F30((int)(uintptr_t)(&v4));
-  return v2;
+  return reinterpret_cast<Preferences *>(static_cast<uintptr_t>(a1))->Preferences::Exist(a2) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E5570  (binary VA: 0x6e5570)
-// Original: sub_6E5570
+// Original: Preferences::DeleteFile(const char*)
 // ----------------------------------------------------------------------------
 uint8_t * sub_6E5570(int a1, char *haystack)
 {
-  uint8_t *result;
-
-  result = byte_20C1B44;
-  if ( byte_20C1B44[0] != 0 )
-    return (uint8_t *)sub_C225F0(haystack, 128);
-  return result;
+  reinterpret_cast<Preferences *>(static_cast<uintptr_t>(a1))->Preferences::DeleteFile(haystack);
+  return byte_20C1B44;
 }
 
 // ----------------------------------------------------------------------------
@@ -10017,36 +9452,11 @@ void sub_6E55B0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E55D0  (binary VA: 0x6e55d0)
-// Original: sub_6E55D0
+// Original: SaveGame::SaveGame()
 // ----------------------------------------------------------------------------
 int sub_6E55D0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20589A8);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_20589B8);
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 12) = 0;
-  *(uint8_t *)(a1 + 13) = 1;
-  *(uint8_t *)(a1 + 14) = 0;
-  *(uint8_t *)(a1 + 15) = 0;
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 17) = 0;
-  *(uint32_t *)(a1 + 32) = 0x40000000;
-  *(uint32_t *)(a1 + 56) = 0;
-  glf::Mutex::Construct(a1 + 60, 0);
-  *(uint32_t *)(a1 + 64) = -1;
-  *(uint32_t *)(a1 + 44) = 1239136768;
-  *(uint32_t *)(a1 + 40) = 1239136768;
-  *(uint32_t *)(a1 + 36) = 1239136768;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SaveGame();
   return 1239136768;
 }
 
@@ -10075,13 +9485,11 @@ void sub_6E5690(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6E5770  (binary VA: 0x6e5770)
-// Original: sub_6E5770
+// Original: SaveGame::RequestSave(uint8_t)
 // ----------------------------------------------------------------------------
 int sub_6E5770(int a1, char a2)
 {
-  *(uint8_t *)(a1 + 14) = 1;
-  *(uint8_t *)(a1 + 15) |= a2;
-  return 1;
+  return reinterpret_cast<SaveGame *>(static_cast<uintptr_t>(a1))->SaveGame::RequestSave(static_cast<uint8_t>(a2)) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -22468,11 +21876,11 @@ int sub_7092A0(int a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7092C0  (binary VA: 0x7092c0)
-// Original: sub_7092C0
+// Original: Persistence::Block::~Block() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7092C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::Block *>(a1)->Persistence::Block::~Block();
   return a1;
 }
 
@@ -22525,41 +21933,41 @@ uint32_t * sub_709330(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_709350  (binary VA: 0x709350)
-// Original: sub_709350
+// Original: Persistence::BlockInt::~BlockInt() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709350(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockInt *>(a1)->Persistence::BlockInt::~BlockInt();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709370  (binary VA: 0x709370)
-// Original: sub_709370
+// Original: Persistence::BlockBool::~BlockBool() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709370(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockBool *>(a1)->Persistence::BlockBool::~BlockBool();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709390  (binary VA: 0x709390)
-// Original: sub_709390
+// Original: Persistence::BlockIntPair::~BlockIntPair() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709390(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockIntPair *>(a1)->Persistence::BlockIntPair::~BlockIntPair();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7093B0  (binary VA: 0x7093b0)
-// Original: sub_7093B0
+// Original: Persistence::BlockFloat::~BlockFloat() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7093B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockFloat *>(a1)->Persistence::BlockFloat::~BlockFloat();
   return a1;
 }
 
@@ -22623,141 +22031,141 @@ int sub_709440(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_709460  (binary VA: 0x709460)
-// Original: sub_709460
+// Original: SaveGame::BlockV3D::~BlockV3D() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709460(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockV3D *>(a1)->SaveGame::BlockV3D::~BlockV3D();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709480  (binary VA: 0x709480)
-// Original: sub_709480
+// Original: Persistence::BlockRaw16::~BlockRaw16() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709480(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockRaw16 *>(a1)->Persistence::BlockRaw16::~BlockRaw16();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7094A0  (binary VA: 0x7094a0)
-// Original: sub_7094A0
+// Original: SaveGame::BlockData::~BlockData() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7094A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockData *>(a1)->SaveGame::BlockData::~BlockData();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7094C0  (binary VA: 0x7094c0)
-// Original: sub_7094C0
+// Original: SaveGame::BlockStockItem2::~BlockStockItem2() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7094C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockStockItem2 *>(a1)->SaveGame::BlockStockItem2::~BlockStockItem2();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7094E0  (binary VA: 0x7094e0)
-// Original: sub_7094E0
+// Original: SaveGame::BlockStockItem::~BlockStockItem() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7094E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockStockItem *>(a1)->SaveGame::BlockStockItem::~BlockStockItem();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709500  (binary VA: 0x709500)
-// Original: sub_709500
+// Original: SaveGame::BlockAmmo::~BlockAmmo() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709500(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockAmmo *>(a1)->SaveGame::BlockAmmo::~BlockAmmo();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709520  (binary VA: 0x709520)
-// Original: sub_709520
+// Original: SaveGame::BlockCurrency::~BlockCurrency() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709520(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockCurrency *>(a1)->SaveGame::BlockCurrency::~BlockCurrency();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709540  (binary VA: 0x709540)
-// Original: sub_709540
+// Original: SaveGame::BlockAbilities::~BlockAbilities() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709540(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockAbilities *>(a1)->SaveGame::BlockAbilities::~BlockAbilities();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709560  (binary VA: 0x709560)
-// Original: sub_709560
+// Original: SaveGame::BlockPawnShopItem::~BlockPawnShopItem() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709560(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockPawnShopItem *>(a1)->SaveGame::BlockPawnShopItem::~BlockPawnShopItem();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709580  (binary VA: 0x709580)
-// Original: sub_709580
+// Original: SaveGame::BlockClanEvent::~BlockClanEvent() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709580(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockClanEvent *>(a1)->SaveGame::BlockClanEvent::~BlockClanEvent();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7095A0  (binary VA: 0x7095a0)
-// Original: sub_7095A0
+// Original: SaveGame::BlockSocialEvent::~BlockSocialEvent() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7095A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockSocialEvent *>(a1)->SaveGame::BlockSocialEvent::~BlockSocialEvent();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7095C0  (binary VA: 0x7095c0)
-// Original: sub_7095C0
+// Original: SaveGame::BlockMission::~BlockMission() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7095C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockMission *>(a1)->SaveGame::BlockMission::~BlockMission();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7095E0  (binary VA: 0x7095e0)
-// Original: sub_7095E0
+// Original: SaveGame::BlockGift::~BlockGift() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7095E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockGift *>(a1)->SaveGame::BlockGift::~BlockGift();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709600  (binary VA: 0x709600)
-// Original: sub_709600
+// Original: SaveGame::BlockGiftText::~BlockGiftText() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709600(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockGiftText *>(a1)->SaveGame::BlockGiftText::~BlockGiftText();
   return a1;
 }
 
@@ -22851,211 +22259,211 @@ uint32_t * sub_709700(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_709720  (binary VA: 0x709720)
-// Original: sub_709720
+// Original: Persistence::BlockRaw4::~BlockRaw4() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_709720(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockRaw4 *>(a1)->Persistence::BlockRaw4::~BlockRaw4();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709740  (binary VA: 0x709740)
-// Original: sub_709740
+// Original: Persistence::BlockRaw4::~BlockRaw4() [D0]
 // ----------------------------------------------------------------------------
 void sub_709740(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockRaw4 *>(a1)->Persistence::BlockRaw4::~BlockRaw4();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709770  (binary VA: 0x709770)
-// Original: sub_709770
+// Original: SaveGame::BlockGiftText::~BlockGiftText() [D0]
 // ----------------------------------------------------------------------------
 void sub_709770(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockGiftText *>(a1)->SaveGame::BlockGiftText::~BlockGiftText();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7097A0  (binary VA: 0x7097a0)
-// Original: sub_7097A0
+// Original: SaveGame::BlockGift::~BlockGift() [D0]
 // ----------------------------------------------------------------------------
 void sub_7097A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockGift *>(a1)->SaveGame::BlockGift::~BlockGift();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7097D0  (binary VA: 0x7097d0)
-// Original: sub_7097D0
+// Original: SaveGame::BlockMission::~BlockMission() [D0]
 // ----------------------------------------------------------------------------
 void sub_7097D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockMission *>(a1)->SaveGame::BlockMission::~BlockMission();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709800  (binary VA: 0x709800)
-// Original: sub_709800
+// Original: SaveGame::BlockSocialEvent::~BlockSocialEvent() [D0]
 // ----------------------------------------------------------------------------
 void sub_709800(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockSocialEvent *>(a1)->SaveGame::BlockSocialEvent::~BlockSocialEvent();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709830  (binary VA: 0x709830)
-// Original: sub_709830
+// Original: SaveGame::BlockClanEvent::~BlockClanEvent() [D0]
 // ----------------------------------------------------------------------------
 void sub_709830(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockClanEvent *>(a1)->SaveGame::BlockClanEvent::~BlockClanEvent();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709860  (binary VA: 0x709860)
-// Original: sub_709860
+// Original: SaveGame::BlockPawnShopItem::~BlockPawnShopItem() [D0]
 // ----------------------------------------------------------------------------
 void sub_709860(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockPawnShopItem *>(a1)->SaveGame::BlockPawnShopItem::~BlockPawnShopItem();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709890  (binary VA: 0x709890)
-// Original: sub_709890
+// Original: SaveGame::BlockAbilities::~BlockAbilities() [D0]
 // ----------------------------------------------------------------------------
 void sub_709890(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockAbilities *>(a1)->SaveGame::BlockAbilities::~BlockAbilities();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7098C0  (binary VA: 0x7098c0)
-// Original: sub_7098C0
+// Original: SaveGame::BlockCurrency::~BlockCurrency() [D0]
 // ----------------------------------------------------------------------------
 void sub_7098C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockCurrency *>(a1)->SaveGame::BlockCurrency::~BlockCurrency();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7098F0  (binary VA: 0x7098f0)
-// Original: sub_7098F0
+// Original: SaveGame::BlockAmmo::~BlockAmmo() [D0]
 // ----------------------------------------------------------------------------
 void sub_7098F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockAmmo *>(a1)->SaveGame::BlockAmmo::~BlockAmmo();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709920  (binary VA: 0x709920)
-// Original: sub_709920
+// Original: SaveGame::BlockStockItem::~BlockStockItem() [D0]
 // ----------------------------------------------------------------------------
 void sub_709920(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockStockItem *>(a1)->SaveGame::BlockStockItem::~BlockStockItem();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709950  (binary VA: 0x709950)
-// Original: sub_709950
+// Original: SaveGame::BlockStockItem2::~BlockStockItem2() [D0]
 // ----------------------------------------------------------------------------
 void sub_709950(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockStockItem2 *>(a1)->SaveGame::BlockStockItem2::~BlockStockItem2();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709980  (binary VA: 0x709980)
-// Original: sub_709980
+// Original: SaveGame::BlockData::~BlockData() [D0]
 // ----------------------------------------------------------------------------
 void sub_709980(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockData *>(a1)->SaveGame::BlockData::~BlockData();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7099B0  (binary VA: 0x7099b0)
-// Original: sub_7099B0
+// Original: Persistence::BlockRaw16::~BlockRaw16() [D0]
 // ----------------------------------------------------------------------------
 void sub_7099B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockRaw16 *>(a1)->Persistence::BlockRaw16::~BlockRaw16();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7099E0  (binary VA: 0x7099e0)
-// Original: sub_7099E0
+// Original: SaveGame::BlockV3D::~BlockV3D() [D0]
 // ----------------------------------------------------------------------------
 void sub_7099E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockV3D *>(a1)->SaveGame::BlockV3D::~BlockV3D();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709A10  (binary VA: 0x709a10)
-// Original: sub_709A10
+// Original: Persistence::BlockFloat::~BlockFloat() [D0]
 // ----------------------------------------------------------------------------
 void sub_709A10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockFloat *>(a1)->Persistence::BlockFloat::~BlockFloat();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709A40  (binary VA: 0x709a40)
-// Original: sub_709A40
+// Original: Persistence::BlockIntPair::~BlockIntPair() [D0]
 // ----------------------------------------------------------------------------
 void sub_709A40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockIntPair *>(a1)->Persistence::BlockIntPair::~BlockIntPair();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709A70  (binary VA: 0x709a70)
-// Original: sub_709A70
+// Original: Persistence::BlockBool::~BlockBool() [D0]
 // ----------------------------------------------------------------------------
 void sub_709A70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockBool *>(a1)->Persistence::BlockBool::~BlockBool();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709AA0  (binary VA: 0x709aa0)
-// Original: sub_709AA0
+// Original: Persistence::BlockInt::~BlockInt() [D0]
 // ----------------------------------------------------------------------------
 void sub_709AA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockInt *>(a1)->Persistence::BlockInt::~BlockInt();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_709AD0  (binary VA: 0x709ad0)
-// Original: sub_709AD0
+// Original: Persistence::Block::~Block() [D0]
 // ----------------------------------------------------------------------------
 void sub_709AD0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::Block *>(a1)->Persistence::Block::~Block();
   opDelete(a1);
 }
 
@@ -23221,14 +22629,12 @@ int (**sub_709DA0(int a1))(int)
 // ============================================================================
 // Address:   0x709df0 (size: 67 bytes)
 // Symbol:    sub_709DF0
-// Demangled: sub_709DF0
+// Demangled: SaveGame::BlockWorldEvent::~BlockWorldEvent() [D1]
 // ============================================================================
 int (**sub_709DF0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058AE8);
-  sub_54EF20(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
-  return (int (**)(int))(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockWorldEvent *>(a1)->SaveGame::BlockWorldEvent::~BlockWorldEvent();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_709E40  (binary VA: 0x709e40)
@@ -23566,13 +22972,11 @@ void sub_70A530(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_70A570  (binary VA: 0x70a570)
-// Original: sub_70A570
+// Original: SaveGame::BlockWorldEvent::~BlockWorldEvent() [D0]
 // ----------------------------------------------------------------------------
 void sub_70A570(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058AE8);
-  sub_54EF20(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058860);
+  reinterpret_cast<SaveGame::BlockWorldEvent *>(a1)->SaveGame::BlockWorldEvent::~BlockWorldEvent();
   opDelete(a1);
 }
 
@@ -27795,28 +27199,20 @@ void g4_std::Rb_tree_unsigned_int_const_pair_770406::M_erase(int a1, uint32_t *a
 // ============================================================================
 // Address:   0x710120 (size: 74 bytes)
 // Symbol:    sub_710120
-// Demangled: sub_710120
+// Demangled: Persistence::BlockHashMap::~BlockHashMap() [D1]
 // ============================================================================
 int (**sub_710120(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058960);
-  g4_std::Rb_tree_unsigned_int_const_pair_770406::M_erase(
-    a1 + 12,
-    *(uint32_t **)(a1 + 20));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058860);
-  return (int (**)(int))(uintptr_t)(&off_2058860);
+  reinterpret_cast<Persistence::BlockHashMap *>(static_cast<uintptr_t>(a1))->Persistence::BlockHashMap::~BlockHashMap();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_710170  (binary VA: 0x710170)
-// Original: sub_710170
+// Original: Persistence::BlockHashMap::~BlockHashMap() [D0]
 // ----------------------------------------------------------------------------
 void sub_710170(uint32_t **a1)
 {
-  *a1 = &off_2058960;
-  g4_std::Rb_tree_unsigned_int_const_pair_770406::M_erase(
-    (int)(uintptr_t)(a1 + 3),
-    a1[5]);
-  *a1 = &off_2058860;
+  reinterpret_cast<Persistence::BlockHashMap *>(a1)->Persistence::BlockHashMap::~BlockHashMap();
   opDelete(a1);
 }
 
