@@ -2,6 +2,7 @@
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Online/DataManagerReflection.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
@@ -8126,18 +8127,7 @@ void sub_AAAED0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_AAAEE0(uint32_t *a1)
 {
-  a1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *a1 = (uint32_t)(uintptr_t)(&off_20694A8);
-  a1[3] = (uint32_t)(uintptr_t)(&off_20694F0);
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[9] = 0;
-  a1[7] = (uint32_t)(uintptr_t)(a1 + 5);
-  a1[8] = (uint32_t)(uintptr_t)(a1 + 5);
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = 0;
+  new (a1) DataManager::Array();
   return a1;
 }
 
@@ -8234,22 +8224,7 @@ void sub_AAAFF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_AAB060(uint32_t *a1)
 {
-  a1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *a1 = (uint32_t)(uintptr_t)(&off_20695C8);
-  a1[3] = (uint32_t)(uintptr_t)(&off_2069618);
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[9] = 0;
-  a1[7] = (uint32_t)(uintptr_t)(a1 + 5);
-  a1[8] = (uint32_t)(uintptr_t)(a1 + 5);
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = 0;
-  a1[14] = 0;
-  a1[15] = 0;
-  a1[16] = 0;
-  a1[17] = 0;
+  new (a1) DataManager::Structure();
   return a1;
 }
 
@@ -29022,31 +28997,8 @@ int sub_AD55D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AD5630(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  v1 = *(uint32_t **)(a1 + 40);
-  v2 = *(uint32_t **)(a1 + 44);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20694A8);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_20694F0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-        G4_VCALL<void>(*v1, 8);
-      ++v1;
-    }
-    while ( v2 != v1 );
-    v1 = *(uint32_t **)(a1 + 40);
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  g4_std::Rb_tree_string_pair_string_const_1f59fb::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  return ((g4_std::string::Destroy(a1 + 8)), (int)0);
+  reinterpret_cast<DataManager::Array *>(static_cast<uintptr_t>(a1))->DataManager::Array::~Array();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29055,31 +29007,7 @@ int sub_AD5630(int a1)
 // ----------------------------------------------------------------------------
 void sub_AD56C0(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  v1 = *((uint32_t **)a1 + 10);
-  v2 = *((uint32_t **)a1 + 11);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20694A8);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_20694F0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-        G4_VCALL<void>(*v1, 8);
-      ++v1;
-    }
-    while ( v2 != v1 );
-    v1 = *((uint32_t **)a1 + 10);
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  g4_std::Rb_tree_string_pair_string_const_1f59fb::M_erase(
-    (int)(uintptr_t)(a1 + 16),
-    *((void **)a1 + 6));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<DataManager::Array *>(a1)->DataManager::Array::~Array();
   opDelete(a1);
 }
 
@@ -29089,26 +29017,8 @@ void sub_AD56C0(char *a1)
 // ----------------------------------------------------------------------------
 int sub_AD5750(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  v1 = *(uint32_t **)(a1 + 40);
-  v2 = *(uint32_t **)(a1 + 44);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20695C8);
-  for ( *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2069618); v2 != v1; ++v1 )
-  {
-    if ( *v1 != 0 )
-      G4_VCALL<void>(*v1, 4);
-  }
-  if ( *(uint32_t *)(a1 + 56) != 0 )
-    opDelete(*(void **)(a1 + 56));
-  if ( *(uint32_t *)(a1 + 40) != 0 )
-    opDelete(*(void **)(a1 + 40));
-  g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  return ((g4_std::string::Destroy(a1 + 8)), (int)0);
+  reinterpret_cast<DataManager::Structure *>(static_cast<uintptr_t>(a1))->DataManager::Structure::~Structure();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29117,26 +29027,7 @@ int sub_AD5750(int a1)
 // ----------------------------------------------------------------------------
 void sub_AD57F0(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  v1 = *((uint32_t **)a1 + 10);
-  v2 = *((uint32_t **)a1 + 11);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20695C8);
-  for ( *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2069618); v2 != v1; ++v1 )
-  {
-    if ( *v1 != 0 )
-      G4_VCALL<void>(*v1, 4);
-  }
-  if ( *((uint32_t *)a1 + 14) != 0 )
-    opDelete(*((void **)a1 + 14));
-  if ( *((uint32_t *)a1 + 10) != 0 )
-    opDelete(*((void **)a1 + 10));
-  g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(
-    (int)(uintptr_t)(a1 + 16),
-    *((void **)a1 + 6));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<DataManager::Structure *>(a1)->DataManager::Structure::~Structure();
   opDelete(a1);
 }
 
@@ -34999,8 +34890,8 @@ int sub_AF5520(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AF5550(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<DataManager::Data *>(a1)->DataManager::Data::~Data();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -35009,8 +34900,8 @@ int sub_AF5550(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AF5580(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::DebugDataField *>(a1)->DataManager::Structure::DebugDataField::~DebugDataField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -35019,9 +34910,8 @@ int sub_AF5580(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AF55B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 4);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<TweakableXMLData *>(a1)->TweakableXMLData::~TweakableXMLData();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -36619,27 +36509,7 @@ int sub_AF6BA0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_AF6BD0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x48u, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_20699E8);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("irange");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069A7C);
-  *(uint32_t *)(result + 60) = 0;
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::IntRangeField), 1)))) DataManager::Structure::IntRangeField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36648,27 +36518,7 @@ int sub_AF6BD0()
 // ----------------------------------------------------------------------------
 int sub_AF6C70()
 {
-  int result;
-
-  result = sub_4EBBF0(0x48u, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_20699E8);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("irange");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069A7C);
-  *(uint32_t *)(result + 60) = 0;
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::IntRangeField), 1)))) DataManager::Structure::IntRangeField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36677,24 +36527,7 @@ int sub_AF6C70()
 // ----------------------------------------------------------------------------
 int sub_AF6D10()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_20697A8);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("int");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_206983C);
-  *(uint32_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::IntField), 1)))) DataManager::Structure::IntField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36703,24 +36536,7 @@ int sub_AF6D10()
 // ----------------------------------------------------------------------------
 int sub_AF6D90()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_20697A8);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("int");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_206983C);
-  *(uint32_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::IntField), 1)))) DataManager::Structure::IntField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36729,27 +36545,7 @@ int sub_AF6D90()
 // ----------------------------------------------------------------------------
 int sub_AF6E10()
 {
-  int result;
-
-  result = sub_4EBBF0(0x48u, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("frange");
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069AA8);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069B3C);
-  *(uint32_t *)(result + 60) = 0;
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::FloatRangeField), 1)))) DataManager::Structure::FloatRangeField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36758,27 +36554,7 @@ int sub_AF6E10()
 // ----------------------------------------------------------------------------
 int sub_AF6EA0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x48u, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("frange");
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069AA8);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069B3C);
-  *(uint32_t *)(result + 60) = 0;
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::FloatRangeField), 1)))) DataManager::Structure::FloatRangeField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36787,24 +36563,7 @@ int sub_AF6EA0()
 // ----------------------------------------------------------------------------
 int sub_AF6F30()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069928);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("float");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_20699BC);
-  *(uint32_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::FloatField), 1)))) DataManager::Structure::FloatField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36813,24 +36572,7 @@ int sub_AF6F30()
 // ----------------------------------------------------------------------------
 int sub_AF6FB0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069928);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("float");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_20699BC);
-  *(uint32_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::FloatField), 1)))) DataManager::Structure::FloatField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36839,24 +36581,7 @@ int sub_AF6FB0()
 // ----------------------------------------------------------------------------
 int sub_AF7030()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069868);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("hex");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_20698FC);
-  *(uint32_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::HexField), 1)))) DataManager::Structure::HexField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36865,24 +36590,7 @@ int sub_AF7030()
 // ----------------------------------------------------------------------------
 int sub_AF70B0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069868);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("hex");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_20698FC);
-  *(uint32_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::HexField), 1)))) DataManager::Structure::HexField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36891,24 +36599,7 @@ int sub_AF70B0()
 // ----------------------------------------------------------------------------
 int sub_AF7130()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_20696E8);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("bool");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_206977C);
-  *(uint8_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::BoolField), 1)))) DataManager::Structure::BoolField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36917,24 +36608,7 @@ int sub_AF7130()
 // ----------------------------------------------------------------------------
 int sub_AF71B0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_20696E8);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("bool");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_206977C);
-  *(uint8_t *)(result + 56) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::BoolField), 1)))) DataManager::Structure::BoolField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36943,26 +36617,7 @@ int sub_AF71B0()
 // ----------------------------------------------------------------------------
 int sub_AF7230()
 {
-  int result;
-
-  result = sub_4EBBF0(0x44u, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)(&off_1B3B308);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069DA8);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069E3C);
-  *(uint32_t *)(result + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 64) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 56) = -1;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::OidField), 1)))) DataManager::Structure::OidField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36971,26 +36626,7 @@ int sub_AF7230()
 // ----------------------------------------------------------------------------
 int sub_AF72C0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x44u, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)(&off_1B3B308);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069DA8);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069E3C);
-  *(uint32_t *)(result + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 64) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 56) = -1;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::OidField), 1)))) DataManager::Structure::OidField());
 }
 
 // ----------------------------------------------------------------------------
@@ -36999,28 +36635,7 @@ int sub_AF72C0()
 // ----------------------------------------------------------------------------
 int sub_AF7350()
 {
-  int result;
-
-  result = sub_4EBBF0(0x4Cu, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("flag");
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069CE8);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069D7C);
-  *(uint32_t *)(result + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  *(uint32_t *)(result + 72) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::FlagField), 1)))) DataManager::Structure::FlagField());
 }
 
 // ----------------------------------------------------------------------------
@@ -37029,28 +36644,7 @@ int sub_AF7350()
 // ----------------------------------------------------------------------------
 int sub_AF73F0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x4Cu, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("flag");
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069CE8);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069D7C);
-  *(uint32_t *)(result + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  *(uint32_t *)(result + 72) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::FlagField), 1)))) DataManager::Structure::FlagField());
 }
 
 // ----------------------------------------------------------------------------
@@ -37059,26 +36653,7 @@ int sub_AF73F0()
 // ----------------------------------------------------------------------------
 int sub_AF7490()
 {
-  int result;
-
-  result = sub_4EBBF0(0x44u, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("enum");
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069C28);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069CBC);
-  *(uint32_t *)(result + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 64) = (uint32_t)(uintptr_t)(&dword_213B814);
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::EnumField), 1)))) DataManager::Structure::EnumField());
 }
 
 // ----------------------------------------------------------------------------
@@ -37087,26 +36662,7 @@ int sub_AF7490()
 // ----------------------------------------------------------------------------
 int sub_AF7520()
 {
-  int result;
-
-  result = sub_4EBBF0(0x44u, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("enum");
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069C28);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069CBC);
-  *(uint32_t *)(result + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 64) = (uint32_t)(uintptr_t)(&dword_213B814);
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::EnumField), 1)))) DataManager::Structure::EnumField());
 }
 
 // ----------------------------------------------------------------------------
@@ -37115,24 +36671,7 @@ int sub_AF7520()
 // ----------------------------------------------------------------------------
 int sub_AF75B0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("string");
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069B68);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069BFC);
-  *(uint32_t *)(result + 56) = (uint32_t)(uintptr_t)(&dword_213B814);
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::StringField), 1)))) DataManager::Structure::StringField());
 }
 
 // ----------------------------------------------------------------------------
@@ -37141,24 +36680,7 @@ int sub_AF75B0()
 // ----------------------------------------------------------------------------
 int sub_AF7630()
 {
-  int result;
-
-  result = sub_4EBBF0(0x3Cu, 1);
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("string");
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069B68);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069BFC);
-  *(uint32_t *)(result + 56) = (uint32_t)(uintptr_t)(&dword_213B814);
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::StringField), 1)))) DataManager::Structure::StringField());
 }
 
 // ----------------------------------------------------------------------------
@@ -37167,27 +36689,7 @@ int sub_AF7630()
 // ----------------------------------------------------------------------------
 int sub_AF76B0()
 {
-  int result;
-
-  result = sub_4EBBF0(0x48u, 1);
-  *(uint32_t *)(result + 4) = 0;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(result + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_2069E68);
-  *(uint8_t *)(result + 24) = 0;
-  *(uint8_t *)(result + 44) = 1;
-  *(uint32_t *)(result + 36) = (uint32_t)(uintptr_t)("list");
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 16) = (uint32_t)(uintptr_t)(&off_2069EFC);
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 60) = 0;
-  *(uint32_t *)(result + 64) = 0;
-  *(uint32_t *)(result + 68) = 0;
-  return result;
+  return (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(DataManager::Structure::ListField), 1)))) DataManager::Structure::ListField());
 }
 
 // ----------------------------------------------------------------------------
@@ -39693,8 +39195,7 @@ int sub_AF9DB0(float *a1, char *s)
 // ----------------------------------------------------------------------------
 void sub_AF9E10(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 12);
+  reinterpret_cast<DataManager::Structure::DebugDataField *>(a1)->DataManager::Structure::DebugDataField::~DebugDataField();
   opDelete(a1);
 }
 
@@ -39724,8 +39225,7 @@ void sub_AF9E70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_AF9EC0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<DataManager::Data *>(a1)->DataManager::Data::~Data();
   opDelete(a1);
 }
 
@@ -39837,15 +39337,8 @@ int sub_AFA180(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFA190(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::Field *>(a1)->DataManager::Structure::Field::~Field();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -39854,9 +39347,7 @@ int sub_AFA190(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_AFA210(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
+  reinterpret_cast<TweakableXMLData *>(a1)->TweakableXMLData::~TweakableXMLData();
   opDelete(a1);
 }
 
@@ -39875,32 +39366,8 @@ int sub_AFA260(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFA270(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  void *v4;
-
-  v1 = (char *)a1[11];
-  v2 = (char *)a1[10];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F48);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2069F6C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v2 + 4);
-      v4 = v2;
-      v2 += 8;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[10];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 6);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 5);
-  return ((g4_std::string::Destroy(a1 + 4)), (int)0);
+  reinterpret_cast<DataManager::Constant::Value *>(a1)->DataManager::Constant::Value::~Value();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40235,15 +39702,7 @@ int sub_AFA9C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFA9D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::FloatRangeField *>(a1)->DataManager::Structure::FloatRangeField::~FloatRangeField();
   opDelete(a1);
 }
 
@@ -40350,15 +39809,7 @@ void sub_AFAC50(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFAC60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::BoolField *>(a1)->DataManager::Structure::BoolField::~BoolField();
   opDelete(a1);
 }
 
@@ -40377,15 +39828,8 @@ int sub_AFACE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFACF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::BoolField *>(a1)->DataManager::Structure::BoolField::~BoolField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40403,15 +39847,8 @@ int sub_AFAD70(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFAD80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::IntField *>(a1)->DataManager::Structure::IntField::~IntField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40429,15 +39866,8 @@ int sub_AFAE00(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFAE10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::HexField *>(a1)->DataManager::Structure::HexField::~HexField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40455,15 +39885,8 @@ int sub_AFAE90(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFAEA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::FloatField *>(a1)->DataManager::Structure::FloatField::~FloatField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40481,15 +39904,7 @@ void sub_AFAF20(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFAF30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::Field *>(a1)->DataManager::Structure::Field::~Field();
   opDelete(a1);
 }
 
@@ -40508,40 +39923,8 @@ int sub_AFAFB0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFAFC0(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  int v3;
-  int i;
-  int v5;
-
-  v1 = (uint32_t *)a1[14];
-  v2 = a1[15] - (uint32_t)(uintptr_t)(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069E68);
-  v3 = v2 >> 2;
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069EFC);
-  if ( v3 != 0 )
-  {
-    for ( i = 0; i != v3; ++i )
-    {
-      v5 = v1[i];
-      if ( v5 != 0 )
-      {
-        G4_VCALL<void>(v5, 4);
-        v1 = (uint32_t *)a1[14];
-      }
-    }
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::ListField *>(a1)->DataManager::Structure::ListField::~ListField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40559,18 +39942,8 @@ int sub_AFB080(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFB090(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069B68);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069BFC);
-  g4_std::string::Destroy(a1 + 14);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::StringField *>(a1)->DataManager::Structure::StringField::~StringField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40588,15 +39961,7 @@ int sub_AFB120(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB130(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::HexField *>(a1)->DataManager::Structure::HexField::~HexField();
   opDelete(a1);
 }
 
@@ -40615,15 +39980,8 @@ int sub_AFB1B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFB1C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::FloatRangeField *>(a1)->DataManager::Structure::FloatRangeField::~FloatRangeField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40641,15 +39999,7 @@ int sub_AFB240(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB250(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::FloatField *>(a1)->DataManager::Structure::FloatField::~FloatField();
   opDelete(a1);
 }
 
@@ -40668,15 +40018,8 @@ int sub_AFB2D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFB2E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::IntRangeField *>(a1)->DataManager::Structure::IntRangeField::~IntRangeField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40694,15 +40037,7 @@ int sub_AFB360(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB370(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::IntRangeField *>(a1)->DataManager::Structure::IntRangeField::~IntRangeField();
   opDelete(a1);
 }
 
@@ -40721,15 +40056,7 @@ int sub_AFB3F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB400(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::IntField *>(a1)->DataManager::Structure::IntField::~IntField();
   opDelete(a1);
 }
 
@@ -40748,19 +40075,8 @@ int sub_AFB480(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFB490(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069C28);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069CBC);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::EnumField *>(a1)->DataManager::Structure::EnumField::~EnumField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40778,19 +40094,8 @@ int sub_AFB530(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFB540(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069DA8);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069E3C);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::OidField *>(a1)->DataManager::Structure::OidField::~OidField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40808,18 +40113,7 @@ int sub_AFB5E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB5F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069B68);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069BFC);
-  g4_std::string::Destroy(a1 + 14);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::StringField *>(a1)->DataManager::Structure::StringField::~StringField();
   opDelete(a1);
 }
 
@@ -40838,19 +40132,7 @@ int sub_AFB690(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB6A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069C28);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069CBC);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::EnumField *>(a1)->DataManager::Structure::EnumField::~EnumField();
   opDelete(a1);
 }
 
@@ -40869,19 +40151,7 @@ int sub_AFB750(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB760(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069DA8);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069E3C);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::OidField *>(a1)->DataManager::Structure::OidField::~OidField();
   opDelete(a1);
 }
 
@@ -40900,40 +40170,7 @@ int sub_AFB810(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB820(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  int v3;
-  int i;
-  int v5;
-
-  v1 = (uint32_t *)a1[14];
-  v2 = a1[15] - (uint32_t)(uintptr_t)(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069E68);
-  v3 = v2 >> 2;
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069EFC);
-  if ( v3 != 0 )
-  {
-    for ( i = 0; i != v3; ++i )
-    {
-      v5 = v1[i];
-      if ( v5 != 0 )
-      {
-        G4_VCALL<void>(v5, 4);
-        v1 = (uint32_t *)a1[14];
-      }
-    }
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::ListField *>(a1)->DataManager::Structure::ListField::~ListField();
   opDelete(a1);
 }
 
@@ -40952,32 +40189,7 @@ int sub_AFB8F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFB900(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  v1 = (char *)a1[11];
-  v2 = (char *)a1[10];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F48);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2069F6C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v2 + 4);
-      v3 = v2;
-      v2 += 8;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[10];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 6);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 5);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<DataManager::Constant::Value *>(a1)->DataManager::Constant::Value::~Value();
   opDelete(a1);
 }
 
@@ -41185,37 +40397,8 @@ int sub_AFBF50(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFBF60(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  void *v4;
-
-  v1 = (char *)a1[17];
-  v2 = (char *)a1[16];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069CE8);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069D7C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[16];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  return ((g4_std::string::Destroy(a1 + 3)), (int)0);
+  reinterpret_cast<DataManager::Structure::FlagField *>(a1)->DataManager::Structure::FlagField::~FlagField();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41349,37 +40532,7 @@ int sub_AFC1A0(int a1)
 // ----------------------------------------------------------------------------
 void sub_AFC1B0(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  v1 = (char *)a1[17];
-  v2 = (char *)a1[16];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069CE8);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069D7C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[16];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 15);
-  *a1 = (uint32_t)(uintptr_t)(&off_2069628);
-  a1[4] = (uint32_t)(uintptr_t)(&off_20696BC);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 10);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2069F18);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0C0);
-  g4_std::string::Destroy(a1 + 3);
+  reinterpret_cast<DataManager::Structure::FlagField *>(a1)->DataManager::Structure::FlagField::~FlagField();
   opDelete(a1);
 }
 
@@ -41689,9 +40842,8 @@ int sub_AFC570(int a1)
 // ----------------------------------------------------------------------------
 int sub_AFC620(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<IResource *>(a1)->IResource::~IResource();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41722,9 +40874,7 @@ int sub_AFC6C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_AFC710(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<IResource *>(a1)->IResource::~IResource();
   opDelete(a1);
 }
 
@@ -47437,41 +46587,8 @@ void g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_B04950(int a1)
 {
-  char *v1;
-  char *v2;
-  void *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069468);
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&off_2069480);
-  if ( *(uint32_t *)(a1 + 92) != 0 )
-    opDelete(*(void **)(a1 + 92));
-  if ( *(uint32_t *)(a1 + 80) != 0 )
-    opDelete(*(void **)(a1 + 80));
-  if ( *(uint32_t *)(a1 + 68) != 0 )
-    opDelete(*(void **)(a1 + 68));
-  v1 = *(char **)(a1 + 60);
-  v2 = *(char **)(a1 + 56);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 56);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase(
-    a1 + 32,
-    (uint32_t *)(*(void **)(a1 + 40)));
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0(a1, 0);
-  return ((g4_std::string::Destroy(a1 + 4)), (int)0);
+  reinterpret_cast<DataManager::File *>(static_cast<uintptr_t>(a1))->DataManager::File::~File();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -47480,41 +46597,7 @@ int sub_B04950(int a1)
 // ----------------------------------------------------------------------------
 void sub_B04A30(char *a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069468);
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(&off_2069480);
-  if ( *((uint32_t *)a1 + 23) != 0 )
-    opDelete(*((void **)a1 + 23));
-  if ( *((uint32_t *)a1 + 20) != 0 )
-    opDelete(*((void **)a1 + 20));
-  if ( *((uint32_t *)a1 + 17) != 0 )
-    opDelete(*((void **)a1 + 17));
-  v1 = *((char **)a1 + 15);
-  v2 = *((char **)a1 + 14);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = *((char **)a1 + 14);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase(
-    (int)(uintptr_t)(a1 + 32),
-    (uint32_t *)(*((void **)a1 + 10)));
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<DataManager::File *>(a1)->DataManager::File::~File();
   opDelete(a1);
 }
 
@@ -47895,15 +46978,8 @@ void g4_std::Rb_tree_string_pair_string_const_71e137::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_B051F0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069568);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_20695AC);
-  if ( *(uint32_t *)(a1 + 40) != 0 )
-    opDelete(*(void **)(a1 + 40));
-  g4_std::Rb_tree_string_pair_string_const_71e137::M_erase(
-    a1 + 16,
-    (uint32_t *)(*(void **)(a1 + 24)));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  return ((g4_std::string::Destroy(a1 + 8)), (int)0);
+  reinterpret_cast<DataManager::Constant *>(static_cast<uintptr_t>(a1))->DataManager::Constant::~Constant();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -47912,15 +46988,7 @@ int sub_B051F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_B05260(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069568);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_20695AC);
-  if ( *((uint32_t *)a1 + 10) != 0 )
-    opDelete(*((void **)a1 + 10));
-  g4_std::Rb_tree_string_pair_string_const_71e137::M_erase(
-    (int)(uintptr_t)(a1 + 16),
-    (uint32_t *)(*((void **)a1 + 6)));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<DataManager::Constant *>(a1)->DataManager::Constant::~Constant();
   opDelete(a1);
 }
 
@@ -49271,29 +48339,7 @@ void g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 void sub_B066D0(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069508);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2069558);
-  g4_std::string::Destroy(a1 + 72);
-  v1 = *((uint32_t **)a1 + 10);
-  v2 = *((uint32_t **)a1 + 11);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20695C8);
-  for ( *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2069618); v2 != v1; ++v1 )
-  {
-    if ( *v1 != 0 )
-      G4_VCALL<void>(*v1, 4);
-  }
-  if ( *((uint32_t *)a1 + 14) != 0 )
-    opDelete(*((void **)a1 + 14));
-  if ( *((uint32_t *)a1 + 10) != 0 )
-    opDelete(*((void **)a1 + 10));
-  g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(
-    (int)(uintptr_t)(a1 + 16),
-    (uint32_t *)(*((void **)a1 + 6)));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<DataManager::Array::Entry *>(a1)->DataManager::Array::Entry::~Entry();
   opDelete(a1);
 }
 
@@ -49303,29 +48349,8 @@ void sub_B066D0(char *a1)
 // ----------------------------------------------------------------------------
 int sub_B06790(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069508);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2069558);
-  g4_std::string::Destroy(a1 + 72);
-  v1 = *(uint32_t **)(a1 + 40);
-  v2 = *(uint32_t **)(a1 + 44);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20695C8);
-  for ( *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2069618); v2 != v1; ++v1 )
-  {
-    if ( *v1 != 0 )
-      G4_VCALL<void>(*v1, 4);
-  }
-  if ( *(uint32_t *)(a1 + 56) != 0 )
-    opDelete(*(void **)(a1 + 56));
-  if ( *(uint32_t *)(a1 + 40) != 0 )
-    opDelete(*(void **)(a1 + 40));
-  g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(
-    a1 + 16,
-    (uint32_t *)(*(void **)(a1 + 24)));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A088);
-  return ((g4_std::string::Destroy(a1 + 8)), (int)0);
+  reinterpret_cast<DataManager::Array::Entry *>(static_cast<uintptr_t>(a1))->DataManager::Array::Entry::~Entry();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

@@ -79,6 +79,13 @@ public:
 // sizeof == 132 (0x84), dsize == 132, align == 4.
 class DataManager : public glf::SingletonWithDep<DataManager, ResourceManager> {
 public:
+    class ParentFile;
+    class File;
+    class Data;
+    class Array;
+    class Constant;
+    class Structure;
+
     DataManager();           // C1: 0xaa8ef0
     ~DataManager() override; // [0..1] D1: 0xad4bf0, D0: 0xad5320
 
