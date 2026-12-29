@@ -1487,8 +1487,7 @@ LABEL_6:
                 v20 += 5;
                 result = gameswf::logMsg(
                            (gameswf::Self *)"(float) %f\n",
-                           (const char *)COERCE_UNSIGNED_INT64(*(float *)((char *)self + v21 + 3)),
-                           (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*(float *)((char *)self + v21 + 3))));
+                           (double)*(float *)((char *)self + v21 + 3));
                 break;
               case 2:
                 ++v20;
@@ -1508,7 +1507,15 @@ LABEL_6:
                 break;
               case 6:
                 v20 += 9;
-                result = gameswf::logMsg((gameswf::Self *)"(double) %f\n", *(const char **)((char *)self + v21 + 7));
+                {
+                  uint32_t hi32 = 0, lo32 = 0;
+                  memcpy(&hi32, (const char *)self + v21 + 3, 4);
+                  memcpy(&lo32, (const char *)self + v21 + 7, 4);
+                  uint64_t bits = ((uint64_t)hi32 << 32) | lo32;
+                  double dval = 0.0;
+                  memcpy(&dval, &bits, 8);
+                  result = gameswf::logMsg((gameswf::Self *)"(double) %f\n", dval);
+                }
                 break;
               case 7:
                 v20 += 5;

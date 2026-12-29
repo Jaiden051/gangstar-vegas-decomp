@@ -4475,7 +4475,7 @@ int sub_10877F0(int a1, uint32_t *a2, int a3)
   int v26;
   const char *v27;
   int v28;
-  float v29; // xmm0_4
+  double v29; // xmm0_8
   int v30;
   int v31;
   char *v32;
@@ -4586,8 +4586,7 @@ LABEL_41:
           v29 = *(double *)(a2[14] + 8 * (uint32_t)(uintptr_t)(v42));
           gameswf::logMsg(
             (gameswf::Self *)"\t\tvalue: %f\n",
-            (const char *)COERCE_UNSIGNED_INT64(v29),
-            (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(v29)));
+            v29);
           v4 = *(uint32_t *)(a1 + 8);
           if ( v5 < v4 )
             continue;

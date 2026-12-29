@@ -112980,11 +112980,9 @@ LABEL_114:
             v8,
             G4D_1becf80,
             v87,
-            *(_DWORD *)v7,
-            *(_DWORD *)(v7 + 4),
-            (_DWORD)v93,
-            HIDWORD(v93),
-            v85);
+            (int64_t)__PAIR64__(*(_DWORD *)(v7 + 4), *(_DWORD *)v7),
+            (int64_t)v93,
+            (int64_t)v85);
         }
         v85 = *(_QWORD *)(v8 + 44);
         v80 = *(_DWORD *)(v8 + 32);
@@ -113977,10 +113975,8 @@ LABEL_195:
         {
           v74 = G4C_1a4d200(
                   G4D_1bedc64,
-                  *(_DWORD *)(v3 + 440) - 1,
-                  (_DWORD)(((unsigned __int64)(*(_QWORD *)(v3 + 440) + 0xFFFFFFFFLL) >> 32) - 1),
-                  *(_DWORD *)(v3 + 440),
-                  *(_DWORD *)(v3 + 444));
+                  (int64_t)__PAIR64__(*(_DWORD *)(v3 + 444), *(_DWORD *)(v3 + 440)) - 1LL,
+                  (int64_t)__PAIR64__(*(_DWORD *)(v3 + 444), *(_DWORD *)(v3 + 440)));
           a1[129] = (int)v74;
         }
         else

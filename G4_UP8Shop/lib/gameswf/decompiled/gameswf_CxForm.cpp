@@ -384,24 +384,20 @@ int gameswf::CxForm::print(gameswf::CxForm::Self *self)
   gameswf::logMsg((gameswf::Self *)"    *         +\n", v3);
   gameswf::logMsg(
     (gameswf::Self *)"| %4.4f %4.4f|\n",
-    (const char *)COERCE_UNSIGNED_INT64(*(float *)self),
-    (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*(float *)self)),
-    *((float *)self + 1));
+    (double)*(float *)self,
+    (double)*((float *)self + 1));
   gameswf::logMsg(
     (gameswf::Self *)"| %4.4f %4.4f|\n",
-    (const char *)COERCE_UNSIGNED_INT64(*((float *)self + 2)),
-    (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*((float *)self + 2))),
-    *((float *)self + 3));
+    (double)*((float *)self + 2),
+    (double)*((float *)self + 3));
   gameswf::logMsg(
     (gameswf::Self *)"| %4.4f %4.4f|\n",
-    (const char *)COERCE_UNSIGNED_INT64(*((float *)self + 4)),
-    (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*((float *)self + 4))),
-    *((float *)self + 5));
+    (double)*((float *)self + 4),
+    (double)*((float *)self + 5));
   return gameswf::logMsg(
            (gameswf::Self *)"| %4.4f %4.4f|\n",
-           (const char *)COERCE_UNSIGNED_INT64(*((float *)self + 6)),
-           (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*((float *)self + 6))),
-           *((float *)self + 7));
+           (double)*((float *)self + 6),
+           (double)*((float *)self + 7));
 }
 
 

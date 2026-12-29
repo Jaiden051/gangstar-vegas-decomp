@@ -876,7 +876,11 @@ char sub_1A56D40(int a1)
       LODWORD(v2) = *(uint32_t *)(a1 + 34244);
     }
     if ( v2 != 0 )
-      v3 = (char *)curl_maprintf("%llu-", HIDWORD(v2), (uint32_t)v2);
+    {
+      uint64_t uval = 0;
+      memcpy(&uval, (const char *)a1 + 34240, sizeof(uval));
+      v3 = (char *)curl_maprintf("%llu-", uval);
+    }
     else
       v3 = (char *)(uintptr_t)(G4_MEM_CALL((uintptr_t)(Curl_cstrdup), *(const char **)(a1 + 792)));
     *(uint32_t *)(a1 + 34236) = (uint32_t)(uintptr_t)(v3);
@@ -5082,7 +5086,7 @@ int sub_1A6F1D0(char *a1, int64_t a2)
       v4 = a2 / 86400;
       v5 = a2 / 86400;
       if ( v4 > 999 )
-        LODWORD(v3) = curl_msnprintf((int)(uintptr_t)(a1), 9, (int)(uintptr_t)("%7lldd"), (uint32_t)v5, HIDWORD(v4));
+        LODWORD(v3) = curl_msnprintf((int)(uintptr_t)(a1), 9, (int)(uintptr_t)("%7lldd"), (int64_t)v5);
       else
         LODWORD(v3) = curl_msnprintf((int)(uintptr_t)(a1), 9, (int)(uintptr_t)("%3lldd %02lldh"), v5, a2 % 86400 / 3600);
     }
@@ -5133,8 +5137,7 @@ LABEL_7:
           a2,
           6,
           (int)(uintptr_t)("%2lld.%0lldG"),
-          (unsigned int)((uint64_t)a1 >> 30),
-          SHIDWORD(a1) >> 30,
+          (int64_t)(a1 >> 30),
           ((int32_t)((unsigned int)a1 & 0x3FFFFFFF)) / 107374182LL);
       }
       else if ( SHIDWORD(a1) <= 2499 )
@@ -5161,8 +5164,7 @@ LABEL_7:
       a2,
       6,
       (int)(uintptr_t)("%2lld.%0lldM"),
-      (unsigned int)((uint64_t)a1 >> 20),
-      SHIDWORD(a1) >> 20,
+      (int64_t)(a1 >> 20),
       ((int32_t)((unsigned int)a1 & 0xFFFFF)) / 104857LL);
   }
   return (int)(uintptr_t)(a2);

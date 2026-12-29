@@ -229,16 +229,14 @@ int gameswf::Matrix::print(gameswf::Matrix::Self *self)
 {
   gameswf::logMsg(
     (gameswf::Self *)"| %4.4f %4.4f %4.4f |\n",
-    (const char *)COERCE_UNSIGNED_INT64(*(float *)self),
-    (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*(float *)self)),
-    *((float *)self + 1),
-    *((float *)self + 2));
+    (double)*(float *)self,
+    (double)*((float *)self + 1),
+    (double)*((float *)self + 2));
   return gameswf::logMsg(
            (gameswf::Self *)"| %4.4f %4.4f %4.4f |\n",
-           (const char *)COERCE_UNSIGNED_INT64(*((float *)self + 3)),
-           (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*((float *)self + 3))),
-           *((float *)self + 4),
-           *((float *)self + 5));
+           (double)*((float *)self + 3),
+           (double)*((float *)self + 4),
+           (double)*((float *)self + 5));
 }
 
 // ----------------------------------------------------------------------------

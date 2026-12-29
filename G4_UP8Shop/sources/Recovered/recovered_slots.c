@@ -241829,7 +241829,7 @@ LABEL_143:
           }
           *(_DWORD *)(v3 - 4) = v134 + 1;
         }
-        v311 = G4C_4bc8cc(s, 0x64u, G4D_1b56b59, (_DWORD)v131, HIDWORD(v131));
+        v311 = G4C_4bc8cc(s, 0x64u, G4D_1b56b59, *(double *)&v131);
         if ( v311 <= 0 )
         {
           G4C_4bd8cc(

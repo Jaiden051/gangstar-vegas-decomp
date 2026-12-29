@@ -16457,7 +16457,7 @@ glitch::core::Self * glitch::core::float2stringw(glitch::core::Self *self, float
   int v2;
 
   v2 = glitch::core::allocProcessBuffer(0x84u);
-  swprintf((wchar_t *)(uintptr_t)v2, 0x20u, (const wchar_t *)&unk_1CB9F00, COERCE_UNSIGNED_INT64(a2), HIDWORD(COERCE_UNSIGNED_INT64(a2)));
+  swprintf((wchar_t *)(uintptr_t)v2, 0x20u, (const wchar_t *)&unk_1CB9F00, (double)a2);
   *(uint32_t *)(v2 + 128) = 0;
   sub_F24210(self, (const wchar_t *)v2);
   glitch::core::releaseProcessBuffer((glitch::core::Self *)v2);

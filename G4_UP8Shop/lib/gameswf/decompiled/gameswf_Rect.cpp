@@ -28,11 +28,10 @@ int gameswf::Rect::print(gameswf::Rect::Self *self)
 {
   return gameswf::logMsg(
            (gameswf::Self *)"xmin = %g, ymin = %g, xmax = %g, ymax = %g\n",
-           (const char *)COERCE_UNSIGNED_INT64(*(float *)self),
-           (uint32_t)HIDWORD(COERCE_UNSIGNED_INT64(*(float *)self)),
-           *((float *)self + 2),
-           *((float *)self + 1),
-           *((float *)self + 3));
+           (double)*(float *)self,
+           (double)*((float *)self + 2),
+           (double)*((float *)self + 1),
+           (double)*((float *)self + 3));
 }
 
 // ----------------------------------------------------------------------------

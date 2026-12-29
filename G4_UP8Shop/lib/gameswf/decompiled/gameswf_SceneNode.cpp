@@ -6,9 +6,11 @@
 
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_10d5330(uint32_t *g4p_this);
 extern "C" void g4r_10d5780(void);
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_10d5330(uint32_t *g4p_this);
 extern "C" void g4r_10d5780(void);
 
 // recovered bodies (sources/Recovered)
@@ -44,7 +46,7 @@ void gameswf::SceneNode::vthunk_Destroy(gameswf::SceneNode::Self *self)
 // ----------------------------------------------------------------------------
 void gameswf::SceneNode::Destroy(gameswf::SceneNode::Self *self)
 {
-  gameswf::SceneNode::Destroy(self);
+  g4r_10d5330(reinterpret_cast<uint32_t *>(self));
   opDelete(self);
 }
 
