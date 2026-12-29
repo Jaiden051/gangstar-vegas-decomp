@@ -53,7 +53,7 @@ int grapher::ActorSequenceIn::Init(grapher::ActorSequenceIn::Self *self)
 // Demangled: grapher::ActorSequenceIn::ActorSequenceIn(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher15ActorSequenceInC2Ej'
-void (**grapher::ActorSequenceIn::ActorSequenceIn(
+void (**grapher::ActorSequenceIn::Construct(
         grapher::ActorSequenceIn::Self *self,
         unsigned int a2))(grapher::ActorSequenceIn::Self * self)
 {

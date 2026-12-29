@@ -213,7 +213,7 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
 // Demangled: grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher22ActorConvertorIntFloatC2Ej'
-void (**grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(
+void (**grapher::ActorConvertorIntFloat::Construct(
         grapher::ActorConvertorIntFloat::Self *self,
         unsigned int a2))(grapher::ActorConvertorIntFloat::Self * self)
 {

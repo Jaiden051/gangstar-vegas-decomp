@@ -57,7 +57,7 @@ int grapher::ActorPrint::Init(grapher::ActorPrint::Self *self)
 // Demangled: grapher::ActorPrint::ActorPrint(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher10ActorPrintC2Ej'
-void (**grapher::ActorPrint::ActorPrint(
+void (**grapher::ActorPrint::Construct(
         grapher::ActorPrint::Self *self,
         unsigned int a2))(grapher::ActorPrint::Self * self)
 {

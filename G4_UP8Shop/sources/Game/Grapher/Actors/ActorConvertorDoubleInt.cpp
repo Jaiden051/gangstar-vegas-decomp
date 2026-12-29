@@ -17,7 +17,7 @@ grapher::ActorConvertorDoubleInt::Self * ActorConvertorDoubleInt::CreateInstance
                                                0x34u,
                                                (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                                30);
-    grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt(v3, 0xFFFFFFFF);
+    grapher::ActorConvertorDoubleInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -33,7 +33,7 @@ grapher::ActorConvertorDoubleInt::Self * ActorConvertorDoubleInt::CreateInstance
                                                0x34u,
                                                (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                                43);
-    grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt(v3, a1);
+    grapher::ActorConvertorDoubleInt::Construct(v3, a1);
   }
   return v3;
 }

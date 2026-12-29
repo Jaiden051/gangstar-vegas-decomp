@@ -692,7 +692,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v451);
   if ( a2 != 0 )
   {
-    grapher::ActorCancel::ActorCancel((grapher::ActorCancel::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorCancel::Construct((grapher::ActorCancel::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCancel::Destroy((grapher::ActorCancel::Self *)v468);
   }
   v3 = grapher::ActorManager::GetInstance();
@@ -703,7 +703,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v452);
   if ( a2 != 0 )
   {
-    grapher::ActorCompareInt::ActorCompareInt((grapher::ActorCompareInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorCompareInt::Construct((grapher::ActorCompareInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCompareInt::Destroy((grapher::ActorCompareInt::Self *)v468);
   }
   v4 = grapher::ActorManager::GetInstance();
@@ -714,7 +714,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v453);
   if ( a2 != 0 )
   {
-    grapher::ActorCompareFloat::ActorCompareFloat((grapher::ActorCompareFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorCompareFloat::Construct((grapher::ActorCompareFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCompareFloat::Destroy((grapher::ActorCompareFloat::Self *)v468);
   }
   v5 = grapher::ActorManager::GetInstance();
@@ -725,7 +725,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v454);
   if ( a2 != 0 )
   {
-    grapher::ActorCompareBool::ActorCompareBool((grapher::ActorCompareBool::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorCompareBool::Construct((grapher::ActorCompareBool::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCompareBool::Destroy((grapher::ActorCompareBool::Self *)v468);
   }
   v6 = grapher::ActorManager::GetInstance();
@@ -736,7 +736,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v455);
   if ( a2 != 0 )
   {
-    grapher::ActorConvertorIntFloat::ActorConvertorIntFloat((grapher::ActorConvertorIntFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorConvertorIntFloat::Construct((grapher::ActorConvertorIntFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorConvertorIntFloat::Destroy((grapher::ActorConvertorIntFloat::Self *)v468);
   }
   v7 = grapher::ActorManager::GetInstance();
@@ -747,7 +747,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v456);
   if ( a2 != 0 )
   {
-    grapher::ActorConvertorFloatDouble::ActorConvertorFloatDouble(
+    grapher::ActorConvertorFloatDouble::Construct(
       (grapher::ActorConvertorFloatDouble::Self *)v468,
       0xFFFFFFFF);
     grapher::ActorConvertorFloatDouble::Destroy((grapher::ActorConvertorFloatDouble::Self *)v468);
@@ -760,7 +760,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v457);
   if ( a2 != 0 )
   {
-    grapher::ActorConvertorFloatInt::ActorConvertorFloatInt((grapher::ActorConvertorFloatInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorConvertorFloatInt::Construct((grapher::ActorConvertorFloatInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorConvertorFloatInt::Destroy((grapher::ActorConvertorFloatInt::Self *)v468);
   }
   v9 = grapher::ActorManager::GetInstance();
@@ -771,7 +771,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v458);
   if ( a2 != 0 )
   {
-    grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt((grapher::ActorConvertorDoubleInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorConvertorDoubleInt::Construct((grapher::ActorConvertorDoubleInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorConvertorDoubleInt::Destroy((grapher::ActorConvertorDoubleInt::Self *)v468);
   }
   v10 = grapher::ActorManager::GetInstance();
@@ -793,7 +793,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v460);
   if ( a2 != 0 )
   {
-    grapher::ActorEnd::ActorEnd((grapher::ActorEnd::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorEnd::Construct((grapher::ActorEnd::Self *)v468, 0xFFFFFFFF);
     grapher::ActorEnd::Destroy((grapher::ActorEnd::Self *)v468);
   }
   v12 = grapher::ActorManager::GetInstance();
@@ -804,7 +804,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v461);
   if ( a2 != 0 )
   {
-    grapher::ActorMultiplyInt::ActorMultiplyInt((grapher::ActorMultiplyInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorMultiplyInt::Construct((grapher::ActorMultiplyInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorMultiplyInt::Destroy((grapher::ActorMultiplyInt::Self *)v468);
   }
   v13 = grapher::ActorManager::GetInstance();
@@ -815,7 +815,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v462);
   if ( a2 != 0 )
   {
-    grapher::ActorMultiplyFloat::ActorMultiplyFloat((grapher::ActorMultiplyFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorMultiplyFloat::Construct((grapher::ActorMultiplyFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorMultiplyFloat::Destroy((grapher::ActorMultiplyFloat::Self *)v468);
   }
   v14 = grapher::ActorManager::GetInstance();
@@ -826,7 +826,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v463);
   if ( a2 != 0 )
   {
-    grapher::ActorDivideInt::ActorDivideInt((grapher::ActorDivideInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorDivideInt::Construct((grapher::ActorDivideInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorDivideInt::Destroy((grapher::ActorDivideInt::Self *)v468);
   }
   v15 = grapher::ActorManager::GetInstance();
@@ -837,7 +837,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v464);
   if ( a2 != 0 )
   {
-    grapher::ActorDivideFloat::ActorDivideFloat((grapher::ActorDivideFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorDivideFloat::Construct((grapher::ActorDivideFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorDivideFloat::Destroy((grapher::ActorDivideFloat::Self *)v468);
   }
   v16 = grapher::ActorManager::GetInstance();
@@ -848,7 +848,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v465);
   if ( a2 != 0 )
   {
-    grapher::ActorSubstractInt::ActorSubstractInt((grapher::ActorSubstractInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSubstractInt::Construct((grapher::ActorSubstractInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSubstractInt::Destroy((grapher::ActorSubstractInt::Self *)v468);
   }
   v17 = grapher::ActorManager::GetInstance();
@@ -859,7 +859,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v466);
   if ( a2 != 0 )
   {
-    grapher::ActorSubstractFloat::ActorSubstractFloat((grapher::ActorSubstractFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSubstractFloat::Construct((grapher::ActorSubstractFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSubstractFloat::Destroy((grapher::ActorSubstractFloat::Self *)v468);
   }
   v18 = grapher::ActorManager::GetInstance();
@@ -870,7 +870,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v467);
   if ( a2 != 0 )
   {
-    grapher::ActorAddInt::ActorAddInt((grapher::ActorAddInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorAddInt::Construct((grapher::ActorAddInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorAddInt::Destroy((grapher::ActorAddInt::Self *)v468);
   }
   v19 = grapher::ActorManager::GetInstance();
@@ -881,7 +881,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy((char *)&v261 + 4);
   if ( a2 != 0 )
   {
-    grapher::ActorAddFloat::ActorAddFloat((grapher::ActorAddFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorAddFloat::Construct((grapher::ActorAddFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorAddFloat::Destroy((grapher::ActorAddFloat::Self *)v468);
   }
   v20 = grapher::ActorManager::GetInstance();
@@ -892,7 +892,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v262);
   if ( a2 != 0 )
   {
-    grapher::ActorIncrement::ActorIncrement((grapher::ActorIncrement::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorIncrement::Construct((grapher::ActorIncrement::Self *)v468, 0xFFFFFFFF);
     grapher::ActorIncrement::Destroy((grapher::ActorIncrement::Self *)v468);
   }
   v21 = grapher::ActorManager::GetInstance();
@@ -903,7 +903,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v263);
   if ( a2 != 0 )
   {
-    grapher::ActorPrint::ActorPrint((grapher::ActorPrint::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorPrint::Construct((grapher::ActorPrint::Self *)v468, 0xFFFFFFFF);
     grapher::ActorPrint::Destroy((grapher::ActorPrint::Self *)v468);
   }
   v22 = grapher::ActorManager::GetInstance();
@@ -914,7 +914,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v264);
   if ( a2 != 0 )
   {
-    grapher::ActorRandomNumber::ActorRandomNumber((grapher::ActorRandomNumber::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorRandomNumber::Construct((grapher::ActorRandomNumber::Self *)v468, 0xFFFFFFFF);
     grapher::ActorRandomNumber::Destroy((grapher::ActorRandomNumber::Self *)v468);
   }
   v23 = grapher::ActorManager::GetInstance();
@@ -925,7 +925,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v265);
   if ( a2 != 0 )
   {
-    grapher::ActorSequenceIn::ActorSequenceIn((grapher::ActorSequenceIn::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSequenceIn::Construct((grapher::ActorSequenceIn::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSequenceIn::Destroy((grapher::ActorSequenceIn::Self *)v468);
   }
   v24 = grapher::ActorManager::GetInstance();
@@ -936,7 +936,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v266);
   if ( a2 != 0 )
   {
-    grapher::ActorSequenceOut::ActorSequenceOut((grapher::ActorSequenceOut::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSequenceOut::Construct((grapher::ActorSequenceOut::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSequenceOut::Destroy((grapher::ActorSequenceOut::Self *)v468);
   }
   v25 = grapher::ActorManager::GetInstance();
@@ -947,7 +947,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v267);
   if ( a2 != 0 )
   {
-    grapher::ActorSetterInt::ActorSetterInt((grapher::ActorSetterInt::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSetterInt::Construct((grapher::ActorSetterInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterInt::Destroy((grapher::ActorSetterInt::Self *)v468);
   }
   v26 = grapher::ActorManager::GetInstance();
@@ -958,7 +958,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v268);
   if ( a2 != 0 )
   {
-    grapher::ActorSetterCst::ActorSetterCst((grapher::ActorSetterCst::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSetterCst::Construct((grapher::ActorSetterCst::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterCst::Destroy((grapher::ActorSetterCst::Self *)v468);
   }
   v27 = grapher::ActorManager::GetInstance();
@@ -969,7 +969,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v269);
   if ( a2 != 0 )
   {
-    grapher::ActorSetterFloat::ActorSetterFloat((grapher::ActorSetterFloat::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSetterFloat::Construct((grapher::ActorSetterFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterFloat::Destroy((grapher::ActorSetterFloat::Self *)v468);
   }
   v28 = grapher::ActorManager::GetInstance();
@@ -980,7 +980,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v270);
   if ( a2 != 0 )
   {
-    grapher::ActorSetterBool::ActorSetterBool((grapher::ActorSetterBool::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSetterBool::Construct((grapher::ActorSetterBool::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterBool::Destroy((grapher::ActorSetterBool::Self *)v468);
   }
   v29 = grapher::ActorManager::GetInstance();
@@ -991,7 +991,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v271);
   if ( a2 != 0 )
   {
-    grapher::ActorStart::ActorStart((grapher::ActorStart::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorStart::Construct((grapher::ActorStart::Self *)v468, 0xFFFFFFFF);
     grapher::ActorStart::Destroy((grapher::ActorStart::Self *)v468);
   }
   v30 = grapher::ActorManager::GetInstance();
@@ -1002,7 +1002,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v272);
   if ( a2 != 0 )
   {
-    grapher::ActorSwitchSwitch::ActorSwitchSwitch((grapher::ActorSwitchSwitch::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSwitchSwitch::Construct((grapher::ActorSwitchSwitch::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSwitchSwitch::Destroy((grapher::ActorSwitchSwitch::Self *)v468);
   }
   v31 = grapher::ActorManager::GetInstance();
@@ -1013,7 +1013,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v273);
   if ( a2 != 0 )
   {
-    grapher::ActorSwitchRandom::ActorSwitchRandom((grapher::ActorSwitchRandom::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorSwitchRandom::Construct((grapher::ActorSwitchRandom::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSwitchRandom::Destroy((grapher::ActorSwitchRandom::Self *)v468);
   }
   v32 = grapher::ActorManager::GetInstance();
@@ -1024,7 +1024,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v274);
   if ( a2 != 0 )
   {
-    grapher::ActorTrigger::ActorTrigger((grapher::ActorTrigger::Self *)v468, 0xFFFFFFFF);
+    grapher::ActorTrigger::Construct((grapher::ActorTrigger::Self *)v468, 0xFFFFFFFF);
     grapher::ActorTrigger::Destroy((grapher::ActorTrigger::Self *)v468);
   }
   v33 = grapher::ActorManager::GetInstance();

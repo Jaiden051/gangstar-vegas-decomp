@@ -258,7 +258,7 @@ int grapher::ActorMultiplyFloat::Init(grapher::ActorMultiplyFloat::Self *self)
 // Demangled: grapher::ActorMultiplyFloat::ActorMultiplyFloat(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher18ActorMultiplyFloatC2Ej'
-void (**grapher::ActorMultiplyFloat::ActorMultiplyFloat(
+void (**grapher::ActorMultiplyFloat::Construct(
         grapher::ActorMultiplyFloat::Self *self,
         unsigned int a2))(grapher::ActorMultiplyFloat::Self * self)
 {

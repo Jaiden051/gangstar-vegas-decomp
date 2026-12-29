@@ -186,7 +186,7 @@ int grapher::ActorCompareBool::Init(grapher::ActorCompareBool::Self *self)
 // Demangled: grapher::ActorCompareBool::ActorCompareBool(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher16ActorCompareBoolC2Ej'
-void (**grapher::ActorCompareBool::ActorCompareBool(
+void (**grapher::ActorCompareBool::Construct(
         grapher::ActorCompareBool::Self *self,
         unsigned int a2))(grapher::ActorCompareBool::Self * self)
 {

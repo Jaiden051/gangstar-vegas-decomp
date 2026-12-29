@@ -40157,7 +40157,7 @@ grapher::ActorCancel::Self * ActorCancel::CreateInstance_eabc2c70(unsigned int a
                                    0x34u,
                                    (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                    30);
-    grapher::ActorCancel::ActorCancel(v3, 0xFFFFFFFF);
+    grapher::ActorCancel::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40173,7 +40173,7 @@ grapher::ActorCancel::Self * ActorCancel::CreateInstance_eabc2c70(unsigned int a
                                    0x34u,
                                    (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                    43);
-    grapher::ActorCancel::ActorCancel(v3, a1);
+    grapher::ActorCancel::Construct(v3, a1);
   }
   return v3;
 }
@@ -40193,7 +40193,7 @@ grapher::ActorCompareInt::Self * ActorCompareInt::CreateInstance_eabc2d60(unsign
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        30);
-    grapher::ActorCompareInt::ActorCompareInt(v3, 0xFFFFFFFF);
+    grapher::ActorCompareInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40209,7 +40209,7 @@ grapher::ActorCompareInt::Self * ActorCompareInt::CreateInstance_eabc2d60(unsign
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        43);
-    grapher::ActorCompareInt::ActorCompareInt(v3, a1);
+    grapher::ActorCompareInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40229,7 +40229,7 @@ grapher::ActorCompareFloat::Self * ActorCompareFloat::CreateInstance_eabc2e50(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          30);
-    grapher::ActorCompareFloat::ActorCompareFloat(v3, 0xFFFFFFFF);
+    grapher::ActorCompareFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40245,7 +40245,7 @@ grapher::ActorCompareFloat::Self * ActorCompareFloat::CreateInstance_eabc2e50(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          43);
-    grapher::ActorCompareFloat::ActorCompareFloat(v3, a1);
+    grapher::ActorCompareFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -40265,7 +40265,7 @@ grapher::ActorCompareBool::Self * ActorCompareBool::CreateInstance_eabc2f40(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         30);
-    grapher::ActorCompareBool::ActorCompareBool(v3, 0xFFFFFFFF);
+    grapher::ActorCompareBool::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40281,7 +40281,7 @@ grapher::ActorCompareBool::Self * ActorCompareBool::CreateInstance_eabc2f40(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         43);
-    grapher::ActorCompareBool::ActorCompareBool(v3, a1);
+    grapher::ActorCompareBool::Construct(v3, a1);
   }
   return v3;
 }
@@ -40301,7 +40301,7 @@ grapher::ActorConvertorIntFloat::Self * ActorConvertorIntFloat::CreateInstance_e
                                               0x34u,
                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                               30);
-    grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(v3, 0xFFFFFFFF);
+    grapher::ActorConvertorIntFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40317,7 +40317,7 @@ grapher::ActorConvertorIntFloat::Self * ActorConvertorIntFloat::CreateInstance_e
                                               0x34u,
                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                               43);
-    grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(v3, a1);
+    grapher::ActorConvertorIntFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -40337,7 +40337,7 @@ grapher::ActorConvertorFloatDouble::Self * ActorConvertorFloatDouble::CreateInst
                                                  0x34u,
                                                  (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                                  30);
-    grapher::ActorConvertorFloatDouble::ActorConvertorFloatDouble(v3, 0xFFFFFFFF);
+    grapher::ActorConvertorFloatDouble::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40353,7 +40353,7 @@ grapher::ActorConvertorFloatDouble::Self * ActorConvertorFloatDouble::CreateInst
                                                  0x34u,
                                                  (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                                  43);
-    grapher::ActorConvertorFloatDouble::ActorConvertorFloatDouble(v3, a1);
+    grapher::ActorConvertorFloatDouble::Construct(v3, a1);
   }
   return v3;
 }
@@ -40373,7 +40373,7 @@ grapher::ActorConvertorFloatInt::Self * ActorConvertorFloatInt::CreateInstance_e
                                               0x34u,
                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                               30);
-    grapher::ActorConvertorFloatInt::ActorConvertorFloatInt(v3, 0xFFFFFFFF);
+    grapher::ActorConvertorFloatInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40389,7 +40389,7 @@ grapher::ActorConvertorFloatInt::Self * ActorConvertorFloatInt::CreateInstance_e
                                               0x34u,
                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                               43);
-    grapher::ActorConvertorFloatInt::ActorConvertorFloatInt(v3, a1);
+    grapher::ActorConvertorFloatInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40409,7 +40409,7 @@ grapher::ActorConvertorDoubleInt::Self * ActorConvertorDoubleInt::CreateInstance
                                                0x34u,
                                                (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                                30);
-    grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt(v3, 0xFFFFFFFF);
+    grapher::ActorConvertorDoubleInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40425,7 +40425,7 @@ grapher::ActorConvertorDoubleInt::Self * ActorConvertorDoubleInt::CreateInstance
                                                0x34u,
                                                (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                                43);
-    grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt(v3, a1);
+    grapher::ActorConvertorDoubleInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40472,7 +40472,7 @@ grapher::ActorEnd::Self * ActorEnd::CreateInstance_eabc34e0(unsigned int a1, int
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorEnd::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    grapher::ActorEnd::ActorEnd(v3, 0xFFFFFFFF);
+    grapher::ActorEnd::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40485,7 +40485,7 @@ grapher::ActorEnd::Self * ActorEnd::CreateInstance_eabc34e0(unsigned int a1, int
   else
   {
     v3 = (grapher::ActorEnd::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    grapher::ActorEnd::ActorEnd(v3, a1);
+    grapher::ActorEnd::Construct(v3, a1);
   }
   return v3;
 }
@@ -40505,7 +40505,7 @@ grapher::ActorMultiplyInt::Self * ActorMultiplyInt::CreateInstance_eabc35d0(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         30);
-    grapher::ActorMultiplyInt::ActorMultiplyInt(v3, 0xFFFFFFFF);
+    grapher::ActorMultiplyInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40521,7 +40521,7 @@ grapher::ActorMultiplyInt::Self * ActorMultiplyInt::CreateInstance_eabc35d0(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         43);
-    grapher::ActorMultiplyInt::ActorMultiplyInt(v3, a1);
+    grapher::ActorMultiplyInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40541,7 +40541,7 @@ grapher::ActorMultiplyFloat::Self * ActorMultiplyFloat::CreateInstance_eabc36c0(
                                           0x34u,
                                           (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                           30);
-    grapher::ActorMultiplyFloat::ActorMultiplyFloat(v3, 0xFFFFFFFF);
+    grapher::ActorMultiplyFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40557,7 +40557,7 @@ grapher::ActorMultiplyFloat::Self * ActorMultiplyFloat::CreateInstance_eabc36c0(
                                           0x34u,
                                           (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                           43);
-    grapher::ActorMultiplyFloat::ActorMultiplyFloat(v3, a1);
+    grapher::ActorMultiplyFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -40577,7 +40577,7 @@ grapher::ActorDivideInt::Self * ActorDivideInt::CreateInstance_eabc37b0(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       30);
-    grapher::ActorDivideInt::ActorDivideInt(v3, 0xFFFFFFFF);
+    grapher::ActorDivideInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40593,7 +40593,7 @@ grapher::ActorDivideInt::Self * ActorDivideInt::CreateInstance_eabc37b0(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       43);
-    grapher::ActorDivideInt::ActorDivideInt(v3, a1);
+    grapher::ActorDivideInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40613,7 +40613,7 @@ grapher::ActorDivideFloat::Self * ActorDivideFloat::CreateInstance_eabc38a0(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         30);
-    grapher::ActorDivideFloat::ActorDivideFloat(v3, 0xFFFFFFFF);
+    grapher::ActorDivideFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40629,7 +40629,7 @@ grapher::ActorDivideFloat::Self * ActorDivideFloat::CreateInstance_eabc38a0(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         43);
-    grapher::ActorDivideFloat::ActorDivideFloat(v3, a1);
+    grapher::ActorDivideFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -40649,7 +40649,7 @@ grapher::ActorSubstractInt::Self * ActorSubstractInt::CreateInstance_eabc3990(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          30);
-    grapher::ActorSubstractInt::ActorSubstractInt(v3, 0xFFFFFFFF);
+    grapher::ActorSubstractInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40665,7 +40665,7 @@ grapher::ActorSubstractInt::Self * ActorSubstractInt::CreateInstance_eabc3990(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          43);
-    grapher::ActorSubstractInt::ActorSubstractInt(v3, a1);
+    grapher::ActorSubstractInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40685,7 +40685,7 @@ grapher::ActorSubstractFloat::Self * ActorSubstractFloat::CreateInstance_eabc3a8
                                            0x34u,
                                            (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                            30);
-    grapher::ActorSubstractFloat::ActorSubstractFloat(v3, 0xFFFFFFFF);
+    grapher::ActorSubstractFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40701,7 +40701,7 @@ grapher::ActorSubstractFloat::Self * ActorSubstractFloat::CreateInstance_eabc3a8
                                            0x34u,
                                            (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                            43);
-    grapher::ActorSubstractFloat::ActorSubstractFloat(v3, a1);
+    grapher::ActorSubstractFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -40721,7 +40721,7 @@ grapher::ActorAddInt::Self * ActorAddInt::CreateInstance_eabc3b70(unsigned int a
                                    0x34u,
                                    (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                    30);
-    grapher::ActorAddInt::ActorAddInt(v3, 0xFFFFFFFF);
+    grapher::ActorAddInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40737,7 +40737,7 @@ grapher::ActorAddInt::Self * ActorAddInt::CreateInstance_eabc3b70(unsigned int a
                                    0x34u,
                                    (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                    43);
-    grapher::ActorAddInt::ActorAddInt(v3, a1);
+    grapher::ActorAddInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -40757,7 +40757,7 @@ grapher::ActorAddFloat::Self * ActorAddFloat::CreateInstance_eabc3c60(unsigned i
                                      0x34u,
                                      (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                      30);
-    grapher::ActorAddFloat::ActorAddFloat(v3, 0xFFFFFFFF);
+    grapher::ActorAddFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40773,7 +40773,7 @@ grapher::ActorAddFloat::Self * ActorAddFloat::CreateInstance_eabc3c60(unsigned i
                                      0x34u,
                                      (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                      43);
-    grapher::ActorAddFloat::ActorAddFloat(v3, a1);
+    grapher::ActorAddFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -40793,7 +40793,7 @@ grapher::ActorIncrement::Self * ActorIncrement::CreateInstance_eabc3d50(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       30);
-    grapher::ActorIncrement::ActorIncrement(v3, 0xFFFFFFFF);
+    grapher::ActorIncrement::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40809,7 +40809,7 @@ grapher::ActorIncrement::Self * ActorIncrement::CreateInstance_eabc3d50(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       43);
-    grapher::ActorIncrement::ActorIncrement(v3, a1);
+    grapher::ActorIncrement::Construct(v3, a1);
   }
   return v3;
 }
@@ -40826,7 +40826,7 @@ grapher::ActorPrint::Self * ActorPrint::CreateInstance_eabc3e40(unsigned int a1,
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorPrint::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    grapher::ActorPrint::ActorPrint(v3, 0xFFFFFFFF);
+    grapher::ActorPrint::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40839,7 +40839,7 @@ grapher::ActorPrint::Self * ActorPrint::CreateInstance_eabc3e40(unsigned int a1,
   else
   {
     v3 = (grapher::ActorPrint::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    grapher::ActorPrint::ActorPrint(v3, a1);
+    grapher::ActorPrint::Construct(v3, a1);
   }
   return v3;
 }
@@ -40859,7 +40859,7 @@ grapher::ActorRandomNumber::Self * ActorRandomNumber::CreateInstance_eabc3f30(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          30);
-    grapher::ActorRandomNumber::ActorRandomNumber(v3, 0xFFFFFFFF);
+    grapher::ActorRandomNumber::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40875,7 +40875,7 @@ grapher::ActorRandomNumber::Self * ActorRandomNumber::CreateInstance_eabc3f30(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          43);
-    grapher::ActorRandomNumber::ActorRandomNumber(v3, a1);
+    grapher::ActorRandomNumber::Construct(v3, a1);
   }
   return v3;
 }
@@ -40895,7 +40895,7 @@ grapher::ActorSequenceIn::Self * ActorSequenceIn::CreateInstance_eabc4020(unsign
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        30);
-    grapher::ActorSequenceIn::ActorSequenceIn(v3, 0xFFFFFFFF);
+    grapher::ActorSequenceIn::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40911,7 +40911,7 @@ grapher::ActorSequenceIn::Self * ActorSequenceIn::CreateInstance_eabc4020(unsign
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        43);
-    grapher::ActorSequenceIn::ActorSequenceIn(v3, a1);
+    grapher::ActorSequenceIn::Construct(v3, a1);
   }
   return v3;
 }
@@ -40931,7 +40931,7 @@ grapher::ActorSequenceOut::Self * ActorSequenceOut::CreateInstance_eabc4110(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         30);
-    grapher::ActorSequenceOut::ActorSequenceOut(v3, 0xFFFFFFFF);
+    grapher::ActorSequenceOut::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40947,7 +40947,7 @@ grapher::ActorSequenceOut::Self * ActorSequenceOut::CreateInstance_eabc4110(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         43);
-    grapher::ActorSequenceOut::ActorSequenceOut(v3, a1);
+    grapher::ActorSequenceOut::Construct(v3, a1);
   }
   return v3;
 }
@@ -40967,7 +40967,7 @@ grapher::ActorSetterInt::Self * ActorSetterInt::CreateInstance_eabc4200(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       30);
-    grapher::ActorSetterInt::ActorSetterInt(v3, 0xFFFFFFFF);
+    grapher::ActorSetterInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -40983,7 +40983,7 @@ grapher::ActorSetterInt::Self * ActorSetterInt::CreateInstance_eabc4200(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       43);
-    grapher::ActorSetterInt::ActorSetterInt(v3, a1);
+    grapher::ActorSetterInt::Construct(v3, a1);
   }
   return v3;
 }
@@ -41003,7 +41003,7 @@ grapher::ActorSetterCst::Self * ActorSetterCst::CreateInstance_eabc42f0(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       30);
-    grapher::ActorSetterCst::ActorSetterCst(v3, 0xFFFFFFFF);
+    grapher::ActorSetterCst::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41019,7 +41019,7 @@ grapher::ActorSetterCst::Self * ActorSetterCst::CreateInstance_eabc42f0(unsigned
                                       0x34u,
                                       (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                       43);
-    grapher::ActorSetterCst::ActorSetterCst(v3, a1);
+    grapher::ActorSetterCst::Construct(v3, a1);
   }
   return v3;
 }
@@ -41039,7 +41039,7 @@ grapher::ActorSetterFloat::Self * ActorSetterFloat::CreateInstance_eabc43e0(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         30);
-    grapher::ActorSetterFloat::ActorSetterFloat(v3, 0xFFFFFFFF);
+    grapher::ActorSetterFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41055,7 +41055,7 @@ grapher::ActorSetterFloat::Self * ActorSetterFloat::CreateInstance_eabc43e0(unsi
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         43);
-    grapher::ActorSetterFloat::ActorSetterFloat(v3, a1);
+    grapher::ActorSetterFloat::Construct(v3, a1);
   }
   return v3;
 }
@@ -41075,7 +41075,7 @@ grapher::ActorSetterBool::Self * ActorSetterBool::CreateInstance_eabc44d0(unsign
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        30);
-    grapher::ActorSetterBool::ActorSetterBool(v3, 0xFFFFFFFF);
+    grapher::ActorSetterBool::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41091,7 +41091,7 @@ grapher::ActorSetterBool::Self * ActorSetterBool::CreateInstance_eabc44d0(unsign
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        43);
-    grapher::ActorSetterBool::ActorSetterBool(v3, a1);
+    grapher::ActorSetterBool::Construct(v3, a1);
   }
   return v3;
 }
@@ -41108,7 +41108,7 @@ grapher::ActorStart::Self * ActorStart::CreateInstance_eabc45c0(unsigned int a1,
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    grapher::ActorStart::ActorStart(v3, 0xFFFFFFFF);
+    grapher::ActorStart::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41121,7 +41121,7 @@ grapher::ActorStart::Self * ActorStart::CreateInstance_eabc45c0(unsigned int a1,
   else
   {
     v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    grapher::ActorStart::ActorStart(v3, a1);
+    grapher::ActorStart::Construct(v3, a1);
   }
   return v3;
 }
@@ -41141,7 +41141,7 @@ grapher::ActorSwitchSwitch::Self * ActorSwitchSwitch::CreateInstance_eabc46b0(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          30);
-    grapher::ActorSwitchSwitch::ActorSwitchSwitch(v3, 0xFFFFFFFF);
+    grapher::ActorSwitchSwitch::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41157,7 +41157,7 @@ grapher::ActorSwitchSwitch::Self * ActorSwitchSwitch::CreateInstance_eabc46b0(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          43);
-    grapher::ActorSwitchSwitch::ActorSwitchSwitch(v3, a1);
+    grapher::ActorSwitchSwitch::Construct(v3, a1);
   }
   return v3;
 }
@@ -41177,7 +41177,7 @@ grapher::ActorSwitchRandom::Self * ActorSwitchRandom::CreateInstance_eabc47a0(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          30);
-    grapher::ActorSwitchRandom::ActorSwitchRandom(v3, 0xFFFFFFFF);
+    grapher::ActorSwitchRandom::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41193,7 +41193,7 @@ grapher::ActorSwitchRandom::Self * ActorSwitchRandom::CreateInstance_eabc47a0(un
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          43);
-    grapher::ActorSwitchRandom::ActorSwitchRandom(v3, a1);
+    grapher::ActorSwitchRandom::Construct(v3, a1);
   }
   return v3;
 }
@@ -41213,7 +41213,7 @@ grapher::ActorTrigger::Self * ActorTrigger::CreateInstance_eabc4890(unsigned int
                                     0x34u,
                                     (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                     30);
-    grapher::ActorTrigger::ActorTrigger(v3, 0xFFFFFFFF);
+    grapher::ActorTrigger::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41229,7 +41229,7 @@ grapher::ActorTrigger::Self * ActorTrigger::CreateInstance_eabc4890(unsigned int
                                     0x34u,
                                     (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                     43);
-    grapher::ActorTrigger::ActorTrigger(v3, a1);
+    grapher::ActorTrigger::Construct(v3, a1);
   }
   return v3;
 }

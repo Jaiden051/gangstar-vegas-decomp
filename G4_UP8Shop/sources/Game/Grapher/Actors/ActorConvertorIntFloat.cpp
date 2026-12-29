@@ -17,7 +17,7 @@ grapher::ActorConvertorIntFloat::Self * ActorConvertorIntFloat::CreateInstance(u
                                               0x34u,
                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                               30);
-    grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(v3, 0xFFFFFFFF);
+    grapher::ActorConvertorIntFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -33,7 +33,7 @@ grapher::ActorConvertorIntFloat::Self * ActorConvertorIntFloat::CreateInstance(u
                                               0x34u,
                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                               43);
-    grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(v3, a1);
+    grapher::ActorConvertorIntFloat::Construct(v3, a1);
   }
   return v3;
 }

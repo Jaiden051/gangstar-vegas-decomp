@@ -258,7 +258,7 @@ int grapher::ActorSubstractInt::Init(grapher::ActorSubstractInt::Self *self)
 // Demangled: grapher::ActorSubstractInt::ActorSubstractInt(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher17ActorSubstractIntC2Ej'
-void (**grapher::ActorSubstractInt::ActorSubstractInt(
+void (**grapher::ActorSubstractInt::Construct(
         grapher::ActorSubstractInt::Self *self,
         unsigned int a2))(grapher::ActorSubstractInt::Self * self)
 {

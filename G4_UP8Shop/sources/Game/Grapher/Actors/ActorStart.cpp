@@ -14,7 +14,7 @@ grapher::ActorStart::Self * ActorStart::CreateInstance(unsigned int a1, int a2, 
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    grapher::ActorStart::ActorStart(v3, 0xFFFFFFFF);
+    grapher::ActorStart::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -27,7 +27,7 @@ grapher::ActorStart::Self * ActorStart::CreateInstance(unsigned int a1, int a2, 
   else
   {
     v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    grapher::ActorStart::ActorStart(v3, a1);
+    grapher::ActorStart::Construct(v3, a1);
   }
   return v3;
 }

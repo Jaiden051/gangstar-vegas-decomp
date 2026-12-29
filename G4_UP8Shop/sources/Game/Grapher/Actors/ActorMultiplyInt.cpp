@@ -17,7 +17,7 @@ grapher::ActorMultiplyInt::Self * ActorMultiplyInt::CreateInstance(unsigned int 
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         30);
-    grapher::ActorMultiplyInt::ActorMultiplyInt(v3, 0xFFFFFFFF);
+    grapher::ActorMultiplyInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -33,7 +33,7 @@ grapher::ActorMultiplyInt::Self * ActorMultiplyInt::CreateInstance(unsigned int 
                                         0x34u,
                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                         43);
-    grapher::ActorMultiplyInt::ActorMultiplyInt(v3, a1);
+    grapher::ActorMultiplyInt::Construct(v3, a1);
   }
   return v3;
 }

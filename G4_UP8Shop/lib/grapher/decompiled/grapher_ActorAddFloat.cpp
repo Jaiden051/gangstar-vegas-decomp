@@ -258,7 +258,7 @@ int grapher::ActorAddFloat::Init(grapher::ActorAddFloat::Self *self)
 // Demangled: grapher::ActorAddFloat::ActorAddFloat(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher13ActorAddFloatC2Ej'
-void (**grapher::ActorAddFloat::ActorAddFloat(
+void (**grapher::ActorAddFloat::Construct(
         grapher::ActorAddFloat::Self *self,
         unsigned int a2))(grapher::ActorAddFloat::Self * self)
 {

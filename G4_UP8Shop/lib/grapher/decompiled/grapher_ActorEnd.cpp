@@ -48,7 +48,7 @@ int grapher::ActorEnd::Init(grapher::ActorEnd::Self *self)
 // Demangled: grapher::ActorEnd::ActorEnd(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher8ActorEndC2Ej'
-void (**grapher::ActorEnd::ActorEnd(
+void (**grapher::ActorEnd::Construct(
         grapher::ActorEnd::Self *self,
         unsigned int a2))(grapher::ActorEnd::Self * self)
 {

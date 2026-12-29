@@ -17,7 +17,7 @@ grapher::ActorAddInt::Self * ActorAddInt::CreateInstance(unsigned int a1, int a2
                                    0x34u,
                                    (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                    30);
-    grapher::ActorAddInt::ActorAddInt(v3, 0xFFFFFFFF);
+    grapher::ActorAddInt::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -33,7 +33,7 @@ grapher::ActorAddInt::Self * ActorAddInt::CreateInstance(unsigned int a1, int a2
                                    0x34u,
                                    (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                    43);
-    grapher::ActorAddInt::ActorAddInt(v3, a1);
+    grapher::ActorAddInt::Construct(v3, a1);
   }
   return v3;
 }

@@ -258,7 +258,7 @@ int grapher::ActorMultiplyInt::Init(grapher::ActorMultiplyInt::Self *self)
 // Demangled: grapher::ActorMultiplyInt::ActorMultiplyInt(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher16ActorMultiplyIntC2Ej'
-void (**grapher::ActorMultiplyInt::ActorMultiplyInt(
+void (**grapher::ActorMultiplyInt::Construct(
         grapher::ActorMultiplyInt::Self *self,
         unsigned int a2))(grapher::ActorMultiplyInt::Self * self)
 {

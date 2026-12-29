@@ -174,7 +174,7 @@ int grapher::ActorSetterInt::Init(grapher::ActorSetterInt::Self *self)
 // Demangled: grapher::ActorSetterInt::ActorSetterInt(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher14ActorSetterIntC2Ej'
-void (**grapher::ActorSetterInt::ActorSetterInt(
+void (**grapher::ActorSetterInt::Construct(
         grapher::ActorSetterInt::Self *self,
         unsigned int a2))(grapher::ActorSetterInt::Self * self)
 {

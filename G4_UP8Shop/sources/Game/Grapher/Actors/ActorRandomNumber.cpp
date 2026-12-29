@@ -17,7 +17,7 @@ grapher::ActorRandomNumber::Self * ActorRandomNumber::CreateInstance(unsigned in
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          30);
-    grapher::ActorRandomNumber::ActorRandomNumber(v3, 0xFFFFFFFF);
+    grapher::ActorRandomNumber::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -33,7 +33,7 @@ grapher::ActorRandomNumber::Self * ActorRandomNumber::CreateInstance(unsigned in
                                          0x34u,
                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                          43);
-    grapher::ActorRandomNumber::ActorRandomNumber(v3, a1);
+    grapher::ActorRandomNumber::Construct(v3, a1);
   }
   return v3;
 }

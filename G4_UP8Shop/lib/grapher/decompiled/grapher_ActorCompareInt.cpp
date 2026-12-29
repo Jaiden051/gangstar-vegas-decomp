@@ -238,7 +238,7 @@ int grapher::ActorCompareInt::Init(grapher::ActorCompareInt::Self *self)
 // Demangled: grapher::ActorCompareInt::ActorCompareInt(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher15ActorCompareIntC2Ej'
-void (**grapher::ActorCompareInt::ActorCompareInt(
+void (**grapher::ActorCompareInt::Construct(
         grapher::ActorCompareInt::Self *self,
         unsigned int a2))(grapher::ActorCompareInt::Self * self)
 {

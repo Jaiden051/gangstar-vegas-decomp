@@ -282,7 +282,7 @@ int grapher::ActorIncrement::Init(grapher::ActorIncrement::Self *self)
 // Demangled: grapher::ActorIncrement::ActorIncrement(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher14ActorIncrementC2Ej'
-void (**grapher::ActorIncrement::ActorIncrement(
+void (**grapher::ActorIncrement::Construct(
         grapher::ActorIncrement::Self *self,
         unsigned int a2))(grapher::ActorIncrement::Self * self)
 {

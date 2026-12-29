@@ -186,7 +186,7 @@ int grapher::ActorSetterCst::Init(grapher::ActorSetterCst::Self *self)
 // Demangled: grapher::ActorSetterCst::ActorSetterCst(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher14ActorSetterCstC2Ej'
-void (**grapher::ActorSetterCst::ActorSetterCst(
+void (**grapher::ActorSetterCst::Construct(
         grapher::ActorSetterCst::Self *self,
         unsigned int a2))(grapher::ActorSetterCst::Self * self)
 {

@@ -297,7 +297,7 @@ int grapher::ActorDivideInt::Init(grapher::ActorDivideInt::Self *self)
 // Demangled: grapher::ActorDivideInt::ActorDivideInt(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher14ActorDivideIntC2Ej'
-void (**grapher::ActorDivideInt::ActorDivideInt(
+void (**grapher::ActorDivideInt::Construct(
         grapher::ActorDivideInt::Self *self,
         unsigned int a2))(grapher::ActorDivideInt::Self * self)
 {

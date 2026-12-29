@@ -228,7 +228,7 @@ int grapher::ActorRandomNumber::Init(grapher::ActorRandomNumber::Self *self)
 // Demangled: grapher::ActorRandomNumber::ActorRandomNumber(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher17ActorRandomNumberC2Ej'
-void (**grapher::ActorRandomNumber::ActorRandomNumber(
+void (**grapher::ActorRandomNumber::Construct(
         grapher::ActorRandomNumber::Self *self,
         unsigned int a2))(grapher::ActorRandomNumber::Self * self)
 {

@@ -288,7 +288,7 @@ int grapher::ActorSwitchRandom::Init(grapher::ActorSwitchRandom::Self *self)
 // Demangled: grapher::ActorSwitchRandom::ActorSwitchRandom(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher17ActorSwitchRandomC2Ej'
-void (**grapher::ActorSwitchRandom::ActorSwitchRandom(
+void (**grapher::ActorSwitchRandom::Construct(
         grapher::ActorSwitchRandom::Self *self,
         unsigned int a2))(grapher::ActorSwitchRandom::Self * self)
 {

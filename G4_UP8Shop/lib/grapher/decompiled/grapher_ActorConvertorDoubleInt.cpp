@@ -174,7 +174,7 @@ int grapher::ActorConvertorDoubleInt::Init(grapher::ActorConvertorDoubleInt::Sel
 // Demangled: grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher23ActorConvertorDoubleIntC2Ej'
-void (**grapher::ActorConvertorDoubleInt::ActorConvertorDoubleInt(
+void (**grapher::ActorConvertorDoubleInt::Construct(
         grapher::ActorConvertorDoubleInt::Self *self,
         unsigned int a2))(grapher::ActorConvertorDoubleInt::Self * self)
 {

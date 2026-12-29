@@ -156,7 +156,7 @@ int grapher::ActorCancel::Init(grapher::ActorCancel::Self *self)
 // Demangled: grapher::ActorCancel::ActorCancel(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher11ActorCancelC2Ej'
-void (**grapher::ActorCancel::ActorCancel(
+void (**grapher::ActorCancel::Construct(
         grapher::ActorCancel::Self *self,
         unsigned int a2))(grapher::ActorCancel::Self * self)
 {

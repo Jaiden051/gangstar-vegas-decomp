@@ -263,7 +263,7 @@ LABEL_9:
 // Demangled: grapher::ActorStart::ActorStart(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher10ActorStartC2Ej'
-void (**grapher::ActorStart::ActorStart(
+void (**grapher::ActorStart::Construct(
         grapher::ActorStart::Self *self,
         unsigned int a2))(grapher::ActorStart::Self * self)
 {
@@ -275,7 +275,8 @@ void (**grapher::ActorStart::ActorStart(
 // Function: grapher::ActorStart::IsStart  (binary VA: 0x13b2730)
 // Original: grapher::ActorStart::IsStart
 // ----------------------------------------------------------------------------
-int grapher::ActorStart::IsStart()
+extern "C" int g4_legacy_ActorStart_IsStart(void) __asm__("_ZN7grapher10ActorStart7IsStartEv");
+int g4_legacy_ActorStart_IsStart(void)
 {
   return 1;
 }

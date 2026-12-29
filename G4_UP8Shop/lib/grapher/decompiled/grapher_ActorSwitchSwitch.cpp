@@ -284,7 +284,7 @@ int grapher::ActorSwitchSwitch::Init(grapher::ActorSwitchSwitch::Self *self)
 // Demangled: grapher::ActorSwitchSwitch::ActorSwitchSwitch(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher17ActorSwitchSwitchC2Ej'
-void (**grapher::ActorSwitchSwitch::ActorSwitchSwitch(
+void (**grapher::ActorSwitchSwitch::Construct(
         grapher::ActorSwitchSwitch::Self *self,
         unsigned int a2))(grapher::ActorSwitchSwitch::Self * self)
 {

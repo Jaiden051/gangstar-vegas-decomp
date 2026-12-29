@@ -174,7 +174,7 @@ int grapher::ActorSetterFloat::Init(grapher::ActorSetterFloat::Self *self)
 // Demangled: grapher::ActorSetterFloat::ActorSetterFloat(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher16ActorSetterFloatC2Ej'
-void (**grapher::ActorSetterFloat::ActorSetterFloat(
+void (**grapher::ActorSetterFloat::Construct(
         grapher::ActorSetterFloat::Self *self,
         unsigned int a2))(grapher::ActorSetterFloat::Self * self)
 {

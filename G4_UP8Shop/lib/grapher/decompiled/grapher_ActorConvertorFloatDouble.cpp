@@ -174,7 +174,7 @@ int grapher::ActorConvertorFloatDouble::Init(grapher::ActorConvertorFloatDouble:
 // Demangled: grapher::ActorConvertorFloatDouble::ActorConvertorFloatDouble(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher25ActorConvertorFloatDoubleC2Ej'
-void (**grapher::ActorConvertorFloatDouble::ActorConvertorFloatDouble(
+void (**grapher::ActorConvertorFloatDouble::Construct(
         grapher::ActorConvertorFloatDouble::Self *self,
         unsigned int a2))(grapher::ActorConvertorFloatDouble::Self * self)
 {

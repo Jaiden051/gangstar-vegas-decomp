@@ -17,7 +17,7 @@ grapher::ActorSetterBool::Self * ActorSetterBool::CreateInstance(unsigned int a1
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        30);
-    grapher::ActorSetterBool::ActorSetterBool(v3, 0xFFFFFFFF);
+    grapher::ActorSetterBool::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -33,7 +33,7 @@ grapher::ActorSetterBool::Self * ActorSetterBool::CreateInstance(unsigned int a1
                                        0x34u,
                                        (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
                                        43);
-    grapher::ActorSetterBool::ActorSetterBool(v3, a1);
+    grapher::ActorSetterBool::Construct(v3, a1);
   }
   return v3;
 }

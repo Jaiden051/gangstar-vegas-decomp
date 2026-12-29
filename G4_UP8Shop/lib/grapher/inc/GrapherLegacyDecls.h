@@ -1,127 +1,8 @@
 #pragma once
 // Wave 24B evicted Grapher Core & Operator decls (non-PCH).
 #include "Game/Grapher/GrapherCore.h"
+#include "Game/Grapher/GrapherBuiltinActors.h"
 namespace grapher {
-  namespace ActorAdd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorAdd
-  namespace ActorAddFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorAddFloat
-  namespace ActorAddInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorAddInt
-  namespace ActorCancel {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCancel
-  namespace ActorCompare {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompare
-  namespace ActorCompareBool {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompareBool
-  namespace ActorCompareFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompareFloat
-  namespace ActorCompareInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompareInt
-  namespace ActorConvertor {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertor
-  namespace ActorConvertorDoubleInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorDoubleInt
-  namespace ActorConvertorFloatDouble {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorFloatDouble
-  namespace ActorConvertorFloatInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorFloatInt
-  namespace ActorConvertorIntFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorIntFloat
-  namespace ActorDelay {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDelay
-  namespace ActorDivide {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDivide
-  namespace ActorDivideFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDivideFloat
-  namespace ActorDivideInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDivideInt
-  namespace ActorEnd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorEnd
-  namespace ActorIncrement {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorIncrement
-  namespace ActorMultiply {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorMultiply
-  namespace ActorMultiplyFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorMultiplyFloat
-  namespace ActorMultiplyInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorMultiplyInt
-  namespace ActorPrint {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorPrint
-  namespace ActorRandomNumber {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorRandomNumber
-  namespace ActorSequence {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSequence
-  namespace ActorSequenceIn {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSequenceIn
-  namespace ActorSequenceOut {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSequenceOut
-  namespace ActorSetter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetter
-  namespace ActorSetterBool {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterBool
-  namespace ActorSetterCst {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterCst
-  namespace ActorSetterFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterFloat
-  namespace ActorSetterInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterInt
-  namespace ActorStart {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorStart
-  namespace ActorSubstract {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSubstract
-  namespace ActorSubstractFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSubstractFloat
-  namespace ActorSubstractInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSubstractInt
-  namespace ActorSwitch {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSwitch
-  namespace ActorSwitchRandom {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSwitchRandom
-  namespace ActorSwitchSwitch {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSwitchSwitch
-  namespace ActorTrigger {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorTrigger
 } // namespace grapher
 namespace g4_std {
   namespace map_grapher_ActorContext_con_06ea92 {
@@ -135,234 +16,6 @@ namespace g4_std {
   } // namespace map_void_grapher_ActorContex_7fce1e
 } // namespace g4_std
 namespace grapher {
-  namespace ActorAdd {
-    void Destroy(grapher::ActorAdd::Self *self);
-    void Destroy_ea13ae7f0(grapher::ActorAdd::Self *self);
-  } // namespace ActorAdd
-  namespace ActorAddFloat {
-    void Destroy(grapher::ActorAddFloat::Self *self);
-    void Destroy_ea13a75c0(grapher::ActorAddFloat::Self *self);
-    int Init(grapher::ActorAddFloat::Self *self);
-    int Event(grapher::ActorAddFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorAddFloat
-  namespace ActorAddInt {
-    void Destroy(grapher::ActorAddInt::Self *self);
-    void Destroy_ea13a7630(grapher::ActorAddInt::Self *self);
-    int Init(grapher::ActorAddInt::Self *self);
-    void Event(grapher::ActorAddInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorAddInt
-  namespace ActorCancel {
-    void Destroy(grapher::ActorCancel::Self *self);
-    void Destroy_ea139f900(grapher::ActorCancel::Self *self);
-    int Init(grapher::ActorCancel::Self *self);
-    int Event(grapher::ActorCancel::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorCancel
-  namespace ActorCompare {
-    void Destroy(grapher::ActorCompare::Self *self);
-    void Destroy_ea13a1970(grapher::ActorCompare::Self *self);
-  } // namespace ActorCompare
-  namespace ActorCompareBool {
-    void Destroy(grapher::ActorCompareBool::Self *self);
-    void Destroy_ea139feb0(grapher::ActorCompareBool::Self *self);
-    int Init(grapher::ActorCompareBool::Self *self);
-    void Event(grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6);
-  } // namespace ActorCompareBool
-  namespace ActorCompareFloat {
-    void Destroy(grapher::ActorCompareFloat::Self *self);
-    void Destroy_ea139ff20(grapher::ActorCompareFloat::Self *self);
-    int Init(grapher::ActorCompareFloat::Self *self);
-    void Event(grapher::ActorCompareFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorCompareFloat
-  namespace ActorCompareInt {
-    void Destroy(grapher::ActorCompareInt::Self *self);
-    void Destroy_ea139ff90(grapher::ActorCompareInt::Self *self);
-    int Init(grapher::ActorCompareInt::Self *self);
-    int Event(grapher::ActorContext::Self *a1, grapher::ActorCompareInt::Self *self, int a3, grapher::ActorContext::Self *a4);
-  } // namespace ActorCompareInt
-  namespace ActorConvertor {
-    void Destroy(grapher::ActorConvertor::Self *self);
-    void Destroy_ea13a3c60(grapher::ActorConvertor::Self *self);
-  } // namespace ActorConvertor
-  namespace ActorConvertorDoubleInt {
-    void Destroy(grapher::ActorConvertorDoubleInt::Self *self);
-    void Destroy_ea13a19f0(grapher::ActorConvertorDoubleInt::Self *self);
-    int Init(grapher::ActorConvertorDoubleInt::Self *self);
-    void Event(grapher::ActorConvertorDoubleInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorDoubleInt
-  namespace ActorConvertorFloatDouble {
-    void Destroy(grapher::ActorConvertorFloatDouble::Self *self);
-    void Destroy_ea13a1ad0(grapher::ActorConvertorFloatDouble::Self *self);
-    int Init(grapher::ActorConvertorFloatDouble::Self *self);
-    void Event(grapher::ActorConvertorFloatDouble::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorFloatDouble
-  namespace ActorConvertorFloatInt {
-    void Destroy(grapher::ActorConvertorFloatInt::Self *self);
-    void Destroy_ea13a1a60(grapher::ActorConvertorFloatInt::Self *self);
-    int Init(grapher::ActorConvertorFloatInt::Self *self);
-    void Event(grapher::ActorConvertorFloatInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorFloatInt
-  namespace ActorConvertorIntFloat {
-    void Destroy(grapher::ActorConvertorIntFloat::Self *self);
-    void Destroy_ea13a1b40(grapher::ActorConvertorIntFloat::Self *self);
-    int Init(grapher::ActorConvertorIntFloat::Self *self);
-    int Event(grapher::ActorConvertorIntFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorIntFloat
-  namespace ActorDelay {
-    void Destroy(grapher::ActorDelay::Self *self);
-    void Destroy_ea13a4370(grapher::ActorDelay::Self *self);
-    int Init(grapher::ActorDelay::Self *self);
-    int * Update(grapher::ActorDelay::Self *self, int a2, grapher::ActorContext::Self *a3);
-    grapher::ActorDelay::Self * Construct(grapher::ActorDelay::Self *self, unsigned int a2);
-    int * Event(grapher::ActorDelay::Self *self, int *a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorDelay
-  namespace ActorDivide {
-    void Destroy(grapher::ActorDivide::Self *self);
-    void Destroy_ea13ae750(grapher::ActorDivide::Self *self);
-  } // namespace ActorDivide
-  namespace ActorDivideFloat {
-    void Destroy(grapher::ActorDivideFloat::Self *self);
-    void Destroy_ea13a7400(grapher::ActorDivideFloat::Self *self);
-    int Init(grapher::ActorDivideFloat::Self *self);
-    int Event(grapher::ActorDivideFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorDivideFloat
-  namespace ActorDivideInt {
-    void Destroy(grapher::ActorDivideInt::Self *self);
-    void Destroy_ea13a7470(grapher::ActorDivideInt::Self *self);
-    int Init(grapher::ActorDivideInt::Self *self);
-    void Event(grapher::ActorDivideInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorDivideInt
-  namespace ActorEnd {
-    void Destroy(grapher::ActorEnd::Self *self);
-    void Destroy_ea13a6c60(grapher::ActorEnd::Self *self);
-    int Init(grapher::ActorEnd::Self *self);
-    char * Event(grapher::ActorEnd::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorEnd
-  namespace ActorIncrement {
-    void Destroy(grapher::ActorIncrement::Self *self);
-    void Destroy_ea13a72b0(grapher::ActorIncrement::Self *self);
-    int Init(grapher::ActorIncrement::Self *self);
-    grapher::ActorContext::Self * Event(grapher::ActorIncrement::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorIncrement
-  namespace ActorMultiply {
-    void Destroy(grapher::ActorMultiply::Self *self);
-    void Destroy_ea13ae700(grapher::ActorMultiply::Self *self);
-  } // namespace ActorMultiply
-  namespace ActorMultiplyFloat {
-    void Destroy(grapher::ActorMultiplyFloat::Self *self);
-    void Destroy_ea13a7320(grapher::ActorMultiplyFloat::Self *self);
-    int Init(grapher::ActorMultiplyFloat::Self *self);
-    int Event(grapher::ActorMultiplyFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorMultiplyFloat
-  namespace ActorMultiplyInt {
-    void Destroy(grapher::ActorMultiplyInt::Self *self);
-    void Destroy_ea13a7390(grapher::ActorMultiplyInt::Self *self);
-    int Init(grapher::ActorMultiplyInt::Self *self);
-    int Event(grapher::ActorMultiplyInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorMultiplyInt
-  namespace ActorPrint {
-    void Destroy(grapher::ActorPrint::Self *self);
-    void Destroy_ea13ae870(grapher::ActorPrint::Self *self);
-    int Event(grapher::ActorPrint::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int Init(grapher::ActorPrint::Self *self);
-  } // namespace ActorPrint
-  namespace ActorRandomNumber {
-    void Destroy(grapher::ActorRandomNumber::Self *self);
-    void Destroy_ea13aeda0(grapher::ActorRandomNumber::Self *self);
-    int Init(grapher::ActorRandomNumber::Self *self);
-    int Event(grapher::ActorRandomNumber::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorRandomNumber
-  namespace ActorSequence {
-    int Event(grapher::ActorSequence::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int Init(grapher::ActorSequence::Self *self);
-    void Destroy(grapher::ActorSequence::Self *self);
-    void Destroy_ea13afca0(grapher::ActorSequence::Self *self);
-  } // namespace ActorSequence
-  namespace ActorSequenceIn {
-    void Destroy(grapher::ActorSequenceIn::Self *self);
-    void Destroy_ea13af800(grapher::ActorSequenceIn::Self *self);
-    int Init(grapher::ActorSequenceIn::Self *self);
-    int Event(grapher::ActorSequenceIn::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSequenceIn
-  namespace ActorSequenceOut {
-    void Destroy(grapher::ActorSequenceOut::Self *self);
-    void Destroy_ea13af790(grapher::ActorSequenceOut::Self *self);
-    int Init(grapher::ActorSequenceOut::Self *self);
-    int Event(grapher::ActorSequenceOut::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSequenceOut
-  namespace ActorSetter {
-    void Destroy(grapher::ActorSetter::Self *self);
-    void Destroy_ea13b1ca0(grapher::ActorSetter::Self *self);
-  } // namespace ActorSetter
-  namespace ActorSetterBool {
-    void Destroy(grapher::ActorSetterBool::Self *self);
-    void Destroy_ea13afd90(grapher::ActorSetterBool::Self *self);
-    int Init(grapher::ActorSetterBool::Self *self);
-    void Event(grapher::ActorSetterBool::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSetterBool
-  namespace ActorSetterCst {
-    void Destroy(grapher::ActorSetterCst::Self *self);
-    void Destroy_ea13afd20(grapher::ActorSetterCst::Self *self);
-    int Event(grapher::ActorSetterCst::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int Init(grapher::ActorSetterCst::Self *self);
-  } // namespace ActorSetterCst
-  namespace ActorSetterFloat {
-    void Destroy(grapher::ActorSetterFloat::Self *self);
-    void Destroy_ea13afe00(grapher::ActorSetterFloat::Self *self);
-    int Init(grapher::ActorSetterFloat::Self *self);
-    void Event(grapher::ActorSetterFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSetterFloat
-  namespace ActorSetterInt {
-    void Destroy(grapher::ActorSetterInt::Self *self);
-    void Destroy_ea13afe70(grapher::ActorSetterInt::Self *self);
-    int Init(grapher::ActorSetterInt::Self *self);
-    void Event(grapher::ActorSetterInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSetterInt
-  namespace ActorStart {
-    int Event(grapher::ActorStart::Self *self, int a2, grapher::ActorContext::Self *a3);
-    void Destroy(grapher::ActorStart::Self *self);
-    void Destroy_ea13b1d60(grapher::ActorStart::Self *self);
-    int Init(grapher::ActorStart::Self *self);
-    int Loaded(grapher::ActorStart::Self *self);
-    int IsStart();
-  } // namespace ActorStart
-  namespace ActorSubstract {
-    void Destroy(grapher::ActorSubstract::Self *self);
-    void Destroy_ea13ae7a0(grapher::ActorSubstract::Self *self);
-  } // namespace ActorSubstract
-  namespace ActorSubstractFloat {
-    void Destroy(grapher::ActorSubstractFloat::Self *self);
-    void Destroy_ea13a74e0(grapher::ActorSubstractFloat::Self *self);
-    int Init(grapher::ActorSubstractFloat::Self *self);
-    int Event(grapher::ActorSubstractFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSubstractFloat
-  namespace ActorSubstractInt {
-    void Destroy(grapher::ActorSubstractInt::Self *self);
-    void Destroy_ea13a7550(grapher::ActorSubstractInt::Self *self);
-    int Init(grapher::ActorSubstractInt::Self *self);
-    void Event(grapher::ActorSubstractInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSubstractInt
-  namespace ActorSwitch {
-    void Destroy(grapher::ActorSwitch::Self *self);
-    void Destroy_ea13b3f10(grapher::ActorSwitch::Self *self);
-  } // namespace ActorSwitch
-  namespace ActorSwitchRandom {
-    void Destroy(grapher::ActorSwitchRandom::Self *self);
-    void Destroy_ea13b27e0(grapher::ActorSwitchRandom::Self *self);
-    int Init(grapher::ActorSwitchRandom::Self *self);
-    void Event(grapher::ActorSwitchRandom::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSwitchRandom
-  namespace ActorSwitchSwitch {
-    void Destroy(grapher::ActorSwitchSwitch::Self *self);
-    void Destroy_ea13b2770(grapher::ActorSwitchSwitch::Self *self);
-    int Init(grapher::ActorSwitchSwitch::Self *self);
-  } // namespace ActorSwitchSwitch
-  namespace ActorTrigger {
-    void Loaded();
-    void Update();
-    void Destroy(grapher::ActorTrigger::Self *self);
-    void Destroy_ea13b3fb0(grapher::ActorTrigger::Self *self);
-    int Init(grapher::ActorTrigger::Self *self);
-  } // namespace ActorTrigger
 } // namespace grapher
 void sub_84D310(grapher::ActorBase::Self *a1);
 int sub_84CB30(grapher::ActorBase::Self *a1);
@@ -1526,154 +1179,64 @@ int sub_C6B8B0_eac6b8b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 int sub_C6BAA0_eac6baa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2);
 namespace grapher {
-  namespace ActorAddFloat {
-    void (**ActorAddFloat(::grapher::ActorAddFloat::Self *self, unsigned int a2))(::grapher::ActorAddFloat::Self *);
-  } // namespace ActorAddFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorAddInt {
-    void (**ActorAddInt(::grapher::ActorAddInt::Self *self, unsigned int a2))(::grapher::ActorAddInt::Self *);
-  } // namespace ActorAddInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorCancel {
-    void (**ActorCancel(::grapher::ActorCancel::Self *self, unsigned int a2))(::grapher::ActorCancel::Self *);
-  } // namespace ActorCancel
 } // namespace grapher
 namespace grapher {
-  namespace ActorCompareBool {
-    void (**ActorCompareBool(::grapher::ActorCompareBool::Self *self, unsigned int a2))(::grapher::ActorCompareBool::Self *);
-  } // namespace ActorCompareBool
 } // namespace grapher
 namespace grapher {
-  namespace ActorCompareFloat {
-    void (**ActorCompareFloat(::grapher::ActorCompareFloat::Self *self, unsigned int a2))(::grapher::ActorCompareFloat::Self *);
-  } // namespace ActorCompareFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorCompareInt {
-    void (**ActorCompareInt(::grapher::ActorCompareInt::Self *self, unsigned int a2))(::grapher::ActorCompareInt::Self *);
-  } // namespace ActorCompareInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorConvertorDoubleInt {
-    void (**ActorConvertorDoubleInt(::grapher::ActorConvertorDoubleInt::Self *self, unsigned int a2))(::grapher::ActorConvertorDoubleInt::Self *);
-  } // namespace ActorConvertorDoubleInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorConvertorFloatDouble {
-    void (**ActorConvertorFloatDouble(::grapher::ActorConvertorFloatDouble::Self *self, unsigned int a2))(::grapher::ActorConvertorFloatDouble::Self *);
-  } // namespace ActorConvertorFloatDouble
 } // namespace grapher
 namespace grapher {
-  namespace ActorConvertorFloatInt {
-    void (**ActorConvertorFloatInt(::grapher::ActorConvertorFloatInt::Self *self, unsigned int a2))(::grapher::ActorConvertorFloatInt::Self *);
-  } // namespace ActorConvertorFloatInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorConvertorIntFloat {
-    void (**ActorConvertorIntFloat(::grapher::ActorConvertorIntFloat::Self *self, unsigned int a2))(::grapher::ActorConvertorIntFloat::Self *);
-  } // namespace ActorConvertorIntFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorDivideFloat {
-    void (**ActorDivideFloat(::grapher::ActorDivideFloat::Self *self, unsigned int a2))(::grapher::ActorDivideFloat::Self *);
-  } // namespace ActorDivideFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorDivideInt {
-    void (**ActorDivideInt(::grapher::ActorDivideInt::Self *self, unsigned int a2))(::grapher::ActorDivideInt::Self *);
-  } // namespace ActorDivideInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorEnd {
-    void (**ActorEnd(::grapher::ActorEnd::Self *self, unsigned int a2))(::grapher::ActorEnd::Self *);
-  } // namespace ActorEnd
 } // namespace grapher
 namespace grapher {
-  namespace ActorIncrement {
-    void (**ActorIncrement(::grapher::ActorIncrement::Self *self, unsigned int a2))(::grapher::ActorIncrement::Self *);
-  } // namespace ActorIncrement
 } // namespace grapher
 namespace grapher {
-  namespace ActorMultiplyFloat {
-    void (**ActorMultiplyFloat(::grapher::ActorMultiplyFloat::Self *self, unsigned int a2))(::grapher::ActorMultiplyFloat::Self *);
-  } // namespace ActorMultiplyFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorMultiplyInt {
-    void (**ActorMultiplyInt(::grapher::ActorMultiplyInt::Self *self, unsigned int a2))(::grapher::ActorMultiplyInt::Self *);
-  } // namespace ActorMultiplyInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorPrint {
-    void (**ActorPrint(::grapher::ActorPrint::Self *self, unsigned int a2))(::grapher::ActorPrint::Self *);
-  } // namespace ActorPrint
 } // namespace grapher
 namespace grapher {
-  namespace ActorRandomNumber {
-    void (**ActorRandomNumber(::grapher::ActorRandomNumber::Self *self, unsigned int a2))(::grapher::ActorRandomNumber::Self *);
-  } // namespace ActorRandomNumber
 } // namespace grapher
 namespace grapher {
-  namespace ActorSequenceIn {
-    void (**ActorSequenceIn(::grapher::ActorSequenceIn::Self *self, unsigned int a2))(::grapher::ActorSequenceIn::Self *);
-  } // namespace ActorSequenceIn
 } // namespace grapher
 namespace grapher {
-  namespace ActorSequenceOut {
-    void (**ActorSequenceOut(::grapher::ActorSequenceOut::Self *self, unsigned int a2))(::grapher::ActorSequenceOut::Self *);
-  } // namespace ActorSequenceOut
 } // namespace grapher
 namespace grapher {
-  namespace ActorSetterBool {
-    void (**ActorSetterBool(::grapher::ActorSetterBool::Self *self, unsigned int a2))(::grapher::ActorSetterBool::Self *);
-  } // namespace ActorSetterBool
 } // namespace grapher
 namespace grapher {
-  namespace ActorSetterCst {
-    void (**ActorSetterCst(::grapher::ActorSetterCst::Self *self, unsigned int a2))(::grapher::ActorSetterCst::Self *);
-  } // namespace ActorSetterCst
 } // namespace grapher
 namespace grapher {
-  namespace ActorSetterFloat {
-    void (**ActorSetterFloat(::grapher::ActorSetterFloat::Self *self, unsigned int a2))(::grapher::ActorSetterFloat::Self *);
-  } // namespace ActorSetterFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorSetterInt {
-    void (**ActorSetterInt(::grapher::ActorSetterInt::Self *self, unsigned int a2))(::grapher::ActorSetterInt::Self *);
-  } // namespace ActorSetterInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorStart {
-    void (**ActorStart(::grapher::ActorStart::Self *self, unsigned int a2))(::grapher::ActorStart::Self *);
-  } // namespace ActorStart
 } // namespace grapher
 namespace grapher {
-  namespace ActorSubstractFloat {
-    void (**ActorSubstractFloat(::grapher::ActorSubstractFloat::Self *self, unsigned int a2))(::grapher::ActorSubstractFloat::Self *);
-  } // namespace ActorSubstractFloat
 } // namespace grapher
 namespace grapher {
-  namespace ActorSubstractInt {
-    void (**ActorSubstractInt(::grapher::ActorSubstractInt::Self *self, unsigned int a2))(::grapher::ActorSubstractInt::Self *);
-  } // namespace ActorSubstractInt
 } // namespace grapher
 namespace grapher {
-  namespace ActorSwitchRandom {
-    void (**ActorSwitchRandom(::grapher::ActorSwitchRandom::Self *self, unsigned int a2))(::grapher::ActorSwitchRandom::Self *);
-  } // namespace ActorSwitchRandom
 } // namespace grapher
 namespace grapher {
-  namespace ActorSwitchSwitch {
-    void (**ActorSwitchSwitch(::grapher::ActorSwitchSwitch::Self *self, unsigned int a2))(::grapher::ActorSwitchSwitch::Self *);
-  } // namespace ActorSwitchSwitch
 } // namespace grapher
 namespace grapher {
-  namespace ActorTrigger {
-    void (**ActorTrigger(::grapher::ActorTrigger::Self *self, unsigned int a2))(::grapher::ActorTrigger::Self *);
-  } // namespace ActorTrigger
 } // namespace grapher
 template <typename A1, typename A2, typename A3> inline grapher::ActorContext::Self * sub_837200(A1 a1, A2 a2, A3 a3) { return ::sub_837200(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
 template <typename A1> inline uint32_t * sub_837C70(A1 a1) { return ::sub_837C70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorVariable::Self *>(0), g4_arg_cast<grapher::ActorContext::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
@@ -1687,19 +1250,9 @@ template <typename A1, typename A2, typename A3> inline long double sub_838060(A
 namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::map<void *,grapher::ActorContext::ICVar *> *>::value && std::is_same<A2, void *const *>::value), int>::type = 0> inline uint32_t * opIndex(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::opIndex(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2)); }
 } }
-namespace grapher { namespace ActorSequence {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, grapher::ActorSequence::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, grapher::ActorContext::Self *>::value), int>::type = 0> inline int Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorSequence::Event(g4_arg_cast<grapher::ActorSequence::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
 namespace grapher {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int Stricmp(A1 a1, A2 a2, A3, A4, A5, A6, A7) { return grapher::Stricmp(g4_arg_cast<grapher::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 }
-namespace grapher { namespace ActorIncrement {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorIncrement::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline grapher::ActorContext::Self * Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorIncrement::Event(g4_arg_cast<grapher::ActorIncrement::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorPrint {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorPrint::Destroy(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> inline void Destroy_ea13ae870(A1 a1) { grapher::ActorPrint::Destroy_ea13ae870(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
-} }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline uint32_t * sub_13C1580(A1 a1, A2 a2) { return ::sub_13C1580(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorVariable::Self *>::value && g4_can_pass<A4, grapher::ActorContext::Self *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline uint32_t * sub_837C70(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return ::sub_837C70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorVariable::Self *>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_857260(A1 a1, A2 a2, A3 a3) { return ::sub_857260(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -1709,9 +1262,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::Actor
 namespace grapher {
   template <typename A1, typename A2> inline bool IsGrapherModeOn(A1 a1, A2) { return grapher::IsGrapherModeOn(g4_arg_cast<grapher::Self *>(a1)); }
 }
-namespace grapher { namespace ActorSequence {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorSequence::Self *>::value)), int>::type = 0> inline int Init(A1 a1) { return grapher::ActorSequence::Init(g4_arg_cast<grapher::ActorSequence::Self *>(a1)); }
-} }
 namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
   template <typename A1, typename A2> inline std::map<void *,grapher::ActorContext::ICVar *> * find(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::find(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2), g4_arg_cast<unsigned int *>(0)); }
 } }

@@ -160,7 +160,7 @@ int grapher::ActorTrigger::Init(grapher::ActorTrigger::Self *self)
 // Demangled: grapher::ActorTrigger::ActorTrigger(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher12ActorTriggerC2Ej'
-void (**grapher::ActorTrigger::ActorTrigger(
+void (**grapher::ActorTrigger::Construct(
         grapher::ActorTrigger::Self *self,
         unsigned int a2))(grapher::ActorTrigger::Self * self)
 {

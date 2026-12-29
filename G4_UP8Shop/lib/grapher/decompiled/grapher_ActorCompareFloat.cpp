@@ -237,7 +237,7 @@ int grapher::ActorCompareFloat::Init(grapher::ActorCompareFloat::Self *self)
 // Demangled: grapher::ActorCompareFloat::ActorCompareFloat(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN7grapher17ActorCompareFloatC2Ej'
-void (**grapher::ActorCompareFloat::ActorCompareFloat(
+void (**grapher::ActorCompareFloat::Construct(
         grapher::ActorCompareFloat::Self *self,
         unsigned int a2))(grapher::ActorCompareFloat::Self * self)
 {
