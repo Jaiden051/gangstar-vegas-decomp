@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_2.h"
+#include "Game/CoreStates/GlfTaskRunnables.h"
 extern "C" void g4r_dff570(void);
 extern "C" void g4r_dff820(void);
 extern "C" void g4r_e01090(void);
@@ -2449,7 +2450,7 @@ uint32_t * sub_DFCF30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_DFD040(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SUnmapTextureTask> *>(a1)->TRunnable::~TRunnable();
   return a1;
 }
 
@@ -2459,7 +2460,7 @@ uint32_t * sub_DFD040(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_DFD060(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SMapTextureTask> *>(a1)->TRunnable::~TRunnable();
   return a1;
 }
 
@@ -2469,17 +2470,8 @@ uint32_t * sub_DFD060(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_DFD080(int a1)
 {
-  int *v1;
-  int result;
-
-  v1 = *(int **)(a1 + 4);
-  result = (*(int (**)(uint32_t, int, uint32_t, uint32_t))(**(uint32_t **)(a1 + 8) + 52))(
-             *(uint32_t *)(a1 + 8),
-             1,
-             *(uint32_t *)(a1 + 12),
-             *(uint8_t *)(a1 + 16));
-  *v1 = result;
-  return result;
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SMapTextureTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2488,7 +2480,7 @@ int sub_DFD080(int a1)
 // ----------------------------------------------------------------------------
 void sub_DFD0D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SMapTextureTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -2498,7 +2490,7 @@ void sub_DFD0D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_DFD100(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SUnmapTextureTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -26774,7 +26766,8 @@ int sub_E31050(int a1, unsigned int *a2, int a3, int a4, uint8_t *a5, unsigned i
 // ----------------------------------------------------------------------------
 int sub_E33280(int a1)
 {
-  return glitch::video::ITexture::unbind(*(glitch::video::ITexture::Self **)(a1 + 4), 4u, 0);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::STextureUnbindTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -26783,7 +26776,8 @@ int sub_E33280(int a1)
 // ----------------------------------------------------------------------------
 uint8_t * sub_E33490(int a1)
 {
-  return glitch::video::ITexture::unmap(*(glitch::video::ITexture::Self **)(a1 + 4));
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SUnmapTextureTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -27585,13 +27579,7 @@ LABEL_27:
 // ============================================================================
 int (**sub_E43710(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20322C8);
-  sub_5ED480((int *)(a1 + 12));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 8));
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 4));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SImageLoaderTask> *>((uintptr_t)a1)->TRunnable::~TRunnable();
   return (int (**)(int))(uintptr_t)(&off_204AB80);
 }
 
@@ -27603,9 +27591,7 @@ int (**sub_E43710(int a1))(int)
 // ============================================================================
 int (**sub_E43E00(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20322B0);
-  sub_5ED480(a1 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::STextureUnbindTask> *>(a1)->TRunnable::~TRunnable();
   return (int (**)(int))(uintptr_t)(&off_204AB80);
 }
 // ----------------------------------------------------------------------------
@@ -27614,9 +27600,7 @@ int (**sub_E43E00(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_E44D00(int *a1)
 {
-  *a1 = (int)(uintptr_t)(&off_20322B0);
-  sub_5ED480(a1 + 1);
-  *a1 = (int)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::STextureUnbindTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -27626,13 +27610,7 @@ void sub_E44D00(int *a1)
 // ----------------------------------------------------------------------------
 void sub_E44DB0(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20322C8);
-  sub_5ED480((int *)a1 + 3);
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 2));
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 1));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SImageLoaderTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -27651,7 +27629,8 @@ volatile int32_t * sub_E47D30(int a1, int a2)
 // ----------------------------------------------------------------------------
 volatile int32_t * sub_E47FB0(int a1)
 {
-  return sub_E47D30(a1 + 4, a1);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SImageLoaderTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glf_task_detail.h"
+#include "Game/CoreStates/GlfTaskRunnables.h"
 
 // ----------------------------------------------------------------------------
 // Function: glf::task_detail::GetGroup  (binary VA: 0xcc4940)
@@ -548,7 +549,7 @@ int32_t glf::task_detail::Group::TaskCompleted(glf::task_detail::Group::Self *se
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_7167f8::Destroy(glf::task_detail::TRunnable<boost::_bi::bind_t<void, boost::_mfi::mf1<void, glitch::collada::CMeshSceneNode::Self, unsigned int>, boost::_bi::list2<boost::_bi::value<glitch::collada::CMeshSceneNode::Self*>, boost::_bi::value<unsigned int>>>> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
 }
 
 // ----------------------------------------------------------------------------
@@ -557,12 +558,8 @@ void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_7167f8::Destroy(glf::t
 // ----------------------------------------------------------------------------
 int glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_7167f8::Run(glf::task_detail::TRunnable<boost::_bi::bind_t<void, boost::_mfi::mf1<void, glitch::collada::CMeshSceneNode::Self, unsigned int>, boost::_bi::list2<boost::_bi::value<glitch::collada::CMeshSceneNode::Self*>, boost::_bi::value<unsigned int>>>> *self)
 {
-  char *v1;
-
-  v1 = *((char **)self + 1);
-  if ( ((uint8_t)(uintptr_t)v1 & 1) != 0 )
-    v1 = *(char **)&v1[*(uint32_t *)(*((uint32_t *)self + 2) + *((uint32_t *)self + 3)) - 1];
-  return ((int (*)(int, uint32_t))v1)(*((uint32_t *)self + 2) + *((uint32_t *)self + 3), *((uint32_t *)self + 4));
+  self->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -571,7 +568,7 @@ int glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_7167f8::Run(glf::task_d
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_7167f8::Destroy_ead7e2f0(glf::task_detail::TRunnable<boost::_bi::bind_t<void, boost::_mfi::mf1<void, glitch::collada::CMeshSceneNode::Self, unsigned int>, boost::_bi::list2<boost::_bi::value<glitch::collada::CMeshSceneNode::Self*>, boost::_bi::value<unsigned int>>>> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
   opDelete(self);
 }
 
@@ -581,7 +578,7 @@ void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_7167f8::Destroy_ead7e2
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_video_SGenerateMipmaps_155e15::Destroy(glf::task_detail::TRunnable<glitch::video::SGenerateMipmaps> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
 }
 
 // ----------------------------------------------------------------------------
@@ -590,7 +587,7 @@ void glf::task_detail::TRunnable_video_SGenerateMipmaps_155e15::Destroy(glf::tas
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_video_SGenerateMipmaps_155e15::Destroy_eae544f0(glf::task_detail::TRunnable<glitch::video::SGenerateMipmaps> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
   opDelete(self);
 }
 
@@ -600,13 +597,8 @@ void glf::task_detail::TRunnable_video_SGenerateMipmaps_155e15::Destroy_eae544f0
 // ----------------------------------------------------------------------------
 int glf::task_detail::TRunnable_video_SGenerateMipmaps_155e15::Run(glf::task_detail::TRunnable<glitch::video::SGenerateMipmaps> *self)
 {
-  uint8_t *v1;
-  int result;
-
-  v1 = *((uint8_t **)self + 2);
-  result = glitch::video::ITexture::generateMipmaps(*((glitch::video::ITexture::Self **)self + 1));
-  *v1 = result;
-  return result;
+  self->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -615,7 +607,7 @@ int glf::task_detail::TRunnable_video_SGenerateMipmaps_155e15::Run(glf::task_det
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_54ba88::Destroy(glf::task_detail::TRunnable<boost::_bi::bind_t<void, boost::_mfi::mf1<void, glitch::scene::CSceneManager::Self, glitch::scene::ISceneNode::Self *>, boost::_bi::list2<boost::_bi::value<glitch::scene::CSceneManager::Self*>, boost::_bi::value<glitch::scene::ISceneNode::Self *>>>> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
 }
 
 // ----------------------------------------------------------------------------
@@ -624,7 +616,8 @@ void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_54ba88::Destroy(glf::t
 // ----------------------------------------------------------------------------
 int glf::task_detail::TRunnable_scene_SRemoveNodeTask_d48344::Run(glf::task_detail::TRunnable<glitch::scene::SRemoveNodeTask> *self)
 {
-  return (*(int (**)(uint32_t))(**((uint32_t **)self + 1) + 140))(*((uint32_t *)self + 1));
+  self->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -633,7 +626,8 @@ int glf::task_detail::TRunnable_scene_SRemoveNodeTask_d48344::Run(glf::task_deta
 // ----------------------------------------------------------------------------
 int glf::task_detail::TRunnable_scene_SAddChildTask_519fb4::Run(glf::task_detail::TRunnable<glitch::scene::SAddChildTask> *self)
 {
-  return (*(int (**)(uint32_t, char *))(**((uint32_t **)self + 1) + 112))(*((uint32_t *)self + 1), (char *)self + 8);
+  self->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -642,12 +636,8 @@ int glf::task_detail::TRunnable_scene_SAddChildTask_519fb4::Run(glf::task_detail
 // ----------------------------------------------------------------------------
 int glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_54ba88::Run(glf::task_detail::TRunnable<boost::_bi::bind_t<void, boost::_mfi::mf1<void, glitch::scene::CSceneManager::Self, glitch::scene::ISceneNode::Self *>, boost::_bi::list2<boost::_bi::value<glitch::scene::CSceneManager::Self*>, boost::_bi::value<glitch::scene::ISceneNode::Self *>>>> *self)
 {
-  char *v1;
-
-  v1 = *((char **)self + 1);
-  if ( ((uint8_t)(uintptr_t)v1 & 1) != 0 )
-    v1 = *(char **)&v1[*(uint32_t *)(*((uint32_t *)self + 2) + *((uint32_t *)self + 3)) - 1];
-  return ((int (*)(int, uint32_t))v1)(*((uint32_t *)self + 2) + *((uint32_t *)self + 3), *((uint32_t *)self + 4));
+  self->TRunnable::Run();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -656,7 +646,7 @@ int glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_54ba88::Run(glf::task_d
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_54ba88::Destroy_eaf76860(glf::task_detail::TRunnable<boost::_bi::bind_t<void, boost::_mfi::mf1<void, glitch::scene::CSceneManager::Self, glitch::scene::ISceneNode::Self *>, boost::_bi::list2<boost::_bi::value<glitch::scene::CSceneManager::Self*>, boost::_bi::value<glitch::scene::ISceneNode::Self *>>>> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
   opDelete(self);
 }
 
@@ -666,17 +656,7 @@ void glf::task_detail::TRunnable_bi_bind_t_void_mfi_mf1_v_54ba88::Destroy_eaf768
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_scene_SAddChildTask_519fb4::Destroy(glf::task_detail::TRunnable<glitch::scene::SAddChildTask> *self)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208C928);
-  v1 = *((uint32_t **)self + 2);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = *((uint32_t **)self + 1);
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
 }
 
 // ----------------------------------------------------------------------------
@@ -685,13 +665,7 @@ void glf::task_detail::TRunnable_scene_SAddChildTask_519fb4::Destroy(glf::task_d
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_scene_SRemoveNodeTask_d48344::Destroy(glf::task_detail::TRunnable<glitch::scene::SRemoveNodeTask> *self)
 {
-  uint32_t *v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208C948);
-  v1 = *((uint32_t **)self + 1);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
 }
 
 // ----------------------------------------------------------------------------
@@ -700,13 +674,7 @@ void glf::task_detail::TRunnable_scene_SRemoveNodeTask_d48344::Destroy(glf::task
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_scene_SRemoveNodeTask_d48344::Destroy_eaf76eb0(glf::task_detail::TRunnable<glitch::scene::SRemoveNodeTask> *self)
 {
-  uint32_t *v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208C948);
-  v1 = *((uint32_t **)self + 1);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
   opDelete(self);
 }
 
@@ -716,17 +684,7 @@ void glf::task_detail::TRunnable_scene_SRemoveNodeTask_d48344::Destroy_eaf76eb0(
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_scene_SAddChildTask_519fb4::Destroy_eaf76f10(glf::task_detail::TRunnable<glitch::scene::SAddChildTask> *self)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208C928);
-  v1 = *((uint32_t **)self + 2);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = *((uint32_t **)self + 1);
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
   opDelete(self);
 }
 
@@ -736,7 +694,7 @@ void glf::task_detail::TRunnable_scene_SAddChildTask_519fb4::Destroy_eaf76f10(gl
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_gameswf_TextureTask_acd580::Destroy(glf::task_detail::TRunnable<gameswf::TextureTask> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
 }
 
 // ----------------------------------------------------------------------------
@@ -745,7 +703,7 @@ void glf::task_detail::TRunnable_gameswf_TextureTask_acd580::Destroy(glf::task_d
 // ----------------------------------------------------------------------------
 void glf::task_detail::TRunnable_gameswf_TextureTask_acd580::Destroy_ea1180e40(glf::task_detail::TRunnable<gameswf::TextureTask> *self)
 {
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204AB80);
+  self->TRunnable::~TRunnable();
   opDelete(self);
 }
 
@@ -755,7 +713,8 @@ void glf::task_detail::TRunnable_gameswf_TextureTask_acd580::Destroy_ea1180e40(g
 // ----------------------------------------------------------------------------
 int glf::task_detail::TRunnable_gameswf_TextureTask_acd580::Run(glf::task_detail::TRunnable<gameswf::TextureTask> *self)
 {
-  return gameswf::ASLoaderManager::process(*((gameswf::ASLoaderManager::Self **)self + 1), *((Request **)self + 2));
+  self->TRunnable::Run();
+  return 0;
 }
 
 

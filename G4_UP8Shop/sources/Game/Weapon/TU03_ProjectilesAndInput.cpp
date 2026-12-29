@@ -6,6 +6,7 @@
 #include "Game/Character/Player.h"
 #include "Game/CoreStates/CoreAppBridges.h"
 #include "Game/CoreStates/EventSystem.h"
+#include "Game/CoreStates/GlfTaskRunnables.h"
 #include "Game/CoreStates/IOAndInputDevices.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
@@ -26558,7 +26559,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E5F90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::Runnable *>(a1)->glf::task_detail::Runnable::~Runnable();
   return a1;
 }
 
@@ -28776,7 +28777,7 @@ void sub_5E7780(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E77B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::Runnable *>(a1)->glf::task_detail::Runnable::~Runnable();
   opDelete(a1);
 }
 

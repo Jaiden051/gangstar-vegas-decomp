@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_1.h"
+#include "Game/CoreStates/GlfTaskRunnables.h"
 extern "C" void g4r_d8ae10(void);
 extern "C" void g4r_d8b1f0(void);
 extern "C" void g4r_d8c7a0(void);
@@ -1716,7 +1717,7 @@ uint8_t * sub_D89ED0(uint8_t *a1, void (*a2)(const char *))
 // ----------------------------------------------------------------------------
 uint32_t * sub_D8AB70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderCodeTask> *>(a1)->TRunnable::~TRunnable();
   return a1;
 }
 
@@ -1726,7 +1727,7 @@ uint32_t * sub_D8AB70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_D8AB90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderTask> *>(a1)->TRunnable::~TRunnable();
   return a1;
 }
 
@@ -1736,7 +1737,7 @@ uint32_t * sub_D8AB90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_D8ABF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderCodeTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -1746,7 +1747,7 @@ void sub_D8ABF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_D8AC20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -2799,24 +2800,7 @@ LABEL_16:
 // ============================================================================
 int (**sub_D8E4E0(uint32_t *a1))(int)
 {
-  glitch::video::CMaterial::Self *v1;
-  bool v2;
-
-  v1 = (glitch::video::CMaterial::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_2031670);
-  if ( v1 != nullptr )
-  {
-    v2 = *(uint32_t *)v1 == 2;
-    _mm_mfence();
-    if ( v2 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v1);
-    if ( __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v1);
-      gll_operator_delete_arr((int)(uintptr_t)(v1));
-    }
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SForceCommitShader> *>(a1)->TRunnable::~TRunnable();
   return (int (**)(int))(uintptr_t)(&off_204AB80);
 }
 // ----------------------------------------------------------------------------
@@ -3253,12 +3237,7 @@ LABEL_26:
 // ============================================================================
 int (**sub_D8EF90(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2031F80);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 16));
-  if ( *(uint32_t *)(a1 + 12) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 12));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderFromShaderCodeTask> *>((uintptr_t)a1)->TRunnable::~TRunnable();
   return (int (**)(int))(uintptr_t)(&off_204AB80);
 }
 // ----------------------------------------------------------------------------
@@ -3267,12 +3246,7 @@ int (**sub_D8EF90(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_D8EFF0(volatile int32_t **a1)
 {
-  *a1 = (volatile int32_t *)&off_2031F80;
-  if ( a1[4] != nullptr )
-    sub_5459C0(a1[4]);
-  if ( a1[3] != nullptr )
-    sub_5459C0(a1[3]);
-  *a1 = (volatile int32_t *)&off_204AB80;
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderFromShaderCodeTask> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -3994,12 +3968,7 @@ LABEL_26:
 // ----------------------------------------------------------------------------
 void sub_D90DA0(glitch::video::Self **a1)
 {
-  const glitch::video::CMaterial::Self *v1;
-
-  *a1 = (glitch::video::Self *)&off_2031670;
-  if ( a1[1] != nullptr )
-    glitch::video::intrusive_ptr_release(a1[1], v1);
-  *a1 = (glitch::video::Self *)&off_204AB80;
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SForceCommitShader> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -4009,10 +3978,7 @@ void sub_D90DA0(glitch::video::Self **a1)
 // ----------------------------------------------------------------------------
 void sub_D971D0(int a1)
 {
-  glf::Thread::sIsMain();
-  glitch::video::IVideoDriver::forceCommitShader(
-    *(glf::Thread::Self **)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4) + 4),
-    (glitch::video::CMaterial::Self **)(a1 + 4));
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SForceCommitShader> *>((uintptr_t)a1)->TRunnable::Run();
 }
 
 // ----------------------------------------------------------------------------
@@ -4741,9 +4707,7 @@ void sub_DAEE50(glf::Task::Self *a1)
 // ============================================================================
 int (**sub_DAEEA0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2031688);
-  sub_5ED480(a1 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SForceCommitTexture> *>(a1)->TRunnable::~TRunnable();
   return (int (**)(int))(uintptr_t)(&off_204AB80);
 }
 // ----------------------------------------------------------------------------
@@ -4752,9 +4716,7 @@ int (**sub_DAEEA0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_DB1B40(int *a1)
 {
-  *a1 = (int)(uintptr_t)(&off_2031688);
-  sub_5ED480(a1 + 1);
-  *a1 = (int)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SForceCommitTexture> *>(a1)->TRunnable::~TRunnable();
   opDelete(a1);
 }
 
@@ -4776,10 +4738,7 @@ void sub_DB1B90(glf::Task::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_DB4D50(int a1)
 {
-  glf::Thread::sIsMain();
-  glitch::video::IVideoDriver::forceCommitTexture(
-    *(glitch::video::IVideoDriver::Self **)(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 16) + 24),
-    (const boost::intrusive_ptr<glitch::video::ITexture::Self> *)(a1 + 4));
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SForceCommitTexture> *>((uintptr_t)a1)->TRunnable::Run();
 }
 
 // ----------------------------------------------------------------------------
@@ -4813,34 +4772,8 @@ uint32_t * sub_DB9F50(uint32_t *result, uint32_t *a2)
 // ----------------------------------------------------------------------------
 glitch::video::CGLSLShaderCode::Self * sub_DBB5C0(int a1)
 {
-  int v1;
-  volatile int32_t **v2;
-  glitch::video::CGLSLShaderCode::Self *v3;
-  volatile int32_t *v4;
-  glitch::video::CGLSLShaderCode::Self *result;
-  glitch::video::CGLSLShaderCode::Self *v6[7];
-
-  v1 = a1;
-  v6[6] = (glitch::video::CGLSLShaderCode::Self *)&a1;
-  glitch::video::CGLSLShaderManager::createShaderCode(
-    v6,
-    *(glitch::video::ICodeShaderManager::Self **)(a1 + 4),
-    *(char **)(a1 + 8),
-    *(uint32_t *)(a1 + 16),
-    *(char **)(a1 + 12),
-    *(uint32_t *)(a1 + 20));
-  v2 = *(volatile int32_t ***)(v1 + 24);
-  v3 = v6[0];
-  if ( v6[0] != nullptr )
-    sub_8B1B00((volatile int32_t *)v6[0] + 1);
-  v4 = *v2;
-  *v2 = (volatile int32_t *)v3;
-  if ( v4 != nullptr )
-    sub_5459C0(v4);
-  result = v6[0];
-  if ( v6[0] != nullptr )
-    return (glitch::video::CGLSLShaderCode::Self *)sub_5459C0((volatile int32_t *)v6[0]);
-  return result;
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderCodeTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -6551,37 +6484,8 @@ int sub_DC58C0(int result, int *a2, float *a3, int a4, int a5, float *a6)
 // ----------------------------------------------------------------------------
 volatile int32_t * sub_DCB430(int a1)
 {
-  int v1;
-  volatile int32_t **v2;
-  volatile int32_t *v3;
-  volatile int32_t *v4;
-  volatile int32_t *result;
-  volatile int32_t *v6[7];
-
-  v1 = a1;
-  v6[6] = &a1;
-  glitch::video::CGLSLShaderManager::createShader(
-    v6,
-    *(uint32_t **)(a1 + 4),
-    *(char **)(a1 + 8),
-    *(char **)(a1 + 12),
-    *(char **)(a1 + 16),
-    *(char **)(a1 + 20),
-    *(char **)(a1 + 24),
-    *(uint32_t *)(a1 + 28),
-    *(uint32_t *)(a1 + 32));
-  v2 = *(volatile int32_t ***)(v1 + 36);
-  v3 = v6[0];
-  if ( v6[0] != nullptr )
-    sub_8B1B00(v6[0] + 1);
-  v4 = *v2;
-  *v2 = v3;
-  if ( v4 != nullptr )
-    sub_5459C0(v4);
-  result = v6[0];
-  if ( v6[0] != nullptr )
-    return (volatile int32_t *)sub_5459C0(v6[0]);
-  return result;
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -6590,33 +6494,8 @@ volatile int32_t * sub_DCB430(int a1)
 // ----------------------------------------------------------------------------
 volatile int32_t * sub_DCB740(int a1)
 {
-  int v1;
-  volatile int32_t **v2;
-  volatile int32_t *v3;
-  volatile int32_t *v4;
-  volatile int32_t *result;
-  volatile int32_t *v6[7];
-
-  v1 = a1;
-  v6[6] = &a1;
-  glitch::video::CGLSLShaderManager::createShader(
-    v6,
-    *(uint32_t *)(a1 + 4),
-    *(char **)(a1 + 8),
-    (int *)(a1 + 12),
-    (int *)(a1 + 16));
-  v2 = *(volatile int32_t ***)(v1 + 20);
-  v3 = v6[0];
-  if ( v6[0] != nullptr )
-    sub_8B1B00(v6[0] + 1);
-  v4 = *v2;
-  *v2 = v3;
-  if ( v4 != nullptr )
-    sub_5459C0(v4);
-  result = v6[0];
-  if ( v6[0] != nullptr )
-    return (volatile int32_t *)sub_5459C0(v6[0]);
-  return result;
+  reinterpret_cast<glf::task_detail::TRunnable<glitch::video::detail::SShaderManagerCreateShaderFromShaderCodeTask> *>((uintptr_t)a1)->TRunnable::Run();
+  return nullptr;
 }
 
 
