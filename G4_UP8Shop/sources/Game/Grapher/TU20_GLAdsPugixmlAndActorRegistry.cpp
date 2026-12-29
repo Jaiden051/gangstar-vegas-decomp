@@ -27257,7 +27257,7 @@ int sub_B96CB0(int a1)
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 48u);
 
-  v3 = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_cmplt_ss(g4_m128_u32(*(unsigned int *)(a1 + 136)), *(__m128 *)&dword_1C7B8A8), 0) & 0x3F800000)
+  v3 = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_cmplt_ss(g4_m128_u32(*(unsigned int *)(a1 + 136)), g4_m128_u32(dword_1C7B8A8)), 0) & 0x3F800000)
      + *(float *)(a1 + 136);
   *(float *)(a1 + 136) = v3;
   sub_B95420((int)(uintptr_t)(v4), v3, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0);

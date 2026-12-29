@@ -4500,7 +4500,7 @@ long double sub_8E0C90(int a1, float *a2)
   (*(void (**)(uint8_t *, int))(*(uint32_t *)v2 + 296))(v20, v2);
   v4 = fmaxf(0.00001f, v13);
   v7 = atan2f(v11 - (float)(v21 / v4), (float)((float)(v21 / v4) * v11) + 1.0);
-  v5 = _mm_cmplt_ss(g4_m128_from<__m128>(LODWORD(v7)), *(__m128 *)&dword_1C7B5A8);
+  v5 = _mm_cmplt_ss(g4_m128_from<__m128>(LODWORD(v7)), g4_m128_u32(dword_1C7B5A8));
   v9 = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v5, g4_m128_u32(0x3F800000u)), 0) |g4_m128_lane<int32_t>(v5, 0) & 0xBF800000)
      * fminf(fabs(v7) * *(float *)(dword_20D9570 + 184 * sub_86F9D0(v2) + 52), 1.0);
   G4_VCALL<void>(v2, 452, LODWORD(v9));

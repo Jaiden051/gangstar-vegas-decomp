@@ -2906,7 +2906,7 @@ int sub_6D7610(int a1, int a2, int a3, float *a4)
         *(double *)&v10 = 1.0;
       v37 = *(double *)&v10;
       v34 = pow(fabs(v9), 1.6180000305175781);
-      v11 = _mm_cmple_ss(G4_BITCAST<__m128>(v41), *(__m128 *)&dword_1C7B854);
+      v11 = _mm_cmple_ss(G4_BITCAST<__m128>(v41), g4_m128_u32(dword_1C7B854));
       v12 = v34 * v37;
       v13 = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v11, g4_m128_from<__m128>(0xBF800000)), 0) |g4_m128_lane<int32_t>(v11, 0) & 0x3F800000) * v12;
       v14 = v45[38];

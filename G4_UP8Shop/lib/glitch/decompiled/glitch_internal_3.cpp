@@ -7524,10 +7524,10 @@ g4_m128_raw(v6) = *(unsigned int *)(a2 + 20);
   v23 = *(float *)(a2 + 8);
   if ( v23 > *(float *)(a1 + 128) )
     return false;
-  v7 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 52));
-  v8 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 48));
+  v7 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 52)));
+  v8 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 48)));
   LODWORD(v9) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v8, v4), 0) | LODWORD(v21) &g4_m128_lane<int32_t>(v8, 0);
-  v10 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 44));
+  v10 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 44)));
 g4_m128_lane<float>(v7, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v7, v6), 0) | *(uint32_t *)(a2 + 8) &g4_m128_lane<int32_t>(v7, 0))
                          * *(float *)(a1 + 52))
                  + *(float *)(a1 + 56);
@@ -7536,9 +7536,9 @@ g4_m128_lane<float>(v7, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_and
   result = false;
   if ( (float)((float)(g4_m128_lane<float>(v7, 0) + v11) + v12) <= 0.0 )
   {
-    v13 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 68));
-    v14 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 64));
-    v15 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 60));
+    v13 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 68)));
+    v14 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 64)));
+    v15 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 60)));
     if ( (float)((float)((float)((float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v13, v6), 0) | LODWORD(v23)
                                                                                          &g4_m128_lane<int32_t>(v13, 0))
                                        * *(float *)(a1 + 68))
@@ -7548,7 +7548,7 @@ g4_m128_lane<float>(v7, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_and
                + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v15, v3), 0) | LODWORD(v22) &g4_m128_lane<int32_t>(v15, 0))
                        * *(float *)(a1 + 60))) <= 0.0 )
     {
-      v16 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), *(__m128 *)(a1 + 20));
+      v16 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(a1 + 20)));
 g4_m128_lane<int32_t>(v17, 0) = *(uint32_t *)(a1 + 16);
       v18 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), v17);
 g4_m128_lane<float>(v18, 0) = COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v18, v4), 0) | LODWORD(v21) &g4_m128_lane<int32_t>(v18, 0))

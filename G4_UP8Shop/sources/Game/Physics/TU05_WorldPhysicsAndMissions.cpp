@@ -2292,7 +2292,7 @@ g4_m128_lane<float>(v8, 0) = fmaxf(g4_m128_lane<float>(v8, 0), v4);
   if ( fabs(v12) <= fabs(g4_m128_lane<float>(v10, 0) - v7) )
   {
 g4_m128_lane<float>(v11, 0) =g4_m128_lane<float>(v10, 0) - v7;
-    v10 = _mm_cmplt_ss(v11, *(__m128 *)&dword_1C7B5A8);
+    v10 = _mm_cmplt_ss(v11, g4_m128_u32(dword_1C7B5A8));
 g4_m128_lane<float>(v10, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v10, g4_m128_u32(0x3F800000u)), 0) |g4_m128_lane<int32_t>(v10, 0)
                                                                                                & 0xBF800000)
                             * v12)

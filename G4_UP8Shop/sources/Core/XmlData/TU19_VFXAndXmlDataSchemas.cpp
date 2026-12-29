@@ -4724,8 +4724,8 @@ int * sub_A9B710(int a1, int *a2, int a3)
       byte_20D285A = 0;
       byte_20D285B = 0;
       dword_20D285C = 0;
-      *(uintptr_t *)(xmmword_20D286C) = (uintptr_t)(xmmword_1C7C2C0);
-      *(uintptr_t *)(xmmword_20D287C) = (uintptr_t)(0);
+      memcpy(reinterpret_cast<uint8_t *>(&dword_20D2868) + 4, xmmword_1C7C2C0, 16); // xmmword_20D286C (mod 16 == 12)
+      memset(reinterpret_cast<uint8_t *>(&dword_20D2868) + 20, 0, 16);              // xmmword_20D287C (mod 16 == 12)
       qword_20D288C = 0;
       dword_20D2860 = (int)(uintptr_t)(&dword_213B814);
       dword_20D2864 = (int)(uintptr_t)(&dword_213B814);
@@ -4752,8 +4752,8 @@ int * sub_A9B710(int a1, int *a2, int a3)
       dword_20D28DC = 0;
       dword_20D28E0 = -1;
       byte_20D28E4 = 0;
-      *(uintptr_t *)(xmmword_20D28FC) = (uintptr_t)(xmmword_1C7C2C0);
-      *(uintptr_t *)(xmmword_20D290C) = (uintptr_t)(0);
+      memcpy(reinterpret_cast<uint8_t *>(&dword_20D28F8) + 4, xmmword_1C7C2C0, 16); // xmmword_20D28FC (mod 16 == 12)
+      memset(reinterpret_cast<uint8_t *>(&dword_20D28F8) + 20, 0, 16);              // xmmword_20D290C (mod 16 == 12)
       qword_20D291C = 0;
       byte_20D28E5 = 0;
       byte_20D28E6 = 0;
@@ -4786,8 +4786,8 @@ int * sub_A9B710(int a1, int *a2, int a3)
       dword_20D2970 = -1;
       byte_20D2974 = 0;
       byte_20D2975 = 0;
-      *(uintptr_t *)(xmmword_20D298C) = (uintptr_t)(xmmword_1C7C2C0);
-      *(uintptr_t *)(xmmword_20D299C) = (uintptr_t)(0);
+      memcpy(reinterpret_cast<uint8_t *>(&dword_20D2988) + 4, xmmword_1C7C2C0, 16); // xmmword_20D298C (mod 16 == 12)
+      memset(reinterpret_cast<uint8_t *>(&dword_20D2988) + 20, 0, 16);              // xmmword_20D299C (mod 16 == 12)
       qword_20D29AC = 0;
       byte_20D2976 = 0;
       byte_20D2977 = 0;

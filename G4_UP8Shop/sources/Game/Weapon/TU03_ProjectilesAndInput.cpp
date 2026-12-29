@@ -12760,7 +12760,7 @@ g4_m128_raw(v2) = *(unsigned int *)(a1 + 72);
   }
   else
   {
-    v3 = _mm_cmple_ss(v2, *(__m128 *)&dword_1C7B5A8);
+    v3 = _mm_cmple_ss(v2, g4_m128_u32(dword_1C7B5A8));
     *(uint32_t *)(a1 + 72) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v3, g4_m128_u32(0x3FC90FDBu)), 0) |g4_m128_lane<int32_t>(v3, 0) & 0xBFC90FDB;
     v4 = *(float *)(a1 + 24);
   }
@@ -12775,7 +12775,7 @@ g4_m128_raw(v5) = *(unsigned int *)(a1 + 80);
   }
   else
   {
-    v6 = _mm_cmple_ss(v5, *(__m128 *)&dword_1C7B5A8);
+    v6 = _mm_cmple_ss(v5, g4_m128_u32(dword_1C7B5A8));
     *(uint32_t *)(a1 + 80) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v6, g4_m128_u32(0x3FC90FDBu)), 0))
                          |g4_m128_lane<int32_t>(v6, 0) & 0xBFC90FDB;
     v7 = *(float *)(a1 + 28);
@@ -12789,7 +12789,7 @@ g4_m128_raw(v8) = *(unsigned int *)(a1 + 88);
   }
   else
   {
-    v9 = _mm_cmple_ss(v8, *(__m128 *)&dword_1C7B5A8);
+    v9 = _mm_cmple_ss(v8, g4_m128_u32(dword_1C7B5A8));
     *(uint32_t *)(a1 + 88) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v9, g4_m128_u32(0x3FC90FDBu)), 0) |g4_m128_lane<int32_t>(v9, 0) & 0xBFC90FDB;
   }
 }
@@ -12893,7 +12893,7 @@ g4_m128_raw(v10) = *(unsigned int *)(a1 + 72);
             }
             else
             {
-              v11 = _mm_cmple_ss(v10, *(__m128 *)&dword_1C7B5A8);
+              v11 = _mm_cmple_ss(v10, g4_m128_u32(dword_1C7B5A8));
               *(uint32_t *)(a1 + 72) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v11, g4_m128_u32(0x3FC90FDBu)), 0) |g4_m128_lane<int32_t>(v11, 0) & 0xBFC90FDB;
             }
 g4_m128_raw(v12) = *(unsigned int *)(a1 + 80);
@@ -12905,7 +12905,7 @@ g4_m128_raw(v12) = *(unsigned int *)(a1 + 80);
             }
             else
             {
-              v13 = _mm_cmple_ss(v12, *(__m128 *)&dword_1C7B5A8);
+              v13 = _mm_cmple_ss(v12, g4_m128_u32(dword_1C7B5A8));
               *(uint32_t *)(a1 + 80) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v13, g4_m128_u32(0x3FC90FDBu)), 0) |g4_m128_lane<int32_t>(v13, 0) & 0xBFC90FDB;
             }
 g4_m128_raw(v14) = *(unsigned int *)(a1 + 88);
@@ -12917,7 +12917,7 @@ g4_m128_raw(v14) = *(unsigned int *)(a1 + 88);
             }
             else
             {
-              v15 = _mm_cmple_ss(v14, *(__m128 *)&dword_1C7B5A8);
+              v15 = _mm_cmple_ss(v14, g4_m128_u32(dword_1C7B5A8));
               *(uint32_t *)(a1 + 88) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v15, g4_m128_u32(0x3FC90FDBu)), 0) |g4_m128_lane<int32_t>(v15, 0) & 0xBFC90FDB;
             }
             v31[1] = 6;
