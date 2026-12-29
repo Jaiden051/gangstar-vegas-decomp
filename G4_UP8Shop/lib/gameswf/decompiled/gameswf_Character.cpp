@@ -198,7 +198,7 @@ gameswf::Character::Self * gameswf::Character::Construct(gameswf::Character::Sel
   char *v10;
   gameswf::Self *v12;
 
-  gameswf::ASEventDispatcher::ASEventDispatcher(self, a2);
+  gameswf::ASEventDispatcher::ConstructLegacy(self, a2);
   *((uint32_t *)self + 13) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E388);
   *((uint32_t *)self + 12) = a4;
@@ -996,8 +996,9 @@ float * gameswf::Character::displayBitmapCache(gameswf::Character::Self *self, b
 // Function: gameswf::Character::getProjectedBound  (binary VA: 0x107dd10)
 // Original: gameswf::Character::getProjectedBound
 // ----------------------------------------------------------------------------
-int gameswf::Character::getProjectedBound(gameswf::ASDisplayObjectContainer::Self **self, gameswf::Rect::Self *a2)
+int gameswf::Character::getProjectedBound(void ** g4p_self, gameswf::Rect::Self *a2)
 {
+  gameswf::ASDisplayObjectContainer::Self ** self = reinterpret_cast<gameswf::ASDisplayObjectContainer::Self **>(g4p_self);
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_107dd10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
@@ -1654,7 +1655,7 @@ int gameswf::Character::getTrackAsMenu()
 // Function: gameswf::Character::getPixelScale  (binary VA: 0x1081ae0)
 // Original: gameswf::Character::getPixelScale
 // ----------------------------------------------------------------------------
-long double gameswf::Character::getPixelScale()
+double gameswf::Character::getPixelScale()
 {
   return 1.0;
 }
@@ -1879,7 +1880,7 @@ void gameswf::Character::setBackgroundAlpha()
 // Function: gameswf::Character::getBackgroundAlpha  (binary VA: 0x1081c70)
 // Original: gameswf::Character::getBackgroundAlpha
 // ----------------------------------------------------------------------------
-long double gameswf::Character::getBackgroundAlpha()
+double gameswf::Character::getBackgroundAlpha()
 {
   return 1.0;
 }
@@ -2060,7 +2061,7 @@ int gameswf::Character::getMovieHeight()
 // Function: gameswf::Character::getMovieFPS  (binary VA: 0x1081db0)
 // Original: gameswf::Character::getMovieFPS
 // ----------------------------------------------------------------------------
-long double gameswf::Character::getMovieFPS()
+double gameswf::Character::getMovieFPS()
 {
   return 0.0;
 }

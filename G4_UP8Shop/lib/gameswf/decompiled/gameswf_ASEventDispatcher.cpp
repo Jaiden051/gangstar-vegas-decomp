@@ -265,14 +265,14 @@ gameswf::Self ** gameswf::ASEventDispatcher::createClass(gameswf::ASEventDispatc
 // ============================================================================
 // Address:   0x1165510 (size: 81 bytes)
 // Symbol:    _ZN7gameswf17ASEventDispatcherC2EPNS_6PlayerE
-// Demangled: gameswf::ASEventDispatcher::ASEventDispatcher(gameswf::Player *)
+// Demangled: gameswf::ASEventDispatcher::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf17ASEventDispatcherC1EPNS_6PlayerE'
-void (**gameswf::ASEventDispatcher::ASEventDispatcher(
+void (**gameswf::ASEventDispatcher::ConstructLegacy(
         gameswf::ASEventDispatcher::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASEventDispatcher::Self * self)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint32_t *)self + 10) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2091248);
   *((uint32_t *)self + 11) = 0;
@@ -287,7 +287,7 @@ gameswf::ASEventDispatcher::Self * gameswf::ASEventDispatcher::newOp(gameswf::AS
   gameswf::ASEventDispatcher::Self *v1;
 
   v1 = (gameswf::ASEventDispatcher::Self *)opNew(0x30u);
-  gameswf::ASEventDispatcher::ASEventDispatcher(v1, self);
+  gameswf::ASEventDispatcher::ConstructLegacy(v1, self);
   return v1;
 }
 

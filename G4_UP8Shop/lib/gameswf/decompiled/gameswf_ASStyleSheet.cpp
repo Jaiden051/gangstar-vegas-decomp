@@ -108,14 +108,14 @@ int gameswf::ASStyleSheet::init(int a1)
 // ============================================================================
 // Address:   0x1144c90 (size: 74 bytes)
 // Symbol:    _ZN7gameswf12ASStyleSheetC2EPNS_6PlayerE
-// Demangled: gameswf::ASStyleSheet::ASStyleSheet(gameswf::Player *)
+// Demangled: gameswf::ASStyleSheet::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf12ASStyleSheetC1EPNS_6PlayerE'
-void (**gameswf::ASStyleSheet::ASStyleSheet(
+void (**gameswf::ASStyleSheet::ConstructLegacy(
         gameswf::ASStyleSheet::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASStyleSheet::Self * self)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint32_t *)self + 10) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090208);
   return (void (**)(gameswf::ASStyleSheet::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2090208));
@@ -129,7 +129,7 @@ gameswf::ASStyleSheet::Self * gameswf::ASStyleSheet::newOp(gameswf::ASStyleSheet
   gameswf::ASStyleSheet::Self *v1;
 
   v1 = (gameswf::ASStyleSheet::Self *)opNew(0x2Cu);
-  gameswf::ASStyleSheet::ASStyleSheet(v1, self);
+  gameswf::ASStyleSheet::ConstructLegacy(v1, self);
   return v1;
 }
 
@@ -159,7 +159,7 @@ gameswf::RefCounted::Self * gameswf::ASStyleSheet::ctor(int a1)
     }
   }
   v4 = (gameswf::ASStyleSheet::Self *)opNew(0x2Cu);
-  gameswf::ASStyleSheet::ASStyleSheet(v4, v2);
+  gameswf::ASStyleSheet::ConstructLegacy(v4, v2);
   if ( v4 != nullptr )
   {
     gameswf::RefCounted::addRef(v4);

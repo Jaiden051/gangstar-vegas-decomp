@@ -64,7 +64,7 @@ gameswf::RefCounted::Self * gameswf::ASSprite::ctor(gameswf::ASValue::Self **a1)
     }
   }
   v8 = (pthread_mutex_t **)opNew(0x5Cu);
-  gameswf::SpriteDefinition::SpriteDefinition(v8, v6, nullptr);
+  gameswf::SpriteDefinition::ConstructLegacy(v8, v6, nullptr);
   v9 = (gameswf::ASObject::Self *)(a1[3]);
   v10 = *((gameswf::Player::Self **)v9 + 53);
   if ( v10 != nullptr )

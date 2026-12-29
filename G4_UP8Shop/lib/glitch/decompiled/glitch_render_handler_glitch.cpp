@@ -1253,7 +1253,7 @@ gameswf::RefCounted::Self * gameswf::render_handler_glitch::createBitmapInfo(int
 
   v2 = *(uint32_t *)(a1 + 360);
   v3 = (gameswf::RefCounted::Self *)opNew(0x5Cu);
-  gameswf::BitmapInfoImpl::BitmapInfoImpl(v3, v2, a2);
+  gameswf::BitmapInfoImpl::ConstructLegacy(v3, v2, a2);
   return v3;
 }
 

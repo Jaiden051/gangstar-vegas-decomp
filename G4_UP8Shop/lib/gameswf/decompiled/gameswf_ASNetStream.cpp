@@ -613,7 +613,7 @@ gameswf::ASNetStream::Self * gameswf::ASNetStream::Construct(gameswf::ASNetStrea
   gameswf::VideoHandler::Self *v4;
   gameswf::ASNetStream::Self *result;
 
-  gameswf::ASEventDispatcher::ASEventDispatcher(self, a2);
+  gameswf::ASEventDispatcher::ConstructLegacy(self, a2);
   *((uint8_t *)self + 56) = 1;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FFC8);
   *((uint64_t *)self + 6) = 0;
@@ -2001,7 +2001,7 @@ LABEL_3:
     {
       v4 = *((gameswf::Player::Self **)v3 + 4);
       v66 = (gameswf::RefCounted::Self *)opNew(0x28u);
-      gameswf::ASObject::ASObject(v66, v4);
+      gameswf::ASObject::ConstructLegacy(v66, v4);
       if ( v66 != nullptr )
         gameswf::RefCounted::addRef(v66);
       LOWORD(v75[0]) = 0;

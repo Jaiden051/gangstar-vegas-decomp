@@ -20,7 +20,7 @@ gameswf::ASEventDispatcher::Self * gameswf::ASLoaderInfo::newOp(gameswf::ASLoade
   gameswf::ASEventDispatcher::Self *v1;
 
   v1 = (gameswf::ASEventDispatcher::Self *)opNew(0x38u);
-  gameswf::ASEventDispatcher::ASEventDispatcher(v1, self);
+  gameswf::ASEventDispatcher::ConstructLegacy(v1, self);
   *((uint32_t *)v1 + 12) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2090808);
   *((uint32_t *)v1 + 13) = 0;

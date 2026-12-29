@@ -71,7 +71,7 @@ gameswf::ASFrameLabel::Self * gameswf::ASFrameLabel::Construct(gameswf::ASFrameL
 {
   gameswf::ASFrameLabel::Self *result;
 
-  gameswf::ASObject::ASObject(self, (gameswf::Player::Self *)a2);
+  gameswf::ASObject::ConstructLegacy(self, (gameswf::Player::Self *)a2);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090588);
   *((uint32_t *)self + 10) = a3;
   result = (gameswf::ASFrameLabel::Self *)gameswf::PermanentStringCache::get(a2 + 12, a4);

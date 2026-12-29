@@ -1354,7 +1354,7 @@ int gameswf::ASModel3D::addNodeAnimator(gameswf::ASModel3D::Self *self)
   {
     v2 = (gameswf::Self **)opNew(0x38u);
     memset(v2, 0, 0x38u);
-    gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v2);
+    gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)v2);
     v2[3] = nullptr;
     v2[4] = nullptr;
     *v2 = (gameswf::Self *)((uint32_t)(uintptr_t)&off_20911B0);

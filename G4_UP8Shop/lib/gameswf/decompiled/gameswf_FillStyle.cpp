@@ -63,10 +63,10 @@ void gameswf::FillStyle::Destroy_ea10ed9b0(gameswf::RefCounted::Self **self)
 // ============================================================================
 // Address:   0x10eda50 (size: 325 bytes)
 // Symbol:    _ZN7gameswf9FillStyleC1Ev
-// Demangled: gameswf::FillStyle::FillStyle(void)
+// Demangled: gameswf::FillStyle::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN7gameswf9FillStyleC2Ev'
-struct gameswf::FillStyle::Self *gameswf::FillStyle::FillStyle(gameswf::FillStyle::Self *self)
+struct gameswf::FillStyle::Self *gameswf::FillStyle::ConstructLegacy(gameswf::FillStyle::Self *self)
 {
   unsigned int v1;
   char *v2;

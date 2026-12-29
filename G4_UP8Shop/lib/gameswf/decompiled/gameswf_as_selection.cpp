@@ -12,14 +12,14 @@
 // ============================================================================
 // Address:   0x113dbb0 (size: 67 bytes)
 // Symbol:    _ZN7gameswf12as_selectionC2EPNS_6PlayerE
-// Demangled: gameswf::as_selection::as_selection(gameswf::Player *)
+// Demangled: gameswf::as_selection::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf12as_selectionC1EPNS_6PlayerE'
-void (**gameswf::as_selection::as_selection(
+void (**gameswf::as_selection::ConstructLegacy(
         gameswf::as_selection::Self *self,
         gameswf::Player::Self *a2))(gameswf::as_selection::Self * self)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090108);
   return (void (**)(gameswf::as_selection::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2090108));
 }

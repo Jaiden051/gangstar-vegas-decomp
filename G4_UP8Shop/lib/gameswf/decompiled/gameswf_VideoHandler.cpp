@@ -80,7 +80,7 @@ gameswf::VideoHandler::BufferedBitmap::Self *gameswf::VideoHandler::BufferedBitm
 // ----------------------------------------------------------------------------
 gameswf::VideoHandler::Self * gameswf::VideoHandler::Construct(pthread_mutex_t **self)
 {
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *(self + 3) = nullptr;
   *self = (pthread_mutex_t *)((uint32_t)(uintptr_t)&off_2091978);
   *(self + 4) = nullptr;

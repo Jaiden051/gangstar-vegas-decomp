@@ -26,7 +26,7 @@ void gameswf::MovieDefinitionSub::Destroy_ea109db80(gameswf::MovieDefinitionSub:
 // Function: gameswf::MovieDefinitionSub::createFrameLabels  (binary VA: 0x10a1ee0)
 // Original: gameswf::MovieDefinitionSub::createFrameLabels
 // ----------------------------------------------------------------------------
-gameswf::ASArray::Self * gameswf::MovieDefinitionSub::createFrameLabels(int a1, int *a2)
+void * gameswf::MovieDefinitionSub::createFrameLabels(int a1, int *a2)
 {
   gameswf::Player::Self *v2;
   int v3;

@@ -56,8 +56,9 @@ int gameswf::BitmapCharacter::getBitmapInfo(gameswf::BitmapCharacter::Self *self
 // Function: gameswf::BitmapCharacter::display  (binary VA: 0x10944f0)
 // Original: gameswf::BitmapCharacter::display
 // ----------------------------------------------------------------------------
-char * gameswf::BitmapCharacter::display(gameswf::BitmapCharacter::Self *self, gameswf::Character::Self *a2)
+char * gameswf::BitmapCharacter::display(gameswf::BitmapCharacter::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   char *WorldMatrix;
   uint32_t *v3;
   char *result;

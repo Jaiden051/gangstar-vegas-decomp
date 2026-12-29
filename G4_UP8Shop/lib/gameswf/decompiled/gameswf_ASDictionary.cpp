@@ -64,7 +64,7 @@ gameswf::ASObject::Self * gameswf::ASDictionary::newOp(gameswf::ASDictionary::Se
   gameswf::ASObject::Self *v1;
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_20915C8);
   return v1;
 }

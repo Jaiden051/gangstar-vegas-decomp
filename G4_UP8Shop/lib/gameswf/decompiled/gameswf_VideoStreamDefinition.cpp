@@ -100,8 +100,9 @@ int gameswf::VideoStreamDefinition::read(gameswf::VideoStreamDefinition::Self *s
 // Function: gameswf::VideoStreamDefinition::createCharacterInstance  (binary VA: 0x1111f60)
 // Original: gameswf::VideoStreamDefinition::createCharacterInstance
 // ----------------------------------------------------------------------------
-gameswf::VideoStreamInstance::Self * gameswf::VideoStreamDefinition::createCharacterInstance(gameswf::VideoStreamDefinition::Self *self, gameswf::Character::Self *a2, char *a3)
+void * gameswf::VideoStreamDefinition::createCharacterInstance(gameswf::VideoStreamDefinition::Self *self, void * g4p_a2, char *a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
   gameswf::VideoStreamInstance::Self *v5;

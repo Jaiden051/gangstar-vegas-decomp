@@ -16,10 +16,10 @@ void gameswf::ASTimerEvent::init()
 // ============================================================================
 // Address:   0x1165740 (size: 77 bytes)
 // Symbol:    _ZN7gameswf12ASTimerEventC2EPNS_6PlayerE
-// Demangled: gameswf::ASTimerEvent::ASTimerEvent(gameswf::Player *)
+// Demangled: gameswf::ASTimerEvent::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf12ASTimerEventC1EPNS_6PlayerE'
-void (**gameswf::ASTimerEvent::ASTimerEvent(
+void (**gameswf::ASTimerEvent::ConstructLegacy(
         gameswf::ASTimerEvent::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASTimerEvent::Self * self)
 {
@@ -36,7 +36,7 @@ gameswf::ASTimerEvent::Self * gameswf::ASTimerEvent::newOp(gameswf::ASTimerEvent
   gameswf::ASTimerEvent::Self *v1;
 
   v1 = (gameswf::ASTimerEvent::Self *)opNew(0x54u);
-  gameswf::ASTimerEvent::ASTimerEvent(v1, self);
+  gameswf::ASTimerEvent::ConstructLegacy(v1, self);
   return v1;
 }
 

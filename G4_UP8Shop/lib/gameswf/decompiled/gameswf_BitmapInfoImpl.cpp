@@ -49,10 +49,10 @@ int gameswf::BitmapInfoImpl::layout(gameswf::BitmapInfoImpl::Self *self)
 // ============================================================================
 // Address:   0x10c5630 (size: 2849 bytes)
 // Symbol:    _ZN7gameswf14BitmapInfoImplC2EPN6glitch5video12IVideoDriverERKNS_10BitmapInfo6ParamsE
-// Demangled: gameswf::BitmapInfoImpl::BitmapInfoImpl(glitch::video::IVideoDriver *,gameswf::BitmapInfo::Params const&)
+// Demangled: gameswf::BitmapInfoImpl::ConstructLegacy(glitch::video::IVideoDriver *,gameswf::BitmapInfo::Params const&)
 // ============================================================================
 // Alternative name is '_ZN7gameswf14BitmapInfoImplC1EPN6glitch5video12IVideoDriverERKNS_10BitmapInfo6ParamsE'
-void (**gameswf::BitmapInfoImpl::BitmapInfoImpl(
+void (**gameswf::BitmapInfoImpl::ConstructLegacy(
         gameswf::RefCounted::Self *a1,
         int a2,
         int a3))(gameswf::BitmapInfoImpl::Self * self)
@@ -275,7 +275,7 @@ void (**gameswf::BitmapInfoImpl::BitmapInfoImpl(
   v3 = a1;
   v4 = a3;
   v114 = a2;
-  gameswf::RefCounted::RefCounted(a1);
+  gameswf::RefCounted::ConstructLegacy(a1);
   *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_208EE08);
   *((uint32_t *)v3 + 3) = *(uint32_t *)v4;
   v5 = *(uint32_t *)(v4 + 8);

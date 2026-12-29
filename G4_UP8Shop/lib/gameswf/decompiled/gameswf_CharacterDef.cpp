@@ -69,8 +69,9 @@ int gameswf::CharacterDef::getMovieDefinition()
 // Function: gameswf::CharacterDef::createCharacterInstance  (binary VA: 0x109e370)
 // Original: gameswf::CharacterDef::createCharacterInstance
 // ----------------------------------------------------------------------------
-int gameswf::CharacterDef::createCharacterInstance(gameswf::CharacterDef::Self *self, gameswf::Character::Self *a2, int a3)
+int gameswf::CharacterDef::createCharacterInstance(gameswf::CharacterDef::Self *self, void * g4p_a2, int a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
   int v5;
@@ -134,8 +135,9 @@ gameswf::Self * gameswf::CharacterDef::setRegisteredClassConstructor(gameswf::Ch
 // Function: gameswf::CharacterDef::instanciateRegisteredClass  (binary VA: 0x10a1a00)
 // Original: gameswf::CharacterDef::instanciateRegisteredClass
 // ----------------------------------------------------------------------------
-int gameswf::CharacterDef::instanciateRegisteredClass(gameswf::Self **self, gameswf::Character::Self *a2)
+int gameswf::CharacterDef::instanciateRegisteredClass(gameswf::Self **self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::CharacterDef::Self *v2;
   gameswf::RefCounted::Self *v3;
   int v4;

@@ -944,7 +944,7 @@ gameswf::ASMatrix::Self * gameswf::ASMatrix::Construct(gameswf::ASMatrix::Self *
   _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 311u);
 
   v3 = (char *)self + 40;
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   v13 = 24;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FDC8);
   if ( (((unsigned int)(uintptr_t)(self) + 40) & 1) != 0 )

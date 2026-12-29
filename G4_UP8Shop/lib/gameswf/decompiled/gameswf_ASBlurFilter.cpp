@@ -11,7 +11,7 @@ gameswf::ASObject::Self * gameswf::ASBlurFilter::newOp(gameswf::ASBlurFilter::Se
   gameswf::ASObject::Self *v1;
 
   v1 = (gameswf::ASObject::Self *)opNew(0x94u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   *((uint32_t *)v1 + 34) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2090C88);
   *((uint32_t *)v1 + 35) = 0;

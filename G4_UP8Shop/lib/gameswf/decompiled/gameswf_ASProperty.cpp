@@ -39,7 +39,7 @@ gameswf::ASProperty::Self * gameswf::ASProperty::Construct(gameswf::RefCounted::
   gameswf::RefCounted::Self *v7;
   gameswf::RefCounted::Self *v8;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;
   *self = (gameswf::RefCounted::Self *)((uint32_t)(uintptr_t)&off_208F8A8);

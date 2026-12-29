@@ -82,7 +82,7 @@ gameswf::ASKey::Self * gameswf::ASKey::Construct(gameswf::ASKey::Self *self, gam
   gameswf::ASKey::Self *result;
   char *v5;
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   v2 = (char *)self + 40;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FD48);
   *((uint32_t *)self + 17) = 0;

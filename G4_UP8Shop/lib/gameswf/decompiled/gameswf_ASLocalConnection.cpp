@@ -707,7 +707,7 @@ gameswf::ASLocalConnection::Self * gameswf::ASLocalConnection::Construct(gameswf
   _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 74u);
   _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 75u);
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint8_t *)self + 40) = 1;
   *((uint8_t *)self + 41) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FF48);

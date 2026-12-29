@@ -11,8 +11,9 @@ extern "C" void g4r_109d4c0(void);
 // Function: gameswf::PlaceObject2::executeState  (binary VA: 0x109c750)
 // Original: gameswf::PlaceObject2::executeState
 // ----------------------------------------------------------------------------
-int gameswf::PlaceObject2::executeState(gameswf::PlaceObject2::Self *self, gameswf::Character::Self *a2)
+int gameswf::PlaceObject2::executeState(gameswf::PlaceObject2::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return G4_VCALL<int>(self, 8, a2);
 }
 
@@ -41,8 +42,9 @@ int gameswf::PlaceObject2::getDepthIdOfReplaceOrAddTag(gameswf::PlaceObject2::Se
 // Function: gameswf::PlaceObject2::executeStateReverse  (binary VA: 0x109cc00)
 // Original: gameswf::PlaceObject2::executeStateReverse
 // ----------------------------------------------------------------------------
-int gameswf::PlaceObject2::executeStateReverse(gameswf::PlaceObject2::Self *self, gameswf::Character::Self *a2, char *a3)
+int gameswf::PlaceObject2::executeStateReverse(gameswf::PlaceObject2::Self *self, void * g4p_a2, char *a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   int result;
   int v4;
   float v5; // xmm0_4
@@ -100,8 +102,9 @@ int gameswf::PlaceObject2::executeStateReverse(gameswf::PlaceObject2::Self *self
 // Function: gameswf::PlaceObject2::execute  (binary VA: 0x109d4c0)
 // Original: gameswf::PlaceObject2::execute
 // ----------------------------------------------------------------------------
-int gameswf::PlaceObject2::execute(gameswf::PlaceObject2::Self *self, gameswf::Character::Self *a2)
+int gameswf::PlaceObject2::execute(gameswf::PlaceObject2::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_109d4c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 

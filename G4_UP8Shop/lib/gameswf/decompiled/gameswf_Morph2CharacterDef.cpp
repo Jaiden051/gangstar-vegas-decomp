@@ -33,8 +33,9 @@ void gameswf::Morph2CharacterDef::Destroy_ea10a6a30(gameswf::Morph2CharacterDef:
 // Function: gameswf::Morph2CharacterDef::display  (binary VA: 0x10a6a70)
 // Original: gameswf::Morph2CharacterDef::display
 // ----------------------------------------------------------------------------
-int gameswf::Morph2CharacterDef::display(gameswf::Morph2CharacterDef::Self *self, gameswf::Character::Self *a2)
+int gameswf::Morph2CharacterDef::display(gameswf::Morph2CharacterDef::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_10a6a70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
@@ -48,15 +49,15 @@ gameswf::Morph2CharacterDef::Self * gameswf::Morph2CharacterDef::Construct(games
   gameswf::ShapeCharacterDef::Self *v3;
   gameswf::Morph2CharacterDef::Self *result;
 
-  gameswf::ShapeCharacterDef::ShapeCharacterDef(self, a2);
+  gameswf::ShapeCharacterDef::ConstructLegacy(self, a2);
   *((uint32_t *)self + 37) = -1082130432;
   *((uint32_t *)self + 38) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EAE8);
   v2 = (gameswf::ShapeCharacterDef::Self *)opNew(0x80u);
-  gameswf::ShapeCharacterDef::ShapeCharacterDef(v2, a2);
+  gameswf::ShapeCharacterDef::ConstructLegacy(v2, a2);
   *((uint32_t *)self + 32) = (uint32_t)(uintptr_t)(v2);
   v3 = (gameswf::ShapeCharacterDef::Self *)opNew(0x80u);
-  result = (gameswf::Morph2CharacterDef::Self *)(gameswf::ShapeCharacterDef::ShapeCharacterDef(v3, a2));
+  result = (gameswf::Morph2CharacterDef::Self *)(gameswf::ShapeCharacterDef::ConstructLegacy(v3, a2));
   *((uint32_t *)self + 33) = (uint32_t)(uintptr_t)(v3);
   return result;
 }
@@ -671,8 +672,8 @@ int gameswf::Morph2CharacterDef::read(gameswf::Morph2CharacterDef::Self *self, g
     v236 = 0;
     do
     {
-      gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)&v312);
-      gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)&v328);
+      gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)&v312);
+      gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)&v328);
       v7 = gameswf::Stream::readU8(a3);
       LODWORD(v313) = v7;
       LODWORD(v329) = v7;
@@ -1433,8 +1434,8 @@ g4_m128_lane<float>(v24, 0) = (float)((float)0 * 65536.0) + (float)(uint16_t)gam
         gameswf::Stream::readU16(a3);
       if ( v26 != 0 )
       {
-        gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)v300);
-        gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)v306);
+        gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)v300);
+        gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)v306);
         v93 = gameswf::Stream::readU8(a3);
         v300[1] = v93;
         v306[1] = v93;
@@ -1983,7 +1984,7 @@ g4_m128_lane<float>(v152, 0) = (float)((float)(*(float *)&v300[6] * v290[2]) + (
     do
     {
       if ( *((uint32_t *)self + 7) + v63 != 0 )
-        gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)(*((uint32_t *)self + 7) + v63));
+        gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)(*((uint32_t *)self + 7) + v63));
       ++v57;
       v63 += 84;
     }

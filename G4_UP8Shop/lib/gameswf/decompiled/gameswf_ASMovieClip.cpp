@@ -299,7 +299,7 @@ gameswf::SpriteInstance::Self * gameswf::ASMovieClip::newOp(gameswf::ASMovieClip
       }
     }
   }
-  return gameswf::Player::createSpriteInstance(self, (gameswf::MovieDefinitionSub::Self *)v1, nullptr, nullptr, nullptr);
+  return (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(self, (gameswf::MovieDefinitionSub::Self *)v1, nullptr, nullptr, nullptr);
 }
 
 // ----------------------------------------------------------------------------

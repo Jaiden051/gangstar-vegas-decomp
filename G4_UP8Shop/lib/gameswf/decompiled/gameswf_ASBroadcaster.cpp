@@ -144,7 +144,7 @@ int gameswf::ASBroadcaster::initialize(uint32_t *a1)
           }
         }
         v15 = (gameswf::ASListener::Self *)opNew(0x48u);
-        gameswf::ASListener::ASListener(v15, v4);
+        gameswf::ASListener::ConstructLegacy(v15, v4);
         LOWORD(v17[0]) = 5;
         v17[1] = (uint32_t)(uintptr_t)(v15);
         if ( v15 != nullptr )

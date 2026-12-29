@@ -117,10 +117,10 @@ void gameswf::render::DummyBitmapInfo::Destroy_ea10c3680(gameswf::render::DummyB
 // ============================================================================
 // Address:   0x10c4300 (size: 732 bytes)
 // Symbol:    _ZN7gameswf6render15DummyBitmapInfoC2Ev
-// Demangled: gameswf::render::DummyBitmapInfo::DummyBitmapInfo(void)
+// Demangled: gameswf::render::DummyBitmapInfo::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN7gameswf6render15DummyBitmapInfoC1Ev'
-void (**gameswf::render::DummyBitmapInfo::DummyBitmapInfo(
+void (**gameswf::render::DummyBitmapInfo::ConstructLegacy(
         gameswf::Self **self))(gameswf::render::DummyBitmapInfo::Self * self)
 {
   gameswf::render::DummyBitmapInfo::Self *v1;
@@ -168,7 +168,7 @@ void (**gameswf::render::DummyBitmapInfo::DummyBitmapInfo(
   v15 = 0;
   v16 = 1;
   v17[0] = 0;
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *(self + 5) = nullptr;
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208EE08);
   *(self + 3) = nullptr;

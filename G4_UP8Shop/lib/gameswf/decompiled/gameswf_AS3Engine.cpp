@@ -176,8 +176,9 @@ void gameswf::AS3Engine::Destroy(gameswf::AS3Engine::Self *self)
 // Function: gameswf::AS3Engine::registerABC  (binary VA: 0x117ce10)
 // Original: gameswf::AS3Engine::registerABC
 // ----------------------------------------------------------------------------
-gameswf::Self ** gameswf::AS3Engine::registerABC(gameswf::AS3Engine::Self *self, gameswf::abc_def::Self *a2)
+gameswf::Self ** gameswf::AS3Engine::registerABC(gameswf::AS3Engine::Self *self, void * g4p_a2)
 {
+  gameswf::abc_def::Self * a2 = reinterpret_cast<gameswf::abc_def::Self *>(g4p_a2);
   gameswf::RefCounted::Self *v2;
   int v3;
   int v4;
@@ -499,8 +500,10 @@ int gameswf::AS3Engine::getModel3DEvent(gameswf::AS3Engine::Self *self, gameswf:
 // Function: gameswf::AS3Engine::registerTopLevelPackage  (binary VA: 0x117ea80)
 // Original: gameswf::AS3Engine::registerTopLevelPackage
 // ----------------------------------------------------------------------------
-int gameswf::AS3Engine::registerTopLevelPackage(gameswf::AS3Engine::Self *self, int a2, int a3, gameswf::ASClass::Self *a4, int a5, gameswf::Self *a6, gameswf::ASPackage::Self *a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, unsigned int a38, int a39, int a40, unsigned int a41)
+int gameswf::AS3Engine::registerTopLevelPackage(gameswf::AS3Engine::Self *self, int a2, int a3, void * g4p_a4, int a5, gameswf::Self *a6, void * g4p_a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, unsigned int a38, int a39, int a40, unsigned int a41)
 {
+  gameswf::ASClass::Self * a4 = reinterpret_cast<gameswf::ASClass::Self *>(g4p_a4);
+  gameswf::ASPackage::Self * a7 = reinterpret_cast<gameswf::ASPackage::Self *>(g4p_a7);
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_117ea80)((uint32_t)(uintptr_t)self);
 }
 
@@ -508,8 +511,9 @@ int gameswf::AS3Engine::registerTopLevelPackage(gameswf::AS3Engine::Self *self, 
 // Function: gameswf::AS3Engine::init  (binary VA: 0x1180030)
 // Original: gameswf::AS3Engine::init
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::AS3Engine::init(gameswf::RefCounted::Self **self, gameswf::Player::Self *a2)
+gameswf::RefCounted::Self * gameswf::AS3Engine::init(gameswf::RefCounted::Self **self, void * g4p_a2)
 {
+  gameswf::Player::Self * a2 = reinterpret_cast<gameswf::Player::Self *>(g4p_a2);
   gameswf::ASPackage::Self *inited;
   gameswf::ASPackage::Self *v3;
   gameswf::ASPackage::Self *v4;
@@ -920,7 +924,7 @@ gameswf::RefCounted::Self * gameswf::AS3Engine::init(gameswf::RefCounted::Self *
   LOWORD(v59) = -1;
   BYTE2(v59) = 127;
   HIBYTE(v59) |= 1u;
-  Object = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)v57, (const gameswf::String::Self *)v63);
+  Object = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)v57, (const gameswf::String::Self *)v63);
   v15 = (gameswf::RefCounted::Self *)(Object);
   if ( Object != nullptr
     && G4_VCALL<uint8_t>(Object, 8, 51) == 0 )
@@ -967,7 +971,7 @@ LABEL_15:
   LOWORD(v71) = -1;
   BYTE2(v71) = 127;
   HIBYTE(v71) |= 1u;
-  v19 = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)v69, (const gameswf::String::Self *)v75);
+  v19 = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)v69, (const gameswf::String::Self *)v75);
   v20 = (gameswf::RefCounted::Self *)(v19);
   if ( v19 != nullptr && G4_VCALL<uint8_t>(v19, 8, 52) == 0 )
     v20 = nullptr;
@@ -1003,7 +1007,7 @@ LABEL_15:
   v83 = -1;
   v84 = 127;
   v85 |= 1u;
-  v24 = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)v81, (const gameswf::String::Self *)&v86);
+  v24 = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)v81, (const gameswf::String::Self *)&v86);
   v25 = (gameswf::RefCounted::Self *)(v24);
   if ( v24 != nullptr && G4_VCALL<uint8_t>(v24, 8, 53) == 0 )
     v25 = nullptr;
@@ -1040,7 +1044,7 @@ LABEL_15:
   v95 = -1;
   v96 = 127;
   v97 |= 1u;
-  v29 = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v92, (const gameswf::String::Self *)&v98);
+  v29 = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v92, (const gameswf::String::Self *)&v98);
   v30 = (gameswf::RefCounted::Self *)(v29);
   if ( v29 != nullptr && G4_VCALL<uint8_t>(v29, 8, 54) == 0 )
     v30 = nullptr;
@@ -1077,7 +1081,7 @@ LABEL_15:
   v107 = -1;
   v108 = 127;
   v109 |= 1u;
-  v34 = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v104, (const gameswf::String::Self *)&v110);
+  v34 = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v104, (const gameswf::String::Self *)&v110);
   v35 = (gameswf::RefCounted::Self *)(v34);
   if ( v34 != nullptr && G4_VCALL<uint8_t>(v34, 8, 55) == 0 )
     v35 = nullptr;
@@ -1114,7 +1118,7 @@ LABEL_15:
   v119 = -1;
   v120 = 127;
   v121 |= 1u;
-  v39 = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v116, (const gameswf::String::Self *)&v122);
+  v39 = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v116, (const gameswf::String::Self *)&v122);
   v40 = (gameswf::RefCounted::Self *)(v39);
   if ( v39 != nullptr && G4_VCALL<uint8_t>(v39, 8, 56) == 0 )
     v40 = nullptr;
@@ -1151,7 +1155,7 @@ LABEL_15:
   v131 = -1;
   v132 = 127;
   v133 |= 1u;
-  v44 = gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v128, (const gameswf::String::Self *)&v134);
+  v44 = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(self, (const gameswf::String::Self *)&v128, (const gameswf::String::Self *)&v134);
   v45 = (gameswf::RefCounted::Self *)(v44);
   if ( v44 != nullptr && G4_VCALL<uint8_t>(v44, 8, 69) == 0 )
     v45 = nullptr;

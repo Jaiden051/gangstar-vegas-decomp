@@ -2037,16 +2037,16 @@ LABEL_35:
 // ============================================================================
 // Address:   0x10b39a0 (size: 136 bytes)
 // Symbol:    _ZN7gameswf8ASObjectC1EPNS_6PlayerE
-// Demangled: gameswf::ASObject::ASObject(gameswf::Player *)
+// Demangled: gameswf::ASObject::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf8ASObjectC2EPNS_6PlayerE'
-void (**gameswf::ASObject::ASObject(
+void (**gameswf::ASObject::ConstructLegacy(
         gameswf::ASObject::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASObject::Self * self)
 {
   void (**result)(gameswf::ASObject::Self *);
 
-  gameswf::RefCounted::RefCounted(self);
+  gameswf::RefCounted::ConstructLegacy(self);
   result = (void (**)(gameswf::ASObject::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_208EC48));
   *((uint32_t *)self + 9) &= 0xFF000000;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208EC48);
@@ -2633,8 +2633,9 @@ gameswf::Player::Self ** gameswf::ASObject::findTarget(gameswf::Player::Self **s
 // Function: gameswf::ASObject::isInstanceOf  (binary VA: 0x10b4800)
 // Original: gameswf::ASObject::isInstanceOf
 // ----------------------------------------------------------------------------
-int gameswf::ASObject::isInstanceOf(gameswf::ASObject::Self *self, const gameswf::ASFunction::Self *a2)
+int gameswf::ASObject::isInstanceOf(gameswf::ASObject::Self *self, const void * g4p_a2)
 {
+  const gameswf::ASFunction::Self * a2 = reinterpret_cast<const gameswf::ASFunction::Self *>(g4p_a2);
   int result;
   gameswf::ASClass::Self *v3;
 
@@ -3008,7 +3009,7 @@ gameswf::ASObject::Self * gameswf::ASObject::newOp(gameswf::ASObject::Self *self
   gameswf::ASObject::Self *v1;
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   return v1;
 }
 
@@ -3047,7 +3048,7 @@ gameswf::RefCounted::Self * gameswf::ASObject::ctor(int a1)
     }
   }
   v4 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v4, v2);
+  gameswf::ASObject::ConstructLegacy(v4, v2);
   return gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a1, v4);
 }
 

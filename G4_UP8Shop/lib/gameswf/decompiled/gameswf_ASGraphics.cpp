@@ -396,8 +396,9 @@ LABEL_8:
 // Function: gameswf::ASGraphics::Construct  (binary VA: 0x11573f0)
 // Original: gameswf::ASGraphics::ASGraphics
 // ----------------------------------------------------------------------------
-gameswf::ASGraphics::Self * gameswf::ASGraphics::Construct(gameswf::CharacterDef::Self **self, gameswf::Player::Self *a2, gameswf::Character::Self *a3)
+gameswf::ASGraphics::Self * gameswf::ASGraphics::Construct(gameswf::CharacterDef::Self **self, gameswf::Player::Self *a2, void * g4p_a3)
 {
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
   gameswf::Canvas::Self *v3;
   gameswf::CharacterDef::Self *v4;
   gameswf::RefCounted::Self *GenericCharacter;
@@ -460,7 +461,7 @@ gameswf::ASGraphics::Self * gameswf::ASGraphics::Construct(gameswf::CharacterDef
   _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 248u);
   _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 268u);
 
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)self, a2);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)self, a2);
   *self = (gameswf::CharacterDef::Self *)((uint32_t)(uintptr_t)&off_2090608);
   v3 = (gameswf::Canvas::Self *)opNew(0xC8u);
   gameswf::Canvas::Construct(v3, a2);

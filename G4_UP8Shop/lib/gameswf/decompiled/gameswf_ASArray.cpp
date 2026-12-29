@@ -1061,7 +1061,7 @@ gameswf::ASArray::Self * gameswf::ASArray::Construct(gameswf::ASArray::Self *sel
   int v3;
   gameswf::ASArray::Self *result;
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint8_t *)self + 40) = 1;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FB48);
   v2 = *((uint32_t *)self + 14) | 0x7FFFFF;

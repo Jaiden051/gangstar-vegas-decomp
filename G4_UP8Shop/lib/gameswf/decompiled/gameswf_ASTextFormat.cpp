@@ -12,14 +12,14 @@
 // ============================================================================
 // Address:   0x1149780 (size: 67 bytes)
 // Symbol:    _ZN7gameswf12ASTextFormatC2EPNS_6PlayerE
-// Demangled: gameswf::ASTextFormat::ASTextFormat(gameswf::Player *)
+// Demangled: gameswf::ASTextFormat::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf12ASTextFormatC1EPNS_6PlayerE'
-void (**gameswf::ASTextFormat::ASTextFormat(
+void (**gameswf::ASTextFormat::ConstructLegacy(
         gameswf::ASTextFormat::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASTextFormat::Self * self)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090288);
   return (void (**)(gameswf::ASTextFormat::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2090288));
 }
@@ -96,7 +96,7 @@ int gameswf::ASTextFormat::ctor(int a1)
     }
   }
   v22 = (gameswf::ASTextFormat::Self *)opNew(0x28u);
-  gameswf::ASTextFormat::ASTextFormat(v22, v2);
+  gameswf::ASTextFormat::ConstructLegacy(v22, v2);
   if ( v22 != nullptr )
     gameswf::RefCounted::addRef(v22);
   v4 = a1;

@@ -29,7 +29,7 @@ int (*gameswf::ASCppFunction::opCall(int a1, int a2))(int)
 // ----------------------------------------------------------------------------
 int gameswf::ASCppFunction::Construct(gameswf::ASObject::Self *a1, gameswf::Player::Self *a2, int a3)
 {
-  gameswf::ASObject::ASObject(a1, a2);
+  gameswf::ASObject::ConstructLegacy(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208E628);
   *((uint32_t *)a1 + 10) = a3;
   return a3;

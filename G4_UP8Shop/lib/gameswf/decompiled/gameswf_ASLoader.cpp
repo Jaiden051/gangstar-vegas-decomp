@@ -486,7 +486,7 @@ LABEL_36:
           v21 = nullptr;
           *((uint32_t *)v67 + 53) = 0;
         }
-        SpriteInstance = gameswf::Player::createSpriteInstance(v21, v19, nullptr, nullptr, (char *)0xFFFFFFFF);
+        SpriteInstance = (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(v21, v19, nullptr, nullptr, (char *)0xFFFFFFFF);
         v23 = SpriteInstance;
         if ( SpriteInstance != nullptr )
         {

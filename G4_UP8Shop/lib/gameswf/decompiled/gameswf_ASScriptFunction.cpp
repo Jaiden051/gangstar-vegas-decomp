@@ -248,7 +248,7 @@ gameswf::MemBuf::Self * gameswf::ASScriptFunction::Construct(gameswf::ASObject::
   int v25;
 
   v5 = a1;
-  gameswf::ASObject::ASObject(a1, a2);
+  gameswf::ASObject::ConstructLegacy(a1, a2);
   v6 = (uint32_t *)((char *)a1 + 52);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208E5A8);
   gameswf::ActionBuffer::Construct((gameswf::ASObject::Self *)((char *)a1 + 40));

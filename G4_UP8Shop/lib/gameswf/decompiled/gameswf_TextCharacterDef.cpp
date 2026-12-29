@@ -33,8 +33,9 @@ int gameswf::TextCharacterDef::csmTextSetting(gameswf::TextCharacterDef::Self *s
 // Function: gameswf::TextCharacterDef::display  (binary VA: 0x10fc480)
 // Original: gameswf::TextCharacterDef::display
 // ----------------------------------------------------------------------------
-gameswf::Self * gameswf::TextCharacterDef::display(long double a1, gameswf::TextCharacterDef::Self *self, gameswf::Character::Self *a3)
+gameswf::Self * gameswf::TextCharacterDef::display(long double a1, gameswf::TextCharacterDef::Self *self, void * g4p_a3)
 {
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
   gameswf::Self *result;
   int v4;
   float v5[3];
@@ -64,7 +65,7 @@ gameswf::TextCharacterDef::Self * gameswf::TextCharacterDef::Construct(gameswf::
   char *v9;
   gameswf::Self *v10;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;

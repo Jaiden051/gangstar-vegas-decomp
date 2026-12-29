@@ -76,7 +76,7 @@ gameswf::SpriteInstance::Self * gameswf::ASGenericCharacter::newOp(gameswf::ASGe
       }
     }
   }
-  return gameswf::Player::createSpriteInstance(self, (gameswf::MovieDefinitionSub::Self *)v1, nullptr, nullptr, nullptr);
+  return (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(self, (gameswf::MovieDefinitionSub::Self *)v1, nullptr, nullptr, nullptr);
 }
 
 

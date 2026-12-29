@@ -292,7 +292,7 @@ gameswf::RefCounted::Self * gameswf::ASMovieClipLoader::getProgress(int a1)
   }
   v14 = v5;
   v7 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v7, v14);
+  gameswf::ASObject::ConstructLegacy(v7, v14);
   v16[0] = 2;
   *(double *)&v16[2] = (double)gameswf::SpriteInstance::getLoadedBytes(v15);
   v18 = 1;
@@ -1447,7 +1447,7 @@ gameswf::ASMovieClipLoader::Self * gameswf::ASMovieClipLoader::Construct(gameswf
   _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 206u);
   _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 207u);
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint32_t *)self + 10) = 0;
   *((uint32_t *)self + 11) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FE48);

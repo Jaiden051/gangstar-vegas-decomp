@@ -16,10 +16,10 @@ void gameswf::ASNetStatusEvent::init()
 // ============================================================================
 // Address:   0x11657e0 (size: 77 bytes)
 // Symbol:    _ZN7gameswf16ASNetStatusEventC2EPNS_6PlayerE
-// Demangled: gameswf::ASNetStatusEvent::ASNetStatusEvent(gameswf::Player *)
+// Demangled: gameswf::ASNetStatusEvent::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf16ASNetStatusEventC1EPNS_6PlayerE'
-void (**gameswf::ASNetStatusEvent::ASNetStatusEvent(
+void (**gameswf::ASNetStatusEvent::ConstructLegacy(
         gameswf::ASNetStatusEvent::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASNetStatusEvent::Self * self)
 {
@@ -36,7 +36,7 @@ gameswf::ASNetStatusEvent::Self * gameswf::ASNetStatusEvent::newOp(gameswf::ASNe
   gameswf::ASNetStatusEvent::Self *v1;
 
   v1 = (gameswf::ASNetStatusEvent::Self *)opNew(0x54u);
-  gameswf::ASNetStatusEvent::ASNetStatusEvent(v1, self);
+  gameswf::ASNetStatusEvent::ConstructLegacy(v1, self);
   return v1;
 }
 

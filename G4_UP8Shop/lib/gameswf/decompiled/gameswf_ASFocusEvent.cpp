@@ -37,10 +37,10 @@ int gameswf::ASFocusEvent::getStandardMember(uint32_t *a1, int a2, const gameswf
 // ============================================================================
 // Address:   0x1165880 (size: 95 bytes)
 // Symbol:    _ZN7gameswf12ASFocusEventC2EPNS_6PlayerE
-// Demangled: gameswf::ASFocusEvent::ASFocusEvent(gameswf::Player *)
+// Demangled: gameswf::ASFocusEvent::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf12ASFocusEventC1EPNS_6PlayerE'
-void (**gameswf::ASFocusEvent::ASFocusEvent(
+void (**gameswf::ASFocusEvent::ConstructLegacy(
         gameswf::ASFocusEvent::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASFocusEvent::Self * self)
 {
@@ -60,7 +60,7 @@ gameswf::ASFocusEvent::Self * gameswf::ASFocusEvent::newOp(gameswf::ASFocusEvent
   gameswf::ASFocusEvent::Self *v1;
 
   v1 = (gameswf::ASFocusEvent::Self *)opNew(0x5Cu);
-  gameswf::ASFocusEvent::ASFocusEvent(v1, self);
+  gameswf::ASFocusEvent::ConstructLegacy(v1, self);
   return v1;
 }
 

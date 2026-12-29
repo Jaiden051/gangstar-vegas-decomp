@@ -239,7 +239,7 @@ gameswf::ASEvent::Self * gameswf::ASEvent::Construct(gameswf::ASEvent::Self *sel
 {
   gameswf::ASEvent::Self *result;
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20911C8);
   result = (gameswf::ASEvent::Self *)sub_776320((gameswf::ASEvent::Self *)((char *)self + 40), a3);
   *((uint8_t *)self + 60) = 0;

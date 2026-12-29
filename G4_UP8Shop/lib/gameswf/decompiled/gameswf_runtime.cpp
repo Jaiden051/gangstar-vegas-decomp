@@ -121,7 +121,7 @@ int gameswf::createContext(int a1)
   gameswf::TextShaper::Self *v5;
 
   v1 = opNew(0x30u, 0);
-  gameswf::PlayerContext::PlayerContext((gameswf::PlayerContext::Self *)v1);
+  gameswf::PlayerContext::ConstructLegacy((gameswf::PlayerContext::Self *)v1);
   v2 = (gameswf::GlyphProvider::Self *)opNew(0x2Cu, 0);
   gameswf::GlyphProvider::Construct(v2, *(uint32_t *)(a1 + 40), *(uint32_t *)(a1 + 44), *(float *)(a1 + 56));
   *(uint32_t *)(v1 + 12) = (uint32_t)(uintptr_t)(v2);
@@ -4309,7 +4309,7 @@ int gameswf::button_character_loader(gameswf::Self *self, gameswf::Stream::Self 
     }
   }
   v8 = (gameswf::button_character_definition::Self *)opNew(0x44u);
-  gameswf::button_character_definition::button_character_definition((gameswf::Self **)v8, v4);
+  gameswf::button_character_definition::ConstructLegacy((gameswf::Self **)v8, v4);
   gameswf::button_character_definition::read(v8, self, (int)(uintptr_t)(a2), a3);
   return G4_VCALL<int>(a3, 116, v9, v8);
 }
@@ -4342,7 +4342,7 @@ int gameswf::sprite_loader(gameswf::Self *self, gameswf::Stream::Self *a2, games
     }
   }
   v8 = (gameswf::SpriteDefinition::Self *)opNew(0x5Cu);
-  gameswf::SpriteDefinition::SpriteDefinition((pthread_mutex_t **)v8, v4, a3);
+  gameswf::SpriteDefinition::ConstructLegacy((pthread_mutex_t **)v8, v4, a3);
   gameswf::SpriteDefinition::read(v8, self);
   return G4_VCALL<int>(a3, 116, v9, v8);
 }
@@ -4441,7 +4441,7 @@ int gameswf::define_shape_loader(gameswf::Self *self, gameswf::Stream::Self *a2,
     }
   }
   v8 = (gameswf::ShapeCharacterDef::Self *)opNew(0x80u);
-  gameswf::ShapeCharacterDef::ShapeCharacterDef(v8, v4);
+  gameswf::ShapeCharacterDef::ConstructLegacy(v8, v4);
   gameswf::ShapeCharacterDef::read(v8, self, (unsigned int)(uintptr_t)(a2), true, a3);
   return G4_VCALL<int>(a3, 116, v9, v8);
 }
@@ -4561,7 +4561,7 @@ int gameswf::define_video_loader(gameswf::Self *self, gameswf::Stream::Self *a2,
     *((uint32_t *)a3 + 6) = 0;
 LABEL_11:
     v5 = opNew(0x34u);
-    gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
+    gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)v5);
     *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
     *(uint32_t *)(v5 + 12) = 0;
     *(uint32_t *)(v5 + 16) = 0;
@@ -4571,7 +4571,7 @@ LABEL_11:
     goto LABEL_9;
   }
   v5 = opNew(0x34u);
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)v5);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)v5);
   *(uint32_t *)(v5 + 24) = (uint32_t)(uintptr_t)(v4);
   *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208E728);
   *(uint32_t *)(v5 + 12) = 0;
@@ -10198,7 +10198,7 @@ LABEL_8:
         if ( *((uint8_t *)v14 + 2) != 0 )
         {
           v15 = (gameswf::RefCounted::Self *)opNew(0x20u);
-          gameswf::RefCounted::RefCounted(v15);
+          gameswf::RefCounted::ConstructLegacy(v15);
           *((uint32_t *)v15 + 6) = (uint32_t)(uintptr_t)(v13);
           *(uint32_t *)v15 = ((uint32_t)(uintptr_t)&off_208E728);
           *((uint32_t *)v15 + 3) = 0;
@@ -10227,7 +10227,7 @@ LABEL_8:
         a3[6] = 0;
       }
       v15 = (gameswf::RefCounted::Self *)opNew(0x20u);
-      gameswf::RefCounted::RefCounted(v15);
+      gameswf::RefCounted::ConstructLegacy(v15);
       *(uint32_t *)v15 = ((uint32_t)(uintptr_t)&off_208E728);
       *((uint32_t *)v15 + 3) = 0;
       *((uint32_t *)v15 + 4) = 0;
@@ -14441,7 +14441,7 @@ gameswf::ASObject::Self * gameswf::broadcasterInit(gameswf::Self *self)
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 31u);
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   v4[0] = 0;
   v4[1] = 0;
   gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v4, (int)(uintptr_t)(gameswf::ASBroadcaster::initialize));
@@ -14501,7 +14501,7 @@ gameswf::ASObject::Self * gameswf::flash_init(gameswf::Self *self)
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 63u);
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   v2 = (gameswf::RefCounted::Self *)gameswf::geomInit(self, v5);
   LOWORD(v6[0]) = 5;
   v6[1] = (uint32_t)(uintptr_t)(v2);
@@ -14625,7 +14625,7 @@ gameswf::ASObject::Self * gameswf::geomInit(gameswf::Self *self)
   _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 163u);
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   v7[0] = 0;
   v7[1] = 0;
   gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v7, (int)(uintptr_t)(gameswf::ASPoint::ctor));
@@ -16892,7 +16892,7 @@ gameswf::ASObject::Self * gameswf::mathInit(gameswf::Self *self)
   _g4_t_v231 &v231 = *reinterpret_cast<_g4_t_v231 *>(_g4_sf + 1163u);
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v1, self);
+  gameswf::ASObject::ConstructLegacy(v1, self);
   v2 = *((gameswf::Self **)v1 + 3);
   if ( v2 == nullptr || *(int *)v2 <= 32 )
   {
@@ -17699,7 +17699,7 @@ gameswf::as_selection::Self * gameswf::selection_init(gameswf::Self *self)
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 31u);
 
   v1 = (gameswf::as_selection::Self *)opNew(0x28u);
-  gameswf::as_selection::as_selection(v1, (gameswf::Player::Self *)self);
+  gameswf::as_selection::ConstructLegacy(v1, (gameswf::Player::Self *)self);
   v4[0] = 0;
   v4[1] = 0;
   gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v4, (int)(uintptr_t)((int (*)(int))gameswf::as_selection_setfocus));
@@ -18143,7 +18143,7 @@ int gameswf::filtersInitPackage(gameswf::Self *self)
 
   sub_776320((gameswf::String::Self *)&v27, (gameswf::Self *)"flash.filters");
   v1 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v1, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v1, self);
   *(uint32_t *)(v1 + 40) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v1 + 44) = 0;
@@ -18328,7 +18328,7 @@ int gameswf::mediaInitPackage(gameswf::Self *self)
 
   sub_776320((gameswf::String::Self *)&v17, (gameswf::Self *)"flash.media");
   v1 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v1, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v1, self);
   *(uint32_t *)(v1 + 40) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v1 + 44) = 0;
@@ -18491,7 +18491,7 @@ int gameswf::extensionsInitPackage(gameswf::Self *self)
 
   sub_776320((gameswf::String::Self *)&v19, (gameswf::Self *)"gluic.extensions");
   v1 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v1, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v1, self);
   *(uint32_t *)(v1 + 40) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v1 + 44) = 0;
@@ -18685,7 +18685,7 @@ int gameswf::displayInitPackage(gameswf::Self *self)
 
   sub_776320((gameswf::String::Self *)&v37, (gameswf::Self *)"flash.display");
   v1 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v1, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v1, self);
   *(uint32_t *)(v1 + 40) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v1 + 44) = 0;
@@ -18913,7 +18913,7 @@ int gameswf::eventsInitPackage(gameswf::Self *self)
 
   sub_776320((gameswf::String::Self *)&v24, (gameswf::Self *)"flash.events");
   v1 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v1, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v1, self);
   *(uint32_t *)(v1 + 40) = 0;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v1 + 44) = 0;
@@ -19234,7 +19234,7 @@ int gameswf::geomInitPackage(gameswf::Self *self)
   BYTE2(v39) = 127;
   HIBYTE(v39) |= 1u;
   v2 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v2, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v2, self);
   *(uint32_t *)(v2 + 40) = 0;
   *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v2 + 44) = 0;
@@ -19839,7 +19839,7 @@ int gameswf::utilsInitPackage(gameswf::Self *self)
   BYTE2(v31) = 127;
   HIBYTE(v31) |= 1u;
   v2 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v2, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v2, self);
   *(uint32_t *)(v2 + 40) = 0;
   *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v2 + 44) = 0;
@@ -20851,7 +20851,7 @@ gameswf::ASObject::Self * gameswf::createColorTransform(gameswf::Self **self, ga
     v15 = -1;
     v16 = 127;
     v17 |= 1u;
-    Object = gameswf::ASClassManager::createObject(
+    Object = (gameswf::ASObject::Self *)gameswf::ASClassManager::createObject(
                self + 59,
                (const gameswf::String::Self *)&v12,
                (const gameswf::String::Self *)&v18);
@@ -20880,7 +20880,7 @@ gameswf::ASObject::Self * gameswf::createColorTransform(gameswf::Self **self, ga
   else
   {
     v10 = (gameswf::ASColorTransform::Self *)opNew(0x48u);
-    gameswf::ASColorTransform::ASColorTransform(v10, (gameswf::Player::Self *)self, nullptr);
+    gameswf::ASColorTransform::ConstructLegacy(v10, (gameswf::Player::Self *)self, nullptr);
     v5 = (gameswf::ASObject::Self *)(v10);
   }
   if ( a2 != nullptr )
@@ -20995,7 +20995,7 @@ int gameswf::netInitPackage(gameswf::Self *self)
   BYTE2(v31) = 127;
   HIBYTE(v31) |= 1u;
   v2 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v2, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v2, self);
   *(uint32_t *)(v2 + 40) = 0;
   *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v2 + 44) = 0;
@@ -21258,7 +21258,7 @@ int gameswf::textInitPackage(gameswf::Self *self)
   BYTE2(v33) = 127;
   HIBYTE(v33) |= 1u;
   v2 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v2, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v2, self);
   *(uint32_t *)(v2 + 40) = 0;
   *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v2 + 44) = 0;
@@ -21472,7 +21472,7 @@ int gameswf::xmlInitPackage(gameswf::Self *self)
   BYTE2(v22) = 127;
   HIBYTE(v22) |= 1u;
   v2 = opNew(0x44u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v2, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v2, self);
   *(uint32_t *)(v2 + 40) = 0;
   *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2091688);
   *(uint32_t *)(v2 + 44) = 0;
@@ -21617,7 +21617,6 @@ static inline void g4_glitch_tex_release(uint32_t tex)
   }
 }
 
-namespace gameswf { namespace ASModel3D { uint32_t * createScene(gameswf::ASModel3D::Self *self); } }
 uint32_t * gameswf::ASModel3D::createScene(gameswf::ASModel3D::Self *self)
 {
   uint32_t drv = *(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*((uint32_t *)self + 4) + 12) + 44);
@@ -21724,13 +21723,10 @@ uint32_t * gameswf::ASModel3D::createScene(gameswf::ASModel3D::Self *self)
   return res;
 }
 
-namespace gameswf { namespace ASTransform { gameswf::ASTransform::Self * Construct( gameswf::ASTransform::Self *self, gameswf::Player::Self *a2, gameswf::Character::Self *a3); } }
-gameswf::ASTransform::Self * gameswf::ASTransform::Construct(
-    gameswf::ASTransform::Self *self,
-    gameswf::Player::Self *a2,
-    gameswf::Character::Self *a3)
+gameswf::ASTransform::Self * gameswf::ASTransform::Construct(gameswf::ASTransform::Self *self, gameswf::Player::Self *a2, void * g4p_a3)
 {
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)self, a2);
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)self, a2);
   *((uint32_t *)self + 10) = 0;
   *(uint32_t *)self = (uint32_t)(uintptr_t)&off_2090388;
   *((gameswf::Character::Self **)self + 11) = a3;
@@ -21751,7 +21747,6 @@ gameswf::ASTransform::Self * gameswf::ASTransform::Construct(
   return self;
 }
 
-namespace gameswf { namespace Character { gameswf::Character::Self * getBoundingBox( gameswf::Character::Self *self, const float *a2, float *a3); } }
 gameswf::Character::Self * gameswf::Character::getBoundingBox(
     gameswf::Character::Self *self,
     const float *a2,
@@ -21784,7 +21779,6 @@ gameswf::Character::Self * gameswf::Character::getBoundingBox(
   return self;
 }
 
-namespace gameswf { namespace Character { bool hitTestObject(gameswf::Character::Self *self, gameswf::Character::Self *a2); } }
 bool gameswf::Character::hitTestObject(gameswf::Character::Self *self, gameswf::Character::Self *a2)
 {
   float r1[4] = {};
@@ -22085,7 +22079,6 @@ static void g4_gameswf_override_static(
     gameswf::free_internal(*(gameswf::Self **)(s + 12));
 }
 
-namespace gameswf { namespace FlashFX { void onClassInitialized(gameswf::FlashFX::Self *self, gameswf::ASClass::Self *a2); } }
 void gameswf::FlashFX::onClassInitialized(gameswf::FlashFX::Self *self, gameswf::ASClass::Self *a2)
 {
   (void)self;
@@ -22168,7 +22161,6 @@ void gameswf::FlashFX::onClassInitialized(gameswf::FlashFX::Self *self, gameswf:
   }
 }
 
-namespace gameswf { namespace LineStyle { int read( gameswf::LineStyle::Self *self, gameswf::Stream::Self *a2, int a3, gameswf::MovieDefinitionSub::Self *a4); } }
 int gameswf::LineStyle::read(
     gameswf::LineStyle::Self *self,
     gameswf::Stream::Self *a2,
@@ -22200,7 +22192,6 @@ int gameswf::LineStyle::read(
   return gameswf::Color::read((gameswf::Color::Self *)((char *)self + 8), a2, 83);
 }
 
-namespace gameswf { namespace Root { int setStageSize(gameswf::Root::Self *self, int a2, int a3); } }
 int gameswf::Root::setStageSize(gameswf::Root::Self *self, int a2, int a3)
 {
   *(float *)(uintptr_t)(*((uint32_t *)self + 3) + 164) = (float)a2;
@@ -22462,7 +22453,6 @@ gameswf::Player::Self * gameswf::SceneNode::updateInverseTransform(gameswf::Scen
   return (gameswf::Player::Self *)(uintptr_t)mat[15];
 }
 
-namespace gameswf { namespace SpriteInstance { int add_empty_movieclip( gameswf::SpriteInstance::Self *self, const char *s, int depth); } }
 int gameswf::SpriteInstance::add_empty_movieclip(
     gameswf::SpriteInstance::Self *self,
     const char *s,
@@ -22470,9 +22460,9 @@ int gameswf::SpriteInstance::add_empty_movieclip(
 {
   gameswf::Player::Self *player = *((gameswf::Player::Self **)self + 4);
   pthread_mutex_t **def = (pthread_mutex_t **)gameswf::malloc_internal(0x5Cu);
-  gameswf::SpriteDefinition::SpriteDefinition(def, player, nullptr);
+  gameswf::SpriteDefinition::ConstructLegacy(def, player, nullptr);
   gameswf::Character::Self *rootMovie = (gameswf::Character::Self *)(uintptr_t)G4_VCALL<uint32_t>(self, 308);
-  gameswf::SpriteInstance::Self *sp = gameswf::Player::createSpriteInstance(
+  gameswf::SpriteInstance::Self *sp = (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(
     player,
     (gameswf::MovieDefinitionSub::Self *)def,
     rootMovie,
@@ -22512,7 +22502,6 @@ int gameswf::SpriteInstance::add_empty_movieclip(
   return (int)(uintptr_t)sp;
 }
 
-namespace gameswf { namespace SpriteInstance { gameswf::Character::Self * attachMovie( gameswf::SpriteInstance::Self *self, const gameswf::String::Self *a2, char *a3, int a4); } }
 gameswf::Character::Self * gameswf::SpriteInstance::attachMovie(
     gameswf::SpriteInstance::Self *self,
     const gameswf::String::Self *a2,
@@ -22524,7 +22513,7 @@ gameswf::Character::Self * gameswf::SpriteInstance::attachMovie(
     return nullptr;
 
   gameswf::Character::Self *rootMovie = (gameswf::Character::Self *)(uintptr_t)G4_VCALL<uint32_t>(self, 308);
-  gameswf::SpriteInstance::Self *sp = gameswf::Player::createSpriteInstance(
+  gameswf::SpriteInstance::Self *sp = (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(
     *((gameswf::Player::Self **)self + 4),
     (gameswf::MovieDefinitionSub::Self *)(uintptr_t)res,
     rootMovie,
@@ -22549,7 +22538,6 @@ gameswf::Character::Self * gameswf::SpriteInstance::attachMovie(
   return (gameswf::Character::Self *)sp;
 }
 
-namespace gameswf { namespace SpriteInstance { int createTextField( gameswf::SpriteInstance::Self *self, const char *s, int depth, int x, int y, int width, int height); } }
 int gameswf::SpriteInstance::createTextField(
     gameswf::SpriteInstance::Self *self,
     const char *s,
@@ -22641,7 +22629,6 @@ int gameswf::SpriteInstance::createTextField(
   return ch;
 }
 
-namespace gameswf { namespace SpriteInstance { int getGraphics(gameswf::SpriteInstance::Self *self); } }
 int gameswf::SpriteInstance::getGraphics(gameswf::SpriteInstance::Self *self)
 {
   int res = *((int *)self + 70);

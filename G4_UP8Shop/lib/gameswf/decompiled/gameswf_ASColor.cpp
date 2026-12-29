@@ -302,7 +302,7 @@ void gameswf::ASColor::getTransform(int a1)
           }
         }
         v21 = (gameswf::ASObject::Self *)opNew(0x28u);
-        gameswf::ASObject::ASObject(v21, v19);
+        gameswf::ASObject::ConstructLegacy(v21, v19);
         v43[0] = 2;
         v51 = 1;
         v52 = 0;
@@ -1557,7 +1557,7 @@ gameswf::ASColor::Self * gameswf::ASColor::Construct(gameswf::Self **self, games
   _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 178u);
   _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 179u);
 
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)self, a2);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)self, a2);
   *(self + 10) = nullptr;
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208FC48);
   *(self + 11) = (gameswf::Self *)a3;

@@ -724,7 +724,7 @@ gameswf::abc_def::Self * gameswf::abc_def::Construct(gameswf::Self **self, games
   gameswf::Self *v19;
   int v20;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_2091678);
   *(self + 3) = nullptr;
   *(self + 4) = (gameswf::Self *)(a2);
@@ -2776,8 +2776,9 @@ void gameswf::abc_def::clearUnusedMethods(gameswf::abc_def::Self *self)
 // Function: gameswf::abc_def::initializeTraits  (binary VA: 0x11795a0)
 // Original: gameswf::abc_def::initializeTraits
 // ----------------------------------------------------------------------------
-int gameswf::abc_def::initializeTraits(gameswf::abc_def::Self *self, gameswf::ASObject::Self *a2, gameswf::ObjectInfo::Self *a3)
+int gameswf::abc_def::initializeTraits(gameswf::abc_def::Self *self, void * g4p_a2, gameswf::ObjectInfo::Self *a3)
 {
+  gameswf::ASObject::Self * a2 = reinterpret_cast<gameswf::ASObject::Self *>(g4p_a2);
   int v3;
   int v4;
   int v5;
@@ -4005,8 +4006,9 @@ LABEL_7:
 // Function: gameswf::abc_def::initializeObjectInfo  (binary VA: 0x117bad0)
 // Original: gameswf::abc_def::initializeObjectInfo
 // ----------------------------------------------------------------------------
-uint32_t * gameswf::abc_def::initializeObjectInfo(gameswf::abc_def::Self *self, gameswf::ObjectInfo::Self *a2, gameswf::ASClass::Self *a3)
+uint32_t * gameswf::abc_def::initializeObjectInfo(gameswf::abc_def::Self *self, gameswf::ObjectInfo::Self *a2, void * g4p_a3)
 {
+  gameswf::ASClass::Self * a3 = reinterpret_cast<gameswf::ASClass::Self *>(g4p_a3);
   int v3;
   gameswf::ASClass::Self *v4;
   int v5;

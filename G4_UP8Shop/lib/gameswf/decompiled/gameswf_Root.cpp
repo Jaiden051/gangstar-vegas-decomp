@@ -453,8 +453,9 @@ int gameswf::Root::getMovieFPS(gameswf::Root::Self *self)
 // Function: gameswf::Root::setRootMovie  (binary VA: 0x10d1f50)
 // Original: gameswf::Root::setRootMovie
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::Root::setRootMovie(gameswf::Root::Self *self, gameswf::Character::Self *a2)
+gameswf::RefCounted::Self * gameswf::Root::setRootMovie(gameswf::Root::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::RefCounted::Self *result;
 
   result = *((gameswf::RefCounted::Self **)self + 4);
@@ -720,8 +721,9 @@ gameswf::Root::Self * gameswf::Root::stopDrag(gameswf::Root::Self *self)
 // Function: gameswf::Root::startDrag  (binary VA: 0x10d37e0)
 // Original: gameswf::Root::startDrag
 // ----------------------------------------------------------------------------
-int gameswf::Root::startDrag(gameswf::Root::Self *self, gameswf::Character::Self *a2, bool a3, bool a4, gameswf::Rect::Self *a5)
+int gameswf::Root::startDrag(gameswf::Root::Self *self, void * g4p_a2, bool a3, bool a4, gameswf::Rect::Self *a5)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Character::Self *v5;
   bool v6;
   bool v7;

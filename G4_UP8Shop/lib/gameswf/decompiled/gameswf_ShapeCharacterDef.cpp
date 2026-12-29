@@ -35,8 +35,9 @@ gameswf::Rect::Self * gameswf::ShapeCharacterDef::getBoundInternal(gameswf::Shap
 // Function: gameswf::ShapeCharacterDef::createCharacterInstance  (binary VA: 0x10da870)
 // Original: gameswf::ShapeCharacterDef::createCharacterInstance
 // ----------------------------------------------------------------------------
-int gameswf::ShapeCharacterDef::createCharacterInstance(gameswf::ShapeCharacterDef::Self *self, gameswf::Character::Self *a2, int a3)
+int gameswf::ShapeCharacterDef::createCharacterInstance(gameswf::ShapeCharacterDef::Self *self, void * g4p_a2, int a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
 
@@ -130,10 +131,10 @@ void gameswf::ShapeCharacterDef::Destroy_ea10dc710(gameswf::ShapeCharacterDef::S
 // ============================================================================
 // Address:   0x10dce80 (size: 293 bytes)
 // Symbol:    _ZN7gameswf17ShapeCharacterDefC1EPNS_6PlayerE
-// Demangled: gameswf::ShapeCharacterDef::ShapeCharacterDef(gameswf::Player *)
+// Demangled: gameswf::ShapeCharacterDef::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf17ShapeCharacterDefC2EPNS_6PlayerE'
-void (**gameswf::ShapeCharacterDef::ShapeCharacterDef(
+void (**gameswf::ShapeCharacterDef::ConstructLegacy(
         gameswf::Self **self,
         gameswf::Player::Self *a2))(gameswf::ShapeCharacterDef::Self * self)
 {
@@ -141,7 +142,7 @@ void (**gameswf::ShapeCharacterDef::ShapeCharacterDef(
   gameswf::Self *v3;
   gameswf::Self *v6;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;
@@ -320,8 +321,9 @@ LABEL_15:
 // Function: gameswf::ShapeCharacterDef::display  (binary VA: 0x10e0260)
 // Original: gameswf::ShapeCharacterDef::display
 // ----------------------------------------------------------------------------
-void gameswf::ShapeCharacterDef::display(gameswf::ShapeCharacterDef::Self *self, gameswf::Character::Self *a2)
+void gameswf::ShapeCharacterDef::display(gameswf::ShapeCharacterDef::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_10e0260)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 

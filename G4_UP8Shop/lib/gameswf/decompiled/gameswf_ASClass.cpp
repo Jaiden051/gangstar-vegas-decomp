@@ -148,7 +148,7 @@ gameswf::ASClass::Self * gameswf::ASClass::Construct(gameswf::Self **self, games
   int v16;
   int v17;
 
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)self, a2);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)self, a2);
   *((uint8_t *)self + 40) = 1;
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E108);
   *((uint8_t *)self + 41) = 0;
@@ -262,7 +262,7 @@ gameswf::ASClass::Self * gameswf::ASClass::Construct(gameswf::Self **self, games
   gameswf::ASClass::Self *v21;
   int v22;
 
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)self, a2);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)self, a2);
   *((uint8_t *)self + 40) = 1;
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E108);
   *((uint8_t *)self + 41) = 0;

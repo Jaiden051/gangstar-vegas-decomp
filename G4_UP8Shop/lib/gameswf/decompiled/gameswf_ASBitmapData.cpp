@@ -134,14 +134,14 @@ gameswf::Self ** gameswf::ASBitmapData::createClass(gameswf::ASBitmapData::Self 
 // ============================================================================
 // Address:   0x11591f0 (size: 123 bytes)
 // Symbol:    _ZN7gameswf12ASBitmapDataC1EPNS_6PlayerE
-// Demangled: gameswf::ASBitmapData::ASBitmapData(gameswf::Player *)
+// Demangled: gameswf::ASBitmapData::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf12ASBitmapDataC2EPNS_6PlayerE'
-void (**gameswf::ASBitmapData::ASBitmapData(
+void (**gameswf::ASBitmapData::ConstructLegacy(
         gameswf::ASBitmapData::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASBitmapData::Self * self)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint32_t *)self + 10) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090A08);
   *((uint32_t *)self + 11) = 0;
@@ -162,7 +162,7 @@ gameswf::ASBitmapData::Self * gameswf::ASBitmapData::newOp(gameswf::ASBitmapData
   gameswf::ASBitmapData::Self *v1;
 
   v1 = (gameswf::ASBitmapData::Self *)opNew(0x48u);
-  gameswf::ASBitmapData::ASBitmapData(v1, self);
+  gameswf::ASBitmapData::ConstructLegacy(v1, self);
   return v1;
 }
 

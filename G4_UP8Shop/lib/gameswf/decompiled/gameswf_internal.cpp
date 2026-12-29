@@ -8312,7 +8312,7 @@ int sub_10F9960(int result, int a2)
     {
       result = *v2 + v7;
       if ( result != 0 )
-        result = (int)(uintptr_t)(gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)(*v2 + v7)));
+        result = (int)(uintptr_t)(gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)(*v2 + v7)));
       ++v3;
       v7 += 84;
     }

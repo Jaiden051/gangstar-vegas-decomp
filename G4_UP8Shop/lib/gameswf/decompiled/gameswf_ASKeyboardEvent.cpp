@@ -52,10 +52,10 @@ LABEL_5:
 // ============================================================================
 // Address:   0x1165680 (size: 107 bytes)
 // Symbol:    _ZN7gameswf15ASKeyboardEventC2EPNS_6PlayerE
-// Demangled: gameswf::ASKeyboardEvent::ASKeyboardEvent(gameswf::Player *)
+// Demangled: gameswf::ASKeyboardEvent::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf15ASKeyboardEventC1EPNS_6PlayerE'
-void (**gameswf::ASKeyboardEvent::ASKeyboardEvent(
+void (**gameswf::ASKeyboardEvent::ConstructLegacy(
         gameswf::ASKeyboardEvent::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASKeyboardEvent::Self * self)
 {
@@ -78,7 +78,7 @@ gameswf::ASKeyboardEvent::Self * gameswf::ASKeyboardEvent::newOp(gameswf::ASKeyb
   gameswf::ASKeyboardEvent::Self *v1;
 
   v1 = (gameswf::ASKeyboardEvent::Self *)opNew(0x60u);
-  gameswf::ASKeyboardEvent::ASKeyboardEvent(v1, self);
+  gameswf::ASKeyboardEvent::ConstructLegacy(v1, self);
   return v1;
 }
 

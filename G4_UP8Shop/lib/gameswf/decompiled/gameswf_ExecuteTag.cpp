@@ -33,8 +33,9 @@ void gameswf::ExecuteTag::executeState()
 // Function: gameswf::ExecuteTag::executeStateReverse  (binary VA: 0x106dbb0)
 // Original: gameswf::ExecuteTag::executeStateReverse
 // ----------------------------------------------------------------------------
-int gameswf::ExecuteTag::executeStateReverse(gameswf::ExecuteTag::Self *self, gameswf::Character::Self *a2)
+int gameswf::ExecuteTag::executeStateReverse(gameswf::ExecuteTag::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return G4_VCALL<int>(self, 12, a2);
 }
 

@@ -48,14 +48,14 @@ int gameswf::ASListener::getStandardMember(int a1, int a2, gameswf::ASValue::Sel
 // ============================================================================
 // Address:   0x1125750 (size: 120 bytes)
 // Symbol:    _ZN7gameswf10ASListenerC2EPNS_6PlayerE
-// Demangled: gameswf::ASListener::ASListener(gameswf::Player *)
+// Demangled: gameswf::ASListener::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf10ASListenerC1EPNS_6PlayerE'
-void (**gameswf::ASListener::ASListener(
+void (**gameswf::ASListener::ConstructLegacy(
         gameswf::ASListener::Self *self,
         gameswf::Player::Self *a2))(gameswf::ASListener::Self * self)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint32_t *)self + 10) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FBC8);
   *((uint32_t *)self + 11) = 0;

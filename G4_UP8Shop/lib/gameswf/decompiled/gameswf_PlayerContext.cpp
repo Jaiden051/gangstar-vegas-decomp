@@ -27,13 +27,13 @@ void gameswf::PlayerContext::Destroy_ea10664c0(gameswf::PlayerContext::Self *sel
 // ============================================================================
 // Address:   0x1066570 (size: 115 bytes)
 // Symbol:    _ZN7gameswf13PlayerContextC2Ev
-// Demangled: gameswf::PlayerContext::PlayerContext(void)
+// Demangled: gameswf::PlayerContext::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN7gameswf13PlayerContextC1Ev'
-void (**gameswf::PlayerContext::PlayerContext(
+void (**gameswf::PlayerContext::ConstructLegacy(
         gameswf::PlayerContext::Self *self))(gameswf::PlayerContext::Self * self)
 {
-  gameswf::RefCounted::RefCounted(self);
+  gameswf::RefCounted::ConstructLegacy(self);
   *((uint32_t *)self + 3) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E050);
   *((uint32_t *)self + 4) = 0;

@@ -6,8 +6,9 @@
 // Function: gameswf::ASClassManager::init  (binary VA: 0x117cda0)
 // Original: gameswf::ASClassManager::init
 // ----------------------------------------------------------------------------
-gameswf::Self * gameswf::ASClassManager::init(gameswf::ASClassManager::Self *self, gameswf::Player::Self *a2)
+gameswf::Self * gameswf::ASClassManager::init(gameswf::ASClassManager::Self *self, void * g4p_a2)
 {
+  gameswf::Player::Self * a2 = reinterpret_cast<gameswf::Player::Self *>(g4p_a2);
   gameswf::Self *WeakProxy;
 
   *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(a2);
@@ -368,8 +369,9 @@ LABEL_12:
 // Function: gameswf::ASClassManager::registerPackage  (binary VA: 0x117e9b0)
 // Original: gameswf::ASClassManager::registerPackage
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::ASClassManager::registerPackage(gameswf::ASClassManager::Self *self, gameswf::ASPackage::Self *a2)
+gameswf::RefCounted::Self * gameswf::ASClassManager::registerPackage(gameswf::ASClassManager::Self *self, void * g4p_a2)
 {
+  gameswf::ASPackage::Self * a2 = reinterpret_cast<gameswf::ASPackage::Self *>(g4p_a2);
   gameswf::hash<gameswf::String::Self, gameswf::smart_ptr<gameswf::ASPackage::Self>, gameswf::string_hash_functor<gameswf::String::Self>> *v2;
   int index;
   gameswf::RefCounted::Self **v4;
@@ -459,7 +461,7 @@ LABEL_4:
       *((uint32_t *)self + 2) = 0;
     }
     v10 = (gameswf::RefCounted::Self *)opNew(0x44u);
-    gameswf::ASObject::ASObject(v10, v7);
+    gameswf::ASObject::ConstructLegacy(v10, v7);
     *(uint32_t *)v10 = ((uint32_t)(uintptr_t)&off_2091688);
     *((uint32_t *)v10 + 10) = 0;
     *((uint32_t *)v10 + 11) = 0;
@@ -492,7 +494,7 @@ int gameswf::ASClassManager::findClass(gameswf::ASClassManager::Self *self, cons
 // Function: gameswf::ASClassManager::createObject  (binary VA: 0x117ff80)
 // Original: gameswf::ASClassManager::createObject
 // ----------------------------------------------------------------------------
-gameswf::ASObject::Self * gameswf::ASClassManager::createObject(gameswf::Self **self, const gameswf::String::Self *a2, const gameswf::String::Self *a3)
+void * gameswf::ASClassManager::createObject(gameswf::Self **self, const gameswf::String::Self *a2, const gameswf::String::Self *a3)
 {
   gameswf::ASObject::Self *v3;
   gameswf::ASClass::Self *Class;

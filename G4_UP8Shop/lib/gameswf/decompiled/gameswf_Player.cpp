@@ -168,8 +168,9 @@ void gameswf::Player::notifyKeyEvent()
 // Function: gameswf::Player::setRoot  (binary VA: 0x10b6010)
 // Original: gameswf::Player::setRoot
 // ----------------------------------------------------------------------------
-gameswf::Self * gameswf::Player::setRoot(gameswf::Player::Self *self, gameswf::Root::Self *a2)
+gameswf::Self * gameswf::Player::setRoot(gameswf::Player::Self *self, void * g4p_a2)
 {
+  gameswf::Root::Self * a2 = reinterpret_cast<gameswf::Root::Self *>(g4p_a2);
   gameswf::Self *result;
   gameswf::Self *v3;
   bool v4;
@@ -694,8 +695,10 @@ gameswf::RefCounted::Self * gameswf::Player::clearHeap(gameswf::Player::Self *se
 // Function: gameswf::Player::createSpriteInstance  (binary VA: 0x10b67e0)
 // Original: gameswf::Player::createSpriteInstance
 // ----------------------------------------------------------------------------
-gameswf::SpriteInstance::Self * gameswf::Player::createSpriteInstance(gameswf::Player::Self *self, gameswf::MovieDefinitionSub::Self *a2, gameswf::Character::Self *a3, gameswf::Character::Self *a4, char *a5)
+void * gameswf::Player::createSpriteInstance(gameswf::Player::Self *self, gameswf::MovieDefinitionSub::Self *a2, void * g4p_a3, void * g4p_a4, char *a5)
 {
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
+  gameswf::Character::Self * a4 = reinterpret_cast<gameswf::Character::Self *>(g4p_a4);
   gameswf::SpriteInstance::Self *v5;
 
   v5 = (gameswf::SpriteInstance::Self *)opNew(0x130u);
@@ -707,8 +710,9 @@ gameswf::SpriteInstance::Self * gameswf::Player::createSpriteInstance(gameswf::P
 // Function: gameswf::Player::createGenericCharacter  (binary VA: 0x10b6850)
 // Original: gameswf::Player::createGenericCharacter
 // ----------------------------------------------------------------------------
-int gameswf::Player::createGenericCharacter(gameswf::Player::Self *self, gameswf::CharacterDef::Self *a2, gameswf::Character::Self *a3, int a4)
+int gameswf::Player::createGenericCharacter(gameswf::Player::Self *self, gameswf::CharacterDef::Self *a2, void * g4p_a3, int a4)
 {
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
   int v4;
   int v5;
 
@@ -731,8 +735,10 @@ int gameswf::Player::createGenericCharacter(gameswf::Player::Self *self, gameswf
 // Function: gameswf::Player::createEditTextCharacter  (binary VA: 0x10b6900)
 // Original: gameswf::Player::createEditTextCharacter
 // ----------------------------------------------------------------------------
-gameswf::EditTextCharacter::Self * gameswf::Player::createEditTextCharacter(gameswf::Player::Self *self, gameswf::EditTextCharacterDef::Self *a2, gameswf::Character::Self *a3, char *a4)
+void * gameswf::Player::createEditTextCharacter(gameswf::Player::Self *self, void * g4p_a2, void * g4p_a3, char *a4)
 {
+  gameswf::EditTextCharacterDef::Self * a2 = reinterpret_cast<gameswf::EditTextCharacterDef::Self *>(g4p_a2);
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
   gameswf::EditTextCharacter::Self *v4;
 
   v4 = (gameswf::EditTextCharacter::Self *)opNew(0x27Cu);
@@ -744,8 +750,9 @@ gameswf::EditTextCharacter::Self * gameswf::Player::createEditTextCharacter(game
 // Function: gameswf::Player::registerObject  (binary VA: 0x10b6970)
 // Original: gameswf::Player::registerObject
 // ----------------------------------------------------------------------------
-int gameswf::Player::registerObject(gameswf::Player::Self *self, gameswf::ASObject::Self *a2)
+int gameswf::Player::registerObject(gameswf::Player::Self *self, void * g4p_a2)
 {
+  gameswf::ASObject::Self * a2 = reinterpret_cast<gameswf::ASObject::Self *>(g4p_a2);
   int v2;
   int v3;
   int v4;
@@ -821,8 +828,9 @@ int gameswf::Player::registerObject(gameswf::Player::Self *self, gameswf::ASObje
 // Function: gameswf::Player::contains  (binary VA: 0x10b6ac0)
 // Original: gameswf::Player::contains
 // ----------------------------------------------------------------------------
-int gameswf::Player::contains(gameswf::Player::Self *self, const gameswf::ASObject::Self *a2)
+int gameswf::Player::contains(gameswf::Player::Self *self, const void * g4p_a2)
 {
+  const gameswf::ASObject::Self * a2 = reinterpret_cast<const gameswf::ASObject::Self *>(g4p_a2);
   int result;
   int v3;
   const gameswf::ASObject::Self **v4;
@@ -853,8 +861,9 @@ int gameswf::Player::contains(gameswf::Player::Self *self, const gameswf::ASObje
 // Function: gameswf::Player::notifyFSCommand  (binary VA: 0x10b6b00)
 // Original: gameswf::Player::notifyFSCommand
 // ----------------------------------------------------------------------------
-int gameswf::Player::notifyFSCommand(gameswf::RenderFX::Self **self, char *a2, char *a3)
+int gameswf::Player::notifyFSCommand(void ** g4p_self, char *a2, char *a3)
 {
+  gameswf::RenderFX::Self ** self = reinterpret_cast<gameswf::RenderFX::Self **>(g4p_self);
   return gameswf::RenderFX::notifyFSCommand(*(self + 52), a2, a3);
 }
 
@@ -881,8 +890,9 @@ void gameswf::Player::Destroy_ea10b7120(gameswf::Player::Self *self)
 // Function: gameswf::Player::unregisterObject  (binary VA: 0x10b7160)
 // Original: gameswf::Player::unregisterObject
 // ----------------------------------------------------------------------------
-void gameswf::Player::unregisterObject(gameswf::Player::Self *self, gameswf::ASObject::Self *a2)
+void gameswf::Player::unregisterObject(gameswf::Player::Self *self, void * g4p_a2)
 {
+  gameswf::ASObject::Self * a2 = reinterpret_cast<gameswf::ASObject::Self *>(g4p_a2);
   int v2;
   int i;
   int v4;
@@ -1375,7 +1385,7 @@ gameswf::Player::Self * gameswf::Player::Construct(gameswf::RefCounted::Self **s
   _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
   _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 76u);
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *(self + 4) = nullptr;
   *self = (gameswf::RefCounted::Self *)((uint32_t)(uintptr_t)&off_208ECB8);
   *(self + 3) = (gameswf::RefCounted::Self *)(a2);
@@ -1457,7 +1467,7 @@ gameswf::Player::Self * gameswf::Player::Construct(gameswf::RefCounted::Self **s
   *(self + 78) = nullptr;
   gameswf::AS3Engine::init((gameswf::AS3Engine::Self *)(self + 59), (gameswf::Player::Self *)self);
   v5 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v5, (gameswf::Player::Self *)self);
+  gameswf::ASObject::ConstructLegacy(v5, (gameswf::Player::Self *)self);
   v6 = (gameswf::ASObject::Self *)(*(self + 29));
   if ( v5 != v6 )
   {
@@ -1468,7 +1478,7 @@ gameswf::Player::Self * gameswf::Player::Construct(gameswf::RefCounted::Self **s
       gameswf::RefCounted::addRef(v5);
   }
   v7 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v7, (gameswf::Player::Self *)self);
+  gameswf::ASObject::ConstructLegacy(v7, (gameswf::Player::Self *)self);
   *(uint32_t *)v7 = ((uint32_t)(uintptr_t)&off_208ECC8);
   v25[0] = 2;
   v25[1] = 0;
@@ -1504,7 +1514,7 @@ gameswf::Player::Self * gameswf::Player::Construct(gameswf::RefCounted::Self **s
     gameswf::RefCounted::addRef(v7);
   }
   v11 = (gameswf::ASObject::Self *)opNew(0x28u);
-  gameswf::ASObject::ASObject(v11, (gameswf::Player::Self *)self);
+  gameswf::ASObject::ConstructLegacy(v11, (gameswf::Player::Self *)self);
   gameswf::ASValue::setObject((gameswf::ASValue::Self *)(self + 46), v11);
   gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)(self + 49), (int)(uintptr_t)(gameswf::ASSprite::ctor));
   gameswf::Player::actionInit((gameswf::Player::Self *)self);

@@ -5970,7 +5970,7 @@ int sub_782180(int a1)
     }
   }
   v4 = (gameswf::ASObject::Self *)opNew(0x28u, 0);
-  gameswf::ASObject::ASObject(v4, v2);
+  gameswf::ASObject::ConstructLegacy(v4, v2);
   *(uint64_t *)&v11[2] = 0x4014000000000000LL;
   v11[0] = 2;
   sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"min");
@@ -20212,10 +20212,10 @@ int sub_79AA40(int a1, const char **a2, gameswf::ASValue::Self *a3, int a4, game
     return result;
   v11 = *(gameswf::Player::Self **)(*(uint32_t *)result + 36);
   v12 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v12, v11);
+  gameswf::ASObject::ConstructLegacy(v12, v11);
   v13 = *((gameswf::Player::Self **)*v45 + 9);
   v48 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v48, v13);
+  gameswf::ASObject::ConstructLegacy(v48, v13);
   v46 = *(double *)(v41 + 44);
   v14 = *(double *)((char *)v47 + 44);
   s = (char *)&dword_213B814;
@@ -20387,7 +20387,7 @@ LABEL_5:
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v74);
   v37 = *((gameswf::Player::Self **)*v45 + 9);
   v30 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v30, v37);
+  gameswf::ASObject::ConstructLegacy(v30, v37);
   v76[0] = 0;
   v76[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v76, *v40);
@@ -42012,7 +42012,7 @@ char sub_7BF290(int a1, int a2, int a3)
         *((uint32_t *)v20 + 16) = 0;
         v74 = *(gameswf::Player::Self **)(a2 + 16);
         v25 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v25, v74);
+        gameswf::ASObject::ConstructLegacy(v25, v74);
         v387[0] = 0;
         v387[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v387, "menu_sk_back");
@@ -42036,7 +42036,7 @@ char sub_7BF290(int a1, int a2, int a3)
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v101);
         v75 = *(gameswf::Player::Self **)(a2 + 16);
         v26 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v26, v75);
+        gameswf::ASObject::ConstructLegacy(v26, v75);
         v384[0] = 0;
         v384[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v384, "menu_map_clothing_shop");
@@ -42060,7 +42060,7 @@ char sub_7BF290(int a1, int a2, int a3)
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v99);
         v76 = *(gameswf::Player::Self **)(a2 + 16);
         v27 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v27, v76);
+        gameswf::ASObject::ConstructLegacy(v27, v76);
         v381[0] = 0;
         v381[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v381, "menu_map_shop_gun");
@@ -42084,7 +42084,7 @@ char sub_7BF290(int a1, int a2, int a3)
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v97);
         v77 = *(gameswf::Player::Self **)(a2 + 16);
         v28 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v28, v77);
+        gameswf::ASObject::ConstructLegacy(v28, v77);
         v378[0] = 0;
         v378[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v378, "menu_map_shop_car");
@@ -43554,7 +43554,7 @@ LABEL_35:
       {
         v64 = *(gameswf::Player::Self **)(a1 + 36);
         v82 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v82, v64);
+        gameswf::ASObject::ConstructLegacy(v82, v64);
         sub_776320((gameswf::String::Self *)v544, *(gameswf::Self **)((char *)v87 + dword_20D9A90 + 12));
         gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v126, (const gameswf::String::Self *)v757, (gameswf::String::Self *)v544);
         v79 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)v126);
@@ -43751,7 +43751,7 @@ LABEL_10:
       {
         v78 = *(gameswf::Player::Self **)(a1 + 36);
         v31 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v31, v78);
+        gameswf::ASObject::ConstructLegacy(v31, v78);
         v400 = (double)v30;
         v399[0] = 2;
         v399[1] = 0;
@@ -45085,7 +45085,7 @@ void sub_7CAE30(int a1, int a2)
           {
             v47 = *(gameswf::Player::Self **)(v46 + 36);
             v75 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-            gameswf::ASObject::ASObject(v75, v47);
+            gameswf::ASObject::ConstructLegacy(v75, v47);
             v48 = *(gameswf::Self ***)(a2 + 28);
             if ( v48 != *(gameswf::Self ***)(a2 + 32) )
             {

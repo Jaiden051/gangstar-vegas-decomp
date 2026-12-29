@@ -45,7 +45,7 @@ int gameswf::ASError::newOp(gameswf::ASError::Self *self)
   int v2;
 
   v1 = opNew(0x3Cu);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v1, self);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v1, self);
   *(uint8_t *)(v1 + 40) = 1;
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_2091A08);
   v2 = *(uint32_t *)(v1 + 56) | 0x7FFFFF;

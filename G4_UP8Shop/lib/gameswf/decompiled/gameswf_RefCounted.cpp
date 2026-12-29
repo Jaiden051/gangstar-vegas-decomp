@@ -37,10 +37,10 @@ void gameswf::RefCounted::Destroy_ea1067c50(gameswf::RefCounted::Self *self)
 // ============================================================================
 // Address:   0x106a8b0 (size: 41 bytes)
 // Symbol:    _ZN7gameswf10RefCountedC2Ev
-// Demangled: gameswf::RefCounted::RefCounted(void)
+// Demangled: gameswf::RefCounted::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN7gameswf10RefCountedC1Ev'
-struct gameswf::RefCounted::Self *gameswf::RefCounted::RefCounted(gameswf::RefCounted::Self *self)
+struct gameswf::RefCounted::Self *gameswf::RefCounted::ConstructLegacy(gameswf::RefCounted::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E060);
   *((uint32_t *)self + 1) = 0;

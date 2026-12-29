@@ -2844,7 +2844,7 @@ LABEL_12:
     if ( v5 == 0 )
       v2 = nullptr;
   }
-  SpriteInstance = gameswf::Player::createSpriteInstance(
+  SpriteInstance = (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(
                      *((gameswf::Player::Self **)self + 4),
                      v2,
                      v4,
@@ -3318,7 +3318,7 @@ LABEL_21:
       if ( v23 == 0 )
         v21 = nullptr;
     }
-    SpriteInstance = gameswf::Player::createSpriteInstance(
+    SpriteInstance = (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(
                        *((gameswf::Player::Self **)self + 4),
                        v21,
                        v22,
@@ -3347,7 +3347,7 @@ LABEL_21:
   else
   {
     v4 = (gameswf::Character::Self *)G4_VCALL<int>(self, 308);
-    SpriteInstance = gameswf::Player::createSpriteInstance(
+    SpriteInstance = (gameswf::SpriteInstance::Self *)gameswf::Player::createSpriteInstance(
                        *((gameswf::Player::Self **)self + 4),
                        *((gameswf::MovieDefinitionSub::Self **)self + 63),
                        v4,

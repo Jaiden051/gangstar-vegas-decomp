@@ -346,8 +346,9 @@ LABEL_34:
 // Function: gameswf::ASTransform::getStandardMember  (binary VA: 0x114c320)
 // Original: gameswf::ASTransform::getStandardMember
 // ----------------------------------------------------------------------------
-int gameswf::ASTransform::getStandardMember(gameswf::Character::Self **a1, int a2, gameswf::ASValue::Self *a3)
+int gameswf::ASTransform::getStandardMember(void ** g4p_a1, int a2, gameswf::ASValue::Self *a3)
 {
+  gameswf::Character::Self ** a1 = reinterpret_cast<gameswf::Character::Self **>(g4p_a1);
   int v3;
   gameswf::Self *v5;
   gameswf::Self *v6;

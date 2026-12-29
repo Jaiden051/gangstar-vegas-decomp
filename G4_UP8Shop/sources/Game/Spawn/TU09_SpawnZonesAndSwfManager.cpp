@@ -5305,7 +5305,7 @@ int sub_7209E0(int a1, gameswf::ASArray::Self *a2, const char **a3, const char *
 
   v4 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v5, v4);
+  gameswf::ASObject::ConstructLegacy(v5, v4);
   v10[0] = 0;
   v10[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v10, *a3);
@@ -5512,7 +5512,7 @@ LABEL_8:
       v18 = *(uint32_t *)(v20 + 8 * i + 4);
       v24 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v14 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v14, v24);
+      gameswf::ASObject::ConstructLegacy(v14, v24);
       v26[0] = 2;
       *(double *)&v26[2] = (double)i;
       sub_776320((gameswf::String::Self *)v30, (gameswf::Self *)"type");
@@ -5924,7 +5924,7 @@ int sub_721420(int a1)
         goto LABEL_21;
       v26 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v10 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v10, v26);
+      gameswf::ASObject::ConstructLegacy(v10, v26);
       v11 = *(uint32_t *)(v9 + 16);
       *(double *)&v38[2] = (double)v35;
       v33 = v11;
@@ -6241,7 +6241,7 @@ int sub_721F50(int a1)
   v18 = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
   v15 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v15);
+  gameswf::ASObject::ConstructLegacy(v2, v15);
   if ( byte_20D6120 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6120) != 0 )
   {
     sub_7BE4E0(&dword_20D6140);
@@ -6518,7 +6518,7 @@ int * sub_7229C0(int a1)
       v10 = *(uint32_t **)(dword_20DDDC0 + 864);
       v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v4 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v4, v9);
+      gameswf::ASObject::ConstructLegacy(v4, v9);
       v5 = sub_AC5E50(v10, *(uint32_t *)(dword_20D9390 + v3 + 68));
       v11[0] = 0;
       v11[1] = 0;
@@ -6841,7 +6841,7 @@ void sub_723270(int a1)
       v16 = &v2[v15];
       v11 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v13 + 12));
       v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v5, v11);
+      gameswf::ASObject::ConstructLegacy(v5, v11);
       v20 = (char *)&dword_213B814;
       if ( *((int *)v16 + 5) < 0 || v16[61] != 0 )
       {
@@ -7039,7 +7039,7 @@ int sub_723C60(int a1, gameswf::ASArray::Self *a2, uint32_t *a3, int a4)
   v4 = 32 * *(uint32_t *)(*a3 + 8 * a4 + 4);
   v8 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v5, v8);
+  gameswf::ASObject::ConstructLegacy(v5, v8);
   *(double *)&v10[2] = (double)a4;
   v10[0] = 2;
   sub_776320((gameswf::String::Self *)v14, (gameswf::Self *)"type");
@@ -7253,7 +7253,7 @@ int sub_724200(int a1)
     {
       v7 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v5, v7);
+      gameswf::ASObject::ConstructLegacy(v5, v7);
       *(double *)&v10[2] = (double)v2;
       v10[0] = 2;
       sub_776320((gameswf::String::Self *)v12, (gameswf::Self *)"id");
@@ -7442,7 +7442,7 @@ int sub_724650(int a1)
 
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v2);
+  gameswf::ASObject::ConstructLegacy(v3, v2);
   v4 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v5 = (gameswf::ASValue::Self *)gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12)
                                                                       + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
@@ -7754,7 +7754,7 @@ int sub_724E20(int a1)
   v12 = *(uint32_t **)(dword_20DDDC0 + 864);
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v1);
+  gameswf::ASObject::ConstructLegacy(v2, v1);
   v3 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   if ( v3 >= 0 && v3 < (unsigned int)dword_20D9540 )
   {
@@ -7996,7 +7996,7 @@ int sub_7253E0(int a1)
   v14 = *(uint32_t **)(dword_20DDDC0 + 864);
   v11 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v1 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v1, v11);
+  gameswf::ASObject::ConstructLegacy(v1, v11);
   v2 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   if ( v2 >= 0 && v2 < (unsigned int)dword_20D9560 )
   {
@@ -8510,7 +8510,7 @@ int sub_725FD0(int a1)
   }
   v12 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v13 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v13, v12);
+  gameswf::ASObject::ConstructLegacy(v13, v12);
   v22[4] = v17;
   v22[0] = 1;
   v22[1] = 0;
@@ -8595,7 +8595,7 @@ int sub_7263D0(int a1, gameswf::ASArray::Self *a2, char *s, int a4, int a5, char
 
   v6 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v7 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v7, v6);
+  gameswf::ASObject::ConstructLegacy(v7, v6);
   v10[0] = 0;
   v10[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v10, s);
@@ -8684,7 +8684,7 @@ int sub_7265E0(int a1)
   gameswf::ASArray::Construct(v13, v1);
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v2);
+  gameswf::ASObject::ConstructLegacy(v3, v2);
   *(uint64_t *)&v15[2] = 0;
   v15[0] = 2;
   sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"id");
@@ -8701,7 +8701,7 @@ int sub_7265E0(int a1)
   v4 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
   v7 = (gameswf::Player::Self *)v9;
   v10 = (gameswf::RefCounted::Self *)(v4);
-  gameswf::ASObject::ASObject(v4, v7);
+  gameswf::ASObject::ConstructLegacy(v4, v7);
   *(uint64_t *)&v15[2] = 0x3FF0000000000000LL;
   v15[0] = 2;
   sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"id");
@@ -8718,7 +8718,7 @@ int sub_7265E0(int a1)
   v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
   v8 = (gameswf::Player::Self *)v11;
   v12 = (gameswf::RefCounted::Self *)(v5);
-  gameswf::ASObject::ASObject(v5, v8);
+  gameswf::ASObject::ConstructLegacy(v5, v8);
   *(uint64_t *)&v15[2] = 0x4000000000000000LL;
   v15[0] = 2;
   sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"id");
@@ -8748,7 +8748,7 @@ void sub_726890(int a1)
 
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v2);
+  gameswf::ASObject::ConstructLegacy(v3, v2);
   v4 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v5 = gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
   if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
@@ -9863,7 +9863,7 @@ int sub_7288E0(int a1)
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v39 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v39, v1);
+  gameswf::ASObject::ConstructLegacy(v39, v1);
   v2 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
   {
@@ -10513,7 +10513,7 @@ int sub_729B00(int a1)
   s1 = (g4_cxa_guard_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v1);
+  gameswf::ASObject::ConstructLegacy(v2, v1);
   v21[0] = 0;
   v21[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v21, (const char *)s1);
@@ -10866,7 +10866,7 @@ int sub_72A710(int a1)
     v2 = (uint32_t *)(&unk_20D13C0);
   v3 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v16 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v16, v3);
+  gameswf::ASObject::ConstructLegacy(v16, v3);
   v4 = (const char **)v2[16];
   v17 = (const char **)v2[17];
   if ( v17 != v4 )
@@ -11326,7 +11326,7 @@ void sub_72B0B0(int a1)
     }
     v7 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
     v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v2, v7);
+    gameswf::ASObject::ConstructLegacy(v2, v7);
     v4 = sub_55B0B0(*v3);
     if ( v4 != 0 )
     {
@@ -11429,7 +11429,7 @@ void sub_72B2B0(int a1)
     }
     v8 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
     v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v2, v8);
+    gameswf::ASObject::ConstructLegacy(v2, v8);
     v4 = sub_55B0B0(*v3);
     if ( v4 != 0 )
     {
@@ -11535,7 +11535,7 @@ int sub_72B530(int a1)
       v8 = (gameswf::ASValue::Self *)v5;
       v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v2, v9);
+      gameswf::ASObject::ConstructLegacy(v2, v9);
       v10[0] = 2;
       v10[1] = 0;
       v11 = (double)*(int *)(*((uint32_t *)v8 + 1) + 4);
@@ -11651,7 +11651,7 @@ int sub_72B9B0(int a1)
   sub_7154C0((int)(uintptr_t)(&v13), v2);
   v7 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v7);
+  gameswf::ASObject::ConstructLegacy(v3, v7);
   v4 = (char *)(v14);
   if ( v13 == -1 )
     v4 = *(char **)&v14[11];
@@ -12574,7 +12574,7 @@ LABEL_6:
   {
     v10 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
     v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v5, v10);
+    gameswf::ASObject::ConstructLegacy(v5, v10);
     obj = *(const char **)(v6 + 8);
     v12[0] = 0;
     v12[1] = 0;
@@ -13052,7 +13052,7 @@ int sub_72E860(int a1)
   gameswf::ASArray::Construct(v2, v1);
   v5 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v5);
+  gameswf::ASObject::ConstructLegacy(v3, v5);
   v7 = 0;
   v6[0] = 2;
   v6[1] = 0;
@@ -13494,7 +13494,7 @@ int sub_7300A0(int a1, gameswf::ASArray::Self *a2, const char **a3, const char *
 
   v4 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v5, v4);
+  gameswf::ASObject::ConstructLegacy(v5, v4);
   v8[0] = 0;
   v8[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v8, *a3);
@@ -14614,7 +14614,7 @@ int sub_731BA0(int a1)
   gameswf::ASArray::Construct(v18, v1);
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v2);
+  gameswf::ASObject::ConstructLegacy(v3, v2);
   v16 = *(uint32_t **)(dword_20DDDC0 + 864);
   if ( byte_20D41C8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D41C8) != 0 )
   {
@@ -14655,7 +14655,7 @@ int sub_731BA0(int a1)
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v19);
   v6 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v7 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v7, v6);
+  gameswf::ASObject::ConstructLegacy(v7, v6);
   *(uint64_t *)&v26[2] = 0x3FF0000000000000LL;
   v26[0] = 2;
   sub_776320((gameswf::String::Self *)v38, (gameswf::Self *)"id");
@@ -14685,7 +14685,7 @@ int sub_731BA0(int a1)
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v20);
   v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v10 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v10, v9);
+  gameswf::ASObject::ConstructLegacy(v10, v9);
   *(uint64_t *)&v29[2] = 0x4000000000000000LL;
   v29[0] = 2;
   sub_776320((gameswf::String::Self *)v41, (gameswf::Self *)"id");
@@ -14715,7 +14715,7 @@ int sub_731BA0(int a1)
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v21);
   v12 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v13 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v13, v12);
+  gameswf::ASObject::ConstructLegacy(v13, v12);
   *(uint64_t *)&v32[2] = 0x4008000000000000LL;
   v32[0] = 2;
   sub_776320((gameswf::String::Self *)v44, (gameswf::Self *)"id");
@@ -19101,7 +19101,7 @@ int sub_73B4E0(int a1)
 
   v10 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v1 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v1, v10);
+  gameswf::ASObject::ConstructLegacy(v1, v10);
   if ( byte_20D33C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D33C0) != 0 )
   {
     sub_55B1B0((int)(uintptr_t)(&dword_20D33E0));
@@ -19131,7 +19131,7 @@ int sub_73B4E0(int a1)
           v14 = v8;
           v15 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
           v17 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-          gameswf::ASObject::ASObject(v17, v15);
+          gameswf::ASObject::ConstructLegacy(v17, v15);
           sprintf(s, "%s.tga", *(uint32_t *)(v14 + 28));
           v19[0] = 0;
           v19[1] = 0;
@@ -19610,7 +19610,7 @@ int sub_73C680(int a1)
   v1 = a1;
   v18 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v18);
+  gameswf::ASObject::ConstructLegacy(v2, v18);
   if ( byte_20D33C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D33C0) != 0 )
   {
     sub_55B1B0((int)(uintptr_t)(&dword_20D33E0));
@@ -19678,7 +19678,7 @@ int sub_73C680(int a1)
             g4_std::ostream::op_shl_int(v79, 0);
             v28 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v1 + 12));
             v33 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
-            gameswf::ASObject::ASObject(v33, v28);
+            gameswf::ASObject::ConstructLegacy(v33, v28);
             sprintf(s, "%s.tga", obja[7]);
             v49 = 0;
             v50 = 0;
@@ -19755,7 +19755,7 @@ int sub_73C680(int a1)
             g4_std::ostream::op_shl_int(v79, v32);
             v24 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v1 + 12));
             v34 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
-            gameswf::ASObject::ASObject(v34, v24);
+            gameswf::ASObject::ConstructLegacy(v34, v24);
             sprintf(s, "%s.tga", objb[7]);
             v49 = 0;
             v50 = 0;
@@ -20442,7 +20442,7 @@ int sub_73E410(int a1)
   {
     v14 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v19 + 12));
     v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v2, v14);
+    gameswf::ASObject::ConstructLegacy(v2, v14);
     v4 = sub_55B0B0(v3);
     v20 = (g4_cxa_guard_t *)v4;
     if ( v4 != 0 )
@@ -20759,7 +20759,7 @@ void sub_73EE40(int a1)
   v14 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v9);
+  gameswf::ASObject::ConstructLegacy(v2, v9);
   if ( byte_20D33C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D33C0) != 0 )
   {
     sub_55B1B0((int)(uintptr_t)(&dword_20D33E0));
@@ -21006,7 +21006,7 @@ void sub_73F5A0(int a1)
   v14 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v9);
+  gameswf::ASObject::ConstructLegacy(v2, v9);
   if ( byte_20D33C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D33C0) != 0 )
   {
     sub_55B1B0((int)(uintptr_t)(&dword_20D33E0));
@@ -21801,7 +21801,7 @@ int sub_740B40(int a1)
       {
         v13 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
         v17 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-        gameswf::ASObject::ASObject(v17, v13);
+        gameswf::ASObject::ConstructLegacy(v17, v13);
         *(double *)&v20[2] = (double)(int)v3;
         v20[0] = 2;
         sub_776320((gameswf::String::Self *)v24, (gameswf::Self *)"id");
@@ -21901,7 +21901,7 @@ int sub_740EE0(int a1)
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v1);
+  gameswf::ASObject::ConstructLegacy(v2, v1);
   v3 = *((uint32_t *)sub_656420() + 18);
   v8[0] = 1;
   v8[1] = 0;
@@ -22106,7 +22106,7 @@ gameswf::ASArray::Self * sub_7412F0(int a1, gameswf::ASArray::Self *a2, int a3)
   {
     v4 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
     v14 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v14, v4);
+    gameswf::ASObject::ConstructLegacy(v14, v4);
     v5 = *(uint32_t *)a3;
     v20[0] = 2;
     *(double *)&v20[2] = (double)v5;
@@ -22531,7 +22531,7 @@ int sub_743040(int a1)
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v1);
+  gameswf::ASObject::ConstructLegacy(v2, v1);
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
     sub_971D40(&dword_20D3BC0);
@@ -23912,7 +23912,7 @@ LABEL_58:
                     }
                     v27 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v37 + 12));
                     v45 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
-                    gameswf::ASObject::ASObject(v45, v27);
+                    gameswf::ASObject::ConstructLegacy(v45, v27);
                     v62 = (double)v86;
                     v61[0] = 2;
                     v61[1] = 0;
@@ -24117,7 +24117,7 @@ int sub_748ED0(int a1)
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v1);
+  gameswf::ASObject::ConstructLegacy(v2, v1);
   v3 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   v4 = sub_59D770();
   v5 = sub_5B5800((int)(uintptr_t)(v4), v3);
@@ -24698,7 +24698,7 @@ int sub_74BDE0(int a1)
   {
     v5 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
     v1 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v1, v5);
+    gameswf::ASObject::ConstructLegacy(v1, v5);
     v15 = *(gameswf::ASObject::Self **)v4;
     v16[0] = 0;
     v16[1] = 0;
@@ -25178,7 +25178,7 @@ LABEL_9:
   g4_std::string::construct_copy(v31, v6 + 24);
   v8 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v9 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v9, v8);
+  gameswf::ASObject::ConstructLegacy(v9, v8);
   v15[0] = 0;
   v15[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v15, s);
@@ -25598,7 +25598,7 @@ int sub_74D4B0(int a1)
   {
     v3 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v12 + 12));
     v4 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v4, v3);
+    gameswf::ASObject::ConstructLegacy(v4, v3);
     v5 = *i;
     v6 = **i;
     v21[0] = 0;
@@ -25844,7 +25844,7 @@ LABEL_6:
   {
     v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v21 + 12));
     v7 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v7, v9);
+    gameswf::ASObject::ConstructLegacy(v7, v9);
     obj = *(const char **)v6;
     v23[0] = 0;
     v23[1] = 0;
@@ -26072,7 +26072,7 @@ int sub_74E930(int a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&s[1]), v1, (int)(uintptr_t)(s));
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v16 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v16, v2);
+  gameswf::ASObject::ConstructLegacy(v16, v2);
   v19 = *((uint32_t *)sub_548500() + 44);
   v3 = *(uint32_t *)(v19 + 32);
   v17 = *(uint32_t *)(v19 + 36);
@@ -26487,7 +26487,7 @@ int sub_74ED70(int a1)
     g4_std::string::construct_copy(v99, v6 + 120);
     v8 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v26 + 12));
     v1 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v1, v8);
+    gameswf::ASObject::ConstructLegacy(v1, v8);
     v9 = *(uint32_t *)(*(uint32_t *)(v27 + 32) + v22);
     v34[0] = 0;
     v34[1] = 0;
@@ -26702,7 +26702,7 @@ int sub_74F910(int a1)
     {
       v4 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v2, v4);
+      gameswf::ASObject::ConstructLegacy(v2, v4);
       v7[0] = 0;
       v7[1] = 0;
       gameswf::ASValue::setString((gameswf::ASValue::Self *)v7, v5[0]);
@@ -26768,7 +26768,7 @@ int sub_74FAC0(int a1)
     {
       v4 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v2, v4);
+      gameswf::ASObject::ConstructLegacy(v2, v4);
       v7[0] = 0;
       v7[1] = 0;
       gameswf::ASValue::setString((gameswf::ASValue::Self *)v7, v5[0]);
@@ -27175,7 +27175,7 @@ int sub_74FC70(int a1)
   sprintf(s, "%d", *(uint32_t *)(dword_20D9970 + v61 + 44));
   v44 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v1 + 12));
   v3 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v3, v44);
+  gameswf::ASObject::ConstructLegacy(v3, v44);
   v70[0] = 2;
   v70[1] = 0;
   v71 = (double)*(int *)(dword_20D9A10 + v49 + 16);
@@ -27633,7 +27633,7 @@ int sub_751290(int a1)
   {
     v16 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v18 + 12));
     v6 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-    gameswf::ASObject::ASObject(v6, v16);
+    gameswf::ASObject::ConstructLegacy(v6, v16);
     v12 = (const char *)i[5];
     v26[0] = 0;
     v26[1] = 0;
@@ -27893,7 +27893,7 @@ int sub_751F30(int a1)
       v8 = v3;
       v9 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v5 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v5, v9);
+      gameswf::ASObject::ConstructLegacy(v5, v9);
       v14[0] = 2;
       v6 = *(uint32_t *)(dword_20D7E30 + 12 * v8 + 8);
       *(double *)&v14[2] = (double)(int)v4;
@@ -28333,7 +28333,7 @@ LABEL_6:
     {
       v6 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v27 + 12));
       v30 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v30, v6);
+      gameswf::ASObject::ConstructLegacy(v30, v6);
       g4_std::string::construct_copy(&s, *i + 12);
       if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_173B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
@@ -28627,7 +28627,7 @@ int sub_7540D0(int a1)
     gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 3)));
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v13 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v13, v2);
+  gameswf::ASObject::ConstructLegacy(v13, v2);
   v3 = *((uint32_t *)sub_548500() + 43);
   if ( v3 != 0 )
   {
@@ -28699,7 +28699,7 @@ int sub_754210(int a1)
     gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 6)));
   v2 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v17 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v17, v2);
+  gameswf::ASObject::ConstructLegacy(v17, v2);
   v3 = *((uint32_t *)sub_548500() + 43);
   if ( v3 != 0 )
   {
@@ -28779,7 +28779,7 @@ int sub_7543E0(int a1)
     gameswf::ASValue::toBool((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 4 * (3 * *(uint32_t *)(a1 + 20) - 6)));
   v11 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v2 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v2, v11);
+  gameswf::ASObject::ConstructLegacy(v2, v11);
   v3 = *((uint32_t *)sub_548500() + 43);
   if ( v3 != 0 )
   {
@@ -33407,7 +33407,7 @@ int sub_75AC30(int a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v53), v2, (int)(uintptr_t)(&v49) + 1);
   v3 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(v46 + 12));
   v4 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-  gameswf::ASObject::ASObject(v4, v3);
+  gameswf::ASObject::ConstructLegacy(v4, v3);
   v58[0] = 0;
   v58[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v58, "head_fadecut.tga");
@@ -38101,7 +38101,7 @@ int sub_76FD60(int a1)
       v11 = *(uint32_t **)(dword_20DDDC0 + 864);
       v12 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v6 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
-      gameswf::ASObject::ASObject(v6, v12);
+      gameswf::ASObject::ConstructLegacy(v6, v12);
       new (static_cast<void *>(&v36)) ClanDataEntry(*reinterpret_cast<const ClanDataEntry *>(v5));
       v13 = dword_20D9970;
       v7 = sub_5A5890(v39, 0x1A6EB70Au);

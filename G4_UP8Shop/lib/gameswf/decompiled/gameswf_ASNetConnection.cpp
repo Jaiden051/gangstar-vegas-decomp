@@ -74,7 +74,7 @@ gameswf::ASNetConnection::Self * gameswf::ASNetConnection::Construct(gameswf::AS
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 30u);
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 31u);
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   LOWORD(v5[0]) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208FEC8);
   gameswf::ASValue::setASCppFunction((gameswf::ASValue::Self *)v5, (int)(uintptr_t)(gameswf::ASNetConnection::connect));

@@ -192,7 +192,7 @@ gameswf::ASPoint::Self * gameswf::ASPoint::Construct(gameswf::ASPoint::Self *sel
   _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 118u);
   _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 119u);
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   v8[0] = 0;
   v8[1] = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090088);

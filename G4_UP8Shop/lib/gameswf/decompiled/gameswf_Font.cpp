@@ -16,7 +16,7 @@ gameswf::Font::Self * gameswf::Font::Construct(gameswf::Self **self, gameswf::Pl
   gameswf::Font::Self *result;
   gameswf::Self *v9;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;
@@ -1555,7 +1555,7 @@ int gameswf::Font::read(gameswf::Font::Self *self, gameswf::Stream::Self *a2, in
             }
           }
           v92 = (gameswf::Self **)opNew(0x80u);
-          gameswf::ShapeCharacterDef::ShapeCharacterDef(v92, v29);
+          gameswf::ShapeCharacterDef::ConstructLegacy(v92, v29);
           gameswf::ShapeCharacterDef::read(v92, v99, 22, false, v5);
           v27 = (gameswf::RefCounted::Self *)v92;
           v28 = (gameswf::RefCounted::Self **)(*((uint32_t *)self + 7) + 4 * v26);
@@ -1971,7 +1971,7 @@ LABEL_58:
         }
       }
       v93 = (gameswf::Self **)opNew(0x80u);
-      gameswf::ShapeCharacterDef::ShapeCharacterDef(v93, v49);
+      gameswf::ShapeCharacterDef::ConstructLegacy(v93, v49);
       gameswf::ShapeCharacterDef::read(v93, v104, 2, false, v5);
       v47 = (gameswf::RefCounted::Self *)v93;
       v48 = (gameswf::RefCounted::Self **)(*((uint32_t *)self + 7) + 4 * v46);

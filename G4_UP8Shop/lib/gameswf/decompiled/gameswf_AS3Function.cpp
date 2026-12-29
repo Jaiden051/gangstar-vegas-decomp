@@ -80,7 +80,7 @@ gameswf::AS3Function::Self * gameswf::AS3Function::Construct(gameswf::AS3Functio
 {
   gameswf::AS3Function::Self *result;
 
-  gameswf::ASObject::ASObject(self, a4);
+  gameswf::ASObject::ConstructLegacy(self, a4);
   *((uint32_t *)self + 11) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208E188);
   *((uint32_t *)self + 10) = (uint32_t)(uintptr_t)(a2);
@@ -289,7 +289,7 @@ int gameswf::AS3Function::getProperty(gameswf::Player::Self **self, gameswf::ASV
                 if ( (uint8_t)result != 0 )
                 {
                   v8 = (gameswf::ASObject::Self *)opNew(0x30u);
-                  gameswf::ASObject::ASObject(v8, *(self + 4));
+                  gameswf::ASObject::ConstructLegacy(v8, *(self + 4));
                   *((uint32_t *)v8 + 10) = (uint32_t)(uintptr_t)(v7);
                   *(uint32_t *)v8 = ((uint32_t)(uintptr_t)&off_208E208);
                   gameswf::RefCounted::addRef(v7);
@@ -3381,7 +3381,7 @@ LABEL_351:
           v228 = *((gameswf::RefCounted::Self **)*v485 + 1);
         v448 = v228;
         v436 = (gameswf::RefCounted::Self *)opNew(0x30u);
-        gameswf::ASObject::ASObject(v436, v548);
+        gameswf::ASObject::ConstructLegacy(v436, v548);
         v229 = v436;
         *(uint32_t *)v436 = ((uint32_t)(uintptr_t)&off_208E208);
         *((uint32_t *)v436 + 10) = (uint32_t)(uintptr_t)(v560);
@@ -3981,7 +3981,7 @@ LABEL_4:
                         + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
         v390 = *((gameswf::RefCounted::Self **)v551 + 4);
         v549 = opNew(0x28u);
-        gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v549, v390);
+        gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v549, v390);
         v256 = *(int **)(v549 + 12);
         v257 = 0;
         if ( v256 != nullptr )
@@ -4116,7 +4116,7 @@ LABEL_4:
       case 0x57u:
         v373 = *((gameswf::RefCounted::Self **)v551 + 4);
         v162 = opNew(0x28u);
-        gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v162, v373);
+        gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v162, v373);
         *(uint32_t *)v162 = ((uint32_t)(uintptr_t)&off_208E308);
         gameswf::RefCounted::addRef((gameswf::RefCounted::Self *)v162);
         if ( *(uint32_t *)(v162 + 32) == 0 )

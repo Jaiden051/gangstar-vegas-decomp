@@ -125,17 +125,17 @@ g4_m128_lane<float>(v7, 0) = gameswf::ASValue::toNumber((gameswf::ASValue::Self 
 // ============================================================================
 // Address:   0x118f320 (size: 186 bytes)
 // Symbol:    _ZN7gameswf16ASColorTransformC2EPNS_6PlayerEPKNS_6CxFormE
-// Demangled: gameswf::ASColorTransform::ASColorTransform(gameswf::Player *,gameswf::CxForm const*)
+// Demangled: gameswf::ASColorTransform::ConstructLegacy(gameswf::Player *,gameswf::CxForm const*)
 // ============================================================================
 // Alternative name is '_ZN7gameswf16ASColorTransformC1EPNS_6PlayerEPKNS_6CxFormE'
-void (**gameswf::ASColorTransform::ASColorTransform(
+void (**gameswf::ASColorTransform::ConstructLegacy(
         gameswf::ASColorTransform::Self *self,
         gameswf::Player::Self *a2,
         const gameswf::CxForm::Self *a3))(gameswf::ASColorTransform::Self * self)
 {
   void (**result)(gameswf::ASColorTransform::Self *);
 
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *((uint32_t *)self + 10) = 1065353216;
   result = (void (**)(gameswf::ASColorTransform::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091988));
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2091988);
@@ -169,7 +169,7 @@ gameswf::ASColorTransform::Self * gameswf::ASColorTransform::newOp(gameswf::ASCo
   gameswf::ASColorTransform::Self *v1;
 
   v1 = (gameswf::ASColorTransform::Self *)opNew(0x48u);
-  gameswf::ASColorTransform::ASColorTransform(v1, self, nullptr);
+  gameswf::ASColorTransform::ConstructLegacy(v1, self, nullptr);
   return v1;
 }
 
@@ -201,7 +201,7 @@ gameswf::RefCounted::Self * gameswf::ASColorTransform::ctor(int a2)
     }
   }
   v5 = (gameswf::ASColorTransform::Self *)opNew(0x48u);
-  gameswf::ASColorTransform::ASColorTransform(v5, v3, nullptr);
+  gameswf::ASColorTransform::ConstructLegacy(v5, v3, nullptr);
   if ( v5 != nullptr )
   {
     gameswf::RefCounted::addRef(v5);

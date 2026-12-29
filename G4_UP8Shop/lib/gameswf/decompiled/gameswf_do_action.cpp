@@ -6,8 +6,9 @@
 // Function: gameswf::do_action::execute  (binary VA: 0x106dc30)
 // Original: gameswf::do_action::execute
 // ----------------------------------------------------------------------------
-int gameswf::do_action::execute(gameswf::do_action::Self *self, gameswf::Character::Self *a2)
+int gameswf::do_action::execute(gameswf::do_action::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return G4_VCALL<int>(a2, 212, (char *)self + 4);
 }
 

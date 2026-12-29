@@ -394,7 +394,7 @@ gameswf::MeshSet::Self * gameswf::Canvas::createMeshSet(gameswf::Canvas::Self *s
     do
     {
       if ( *v2 + v9 != 0 )
-        gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)(*v2 + v9));
+        gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)(*v2 + v9));
       ++v4;
       v9 += 84;
     }
@@ -881,7 +881,7 @@ gameswf::MeshSet::Self * gameswf::Canvas::createMeshSet(gameswf::Canvas::Self *s
         if ( *(uint8_t *)(v74 + 36) != 0 )
         {
           v76 = (uint8_t *)(*((uint32_t *)self + 11) + 108 * (v75 - 1));
-          gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)v152);
+          gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)v152);
           LOBYTE(v153) = v76[8];
           v77 = *((uint32_t *)self + 8);
           v78 = v76[10];
@@ -1146,7 +1146,7 @@ int gameswf::Canvas::clear(gameswf::Canvas::Self *self)
       do
       {
         if ( *v1 + v16 != 0 )
-          gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)(*v1 + v16));
+          gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)(*v1 + v16));
         v16 += 84;
         ++v2;
       }
@@ -1259,7 +1259,7 @@ int gameswf::Canvas::clear(gameswf::Canvas::Self *self)
 // ----------------------------------------------------------------------------
 gameswf::Canvas::Self * gameswf::Canvas::Construct(gameswf::Self **self, gameswf::Player::Self *a2)
 {
-  gameswf::ShapeCharacterDef::ShapeCharacterDef(self, a2);
+  gameswf::ShapeCharacterDef::ConstructLegacy(self, a2);
   *(self + 34) = nullptr;
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_2091908);
   *(self + 32) = nullptr;
@@ -1556,7 +1556,7 @@ void gameswf::Canvas::beginBitmapFill(gameswf::Canvas::Self *self, gameswf::Bitm
   _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 72u);
   _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 76u);
 
-  gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)&v27);
+  gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)&v27);
   v28 = 67 - a4;
   if ( a2 != (gameswf::BitmapInfo::Self *)(uintptr_t)(v38) )
   {
@@ -1782,7 +1782,7 @@ void gameswf::Canvas::beginFill(gameswf::Canvas::Self *self, const gameswf::Colo
   _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 92u);
   _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 96u);
 
-  gameswf::FillStyle::FillStyle((gameswf::FillStyle::Self *)&v25);
+  gameswf::FillStyle::ConstructLegacy((gameswf::FillStyle::Self *)&v25);
   v26 = 0;
   v2 = *((uint32_t *)self + 39);
   v27 = *(uint32_t *)a2;

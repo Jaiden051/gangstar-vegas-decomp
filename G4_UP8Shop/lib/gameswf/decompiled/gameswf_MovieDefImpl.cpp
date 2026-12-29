@@ -15,7 +15,7 @@ extern "C" void g4r_10acc90(void);
 // Function: gameswf::MovieDefImpl::createRoot  (binary VA: 0x10a2280)
 // Original: gameswf::MovieDefImpl::createRoot
 // ----------------------------------------------------------------------------
-gameswf::Root::Self * gameswf::MovieDefImpl::createRoot(gameswf::MovieDefImpl::Self *self)
+void * gameswf::MovieDefImpl::createRoot(gameswf::MovieDefImpl::Self *self)
 {
   gameswf::Player::Self *v2;
   gameswf::Root::Self *v3;
@@ -178,7 +178,7 @@ LABEL_28:
 // Function: gameswf::MovieDefImpl::createInstance  (binary VA: 0x10a25b0)
 // Original: gameswf::MovieDefImpl::createInstance
 // ----------------------------------------------------------------------------
-gameswf::Root::Self * gameswf::MovieDefImpl::createInstance(gameswf::MovieDefImpl::Self *self)
+void * gameswf::MovieDefImpl::createInstance(gameswf::MovieDefImpl::Self *self)
 {
   return gameswf::MovieDefImpl::createRoot(self);
 }
@@ -378,8 +378,9 @@ gameswf::RefCounted::Self * gameswf::MovieDefImpl::addBitmapInfo(gameswf::MovieD
 // Function: gameswf::MovieDefImpl::addExecuteTag  (binary VA: 0x10aa8b0)
 // Original: gameswf::MovieDefImpl::addExecuteTag
 // ----------------------------------------------------------------------------
-uint32_t * gameswf::MovieDefImpl::addExecuteTag(gameswf::MovieDefImpl::Self *self, gameswf::ExecuteTag::Self *a2)
+uint32_t * gameswf::MovieDefImpl::addExecuteTag(gameswf::MovieDefImpl::Self *self, void * g4p_a2)
 {
+  gameswf::ExecuteTag::Self * a2 = reinterpret_cast<gameswf::ExecuteTag::Self *>(g4p_a2);
   int v2;
   int v3;
   int v4;
@@ -571,8 +572,9 @@ gameswf::RefCounted::Self * gameswf::MovieDefImpl::getCurrentLabels(gameswf::Mov
 // Function: gameswf::MovieDefImpl::addInitAction  (binary VA: 0x10aac20)
 // Original: gameswf::MovieDefImpl::addInitAction
 // ----------------------------------------------------------------------------
-uint32_t * gameswf::MovieDefImpl::addInitAction(gameswf::MovieDefImpl::Self *self, int a2, gameswf::ExecuteTag::Self *a3)
+uint32_t * gameswf::MovieDefImpl::addInitAction(gameswf::MovieDefImpl::Self *self, int a2, void * g4p_a3)
 {
+  gameswf::ExecuteTag::Self * a3 = reinterpret_cast<gameswf::ExecuteTag::Self *>(g4p_a3);
   int v3;
   int v4;
   int v5;
@@ -1260,8 +1262,9 @@ LABEL_20:
 // Function: gameswf::MovieDefImpl::instanciateClass  (binary VA: 0x10ab970)
 // Original: gameswf::MovieDefImpl::instanciateClass
 // ----------------------------------------------------------------------------
-void gameswf::MovieDefImpl::instanciateClass(gameswf::MovieDefImpl::Self *self, gameswf::Character::Self *a2)
+void gameswf::MovieDefImpl::instanciateClass(gameswf::MovieDefImpl::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   int v2;
   int v3;
   int v4;
@@ -1407,7 +1410,7 @@ pthread_mutex_t * gameswf::MovieDefImpl::Construct(pthread_mutex_t **a1, gameswf
   pthread_mutex_t *result;
   gameswf::Self *v11;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)a1);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)a1);
   *a1 = (pthread_mutex_t *)((uint32_t)(uintptr_t)&off_208E728);
   a1[3] = nullptr;
   a1[4] = nullptr;

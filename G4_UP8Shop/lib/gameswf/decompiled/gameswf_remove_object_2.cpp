@@ -6,8 +6,9 @@
 // Function: gameswf::remove_object_2::execute  (binary VA: 0x10a41b0)
 // Original: gameswf::remove_object_2::execute
 // ----------------------------------------------------------------------------
-int gameswf::remove_object_2::execute(gameswf::remove_object_2::Self *self, gameswf::Character::Self *a2)
+int gameswf::remove_object_2::execute(gameswf::remove_object_2::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return G4_VCALL<int>(a2, 204, *((uint32_t *)self + 1), *((uint32_t *)self + 2));
 }
 
@@ -15,8 +16,9 @@ int gameswf::remove_object_2::execute(gameswf::remove_object_2::Self *self, game
 // Function: gameswf::remove_object_2::executeState  (binary VA: 0x10a41e0)
 // Original: gameswf::remove_object_2::executeState
 // ----------------------------------------------------------------------------
-int gameswf::remove_object_2::executeState(gameswf::remove_object_2::Self *self, gameswf::Character::Self *a2)
+int gameswf::remove_object_2::executeState(gameswf::remove_object_2::Self *self, void * g4p_a2)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   return G4_VCALL<int>(self, 8, a2);
 }
 
@@ -52,8 +54,9 @@ void gameswf::remove_object_2::Destroy_ea10a4280(gameswf::remove_object_2::Self 
 // Function: gameswf::remove_object_2::executeStateReverse  (binary VA: 0x10a4300)
 // Original: gameswf::remove_object_2::executeStateReverse
 // ----------------------------------------------------------------------------
-int gameswf::remove_object_2::executeStateReverse(gameswf::remove_object_2::Self *self, gameswf::Character::Self *a2, char *a3)
+int gameswf::remove_object_2::executeStateReverse(gameswf::remove_object_2::Self *self, void * g4p_a2, char *a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   int v3;
 
   v3 = G4_VCALL<int>(a2, 168, a3, *((uint32_t *)self + 1), *((uint32_t *)self + 2));

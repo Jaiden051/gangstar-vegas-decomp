@@ -2284,8 +2284,9 @@ void gameswf::RenderHandler::endDisplayCallback()
 // Function: gameswf::RenderHandler::pushTransform  (binary VA: 0x10c3760)
 // Original: gameswf::RenderHandler::pushTransform
 // ----------------------------------------------------------------------------
-char * gameswf::RenderHandler::pushTransform(gameswf::RenderHandler::Self *self, const gameswf::Transform::Self *a2, gameswf::Character::Self *a3)
+char * gameswf::RenderHandler::pushTransform(gameswf::RenderHandler::Self *self, const gameswf::Transform::Self *a2, void * g4p_a3)
 {
+  gameswf::Character::Self * a3 = reinterpret_cast<gameswf::Character::Self *>(g4p_a3);
   int v3;
   int v4;
   int v5;

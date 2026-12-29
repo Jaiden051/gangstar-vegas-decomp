@@ -11,8 +11,9 @@ extern "C" void g4r_10eb2a0(void);
 // Function: gameswf::SpriteDefinition::createCharacterInstance  (binary VA: 0x10a1950)
 // Original: gameswf::SpriteDefinition::createCharacterInstance
 // ----------------------------------------------------------------------------
-int gameswf::SpriteDefinition::createCharacterInstance(gameswf::SpriteDefinition::Self *self, gameswf::Character::Self *a2, int a3)
+int gameswf::SpriteDefinition::createCharacterInstance(gameswf::SpriteDefinition::Self *self, void * g4p_a2, int a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Character::Self *v3;
   gameswf::Player::Self *v4;
   gameswf::Self *v5;
@@ -185,10 +186,10 @@ void gameswf::SpriteDefinition::Destroy_ea10eafa0(gameswf::SpriteDefinition::Sel
 // ============================================================================
 // Address:   0x10eafe0 (size: 697 bytes)
 // Symbol:    _ZN7gameswf16SpriteDefinitionC1EPNS_6PlayerEPNS_18MovieDefinitionSubE
-// Demangled: gameswf::SpriteDefinition::SpriteDefinition(gameswf::Player *,gameswf::MovieDefinitionSub *)
+// Demangled: gameswf::SpriteDefinition::ConstructLegacy(gameswf::Player *,gameswf::MovieDefinitionSub *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf16SpriteDefinitionC2EPNS_6PlayerEPNS_18MovieDefinitionSubE'
-void (**gameswf::SpriteDefinition::SpriteDefinition(
+void (**gameswf::SpriteDefinition::ConstructLegacy(
         pthread_mutex_t **self,
         gameswf::Player::Self *a2,
         gameswf::MovieDefinitionSub::Self *a3))(gameswf::SpriteDefinition::Self * self)
@@ -207,7 +208,7 @@ void (**gameswf::SpriteDefinition::SpriteDefinition(
   uint32_t *v15;
   glf::Mutex::Self *v16;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (pthread_mutex_t *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;
@@ -256,7 +257,7 @@ void (**gameswf::SpriteDefinition::SpriteDefinition(
   {
     *(self + 14) = (pthread_mutex_t *)((char *)*(self + 14) + 1);
     *(self + 13) = (pthread_mutex_t *)(&dword_0 + 1);
-    if ( (uint8_t)gameswf::MovieDefinitionSub::isMultiThread() != 0 )
+    if ( (uint8_t)reinterpret_cast<gameswf::MovieDefinitionSub *>(self)->gameswf::MovieDefinitionSub::isMultiThread() != 0 )
       glf::Condition::Signal((glf::Condition::Self *)(self + 16));
     v7 = (int)(uintptr_t)(*(self + 19));
     if ( v7 == 0 )
@@ -348,7 +349,7 @@ bool gameswf::SpriteDefinition::is(gameswf::SpriteDefinition::Self *self, int a2
 // Function: gameswf::SpriteDefinition::getWidthPixels  (binary VA: 0x10eb510)
 // Original: gameswf::SpriteDefinition::getWidthPixels
 // ----------------------------------------------------------------------------
-long double gameswf::SpriteDefinition::getWidthPixels()
+double gameswf::SpriteDefinition::getWidthPixels()
 {
   return 1.0;
 }
@@ -357,7 +358,7 @@ long double gameswf::SpriteDefinition::getWidthPixels()
 // Function: gameswf::SpriteDefinition::getHeightPixels  (binary VA: 0x10eb520)
 // Original: gameswf::SpriteDefinition::getHeightPixels
 // ----------------------------------------------------------------------------
-long double gameswf::SpriteDefinition::getHeightPixels()
+double gameswf::SpriteDefinition::getHeightPixels()
 {
   return 1.0;
 }
@@ -819,8 +820,9 @@ int gameswf::SpriteDefinition::getLabeledFrame(gameswf::SpriteDefinition::Self *
 // Function: gameswf::SpriteDefinition::addExecuteTag  (binary VA: 0x10ebb00)
 // Original: gameswf::SpriteDefinition::addExecuteTag
 // ----------------------------------------------------------------------------
-uint32_t * gameswf::SpriteDefinition::addExecuteTag(gameswf::SpriteDefinition::Self *self, gameswf::ExecuteTag::Self *a2)
+uint32_t * gameswf::SpriteDefinition::addExecuteTag(gameswf::SpriteDefinition::Self *self, void * g4p_a2)
 {
+  gameswf::ExecuteTag::Self * a2 = reinterpret_cast<gameswf::ExecuteTag::Self *>(g4p_a2);
   int v2;
   int v3;
   int v4;

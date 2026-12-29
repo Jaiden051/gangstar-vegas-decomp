@@ -291,7 +291,7 @@ int gameswf::ASSound::ctor(int a1)
     }
   }
   v4 = opNew(0x38u);
-  gameswf::ASObject::ASObject((gameswf::ASObject::Self *)v4, v2);
+  gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v4, v2);
   *(uint32_t *)(v4 + 40) = -1;
   *(uint32_t *)v4 = ((uint32_t)(uintptr_t)&off_2090188);
   *(uint8_t *)(v4 + 44) = 0;

@@ -48,7 +48,7 @@ gameswf::LineStyle::Self * gameswf::LineStyle::Construct(gameswf::LineStyle::Sel
   *((uint8_t *)self + 9) = -1;
   *((uint8_t *)self + 10) = -1;
   *((uint8_t *)self + 11) = -1;
-  result = (gameswf::LineStyle::Self *)(uintptr_t)(gameswf::FillStyle::FillStyle((gameswf::LineStyle::Self *)((char *)self + 12)));
+  result = (gameswf::LineStyle::Self *)(uintptr_t)(gameswf::FillStyle::ConstructLegacy((gameswf::LineStyle::Self *)((char *)self + 12)));
   *((uint8_t *)self + 96) = 0;
   *((uint8_t *)self + 97) = 0;
   *((uint8_t *)self + 98) = 0;

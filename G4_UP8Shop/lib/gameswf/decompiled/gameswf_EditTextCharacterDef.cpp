@@ -62,8 +62,9 @@ void gameswf::EditTextCharacterDef::Destroy_ea10f9b30(gameswf::EditTextCharacter
 // Function: gameswf::EditTextCharacterDef::createCharacterInstance  (binary VA: 0x10fc500)
 // Original: gameswf::EditTextCharacterDef::createCharacterInstance
 // ----------------------------------------------------------------------------
-gameswf::EditTextCharacter::Self * gameswf::EditTextCharacterDef::createCharacterInstance(gameswf::EditTextCharacterDef::Self *self, gameswf::Character::Self *a2, char *a3)
+void * gameswf::EditTextCharacterDef::createCharacterInstance(gameswf::EditTextCharacterDef::Self *self, void * g4p_a2, char *a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
   int v7;
@@ -113,7 +114,7 @@ gameswf::EditTextCharacterDef::Self * gameswf::EditTextCharacterDef::Construct(g
   gameswf::EditTextCharacterDef::Self *result;
   gameswf::Self *v12;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;
@@ -201,7 +202,7 @@ gameswf::EditTextCharacterDef::Self * gameswf::EditTextCharacterDef::Construct(g
   gameswf::EditTextCharacterDef::Self *result;
   gameswf::Self *v11;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;

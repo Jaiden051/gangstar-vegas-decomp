@@ -6,8 +6,9 @@
 // Function: gameswf::button_character_definition::createCharacterInstance  (binary VA: 0x1182630)
 // Original: gameswf::button_character_definition::createCharacterInstance
 // ----------------------------------------------------------------------------
-gameswf::button_character_instance::Self * gameswf::button_character_definition::createCharacterInstance(gameswf::button_character_definition::Self *self, gameswf::Character::Self *a2, unsigned int a3)
+void * gameswf::button_character_definition::createCharacterInstance(gameswf::button_character_definition::Self *self, void * g4p_a2, unsigned int a3)
 {
+  gameswf::Character::Self * a2 = reinterpret_cast<gameswf::Character::Self *>(g4p_a2);
   gameswf::Player::Self *v3;
   gameswf::Self *v4;
   gameswf::button_character_instance::Self *v5;
@@ -312,10 +313,10 @@ void gameswf::button_character_definition::Destroy_ea1182d60(gameswf::Self **sel
 // ============================================================================
 // Address:   0x1182ed0 (size: 253 bytes)
 // Symbol:    _ZN7gameswf27button_character_definitionC1EPNS_6PlayerE
-// Demangled: gameswf::button_character_definition::button_character_definition(gameswf::Player *)
+// Demangled: gameswf::button_character_definition::ConstructLegacy(gameswf::Player *)
 // ============================================================================
 // Alternative name is '_ZN7gameswf27button_character_definitionC2EPNS_6PlayerE'
-void (**gameswf::button_character_definition::button_character_definition(
+void (**gameswf::button_character_definition::ConstructLegacy(
         gameswf::Self **self,
         gameswf::Player::Self *a2))(gameswf::button_character_definition::Self * self)
 {
@@ -323,7 +324,7 @@ void (**gameswf::button_character_definition::button_character_definition(
   gameswf::Self *v3;
   gameswf::Self *v6;
 
-  gameswf::RefCounted::RefCounted((gameswf::RefCounted::Self *)self);
+  gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208E728);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;

@@ -816,7 +816,7 @@ int gameswf::ASTimer::Construct(gameswf::Self **a1, gameswf::ASValue::Self *a2, 
     }
   }
   v22 = v6;
-  gameswf::ASEventDispatcher::ASEventDispatcher((gameswf::ASEventDispatcher::Self *)a1, v8);
+  gameswf::ASEventDispatcher::ConstructLegacy((gameswf::ASEventDispatcher::Self *)a1, v8);
   v10 = *(double *)&a4;
   *((uint8_t *)a1 + 48) = 1;
   *a1 = (gameswf::Self *)((uint32_t)(uintptr_t)&off_2090308);
@@ -906,7 +906,7 @@ gameswf::ASTimer::Self * gameswf::ASTimer::Construct(gameswf::ASTimer::Self *sel
   float v4; // xmm0_4
   int Root;
 
-  gameswf::ASEventDispatcher::ASEventDispatcher(self, a2);
+  gameswf::ASEventDispatcher::ConstructLegacy(self, a2);
   v4 = a3;
   *((uint8_t *)self + 48) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2090308);

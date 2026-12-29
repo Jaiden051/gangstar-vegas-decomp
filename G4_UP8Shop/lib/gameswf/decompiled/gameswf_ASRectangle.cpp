@@ -522,7 +522,7 @@ gameswf::Self ** gameswf::ASRectangle::createClass(gameswf::ASRectangle::Self *s
 // ----------------------------------------------------------------------------
 gameswf::ASRectangle::Self * gameswf::ASRectangle::Construct(gameswf::ASRectangle::Self *self, gameswf::Player::Self *a2)
 {
-  gameswf::ASObject::ASObject(self, a2);
+  gameswf::ASObject::ConstructLegacy(self, a2);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2091548);
   *((uint32_t *)self + 11) = 0;
   *((uint32_t *)self + 10) = 0;
