@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Physics/PhysicsStates.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
@@ -17266,26 +17267,7 @@ int sub_69F960(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_69FA90(int a1, int *a2)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2052F68);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(a2);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 1065353216;
-  *(uint32_t *)(a1 + 56) = a1 + 48;
-  *(uint32_t *)(a1 + 60) = a1 + 48;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 76) = 0;
-  sub_6740F0(a2, a1);
+  PhysicsBody::ConstructBase(reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -18282,34 +18264,7 @@ int sub_6A0E80(int *a1, int *a2)
 // ============================================================================
 int (**sub_6A0EF0(int a1, int *a2))(int)
 {
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_2052F68);
-  *(uint32_t *)(a1 + 144) = (uint32_t)(uintptr_t)(a2);
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 1065353216;
-  *(uint32_t *)(a1 + 172) = a1 + 164;
-  *(uint32_t *)(a1 + 176) = a1 + 164;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 192) = 0;
-  sub_6740F0(a2, a1 + 116);
-  sub_6A0B90((int *)a1, (int *)((uint32_t)(uintptr_t)&off_204E6AC));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204E6EC);
-  *(uint32_t *)(a1 + 116) = ((uint32_t)(uintptr_t)&off_204E964);
-  *(uint32_t *)(a1 + 80) = ((uint32_t)(uintptr_t)&off_204E770);
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsHavokCharacterBody(a2);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_204E770));
 }
 // ----------------------------------------------------------------------------
@@ -20876,60 +20831,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 void sub_6AC370(int a1)
 {
-  int v1;
-  int v2;
-  void *v3;
-  uint32_t **v4;
-  uint32_t **v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2052F68);
-  v1 = *(uint32_t *)(a1 + 36);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 36));
-  v2 = *(uint32_t *)(a1 + 40);
-  *(uint32_t *)(a1 + 36) = 0;
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  v3 = *(void **)(a1 + 52);
-  *(uint32_t *)(a1 + 40) = 0;
-  g4_std::Rb_tree_PhysicsExplosionListener_3d8a6e::M_erase(
-    a1 + 44,
-    v3);
-  v4 = *(uint32_t ***)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v5 = *(uint32_t ***)(a1 + 4);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = *v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *(uint32_t ***)(a1 + 4);
-  }
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v5);
-  v7 = *(uint32_t **)(a1 + 20);
-  v8 = *(uint32_t **)(a1 + 16);
-  if ( v8 != v7 )
-  {
-    do
-    {
-      v9 = (uint32_t *)*v8++;
-      *v9 = 0;
-    }
-    while ( v7 != v8 );
-    v8 = *(uint32_t **)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v8);
-  if ( v8 != nullptr )
-    opDelete(v8);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
+  reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(a1))->PhysicsBody::~PhysicsBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -20947,15 +20849,7 @@ int sub_6AC440(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6AC450(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205374C);
-  a1[20] = (uint32_t)(uintptr_t)(&off_20538B0);
-  v1 = a1[1];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[1]);
-  a1[1] = 0;
-  sub_6AC370((int)(uintptr_t)(a1 + 20));
+  reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::~PhysicsCharacterBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -20995,7 +20889,7 @@ void sub_6AC520(int a1)
 // ----------------------------------------------------------------------------
 void sub_6AC540(void *a1)
 {
-  sub_6AC370((int)(uintptr_t)(a1));
+  reinterpret_cast<PhysicsBody *>(a1)->PhysicsBody::~PhysicsBody();
   opDelete(a1);
 }
 
@@ -21080,9 +20974,7 @@ int sub_6AC6C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6AC6D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205120C);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2051400);
-  sub_6AC370((int)(uintptr_t)(a1 + 1));
+  reinterpret_cast<PhysicsHavokRigidBody *>(a1)->PhysicsHavokRigidBody::~PhysicsHavokRigidBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -21279,41 +21171,7 @@ int sub_6AC9F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_6ACA00(int a1)
 {
-  hkpCharacterRigidBody::Self *v1;
-  hkpWorld::Self *v2;
-  int v3;
-  typedef char _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204E6EC);
-  *(uint32_t *)(a1 + 80) = ((uint32_t)(uintptr_t)&off_204E770);
-  v1 = *(hkpCharacterRigidBody::Self **)(a1 + 84);
-  *(uint32_t *)(a1 + 116) = ((uint32_t)(uintptr_t)&off_204E964);
-  if ( v1 != nullptr )
-  {
-    v2 = *(hkpWorld::Self **)(*(uint32_t *)(a1 + 144) + 180);
-    if ( *(uint32_t *)(hkpCharacterRigidBody::getRigidBody(v1) + 8) != 0 )
-    {
-      hkpWorld::lock(v2);
-      hkpWorld::removeEntity((hkpWorld::Self *)&v4, (hkpEntity::Self *)v2, (hkpWorld::Self *)hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)));
-      hkpWorld::unlock(v2);
-    }
-    sub_6B4810(*(uint32_t *)(a1 + 84));
-    *(uint32_t *)(a1 + 84) = 0;
-  }
-  *(uint32_t *)(a1 + 80) = (uint32_t)(uintptr_t)(&off_204E10C);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204E42C);
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_204E590);
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1 + 4));
-  *(uint32_t *)(a1 + 4) = 0;
-  sub_6AC370(a1 + 116);
+  reinterpret_cast<PhysicsHavokCharacterBody *>(static_cast<uintptr_t>(a1))->PhysicsHavokCharacterBody::~PhysicsHavokCharacterBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -21342,9 +21200,7 @@ int sub_6ACB30(char *a1)
 // ----------------------------------------------------------------------------
 void sub_6ACB40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205120C);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2051400);
-  sub_6AC370((int)(uintptr_t)(a1 + 1));
+  reinterpret_cast<PhysicsHavokRigidBody *>(a1)->PhysicsHavokRigidBody::~PhysicsHavokRigidBody();
   opDelete(a1);
 }
 
@@ -21385,15 +21241,7 @@ int sub_6ACC00(char *a1)
 // ----------------------------------------------------------------------------
 void sub_6ACC10(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205374C);
-  a1[20] = (uint32_t)(uintptr_t)(&off_20538B0);
-  v1 = a1[1];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[1]);
-  a1[1] = 0;
-  sub_6AC370((int)(uintptr_t)(a1 + 20));
+  reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::~PhysicsCharacterBody();
   opDelete(a1);
 }
 
@@ -21647,41 +21495,9 @@ int sub_6AD0C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6AD0D0(int a1)
 {
-  hkpCharacterRigidBody::Self *v1;
-  hkpWorld::Self *v2;
-  int v3;
-  int address;
-  uint8_t v6[13];
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204E6EC);
-  *(uint32_t *)(a1 + 80) = ((uint32_t)(uintptr_t)&off_204E770);
-  v1 = *(hkpCharacterRigidBody::Self **)(a1 + 84);
-  *(uint32_t *)(a1 + 116) = ((uint32_t)(uintptr_t)&off_204E964);
-  if ( v1 != nullptr )
-  {
-    v2 = *(hkpWorld::Self **)(*(uint32_t *)(a1 + 144) + 180);
-    if ( *(uint32_t *)(hkpCharacterRigidBody::getRigidBody(v1) + 8) != 0 )
-    {
-      hkpWorld::lock(v2);
-      hkpWorld::removeEntity((hkpWorld::Self *)v6, (hkpEntity::Self *)v2, (hkpWorld::Self *)hkpCharacterRigidBody::getRigidBody(*(hkpCharacterRigidBody::Self **)(a1 + 84)));
-      hkpWorld::unlock(v2);
-    }
-    sub_6B4810(*(uint32_t *)(a1 + 84));
-    *(uint32_t *)(a1 + 84) = 0;
-  }
-  *(uint32_t *)(a1 + 80) = (uint32_t)(uintptr_t)(&off_204E10C);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204E42C);
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_204E590);
-  v3 = *(uint32_t *)(a1 + 4);
-  if ( v3 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1 + 4));
-  *(uint32_t *)(a1 + 4) = 0;
-  sub_6AC370(a1 + 116);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           208);
+  reinterpret_cast<PhysicsHavokCharacterBody *>(static_cast<uintptr_t>(a1))->PhysicsHavokCharacterBody::~PhysicsHavokCharacterBody();
+  PhysicsHavokCharacterBody::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

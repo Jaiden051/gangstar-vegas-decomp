@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreSubManagers.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsStates.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
 
@@ -2332,37 +2333,7 @@ int sub_6BD0C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6BD0D0(int *a1)
 {
-  int v1;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-
-  v1 = a1[1];
-  *a1 = (int)((uint32_t)(uintptr_t)&off_205750C);
-  a1[2] = (int)((uint32_t)(uintptr_t)&off_205770C);
-  if ( v1 != 0 )
-  {
-    sub_684850((int)(uintptr_t)(a1), 0);
-    *(uint32_t *)(a1[1] + 12) = 0;
-    v2 = a1[1];
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(v2, 16);
-    }
-    a1[1] = 0;
-  }
-  sub_690AE0(a1, (int *)((uint32_t)(uintptr_t)&off_20574DC));
-  sub_6AC370((int)(uintptr_t)(a1 + 2));
+  reinterpret_cast<PhysicsHavokBody *>(a1)->PhysicsHavokBody::~PhysicsHavokBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -2380,43 +2351,9 @@ int sub_6BD190(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6BD1A0(int *a1)
 {
-  int v1;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-  int address;
-
-  v1 = a1[1];
-  *a1 = (int)((uint32_t)(uintptr_t)&off_205750C);
-  a1[2] = (int)((uint32_t)(uintptr_t)&off_205770C);
-  if ( v1 != 0 )
-  {
-    sub_684850((int)(uintptr_t)(a1), 0);
-    *(uint32_t *)(a1[1] + 12) = 0;
-    v2 = a1[1];
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(v2, 16);
-    }
-    a1[1] = 0;
-  }
-  sub_690AE0(a1, (int *)((uint32_t)(uintptr_t)&off_20574DC));
-  sub_6AC370((int)(uintptr_t)(a1 + 2));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, int *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           88);
+  reinterpret_cast<PhysicsHavokBody *>(a1)->PhysicsHavokBody::~PhysicsHavokBody();
+  PhysicsHavokBody::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6526,11 +6463,7 @@ int sub_6CB1E0(int *a1, int *a2)
 // ============================================================================
 int (**sub_6CB240(int *a1, int *a2))(int)
 {
-  sub_69FA90((int)(uintptr_t)(a1 + 2), a2);
-  sub_690A00(a1, (int *)((uint32_t)(uintptr_t)&off_20574DC));
-  *a1 = (int)((uint32_t)(uintptr_t)&off_205750C);
-  a1[1] = 0;
-  a1[2] = (int)((uint32_t)(uintptr_t)&off_205770C);
+  new (a1) PhysicsHavokBody(a2);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205770C));
 }
 // ----------------------------------------------------------------------------
