@@ -15784,7 +15784,7 @@ namespace boost {
         template <typename... A> static inline int start_op(A... a) { return g4_recovered_call<int, 7>(&g4r_127e820, a...); }
         template <typename... A> static inline int allocate_descriptor_state(A... a) { return g4_recovered_call<int, 1>(&g4r_1284560, a...); }
       } // namespace epoll_reactor
-      namespace reactive_socket_connect_op_base { inline int do_perform(...) { return 0; } }
+      namespace reactive_socket_connect_op_base { int do_perform(uint32_t *a1); }
       namespace reactive_socket_recv_op_asio_mutable_buffers_1_a_412998 {
         int do_complete(int a1, boost::asio::Self *a2);
       } // namespace reactive_socket_recv_op_asio_mutable_buffers_1_a_412998
@@ -64969,9 +64969,9 @@ char * sub_5AF930(char *result, char *a2);
 volatile int32_t ** sub_5AFA20(volatile int32_t **result, int a2);
 int * sub_5AFB20(int *result, int *a2, int *a3);
 unsigned int sub_5AFD80(int a1);
-uint32_t * sub_5B0060(int a1);
-uint32_t * sub_5B0120(int a1);
-uint32_t * sub_5B01E0(int a1);
+uint32_t * sub_5B0060(int a1, int a2);
+uint32_t * sub_5B0120(int a1, int a2);
+uint32_t * sub_5B01E0(int a1, int a2);
 uint32_t * sub_5B02A0(uint32_t *a1, int a2);
 bool sub_5B0310(int a1);
 int sub_5B0340(uint32_t *a1);
@@ -94534,7 +94534,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int BIO_dump_indent(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BIO_dump_indent(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int * BIO_find_type(A1 a1, A2 a2) { return ::BIO_find_type(g4_arg_cast<int **>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int BIO_pop(A1 a1) { return ::BIO_pop(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline int BIO_printf(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BIO_printf(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char *>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int BN_GENCB_call(A1 a1, A2 a2, A3 a3) { return ::BN_GENCB_call(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline bool BN_GF2m_mod_div(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::BN_GF2m_mod_div(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline int BN_GF2m_mod_solve_quad_arr(A1 a1, A2 a2, A3 a3, A4 a4) { return ::BN_GF2m_mod_solve_quad_arr(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int *>(a4)); }

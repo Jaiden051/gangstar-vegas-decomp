@@ -5269,7 +5269,7 @@ int ssl3_send_cert_status(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: SSL_library_init  (binary VA: 0x12f1f10)
+// Function: SSL_library_init  (binary VA: 0x12f2cc0)
 // Original: SSL_library_init
 // ----------------------------------------------------------------------------
 int SSL_library_init()
@@ -14971,7 +14971,7 @@ LABEL_13:
 }
 
 // ----------------------------------------------------------------------------
-// Function: ERR_load_SSL_strings  (binary VA: 0x130b090)
+// Function: ERR_load_SSL_strings  (binary VA: 0x130baa0)
 // Original: ERR_load_SSL_strings
 // ----------------------------------------------------------------------------
 int ERR_load_SSL_strings()
@@ -18223,7 +18223,7 @@ int CRYPTO_mem_leaks(int a1)
     v4 = 0;
     if ( dword_2140578 != 0 && (lh_doall_arg(dword_2140578, sub_19844F0, &v3), v4 != 0) )
     {
-      BIO_printf(a1, "%ld bytes leaked in %d chunks\n", v5, v4);
+      BIO_printf(0, 0, a1, (char *)"%ld bytes leaked in %d chunks\n", v5, v4);
     }
     else
     {

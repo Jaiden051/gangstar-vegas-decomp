@@ -19835,7 +19835,7 @@ LABEL_7:
 // Symbol:    _ZN5boost4asio6detail31reactive_socket_connect_op_base10do_performEPNS1_10reactor_opE
 // Demangled: boost::asio::detail::reactive_socket_connect_op_base::do_perform(boost::asio::detail::reactor_op *)
 // ============================================================================
-static int g4_reactive_socket_connect_op_base_do_perform_127c530(uint32_t *a1)
+int boost::asio::detail::reactive_socket_connect_op_base::do_perform(uint32_t *a1)
 {
   int v1;
   int v2;
@@ -22492,7 +22492,7 @@ LABEL_8:
   v23 = v7;
   lock[4] = (uint32_t)(uintptr_t)(sub_18F81E0());
   lock[5] = 0;
-  lock[6] = (uint32_t)(uintptr_t)(g4_reactive_socket_connect_op_base_do_perform_127c530);
+  lock[6] = (uint32_t)(uintptr_t)(boost::asio::detail::reactive_socket_connect_op_base::do_perform);
   lock[8] = 0;
   lock[7] = v23;
   v8 = *(uint32_t *)a4;

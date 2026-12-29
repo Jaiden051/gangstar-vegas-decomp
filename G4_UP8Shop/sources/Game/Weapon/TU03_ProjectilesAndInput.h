@@ -304,11 +304,11 @@
 // [0x5afd80] (726 bytes) sub_5AFD80
 // unsigned int sub_5AFD80(int a1);
 // [0x5b0060] (185 bytes) sub_5B0060
-// uint32_t *sub_5B0060(int a1);
+// uint32_t *sub_5B0060(int a1, int a2);
 // [0x5b0120] (185 bytes) sub_5B0120
-// uint32_t *sub_5B0120(int a1);
+// uint32_t *sub_5B0120(int a1, int a2);
 // [0x5b01e0] (185 bytes) sub_5B01E0
-// uint32_t *sub_5B01E0(int a1);
+// uint32_t *sub_5B01E0(int a1, int a2);
 // [0x5b02a0] (111 bytes) sub_5B02A0
 // uint32_t *sub_5B02A0(uint32_t *a1, int a2);
 // [0x5b0310] (39 bytes) sub_5B0310
