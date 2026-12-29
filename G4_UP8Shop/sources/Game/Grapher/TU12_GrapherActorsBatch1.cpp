@@ -3,6 +3,7 @@
 #include "Game/HUD/EndCallButton.h"
 #include "Game/HUD/AnalogStick.h"
 #include "Game/HUD/CHudManager.h"
+#include "Game/HUD/HudGameplayWidgets.h"
 #include "TU12_GrapherActorsBatch1.h"
 
 #include <cstring>
@@ -184,14 +185,8 @@ int sub_81E920(int a1)
 // ----------------------------------------------------------------------------
 int sub_81E930(int a1, int a2)
 {
-  int result;
-  int v3;
-
-  result = a1;
-  v3 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-  if ( v3 != 0 )
-    return G4_VCALL<int>(v3, 40, "visible", 0, a1 + 24, *(uint32_t *)(*(uint32_t *)(a1 + 64) + 8 * a2 + 4));
-  return result;
+  reinterpret_cast<FollowersHUD *>(static_cast<uintptr_t>(a1))->FollowersHUD::OnDetachObject(a2); // G4_PTR32
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -481,9 +476,8 @@ int ActorGameWorldRace::Destroy_ea81ee20(grapher::ActorBase::Self *a1)
 // ============================================================================
 int (**sub_81EE90(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C348);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C3B4);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<RepairKit *>(a1)->RepairKit::~RepairKit();
+  return nullptr;
 }
 
 
@@ -494,9 +488,8 @@ int (**sub_81EE90(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_81EEC0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C2C8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C334);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<HealthPack *>(a1)->HealthPack::~HealthPack();
+  return nullptr;
 }
 
 
@@ -507,9 +500,8 @@ int (**sub_81EEC0(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_81EEF0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C248);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C2B4);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<FollowersHUD *>(a1)->FollowersHUD::~FollowersHUD();
+  return nullptr;
 }
 
 
@@ -532,9 +524,8 @@ int (**sub_81EF20(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_81EF50(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205BFA8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C014);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<ArmorPack *>(a1)->ArmorPack::~ArmorPack();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_81EF80  (binary VA: 0x81ef80)
@@ -572,52 +563,8 @@ int sub_81F080(int a1)
 // ============================================================================
 int (**sub_81F1D0(uint32_t *a1))(int)
 {
-  int v1;
-  void (***v2)(uint32_t);
-  void (**v3)(uint32_t);
-  void (***v4)(uint32_t);
-  void (**v5)(uint32_t);
-  void (***v7)(uint32_t);
-  void (***v8)(uint32_t);
-  void (***v9)(uint32_t);
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205C0A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C114);
-  v1 = a1[26];
-  v9 = (void (***)(uint32_t))a1[27];
-  if ( (void (***)(uint32_t))v1 == v9 )
-  {
-    a1[27] = v1;
-  }
-  else
-  {
-    v2 = (void (***)(uint32_t))a1[26];
-    do
-    {
-      v3 = *v2;
-      v7 = v2;
-      v2 += 6;
-      (*v3)((uint32_t)(uintptr_t)(v7));
-    }
-    while ( v9 != v2 );
-    v4 = (void (***)(uint32_t))a1[26];
-    a1[27] = v1;
-    if ( (void (***)(uint32_t))v1 != v4 )
-    {
-      do
-      {
-        v5 = *v4;
-        v8 = v4;
-        v4 += 6;
-        (*v5)((uint32_t)(uintptr_t)(v8));
-      }
-      while ( (void (***)(uint32_t))v1 != v4 );
-      v1 = a1[26];
-    }
-  }
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<DirectionIndicator *>(a1)->DirectionIndicator::~DirectionIndicator();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_81F260  (binary VA: 0x81f260)
@@ -634,9 +581,8 @@ int sub_81F260(int a1)
 // ----------------------------------------------------------------------------
 int sub_81F390(uint32_t *a1)
 {
-  if ( (a1[2] & 3) == 3 )
-    sub_7FF990((int)(uintptr_t)(a1), 0);
-  return sub_7F6A40(a1);
+  reinterpret_cast<AttackButton *>(a1)->AttackButton::OnProcessTouchRelease(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -657,9 +603,8 @@ int sub_81F3F0(uint32_t *a1, int a2)
 // ============================================================================
 int (**sub_81F520(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C028);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C094);
-  return (int (**)(int))(uintptr_t)(sub_80DFF0(a1));
+  reinterpret_cast<AttackButton *>(a1)->AttackButton::~AttackButton();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_81F550  (binary VA: 0x81f550)
@@ -1280,10 +1225,9 @@ void sub_820AB0_ea820ab0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_820AF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205BFA8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C014);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<ArmorPack *>(a1);
+  self->ArmorPack::~ArmorPack();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1302,10 +1246,9 @@ void sub_820B40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_820B90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C248);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C2B4);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<FollowersHUD *>(a1);
+  self->FollowersHUD::~FollowersHUD();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1314,10 +1257,9 @@ void sub_820B90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_820BE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C2C8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C334);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<HealthPack *>(a1);
+  self->HealthPack::~HealthPack();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1326,10 +1268,9 @@ void sub_820BE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_820C30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C348);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C3B4);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<RepairKit *>(a1);
+  self->RepairKit::~RepairKit();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1338,10 +1279,9 @@ void sub_820C30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_820C80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C028);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C094);
-  sub_80DFF0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<AttackButton *>(a1);
+  self->AttackButton::~AttackButton();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1870,49 +1810,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void sub_8221D0(int a1)
 {
-  int *v1;
-  int *v2;
-  int v3;
-  char *v4;
-  uint32_t *v5;
-
-  if ( *(int *)(a1 + 104) <= 0 )
-  {
-    if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-    {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-    }
-    v2 = nullptr;
-    if ( byte_20D34C4 == 0 )
-      v2 = (int *)(&dword_20D34C0);
-    v3 = sub_5B5830(v2, 8);
-    v4 = *(char **)(dword_20D92F0 + 32);
-    if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-    {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-      __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-    }
-    v5 = nullptr;
-    if ( byte_20D2D64 == 0 )
-      v5 = (uint32_t *)(&unk_20D2D60);
-    sub_7A08C0(v5, v4, 1, v3, 8, -1);
-  }
-  else
-  {
-    if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-    {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-    }
-    v1 = nullptr;
-    if ( byte_20D34C4 == 0 )
-      v1 = (int *)(&dword_20D34C0);
-    sub_5B5CF0((unsigned int)(uintptr_t)(v1), 8);
-  }
+  reinterpret_cast<RepairKit *>(static_cast<uintptr_t>(a1))->RepairKit::OnProcessTouchRelease(0); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -5000,53 +4898,9 @@ int sub_829280_ea829280(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_829770(uint32_t *a1)
 {
-  int v1;
-  void (***v2)(void *);
-  void (**v3)(void *);
-  void (***v4)(void *);
-  void (**v5)(void *);
-  void (***v6)(void *);
-  void (***v7)(void *);
-  void (***v8)(void *);
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205C0A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C114);
-  v1 = a1[26];
-  v8 = (void (***)(void *))a1[27];
-  if ( (void (***)(void *))v1 == v8 )
-  {
-    a1[27] = v1;
-  }
-  else
-  {
-    v2 = (void (***)(void *))a1[26];
-    do
-    {
-      v3 = *v2;
-      v6 = v2;
-      v2 += 6;
-      (*v3)(v6);
-    }
-    while ( v8 != v2 );
-    v4 = (void (***)(void *))a1[26];
-    a1[27] = v1;
-    if ( (void (***)(void *))v1 != v4 )
-    {
-      do
-      {
-        v5 = *v4;
-        v7 = v4;
-        v4 += 6;
-        (*v5)(v7);
-      }
-      while ( (void (***)(void *))v1 != v4 );
-      v1 = a1[26];
-    }
-  }
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<DirectionIndicator *>(a1);
+  self->DirectionIndicator::~DirectionIndicator();
+  opDelete(self);
 }
 
 
@@ -6478,10 +6332,7 @@ int sub_82BDF0(int *a1, int a2, int a3)
 // ============================================================================
 int (**sub_82BE80(uint32_t *a1, int a2, char *a3))(int)
 {
-  sub_7FC920((int)(uintptr_t)(a1), a2, a3, 1, nullptr, 1, (uint8_t *)&dword_0 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205BFA8);
-  a1[26] = -1;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C014);
+  new (a1) ArmorPack(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C014));
 }
 // ----------------------------------------------------------------------------
@@ -6620,10 +6471,8 @@ int (**sub_82C6E0(uint32_t *a1, int a2, char *a3))(int)
 // ----------------------------------------------------------------------------
 int sub_82C750(uint32_t *a1, int a2, char *a3)
 {
-  sub_7FC920((int)(uintptr_t)(a1), a2, a3, 0, nullptr, 0, (uint8_t *)&dword_0 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205C248);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C2B4);
-  return sub_801C50(a1[3], (int)(uintptr_t)(a1 + 6), 1u, 0);
+  new (a1) FollowersHUD(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  return 0;
 }
 
 
@@ -6635,10 +6484,7 @@ int sub_82C750(uint32_t *a1, int a2, char *a3)
 // ============================================================================
 int (**sub_82C7E0(uint32_t *a1, int a2, char *a3))(int)
 {
-  sub_7FC920((int)(uintptr_t)(a1), a2, a3, 1, nullptr, 1, (uint8_t *)&dword_0 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205C2C8);
-  a1[26] = -1;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C334);
+  new (a1) HealthPack(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C334));
 }
 
@@ -6650,10 +6496,7 @@ int (**sub_82C7E0(uint32_t *a1, int a2, char *a3))(int)
 // ============================================================================
 int (**sub_82C860(uint32_t *a1, int a2, char *a3))(int)
 {
-  sub_7FC920((int)(uintptr_t)(a1), a2, a3, 1, nullptr, 1, (uint8_t *)&dword_0 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205C348);
-  a1[26] = -1;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C3B4);
+  new (a1) RepairKit(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C3B4));
 }
 // ----------------------------------------------------------------------------
@@ -7090,9 +6933,8 @@ int sub_82D5A0(int a1, int a2, char a3)
 // ----------------------------------------------------------------------------
 int sub_82D5F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C128);
-  sub_5F76C0(a1 + 2, 0);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<DirectionIndicator::TargetInfo *>(a1)->DirectionIndicator::TargetInfo::~TargetInfo();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7101,22 +6943,7 @@ int sub_82D5F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_82D640(int a1, char *a2)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205C128);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint32_t *)(a1 + 8) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 8), 0);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 21) = 1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DirectionIndicator::TargetInfo(a2); // G4_PTR32
   return 0;
 }
 
@@ -7236,21 +7063,7 @@ void sub_82D9A0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void sub_82D9E0(uint32_t *a1, int a2)
 {
-  int v2;
-  int v3;
-
-  v2 = a1[26];
-  v3 = a1[27];
-  if ( v2 != v3 )
-  {
-    while ( *(uint32_t *)(v2 + 8) != 0 )
-    {
-      v2 += 24;
-      if ( v2 == v3 )
-        return;
-    }
-    sub_82D6C0((int)(uintptr_t)(a1), v2, *(uint32_t **)(a1[16] + 8 * a2));
-  }
+  reinterpret_cast<DirectionIndicator *>(a1)->DirectionIndicator::OnAttachObject(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -7483,48 +7296,8 @@ void sub_82E9F0(int a1)
 // ----------------------------------------------------------------------------
 int sub_82EF10(int *a1, int a2)
 {
-  int v2;
-  int result;
-  int i;
-  int v5;
-  int v6;
-  int v7;
-
-  v2 = a1[26];
-  v7 = a1[27];
-  result = -1431655765 * ((v7 - v2) >> 3);
-  if ( result != 0 )
-  {
-    if ( v2 != v7 )
-    {
-      for ( i = a1[26]; v7 != i; i += 24 )
-      {
-        while ( 1 )
-        {
-          v5 = *(uint32_t *)(i + 8);
-          if ( v5 == 0 || (int)sub_BDEDA0(v5 + 288) <= 0 )
-            break;
-          sub_82C060((int)(uintptr_t)(a1), a2, i);
-LABEL_5:
-          i += 24;
-          if ( v7 == i )
-            goto LABEL_10;
-        }
-        if ( *(uint8_t *)(i + 21) != 0 )
-          goto LABEL_5;
-        *(uint8_t *)(i + 21) = 1;
-        sub_5F76C0((uint32_t *)(i + 8), 0);
-        v6 = *(uint32_t *)(i + 4);
-        sub_801C50(a1[3], v6, 0, 0);
-      }
-    }
-LABEL_10:
-    result = 0;
-    if ( a1[30] + a2 < 101 )
-      result = a1[30] + a2;
-    a1[30] = result;
-  }
-  return result;
+  reinterpret_cast<DirectionIndicator *>(a1)->DirectionIndicator::update(a2);
+  return a1[30];
 }
 
 // ----------------------------------------------------------------------------
@@ -7533,10 +7306,9 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 void sub_82F020(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C128);
-  sub_5F76C0(a1 + 2, 0);
-  g4_std::string::Destroy(a1 + 1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<DirectionIndicator::TargetInfo *>(a1);
+  self->DirectionIndicator::TargetInfo::~TargetInfo();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -7948,27 +7720,9 @@ void sub_82F740(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_82F810(int *a1, int a2)
 {
-  int v2;
-  int result;
-
-  v2 = a1[26];
-  result = a1[27];
-  if ( v2 != result )
-  {
-    while ( a2 != *(uint32_t *)(v2 + 8) )
-    {
-      v2 += 24;
-      if ( v2 == result )
-        return result;
-    }
-    if ( *(uint8_t *)(v2 + 21) == 0 )
-    {
-      *(uint8_t *)(v2 + 21) = 1;
-      sub_5F76C0((uint32_t *)(v2 + 8), 0);
-      return sub_801C50(a1[3], *(uint32_t *)(v2 + 4), 0, 0);
-    }
-  }
-  return result;
+  reinterpret_cast<DirectionIndicator *>(a1)->DirectionIndicator::FreeTarget(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7977,113 +7731,8 @@ int sub_82F810(int *a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_82F8A0(uint32_t *a1, int a2, char *a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  bool v8;
-  uint32_t *result;
-  char *v10;
-  size_t v11;
-  typedef uint32_t *_g4_t_v12;
-  typedef uint8_t _g4_t_v13[5];
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef char _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef char _g4_t_s[60];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (39u + sizeof(_g4_t_v13)) > _g4_s1 ? (39u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v14)) > _g4_s2 ? (44u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v15)) > _g4_s3 ? (48u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v16)) > _g4_s4 ? (52u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v17)) > _g4_s5 ? (56u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v18)) > _g4_s6 ? (60u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (61u + sizeof(_g4_t_v19)) > _g4_s7 ? (61u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_s)) > _g4_s8 ? (64u + sizeof(_g4_t_s)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 39u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 61u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 64u);
-
-  sub_7FC920((int)(uintptr_t)(a1), a2, a3, 0, nullptr, 0, (uint8_t *)&dword_0 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205C0A8);
-  a1[26] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C114);
-  a1[27] = 0;
-  a1[28] = 0;
-  a1[29] = 1120403456;
-  a1[30] = 0;
-  v3 = 0;
-  sub_801C50(a1[3], (int)(uintptr_t)(a3), 1u, 0);
-  sprintf(s, "mc_objective_direction_%i", 0);
-  while ( 1 )
-  {
-    *(uint32_t *)&v13[1] = (uint32_t)(uintptr_t)(&off_205C128);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), s, (int)(uintptr_t)(v13));
-    v15 = 0;
-    sub_5F76C0(&v15, 0);
-    v7 = (uint32_t *)a1[27];
-    v8 = v7 == (uint32_t *)a1[28];
-    v16 = 0;
-    v17 = 0;
-    v18 = 0;
-    v19 = 1;
-    if ( v8 )
-    {
-      sub_82F0F0(a1 + 26, (int)(uintptr_t)(v7), (int)(uintptr_t)(&v13[1]));
-    }
-    else
-    {
-      v4 = 0;
-      if ( v7 != nullptr )
-      {
-        *v7 = (uint32_t)(uintptr_t)(&off_205C128);
-        v12 = v7;
-        g4_std::string::construct_copy(v7 + 1, &v14);
-        v12[2] = 0;
-        v5 = 0;
-        if ( v15 != 0 )
-          v5 = v15 + 12;
-        sub_5F76C0(v12 + 2, v5);
-        v12[3] = v16;
-        v12[4] = v17;
-        *((uint8_t *)v12 + 20) = v18;
-        *((uint8_t *)v12 + 21) = v19;
-        v4 = a1[27];
-      }
-      a1[27] = v4 + 24;
-    }
-    *(uint32_t *)&v13[1] = (uint32_t)(uintptr_t)(&off_205C128);
-    sub_5F76C0(&v15, 0);
-    g4_std::string::Destroy(&v14);
-    v6 = *(uint32_t *)(a1[3] + 4);
-    if ( v6 != 0 )
-      G4_VCALL<void>(v6, 40, "distanceDisplayed", 1065353216, s, 0);
-    if ( ++v3 == 20 )
-      break;
-    sprintf(s, "mc_objective_direction_%i", v3);
-  }
-  result = *(uint32_t **)(dword_20DDDC0 + 864);
-  if ( result != nullptr )
-  {
-    v10 = (char *)sub_AC5E50(result, 12784);
-    v11 = strlen(v10);
-    return (uint32_t *)g4_std_compat::string_assign((int)(uintptr_t)(&dword_20D66B0), v10, v11);
-  }
-  return result;
+  new (a1) DirectionIndicator(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -8128,27 +7777,8 @@ void sub_8313C0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_831460(int *a1, int a2)
 {
-  int v2;
-  int result;
-
-  v2 = a1[26];
-  result = a1[27];
-  if ( v2 != result )
-  {
-    while ( *(uint32_t *)(a1[16] + 8 * a2) != *(uint32_t *)(v2 + 8) )
-    {
-      v2 += 24;
-      if ( v2 == result )
-        return result;
-    }
-    if ( *(uint8_t *)(v2 + 21) == 0 )
-    {
-      *(uint8_t *)(v2 + 21) = 1;
-      sub_5F76C0((uint32_t *)(v2 + 8), 0);
-      return sub_801C50(a1[3], *(uint32_t *)(v2 + 4), 0, 0);
-    }
-  }
-  return result;
+  reinterpret_cast<DirectionIndicator *>(a1)->DirectionIndicator::OnDetachObject(a2);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
