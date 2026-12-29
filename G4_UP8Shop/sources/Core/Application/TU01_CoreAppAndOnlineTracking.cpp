@@ -1,4 +1,7 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
+#include "Game/CoreStates/StateMachine.h"
+
+#include <new>
 extern "C" void g4r_4f5af0(void);
 extern "C" void g4r_4f8ec0(void);
 extern "C" void g4r_501f20(void);
@@ -151,7 +154,7 @@ int sub_4EE360()
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EE460  (binary VA: 0x4ee460)
-// Original: sub_4EE460
+// Original: non-virtual thunk [-4] to StateMachine::getDrawingLayer() const
 // ----------------------------------------------------------------------------
 int sub_4EE460(int a1)
 {
@@ -160,7 +163,7 @@ int sub_4EE460(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EE470  (binary VA: 0x4ee470)
-// Original: sub_4EE470
+// Original: StateMachine::getDrawingLayer() const
 // ----------------------------------------------------------------------------
 int sub_4EE470()
 {
@@ -169,7 +172,7 @@ int sub_4EE470()
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EE480  (binary VA: 0x4ee480)
-// Original: sub_4EE480
+// Original: non-virtual thunk [-12] to StateMachine::sleep()
 // ----------------------------------------------------------------------------
 int sub_4EE480(int a1)
 {
@@ -178,27 +181,17 @@ int sub_4EE480(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EE490  (binary VA: 0x4ee490)
-// Original: sub_4EE490
+// Original: StateMachine::sleep()
 // ----------------------------------------------------------------------------
 int sub_4EE490(int a1)
 {
-  int i;
-  int v2;
-  int result;
-
-  for ( i = *(uint32_t *)(a1 + 28);
-        i != *(uint32_t *)(a1 + 24);
-        result = G4_VCALL<int>(v2, 40, a1) )
-  {
-    v2 = *(uint32_t *)(i - 4);
-    i -= 4;
-  }
-  return result;
+  reinterpret_cast<StateMachine *>(static_cast<uintptr_t>(a1))->StateMachine::sleep();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EE4D0  (binary VA: 0x4ee4d0)
-// Original: sub_4EE4D0
+// Original: non-virtual thunk [-12] to StateMachine::wakeup()
 // ----------------------------------------------------------------------------
 int sub_4EE4D0(int a1)
 {
@@ -207,21 +200,12 @@ int sub_4EE4D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EE4E0  (binary VA: 0x4ee4e0)
-// Original: sub_4EE4E0
+// Original: StateMachine::wakeup()
 // ----------------------------------------------------------------------------
 int sub_4EE4E0(int a1)
 {
-  int *i;
-  int v2;
-  int result;
-
-  for ( i = *(int **)(a1 + 24);
-        i != *(int **)(a1 + 28);
-        result = G4_VCALL<int>(v2, 44, a1) )
-  {
-    v2 = *i++;
-  }
-  return result;
+  reinterpret_cast<StateMachine *>(static_cast<uintptr_t>(a1))->StateMachine::wakeup();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -425,7 +409,7 @@ void sub_4EE9C0(glitch::core::IStatic3DTree::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EEA30  (binary VA: 0x4eea30)
-// Original: sub_4EEA30
+// Original: non-virtual thunk [-16] to StateMachine::~StateMachine() [D1]
 // ----------------------------------------------------------------------------
 int sub_4EEA30(int a1)
 {
@@ -434,7 +418,7 @@ int sub_4EEA30(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EEA40  (binary VA: 0x4eea40)
-// Original: sub_4EEA40
+// Original: non-virtual thunk [-12] to StateMachine::~StateMachine() [D1]
 // ----------------------------------------------------------------------------
 int sub_4EEA40(int a1)
 {
@@ -443,36 +427,20 @@ int sub_4EEA40(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EEA50  (binary VA: 0x4eea50)
-// Original: sub_4EEA50
+// Original: non-virtual thunk [-4] to StateMachine::~StateMachine() [D1]
 // ----------------------------------------------------------------------------
 int sub_4EEA50(int a1)
 {
   return sub_4EEA60(a1 - 4);
 }
 
-
-
-// ============================================================================
-// Address:   0x4eea60 (size: 108 bytes)
-// Symbol:    sub_4EEA60
-// Demangled: sub_4EEA60
-// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_4EEA60  (binary VA: 0x4eea60)
+// Original: StateMachine::~StateMachine() [D1]
+// ----------------------------------------------------------------------------
 int (**sub_4EEA60(int a1))(int)
 {
-  int v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048488);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_20484B0);
-  *(uint32_t *)(a1 + 16) = ((uint32_t)(uintptr_t)&off_20484E4);
-  v1 = *(uint32_t *)(a1 + 24);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20484CC);
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  *(uint8_t *)(a1 + 20) = 1;
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2048DC0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2048DA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<StateMachine *>(static_cast<uintptr_t>(a1))->StateMachine::~StateMachine();
   return (int (**)(int))(uintptr_t)(&off_2048D88);
 }
 // ----------------------------------------------------------------------------
@@ -841,45 +809,17 @@ int sub_4EEB30(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EF2D0  (binary VA: 0x4ef2d0)
-// Original: sub_4EF2D0
+// Original: StateMachine::update(int)
 // ----------------------------------------------------------------------------
 unsigned int sub_4EF2D0(uint32_t *a1, int a2)
 {
-  unsigned int result;
-  int v3;
-  unsigned int v4;
-  unsigned int v5;
-
-  a1[9] = a2;
-  result = a1[7];
-  v3 = a1[6];
-  if ( (result - v3) >> 2 != 0 )
-  {
-    v4 = 0;
-    v5 = 0;
-    if ( byte_20D186B != 0 || byte_20D1868 != 0 )
-    {
-      do
-      {
-        ++v5;
-        (*(void (**)(uint32_t, uint32_t *))(**(uint32_t **)(v3 + 4 * v4) + 28))(*(uint32_t *)(v3 + 4 * v4), a1);
-        v3 = a1[6];
-        v4 = v5;
-        result = ((int32_t)(a1[7] - v3)) >> 2;
-      }
-      while ( v5 < result );
-    }
-    else
-    {
-      return (*(int (**)(uint32_t, uint32_t *))(**(uint32_t **)(result - 4) + 28))(*(uint32_t *)(result - 4), a1);
-    }
-  }
-  return result;
+  reinterpret_cast<StateMachine *>(a1)->StateMachine::update(a2);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EF360  (binary VA: 0x4ef360)
-// Original: sub_4EF360
+// Original: non-virtual thunk [-4] to StateMachine::draw2d() const
 // ----------------------------------------------------------------------------
 int sub_4EF360(int a1)
 {
@@ -888,25 +828,17 @@ int sub_4EF360(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EF370  (binary VA: 0x4ef370)
-// Original: sub_4EF370
+// Original: StateMachine::draw2d() const
 // ----------------------------------------------------------------------------
 int sub_4EF370(int a1)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 28);
-  if ( (unsigned int)(result - *(uint32_t *)(a1 + 24)) >> 2 != 0 )
-  {
-    *(uint8_t *)(a1 + 44) = 1;
-    result = (*(int (**)(uint32_t, int))(**(uint32_t **)(result - 4) + 36))(*(uint32_t *)(result - 4), a1);
-    *(uint8_t *)(a1 + 44) = 0;
-  }
-  return result;
+  reinterpret_cast<const StateMachine *>(static_cast<uintptr_t>(a1))->StateMachine::draw2d();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EF3B0  (binary VA: 0x4ef3b0)
-// Original: sub_4EF3B0
+// Original: non-virtual thunk [-4] to StateMachine::draw() const
 // ----------------------------------------------------------------------------
 int sub_4EF3B0(int a1)
 {
@@ -915,20 +847,12 @@ int sub_4EF3B0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EF3C0  (binary VA: 0x4ef3c0)
-// Original: sub_4EF3C0
+// Original: StateMachine::draw() const
 // ----------------------------------------------------------------------------
 int sub_4EF3C0(int a1)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 28);
-  if ( (unsigned int)(result - *(uint32_t *)(a1 + 24)) >> 2 != 0 )
-  {
-    *(uint8_t *)(a1 + 44) = 1;
-    result = (*(int (**)(uint32_t, int))(**(uint32_t **)(result - 4) + 32))(*(uint32_t *)(result - 4), a1);
-    *(uint8_t *)(a1 + 44) = 0;
-  }
-  return result;
+  reinterpret_cast<const StateMachine *>(static_cast<uintptr_t>(a1))->StateMachine::draw();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1222,7 +1146,7 @@ size_t sub_4EFB10(int *a1, uint32_t *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EFC90  (binary VA: 0x4efc90)
-// Original: sub_4EFC90
+// Original: non-virtual thunk [-16] to StateMachine::~StateMachine() [D0]
 // ----------------------------------------------------------------------------
 int sub_4EFC90(int a1)
 {
@@ -1231,7 +1155,7 @@ int sub_4EFC90(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EFCA0  (binary VA: 0x4efca0)
-// Original: sub_4EFCA0
+// Original: non-virtual thunk [-12] to StateMachine::~StateMachine() [D0]
 // ----------------------------------------------------------------------------
 int sub_4EFCA0(int a1)
 {
@@ -1240,7 +1164,7 @@ int sub_4EFCA0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EFCB0  (binary VA: 0x4efcb0)
-// Original: sub_4EFCB0
+// Original: non-virtual thunk [-4] to StateMachine::~StateMachine() [D0]
 // ----------------------------------------------------------------------------
 int sub_4EFCB0(int a1)
 {
@@ -1249,24 +1173,11 @@ int sub_4EFCB0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_4EFCC0  (binary VA: 0x4efcc0)
-// Original: sub_4EFCC0
+// Original: StateMachine::~StateMachine() [D0]
 // ----------------------------------------------------------------------------
 void sub_4EFCC0(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2048488);
-  a1[1] = ((uint32_t)(uintptr_t)&off_20484B0);
-  a1[4] = ((uint32_t)(uintptr_t)&off_20484E4);
-  v1 = a1[6];
-  a1[3] = ((uint32_t)(uintptr_t)&off_20484CC);
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  *((uint8_t *)a1 + 20) = 1;
-  a1[4] = (uint32_t)(uintptr_t)(&off_2048CA0);
-  a1[3] = (uint32_t)(uintptr_t)(&off_2048DC0);
-  a1[1] = (uint32_t)(uintptr_t)(&off_2048DA0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<StateMachine *>(a1)->StateMachine::~StateMachine();
   opDelete(a1);
 }
 
@@ -25174,28 +25085,17 @@ void sub_51DAC0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DC30  (binary VA: 0x51dc30)
-// Original: sub_51DC30
+// Original: StateMachine::StateMachine()
 // ----------------------------------------------------------------------------
 int sub_51DC30(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048488);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_20484B0);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20484CC);
-  *(uint32_t *)(a1 + 16) = ((uint32_t)(uintptr_t)&off_20484E4);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint8_t *)(a1 + 44) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StateMachine();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: nullsub_6  (binary VA: 0x51dc98)
-// Original: nullsub_6
+// Original: StateMachine::_trace(const char *) const
 // ----------------------------------------------------------------------------
 void nullsub_6()
 {
@@ -25204,248 +25104,71 @@ void nullsub_6()
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DCA0  (binary VA: 0x51dca0)
-// Original: sub_51DCA0
+// Original: StateMachine::_pushState(StateBase *)
 // ----------------------------------------------------------------------------
 int sub_51DCA0(int *a1, int a2)
 {
-  int v2;
-  char *v3;
-  int v4;
-  unsigned int v5;
-  unsigned int v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  char *v10;
-  char *v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  int v15;
-  size_t v16;
-  char *v17;
-  char *v18;
-  uint32_t *v19;
-
-  v2 = a2;
-  v3 = (char *)a1[7];
-  if ( (unsigned int)(uintptr_t)(&v3[-a1[6]]) >> 2 != 0 && byte_20D1866 == 0 )
-  {
-    (*(void (**)(uint32_t, int *))(**((uint32_t **)v3 - 1) + 20))(*((uint32_t *)v3 - 1), a1);
-    v3 = (char *)a1[7];
-    v2 = a2;
-    if ( (char *)a1[8] != v3 )
-      goto LABEL_4;
-  }
-  else if ( (char *)a1[8] != v3 )
-  {
-LABEL_4:
-    v4 = 0;
-    if ( v3 != nullptr )
-    {
-      *(uint32_t *)v3 = v2;
-      v4 = a1[7];
-    }
-    v5 = v4 + 4;
-    a1[7] = v5;
-    return (*(int (**)(uint32_t, int *))(**(uint32_t **)(v5 - 4) + 12))(*(uint32_t *)(v5 - 4), a1);
-  }
-  v7 = (int)(uintptr_t)(&v3[-a1[6]]) >> 2;
-  v16 = 4;
-  if ( v7 != 0 )
-  {
-    v16 = 0xFFFFFFFC;
-    if ( v7 <= 2 * v7 )
-    {
-      v13 = 8 * v7;
-      if ( 2 * v7 > 0x3FFFFFFF )
-        v13 = -4;
-      v16 = v13;
-    }
-  }
-  v14 = v2;
-  v15 = (int)(uintptr_t)(&v3[-a1[6]]) >> 2;
-  v8 = (uint32_t *)sub_4EB830(v16);
-  v5 = (unsigned int)(uintptr_t)(v8 + 1);
-  v19 = v8;
-  v9 = &v8[v15];
-  if ( v9 != nullptr )
-    *v9 = v14;
-  v10 = (char *)a1[6];
-  v17 = v10;
-  if ( v10 != v3 )
-  {
-    do
-    {
-      if ( v8 != nullptr )
-        *v8 = *(uint32_t *)v10;
-      v10 += 4;
-      ++v8;
-    }
-    while ( v10 != v3 );
-    v5 = (unsigned int)(uintptr_t)(&v19[((unsigned int)(v3 - (v17 + 4)) >> 2) + 2]);
-  }
-  v18 = (char *)a1[7];
-  if ( v18 != v3 )
-  {
-    v11 = v3;
-    v12 = (uint32_t *)v5;
-    do
-    {
-      if ( v12 != nullptr )
-        *v12 = *(uint32_t *)v11;
-      v11 += 4;
-      ++v12;
-    }
-    while ( v18 != v11 );
-    v5 += 4 * ((unsigned int)(v18 - (v3 + 4)) >> 2) + 4;
-  }
-  if ( a1[6] != 0 )
-    sub_4EB870(a1[6]);
-  a1[7] = v5;
-  a1[6] = (int)(uintptr_t)(v19);
-  a1[8] = (int)(uintptr_t)(v19) + v16;
-  return (*(int (**)(uint32_t, int *))(**(uint32_t **)(v5 - 4) + 12))(*(uint32_t *)(v5 - 4), a1);
+  reinterpret_cast<StateMachine *>(a1)->_pushState(
+      reinterpret_cast<StateBase *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DE60  (binary VA: 0x51de60)
-// Original: sub_51DE60
+// Original: StateMachine::_switchState(StateBase *)
 // ----------------------------------------------------------------------------
 int sub_51DE60(int *a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  unsigned int v5;
-
-  v2 = a1[7];
-  if ( (unsigned int)(v2 - a1[6]) >> 2 != 0 )
-  {
-    do
-    {
-      (*(void (**)(uint32_t, int *))(**(uint32_t **)(v2 - 4) + 16))(*(uint32_t *)(v2 - 4), a1);
-      v3 = a1[7];
-      v4 = *(uint32_t *)(v3 - 4);
-      if ( v4 != 0 )
-      {
-        G4_VCALL<void>(v4, 4);
-        v3 = a1[7];
-      }
-      v2 = v3 - 4;
-      v5 = (unsigned int)(v2 - a1[6]) >> 2;
-      a1[7] = v2;
-    }
-    while ( v5 != 0 );
-  }
-  return sub_51DCA0(a1, a2);
+  reinterpret_cast<StateMachine *>(a1)->_switchState(
+      reinterpret_cast<StateBase *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DED0  (binary VA: 0x51ded0)
-// Original: sub_51DED0
+// Original: StateMachine::popState()
 // ----------------------------------------------------------------------------
 int sub_51DED0(int a1)
 {
-  int result;
-  int v2;
-
-  result = *(uint32_t *)(a1 + 28);
-  if ( (unsigned int)(result - *(uint32_t *)(a1 + 24)) >> 2 != 0 )
-  {
-    (*(void (**)(uint32_t, int))(**(uint32_t **)(result - 4) + 16))(*(uint32_t *)(result - 4), a1);
-    result = *(uint32_t *)(a1 + 28);
-    v2 = *(uint32_t *)(result - 4);
-    if ( v2 != 0 )
-    {
-      G4_VCALL<void>(v2, 4);
-      result = *(uint32_t *)(a1 + 28);
-    }
-    *(uint32_t *)(a1 + 28) = result - 4;
-    if ( (unsigned int)(result - 4 - *(uint32_t *)(a1 + 24)) >> 2 != 0 )
-      return (*(int (**)(uint32_t, int))(**(uint32_t **)(result - 8) + 24))(*(uint32_t *)(result - 8), a1);
-  }
-  return result;
+  reinterpret_cast<StateMachine *>(static_cast<uintptr_t>(a1))->popState();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DF40  (binary VA: 0x51df40)
-// Original: sub_51DF40
+// Original: StateMachine::getTimeStamp() const
 // ----------------------------------------------------------------------------
 int sub_51DF40(int a1)
 {
-  return *(uint32_t *)(a1 + 36);
+  return reinterpret_cast<const StateMachine *>(static_cast<uintptr_t>(a1))->getTimeStamp();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DF50  (binary VA: 0x51df50)
-// Original: sub_51DF50
+// Original: StateMachine::recurseDraw() const
 // ----------------------------------------------------------------------------
 void sub_51DF50(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  bool v5;
-
-  if ( *(uint8_t *)(a1 + 44) != 0 )
-  {
-    v1 = *(uint32_t *)(a1 + 40);
-    v2 = v1;
-    if ( v1 == -1 )
-    {
-      v2 = (((int32_t)(*(uint32_t *)(a1 + 28) - *(uint32_t *)(a1 + 24))) >> 2) - 1;
-      v5 = ((int32_t)(*(uint32_t *)(a1 + 28) - *(uint32_t *)(a1 + 24))) >> 2 == 1;
-      *(uint32_t *)(a1 + 40) = v2;
-      if ( v5 )
-        goto LABEL_4;
-    }
-    else if ( v1 == 0 )
-    {
-LABEL_4:
-      *(uint32_t *)(a1 + 40) = v1;
-      return;
-    }
-    v3 = *(uint32_t *)(a1 + 24);
-    v4 = v2 - 1;
-    *(uint32_t *)(a1 + 40) = v4;
-    (*(void (**)(uint32_t, int))(**(uint32_t **)(v3 + 4 * v4) + 32))(*(uint32_t *)(v3 + 4 * v4), a1);
-    goto LABEL_4;
-  }
+  reinterpret_cast<const StateMachine *>(static_cast<uintptr_t>(a1))->recurseDraw();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DFC0  (binary VA: 0x51dfc0)
-// Original: sub_51DFC0
+// Original: StateMachine::isDrawable()
 // ----------------------------------------------------------------------------
 int sub_51DFC0(int a1)
 {
-  int result;
-
-  result = 0;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 28) - *(uint32_t *)(a1 + 24)) >> 2 != 0 )
-    return (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(a1 + 28) - 4) + 48))(*(uint32_t *)(*(uint32_t *)(a1 + 28)
-                                                                                                 - 4));
-  return result;
+  return reinterpret_cast<StateMachine *>(static_cast<uintptr_t>(a1))->isDrawable() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_51DFF0  (binary VA: 0x51dff0)
-// Original: sub_51DFF0
+// Original: StateMachine::wakeupCurrentState()
 // ----------------------------------------------------------------------------
 int sub_51DFF0(int a1)
 {
-  int result;
-  int v2;
-
-  result = a1;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 28) - *(uint32_t *)(a1 + 24)) >> 2 != 0 )
-  {
-    v2 = *(uint32_t *)(*(uint32_t *)(a1 + 28) - 4);
-    if ( v2 != 0 )
-      return G4_VCALL<int>(v2, 44, a1);
-  }
-  return result;
+  reinterpret_cast<StateMachine *>(static_cast<uintptr_t>(a1))->wakeupCurrentState();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
