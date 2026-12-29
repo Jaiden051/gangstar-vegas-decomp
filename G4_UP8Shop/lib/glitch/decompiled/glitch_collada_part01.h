@@ -14,7 +14,7 @@
 // [0xcfb6a0] (155 bytes) glitch::collada::CPlanarParametricController2d::toWorldCoord(int,glitch::core::vector2d<float> const&)const
 // float *glitch::collada::CPlanarParametricController2d::toWorldCoord( float *a1, int a2, int a3, float *a4);
 // [0xcfb740] (115 bytes) glitch::collada::CPlanarParametricController2d::projectPoint(glitch::core::vector3d<float> const&)const
-// int glitch::collada::CPlanarParametricController2d::projectPoint(int a1, int a2);
+// int glitch::collada::CPlanarParametricController2d::projectPoint(int a1, int a2, int a3);
 // [0xcfb7c0] (221 bytes) glitch::collada::CSphericalParametricController2d::toGridCoord(int,glitch::core::vector3d<float> const&)const
 // float *glitch::collada::CSphericalParametricController2d::toGridCoord( float *a1, int a2, int a3, float *a4);
 // [0xcfb8a0] (27 bytes) glitch::collada::CParametricController3d::toGridCoord(glitch::core::vector3d<float> const&)const

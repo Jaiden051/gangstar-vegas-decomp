@@ -930,8 +930,9 @@ int boost::unordered::detail::table_unordered_map_allocator_8ad256::create_bucke
 // Function: boost::unordered::detail::table_unordered_map_allocator_8ad256::reserve_for_insert  (binary VA: 0xcf97e0)
 // Original: boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const,std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode>,unsigned int>>>,unsigned int,std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode>,unsigned int>,boost::hash<unsigned int>,std::equal_to<unsigned int>>>::reserve_for_insert
 // ----------------------------------------------------------------------------
-uint32_t * boost::unordered::detail::table_unordered_map_allocator_8ad256::reserve_for_insert(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>>>, unsigned int, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3)
+uint32_t * boost::unordered::detail::table_unordered_map_allocator_8ad256::reserve_for_insert(boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>>>, unsigned int, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3)
 {
+  __m128d a1 = {};
   uint32_t *result;
   __m128d v4;
   unsigned int v5;
@@ -1162,8 +1163,9 @@ int boost::unordered::detail::table_unordered_map_allocator_94335c::create_bucke
 // Function: boost::unordered::detail::table_unordered_map_allocator_94335c::reserve_for_insert  (binary VA: 0xcf9c00)
 // Original: boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const,glitch::streaming::lod_cache::SLodObject *>>,unsigned int,glitch::streaming::lod_cache::SLodObject *,boost::hash<unsigned int>,std::equal_to<unsigned int>>>::reserve_for_insert
 // ----------------------------------------------------------------------------
-uint32_t * boost::unordered::detail::table_unordered_map_allocator_94335c::reserve_for_insert(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, glitch::streaming::lod_cache::SLodObject *>>, unsigned int, glitch::streaming::lod_cache::SLodObject *, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3)
+uint32_t * boost::unordered::detail::table_unordered_map_allocator_94335c::reserve_for_insert(boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, glitch::streaming::lod_cache::SLodObject *>>, unsigned int, glitch::streaming::lod_cache::SLodObject *, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3)
 {
+  __m128d a1 = {};
   uint32_t *result;
   __m128d v4;
   unsigned int v5;
@@ -1394,8 +1396,9 @@ int boost::unordered::detail::table_unordered_map_allocator_28cd55::create_bucke
 // Function: boost::unordered::detail::table_unordered_map_allocator_28cd55::reserve_for_insert  (binary VA: 0xcfa020)
 // Original: boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const,unsigned int>>,glitch::streaming::SStreamingItemFragment,unsigned int,glitch::streaming::SStreamingItemFragmentHash,std::equal_to<glitch::streaming::SStreamingItemFragment>>>::reserve_for_insert
 // ----------------------------------------------------------------------------
-uint32_t * boost::unordered::detail::table_unordered_map_allocator_28cd55::reserve_for_insert(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const, unsigned int>>, glitch::streaming::SStreamingItemFragment, unsigned int, glitch::streaming::SStreamingItemFragmentHash, std::equal_to<glitch::streaming::SStreamingItemFragment>>> *self, uint32_t *a3)
+uint32_t * boost::unordered::detail::table_unordered_map_allocator_28cd55::reserve_for_insert(boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const, unsigned int>>, glitch::streaming::SStreamingItemFragment, unsigned int, glitch::streaming::SStreamingItemFragmentHash, std::equal_to<glitch::streaming::SStreamingItemFragment>>> *self, uint32_t *a3)
 {
+  __m128d a1 = {};
   uint32_t *result;
   __m128d v4;
   unsigned int v5;

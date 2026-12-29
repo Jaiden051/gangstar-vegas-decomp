@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part01.h"
 #include <algorithm>
+
+extern "C" void g4r_ea5a70(void);
+extern "C" void g4r_ea6460(void);
 extern "C" void g4r_e8e140(void);
 extern "C" void g4r_e931e0(void);
 extern "C" void g4r_e93640(void);
@@ -10352,21 +10355,9 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getTexture(glitch::io::
 // Function: glitch::io::CGlfFileSystem::createXMLWriter  (binary VA: 0xea5a70)
 // Original: glitch::io::CGlfFileSystem::createXMLWriter
 // ----------------------------------------------------------------------------
-glitch::io::CGlfFileSystem::Self * glitch::io::CGlfFileSystem::createXMLWriter(glitch::io::CGlfFileSystem::Self *self, const char *a2)
+glitch::io::CGlfFileSystem::Self * glitch::io::CGlfFileSystem::createXMLWriter(glitch::io::CGlfFileSystem::Self *self, const char *a2, const char *a3)
 {
-  typedef volatile int32_t *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-
-  (*(void (**)(volatile int32_t **, int, int, int, int))(*(uint32_t *)a2 + 20))(&v3, (int)(uintptr_t)((uint32_t *)a2), (int)(uintptr_t)(a3), 0, 0);
-  (*(void (**)(glitch::io::CGlfFileSystem::Self *))(*(uint32_t *)a2 + 100))(self);
-  if ( v3 != nullptr )
-    sub_5459C0(v3);
-  return self;
+  return reinterpret_cast<glitch::io::CGlfFileSystem::Self *(*)(void *, const char *, const char *)>(&g4r_ea5a70)(self, a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -10914,47 +10905,9 @@ LABEL_17:
 // Function: glitch::io::CGlfFileSystem::createXMLReader  (binary VA: 0xea6460)
 // Original: glitch::io::CGlfFileSystem::createXMLReader
 // ----------------------------------------------------------------------------
-volatile int32_t ** glitch::io::CGlfFileSystem::createXMLReader(volatile int32_t **self, const char *a2)
+volatile int32_t ** glitch::io::CGlfFileSystem::createXMLReader(volatile int32_t **self, const char *a2, const char *a3)
 {
-  const char *v2;
-  volatile int32_t **v3;
-  volatile int32_t *v4;
-  bool v5;
-  typedef volatile int32_t *_g4_t_v7;
-  typedef volatile int32_t *_g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-
-  v8[3] = (volatile int32_t *)&self;
-  v2 = a2;
-  v3 = self;
-  (*(void (**)(volatile int32_t **))(*(uint32_t *)a2 + 12))(&v7);
-  if ( v7 != nullptr )
-  {
-    (*(void (**)(volatile int32_t **))(*(uint32_t *)v2 + 84))(v8);
-    v4 = v8[0];
-    v5 = v8[0] == nullptr;
-    *v3 = v8[0];
-    if ( !v5 )
-    {
-      sub_8B1B00(v4 + 1);
-      if ( v8[0] != nullptr )
-        sub_5459C0(v8[0]);
-    }
-    if ( v7 != nullptr )
-      sub_5459C0(v7);
-  }
-  else
-  {
-    *v3 = nullptr;
-  }
-  return v3;
+  return reinterpret_cast<volatile int32_t **(*)(void *, const char *, const char *)>(&g4r_ea6460)(self, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

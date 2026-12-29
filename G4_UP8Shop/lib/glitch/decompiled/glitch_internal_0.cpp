@@ -1126,7 +1126,7 @@ int sub_CEA650(int a1, boost::unordered::detail::table<boost::unordered::detail:
   }
   boost::unordered::detail::table_unordered_map_allocator_8ad256::reserve_for_insert(
     a2,
-    *((uint32_t *)a2 + 2) + 1);
+    (uint32_t *)(uintptr_t)(*((uint32_t *)a2 + 2) + 1));
   v13[4] = v6;
   v23 = *((uint32_t *)a2 + 1);
   v16 = *((uint32_t *)a2 + 5);
@@ -1230,7 +1230,7 @@ int sub_CEAB10(int a1, boost::unordered::detail::table<boost::unordered::detail:
   }
   boost::unordered::detail::table_unordered_map_allocator_94335c::reserve_for_insert(
     a2,
-    *((uint32_t *)a2 + 2) + 1);
+    (uint32_t *)(uintptr_t)(*((uint32_t *)a2 + 2) + 1));
   v12[3] = v4;
   v22 = *((uint32_t *)a2 + 1);
   v15 = *((uint32_t *)a2 + 5);
@@ -1397,7 +1397,7 @@ int sub_CEB3C0(int a1, boost::unordered::detail::table<boost::unordered::detail:
   }
   boost::unordered::detail::table_unordered_map_allocator_28cd55::reserve_for_insert(
     a2,
-    *((uint32_t *)a2 + 2) + 1);
+    (uint32_t *)(uintptr_t)(*((uint32_t *)a2 + 2) + 1));
   *(uint32_t *)(v19 + 28) = v9;
   v34 = *((uint32_t *)a2 + 1);
   v23 = *((uint32_t *)a2 + 5);

@@ -48,9 +48,9 @@
 // [0xcdba70] (1485 bytes) glitch::util::fillTexture(std::pair<boost::intrusive_ptr<glitch::video::ITexture>,glitch::core::rect<int>> const&,boost::intrusive_ptr<glitch::video::ITexture> const&)
 // int glitch::util::fillTexture(glitch::video::ITexture **a1, uint32_t *a2);
 // [0xcdc040] (724 bytes) glitch::util::atlasTextures(std::list<std::pair<boost::intrusive_ptr<glitch::video::ITexture>,glitch::core::rect<int>>,std::allocator<std::pair<boost::intrusive_ptr<glitch::video::ITexture>,glitch::core::rect<int>>>> const&,int,int,char const*,boost::intrusive_ptr<glitch::video::IVideoDriver> const&)
-// uint32_t *glitch::util::atlasTextures(uint32_t *a1, glitch::video::ITexture **a2, int a3, int a4);
+// uint32_t *glitch::util::atlasTextures(uint32_t *a1, glitch::video::ITexture **a2, int a3, int a4, const char *a5, const void *a6);
 // [0xcdc320] (1548 bytes) glitch::util::atlasTextureArray(std::list<std::pair<glitch::util::STextureArray,glitch::core::rect<int>>,std::allocator<std::pair<glitch::util::STextureArray,glitch::core::rect<int>>>> const&,int,int,char const**,boost::intrusive_ptr<glitch::video::IVideoDriver> const&)
-// uint32_t *glitch::util::atlasTextureArray(uint32_t *a1, int a2, int a3);
+// uint32_t *glitch::util::atlasTextureArray(uint32_t *a1, int a2, int a3, const char **a4, const void *a5);
 // [0xcf93f0] (678 bytes) glitch::util::SStringPool::resolve(glitch::core::SSharedString const&,bool)
 // int glitch::util::SStringPool::resolve( __m128d a1, glitch::util::SStringPool *this, volatile int32_t **a3, bool a4);
 // [0xefa900] (26 bytes) glitch::util::SMagicReverseSortPolicy<glitch::util::SDimensionArrayId>::rectangleSort(glitch::util::SDimensionArrayId const&,glitch::util::SDimensionArrayId const&)

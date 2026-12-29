@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part03.h"
+
+extern "C" void g4r_1581160(void);
 extern "C" void g4r_158a0a0(void);
 extern "C" void g4r_158a480(void);
 extern "C" void g4r_158a560(void);
@@ -1574,15 +1576,9 @@ hkBufferedStreamReader::Self * hkBufferedStreamReader::isSeekTellSupported(hkBuf
 // Function: hkBufferedStreamReader::seek  (binary VA: 0x1581160)
 // Original: hkBufferedStreamReader::seek
 // ----------------------------------------------------------------------------
-int hkBufferedStreamReader::seek(int a1, uint32_t *a2)
+int hkBufferedStreamReader::seek(int a1, uint32_t *a2, int a3, int a4)
 {
-  int v2;
-
-  v2 = a2[3];
-  a2[5] = 0;
-  a2[6] = 0;
-  (*(void (**)(int))(*(uint32_t *)v2 + 40))(a1);
-  return a1;
+  return reinterpret_cast<int (*)(int, uint32_t *, int, int)>(&g4r_1581160)(a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

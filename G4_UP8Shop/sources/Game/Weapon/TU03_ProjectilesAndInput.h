@@ -1754,7 +1754,7 @@
 // [0x5e8780] (40 bytes) std::vector<MyTp,GameAllocator<MyTp>>::~vector()
 // void std::vector<MyTp,GameAllocator<MyTp>>::~vector(std::vector<MyTp, GameAllocator<MyTp>> *this);
 // [0x5e87b0] (174 bytes) sub_5E87B0
-// int sub_5E87B0(int a1);
+// int sub_5E87B0(int a1, int a2, int a3);
 // [0x5e8860] (185 bytes) sub_5E8860
 // int sub_5E8860(int a1, int a2, char *a3);
 // [0x5e8920] (71 bytes) sub_5E8920

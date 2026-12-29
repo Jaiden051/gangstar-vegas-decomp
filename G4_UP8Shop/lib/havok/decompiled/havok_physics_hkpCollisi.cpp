@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCollisi.h"
 
+extern "C" void g4r_16f3ee0(void);
+extern "C" void g4r_16f3f90(void);
+extern "C" void g4r_16f4030(void);
+extern "C" void g4r_16f40f0(void);
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_169aeb0(void);
 extern "C" void g4r_169b010(void);
@@ -381,192 +386,36 @@ LABEL_6:
 // Function: hkpCollisionFilterList::isCollisionEnabled  (binary VA: 0x16f3ee0)
 // Original: hkpCollisionFilterList::isCollisionEnabled
 // ----------------------------------------------------------------------------
-uint8_t * hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2)
+uint8_t * hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  int v2;
-  int v3;
-  int v4;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v7)) > _g4_s1 ? (15u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 15u);
-
-  v2 = a2;
-  v3 = *(uint32_t *)(a2 + 52) - 1;
-  v4 = 4 * v3;
-  if ( v3 >= 0 )
-  {
-    while ( 1 )
-    {
-      v6 = v2;
-      (*(void (**)(uint8_t *))(**(uint32_t **)(*(uint32_t *)(v2 + 48) + v4) + 28))(v7);
-      v2 = v6;
-      if ( v7[0] == 0 )
-        break;
-      --v3;
-      v4 -= 4;
-      if ( v3 == -1 )
-        goto LABEL_6;
-    }
-    *a1 = 0;
-    return a1;
-  }
-  else
-  {
-LABEL_6:
-    *a1 = 1;
-    return a1;
-  }
+  return reinterpret_cast<uint8_t *(*)(uint8_t *, int, int, int, int, int, int)>(&g4r_16f3ee0)(a1, a2, a3, a4, a5, a6, a7);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpCollisionFilterList::isCollisionEnabled_ea16f3f90  (binary VA: 0x16f3f90)
 // Original: hkpCollisionFilterList::isCollisionEnabled
 // ----------------------------------------------------------------------------
-uint8_t * hkpCollisionFilterList::isCollisionEnabled_ea16f3f90(uint8_t *a1, int a2)
+uint8_t * hkpCollisionFilterList::isCollisionEnabled_ea16f3f90(uint8_t *a1, int a2, int a3, int a4, int a5)
 {
-  int v2;
-  int v3;
-  int v4;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v7)) > _g4_s1 ? (15u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 15u);
-
-  v2 = a2;
-  v3 = *(uint32_t *)(a2 + 52) - 1;
-  v4 = 4 * v3;
-  if ( v3 >= 0 )
-  {
-    while ( 1 )
-    {
-      v6 = v2;
-      (*(void (**)(uint8_t *))(**(uint32_t **)(*(uint32_t *)(v2 + 48) + v4) + 40))(v7);
-      v2 = v6;
-      if ( v7[0] == 0 )
-        break;
-      --v3;
-      v4 -= 4;
-      if ( v3 == -1 )
-        goto LABEL_6;
-    }
-    *a1 = 0;
-    return a1;
-  }
-  else
-  {
-LABEL_6:
-    *a1 = 1;
-    return a1;
-  }
+  return reinterpret_cast<uint8_t *(*)(uint8_t *, int, int, int, int)>(&g4r_16f3f90)(a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpCollisionFilterList::isCollisionEnabled_ea16f4030  (binary VA: 0x16f4030)
 // Original: hkpCollisionFilterList::isCollisionEnabled
 // ----------------------------------------------------------------------------
-uint8_t * hkpCollisionFilterList::isCollisionEnabled_ea16f4030(uint8_t *a1, int a2)
+uint8_t * hkpCollisionFilterList::isCollisionEnabled_ea16f4030(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
-  int v2;
-  int v3;
-  int v4;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v7)) > _g4_s1 ? (15u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 15u);
-
-  v2 = a2;
-  v3 = *(uint32_t *)(a2 + 52) - 1;
-  v4 = 4 * v3;
-  if ( v3 >= 0 )
-  {
-    while ( 1 )
-    {
-      v6 = v2;
-      (*(void (**)(uint8_t *))(**(uint32_t **)(*(uint32_t *)(v2 + 48) + v4) + 32))(v7);
-      v2 = v6;
-      if ( v7[0] == 0 )
-        break;
-      --v3;
-      v4 -= 4;
-      if ( v3 == -1 )
-        goto LABEL_6;
-    }
-    *a1 = 0;
-    return a1;
-  }
-  else
-  {
-LABEL_6:
-    *a1 = 1;
-    return a1;
-  }
+  return reinterpret_cast<uint8_t *(*)(uint8_t *, int, int, int, int, int, int, int, int)>(&g4r_16f4030)(a1, a2, a3, a4, a5, a6, a7, a8, a9);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpCollisionFilterList::isCollisionEnabled_ea16f40f0  (binary VA: 0x16f40f0)
 // Original: hkpCollisionFilterList::isCollisionEnabled
 // ----------------------------------------------------------------------------
-uint8_t * hkpCollisionFilterList::isCollisionEnabled_ea16f40f0(uint8_t *a1, int a2)
+uint8_t * hkpCollisionFilterList::isCollisionEnabled_ea16f40f0(uint8_t *a1, int a2, int a3, int a4)
 {
-  int v2;
-  int v3;
-  int v4;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v7)) > _g4_s1 ? (15u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 15u);
-
-  v2 = a2;
-  v3 = *(uint32_t *)(a2 + 52) - 1;
-  v4 = 4 * v3;
-  if ( v3 >= 0 )
-  {
-    while ( 1 )
-    {
-      v6 = v2;
-      (*(void (**)(uint8_t *))(**(uint32_t **)(*(uint32_t *)(v2 + 48) + v4) + 44))(v7);
-      v2 = v6;
-      if ( v7[0] == 0 )
-        break;
-      --v3;
-      v4 -= 4;
-      if ( v3 == -1 )
-        goto LABEL_6;
-    }
-    *a1 = 0;
-    return a1;
-  }
-  else
-  {
-LABEL_6:
-    *a1 = 1;
-    return a1;
-  }
+  return reinterpret_cast<uint8_t *(*)(uint8_t *, int, int, int)>(&g4r_16f40f0)(a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

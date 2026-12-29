@@ -30,7 +30,7 @@
 // [0x122aa90] (985 bytes) chatv2::ChatLib::JoinChatRoom(std::string const&)
 // int chatv2::ChatLib::JoinChatRoom(int *a1, uint32_t *a2);
 // [0x122ae70] (893 bytes) chatv2::ChatLib::JoinChannel(std::string const&,std::string const&)
-// int chatv2::ChatLib::JoinChannel(int *a1, uint32_t *a2);
+// int chatv2::ChatLib::JoinChannel(int *a1, uint32_t *a2, uint32_t *a3);
 // [0x122b1f0] (1875 bytes) chatv2::ChatLib::SendChatMessage(std::string const&,chatv2::Core::ChannelType,std::string const&)
 // int chatv2::ChatLib::SendChatMessage(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4);
 // [0x122b950] (58 bytes) chatv2::ChatLib::SendChatChannelMessage(std::string const&,std::string const&)
@@ -38,4 +38,4 @@
 // [0x122b990] (58 bytes) chatv2::ChatLib::SendChatRoomMessage(std::string const&,std::string const&)
 // int chatv2::ChatLib::SendChatRoomMessage(uint32_t *a1, uint32_t *a2, uint32_t *a3);
 // [0x122b9d0] (2371 bytes) chatv2::ChatLib::ReportUser(std::string const&,chatv2::Core::ChannelType,chatv2::Core::ArionUser const&,chatv2::Core::ReportType,std::string const&,std::vector<boost::shared_ptr<chatv2::Responses::ClientResponse>,std::allocator<boost::shared_ptr<chatv2::Responses::ClientResponse>>> const&)
-// int chatv2::ChatLib::ReportUser(int *a1, uint32_t *a2, int a3, chatv2::Core::ArionUser *a4, int a5, uint32_t *a6);
+// int chatv2::ChatLib::ReportUser(int *a1, uint32_t *a2, int a3, chatv2::Core::ArionUser *a4, int a5, uint32_t *a6, int a7);

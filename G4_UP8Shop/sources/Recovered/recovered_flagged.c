@@ -2375,7 +2375,7 @@ extern char g4sym_cbeee0[] __asm__("_ZN3glf12MemoryStream9ConstructEPNS_8IOStrea
 extern char g4sym_cbf060[] __asm__("_ZN3glf6Stream8IsOpenedEPNS0_4SelfE");
 extern char g4sym_cbf4d0[] __asm__("_ZN3glf3io26Device17ConvertToOpenModeEi");
 extern char g4sym_cc0310[] __asm__("_ZN3glf3io29FilePosix9ConstructEPNS0_10FileDevice4SelfEPiPNS_3fs24Path4SelfEii");
-extern char g4sym_cc0970[] __asm__("_ZN3glf3io29FilePosix12OpenFileDescEiPcc");
+extern char g4sym_cc0970[] __asm__("_ZN3glf3io29FilePosix12OpenFileDescEPcc");
 extern char g4sym_cc0d00[] __asm__("_ZN3glf27allocateEphemeralAllocationEPNS_4SelfE");
 extern char g4sym_cc0f00[] __asm__("_ZN3glf23freeEphemeralAllocationEPNS_4SelfE");
 extern char g4sym_cc2e10[] __asm__("_ZN3glf4Task5StartEPPNS_11task_detail4SelfE");
@@ -6019,7 +6019,7 @@ extern char g4rx_cb7d80[] __asm__("g4r_cb7d80");
 #define G4C_cbf060 ((int32_t (*)(int32_t *))((void *)g4sym_cbf060))
 #define G4C_cbf4d0 ((int32_t (*)(int32_t))((void *)g4sym_cbf4d0))
 #define G4C_cc0310 ((int32_t (*)(int32_t *, int32_t *, int32_t *, int32_t, int32_t))((void *)g4sym_cc0310))
-#define G4C_cc0970 ((int32_t (*)(int32_t, char *, char))((void *)g4sym_cc0970))
+#define G4C_cc0970 ((int32_t (*)(char *, char))((void *)g4sym_cc0970))
 #define G4C_cc0d00 ((int32_t * (*)(int32_t *))((void *)g4sym_cc0d00))
 #define G4C_cc0f00 ((int32_t (*)(int32_t *))((void *)g4sym_cc0f00))
 #define G4C_cc2e10 ((int32_t (*)(int32_t * *))((void *)g4sym_cc2e10))
@@ -99995,7 +99995,7 @@ uint32_t * g4r_ca3890(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3)
   a2 = g4p_a2;
   a3 = g4p_a3;
   v3 = (char *)G4C_cb0ac0((void *)a2);
-  v8 = G4C_cc0970(a3, v3, a3);
+  v8 = G4C_cc0970(v3, a3);
   G4C_cb0670((void *)v10);
   G4C_ca3440(
     (void *)a1,

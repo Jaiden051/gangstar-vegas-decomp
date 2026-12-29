@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf_HostInterface.h"
 
+extern "C" void g4r_1066be0(void);
+
 // recovered bodies (sources/Recovered)
 
 // recovered bodies (sources/Recovered)
@@ -64,10 +66,9 @@ void gameswf::HostInterface::Destroy(gameswf::HostInterface::Self *self)
 // Function: gameswf::HostInterface::getTexture  (binary VA: 0x1066be0)
 // Original: gameswf::HostInterface::getTexture
 // ----------------------------------------------------------------------------
-int gameswf::HostInterface::getTexture(int a1, int a2)
+int gameswf::HostInterface::getTexture(int a1, int a2, int a3, int a4)
 {
-  (*(void (**)(int))(*(uint32_t *)a2 + 20))(a1);
-  return a1;
+  return reinterpret_cast<int (*)(int, int, int, int)>(&g4r_1066be0)(a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

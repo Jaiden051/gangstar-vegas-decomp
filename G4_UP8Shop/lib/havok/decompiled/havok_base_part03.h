@@ -218,7 +218,7 @@
 // [0x1581150] (15 bytes) hkBufferedStreamReader::isSeekTellSupported(void)
 // hkBufferedStreamReader *hkBufferedStreamReader::isSeekTellSupported(hkBufferedStreamReader *this);
 // [0x1581160] (69 bytes) hkBufferedStreamReader::seek(int,hkSeekableStreamReader::SeekWhence)
-// int hkBufferedStreamReader::seek(int a1, uint32_t *a2);
+// int hkBufferedStreamReader::seek(int a1, uint32_t *a2, int a3, int a4);
 // [0x15811b0] (47 bytes) hkBufferedStreamReader::tell(void)const
 // int hkBufferedStreamReader::tell(hkBufferedStreamReader *this);
 // [0x15811e0] (243 bytes) hkBufferedStreamReader::skip(int)

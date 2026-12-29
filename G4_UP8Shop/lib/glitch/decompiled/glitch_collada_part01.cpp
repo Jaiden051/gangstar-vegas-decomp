@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part01.h"
+
+extern "C" void g4r_cfb740(void);
 extern "C" void g4r_d084e0(void);
 
 // recovered bodies (sources/Recovered)
@@ -167,15 +169,9 @@ float * glitch::collada::CPlanarParametricController2d::toWorldCoord(float *a1, 
 // Function: glitch::collada::CPlanarParametricController2d::projectPoint  (binary VA: 0xcfb740)
 // Original: glitch::collada::CPlanarParametricController2d::projectPoint
 // ----------------------------------------------------------------------------
-int glitch::collada::CPlanarParametricController2d::projectPoint(int a1, int a2)
+int glitch::collada::CPlanarParametricController2d::projectPoint(int a1, int a2, int a3)
 {
-  void (*v3)(int);
-  int v4;
-
-  v3 = *(void (**)(int))(*(uint32_t *)a2 + 32);
-  (*(void (**)(int *))(*(uint32_t *)a2 + 28))(&v4);
-  v3(a1);
-  return a1;
+  return reinterpret_cast<int (*)(int, int, int)>(&g4r_cfb740)(a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

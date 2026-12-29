@@ -622,11 +622,11 @@
 // [0xdaaa40] (108 bytes) glitch::collada::CColladaDatabase::constructController(glitch::video::IVideoDriver *,char const*,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // glitch::collada::CMorphingMesh **glitch::collada::CColladaDatabase::constructController( glitch::collada::CMorphingMesh **a1, glitch::collada::CColladaDatabase *a2, int a3, char *a4, glitch::collada::CRootSceneNode **a5);
 // [0xdaaab0] (120 bytes) glitch::collada::CColladaDatabase::constructCoronas(glitch::collada::SCoronas *,glitch::video::IVideoDriver *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
-// uint32_t *glitch::collada::CColladaDatabase::constructCoronas(uint32_t *a1, int a2, int a3);
+// uint32_t *glitch::collada::CColladaDatabase::constructCoronas(uint32_t *a1, int a2, int a3, int a4, int *a5);
 // [0xdaab30] (108 bytes) glitch::collada::CColladaDatabase::constructCoronas(char const*,glitch::video::IVideoDriver *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
-// uint32_t *glitch::collada::CColladaDatabase::constructCoronas( uint32_t *a1, glitch::collada::CColladaDatabase *a2, char *a3);
+// uint32_t *glitch::collada::CColladaDatabase::constructCoronas( uint32_t *a1, glitch::collada::CColladaDatabase *a2, char *a3, int a4, int *a5);
 // [0xdaaba0] (183 bytes) glitch::collada::CColladaDatabase::constructCoronas(glitch::collada::SInstanceCoronas *,glitch::video::IVideoDriver *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
-// int *glitch::collada::CColladaDatabase::constructCoronas( int *a1, glitch::collada::CColladaDatabase *a2, uint32_t *a3, int a4);
+// int *glitch::collada::CColladaDatabase::constructCoronas( int *a1, glitch::collada::CColladaDatabase *a2, uint32_t *a3, int a4, int *a5);
 // [0xdaac60] (128 bytes) glitch::collada::CColladaDatabase::constructGNPSEmitter(glitch::collada::SGNPSEmitter *,glitch::video::IVideoDriver *,glitch::res::vector<glitch::res::String> *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // uint32_t *glitch::collada::CColladaDatabase::constructGNPSEmitter(uint32_t *a1, int a2, int a3);
 // [0xdaace0] (116 bytes) glitch::collada::CColladaDatabase::constructGNPSEmitter(int,glitch::video::IVideoDriver *,glitch::res::vector<glitch::res::String> *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
@@ -654,7 +654,7 @@
 // [0xdab400] (71 bytes) glitch::collada::CColladaDatabase::constructIKSolver(glitch::collada::SArticulatedSystem const*)const
 // int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2, int a3);
 // [0xdab450] (112 bytes) glitch::collada::CColladaDatabase::constructCommandNode(glitch::collada::SInstanceStreamingCommand *,glitch::video::IVideoDriver *)const
-// int glitch::collada::CColladaDatabase::constructCommandNode( int a1, glitch::collada::CColladaDatabase *a2, int *a3);
+// int glitch::collada::CColladaDatabase::constructCommandNode( int a1, glitch::collada::CColladaDatabase *a2, int *a3, int a4);
 // [0xdab4c0] (61 bytes) glitch::collada::COnDemandReader::COnDemandReader(boost::intrusive_ptr<glitch::io::IReadFile> const&)
 // volatile int32_t *glitch::collada::COnDemandReader::COnDemandReader( glitch::collada::COnDemandReader *this, volatile int32_t **a2);
 // [0xdab500] (131 bytes) glitch::collada::CResFile::releaseBuffer(boost::intrusive_ptr<glitch::video::IBuffer> &)

@@ -3773,7 +3773,7 @@ extern char g4sym_cbe490[] __asm__("_ZN3glf2fs10GetHomeDirEv");
 extern char g4sym_cbe550[] __asm__("_ZN3glf2fs10RemoveFileEPNS0_4SelfE");
 extern char g4sym_cbe580[] __asm__("_ZN3glf2fs13DoesFileExistEPNS0_4SelfE");
 extern char g4sym_cbf060[] __asm__("_ZN3glf6Stream8IsOpenedEPNS0_4SelfE");
-extern char g4sym_cc0970[] __asm__("_ZN3glf3io29FilePosix12OpenFileDescEiPcc");
+extern char g4sym_cc0970[] __asm__("_ZN3glf3io29FilePosix12OpenFileDescEPcc");
 extern char g4sym_cc0d00[] __asm__("_ZN3glf27allocateEphemeralAllocationEPNS_4SelfE");
 extern char g4sym_cc0f00[] __asm__("_ZN3glf23freeEphemeralAllocationEPNS_4SelfE");
 extern char g4sym_cc1970[] __asm__("_ZN3glf6remote10Controller11SendMessageEPNS1_4SelfEPKhj");
@@ -12129,7 +12129,7 @@ extern char g4rx_cbc590[] __asm__("g4r_cbc590");
 #define G4C_cbf060 ((int32_t (*)(int32_t *))((void *)g4sym_cbf060))
 extern char g4rx_cbfe50[] __asm__("g4r_cbfe50");
 #define G4C_cbfe50 ((int32_t (*)(int32_t, char *, uint32_t *))((void *)g4rx_cbfe50))
-#define G4C_cc0970 ((int32_t (*)(int32_t, char *, char))((void *)g4sym_cc0970))
+#define G4C_cc0970 ((int32_t (*)(char *, char))((void *)g4sym_cc0970))
 #define G4C_cc0d00 ((int32_t * (*)(int32_t *))((void *)g4sym_cc0d00))
 #define G4C_cc0f00 ((int32_t (*)(int32_t *))((void *)g4sym_cc0f00))
 #define G4C_cc1970 ((int32_t (*)(int32_t *, uint8_t *, uint32_t))((void *)g4sym_cc1970))
@@ -488719,7 +488719,7 @@ int32_t g4r_cc0b70(void * * g4p_a1, char * g4p_file, void * g4p_a3)
   if ( (*((unsigned __int8 (__cdecl **)(int))*a1 + 21))((int)a1) == 0 )
   {
     G4C_ccda90((void *)a1);
-    v6 = (const void *)G4C_cc0970(v5, file, (__int32)a3);
+    v6 = (const void *)G4C_cc0970(file, (char)a3);
     a1[16] = v6;
     if ( v6 == (const void *)-1 )
     {

@@ -2964,7 +2964,7 @@ LABEL_82:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_F6B650  (binary VA: 0xf66c70)
+// Function: sub_F6B650  (binary VA: 0xf6b650)
 // Original: sub_F6B650
 // ----------------------------------------------------------------------------
 double * sub_F6B650(int a1, int a2, uint32_t *a3)
@@ -3143,12 +3143,14 @@ LABEL_31:
     v38 = v15;
     g4_std::map_int_quickhull2d_detail_S_14526e::find(
       (std::map<int,glitch::core::quickhull2d_detail::SEdge *> *)&v44,
-      v43 + 22);
+      (const int *)(v43 + 22),
+      &v45);
     v15 = v38;
     if ( v42 != v44
       || (g4_std::map_int_quickhull2d_detail_S_14526e::find(
             (std::map<int,glitch::core::quickhull2d_detail::SEdge *> *)&v44,
-            v43 + 28),
+            (const int *)(v43 + 28),
+            &v45),
           v15 = v38,
 g4_m128_raw(v16) =g4_m128_lane<uint32_t>(v16, 0),
 g4_m128_raw(v17) =g4_m128_lane<uint32_t>(v17, 0),

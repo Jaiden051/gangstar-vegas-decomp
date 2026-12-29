@@ -972,7 +972,7 @@ void glf::io2::FilePosix::Destroy_eacc0930(glf::io2::FilePosix::Self *self)
 // Function: glf::io2::FilePosix::OpenFileDesc  (binary VA: 0xcc0970)
 // Original: glf::io2::FilePosix::OpenFileDesc
 // ----------------------------------------------------------------------------
-int glf::io2::FilePosix::OpenFileDesc(int a1, char *file, char a3)
+int glf::io2::FilePosix::OpenFileDesc(char *file, char a3)
 {
   int v3;
   int v4;
@@ -992,8 +992,7 @@ int glf::io2::FilePosix::OpenFileDesc(int a1, char *file, char a3)
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
 
-  LOBYTE(a1) = (a3 & 2) != 0;
-  v3 = a1;
+  v3 = (a3 & 2) != 0;
   if ( (a3 & 1) != 0 )
   {
     v4 = (a3 & 2) == 0 ? 1024 : 1090;
@@ -1056,7 +1055,7 @@ void glf::io2::FilePosix::ReopenClosedTemporarily(glf::io2::FilePosix::Self *sel
 {
   if ( *((uint32_t *)self + 16) == -2 )
   {
-    *((uint32_t *)self + 16) = glf::io2::FilePosix::OpenFileDesc(0, *((char **)self + 6), *((uint32_t *)self + 2));
+    *((uint32_t *)self + 16) = glf::io2::FilePosix::OpenFileDesc(*((char **)self + 6), (char)*((uint32_t *)self + 2));
     G4_VCALL<void>(self, 20, *((uint32_t *)self + 13), *((uint32_t *)self + 14), 0);
   }
 }

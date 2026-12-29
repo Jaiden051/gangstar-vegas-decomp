@@ -18,7 +18,7 @@
 // [0x1066bc0] (27 bytes) gameswf::HostInterface::~HostInterface()
 // void gameswf::HostInterface::~HostInterface(gameswf::HostInterface *this);
 // [0x1066be0] (54 bytes) gameswf::HostInterface::getTexture(char const*,gameswf::TextureInfos &)
-// int gameswf::HostInterface::getTexture(int a1, int a2);
+// int gameswf::HostInterface::getTexture(int a1, int a2, int a3, int a4);
 // [0x1066c20] (45 bytes) gameswf::HostInterface::~HostInterface()
 // void gameswf::HostInterface::~HostInterface(gameswf::HostInterface *this);
 // [0x1066c50] (13 bytes) gameswf::HostInterface::getTexture(char const*,gameswf::Size &)

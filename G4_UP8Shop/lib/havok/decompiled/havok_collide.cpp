@@ -3437,7 +3437,10 @@ int hkcdVertexGeometry::weldLines(hkcdVertexGeometry::Self *self)
       v126 = (int *)(v102[7] + v5);
       hkcdPlanarGeometryPlanesCollection::getPlane(v102[3], *v126, (int)(uintptr_t)(&v156));
       hkcdPlanarGeometryPlanesCollection::getPlane(v102[3], v126[1], (int)(uintptr_t)(&v175));
-      hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(&v156, &v175, &v152);
+      hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(
+        (int)(uintptr_t)(&v156),
+        (double *)(&v175),
+        (uint32_t *)(&v152));
       v4 = v120 - 1;
       v155 = v126[3];
       v6 = (int)(uintptr_t)(v146);
@@ -26699,8 +26702,9 @@ int * hkcdPlanarGeometryPredicates::approximateEdgeDirection(int a1, int a2, int
 // Function: hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast  (binary VA: 0x15e17a0)
 // Original: hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast
 // ----------------------------------------------------------------------------
-uint32_t * hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(__m128i a1, int a2, double *a3, uint32_t *a4)
+uint32_t * hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(int a2, double *a3, uint32_t *a4)
 {
+  __m128i a1 = {};
   double v4; // xmm5_8
   double v5; // xmm6_8
   double v6; // xmm2_8

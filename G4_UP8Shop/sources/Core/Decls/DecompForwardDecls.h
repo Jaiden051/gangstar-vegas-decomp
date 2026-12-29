@@ -16425,11 +16425,11 @@ namespace boost {
       } // namespace table_unordered_map_allocator_159ba4
       namespace table_unordered_map_allocator_28cd55 {
         int create_buckets(int a1, __m128d a2, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const, unsigned int>>, glitch::streaming::SStreamingItemFragment, unsigned int, glitch::streaming::SStreamingItemFragmentHash, std::equal_to<glitch::streaming::SStreamingItemFragment>>> *self, unsigned int a4);
-        uint32_t * reserve_for_insert(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const, unsigned int>>, glitch::streaming::SStreamingItemFragment, unsigned int, glitch::streaming::SStreamingItemFragmentHash, std::equal_to<glitch::streaming::SStreamingItemFragment>>> *self, uint32_t *a3);
+        uint32_t * reserve_for_insert(boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const, unsigned int>>, glitch::streaming::SStreamingItemFragment, unsigned int, glitch::streaming::SStreamingItemFragmentHash, std::equal_to<glitch::streaming::SStreamingItemFragment>>> *self, uint32_t *a3);
       } // namespace table_unordered_map_allocator_28cd55
       namespace table_unordered_map_allocator_8ad256 {
         int create_buckets(int a1, __m128d a2, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>>>, unsigned int, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, unsigned int a4);
-        uint32_t * reserve_for_insert(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>>>, unsigned int, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3);
+        uint32_t * reserve_for_insert(boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>>>, unsigned int, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3);
       } // namespace table_unordered_map_allocator_8ad256
       namespace table_unordered_map_allocator_8b88b3 {
         int create_buckets(int a1, __m128d a2, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<char const* const, unsigned int>>, char const*, unsigned int, boost::hash<char const*>, std::equal_to<char const*>>> *self, unsigned int a4);
@@ -16441,7 +16441,7 @@ namespace boost {
       } // namespace table_unordered_map_allocator_92654f
       namespace table_unordered_map_allocator_94335c {
         int create_buckets(int a1, __m128d a2, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, glitch::streaming::lod_cache::SLodObject *>>, unsigned int, glitch::streaming::lod_cache::SLodObject *, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, unsigned int a4);
-        uint32_t * reserve_for_insert(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, glitch::streaming::lod_cache::SLodObject *>>, unsigned int, glitch::streaming::lod_cache::SLodObject *, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3);
+        uint32_t * reserve_for_insert(boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, glitch::streaming::lod_cache::SLodObject *>>, unsigned int, glitch::streaming::lod_cache::SLodObject *, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *self, uint32_t *a3);
       } // namespace table_unordered_map_allocator_94335c
       namespace table_unordered_map_allocator_aa59fb {
         void init(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<char const* const, glitch::streaming::IStreamingModule::Self *>>, char const*, glitch::streaming::IStreamingModule::Self *, boost::hash<char const*>, std::equal_to<char const*>>> *self, const boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<char const* const, glitch::streaming::IStreamingModule::Self *>>, char const*, glitch::streaming::IStreamingModule::Self *, boost::hash<char const*>, std::equal_to<char const*>>> *a3);
@@ -16601,11 +16601,11 @@ namespace chatv2 {
     int LeaveChannel(int *a1, uint32_t *a2);
     int SendInvitation(int *a1, uint32_t *a2, uint32_t *a3);
     int JoinChatRoom(int *a1, uint32_t *a2);
-    int JoinChannel(int *a1, uint32_t *a2);
+    int JoinChannel(int *a1, uint32_t *a2, uint32_t *a3);
     int SendChatMessage(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4);
     int SendChatChannelMessage(uint32_t *a1, uint32_t *a2, uint32_t *a3);
     int SendChatRoomMessage(uint32_t *a1, uint32_t *a2, uint32_t *a3);
-    int ReportUser(int *a1, uint32_t *a2, int a3, chatv2::Core::ArionUser::Self *a4, int a5, uint32_t *a6);
+    int ReportUser(int *a1, uint32_t *a2, int a3, chatv2::Core::ArionUser::Self *a4, int a5, uint32_t *a6, int a7);
   } // namespace ChatLib
   namespace Connectivity {
     namespace HTTPClient {
@@ -21901,7 +21901,7 @@ namespace gameswf {
     void logMessage(gameswf::HostInterface::Self *self, bool a2, char *a3);
     glf::IOStream::Self * getFile(gameswf::HostInterface::Self *self, char *a2);
     void Destroy(gameswf::HostInterface::Self *self);
-    int getTexture(int a1, int a2);
+    int getTexture(int a1, int a2, int a3, int a4);
     void Destroy_ea1066c20(gameswf::HostInterface::Self *self);
     uint32_t * getTexture(uint32_t *a1);
   } // namespace HostInterface
@@ -25115,7 +25115,7 @@ namespace glf {
       int Close(glf::io2::FilePosix::Self *self);
       void Destroy(glf::io2::FilePosix::Self *self);
       void Destroy_eacc0930(glf::io2::FilePosix::Self *self);
-      int OpenFileDesc(int a1, char *file, char a3);
+      int OpenFileDesc(char *file, char a3);
       void ReopenClosedTemporarily(glf::io2::FilePosix::Self *self);
       int Open(glf::io2::File::Self *a1, char *s, int a3);
       glf::io2::Device::Self * CheckLastError(glf::io2::FilePosix::Self *self, char *a2);
@@ -25962,7 +25962,7 @@ namespace glitch {
     namespace CPlanarParametricController2d {
       float * toGridCoord(float *a1, int a2, int a3, float *a4);
       float * toWorldCoord(float *a1, int a2, int a3, float *a4);
-      int projectPoint(int a1, int a2);
+      int projectPoint(int a1, int a2, int a3);
     } // namespace CPlanarParametricController2d
     namespace CResFileManager {
       extern uintptr_t Inst;
@@ -28642,13 +28642,13 @@ namespace glitch {
       char ** getFileDir(char **self, const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *a2, uint8_t **a3);
       glitch::io::CGlfFileSystem::Self * createAndWriteTempFile(glitch::io::CGlfFileSystem::Self *self);
       int * createXMLWriter(int *a1, int a2, int *a3);
-      glitch::io::CGlfFileSystem::Self * createXMLWriter(glitch::io::CGlfFileSystem::Self *self, const char *a2);
+      glitch::io::CGlfFileSystem::Self * createXMLWriter(glitch::io::CGlfFileSystem::Self *self, const char *a2, const char *a3);
       int addFolderFileArchive(volatile int32_t ***self, char *a2, bool a3, bool a4);
       volatile int32_t ** clear(glitch::io::CGlfFileSystem::Self *self);
       void Destroy(volatile int32_t ***self);
       void Destroy_eaea61a0(volatile int32_t ***self);
       int removeFileArchive(glitch::io::CGlfFileSystem::Self *self, char *s1);
-      volatile int32_t ** createXMLReader(volatile int32_t **self, const char *a2);
+      volatile int32_t ** createXMLReader(volatile int32_t **self, const char *a2, const char *a3);
       int addZipFileArchive(glitch::io::CGlfFileSystem::Self *self, const char *a2, bool a3, bool a4, unsigned int a5);
       glitch::io::CGlfFileSystem::Self * createEmptyAttributes(glitch::io::CGlfFileSystem::Self *self, glitch::video::IVideoDriver::Self *a2, uint32_t *a3);
       glitch::io::CGlfFileSystem::Self * Construct(glitch::io::CGlfFileSystem::Self *self, glf::Fs::Self *a2);
@@ -29940,8 +29940,8 @@ namespace glitch {
     glitch::util::Self * getMinimumAtlasTextureSize(glitch::util::Self *self, unsigned int a2);
     uint32_t * bumpAtlasSize(uint32_t *a1, int *a2);
     int fillTexture(glitch::video::ITexture::Self **a1, uint32_t *a2);
-    uint32_t * atlasTextures(uint32_t *a1, glitch::video::ITexture::Self **a2, int a3, int a4);
-    uint32_t * atlasTextureArray(uint32_t *a1, int a2, int a3);
+    uint32_t * atlasTextures(uint32_t *a1, glitch::video::ITexture::Self **a2, int a3, int a4, const char *a5, const void *a6);
+    uint32_t * atlasTextureArray(uint32_t *a1, int a2, int a3, const char **a4, const void *a5);
   } // namespace util
   namespace video {
     namespace C2DDriver {
@@ -34056,7 +34056,7 @@ namespace hkBufferedStreamReader {
   } // namespace Buffer
   hkBufferedStreamReader::Self * isOk(hkBufferedStreamReader::Self *self, int a2);
   hkBufferedStreamReader::Self * isSeekTellSupported(hkBufferedStreamReader::Self *self);
-  int seek(int a1, uint32_t *a2);
+  int seek(int a1, uint32_t *a2, int a3, int a4);
   int tell(hkBufferedStreamReader::Self *self);
   int skip(hkBufferedStreamReader::Self *self, int a2);
   int read(hkBufferedStreamReader::Self *self, char *a2, signed int a3);
@@ -37835,7 +37835,7 @@ namespace hkSubStreamWriter {
   int write(hkSubStreamWriter::Self *self, const void *a2, int a3);
   int flush(hkSubStreamWriter::Self *self);
   hkSubStreamWriter::Self * seekTellSupported(hkSubStreamWriter::Self *self, int a2);
-  int seek(int a1, int a2);
+  int seek(int a1, int a2, int a3, int a4);
   int tell(hkSubStreamWriter::Self *self);
   void Destroy(hkSubStreamWriter::Self *self);
   void Destroy_ea18a09a0(hkSubStreamWriter::Self *self);
@@ -38954,7 +38954,7 @@ namespace hkcdPlanarGeometryPredicates {
   int orientation_12_d58b2b(double *a1, double *a2, double *a3, double *a4, uint32_t *a5, int a6);
   double * approximateIntersectionFast(hkcdPlanarGeometryPredicates::Self *a1, double *a2);
   int * approximateEdgeDirection(int a1, int a2, int *a3);
-  uint32_t * approximateEdgeDirectionFast(__m128i a1, int a2, double *a3, uint32_t *a4);
+  uint32_t * approximateEdgeDirectionFast(int a2, double *a3, uint32_t *a4);
   int orientation(hkcdPlanarGeometryPredicates::Self *self, const hkcdPlanarGeometryPrimitives::Plane::Self *a2, const hkcdPlanarGeometryPrimitives::Plane::Self *a3, const hkcdPlanarGeometryPrimitives::Plane::Self *a4);
   __m128 * computeIntersectionDeterminants(hkcdPlanarGeometryPredicates::Self *self, __m128 *a2, __m128 *a3, __m128 *a4, hkSimdInt<256> *a5);
   int edgeOnPlane(hkcdPlanarGeometryPredicates::Self *self, const hkcdPlanarGeometryPrimitives::Plane::Self *a2, const hkcdPlanarGeometryPrimitives::Plane::Self *a3);
@@ -40539,10 +40539,10 @@ namespace hkpCollisionFilterList {
   extern uintptr_t Members;
   void * staticClass();
   hkpCollisionFilterList::Self * isCollisionEnabled(hkpCollisionFilterList::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3);
-  uint8_t * isCollisionEnabled(uint8_t *a1, int a2);
-  uint8_t * isCollisionEnabled_ea16f3f90(uint8_t *a1, int a2);
-  uint8_t * isCollisionEnabled_ea16f4030(uint8_t *a1, int a2);
-  uint8_t * isCollisionEnabled_ea16f40f0(uint8_t *a1, int a2);
+  uint8_t * isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7);
+  uint8_t * isCollisionEnabled_ea16f3f90(uint8_t *a1, int a2, int a3, int a4, int a5);
+  uint8_t * isCollisionEnabled_ea16f4030(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+  uint8_t * isCollisionEnabled_ea16f40f0(uint8_t *a1, int a2, int a3, int a4);
   int init(hkpCollisionFilterList::Self *self, hkpWorld::Self *a2);
   void Destroy(hkpCollisionFilterList::Self *self);
   void Destroy_ea16f4340(hkpCollisionFilterList::Self *self);
@@ -40625,10 +40625,10 @@ namespace hkpConstrainedSystemFilter {
   extern uintptr_t Members;
   void * staticClass();
   void * getClassType();
-  bool * isCollisionEnabled(bool *a1, int a2);
-  bool * isCollisionEnabled_ea1834000(bool *a1, int a2);
-  bool * isCollisionEnabled_ea1834090(bool *a1, int a2);
-  bool * isCollisionEnabled_ea1834100(bool *a1, int a2);
+  bool * isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7);
+  bool * isCollisionEnabled_ea1834000(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+  bool * isCollisionEnabled_ea1834090(bool *a1, int a2, int a3, int a4, int a5);
+  bool * isCollisionEnabled_ea1834100(bool *a1, int a2, int a3, int a4);
   void constraintRemovedCallback();
   hkpConstrainedSystemFilter::Self * isCollisionEnabled(hkpConstrainedSystemFilter::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, int a4);
   unsigned int constraintAddedCallback(hkpConstrainedSystemFilter::Self *self, hkpConstraintInstance::Self *a2);
@@ -42432,10 +42432,10 @@ namespace hkpPairCollisionFilter {
   struct PairFilterKey;
   struct PairFilterPointerMapOperations;
   void * staticClass();
-  bool * isCollisionEnabled(bool *a1, int a2);
-  bool * isCollisionEnabled_ea17613b0(bool *a1, int a2);
-  bool * isCollisionEnabled_ea1761440(bool *a1, int a2);
-  bool * isCollisionEnabled_ea17614b0(bool *a1, int a2);
+  bool * isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7);
+  bool * isCollisionEnabled_ea17613b0(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+  bool * isCollisionEnabled_ea1761440(bool *a1, int a2, int a3, int a4, int a5);
+  bool * isCollisionEnabled_ea17614b0(bool *a1, int a2, int a3, int a4);
   void Destroy(hkpPairCollisionFilter::Self *self);
   void Destroy_ea1761690(hkpPairCollisionFilter::Self *self);
   hkpPairCollisionFilter::Self * isCollisionEnabled(hkpPairCollisionFilter::Self *self, const hkpEntity::Self *a2, const hkpEntity::Self *a3, const hkpEntity::Self *a4);
@@ -42693,7 +42693,7 @@ namespace hkpPrimitiveDrawer {
   int displayArrow(hkpPrimitiveDrawer::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, unsigned int a5, float a6, int a7, int a8);
   int drawSemiCircle(int a1, int a2, int a3, int a4, hkpPrimitiveDrawer::Self *self, const hkVector4f::Self *a6, hkVector4f::Self *a7, hkVector4f::Self *a8, float a9, float a10, float a11, int a12);
   int displayOrientedPoint(hkpPrimitiveDrawer::Self *self, const hkVector4f::Self *a2, const hkRotationf::Self *a3, float a4, unsigned int a5, int a6, int a7);
-  hkMemoryAllocator::Self * displayCone(hkpPrimitiveDrawer::Self *self, float a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, int a6, unsigned int a7, float a8);
+  hkMemoryAllocator::Self * displayCone(hkpPrimitiveDrawer::Self *self, float a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, int a6, unsigned int a7, float a8, int a9, int a10);
 } // namespace hkpPrimitiveDrawer
 namespace hkpPrismaticConstraintData {
   namespace Atoms {
@@ -43472,7 +43472,7 @@ namespace hkpSimulation {
   int collide(hkpSimulation::Self *self);
   long double snapSimulateTimeAndGetTimeToAdvanceTo(hkpSimulation::Self *self);
   int advanceTime(hkpWorldCallbackUtil::Self **self);
-  int collideEntitiesBroadPhaseDiscrete(hkpSimulation::Self *self, hkpEntity::Self **a2, int a3, hkpWorld::Self *a4, int a5, int a6, int a7, int a8, char *a9, char *a10, int a11, int *a12, hkLifoAllocator::Self **a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, char *a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, char *a31, int a32);
+  int collideEntitiesBroadPhaseDiscrete(hkpEntity::Self **a1, int a2, hkpWorld::Self *a3);
   int applyActions(hkpSimulation::Self *self);
   int integrate(hkpSimulation::Self *self, int a2);
   void processAgentsOfEntities(int a1, int a2, int a3, int a4, char *a5, int a6, int a7);
@@ -49965,7 +49965,7 @@ int sub_4F0BA0(float *a1, int a2, float a3, int a4, float *a5);
 int sub_4F0D90(float *a1, int a2, float a3, int a4, float *a5);
 int sub_4F0F80(g4_cxa_guard_t **a1, char *a2);
 void sub_4F11B0(int a1);
-glitch::IObject::Self ** sub_4F1300(glitch::IObject::Self **a1, int a2, int a3, int a4);
+glitch::IObject::Self ** sub_4F1300(glitch::IObject::Self **a1, int a2, int a3, int a4, int a5);
 void sub_4F1630(uint8_t *a1, int a2, long double a3);
 void sub_4F2000(uint32_t *a1);
 int sub_4F2100(uint32_t *a1);
@@ -64327,7 +64327,7 @@ void sub_7758F0(glf::TaskThreadImpl::Self *a1);
 int sub_775D10(volatile int32_t **a1);
 int sub_775D50(int a1, int a2, char *a3);
 int sub_775E90(int a1, int a2, char *a3);
-int sub_775FD0(int a1);
+int sub_775FD0(int a1, int a2, int a3);
 int sub_7760F0(int a1, int a2, int a3);
 float * sub_776210(float *a1, float *a2, float *a3);
 unsigned int sub_776320(gameswf::String::Self *a1, gameswf::Self *s);
@@ -65685,7 +65685,7 @@ int sub_5E84A0(int a1, int a2, char *a3);
 int sub_5E8560(int a1, int a2, int a3);
 int sub_5E8610(int a1, int a2, char *a3);
 int sub_5E86D0(int a1, int a2, int a3);
-int sub_5E87B0(int a1);
+int sub_5E87B0(int a1, int a2, int a3);
 int sub_5E8860(int a1, int a2, char *a3);
 vox::EmitterHandle::Self * sub_5E89E0(vox::EmitterHandle::Self *a1, int a2);
 int sub_5E8A30(int a1, int a2, uint32_t *a3);
@@ -69458,7 +69458,7 @@ uint32_t * jinit_phuff_decoder(int a1);
 const char * jinit_memory_mgr(uint32_t *a1);
 int jinit_1pass_quantizer(uint32_t *a1);
 uint32_t * jinit_2pass_quantizer(int a1);
-int jinit_c_coef_controller(int a1, char a2, int a3, uint32_t *a4);
+int jinit_c_coef_controller(int a1, char a2);
 int jpeg_make_c_derived_tbl(int (***a1)(uint32_t, uint32_t, uint32_t), char a2, unsigned int a3, int *a4);
 int jpeg_gen_optimal_table(int a1, int a2, int a3);
 const char * jinit_color_deconverter(int a1);
@@ -80980,7 +80980,7 @@ uint32_t *(*jinit_upsampler(int a1))(int *a1, int a2, uint32_t *a3, int a4, int 
 const char * jinit_memory_mgr(uint32_t *a1);
 int jinit_1pass_quantizer(uint32_t *a1);
 uint32_t * jinit_2pass_quantizer(int a1);
-int jinit_c_coef_controller(int a1, char a2, int a3, uint32_t *a4);
+int jinit_c_coef_controller(int a1, char a2);
 int (*jinit_color_converter(int a1))(int a1, int a2, int a3, int a4, int a5);
 int (**jinit_forward_dct(int a1))(int a1);
 int (**jinit_huff_encoder(int a1))(int a1, char a2);
@@ -80993,7 +80993,6 @@ extern uint32_t g4_rapidjson_NullValue[4];
 void g4_rapidjson_NullValue_destroy(void *);
 template <typename F> inline void OpenSSLDie(F f, int l, const char *a) { OpenSSLDie(g4_arg_cast<const char *>(f), l, a); }
 template <typename A1> inline void * jinit_downsampler(A1 a1) { return jinit_downsampler(g4_arg_cast<uint32_t *>(a1)); }
-inline int jinit_c_coef_controller(int a1, char a2) { return jinit_c_coef_controller(a1, a2, 0, nullptr); }
 
 // Batch 4B: Sanitized guard & typeinfo externs
 extern g4_cxa_guard_t g4_guard_01bdbfd1e5[2];
@@ -82834,7 +82833,7 @@ namespace glitch { namespace collada { namespace CMeshSceneNode {
   int onChangedSceneManager(glitch::collada::CMeshSceneNode::Self *self);
   int onAnimate(glitch::collada::CMeshSceneNode::Self *self, float a2);
   int onRegisterSceneNodeInternal(glitch::collada::CMeshSceneNode::Self *self, const void *a2);
-  int getRenderVertexCount(glitch::collada::CMeshSceneNode::Self *self);
+  int getRenderVertexCount(glitch::collada::CMeshSceneNode::Self *self, void *a2);
 } } }
 namespace glitch { namespace collada { namespace CModularSkinnedMesh {
   void findBiggestModules(int a1, int a2, uint32_t *a3);
@@ -86934,10 +86933,6 @@ namespace hkpCollisionCallbackUtil {
 }
 namespace hkpCollisionDispatcher {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int registerCollisionAgent(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpCollisionDispatcher::registerCollisionAgent(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-}
-namespace hkpConstrainedSystemFilter {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, bool *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline bool * isCollisionEnabled_ea1834090(A1 a1, A2 a2) { return hkpConstrainedSystemFilter::isCollisionEnabled_ea1834090(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, bool *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline bool * isCollisionEnabled_ea1834100(A1 a1, A2 a2) { return hkpConstrainedSystemFilter::isCollisionEnabled_ea1834100(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpConstraintConstructionKit {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintConstructionKit::Self *>::value)), int>::type = 0> inline uint32_t * constrainAllAngularDof(A1 a1) { return hkpConstraintConstructionKit::constrainAllAngularDof(g4_arg_cast<hkpConstraintConstructionKit::Self *>(a1)); }
@@ -92533,13 +92528,10 @@ namespace boost { namespace assertion { namespace detail {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline void assertion_failed_msg_char_id_2f5b3e(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { boost::assertion::detail::assertion_failed_msg_char_id_2f5b3e(g4_arg_cast<boost::assertion::detail::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<const char *>(a5)); }
 } } }
 namespace boost { namespace unordered { namespace detail { namespace table_unordered_map_allocator_28cd55 {
-  template <typename A1, typename A2> inline uint32_t * reserve_for_insert(A1 a1, A2 a2) { return boost::unordered::detail::table_unordered_map_allocator_28cd55::reserve_for_insert(g4_arg_cast<__m128d>(a1), g4_arg_cast<boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<glitch::streaming::SStreamingItemFragment const, unsigned int>>, glitch::streaming::SStreamingItemFragment, unsigned int, glitch::streaming::SStreamingItemFragmentHash, std::equal_to<glitch::streaming::SStreamingItemFragment>>> *>(a2), g4_arg_cast<uint32_t *>(0)); }
 } } } }
 namespace boost { namespace unordered { namespace detail { namespace table_unordered_map_allocator_8ad256 {
-  template <typename A1, typename A2> inline uint32_t * reserve_for_insert(A1 a1, A2 a2) { return boost::unordered::detail::table_unordered_map_allocator_8ad256::reserve_for_insert(g4_arg_cast<__m128d>(a1), g4_arg_cast<boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>>>, unsigned int, std::pair<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, unsigned int>, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *>(a2), g4_arg_cast<uint32_t *>(0)); }
 } } } }
 namespace boost { namespace unordered { namespace detail { namespace table_unordered_map_allocator_94335c {
-  template <typename A1, typename A2> inline uint32_t * reserve_for_insert(A1 a1, A2 a2) { return boost::unordered::detail::table_unordered_map_allocator_94335c::reserve_for_insert(g4_arg_cast<__m128d>(a1), g4_arg_cast<boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const, glitch::streaming::lod_cache::SLodObject *>>, unsigned int, glitch::streaming::lod_cache::SLodObject *, boost::hash<unsigned int>, std::equal_to<unsigned int>>> *>(a2), g4_arg_cast<uint32_t *>(0)); }
 } } } }
 namespace chatv2 { namespace Responses { namespace ClientResponse {
   template <typename A1> inline chatv2::Responses::ClientResponse::Self * ToString(A1 a1) { return chatv2::Responses::ClientResponse::ToString(g4_arg_cast<chatv2::Responses::ClientResponse::Self *>(a1), g4_arg_cast<uint32_t *>(0)); }
@@ -92921,7 +92913,6 @@ namespace hkpSimpleContactConstraintAtomUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int allocateAtom(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkpSimpleContactConstraintAtomUtil::allocateAtom(g4_arg_cast<hkpSimpleContactConstraintAtomUtil::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int16_t>(a4)); }
 }
 namespace hkpSimulation {
-  template <typename A1, typename A2, typename A3, typename A4> inline int collideEntitiesBroadPhaseDiscrete(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpSimulation::collideEntitiesBroadPhaseDiscrete(g4_arg_cast<hkpSimulation::Self *>(a1), g4_arg_cast<hkpEntity::Self **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkpWorld::Self *>(a4), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<hkLifoAllocator::Self **>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0)); }
 }
 namespace hkpStaticCompoundShape {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int castAabb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpStaticCompoundShape::castAabb(g4_arg_cast<uint8_t **>(a1), g4_arg_cast<const hkpShape::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4), g4_arg_cast<hkpAabbCastCollector::Self *>(a5), g4_arg_cast<float>(a6), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int32_t>(0), g4_arg_cast<float>(0), g4_arg_cast<int32_t>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int32_t>(0), g4_arg_cast<int32_t>(0), g4_arg_cast<int32_t>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0)); }
@@ -98724,7 +98715,6 @@ namespace glf { namespace io2 { namespace FileDevice {
 } } }
 namespace glf { namespace io2 { namespace FilePosix {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glf::io2::FileDevice::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, glf::fs2::Path::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glf::io2::FilePosix::Construct(g4_arg_cast<glf::io2::FileDevice::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<glf::fs2::Path::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-  template <typename A1, typename A2> inline int OpenFileDesc(A1 a1, A2 a2) { return glf::io2::FilePosix::OpenFileDesc(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char>(0)); }
 } } }
 namespace glf { namespace task_detail {
   template <typename A1> inline int GrabGroup(A1) { return glf::task_detail::GrabGroup(); }
@@ -99949,7 +99939,6 @@ namespace hkcdPlanarGeometryPolygonCollection {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometryPolygonCollection::Self *>::value) || (g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkcdPlanarGeometryPolygonCollection::Construct(g4_arg_cast<hkcdPlanarGeometryPolygonCollection::Self *>(a1)); }
 }
 namespace hkcdPlanarGeometryPredicates {
-  template <typename A1, typename A2, typename A3> inline uint32_t * approximateEdgeDirectionFast(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(g4_arg_cast<__m128i>(a1), g4_arg_cast<int>(a2), g4_arg_cast<double *>(a3), g4_arg_cast<uint32_t *>(0)); }
   template <typename A1> inline double * approximateIntersectionFast(A1 a1) { return hkcdPlanarGeometryPredicates::approximateIntersectionFast(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<double *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4> inline int edgeOnPlane(A1 a1, A2 a2, A3 a3, A4) { return hkcdPlanarGeometryPredicates::edgeOnPlane(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int orientation(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkcdPlanarGeometryPredicates::orientation(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a4)); }

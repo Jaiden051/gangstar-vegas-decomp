@@ -112,7 +112,7 @@
 // [0x4f11b0] (324 bytes) sub_4F11B0
 // void sub_4F11B0(int a1);
 // [0x4f1300] (816 bytes) sub_4F1300
-// glitch::IObject **sub_4F1300(glitch::IObject **a1, int a2, int a3, int a4);
+// glitch::IObject **sub_4F1300(glitch::IObject **a1, int a2, int a3, int a4, int a5);
 // [0x4f1630] (2501 bytes) sub_4F1630
 // void sub_4F1630(uint8_t *a1, int a2, long double a3);
 // [0x4f2000] (246 bytes) sub_4F2000

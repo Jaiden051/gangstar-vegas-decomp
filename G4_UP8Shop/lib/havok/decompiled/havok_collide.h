@@ -500,7 +500,7 @@
 // [0x15e0330] (5217 bytes) hkcdPlanarGeometryPredicates::approximateEdgeDirection(hkcdPlanarGeometryPrimitives::Plane const&,hkcdPlanarGeometryPrimitives::Plane const&,hkIntVector &)
 // int *hkcdPlanarGeometryPredicates::approximateEdgeDirection(int a1, int a2, int *a3);
 // [0x15e17a0] (833 bytes) hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(hkcdPlanarGeometryPrimitives::Plane const&,hkcdPlanarGeometryPrimitives::Plane const&,hkIntVector &)
-// uint32_t *hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast( __m128i a1, int a2, double *a3, uint32_t *a4);
+// uint32_t *hkcdPlanarGeometryPredicates::approximateEdgeDirectionFast(int a2, double *a3, uint32_t *a4);
 // [0x15e1af0] (1889 bytes) hkcdPlanarGeometryPredicates::orientation(hkcdPlanarGeometryPrimitives::Plane const&,hkcdPlanarGeometryPrimitives::Plane const&,hkcdPlanarGeometryPrimitives::Plane const&,hkcdPlanarGeometryPrimitives::Plane const&)
 // int hkcdPlanarGeometryPredicates::orientation( hkcdPlanarGeometryPredicates *this, const hkcdPlanarGeometryPrimitives::Plane *a2, const hkcdPlanarGeometryPrimitives::Plane *a3, const hkcdPlanarGeometryPrimitives::Plane *a4);
 // [0x15e2260] (6907 bytes) hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(hkcdPlanarGeometryPrimitives::Plane const(&)[3],hkSimdInt<256> *,hkSimdInt<256> *,hkSimdInt<256> *,hkSimdInt<256> *)

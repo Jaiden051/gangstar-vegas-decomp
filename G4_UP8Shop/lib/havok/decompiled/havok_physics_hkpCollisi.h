@@ -74,13 +74,13 @@
 // [0x16f3e40] (135 bytes) hkpCollisionFilterList::isCollisionEnabled(hkpCollidable const&,hkpCollidable const&)const
 // hkpCollisionFilterList *hkpCollisionFilterList::isCollisionEnabled( hkpCollisionFilterList *this, const hkpCollidable *a2, const hkpCollidable *a3);
 // [0x16f3ee0] (159 bytes) hkpCollisionFilterList::isCollisionEnabled(hkpCollisionInput const&,hkpCdBody const&,hkpCdBody const&,hkpShapeContainer const&,unsigned int)const
-// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2);
+// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7);
 // [0x16f3f90] (143 bytes) hkpCollisionFilterList::isCollisionEnabled(hkpShapeRayCastInput const&,hkpShapeContainer const&,unsigned int)const
-// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2);
+// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4, int a5);
 // [0x16f4030] (167 bytes) hkpCollisionFilterList::isCollisionEnabled(hkpCollisionInput const&,hkpCdBody const&,hkpCdBody const&,hkpShapeContainer const&,hkpShapeContainer const&,unsigned int,unsigned int)const
-// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2);
+// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 // [0x16f40f0] (135 bytes) hkpCollisionFilterList::isCollisionEnabled(hkpWorldRayCastInput const&,hkpCollidable const&)const
-// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2);
+// uint8_t *hkpCollisionFilterList::isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4);
 // [0x16f4190] (66 bytes) hkpCollisionFilterList::init(hkpWorld *)
 // int hkpCollisionFilterList::init(hkpCollisionFilterList *this, hkpWorld *a2);
 // [0x16f41e0] (278 bytes) hkpCollisionFilterList::~hkpCollisionFilterList()

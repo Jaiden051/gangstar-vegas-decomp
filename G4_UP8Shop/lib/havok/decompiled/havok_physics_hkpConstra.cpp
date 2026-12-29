@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpConstra.h"
+
+extern "C" void g4r_1833f80(void);
+extern "C" void g4r_1834000(void);
+extern "C" void g4r_1834090(void);
+extern "C" void g4r_1834100(void);
 extern "C" void g4r_174a7d0(void);
 
 // recovered bodies (sources/Recovered)
@@ -1976,100 +1981,36 @@ void * hkpConstrainedSystemFilter::getClassType()
 // Function: hkpConstrainedSystemFilter::isCollisionEnabled  (binary VA: 0x1833f80)
 // Original: hkpConstrainedSystemFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2)
+bool * hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 52);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 28))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int, int, int, int)>(&g4r_1833f80)(a1, a2, a3, a4, a5, a6, a7);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpConstrainedSystemFilter::isCollisionEnabled_ea1834000  (binary VA: 0x1834000)
 // Original: hkpConstrainedSystemFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpConstrainedSystemFilter::isCollisionEnabled_ea1834000(bool *a1, int a2)
+bool * hkpConstrainedSystemFilter::isCollisionEnabled_ea1834000(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 52);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 32))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int, int, int, int, int, int)>(&g4r_1834000)(a1, a2, a3, a4, a5, a6, a7, a8, a9);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpConstrainedSystemFilter::isCollisionEnabled_ea1834090  (binary VA: 0x1834090)
 // Original: hkpConstrainedSystemFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpConstrainedSystemFilter::isCollisionEnabled_ea1834090(bool *a1, int a2)
+bool * hkpConstrainedSystemFilter::isCollisionEnabled_ea1834090(bool *a1, int a2, int a3, int a4, int a5)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 52);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 40))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int, int)>(&g4r_1834090)(a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpConstrainedSystemFilter::isCollisionEnabled_ea1834100  (binary VA: 0x1834100)
 // Original: hkpConstrainedSystemFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpConstrainedSystemFilter::isCollisionEnabled_ea1834100(bool *a1, int a2)
+bool * hkpConstrainedSystemFilter::isCollisionEnabled_ea1834100(bool *a1, int a2, int a3, int a4)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 52);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 44))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int)>(&g4r_1834100)(a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

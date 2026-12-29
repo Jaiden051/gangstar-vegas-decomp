@@ -1,5 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_collada_part04.h"
+
+extern "C" void g4r_daaab0(void);
+extern "C" void g4r_daab30(void);
+extern "C" void g4r_daaba0(void);
+extern "C" void g4r_dab450(void);
 extern "C" void g4r_d7ea40(void);
 extern "C" void g4r_d7f750(void);
 extern "C" void g4r_d7f990(void);
@@ -373,9 +378,9 @@ namespace CColladaDatabase {
   uint32_t * constructModularSkin(uint32_t *a1, int a2, int a3, int a4, int a5);
   glitch::collada::CMorphingMesh::Self ** constructController(glitch::collada::CMorphingMesh::Self **a1, int a2, int a3, uint32_t *a4, glitch::collada::CRootSceneNode::Self **a5);
   glitch::collada::CMorphingMesh::Self ** constructController(glitch::collada::CMorphingMesh::Self **a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char *a4, glitch::collada::CRootSceneNode::Self **a5);
-  uint32_t * constructCoronas(uint32_t *a1, int a2, int a3);
-  uint32_t * constructCoronas(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3);
-  int * constructCoronas(int *a1, glitch::collada::CColladaDatabase::Self *a2, uint32_t *a3, int a4);
+  uint32_t * constructCoronas(uint32_t *a1, int a2, int a3, int a4, int *a5);
+  uint32_t * constructCoronas(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3, int a4, int *a5);
+  int * constructCoronas(int *a1, glitch::collada::CColladaDatabase::Self *a2, uint32_t *a3, int a4, int *a5);
   uint32_t * constructGNPSEmitter(uint32_t *a1, int a2, int a3, int a4, int a5, int *a6);
   uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, int a5, int *a6);
   uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3, int a4, int a5, int *a6);
@@ -387,7 +392,7 @@ namespace CColladaDatabase {
   volatile int32_t ** constructAnimationPackage(volatile int32_t **self, char *a2, char *a3);
   volatile int32_t ** constructAnimationSet(volatile int32_t **a1, int a2, int a3);
   volatile int32_t ** constructAnimationSet(volatile int32_t **self, glitch::collada::CColladaDatabase::Self *a2, char *a3);
-  int constructCommandNode(int a1, glitch::collada::CColladaDatabase::Self *a2, int *a3);
+  int constructCommandNode(int a1, glitch::collada::CColladaDatabase::Self *a2, int *a3, int a4);
   uint32_t * constructImage(uint32_t *a1, int a2, int a3, int a4);
   glitch::collada::CColladaDatabase::Self * constructImage(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, int a3, int a4);
   glitch::collada::CColladaDatabase::Self * constructImage(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, const char *a3, char *a4);
@@ -8929,21 +8934,9 @@ glitch::collada::CMorphingMesh::Self **glitch::collada::CColladaDatabase::constr
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase16constructCoronasEPNS0_8SCoronasEPNS_5video12IVideoDriverERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructCoronas(glitch::collada::SCoronas *,glitch::video::IVideoDriver *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-uint32_t *glitch::collada::CColladaDatabase::constructCoronas(uint32_t *a1, int a2, int a3)
+uint32_t *glitch::collada::CColladaDatabase::constructCoronas(uint32_t *a1, int a2, int a3, int a4, int *a5)
 {
-  uint32_t *result;
-
-  result = a1;
-  if ( a3 != 0 )
-  {
-    (*(void (**)(uint32_t *))(**(uint32_t **)(a2 + 4) + 180))(a1);
-    return a1;
-  }
-  else
-  {
-    *a1 = 0;
-  }
-  return result;
+  return reinterpret_cast<uint32_t *(*)(uint32_t *, int, int, int, int *)>(&g4r_daaab0)(a1, a2, a3, a4, a5);
 }
 
 
@@ -8952,16 +8945,9 @@ uint32_t *glitch::collada::CColladaDatabase::constructCoronas(uint32_t *a1, int 
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase16constructCoronasEPKcPNS_5video12IVideoDriverERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructCoronas(char const*,glitch::video::IVideoDriver *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-uint32_t *glitch::collada::CColladaDatabase::constructCoronas(
-        uint32_t *a1,
-        glitch::collada::CColladaDatabase::Self *a2,
-        char *a3)
+uint32_t *glitch::collada::CColladaDatabase::constructCoronas(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3, int a4, int *a5)
 {
-  const char **Coronas;
-
-  Coronas = glitch::collada::CColladaDatabase::getCoronas(a2, a3);
-  glitch::collada::CColladaDatabase::constructCoronas(a1, (int)(uintptr_t)a2, (int)(uintptr_t)Coronas);
-  return a1;
+  return reinterpret_cast<uint32_t *(*)(uint32_t *, void *, char *, int, int *)>(&g4r_daab30)(a1, a2, a3, a4, a5);
 }
 
 
@@ -8970,38 +8956,9 @@ uint32_t *glitch::collada::CColladaDatabase::constructCoronas(
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase16constructCoronasEPNS0_16SInstanceCoronasEPNS_5video12IVideoDriverERKN5boost13intrusive_ptrINS0_14CRootSceneNodeEEE
 // Demangled: glitch::collada::CColladaDatabase::constructCoronas(glitch::collada::SInstanceCoronas *,glitch::video::IVideoDriver *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // ============================================================================
-int *glitch::collada::CColladaDatabase::constructCoronas(
-        int *a1,
-        glitch::collada::CColladaDatabase::Self *a2,
-        uint32_t *a3,
-        int a4)
+int *glitch::collada::CColladaDatabase::constructCoronas(int *a1, glitch::collada::CColladaDatabase::Self *a2, uint32_t *a3, int a4, int *a5)
 {
-  int v4;
-  int v5;
-  int v6;
-  char **Material;
-  int v9;
-
-  glitch::collada::CColladaDatabase::constructCoronas((uint32_t *)a1, a2, (char *)(a3[1] + 1));
-  if ( *a1 != 0 )
-  {
-    v9 = a3[3];
-    if ( v9 > 0 )
-    {
-      v4 = 0;
-      v5 = 0;
-      do
-      {
-        v6 = (int)(uintptr_t)&a3[v4] + a3[4];
-        ++v5;
-        v4 += 15;
-        Material = (char **)glitch::collada::CColladaDatabase::getMaterial(a2, *(uint32_t *)(v6 + 24));
-        glitch::collada::CCoronasSceneNode::setMaterial(*a1, Material, a4);
-      }
-      while ( v5 != v9 );
-    }
-  }
-  return a1;
+  return reinterpret_cast<int *(*)(int *, void *, uint32_t *, int, int *)>(&g4r_daaba0)(a1, a2, a3, a4, a5);
 }
 
 
@@ -9414,14 +9371,9 @@ int glitch::collada::CColladaDatabase::constructIKSolver(int a1, int a2, int a3)
 // Symbol:    _ZNK6glitch7collada16CColladaDatabase20constructCommandNodeEPNS0_25SInstanceStreamingCommandEPNS_5video12IVideoDriverE
 // Demangled: glitch::collada::CColladaDatabase::constructCommandNode(glitch::collada::SInstanceStreamingCommand *,glitch::video::IVideoDriver *)const
 // ============================================================================
-int glitch::collada::CColladaDatabase::constructCommandNode(
-        int a1,
-        glitch::collada::CColladaDatabase::Self *a2,
-        int *a3)
+int glitch::collada::CColladaDatabase::constructCommandNode(int a1, glitch::collada::CColladaDatabase::Self *a2, int *a3, int a4)
 {
-  glitch::collada::CColladaDatabase::getStreamingCommand(a2, *a3);
-  (*(void (**)(int))(**((uint32_t **)a2 + 1) + 184))(a1);
-  return a1;
+  return reinterpret_cast<int (*)(int, void *, int *, int)>(&g4r_dab450)(a1, a2, a3, a4);
 }
 
 

@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPrimiti.h"
 
+extern "C" void g4r_1af6af0(void);
+
 // recovered bodies (sources/Recovered)
 
 // recovered bodies (sources/Recovered)
@@ -395,114 +397,9 @@ int hkpPrimitiveDrawer::displayOrientedPoint(hkpPrimitiveDrawer::Self *self, con
 // Function: hkpPrimitiveDrawer::displayCone  (binary VA: 0x1af6af0)
 // Original: hkpPrimitiveDrawer::displayCone
 // ----------------------------------------------------------------------------
-hkMemoryAllocator::Self * hkpPrimitiveDrawer::displayCone(hkpPrimitiveDrawer::Self *self, float a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, int a6, unsigned int a7, float a8)
+hkMemoryAllocator::Self * hkpPrimitiveDrawer::displayCone(hkpPrimitiveDrawer::Self *self, float a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, int a6, unsigned int a7, float a8, int a9, int a10)
 {
-  const hkVector4f::Self *v8;
-  const hkVector4f::Self *v9;
-  int v10;
-  float *v11;
-  hkVector4f::Self *v12;
-  float v13; // xmm0_4
-  const hkVector4f::Self *v14;
-  hkMemoryAllocator::Self *v15;
-  int v16;
-  typedef uint32_t *_g4_t_address;
-  typedef hkMemoryAllocator::Self *_g4_t_v19;
-  typedef const hkVector4f::Self *_g4_t_v20;
-  typedef const hkVector4f::Self *_g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef hkVector4f::Self *_g4_t_v24;
-  typedef hkpPrimitiveDrawer::Self *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef char _g4_t_v27[4];
-  typedef uint8_t _g4_t_v28[16];
-  typedef uint8_t _g4_t_v29[16];
-  typedef float _g4_t_v30[10];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_address)) > _g4_s0 ? (0u + sizeof(_g4_t_address)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v19)) > _g4_s1 ? (8u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v21)) > _g4_s3 ? (12u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v22)) > _g4_s4 ? (16u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v23)) > _g4_s5 ? (20u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v24)) > _g4_s6 ? (20u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v25)) > _g4_s7 ? (36u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v26)) > _g4_s8 ? (40u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v27)) > _g4_s9 ? (44u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v28)) > _g4_s10 ? (48u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v29)) > _g4_s11 ? (64u + sizeof(_g4_t_v29)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v30)) > _g4_s12 ? (80u + sizeof(_g4_t_v30)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 80u);
-
-  LODWORD(v30[6]) = (uint32_t)(uintptr_t)(&self);
-  v20 = a3;
-  v8 = a4;
-  v25 = self;
-  v9 = a5;
-  v26 = a6;
-  v22 = a2;
-  v23 = a8;
-  address = _emutls_get_address(g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-  v19 = (hkMemoryAllocator::Self *)hkMemoryRouter::easyAlloc(
-                               *(hkMemoryRouter::Self **)(*address + 44),
-                               (hkMemoryAllocator::Self *)(16 * v26));
-  hkQuaternionf::setAxisAngle((hkQuaternionf::Self *)v28, v9, v22);
-  hkQuaternionf::setAxisAngle((hkQuaternionf::Self *)v29, v8, 6.2831855f / (float)v26);
-  v10 = 0;
-  hkVector4f::setRotatedDir((hkVector4f::Self *)v30, (const hkQuaternionf::Self *)v28, v8);
-  v11 = (float *)v19;
-  v12 = (hkVector4f::Self *)v30;
-  v13 = v23 / v22;
-  v14 = v20;
-  if ( v26 > 0 )
-  {
-    do
-    {
-      v21 = v14;
-      *v11 = *(float *)v14;
-      v11[1] = *((float *)v14 + 1);
-      v11[2] = *((float *)v14 + 2);
-      v11[3] = *((float *)v14 + 3);
-      v24 = v12;
-      ++v10;
-      v11 += 4;
-      *(v11 - 4) = (float)(v30[0] * v13) + *(v11 - 4);
-      *(v11 - 3) = (float)(v30[1] * v13) + *(v11 - 3);
-      *(v11 - 2) = (float)(v30[2] * v13) + *(v11 - 2);
-      *(v11 - 1) = (float)(v13 * v30[3]) + *(v11 - 1);
-      hkVector4f::setRotatedDir(v12, (const hkQuaternionf::Self *)v29, (const hkVector4f::Self *)v12);
-      v12 = v24;
-      v14 = v21;
-    }
-    while ( v10 != v26 );
-    v15 = v19;
-    v16 = 0;
-    do
-    {
-      ++v16;
-      (*(void (**)(char *))(**(uint32_t **)v25 + 72))(v27);
-      (*(void (**)(char *))(**(uint32_t **)v25 + 72))(v27);
-      v15 = (hkMemoryAllocator::Self *)((char *)v15 + 16);
-    }
-    while ( v16 != v26 );
-  }
-  return hkMemoryRouter::easyFree(*(hkMemoryRouter::Self **)(*address + 44), v19);
+  return reinterpret_cast<hkMemoryAllocator::Self *(*)(void *, float, const void *, const void *, const void *, int, unsigned int, float, int, int)>(&g4r_1af6af0)(self, a2, a3, a4, a5, a6, a7, a8, a9, a10);
 }
 
 

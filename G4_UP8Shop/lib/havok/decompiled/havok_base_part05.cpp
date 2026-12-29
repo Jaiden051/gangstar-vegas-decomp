@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_base_part05.h"
+
+extern "C" void g4r_18a08e0(void);
 extern "C" void g4r_187e730(void);
 extern "C" void g4r_187e820(void);
 extern "C" void g4r_187e840(void);
@@ -2530,10 +2532,9 @@ hkSubStreamWriter::Self * hkSubStreamWriter::seekTellSupported(hkSubStreamWriter
 // Function: hkSubStreamWriter::seek  (binary VA: 0x18a08e0)
 // Original: hkSubStreamWriter::seek
 // ----------------------------------------------------------------------------
-int hkSubStreamWriter::seek(int a1, int a2)
+int hkSubStreamWriter::seek(int a1, int a2, int a3, int a4)
 {
-  (*(void (**)(int))(**(uint32_t **)(a2 + 8) + 36))(a1);
-  return a1;
+  return reinterpret_cast<int (*)(int, int, int, int)>(&g4r_18a08e0)(a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

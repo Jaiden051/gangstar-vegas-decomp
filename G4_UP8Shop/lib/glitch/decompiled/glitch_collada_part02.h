@@ -838,7 +838,7 @@
 // [0xd479a0] (322 bytes) glitch::collada::detail::CSoftwareSkinTechnique::onPrepareBufferForRendering(glitch::collada::E_PREPARE_BUFFER_STEP,unsigned int,glitch::video::IVideoDriver *,glitch::collada::SSkinBuffer &,glitch::scene::CMeshBuffer *)
 // int glitch::collada::detail::CSoftwareSkinTechnique::onPrepareBufferForRendering( uint8_t *a1, int a2, unsigned int a3, int a4, int *a5, int a6);
 // [0xd47af0] (137 bytes) glitch::collada::CMeshSceneNode::getRenderVertexCount(void *)const
-// int glitch::collada::CMeshSceneNode::getRenderVertexCount(glitch::collada::CMeshSceneNode *this);
+// int glitch::collada::CMeshSceneNode::getRenderVertexCount(glitch::collada::CMeshSceneNode *this, void *a2);
 // [0xd47b80] (15 bytes) `virtual thunk to'glitch::collada::CCameraSceneNode::~CCameraSceneNode()
 // void `virtual thunk to'glitch::collada::CCameraSceneNode::~CCameraSceneNode( glitch::collada::CCameraSceneNode *this);
 // [0xd47b90] (15 bytes) `virtual thunk to'glitch::collada::CCameraSceneNode::~CCameraSceneNode()

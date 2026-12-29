@@ -30856,8 +30856,10 @@ void g4_std::vector_MyTp_GameAllocator_MyTp_60775a::Destroy(std::vector<MyTp, Ga
 // Function: sub_5E87B0  (binary VA: 0x5e87b0)
 // Original: sub_5E87B0
 // ----------------------------------------------------------------------------
-int sub_5E87B0(int a1)
+int sub_5E87B0(int a1, int a2, int a3)
 {
+  int v1 = *(uint32_t *)(a2 + 4) + a3;
+  (void)v1;
   typedef uint8_t _g4_t_v2[8];
   typedef uint8_t _g4_t_v3[4];
   enum : size_t {

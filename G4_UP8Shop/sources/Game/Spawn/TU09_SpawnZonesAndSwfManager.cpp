@@ -46209,8 +46209,10 @@ int sub_775E90(int a1, int a2, char *a3)
 // Function: sub_775FD0  (binary VA: 0x775fd0)
 // Original: sub_775FD0
 // ----------------------------------------------------------------------------
-int sub_775FD0(int a1)
+int sub_775FD0(int a1, int a2, int a3)
 {
+  int v1 = *(uint32_t *)(a2 + 4) + a3;
+  (void)v1;
   typedef uint32_t _g4_t_v2[2];
   typedef int (**_g4_t_v3)(int);
   typedef int (**_g4_t_v4)(int);

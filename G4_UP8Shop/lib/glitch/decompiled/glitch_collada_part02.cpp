@@ -19190,38 +19190,9 @@ extern "C" int g4_CMeshSceneNode_getRenderVertexCount_vslot(
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_d47af0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
-int glitch::collada::CMeshSceneNode::getRenderVertexCount(glitch::collada::CMeshSceneNode::Self *self)
+int glitch::collada::CMeshSceneNode::getRenderVertexCount(glitch::collada::CMeshSceneNode::Self *self, void *a2)
 {
-  volatile int32_t *v1;
-  int v2;
-  int result;
-  typedef int _g4_t_v4;
-  typedef volatile int32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-
-  (*(void (**)(volatile int32_t **))(**((uint32_t **)self + 66) + 20))(&v5);
-  v1 = v5;
-  if ( v5 != nullptr )
-    sub_5459C0(v5);
-  v2 = *((uint32_t *)v1 + 2);
-  if ( v2 != 0 )
-    sub_8B1B00((volatile int32_t *)v2);
-  result = *(uint32_t *)(v2 + 8);
-  if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    v4 = result;
-    glitch::video::CVertexStreams::Destroy((glitch::video::CVertexStreams::Self *)v2);
-    gll_operator_delete_arr(v2);
-    return v4;
-  }
-  return result;
+  return g4_CMeshSceneNode_getRenderVertexCount_vslot(self, a2);
 }
 
 

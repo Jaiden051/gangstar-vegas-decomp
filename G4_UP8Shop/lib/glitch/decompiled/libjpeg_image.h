@@ -128,7 +128,7 @@
 // [0xf9c030] (565 bytes) jinit_2pass_quantizer
 // uint32_t *jinit_2pass_quantizer(int a1);
 // [0xfb9e50] (632 bytes) jinit_c_coef_controller
-// int jinit_c_coef_controller(int a1, char a2, int a3, uint32_t *a4);
+// int jinit_c_coef_controller(int a1, char a2);
 // [0xfbaa00] (606 bytes) jinit_color_converter
 // int (*jinit_color_converter(int a1))(int a1, int a2, int a3, int a4, int a5);
 // [0xfbce30] (239 bytes) jinit_forward_dct

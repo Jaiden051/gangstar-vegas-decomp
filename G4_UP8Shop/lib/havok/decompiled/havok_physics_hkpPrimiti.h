@@ -18,6 +18,6 @@
 // [0x1af6750] (928 bytes) hkpPrimitiveDrawer::displayOrientedPoint(hkVector4f const&,hkRotationf const&,float,unsigned int,int,int)
 // int hkpPrimitiveDrawer::displayOrientedPoint( hkpPrimitiveDrawer *this, const hkVector4f *a2, const hkRotationf *a3, float a4, unsigned int a5, int a6, int a7);
 // [0x1af6af0] (643 bytes) hkpPrimitiveDrawer::displayCone(float,hkVector4f const&,hkVector4f const&,hkVector4f const&,int,unsigned int,float,int,int)
-// hkMemoryAllocator *hkpPrimitiveDrawer::displayCone( hkpPrimitiveDrawer *this, float a2, const hkVector4f *a3, const hkVector4f *a4, const hkVector4f *a5, int a6, unsigned int a7, float a8);
+// hkMemoryAllocator *hkpPrimitiveDrawer::displayCone( hkpPrimitiveDrawer *this, float a2, const hkVector4f *a3, const hkVector4f *a4, const hkVector4f *a5, int a6, unsigned int a7, float a8, int a9, int a10);
 // [0x1af6d80] (1208 bytes) hkpPrimitiveDrawer::displayPlane(hkVector4f const&,hkVector4f const&,hkVector4f const&,unsigned int,float,int,int)
 // 0x1af6d80 hkpPrimitiveDrawer::displayPlane(hkVector4f const&,hkVector4f const&,hkVector4f const&,unsigned int,float,int,int)

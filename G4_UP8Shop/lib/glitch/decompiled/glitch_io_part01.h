@@ -548,7 +548,7 @@
 // [0xea4ec0] (83 bytes) glitch::io::CAttributes::getTexture(int)
 // glitch::io::CAttributes *glitch::io::CAttributes::getTexture( glitch::io::CAttributes *this, int a2, unsigned int a3);
 // [0xea5a70] (144 bytes) glitch::io::CGlfFileSystem::createXMLWriter(char const*)
-// glitch::io::CGlfFileSystem *glitch::io::CGlfFileSystem::createXMLWriter( glitch::io::CGlfFileSystem *this, const char *a2);
+// glitch::io::CGlfFileSystem *glitch::io::CGlfFileSystem::createXMLWriter( glitch::io::CGlfFileSystem *this, const char *a2, const char *a3);
 // [0xea5b00] (77 bytes) glitch::io::CXMLAttributesReader::~CXMLAttributesReader()
 // void glitch::io::CXMLAttributesReader::~CXMLAttributesReader(volatile int32_t **this);
 // [0xea5b50] (56 bytes) glitch::io::CXMLAttributesReader::~CXMLAttributesReader()
@@ -568,7 +568,7 @@
 // [0xea61e0] (631 bytes) glitch::io::CGlfFileSystem::removeFileArchive(char const*)
 // int glitch::io::CGlfFileSystem::removeFileArchive(glitch::io::CGlfFileSystem *this, char *s1);
 // [0xea6460] (192 bytes) glitch::io::CGlfFileSystem::createXMLReader(char const*)
-// volatile int32_t **glitch::io::CGlfFileSystem::createXMLReader( volatile int32_t **this, const char *a2);
+// volatile int32_t **glitch::io::CGlfFileSystem::createXMLReader( volatile int32_t **this, const char *a2, const char *a3);
 // [0xea6520] (709 bytes) glitch::io::CGlfFileSystem::addZipFileArchive(char const*,bool,bool,unsigned int)
 // int glitch::io::CGlfFileSystem::addZipFileArchive( glitch::io::CGlfFileSystem *this, const char *a2, bool a3, bool a4, unsigned int a5);
 // [0xeb2a70] (119 bytes) glitch::io::CAttributes::CContext::CContext(char const*)

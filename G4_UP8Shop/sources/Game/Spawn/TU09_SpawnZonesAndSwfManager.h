@@ -1778,7 +1778,7 @@
 // [0x775e90] (313 bytes) sub_775E90
 // int sub_775E90(int a1, int a2, char *a3);
 // [0x775fd0] (283 bytes) sub_775FD0
-// int sub_775FD0(int a1);
+// int sub_775FD0(int a1, int a2, int a3);
 // [0x7760f0] (283 bytes) sub_7760F0
 // int sub_7760F0(int a1, int a2, int a3);
 // [0x776210] (261 bytes) sub_776210

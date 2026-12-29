@@ -434,7 +434,7 @@
 // [0x18a08b0] (41 bytes) hkSubStreamWriter::seekTellSupported(void)const
 // hkSubStreamWriter *hkSubStreamWriter::seekTellSupported(hkSubStreamWriter *this, int a2);
 // [0x18a08e0] (65 bytes) hkSubStreamWriter::seek(int,hkStreamWriter::SeekWhence)
-// int hkSubStreamWriter::seek(int a1, int a2);
+// int hkSubStreamWriter::seek(int a1, int a2, int a3, int a4);
 // [0x18a0930] (29 bytes) hkSubStreamWriter::tell(void)const
 // int hkSubStreamWriter::tell(hkSubStreamWriter *this);
 // [0x18a0950] (29 bytes) hkSubStreamWriter::~hkSubStreamWriter()

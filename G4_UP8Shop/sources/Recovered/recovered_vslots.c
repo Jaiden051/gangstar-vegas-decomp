@@ -155516,10 +155516,12 @@ LABEL_21:
               }
               v62 = v168;
               v127 = 0;
-              v63 = (*(int (__cdecl **)(int, int, int))(v158 + ((*((unsigned __int8 *)v168 + 1) + 104) << 6) + 8))(
+              v63 = (*(int (__cdecl **)(int, int, int, int, int))(v158 + ((*((unsigned __int8 *)v168 + 1) + 104) << 6) + 8))(
                       (int)v193,
                       (int)v168,
-                      (int)(v168 + 4));
+                      (int)(v168 + 4),
+                      0,
+                      (int)v163);
               goto LABEL_73;
             case 3:
               v205 = 0;
@@ -155688,10 +155690,12 @@ LABEL_122:
               }
               v62 = v168;
               v127 = (size_t)(v168 + 4);
-              v63 = (*(int (__cdecl **)(int, int, int))(v158 + ((*((unsigned __int8 *)v168 + 1) + 104) << 6) + 8))(
+              v63 = (*(int (__cdecl **)(int, int, int, int, int))(v158 + ((*((unsigned __int8 *)v168 + 1) + 104) << 6) + 8))(
                       (int)v193,
                       (int)v168,
-                      (int)(v168 + 8));
+                      (int)(v168 + 8),
+                      (int)(v168 + 4),
+                      (int)v163);
 LABEL_73:
               *((_BYTE *)v62 + 3) = v63 - (_BYTE)v62;
               v168 = (unsigned int *)v63;

@@ -116,7 +116,7 @@
 // [0xcc0930] (56 bytes) glf::io2::FilePosix::~FilePosix()
 // void glf::io2::FilePosix::~FilePosix(glf::io2::FilePosix *this);
 // [0xcc0970] (389 bytes) glf::io2::FilePosix::OpenFileDesc(char const*,glf::io2::Device::OpenMode)
-// int glf::io2::FilePosix::OpenFileDesc(int a1, char *file, char a3);
+// int glf::io2::FilePosix::OpenFileDesc(char *file, char a3);
 // [0xcc0b00] (112 bytes) glf::io2::FilePosix::ReopenClosedTemporarily(void)
 // void glf::io2::FilePosix::ReopenClosedTemporarily(glf::io2::FilePosix *this);
 // [0xcc0b70] (170 bytes) glf::io2::FilePosix::Open(char const*,glf::io2::Device::OpenMode)

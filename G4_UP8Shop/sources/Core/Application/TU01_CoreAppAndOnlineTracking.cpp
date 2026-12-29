@@ -2345,8 +2345,9 @@ void sub_4F11B0(int a1)
 // Function: sub_4F1300  (binary VA: 0x4f1300)
 // Original: sub_4F1300
 // ----------------------------------------------------------------------------
-glitch::IObject::Self ** sub_4F1300(glitch::IObject::Self **a1, int a2, int a3, int a4)
+glitch::IObject::Self ** sub_4F1300(glitch::IObject::Self **a1, int a2, int a3, int a4, int a5)
 {
+  (void)a5;
   const char *haystack;
   glitch::IObject::Self *v5;
   typedef int _g4_t_v7[3];

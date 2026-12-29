@@ -292,13 +292,13 @@
 // [0x1833f60] (22 bytes) hkpConstrainedSystemFilter::getClassType(void)const
 // void *hkpConstrainedSystemFilter::getClassType();
 // [0x1833f80] (106 bytes) hkpConstrainedSystemFilter::isCollisionEnabled(hkpCollisionInput const&,hkpCdBody const&,hkpCdBody const&,hkpShapeContainer const&,unsigned int)const
-// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2);
+// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7);
 // [0x1834000] (122 bytes) hkpConstrainedSystemFilter::isCollisionEnabled(hkpCollisionInput const&,hkpCdBody const&,hkpCdBody const&,hkpShapeContainer const&,hkpShapeContainer const&,unsigned int,unsigned int)const
-// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2);
+// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 // [0x1834090] (90 bytes) hkpConstrainedSystemFilter::isCollisionEnabled(hkpShapeRayCastInput const&,hkpShapeContainer const&,unsigned int)const
-// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2);
+// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5);
 // [0x1834100] (90 bytes) hkpConstrainedSystemFilter::isCollisionEnabled(hkpWorldRayCastInput const&,hkpCollidable const&)const
-// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2);
+// bool *hkpConstrainedSystemFilter::isCollisionEnabled(bool *a1, int a2, int a3, int a4);
 // [0x1834170] (9 bytes) hkpConstrainedSystemFilter::constraintRemovedCallback(hkpConstraintInstance *)
 // void hkpConstrainedSystemFilter::constraintRemovedCallback();
 // [0x1834190] (311 bytes) hkpConstrainedSystemFilter::isCollisionEnabled(hkpCollidable const&,hkpCollidable const&)const

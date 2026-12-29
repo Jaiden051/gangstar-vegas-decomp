@@ -56,7 +56,7 @@
 // [0x176ccd0] (168 bytes) hkpSimulation::advanceTime(void)
 // int hkpSimulation::advanceTime(hkpWorldCallbackUtil **this);
 // [0x176cd80] (1808 bytes) hkpSimulation::collideEntitiesBroadPhaseDiscrete(hkpEntity **,int,hkpWorld *)
-// int hkpSimulation::collideEntitiesBroadPhaseDiscrete( hkpSimulation *this, hkpEntity **a2, int a3, hkpWorld *a4, int a5, int a6, int a7, int a8, char *a9, char *a10, int a11, int *a12, hkLifoAllocator **a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, char *a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, char *a31, int a32);
+// int hkpSimulation::collideEntitiesBroadPhaseDiscrete(hkpEntity **a1, int a2, hkpWorld *a3);
 // [0x176d490] (1030 bytes) hkpSimulation::collideInternal(hkStepInfo const&)
 // 0x176d490 hkpSimulation::collideInternal(hkStepInfo const&)
 // [0x176d8a0] (141 bytes) hkpSimulation::applyActions(void)

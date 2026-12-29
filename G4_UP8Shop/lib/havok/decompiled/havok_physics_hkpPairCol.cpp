@@ -1,6 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpPairCol.h"
 
+extern "C" void g4r_1761330(void);
+extern "C" void g4r_17613b0(void);
+extern "C" void g4r_1761440(void);
+extern "C" void g4r_17614b0(void);
+
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1761690(void);
 extern "C" void g4r_17618d0(void);
@@ -40,100 +45,36 @@ void * hkpPairCollisionFilter::staticClass()
 // Function: hkpPairCollisionFilter::isCollisionEnabled  (binary VA: 0x1761330)
 // Original: hkpPairCollisionFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpPairCollisionFilter::isCollisionEnabled(bool *a1, int a2)
+bool * hkpPairCollisionFilter::isCollisionEnabled(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 60);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 28))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int, int, int, int)>(&g4r_1761330)(a1, a2, a3, a4, a5, a6, a7);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpPairCollisionFilter::isCollisionEnabled_ea17613b0  (binary VA: 0x17613b0)
 // Original: hkpPairCollisionFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpPairCollisionFilter::isCollisionEnabled_ea17613b0(bool *a1, int a2)
+bool * hkpPairCollisionFilter::isCollisionEnabled_ea17613b0(bool *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 60);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 32))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int, int, int, int, int, int)>(&g4r_17613b0)(a1, a2, a3, a4, a5, a6, a7, a8, a9);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpPairCollisionFilter::isCollisionEnabled_ea1761440  (binary VA: 0x1761440)
 // Original: hkpPairCollisionFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpPairCollisionFilter::isCollisionEnabled_ea1761440(bool *a1, int a2)
+bool * hkpPairCollisionFilter::isCollisionEnabled_ea1761440(bool *a1, int a2, int a3, int a4, int a5)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 60);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 40))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int, int)>(&g4r_1761440)(a1, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpPairCollisionFilter::isCollisionEnabled_ea17614b0  (binary VA: 0x17614b0)
 // Original: hkpPairCollisionFilter::isCollisionEnabled
 // ----------------------------------------------------------------------------
-bool * hkpPairCollisionFilter::isCollisionEnabled_ea17614b0(bool *a1, int a2)
+bool * hkpPairCollisionFilter::isCollisionEnabled_ea17614b0(bool *a1, int a2, int a3, int a4)
 {
-  bool *result;
-  int v3;
-  uint8_t v4[5];
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 60);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint8_t *))(*(uint32_t *)v3 + 44))(v4);
-    *a1 = v4[0] != 0;
-    return a1;
-  }
-  else
-  {
-    *a1 = true;
-  }
-  return result;
+  return reinterpret_cast<bool *(*)(bool *, int, int, int)>(&g4r_17614b0)(a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------

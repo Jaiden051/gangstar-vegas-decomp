@@ -3108,7 +3108,7 @@ LABEL_13:
 // Function: jinit_c_coef_controller  (binary VA: 0xfb9e50)
 // Original: jinit_c_coef_controller
 // ----------------------------------------------------------------------------
-int jinit_c_coef_controller(int a1, char a2, int a3, uint32_t *a4)
+int jinit_c_coef_controller(int a1, char a2)
 {
   uint32_t *v4;
   int result;
@@ -3152,54 +3152,34 @@ int jinit_c_coef_controller(int a1, char a2, int a3, uint32_t *a4)
   int (*v43)(uint32_t *, int, uint32_t, int);
   int v44;
 
-  v40 = (uint32_t *)(**(int (***)(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int))(a1 + 4))(
-                    a1,
-                    1,
-                    104,
-                    v22,
-                    v23,
-                    v24,
-                    v25,
-                    v26,
-                    a1,
-                    v27,
-                    v28,
-                    v29,
-                    v30,
-                    v31,
-                    v32,
-                    v33);
-  v4 = a4;
-  a4[81] = (uint32_t)(uintptr_t)(v40);
+  v40 = (uint32_t *)(**(int (***)(int, int, int))(a1 + 4))(a1, 1, 104);
+  v4 = (uint32_t *)(uintptr_t)a1;
+  v4[81] = (uint32_t)(uintptr_t)(v40);
   *v40 = (uint32_t)(uintptr_t)(sub_FB95A0);
   if ( a2 != 0 )
   {
-    result = a4[14];
-    v6 = (uint32_t *)a4[16];
+    result = v4[14];
+    v6 = (uint32_t *)v4[16];
     if ( result > 0 )
     {
       v7 = 0;
       do
       {
-        v43 = *(int (**)(uint32_t *, int, uint32_t, int))(v4[1] + 20);
-        v37 = v4;
-        v41 = (void *)jround_up(v6[8], v6[3]);
-        v35 = v6[2];
-        v34 = v6[7];
+        auto req_barray = *(int (**)(uint32_t *, int, int, int, int, int))(v4[1] + 20);
+        int v_samp = v6[3];
+        int rows = jround_up(v6[8], v_samp);
+        int cols = jround_up(v6[7], v6[2]);
         v6 += 21;
-        v8 = jround_up(v34, v35);
-        retaddr = v41;
-        result = v43(v37, 1, 0, v8);
+        result = req_barray(v4, 1, 0, cols, rows, v_samp);
         v40[v7 + 16] = result;
-        v4 = v37;
         ++v7;
       }
-      while ( (int32_t)v37[14] > v7 );
+      while ( (int32_t)v4[14] > v7 );
     }
   }
   else
   {
-    v9 = (*(int (**)(uint32_t *, int, int))(a4[1] + 4))(a4, 1, 1280);
+    v9 = (*(int (**)(uint32_t *, int, int))(v4[1] + 4))(v4, 1, 1280);
     v39 = v9;
     v10 = -((uint8_t)(((uint8_t)(uintptr_t)(v40) + 24) & 0xF) >> 2) & 3;
     if ( v10 != 0 )
