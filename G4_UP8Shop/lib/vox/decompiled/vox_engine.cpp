@@ -47,7 +47,7 @@ vox::DecoderMSWav::Self * vox::DecoderMSWavFactory()
                               (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp"),
                               (int)(uintptr_t)("DecoderMSWavFactory"),
                               20);
-  vox::DecoderMSWav::DecoderMSWav(v0);
+  vox::DecoderMSWav::Construct(v0);
   return v0;
 }
 

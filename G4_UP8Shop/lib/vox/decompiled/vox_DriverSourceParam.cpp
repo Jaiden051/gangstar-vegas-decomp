@@ -15,7 +15,7 @@
 // Demangled: vox::DriverSourceParam::DriverSourceParam(void)
 // ============================================================================
 // Alternative name is '_ZN3vox17DriverSourceParamC2Ev'
-struct vox::DriverSourceParam::Self *vox::DriverSourceParam::DriverSourceParam(vox::DriverSourceParam::Self *self)
+struct vox::DriverSourceParam::Self *vox::DriverSourceParam::Construct(vox::DriverSourceParam::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D968);
   *((uint32_t *)self + 1) = 3;

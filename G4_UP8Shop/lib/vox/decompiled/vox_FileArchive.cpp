@@ -30,7 +30,7 @@ int vox::FileArchive::getArchiveLabelName(vox::FileArchive::Self *self)
 // Demangled: vox::FileArchive::FileRange::FileRange(void)
 // ============================================================================
 // Alternative name is '_ZN3vox11FileArchive9FileRangeC1Ev'
-struct vox::FileArchive::FileRange::Self *vox::FileArchive::FileRange::FileRange(vox::FileArchive::FileRange::Self *self)
+struct vox::FileArchive::FileRange::Self *vox::FileArchive::FileRange::Construct(vox::FileArchive::FileRange::Self *self)
 {
   *(uint8_t *)self = 0;
   *((uint32_t *)self + 1) = 0;

@@ -30,7 +30,7 @@ void vox::NativeSubDecoderIMAADPCMState::Destroy_eaff81d0(vox::NativePlaylistsMa
 // Demangled: vox::NativeSubDecoderIMAADPCMState::NativeSubDecoderIMAADPCMState(vox::NativePlaylistsManager *)
 // ============================================================================
 // Alternative name is '_ZN3vox29NativeSubDecoderIMAADPCMStateC2EPNS_22NativePlaylistsManagerE'
-void (**vox::NativeSubDecoderIMAADPCMState::NativeSubDecoderIMAADPCMState(
+void (**vox::NativeSubDecoderIMAADPCMState::Construct(
         vox::NativeSubDecoderIMAADPCMState::Self *self,
         vox::NativePlaylistsManager::Self *a2))(vox::NativeSubDecoderIMAADPCMState::Self * self)
 {

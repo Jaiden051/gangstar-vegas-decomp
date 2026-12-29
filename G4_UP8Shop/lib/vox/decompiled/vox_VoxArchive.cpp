@@ -340,7 +340,7 @@ int vox::VoxArchive::getFileInfo(vox::VoxArchive::Self *self, vox::VoxArchive::S
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
 
-  vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)&v12);
+  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)&v12);
   if ( *((uint8_t *)self + 4) == 0 )
     return 0;
   if ( (uint8_t)vox::VoxArchive::getHashIndex(self, a2, &v11) == 0 )
@@ -512,7 +512,7 @@ static void g4_vox_cow_str_assign(uint32_t *slot, const char *s, size_t n)
 // Function: vox::VoxArchive::Construct  (binary VA: 0x1056bf0)
 // Original: vox::VoxArchive::VoxArchive
 // ----------------------------------------------------------------------------
-namespace vox { namespace VoxArchive { vox::VoxArchive::Self * Construct( vox::VoxArchive::Self *self, vox::FileInterface::Self *a2, const vox::FileArchive::FileRange::Self *a3, bool a4, bool a5, bool a6, const char *a7); } }
+// [Wave 25B VOX: declared in VoxTypes.h as vox::VoxArchive::Construct]
 vox::VoxArchive::Self * vox::VoxArchive::Construct(
     vox::VoxArchive::Self *self,
     vox::FileInterface::Self *a2,

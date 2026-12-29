@@ -19064,7 +19064,7 @@ vox::DecoderMSWav::Self * sub_B83B50(uint32_t *a1)
                                        "..\\lib\\vox\\Plugins\\VehicleSounds\\vehicle_sounds.cpp"),
                                   (int)(uintptr_t)("GetDecoder"),
                                   926);
-      vox::DecoderMSWav::DecoderMSWav(v6);
+      vox::DecoderMSWav::Construct(v6);
       result = v6;
       break;
     case 4:

@@ -182,7 +182,7 @@ int vox::StreamNativeSegmentCursor::IsSeekable()
 void vox::StreamNativeSegmentCursor::Destroy(vox::StreamNativeSegmentCursor::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB28);
-  vox::StreamNativeSegmentCursor::Shutdown();
+  reinterpret_cast<vox::StreamNativeSegmentCursor *>(self)->Shutdown();
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CB48);
 }
 
@@ -193,7 +193,7 @@ void vox::StreamNativeSegmentCursor::Destroy(vox::StreamNativeSegmentCursor::Sel
 void vox::StreamNativeSegmentCursor::Destroy_ea103d1f0(vox::StreamNativeSegmentCursor::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB28);
-  vox::StreamNativeSegmentCursor::Shutdown();
+  reinterpret_cast<vox::StreamNativeSegmentCursor *>(self)->Shutdown();
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CB48);
   opDelete(self);
 }

@@ -966,7 +966,7 @@ LABEL_10:
   }
 LABEL_12:
   v68 = (uint8_t *)v9;
-  vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)&v69);
+  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)&v69);
   if ( *((uint8_t *)self + 29) != 0 )
     vox::CZipReader::deletePathFromFilename(self, &v68);
   v10 = v68;

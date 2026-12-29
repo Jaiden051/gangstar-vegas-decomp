@@ -1398,7 +1398,7 @@ int vox::VoxSoundPackXML::LoadXML(vox::VoxSoundPackXMLInternalData::Self **self,
     *((uint32_t *)v40 + 16) = (uint32_t)(uintptr_t)(v33);
     *((uint32_t *)*self + 19) = *((uint32_t *)*self + 18);
     *((uint32_t *)*self + 22) = *((uint32_t *)*self + 21);
-    Instance = vox::FileSystemInterface::GetInstance();
+    Instance = reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
     v23 = Instance;
     if ( Instance != nullptr )
     {

@@ -1333,7 +1333,7 @@ int vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(vox::VoxGroupsSnap
   v17 = 0;
   if ( a2 != nullptr && a3 != nullptr )
   {
-    Instance = vox::FileSystemInterface::GetInstance();
+    Instance = reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
     v4 = Instance;
     if ( Instance != nullptr )
     {

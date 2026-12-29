@@ -1380,7 +1380,7 @@ vox::FileSystemInterface::Self * vox::FileSystemInterface::Construct(vox::FileSy
 // Function: vox::FileSystemInterface::GetInstance  (binary VA: 0x100b230)
 // Original: vox::FileSystemInterface::GetInstance
 // ----------------------------------------------------------------------------
-vox::FileSystemStdio::Self * vox::FileSystemInterface::GetInstance()
+vox::FileSystemStdio * vox::FileSystemInterface::GetInstance()
 {
   vox::FileSystemStdio::Self *result;
 
@@ -1390,7 +1390,7 @@ vox::FileSystemStdio::Self * vox::FileSystemInterface::GetInstance()
     result = vox::VoxNewFileSystem();
     vox::FileSystemInterface::m_instance = (uintptr_t)(uintptr_t)(result);
   }
-  return result;
+  return reinterpret_cast<vox::FileSystemStdio *>(result);
 }
 
 // ----------------------------------------------------------------------------
@@ -1798,7 +1798,7 @@ int vox::FileSystemInterface::AddFileSegmentArchive(vox::FileSystemInterface::Se
   if ( a8 != nullptr && a2 != nullptr )
   {
     G4_VCALL<void>(self, 76, a8);
-    vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)v12);
+    vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v12);
     v8 = *(uint32_t *)self;
     v12[1] = a3;
     v12[2] = a4;
@@ -1847,7 +1847,7 @@ int vox::FileSystemInterface::AddArchive(vox::FileSystemInterface::Self *self, c
   if ( a2 != nullptr )
   {
     G4_VCALL<void>(self, 76, a2);
-    vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)v8);
+    vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v8);
     v5 = G4_VCALL<int>(self, 80, a2, a3, a4, a5, v8[0], v8[1], v8[2], a2);
   }
   else
@@ -2300,7 +2300,7 @@ LABEL_26:
   if ( *v13 == 0 )
     goto LABEL_52;
 LABEL_32:
-  vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)v76);
+  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v76);
   if ( (*(uint8_t (**)(uint32_t, uint8_t *, char **, char *))(**(uint32_t **)(*(uint32_t *)(*(uint32_t *)(a1 + 8)
                                                                                                   + 8)
                                                                                       + 4 * v20)
@@ -2405,7 +2405,7 @@ LABEL_36:
     if ( *v63 == 0 )
       goto LABEL_112;
 LABEL_101:
-    vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)v76);
+    vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v76);
     if ( (*(uint8_t (**)(uint32_t, uint8_t *, char **, char *))(**(uint32_t **)(*(uint32_t *)(*(uint32_t *)(a1 + 8) + 8)
                                                                                         + 4 * v43)
                                                                           + 12))(

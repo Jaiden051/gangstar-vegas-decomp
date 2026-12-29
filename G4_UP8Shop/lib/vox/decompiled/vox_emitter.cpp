@@ -44,7 +44,7 @@ vox::emitter::CreationSettings::Self * vox::emitter::CreationSettings::Construct
   *((uint32_t *)self + 37) = 0;
   *((uint32_t *)self + 38) = 0;
   *((uint32_t *)self + 39) = 0;
-  return (vox::emitter::CreationSettings::Self *)(uintptr_t)(vox::DriverSourceParam::DriverSourceParam((vox::emitter::CreationSettings::Self *)((char *)self + 160)));
+  return (vox::emitter::CreationSettings::Self *)(uintptr_t)(vox::DriverSourceParam::Construct((vox::emitter::CreationSettings::Self *)((char *)self + 160)));
 }
 
 // ----------------------------------------------------------------------------
@@ -89,7 +89,7 @@ vox::emitter::CreationSettings::Self * vox::emitter::CreationSettings::Construct
   *((uint32_t *)self + 37) = 0;
   *((uint32_t *)self + 38) = 0;
   *((uint32_t *)self + 39) = 0;
-  return (vox::emitter::CreationSettings::Self *)(uintptr_t)(vox::DriverSourceParam::DriverSourceParam((vox::emitter::CreationSettings::Self *)((char *)self + 160)));
+  return (vox::emitter::CreationSettings::Self *)(uintptr_t)(vox::DriverSourceParam::Construct((vox::emitter::CreationSettings::Self *)((char *)self + 160)));
 }
 
 // ----------------------------------------------------------------------------

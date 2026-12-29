@@ -36,7 +36,7 @@ void vox::MiniAuxBus::Destroy_eafdaff0(vox::MiniAuxBus::Self *self)
 // Demangled: vox::MiniAuxBus::MiniAuxBus(void)
 // ============================================================================
 // Alternative name is '_ZN3vox10MiniAuxBusC1Ev'
-void (**vox::MiniAuxBus::MiniAuxBus(vox::MiniAuxBus::Self *self))(vox::MiniAuxBus::Self * self)
+void (**vox::MiniAuxBus::Construct(vox::MiniAuxBus::Self *self))(vox::MiniAuxBus::Self * self)
 {
   vox::MiniBus::Construct(self);
   *((uint32_t *)self + 14) = 0;

@@ -2125,7 +2125,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                 (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                 (int)(uintptr_t)("DecoderNativeCursor"),
                 242);
-        vox::VoxNativeSubDecoderPCM::VoxNativeSubDecoderPCM(
+        vox::VoxNativeSubDecoderPCM::Construct(
           (uint32_t *)(uintptr_t)v12,
           v23,
           (uint32_t *)(uintptr_t)*(uint32_t *)(v3 + 32),
@@ -2143,7 +2143,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                  (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                  (int)(uintptr_t)("DecoderNativeCursor"),
                                                  247);
-        vox::NativeSubDecoderPCMState::NativeSubDecoderPCMState(v13, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
+        vox::NativeSubDecoderPCMState::Construct(v13, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 88) = (uint32_t)(uintptr_t)(v13);
         v14 = (vox::NativeSubDecoderPCMState::Self *)VoxAllocInternal(
                                                  0x144u,
@@ -2151,7 +2151,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                  (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                  (int)(uintptr_t)("DecoderNativeCursor"),
                                                  248);
-        vox::NativeSubDecoderPCMState::NativeSubDecoderPCMState(v14, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
+        vox::NativeSubDecoderPCMState::Construct(v14, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 92) = (uint32_t)(uintptr_t)(v14);
         break;
       case 17:
@@ -2179,7 +2179,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                       (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                       (int)(uintptr_t)("DecoderNativeCursor"),
                                                       258);
-        vox::NativeSubDecoderIMAADPCMState::NativeSubDecoderIMAADPCMState(
+        vox::NativeSubDecoderIMAADPCMState::Construct(
           v10,
           *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 88) = (uint32_t)(uintptr_t)(v10);
@@ -2189,7 +2189,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                       (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                       (int)(uintptr_t)("DecoderNativeCursor"),
                                                       259);
-        vox::NativeSubDecoderIMAADPCMState::NativeSubDecoderIMAADPCMState(
+        vox::NativeSubDecoderIMAADPCMState::Construct(
           v11,
           *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 92) = (uint32_t)(uintptr_t)(v11);
@@ -2220,7 +2220,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                      (int)(uintptr_t)("DecoderNativeCursor"),
                                                      270);
-        vox::NativeSubDecoderMSADPCMState::NativeSubDecoderMSADPCMState(v16, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
+        vox::NativeSubDecoderMSADPCMState::Construct(v16, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 88) = (uint32_t)(uintptr_t)(v16);
         v17 = (vox::NativeSubDecoderMSADPCMState::Self *)VoxAllocInternal(
                                                      0x150u,
@@ -2228,7 +2228,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                      (int)(uintptr_t)("DecoderNativeCursor"),
                                                      271);
-        vox::NativeSubDecoderMSADPCMState::NativeSubDecoderMSADPCMState(v17, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
+        vox::NativeSubDecoderMSADPCMState::Construct(v17, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 92) = (uint32_t)(uintptr_t)(v17);
         break;
       case 2048:
@@ -2256,7 +2256,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                  (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                  (int)(uintptr_t)("DecoderNativeCursor"),
                                                  282);
-        vox::NativeSubDecoderMPCState::NativeSubDecoderMPCState(v19, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
+        vox::NativeSubDecoderMPCState::Construct(v19, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 88) = (uint32_t)(uintptr_t)(v19);
         v20 = (vox::NativeSubDecoderMPCState::Self *)VoxAllocInternal(
                                                  0x144u,
@@ -2264,7 +2264,7 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
                                                  (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
                                                  (int)(uintptr_t)("DecoderNativeCursor"),
                                                  283);
-        vox::NativeSubDecoderMPCState::NativeSubDecoderMPCState(v20, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
+        vox::NativeSubDecoderMPCState::Construct(v20, *(vox::NativePlaylistsManager::Self **)(v3 + 60));
         *(uint32_t *)(v3 + 92) = (uint32_t)(uintptr_t)(v20);
         break;
       default:

@@ -5997,7 +5997,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::V
   DataObject = vox::VoxEngineInternal::GetDataObject(a2, a3);
   if ( DataObject == 0 )
     goto LABEL_18;
-  vox::DriverSourceParam::DriverSourceParam((vox::DriverSourceParam::Self *)v20);
+  vox::DriverSourceParam::Construct((vox::DriverSourceParam::Self *)v20);
   if ( a5 != 0 )
   {
     v20[1] = *(uint32_t *)(a5 + 4);
@@ -6173,7 +6173,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(vox::VoxEng
             if ( (int)v27 <= 0 || *((uint32_t *)a2 + 170) == 0 )
               goto LABEL_22;
             v15 = v7;
-            vox::DriverSourceParam::DriverSourceParam((vox::DriverSourceParam::Self *)v25);
+            vox::DriverSourceParam::Construct((vox::DriverSourceParam::Self *)v25);
             if ( a5 != 0 )
             {
               v25[1] = *(uint32_t *)(a5 + 4);
@@ -6191,7 +6191,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(vox::VoxEng
             if ( v19 != nullptr )
             {
               v16 = v8;
-              vox::DriverSourceParam::DriverSourceParam((vox::DriverSourceParam::Self *)v26);
+              vox::DriverSourceParam::Construct((vox::DriverSourceParam::Self *)v26);
               if ( a5 != 0 )
               {
                 v26[1] = *(uint32_t *)(a5 + 4);

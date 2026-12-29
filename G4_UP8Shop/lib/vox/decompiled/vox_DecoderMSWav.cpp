@@ -182,7 +182,7 @@ void vox::DecoderMSWav::Destroy_eafe6070(vox::DecoderMSWav::Self *self)
 // Demangled: vox::DecoderMSWav::DecoderMSWav(void)
 // ============================================================================
 // Alternative name is '_ZN3vox12DecoderMSWavC2Ev'
-struct vox::DecoderMSWav::Self *vox::DecoderMSWav::DecoderMSWav(vox::DecoderMSWav::Self *self)
+struct vox::DecoderMSWav::Self *vox::DecoderMSWav::Construct(vox::DecoderMSWav::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CE28);
   *((uint32_t *)self + 13) = 0;

@@ -301,7 +301,7 @@ LABEL_39:
       if ( v27 != *((uint32_t *)self + 2) )
       {
         *a3 = (const char *)(v26[2] + v27);
-        vox::FileArchive::FileRange::FileRange((vox::FileArchive::FileRange::Self *)v41);
+        vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v41);
         *(uint32_t *)a4 = v41[0];
         *((uint32_t *)a4 + 1) = v41[1];
         *((uint32_t *)a4 + 2) = v41[2];

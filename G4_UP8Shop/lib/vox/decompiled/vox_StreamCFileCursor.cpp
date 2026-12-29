@@ -92,7 +92,7 @@ void vox::StreamCFileCursor::Shutdown(vox::StreamCFileCursor::Self *self)
 
   vox::VoxThread::GetCurThreadId();
   sub_BA06A0();
-  Instance = vox::FileSystemInterface::GetInstance();
+  Instance = reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
   if ( Instance != nullptr && *((uint32_t *)self + 2) != 0 )
   {
     G4_VCALL<void>(Instance, 12, *((uint32_t *)self + 2));

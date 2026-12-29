@@ -420,7 +420,7 @@ char * vox::vs::VSStream::GetVersion(vox::vs::VSStream::Self *self)
 // Function: vox::vs::VSStream::ParseHeader  (binary VA: 0xfce3b0)
 // Original: vox::vs::VSStream::ParseHeader
 // ----------------------------------------------------------------------------
-namespace vox { namespace vs { namespace VSStream { int ParseHeader(vox::vs::VSStream::Self *self); } } }
+// [Wave 25B VOX: declared in VoxTypes.h as vox::vs::VSStream::ParseHeader]
 int vox::vs::VSStream::ParseHeader(vox::vs::VSStream::Self *self)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fce3b0)((uint32_t)(uintptr_t)self);
@@ -732,10 +732,10 @@ int vox::vs::VSStreamCursor::Construct(uint32_t *a1, vox::vs::VSStream::Self *a2
 // ============================================================================
 // Address:   0xfcefd0 (size: 97 bytes)
 // Symbol:    _ZN3vox2vs18VSFileStreamCursorC2EPNS_15StreamInterfaceEii
-// Demangled: vox::vs::VSFileStreamCursor::VSFileStreamCursor(vox::StreamInterface *,int,int)
+// Demangled: vox::vs::VSFileStreamCursor::Construct(vox::StreamInterface *,int,int)
 // ============================================================================
 // Alternative name is '_ZN3vox2vs18VSFileStreamCursorC1EPNS_15StreamInterfaceEii'
-void (**vox::vs::VSFileStreamCursor::VSFileStreamCursor(
+void (**vox::vs::VSFileStreamCursor::Construct(
         uint32_t *a1,
         vox::vs::VSStream::Self *a2,
         int a3,
@@ -764,7 +764,7 @@ vox::vs::VSBufferStreamCursor::Self * vox::vs::VSBufferStreamCursor::Construct(v
 // Function: vox::vs::VSStream::CreateNewCursor  (binary VA: 0xfcf0c0)
 // Original: vox::vs::VSStream::CreateNewCursor
 // ----------------------------------------------------------------------------
-vox::vs::VSBufferStreamCursor::Self * vox::vs::VSStream::CreateNewCursor(vox::vs::VSStream::Self *self, int a2, int a3, bool a4)
+vox::vs::VSBufferStreamCursor * vox::vs::VSStream::CreateNewCursor(vox::vs::VSStream::Self *self, int a2, int a3, bool a4)
 {
   vox::vs::VSBufferStreamCursor::Self *result;
   vox::vs::VSBufferStreamCursor::Self *v5;
@@ -790,11 +790,11 @@ vox::vs::VSBufferStreamCursor::Self * vox::vs::VSStream::CreateNewCursor(vox::vs
                                               (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/VehicleSounds/vehicle_sounds_common.cpp"),
                                               (int)(uintptr_t)("CreateNewCursor"),
                                               312);
-      vox::vs::VSFileStreamCursor::VSFileStreamCursor((uint32_t *)(v5), self, a2, a3);
+      vox::vs::VSFileStreamCursor::Construct((uint32_t *)(v5), self, a2, a3);
     }
-    return v5;
+    return reinterpret_cast<vox::vs::VSBufferStreamCursor *>(v5);
   }
-  return result;
+  return reinterpret_cast<vox::vs::VSBufferStreamCursor *>(result);
 }
 
 // ----------------------------------------------------------------------------
@@ -858,7 +858,7 @@ int vox::vs::VSStreamCursor::IsSeekable()
 void vox::vs::VSFileStreamCursor::Destroy(vox::vs::VSFileStreamCursor::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CAA8);
-  vox::vs::VSFileStreamCursor::Shutdown();
+  reinterpret_cast<vox::vs::VSFileStreamCursor *>(self)->Shutdown();
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CB48);
 }
 
@@ -879,7 +879,7 @@ void vox::vs::VSStreamCursor::Destroy_eafcf640(vox::vs::VSStreamCursor::Self *se
 void vox::vs::VSFileStreamCursor::Destroy_eafcf6d0(vox::vs::VSFileStreamCursor::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CAA8);
-  vox::vs::VSFileStreamCursor::Shutdown();
+  reinterpret_cast<vox::vs::VSFileStreamCursor *>(self)->Shutdown();
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CB48);
   opDelete(self);
 }
