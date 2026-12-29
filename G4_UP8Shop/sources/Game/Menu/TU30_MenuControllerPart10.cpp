@@ -1,20 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU30_MenuControllerPart10.h"
+#include "Game/CoreStates/GSInGameMenu.h"
+
+#include <new>
 extern "C" void g4r_c0cac0(void);
-extern "C" void g4r_c0dca0(void);
-
-
-
-
-
-
-
-
-
-
-
-
-// recovered bodies (sources/Recovered)
 extern "C" void g4r_c0e430(void);
 
 // ----------------------------------------------------------------------------
@@ -55,27 +44,11 @@ const char * sub_C0C730()
 
 
 // ============================================================================
-// Address:   0xc0c850 (size: 229 bytes)
-// Symbol:    sub_C0C850
-// Demangled: sub_C0C850
+// Address:   0xc0c850 (size: 229 bytes) -> GSInGameMenu::~GSInGameMenu (D1)
 // ============================================================================
 int (**sub_C0C850(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206B468);
-  byte_20D186A = 0;
-  if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
-  {
-    sub_A728F0((int)byte_20D3300);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
-    __cxa_atexit((void (*)(void *))sub_545B10, byte_20D3300, &unk_20D1280);
-  }
-  byte_20D3365 = 0;
-  if ( (uint8_t)GameUtils_IsKeyboardVisible() != 0 )
-    GameUtils_HideKeyboard();
-  if ( a1[7] != 0 )
-    sub_4EB870(a1[7]);
-  g4_std::string::Destroy(a1 + 6);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSInGameMenu *>(a1)->GSInGameMenu::~GSInGameMenu();
   return (int (**)(int))(uintptr_t)(&off_204BDA8);
 }
 // ----------------------------------------------------------------------------
@@ -187,98 +160,20 @@ int * sub_C0CAC0()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0CE10  (binary VA: 0xc0ce10)
-// Original: sub_C0CE10
+// Function: sub_C0CE10  (binary VA: 0xc0ce10) -> GSInGameMenu::ctor
 // ----------------------------------------------------------------------------
 int sub_C0CE10(int a1)
 {
-  bool v1;
-  int *v2;
-  int *v3;
-  int *v4;
-  int v5;
-  int v6;
-  int *v7;
-
-  v1 = byte_20D4980 == 0;
-  *(uint8_t *)(dword_20DDDC0 + 889) = 1;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v2 = (int *)(&dword_20D49A0);
-  sub_82D060(v2, 0);
-  sub_5BCA80(dword_20D42C0);
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v3 = (int *)(&dword_20D5240);
-  sub_976660(v3);
-  if ( byte_20D5530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5530) != 0 )
-  {
-    sub_902F90(&dword_20D5540);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5530);
-    __cxa_atexit((void (*)(void *))sub_901820, &dword_20D5540, &unk_20D1280);
-  }
-  v1 = byte_20D5C00 == 0;
-  byte_20D5570 = 1;
-  *(uint64_t *)(a1 + 12) = qword_20D554C;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-  {
-    sub_76C650(&dword_20D5C20);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-    __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D5C24 == 0 )
-    v4 = (int *)(&dword_20D5C20);
-  *((uint8_t *)v4 + 92) = 1;
-  v5 = sub_732CE0();
-  v6 = sub_733A60(v5, 1);
-  v1 = byte_20D4980 == 0;
-  *(uint8_t *)(*(uint32_t *)v6 + 312) = 0;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v7 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v7 = (int *)(&dword_20D49A0);
-  return sub_82DD80(v7, 1);
+  reinterpret_cast<GSInGameMenu *>(a1)->GSInGameMenu::ctor(nullptr);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0D0D0  (binary VA: 0xc0d0d0)
-// Original: sub_C0D0D0
+// Function: sub_C0D0D0  (binary VA: 0xc0d0d0) -> GSInGameMenu::~GSInGameMenu (D0)
 // ----------------------------------------------------------------------------
 void sub_C0D0D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206B468);
-  byte_20D186A = 0;
-  if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
-  {
-    sub_A728F0((int)byte_20D3300);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
-    __cxa_atexit((void (*)(void *))sub_545B10, byte_20D3300, &unk_20D1280);
-  }
-  byte_20D3365 = 0;
-  if ( (uint8_t)GameUtils_IsKeyboardVisible() != 0 )
-    GameUtils_HideKeyboard();
-  if ( a1[7] != 0 )
-    sub_4EB870(a1[7]);
-  g4_std::string::Destroy(a1 + 6);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSInGameMenu *>(a1)->GSInGameMenu::~GSInGameMenu();
   opDelete(a1);
 }
 
@@ -449,78 +344,12 @@ LABEL_12:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0D440  (binary VA: 0xc0d440)
-// Original: sub_C0D440
+// Function: sub_C0D440  (binary VA: 0xc0d440) -> GSInGameMenu::SetOpenedMenuName
 // ----------------------------------------------------------------------------
 size_t sub_C0D440(int *a1, char *s, int a3, int a4, int a5)
 {
-  size_t v5;
-  uint32_t *v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  size_t result;
-  uint32_t *v11;
-  int v12;
-
-  v5 = strlen(s);
-  g4_std_compat::string_assign((int)(uintptr_t)(a1 + 6), s, v5);
-  if ( a3 >= 0 )
-  {
-    v6 = (uint32_t *)a1[8];
-    if ( v6 == (uint32_t *)a1[9] )
-    {
-      sub_C0C940(a1 + 7, &a3);
-    }
-    else
-    {
-      v7 = 0;
-      if ( v6 != nullptr )
-      {
-        *v6 = a3;
-        v7 = a1[8];
-      }
-      a1[8] = v7 + 4;
-    }
-  }
-  if ( a4 >= 0 )
-  {
-    v8 = (uint32_t *)a1[8];
-    if ( v8 == (uint32_t *)a1[9] )
-    {
-      sub_C0C940(a1 + 7, &a4);
-    }
-    else
-    {
-      v9 = 0;
-      if ( v8 != nullptr )
-      {
-        *v8 = a4;
-        v9 = a1[8];
-      }
-      a1[8] = v9 + 4;
-    }
-  }
-  result = a5;
-  if ( a5 >= 0 )
-  {
-    v11 = (uint32_t *)a1[8];
-    if ( v11 == (uint32_t *)a1[9] )
-    {
-      return sub_C0C940(a1 + 7, &a5);
-    }
-    else
-    {
-      v12 = 0;
-      if ( v11 != nullptr )
-      {
-        *v11 = a5;
-        v12 = a1[8];
-      }
-      a1[8] = v12 + 4;
-    }
-  }
-  return result;
+  reinterpret_cast<GSInGameMenu *>(a1)->SetOpenedMenuName(s, a3, a4, a5);
+  return (size_t)a5;
 }
 
 // ----------------------------------------------------------------------------
@@ -965,12 +794,11 @@ LABEL_18:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0DCA0  (binary VA: 0xc0dca0)
-// Original: sub_C0DCA0
+// Function: sub_C0DCA0  (binary VA: 0xc0dca0) -> GSInGameMenu::GSInGameMenu()
 // ----------------------------------------------------------------------------
 void sub_C0DCA0(int a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_c0dca0)((uint32_t)a1);
+  new (reinterpret_cast<void *>(a1)) GSInGameMenu();
 }
 
 // ----------------------------------------------------------------------------
@@ -1405,8 +1233,7 @@ char * sub_C0ECC0(int a1, long double a2, int a3)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0F250  (binary VA: 0xc0f250)
-// Original: sub_C0F250
+// Function: sub_C0F250  (binary VA: 0xc0f250) -> GSInGameMenu::GetRtti
 // ----------------------------------------------------------------------------
 int * sub_C0F250()
 {

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
+#include "Game/CoreStates/StateBase.h"
 extern "C" void g4r_621a80(void);
 extern "C" void g4r_6276d0(void);
 extern "C" void g4r_628b20(void);
@@ -18822,18 +18823,17 @@ int sub_652F40()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_652FF0  (binary VA: 0x652ff0)
-// Original: sub_652FF0
+// Function: sub_652FF0  (binary VA: 0x652ff0) -> StateBase::~StateBase (D1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_652FF0(uint32_t *a1)
 {
+  reinterpret_cast<StateBase *>(a1)->StateBase::~StateBase();
   *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
   return a1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_653010  (binary VA: 0x653010)
-// Original: sub_653010
+// Function: sub_653010  (binary VA: 0x653010) -> StateBase::GetRtti
 // ----------------------------------------------------------------------------
 int * sub_653010()
 {
@@ -18922,8 +18922,7 @@ void nullsub_105()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6530C0  (binary VA: 0x6530c0)
-// Original: sub_6530C0
+// Function: sub_6530C0  (binary VA: 0x6530c0) -> StateBase::isDrawable
 // ----------------------------------------------------------------------------
 int sub_6530C0()
 {
@@ -19346,11 +19345,11 @@ void sub_6535A0(uint32_t *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6535D0  (binary VA: 0x6535d0)
-// Original: sub_6535D0
+// Function: sub_6535D0  (binary VA: 0x6535d0) -> StateBase::~StateBase (D0)
 // ----------------------------------------------------------------------------
 void sub_6535D0(uint32_t *a1)
 {
+  reinterpret_cast<StateBase *>(a1)->StateBase::~StateBase();
   *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
   opDelete(a1);
 }
