@@ -12621,6 +12621,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_2509(void) __asm__("_Z10sub_71AC60Pi");
   void g4_relfn_251(void) __asm__("_Z10sub_545330iiiii");
   void g4_relfn_2510(void) __asm__("_Z10sub_71B100Pj");
+  void g4_relfn_realestate_settriggerbtn(void) __asm__("_ZN14RealEstateZone25SetAsCurrentTriggerButtonEv");
   void g4_relfn_2511(void) __asm__("_Z10sub_71B880Pii");
   void g4_relfn_2512(void) __asm__("_Z10sub_71BE70i");
   void g4_relfn_2513(void) __asm__("_Z10sub_71BF80i");
@@ -12683,6 +12684,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_2565(void) __asm__("_Z10sub_720140Pc");
   void g4_relfn_2566(void) __asm__("_Z10sub_7201F0i");
   void g4_relfn_2567(void) __asm__("_Z10sub_720380Pf");
+  void g4_relfn_missionzone_enable(void) __asm__("_ZN11MissionZone6enableEv");
+  void g4_relfn_missionzone_onmenuevent_thn460(void) __asm__("_ZThn460_N11MissionZone11OnMenuEventEii");
   void g4_relfn_2568(void) __asm__("_Z10sub_720B40PPN7gameswf7ASValue4SelfE");
   void g4_relfn_2569(void) __asm__("_Z10sub_720BF0i");
   void g4_relfn_257(void) __asm__("_Z10sub_546020PN6glitch7collada15CColladaFactory4SelfE");
@@ -33040,7 +33043,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x7189a0u, reinterpret_cast<const void *>(&g4_relfn_2508) },
   { 0x71ac60u, reinterpret_cast<const void *>(&g4_relfn_2509) },
   { 0x71b100u, reinterpret_cast<const void *>(&g4_relfn_2510) },
-  { 0x71b530u, reinterpret_cast<const void *>(&g4_relfn_2511) },
+  { 0x71b530u, reinterpret_cast<const void *>(&g4_relfn_realestate_settriggerbtn) },
   { 0x71b880u, reinterpret_cast<const void *>(&g4_relfn_2511) },
   { 0x71be70u, reinterpret_cast<const void *>(&g4_relfn_2512) },
   { 0x71bf80u, reinterpret_cast<const void *>(&g4_relfn_2513) },
@@ -33098,6 +33101,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x720140u, reinterpret_cast<const void *>(&g4_relfn_2565) },
   { 0x7201f0u, reinterpret_cast<const void *>(&g4_relfn_2566) },
   { 0x720380u, reinterpret_cast<const void *>(&g4_relfn_2567) },
+  { 0x7208c0u, reinterpret_cast<const void *>(&g4_relfn_missionzone_enable) },
   { 0x720b40u, reinterpret_cast<const void *>(&g4_relfn_2568) },
   { 0x720bf0u, reinterpret_cast<const void *>(&g4_relfn_2569) },
   { 0x721040u, reinterpret_cast<const void *>(&g4_relfn_2570) },
@@ -33393,6 +33397,7 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x744dc0u, reinterpret_cast<const void *>(&g4_relfn_2860) },
   { 0x745200u, reinterpret_cast<const void *>(&g4_relfn_2861) },
   { 0x7455b0u, reinterpret_cast<const void *>(&g4_relfn_2862) },
+  { 0x745df0u, reinterpret_cast<const void *>(&g4_relfn_missionzone_onmenuevent_thn460) },
   { 0x746cd0u, reinterpret_cast<const void *>(&g4_relfn_2863) },
   { 0x748ed0u, reinterpret_cast<const void *>(&g4_relfn_2864) },
   { 0x748f90u, reinterpret_cast<const void *>(&g4_relfn_2865) },

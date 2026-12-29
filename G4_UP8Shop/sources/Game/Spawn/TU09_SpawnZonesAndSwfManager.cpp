@@ -2,6 +2,7 @@
 #include "TU09_SpawnZonesAndSwfManager.h"
 #include "Game/Entity/GameObjectInterface.h"
 #include "Game/Entity/BaseObject.h"
+#include "Game/Entity/TriggerZone.h"
 
 #include <cstring>
 #include <new>
@@ -546,7 +547,7 @@ void nullsub_200()
 // ----------------------------------------------------------------------------
 int sub_714EE0(int a1)
 {
-  return *(uint32_t *)(a1 + 720);
+  return reinterpret_cast<const LocationZone *>(static_cast<uintptr_t>(a1))->GetMapIdx(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -555,7 +556,7 @@ int sub_714EE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_714EF0(int a1)
 {
-  return sub_714F00(a1 - 460);
+  return reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1 - 460))->WillHandleDialogClose() ? 1 : 0; // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -573,7 +574,7 @@ int sub_714F00()
 // ----------------------------------------------------------------------------
 int sub_714F10(int a1)
 {
-  return *(uint32_t *)(a1 + 724);
+  return reinterpret_cast<const MissionZone *>(static_cast<uintptr_t>(a1))->GetMapIdx(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -582,14 +583,7 @@ int sub_714F10(int a1)
 // ----------------------------------------------------------------------------
 int sub_714F20(int a1)
 {
-  int v1;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 724);
-  result = 0;
-  if ( v1 >= 0 && v1 < (unsigned int)dword_20D9980 )
-    return *(uint8_t *)(dword_20D9970 + 164 * v1 + 67);
-  return result;
+  return reinterpret_cast<const MissionZone *>(static_cast<uintptr_t>(a1))->IsSubMapId() ? 1 : 0; // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -607,7 +601,7 @@ void nullsub_201()
 // ----------------------------------------------------------------------------
 int sub_714F70(int a1)
 {
-  return *(uint32_t *)(a1 + 720);
+  return reinterpret_cast<const RealEstateZone *>(static_cast<uintptr_t>(a1))->GetMapIdx(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -643,12 +637,8 @@ void nullsub_204()
 // ----------------------------------------------------------------------------
 int sub_714FB0(int a1)
 {
-  int result;
-
-  if ( *(uint8_t *)(a1 + 709) == 0 || (result = 0, *(uint8_t *)(a1 + 708) != 0) )
-    result = sub_C15FD0(a1, 0);
-  *(uint8_t *)(a1 + 708) = 0;
-  return result;
+  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::grabSceneNode(false); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -681,20 +671,8 @@ bool sub_715050(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_715080(int *a1)
 {
-  int v1;
-  uint32_t v3[6];
-
-  if ( *((uint8_t *)a1 + 182) != 0 )
-  {
-    sub_C163E0(a1, a1[46]);
-    a1[44] = 3;
-  }
-  G4_VCALL<void>(a1, 316, a1 + 64);
-  v1 = *a1;
-  v3[0] = a1[61];
-  v3[1] = a1[62];
-  v3[2] = a1[63];
-  return (*(int (**)(int *, uint32_t *))(v1 + 308))(a1, v3);
+  reinterpret_cast<TriggerZone *>(a1)->TriggerZone::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2838,35 +2816,9 @@ int sub_717760(int a1)
 // ----------------------------------------------------------------------------
 void sub_717770(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v3;
-
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<LocationZone *>(a1);
+  self->LocationZone::~LocationZone();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3097,34 +3049,8 @@ int sub_717EA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_717EB0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v4;
-
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<TriggerZone *>(a1)->TriggerZone::~TriggerZone();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3142,39 +3068,9 @@ int sub_717F70(int a1)
 // ----------------------------------------------------------------------------
 void sub_717F80(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v3;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2059968);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059B00);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059B10);
-  g4_std::string::Destroy(a1 + 180);
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<MissionZone *>(a1);
+  self->MissionZone::~MissionZone();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3192,35 +3088,9 @@ int sub_718070(int a1)
 // ----------------------------------------------------------------------------
 void sub_718080(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v3;
-
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<RealEstateZone *>(a1);
+  self->RealEstateZone::~RealEstateZone();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3238,35 +3108,9 @@ int sub_718140(int a1)
 // ----------------------------------------------------------------------------
 void sub_718150(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v3;
-
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<TriggerZone *>(a1);
+  self->TriggerZone::~TriggerZone();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3284,34 +3128,8 @@ int sub_718210(int a1)
 // ----------------------------------------------------------------------------
 int sub_718220(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v4;
-
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<RealEstateZone *>(a1)->RealEstateZone::~RealEstateZone();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3329,38 +3147,8 @@ int sub_7182E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_7182F0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v4;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2059968);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059B00);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059B10);
-  g4_std::string::Destroy(a1 + 180);
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<MissionZone *>(a1)->MissionZone::~MissionZone();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3378,34 +3166,8 @@ int sub_7183D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_7183E0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  grapher::ActorContext::Self *v4;
-
-  v1 = a1[175];
-  v2 = a1[174];
-  *a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2059E7C);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2059E8C);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = (grapher::ActorContext::Self *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = a1[174];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  g4_std::string::Destroy(a1 + 167);
-  g4_std::string::Destroy(a1 + 166);
-  grapher::ActorContext::Destroy((grapher::ActorContext::Self *)(a1 + 116));
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<LocationZone *>(a1)->LocationZone::~LocationZone();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3569,34 +3331,7 @@ int * sub_7185E0(int *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_718890(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int *v3;
-  int v4;
-  char v5;
-  int result;
-
-  v1 = a1[180];
-  if ( v1 < 0 || v1 >= (unsigned int)dword_20D9720 )
-    return sub_C10EC0(a1);
-  v2 = G4_VCALL<int>(a1, 196);
-  if ( byte_20D6120 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6120) != 0 )
-  {
-    sub_7BE4E0(&dword_20D6140);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6120);
-    __cxa_atexit((void (*)(void *))sub_780640, &dword_20D6140, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D6144 == 0 )
-    v3 = (int *)(&dword_20D6140);
-  v4 = sub_786240(v3, v2);
-  if ( v4 == 0 )
-    return sub_C10EC0(a1);
-  v5 = sub_786C60(v4);
-  result = 54;
-  if ( v5 == 0 )
-    return sub_C10EC0(a1);
-  return result;
+  return reinterpret_cast<const RealEstateZone *>(a1)->RealEstateZone::getMapIcon();
 }
 
 // ----------------------------------------------------------------------------
@@ -3605,7 +3340,8 @@ int sub_718890(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_718990(int a1, int a2, int a3)
 {
-  return ((sub_7189A0(a1 - 460, a2, a3)), (int)0);
+  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1 - 460))->TriggerZone::OnMenuEvent(a2, a3); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18036,37 +17772,8 @@ int sub_733F90(int *a1)
 // ----------------------------------------------------------------------------
 int sub_734000(int a1)
 {
-  int v1;
-  int v3;
-  typedef uint32_t _g4_t_v4[3];
-  typedef uint32_t _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
-
-  if ( *(uint8_t *)(a1 + 709) != 0 )
-  {
-    v3 = *(uint32_t *)a1;
-    v4[0] = *(uint32_t *)(a1 + 244);
-    v4[1] = *(uint32_t *)(a1 + 248);
-    v4[2] = *(uint32_t *)(a1 + 252);
-    return (*(int (**)(int, uint32_t *))(v3 + 308))(a1, v4);
-  }
-  else
-  {
-    sub_C10F50(a1);
-    v1 = *(uint32_t *)a1;
-    v5[0] = *(uint32_t *)(a1 + 244);
-    v5[1] = *(uint32_t *)(a1 + 248);
-    v5[2] = *(uint32_t *)(a1 + 252);
-    (*(void (**)(int, uint32_t *))(v1 + 308))(a1, v5);
-    return sub_733DD0(a1);
-  }
+  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::WarmUp(); // G4_PTR32
+  return 0;
 }
 
 
@@ -20150,96 +19857,7 @@ void sub_737AA0(int a1, int a2, int a3, char *a4, char *a5)
 // ============================================================================
 int (**sub_737BF0(int a1, int a2))(int)
 {
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-  int v5;
-  int v6;
-
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20592DC);
-  v2 = (uint16_t *)(a1 + 568);
-  sub_C163E0(a1, 1);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059E7C);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2059E8C);
-  grapher::ActorContext::Construct((grapher::ActorContext::Self *)(a1 + 464), "TriggerZone");
-  *(uint32_t *)(a1 + 520) = 2139095039;
-  *(uint32_t *)(a1 + 524) = 2139095039;
-  *(uint32_t *)(a1 + 528) = 2139095039;
-  *(uint32_t *)(a1 + 532) = -8388609;
-  *(uint32_t *)(a1 + 536) = -8388609;
-  *(uint32_t *)(a1 + 540) = -8388609;
-  *(uint32_t *)(a1 + 544) = 2139095039;
-  *(uint32_t *)(a1 + 548) = 2139095039;
-  *(uint32_t *)(a1 + 552) = 2139095039;
-  *(uint32_t *)(a1 + 556) = -8388609;
-  *(uint32_t *)(a1 + 560) = -8388609;
-  *(uint32_t *)(a1 + 564) = -8388609;
-  v3 = 64;
-  if ( ((a1 + 568) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 569);
-    *(uint8_t *)(a1 + 568) = 0;
-    LOBYTE(v3) = 63;
-    if ( ((a1 + 569) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  *(uint32_t *)(a1 + 568) = 1065353216;
-  *(uint32_t *)(a1 + 588) = 1065353216;
-  *(uint32_t *)(a1 + 608) = 1065353216;
-  *(uint32_t *)(a1 + 628) = 1065353216;
-  *(uint8_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = -1082130432;
-  *(uint32_t *)(a1 + 640) = -1082130432;
-  v5 = dword_20D569C;
-  *(uint32_t *)(a1 + 644) = 1065353216;
-  *(uint32_t *)(a1 + 652) = v5;
-  v6 = dword_20D56A4;
-  *(uint32_t *)(a1 + 656) = dword_20D56A0;
-  *(uint32_t *)(a1 + 660) = v6;
-  *(uint32_t *)(a1 + 648) = 1065353216;
-  *(uint32_t *)(a1 + 664) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 668) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 672) = -1;
-  *(uint32_t *)(a1 + 676) = -1;
-  *(uint32_t *)(a1 + 680) = -1;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint8_t *)(a1 + 688) = 0;
-  *(uint8_t *)(a1 + 689) = 0;
-  *(uint8_t *)(a1 + 690) = 0;
-  *(uint8_t *)(a1 + 691) = 1;
-  *(uint8_t *)(a1 + 692) = 0;
-  *(uint8_t *)(a1 + 693) = 0;
-  *(uint8_t *)(a1 + 694) = 1;
-  *(uint8_t *)(a1 + 695) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 704) = 0;
-  *(uint8_t *)(a1 + 708) = 0;
-  *(uint8_t *)(a1 + 709) = 1;
-  *(uint32_t *)(a1 + 712) = 1137180672;
-  *(uint32_t *)(a1 + 716) = 1140457472;
-  sub_C163E0(a1, 3);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20597A8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_205993C);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_205994C);
-  *(uint32_t *)(a1 + 720) = -1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LocationZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
   return (int (**)(int))(uintptr_t)(&off_205994C);
 }
 // ----------------------------------------------------------------------------
@@ -20264,101 +19882,8 @@ bool sub_737EC0(int a1)
 // ----------------------------------------------------------------------------
 int sub_737EF0(int a1, int a2)
 {
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-  int v5;
-  int v6;
-  int result;
-  int v8[3];
-
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20592DC);
-  v2 = (uint16_t *)(a1 + 568);
-  sub_C163E0(a1, 1);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059E7C);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2059E8C);
-  grapher::ActorContext::Construct((grapher::ActorContext::Self *)(a1 + 464), "TriggerZone");
-  *(uint32_t *)(a1 + 520) = 2139095039;
-  *(uint32_t *)(a1 + 524) = 2139095039;
-  *(uint32_t *)(a1 + 528) = 2139095039;
-  *(uint32_t *)(a1 + 532) = -8388609;
-  *(uint32_t *)(a1 + 536) = -8388609;
-  *(uint32_t *)(a1 + 540) = -8388609;
-  *(uint32_t *)(a1 + 544) = 2139095039;
-  *(uint32_t *)(a1 + 548) = 2139095039;
-  *(uint32_t *)(a1 + 552) = 2139095039;
-  *(uint32_t *)(a1 + 556) = -8388609;
-  *(uint32_t *)(a1 + 560) = -8388609;
-  *(uint32_t *)(a1 + 564) = -8388609;
-  v3 = 64;
-  if ( ((a1 + 568) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 569);
-    *(uint8_t *)(a1 + 568) = 0;
-    LOBYTE(v3) = 63;
-    if ( ((a1 + 569) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  *(uint32_t *)(a1 + 568) = 1065353216;
-  *(uint32_t *)(a1 + 588) = 1065353216;
-  *(uint32_t *)(a1 + 608) = 1065353216;
-  *(uint32_t *)(a1 + 628) = 1065353216;
-  *(uint8_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = -1082130432;
-  *(uint32_t *)(a1 + 640) = -1082130432;
-  v5 = dword_20D569C;
-  *(uint32_t *)(a1 + 644) = 1065353216;
-  *(uint32_t *)(a1 + 652) = v5;
-  v6 = dword_20D56A4;
-  *(uint32_t *)(a1 + 656) = dword_20D56A0;
-  *(uint32_t *)(a1 + 660) = v6;
-  *(uint32_t *)(a1 + 648) = 1065353216;
-  *(uint32_t *)(a1 + 664) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 668) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 672) = -1;
-  *(uint32_t *)(a1 + 676) = -1;
-  *(uint32_t *)(a1 + 680) = -1;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint8_t *)(a1 + 688) = 0;
-  *(uint8_t *)(a1 + 689) = 0;
-  *(uint8_t *)(a1 + 690) = 0;
-  *(uint8_t *)(a1 + 691) = 1;
-  *(uint8_t *)(a1 + 692) = 0;
-  *(uint8_t *)(a1 + 693) = 0;
-  *(uint8_t *)(a1 + 694) = 1;
-  *(uint8_t *)(a1 + 695) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 704) = 0;
-  *(uint8_t *)(a1 + 708) = 0;
-  *(uint8_t *)(a1 + 709) = 1;
-  *(uint32_t *)(a1 + 712) = 1137180672;
-  *(uint32_t *)(a1 + 716) = 1140457472;
-  sub_C163E0(a1, 3);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059968);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2059B10);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059B00);
-  result = (int)(uintptr_t)(g4_std::string::construct_from_cstr(a1 + 720, (char *)&unk_1B15112, (int)(uintptr_t)(v8)));
-  *(uint32_t *)(a1 + 724) = -1;
-  *(uint8_t *)(a1 + 728) = 0;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) MissionZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -20419,98 +19944,7 @@ int sub_738220(int a1, const char **a2)
 // ============================================================================
 int (**sub_738310(int a1, int a2))(int)
 {
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-  int v5;
-  int v6;
-
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20592DC);
-  v2 = (uint16_t *)(a1 + 568);
-  sub_C163E0(a1, 1);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059E7C);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2059E8C);
-  grapher::ActorContext::Construct((grapher::ActorContext::Self *)(a1 + 464), "TriggerZone");
-  *(uint32_t *)(a1 + 520) = 2139095039;
-  *(uint32_t *)(a1 + 524) = 2139095039;
-  *(uint32_t *)(a1 + 528) = 2139095039;
-  *(uint32_t *)(a1 + 532) = -8388609;
-  *(uint32_t *)(a1 + 536) = -8388609;
-  *(uint32_t *)(a1 + 540) = -8388609;
-  *(uint32_t *)(a1 + 544) = 2139095039;
-  *(uint32_t *)(a1 + 548) = 2139095039;
-  *(uint32_t *)(a1 + 552) = 2139095039;
-  *(uint32_t *)(a1 + 556) = -8388609;
-  *(uint32_t *)(a1 + 560) = -8388609;
-  *(uint32_t *)(a1 + 564) = -8388609;
-  v3 = 64;
-  if ( ((a1 + 568) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 569);
-    *(uint8_t *)(a1 + 568) = 0;
-    LOBYTE(v3) = 63;
-    if ( ((a1 + 569) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  *(uint32_t *)(a1 + 568) = 1065353216;
-  *(uint32_t *)(a1 + 588) = 1065353216;
-  *(uint32_t *)(a1 + 608) = 1065353216;
-  *(uint32_t *)(a1 + 628) = 1065353216;
-  *(uint8_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = -1082130432;
-  *(uint32_t *)(a1 + 640) = -1082130432;
-  v5 = dword_20D569C;
-  *(uint32_t *)(a1 + 644) = 1065353216;
-  *(uint32_t *)(a1 + 652) = v5;
-  v6 = dword_20D56A4;
-  *(uint32_t *)(a1 + 656) = dword_20D56A0;
-  *(uint32_t *)(a1 + 660) = v6;
-  *(uint32_t *)(a1 + 648) = 1065353216;
-  *(uint32_t *)(a1 + 664) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 668) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 672) = -1;
-  *(uint32_t *)(a1 + 676) = -1;
-  *(uint32_t *)(a1 + 680) = -1;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint8_t *)(a1 + 688) = 0;
-  *(uint8_t *)(a1 + 689) = 0;
-  *(uint8_t *)(a1 + 690) = 0;
-  *(uint8_t *)(a1 + 691) = 1;
-  *(uint8_t *)(a1 + 692) = 0;
-  *(uint8_t *)(a1 + 693) = 0;
-  *(uint8_t *)(a1 + 694) = 1;
-  *(uint8_t *)(a1 + 695) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 704) = 0;
-  *(uint8_t *)(a1 + 708) = 0;
-  *(uint8_t *)(a1 + 709) = 1;
-  *(uint32_t *)(a1 + 712) = 1137180672;
-  *(uint32_t *)(a1 + 716) = 1140457472;
-  sub_C163E0(a1, 3);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059B28);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059CBC);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2059CCC);
-  *(uint32_t *)(a1 + 720) = -1;
-  *(uint8_t *)(a1 + 724) = 0;
-  *(uint8_t *)(a1 + 725) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) RealEstateZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
   return (int (**)(int))(uintptr_t)(&off_2059CCC);
 }
 // ----------------------------------------------------------------------------
@@ -20553,92 +19987,8 @@ uint32_t * sub_738910(int a1)
 // ----------------------------------------------------------------------------
 int sub_738BA0(int a1, int a2)
 {
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-  int v5;
-  int v6;
-
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20592DC);
-  v2 = (uint16_t *)(a1 + 568);
-  sub_C163E0(a1, 1);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059CE8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059E7C);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2059E8C);
-  grapher::ActorContext::Construct((grapher::ActorContext::Self *)(a1 + 464), "TriggerZone");
-  *(uint32_t *)(a1 + 520) = 2139095039;
-  *(uint32_t *)(a1 + 524) = 2139095039;
-  *(uint32_t *)(a1 + 528) = 2139095039;
-  *(uint32_t *)(a1 + 532) = -8388609;
-  *(uint32_t *)(a1 + 536) = -8388609;
-  *(uint32_t *)(a1 + 540) = -8388609;
-  *(uint32_t *)(a1 + 544) = 2139095039;
-  *(uint32_t *)(a1 + 548) = 2139095039;
-  *(uint32_t *)(a1 + 552) = 2139095039;
-  *(uint32_t *)(a1 + 556) = -8388609;
-  *(uint32_t *)(a1 + 560) = -8388609;
-  *(uint32_t *)(a1 + 564) = -8388609;
-  v3 = 64;
-  if ( ((a1 + 568) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 569);
-    *(uint8_t *)(a1 + 568) = 0;
-    LOBYTE(v3) = 63;
-    if ( ((a1 + 569) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  *(uint32_t *)(a1 + 568) = 1065353216;
-  *(uint32_t *)(a1 + 588) = 1065353216;
-  *(uint32_t *)(a1 + 608) = 1065353216;
-  *(uint32_t *)(a1 + 628) = 1065353216;
-  *(uint8_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = -1082130432;
-  *(uint32_t *)(a1 + 640) = -1082130432;
-  v5 = dword_20D569C;
-  *(uint32_t *)(a1 + 644) = 1065353216;
-  *(uint32_t *)(a1 + 652) = v5;
-  v6 = dword_20D56A4;
-  *(uint32_t *)(a1 + 656) = dword_20D56A0;
-  *(uint32_t *)(a1 + 660) = v6;
-  *(uint32_t *)(a1 + 648) = 1065353216;
-  *(uint32_t *)(a1 + 664) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 668) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 672) = -1;
-  *(uint32_t *)(a1 + 676) = -1;
-  *(uint32_t *)(a1 + 680) = -1;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint8_t *)(a1 + 688) = 0;
-  *(uint8_t *)(a1 + 689) = 0;
-  *(uint8_t *)(a1 + 690) = 0;
-  *(uint8_t *)(a1 + 691) = 1;
-  *(uint8_t *)(a1 + 692) = 0;
-  *(uint8_t *)(a1 + 693) = 0;
-  *(uint8_t *)(a1 + 694) = 1;
-  *(uint8_t *)(a1 + 695) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 704) = 0;
-  *(uint8_t *)(a1 + 708) = 0;
-  *(uint8_t *)(a1 + 709) = 1;
-  *(uint32_t *)(a1 + 712) = 1137180672;
-  *(uint32_t *)(a1 + 716) = 1140457472;
-  return sub_C163E0(a1, 3);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TriggerZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -23561,34 +22911,7 @@ int sub_73E410(int a1)
 // ----------------------------------------------------------------------------
 int sub_73EB80(int a1)
 {
-  int *v1;
-  char v2;
-  int v3;
-  int *v5;
-  int v6;
-
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  v2 = sub_9767E0(v1);
-  v3 = 0;
-  if ( v2 == 0 )
-  {
-    v3 = 1;
-    if ( *(uint8_t *)(a1 + 694) == 0 )
-    {
-      v5 = (int *)(uintptr_t)(sub_655F30());
-      v6 = sub_631070((int)(uintptr_t)(v5));
-      return v6 ^ 1;
-    }
-  }
-  return v3;
+  return reinterpret_cast<const TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::ShouldBeDisplayed() ? 1 : 0; // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -41506,59 +40829,9 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 uint32_t * sub_76FB50(uint32_t *a1, int a2)
 {
-  int v2;
-  int v3;
-  unsigned int v4;
-  unsigned int v5;
-  int i;
-  char *v7;
-  int v8;
-  int v9;
-  int *v11;
-  int v12;
-  char v13;
-
-  *a1 = (uint32_t)(uintptr_t)(a1);
-  a1[1] = (uint32_t)(uintptr_t)(a1);
-  v2 = *(uint32_t *)(a2 + 700);
-  v3 = *(uint32_t *)(a2 + 696);
-  if ( (unsigned int)(v2 - v3) >> 2 != 0 )
-  {
-    v4 = 0;
-    v5 = 0;
-    for ( i = *(uint32_t *)(a2 + 696); ; v3 = i )
-    {
-      v7 = *(char **)(v3 + 4 * v4);
-      if ( v7 != nullptr && *v7 != 0 )
-      {
-        v8 = sub_5A5890(v7, 0x1A6EB70Au);
-        v9 = v8;
-        if ( v8 >= 0 && dword_20D9980 > (unsigned int)v8 )
-        {
-          v11 = (int *)(uintptr_t)(sub_655F30());
-          v13 = sub_63D5E0((int)(uintptr_t)(v11), v9);
-          v12 = sub_4EB830(0x10u);
-          if ( v12 != -8 )
-          {
-            *(uint32_t *)(v12 + 8) = v9;
-            *(uint8_t *)(v12 + 12) = v13;
-          }
-          sub_1901920(v12, a1);
-        }
-        v2 = *(uint32_t *)(a2 + 700);
-        i = *(uint32_t *)(a2 + 696);
-        v4 = ++v5;
-        if ( v5 >= (v2 - i) >> 2 )
-          return a1;
-      }
-      else
-      {
-        v4 = ++v5;
-        if ( v5 >= (v2 - i) >> 2 )
-          return a1;
-      }
-    }
-  }
+  TriggerZone::PopulateSubMapIds(
+      reinterpret_cast<G4ListRaw *>(a1),
+      reinterpret_cast<const TriggerZone *>(static_cast<uintptr_t>(a2))); // G4_PTR32
   return a1;
 }
 
@@ -41568,26 +40841,8 @@ uint32_t * sub_76FB50(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_76FC50(int a1)
 {
-  int v1;
-  int v2;
-  int v4;
-
-  v1 = sub_5A5890(*(char **)(a1 + 720), 0x1A6EB70Au);
-  *(uint32_t *)(a1 + 724) = v1;
-  if ( v1 >= 0 && v1 < (unsigned int)dword_20D9980 )
-  {
-    v2 = *(uint32_t *)(dword_20D9970 + 164 * v1 + 8);
-    if ( v2 >= 0 && v2 < (unsigned int)dword_20D9A20 )
-    {
-      v4 = 32 * v2;
-      sub_C163A0(a1, *(uint32_t *)(dword_20D9A10 + 32 * v2 + 16));
-      if ( *(uint32_t *)(dword_20D9A10 + v4 + 12) == 0 )
-        *(uint32_t *)(a1 + 200) |= 0x10u;
-    }
-  }
-  *(uint32_t *)(a1 + 196) = 2;
-  g4_std::string::clear(a1 + 720, 0, *(uint32_t *)(*(uint32_t *)(a1 + 720) - 12), 0);
-  return (int)(uintptr_t)(sub_1939D80(a1 + 720, 0, 0));
+  reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1))->MissionZone::PostLoadProperties(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -44483,7 +43738,7 @@ int * sub_7742E0()
 // ----------------------------------------------------------------------------
 int * sub_774300()
 {
-  return (int *)(&dword_20D6180);
+  return reinterpret_cast<int *>(const_cast<void *>(TriggerZone::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -44551,7 +43806,7 @@ int sub_7743A0(int a1)
 // ----------------------------------------------------------------------------
 int * sub_7743C0()
 {
-  return (int *)(&dword_20D61AC);
+  return reinterpret_cast<int *>(const_cast<void *>(LocationZone::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -44560,7 +43815,7 @@ int * sub_7743C0()
 // ----------------------------------------------------------------------------
 int * sub_7743E0()
 {
-  return (int *)(&dword_20D61A0);
+  return reinterpret_cast<int *>(const_cast<void *>(MissionZone::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -44569,7 +43824,7 @@ int * sub_7743E0()
 // ----------------------------------------------------------------------------
 int * sub_774400()
 {
-  return (int *)(&dword_20D6194);
+  return reinterpret_cast<int *>(const_cast<void *>(RealEstateZone::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
