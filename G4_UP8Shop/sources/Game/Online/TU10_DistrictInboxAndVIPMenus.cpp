@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/FactionManager.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
+
+#include <new>
 extern "C" void *g4r_731130(int);
 static void *g4_cb_sub_745200(int a2) { return (void *)sub_745200(0.0L, a2); }
 static void g4_cb_sub_781F80(const gameswf::ASNativeEventState::Self *evt) { sub_781F80(0, 0.0L, (int)(uintptr_t)evt); }
@@ -10241,13 +10244,7 @@ int sub_787610(int a1)
 // ----------------------------------------------------------------------------
 int sub_787620(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1F8);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 12;
+  new (reinterpret_cast<FactionManager *>(static_cast<uintptr_t>(a1))) FactionManager();
   return a1;
 }
 
@@ -40156,13 +40153,8 @@ int sub_7BEE50(int a1)
 // ============================================================================
 int (**sub_7BEFE0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1F8);
-  g4_std::Rb_tree_int_pair_int_const_map_i_ab9dee::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<FactionManager *>(static_cast<uintptr_t>(a1))->FactionManager::~FactionManager();
+  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7BF030  (binary VA: 0x7bf030)
@@ -40170,13 +40162,9 @@ int (**sub_7BEFE0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7BF030(void **a1)
 {
-  *a1 = &off_205A1F8;
-  g4_std::Rb_tree_int_pair_int_const_map_i_ab9dee::M_erase(
-    (int)(uintptr_t)(a1 + 2),
-    a1[4]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<FactionManager *>(a1);
+  self->FactionManager::~FactionManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

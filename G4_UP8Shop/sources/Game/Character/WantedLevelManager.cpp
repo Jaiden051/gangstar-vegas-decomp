@@ -1,0 +1,94 @@
+#include "Core/Utils/DecompTypes.h"
+#include "Game/Character/WantedLevelManager.h"
+
+#include <new>
+
+namespace {
+
+static void DestroyWantedLevelManagerAtExit(void *p)
+{
+    static_cast<WantedLevelManager *>(p)->~WantedLevelManager();
+}
+
+} // namespace
+
+void WantedLevelManager::VerifyLayout()
+{
+    static_assert(sizeof(WantedLevelManager) == 0x70, "WantedLevelManager size mismatch");
+    static_assert(alignof(WantedLevelManager) == 4, "WantedLevelManager align mismatch");
+    static_assert(offsetof(WantedLevelManager, m_field0C) == 0x0c, "WantedLevelManager::m_field0C");
+    static_assert(offsetof(WantedLevelManager, m_wantedPoints) == 0x10, "WantedLevelManager::m_wantedPoints");
+    static_assert(offsetof(WantedLevelManager, m_field24) == 0x24, "WantedLevelManager::m_field24");
+    static_assert(offsetof(WantedLevelManager, m_cooldownTimer) == 0x34, "WantedLevelManager::m_cooldownTimer");
+    static_assert(offsetof(WantedLevelManager, m_maxDecayDistance) == 0x38, "WantedLevelManager::m_maxDecayDistance");
+    static_assert(offsetof(WantedLevelManager, m_flag44) == 0x44, "WantedLevelManager::m_flag44");
+    static_assert(offsetof(WantedLevelManager, m_isCoolingDown) == 0x46, "WantedLevelManager::m_isCoolingDown");
+    static_assert(offsetof(WantedLevelManager, m_needsAnchorPos) == 0x47, "WantedLevelManager::m_needsAnchorPos");
+    static_assert(offsetof(WantedLevelManager, m_policeConnectionsMod) == 0x4c, "WantedLevelManager::m_policeConnectionsMod");
+    static_assert(offsetof(WantedLevelManager, m_lastKnownPlayerPos) == 0x50, "WantedLevelManager::m_lastKnownPlayerPos");
+    static_assert(offsetof(WantedLevelManager, m_field5C) == 0x5c, "WantedLevelManager::m_field5C");
+}
+
+// Binary VA: 0x968680
+WantedLevelManager::WantedLevelManager()
+    : glf::Singleton<WantedLevelManager>()
+    , IUpdatable()
+    , m_field0C(0)
+    , m_wantedPoints{0, 0}
+    , m_field18(0)
+    , m_field1C(0)
+    , m_field20(0)
+    , m_field24(1.0f)
+    , m_field28(0)
+    , m_field2C(0)
+    , m_field30(0)
+    , m_cooldownTimer(-1)
+    , m_maxDecayDistance(30000.0f)
+    , m_field3C(0)
+    , m_field40(0)
+    , m_flag44(false)
+    , m_flag45(false)
+    , m_isCoolingDown(false)
+    , m_needsAnchorPos(false)
+    , m_flag48(false)
+    , m_flag49(false)
+    , m_policeConnectionsMod(1.0f)
+    , m_lastKnownPlayerPos{0.0f, 0.0f, 0.0f}
+    , m_field5C{0, 0, 0, 0, 0}
+{
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_wantedPoints), 0);
+
+    if (byte_20D4D00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00)) != 0)
+    {
+        sub_8155A0(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D20))); // G4_PTR32
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7F9D00), &unk_20D4D20, &unk_20D1280);
+    }
+    void *tweakMgr = (byte_20D4D24 == 0) ? static_cast<void *>(&unk_20D4D20) : nullptr;
+    m_policeConnectionsMod = static_cast<float>(sub_8182E0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(tweakMgr)), // G4_PTR32
+        const_cast<char *>("Wanted_PoliceConnections"),
+        0));
+}
+
+// Binary VA: 0x964d30 (D1) / 0x9657b0 (D0), thunks -8: 0x964d20 / 0x9657a0
+WantedLevelManager::~WantedLevelManager()
+{
+}
+
+// Binary VA: 0x972300, thunk -8: 0x9722f0
+void WantedLevelManager::update(int dt)
+{
+    sub_972300(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+}
+
+WantedLevelManager *WantedLevelManager::GetInstance()
+{
+    if (byte_20D3BA0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0)) != 0)
+    {
+        new (&dword_20D3BC0) WantedLevelManager();
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0));
+        __cxa_atexit(&DestroyWantedLevelManagerAtExit, &dword_20D3BC0, &unk_20D1280);
+    }
+    return (byte_20D3BC4 == 0) ? reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0) : nullptr;
+}

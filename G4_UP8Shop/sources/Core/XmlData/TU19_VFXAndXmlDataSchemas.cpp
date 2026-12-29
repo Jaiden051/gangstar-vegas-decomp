@@ -1,5 +1,7 @@
 #include "TU19_VFXAndXmlDataSchemas.h"
+#include "Game/Audio/SoundManager.h"
 #include <cstdarg>
+#include <new>
 extern "C" void g4r_a95ab0(void);
 extern "C" void g4r_aa3c10(void);
 extern "C" void g4r_aadc70(void);
@@ -6154,40 +6156,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 void sub_A9ED00()
 {
-  uint32_t v0[14];
-
-  dword_20D4AC0 = (int)(uintptr_t)(&off_206A000);
-  byte_20D4AC4 = 0;
-  dword_20D4AC8 = 0;
-  vox::VoxSoundPackXML::Construct((vox::VoxSoundPackXML::Self *)&unk_20D4ACC);
-  dword_20D4AD4 = 0;
-  dword_20D4ADC = (int)(uintptr_t)(&dword_20D4AD4);
-  dword_20D4AE0 = (int)(uintptr_t)(&dword_20D4AD4);
-  dword_20D4AD8 = 0;
-  dword_20D4AE4 = 0;
-  vox::ReverbHQ::Construct((vox::ReverbHQ::Self *)&unk_20D4AE8);
-  vox::ReverbHQ::Construct((vox::ReverbHQ::Self *)&unk_20D4AF8);
-  byte_20D4B08 = 0;
-  dword_20D4B0C = 0;
-  dword_20D4B10 = 1;
-  sub_5E4550((int *)algn_20D4B14);
-  dword_20D4B40 = 0;
-  dword_20D4B44 = 0;
-  dword_20D4B50 = (int)(uintptr_t)(&dword_213B814);
-  dword_20D4B48 = 0;
-  byte_20D4B54 = 0;
-  byte_20D4B55 = 1;
-  byte_20D4B56 = 0;
-  dword_20D4B58 = 1065353216;
-  byte_20D4B5C = 0;
-  dword_20D4B4C = dword_20D9780;
-  v0[1] = -1;
-  v0[2] = -1;
-  memset(&v0[3], 0, 29);
-  v0[0] = ((uint32_t)(uintptr_t)&off_208D8A8);
-  if ( dword_20D9780 != 0 )
-    sub_A9E890(nullptr, dword_20D9780, (vox::EmitterHandle::Self *)v0);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v0);
+  new (reinterpret_cast<SoundManager *>(&dword_20D4AC0)) SoundManager();
 }
 
 // ----------------------------------------------------------------------------
@@ -30589,43 +30558,8 @@ int sub_ADA180(int a1)
 // ============================================================================
 int (**sub_ADA1E0(int a1))(int)
 {
-  vox::EmitterHandle::Self *v1;
-  vox::EmitterHandle::Self *v2;
-  void (***v3)(uint32_t);
-  vox::EmitterHandle::Self *v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A000);
-  g4_std::string::Destroy(a1 + 144);
-  v1 = *(vox::EmitterHandle::Self **)(a1 + 132);
-  v2 = *(vox::EmitterHandle::Self **)(a1 + 128);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 = (vox::EmitterHandle::Self *)((char *)v2 + 44);
-      vox::EmitterHandle::Destroy(v5);
-    }
-    while ( v1 != v2 );
-    v2 = *(vox::EmitterHandle::Self **)(a1 + 128);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = (void (***)(uint32_t))(a1 + 72);
-  sub_5BB690((void ****)(a1 + 84));
-  do
-  {
-    v3 -= 4;
-    (**v3)((uint32_t)(uintptr_t)(v3));
-  }
-  while ( (void (***)(uint32_t))(a1 + 40) != v3 );
-  g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  vox::VoxSoundPackXML::Destroy((vox::VoxSoundPackXML::Self *)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<SoundManager *>(static_cast<uintptr_t>(a1))->SoundManager::~SoundManager();
+  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_ADA2B0  (binary VA: 0xada2b0)
@@ -30836,43 +30770,9 @@ void sub_ADA7F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_ADAB10(char *a1)
 {
-  vox::EmitterHandle::Self *v1;
-  vox::EmitterHandle::Self *v2;
-  char *v3;
-  vox::EmitterHandle::Self *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A000);
-  g4_std::string::Destroy(a1 + 144);
-  v1 = *((vox::EmitterHandle::Self **)a1 + 33);
-  v2 = *((vox::EmitterHandle::Self **)a1 + 32);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 = (vox::EmitterHandle::Self *)((char *)v2 + 44);
-      vox::EmitterHandle::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *((vox::EmitterHandle::Self **)a1 + 32);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = a1 + 72;
-  sub_5BB690((void ****)a1 + 21);
-  do
-  {
-    v3 -= 16;
-    (**(void (***)(char *))v3)(v3);
-  }
-  while ( a1 + 40 != v3 );
-  g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(
-    (int)(uintptr_t)(a1 + 16),
-    *((void **)a1 + 6));
-  vox::VoxSoundPackXML::Destroy((vox::VoxSoundPackXML::Self *)(a1 + 12));
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SoundManager *>(a1);
+  self->SoundManager::~SoundManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

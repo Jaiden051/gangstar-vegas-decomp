@@ -2,6 +2,7 @@
 #include "Game/Camera/Camera.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
+#include "Game/Character/WantedLevelManager.h"
 #include "TU17_CharacterAndAnimation.h"
 
 #include <cstring>
@@ -640,9 +641,7 @@ int sub_964D20(int a1)
 // ----------------------------------------------------------------------------
 int sub_964D30(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2048D88);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<WantedLevelManager *>(static_cast<uintptr_t>(a1))->WantedLevelManager::~WantedLevelManager();
   return a1;
 }
 
@@ -1326,10 +1325,9 @@ int sub_9657A0(int a1)
 // ----------------------------------------------------------------------------
 void sub_9657B0(uint32_t *a1)
 {
-  a1[2] = (uint32_t)(uintptr_t)(&off_2048D88);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<WantedLevelManager *>(a1);
+  self->WantedLevelManager::~WantedLevelManager();
+  opDelete(self);
 }
 
 
@@ -3544,49 +3542,7 @@ unsigned int sub_9685E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_968680()
 {
-  void *v0;
-
-  dword_20D3BC0 = (int)(uintptr_t)(&off_2066928);
-  dword_20D3BC8 = (int)((uint32_t)(uintptr_t)&off_206693C);
-  byte_20D3BC4 = 0;
-  dword_20D3BCC = 0;
-  sub_BDECE0(&unk_20D3BD0, 0);
-  dword_20D3BD8 = 0;
-  dword_20D3BDC = 0;
-  dword_20D3BE0 = 0;
-  dword_20D3BE4 = 1065353216;
-  dword_20D3BE8 = 0;
-  dword_20D3BEC = 0;
-  dword_20D3BF0 = 0;
-  dword_20D3BF4 = -1;
-  dword_20D3BF8 = 1189765120;
-  dword_20D3BFC = 0;
-  dword_20D3C00 = 0;
-  byte_20D3C04 = 0;
-  byte_20D3C05 = 0;
-  byte_20D3C06 = 0;
-  byte_20D3C07 = 0;
-  byte_20D3C08 = 0;
-  byte_20D3C09 = 0;
-  dword_20D3C0C = 1065353216;
-  dword_20D3C10 = 0;
-  dword_20D3C14 = 0;
-  dword_20D3C18 = 0;
-  dword_20D3C1C = 0;
-  dword_20D3C20 = 0;
-  dword_20D3C24 = 0;
-  dword_20D3C28 = 0;
-  dword_20D3C2C = 0;
-  if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
-  {
-    sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
-    __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
-  }
-  v0 = nullptr;
-  if ( byte_20D4D24 == 0 )
-    v0 = &unk_20D4D20;
-  *(float *)&dword_20D3C0C = sub_8182E0((int)(uintptr_t)(v0), "Wanted_PoliceConnections", 0);
+  new (reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0)) WantedLevelManager();
 }
 
 // ----------------------------------------------------------------------------
