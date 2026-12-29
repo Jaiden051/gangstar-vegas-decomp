@@ -3,6 +3,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -51306,8 +51307,7 @@ void sub_A04030(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A04060(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CinematicColladaFactory *>(a1)->CinematicColladaFactory::~CinematicColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -51316,8 +51316,7 @@ void sub_A04060(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A04090(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CinematicColladaFactory *>(a1)->CinematicColladaFactory::~CinematicColladaFactory();
   opDelete(a1);
 }
 

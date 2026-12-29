@@ -2,6 +2,7 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -29091,8 +29092,7 @@ int sub_5E8230(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_5E82F0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A7A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<3, 0, 44> *>(a1)->CustomColladaFactory<3, 0, 44>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -29533,8 +29533,7 @@ void sub_5E8CE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E8D30(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A7A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<HiResCityColladaFactory *>(a1)->HiResCityColladaFactory::~HiResCityColladaFactory();
   opDelete(a1);
 }
 
@@ -29544,8 +29543,7 @@ void sub_5E8D30(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5E8D70(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A7A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<HiResCityColladaFactory *>(a1)->HiResCityColladaFactory::~HiResCityColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -29554,8 +29552,7 @@ void sub_5E8D70(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5E8DA0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A7A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<3, 0, 44> *>(a1)->CustomColladaFactory<3, 0, 44>::~CustomColladaFactory();
   opDelete(a1);
 }
 

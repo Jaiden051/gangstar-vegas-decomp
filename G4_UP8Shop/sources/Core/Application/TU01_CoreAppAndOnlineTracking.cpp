@@ -1,5 +1,6 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -37893,8 +37894,7 @@ int sub_542030(std::exception *a1)
 // ----------------------------------------------------------------------------
 void sub_542080(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20489A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<2, 1, 26> *>(a1)->CustomColladaFactory<2, 1, 26>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -37903,8 +37903,7 @@ void sub_542080(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5420B0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048AA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<4, 1, 9> *>(a1)->CustomColladaFactory<4, 1, 9>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -37913,8 +37912,7 @@ void sub_5420B0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5420E0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048708);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<ModularSkinColladaFactoryBase *>(a1)->ModularSkinColladaFactoryBase::~ModularSkinColladaFactoryBase();
 }
 
 // ----------------------------------------------------------------------------
@@ -37923,8 +37921,7 @@ void sub_5420E0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542110(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048BA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 25> *>(a1)->CustomColladaFactory<0, 1, 25>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -37933,8 +37930,7 @@ void sub_542110(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542140(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061508);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactoryImpl *>(a1)->CustomColladaFactoryImpl::~CustomColladaFactoryImpl();
 }
 
 // ----------------------------------------------------------------------------
@@ -37943,8 +37939,7 @@ void sub_542140(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542170(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 0, 0> *>(a1)->CustomColladaFactory<0, 0, 0>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -37953,8 +37948,7 @@ void sub_542170(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5421A0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048E68);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 1> *>(a1)->CustomColladaFactory<0, 1, 1>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -38185,8 +38179,7 @@ int sub_542670(volatile int32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5426A0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048708);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<ModularSkinColladaFactoryBase *>(a1)->ModularSkinColladaFactoryBase::~ModularSkinColladaFactoryBase();
   opDelete(a1);
 }
 
@@ -38207,8 +38200,7 @@ void sub_5426E0(glitch::collada::CMorphingMesh::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542720(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048BA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<VehicleColladaFactory *>(a1)->VehicleColladaFactory::~VehicleColladaFactory();
   opDelete(a1);
 }
 
@@ -38218,8 +38210,7 @@ void sub_542720(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542760(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048AA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<ModularSkinColladaFactory *>(a1)->ModularSkinColladaFactory::~ModularSkinColladaFactory();
   opDelete(a1);
 }
 
@@ -38229,8 +38220,7 @@ void sub_542760(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5427A0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048AA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<ModularSkinColladaFactory *>(a1)->ModularSkinColladaFactory::~ModularSkinColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -38239,8 +38229,7 @@ void sub_5427A0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5427D0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048AA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<4, 1, 9> *>(a1)->CustomColladaFactory<4, 1, 9>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -38250,8 +38239,7 @@ void sub_5427D0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542810(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20489A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<WaterFadeColladaFactory *>(a1)->WaterFadeColladaFactory::~WaterFadeColladaFactory();
   opDelete(a1);
 }
 
@@ -38261,8 +38249,7 @@ void sub_542810(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542850(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20489A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<WaterFadeColladaFactory *>(a1)->WaterFadeColladaFactory::~WaterFadeColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -38271,8 +38258,7 @@ void sub_542850(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542880(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20489A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<2, 1, 26> *>(a1)->CustomColladaFactory<2, 1, 26>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -38282,8 +38268,7 @@ void sub_542880(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5428C0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048BA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<VehicleColladaFactory *>(a1)->VehicleColladaFactory::~VehicleColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -38292,8 +38277,7 @@ void sub_5428C0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5428F0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048BA8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 25> *>(a1)->CustomColladaFactory<0, 1, 25>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -38324,8 +38308,7 @@ void sub_542970(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5429B0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048E68);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<GameObjectColladaFactory *>(a1)->GameObjectColladaFactory::~GameObjectColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -38334,8 +38317,7 @@ void sub_5429B0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5429E0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048E68);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 1> *>(a1)->CustomColladaFactory<0, 1, 1>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -38345,8 +38327,7 @@ void sub_5429E0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542A20(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048E68);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<GameObjectColladaFactory *>(a1)->GameObjectColladaFactory::~GameObjectColladaFactory();
   opDelete(a1);
 }
 
@@ -38356,8 +38337,7 @@ void sub_542A20(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542A60(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<DefaultColladaFactoryTU01 *>(a1)->DefaultColladaFactoryTU01::~DefaultColladaFactoryTU01();
 }
 
 // ----------------------------------------------------------------------------
@@ -38366,8 +38346,7 @@ void sub_542A60(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542A90(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 0, 0> *>(a1)->CustomColladaFactory<0, 0, 0>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -38377,8 +38356,7 @@ void sub_542A90(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542AD0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CCustomResFactory *>(a1)->CCustomResFactory::~CCustomResFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -38387,8 +38365,7 @@ void sub_542AD0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542B00(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<DefaultColladaFactoryTU01 *>(a1)->DefaultColladaFactoryTU01::~DefaultColladaFactoryTU01();
   opDelete(a1);
 }
 
@@ -39583,8 +39560,7 @@ int sub_545FA0(int a1)
 // ----------------------------------------------------------------------------
 void sub_546020(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061508);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactoryImpl *>(a1)->CustomColladaFactoryImpl::~CustomColladaFactoryImpl();
   opDelete(a1);
 }
 
@@ -43469,8 +43445,7 @@ const char * sub_546070(int a1)
 // ----------------------------------------------------------------------------
 void sub_5483D0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CCustomResFactory *>(a1)->CCustomResFactory::~CCustomResFactory();
   opDelete(a1);
 }
 

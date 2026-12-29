@@ -5,6 +5,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchIoLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
@@ -36594,8 +36595,7 @@ void sub_8AECC0(glitch::io::CGlfFileSystem::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AECF0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2062068);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<2, 0, 44> *>(a1)->CustomColladaFactory<2, 0, 44>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -37452,8 +37452,7 @@ void sub_8AFB10(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFB60(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2062068);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<StreamingColladaFactoryTU15 *>(a1)->StreamingColladaFactoryTU15::~StreamingColladaFactoryTU15();
   opDelete(a1);
 }
 
@@ -37474,8 +37473,7 @@ void sub_8AFBA0(glitch::io::CZipReader::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFBE0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2062068);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<StreamingColladaFactoryTU15 *>(a1)->StreamingColladaFactoryTU15::~StreamingColladaFactoryTU15();
 }
 
 // ----------------------------------------------------------------------------
@@ -37484,8 +37482,7 @@ void sub_8AFBE0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFC10(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2062068);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<2, 0, 44> *>(a1)->CustomColladaFactory<2, 0, 44>::~CustomColladaFactory();
   opDelete(a1);
 }
 

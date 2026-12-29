@@ -3,6 +3,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -18450,8 +18451,7 @@ void g4_std::vector_unsigned_short_GameAlloc_4e881c::Destroy(std::vector<unsigne
 // ----------------------------------------------------------------------------
 void sub_6536C0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C308);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 24> *>(a1)->CustomColladaFactory<0, 1, 24>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -18460,8 +18460,7 @@ void sub_6536C0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_6536F0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C0C8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 28> *>(a1)->CustomColladaFactory<0, 1, 28>::~CustomColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -18560,8 +18559,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 void sub_6538C0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C0C8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<SkyboxColladaFactory *>(a1)->SkyboxColladaFactory::~SkyboxColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -18570,8 +18568,7 @@ void sub_6538C0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_6538F0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C308);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<StreamingColladaFactoryTU04 *>(a1)->StreamingColladaFactoryTU04::~StreamingColladaFactoryTU04();
 }
 
 // ----------------------------------------------------------------------------
@@ -18580,8 +18577,7 @@ void sub_6538F0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_653920(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C308);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 24> *>(a1)->CustomColladaFactory<0, 1, 24>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -18591,8 +18587,7 @@ void sub_653920(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_653960(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C308);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<StreamingColladaFactoryTU04 *>(a1)->StreamingColladaFactoryTU04::~StreamingColladaFactoryTU04();
   opDelete(a1);
 }
 
@@ -18602,8 +18597,7 @@ void sub_653960(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_6539A0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C0C8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<SkyboxColladaFactory *>(a1)->SkyboxColladaFactory::~SkyboxColladaFactory();
   opDelete(a1);
 }
 
@@ -18613,8 +18607,7 @@ void sub_6539A0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_6539E0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204C0C8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 1, 28> *>(a1)->CustomColladaFactory<0, 1, 28>::~CustomColladaFactory();
   opDelete(a1);
 }
 
@@ -18624,8 +18617,7 @@ void sub_6539E0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_653A20(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048E68);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<HighlightColladaFactory *>(a1)->HighlightColladaFactory::~HighlightColladaFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -18634,8 +18626,7 @@ void sub_653A20(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_653A50(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048E68);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<HighlightColladaFactory *>(a1)->HighlightColladaFactory::~HighlightColladaFactory();
   opDelete(a1);
 }
 

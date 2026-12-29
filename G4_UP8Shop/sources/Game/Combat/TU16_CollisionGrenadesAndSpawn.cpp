@@ -1,6 +1,7 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Core/Utils/DecompTypes.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -49310,8 +49311,7 @@ void sub_95F3E0(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_95F410(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20666A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 0, 24> *>(a1)->CustomColladaFactory<0, 0, 24>::~CustomColladaFactory();
 }
 
 
@@ -49388,8 +49388,7 @@ int sub_95F580(int a1)
 // ----------------------------------------------------------------------------
 void sub_95F5C0(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20666A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CombatColladaFactoryTU16 *>(a1)->CombatColladaFactoryTU16::~CombatColladaFactoryTU16();
   opDelete(a1);
 }
 
@@ -49399,8 +49398,7 @@ void sub_95F5C0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_95F600(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20666A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CombatColladaFactoryTU16 *>(a1)->CombatColladaFactoryTU16::~CombatColladaFactoryTU16();
 }
 
 // ----------------------------------------------------------------------------
@@ -49409,8 +49407,7 @@ void sub_95F600(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_95F630(glitch::collada::CColladaFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20666A8);
-  glitch::collada::CColladaFactory::Destroy(a1);
+  reinterpret_cast<CustomColladaFactory<0, 0, 24> *>(a1)->CustomColladaFactory<0, 0, 24>::~CustomColladaFactory();
   opDelete(a1);
 }
 
