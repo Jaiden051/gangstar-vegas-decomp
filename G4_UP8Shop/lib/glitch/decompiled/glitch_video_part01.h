@@ -648,7 +648,7 @@
 // [0xdb4da0] (116 bytes) glitch::video::COpenGLES2Driver::COpenGLES2Driver(glitch::IDevice *)
 // void (**glitch::video::COpenGLES2Driver::COpenGLES2Driver( glitch::video::COpenGLES2Driver *this))(glitch::video::COpenGLES2Driver *__hidden this);
 // [0xdb4e20] (88 bytes) glitch::video::COpenGLES2Driver::COpenGLES2Driver(glitch::IDevice *)
-// glitch::video::COpenGLES2Driver *glitch::video::COpenGLES2Driver::COpenGLES2Driver( glitch::video::COpenGLES2Driver *this, glitch::IDevice *a2);
+// glitch::video::COpenGLES2Driver *glitch::video::COpenGLES2Driver::COpenGLES2Driver( glitch::video::COpenGLES2Driver *this, uint32_t *vtt, glitch::IDevice *a3);
 // [0xdb4e80] (15 bytes) `virtual thunk to'glitch::video::COpenGLES2Driver::~COpenGLES2Driver()
 // void `virtual thunk to'glitch::video::COpenGLES2Driver::~COpenGLES2Driver( glitch::video::COpenGLES2Driver *this);
 // [0xdb4e90] (106 bytes) glitch::video::COpenGLES2Driver::~COpenGLES2Driver()

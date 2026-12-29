@@ -772,9 +772,9 @@
 // [0x872f40] (166 bytes) sub_872F40
 // int (**sub_872F40( glitch::IObject *a1, int a2, int a3, int a4, int a5, int a6, int a7))(glitch::collada::CMeshSceneNode *);
 // [0x872ff0] (109 bytes) sub_872FF0
-// int sub_872FF0(glitch::collada::CRootSceneNode *a1, int *a2);
+// int sub_872FF0(glitch::collada::CRootSceneNode *a1, int *a2, uint32_t *a3);
 // [0x873060] (138 bytes) sub_873060
-// int (**sub_873060(glitch::collada::CRootSceneNode *a1))(int);
+// int (**sub_873060(glitch::collada::CRootSceneNode *a1, uint32_t *a2))(int);
 // [0x8730f0] (83 bytes) sub_8730F0
 // void sub_8730F0(glitch::collada::CRootSceneNode *a1, int *a2);
 // [0x873150] (238 bytes) sub_873150

@@ -2553,18 +2553,6 @@ __asm__(
   "  b _Z11sub_1960100iPj\n"
   ".thumb\n"
 );
-// sub_197C1D0(...) -> sub_197C1D0(unsigned int*)
-__asm__(
-  ".section .text.g4_bridge_202,\"ax\",%progbits\n"
-  ".syntax unified\n"
-  ".arm\n"
-  ".balign 4\n"
-  ".globl _Z11sub_197C1D0z\n"
-  ".type _Z11sub_197C1D0z, %function\n"
-  "_Z11sub_197C1D0z:\n"
-  "  b _Z11sub_197C1D0Pj\n"
-  ".thumb\n"
-);
 // sub_1969A40(...) -> sub_1969A40()
 __asm__(
   ".section .text.g4_bridge_203,\"ax\",%progbits\n"

@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
 extern "C" void g4r_874a30(void);
+extern "C" void g4r_872ff0(void);
+extern "C" void g4r_873060(void);
 extern "C" void g4r_875da0(void);
 extern "C" void g4r_87d740(void);
 extern "C" void g4r_880220(void);
@@ -13878,19 +13880,9 @@ int (**sub_872F40(
 // Function: sub_872FF0  (binary VA: 0x872ff0)
 // Original: sub_872FF0
 // ----------------------------------------------------------------------------
-int sub_872FF0(glitch::collada::CRootSceneNode::Self *a1, int *a2)
+int sub_872FF0(glitch::collada::CRootSceneNode::Self *a1, int *a2, uint32_t *a3)
 {
-  int v2;
-  int result;
-
-  glitch::collada::CRootSceneNode::Construct(a1, (const glitch::collada::CColladaDatabase::Self *)(a2 + 1));
-  v2 = *a2;
-  *(uint32_t *)a1 = *a2;
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[13];
-  result = *(uint32_t *)(*(uint32_t *)a1 - 16);
-  *(uint32_t *)((char *)a1 + result) = a2[14];
-  *((uint32_t *)a1 + 109) = 0;
-  return result;
+  return (int)reinterpret_cast<int32_t (*)(uint32_t *, int32_t *, uint32_t *)>(&g4r_872ff0)((uint32_t *)a1, (int32_t *)a2, a3);
 }
 
 
@@ -13900,17 +13892,9 @@ int sub_872FF0(glitch::collada::CRootSceneNode::Self *a1, int *a2)
 // Symbol:    sub_873060
 // Demangled: sub_873060
 // ============================================================================
-int (**sub_873060(glitch::collada::CRootSceneNode::Self *a1))(int)
+int (**sub_873060(glitch::collada::CRootSceneNode::Self *a1, uint32_t *a2))(int)
 {
-  *((uint32_t *)a1 + 110) = ((uint32_t)(uintptr_t)&off_2060CEC);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_2060D0C);
-  *((uint32_t *)a1 + 112) = 0;
-  glitch::collada::CRootSceneNode::Construct(a1, (const glitch::collada::CColladaDatabase::Self *)&off_2061324);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061390);
-  *((uint32_t *)a1 + 110) = (uint32_t)(uintptr_t)(&off_20614C8);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_20614E8);
-  *((uint32_t *)a1 + 109) = 0;
-  return (int (**)(int))(uintptr_t)(&off_20614E8);
+  return reinterpret_cast<int (**(*)(uint32_t *, uint32_t *))(int)>(&g4r_873060)((uint32_t *)a1, a2);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8730F0  (binary VA: 0x8730f0)

@@ -2,6 +2,7 @@
 #include "glitch_collada_part01.h"
 
 extern "C" void g4r_cfb740(void);
+extern "C" void g4r_d07020(void);
 extern "C" void g4r_d084e0(void);
 
 // recovered bodies (sources/Recovered)
@@ -6806,10 +6807,9 @@ void (**glitch::collada::CSphericalParametricController2d::Construct(
 // Symbol:    _ZNK6glitch7collada32CSphericalParametricController2d24computeBarycentricCoordsERKNS0_9anim_pack28SParametricControllerSurfaceERKNS_4core8vector3dIfEE
 // Demangled: glitch::collada::CSphericalParametricController2d::computeBarycentricCoords(glitch::collada::anim_pack::SParametricControllerSurface const&,glitch::core::vector3d<float> const&)const
 // ============================================================================
-int glitch::collada::CSphericalParametricController2d::computeBarycentricCoords(int a1)
+float *glitch::collada::CSphericalParametricController2d::computeBarycentricCoords(float *a1, int a2, uint32_t *a3, float *a4)
 {
-  glitch::core::getBarycentricCoordinates(a1);
-  return a1;
+  return reinterpret_cast<float *(*)(float *, int32_t, uint32_t *, float *)>(&g4r_d07020)(a1, a2, a3, a4);
 }
 
 

@@ -952,7 +952,7 @@
 // [0x197be40] (911 bytes) sub_197BE40
 // uint32_t *sub_197BE40(uint32_t *a1, int a2);
 // [0x197c1d0] (30 bytes) sub_197C1D0
-// uint32_t *sub_197C1D0(uint32_t *a1);
+// uint32_t *sub_197C1D0(uint32_t *a1, int a2);
 // [0x197c1f0] (1158 bytes) sub_197C1F0
 // void sub_197C1F0(int a1, const void **a2);
 // [0x197c676] (86 bytes) sub_197C676

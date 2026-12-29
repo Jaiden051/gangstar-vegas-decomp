@@ -62617,7 +62617,7 @@ bool sub_872610(int a1);
 volatile int32_t * sub_872620(int a1, int *a2, uint32_t *a3, int a4, int a5, int a6, int a7, int a8);
 int sub_872D50(glitch::IObject::Self *a1, int *a2, int a3, int a4, int a5, int a6, int a7, int a8);
 int sub_872EA0(glitch::IObject::Self *a1, int *a2, int a3, int a4, int a5, int a6, int a7, int a8);
-int sub_872FF0(glitch::collada::CRootSceneNode::Self *a1, int *a2);
+int sub_872FF0(glitch::collada::CRootSceneNode::Self *a1, int *a2, uint32_t *a3);
 void sub_8730F0(glitch::collada::CRootSceneNode::Self *a1, int *a2);
 glitch::collada::CColladaFactory::Self * sub_873150(glitch::collada::CColladaFactory::Self *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, char a4);
 glitch::IObject::Self ** sub_873240(glitch::IObject::Self **a1, int a2, int a3, int a4, int a5, char a6);
@@ -77244,7 +77244,7 @@ int sub_197B990(...);
 int sub_197BA40(...);
 int sub_197BA70(...);
 int sub_197BE40(...);
-int sub_197C1D0(...);
+uint32_t *sub_197C1D0(uint32_t *a1, int a2);
 int sub_197C1F0(...);
 int sub_197C676(...);
 int sub_197C6D0(...);
@@ -77653,7 +77653,7 @@ int sub_871CC0(...);
 int (**sub_8721F0(glitch::IObject::Self *a1, int a2, int a3))(glitch::scene::CSceneManager::Self *);
 int sub_872DF0(...);
 int sub_872F40(...);
-int sub_873060(...);
+int (**sub_873060(glitch::collada::CRootSceneNode::Self *a1, uint32_t *a2))(int);
 int sub_8734F0(...);
 int sub_873560(...);
 int sub_874630(...);
@@ -82928,7 +82928,7 @@ namespace glitch { namespace collada { namespace CSkinnedMesh {
   int reverifySkinTechnique(uint32_t *a1, int a2);
 } } }
 namespace glitch { namespace collada { namespace CSphericalParametricController2d {
-  int computeBarycentricCoords(int a1);
+  float *computeBarycentricCoords(float *a1, int a2, uint32_t *a3, float *a4);
   int getClipWeights(uint32_t *a1, float *a2, float *a3, uint32_t *a4);
 } } }
   int setEventsCallback(int a1, int a2, int a3);
@@ -99186,7 +99186,6 @@ namespace glitch { namespace video { namespace ITexture { namespace SSharedState
   Self *Construct( Self *self, glitch::video::IVideoDriver::Self *a2);
 } } } }
 namespace glitch { namespace video { namespace IVideoDriver {
-  template <typename... Args> inline int initImplementationDependentData(Args...) { return 0; }
   // [Step 2: glitch::video::IVideoDriver::setCurrentMaterial wired at end of header]
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, volatile int32_t **>::value)), int>::type = 0> inline glitch::video::CGlobalMaterialParameterManager::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return glitch::video::IVideoDriver::Construct(g4_arg_cast<glitch::video::IVideoDriver::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<volatile int32_t **>(a9)); }
   template <typename A1> inline int createRenderTarget(A1 a1) { return glitch::video::IVideoDriver::createRenderTarget(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
@@ -100865,8 +100864,7 @@ namespace hkpCylinderShape {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpCylinderShape::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, __m128 *>::value)), int>::type = 0> inline __m128 * getAabb(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpCylinderShape::getAabb(g4_arg_cast<hkpCylinderShape::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<__m128 *>(a4)); }
 }
 
-// Batch 22: boost::mutex::Construct
-namespace boost { namespace mutex { template <typename... A> inline int Construct(A...) { return 0; } } }
+// Batch 22: boost::mutex::Construct (real decl at L16314 + SFINAE at L100720)
 
 namespace glitch { namespace core { namespace detail {
   namespace SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf {
@@ -100911,7 +100909,7 @@ int g4_isalpha(int a1);
 namespace glitch { namespace collada { namespace CCoronasSceneNode { int addURLToResolve(int a1, int *a2, int16_t a3, int a4, int *a5); } } }
 namespace glitch { namespace collada { namespace CRootSceneNode { int addURLToResolve_CMaterialRenderer(int a1, int *a2, int16_t a3, int a4, int *a5); } } }
 namespace glitch { namespace video { namespace CNullDriver { void DestroyDeleting(Self *self); } } }
-namespace glitch { namespace video { namespace COpenGLES2Driver { void (**Construct(Self *self))(Self *); Self *Construct(Self *self, glitch::IDevice::Self *a2); } } }
+namespace glitch { namespace video { namespace COpenGLES2Driver { void (**Construct(Self *self))(Self *); Self *Construct(Self *self, uint32_t *a2, glitch::IDevice::Self *a3); } } }
 namespace hkpGroupCollisionFilter { Self *isCollisionEnabled_CdBody(Self *a1, unsigned int a2, int a3, int a4); }
 namespace jcore {
   uint32_t *Format_std_string_char_35_std_s_ed755c(uint32_t *a1, char *a2, uint32_t *a3);
@@ -100958,7 +100956,7 @@ namespace glitch { namespace collada { namespace CWindForceSceneNode {
   void Destroy(Self *self);
 } } }
 namespace glitch { namespace collada { namespace ps { namespace CBoxDomain {
-  template <typename... Args> inline int Construct(Args...) { return 0; }
+  glitch::collada::ps::CBoxDomain::Self *Construct(glitch::collada::ps::CBoxDomain::Self *self, float *a2, float *a3, float *a4);
 } } } }
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemManager {
   // [Step 2: glitch::collada::ps::CParticleSystemManager::deleteParticleSystem wired at end of header]
@@ -105279,7 +105277,6 @@ namespace glitch { namespace collada { namespace ps { namespace CParticleSystemR
 } } } }
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline float * absoluteCameraPositionFromViewMatrix_float_id_782a2b(A1 a1, A2 a2) { return glitch::core::absoluteCameraPositionFromViewMatrix_float_id_782a2b(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2)); }
-  template <typename A1> inline float * getBarycentricCoordinates(A1 a1) { return glitch::core::getBarycentricCoordinates(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0)); }
 } }
 namespace glitch { namespace core { namespace IStatic3DTree {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0> inline Self * Construct(A1 a1) { return glitch::core::IStatic3DTree::Construct(g4_arg_cast<Self *>(a1)); }

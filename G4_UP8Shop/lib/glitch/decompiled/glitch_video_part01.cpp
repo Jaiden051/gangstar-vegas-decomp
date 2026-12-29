@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_video_part01.h"
 extern "C" void g4r_dbb670(void);
+extern "C" void g4r_db4e20(void);
 extern "C" void g4r_dc97e0(void);
 extern "C" void g4r_dbbf60(void);
 extern "C" void g4r_dbc200(void);
@@ -11909,19 +11910,10 @@ void (**glitch::video::COpenGLES2Driver::Construct(
 // ============================================================================
 glitch::video::COpenGLES2Driver::Self *glitch::video::COpenGLES2Driver::Construct(
         glitch::video::COpenGLES2Driver::Self *self,
-        glitch::IDevice::Self *a2)
+        uint32_t *a2,
+        glitch::IDevice::Self *a3)
 {
-  int v2;
-  glitch::video::COpenGLES2Driver::Self *result;
-
-  glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>::Construct(
-    (glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>> *)self,
-    (glitch::IDevice::Self *)((char *)a2 + 4));
-  v2 = *(uint32_t *)a2;
-  *(uint32_t *)self = *(uint32_t *)a2;
-  result = *(glitch::video::COpenGLES2Driver::Self **)(v2 - 12);
-  *(uint32_t *)((char *)result + (uint32_t)(uintptr_t)(self)) = *((uint32_t *)a2 + 11);
-  return result;
+  return (glitch::video::COpenGLES2Driver::Self *)reinterpret_cast<uint32_t *(*)(uint32_t *, uint32_t *, uint32_t *)>(&g4r_db4e20)((uint32_t *)self, a2, (uint32_t *)a3);
 }
 
 

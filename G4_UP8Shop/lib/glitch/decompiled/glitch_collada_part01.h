@@ -516,7 +516,7 @@
 // [0xd06fc0] (83 bytes) glitch::collada::CSphericalParametricController2d::CSphericalParametricController2d(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
 // void (**glitch::collada::CSphericalParametricController2d::CSphericalParametricController2d( uint32_t *a1, int a2, int a3, int a4))(glitch::collada::CSphericalParametricController2d *__hidden this);
 // [0xd07020] (1021 bytes) glitch::collada::CSphericalParametricController2d::computeBarycentricCoords(glitch::collada::anim_pack::SParametricControllerSurface const&,glitch::core::vector3d<float> const&)const
-// int glitch::collada::CSphericalParametricController2d::computeBarycentricCoords(int a1);
+// float *glitch::collada::CSphericalParametricController2d::computeBarycentricCoords(float *a1, int a2, uint32_t *a3, float *a4);
 // [0xd07420] (1592 bytes) glitch::collada::CSphericalParametricController2d::getClipWeights(glitch::core::vector3d<float> const&,glitch::collada::SClipWeight *,glitch::core::vector3d<float>*)
 // int glitch::collada::CSphericalParametricController2d::getClipWeights( uint32_t *a1, float *a2, float *a3, uint32_t *a4);
 // [0xd07a60] (108 bytes) glitch::collada::CParametricController3d::CParametricController3d(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)

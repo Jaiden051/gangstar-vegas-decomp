@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "openssl_internal_0_part01.h"
 extern "C" void g4r_195dc8f(void);
+extern "C" void g4r_197c1d0(void);
 extern "C" void g4r_19604c0(void);
 extern "C" void g4r_1971d40(void);
 extern "C" void g4r_1960bd0(void);
@@ -18519,7 +18520,7 @@ void sub_19684F0(int a1)
       176,
       "std::string GetClientID()",
       "clientID != \"\"");
-  sub_197C1D0(v28);
+  sub_197C1D0((uint32_t *)v28, (int)(uintptr_t)&v26);
   v23 = v30;
   v2 = &v29;
   v25 = &v29;
@@ -27962,12 +27963,9 @@ uint32_t *sub_197BE40(uint32_t *a1, int a2)
 // Symbol:    sub_197C1D0
 // Demangled: sub_197C1D0
 // ============================================================================
-uint32_t *sub_197C1D0(uint32_t *a1)
+uint32_t *sub_197C1D0(uint32_t *a1, int a2)
 {
-  int v2;
-
-  sub_197BE40(a1, v2);
-  return a1;
+  return reinterpret_cast<uint32_t *(*)(uint32_t *, int32_t)>(&g4r_197c1d0)(a1, a2);
 }
 
 
