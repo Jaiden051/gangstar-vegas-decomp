@@ -8,6 +8,7 @@
 #include "Game/HUD/HudWidgets.h"
 #include "Game/HUD/HudButtons.h"
 #include "Game/HUD/HudTouchControls.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU11_SwfHudAndMinimap.h"
 
 #include <cstring>
@@ -8307,41 +8308,8 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 uint32_t * sub_804900(int a1)
 {
-  int v1;
-  uint32_t *result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B520);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 24) = -1;
-  v1 = *(uint32_t *)(*(uint32_t *)(sub_B97E00() + 8) + 464);
-  result = (uint32_t *)opNew(0x64u);
-  *result = 0;
-  result[1] = 0;
-  result[2] = 0;
-  result[3] = 0;
-  result[4] = 0;
-  result[5] = 0;
-  result[6] = 0;
-  result[7] = 0;
-  result[8] = 0;
-  result[9] = 0;
-  result[10] = 0;
-  result[11] = 0;
-  result[12] = 0;
-  result[13] = 0;
-  result[14] = 0;
-  result[15] = 0;
-  result[16] = 0;
-  result[17] = 0;
-  result[19] = 0;
-  result[20] = 0;
-  result[23] = 0;
-  result[24] = v1;
-  result[21] = (uint32_t)(uintptr_t)(result + 19);
-  result[22] = (uint32_t)(uintptr_t)(result + 19);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(result);
-  return result;
+  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LightsManager();
+  return static_cast<uint32_t *>(p->m_lightZones);
 }
 
 // ----------------------------------------------------------------------------
@@ -13927,32 +13895,7 @@ void sub_8134E0(char *a1)
 // ============================================================================
 int (**sub_8136E0(int a1))(int)
 {
-  int v1;
-
-  v1 = *(uint32_t *)(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B520);
-  if ( v1 != 0 )
-  {
-    g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-      v1 + 72,
-      *(uint32_t **)(v1 + 80));
-    if ( *(uint32_t *)(v1 + 60) != 0 )
-      opDelete(*(void **)(v1 + 60));
-    if ( *(uint32_t *)(v1 + 48) != 0 )
-      opDelete(*(void **)(v1 + 48));
-    if ( *(uint32_t *)(v1 + 36) != 0 )
-      opDelete(*(void **)(v1 + 36));
-    if ( *(uint32_t *)(v1 + 24) != 0 )
-      opDelete(*(void **)(v1 + 24));
-    if ( *(uint32_t *)(v1 + 12) != 0 )
-      opDelete(*(void **)(v1 + 12));
-    if ( *(uint32_t *)v1 != 0 )
-      opDelete(*(void **)v1);
-    opDelete((void *)v1);
-  }
-  g4_std::string::Destroy(a1 + 16);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<LightsManager *>(static_cast<uintptr_t>(a1))->LightsManager::~LightsManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -13961,32 +13904,7 @@ int (**sub_8136E0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8137B0(uint32_t *a1)
 {
-  int v1;
-
-  v1 = a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_205B520);
-  if ( v1 != 0 )
-  {
-    g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-      v1 + 72,
-      *(uint32_t **)(v1 + 80));
-    if ( *(uint32_t *)(v1 + 60) != 0 )
-      opDelete(*(void **)(v1 + 60));
-    if ( *(uint32_t *)(v1 + 48) != 0 )
-      opDelete(*(void **)(v1 + 48));
-    if ( *(uint32_t *)(v1 + 36) != 0 )
-      opDelete(*(void **)(v1 + 36));
-    if ( *(uint32_t *)(v1 + 24) != 0 )
-      opDelete(*(void **)(v1 + 24));
-    if ( *(uint32_t *)(v1 + 12) != 0 )
-      opDelete(*(void **)(v1 + 12));
-    if ( *(uint32_t *)v1 != 0 )
-      opDelete(*(void **)v1);
-    opDelete((void *)v1);
-  }
-  g4_std::string::Destroy(a1 + 4);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<LightsManager *>(a1)->LightsManager::~LightsManager();
   opDelete(a1);
 }
 

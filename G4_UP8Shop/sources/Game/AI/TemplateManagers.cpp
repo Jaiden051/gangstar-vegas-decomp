@@ -62,7 +62,7 @@ TemplateManager::TemplateFileDatabase::~TemplateFileDatabase()
 }
 
 // Binary VA: 0xa95880
-bool TemplateManager::TemplateFileDatabase::DoReload()
+bool TemplateManager::TemplateFileDatabase::DoReload(const FileDatabase::FileEntry &/*entry*/) const
 {
     return true;
 }

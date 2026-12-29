@@ -10,9 +10,14 @@
 // sizeof == 20 (0x14), align == 4.
 class FileDatabase {
 public:
+    struct FileEntry {
+        uint32_t m_field00; // +0x00
+        char    *m_path;    // +0x04 (dereferenced in LevelDesignXMLFileDB::DoReload 0x5cb280)
+    };
+
     FileDatabase() : m_field04(0), m_entries{nullptr, nullptr, nullptr} {}
-    virtual ~FileDatabase();     // [0..1] D1: 0xa95890, D0: 0xa98320
-    virtual bool DoReload() = 0; // [2]    __cxa_pure_virtual
+    virtual ~FileDatabase();                                 // [0..1] D1: 0xa95890, D0: 0xa98320
+    virtual bool DoReload(const FileEntry &entry) const = 0; // [2]    __cxa_pure_virtual
 
     static void VerifyLayout();
 
@@ -26,8 +31,8 @@ class TemplateManager : public glf::Singleton<TemplateManager> {
 public:
     class TemplateFileDatabase : public FileDatabase {
     public:
-        ~TemplateFileDatabase() override; // [0..1] D1: 0xafa730, D0: 0xafa790
-        bool DoReload() override;         // [2]    0xa95880 (returns true)
+        ~TemplateFileDatabase() override;                                  // [0..1] D1: 0xafa730, D0: 0xafa790
+        bool DoReload(const FileDatabase::FileEntry &entry) const override; // [2]    0xa95880 (returns true)
 
         static void VerifyLayout();
     };

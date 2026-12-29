@@ -1,6 +1,8 @@
 #include "Core/XmlData/DataManager.h"
+#include "Game/CoreStates/DebugAndTraceManagers.h"
 #include <cstdarg>
 #include <cstdio>
+#include <new>
 extern "C" void g4r_aa6830(void);
 extern "C" void g4r_a9fdc0(void);
 extern "C" void g4r_aa0af0(void);
@@ -1239,18 +1241,8 @@ int sub_AA6310(int a1, char *s)
 // ----------------------------------------------------------------------------
 int sub_AA6390(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A338);
-  sub_A6A8F0(a1 + 8, "Trace");
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20693A8);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_20693C0);
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 32) = a1 + 24;
-  *(uint32_t *)(a1 + 36) = a1 + 24;
-  return sub_A6A9B0(a1 + 8, 1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Trace();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

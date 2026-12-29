@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Weapon/Inventory.h"
+
+#include <new>
 extern "C" void g4r_874a30(void);
 extern "C" void g4r_872ff0(void);
 extern "C" void g4r_873060(void);
@@ -1033,28 +1036,7 @@ int sub_85BEC0(int a1)
 // ============================================================================
 int (**sub_85BF60(int a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205F350);
-  if ( *(uint32_t *)(a1 + 44) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 44));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 40));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 36));
-  v1 = *(uint32_t **)(a1 + 28);
-  if ( v1 != (uint32_t *)(a1 + 28) )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == (uint32_t *)(a1 + 28) )
-        break;
-      v1 = v2;
-    }
-  }
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<CLightmapTextureManager *>(static_cast<uintptr_t>(a1))->CLightmapTextureManager::~CLightmapTextureManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -5555,28 +5537,7 @@ int sub_861610(int a1, char a2)
 // ----------------------------------------------------------------------------
 void sub_861710(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205F350);
-  if ( a1[11] != 0 )
-    sub_4EB870(a1[11]);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 10));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 9));
-  v1 = (void **)a1[7];
-  if ( v1 != (void **)(uintptr_t)(a1 + 7) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 7) )
-        break;
-      v1 = v2;
-    }
-  }
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<CLightmapTextureManager *>(a1)->CLightmapTextureManager::~CLightmapTextureManager();
   opDelete(a1);
 }
 
@@ -13752,21 +13713,8 @@ int sub_8724B0(int a1, int a2, char a3)
 // ----------------------------------------------------------------------------
 int sub_872590(int a1)
 {
-  int result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205F350);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 25) = 0;
-  *(uint32_t *)(a1 + 28) = a1 + 28;
-  *(uint32_t *)(a1 + 32) = a1 + 28;
-  glf::Mutex::Construct(a1 + 36, 1);
-  result = (int)(uintptr_t)(glf::Mutex::Construct(a1 + 40, 0));
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint8_t *)(a1 + 56) = 0;
-  return result;
+  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CLightmapTextureManager();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&p->m_mutexB));
 }
 
 // ----------------------------------------------------------------------------

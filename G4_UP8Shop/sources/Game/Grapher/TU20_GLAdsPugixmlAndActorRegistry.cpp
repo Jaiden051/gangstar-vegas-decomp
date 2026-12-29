@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU20_GLAdsPugixmlAndActorRegistry.h"
+
+#include <new>
 extern "C" void g4r_b67450(void);
 extern "C" void g4r_b67640(void);
 extern "C" void g4r_b67690(void);
@@ -4803,69 +4807,8 @@ int sub_B6B600(int a1)
 // ----------------------------------------------------------------------------
 int sub_B6B890()
 {
-  int v0;
-  bool v1;
-  char *v2;
-  typedef uint16_t _g4_t_v4[3];
-  typedef uint32_t _g4_t_v5[3];
-  typedef int _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef char _g4_t_v8;
-  typedef char _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (6u + sizeof(_g4_t_v4)) > _g4_s0 ? (6u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (29u + sizeof(_g4_t_v8)) > _g4_s4 ? (29u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (30u + sizeof(_g4_t_v9)) > _g4_s5 ? (30u + sizeof(_g4_t_v9)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 6u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 29u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 30u);
-
-  byte_20D65C4 = 0;
-  dword_20D65C0 = (int)(uintptr_t)(&off_206B130);
-  sub_A6A8F0((int)(uintptr_t)(&dword_20D65C8), "DebugSwitches");
-  dword_20D65C0 = (int)(uintptr_t)(&off_206AD28);
-  byte_20D65D4 = 0;
-  dword_20D65C8 = (int)((uint32_t)(uintptr_t)&off_206AD40);
-  dword_20D65DC = 0;
-  dword_20D65E0 = 0;
-  dword_20D65E4 = (int)(uintptr_t)(&dword_20D65DC);
-  dword_20D65E8 = (int)(uintptr_t)(&dword_20D65DC);
-  dword_20D65EC = 0;
-  sub_A6A9B0((int)(uintptr_t)(&dword_20D65C8), 1);
-  v0 = opNew(0x10u);
-  v1 = byte_20D65CC == 0;
-  *(uint32_t *)v0 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v1 )
-    v2 = "NonEmptyString";
-  else
-    v2 = "isEnable";
-  g4_std::string::construct_from_cstr(v0 + 8, v2, (int)(uintptr_t)(v4));
-  *(uint32_t *)(v0 + 4) = 12;
-  *(uint8_t *)(v0 + 12) = 0;
-  *(uint32_t *)v0 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910((int)(uintptr_t)(&dword_20D65C8), "isEnable", v0);
-  *(uint32_t *)&v4[1] = (uint32_t)(uintptr_t)(&off_2063528);
-  sub_A6A8F0((int)(uintptr_t)(v5), "DebugSwitchData");
-  *(uint32_t *)&v4[1] = (uint32_t)(uintptr_t)(&off_206ACE8);
-  v5[0] = ((uint32_t)(uintptr_t)&off_206AD08);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6), (char *)&unk_1B15112, (int)(uintptr_t)(v4) + 1);
-  v7 = 0;
-  v8 = 1;
-  v9 = 0;
-  sub_A6A9B0((int)(uintptr_t)(v5), 1);
-  sub_B6B600((int)(uintptr_t)(&v4[1]));
-  *(uint32_t *)&v4[1] = (uint32_t)(uintptr_t)(&off_206ACE8);
-  v5[0] = ((uint32_t)(uintptr_t)&off_206AD08);
-  return ((g4_std::string::Destroy(&v6)), (int)0);
+  new (&dword_20D65C0) DebugSwitches();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4883,33 +4826,8 @@ int sub_B6BA50(int a1)
 // ----------------------------------------------------------------------------
 int sub_B6BA60(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6[3];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v6)) > _g4_s1 ? (31u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 31u);
-
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "isEnable";
-  v5 = (int)(uintptr_t)(v1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v6));
-  *(uint32_t *)(v5 + 4) = 12;
-  *(uint8_t *)(v5 + 12) = 0;
-  *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_204A448);
-  return sub_A7A910(a1 + 8, "isEnable", v5);
+  reinterpret_cast<DebugSwitches *>(static_cast<uintptr_t>(a1))->DebugSwitches::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7023,18 +6941,7 @@ int sub_B6EA30(glf::debugger::Tweakable::Self *a1, const char **a2)
   if ( *((uint8_t *)a1 + 152) != 0 )
   {
     v9 = (char *)*a2;
-    if ( byte_20D50C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50C0) != 0 )
-    {
-      sub_AABA80(dword_20D50C8);
-      byte_20D50E0 = 0;
-      dword_20D50DC = (int)((uint32_t)(uintptr_t)&off_2049AFC);
-      dword_20D50C8[0] = (int)(uintptr_t)(&off_2049AE8);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50C0);
-      __cxa_atexit((void (*)(void *))sub_5E7AD0, dword_20D50C8, &unk_20D1280);
-    }
-    v10 = nullptr;
-    if ( byte_20D50E0 == 0 )
-      v10 = (int *)(dword_20D50C8);
+    v10 = reinterpret_cast<int *>(LevelDesignXMLFileDB::GetInstance());
     sub_AB03D0((int)(uintptr_t)(v10), v9);
   }
   sub_AA6A50((int)(uintptr_t)(a1));
@@ -25041,18 +24948,7 @@ int * sub_B92640()
   if ( byte_20D4A64 == 0 )
     v0 = (int *)(&dword_20D4A60);
   sub_5CC910(v0, "gamedata/leveldesign/test/teleport_StuntPark.ld.xml", nullptr);
-  if ( byte_20D50C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50C0) != 0 )
-  {
-    sub_AABA80(dword_20D50C8);
-    byte_20D50E0 = 0;
-    dword_20D50DC = (int)((uint32_t)(uintptr_t)&off_2049AFC);
-    dword_20D50C8[0] = (int)(uintptr_t)(&off_2049AE8);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50C0);
-    __cxa_atexit((void (*)(void *))sub_5E7AD0, dword_20D50C8, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D50E0 == 0 )
-    v1 = (int *)(dword_20D50C8);
+  v1 = reinterpret_cast<int *>(LevelDesignXMLFileDB::GetInstance());
   sub_AB03D0((int)(uintptr_t)(v1), "gamedata/leveldesign/test/teleport_StuntPark.ld.xml");
   v2 = (grapher::ActorManager::Self *)grapher::ActorManager::GetInstance();
   grapher::ActorManager::FireManualEvent(v2, "teleport_StuntPark", nullptr);
@@ -33419,73 +33315,8 @@ int sub_BA3750(int a1, char a2, uint8_t a3)
 // ----------------------------------------------------------------------------
 int sub_BA3920(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  typedef int _g4_t_v5;
-  typedef uint16_t _g4_t_v6[3];
-  typedef uint32_t _g4_t_v7[3];
-  typedef int _g4_t_v8;
-  typedef char _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef char _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (22u + sizeof(_g4_t_v6)) > _g4_s1 ? (22u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v8)) > _g4_s3 ? (40u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v9)) > _g4_s4 ? (44u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (45u + sizeof(_g4_t_v10)) > _g4_s5 ? (45u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (46u + sizeof(_g4_t_v11)) > _g4_s6 ? (46u + sizeof(_g4_t_v11)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 22u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 45u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 46u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B130);
-  *(uint8_t *)(a1 + 4) = 0;
-  sub_A6A8F0(a1 + 8, "DebugSwitches");
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AD28);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_206AD40);
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = a1 + 28;
-  *(uint32_t *)(a1 + 40) = a1 + 28;
-  *(uint32_t *)(a1 + 44) = 0;
-  sub_A6A9B0(a1 + 8, 1);
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "isEnable";
-  v5 = (int)(uintptr_t)(v1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v6));
-  *(uint32_t *)(v5 + 4) = 12;
-  *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_204A448);
-  *(uint8_t *)(v5 + 12) = 0;
-  sub_A7A910(a1 + 8, "isEnable", v5);
-  *(uint32_t *)&v6[1] = (uint32_t)(uintptr_t)(&off_2063528);
-  sub_A6A8F0((int)(uintptr_t)(v7), "DebugSwitchData");
-  *(uint32_t *)&v6[1] = (uint32_t)(uintptr_t)(&off_206ACE8);
-  v7[0] = ((uint32_t)(uintptr_t)&off_206AD08);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), (char *)&unk_1B15112, (int)(uintptr_t)(v6) + 1);
-  v9 = 0;
-  v10 = 1;
-  v11 = 0;
-  sub_A6A9B0((int)(uintptr_t)(v7), 1);
-  sub_B6B600((int)(uintptr_t)(&v6[1]));
-  *(uint32_t *)&v6[1] = (uint32_t)(uintptr_t)(&off_206ACE8);
-  v7[0] = ((uint32_t)(uintptr_t)&off_206AD08);
-  return ((g4_std::string::Destroy(&v8)), (int)0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DebugSwitches();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -39234,14 +39065,7 @@ int sub_BBE670(int a1)
 // ============================================================================
 int (**sub_BBE680(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AD28);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_206AD40);
-  g4_std::Rb_tree_string_pair_string_const_682436::M_erase(
-    a1 + 24,
-    *(void **)(a1 + 32));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_204A768);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DebugSwitches *>(static_cast<uintptr_t>(a1))->DebugSwitches::~DebugSwitches();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -39259,14 +39083,7 @@ int sub_BBE6E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_BBE6F0(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AD28);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_206AD40);
-  g4_std::Rb_tree_string_pair_string_const_682436::M_erase(
-    (int)(uintptr_t)(a1) + 24,
-    *((void **)a1 + 8));
-  *((uint8_t *)a1 + 4) = 1;
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_204A768);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DebugSwitches *>(a1)->DebugSwitches::~DebugSwitches();
   opDelete(a1);
 }
 

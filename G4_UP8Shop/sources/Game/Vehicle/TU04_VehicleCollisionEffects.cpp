@@ -3,6 +3,7 @@
 #include "Game/Combat/WorldCombatEntities.h"
 #include "Game/CoreStates/GameStates.h"
 #include "Game/CoreStates/StateBase.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
 
 #include <new>
 extern "C" void g4r_621a80(void);
@@ -4220,20 +4221,8 @@ int sub_6249C0(int a1, int a2)
       v15 = *(char **)&v39[1];
       if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
         v14 = (int *)(&dword_20D4A60);
-      v16 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B0C4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0;
       *((uint8_t *)v14 + 57) = 0;
-      if ( v16 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50C0) != 0 )
-      {
-        sub_AABA80(dword_20D50C8);
-        *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B0E4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-        dword_20D50C8[0] = (int)(uintptr_t)(&off_2049AE8);
-        dword_20D50DC = (int)((uint32_t)(uintptr_t)&off_2049AFC);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50C0);
-        __cxa_atexit((void (*)(void *))sub_5E7AD0, dword_20D50C8, &unk_20D1280);
-      }
-      v17 = nullptr;
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B0E4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v17 = (int *)(dword_20D50C8);
+      v17 = reinterpret_cast<int *>(LevelDesignXMLFileDB::GetInstance());
       sub_AB03D0((int)(uintptr_t)(v17), v15);
       for ( i = v40[0]; i != (char *)v40; i = *(char **)i )
       {

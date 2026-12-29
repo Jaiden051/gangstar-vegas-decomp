@@ -8,6 +8,7 @@
 #include "Game/Entity/GameObjectList.h"
 #include "Game/Entity/LevelObject.h"
 #include "Game/Entity/Path.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/ProjectileManager.h"
 #include "Game/Weapon/Weapon.h"
@@ -15260,60 +15261,7 @@ uint32_t * sub_5BEAF0(int *a1, uint8_t a2)
 // ============================================================================
 int (**sub_5BEE10(int a1))(int)
 {
-  int v1;
-  int *v2;
-  unsigned int v3;
-  int v4;
-  int v5;
-  int *v6;
-  unsigned int v7;
-  int v8;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049B88);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2049B9C);
-  sub_5EDFE0(a1 + 180);
-  sub_5EDFE0(a1 + 176);
-  if ( *(uint32_t *)(a1 + 164) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 164));
-  v1 = *(uint32_t *)(a1 + 124);
-  if ( v1 != 0 )
-  {
-    v2 = *(int **)(a1 + 144);
-    v3 = *(uint32_t *)(a1 + 160) + 4;
-    if ( v3 > (unsigned int)(uintptr_t)(v2) )
-    {
-      do
-      {
-        v4 = *v2++;
-        sub_4EB870(v4);
-      }
-      while ( v3 > (unsigned int)(uintptr_t)(v2) );
-      v1 = *(uint32_t *)(a1 + 124);
-    }
-    sub_4EB870(v1);
-  }
-  v5 = *(uint32_t *)(a1 + 84);
-  if ( v5 != 0 )
-  {
-    v6 = *(int **)(a1 + 104);
-    v7 = *(uint32_t *)(a1 + 120) + 4;
-    if ( v7 > (unsigned int)(uintptr_t)(v6) )
-    {
-      do
-      {
-        v8 = *v6++;
-        sub_4EB870(v8);
-      }
-      while ( v7 > (unsigned int)(uintptr_t)(v6) );
-      v5 = *(uint32_t *)(a1 + 84);
-    }
-    sub_4EB870(v5);
-  }
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 80));
-  if ( *(uint32_t *)(a1 + 56) != 0 )
-    opDelete(*(void **)(a1 + 56));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<World *>(static_cast<uintptr_t>(a1))->World::~World();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -15322,7 +15270,7 @@ int (**sub_5BEE10(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_5BEF00(void *a1)
 {
-  sub_5BEE10((int)(uintptr_t)(a1));
+  reinterpret_cast<World *>(a1)->World::~World();
   opDelete(a1);
 }
 
@@ -15332,7 +15280,8 @@ void sub_5BEF00(void *a1)
 // ----------------------------------------------------------------------------
 int sub_5BEF40(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5bef40)((uint32_t)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) World();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -15792,18 +15741,7 @@ int * sub_5C1350(uint32_t *a1, char *a2, char a3)
   int *v10;
   int i;
 
-  if ( byte_20D50C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50C0) != 0 )
-  {
-    sub_AABA80(dword_20D50C8);
-    dword_20D50C8[0] = (int)(uintptr_t)(&off_2049AE8);
-    byte_20D50E0 = 0;
-    dword_20D50DC = (int)((uint32_t)(uintptr_t)&off_2049AFC);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50C0);
-    __cxa_atexit((void (*)(void *))sub_5E7AD0, dword_20D50C8, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D50E0 == 0 )
-    v3 = (int *)(dword_20D50C8);
+  v3 = reinterpret_cast<int *>(LevelDesignXMLFileDB::GetInstance());
   result = (int *)sub_AB0160((int)(uintptr_t)(v3), a2);
   v10 = result;
   if ( (int)(uintptr_t)(result) >= 0 )
@@ -20017,18 +19955,7 @@ int sub_5CB280(int a1, int a2)
   if ( byte_20D4A64 != 0 )
     v3 = nullptr;
   v15 = v3;
-  if ( byte_20D50C0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50C0) != 0 )
-  {
-    sub_AABA80(dword_20D50C8);
-    dword_20D50C8[0] = (int)(uintptr_t)(&off_2049AE8);
-    byte_20D50E0 = 0;
-    dword_20D50DC = (int)((uint32_t)(uintptr_t)&off_2049AFC);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50C0);
-    __cxa_atexit((void (*)(void *))sub_5E7AD0, dword_20D50C8, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D50E0 == 0 )
-    v4 = (int *)(dword_20D50C8);
+  v4 = reinterpret_cast<int *>(LevelDesignXMLFileDB::GetInstance());
   v14 = sub_AB0160((int)(uintptr_t)(v4), v2);
   if ( (int)(uintptr_t)(v14) >= 0 )
   {
@@ -29309,10 +29236,8 @@ int sub_5E7AC0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5E7AD0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049AE8);
-  *(uint8_t *)(a1 + 24) = 1;
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return ((sub_A95890(a1)), (int)0);
+  reinterpret_cast<LevelDesignXMLFileDB *>(static_cast<uintptr_t>(a1))->LevelDesignXMLFileDB::~LevelDesignXMLFileDB();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30143,10 +30068,7 @@ int sub_5E8E30(int a1)
 // ----------------------------------------------------------------------------
 void sub_5E8E40(uint8_t *a1)
 {
-  a1[24] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049AE8);
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A95890(a1);
+  reinterpret_cast<LevelDesignXMLFileDB *>(a1)->LevelDesignXMLFileDB::~LevelDesignXMLFileDB();
   opDelete(a1);
 }
 

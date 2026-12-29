@@ -1,6 +1,7 @@
 #include "TU19_VFXAndXmlDataSchemas.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
+#include "Game/CoreStates/DebugAndTraceManagers.h"
 #include <cstdarg>
 #include <new>
 extern "C" void g4r_a95ab0(void);
@@ -1566,33 +1567,8 @@ int sub_A96C80(int a1)
 // ----------------------------------------------------------------------------
 int sub_A96C90(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  typedef uint32_t *_g4_t_v5;
-  typedef int _g4_t_v6[3];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v6)) > _g4_s1 ? (31u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 31u);
-
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "is_enable";
-  v5 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v6));
-  v5[1] = 36;
-  *((uint8_t *)v5 + 12) = 0;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A448);
-  return sub_A7A910(a1 + 8, "is_enable", v5);
+  reinterpret_cast<Trace *>(static_cast<uintptr_t>(a1))->Trace::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -28307,22 +28283,7 @@ int sub_AD4400(int a1)
 // ============================================================================
 int (**sub_AD4410(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20693A8);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_20693C0);
-  if ( *(uint32_t *)(a1 + 40) != 0 && dword_20DCC30 != 0 )
-  {
-    if ( G4_VCALL<uint8_t>(dword_20DCC30, 48) != 0 )
-      G4_VCALL<void>(dword_20DCC30, 8);
-    if ( dword_20DCC30 != 0 )
-      G4_VCALL<void>(dword_20DCC30, 4);
-    dword_20DCC30 = 0;
-  }
-  g4_std::Rb_tree_string_pair_string_const_aa16f5::M_erase(
-    a1 + 20,
-    *(void **)(a1 + 28));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_204A768);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<Trace *>(static_cast<uintptr_t>(a1))->Trace::~Trace();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -28340,22 +28301,7 @@ int sub_AD44B0(int a1)
 // ----------------------------------------------------------------------------
 void sub_AD44C0(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20693A8);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_20693C0);
-  if ( *((uint32_t *)a1 + 10) != 0 && dword_20DCC30 != 0 )
-  {
-    if ( G4_VCALL<uint8_t>(dword_20DCC30, 48) != 0 )
-      G4_VCALL<void>(dword_20DCC30, 8);
-    if ( dword_20DCC30 != 0 )
-      G4_VCALL<void>(dword_20DCC30, 4);
-    dword_20DCC30 = 0;
-  }
-  g4_std::Rb_tree_string_pair_string_const_aa16f5::M_erase(
-    (int)(uintptr_t)(a1) + 20,
-    *((void **)a1 + 7));
-  *((uint8_t *)a1 + 4) = 1;
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_204A768);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<Trace *>(a1)->Trace::~Trace();
   opDelete(a1);
 }
 

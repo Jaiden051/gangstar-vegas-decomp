@@ -5,6 +5,8 @@
 #include <cstdint>
 
 struct PhysicsExplosionCInfo;
+class PhysicsBody;
+struct BreakablePieceInfo;
 
 // Pure abstract explosion callback interface (original: PhysicsExplosionListener,
 // vtable 1 slot [__cxa_pure_virtual], NO virtual destructor, sizeof == 0x04, align == 4).
@@ -19,4 +21,14 @@ struct PhysicsExplosionListener {
         const G4Vec3f &impulse,
         const G4Vec3f &pos,
         float factor) = 0; // [0] +0x00 (__cxa_pure_virtual)
+};
+
+// Pure abstract breakable-part callback interface (original: PhysicsBreakablePartListener,
+// vtable 1 slot [__cxa_pure_virtual], NO virtual destructor, sizeof == 0x04, align == 4).
+// Inherited by World (+0x08 / top=-8). Keep `struct` tag to match DecompForwardDecls.h:13309.
+struct PhysicsBreakablePartListener {
+    PhysicsBreakablePartListener() = default;
+    virtual void PhysicsCallbackBreakablePart(
+        PhysicsBody *body,
+        const BreakablePieceInfo &info) = 0; // [0] +0x00 (__cxa_pure_virtual)
 };

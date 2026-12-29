@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
+
+#include <new>
 extern "C" void g4r_65c380(void);
 extern "C" void g4r_6674a0(void);
 extern "C" void g4r_6689b0(void);
@@ -1911,137 +1914,8 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 uint32_t * sub_6596A0()
 {
-  int v0;
-  uint32_t *v1;
-  int i;
-  int v3;
-  __m128i *v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  void *v8;
-  int v9;
-  int v10;
-  int v11;
-  uint32_t *result;
-  void *v13;
-  int v14;
-  unsigned int v15;
-  unsigned int v16;
-
-  dword_20D5F60 = (int)(uintptr_t)(&off_204E0A8);
-  byte_20D5F64 = 0;
-  dword_20D5F6C = 0;
-  dword_20D5F70 = 0;
-  dword_20D5F74 = 0;
-  dword_20D5F78 = 0;
-  dword_20D5F7C = 0;
-  dword_20D5F84 = 0;
-  dword_20D5F88 = 0;
-  dword_20D5F94 = 0;
-  dword_20D5F8C = (int)(uintptr_t)(&dword_20D5F84);
-  dword_20D5F90 = (int)(uintptr_t)(&dword_20D5F84);
-  dword_20D5F98 = 0;
-  dword_20D5F9C = 0;
-  dword_20D5FA0 = 0;
-  v0 = opNew(0x84u);
-  v16 = -((uint8_t)(v0 & 0xF) >> 2) & 3;
-  v1 = (uint32_t *)v0;
-  if ( v16 != 0 )
-  {
-    for ( i = 33; ; --i )
-    {
-      *v1++ = 0;
-      v3 = i - 1;
-      if ( 34 - i >= v16 )
-        break;
-    }
-  }
-  else
-  {
-    v3 = 33;
-  }
-  v15 = (33 - v16) >> 2;
-  v14 = 4 * v15;
-  if ( 4 * v15 == 0 )
-    goto LABEL_20;
-  v4 = (__m128i *)(v0 + 4 * (-((uint8_t)(v0 & 0xF) >> 2) & 3));
-  v5 = 0;
-  do
-  {
-    ++v5;
-    *v4++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v5 < v15 );
-  v3 -= v14;
-  v1 += 4 * v15;
-  if ( 33 - v16 != v14 )
-  {
-LABEL_20:
-    do
-    {
-      --v3;
-      *v1++ = 0;
-    }
-    while ( v3 != 0 );
-  }
-  v6 = 0;
-  v7 = -dword_20D5F98 >> 2;
-  if ( v7 != 0 )
-  {
-    v6 = 4 * v7;
-    memmove((void *)v0, (const void *)dword_20D5F98, 4 * v7);
-  }
-  v8 = (void *)(v0 + v6 + 132);
-  v9 = 0;
-  v10 = dword_20D5F9C >> 2;
-  if ( dword_20D5F9C >> 2 != 0 )
-  {
-    v9 = 4 * v10;
-    v13 = v8;
-    memmove(v8, nullptr, 4 * v10);
-    v8 = v13;
-  }
-  v11 = (int)(uintptr_t)(v8) + v9;
-  if ( dword_20D5F98 != 0 )
-    opDelete((void *)dword_20D5F98);
-  dword_20D5F98 = v0;
-  dword_20D5F9C = v11;
-  dword_20D5FA0 = v0 + 132;
-  *(uint32_t *)v0 = 0;
-  *(uint32_t *)(dword_20D5F98 + 4) = 1;
-  *(uint32_t *)(dword_20D5F98 + 8) = 2;
-  *(uint32_t *)(dword_20D5F98 + 12) = 3;
-  *(uint32_t *)(dword_20D5F98 + 16) = 4;
-  *(uint32_t *)(dword_20D5F98 + 20) = 5;
-  *(uint32_t *)(dword_20D5F98 + 24) = 6;
-  *(uint32_t *)(dword_20D5F98 + 28) = 7;
-  *(uint32_t *)(dword_20D5F98 + 32) = 8;
-  *(uint32_t *)(dword_20D5F98 + 36) = 9;
-  *(uint32_t *)(dword_20D5F98 + 40) = 10;
-  *(uint32_t *)(dword_20D5F98 + 44) = 11;
-  *(uint32_t *)(dword_20D5F98 + 48) = 12;
-  *(uint32_t *)(dword_20D5F98 + 52) = 13;
-  *(uint32_t *)(dword_20D5F98 + 56) = 14;
-  result = (uint32_t *)dword_20D5F98;
-  *(uint32_t *)(dword_20D5F98 + 60) = 15;
-  result[16] = 16;
-  result[17] = 17;
-  result[19] = 40;
-  result[20] = 41;
-  result[21] = 42;
-  result[22] = 43;
-  result[23] = 44;
-  result[24] = 45;
-  result[25] = 46;
-  result[26] = 47;
-  result[27] = 48;
-  result[28] = 49;
-  result[29] = 50;
-  result[30] = 51;
-  result[31] = 52;
-  result[32] = 53;
-  return result;
+  auto *p = new (&dword_20D5F60) VirtualRenderTargetManager();
+  return static_cast<uint32_t *>(p->m_pixelFormats.m_start);
 }
 
 // ----------------------------------------------------------------------------
@@ -15945,60 +15819,8 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int sub_67A1F0(int a1)
 {
-  int result;
-  int v2[4];
-
-  v2[0] = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204E0A8);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 44) = a1 + 36;
-  *(uint32_t *)(a1 + 48) = a1 + 36;
-  g4_std::vector_video_E_PIXEL_FORMAT_a27594::M_fill_insert(a1 + 56, nullptr, 33, (int)(uintptr_t)(v2));
-  **(uint32_t **)(a1 + 56) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 4) = 1;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 8) = 2;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 12) = 3;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 16) = 4;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 20) = 5;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 24) = 6;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 28) = 7;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 32) = 8;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 36) = 9;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 40) = 10;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 44) = 11;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 48) = 12;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 52) = 13;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 56) = 14;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 60) = 15;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 64) = 16;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 68) = 17;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 76) = 40;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 80) = 41;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 84) = 42;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 88) = 43;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 92) = 44;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 96) = 45;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 100) = 46;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 104) = 47;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 108) = 48;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 112) = 49;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 116) = 50;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 120) = 51;
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 124) = 52;
-  result = *(uint32_t *)(a1 + 56);
-  *(uint32_t *)(result + 128) = 53;
-  return result;
+  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) VirtualRenderTargetManager();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(p->m_pixelFormats.m_start));
 }
 
 // ----------------------------------------------------------------------------
@@ -21623,36 +21445,7 @@ void g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(int a1, void *a2)
 // ============================================================================
 int (**sub_67FF30(int a1))(int)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204E0A8);
-  if ( *(uint32_t *)(a1 + 56) != 0 )
-    opDelete(*(void **)(a1 + 56));
-  g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(
-    a1 + 32,
-    *(void **)(a1 + 40));
-  v1 = *(uint32_t *)(a1 + 24);
-  v2 = *(uint32_t *)(a1 + 20);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *(uint32_t *)(v2 + 20) != 0 )
-        opDelete(*(void **)(v2 + 20));
-      if ( *(uint32_t *)(v2 + 4) != 0 )
-        opDelete(*(void **)(v2 + 4));
-      if ( *(uint32_t *)v2 != 0 )
-        sub_5459C0(*(volatile int32_t **)v2);
-      v2 += 36;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t *)(a1 + 20);
-  }
-  if ( v2 != 0 )
-    opDelete((void *)v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<VirtualRenderTargetManager *>(static_cast<uintptr_t>(a1))->VirtualRenderTargetManager::~VirtualRenderTargetManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -21661,36 +21454,7 @@ int (**sub_67FF30(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_67FFE0(void **a1)
 {
-  void **v1;
-  void **v2;
-
-  *a1 = &off_204E0A8;
-  if ( a1[14] != nullptr )
-    opDelete(a1[14]);
-  g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(
-    (int)(uintptr_t)(a1 + 8),
-    a1[10]);
-  v1 = (void **)a1[6];
-  v2 = (void **)a1[5];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( v2[5] != nullptr )
-        opDelete(v2[5]);
-      if ( v2[1] != nullptr )
-        opDelete(v2[1]);
-      if ( *v2 != nullptr )
-        sub_5459C0((volatile int32_t *)*v2);
-      v2 += 9;
-    }
-    while ( v1 != v2 );
-    v2 = (void **)a1[5];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
+  reinterpret_cast<VirtualRenderTargetManager *>(a1)->VirtualRenderTargetManager::~VirtualRenderTargetManager();
   opDelete(a1);
 }
 

@@ -33,6 +33,22 @@ struct G4ColladaDatabaseRaw {
     G4VectorRaw     m_vec08;   // +0x08..+0x13 (0, 0, 0)
 };
 
+// Raw GNU libstdc++ 32-bit std::_Deque_iterator<T> (16 bytes, align 4).
+struct G4DequeIteratorRaw {
+    void  *m_cur;   // +0x00
+    void  *m_first; // +0x04
+    void  *m_last;  // +0x08
+    void **m_node;  // +0x0c
+};
+
+// Raw GNU libstdc++ 32-bit std::deque<T> header (40 bytes, align 4).
+struct G4DequeRaw {
+    void             **m_map;     // +0x00 (chunk pointer array)
+    uint32_t           m_mapSize; // +0x04 (initial map size = 8)
+    G4DequeIteratorRaw m_start;   // +0x08..+0x17
+    G4DequeIteratorRaw m_finish;  // +0x18..+0x27
+};
+
 class IEvent;
 class EventManager;
 
