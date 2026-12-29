@@ -7,6 +7,7 @@
 #include "Game/CoreStates/StateBase.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Weapon/WeaponBehaviors.h"
 
 #include <new>
 extern "C" void g4r_621a80(void);
@@ -607,14 +608,7 @@ unsigned int sub_61EF30(int a1, int a2)
 // ============================================================================
 int (**sub_61EF80(uint32_t *a1))(int)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204BD28);
-  v1 = a1[3];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[3]);
-  a1[3] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorFlag8 *>(a1)->WeaponAimBehaviorFlag8::~WeaponAimBehaviorFlag8();
   return (int (**)(int))(uintptr_t)(&off_2049FE8);
 }
 // ----------------------------------------------------------------------------
@@ -724,14 +718,7 @@ void sub_61F150(char *a1)
 // ----------------------------------------------------------------------------
 void sub_61F1C0(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204BD28);
-  v1 = a1[3];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[3]);
-  a1[3] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorFlag8 *>(a1)->WeaponAimBehaviorFlag8::~WeaponAimBehaviorFlag8();
   opDelete(a1);
 }
 
@@ -809,24 +796,12 @@ int sub_61F530(uint32_t *a1)
   if ( v2 != 0 )
   {
     v4 = opNew(0x24u);
-    *(uint32_t *)(v4 + 4) = v4 + 4 - v3;
-    *(uint32_t *)(v4 + 8) = 0;
-    *(uint32_t *)(v4 + 16) = 0;
-    *(uint32_t *)(v4 + 20) = 0;
-    *(uint8_t *)(v4 + 24) = 0;
-    *(uint32_t *)(v4 + 28) = 0;
-    *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_2049828);
+    new ((void *)(uintptr_t)v4) WeaponAimBehaviorPreset36((void *)(uintptr_t)v3);
   }
   else
   {
     v4 = opNew(0x24u);
-    *(uint32_t *)(v4 + 4) = v4 + 4 - v3;
-    *(uint32_t *)(v4 + 8) = 0;
-    *(uint32_t *)(v4 + 16) = 0;
-    *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_204B988);
-    *(uint32_t *)(v4 + 20) = 0;
-    *(uint8_t *)(v4 + 24) = 0;
-    *(uint32_t *)(v4 + 28) = 0;
+    new ((void *)(uintptr_t)v4) WeaponAimBehaviorDefault((void *)(uintptr_t)v3);
   }
   a1[3] = v4;
   *(uint32_t *)(v4 + 8) = (uint32_t)(uintptr_t)((char *)a1 - a1[1] + 876);
@@ -4517,83 +4492,7 @@ unsigned int sub_625580(int a1)
 // ============================================================================
 int (**sub_6256E0(int a1))(int)
 {
-  char *v1;
-  bool v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-
-  v1 = *(char **)(a1 + 36);
-  v2 = *(uint32_t *)(a1 + 40) == (uint32_t)(uintptr_t)(v1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BD48);
-  if ( !v2 )
-  {
-    while ( 1 )
-    {
-      v3 = *(uint32_t *)v1;
-      v4 = *(uint32_t *)(*(uint32_t *)v1 + 8);
-      if ( v4 == 0 )
-        goto LABEL_5;
-      if ( *(uint32_t *)(v3 + 4) != 0 )
-        break;
-LABEL_7:
-      if ( *(uint32_t *)v3 != 0 )
-      {
-        sub_621930(v11, nullptr);
-        v7 = v11[0];
-        v11[0] = *(uint32_t **)v3;
-        *(uint32_t *)v3 = (uint32_t)(uintptr_t)(v7);
-        sub_5EDFE0(v11);
-      }
-      v1 += 4;
-      if ( v1 == *(char **)(a1 + 40) )
-      {
-        v1 = *(char **)(a1 + 36);
-        goto LABEL_11;
-      }
-    }
-    (*(void (**)(uint32_t, int))(*(uint32_t *)v4 + 116))(*(uint32_t *)(*(uint32_t *)v1 + 8), v3 + 4);
-    sub_621930(&v9, nullptr);
-    v5 = *(uint32_t **)(v3 + 8);
-    *(uint32_t *)(v3 + 8) = (uint32_t)(uintptr_t)(v9);
-    v9 = v5;
-    sub_5EDFE0(&v9);
-LABEL_5:
-    if ( *(uint32_t *)(v3 + 4) != 0 )
-    {
-      sub_621930(&v10, nullptr);
-      v6 = *(uint32_t **)(v3 + 4);
-      *(uint32_t *)(v3 + 4) = (uint32_t)(uintptr_t)(v10);
-      v10 = v6;
-      sub_5EDFE0(&v10);
-    }
-    goto LABEL_7;
-  }
-LABEL_11:
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(v1);
-  *(uint32_t *)(a1 + 64) = 0;
-  if ( v1 != nullptr )
-    opDelete(v1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B928);
-  sub_5EDFE0((uint32_t **)(a1 + 32));
-  sub_5EDFE0((uint32_t **)(a1 + 28));
-  sub_5EDFE0((uint32_t **)(a1 + 24));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A068);
+  reinterpret_cast<WeaponShootBehaviorFlag4 *>((void *)(uintptr_t)a1)->WeaponShootBehaviorFlag4::~WeaponShootBehaviorFlag4();
   return (int (**)(int))(uintptr_t)(&off_204A068);
 }
 // ----------------------------------------------------------------------------
@@ -4602,83 +4501,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 void sub_625820(uint32_t *a1)
 {
-  char *v1;
-  bool v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  typedef uint32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t *_g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-
-  v1 = (char *)a1[9];
-  v2 = a1[10] == (uint32_t)(uintptr_t)(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BD48);
-  if ( !v2 )
-  {
-    while ( 1 )
-    {
-      v3 = *(uint32_t *)v1;
-      v4 = *(uint32_t *)(*(uint32_t *)v1 + 8);
-      if ( v4 == 0 )
-        goto LABEL_5;
-      if ( *(uint32_t *)(v3 + 4) != 0 )
-        break;
-LABEL_7:
-      if ( *(uint32_t *)v3 != 0 )
-      {
-        sub_621930(v10, nullptr);
-        v7 = v10[0];
-        v10[0] = *(uint32_t **)v3;
-        *(uint32_t *)v3 = (uint32_t)(uintptr_t)(v7);
-        sub_5EDFE0(v10);
-      }
-      v1 += 4;
-      if ( v1 == (char *)a1[10] )
-      {
-        v1 = (char *)a1[9];
-        goto LABEL_11;
-      }
-    }
-    (*(void (**)(uint32_t, int))(*(uint32_t *)v4 + 116))(*(uint32_t *)(*(uint32_t *)v1 + 8), v3 + 4);
-    sub_621930(&v8, nullptr);
-    v5 = *(uint32_t **)(v3 + 8);
-    *(uint32_t *)(v3 + 8) = (uint32_t)(uintptr_t)(v8);
-    v8 = v5;
-    sub_5EDFE0(&v8);
-LABEL_5:
-    if ( *(uint32_t *)(v3 + 4) != 0 )
-    {
-      sub_621930(&v9, nullptr);
-      v6 = *(uint32_t **)(v3 + 4);
-      *(uint32_t *)(v3 + 4) = (uint32_t)(uintptr_t)(v9);
-      v9 = v6;
-      sub_5EDFE0(&v9);
-    }
-    goto LABEL_7;
-  }
-LABEL_11:
-  a1[10] = (uint32_t)(uintptr_t)(v1);
-  a1[16] = 0;
-  if ( v1 != nullptr )
-    opDelete(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_204B928);
-  sub_5EDFE0((uint32_t **)a1 + 8);
-  sub_5EDFE0((uint32_t **)a1 + 7);
-  sub_5EDFE0((uint32_t **)a1 + 6);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A068);
+  reinterpret_cast<WeaponShootBehaviorFlag4 *>(a1)->WeaponShootBehaviorFlag4::~WeaponShootBehaviorFlag4();
   opDelete(a1);
 }
 
@@ -12297,25 +12120,7 @@ float * sub_636A90(float *a1, float *a2, float *a3, float a4)
 // ----------------------------------------------------------------------------
 uint32_t * sub_636BC0(uint32_t *a1, int a2)
 {
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  *a1 = (uint32_t)(uintptr_t)(&off_204B848);
-  a1[2] = 0;
-  a1[4] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = 0;
-  a1[14] = 0;
-  a1[15] = 0;
-  a1[16] = 0;
-  a1[17] = 0;
-  a1[18] = 0;
-  a1[19] = 0;
-  a1[20] = 1065353216;
+  new (a1) WeaponShootBehaviorType5((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12350,13 +12155,7 @@ int sub_6371A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_637230(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = a1 + 4 - a2;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B8A8);
+  new ((void *)(uintptr_t)a1) WeaponAimBehaviorType5((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12366,13 +12165,7 @@ int sub_637230(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_637270(uint32_t *a1, int a2)
 {
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  a1[2] = 0;
-  a1[4] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204B928);
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
+  new (a1) WeaponShootBehaviorDefault((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12382,13 +12175,7 @@ uint32_t * sub_637270(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6372C0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = a1 + 4 - a2;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B988);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
+  new ((void *)(uintptr_t)a1) WeaponAimBehaviorDefault((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12398,23 +12185,7 @@ int sub_6372C0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_637300(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = a1 + 4 - a2;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BA08);
-  *(uint8_t *)(a1 + 33) = 0;
-  *(uint8_t *)(a1 + 34) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint16_t *)(a1 + 68) = -1;
-  *(uint16_t *)(a1 + 70) = -1;
+  new ((void *)(uintptr_t)a1) WeaponAimBehaviorType9((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12490,14 +12261,7 @@ int sub_637510()
 // ----------------------------------------------------------------------------
 uint32_t * sub_637560(uint32_t *a1, int a2)
 {
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  a1[2] = 0;
-  a1[4] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BC28);
-  a1[10] = 0;
+  new (a1) WeaponShootBehaviorProjectile((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12507,13 +12271,7 @@ uint32_t * sub_637560(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6375B0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = a1 + 4 - a2;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BC88);
+  new ((void *)(uintptr_t)a1) WeaponAimBehaviorVariant((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12523,9 +12281,7 @@ int sub_6375B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_637600(uint32_t *a1, int a2)
 {
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  a1[2] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BD28);
+  new (a1) WeaponAimBehaviorFlag8((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -12535,22 +12291,7 @@ uint32_t * sub_637600(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_637630(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = a1 + 4 - a2;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BD48);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
+  new ((void *)(uintptr_t)a1) WeaponShootBehaviorFlag4((void *)(uintptr_t)a2);
   return a1;
 }
 
@@ -15504,22 +15245,8 @@ int sub_643620(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_643680(uint32_t *a1, int a2)
 {
-  int result;
-
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  a1[2] = 0;
-  a1[4] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BCC8);
-  result = sub_6567A0(a1 + 9, 0);
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = -1;
-  return result;
+  new (a1) WeaponShootBehaviorFlag8((void *)(uintptr_t)a2);
+  return (int)(uintptr_t)a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -15792,50 +15519,7 @@ LABEL_48:
 // ============================================================================
 int (**sub_643A40(int a1))(int)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t **v4;
-  uint32_t **v6;
-  uint32_t **v7;
-  uint32_t **v8;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BCC8);
-  v1 = *(uint32_t ***)(a1 + 44);
-  v8 = *(uint32_t ***)(a1 + 40);
-  if ( v8 != v1 )
-  {
-    v2 = *(uint32_t ***)(a1 + 40);
-    do
-    {
-      v6 = v2++;
-      sub_5EDFE0(v6);
-    }
-    while ( v1 != v2 );
-  }
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(v8);
-  sub_6567A0(a1 + 36, 0);
-  v3 = *(uint32_t ***)(a1 + 44);
-  v4 = *(uint32_t ***)(a1 + 40);
-  *(uint32_t *)(a1 + 52) = 0;
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v7 = v4++;
-      sub_5EDFE0(v7);
-    }
-    while ( v3 != v4 );
-    v4 = *(uint32_t ***)(a1 + 40);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  sub_6567A0(a1 + 36, 0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B928);
-  sub_5EDFE0((uint32_t **)(a1 + 32));
-  sub_5EDFE0((uint32_t **)(a1 + 28));
-  sub_5EDFE0((uint32_t **)(a1 + 24));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A068);
+  reinterpret_cast<WeaponShootBehaviorFlag8 *>((void *)(uintptr_t)a1)->WeaponShootBehaviorFlag8::~WeaponShootBehaviorFlag8();
   return (int (**)(int))(uintptr_t)(&off_204A068);
 }
 // ----------------------------------------------------------------------------
@@ -15844,7 +15528,7 @@ int (**sub_643A40(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_643B20(void *a1)
 {
-  sub_643A40((int)(uintptr_t)(a1));
+  reinterpret_cast<WeaponShootBehaviorFlag8 *>(a1)->WeaponShootBehaviorFlag8::~WeaponShootBehaviorFlag8();
   opDelete(a1);
 }
 
@@ -15854,11 +15538,7 @@ void sub_643B20(void *a1)
 // ----------------------------------------------------------------------------
 void sub_643B60(uint32_t *a1, int a2)
 {
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  a1[2] = 0;
-  a1[3] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204B8E8);
-  sub_5F7820(a1 + 3, 0);
+  new (a1) WeaponVFXBehaviorDefault((void *)(uintptr_t)a2);
 }
 
 
@@ -15877,12 +15557,7 @@ void sub_643B60(uint32_t *a1, int a2)
 // ============================================================================
 int (**sub_644460(uint32_t *a1, int a2))(int)
 {
-  a1[1] = (uint32_t)(uintptr_t)((char *)a1 - a2 + 4);
-  a1[2] = 0;
-  a1[3] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204B8E8);
-  sub_5F7820(a1 + 3, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204B9C8);
+  new (a1) WeaponVFXBehaviorType9((void *)(uintptr_t)a2);
   return (int (**)(int))(uintptr_t)(&off_204B9C8);
 }
 
@@ -15894,13 +15569,7 @@ int (**sub_644460(uint32_t *a1, int a2))(int)
 // ============================================================================
 int (**sub_6444D0(int a1, int a2))(int)
 {
-  *(uint32_t *)(a1 + 4) = a1 + 4 - a2;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B8E8);
-  sub_5F7820((uint32_t *)(a1 + 12), 0);
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BBE8);
+  new ((void *)(uintptr_t)a1) WeaponVFXBehaviorProjectile((void *)(uintptr_t)a2);
   return (int (**)(int))(uintptr_t)(&off_204BBE8);
 }
 // ----------------------------------------------------------------------------
@@ -15939,9 +15608,7 @@ uint32_t * sub_6448A0(int a1)
 // ============================================================================
 int (**sub_644A10(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B8E8);
-  sub_5F7820(a1 + 3, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BF08);
+  reinterpret_cast<WeaponVFXBehaviorDefault *>(a1)->WeaponVFXBehaviorDefault::~WeaponVFXBehaviorDefault();
   return (int (**)(int))(uintptr_t)(&off_204BF08);
 }
 // ----------------------------------------------------------------------------
@@ -15950,9 +15617,7 @@ int (**sub_644A10(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_644A60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B8E8);
-  sub_5F7820(a1 + 3, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BF08);
+  reinterpret_cast<WeaponVFXBehaviorDefault *>(a1)->WeaponVFXBehaviorDefault::~WeaponVFXBehaviorDefault();
   opDelete(a1);
 }
 
@@ -18514,7 +18179,7 @@ int sub_653300(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_653320(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorDefault *>(a1)->WeaponAimBehaviorDefault::~WeaponAimBehaviorDefault();
   return a1;
 }
 
@@ -18524,7 +18189,7 @@ uint32_t * sub_653320(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_653340(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BF08);
+  reinterpret_cast<IWeaponVFXBehavior *>(a1)->IWeaponVFXBehavior::~IWeaponVFXBehavior();
   return a1;
 }
 
@@ -18614,7 +18279,7 @@ int sub_6533F0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_653400(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorVariant *>(a1)->WeaponAimBehaviorVariant::~WeaponAimBehaviorVariant();
   return a1;
 }
 
@@ -18624,7 +18289,7 @@ uint32_t * sub_653400(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_653420(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorType9 *>(a1)->WeaponAimBehaviorType9::~WeaponAimBehaviorType9();
   return a1;
 }
 
@@ -18634,7 +18299,7 @@ uint32_t * sub_653420(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_653440(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorType5 *>(a1)->WeaponAimBehaviorType5::~WeaponAimBehaviorType5();
   return a1;
 }
 
@@ -18644,7 +18309,7 @@ uint32_t * sub_653440(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_653460(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorPreset37 *>(a1)->WeaponAimBehaviorPreset37::~WeaponAimBehaviorPreset37();
   return a1;
 }
 
@@ -18654,7 +18319,7 @@ uint32_t * sub_653460(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_653480(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorPreset37 *>(a1)->WeaponAimBehaviorPreset37::~WeaponAimBehaviorPreset37();
   opDelete(a1);
 }
 
@@ -18664,7 +18329,7 @@ void sub_653480(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6534B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorType5 *>(a1)->WeaponAimBehaviorType5::~WeaponAimBehaviorType5();
   opDelete(a1);
 }
 
@@ -18674,7 +18339,7 @@ void sub_6534B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6534E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorType9 *>(a1)->WeaponAimBehaviorType9::~WeaponAimBehaviorType9();
   opDelete(a1);
 }
 
@@ -18684,7 +18349,7 @@ void sub_6534E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_653510(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorVariant *>(a1)->WeaponAimBehaviorVariant::~WeaponAimBehaviorVariant();
   opDelete(a1);
 }
 
@@ -18694,7 +18359,7 @@ void sub_653510(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_653540(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BF08);
+  reinterpret_cast<IWeaponVFXBehavior *>(a1)->IWeaponVFXBehavior::~IWeaponVFXBehavior();
   opDelete(a1);
 }
 
@@ -18704,7 +18369,7 @@ void sub_653540(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_653570(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049FE8);
+  reinterpret_cast<WeaponAimBehaviorDefault *>(a1)->WeaponAimBehaviorDefault::~WeaponAimBehaviorDefault();
   opDelete(a1);
 }
 

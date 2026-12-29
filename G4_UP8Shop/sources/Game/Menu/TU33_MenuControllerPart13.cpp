@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU33_MenuControllerPart13.h"
+#include "Game/Menu/GamepadAndButtonMapping.h"
+
+#include <new>
 extern "C" void g4r_c1c960(void);
 
 
@@ -707,102 +710,9 @@ LABEL_27:
 // ----------------------------------------------------------------------------
 int * sub_C1D440()
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  glf::SimpleButton::Self *v10;
-  glf::SimpleButton::Self *v11;
-
   if ( byte_20DE880 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DE880) != 0 )
   {
-    sub_5BC980(&dword_20DE8A0);
-    dword_20DE8AC = 0;
-    dword_20DE8A0 = (int)(uintptr_t)(&off_206B6D0);
-    byte_20DE8B0 = 0;
-    byte_20DE8B1 = 0;
-    dword_20DE8D8 = (int)(uintptr_t)(&dword_20DE8D0);
-    dword_20DE8DC = (int)(uintptr_t)(&dword_20DE8D0);
-    byte_20DE8B2 = 0;
-    dword_20DE8B4 = -1;
-    dword_20DE8F0 = (int)(uintptr_t)(&dword_20DE8E8);
-    dword_20DE8F4 = (int)(uintptr_t)(&dword_20DE8E8);
-    dword_20DE8B8 = -1;
-    dword_20DE8BC = -1;
-    byte_20DE8C0 = 0;
-    dword_20DE8D0 = 0;
-    dword_20DE8D4 = 0;
-    dword_20DE8E0 = 0;
-    dword_20DE8E8 = 0;
-    dword_20DE8EC = 0;
-    dword_20DE8F8 = 0;
-    dword_20DE924 = 0;
-    dword_20DE938 = 0;
-    gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)&unk_20DE93C, nullptr);
-    dword_20DE8FC = -1;
-    v1 = sub_4EBBF0(0x30u, 1);
-    sub_C25E40(v1);
-    dword_20DE900 = v1;
-    v2 = sub_4EBBF0(0x38u, 1);
-    sub_C266B0(v2);
-    dword_20DE904 = v2;
-    v3 = sub_4EBBF0(0x30u, 1);
-    sub_C27160(v3);
-    dword_20DE90C = v3;
-    v4 = sub_4EBBF0(0x30u, 1);
-    sub_C27320(v4);
-    dword_20DE910 = v4;
-    v5 = sub_4EBBF0(0x30u, 1);
-    sub_C274F0(v5);
-    dword_20DE914 = v5;
-    v6 = sub_4EBBF0(0x58u, 1);
-    sub_C276B0(v6);
-    dword_20DE918 = v6;
-    v7 = sub_4EBBF0(0x34u, 1);
-    sub_C27710(v7);
-    dword_20DE91C = v7;
-    byte_20DE920 = 1;
-    dword_20DE8C4 = 0;
-    dword_20DE8C8 = -1;
-    v8 = (uint32_t *)opNew(0xD4u);
-    memset(v8, 0, 0xD4u);
-    v8[46] = (uint32_t)(uintptr_t)(v8 + 44);
-    v8[47] = (uint32_t)(uintptr_t)(v8 + 44);
-    dword_20DE8AC = (int)(uintptr_t)(v8);
-    byte_20DE8A4 = 0;
-    v9 = opNew(0xA0u);
-    glf::InputDevice::Construct((glf::InputDevice::Self *)v9);
-    *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_206B708);
-    *(uint32_t *)(v9 + 80) = 0;
-    v10 = (glf::SimpleButton::Self *)(v9 + 104);
-    *(uint32_t *)(v9 + 84) = 0;
-    *(uint32_t *)(v9 + 88) = 0;
-    *(uint32_t *)(v9 + 92) = 0;
-    *(uint32_t *)(v9 + 96) = 0;
-    *(uint32_t *)(v9 + 100) = 0;
-    do
-    {
-      v11 = v10;
-      glf::SimpleButton::SimpleButton(v10);
-      v10 = (glf::SimpleButton::Self *)((char *)v11 + 4);
-    }
-    while ( (glf::SimpleButton::Self *)((char *)v11 + 4) != (glf::SimpleButton::Self *)(v9 + 152) );
-    *(uint32_t *)(v9 + 4) = 12;
-    *(uint32_t *)(v9 + 12) = 3;
-    *(uint32_t *)(v9 + 156) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v9 + 8) = v9 + 104;
-    *(uint8_t *)(v9 + 152) = 1;
-    *(uint8_t *)(v9 + 153) = 0;
-    *(uint32_t *)(v9 + 16) = v9 + 80;
-    g4_std_compat::string_assign(v9 + 156, "Generic", 7u);
-    dword_20DE924 = v9;
-    dword_20DE960 = 0;
-    dword_20DE964 = 0;
+    new (&dword_20DE8A0) GamepadControllerManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20DE880);
     __cxa_atexit((void (*)(void *))sub_C20180, &dword_20DE8A0, &unk_20D1280);
   }
@@ -816,102 +726,8 @@ int * sub_C1D440()
 // ----------------------------------------------------------------------------
 int sub_C1D7F0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  glf::SimpleButton::Self *v10;
-  int result;
-  glf::SimpleButton::Self *v12;
-
-  sub_5BC980(a1);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B6D0);
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 17) = 0;
-  *(uint8_t *)(a1 + 18) = 0;
-  *(uint32_t *)(a1 + 20) = -1;
-  *(uint32_t *)(a1 + 24) = -1;
-  *(uint32_t *)(a1 + 28) = -1;
-  *(uint8_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 56) = a1 + 48;
-  *(uint32_t *)(a1 + 60) = a1 + 48;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 80) = a1 + 72;
-  *(uint32_t *)(a1 + 84) = a1 + 72;
-  *(uint32_t *)(a1 + 152) = 0;
-  gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)(a1 + 156), nullptr);
-  *(uint32_t *)(a1 + 92) = -1;
-  v1 = sub_4EBBF0(0x30u, 1);
-  sub_C25E40(v1);
-  *(uint32_t *)(a1 + 96) = v1;
-  v2 = sub_4EBBF0(0x38u, 1);
-  sub_C266B0(v2);
-  *(uint32_t *)(a1 + 100) = v2;
-  v3 = sub_4EBBF0(0x30u, 1);
-  sub_C27160(v3);
-  *(uint32_t *)(a1 + 108) = v3;
-  v4 = sub_4EBBF0(0x30u, 1);
-  sub_C27320(v4);
-  *(uint32_t *)(a1 + 112) = v4;
-  v5 = sub_4EBBF0(0x30u, 1);
-  sub_C274F0(v5);
-  *(uint32_t *)(a1 + 116) = v5;
-  v6 = sub_4EBBF0(0x58u, 1);
-  sub_C276B0(v6);
-  *(uint32_t *)(a1 + 120) = v6;
-  v7 = sub_4EBBF0(0x34u, 1);
-  sub_C27710(v7);
-  *(uint32_t *)(a1 + 124) = v7;
-  *(uint8_t *)(a1 + 128) = 1;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = -1;
-  v8 = (uint32_t *)opNew(0xD4u);
-  memset(v8, 0, 0xD4u);
-  v8[46] = (uint32_t)(uintptr_t)(v8 + 44);
-  v8[47] = (uint32_t)(uintptr_t)(v8 + 44);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v8);
-  *(uint8_t *)(a1 + 4) = 0;
-  v9 = opNew(0xA0u);
-  glf::InputDevice::Construct((glf::InputDevice::Self *)v9);
-  *(uint32_t *)(v9 + 80) = 0;
-  *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_206B708);
-  *(uint32_t *)(v9 + 84) = 0;
-  *(uint32_t *)(v9 + 88) = 0;
-  v10 = (glf::SimpleButton::Self *)(v9 + 104);
-  *(uint32_t *)(v9 + 92) = 0;
-  *(uint32_t *)(v9 + 96) = 0;
-  *(uint32_t *)(v9 + 100) = 0;
-  do
-  {
-    v12 = v10;
-    v10 = (glf::SimpleButton::Self *)((char *)v10 + 4);
-    glf::SimpleButton::SimpleButton(v12);
-  }
-  while ( v10 != (glf::SimpleButton::Self *)(v9 + 152) );
-  *(uint32_t *)(v9 + 4) = 12;
-  *(uint32_t *)(v9 + 12) = 3;
-  *(uint32_t *)(v9 + 156) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v9 + 8) = v9 + 104;
-  *(uint8_t *)(v9 + 152) = 1;
-  *(uint8_t *)(v9 + 153) = 0;
-  *(uint32_t *)(v9 + 16) = v9 + 80;
-  result = (int)(uintptr_t)(g4_std_compat::string_assign(v9 + 156, "Generic", 7u));
-  *(uint32_t *)(a1 + 132) = v9;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  return result;
+  new ((void *)(uintptr_t)a1) GamepadControllerManager();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2024,92 +1840,8 @@ int sub_C1FB80(int a1, int a2, uint8_t a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_C20180(int a1)
 {
-  uint32_t *v1;
-  gameswf::CharacterHandle::Self *v2;
-  gameswf::CharacterHandle::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  gameswf::CharacterHandle::Self *v14;
-  uint32_t *v15;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B6D0);
-  v1 = *(uint32_t **)(a1 + 12);
-  v15 = v1;
-  if ( v1 != nullptr )
-  {
-    v2 = (gameswf::CharacterHandle::Self *)v1[51];
-    v3 = (gameswf::CharacterHandle::Self *)v1[50];
-    if ( v2 != v3 )
-    {
-      do
-      {
-        v14 = v3;
-        v3 = (gameswf::CharacterHandle::Self *)((char *)v3 + 4);
-        g4_std::string::Destroy(v14);
-      }
-      while ( v2 != v3 );
-      v3 = (gameswf::CharacterHandle::Self *)v15[50];
-    }
-    if ( v3 != nullptr )
-      opDelete(v3);
-    g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
-      (int)(uintptr_t)(v15 + 43),
-      (uint32_t *)v15[45]);
-    opDelete(v15);
-  }
-  v4 = *(uint32_t *)(a1 + 132);
-  *(uint32_t *)(a1 + 12) = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 20);
-  *(uint32_t *)(a1 + 132) = 0;
-  sub_5BC940();
-  v5 = *(uint32_t *)(a1 + 96);
-  if ( v5 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v5 + 4))(*(uint32_t *)(a1 + 96));
-  v6 = *(uint32_t *)(a1 + 100);
-  *(uint32_t *)(a1 + 96) = 0;
-  if ( v6 != 0 )
-    G4_VCALL<void>(v6, 4);
-  v7 = *(uint32_t *)(a1 + 104);
-  *(uint32_t *)(a1 + 100) = 0;
-  if ( v7 != 0 )
-    G4_VCALL<void>(v7, 4);
-  v8 = *(uint32_t *)(a1 + 108);
-  *(uint32_t *)(a1 + 104) = 0;
-  if ( v8 != 0 )
-    G4_VCALL<void>(v8, 4);
-  v9 = *(uint32_t *)(a1 + 112);
-  *(uint32_t *)(a1 + 108) = 0;
-  if ( v9 != 0 )
-    G4_VCALL<void>(v9, 4);
-  v10 = *(uint32_t *)(a1 + 116);
-  *(uint32_t *)(a1 + 112) = 0;
-  if ( v10 != 0 )
-    G4_VCALL<void>(v10, 4);
-  v11 = *(uint32_t *)(a1 + 120);
-  *(uint32_t *)(a1 + 116) = 0;
-  if ( v11 != 0 )
-    G4_VCALL<void>(v11, 4);
-  v12 = *(uint32_t *)(a1 + 124);
-  *(uint32_t *)(a1 + 120) = 0;
-  if ( v12 != 0 )
-    G4_VCALL<void>(v12, 4);
-  *(uint32_t *)(a1 + 124) = 0;
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 156));
-  g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(
-    a1 + 68,
-    *(uint32_t **)(a1 + 76));
-  g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(
-    a1 + 44,
-    *(uint32_t **)(a1 + 52));
-  return sub_5A8060((uint32_t *)a1);
+  reinterpret_cast<GamepadControllerManager *>((void *)(uintptr_t)a1)->GamepadControllerManager::~GamepadControllerManager();
+  return (uint32_t *)(uintptr_t)a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2118,92 +1850,7 @@ uint32_t * sub_C20180(int a1)
 // ----------------------------------------------------------------------------
 void sub_C20330(uint32_t *a1)
 {
-  uint32_t *v1;
-  gameswf::CharacterHandle::Self *v2;
-  gameswf::CharacterHandle::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  gameswf::CharacterHandle::Self *v13;
-  uint32_t *v14;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B6D0);
-  v1 = (uint32_t *)a1[3];
-  v14 = v1;
-  if ( v1 != nullptr )
-  {
-    v2 = (gameswf::CharacterHandle::Self *)v1[51];
-    v3 = (gameswf::CharacterHandle::Self *)v1[50];
-    if ( v2 != v3 )
-    {
-      do
-      {
-        v13 = v3;
-        v3 = (gameswf::CharacterHandle::Self *)((char *)v3 + 4);
-        g4_std::string::Destroy(v13);
-      }
-      while ( v2 != v3 );
-      v3 = (gameswf::CharacterHandle::Self *)v14[50];
-    }
-    if ( v3 != nullptr )
-      opDelete(v3);
-    g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
-      (int)(uintptr_t)(v14 + 43),
-      (uint32_t *)v14[45]);
-    opDelete(v14);
-  }
-  v4 = a1[33];
-  a1[3] = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 20);
-  a1[33] = 0;
-  sub_5BC940();
-  v5 = a1[24];
-  if ( v5 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v5 + 4))(a1[24]);
-  v6 = a1[25];
-  a1[24] = 0;
-  if ( v6 != 0 )
-    G4_VCALL<void>(v6, 4);
-  v7 = a1[26];
-  a1[25] = 0;
-  if ( v7 != 0 )
-    G4_VCALL<void>(v7, 4);
-  v8 = a1[27];
-  a1[26] = 0;
-  if ( v8 != 0 )
-    G4_VCALL<void>(v8, 4);
-  v9 = a1[28];
-  a1[27] = 0;
-  if ( v9 != 0 )
-    G4_VCALL<void>(v9, 4);
-  v10 = a1[29];
-  a1[28] = 0;
-  if ( v10 != 0 )
-    G4_VCALL<void>(v10, 4);
-  v11 = a1[30];
-  a1[29] = 0;
-  if ( v11 != 0 )
-    G4_VCALL<void>(v11, 4);
-  v12 = a1[31];
-  a1[30] = 0;
-  if ( v12 != 0 )
-    G4_VCALL<void>(v12, 4);
-  a1[31] = 0;
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 39));
-  g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(
-    (int)(uintptr_t)(a1 + 17),
-    (uint32_t *)a1[19]);
-  g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(
-    (int)(uintptr_t)(a1 + 11),
-    (uint32_t *)a1[13]);
-  sub_5A8060(a1);
+  reinterpret_cast<GamepadControllerManager *>(a1)->GamepadControllerManager::~GamepadControllerManager();
   opDelete(a1);
 }
 

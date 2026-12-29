@@ -52955,6 +52955,9 @@ extern "C" {
   int g4_sp_counted_pda_34_destroy_ext(void *);
   int g4_sp_counted_pda_35_destroy_ext(void *);
   int g4_sp_counted_pda_36_destroy_ext(void *);
+  char g4r_622ab0(float *, int32_t);
+  void g4r_c234b0(uint32_t *, int32_t);
+  void g4r_c23700(uint32_t *, int32_t);
 }
 
 extern "C" int g4_noop_ret0();
@@ -53008,6 +53011,12 @@ static const void *lookup_manual_fn_target(uint32_t orig_va) {
       return reinterpret_cast<const void *>(&g4_ret_const_m1);
     case 0x69c5f0u:
       return reinterpret_cast<const void *>(&g4_relfn_1574);
+    case 0x6235c0u:  // WeaponAimBehaviorType5[4] 5-byte jmp thunk -> g4r_622ab0
+      return reinterpret_cast<const void *>(&g4r_622ab0);
+    case 0xc236f0u:  // HudButtonMappingDriveArrows[3] 5-byte jmp thunk -> g4r_c234b0
+      return reinterpret_cast<const void *>(&g4r_c234b0);
+    case 0xc23930u:  // HudButtonMappingDriveArrows[4] 5-byte jmp thunk -> g4r_c23700
+      return reinterpret_cast<const void *>(&g4r_c23700);
     case 0x187e880u:
       return reinterpret_cast<const void *>(&g4_hk_peekstream_isOk);
     case 0x187e8d0u:

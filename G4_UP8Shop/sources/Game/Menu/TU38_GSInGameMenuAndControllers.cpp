@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU38_GSInGameMenuAndControllers.h"
+#include "Game/Menu/GamepadAndButtonMapping.h"
+
+#include <new>
 extern "C" void g4r_c28d30(void);
 
 
@@ -103,50 +106,7 @@ int sub_C22BF0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_C22C60(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingBase *>(a1)->HudButtonMappingBase::~HudButtonMappingBase();
 }
 
 // ----------------------------------------------------------------------------
@@ -155,49 +115,8 @@ void sub_C22C60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_C22CF0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B818);
-  v1 = a1[4];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[4]);
-  v2 = a1[5];
-  a1[4] = 0;
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  v3 = a1[6];
-  a1[5] = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 4);
-  v4 = a1[7];
-  a1[6] = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 4);
-  v5 = a1[8];
-  a1[7] = 0;
-  if ( v5 != 0 )
-    G4_VCALL<void>(v5, 4);
-  v6 = a1[9];
-  a1[8] = 0;
-  if ( v6 != 0 )
-    G4_VCALL<void>(v6, 4);
-  v7 = a1[10];
-  a1[9] = 0;
-  if ( v7 != 0 )
-    G4_VCALL<void>(v7, 4);
-  v8 = a1[11];
-  a1[10] = 0;
-  if ( v8 != 0 )
-    G4_VCALL<void>(v8, 4);
-  a1[11] = 0;
-  return sub_5A8060(a1);
+  reinterpret_cast<HudGamepadController *>(a1)->HudGamepadController::~HudGamepadController();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -261,49 +180,7 @@ int sub_C22E40(int a1, char *s)
 // ----------------------------------------------------------------------------
 void sub_C22EE0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B818);
-  v1 = a1[4];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[4]);
-  v2 = a1[5];
-  a1[4] = 0;
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  v3 = a1[6];
-  a1[5] = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 4);
-  v4 = a1[7];
-  a1[6] = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 4);
-  v5 = a1[8];
-  a1[7] = 0;
-  if ( v5 != 0 )
-    G4_VCALL<void>(v5, 4);
-  v6 = a1[9];
-  a1[8] = 0;
-  if ( v6 != 0 )
-    G4_VCALL<void>(v6, 4);
-  v7 = a1[10];
-  a1[9] = 0;
-  if ( v7 != 0 )
-    G4_VCALL<void>(v7, 4);
-  v8 = a1[11];
-  a1[10] = 0;
-  if ( v8 != 0 )
-    G4_VCALL<void>(v8, 4);
-  a1[11] = 0;
-  sub_5A8060(a1);
+  reinterpret_cast<HudGamepadController *>(a1)->HudGamepadController::~HudGamepadController();
   opDelete(a1);
 }
 
@@ -810,50 +687,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 void sub_C23CB0(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingBase *>(a1)->HudButtonMappingBase::~HudButtonMappingBase();
   opDelete(a1);
 }
 
@@ -863,21 +697,8 @@ void sub_C23CB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_C24280(int a1)
 {
-  *(uint32_t *)(a1 + 28) = -1;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  *(uint32_t *)(a1 + 32) = -1;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 4) = a1 + 4;
-  *(uint32_t *)(a1 + 8) = a1 + 4;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint8_t *)(a1 + 46) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 20;
-  *(uint32_t *)(a1 + 24) = a1 + 20;
-  *(uint8_t *)(a1 + 47) = 0;
+  HudButtonMappingBase::ConstructBase(reinterpret_cast<HudButtonMappingBase *>((void *)(uintptr_t)a1));
   return a1;
 }
 
@@ -1031,186 +852,8 @@ int sub_C25D70(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_C25E40(int a1)
 {
-  typedef uint8_t _g4_t_v2[20];
-  typedef uint8_t _g4_t_v3[20];
-  typedef uint8_t _g4_t_v4[20];
-  typedef uint8_t _g4_t_v5[20];
-  typedef uint8_t _g4_t_v6[20];
-  typedef uint8_t _g4_t_v7[20];
-  typedef uint8_t _g4_t_v8[20];
-  typedef uint8_t _g4_t_v9[20];
-  typedef uint8_t _g4_t_v10[20];
-  typedef uint8_t _g4_t_v11[20];
-  typedef uint8_t _g4_t_v12[20];
-  typedef uint8_t _g4_t_v13[20];
-  typedef uint8_t _g4_t_v14[20];
-  typedef uint8_t _g4_t_v15[20];
-  typedef uint8_t _g4_t_v16[20];
-  typedef uint8_t _g4_t_v17[20];
-  typedef uint8_t _g4_t_v18[20];
-  typedef uint8_t _g4_t_v19[20];
-  typedef uint8_t _g4_t_v20[20];
-  typedef uint8_t _g4_t_v21[20];
-  typedef uint8_t _g4_t_v22[20];
-  typedef uint8_t _g4_t_v23[20];
-  typedef uint8_t _g4_t_v24[20];
-  typedef uint8_t _g4_t_v25[20];
-  typedef uint8_t _g4_t_v26[20];
-  typedef uint8_t _g4_t_v27[20];
-  typedef uint8_t _g4_t_v28[20];
-  typedef uint8_t _g4_t_v29[20];
-  typedef uint8_t _g4_t_v30[20];
-  typedef uint8_t _g4_t_v31[20];
-  typedef uint8_t _g4_t_v32[20];
-  typedef uint8_t _g4_t_v33[48];
-  enum : size_t {
-    _g4_s0 = 736u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v3)) > _g4_s1 ? (20u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v4)) > _g4_s2 ? (40u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v5)) > _g4_s3 ? (60u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (80u + sizeof(_g4_t_v6)) > _g4_s4 ? (80u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (100u + sizeof(_g4_t_v7)) > _g4_s5 ? (100u + sizeof(_g4_t_v7)) : _g4_s5,
-    _g4_s7 = (120u + sizeof(_g4_t_v8)) > _g4_s6 ? (120u + sizeof(_g4_t_v8)) : _g4_s6,
-    _g4_s8 = (140u + sizeof(_g4_t_v9)) > _g4_s7 ? (140u + sizeof(_g4_t_v9)) : _g4_s7,
-    _g4_s9 = (160u + sizeof(_g4_t_v10)) > _g4_s8 ? (160u + sizeof(_g4_t_v10)) : _g4_s8,
-    _g4_s10 = (180u + sizeof(_g4_t_v11)) > _g4_s9 ? (180u + sizeof(_g4_t_v11)) : _g4_s9,
-    _g4_s11 = (200u + sizeof(_g4_t_v12)) > _g4_s10 ? (200u + sizeof(_g4_t_v12)) : _g4_s10,
-    _g4_s12 = (220u + sizeof(_g4_t_v13)) > _g4_s11 ? (220u + sizeof(_g4_t_v13)) : _g4_s11,
-    _g4_s13 = (240u + sizeof(_g4_t_v14)) > _g4_s12 ? (240u + sizeof(_g4_t_v14)) : _g4_s12,
-    _g4_s14 = (260u + sizeof(_g4_t_v15)) > _g4_s13 ? (260u + sizeof(_g4_t_v15)) : _g4_s13,
-    _g4_s15 = (280u + sizeof(_g4_t_v16)) > _g4_s14 ? (280u + sizeof(_g4_t_v16)) : _g4_s14,
-    _g4_s16 = (300u + sizeof(_g4_t_v17)) > _g4_s15 ? (300u + sizeof(_g4_t_v17)) : _g4_s15,
-    _g4_s17 = (320u + sizeof(_g4_t_v18)) > _g4_s16 ? (320u + sizeof(_g4_t_v18)) : _g4_s16,
-    _g4_s18 = (340u + sizeof(_g4_t_v19)) > _g4_s17 ? (340u + sizeof(_g4_t_v19)) : _g4_s17,
-    _g4_s19 = (360u + sizeof(_g4_t_v20)) > _g4_s18 ? (360u + sizeof(_g4_t_v20)) : _g4_s18,
-    _g4_s20 = (380u + sizeof(_g4_t_v21)) > _g4_s19 ? (380u + sizeof(_g4_t_v21)) : _g4_s19,
-    _g4_s21 = (400u + sizeof(_g4_t_v22)) > _g4_s20 ? (400u + sizeof(_g4_t_v22)) : _g4_s20,
-    _g4_s22 = (420u + sizeof(_g4_t_v23)) > _g4_s21 ? (420u + sizeof(_g4_t_v23)) : _g4_s21,
-    _g4_s23 = (440u + sizeof(_g4_t_v24)) > _g4_s22 ? (440u + sizeof(_g4_t_v24)) : _g4_s22,
-    _g4_s24 = (460u + sizeof(_g4_t_v25)) > _g4_s23 ? (460u + sizeof(_g4_t_v25)) : _g4_s23,
-    _g4_s25 = (480u + sizeof(_g4_t_v26)) > _g4_s24 ? (480u + sizeof(_g4_t_v26)) : _g4_s24,
-    _g4_s26 = (500u + sizeof(_g4_t_v27)) > _g4_s25 ? (500u + sizeof(_g4_t_v27)) : _g4_s25,
-    _g4_s27 = (520u + sizeof(_g4_t_v28)) > _g4_s26 ? (520u + sizeof(_g4_t_v28)) : _g4_s26,
-    _g4_s28 = (540u + sizeof(_g4_t_v29)) > _g4_s27 ? (540u + sizeof(_g4_t_v29)) : _g4_s27,
-    _g4_s29 = (560u + sizeof(_g4_t_v30)) > _g4_s28 ? (560u + sizeof(_g4_t_v30)) : _g4_s28,
-    _g4_s30 = (580u + sizeof(_g4_t_v31)) > _g4_s29 ? (580u + sizeof(_g4_t_v31)) : _g4_s29,
-    _g4_s31 = (600u + sizeof(_g4_t_v32)) > _g4_s30 ? (600u + sizeof(_g4_t_v32)) : _g4_s30,
-    _g4_s32 = (620u + sizeof(_g4_t_v33)) > _g4_s31 ? (620u + sizeof(_g4_t_v33)) : _g4_s31
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s32];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 20u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 60u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 80u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 100u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 120u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 140u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 160u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 180u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 200u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 220u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 240u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 260u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 280u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 300u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 320u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 340u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 360u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 380u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 400u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 420u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 440u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 460u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 480u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 500u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 520u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 540u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 560u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 580u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 600u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 620u);
-
-  *(uint32_t *)(a1 + 28) = -1;
-  *(uint32_t *)(a1 + 20) = a1 + 20;
-  *(uint32_t *)(a1 + 24) = a1 + 20;
-  *(uint32_t *)(a1 + 32) = -1;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint8_t *)(a1 + 46) = 0;
-  *(uint8_t *)(a1 + 47) = 0;
-  *(uint32_t *)(a1 + 4) = a1 + 4;
-  *(uint32_t *)(a1 + 8) = a1 + 4;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B888);
-  sub_5BC910(v2, 1, 1, "Cover_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v2);
-  sub_5BC910(v3, 1, 1, "Cover_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v3);
-  sub_5BC910(v4, 1, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v4);
-  sub_5BC910(v5, 0, 1, "ActionButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v5);
-  sub_5BC910(v6, 0, 1, "ActionButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v6);
-  sub_5BC910(v7, 0, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v7);
-  sub_5BC910(v8, 10, 1, "RunButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v8);
-  sub_5BC910(v9, 10, 1, "RunButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v9);
-  sub_5BC910(v10, 10, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v10);
-  sub_5BC910(v11, 8, 1, "ThrowButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v11);
-  sub_5BC910(v12, 8, 1, "ThrowButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v12);
-  sub_5BC910(v13, 8, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v13);
-  sub_5BC910(v14, 2, 1, "FirstAidButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v14);
-  sub_5BC910(v15, 2, 1, "FirstAidButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v15);
-  sub_5BC910(v16, 2, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v16);
-  sub_5BC910(v17, 3, 1, "EnterCar_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v17);
-  sub_5BC910(v18, 3, 1, "EnterCar_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v18);
-  sub_5BC910(v19, 3, 1, "dialog_enter_zone.btn_ok.hitzone", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v19);
-  sub_5BC910(v20, 3, 1, "dialog_enter_zone.btn_ok.hitzone", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v20);
-  sub_5BC910(v21, 3, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v21);
-  sub_5BC910(v22, 9, 1, "MiniMap_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v22);
-  sub_5BC910(v23, 9, 1, "MiniMap_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v23);
-  sub_5BC910(v24, 9, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v24);
-  sub_5BC910(v25, 11, 1, "weapons_list.btn_inc.hitzone", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v25);
-  sub_5BC910(v26, 11, 1, "weapons_list.btn_inc.hitzone", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v26);
-  sub_5BC910(v27, 11, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v27);
-  sub_5BC910(v28, 7, 1, "weapons_list.btn_dec.hitzone", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v28);
-  sub_5BC910(v29, 7, 1, "weapons_list.btn_dec.hitzone", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v29);
-  sub_5BC910(v30, 7, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v30);
-  sub_5BC910(v31, 4, 1, "ArmorButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v31);
-  sub_5BC910(v32, 4, 1, "ArmorButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v32);
-  sub_5BC910(v33, 4, 1, "stage", "mouseUp", 0);
-  return sub_C22DD0(a1 + 20, (uint32_t *)v33);
+  new ((void *)(uintptr_t)a1) HudButtonMappingOnFoot();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1219,103 +862,8 @@ int sub_C25E40(int a1)
 // ----------------------------------------------------------------------------
 int sub_C266B0(int a1)
 {
-  typedef uint32_t _g4_t_v2[5];
-  typedef uint32_t _g4_t_v3[5];
-  typedef uint32_t _g4_t_v4[5];
-  typedef uint32_t _g4_t_v5[5];
-  typedef uint32_t _g4_t_v6[5];
-  typedef uint32_t _g4_t_v7[5];
-  typedef uint32_t _g4_t_v8[5];
-  typedef uint32_t _g4_t_v9[5];
-  typedef uint32_t _g4_t_v10[5];
-  typedef uint32_t _g4_t_v11[5];
-  typedef uint32_t _g4_t_v12[5];
-  typedef uint32_t _g4_t_v13[5];
-  typedef uint32_t _g4_t_v14[5];
-  typedef uint32_t _g4_t_v15[5];
-  typedef uint32_t _g4_t_v16[12];
-  enum : size_t {
-    _g4_s0 = 400u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v3)) > _g4_s1 ? (24u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v4)) > _g4_s2 ? (44u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v5)) > _g4_s3 ? (64u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (84u + sizeof(_g4_t_v6)) > _g4_s4 ? (84u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (104u + sizeof(_g4_t_v7)) > _g4_s5 ? (104u + sizeof(_g4_t_v7)) : _g4_s5,
-    _g4_s7 = (124u + sizeof(_g4_t_v8)) > _g4_s6 ? (124u + sizeof(_g4_t_v8)) : _g4_s6,
-    _g4_s8 = (144u + sizeof(_g4_t_v9)) > _g4_s7 ? (144u + sizeof(_g4_t_v9)) : _g4_s7,
-    _g4_s9 = (164u + sizeof(_g4_t_v10)) > _g4_s8 ? (164u + sizeof(_g4_t_v10)) : _g4_s8,
-    _g4_s10 = (184u + sizeof(_g4_t_v11)) > _g4_s9 ? (184u + sizeof(_g4_t_v11)) : _g4_s9,
-    _g4_s11 = (204u + sizeof(_g4_t_v12)) > _g4_s10 ? (204u + sizeof(_g4_t_v12)) : _g4_s10,
-    _g4_s12 = (224u + sizeof(_g4_t_v13)) > _g4_s11 ? (224u + sizeof(_g4_t_v13)) : _g4_s11,
-    _g4_s13 = (244u + sizeof(_g4_t_v14)) > _g4_s12 ? (244u + sizeof(_g4_t_v14)) : _g4_s12,
-    _g4_s14 = (264u + sizeof(_g4_t_v15)) > _g4_s13 ? (264u + sizeof(_g4_t_v15)) : _g4_s13,
-    _g4_s15 = (284u + sizeof(_g4_t_v16)) > _g4_s14 ? (284u + sizeof(_g4_t_v16)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 24u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 44u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 64u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 84u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 104u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 124u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 144u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 164u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 184u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 204u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 224u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 244u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 264u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 284u);
-
-  *(uint32_t *)(a1 + 4) = a1 + 4;
-  *(uint32_t *)(a1 + 8) = a1 + 4;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B8C8);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 20;
-  *(uint32_t *)(a1 + 24) = a1 + 20;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 28) = -1;
-  *(uint32_t *)(a1 + 32) = -1;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint8_t *)(a1 + 46) = 0;
-  *(uint8_t *)(a1 + 47) = 0;
-  sub_5BC910(v2, 0, 1, (int)(uintptr_t)("ActionButton_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v2);
-  sub_5BC910(v3, 0, 1, (int)(uintptr_t)("ActionButton_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v3);
-  sub_5BC910(v4, 0, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v4);
-  sub_5BC910(v5, 1, 1, (int)(uintptr_t)("CloseSniper_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v5);
-  sub_5BC910(v6, 1, 1, (int)(uintptr_t)("CloseSniper_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v6);
-  sub_5BC910(v7, 1, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v7);
-  sub_5BC910(v8, 10, 1, (int)(uintptr_t)("btn_dec"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v8);
-  sub_5BC910(v9, 10, 1, (int)(uintptr_t)("btn_dec"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v9);
-  sub_5BC910(v10, 10, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v10);
-  sub_5BC910(v11, 8, 1, (int)(uintptr_t)("btn_inc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v11);
-  sub_5BC910(v12, 8, 1, (int)(uintptr_t)("btn_inc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v12);
-  sub_5BC910(v13, 8, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v13);
-  sub_5BC910(v14, 9, 1, (int)(uintptr_t)("MiniMap_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v14);
-  sub_5BC910(v15, 9, 1, (int)(uintptr_t)("MiniMap_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v15);
-  sub_5BC910(v16, 9, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  return sub_C22DD0(a1 + 20, v16);
+  new ((void *)(uintptr_t)a1) HudButtonMappingSniper();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1324,146 +872,8 @@ int sub_C266B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_C26AF0(int a1)
 {
-  typedef uint8_t _g4_t_v2[20];
-  typedef uint8_t _g4_t_v3[20];
-  typedef uint8_t _g4_t_v4[20];
-  typedef uint8_t _g4_t_v5[20];
-  typedef uint8_t _g4_t_v6[20];
-  typedef uint8_t _g4_t_v7[20];
-  typedef uint8_t _g4_t_v8[20];
-  typedef uint8_t _g4_t_v9[20];
-  typedef uint8_t _g4_t_v10[20];
-  typedef uint8_t _g4_t_v11[20];
-  typedef uint8_t _g4_t_v12[20];
-  typedef uint8_t _g4_t_v13[20];
-  typedef uint8_t _g4_t_v14[20];
-  typedef uint8_t _g4_t_v15[20];
-  typedef uint8_t _g4_t_v16[20];
-  typedef uint8_t _g4_t_v17[20];
-  typedef uint8_t _g4_t_v18[20];
-  typedef uint8_t _g4_t_v19[20];
-  typedef uint8_t _g4_t_v20[20];
-  typedef uint8_t _g4_t_v21[20];
-  typedef uint8_t _g4_t_v22[20];
-  typedef uint8_t _g4_t_v23[20];
-  typedef uint8_t _g4_t_v24[20];
-  typedef uint8_t _g4_t_v25[48];
-  enum : size_t {
-    _g4_s0 = 576u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v3)) > _g4_s1 ? (20u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v4)) > _g4_s2 ? (40u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v5)) > _g4_s3 ? (60u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (80u + sizeof(_g4_t_v6)) > _g4_s4 ? (80u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (100u + sizeof(_g4_t_v7)) > _g4_s5 ? (100u + sizeof(_g4_t_v7)) : _g4_s5,
-    _g4_s7 = (120u + sizeof(_g4_t_v8)) > _g4_s6 ? (120u + sizeof(_g4_t_v8)) : _g4_s6,
-    _g4_s8 = (140u + sizeof(_g4_t_v9)) > _g4_s7 ? (140u + sizeof(_g4_t_v9)) : _g4_s7,
-    _g4_s9 = (160u + sizeof(_g4_t_v10)) > _g4_s8 ? (160u + sizeof(_g4_t_v10)) : _g4_s8,
-    _g4_s10 = (180u + sizeof(_g4_t_v11)) > _g4_s9 ? (180u + sizeof(_g4_t_v11)) : _g4_s9,
-    _g4_s11 = (200u + sizeof(_g4_t_v12)) > _g4_s10 ? (200u + sizeof(_g4_t_v12)) : _g4_s10,
-    _g4_s12 = (220u + sizeof(_g4_t_v13)) > _g4_s11 ? (220u + sizeof(_g4_t_v13)) : _g4_s11,
-    _g4_s13 = (240u + sizeof(_g4_t_v14)) > _g4_s12 ? (240u + sizeof(_g4_t_v14)) : _g4_s12,
-    _g4_s14 = (260u + sizeof(_g4_t_v15)) > _g4_s13 ? (260u + sizeof(_g4_t_v15)) : _g4_s13,
-    _g4_s15 = (280u + sizeof(_g4_t_v16)) > _g4_s14 ? (280u + sizeof(_g4_t_v16)) : _g4_s14,
-    _g4_s16 = (300u + sizeof(_g4_t_v17)) > _g4_s15 ? (300u + sizeof(_g4_t_v17)) : _g4_s15,
-    _g4_s17 = (320u + sizeof(_g4_t_v18)) > _g4_s16 ? (320u + sizeof(_g4_t_v18)) : _g4_s16,
-    _g4_s18 = (340u + sizeof(_g4_t_v19)) > _g4_s17 ? (340u + sizeof(_g4_t_v19)) : _g4_s17,
-    _g4_s19 = (360u + sizeof(_g4_t_v20)) > _g4_s18 ? (360u + sizeof(_g4_t_v20)) : _g4_s18,
-    _g4_s20 = (380u + sizeof(_g4_t_v21)) > _g4_s19 ? (380u + sizeof(_g4_t_v21)) : _g4_s19,
-    _g4_s21 = (400u + sizeof(_g4_t_v22)) > _g4_s20 ? (400u + sizeof(_g4_t_v22)) : _g4_s20,
-    _g4_s22 = (420u + sizeof(_g4_t_v23)) > _g4_s21 ? (420u + sizeof(_g4_t_v23)) : _g4_s21,
-    _g4_s23 = (440u + sizeof(_g4_t_v24)) > _g4_s22 ? (440u + sizeof(_g4_t_v24)) : _g4_s22,
-    _g4_s24 = (460u + sizeof(_g4_t_v25)) > _g4_s23 ? (460u + sizeof(_g4_t_v25)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 20u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 60u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 80u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 100u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 120u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 140u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 160u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 180u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 200u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 220u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 240u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 260u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 280u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 300u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 320u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 340u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 360u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 380u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 400u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 420u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 440u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 460u);
-
-  *(uint32_t *)(a1 + 28) = -1;
-  *(uint32_t *)(a1 + 20) = a1 + 20;
-  *(uint32_t *)(a1 + 24) = a1 + 20;
-  *(uint32_t *)(a1 + 32) = -1;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint8_t *)(a1 + 46) = 0;
-  *(uint8_t *)(a1 + 47) = 0;
-  *(uint32_t *)(a1 + 4) = a1 + 4;
-  *(uint32_t *)(a1 + 8) = a1 + 4;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B908);
-  sub_5BC910(v2, 0, 1, "ShootSmallButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v2);
-  sub_5BC910(v3, 0, 1, "ShootSmallButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v3);
-  sub_5BC910(v4, 0, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v4);
-  sub_5BC910(v5, 2, 1, "RepairKitButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v5);
-  sub_5BC910(v6, 2, 1, "RepairKitButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v6);
-  sub_5BC910(v7, 2, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v7);
-  sub_5BC910(v8, 3, 1, "ExitCar_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v8);
-  sub_5BC910(v9, 3, 1, "ExitCar_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v9);
-  sub_5BC910(v10, 3, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v10);
-  sub_5BC910(v11, 9, 1, "MiniMap_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v11);
-  sub_5BC910(v12, 9, 1, "MiniMap_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v12);
-  sub_5BC910(v13, 9, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v13);
-  sub_5BC910(v14, 4, 1, "ArmorButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v14);
-  sub_5BC910(v15, 4, 1, "ArmorButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v15);
-  sub_5BC910(v16, 4, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v16);
-  sub_5BC910(v17, 5, 1, "weapons_list.btn_inc.hitzone", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v17);
-  sub_5BC910(v18, 5, 1, "weapons_list.btn_inc.hitzone", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v18);
-  sub_5BC910(v19, 5, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v19);
-  sub_5BC910(v20, 7, 1, "weapons_list.btn_dec.hitzone", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v20);
-  sub_5BC910(v21, 7, 1, "weapons_list.btn_dec.hitzone", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v21);
-  sub_5BC910(v22, 7, 1, "stage", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v22);
-  sub_5BC910(v23, 6, 1, "FirstAidButton_mc", "mouseDown", 0);
-  sub_C22DD0(a1 + 12, (uint32_t *)v23);
-  sub_5BC910(v24, 6, 1, "FirstAidButton_mc", "mouseUp", 0);
-  sub_C22DD0(a1 + 20, (uint32_t *)v24);
-  sub_5BC910(v25, 6, 1, "stage", "mouseUp", 0);
-  return sub_C22DD0(a1 + 20, (uint32_t *)v25);
+  new ((void *)(uintptr_t)a1) HudButtonMappingVehicle();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1472,7 +882,8 @@ int sub_C26AF0(int a1)
 // ----------------------------------------------------------------------------
 int sub_C27160(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c27160)((uint32_t)(uintptr_t)a1);
+  new (a1) HudButtonMappingDrive();
+  return (int)(uintptr_t)a1;
 }
 
 
@@ -1484,44 +895,7 @@ int sub_C27160(uint32_t *a1)
 // ============================================================================
 int (**sub_C27320(uint32_t *a1))(int)
 {
-  typedef uint32_t _g4_t_v2[5];
-  typedef uint32_t _g4_t_v3[5];
-  typedef uint32_t _g4_t_v4[5];
-  typedef uint32_t _g4_t_v5[5];
-  typedef uint32_t _g4_t_v6[5];
-  typedef uint32_t _g4_t_v7[12];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v4)) > _g4_s2 ? (48u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v5)) > _g4_s3 ? (68u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (88u + sizeof(_g4_t_v6)) > _g4_s4 ? (88u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (108u + sizeof(_g4_t_v7)) > _g4_s5 ? (108u + sizeof(_g4_t_v7)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 48u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 68u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 88u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 108u);
-
-  sub_C26AF0((int)(uintptr_t)(a1));
-  *a1 = (uint32_t)(uintptr_t)(&off_206B948);
-  sub_5BC910(v2, 10, 1, (int)(uintptr_t)("Accel_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 3), v2);
-  sub_5BC910(v3, 10, 1, (int)(uintptr_t)("Accel_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v3);
-  sub_5BC910(v4, 10, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v4);
-  sub_5BC910(v5, 8, 1, (int)(uintptr_t)("Brake_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 3), v5);
-  sub_5BC910(v6, 8, 1, (int)(uintptr_t)("Brake_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v6);
-  sub_5BC910(v7, 8, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v7);
-  *a1 = (uint32_t)(uintptr_t)(&off_206B988);
+  new (a1) HudButtonMappingDriveAlt();
   return (int (**)(int))(uintptr_t)(&off_206B988);
 }
 // ----------------------------------------------------------------------------
@@ -1530,43 +904,8 @@ int (**sub_C27320(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_C274F0(uint32_t *a1)
 {
-  typedef uint32_t _g4_t_v2[5];
-  typedef uint32_t _g4_t_v3[5];
-  typedef uint32_t _g4_t_v4[5];
-  typedef uint32_t _g4_t_v5[5];
-  typedef uint32_t _g4_t_v6[5];
-  typedef uint32_t _g4_t_v7[12];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v4)) > _g4_s2 ? (48u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v5)) > _g4_s3 ? (68u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (88u + sizeof(_g4_t_v6)) > _g4_s4 ? (88u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (108u + sizeof(_g4_t_v7)) > _g4_s5 ? (108u + sizeof(_g4_t_v7)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 48u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 68u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 88u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 108u);
-
-  sub_C26AF0((int)(uintptr_t)(a1));
-  *a1 = (uint32_t)(uintptr_t)(&off_206B9C8);
-  sub_5BC910(v2, 10, 1, (int)(uintptr_t)("btn_drive_arrow_up"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 3), v2);
-  sub_5BC910(v3, 10, 1, (int)(uintptr_t)("btn_drive_arrow_up"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v3);
-  sub_5BC910(v4, 10, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v4);
-  sub_5BC910(v5, 8, 1, (int)(uintptr_t)("btn_drive_arrow_down"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 3), v5);
-  sub_5BC910(v6, 8, 1, (int)(uintptr_t)("btn_drive_arrow_down"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(a1 + 5), v6);
-  sub_5BC910(v7, 8, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  return sub_C22DD0((int)(uintptr_t)(a1 + 5), v7);
+  new (a1) HudButtonMappingDriveArrows();
+  return (int)(uintptr_t)a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1575,10 +914,8 @@ int sub_C274F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 gameswf::CharacterHandle::Self * sub_C276B0(uint32_t *a1)
 {
-  sub_C26AF0((int)(uintptr_t)(a1));
-  a1[12] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_206BA08);
-  return gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)(a1 + 13), nullptr);
+  auto *obj = new (a1) HudButtonMappingSpecial();
+  return reinterpret_cast<gameswf::CharacterHandle::Self *>(&obj->m_swfHandle);
 }
 
 // ----------------------------------------------------------------------------
@@ -1587,56 +924,8 @@ gameswf::CharacterHandle::Self * sub_C276B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_C27710(int a1)
 {
-  typedef uint32_t _g4_t_v2[5];
-  typedef uint32_t _g4_t_v3[5];
-  typedef uint32_t _g4_t_v4[5];
-  typedef uint32_t _g4_t_v5[5];
-  typedef uint32_t _g4_t_v6[5];
-  typedef uint32_t _g4_t_v7[12];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v4)) > _g4_s2 ? (48u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v5)) > _g4_s3 ? (68u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (88u + sizeof(_g4_t_v6)) > _g4_s4 ? (88u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (108u + sizeof(_g4_t_v7)) > _g4_s5 ? (108u + sizeof(_g4_t_v7)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 48u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 68u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 88u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 108u);
-
-  *(uint32_t *)(a1 + 28) = -1;
-  *(uint32_t *)(a1 + 32) = -1;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint8_t *)(a1 + 46) = 0;
-  *(uint8_t *)(a1 + 47) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 20;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 20;
-  *(uint32_t *)(a1 + 4) = a1 + 4;
-  *(uint32_t *)(a1 + 8) = a1 + 4;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BA48);
-  sub_5BC910(v2, 0, 1, (int)(uintptr_t)("Parachute_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v2);
-  sub_5BC910(v3, 0, 1, (int)(uintptr_t)("Parachute_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v3);
-  sub_5BC910(v4, 0, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v4);
-  sub_5BC910(v5, 9, 1, (int)(uintptr_t)("MiniMap_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0(a1 + 12, v5);
-  sub_5BC910(v6, 9, 1, (int)(uintptr_t)("MiniMap_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0(a1 + 20, v6);
-  sub_5BC910(v7, 9, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  return sub_C22DD0(a1 + 20, v7);
+  new ((void *)(uintptr_t)a1) HudButtonMappingParachute();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1645,114 +934,8 @@ int sub_C27710(int a1)
 // ----------------------------------------------------------------------------
 int sub_C27910(int a1)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  int v7;
-  int result;
-  typedef uint32_t _g4_t_v9[5];
-  typedef uint32_t _g4_t_v10[5];
-  typedef uint32_t _g4_t_v11[5];
-  typedef uint32_t _g4_t_v12[5];
-  typedef uint32_t _g4_t_v13[5];
-  typedef uint32_t _g4_t_v14[5];
-  typedef uint32_t _g4_t_v15[5];
-  typedef uint32_t _g4_t_v16[5];
-  typedef uint32_t _g4_t_v17[5];
-  typedef uint32_t _g4_t_v18[5];
-  typedef uint32_t _g4_t_v19[5];
-  typedef uint32_t _g4_t_v20[12];
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v11)) > _g4_s2 ? (40u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v12)) > _g4_s3 ? (60u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (80u + sizeof(_g4_t_v13)) > _g4_s4 ? (80u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (100u + sizeof(_g4_t_v14)) > _g4_s5 ? (100u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (120u + sizeof(_g4_t_v15)) > _g4_s6 ? (120u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (140u + sizeof(_g4_t_v16)) > _g4_s7 ? (140u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (160u + sizeof(_g4_t_v17)) > _g4_s8 ? (160u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (180u + sizeof(_g4_t_v18)) > _g4_s9 ? (180u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (200u + sizeof(_g4_t_v19)) > _g4_s10 ? (200u + sizeof(_g4_t_v19)) : _g4_s10,
-    _g4_s12 = (220u + sizeof(_g4_t_v20)) > _g4_s11 ? (220u + sizeof(_g4_t_v20)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 80u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 100u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 120u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 140u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 160u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 180u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 200u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 220u);
-
-  sub_5BC980(a1);
-  *(uint32_t *)(a1 + 12) = -1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B818);
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 6000;
-  *(uint8_t *)(a1 + 4) = 0;
-  v1 = sub_4EBBF0(0x30u, 1);
-  sub_C25E40(v1);
-  *(uint32_t *)(a1 + 16) = v1;
-  v2 = sub_4EBBF0(0x38u, 1);
-  sub_C266B0(v2);
-  *(uint32_t *)(a1 + 20) = v2;
-  v3 = (uint32_t *)sub_4EBBF0(0x30u, 1);
-  sub_C27160(v3);
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(v3);
-  v4 = (uint32_t *)sub_4EBBF0(0x30u, 1);
-  sub_C26AF0((int)(uintptr_t)(v4));
-  *v4 = (uint32_t)(uintptr_t)(&off_206B948);
-  sub_5BC910(v9, 10, 1, (int)(uintptr_t)("Accel_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(v4 + 3), v9);
-  sub_5BC910(v10, 10, 1, (int)(uintptr_t)("Accel_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v4 + 5), v10);
-  sub_5BC910(v11, 10, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v4 + 5), v11);
-  sub_5BC910(v12, 8, 1, (int)(uintptr_t)("Brake_mc"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(v4 + 3), v12);
-  sub_5BC910(v13, 8, 1, (int)(uintptr_t)("Brake_mc"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v4 + 5), v13);
-  sub_5BC910(v14, 8, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v4 + 5), v14);
-  *v4 = (uint32_t)(uintptr_t)(&off_206B988);
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(v4);
-  v5 = (uint32_t *)sub_4EBBF0(0x30u, 1);
-  sub_C26AF0((int)(uintptr_t)(v5));
-  *v5 = (uint32_t)(uintptr_t)(&off_206B9C8);
-  sub_5BC910(v15, 10, 1, (int)(uintptr_t)("btn_drive_arrow_up"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(v5 + 3), v15);
-  sub_5BC910(v16, 10, 1, (int)(uintptr_t)("btn_drive_arrow_up"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v5 + 5), v16);
-  sub_5BC910(v17, 10, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v5 + 5), v17);
-  sub_5BC910(v18, 8, 1, (int)(uintptr_t)("btn_drive_arrow_down"), (int)(uintptr_t)("mouseDown"), 0);
-  sub_C22DD0((int)(uintptr_t)(v5 + 3), v18);
-  sub_5BC910(v19, 8, 1, (int)(uintptr_t)("btn_drive_arrow_down"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v5 + 5), v19);
-  sub_5BC910(v20, 8, 1, (int)(uintptr_t)("stage"), (int)(uintptr_t)("mouseUp"), 0);
-  sub_C22DD0((int)(uintptr_t)(v5 + 5), v20);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(v5);
-  v6 = (uint32_t *)sub_4EBBF0(0x58u, 1);
-  sub_C26AF0((int)(uintptr_t)(v6));
-  v6[12] = 0;
-  *v6 = (uint32_t)(uintptr_t)(&off_206BA08);
-  gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)(v6 + 13), nullptr);
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(v6);
-  v7 = sub_4EBBF0(0x34u, 1);
-  result = sub_C27710(v7);
-  *(uint32_t *)(a1 + 44) = v7;
-  return result;
+  new ((void *)(uintptr_t)a1) HudGamepadController();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2536,50 +1719,7 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 void sub_C2A170(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingSniper *>(a1)->HudButtonMappingSniper::~HudButtonMappingSniper();
 }
 
 // ----------------------------------------------------------------------------
@@ -2588,50 +1728,7 @@ void sub_C2A170(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A200(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingOnFoot *>(a1)->HudButtonMappingOnFoot::~HudButtonMappingOnFoot();
 }
 
 // ----------------------------------------------------------------------------
@@ -2640,50 +1737,7 @@ void sub_C2A200(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A290(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingVehicle *>(a1)->HudButtonMappingVehicle::~HudButtonMappingVehicle();
 }
 
 // ----------------------------------------------------------------------------
@@ -2692,50 +1746,7 @@ void sub_C2A290(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A320(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingParachute *>(a1)->HudButtonMappingParachute::~HudButtonMappingParachute();
 }
 
 // ----------------------------------------------------------------------------
@@ -2744,50 +1755,7 @@ void sub_C2A320(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A3B0(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingParachute *>(a1)->HudButtonMappingParachute::~HudButtonMappingParachute();
   opDelete(a1);
 }
 
@@ -2797,50 +1765,7 @@ void sub_C2A3B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A450(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingOnFoot *>(a1)->HudButtonMappingOnFoot::~HudButtonMappingOnFoot();
   opDelete(a1);
 }
 
@@ -2850,50 +1775,7 @@ void sub_C2A450(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A4F0(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingSniper *>(a1)->HudButtonMappingSniper::~HudButtonMappingSniper();
   opDelete(a1);
 }
 
@@ -2903,50 +1785,7 @@ void sub_C2A4F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A590(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingDrive *>(a1)->HudButtonMappingDrive::~HudButtonMappingDrive();
 }
 
 // ----------------------------------------------------------------------------
@@ -2955,52 +1794,7 @@ void sub_C2A590(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A620(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206BA08);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 13));
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingSpecial *>(a1)->HudButtonMappingSpecial::~HudButtonMappingSpecial();
   opDelete(a1);
 }
 
@@ -3010,52 +1804,7 @@ void sub_C2A620(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A6D0(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206BA08);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 13));
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingSpecial *>(a1)->HudButtonMappingSpecial::~HudButtonMappingSpecial();
 }
 
 // ----------------------------------------------------------------------------
@@ -3064,50 +1813,7 @@ void sub_C2A6D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A770(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingDriveArrows *>(a1)->HudButtonMappingDriveArrows::~HudButtonMappingDriveArrows();
 }
 
 // ----------------------------------------------------------------------------
@@ -3116,50 +1822,7 @@ void sub_C2A770(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A800(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingVehicle *>(a1)->HudButtonMappingVehicle::~HudButtonMappingVehicle();
   opDelete(a1);
 }
 
@@ -3169,50 +1832,7 @@ void sub_C2A800(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A8A0(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingDriveArrows *>(a1)->HudButtonMappingDriveArrows::~HudButtonMappingDriveArrows();
   opDelete(a1);
 }
 
@@ -3222,50 +1842,7 @@ void sub_C2A8A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A940(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (uint32_t *)a1[5];
-  if ( v1 != a1 + 5 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( v2 == a1 + 5 )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (uint32_t *)a1[3];
-  if ( v3 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == a1 + 3 )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (uint32_t *)a1[1];
-  if ( v5 != a1 + 1 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( v6 == a1 + 1 )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingDriveAlt *>(a1)->HudButtonMappingDriveAlt::~HudButtonMappingDriveAlt();
 }
 
 // ----------------------------------------------------------------------------
@@ -3274,50 +1851,7 @@ void sub_C2A940(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2A9D0(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingDriveAlt *>(a1)->HudButtonMappingDriveAlt::~HudButtonMappingDriveAlt();
   opDelete(a1);
 }
 
@@ -3327,50 +1861,7 @@ void sub_C2A9D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C2AA70(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void **v6;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  v1 = (void **)a1[5];
-  if ( v1 != (void **)(uintptr_t)(a1 + 5) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(uintptr_t)(a1 + 5) )
-        break;
-      v1 = v2;
-    }
-  }
-  v3 = (void **)a1[3];
-  if ( v3 != (void **)(uintptr_t)(a1 + 3) )
-  {
-    while ( 1 )
-    {
-      v4 = (void **)*v3;
-      opDelete(v3);
-      if ( v4 == (void **)(uintptr_t)(a1 + 3) )
-        break;
-      v3 = v4;
-    }
-  }
-  v5 = (void **)a1[1];
-  if ( v5 != (void **)(uintptr_t)(a1 + 1) )
-  {
-    while ( 1 )
-    {
-      v6 = (void **)*v5;
-      opDelete(v5);
-      if ( v6 == (void **)(uintptr_t)(a1 + 1) )
-        break;
-      v5 = v6;
-    }
-  }
+  reinterpret_cast<HudButtonMappingDrive *>(a1)->HudButtonMappingDrive::~HudButtonMappingDrive();
   opDelete(a1);
 }
 
