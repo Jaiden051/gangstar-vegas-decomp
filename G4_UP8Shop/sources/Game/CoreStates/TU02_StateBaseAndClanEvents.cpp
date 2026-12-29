@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/Wave30MiscAndFunctors.h"
 #include "Game/Online/OnlineClanAndVip.h"
 #include "Game/Online/OnlineManagers.h"
 #include "Game/Online/SmallSingletons.h"
@@ -1618,19 +1619,7 @@ int (**sub_550A70(int a1))(int)
 // ============================================================================
 int (**sub_550B90(int a1))(int)
 {
-  glwebtools::UrlConnection::Self *v1;
-
-  v1 = *(glwebtools::UrlConnection::Self **)(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20493B8);
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-    *(uint32_t *)(a1 + 12) = 0;
-  }
-  g4_std::string::Destroy(a1 + 8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<UrlConnectionSingleton *>(static_cast<uintptr_t>(a1))->UrlConnectionSingleton::~UrlConnectionSingleton();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -1639,19 +1628,7 @@ int (**sub_550B90(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_550C00(uint32_t *a1)
 {
-  glwebtools::UrlConnection::Self *v1;
-
-  v1 = (glwebtools::UrlConnection::Self *)a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_20493B8);
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-    a1[3] = 0;
-  }
-  g4_std::string::Destroy(a1 + 2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<UrlConnectionSingleton *>(a1)->UrlConnectionSingleton::~UrlConnectionSingleton();
   opDelete(a1);
 }
 
@@ -29340,7 +29317,7 @@ int g4_isalpha(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_59C3E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049608);
+  reinterpret_cast<glwebtools::ScopedLockBase *>(a1)->glwebtools::ScopedLockBase::~ScopedLockBase();
   return a1;
 }
 
@@ -29448,7 +29425,7 @@ int sub_59C500(int a1)
 // ----------------------------------------------------------------------------
 void sub_59C520(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049608);
+  reinterpret_cast<glwebtools::ScopedLockBase *>(a1)->glwebtools::ScopedLockBase::~ScopedLockBase();
   opDelete(a1);
 }
 
@@ -29582,9 +29559,7 @@ int (**sub_59C730(int a1))(int)
 // ============================================================================
 int (**sub_59C7C0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049618);
-  glwebtools::Mutex::Unlock(*(glwebtools::Mutex::Self **)(a1 + 4));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049608);
+  reinterpret_cast<glwebtools::ScopedLock *>(static_cast<uintptr_t>(a1))->glwebtools::ScopedLock::~ScopedLock();
   return (int (**)(int))(uintptr_t)(&off_2049608);
 }
 // ----------------------------------------------------------------------------
@@ -29769,9 +29744,7 @@ void sub_59CB00(std::exception *a1)
 // ----------------------------------------------------------------------------
 void sub_59CB40(glwebtools::Mutex::Self **a1)
 {
-  *a1 = (glwebtools::Mutex::Self *)&off_2049618;
-  glwebtools::Mutex::Unlock(a1[1]);
-  *a1 = (glwebtools::Mutex::Self *)&off_2049608;
+  reinterpret_cast<glwebtools::ScopedLock *>(a1)->glwebtools::ScopedLock::~ScopedLock();
   opDelete(a1);
 }
 

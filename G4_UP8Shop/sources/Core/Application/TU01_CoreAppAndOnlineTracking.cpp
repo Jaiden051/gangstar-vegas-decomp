@@ -1,5 +1,6 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "Game/CoreStates/StateMachine.h"
+#include "Game/CoreStates/Wave30MiscAndFunctors.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/OnlineClanAndVip.h"
 #include "Game/Online/OnlineManagers.h"
@@ -2325,40 +2326,7 @@ void sub_4F1630(uint8_t *a1, int a2, long double a3)
 // ----------------------------------------------------------------------------
 void sub_4F2000(uint32_t *a1)
 {
-  gaia::BaseJSONServiceResponse::Self *v1;
-  gaia::BaseJSONServiceResponse::Self *v2;
-  gaia::BaseJSONServiceResponse::Self *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2048400);
-  g4_std::string::Destroy(a1 + 35);
-  g4_std::string::Destroy(a1 + 30);
-  g4_std::string::Destroy(a1 + 29);
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 27);
-  g4_std::string::Destroy(a1 + 26);
-  g4_std::string::Destroy(a1 + 25);
-  g4_std::string::Destroy(a1 + 24);
-  v1 = (gaia::BaseJSONServiceResponse::Self *)a1[12];
-  v2 = (gaia::BaseJSONServiceResponse::Self *)a1[11];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 = (gaia::BaseJSONServiceResponse::Self *)((char *)v2 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (gaia::BaseJSONServiceResponse::Self *)a1[11];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 5);
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 2);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<OnlineAvatarProfile *>(a1)->OnlineAvatarProfile::~OnlineAvatarProfile();
   opDelete(a1);
 }
 
@@ -2368,40 +2336,8 @@ void sub_4F2000(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_4F2100(uint32_t *a1)
 {
-  gaia::BaseJSONServiceResponse::Self *v1;
-  gaia::BaseJSONServiceResponse::Self *v2;
-  gaia::BaseJSONServiceResponse::Self *v4;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2048400);
-  g4_std::string::Destroy(a1 + 35);
-  g4_std::string::Destroy(a1 + 30);
-  g4_std::string::Destroy(a1 + 29);
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 27);
-  g4_std::string::Destroy(a1 + 26);
-  g4_std::string::Destroy(a1 + 25);
-  g4_std::string::Destroy(a1 + 24);
-  v1 = (gaia::BaseJSONServiceResponse::Self *)a1[12];
-  v2 = (gaia::BaseJSONServiceResponse::Self *)a1[11];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 = (gaia::BaseJSONServiceResponse::Self *)((char *)v2 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (gaia::BaseJSONServiceResponse::Self *)a1[11];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 5);
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 2);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<OnlineAvatarProfile *>(a1)->OnlineAvatarProfile::~OnlineAvatarProfile();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -37409,7 +37345,7 @@ void sub_541890()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5418A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<RefCountedUserData *>(a1)->RefCountedUserData::~RefCountedUserData();
   return a1;
 }
 
@@ -37751,7 +37687,7 @@ void sub_541CD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_541D00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<RefCountedUserData *>(a1)->RefCountedUserData::~RefCountedUserData();
   opDelete(a1);
 }
 
@@ -38190,8 +38126,8 @@ int sub_542530(int a1)
 // ============================================================================
 int (**sub_542540(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049060);
-  return (int (**)(int))(uintptr_t)(sub_AD4BF0((int)(uintptr_t)(a1)));
+  reinterpret_cast<ColladaUserData *>(a1)->ColladaUserData::~ColladaUserData();
+  return reinterpret_cast<int (**)(int)>(a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_542570  (binary VA: 0x542570)
@@ -38369,8 +38305,7 @@ void sub_542930(glf::FileStreamImpl::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542970(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049060);
-  sub_AD4BF0((int)(uintptr_t)(a1));
+  reinterpret_cast<ColladaUserData *>(a1)->ColladaUserData::~ColladaUserData();
   opDelete(a1);
 }
 
