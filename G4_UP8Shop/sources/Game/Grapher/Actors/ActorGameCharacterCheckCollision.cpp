@@ -15,7 +15,7 @@ grapher::ActorBase::Self * ActorGameCharacterCheckCollision::CreateInstance(unsi
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterCheckCollision::ActorGameCharacterCheckCollision(v3, 0xFFFFFFFF);
+    ActorGameCharacterCheckCollision::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ grapher::ActorBase::Self * ActorGameCharacterCheckCollision::CreateInstance(unsi
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterCheckCollision::ActorGameCharacterCheckCollision(v3, a1);
+    ActorGameCharacterCheckCollision::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ grapher::ActorBase::Self * ActorGameCharacterCheckCollision::CreateInstance(unsi
 
 
 // Constructor (0x854e50):
-int (**ActorGameCharacterCheckCollision::ActorGameCharacterCheckCollision(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
+int (**ActorGameCharacterCheckCollision::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
 {
   grapher::ActorBase::Construct(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205DA68);

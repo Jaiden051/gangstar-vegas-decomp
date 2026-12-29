@@ -41426,7 +41426,7 @@ grapher::ActorBase::Self * ActorGameCharacterAim::CreateInstance_eabc4f20(unsign
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterAim::ActorGameCharacterAim(v3, 0xFFFFFFFF);
+    ActorGameCharacterAim::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41439,7 +41439,7 @@ grapher::ActorBase::Self * ActorGameCharacterAim::CreateInstance_eabc4f20(unsign
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterAim::ActorGameCharacterAim(v3, a1);
+    ActorGameCharacterAim::Construct(v3, a1);
   }
   return v3;
 }
@@ -41456,7 +41456,7 @@ grapher::ActorBase::Self * ActorGameCharacterAssignObject::CreateInstance_eabc50
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterAssignObject::ActorGameCharacterAssignObject(v3, 0xFFFFFFFF);
+    ActorGameCharacterAssignObject::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41469,7 +41469,7 @@ grapher::ActorBase::Self * ActorGameCharacterAssignObject::CreateInstance_eabc50
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterAssignObject::ActorGameCharacterAssignObject(v3, a1);
+    ActorGameCharacterAssignObject::Construct(v3, a1);
   }
   return v3;
 }
@@ -41486,7 +41486,7 @@ grapher::ActorBase::Self * ActorGameCharacterAttack::CreateInstance_eabc5100(uns
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterAttack::ActorGameCharacterAttack(v3, 0xFFFFFFFF);
+    ActorGameCharacterAttack::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41499,7 +41499,7 @@ grapher::ActorBase::Self * ActorGameCharacterAttack::CreateInstance_eabc5100(uns
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterAttack::ActorGameCharacterAttack(v3, a1);
+    ActorGameCharacterAttack::Construct(v3, a1);
   }
   return v3;
 }
@@ -41516,7 +41516,7 @@ grapher::ActorBase::Self * ActorGameCharacterBurst::CreateInstance_eabc51f0(unsi
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterBurst::ActorGameCharacterBurst(v3, 0xFFFFFFFF);
+    ActorGameCharacterBurst::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41529,7 +41529,7 @@ grapher::ActorBase::Self * ActorGameCharacterBurst::CreateInstance_eabc51f0(unsi
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterBurst::ActorGameCharacterBurst(v3, a1);
+    ActorGameCharacterBurst::Construct(v3, a1);
   }
   return v3;
 }
@@ -41546,7 +41546,7 @@ grapher::ActorBase::Self * ActorGameCharacterCheckCollision::CreateInstance_eabc
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterCheckCollision::ActorGameCharacterCheckCollision(v3, 0xFFFFFFFF);
+    ActorGameCharacterCheckCollision::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41559,7 +41559,7 @@ grapher::ActorBase::Self * ActorGameCharacterCheckCollision::CreateInstance_eabc
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterCheckCollision::ActorGameCharacterCheckCollision(v3, a1);
+    ActorGameCharacterCheckCollision::Construct(v3, a1);
   }
   return v3;
 }
@@ -41576,7 +41576,7 @@ grapher::ActorBase::Self * ActorGameCharacterClimb::CreateInstance_eabc53d0(unsi
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterClimb::ActorGameCharacterClimb(v3, 0xFFFFFFFF);
+    ActorGameCharacterClimb::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41589,7 +41589,7 @@ grapher::ActorBase::Self * ActorGameCharacterClimb::CreateInstance_eabc53d0(unsi
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterClimb::ActorGameCharacterClimb(v3, a1);
+    ActorGameCharacterClimb::Construct(v3, a1);
   }
   return v3;
 }
@@ -41636,7 +41636,7 @@ grapher::ActorBase::Self * ActorGameCharacterCover::CreateInstance_eabc55b0(unsi
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterCover::ActorGameCharacterCover(v3, 0xFFFFFFFF);
+    ActorGameCharacterCover::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41649,7 +41649,7 @@ grapher::ActorBase::Self * ActorGameCharacterCover::CreateInstance_eabc55b0(unsi
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterCover::ActorGameCharacterCover(v3, a1);
+    ActorGameCharacterCover::Construct(v3, a1);
   }
   return v3;
 }
@@ -41666,7 +41666,7 @@ int ActorGameCharacterCoverObject::CreateInstance_eabc56a0(int a1, int a2, int a
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterCoverObject::ActorGameCharacterCoverObject(v3, -1);
+    ActorGameCharacterCoverObject::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -41679,7 +41679,7 @@ int ActorGameCharacterCoverObject::CreateInstance_eabc56a0(int a1, int a2, int a
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterCoverObject::ActorGameCharacterCoverObject(v3, a1);
+    ActorGameCharacterCoverObject::Construct(v3, a1);
   }
   return v3;
 }
@@ -41816,7 +41816,7 @@ grapher::ActorBase::Self * ActorGameCharacterEquipWeapon::CreateInstance_eabc5b5
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterEquipWeapon::ActorGameCharacterEquipWeapon(v3, 0xFFFFFFFF);
+    ActorGameCharacterEquipWeapon::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -41829,7 +41829,7 @@ grapher::ActorBase::Self * ActorGameCharacterEquipWeapon::CreateInstance_eabc5b5
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterEquipWeapon::ActorGameCharacterEquipWeapon(v3, a1);
+    ActorGameCharacterEquipWeapon::Construct(v3, a1);
   }
   return v3;
 }
@@ -41876,7 +41876,7 @@ int ActorGameCharacterFlinch::CreateInstance_eabc5d30(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterFlinch::ActorGameCharacterFlinch(v3, -1);
+    ActorGameCharacterFlinch::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -41889,7 +41889,7 @@ int ActorGameCharacterFlinch::CreateInstance_eabc5d30(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterFlinch::ActorGameCharacterFlinch(v3, a1);
+    ActorGameCharacterFlinch::Construct(v3, a1);
   }
   return v3;
 }
@@ -41996,7 +41996,7 @@ int ActorGameCharacterGetWeaponDamage::CreateInstance_eabc60f0(int a1, int a2, i
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterGetWeaponDamage::ActorGameCharacterGetWeaponDamage(v3, -1);
+    ActorGameCharacterGetWeaponDamage::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42009,7 +42009,7 @@ int ActorGameCharacterGetWeaponDamage::CreateInstance_eabc60f0(int a1, int a2, i
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterGetWeaponDamage::ActorGameCharacterGetWeaponDamage(v3, a1);
+    ActorGameCharacterGetWeaponDamage::Construct(v3, a1);
   }
   return v3;
 }
@@ -42056,7 +42056,7 @@ int ActorGameCharacterKill::CreateInstance_eabc62d0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterKill::ActorGameCharacterKill(v3, -1);
+    ActorGameCharacterKill::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42069,7 +42069,7 @@ int ActorGameCharacterKill::CreateInstance_eabc62d0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterKill::ActorGameCharacterKill(v3, a1);
+    ActorGameCharacterKill::Construct(v3, a1);
   }
   return v3;
 }
@@ -42146,7 +42146,7 @@ int ActorGameCharacterMelee::CreateInstance_eabc65a0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterMelee::ActorGameCharacterMelee(v3, -1);
+    ActorGameCharacterMelee::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42159,7 +42159,7 @@ int ActorGameCharacterMelee::CreateInstance_eabc65a0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterMelee::ActorGameCharacterMelee(v3, a1);
+    ActorGameCharacterMelee::Construct(v3, a1);
   }
   return v3;
 }
@@ -42176,7 +42176,7 @@ int ActorGameCharacterMeleeAttack::CreateInstance_eabc6690(int a1, int a2, int a
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterMeleeAttack::ActorGameCharacterMeleeAttack(v3, -1);
+    ActorGameCharacterMeleeAttack::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42189,7 +42189,7 @@ int ActorGameCharacterMeleeAttack::CreateInstance_eabc6690(int a1, int a2, int a
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterMeleeAttack::ActorGameCharacterMeleeAttack(v3, a1);
+    ActorGameCharacterMeleeAttack::Construct(v3, a1);
   }
   return v3;
 }
@@ -42296,7 +42296,7 @@ int ActorGameCharacterPlayAnim::CreateInstance_eabc6a50(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterPlayAnim::ActorGameCharacterPlayAnim(v3, -1);
+    ActorGameCharacterPlayAnim::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42309,7 +42309,7 @@ int ActorGameCharacterPlayAnim::CreateInstance_eabc6a50(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterPlayAnim::ActorGameCharacterPlayAnim(v3, a1);
+    ActorGameCharacterPlayAnim::Construct(v3, a1);
   }
   return v3;
 }
@@ -42326,7 +42326,7 @@ int ActorGameCharacterProstrate::CreateInstance_eabc6b40(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterProstrate::ActorGameCharacterProstrate(v3, -1);
+    ActorGameCharacterProstrate::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42339,7 +42339,7 @@ int ActorGameCharacterProstrate::CreateInstance_eabc6b40(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterProstrate::ActorGameCharacterProstrate(v3, a1);
+    ActorGameCharacterProstrate::Construct(v3, a1);
   }
   return v3;
 }
@@ -42386,7 +42386,7 @@ int ActorGameCharacterRaiseWeapon::CreateInstance_eabc6d20(int a1, int a2, int a
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterRaiseWeapon::ActorGameCharacterRaiseWeapon(v3, -1);
+    ActorGameCharacterRaiseWeapon::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42399,7 +42399,7 @@ int ActorGameCharacterRaiseWeapon::CreateInstance_eabc6d20(int a1, int a2, int a
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterRaiseWeapon::ActorGameCharacterRaiseWeapon(v3, a1);
+    ActorGameCharacterRaiseWeapon::Construct(v3, a1);
   }
   return v3;
 }
@@ -42416,7 +42416,7 @@ int ActorGameCharacterReloadWeapon::CreateInstance_eabc6e10(int a1, int a2, int 
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterReloadWeapon::ActorGameCharacterReloadWeapon(v3, -1);
+    ActorGameCharacterReloadWeapon::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42429,7 +42429,7 @@ int ActorGameCharacterReloadWeapon::CreateInstance_eabc6e10(int a1, int a2, int 
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterReloadWeapon::ActorGameCharacterReloadWeapon(v3, a1);
+    ActorGameCharacterReloadWeapon::Construct(v3, a1);
   }
   return v3;
 }
@@ -42446,7 +42446,7 @@ int ActorGameCharacterRequestToken::CreateInstance_eabc6f00(int a1, int a2, int 
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterRequestToken::ActorGameCharacterRequestToken(v3, -1);
+    ActorGameCharacterRequestToken::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42459,7 +42459,7 @@ int ActorGameCharacterRequestToken::CreateInstance_eabc6f00(int a1, int a2, int 
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterRequestToken::ActorGameCharacterRequestToken(v3, a1);
+    ActorGameCharacterRequestToken::Construct(v3, a1);
   }
   return v3;
 }
@@ -42506,7 +42506,7 @@ int ActorGameCharacterSetInteractionPreset::CreateInstance_eabc70e0(int a1, int 
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSetInteractionPreset::ActorGameCharacterSetInteractionPreset(v3, -1);
+    ActorGameCharacterSetInteractionPreset::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42519,7 +42519,7 @@ int ActorGameCharacterSetInteractionPreset::CreateInstance_eabc70e0(int a1, int 
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSetInteractionPreset::ActorGameCharacterSetInteractionPreset(v3, a1);
+    ActorGameCharacterSetInteractionPreset::Construct(v3, a1);
   }
   return v3;
 }
@@ -42566,7 +42566,7 @@ int ActorGameCharacterSetMonitoredAnim::CreateInstance_eabc72c0(int a1, int a2, 
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSetMonitoredAnim::ActorGameCharacterSetMonitoredAnim(v3, -1);
+    ActorGameCharacterSetMonitoredAnim::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42579,7 +42579,7 @@ int ActorGameCharacterSetMonitoredAnim::CreateInstance_eabc72c0(int a1, int a2, 
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSetMonitoredAnim::ActorGameCharacterSetMonitoredAnim(v3, a1);
+    ActorGameCharacterSetMonitoredAnim::Construct(v3, a1);
   }
   return v3;
 }
@@ -42596,7 +42596,7 @@ int ActorGameCharacterSetMood::CreateInstance_eabc73b0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSetMood::ActorGameCharacterSetMood(v3, -1);
+    ActorGameCharacterSetMood::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42609,7 +42609,7 @@ int ActorGameCharacterSetMood::CreateInstance_eabc73b0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSetMood::ActorGameCharacterSetMood(v3, a1);
+    ActorGameCharacterSetMood::Construct(v3, a1);
   }
   return v3;
 }
@@ -42626,7 +42626,7 @@ int ActorGameCharacterSetMoveAnimation::CreateInstance_eabc74a0(int a1, int a2, 
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSetMoveAnimation::ActorGameCharacterSetMoveAnimation(v3, -1);
+    ActorGameCharacterSetMoveAnimation::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42639,7 +42639,7 @@ int ActorGameCharacterSetMoveAnimation::CreateInstance_eabc74a0(int a1, int a2, 
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSetMoveAnimation::ActorGameCharacterSetMoveAnimation(v3, a1);
+    ActorGameCharacterSetMoveAnimation::Construct(v3, a1);
   }
   return v3;
 }
@@ -42746,7 +42746,7 @@ int ActorGameCharacterSetWeapon::CreateInstance_eabc7860(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSetWeapon::ActorGameCharacterSetWeapon(v3, -1);
+    ActorGameCharacterSetWeapon::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42759,7 +42759,7 @@ int ActorGameCharacterSetWeapon::CreateInstance_eabc7860(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSetWeapon::ActorGameCharacterSetWeapon(v3, a1);
+    ActorGameCharacterSetWeapon::Construct(v3, a1);
   }
   return v3;
 }
@@ -42776,7 +42776,7 @@ int ActorGameCharacterShoot::CreateInstance_eabc7950(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterShoot::ActorGameCharacterShoot(v3, -1);
+    ActorGameCharacterShoot::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42789,7 +42789,7 @@ int ActorGameCharacterShoot::CreateInstance_eabc7950(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterShoot::ActorGameCharacterShoot(v3, a1);
+    ActorGameCharacterShoot::Construct(v3, a1);
   }
   return v3;
 }
@@ -42806,7 +42806,7 @@ int ActorGameCharacterSnapToTarget::CreateInstance_eabc7a40(int a1, int a2, int 
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSnapToTarget::ActorGameCharacterSnapToTarget(v3, -1);
+    ActorGameCharacterSnapToTarget::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42819,7 +42819,7 @@ int ActorGameCharacterSnapToTarget::CreateInstance_eabc7a40(int a1, int a2, int 
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSnapToTarget::ActorGameCharacterSnapToTarget(v3, a1);
+    ActorGameCharacterSnapToTarget::Construct(v3, a1);
   }
   return v3;
 }
@@ -42845,7 +42845,7 @@ int ActorGameCharacterState::CreateInstance_eabc7c20(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterState::ActorGameCharacterState(v3, -1);
+    ActorGameCharacterState::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -42858,7 +42858,7 @@ int ActorGameCharacterState::CreateInstance_eabc7c20(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterState::ActorGameCharacterState(v3, a1);
+    ActorGameCharacterState::Construct(v3, a1);
   }
   return v3;
 }
@@ -43025,7 +43025,7 @@ int ActorGameCharacterToggleAggro::CreateInstance_eabc81c0(int a1, int a2, int a
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterToggleAggro::ActorGameCharacterToggleAggro(v3, -1);
+    ActorGameCharacterToggleAggro::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -43038,7 +43038,7 @@ int ActorGameCharacterToggleAggro::CreateInstance_eabc81c0(int a1, int a2, int a
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterToggleAggro::ActorGameCharacterToggleAggro(v3, a1);
+    ActorGameCharacterToggleAggro::Construct(v3, a1);
   }
   return v3;
 }
@@ -43055,7 +43055,7 @@ int ActorGameCharacterToggleFight::CreateInstance_eabc82b0(int a1, int a2, int a
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterToggleFight::ActorGameCharacterToggleFight(v3, -1);
+    ActorGameCharacterToggleFight::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -43068,7 +43068,7 @@ int ActorGameCharacterToggleFight::CreateInstance_eabc82b0(int a1, int a2, int a
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterToggleFight::ActorGameCharacterToggleFight(v3, a1);
+    ActorGameCharacterToggleFight::Construct(v3, a1);
   }
   return v3;
 }
@@ -43085,7 +43085,7 @@ int ActorGameCharacterToggleFlee::CreateInstance_eabc83a0(int a1, int a2, int a3
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterToggleFlee::ActorGameCharacterToggleFlee(v3, -1);
+    ActorGameCharacterToggleFlee::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -43098,7 +43098,7 @@ int ActorGameCharacterToggleFlee::CreateInstance_eabc83a0(int a1, int a2, int a3
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterToggleFlee::ActorGameCharacterToggleFlee(v3, a1);
+    ActorGameCharacterToggleFlee::Construct(v3, a1);
   }
   return v3;
 }
@@ -43145,7 +43145,7 @@ int ActorGameCharacterToggleScripted::CreateInstance_eabc8580(int a1, int a2, in
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterToggleScripted::ActorGameCharacterToggleScripted(v3, -1);
+    ActorGameCharacterToggleScripted::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -43158,7 +43158,7 @@ int ActorGameCharacterToggleScripted::CreateInstance_eabc8580(int a1, int a2, in
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterToggleScripted::ActorGameCharacterToggleScripted(v3, a1);
+    ActorGameCharacterToggleScripted::Construct(v3, a1);
   }
   return v3;
 }
@@ -43175,7 +43175,7 @@ int ActorGameCharacterToggleUseCover::CreateInstance_eabc8670(int a1, int a2, in
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterToggleUseCover::ActorGameCharacterToggleUseCover(v3, -1);
+    ActorGameCharacterToggleUseCover::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -43188,7 +43188,7 @@ int ActorGameCharacterToggleUseCover::CreateInstance_eabc8670(int a1, int a2, in
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterToggleUseCover::ActorGameCharacterToggleUseCover(v3, a1);
+    ActorGameCharacterToggleUseCover::Construct(v3, a1);
   }
   return v3;
 }
@@ -43235,7 +43235,7 @@ int ActorGameCharacterUseCover::CreateInstance_eabc8850(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterUseCover::ActorGameCharacterUseCover(v3, -1);
+    ActorGameCharacterUseCover::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -43248,7 +43248,7 @@ int ActorGameCharacterUseCover::CreateInstance_eabc8850(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterUseCover::ActorGameCharacterUseCover(v3, a1);
+    ActorGameCharacterUseCover::Construct(v3, a1);
   }
   return v3;
 }

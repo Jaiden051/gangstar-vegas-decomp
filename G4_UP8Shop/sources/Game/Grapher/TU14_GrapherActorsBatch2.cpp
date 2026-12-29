@@ -539,8 +539,7 @@ void ActorGameCharacterAssignObject::Destroy_ea84d0c0(grapher::ActorBase::Self *
 // ----------------------------------------------------------------------------
 void ActorGameCharacterAim::Destroy_ea84d0f0(grapher::ActorBase::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205D6A8);
-  grapher::ActorBase::Destroy(a1);
+  reinterpret_cast<ActorGameCharacterAim *>(a1)->ActorGameCharacterAim::~ActorGameCharacterAim();
 }
 
 // ----------------------------------------------------------------------------
