@@ -15,7 +15,7 @@ int ActorGameCharacterGoTo::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterGoTo::ActorGameCharacterGoTo(v3, -1);
+    ActorGameCharacterGoTo::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ int ActorGameCharacterGoTo::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterGoTo::ActorGameCharacterGoTo(v3, a1);
+    ActorGameCharacterGoTo::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ int ActorGameCharacterGoTo::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0xc66b80):
-int (**ActorGameCharacterGoTo::ActorGameCharacterGoTo(grapher::ActorBase::Self *a1, unsigned int a2))(int)
+int (**ActorGameCharacterGoTo::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
   ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
   *((uint32_t *)a1 + 13) = 0;

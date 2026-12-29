@@ -15,7 +15,7 @@ grapher::ActorBase::Self * ActorGameCharacterExitVehicle::CreateInstance(unsigne
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterExitVehicle::ActorGameCharacterExitVehicle(v3, 0xFFFFFFFF);
+    ActorGameCharacterExitVehicle::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ grapher::ActorBase::Self * ActorGameCharacterExitVehicle::CreateInstance(unsigne
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterExitVehicle::ActorGameCharacterExitVehicle(v3, a1);
+    ActorGameCharacterExitVehicle::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ grapher::ActorBase::Self * ActorGameCharacterExitVehicle::CreateInstance(unsigne
 
 
 // Constructor (0x855090):
-int (**ActorGameCharacterExitVehicle::ActorGameCharacterExitVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
+int (**ActorGameCharacterExitVehicle::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
 {
   grapher::ActorBase::Construct(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205DCA8);

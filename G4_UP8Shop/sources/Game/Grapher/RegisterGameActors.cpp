@@ -1167,7 +1167,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v287);
   if ( a2 != 0 )
   {
-    ActorGameCharacterCorrectCrash::ActorGameCharacterCorrectCrash((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterCorrectCrash::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterCorrectCrash::Destroy((grapher::ActorBase::Self *)v468);
   }
   v46 = grapher::ActorManager::GetInstance();
@@ -1200,7 +1200,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v290);
   if ( a2 != 0 )
   {
-    ActorGameCharacterDrive::ActorGameCharacterDrive((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterDrive::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterDrive::Destroy((grapher::ActorBase::Self *)v468);
   }
   v49 = grapher::ActorManager::GetInstance();
@@ -1211,7 +1211,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v291);
   if ( a2 != 0 )
   {
-    ActorGameCharacterDrivingManeuver::ActorGameCharacterDrivingManeuver((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterDrivingManeuver::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterDrivingManeuver::Destroy((grapher::ActorBase::Self *)v468);
   }
   v50 = grapher::ActorManager::GetInstance();
@@ -1222,7 +1222,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v292);
   if ( a2 != 0 )
   {
-    ActorGameCharacterEjectVehicle::ActorGameCharacterEjectVehicle((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterEjectVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterEjectVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
   v51 = grapher::ActorManager::GetInstance();
@@ -1233,7 +1233,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v293);
   if ( a2 != 0 )
   {
-    ActorGameCharacterEnterVehicle::ActorGameCharacterEnterVehicle((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterEnterVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterEnterVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
   v52 = grapher::ActorManager::GetInstance();
@@ -1255,7 +1255,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v295);
   if ( a2 != 0 )
   {
-    ActorGameCharacterExitVehicle::ActorGameCharacterExitVehicle((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterExitVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterExitVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
   v54 = grapher::ActorManager::GetInstance();
@@ -1277,7 +1277,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v297);
   if ( a2 != 0 )
   {
-    ActorGameCharacterFollow::ActorGameCharacterFollow(v468, -1);
+    ActorGameCharacterFollow::Construct(v468, -1);
     ActorGameCharacterFollow::Destroy(v468);
   }
   v56 = grapher::ActorManager::GetInstance();
@@ -1288,7 +1288,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v298);
   if ( a2 != 0 )
   {
-    ActorGameCharacterGetIn::ActorGameCharacterGetIn(v468, -1);
+    ActorGameCharacterGetIn::Construct(v468, -1);
     ActorGameCharacterGetIn::Destroy(v468);
   }
   v57 = grapher::ActorManager::GetInstance();
@@ -1299,7 +1299,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v299);
   if ( a2 != 0 )
   {
-    ActorGameCharacterGetOut::ActorGameCharacterGetOut(v468, -1);
+    ActorGameCharacterGetOut::Construct(v468, -1);
     ActorGameCharacterGetOut::Destroy(v468);
   }
   v58 = grapher::ActorManager::GetInstance();
@@ -1321,7 +1321,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v301);
   if ( a2 != 0 )
   {
-    ActorGameCharacterGoTo::ActorGameCharacterGoTo(v468, -1);
+    ActorGameCharacterGoTo::Construct(v468, -1);
     ActorGameCharacterGoTo::Destroy(v468);
   }
   v60 = grapher::ActorManager::GetInstance();
@@ -1343,7 +1343,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v303);
   if ( a2 != 0 )
   {
-    ActorGameCharacterLaunchCharacter::ActorGameCharacterLaunchCharacter((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterLaunchCharacter::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterLaunchCharacter::Destroy((grapher::ActorBase::Self *)v468);
   }
   v62 = grapher::ActorManager::GetInstance();
@@ -1354,7 +1354,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v304);
   if ( a2 != 0 )
   {
-    ActorGameCharacterLockWantedLevel::ActorGameCharacterLockWantedLevel(v468, -1);
+    ActorGameCharacterLockWantedLevel::Construct(v468, -1);
     ActorGameCharacterLockWantedLevel::Destroy(v468);
   }
   v63 = grapher::ActorManager::GetInstance();
@@ -1387,7 +1387,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v307);
   if ( a2 != 0 )
   {
-    ActorGameCharacterMove::ActorGameCharacterMove(v468, -1);
+    ActorGameCharacterMove::Construct(v468, -1);
     ActorGameCharacterMove::Destroy(v468);
   }
   v66 = grapher::ActorManager::GetInstance();
@@ -1398,7 +1398,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v308);
   if ( a2 != 0 )
   {
-    ActorGameCharacterParachute::ActorGameCharacterParachute((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterParachute::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterParachute::Destroy((grapher::ActorBase::Self *)v468);
   }
   v67 = grapher::ActorManager::GetInstance();
@@ -1409,7 +1409,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v309);
   if ( a2 != 0 )
   {
-    ActorGameCharacterPickUpVehicle::ActorGameCharacterPickUpVehicle((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterPickUpVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterPickUpVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
   v68 = grapher::ActorManager::GetInstance();
@@ -1442,7 +1442,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v312);
   if ( a2 != 0 )
   {
-    ActorGameCharacterPushOutOfVehicle::ActorGameCharacterPushOutOfVehicle(v468, -1);
+    ActorGameCharacterPushOutOfVehicle::Construct(v468, -1);
     ActorGameCharacterPushOutOfVehicle::Destroy(v468);
   }
   v71 = grapher::ActorManager::GetInstance();
@@ -1486,7 +1486,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v316);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSetDriveBehaviour::ActorGameCharacterSetDriveBehaviour(v468, -1);
+    ActorGameCharacterSetDriveBehaviour::Construct(v468, -1);
     ActorGameCharacterSetDriveBehaviour::Destroy(v468);
   }
   v75 = grapher::ActorManager::GetInstance();
@@ -1508,7 +1508,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v318);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSetInVehicle::ActorGameCharacterSetInVehicle(v468, -1);
+    ActorGameCharacterSetInVehicle::Construct(v468, -1);
     ActorGameCharacterSetInVehicle::Destroy(v468);
   }
   v77 = grapher::ActorManager::GetInstance();
@@ -1552,7 +1552,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v322);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSetPath::ActorGameCharacterSetPath(v468, -1);
+    ActorGameCharacterSetPath::Construct(v468, -1);
     ActorGameCharacterSetPath::Destroy(v468);
   }
   v81 = grapher::ActorManager::GetInstance();
@@ -1563,7 +1563,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v323);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSetPathDestination::ActorGameCharacterSetPathDestination(v468, -1);
+    ActorGameCharacterSetPathDestination::Construct(v468, -1);
     ActorGameCharacterSetPathDestination::Destroy(v468);
   }
   v82 = grapher::ActorManager::GetInstance();
@@ -1574,7 +1574,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v324);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSetRandomDestination::ActorGameCharacterSetRandomDestination(v468, -1);
+    ActorGameCharacterSetRandomDestination::Construct(v468, -1);
     ActorGameCharacterSetRandomDestination::Destroy(v468);
   }
   v83 = grapher::ActorManager::GetInstance();
@@ -1640,7 +1640,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v330);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSteerTowardDeepWater::ActorGameCharacterSteerTowardDeepWater(v468, -1);
+    ActorGameCharacterSteerTowardDeepWater::Construct(v468, -1);
     ActorGameCharacterSteerTowardDeepWater::Destroy(v468);
   }
   v89 = grapher::ActorManager::GetInstance();
@@ -1651,7 +1651,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v331);
   if ( a2 != 0 )
   {
-    ActorGameCharacterStopForObject::ActorGameCharacterStopForObject(v468, -1);
+    ActorGameCharacterStopForObject::Construct(v468, -1);
     ActorGameCharacterStopForObject::Destroy(v468);
   }
   v90 = grapher::ActorManager::GetInstance();
@@ -1662,7 +1662,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v332);
   if ( a2 != 0 )
   {
-    ActorGameCharacterSwitchJetpackMode::ActorGameCharacterSwitchJetpackMode((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCharacterSwitchJetpackMode::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterSwitchJetpackMode::Destroy((grapher::ActorBase::Self *)v468);
   }
   v91 = grapher::ActorManager::GetInstance();
@@ -1673,7 +1673,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v333);
   if ( a2 != 0 )
   {
-    ActorGameCharacterThrownOutVehicle::ActorGameCharacterThrownOutVehicle(v468, -1);
+    ActorGameCharacterThrownOutVehicle::Construct(v468, -1);
     ActorGameCharacterThrownOutVehicle::Destroy(v468);
   }
   v92 = grapher::ActorManager::GetInstance();
@@ -1684,7 +1684,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v334);
   if ( a2 != 0 )
   {
-    ActorGameCharacterThrowOutOfVehicle::ActorGameCharacterThrowOutOfVehicle(v468, -1);
+    ActorGameCharacterThrowOutOfVehicle::Construct(v468, -1);
     ActorGameCharacterThrowOutOfVehicle::Destroy(v468);
   }
   v93 = grapher::ActorManager::GetInstance();
@@ -1728,7 +1728,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v338);
   if ( a2 != 0 )
   {
-    ActorGameCharacterToggleRubberBanding::ActorGameCharacterToggleRubberBanding(v468, -1);
+    ActorGameCharacterToggleRubberBanding::Construct(v468, -1);
     ActorGameCharacterToggleRubberBanding::Destroy(v468);
   }
   v97 = grapher::ActorManager::GetInstance();
@@ -1761,7 +1761,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v341);
   if ( a2 != 0 )
   {
-    ActorGameCharacterTurnToward::ActorGameCharacterTurnToward(v468, -1);
+    ActorGameCharacterTurnToward::Construct(v468, -1);
     ActorGameCharacterTurnToward::Destroy(v468);
   }
   v100 = grapher::ActorManager::GetInstance();
@@ -1783,7 +1783,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v343);
   if ( a2 != 0 )
   {
-    ActorGameCharacterVehicleDoor::ActorGameCharacterVehicleDoor(v468, -1);
+    ActorGameCharacterVehicleDoor::Construct(v468, -1);
     ActorGameCharacterVehicleDoor::Destroy(v468);
   }
   v102 = grapher::ActorManager::GetInstance();
@@ -1794,7 +1794,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v344);
   if ( a2 != 0 )
   {
-    ActorGameCharacterWantedLevel::ActorGameCharacterWantedLevel(v468, -1);
+    ActorGameCharacterWantedLevel::Construct(v468, -1);
     ActorGameCharacterWantedLevel::Destroy(v468);
   }
   v103 = grapher::ActorManager::GetInstance();
@@ -2691,7 +2691,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v425);
   if ( a2 != 0 )
   {
-    ActorGamePhysicsExplosion::ActorGamePhysicsExplosion(v468, -1);
+    ActorGamePhysicsExplosion::Construct(v468, -1);
     ActorGamePhysicsExplosion::Destroy(v468);
   }
   v184 = grapher::ActorManager::GetInstance();
@@ -2835,7 +2835,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v438);
   if ( a2 != 0 )
   {
-    ActorGameTrackVehicleSold::ActorGameTrackVehicleSold(v468, -1);
+    ActorGameTrackVehicleSold::Construct(v468, -1);
     ActorGameTrackVehicleSold::Destroy(v468);
   }
   v197 = grapher::ActorManager::GetInstance();
@@ -2846,7 +2846,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v439);
   if ( a2 != 0 )
   {
-    ActorGameVehicleDestroy::ActorGameVehicleDestroy(v468, -1);
+    ActorGameVehicleDestroy::Construct(v468, -1);
     ActorGameVehicleDestroy::Destroy(v468);
   }
   v198 = grapher::ActorManager::GetInstance();
@@ -2857,7 +2857,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v440);
   if ( a2 != 0 )
   {
-    ActorGameVehicleLockDoors::ActorGameVehicleLockDoors(v468, -1);
+    ActorGameVehicleLockDoors::Construct(v468, -1);
     ActorGameVehicleLockDoors::Destroy(v468);
   }
   v199 = grapher::ActorManager::GetInstance();
@@ -2868,7 +2868,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v441);
   if ( a2 != 0 )
   {
-    ActorGameVehicleSetSpeed::ActorGameVehicleSetSpeed(v468, -1);
+    ActorGameVehicleSetSpeed::Construct(v468, -1);
     ActorGameVehicleSetSpeed::Destroy(v468);
   }
   v200 = grapher::ActorManager::GetInstance();
@@ -2879,7 +2879,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v442);
   if ( a2 != 0 )
   {
-    ActorGameVehicleToggleRadio::ActorGameVehicleToggleRadio(v468, -1);
+    ActorGameVehicleToggleRadio::Construct(v468, -1);
     ActorGameVehicleToggleRadio::Destroy(v468);
   }
   v201 = grapher::ActorManager::GetInstance();

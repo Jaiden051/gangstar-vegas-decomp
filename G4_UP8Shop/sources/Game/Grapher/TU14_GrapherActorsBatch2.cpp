@@ -479,8 +479,7 @@ void ActorGameCharacterCover::Destroy_ea84cfa0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void ActorGameCharacterCorrectCrash::Destroy_ea84cfd0(grapher::ActorBase::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205D6A8);
-  grapher::ActorBase::Destroy(a1);
+  reinterpret_cast<ActorGameCharacterCorrectCrash *>(a1)->ActorGameCharacterCorrectCrash::~ActorGameCharacterCorrectCrash();
 }
 
 // ----------------------------------------------------------------------------

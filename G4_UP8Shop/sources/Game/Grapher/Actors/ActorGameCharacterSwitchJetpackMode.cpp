@@ -16,7 +16,7 @@ grapher::ActorBase::Self * ActorGameCharacterSwitchJetpackMode::CreateInstance(u
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterSwitchJetpackMode::ActorGameCharacterSwitchJetpackMode(v3, 0xFFFFFFFF);
+    ActorGameCharacterSwitchJetpackMode::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -29,7 +29,7 @@ grapher::ActorBase::Self * ActorGameCharacterSwitchJetpackMode::CreateInstance(u
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterSwitchJetpackMode::ActorGameCharacterSwitchJetpackMode(v3, a1);
+    ActorGameCharacterSwitchJetpackMode::Construct(v3, a1);
   }
   return v3;
 }
@@ -37,7 +37,7 @@ grapher::ActorBase::Self * ActorGameCharacterSwitchJetpackMode::CreateInstance(u
 
 
 // Constructor (0x854cc0):
-int (**ActorGameCharacterSwitchJetpackMode::ActorGameCharacterSwitchJetpackMode(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
+int (**ActorGameCharacterSwitchJetpackMode::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
 {
   grapher::ActorBase::Construct(a1, a2);
   *((uint8_t *)a1 + 52) = 0;

@@ -3,6 +3,7 @@
 #include "GrapherLegacyDecls.h"
 #include "Game/Grapher/ActorGameBase.h"
 #include "Game/Grapher/GameCharacterCombatActors.h"
+#include "Game/Grapher/GameVehicleAndNavActors.h"
 namespace ActorAddFloat {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorAddFloat
@@ -57,96 +58,6 @@ namespace ActorEnd {
 namespace ActorGameCameraPreset {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameCameraPreset
-namespace ActorGameCharacterCorrectCrash {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterCorrectCrash
-namespace ActorGameCharacterDrive {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterDrive
-namespace ActorGameCharacterDrivingManeuver {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterDrivingManeuver
-namespace ActorGameCharacterEjectVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterEjectVehicle
-namespace ActorGameCharacterEnterVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterEnterVehicle
-namespace ActorGameCharacterExitVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterExitVehicle
-namespace ActorGameCharacterFollow {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterFollow
-namespace ActorGameCharacterGetIn {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGetIn
-namespace ActorGameCharacterGetOut {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGetOut
-namespace ActorGameCharacterGoTo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGoTo
-namespace ActorGameCharacterLaunchCharacter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterLaunchCharacter
-namespace ActorGameCharacterLockWantedLevel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterLockWantedLevel
-namespace ActorGameCharacterMove {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterMove
-namespace ActorGameCharacterParachute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterParachute
-namespace ActorGameCharacterPickUpVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterPickUpVehicle
-namespace ActorGameCharacterPushOutOfVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterPushOutOfVehicle
-namespace ActorGameCharacterSetDriveBehaviour {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetDriveBehaviour
-namespace ActorGameCharacterSetInVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetInVehicle
-namespace ActorGameCharacterSetPath {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetPath
-namespace ActorGameCharacterSetPathDestination {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetPathDestination
-namespace ActorGameCharacterSetRandomDestination {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetRandomDestination
-namespace ActorGameCharacterSteerTowardDeepWater {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSteerTowardDeepWater
-namespace ActorGameCharacterStopForObject {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterStopForObject
-namespace ActorGameCharacterSwitchJetpackMode {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSwitchJetpackMode
-namespace ActorGameCharacterThrowOutOfVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterThrowOutOfVehicle
-namespace ActorGameCharacterThrownOutVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterThrownOutVehicle
-namespace ActorGameCharacterToggleRubberBanding {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleRubberBanding
-namespace ActorGameCharacterTurnToward {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterTurnToward
-namespace ActorGameCharacterVehicleDoor {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterVehicleDoor
-namespace ActorGameCharacterWantedLevel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterWantedLevel
 namespace ActorGameCinematicDialog {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameCinematicDialog
@@ -366,9 +277,6 @@ namespace ActorGameObjectToggleTargetable {
 namespace ActorGameObjectValue {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameObjectValue
-namespace ActorGamePhysicsExplosion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePhysicsExplosion
 namespace ActorGamePlayerEquipGear {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGamePlayerEquipGear
@@ -423,21 +331,6 @@ namespace ActorGameStatCounters {
 namespace ActorGameTimer {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameTimer
-namespace ActorGameTrackVehicleSold {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameTrackVehicleSold
-namespace ActorGameVehicleDestroy {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleDestroy
-namespace ActorGameVehicleLockDoors {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleLockDoors
-namespace ActorGameVehicleSetSpeed {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleSetSpeed
-namespace ActorGameVehicleToggleRadio {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleToggleRadio
 namespace ActorGameWorldChangeLocation {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameWorldChangeLocation
@@ -560,66 +453,6 @@ namespace ActorEnd {
 } // namespace ActorEnd
 namespace ActorGameCameraPreset {
 } // namespace ActorGameCameraPreset
-namespace ActorGameCharacterCorrectCrash {
-} // namespace ActorGameCharacterCorrectCrash
-namespace ActorGameCharacterDrive {
-} // namespace ActorGameCharacterDrive
-namespace ActorGameCharacterDrivingManeuver {
-} // namespace ActorGameCharacterDrivingManeuver
-namespace ActorGameCharacterEjectVehicle {
-} // namespace ActorGameCharacterEjectVehicle
-namespace ActorGameCharacterEnterVehicle {
-} // namespace ActorGameCharacterEnterVehicle
-namespace ActorGameCharacterExitVehicle {
-} // namespace ActorGameCharacterExitVehicle
-namespace ActorGameCharacterFollow {
-} // namespace ActorGameCharacterFollow
-namespace ActorGameCharacterGetIn {
-} // namespace ActorGameCharacterGetIn
-namespace ActorGameCharacterGetOut {
-} // namespace ActorGameCharacterGetOut
-namespace ActorGameCharacterGoTo {
-} // namespace ActorGameCharacterGoTo
-namespace ActorGameCharacterLaunchCharacter {
-} // namespace ActorGameCharacterLaunchCharacter
-namespace ActorGameCharacterLockWantedLevel {
-} // namespace ActorGameCharacterLockWantedLevel
-namespace ActorGameCharacterMove {
-} // namespace ActorGameCharacterMove
-namespace ActorGameCharacterParachute {
-} // namespace ActorGameCharacterParachute
-namespace ActorGameCharacterPickUpVehicle {
-} // namespace ActorGameCharacterPickUpVehicle
-namespace ActorGameCharacterPushOutOfVehicle {
-} // namespace ActorGameCharacterPushOutOfVehicle
-namespace ActorGameCharacterSetDriveBehaviour {
-} // namespace ActorGameCharacterSetDriveBehaviour
-namespace ActorGameCharacterSetInVehicle {
-} // namespace ActorGameCharacterSetInVehicle
-namespace ActorGameCharacterSetPath {
-} // namespace ActorGameCharacterSetPath
-namespace ActorGameCharacterSetPathDestination {
-} // namespace ActorGameCharacterSetPathDestination
-namespace ActorGameCharacterSetRandomDestination {
-} // namespace ActorGameCharacterSetRandomDestination
-namespace ActorGameCharacterSteerTowardDeepWater {
-} // namespace ActorGameCharacterSteerTowardDeepWater
-namespace ActorGameCharacterStopForObject {
-} // namespace ActorGameCharacterStopForObject
-namespace ActorGameCharacterSwitchJetpackMode {
-} // namespace ActorGameCharacterSwitchJetpackMode
-namespace ActorGameCharacterThrowOutOfVehicle {
-} // namespace ActorGameCharacterThrowOutOfVehicle
-namespace ActorGameCharacterThrownOutVehicle {
-} // namespace ActorGameCharacterThrownOutVehicle
-namespace ActorGameCharacterToggleRubberBanding {
-} // namespace ActorGameCharacterToggleRubberBanding
-namespace ActorGameCharacterTurnToward {
-} // namespace ActorGameCharacterTurnToward
-namespace ActorGameCharacterVehicleDoor {
-} // namespace ActorGameCharacterVehicleDoor
-namespace ActorGameCharacterWantedLevel {
-} // namespace ActorGameCharacterWantedLevel
 namespace ActorGameCinematicDialog {
 } // namespace ActorGameCinematicDialog
 namespace ActorGameCinematicFadeIn {
@@ -790,10 +623,6 @@ namespace ActorGameObjectValue {
   int CreateInstance_eabccf90(int a1, int a2, int a3);
   void Destroy_eac2acf0(grapher::ActorBase::Self *a1);
 } // namespace ActorGameObjectValue
-namespace ActorGamePhysicsExplosion {
-  int Destroy_ea81edf0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd080(int a1, int a2, int a3);
-} // namespace ActorGamePhysicsExplosion
 namespace ActorGamePlayerEquipGear {
   int Destroy_ea81edc0(grapher::ActorBase::Self *a1);
   int CreateInstance_eabcd170(int a1, int a2, int a3);
@@ -864,26 +693,6 @@ namespace ActorGameTimer {
   void Destroy_eac3f200(grapher::ActorBase::Self *a1);
   int Construct_eac4feb0(int a1, unsigned int a2);
 } // namespace ActorGameTimer
-namespace ActorGameTrackVehicleSold {
-  int Destroy_ea81ebb0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdbc0(int a1, int a2, int a3);
-} // namespace ActorGameTrackVehicleSold
-namespace ActorGameVehicleDestroy {
-  int Destroy_ea81eb80(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdcb0(int a1, int a2, int a3);
-} // namespace ActorGameVehicleDestroy
-namespace ActorGameVehicleLockDoors {
-  int Destroy_ea81eb50(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdda0(int a1, int a2, int a3);
-} // namespace ActorGameVehicleLockDoors
-namespace ActorGameVehicleSetSpeed {
-  int Destroy_ea81eb20(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcde90(int a1, int a2, int a3);
-} // namespace ActorGameVehicleSetSpeed
-namespace ActorGameVehicleToggleRadio {
-  int Destroy_ea81eaf0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdf80(int a1, int a2, int a3);
-} // namespace ActorGameVehicleToggleRadio
 namespace ActorGameWorldChangeLocation {
   int Destroy_ea81ea60(grapher::ActorBase::Self *a1);
   int CreateInstance_eabce250(int a1, int a2, int a3);
@@ -1042,156 +851,6 @@ namespace ActorGameCameraPreset {
   grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
   void Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameCameraPreset
-namespace ActorGameCharacterCorrectCrash {
-  int (**ActorGameCharacterCorrectCrash(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterCorrectCrash
-namespace ActorGameCharacterDrive {
-  int (**ActorGameCharacterDrive(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterDrive
-namespace ActorGameCharacterDrivingManeuver {
-  int (**ActorGameCharacterDrivingManeuver(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterDrivingManeuver
-namespace ActorGameCharacterEjectVehicle {
-  int (**ActorGameCharacterEjectVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterEjectVehicle
-namespace ActorGameCharacterEnterVehicle {
-  int (**ActorGameCharacterEnterVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterEnterVehicle
-namespace ActorGameCharacterExitVehicle {
-  int (**ActorGameCharacterExitVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterExitVehicle
-namespace ActorGameCharacterFollow {
-  int (**ActorGameCharacterFollow(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterFollow
-namespace ActorGameCharacterGetIn {
-  int (**ActorGameCharacterGetIn(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGetIn
-namespace ActorGameCharacterGetOut {
-  int (**ActorGameCharacterGetOut(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGetOut
-namespace ActorGameCharacterGoTo {
-  int (**ActorGameCharacterGoTo(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGoTo
-namespace ActorGameCharacterLaunchCharacter {
-  int (**ActorGameCharacterLaunchCharacter(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterLaunchCharacter
-namespace ActorGameCharacterLockWantedLevel {
-  int (**ActorGameCharacterLockWantedLevel(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterLockWantedLevel
-namespace ActorGameCharacterMove {
-  int (**ActorGameCharacterMove(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterMove
-namespace ActorGameCharacterParachute {
-  int (**ActorGameCharacterParachute(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterParachute
-namespace ActorGameCharacterPickUpVehicle {
-  int (**ActorGameCharacterPickUpVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterPickUpVehicle
-namespace ActorGameCharacterPushOutOfVehicle {
-  int (**ActorGameCharacterPushOutOfVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterPushOutOfVehicle
-namespace ActorGameCharacterSetDriveBehaviour {
-  int (**ActorGameCharacterSetDriveBehaviour(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetDriveBehaviour
-namespace ActorGameCharacterSetInVehicle {
-  int (**ActorGameCharacterSetInVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetInVehicle
-namespace ActorGameCharacterSetPath {
-  int (**ActorGameCharacterSetPath(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetPath
-namespace ActorGameCharacterSetPathDestination {
-  int (**ActorGameCharacterSetPathDestination(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetPathDestination
-namespace ActorGameCharacterSetRandomDestination {
-  int (**ActorGameCharacterSetRandomDestination(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetRandomDestination
-namespace ActorGameCharacterSteerTowardDeepWater {
-  int (**ActorGameCharacterSteerTowardDeepWater(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSteerTowardDeepWater
-namespace ActorGameCharacterStopForObject {
-  int (**ActorGameCharacterStopForObject(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterStopForObject
-namespace ActorGameCharacterSwitchJetpackMode {
-  int (**ActorGameCharacterSwitchJetpackMode(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSwitchJetpackMode
-namespace ActorGameCharacterThrowOutOfVehicle {
-  int (**ActorGameCharacterThrowOutOfVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterThrowOutOfVehicle
-namespace ActorGameCharacterThrownOutVehicle {
-  int (**ActorGameCharacterThrownOutVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterThrownOutVehicle
-namespace ActorGameCharacterToggleRubberBanding {
-  int (**ActorGameCharacterToggleRubberBanding(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleRubberBanding
-namespace ActorGameCharacterTurnToward {
-  int (**ActorGameCharacterTurnToward(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterTurnToward
-namespace ActorGameCharacterVehicleDoor {
-  int (**ActorGameCharacterVehicleDoor(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterVehicleDoor
-namespace ActorGameCharacterWantedLevel {
-  int (**ActorGameCharacterWantedLevel(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterWantedLevel
 namespace ActorGameCinematicDialog {
   int (**ActorGameCinematicDialog(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1549,11 +1208,6 @@ namespace ActorGameObjectValue {
   int CreateInstance(int a1, int a2, int a3);
   void Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameObjectValue
-namespace ActorGamePhysicsExplosion {
-  int (**ActorGamePhysicsExplosion(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePhysicsExplosion
 namespace ActorGamePlayerEquipGear {
   int (**ActorGamePlayerEquipGear(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1639,31 +1293,6 @@ namespace ActorGameTimer {
   int Construct(int a1, unsigned int a2);
   void Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameTimer
-namespace ActorGameTrackVehicleSold {
-  int (**ActorGameTrackVehicleSold(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameTrackVehicleSold
-namespace ActorGameVehicleDestroy {
-  int (**ActorGameVehicleDestroy(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleDestroy
-namespace ActorGameVehicleLockDoors {
-  int (**ActorGameVehicleLockDoors(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleLockDoors
-namespace ActorGameVehicleSetSpeed {
-  int (**ActorGameVehicleSetSpeed(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleSetSpeed
-namespace ActorGameVehicleToggleRadio {
-  int (**ActorGameVehicleToggleRadio(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleToggleRadio
 namespace ActorGameWorldChangeLocation {
   int (**ActorGameWorldChangeLocation(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1764,18 +1393,6 @@ namespace ActorTimer {
 namespace ActorTrigger {
   grapher::ActorTrigger::Self * CreateInstance(unsigned int a1, int a2, int a3);
 } // namespace ActorTrigger
-namespace ActorGameCharacterTurnToward {
-  int Destroy_ea838c50(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8760(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterVehicleDoor {
-  int Destroy_ea838bf0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8940(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterWantedLevel {
-  int Destroy_ea838bc0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8a30(int a1, int a2, int a3);
-}
 namespace ActorGameCinematicDialog {
   int Destroy_ea838b60(grapher::ActorBase::Self *a1);
   int CreateInstance_eabc8d00(int a1, int a2, int a3);
@@ -2091,174 +1708,6 @@ namespace ActorGameCameraPreset {
   void Destroy_ea84d210(grapher::ActorBase::Self *a1);
   grapher::ActorBase::Self * CreateInstance_eabc4e30(unsigned int a1, int a2, int a3);
 }
-namespace ActorGameCharacterCorrectCrash {
-  void Destroy_ea84cfd0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc54c0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterDrive {
-  void Destroy_ea84cf70(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5790(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterDrivingManeuver {
-  void Destroy_ea84cf40(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5880(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterEjectVehicle {
-  void Destroy_ea84cf10(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5970(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterEnterVehicle {
-  void Destroy_ea84ce40(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5a60(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterExitVehicle {
-  void Destroy_ea84ceb0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5c40(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterFollow {
-  int CreateInstance_eabc5e20(int a1, int a2, int a3);
-  void Destroy_eac5afd0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGetIn {
-  int CreateInstance_eabc5f10(int a1, int a2, int a3);
-  void Destroy_eac5af70(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGetOut {
-  int CreateInstance_eabc6000(int a1, int a2, int a3);
-  void Destroy_eac5af40(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGoTo {
-  int CreateInstance_eabc61e0(int a1, int a2, int a3);
-  void Destroy_eac66c80(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterLaunchCharacter {
-  void Destroy_ea84d1e0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc63c0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterLockWantedLevel {
-  int CreateInstance_eabc64b0(int a1, int a2, int a3);
-  void Destroy_eac5aeb0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterMove {
-  int CreateInstance_eabc6780(int a1, int a2, int a3);
-  void Destroy_eac5ae20(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterParachute {
-  void Destroy_ea84d1b0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc6870(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterPickUpVehicle {
-  void Destroy_ea84d180(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc6960(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterPushOutOfVehicle {
-  int CreateInstance_eabc6c30(int a1, int a2, int a3);
-  void Destroy_eac5ad90(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetDriveBehaviour {
-  int CreateInstance_eabc6ff0(int a1, int a2, int a3);
-  void Destroy_eac5acd0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetInVehicle {
-  int CreateInstance_eabc71d0(int a1, int a2, int a3);
-  void Destroy_eac5ac70(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetPath {
-  int CreateInstance_eabc7590(int a1, int a2, int a3);
-  void Destroy_eac66bd0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetPathDestination {
-  int CreateInstance_eabc7680(int a1, int a2, int a3);
-  void Destroy_eac5abb0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetRandomDestination {
-  int CreateInstance_eabc7770(int a1, int a2, int a3);
-  void Destroy_eac5ab80(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSteerTowardDeepWater {
-  int Destroy_ea838e30(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7d10(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterStopForObject {
-  int Destroy_ea838e00(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7e00(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterSwitchJetpackMode {
-  void Destroy_ea84d150(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc7ef0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterThrowOutOfVehicle {
-  int Destroy_ea838da0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc80d0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterThrownOutVehicle {
-  int Destroy_ea838dd0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7fe0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  int Destroy_ea838ce0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8490(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterFollow {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterFollow(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterFollow::ActorGameCharacterFollow(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGoTo {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGoTo(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGoTo::ActorGameCharacterGoTo(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGetOut {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGetOut(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGetOut::ActorGameCharacterGetOut(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGetIn {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGetIn(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGetIn::ActorGameCharacterGetIn(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterLockWantedLevel {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterLockWantedLevel(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterLockWantedLevel::ActorGameCharacterLockWantedLevel(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterMove {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterMove(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterMove::ActorGameCharacterMove(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterPushOutOfVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterPushOutOfVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterPushOutOfVehicle::ActorGameCharacterPushOutOfVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetDriveBehaviour {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetDriveBehaviour(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetDriveBehaviour::ActorGameCharacterSetDriveBehaviour(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetInVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetInVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetInVehicle::ActorGameCharacterSetInVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetPathDestination {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetPathDestination(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetPathDestination::ActorGameCharacterSetPathDestination(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetPath {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetPath(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetPath::ActorGameCharacterSetPath(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetRandomDestination {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetRandomDestination(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetRandomDestination::ActorGameCharacterSetRandomDestination(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSteerTowardDeepWater {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSteerTowardDeepWater(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSteerTowardDeepWater::ActorGameCharacterSteerTowardDeepWater(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterStopForObject {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterStopForObject(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterStopForObject::ActorGameCharacterStopForObject(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterThrowOutOfVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterThrowOutOfVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterThrowOutOfVehicle::ActorGameCharacterThrowOutOfVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterThrownOutVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterThrownOutVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterThrownOutVehicle::ActorGameCharacterThrownOutVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleRubberBanding(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleRubberBanding::ActorGameCharacterToggleRubberBanding(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterTurnToward {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterTurnToward(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterTurnToward::ActorGameCharacterTurnToward(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterWantedLevel {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterWantedLevel(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterWantedLevel::ActorGameCharacterWantedLevel(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterVehicleDoor {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterVehicleDoor(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterVehicleDoor::ActorGameCharacterVehicleDoor(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGameCinematicDialog {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicDialog(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicDialog::ActorGameCinematicDialog(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
@@ -2403,9 +1852,6 @@ namespace ActorGameObjectToggleTargetable {
 namespace ActorGameObjectValue {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectValue(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectValue::ActorGameObjectValue(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGamePhysicsExplosion {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePhysicsExplosion(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePhysicsExplosion::ActorGamePhysicsExplosion(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGamePlayerGiveCurrency {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerGiveCurrency(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerGiveCurrency::ActorGamePlayerGiveCurrency(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
@@ -2442,26 +1888,11 @@ namespace ActorGameSoundOneLiners {
 namespace ActorGameStatCounters {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStatCounters(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStatCounters::ActorGameStatCounters(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameTrackVehicleSold {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameTrackVehicleSold(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameTrackVehicleSold::ActorGameTrackVehicleSold(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGameScriptExec {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameScriptExec(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptExec::ActorGameScriptExec(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace ActorGameStartModule {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStartModule(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStartModule::ActorGameStartModule(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleDestroy {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleDestroy(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleDestroy::ActorGameVehicleDestroy(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleLockDoors {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleLockDoors(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleLockDoors::ActorGameVehicleLockDoors(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleSetSpeed {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleSetSpeed(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleSetSpeed::ActorGameVehicleSetSpeed(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleToggleRadio {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleToggleRadio(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleToggleRadio::ActorGameVehicleToggleRadio(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace ActorGameWorldCoverEligible {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldCoverEligible(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldCoverEligible::ActorGameWorldCoverEligible(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
@@ -2487,9 +1918,6 @@ namespace ActorGameWorldTimeFormat {
 namespace ActorGameWorldTimeScale {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldTimeScale(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldTimeScale::ActorGameWorldTimeScale(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameCharacterToggleRubberBanding {
-  template <typename A1, typename A2> inline int Destroy_ea838ce0(A1 a1, A2) { return ActorGameCharacterToggleRubberBanding::Destroy_ea838ce0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace ActorGameConditionStolen {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance_eabc9cf0(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance_eabc9cf0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
@@ -2507,66 +1935,6 @@ namespace ActorGameEventOnKill {
 }
 namespace ActorGameEventOnPickUp {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventOnPickUp::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterFollow {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterFollow::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGetIn {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGetIn::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGetOut {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGetOut::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGoTo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGoTo::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterLockWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterLockWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterMove {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterMove::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterPushOutOfVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterPushOutOfVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetDriveBehaviour {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetDriveBehaviour::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetInVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetInVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetPath {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetPath::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetPathDestination {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetPathDestination::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetRandomDestination {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetRandomDestination::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSteerTowardDeepWater {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterSteerTowardDeepWater::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterStopForObject {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterStopForObject::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterThrowOutOfVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterThrowOutOfVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterThrownOutVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterThrownOutVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleRubberBanding::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterTurnToward {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterTurnToward::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterVehicleDoor {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterVehicleDoor::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
 namespace ActorGameCinematicDialog {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicDialog::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
@@ -2787,9 +2155,6 @@ namespace ActorGameObjectToggleTargetable {
 namespace ActorGameObjectValue {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectValue::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
-namespace ActorGamePhysicsExplosion {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePhysicsExplosion::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace ActorGamePlayerEquipGear {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerEquipGear::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
@@ -2835,21 +2200,6 @@ namespace ActorGameStatCounters {
 namespace ActorGameTimer {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameTimer::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameTimer::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameTrackVehicleSold {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameTrackVehicleSold::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleDestroy {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleDestroy::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleLockDoors {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleLockDoors::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleSetSpeed {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleSetSpeed::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleToggleRadio {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleToggleRadio::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
 namespace ActorGameWorldChangeLocation {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldChangeLocation::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }

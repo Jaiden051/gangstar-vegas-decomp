@@ -15,7 +15,7 @@ grapher::ActorBase::Self * ActorGameCharacterDrivingManeuver::CreateInstance(uns
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCharacterDrivingManeuver::ActorGameCharacterDrivingManeuver(v3, 0xFFFFFFFF);
+    ActorGameCharacterDrivingManeuver::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ grapher::ActorBase::Self * ActorGameCharacterDrivingManeuver::CreateInstance(uns
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCharacterDrivingManeuver::ActorGameCharacterDrivingManeuver(v3, a1);
+    ActorGameCharacterDrivingManeuver::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ grapher::ActorBase::Self * ActorGameCharacterDrivingManeuver::CreateInstance(uns
 
 
 // Constructor (0x854f90):
-int (**ActorGameCharacterDrivingManeuver::ActorGameCharacterDrivingManeuver(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
+int (**ActorGameCharacterDrivingManeuver::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
 {
   grapher::ActorBase::Construct(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205DBA8);
