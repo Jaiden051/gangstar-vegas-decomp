@@ -46,7 +46,7 @@ window.STATUS = {
     { name: "UI (GameSWF)",            percent: 99,  note: "Crisp un-stretched 1:1 UI/HUD on 21:9 with zero vertical cutoff (x86-recovered g4r_10d26f0 + g4r_10d1fb0 NO_BORDER scaling clamped to 16:9 height on >16:9 ultrawide displays so visible stage height stays >= 576px while spanning full 21:9 width), zero stuck vehicle arrows on foot & zero overlapping controls (g4r_82fb50 0x104002 + 11 HUD mode bitmasks); Settings -> Controls tab and Profile -> BACK verified cleanly on hardware" },
     { name: "Touch & input",           percent: 98,  note: "Menu navigation, dialogs, cutscene skip, grounded joystick walking, combat, targeting, vehicle Door entry, Gas/Brake/steering driving controls, map, minigames, and 3D camera input all work cleanly with proper un-stretched HUD layout" },
     { name: "Game logic & world",      percent: 99,  note: "Mission 1 (DOWN IN THE FOURTH) & Mission 2 (BUSTING THROUGH) completed & saved -> CONTINUE loads straight into live Free-Roam Las Vegas (Fremont Street canopy, Skill Shop tutorial, pedestrians) with 0 crashes; fixed WaypointPathFindingGraph quadtree maxY (TU08 sub_7062E0) + COERCE_*INT(double)" },
-    { name: "Audio (Vox)",             percent: 94,  note: "Fixed s_tweakParameters/s_dopplerFactor uintptr_t->float (eliminating 32,629x gain static & NaN in FillBufferMono16Biquad), remaining ReverbHQC::Update unsigned shift, VehicleSounds sub_B837D0/sub_B842A0 asr #14, AmbienceInternal::Update GetTime, OpenSL ES ping-pong, and MPC8 SV8 music (verified in ARM32 disassembly; pending ears-on listen)" },
+    { name: "Audio (Vox)",             percent: 100, note: "Confirmed clean on hardware (Sony Xperia 1 III): fixed s_tweakParameters/s_dopplerFactor uintptr_t->float (eliminating 32,629x gain static & NaN in FillBufferMono16Biquad), ReverbHQC::Update unsigned shift, VehicleSounds sub_B837D0/sub_B842A0 asr #14, AmbienceInternal::Update GetTime, OpenSL ES ping-pong, and MPC8 SV8 music" },
     { name: "Online (Gaia/WebTools)",  percent: 25,  note: "Calls return safely (fixed chatv2 ToStatusEnum, GlWebTools::Terminate, and OpenSSL sub_1991B50 signed-char returns); Glotv3 OOM spin fixed; original servers are offline" }
   ],
 
@@ -62,13 +62,12 @@ window.STATUS = {
     { name: "Menus & frontend",           status: "done",     note: "Age gate, main menu, Gyro popup persistence (gangstar4.preferences startup load fixed), Settings & Controls tab (sliders/toggles/vehicle tabs), Profile & BACK navigation, Continue/New Game, world map, Mission Completed, and Hospital Bill/pause menus all verified on hardware" },
     { name: "3D world rendering",         status: "progress", percent: 99, note: "Full RGB 3D Las Vegas intro, MMA octagon, Open-World Las Vegas Strip, Desert Highway, Fremont Street Free-Roam, painted 3D vehicles, neon casinos, explosions, and dynamic shadows render cleanly" },
     { name: "Gameplay",                   status: "progress", percent: 99, note: "Mission 1 & Mission 2 completed & saved; live Free-Roam Las Vegas reached and verified on Xperia 1 III with 0 crashes and 0 unmapped call targets" },
-    { name: "Audio",                      status: "progress", percent: 94, note: "Fixed s_tweakParameters/s_dopplerFactor float types (32,629x gain static & NaN), ReverbHQC unsigned shift, VehicleSounds asr #14, AmbienceInternal GetTime, and OpenSL ES ping-pong (verified in ARM32 disassembly; pending ears-on listen)" },
+    { name: "Audio",                      status: "done",     note: "Confirmed clean on hardware: fixed s_tweakParameters/s_dopplerFactor float types (32,629x gain static & NaN), ReverbHQC unsigned shift, VehicleSounds asr #14, AmbienceInternal GetTime, and OpenSL ES ping-pong" },
     { name: "Online services",            status: "todo",     note: "Original servers are shut down; Glotv3 OOM spin fixed and calls safely stubbed" }
   ],
 
   // Current blockers holding back the next milestone.
   blockers: [
-    "Audio static fixes in Batch 11Y (s_tweakParameters/s_dopplerFactor float types, ReverbHQC unsigned shift, VehicleSounds asr #14, AmbienceInternal GetTime) are verified in ARM32 disassembly and need an ears-on hardware listen to confirm clean playback.",
     "Continuing Phase 2 type & symbol recovery subsystem-by-subsystem: Wave 22 is fully x86-audited (75/75 PASS, 0 failures) and ready next — diamond PhysicsVehicleBody (15 VTT classes, 37 sub-vtables), PhysicsContext/StateInfo (39 classes), and StockItem/NavMesh/PathFinding/TemplateData (21 classes), while Wave 23 audits remaining XmlData schemas and Grapher actors.",
     "Minor visual note: the 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)."
   ],
