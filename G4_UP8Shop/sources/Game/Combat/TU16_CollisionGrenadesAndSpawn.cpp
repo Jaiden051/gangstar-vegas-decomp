@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Character/NPC.h"
 #include "Game/Character/Player.h"
 #include "Game/Combat/WorldCombatEntities.h"
 #include "Game/Entity/GameObject.h"
@@ -3560,16 +3561,8 @@ int sub_8DF800(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DF810(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2064488);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064784);
-  a1[241] = (uint32_t)(uintptr_t)(&off_2064794);
-  sub_9E54B0(a1);
-  a1[1271] = 0;
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 1276));
-  g4_std::string::Destroy(a1 + 1272);
-  g4_std::string::Destroy(a1 + 1270);
-  g4_std::string::Destroy(a1 + 1269);
-  return sub_9B1240(a1);
+  reinterpret_cast<NPC *>(a1)->NPC::~NPC();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4405,16 +4398,7 @@ int sub_8E1120(int a1)
 // ----------------------------------------------------------------------------
 void sub_8E1130(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2064488);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064784);
-  a1[241] = (uint32_t)(uintptr_t)(&off_2064794);
-  sub_9E54B0(a1);
-  a1[1271] = 0;
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 1276));
-  g4_std::string::Destroy(a1 + 1272);
-  g4_std::string::Destroy(a1 + 1270);
-  g4_std::string::Destroy(a1 + 1269);
-  sub_9B1240(a1);
+  reinterpret_cast<NPC *>(a1)->NPC::~NPC();
   opDelete(a1);
 }
 
@@ -12328,7 +12312,8 @@ void nullsub_355()
 // ----------------------------------------------------------------------------
 int sub_8EDCF0(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8edcf0)((uint32_t)a1, (uint32_t)a2);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) NPC(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

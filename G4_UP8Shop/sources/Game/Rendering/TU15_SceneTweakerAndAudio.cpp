@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Vehicle/Vehicle.h"
 #include "Game/Weapon/Inventory.h"
 
 #include <new>
@@ -423,8 +424,7 @@ int sub_85B390()
 // ----------------------------------------------------------------------------
 int sub_85B3A0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<Vehicle::DoorsAndSeats *>(static_cast<uintptr_t>(a1))->Vehicle::DoorsAndSeats::~DoorsAndSeats();
   return a1;
 }
 
@@ -936,8 +936,7 @@ int sub_85BD60(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_85BD90(uint8_t *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  a1[4] = 1;
+  reinterpret_cast<Vehicle::DoorsAndSeats *>(a1)->Vehicle::DoorsAndSeats::~DoorsAndSeats();
   opDelete(a1);
 }
 
@@ -8958,9 +8957,7 @@ int sub_86A800(int a1)
 // ----------------------------------------------------------------------------
 int sub_86A840(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205E460);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = dword_20D7D60;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Vehicle::DoorsAndSeats();
   return a1;
 }
 
@@ -26788,13 +26785,9 @@ void (**sub_896420(int a1))(vox::EmitterHandle::Self * self)
 // Symbol:    sub_8964D0
 // Demangled: sub_8964D0
 // ============================================================================
-void (**sub_8964D0(int a1, int a2))(vox::EmitterHandle::Self * self)
+void g4_Vehicle_InitOwnFields(uint32_t *self)
 {
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205E488);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_205E7D8);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_205E7E8);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_205E7F4);
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   *(uint32_t *)(a1 + 480) = 0;
   *(uint32_t *)(a1 + 484) = 0;
   *(uint32_t *)(a1 + 488) = 0;
@@ -27220,6 +27213,16 @@ void (**sub_8964D0(int a1, int a2))(vox::EmitterHandle::Self * self)
   *(uint32_t *)(a1 + 1112) = 1053609165;
   *(uint32_t *)(a1 + 1116) = 0x40000000;
   *(uint32_t *)(a1 + 1120) = 990057071;
+}
+
+void (**sub_8964D0(int a1, int a2))(vox::EmitterHandle::Self * self)
+{
+  sub_C1A3E0(a1, a2);
+  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205E488);
+  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_205E7D8);
+  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_205E7E8);
+  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_205E7F4);
+  g4_Vehicle_InitOwnFields(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1)));
   return (void (**)(vox::EmitterHandle::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_208D8A8));
 }
 // ----------------------------------------------------------------------------
@@ -27228,12 +27231,7 @@ void (**sub_8964D0(int a1, int a2))(vox::EmitterHandle::Self * self)
 // ----------------------------------------------------------------------------
 uint32_t * sub_897330(uint32_t *a1, int a2)
 {
-  sub_8964D0((int)(uintptr_t)(a1), a2);
-  *a1 = ((uint32_t)(uintptr_t)&off_205E0E8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205E438);
-  a1[115] = (uint32_t)(uintptr_t)(&off_205E448);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205E454);
-  a1[634] = (uint32_t)(uintptr_t)(&dword_213B814);
+  new (a1) TurretPlatform(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return &dword_213B814;
 }
 
@@ -27241,8 +27239,9 @@ uint32_t * sub_897330(uint32_t *a1, int a2)
 // Function: sub_8973A0  (binary VA: 0x8973a0)
 // Original: sub_8973A0
 // ----------------------------------------------------------------------------
-int sub_8973A0(int a1, int a2)
+void g4_Moto_InitOwnFields(uint32_t *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
@@ -27256,14 +27255,8 @@ int sub_8973A0(int a1, int a2)
   uint16_t *v12;
   uint16_t *v13;
   unsigned int v14;
-  int result;
   uint16_t *v16;
 
-  sub_8964D0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205DD68);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_205E0B8);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_205E0C8);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_205E0D4);
   *(uint8_t *)(a1 + 2536) = 0;
   *(uint32_t *)(a1 + 2540) = 0;
   sub_8B4140(a1 + 2544);
@@ -27451,7 +27444,6 @@ LABEL_11:
   v14 -= 2;
   ++v13;
 LABEL_17:
-  result = 0;
   memset(v13, 0, 4 * (v14 >> 2));
   v16 = &v13[2 * (v14 >> 2)];
   if ( (v14 & 2) != 0 )
@@ -27462,7 +27454,12 @@ LABEL_17:
   *(uint32_t *)(a1 + 6636) = 0;
   *(uint32_t *)(a1 + 6632) = 0;
   *(uint32_t *)(a1 + 6640) = 0;
-  return result;
+}
+
+int sub_8973A0(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Moto(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29286,7 +29283,8 @@ int sub_89F100(int a1)
 // ----------------------------------------------------------------------------
 int sub_89F110(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_89f110)((uint32_t)a1);
+  reinterpret_cast<Vehicle *>(static_cast<uintptr_t>(a1))->Vehicle::~Vehicle();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29304,7 +29302,7 @@ int sub_89FA30(int a1)
 // ----------------------------------------------------------------------------
 void sub_89FA40(void *a1)
 {
-  sub_89F110((int)(uintptr_t)(a1));
+  reinterpret_cast<Vehicle *>(a1)->Vehicle::~Vehicle();
   opDelete(a1);
 }
 
@@ -29323,12 +29321,8 @@ int sub_89FA80(int a1)
 // ----------------------------------------------------------------------------
 int sub_89FA90(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205E0E8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205E438);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205E454);
-  a1[115] = (uint32_t)(uintptr_t)(&off_205E448);
-  g4_std::string::Destroy(a1 + 634);
-  return sub_89F110((int)(uintptr_t)(a1));
+  reinterpret_cast<TurretPlatform *>(a1)->TurretPlatform::~TurretPlatform();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29344,7 +29338,7 @@ int sub_89FB00(int a1)
 // Function: sub_89FB10  (binary VA: 0x89fb10)
 // Original: sub_89FB10
 // ----------------------------------------------------------------------------
-int sub_89FB10(uint32_t *a1)
+void g4_Moto_DestroyOwnFields(uint32_t *a1)
 {
   void *v1;
   uint32_t *v2;
@@ -29353,12 +29347,8 @@ int sub_89FB10(uint32_t *a1)
   uint32_t *v5;
   void *v6;
 
-  *a1 = ((uint32_t)(uintptr_t)&off_205DD68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205E0B8);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205E0D4);
   a1[632] = a1[631];
   v1 = (void *)a1[635];
-  a1[115] = (uint32_t)(uintptr_t)(&off_205E0C8);
   if ( v1 != nullptr )
     opDelete(v1);
   a1[635] = 0;
@@ -29396,7 +29386,12 @@ int sub_89FB10(uint32_t *a1)
     opDelete(v4);
   g4_std::string::Destroy(v3 + 2556);
   g4_std::string::Destroy(v3 + 2552);
-  return sub_89F110(v3);
+}
+
+int sub_89FB10(uint32_t *a1)
+{
+  reinterpret_cast<Moto *>(a1)->Moto::~Moto();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29414,12 +29409,7 @@ int sub_89FC80(int a1)
 // ----------------------------------------------------------------------------
 void sub_89FC90(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205E0E8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205E438);
-  a1[115] = (uint32_t)(uintptr_t)(&off_205E448);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205E454);
-  g4_std::string::Destroy(a1 + 634);
-  sub_89F110((int)(uintptr_t)(a1));
+  reinterpret_cast<TurretPlatform *>(a1)->TurretPlatform::~TurretPlatform();
   opDelete(a1);
 }
 
@@ -29438,58 +29428,8 @@ int sub_89FD00(int a1)
 // ----------------------------------------------------------------------------
 void sub_89FD10(uint32_t *a1)
 {
-  void *v1;
-  uint32_t *v2;
-  char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  void *v6;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_205DD68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205E0B8);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205E0D4);
-  a1[632] = a1[631];
-  v1 = (void *)a1[635];
-  a1[115] = (uint32_t)(uintptr_t)(&off_205E0C8);
-  if ( v1 != nullptr )
-    opDelete(v1);
-  a1[635] = 0;
-  g4_std::string::Destroy(a1 + 1223);
-  v2 = a1 + 1223;
-  do
-  {
-    *(v2 - 29) = (uint32_t)(uintptr_t)(&off_204A200);
-    if ( *(v2 - 17) != 0 )
-      opDelete((void *)*(v2 - 17));
-    v2 -= 29;
-  }
-  while ( a1 + 1165 != v2 );
-  v3 = (char *)a1;
-  a1[1152] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[1132] = (uint32_t)(uintptr_t)(&off_2055870);
-  v4 = (uint32_t *)a1[640];
-  a1[636] = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( (uint32_t *)a1[641] != v4 )
-  {
-    v5 = (uint32_t *)a1[641];
-    do
-    {
-      v6 = (void *)v4[12];
-      *v4 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v6 != nullptr )
-        opDelete(v6);
-      v4 += 29;
-    }
-    while ( v5 != v4 );
-    v3 = (char *)a1;
-    v4 = (uint32_t *)a1[640];
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  g4_std::string::Destroy(v3 + 2556);
-  g4_std::string::Destroy(v3 + 2552);
-  sub_89F110((int)(uintptr_t)(v3));
-  opDelete(v3);
+  reinterpret_cast<Moto *>(a1)->Moto::~Moto();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------

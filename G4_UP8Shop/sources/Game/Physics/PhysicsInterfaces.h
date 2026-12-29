@@ -32,3 +32,15 @@ struct PhysicsBreakablePartListener {
         PhysicsBody *body,
         const BreakablePieceInfo &info) = 0; // [0] +0x00 (__cxa_pure_virtual)
 };
+
+// Pure abstract wheel-material friction callback interface (original: PhysicsVehicleWheelFrictionCallback,
+// vtable 1 slot [__cxa_pure_virtual], NO virtual destructor, sizeof == 0x04, align == 4).
+// Inherited by Vehicle (+0x1cc / top=-460).
+// ARM32 softfp ABI compat: x86 st(0) float return lifted as long double (r0, r1).
+struct PhysicsVehicleWheelFrictionCallback {
+    PhysicsVehicleWheelFrictionCallback() = default;
+    virtual double WheelFrictionCallback(
+        int32_t wheelIndex,
+        int32_t materialType,
+        float friction) = 0; // [0] +0x00 (__cxa_pure_virtual)
+};

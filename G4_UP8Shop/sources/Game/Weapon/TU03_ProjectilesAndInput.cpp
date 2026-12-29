@@ -2,6 +2,7 @@
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Audio/SoundEmitter.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/Character/NPC.h"
 #include "Game/Character/Player.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/GameObject.h"
@@ -10,6 +11,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Vehicle/Vehicle.h"
 #include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/ProjectileManager.h"
 #include "Game/Weapon/Weapon.h"
@@ -34487,7 +34489,7 @@ int sub_5EFAF0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x1410u, 1);
-  sub_8EDCF0(v4, "NPC");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) NPC("NPC");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -34691,7 +34693,7 @@ int sub_5EFF40(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x9ECu, 1);
-  sub_897330(v4, "TurretPlatform");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) TurretPlatform("TurretPlatform");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -35099,7 +35101,7 @@ int sub_5F07E0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x1A28u, 1);
-  sub_8973A0(v4, "Moto");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Moto("Moto");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {

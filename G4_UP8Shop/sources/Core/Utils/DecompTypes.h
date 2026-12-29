@@ -992,8 +992,8 @@ struct g4_flex_val {
     operator uintptr_t() const { return v; }
     template <typename T> explicit operator T*() const { return reinterpret_cast<T*>(v); }
 };
-struct Vehicle { uint8_t opaque[256]; };
-struct NPC { uint8_t opaque[256]; };
+struct Vehicle;
+struct NPC;
 
 #if defined(_LIBCPP_VERSION)
 namespace __gnu_cxx {
