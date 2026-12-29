@@ -476,4 +476,26 @@ void TRunnable<PhysicsUpdateTaskFunctor>::Run() {
 template struct TRunnable<PhysicsUpdateTaskFunctor>;
 
 } // namespace task_detail
+
+// [26] glf::IOSGameController (off_206B708 [6], dtor=[4,5]; sizeof=160, dsize=160, align=4)
+void *IOSGameController::GetRtti() {
+    return &IOSGameController::sRtti;
+}
+
+IOSGameController::~IOSGameController() {
+    g4_std::string::Destroy(reinterpret_cast<char *>(this) + 156);
+}
+
+namespace {
+struct G4IOSGameControllerTailProbe : public IOSGameController {
+    uint8_t tail;
+};
+static_assert(sizeof(IOSGameController) == 160 && alignof(IOSGameController) == 4,
+              "glf::IOSGameController sizeof/alignof");
+static_assert(offsetof(IOSGameController, m_deviceNameStr) == 156,
+              "glf::IOSGameController m_deviceNameStr offset");
+static_assert(offsetof(G4IOSGameControllerTailProbe, tail) == 160,
+              "glf::IOSGameController dsize == 160");
+} // namespace
+
 } // namespace glf

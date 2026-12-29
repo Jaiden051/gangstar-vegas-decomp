@@ -4,6 +4,7 @@
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "TU33_MenuControllerPart13.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
 
 #include <new>
 extern "C" void g4r_c1c960(void);
@@ -1891,10 +1892,7 @@ int sub_C20520(int a1, char a2)
 // ----------------------------------------------------------------------------
 void sub_C20530(glf::InputDevice::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B708);
-  g4_std::string::Destroy((char *)a1 + 156);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206E008);
-  glf::InputDevice::Destroy(a1);
+  reinterpret_cast<glf::IOSGameController *>(a1)->glf::IOSGameController::~IOSGameController();
 }
 
 // ----------------------------------------------------------------------------
@@ -1903,10 +1901,7 @@ void sub_C20530(glf::InputDevice::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_C20590(glf::InputDevice::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B708);
-  g4_std::string::Destroy((char *)a1 + 156);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206E008);
-  glf::InputDevice::Destroy(a1);
+  reinterpret_cast<glf::IOSGameController *>(a1)->glf::IOSGameController::~IOSGameController();
   opDelete(a1);
 }
 

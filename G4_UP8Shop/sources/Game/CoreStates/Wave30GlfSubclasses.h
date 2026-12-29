@@ -9,11 +9,10 @@
 // Ground truth: build_work/lib/x86/libGangstar4.so (v1.8.2f x86).
 //
 // Scope notes:
-//   - glf::IOSGameController (0x0206b708) is intentionally deferred to keep
-//     this slice 100% ZERO-PCH (DecompForwardDecls.h:48365 still declares
-//     `namespace glf { namespace IOSGameController { extern uintptr_t sRtti; } }`).
+//   - glf::IOSGameController (0x0206b708, Wave 30C-2) landed in Phase 2 Slice 103,
+//     completing 100.0% of Phase 2 polymorphic classes (3,103 / 3,103).
 //   - GameSwf-derived Wave 30C classes (SwfHostInterface, Game::MenuFlashBase,
-//     Game::SwfHud) are deferred until Wave 28A GameSwf lands.
+//     Game::SwfHud) landed in Wave30SwfSubclasses.h (Slice 95).
 // ============================================================================
 
 #include "GlfTypes.h"
@@ -329,4 +328,18 @@ void TRunnable<PhysicsUpdateTaskFunctor>::Run();
 extern template struct TRunnable<PhysicsUpdateTaskFunctor>;
 
 } // namespace task_detail
+
+// 26. glf::IOSGameController (TU33, vptr 0x0206b708, 32 B _ZTV, 6 slots, dtor=[4,5];
+//     sizeof == 160, dsize == 160, align == 4; Wave 30C-2, Phase 2 Slice 103)
+class IOSGameController : public Gamepad {
+public:
+    struct Self { uint8_t opaque[256]; };
+    void *GetRtti() override;               // [0]    0xc20500 (&sRtti)
+    ~IOSGameController() override;          // [4..5] D1: 0xc20530, D0: 0xc20590 (_ZdlPv)
+
+    uint32_t m_iosPadWords[19];             // +0x50..+0x9b (76 B)
+    uint32_t m_deviceNameStr;               // +0x9c..+0x9f (4 B GNU std::string)
+    static uintptr_t sRtti;
+};
+
 } // namespace glf

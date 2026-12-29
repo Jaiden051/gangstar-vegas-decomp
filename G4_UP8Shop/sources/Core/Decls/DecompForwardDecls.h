@@ -48362,9 +48362,7 @@ namespace chatv2 { namespace Utils { namespace ChatLibHeaderOptions {
   extern uintptr_t GetHeaderOptions;
   extern uintptr_t PostHeaderOptions;
 } } }
-namespace glf { namespace IOSGameController {
-  extern uintptr_t sRtti;
-} }
+// glf::IOSGameController moved to Game/CoreStates/Wave30GlfSubclasses.h (Phase 2 Slice 103)
 namespace chatv2 { namespace System {
   extern char * CR;
   extern char * BACKSLASH;
