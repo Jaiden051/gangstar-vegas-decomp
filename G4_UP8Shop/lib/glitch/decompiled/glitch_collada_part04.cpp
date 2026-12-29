@@ -74,12 +74,11 @@ extern "C" void g4r_dc5220(void);
 
 // === [b26_collada04_r3] Namespace forward declarations ===
 namespace glitch { namespace collada {
-struct CResFile {
-  uint8_t opaque[256];
+namespace g4_cresfile_legacy {
   static glitch::video::IBuffer::Self *releaseBuffer(int a1, glitch::video::IBuffer::Self **a2);
-  static glitch::video::IBuffer::Self *releaseObjects(CResFile *self);
-  static CResFile *Construct(CResFile *self, const char *a2, const boost::intrusive_ptr<glitch::io::IReadFile> *a3, bool a4);
-};
+  glitch::video::IBuffer::Self *releaseObjects(glitch::collada::CResFile *self) __asm__("_ZN6glitch7collada8CResFile14releaseObjectsEPS1_");
+  static glitch::collada::CResFile *Construct(glitch::collada::CResFile *self, const char *a2, const boost::intrusive_ptr<glitch::io::IReadFile> *a3, bool a4);
+}
 namespace CAnimationStreamingManager {
   // Address: 0xd6b0b0
   // glitch::collada::CAnimationStreamingManager::release(glitch::collada::CColladaDatabase *)
@@ -9414,7 +9413,7 @@ volatile int32_t *glitch::collada::COnDemandReader::COnDemandReader(
 // Symbol:    _ZN6glitch7collada8CResFile13releaseBufferERN5boost13intrusive_ptrINS_5video7IBufferEEE
 // Demangled: glitch::collada::CResFile::releaseBuffer(boost::intrusive_ptr<glitch::video::IBuffer> &)
 // ============================================================================
-glitch::video::IBuffer::Self *glitch::collada::CResFile::releaseBuffer(int a1, glitch::video::IBuffer::Self **a2)
+glitch::video::IBuffer::Self *glitch::collada::g4_cresfile_legacy::releaseBuffer(int a1, glitch::video::IBuffer::Self **a2)
 {
   glitch::video::IBuffer::Self *result;
   bool v3; // cc
@@ -9446,7 +9445,7 @@ glitch::video::IBuffer::Self *glitch::collada::CResFile::releaseBuffer(int a1, g
 // Symbol:    _ZN6glitch7collada8CResFile14releaseObjectsEv
 // Demangled: glitch::collada::CResFile::releaseObjects(void)
 // ============================================================================
-glitch::video::IBuffer::Self *glitch::collada::CResFile::releaseObjects(glitch::collada::CResFile *self)
+glitch::video::IBuffer::Self *glitch::collada::g4_cresfile_legacy::releaseObjects(glitch::collada::CResFile *self)
 {
   glitch::video::IBuffer::Self *result;
   uint32_t *v2;
@@ -9531,7 +9530,7 @@ LABEL_32:
             if ( v7 == 0 )
               v8 = 0;
             v23 = (uint32_t *)v8;
-            glitch::collada::CResFile::releaseBuffer((int)(uintptr_t)self, (glitch::video::IBuffer::Self **)(v8 + 52));
+            glitch::collada::g4_cresfile_legacy::releaseBuffer((int)(uintptr_t)self, (glitch::video::IBuffer::Self **)(v8 + 52));
             v9 = (volatile int32_t *)v23[13];
             v23[13] = 0;
             if ( v9 != nullptr )
@@ -9543,7 +9542,7 @@ LABEL_32:
               for ( j = 0; j != v26; ++j )
               {
                 v12 = (char *)v23 + v23[15] + v10 + 60;
-                glitch::collada::CResFile::releaseBuffer((int)(uintptr_t)self, (glitch::video::IBuffer::Self **)v12 + 12);
+                glitch::collada::g4_cresfile_legacy::releaseBuffer((int)(uintptr_t)self, (glitch::video::IBuffer::Self **)v12 + 12);
                 v13 = *((volatile int32_t **)v12 + 12);
                 *((uint32_t *)v12 + 12) = 0;
                 if ( v13 != nullptr )
@@ -9578,7 +9577,7 @@ LABEL_32:
             v19 = (int)(uintptr_t)result + v17 + 8;
             if ( v17 != 0 )
               v18 = v19;
-            result = glitch::collada::CResFile::releaseBuffer((int)(uintptr_t)self, (glitch::video::IBuffer::Self **)(v18 + 108));
+            result = glitch::collada::g4_cresfile_legacy::releaseBuffer((int)(uintptr_t)self, (glitch::video::IBuffer::Self **)(v18 + 108));
           }
         }
         ++v16;
@@ -10267,7 +10266,7 @@ int glitch::collada::CTimelineController::setAnimationClips(uint32_t *a1, uint32
 // Demangled: glitch::collada::CResFile::CResFile(char const*,boost::intrusive_ptr<glitch::io::IReadFile> const&,bool)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada8CResFileC1EPKcRKN5boost13intrusive_ptrINS_2io9IReadFileEEEb'
-glitch::collada::CResFile *glitch::collada::CResFile::Construct(
+glitch::collada::CResFile *glitch::collada::g4_cresfile_legacy::Construct(
         glitch::collada::CResFile *self,
         const char *a2,
         const boost::intrusive_ptr<glitch::io::IReadFile> *a3,
@@ -10297,7 +10296,7 @@ static void g4_CResFile_dtor_dad290(glitch::collada::CResFile *self)
   volatile int32_t *v10;
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_207B928);
-  glitch::collada::CResFile::releaseObjects(self);
+  glitch::collada::g4_cresfile_legacy::releaseObjects(self);
   if ( *((uint32_t *)self + 2) == 0 )
     gll_operator_delete_arr(*((uint32_t *)self + 4));
   v1 = *((volatile int32_t ***)self + 15);
@@ -13408,7 +13407,7 @@ volatile int32_t *** glitch::collada::CResFileManager::get(glitch::collada::CRes
       goto done;
     }
     glitch::collada::CResFile *obj = (glitch::collada::CResFile *)opNew(0x48u);
-    glitch::collada::CResFile::Construct(obj, path, file, a6 != 0);
+    glitch::collada::g4_cresfile_legacy::Construct(obj, path, file, a6 != 0);
     if ( obj != nullptr )
       sub_8B1B00((volatile int32_t *)obj + 1);
     res = (volatile int32_t **)obj;

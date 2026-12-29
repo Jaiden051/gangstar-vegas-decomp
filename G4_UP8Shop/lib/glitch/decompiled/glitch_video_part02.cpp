@@ -4210,7 +4210,7 @@ glitch::video::IShaderManager::Self * glitch::video::IShaderManager::createBatch
   volatile int32_t *v3;
 
   v3 = (volatile int32_t *)opNew(0x18u);
-  glitch::video::CGenericBaker::CGenericBaker((glitch::video::CGenericBaker::Self *)v3, a3);
+  glitch::video::CGenericBaker::Construct((glitch::video::CGenericBaker::Self *)v3, a3);
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
   if ( v3 != nullptr )
     __sync_add_and_fetch(v3 + 1, 1u);
@@ -12031,8 +12031,9 @@ char ** glitch::video::getStringsInternal_eae32ab0()
 // Alternative name is '_ZN6glitch5video8ITexture12SSharedStateC1EPNS0_12IVideoDriverE'
 glitch::video::ITexture::SSharedState::Self *glitch::video::ITexture::SSharedState::Construct(
         glitch::video::ITexture::SSharedState::Self *self,
-        glitch::video::IVideoDriver::Self *a2)
+        void *a2_raw)
 {
+  glitch::video::IVideoDriver::Self *a2 = static_cast<glitch::video::IVideoDriver::Self *>(a2_raw);
   _mm_storel_ps((double *)self + 6, g4_m128_u32(0x3F800000u));
   _mm_storeh_ps((double *)self + 7, g4_m128_u32(0x3F800000u));
   *(uint32_t *)self = (uint32_t)(uintptr_t)(byte_20D3E78);
@@ -16568,8 +16569,9 @@ LABEL_71:
 // Function: glitch::video::IShader::Construct  (binary VA: 0xe3b5a0)
 // Original: glitch::video::IShader::IShader
 // ----------------------------------------------------------------------------
-glitch::video::IShader::Self * glitch::video::IShader::Construct(glitch::video::IShader::Self *self, uint16_t a2, char *s, glitch::video::IVideoDriver::Self *a4)
+glitch::video::IShader::Self * glitch::video::IShader::Construct(glitch::video::IShader::Self *self, uint16_t a2, char *s, void *a4_raw)
 {
+  glitch::video::IVideoDriver::Self *a4 = static_cast<glitch::video::IVideoDriver::Self *>(a4_raw);
   size_t v4;
   size_t n;
   int v6;
@@ -19877,8 +19879,9 @@ glitch::video::CMaterialRendererManager::Self * glitch::video::CMaterialRenderer
 // Function: glitch::video::IShaderManager::init  (binary VA: 0xe405d0)
 // Original: glitch::video::IShaderManager::init
 // ----------------------------------------------------------------------------
-char * glitch::video::IShaderManager::init(glitch::video::IShaderManager::Self *self, glitch::video::IVideoDriver::Self *a2, bool a3)
+char * glitch::video::IShaderManager::init(glitch::video::IShaderManager::Self *self, void *a2_raw, bool a3)
 {
+  glitch::video::IVideoDriver::Self *a2 = static_cast<glitch::video::IVideoDriver::Self *>(a2_raw);
   const char *s;
   size_t v4;
   char *result;
@@ -23563,8 +23566,9 @@ int glitch::video::ITexture::recreate(glitch::video::ITexture::Self *a1, int a2,
 // Function: glitch::video::ITexture::Construct  (binary VA: 0xe45780)
 // Original: glitch::video::ITexture::ITexture
 // ----------------------------------------------------------------------------
-int glitch::video::ITexture::Construct(glitch::video::ITexture::Self *a1, char *s, glitch::video::IVideoDriver::Self *a3, int a4)
+int glitch::video::ITexture::Construct(glitch::video::ITexture::Self *a1, char *s, void *a3_raw, int a4)
 {
+  glitch::video::IVideoDriver::Self *a3 = static_cast<glitch::video::IVideoDriver::Self *>(a3_raw);
   size_t v4;
   size_t n;
   int v6;

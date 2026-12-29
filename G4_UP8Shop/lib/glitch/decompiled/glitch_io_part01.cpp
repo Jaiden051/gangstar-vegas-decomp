@@ -11384,8 +11384,9 @@ uint32_t * glitch::io::CAttributes::Construct(uint32_t *a1, uint32_t **a2, uint8
 // Function: glitch::io::CGlfFileSystem::createEmptyAttributes  (binary VA: 0xeb2fb0)
 // Original: glitch::io::CGlfFileSystem::createEmptyAttributes
 // ----------------------------------------------------------------------------
-glitch::io::CGlfFileSystem::Self * glitch::io::CGlfFileSystem::createEmptyAttributes(glitch::io::CGlfFileSystem::Self *self, glitch::video::IVideoDriver::Self *a2, uint32_t *a3)
+glitch::io::CGlfFileSystem::Self * glitch::io::CGlfFileSystem::createEmptyAttributes(glitch::io::CGlfFileSystem::Self *self, void *a2_raw, uint32_t *a3)
 {
+  glitch::video::IVideoDriver::Self *a2 = static_cast<glitch::video::IVideoDriver::Self *>(a2_raw);
   int v3;
   typedef uint32_t *_g4_t_v5;
   enum : size_t {
@@ -12096,8 +12097,9 @@ glitch::io::CAttributes::Self * glitch::io::CAttributes::getArray(glitch::io::CA
 glitch::io::CBinaryAttributesReader::Self *glitch::io::CBinaryAttributesReader::Construct(
         glitch::io::CBinaryAttributesReader::Self *self,
         const boost::intrusive_ptr<glitch::io::IReadFile> *a2,
-        glitch::video::IVideoDriver::Self *a3)
+        void *a3_raw)
 {
+  glitch::video::IVideoDriver::Self *a3 = static_cast<glitch::video::IVideoDriver::Self *>(a3_raw);
   int v3;
   bool v4;
 
@@ -12448,7 +12450,7 @@ glitch::io::Self * glitch::io::createMemoryReadFile(glitch::io::Self *self, void
 // Demangled: glitch::io::CMemoryWriteFile::CMemoryWriteFile(unsigned int,bool)
 // ============================================================================
 // Alternative name is '_ZN6glitch2io16CMemoryWriteFileC1Ejb'
-void (**glitch::io::CMemoryWriteFile::CMemoryWriteFile(
+void (**glitch::io::CMemoryWriteFile::Construct(
         glitch::io::CMemoryWriteFile::Self *self,
         size_t a2,
         bool a3))(glitch::io::CMemoryWriteFile::Self * self)

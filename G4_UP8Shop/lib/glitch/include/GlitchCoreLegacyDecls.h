@@ -3,6 +3,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyFwd.h"
 #include "GlitchLegacyFwd.h"
+#include "GlitchCoreTypes.h"
 
 namespace glitch {
   namespace IObject { struct Self; }
@@ -11,7 +12,6 @@ namespace glitch {
       struct SNode;
     } // namespace CContinuousAllocator
   } // namespace core
-  namespace IDevice { struct Self; }
 } // namespace glitch
 namespace boost {
   namespace detail {
@@ -39,39 +39,9 @@ namespace g4_std {
 } // namespace g4_std
 namespace glitch {
   struct Self { uint8_t opaque[256]; };
-  namespace CGlfDevice {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CGlfDevice
-  namespace CIrrFactory {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CIrrFactory
-  namespace CLogger {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CLogger
-  namespace COSOperator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace COSOperator
-  namespace CTimer {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CTimer
-  namespace IDevice {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IDevice
-  namespace ILogger {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ILogger
-  namespace IOSOperator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IOSOperator
   namespace IObject {
     struct Self { uint8_t opaque[256]; };
   } // namespace IObject
-  namespace ITimer {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ITimer
-  namespace IWeakReference {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IWeakReference
   namespace core {
     struct Self { uint8_t opaque[256]; };
     namespace CContiguousBlockAllocator {
@@ -98,24 +68,7 @@ namespace glitch {
     namespace CProcessBufferHeap {
       struct Self { uint8_t opaque[256]; };
     } // namespace CProcessBufferHeap
-    namespace CQuickHull2D {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CQuickHull2D
-    namespace CQuickHull3D {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CQuickHull3D
-    namespace CVertexMerger {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CVertexMerger
-    namespace IStatic3DTree {
-      struct Self { uint8_t opaque[256]; };
-      namespace CBuildOptions {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace CBuildOptions
-      namespace ICostFunction {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace ICostFunction
-    } // namespace IStatic3DTree
+     // namespace IStatic3DTree
     namespace SIntMapItem_unsigned_int_streaming_C_41bfac {
       struct Self { uint8_t opaque[256]; };
     } // namespace SIntMapItem_unsigned_int_streaming_C_41bfac
@@ -125,9 +78,6 @@ namespace glitch {
     namespace SIntMapItem_unsigned_int_streaming_l_ee0b32 {
       struct Self { uint8_t opaque[256]; };
     } // namespace SIntMapItem_unsigned_int_streaming_l_ee0b32
-    namespace SSAHStatic3DTreeCostFunction {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace SSAHStatic3DTreeCostFunction
     namespace SSharedString {
       struct Self { uint8_t opaque[256]; };
     } // namespace SSharedString
@@ -182,18 +132,12 @@ namespace glitch {
   } // namespace gui
   namespace indexedIrradiance {
     struct Self { uint8_t opaque[256]; };
-    namespace CIndexedIrradianceManager {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CIndexedIrradianceManager
     namespace CIndexedIrradiancePoint {
       struct Self { uint8_t opaque[256]; };
     } // namespace CIndexedIrradiancePoint
   } // namespace indexedIrradiance
   namespace irradiance {
     struct Self { uint8_t opaque[256]; };
-    namespace IIrradianceManager {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IIrradianceManager
   } // namespace irradiance
   namespace memory {
     struct Self { uint8_t opaque[256]; };
@@ -221,12 +165,6 @@ namespace glitch {
     namespace File {
       struct Self { uint8_t opaque[256]; };
     } // namespace File
-    namespace FileReader {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace FileReader
-    namespace onDemandReader {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace onDemandReader
   } // namespace res
   namespace thread {
     struct Self { uint8_t opaque[256]; };
@@ -289,106 +227,10 @@ namespace g4_std {
   void swap_video_SShaderParameterDe_2608ab(glitch::core::detail::SSharedStringHeapEntry::SData::Self **a1, glitch::core::detail::SSharedStringHeapEntry::SData::Self **a2);
 } // namespace g4_std
 namespace glitch {
-  namespace CGlfDevice {
-    void setWindowCaption();
-    void closeDevice();
-    int isWindowActive();
-    int isWindowFocused();
-    int isWindowMinimized();
-    void setResizeAble();
-    int yield();
-    void Destroy(glitch::CGlfDevice::Self *self);
-    void Destroy_eacfd350(glitch::CGlfDevice::Self *self);
-    int sleep(glitch::CGlfDevice::Self *self, glf::Thread::Self *a2, bool a3);
-    int runImpl(glf::App::Self **self);
-    int createDriver(glf::App::Self **self);
-    int Construct(glitch::IDevice::Self *a1, glf::App::Self *a2, uint32_t *a3);
-    void onResized();
-    char * getPlatformInfo(glf::App::Self **self);
-  } // namespace CGlfDevice
-  namespace CIrrFactory {
-    extern uintptr_t Instance;
-    void Destroy(glitch::CIrrFactory::Self *self);
-    int createResourceManager();
-    void Destroy_eacd0a10(glitch::CIrrFactory::Self *self);
-    glitch::CIrrFactory::Self * Construct(glitch::CIrrFactory::Self *self);
-    void * getInstance();
-    int setInstance(glitch::CIrrFactory::Self *self);
-    int createHardwareMatrixSkinTechnique(int a1, int a2, int a3);
-    int createSoftwareSkinTechnique(int a1, int a2, int a3);
-    glitch::CIrrFactory::Self * createFileSystem(glitch::CIrrFactory::Self *self, glf::Fs::Self *a2, glf::Fs::Self *a3);
-    glitch::IObject::Self ** createSceneManager(glitch::IObject::Self **a1, int a2, int a3, int a4);
-    glitch::CIrrFactory::Self * createColladaTimelineController(glitch::CIrrFactory::Self *self);
-  } // namespace CIrrFactory
-  namespace CLogger {
-    int getLogLevel(glitch::CLogger::Self *self);
-    int setLogLevel(int a1, int a2);
-    int log(uint32_t *a1, wchar_t *a2, int a3);
-    int log(int a1, int a2, int a3, int a4);
-    int log(int a1, const wchar_t *a2, wchar_t *a3, int a4);
-    glitch::CLogger::Self * Construct(glitch::CLogger::Self *self);
-    void log(int a1, glf::Console::Self *a2, int a3);
-    void vlogf(int a1, int a2, glf::Console::Self *a3, void *a4);
-    void Destroy(glitch::CLogger::Self *self);
-    void Destroy_eacef2a0(glitch::CLogger::Self *self);
-  } // namespace CLogger
-  namespace COSOperator {
-    int getOperationSystemVersion(glitch::COSOperator::Self *self);
-    void copyToClipboard();
-    int getTextFromClipboard();
-    int getProcessorSpeedMHz();
-    int getSystemMemory();
-    glitch::COSOperator::Self * Construct(glitch::COSOperator::Self *self, const char *a2);
-    void Destroy(glitch::COSOperator::Self *self);
-    void Destroy_eacef830(glitch::COSOperator::Self *self);
-  } // namespace COSOperator
-  namespace CTimer {
-    void Destroy(glitch::CTimer::Self *self);
-    void Destroy_eacef270(glitch::CTimer::Self *self);
-    int tick();
-    int isStopped();
-    long double getSpeed();
-    int setSpeed(glitch::CTimer::Self *self, glitch::os::Timer::Self *a2);
-    int start();
-    int stop();
-    int setTime(glitch::CTimer::Self *self, glitch::os::Timer::Self *a2);
-    int getTime();
-    uint64_t getRealTime();
-  } // namespace CTimer
-  namespace IDevice {
-    void setScreenCapture();
-    int getColorFormat();
-    int isFullscreen();
-    int run(glitch::IDevice::Self *self);
-    int createScene(glitch::IDevice::Self *self);
-    glf::TaskDirector::Self * Construct(glitch::IDevice::Self *a1, uint32_t *a2);
-    void Destroy(glitch::IDevice::Self *self);
-    void Destroy_eacd7b70(glitch::IDevice::Self *self);
-    int checkVersion(glitch::IDevice::Self *self, char *a2);
-    int isExitRequested();
-  } // namespace IDevice
-  namespace ILogger {
-    void Destroy(glitch::ILogger::Self *self);
-    void Destroy_eacef360(glitch::ILogger::Self *self);
-    int logf(int a1, int a2, int a3, ...);
-    template <typename... Args> inline int logf(int a1, int a2, const char *a3, Args...) { (void)a1; (void)a2; (void)a3; return 0; }
-  } // namespace ILogger
-  namespace IOSOperator {
-    void Destroy(glitch::IOSOperator::Self *self);
-    void Destroy_eacef390(glitch::IOSOperator::Self *self);
-  } // namespace IOSOperator
   namespace IObject {
     void Construct();
     void Destroy();
   } // namespace IObject
-  namespace ITimer {
-    void Destroy(glitch::ITimer::Self *self);
-    void Destroy_eacef3c0(glitch::ITimer::Self *self);
-  } // namespace ITimer
-  namespace IWeakReference {
-    void Destroy(glitch::IWeakReference::Self *self);
-    void Destroy_ead7e200(glitch::IWeakReference::Self *self);
-  } // namespace IWeakReference
   namespace core {
     namespace CContiguousBlockAllocator {
       int expand(int a1, size_t a2, int a3);
@@ -453,59 +295,7 @@ namespace glitch {
       int dump(int **a1, int a2, int a3);
       void Destroy(glitch::core::CProcessBufferHeap::Self *self);
     } // namespace CProcessBufferHeap
-    namespace CQuickHull2D {
-      int getEdgeCount(glitch::core::CQuickHull2D::Self *self);
-      uint32_t * getEdgeInfo(int a1, uint32_t *a2, int a3);
-      void clear(glitch::core::CQuickHull2D::Self *self);
-      void Destroy(glitch::core::CQuickHull2D::Self *self);
-      void Destroy_eaf63330(glitch::core::CQuickHull2D::Self *self);
-      int build(float **a1, int a2, int a3, float *a4);
-    } // namespace CQuickHull2D
-    namespace CQuickHull3D {
-      int getTriangleCount(glitch::core::CQuickHull3D::Self *self);
-      uint32_t * getTriangleInfo(int a1, uint32_t *a2, int a3);
-      int getEdgeCount(glitch::core::CQuickHull3D::Self *self);
-      int isPlanar(glitch::core::CQuickHull3D::Self *self);
-      int isPointInside(int a1, float *a2);
-      int * getVertexInfo(glitch::core::CQuickHull3D::Self *self, int *a2, int a3);
-      int getVertexCount(glitch::core::CQuickHull3D::Self *self);
-      void clear(glitch::core::CQuickHull3D::Self *self);
-      void Destroy(glitch::core::CQuickHull3D::Self *self);
-      void Destroy_eaf66070(glitch::core::CQuickHull3D::Self *self);
-      int getEdgeInfo(int a1, uint32_t *a2, int a3);
-      int buildPlanar(int a1, float *a2, float *a3, float *a4);
-      int build(int **a1, float *a2, float *a3, int a4);
-    } // namespace CQuickHull3D
-    namespace CVertexMerger {
-      void Destroy(glitch::core::CVertexMerger::Self *self);
-      void Destroy_eaf23440(glitch::core::CVertexMerger::Self *self);
-      void Construct(glitch::core::CVertexMerger::Self *self);
-      int merge(int a1, int a2, int a3, float *a4, int a5, float *a6, float a7);
-    } // namespace CVertexMerger
-    namespace IStatic3DTree {
-      namespace CBuildOptions {
-        glitch::core::IStatic3DTree::CBuildOptions::Self * Construct(glitch::core::IStatic3DTree::CBuildOptions::Self *self);
-        void Destroy(glitch::core::IStatic3DTree::CBuildOptions::Self *self);
-        void Destroy_eaf76950(glitch::core::IStatic3DTree::CBuildOptions::Self *self);
-      } // namespace CBuildOptions
-      namespace ICostFunction {
-        void Destroy(glitch::core::IStatic3DTree::ICostFunction::Self *self);
-        void Destroy_eaf76980(glitch::core::IStatic3DTree::ICostFunction::Self *self);
-      } // namespace ICostFunction
-      extern uintptr_t DefaultBuildOptions;
-      void Destroy(glitch::core::IStatic3DTree::Self *self);
-      void Destroy_eaf20ea0(glitch::core::IStatic3DTree::Self *self);
-      glitch::core::IStatic3DTree::Self * clear(glitch::core::IStatic3DTree::Self *self, bool a2);
-      int getBuildStatistics(int a1, int a2);
-      uint32_t * clearTraversalStatistics(glitch::core::IStatic3DTree::Self *self);
-      unsigned int * getTraversalStatistics(glitch::core::IStatic3DTree::Self *self, unsigned int *a2, unsigned int *a3, unsigned int *a4);
-      int intersect(int a1, float *a2, float *a3, char a4, int a5, float *a6);
-      int get(int a1, uint32_t *a2, int *a3, float *a4);
-      int makeLeaf(uint32_t *a1, unsigned int *a2, int a3, int a4, unsigned int a5, float *a6, unsigned int a7);
-      void split(int a1, float *a2, int a3, float *a4, int a5, int a6, unsigned int a7, float a8, float a9);
-      void build(int a1, int a2, int a3, int a4, int a5);
-      void build(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    } // namespace IStatic3DTree
+     // namespace IStatic3DTree
     namespace SIntMapItem_unsigned_int_streaming_C_41bfac {
       int32_t setType(int a1, int a2);
     } // namespace SIntMapItem_unsigned_int_streaming_C_41bfac
@@ -515,15 +305,6 @@ namespace glitch {
     namespace SIntMapItem_unsigned_int_streaming_l_ee0b32 {
       int32_t setType(int a1, int a2);
     } // namespace SIntMapItem_unsigned_int_streaming_l_ee0b32
-    namespace SSAHStatic3DTreeCostFunction {
-      long double setup(int a1, float *a2, unsigned int a3);
-      glitch::core::SSAHStatic3DTreeCostFunction::Self * Construct(glitch::core::SSAHStatic3DTreeCostFunction::Self *self);
-      glitch::core::SSAHStatic3DTreeCostFunction::Self * Construct(glitch::core::SSAHStatic3DTreeCostFunction::Self *self, float a2, float a3, float a4);
-      unsigned int selectAxis(glitch::core::SSAHStatic3DTreeCostFunction::Self *self, unsigned int a2);
-      long double eval(glitch::core::SSAHStatic3DTreeCostFunction::Self *self, unsigned int a2, float a3, unsigned int a4, unsigned int a5);
-      void Destroy(glitch::core::SSAHStatic3DTreeCostFunction::Self *self);
-      void Destroy_eaf768f0(glitch::core::SSAHStatic3DTreeCostFunction::Self *self);
-    } // namespace SSAHStatic3DTreeCostFunction
     namespace SSharedString {
       glitch::core::SSharedString::Self * opAssign(glitch::core::SSharedString::Self *self, volatile int32_t **a2);
     } // namespace SSharedString
@@ -694,33 +475,6 @@ namespace glitch {
     char ** getStringsInternal_eae885b0();
   } // namespace gui
   namespace indexedIrradiance {
-    namespace CIndexedIrradianceManager {
-      extern uintptr_t BlackProbe;
-      extern uintptr_t DefaultPrecision;
-      extern uintptr_t FourCC;
-      extern uintptr_t Version;
-      bool compareProbeSimilarityUsingNbNeighbours(int a1, int a2);
-      void clear(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self);
-      int initialiseIrradianceData(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self);
-      int initialiseIrradianceData(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *a1, int a2, float a3, int *a4);
-      bool compareProbeSimilarityUsingAvgDistance(int a1, int a2);
-      void expandIrradianceInternal(uint32_t *a1, int *a2, int a3);
-      void expandIrradiance(uint32_t *a1, int *a2, int a3);
-      uint32_t * compressIndex(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self);
-      uint32_t * simulateIndexCompression(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self);
-      void findSHCoefRange(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self);
-      int load(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *a1, const char *a2);
-      int load_eada0f90(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, const char *a2);
-      glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPointOptim(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3, int a4);
-      glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPoint(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3, int a4);
-      glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPoint(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3);
-      void getParameters(int a1, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float *a9, float *a10, float *a11);
-      void compressIrradiance(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, float a2, char *a3);
-      void loadAndCompare(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *a1, const char *a2, const char *a3, const void *a4);
-      glitch::indexedIrradiance::CIndexedIrradianceManager::Self * Construct(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, glitch::IDevice::Self *a2);
-      int getProbeIndexWithClamp(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, int a2, int a3, int a4, int a5);
-      int getProbeIndexWithClamp(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, int a2, int a3, int a4, int a5, int a6, int a7);
-    } // namespace CIndexedIrradianceManager
     namespace CIndexedIrradiancePoint {
       void Destroy();
       int getNbSHCoefs();
@@ -755,13 +509,7 @@ namespace glitch {
       glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * absDifference(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *self, const glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a2, const glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a3);
     } // namespace CIndexedIrradiancePoint
   } // namespace indexedIrradiance
-  namespace irradiance {
-    namespace IIrradianceManager {
-      void Destroy(glitch::irradiance::IIrradianceManager::Self *self);
-      void Destroy_ead8abb0(glitch::irradiance::IIrradianceManager::Self *self);
-      glitch::irradiance::IIrradianceManager::Self * Construct(glitch::irradiance::IIrradianceManager::Self *self, glitch::IDevice::Self *a2);
-    } // namespace IIrradianceManager
-  } // namespace irradiance
+   // namespace irradiance
   namespace memory {
     namespace SExternallyLinkedPool {
       void Destroy(glitch::memory::SExternallyLinkedPool::Self *self);
@@ -835,14 +583,6 @@ namespace glitch {
       int Init(glitch::res::File::Self *self, glitch::res::FileReader::Self *a2);
       int Init(glitch::res::File::Self *self, void *a2);
     } // namespace File
-    namespace FileReader {
-      void Destroy(glitch::res::FileReader::Self *self);
-      void Destroy_eadce010(glitch::res::FileReader::Self *self);
-    } // namespace FileReader
-    namespace onDemandReader {
-      void Destroy(glitch::res::onDemandReader::Self *self);
-      void Destroy_eadce040(glitch::res::onDemandReader::Self *self);
-    } // namespace onDemandReader
     extern uintptr_t String;
     extern uintptr_t vector;
   } // namespace res
@@ -970,14 +710,6 @@ int sub_CFDAD0(glitch::core::Self *a1);
 int sub_E00380(int result, glitch::core::Self *a2, int a3);
 int sub_E00530(int result, glitch::core::Self *a2, int a3);
 glitch::core::Self ** sub_E50C90(glitch::core::Self **a1, int a2, int a3, int a4);
-namespace glitch {
-} // namespace glitch
-namespace glitch {
-} // namespace glitch
-namespace glitch {
-} // namespace glitch
-namespace glitch {
-} // namespace glitch
 namespace glitch { namespace memory { namespace SExternallyLinkedPool {
   struct glitch::memory::SExternallyLinkedPool::Self *SExternallyLinkedPool( glitch::memory::SExternallyLinkedPool::Self *self, unsigned int a2, unsigned int a3);
 } } }
@@ -996,9 +728,6 @@ namespace glitch { namespace os { namespace Printer {
 namespace glitch { namespace os { namespace Timer {
   template <typename A1> inline uint64_t getRealTime(A1) { return glitch::os::Timer::getRealTime(); }
 } } }
-namespace glitch { namespace irradiance { namespace IIrradianceManager {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glitch::irradiance::IIrradianceManager::Self *>::value && std::is_same<A2, glitch::IDevice::Self *>::value), int>::type = 0> inline glitch::irradiance::IIrradianceManager::Self * Construct(A1 a1, A2 a2) { return glitch::irradiance::IIrradianceManager::Construct(g4_arg_cast<glitch::irradiance::IIrradianceManager::Self *>(a1), g4_arg_cast<glitch::IDevice::Self *>(a2)); }
-} } }
 namespace glitch { namespace util {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glitch::video::ITexture::Self **>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> inline int fillTexture(A1 a1, A2 a2) { return glitch::util::fillTexture(g4_arg_cast<glitch::video::ITexture::Self **>(a1), g4_arg_cast<uint32_t *>(a2)); }
 } }
@@ -1008,9 +737,7 @@ namespace glitch { namespace core {
 namespace boost { namespace intrusive_ptr_SSharedStringHeapEntry_S_d44db5 {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::detail::SSharedStringHeapEntry::SData::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self **>(a1)); }
 } }
-namespace glitch { namespace IDevice {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::IDevice::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::IDevice::Destroy(g4_arg_cast<glitch::IDevice::Self *>(a1)); }
-} }
+
 namespace glitch { namespace core {
   template <typename A1, typename A2> inline unsigned int computeBoundingBoxWithTransformation(A1 a1, A2 a2) { return glitch::core::computeBoundingBoxWithTransformation(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0)); }
   template <typename A1, typename A2> inline void * sysMalloc(A1 a1, A2) { return glitch::core::sysMalloc(g4_arg_cast<size_t>(a1)); }
@@ -1045,9 +772,7 @@ namespace glitch { namespace os {
 namespace glitch { namespace core {
   template <typename A1, typename A2> inline int makeLower(A1 a1, A2) { return glitch::core::makeLower(g4_arg_cast<glitch::core::Self *>(a1)); }
 } }
-namespace glitch { namespace IDevice {
-  // [Step 2: glitch::IDevice::initialize wired at end of header]
-} }
+
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline glitch::core::Self * int2stringw(A1 a1, A2 a2) { return glitch::core::int2stringw(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<int>(a2)); }
 } }
@@ -1061,15 +786,11 @@ namespace glitch { namespace os { namespace Timer {
 } } }
 template <typename A1, typename A2> inline int sub_E00380(A1 a1, A2 a2) { return ::sub_E00380(g4_arg_cast<int>(a1), g4_arg_cast<glitch::core::Self *>(a2), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2> inline int sub_E00530(A1 a1, A2 a2) { return ::sub_E00530(g4_arg_cast<int>(a1), g4_arg_cast<glitch::core::Self *>(a2), g4_arg_cast<int>(0)); }
-namespace glitch { namespace IDevice {
-  glitch::scene::CPVSDatabaseManager::Self *initialize(glitch::IDevice::Self *self);
-} }
+
 namespace glitch { namespace os { namespace Timer {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::os::Timer::Self *>::value)), int>::type = 0> inline uint64_t setTime(A1 a1) { return glitch::os::Timer::setTime(g4_arg_cast<glitch::os::Timer::Self *>(a1)); }
 } } }
-namespace glitch { namespace IDevice {
-  glitch::scene::CPVSDatabaseManager::Self *initialize(glitch::IDevice::Self *self);
-} }
+
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename A3> inline const char * evalEscapes(A1 a1, A2 a2, A3) { return glitch::core::evalEscapes(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<char *>(a2)); }
   template <typename A1> inline int getProcessBufferHeapAvailableMemory(A1) { return glitch::core::getProcessBufferHeapAvailableMemory(); }
@@ -1085,9 +806,7 @@ namespace glitch { namespace os { namespace Timer {
   template <typename A1> inline uint32_t * stopTimer(A1) { return glitch::os::Timer::stopTimer(); }
   template <typename A1> inline uint32_t * tick(A1) { return glitch::os::Timer::tick(); }
 } } }
-namespace glitch { namespace ILogger {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int logf(A1 a1, A2 a2, A3 a3) { return glitch::ILogger::logf(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-} }
+
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline char ** int2stringc(A1 a1, A2 a2) { return glitch::core::int2stringc(g4_arg_cast<char **>(a1), g4_arg_cast<int>(a2)); }
 } }
@@ -1121,19 +840,7 @@ namespace glitch { namespace core { namespace CContiguousBlockAllocator {
 namespace glitch { namespace core { namespace CContinuousAllocator {
   template <typename A1> inline int remove(A1 a1) { return glitch::core::CContinuousAllocator::remove(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
 } } }
-namespace glitch { namespace core { namespace CQuickHull2D {
-  Self *Construct(Self *self);
-} } }
-namespace glitch { namespace core { namespace CQuickHull3D {
-  Self *Construct(Self *self);
-} } }
-namespace glitch { namespace core { namespace IStatic3DTree {
-  Self *Construct( Self *self);
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline void build(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { glitch::core::IStatic3DTree::build(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-} } }
-namespace glitch { namespace core { namespace IStatic3DTree { namespace CBuildOptions {
-  Self *Construct( Self *self);
-} } } }
+
 namespace glitch { namespace core { namespace SSharedString {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::SSharedString::Self *>::value && g4_can_pass<A2, volatile int32_t **>::value)), int>::type = 0> inline glitch::core::SSharedString::Self * opAssign(A1 a1, A2 a2) { return glitch::core::SSharedString::opAssign(g4_arg_cast<glitch::core::SSharedString::Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); }
 } } }
@@ -1157,10 +864,6 @@ namespace glitch { namespace os { namespace Printer {
 namespace glitch { namespace os { namespace Randomizer {
   template <typename A1> inline int rand(A1) { return glitch::os::Randomizer::rand(); }
 } } }
-namespace glitch { namespace core { namespace detail {
-} } }
-namespace glitch { namespace core { namespace detail {
-} } }
 namespace glitch { namespace os { namespace Printer {
   template <typename A1, typename A2, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value) || g4_can_pass<A1, const char *>::value), int>::type = 0>
   inline uint32_t *logf(A1 a1, A2 a2, Rest... rest) { return glitch::os::Printer::logf(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), rest...); }
@@ -1171,12 +874,7 @@ namespace glitch { namespace CDeviceResizeEvent {
 namespace glitch { namespace CLogEvent {
   extern uintptr_t EVENT;
 } }
-namespace glitch { namespace IDevice {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int isExitRequested(A1, A2, A3, A4, A5) { return glitch::IDevice::isExitRequested(); }
-} }
-namespace glitch { namespace ILogger {
-  int logf(int a1, int a2, int a3, ...);
-} }
+
 namespace glitch { namespace core { namespace CProcessBufferHeap {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::CProcessBufferHeap::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::core::CProcessBufferHeap::Destroy(g4_arg_cast<glitch::core::CProcessBufferHeap::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int dump(A1 a1, A2 a2, A3 a3) { return glitch::core::CProcessBufferHeap::dump(g4_arg_cast<int **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -1188,50 +886,26 @@ namespace glitch { namespace core { namespace vertex_data_allocator { namespace 
 namespace glitch { namespace core {
   template <typename A1> inline glitch::core::Self * stringc2stringw(A1 a1) { return glitch::core::stringc2stringw(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<char *>(0)); }
 } }
-namespace glitch { namespace core { namespace CQuickHull3D {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::CQuickHull3D::Self *>::value)), int>::type = 0> inline void Destroy_eaf66070(A1 a1) { glitch::core::CQuickHull3D::Destroy_eaf66070(g4_arg_cast<glitch::core::CQuickHull3D::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> inline int buildPlanar(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::core::CQuickHull3D::buildPlanar(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4)); }
-} } }
 namespace glitch { namespace core {
   template <typename A1> inline void heapsink_io_SPakFileEntry_less_io_644354(A1 a1) { glitch::core::heapsink_io_SPakFileEntry_less_io_644354(g4_arg_cast<int>(a1), g4_arg_cast<std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>(0), g4_arg_cast<int>(0)); }
 } }
-namespace glitch { namespace core { namespace CQuickHull2D {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0> inline Self * Construct(A1 a1) { return glitch::core::CQuickHull2D::Construct(g4_arg_cast<Self *>(a1)); }
-} } }
-namespace glitch { namespace core { namespace IStatic3DTree { namespace CBuildOptions {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::CBuildOptions::Self *>::value)), int>::type = 0> inline void Destroy_eaf76950(A1 a1) { glitch::core::IStatic3DTree::CBuildOptions::Destroy_eaf76950(g4_arg_cast<glitch::core::IStatic3DTree::CBuildOptions::Self *>(a1)); }
-} } } }
-namespace glitch { namespace core { namespace IStatic3DTree { namespace ICostFunction {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::ICostFunction::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::core::IStatic3DTree::ICostFunction::Destroy(g4_arg_cast<glitch::core::IStatic3DTree::ICostFunction::Self *>(a1)); }
-} } } }
+
 namespace glitch { namespace core {
   template <typename A1> inline int getInstancingCount(A1 a1) { return glitch::core::getInstancingCount(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t>(0)); }
 } }
 namespace glitch { namespace core { namespace CContiguousBlockAllocator {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, uint8_t>::value)), int>::type = 0> inline Self * Construct(A1 a1, A2 a2, A3 a3) { return glitch::core::CContiguousBlockAllocator::Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<uint8_t>(a3)); }
 } } }
-namespace glitch { namespace core { namespace IStatic3DTree { namespace ICostFunction {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::ICostFunction::Self *>::value)), int>::type = 0> inline void Destroy_eaf76980(A1 a1) { glitch::core::IStatic3DTree::ICostFunction::Destroy_eaf76980(g4_arg_cast<glitch::core::IStatic3DTree::ICostFunction::Self *>(a1)); }
-} } } }
+
 namespace glitch { namespace core {
   template <typename A1> inline int16_t updateInstancedParameters(A1 a1) { return glitch::core::updateInstancedParameters(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<glitch::video::detail::IMaterialParameters<glitch::video::CMaterial::Self, glitch::ISharedMemoryBlockHeader<glitch::video::CMaterial::Self>> **>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint8_t>(0)); }
 } }
-namespace glitch { namespace core { namespace IStatic3DTree {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::core::IStatic3DTree::Destroy(g4_arg_cast<glitch::core::IStatic3DTree::Self *>(a1)); }
-} } }
-namespace glitch { namespace core { namespace CQuickHull3D {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::CQuickHull3D::Self *>::value)), int>::type = 0> inline int getEdgeCount(A1 a1) { return glitch::core::CQuickHull3D::getEdgeCount(g4_arg_cast<glitch::core::CQuickHull3D::Self *>(a1)); }
-} } }
 namespace glitch { namespace core {
   template <typename A1> inline glitch::core::Self * fast_atof_move(A1 a1) { return glitch::core::fast_atof_move(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<char *>(0)); }
 } }
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline float * absoluteCameraPositionFromViewMatrix_float_id_782a2b(A1 a1, A2 a2) { return glitch::core::absoluteCameraPositionFromViewMatrix_float_id_782a2b(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2)); }
 } }
-namespace glitch { namespace core { namespace IStatic3DTree {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0> inline Self * Construct(A1 a1) { return glitch::core::IStatic3DTree::Construct(g4_arg_cast<Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> inline glitch::core::IStatic3DTree::Self * clear(A1 a1, A2 a2) { return glitch::core::IStatic3DTree::clear(g4_arg_cast<glitch::core::IStatic3DTree::Self *>(a1), g4_arg_cast<bool>(a2)); }
-} } }
 namespace glitch {
   namespace core {
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7,
@@ -1241,9 +915,4 @@ namespace glitch {
     }
   }
 }
-namespace glitch {
-}
-namespace glitch { namespace IDevice {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::IDevice::Self *>::value)), int>::type = 0> inline auto initialize(A1 a1) { return ::glitch::IDevice::initialize(g4_arg_cast<glitch::IDevice::Self *>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto initialize(A1 a1, Extra1, ExtraRest...) { return ::glitch::IDevice::initialize(g4_arg_cast<glitch::IDevice::Self *>(a1)); }
-} }
+

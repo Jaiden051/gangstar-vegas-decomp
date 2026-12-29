@@ -350,7 +350,7 @@ int glitch::collada::ps::CParticleSystem::getParameter(uint32_t *a1, int a2)
 // Demangled: glitch::collada::ps::CBlobDomain::CBlobDomain(glitch::core::vector3d<float> const&,float *)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada2ps11CBlobDomainC1ERKNS_4core8vector3dIfEEPf'
-int glitch::collada::ps::CBlobDomain::CBlobDomain(int a1, uint32_t *a2, float *a3)
+int glitch::collada::ps::CBlobDomain::Construct(int a1, uint32_t *a2, float *a3)
 {
   float v4; // xmm0_4
 
@@ -1992,7 +1992,7 @@ int glitch::collada::ps::CGeometryDomain::setGeometry(int a1, volatile int32_t *
 // Demangled: glitch::collada::ps::CGeometryDomain::CGeometryDomain(boost::intrusive_ptr<glitch::scene::IMesh> const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada2ps15CGeometryDomainC1ERKN5boost13intrusive_ptrINS_5scene5IMeshEEE'
-int glitch::collada::ps::CGeometryDomain::CGeometryDomain(int a1, volatile int32_t **a2)
+int glitch::collada::ps::CGeometryDomain::Construct(int a1, volatile int32_t **a2)
 {
   unsigned int v2;
   uint16_t *v3;
@@ -2162,7 +2162,7 @@ int glitch::collada::ps::CParticleSystemEmitterModel::initPEmitterModel(
     case 4:
       memset(v14, 0, sizeof(v14));
       v10 = (int)(uintptr_t)(operator new(0x28u));
-      glitch::collada::ps::CBlobDomain::CBlobDomain(v10, v14, (float *)self + 3);
+      glitch::collada::ps::CBlobDomain::Construct(v10, v14, (float *)self + 3);
       *((uint32_t *)self + 2) = v10;
       break;
     case 5:
@@ -2177,7 +2177,7 @@ int glitch::collada::ps::CParticleSystemEmitterModel::initPEmitterModel(
       break;
     case 7:
       v5 = (int)(uintptr_t)(operator new(0xA8u));
-      glitch::collada::ps::CGeometryDomain::CGeometryDomain(v5, (volatile int32_t **)self + 6);
+      glitch::collada::ps::CGeometryDomain::Construct(v5, (volatile int32_t **)self + 6);
       *((uint32_t *)self + 2) = v5;
       break;
     default:
@@ -5068,7 +5068,6 @@ int glitch::collada::ps::CParticleSystemBatchingManager::registerParticleSystem(
 // Symbol:    _ZN6glitch7collada2ps30CParticleSystemRenderDataModel8allocateEv
 // Demangled: glitch::collada::ps::CParticleSystemRenderDataModel::allocate(void)
 // ============================================================================
-namespace glitch { namespace collada { namespace ps { namespace CParticleSystemRenderDataModel {
 static inline int g4_registerParticleSystem(
   glitch::collada::ps::CParticleSystemBatchingManager::Self *mgr,
   glitch::collada::ps::CParticleSystem::Self *ps,
@@ -5080,7 +5079,7 @@ static inline int g4_registerParticleSystem(
     0, 0, 0, 0, 0, 0, 0, 0, nullptr, 0, 0, nullptr, 0, 0, nullptr, 0, 0, 0, 0, 0);
 }
 
-void allocate(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
+void glitch::collada::ps::CParticleSystemRenderDataModel::allocate(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
 {
   if ( *((uint8_t *)self + 45) != 0 )
   {
@@ -5146,7 +5145,6 @@ void allocate(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
     gll_operator_delete_arr((int)(uintptr_t)vs);
   }
 }
-} } } }
 
 
 // ============================================================================
@@ -10818,7 +10816,7 @@ volatile int32_t **glitch::collada::CColladaFactory::createModularSkin(
 // Demangled: glitch::collada::ps::CParticleSystemStripBaker::CParticleSystemStripBaker(glitch::collada::ps::CParticleSystem::Self *)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada2ps25CParticleSystemStripBakerC1EPNS1_15CParticleSystemE'
-unsigned int glitch::collada::ps::CParticleSystemStripBaker::CParticleSystemStripBaker(
+unsigned int glitch::collada::ps::CParticleSystemStripBaker::Construct(
         void ***self,
         glitch::collada::ps::CParticleSystem::Self *a2,
         int a3,
@@ -10846,12 +10844,10 @@ unsigned int glitch::collada::ps::CParticleSystemStripBaker::CParticleSystemStri
 // Symbol:    _ZN6glitch7collada2ps30CParticleSystemRenderDataModel19initRenderDataModelEv
 // Demangled: glitch::collada::ps::CParticleSystemRenderDataModel::initRenderDataModel(void)
 // ============================================================================
-namespace glitch { namespace collada { namespace ps { namespace CParticleSystemRenderDataModel {
-int initRenderDataModel(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
+int glitch::collada::ps::CParticleSystemRenderDataModel::initRenderDataModel(glitch::collada::ps::CParticleSystemRenderDataModel::Self *self)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_d33650)((uint32_t)(uintptr_t)self);
 }
-} } } }
 
 
 // ============================================================================

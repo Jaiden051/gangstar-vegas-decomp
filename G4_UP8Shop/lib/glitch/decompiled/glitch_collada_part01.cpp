@@ -14677,7 +14677,7 @@ glitch::collada::ps::IParticleSystemBaker::Self *glitch::collada::ps::IParticleS
 // Demangled: glitch::collada::ps::CParticleSystemGeometryBaker::CParticleSystemGeometryBaker(glitch::collada::ps::CParticleSystem::Self *)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada2ps28CParticleSystemGeometryBakerC1EPNS1_15CParticleSystemE'
-void (**glitch::collada::ps::CParticleSystemGeometryBaker::CParticleSystemGeometryBaker(
+void (**glitch::collada::ps::CParticleSystemGeometryBaker::Construct(
         glitch::collada::ps::CParticleSystemGeometryBaker::Self *self, int a2))(glitch::collada::ps::CParticleSystemGeometryBaker::Self *__hidden self)
 {
   (void)a2;
@@ -17371,7 +17371,7 @@ glitch::collada::ps::CParticleSystemForcesModel::Self *glitch::collada::ps::CPar
 // Symbol:    _ZN6glitch7collada2ps26CParticleSystemForcesModelC1Ev
 // Demangled: glitch::collada::ps::CParticleSystemForcesModel::CParticleSystemForcesModel(void)
 // ============================================================================
-void (**glitch::collada::ps::CParticleSystemForcesModel::CParticleSystemForcesModel(
+void (**glitch::collada::ps::CParticleSystemForcesModel::LegacyConstruct(
         glitch::collada::ps::CParticleSystemForcesModel::Self *self))(glitch::collada::ps::CParticleSystemForcesModel::Self * self)
 {
   glitch::collada::ps::IParticleContext::Construct((glitch::collada::ps::CParticleSystemForcesModel::Self *)((char *)self + 20));

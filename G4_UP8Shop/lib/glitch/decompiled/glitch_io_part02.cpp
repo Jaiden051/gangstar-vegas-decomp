@@ -6132,8 +6132,9 @@ glitch::io::CTextureAttribute::Self * glitch::io::CTextureAttribute::getTexture(
 // Function: glitch::io::CTextureAttribute::setTexture  (binary VA: 0xefda80)
 // Original: glitch::io::CTextureAttribute::setTexture
 // ----------------------------------------------------------------------------
-int glitch::io::CTextureAttribute::setTexture(glitch::io::CTextureAttribute::Self *self, const boost::intrusive_ptr<glitch::video::ITexture::Self> *a2)
+int glitch::io::CTextureAttribute::setTexture(glitch::io::CTextureAttribute::Self *self, const void *a2_raw)
 {
+  const boost::intrusive_ptr<glitch::video::ITexture::Self> *a2 = static_cast<const boost::intrusive_ptr<glitch::video::ITexture::Self> *>(a2_raw);
   int v2;
   int v3;
   int v4;

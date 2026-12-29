@@ -3178,8 +3178,9 @@ glitch::video::detail::Self * glitch::video::detail::clearBuffer(glitch::video::
 // Alternative name is '_ZN6glitch5video14CDriverBindingC1EPNS0_12IVideoDriverE'
 glitch::video::CDriverBinding::Self *glitch::video::CDriverBinding::Construct(
         glitch::video::CDriverBinding::Self *self,
-        glitch::video::IVideoDriver::Self *a2)
+        void *a2_raw)
 {
+  glitch::video::IVideoDriver::Self *a2 = static_cast<glitch::video::IVideoDriver::Self *>(a2_raw);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_207A7F0);
   *((uint32_t *)self + 1) = 0;
   *((uint32_t *)self + 2) = 0;
@@ -6359,7 +6360,7 @@ int glitch::video::IVideoDriver::unloadMaterialTechniqueMaps(glitch::video::CMat
 // Demangled: glitch::video::CNullDriver::CBuffer::CBuffer(glitch::video::IVideoDriver *,glitch::video::SBufferDesc const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video11CNullDriver7CBufferC1EPNS0_12IVideoDriverERKNS0_11SBufferDescE'
-void (**glitch::video::CNullDriver::CBuffer::CBuffer(
+void (**glitch::video::CNullDriver::CBuffer::Construct(
         uint32_t *a1,
         int a2,
         int a3))(glitch::video::CNullDriver::CBuffer::Self * self)
@@ -6377,7 +6378,7 @@ int * glitch::video::CNullDriver::createBuffer(int *a1, int a2, int a3)
   int v3;
 
   v3 = opNew(0x24u);
-  glitch::video::CNullDriver::CBuffer::CBuffer((uint32_t *)v3, a2, a3);
+  glitch::video::CNullDriver::CBuffer::Construct((uint32_t *)v3, a2, a3);
   *a1 = v3;
   if ( v3 != 0 )
     sub_8B1B00((volatile int32_t *)(v3 + 4));
@@ -6395,7 +6396,7 @@ int * glitch::video::CNullDriver::CBuffer::cloneImpl(int *a1, int a2, int a3)
 
   v3 = *(uint32_t *)(a2 + 8);
   v4 = opNew(0x24u);
-  glitch::video::CNullDriver::CBuffer::CBuffer((uint32_t *)v4, v3, a3);
+  glitch::video::CNullDriver::CBuffer::Construct((uint32_t *)v4, v3, a3);
   *a1 = v4;
   if ( v4 != 0 )
     sub_8B1B00((volatile int32_t *)(v4 + 4));
@@ -6410,7 +6411,7 @@ int * glitch::video::CNullDriver::CBuffer::cloneImpl(int *a1, int a2, int a3)
 // Demangled: glitch::video::CNullDriver::CTexture::CTexture(char const*,glitch::video::CNullDriver*,glitch::video::STextureDesc const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video11CNullDriver8CTextureC1EPKcPS1_RKNS0_12STextureDescE'
-void (**glitch::video::CNullDriver::CTexture::CTexture(
+void (**glitch::video::CNullDriver::CTexture::Construct(
         glitch::video::ITexture::Self *a1,
         char *a2,
         glitch::video::IVideoDriver::Self *a3,
@@ -6429,7 +6430,7 @@ volatile int32_t ** glitch::video::CNullDriver::createTextureImpl(volatile int32
   volatile int32_t *v4;
 
   v4 = (volatile int32_t *)opNew(0x24u);
-  glitch::video::CNullDriver::CTexture::CTexture((glitch::video::ITexture::Self *)v4, a3, a2, a4);
+  glitch::video::CNullDriver::CTexture::Construct((glitch::video::ITexture::Self *)v4, a3, a2, a4);
   *a1 = v4;
   if ( v4 != nullptr )
     sub_8B1B00(v4 + 1);
@@ -6925,7 +6926,7 @@ LABEL_5:
 // Demangled: glitch::video::CCommonGLDriverBase::CTextureBase::CTextureBase(char const*,glitch::video::CCommonGLDriverBase*,glitch::video::STextureDesc const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video19CCommonGLDriverBase12CTextureBaseC1EPKcPS1_RKNS0_12STextureDescE'
-void (**glitch::video::CCommonGLDriverBase::CTextureBase::CTextureBase(
+void (**glitch::video::CCommonGLDriverBase::CTextureBase::Construct(
         glitch::video::ITexture::Self *a1,
         char *a2,
         glitch::video::IVideoDriver::Self *a3,
@@ -6945,7 +6946,7 @@ void (**glitch::video::CCommonGLDriverBase::CTextureBase::CTextureBase(
 // Demangled: glitch::video::CCommonGLDriverBase::CFramebufferBase::CFramebufferBase(glitch::video::CCommonGLDriverBase*,glitch::core::dimension2d<int> const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video19CCommonGLDriverBase16CFramebufferBaseC1EPS1_RKNS_4core11dimension2dIiEE'
-void (**glitch::video::CCommonGLDriverBase::CFramebufferBase::CFramebufferBase(
+void (**glitch::video::CCommonGLDriverBase::CFramebufferBase::Construct(
         uint32_t *a1,
         int a2,
         int a3))(glitch::video::CCommonGLDriverBase::CFramebufferBase::Self * self)
@@ -7686,7 +7687,7 @@ int glitch::video::CGLSLShaderHandler::initShaderHandler(glitch::video::CGLSLSha
 // Demangled: glitch::video::CGLSLShaderManager::CGLSLShaderManager(void)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video18CGLSLShaderManagerC1Ev'
-void (**glitch::video::CGLSLShaderManager::CGLSLShaderManager(
+void (**glitch::video::CGLSLShaderManager::Construct(
         glitch::video::CGLSLShaderManager::Self *self))(glitch::video::CGLSLShaderManager::Self * self)
 {
   glitch::video::ICodeShaderManager::Construct(self);
@@ -7701,7 +7702,7 @@ void (**glitch::video::CGLSLShaderManager::CGLSLShaderManager(
 // Demangled: glitch::video::CGenericBaker::CGenericBaker(glitch::video::IShader const*)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video13CGenericBakerC1EPKNS0_7IShaderE'
-void (**glitch::video::CGenericBaker::CGenericBaker(
+void (**glitch::video::CGenericBaker::Construct(
         glitch::video::CGenericBaker::Self *self,
         const glitch::video::IShader::Self *a2))(glitch::video::CGenericBaker::Self * self)
 {
@@ -12991,7 +12992,7 @@ int glitch::video::CGLSLShader::deserializeAttributes(
 // Demangled: glitch::video::CGLSLShader::CGLSLShader(unsigned short,char const*,boost::intrusive_ptr<glitch::video::CGLSLShaderCode> const&,boost::intrusive_ptr<glitch::video::CGLSLShaderCode> const&,glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler>> *)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video11CGLSLShaderC1EtPKcRKN5boost13intrusive_ptrINS0_15CGLSLShaderCodeEEES9_PNS0_21CProgrammableGLDriverINS0_30CProgrammableShaderHandlerBaseINS0_18CGLSLShaderHandlerEEEEE'
-int glitch::video::CGLSLShader::CGLSLShader(
+int glitch::video::CGLSLShader::Construct(
         glitch::video::IShader::Self *a1,
         uint16_t a2,
         char *a3,
@@ -13071,7 +13072,7 @@ volatile int32_t **glitch::video::CGLSLShaderManager::createShaderInternal(
   glf::Thread::sIsMain();
   v5 = *((uint16_t *)a2 + 18);
   v10 = (volatile int32_t *)operator new(0x50u);
-  glitch::video::CGLSLShader::CGLSLShader(
+  glitch::video::CGLSLShader::Construct(
     (glitch::video::IShader::Self *)v10,
     v5,
     a3,
@@ -16007,7 +16008,7 @@ volatile int32_t **glitch::video::CCommonGLDriver<glitch::video::CProgrammableGL
   if ( (uint8_t)sub_D8C370((int)(uintptr_t)(a2), v6, (int)(uintptr_t)(a3), a4) != 0 )
   {
     v5 = (volatile int32_t *)operator new(0x2Cu);
-    glitch::video::CCommonGLDriverBase::CTextureBase::CTextureBase((glitch::video::ITexture::Self *)v5, a3, a2, (int)(uintptr_t)(v6));
+    glitch::video::CCommonGLDriverBase::CTextureBase::Construct((glitch::video::ITexture::Self *)v5, a3, a2, (int)(uintptr_t)(v6));
     *v5 = (volatile int32_t)((uint32_t)(uintptr_t)&off_207C148);
     *a1 = v5;
     sub_8B1B00(v5 + 1);
@@ -16036,7 +16037,7 @@ int *glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch:
   glf::App::Self *Instance;
 
   v4 = (int)(uintptr_t)(operator new(0x40u));
-  glitch::video::CCommonGLDriverBase::CFramebufferBase::CFramebufferBase((uint32_t *)v4, a2, a3);
+  glitch::video::CCommonGLDriverBase::CFramebufferBase::Construct((uint32_t *)v4, a2, a3);
   *(uint32_t *)v4 = ((uint32_t)(uintptr_t)&off_207C408);
   if ( (*(uint8_t *)(a2 + 257) & 8) != 0 )
   {
@@ -16696,7 +16697,7 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
   unsigned int result;
 
   v3 = (glitch::video::CGLSLShaderManager::Self *)operator new(0x90u);
-  glitch::video::CGLSLShaderManager::CGLSLShaderManager(v3);
+  glitch::video::CGLSLShaderManager::Construct(v3);
   glitch::video::CCommonGLDriverBase::Construct(self, (glitch::IDevice::Self *)((char *)a2 + 8), a3, (int)(uintptr_t)(v3));
   v4 = *((uint32_t *)a2 + 1);
   *(uint32_t *)self = v4;
@@ -16782,7 +16783,7 @@ unsigned int glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableSh
   *((uint32_t *)self + 1176) = 0;
   *((uint32_t *)self + 1175) = (uint32_t)(uintptr_t)(&off_20483C0);
   v2 = (glitch::video::CGLSLShaderManager::Self *)operator new(0x90u);
-  glitch::video::CGLSLShaderManager::CGLSLShaderManager(v2);
+  glitch::video::CGLSLShaderManager::Construct(v2);
   glitch::video::CCommonGLDriverBase::Construct(self, (glitch::IDevice::Self *)((uint32_t)(uintptr_t)&off_207A168), a2, (int)(uintptr_t)(v2));
   *((uint32_t *)self + 1175) = ((uint32_t)(uintptr_t)&off_207A144);
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_207A04C);
