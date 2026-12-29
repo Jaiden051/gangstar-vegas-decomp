@@ -2,6 +2,8 @@
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Entity/GameObjectList.h"
+#include "Game/Weapon/ProjectileManager.h"
+#include "Game/Weapon/WeaponryManager.h"
 
 #include <new>
 extern "C" void g4r_5e9570(void);
@@ -15854,63 +15856,13 @@ int sub_5BFD40(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5BFE60  (binary VA: 0x5bfe60)
-// Original: sub_5BFE60
+// Original: ProjectileManager::ProjectileManager()
 // ----------------------------------------------------------------------------
 int sub_5BFE60(int a1)
 {
-  void (*v1)(uint32_t **);
-  uint32_t *v2;
-  uint32_t *v3;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049818);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint8_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  uint32_t sceneMgr = *(uint32_t *)(sub_B97E00() + 16);
-  using G4AddSceneNodeFn = void *(*)(uint32_t **, uint32_t, const char *, uint32_t);
-  G4AddSceneNodeFn addFn = *(G4AddSceneNodeFn *)(*(uint32_t *)sceneMgr + 96);
-  if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-  {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
-  }
-  uint32_t worldObj = (*((uint8_t *)&unk_20D4D80 + 4) == 0) ? (uint32_t)(uintptr_t)(&unk_20D4D80) : 0u;
-  uint32_t parentNode = *(uint32_t *)(worldObj + 176);
-  v5 = nullptr;
-  addFn(&v5, sceneMgr, "empty", parentNode);
-  v2 = nullptr;
-  v6 = v5;
-  if ( v5 != nullptr )
-  {
-    __sync_add_and_fetch((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 16) + 4), 1u);
-    v2 = v6;
-  }
-  v3 = *(uint32_t **)(a1 + 36);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(v2);
-  v6 = v3;
-  sub_5EDFE0(&v6);
-  sub_5EDFE0(&v5);
-  (*(void (**)(uint32_t, const char *))(**(uint32_t **)(a1 + 36) + 52))(
-    *(uint32_t *)(a1 + 36),
-    "ProjectileManagerRoot");
-  return (*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 36) + 76))(*(uint32_t *)(a1 + 36), 1);
+  ProjectileManager *pm = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ProjectileManager();
+  *reinterpret_cast<uint32_t *>(pm) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2049818)); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -15930,206 +15882,32 @@ int sub_5BFFE0(int *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C0010  (binary VA: 0x5c0010)
-// Original: sub_5C0010
+// Original: ProjectileManager::Clear()
 // ----------------------------------------------------------------------------
 int sub_5C0010(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  int result;
-  int v6;
-  uint32_t v7[4];
-
-  v1 = *(uint32_t **)(a1 + 20);
-  v2 = *(uint32_t **)(a1 + 24);
-  *(uint8_t *)(a1 + 32) = 1;
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-      {
-        G4_VCALL<void>(*v1, 12);
-        v2 = *(uint32_t **)(a1 + 24);
-      }
-      ++v1;
-    }
-    while ( v1 != v2 );
-    v1 = *(uint32_t **)(a1 + 20);
-  }
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(v1);
-  v3 = *(uint32_t **)(a1 + 12);
-  v4 = *(uint32_t **)(a1 + 8);
-  if ( v4 != v3 )
-  {
-    do
-    {
-      if ( *v4 != 0 )
-      {
-        G4_VCALL<void>(*v4, 12);
-        v3 = *(uint32_t **)(a1 + 12);
-      }
-      ++v4;
-    }
-    while ( v4 != v3 );
-    v4 = *(uint32_t **)(a1 + 8);
-  }
-  result = *(uint32_t *)(a1 + 36);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v4);
-  *(uint8_t *)(a1 + 32) = 0;
-  if ( result != 0 )
-  {
-    G4_VCALL<void>(result, 132);
-    v6 = *(uint32_t *)(a1 + 36);
-    *(uint32_t *)(a1 + 36) = 0;
-    v7[0] = v6;
-    return (int)(uintptr_t)(sub_5EDFE0(v7));
-  }
-  return result;
+  reinterpret_cast<ProjectileManager *>(static_cast<uintptr_t>(a1))->Clear();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C00B0  (binary VA: 0x5c00b0)
-// Original: sub_5C00B0
+// Original: ProjectileManager::~ProjectileManager() [deleting]
 // ----------------------------------------------------------------------------
 void sub_5C00B0(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  uint32_t v7[4];
-
-  v1 = *((uint32_t **)a1 + 5);
-  v2 = *((uint32_t **)a1 + 6);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049818);
-  a1[32] = 1;
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-      {
-        G4_VCALL<void>(*v1, 12);
-        v2 = *((uint32_t **)a1 + 6);
-      }
-      ++v1;
-    }
-    while ( v1 != v2 );
-    v1 = *((uint32_t **)a1 + 5);
-  }
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(v1);
-  v3 = *((uint32_t **)a1 + 3);
-  v4 = *((uint32_t **)a1 + 2);
-  if ( v3 != v4 )
-  {
-    do
-    {
-      if ( *v4 != 0 )
-      {
-        G4_VCALL<void>(*v4, 12);
-        v3 = *((uint32_t **)a1 + 3);
-      }
-      ++v4;
-    }
-    while ( v4 != v3 );
-    v4 = *((uint32_t **)a1 + 2);
-  }
-  v5 = *((uint32_t *)a1 + 9);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(v4);
-  a1[32] = 0;
-  if ( v5 != 0 )
-  {
-    G4_VCALL<void>(v5, 132);
-    v6 = *((uint32_t *)a1 + 9);
-    *((uint32_t *)a1 + 9) = 0;
-    v7[0] = v6;
-    sub_5EDFE0(v7);
-  }
-  sub_5EDFE0(a1 + 36);
-  if ( *((uint32_t *)a1 + 5) != 0 )
-    opDelete(*((void **)a1 + 5));
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    opDelete(*((void **)a1 + 2));
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<ProjectileManager *>(a1)->ProjectileManager::~ProjectileManager();
   opDelete(a1);
 }
-
-
 
 // ============================================================================
 // Address:   0x5c01a0 (size: 227 bytes)
 // Symbol:    sub_5C01A0
-// Demangled: sub_5C01A0
+// Demangled: ProjectileManager::~ProjectileManager()
 // ============================================================================
 int (**sub_5C01A0(int a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  uint32_t v8[4];
-
-  v1 = *(uint32_t **)(a1 + 20);
-  v2 = *(uint32_t **)(a1 + 24);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049818);
-  *(uint8_t *)(a1 + 32) = 1;
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-      {
-        G4_VCALL<void>(*v1, 12);
-        v2 = *(uint32_t **)(a1 + 24);
-      }
-      ++v1;
-    }
-    while ( v1 != v2 );
-    v1 = *(uint32_t **)(a1 + 20);
-  }
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(v1);
-  v3 = *(uint32_t **)(a1 + 12);
-  v4 = *(uint32_t **)(a1 + 8);
-  if ( v3 != v4 )
-  {
-    do
-    {
-      if ( *v4 != 0 )
-      {
-        G4_VCALL<void>(*v4, 12);
-        v3 = *(uint32_t **)(a1 + 12);
-      }
-      ++v4;
-    }
-    while ( v4 != v3 );
-    v4 = *(uint32_t **)(a1 + 8);
-  }
-  v5 = *(uint32_t *)(a1 + 36);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v4);
-  *(uint8_t *)(a1 + 32) = 0;
-  if ( v5 != 0 )
-  {
-    G4_VCALL<void>(v5, 132);
-    v6 = *(uint32_t *)(a1 + 36);
-    *(uint32_t *)(a1 + 36) = 0;
-    v8[0] = v6;
-    sub_5EDFE0(v8);
-  }
-  sub_5EDFE0(a1 + 36);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<ProjectileManager *>(static_cast<uintptr_t>(a1))->ProjectileManager::~ProjectileManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -30099,34 +29877,11 @@ void sub_5E7990(uint32_t *a1)
 // ============================================================================
 // Address:   0x5e79c0 (size: 119 bytes)
 // Symbol:    sub_5E79C0
-// Demangled: sub_5E79C0
+// Demangled: WeaponryManager::~WeaponryManager()
 // ============================================================================
 int (**sub_5E79C0(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A6C0);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  v1 = *(char **)(a1 + 12);
-  v2 = *(char **)(a1 + 8);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2 + 4;
-      v2 += 8;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 8);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<WeaponryManager *>(static_cast<uintptr_t>(a1))->WeaponryManager::~WeaponryManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -31913,34 +31668,11 @@ int sub_5EA510(int a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5EA610  (binary VA: 0x5ea610)
-// Original: sub_5EA610
+// Original: WeaponryManager::~WeaponryManager() [deleting]
 // ----------------------------------------------------------------------------
 void sub_5EA610(void **a1)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-
-  *a1 = &off_204A6C0;
-  if ( a1[5] != nullptr )
-    opDelete(a1[5]);
-  v1 = (char *)a1[3];
-  v2 = (char *)a1[2];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2 + 4;
-      v2 += 8;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
+  reinterpret_cast<WeaponryManager *>(a1)->WeaponryManager::~WeaponryManager();
   opDelete(a1);
 }
 

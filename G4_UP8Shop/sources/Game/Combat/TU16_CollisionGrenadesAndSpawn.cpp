@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Weapon/Inventory.h"
+
+#include <new>
 extern "C" void g4r_8e4fd0(void);
 extern "C" void g4r_8e51f0(void);
 extern "C" void g4r_90dd60(void);
@@ -606,51 +609,32 @@ int sub_8DB800()
 
 // ----------------------------------------------------------------------------
 // Function: sub_8DB810  (binary VA: 0x8db810)
-// Original: sub_8DB810
+// Original: Inventory::Reset()
 // ----------------------------------------------------------------------------
 int sub_8DB810(int a1)
 {
-  G4_VCALL<void>(a1, 12);
-  G4_VCALL<void>(a1, 8);
-  return G4_VCALL<int>(a1, 20);
+  reinterpret_cast<Inventory *>(static_cast<uintptr_t>(a1))->Inventory::Reset();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_8DB840  (binary VA: 0x8db840)
-// Original: sub_8DB840
+// Original: Inventory::GetCurrentWeapon()
 // ----------------------------------------------------------------------------
 int sub_8DB840(uint32_t *a1)
 {
-  int result;
-  int v2;
-  int v3;
-
-  result = 0;
-  v2 = a1[13];
-  if ( v2 >= 0 )
-  {
-    v3 = a1[1];
-    if ( v2 < (unsigned int)(((int32_t)(a1[2] - v3)) >> 2) )
-      return *(uint32_t *)(v3 + 4 * v2);
-  }
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<Inventory *>(a1)->Inventory::GetCurrentWeapon())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_8DB870  (binary VA: 0x8db870)
-// Original: sub_8DB870
+// Original: Inventory::SetCurrentWeapon(int)
 // ----------------------------------------------------------------------------
 unsigned int sub_8DB870(uint32_t *a1, int a2)
 {
-  unsigned int result;
-
-  if ( a2 >= 0 )
-  {
-    result = ((int32_t)(a1[2] - a1[1])) >> 2;
-    if ( a2 < result )
-      a1[13] = a2;
-  }
-  return result;
+  reinterpret_cast<Inventory *>(a1)->Inventory::SetCurrentWeapon(a2);
+  return 0u;
 }
 
 // ----------------------------------------------------------------------------
@@ -1562,13 +1546,13 @@ void sub_8DC750()
 
 // ----------------------------------------------------------------------------
 // Function: sub_8DC7A0  (binary VA: 0x8dc7a0)
-// Original: sub_8DC7A0
+// Original: Inventory::SetEquippedGrenadeOid(int, const G4TemplateID &)
 // ----------------------------------------------------------------------------
 int sub_8DC7A0(int a1, int a2, int a3)
 {
-  *(uint32_t *)(a1 + 60) = a2;
-  *(uint32_t *)(a1 + 68) = *(uint32_t *)(a3 + 4);
-  return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 72, a3 + 8));
+  reinterpret_cast<Inventory *>(static_cast<uintptr_t>(a1))->Inventory::SetEquippedGrenadeOid(
+      a2, *reinterpret_cast<const G4TemplateID *>(static_cast<uintptr_t>(a3)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -11602,29 +11586,12 @@ int sub_8ECB40(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8ECB50  (binary VA: 0x8ecb50)
-// Original: sub_8ECB50
+// Original: Inventory::Inventory()
 // ----------------------------------------------------------------------------
 int sub_8ECB50(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20643C8);
-  *(uint32_t *)(a1 + 40) = a1 + 32;
-  *(uint32_t *)(a1 + 44) = a1 + 32;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint8_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = -1;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 76) = -1;
-  *(uint32_t *)(a1 + 80) = -1;
+  Inventory *inv = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Inventory();
+  *reinterpret_cast<uint32_t *>(inv) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20643C8)); // G4_PTR32
   return a1;
 }
 
@@ -37276,49 +37243,12 @@ LABEL_6:
 
 // ----------------------------------------------------------------------------
 // Function: sub_922980  (binary VA: 0x922980)
-// Original: sub_922980
+// Original: Inventory::SetGrenadeByOid(int, int)
 // ----------------------------------------------------------------------------
 uint32_t * sub_922980(uint32_t *a1, int a2, int a3)
 {
-  uint32_t *result;
-  uint32_t *v4;
-  int v5;
-  int *v6;
-
-  result = (uint32_t *)a1[9];
-  if ( result != nullptr )
-  {
-    v4 = a1 + 8;
-    do
-    {
-      while ( a2 <= (int32_t)result[4] )
-      {
-        v4 = result;
-        result = (uint32_t *)result[2];
-        if ( result == nullptr )
-          goto LABEL_6;
-      }
-      result = (uint32_t *)result[3];
-    }
-    while ( result != nullptr );
-LABEL_6:
-    if ( a1 + 8 != v4 && a2 >= (int32_t)v4[4] )
-    {
-      v5 = (int)(uintptr_t)(g4_std::map_int_GrenadeDefinition_e33f47::opIndex((std::map<int,GrenadeDefinition> *)(a1 + 7), &a2));
-      sub_BDEE30(v5, a3);
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v6 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v6 = (int *)(&dword_20D49A0);
-      return (uint32_t *)sub_82A560((int)(uintptr_t)(v6), 6);
-    }
-  }
-  return result;
+  reinterpret_cast<Inventory *>(a1)->Inventory::SetGrenadeByOid(a2, a3);
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -41859,512 +41789,83 @@ int sub_92E8F0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_92EA80  (binary VA: 0x92ea80)
-// Original: sub_92EA80
+// Original: VehicleInventory::Unequip(int)
 // ----------------------------------------------------------------------------
 int sub_92EA80(int a1, int a2)
 {
-  int result;
-  int v3;
-  int v4;
-  int *v5;
-
-  result = 0;
-  if ( a2 >= 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 4);
-    if ( a2 < (unsigned int)(((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) && a2 != 0 )
-    {
-      v4 = *(uint32_t *)(v3 + 4 * a2);
-      if ( v4 != 0 )
-      {
-        if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-        {
-          byte_20D5144 = 0;
-          dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-          dword_20D5148 = 0;
-          dword_20D514C = 0;
-          dword_20D5150 = 0;
-          dword_20D5154 = 0;
-          dword_20D5158 = 0;
-          dword_20D515C = 0;
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-          __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-        }
-        v5 = nullptr;
-        if ( byte_20D5144 == 0 )
-          v5 = (int *)(&dword_20D5140);
-        sub_78D050((int)(uintptr_t)(v5), v4);
-        sub_962000(*(uint32_t *)(a1 + 4) + 4 * a2, 0);
-        return 1;
-      }
-    }
-  }
-  return result;
+  return reinterpret_cast<VehicleInventory *>(static_cast<uintptr_t>(a1))->VehicleInventory::Unequip(a2) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92EBC0  (binary VA: 0x92ebc0)
-// Original: sub_92EBC0
+// Original: VehicleInventory::Equip(int, bool)
 // ----------------------------------------------------------------------------
 int sub_92EBC0(uint32_t *a1, int a2, char a3)
 {
-  int v3;
-  int *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int v9;
-  int v10;
-  int *v12;
-  int v13;
-  int v14;
-  void *v15;
-  char v16;
-
-  v3 = 0;
-  v4 = sub_59D770();
-  v5 = sub_5B77D0((int)(uintptr_t)(v4), a2);
-  v6 = v5;
-  if ( v5 < 0 )
-    return v3;
-  v7 = a1[1];
-  v8 = ((int32_t)(a1[2] - v7)) >> 2;
-  if ( v5 >= (unsigned int)v8 )
-    return v3;
-  if ( v8 <= 0 )
-  {
-LABEL_11:
-    if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-    {
-      byte_20D5144 = 0;
-      dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-      dword_20D5148 = 0;
-      dword_20D514C = 0;
-      dword_20D5150 = 0;
-      dword_20D5154 = 0;
-      dword_20D5158 = 0;
-      dword_20D515C = 0;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-      __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-    }
-    v12 = nullptr;
-    if ( byte_20D5144 == 0 )
-      v12 = (int *)(&dword_20D5140);
-    v3 = 0;
-    v13 = sub_78CE70((int)(uintptr_t)(v12), a2);
-    v14 = v13;
-    if ( v13 == 0 || !sub_5B1B10(v13) )
-      return v3;
-    if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
-    {
-      sub_804900((int)(uintptr_t)(&unk_20D5038));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
-      __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
-    }
-    v15 = nullptr;
-    if ( byte_20D503C == 0 )
-      v15 = &unk_20D5038;
-    v16 = sub_804A50((int)(uintptr_t)(v15));
-    sub_5B31B0(v14, v16);
-    sub_962000(a1[1] + 4 * v6, v14 + 12);
-  }
-  else
-  {
-    v9 = 0;
-    while ( 1 )
-    {
-      if ( v8 > v9 )
-      {
-        v10 = *(uint32_t *)(v7 + 4 * v9);
-        if ( v10 != 0 && a2 == *(uint32_t *)(v10 + 492) )
-          break;
-      }
-      if ( ++v9 == v8 )
-        goto LABEL_11;
-    }
-  }
-  v3 = 1;
-  if ( a3 == 0 )
-    return v3;
-  G4_VCALL<void>(a1, 36, v6);
-  return 1;
+  return reinterpret_cast<VehicleInventory *>(a1)->VehicleInventory::Equip(a2, a3 != 0) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92EE00  (binary VA: 0x92ee00)
-// Original: sub_92EE00
+// Original: VehicleInventory::InitEquipment()
 // ----------------------------------------------------------------------------
 int sub_92EE00(int a1)
 {
-  sub_962000(*(uint32_t *)(a1 + 4) + 4 * *(uint32_t *)(a1 + 52), 0);
-  *(uint8_t *)(a1 + 56) = 1;
-  return 1;
+  return reinterpret_cast<VehicleInventory *>(static_cast<uintptr_t>(a1))->VehicleInventory::InitEquipment() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92EE40  (binary VA: 0x92ee40)
-// Original: sub_92EE40
+// Original: UnlimitedInventory::Unequip(int)
 // ----------------------------------------------------------------------------
 int sub_92EE40(int a1, int a2)
 {
-  int result;
-  int v3;
-  int v4;
-  int *v5;
-
-  result = 0;
-  if ( a2 >= 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 4);
-    if ( a2 < (unsigned int)(((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) && a2 != 0 )
-    {
-      v4 = *(uint32_t *)(v3 + 4 * a2);
-      if ( v4 != 0 )
-      {
-        if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-        {
-          byte_20D5144 = 0;
-          dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-          dword_20D5148 = 0;
-          dword_20D514C = 0;
-          dword_20D5150 = 0;
-          dword_20D5154 = 0;
-          dword_20D5158 = 0;
-          dword_20D515C = 0;
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-          __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-        }
-        v5 = nullptr;
-        if ( byte_20D5144 == 0 )
-          v5 = (int *)(&dword_20D5140);
-        sub_78D050((int)(uintptr_t)(v5), v4);
-        sub_962000(*(uint32_t *)(a1 + 4) + 4 * a2, 0);
-        return 1;
-      }
-    }
-  }
-  return result;
+  return reinterpret_cast<UnlimitedInventory *>(static_cast<uintptr_t>(a1))->UnlimitedInventory::Unequip(a2) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92EF80  (binary VA: 0x92ef80)
-// Original: sub_92EF80
+// Original: UnlimitedInventory::Equip(int, bool)
 // ----------------------------------------------------------------------------
 int sub_92EF80(uint32_t *a1, int a2, char a3)
 {
-  int v3;
-  int *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int v9;
-  int v10;
-  int *v12;
-  int v13;
-  int v14;
-  void *v15;
-  char v16;
-
-  v3 = 0;
-  v4 = sub_59D770();
-  v5 = sub_5B77D0((int)(uintptr_t)(v4), a2);
-  v6 = v5;
-  if ( v5 < 0 )
-    return v3;
-  v7 = a1[1];
-  v8 = ((int32_t)(a1[2] - v7)) >> 2;
-  if ( v5 >= (unsigned int)v8 )
-    return v3;
-  if ( v8 <= 0 )
-  {
-LABEL_11:
-    if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-    {
-      byte_20D5144 = 0;
-      dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-      dword_20D5148 = 0;
-      dword_20D514C = 0;
-      dword_20D5150 = 0;
-      dword_20D5154 = 0;
-      dword_20D5158 = 0;
-      dword_20D515C = 0;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-      __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-    }
-    v12 = nullptr;
-    if ( byte_20D5144 == 0 )
-      v12 = (int *)(&dword_20D5140);
-    v3 = 0;
-    v13 = sub_78CE70((int)(uintptr_t)(v12), a2);
-    v14 = v13;
-    if ( v13 == 0 || sub_5B1B10(v13) )
-      return v3;
-    if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
-    {
-      sub_804900((int)(uintptr_t)(&unk_20D5038));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
-      __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
-    }
-    v15 = nullptr;
-    if ( byte_20D503C == 0 )
-      v15 = &unk_20D5038;
-    v16 = sub_804A50((int)(uintptr_t)(v15));
-    sub_5B31B0(v14, v16);
-    sub_962000(a1[1] + 4 * v6, v14 + 12);
-  }
-  else
-  {
-    v9 = 0;
-    while ( 1 )
-    {
-      if ( v8 > v9 )
-      {
-        v10 = *(uint32_t *)(v7 + 4 * v9);
-        if ( v10 != 0 && a2 == *(uint32_t *)(v10 + 492) )
-          break;
-      }
-      if ( ++v9 == v8 )
-        goto LABEL_11;
-    }
-  }
-  v3 = 1;
-  if ( a3 == 0 )
-    return v3;
-  G4_VCALL<void>(a1, 36, v6);
-  return 1;
+  return reinterpret_cast<UnlimitedInventory *>(a1)->UnlimitedInventory::Equip(a2, a3 != 0) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92F1C0  (binary VA: 0x92f1c0)
-// Original: sub_92F1C0
+// Original: UnlimitedInventory::InitEquipment()
 // ----------------------------------------------------------------------------
 int sub_92F1C0(int a1)
 {
-  uint32_t *v1;
-  int v3;
-  int *v4;
-  int v5;
-
-  v1 = *(uint32_t **)(a1 + 4);
-  *(uint32_t *)(a1 + 52) = 0;
-  if ( *v1 == 0 )
-  {
-    if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-    {
-      byte_20D5144 = 0;
-      dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-      dword_20D5148 = 0;
-      dword_20D514C = 0;
-      dword_20D5150 = 0;
-      dword_20D5154 = 0;
-      dword_20D5158 = 0;
-      dword_20D515C = 0;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-      __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-    }
-    v3 = 0;
-    v4 = (int *)(&dword_20D5140);
-    if ( byte_20D5144 != 0 )
-      v4 = nullptr;
-    v5 = sub_78CE70((int)(uintptr_t)(v4), 126);
-    if ( v5 != 0 )
-      v3 = v5 + 12;
-    sub_962000(*(uint32_t *)(a1 + 4) + 4 * *(uint32_t *)(a1 + 52), v3);
-  }
-  *(uint8_t *)(a1 + 56) = 1;
-  return 1;
+  return reinterpret_cast<UnlimitedInventory *>(static_cast<uintptr_t>(a1))->UnlimitedInventory::InitEquipment() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92F2F0  (binary VA: 0x92f2f0)
-// Original: sub_92F2F0
+// Original: Inventory::Unequip(int)
 // ----------------------------------------------------------------------------
 int sub_92F2F0(int a1, int a2)
 {
-  int result;
-  int v3;
-  int v4;
-  int *v5;
-
-  result = 0;
-  if ( a2 >= 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 4);
-    if ( a2 < (unsigned int)(((int32_t)(*(uint32_t *)(a1 + 8) - v3)) >> 2) && a2 != 0 )
-    {
-      v4 = *(uint32_t *)(v3 + 4 * a2);
-      if ( v4 != 0 )
-      {
-        if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-        {
-          byte_20D5144 = 0;
-          dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-          dword_20D5148 = 0;
-          dword_20D514C = 0;
-          dword_20D5150 = 0;
-          dword_20D5154 = 0;
-          dword_20D5158 = 0;
-          dword_20D515C = 0;
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-          __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-        }
-        v5 = nullptr;
-        if ( byte_20D5144 == 0 )
-          v5 = (int *)(&dword_20D5140);
-        sub_78D050((int)(uintptr_t)(v5), v4);
-        sub_962000(*(uint32_t *)(a1 + 4) + 4 * a2, 0);
-        return 1;
-      }
-    }
-  }
-  return result;
+  return reinterpret_cast<Inventory *>(static_cast<uintptr_t>(a1))->Inventory::Unequip(a2) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92F430  (binary VA: 0x92f430)
-// Original: sub_92F430
+// Original: Inventory::Equip(int, bool)
 // ----------------------------------------------------------------------------
 int sub_92F430(uint32_t *a1, int a2, char a3)
 {
-  int v3;
-  int *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int v9;
-  int v10;
-  int *v12;
-  int v13;
-  int *v14;
-  int v15;
-  int v16;
-  void *v17;
-  char v18;
-
-  v3 = 0;
-  v4 = sub_59D770();
-  v5 = sub_5B77D0((int)(uintptr_t)(v4), a2);
-  v6 = v5;
-  if ( v5 < 0 )
-    return v3;
-  v7 = a1[1];
-  v8 = ((int32_t)(a1[2] - v7)) >> 2;
-  if ( v5 >= (unsigned int)v8 )
-    return v3;
-  if ( v8 <= 0 )
-  {
-LABEL_11:
-    v12 = sub_59D770();
-    v13 = sub_5B5800((int)(uintptr_t)(v12), a2);
-    v3 = 0;
-    if ( v13 == 0 || G4_VCALL<int>(v13, 44) <= 0 )
-      return v3;
-    if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-    {
-      byte_20D5144 = 0;
-      dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-      dword_20D5148 = 0;
-      dword_20D514C = 0;
-      dword_20D5150 = 0;
-      dword_20D5154 = 0;
-      dword_20D5158 = 0;
-      dword_20D515C = 0;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-      __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-    }
-    v14 = nullptr;
-    if ( byte_20D5144 == 0 )
-      v14 = (int *)(&dword_20D5140);
-    v3 = 0;
-    v15 = sub_78CE70((int)(uintptr_t)(v14), a2);
-    v16 = v15;
-    if ( v15 == 0 || sub_5B1B10(v15) )
-      return v3;
-    if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
-    {
-      sub_804900((int)(uintptr_t)(&unk_20D5038));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
-      __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
-    }
-    v17 = nullptr;
-    if ( byte_20D503C == 0 )
-      v17 = &unk_20D5038;
-    v18 = sub_804A50((int)(uintptr_t)(v17));
-    sub_5B31B0(v16, v18);
-    sub_962000(a1[1] + 4 * v6, v16 + 12);
-  }
-  else
-  {
-    v9 = 0;
-    while ( 1 )
-    {
-      if ( v8 > v9 )
-      {
-        v10 = *(uint32_t *)(v7 + 4 * v9);
-        if ( v10 != 0 && a2 == *(uint32_t *)(v10 + 492) )
-          break;
-      }
-      if ( ++v9 == v8 )
-        goto LABEL_11;
-    }
-  }
-  v3 = 1;
-  if ( a3 == 0 )
-    return v3;
-  G4_VCALL<void>(a1, 36, v6);
-  return 1;
+  return reinterpret_cast<Inventory *>(a1)->Inventory::Equip(a2, a3 != 0) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92F690  (binary VA: 0x92f690)
-// Original: sub_92F690
+// Original: Inventory::InitEquipment()
 // ----------------------------------------------------------------------------
 int sub_92F690(int a1)
 {
-  int *v1;
-  uint32_t *v2;
-  int *v3;
-  int v4;
-  int v5;
-  int *v6;
-  int v7;
-  int64_t v9;
-
-  *(uint32_t *)(a1 + 52) = 0;
-  v1 = sub_59D770();
-  v2 = (uint32_t *)sub_5B5800((int)(uintptr_t)(v1), 126);
-  v3 = sub_59D770();
-  sub_5B6CE0(v3, v2, 1);
-  v4 = v2[1];
-  if ( byte_20D5130 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-  {
-    byte_20D5144 = 0;
-    dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-    dword_20D5148 = 0;
-    dword_20D514C = 0;
-    dword_20D5150 = 0;
-    dword_20D5154 = 0;
-    dword_20D5158 = 0;
-    dword_20D515C = 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-    __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-  }
-  v5 = 0;
-  v6 = (int *)(&dword_20D5140);
-  if ( byte_20D5144 != 0 )
-    v6 = nullptr;
-  v7 = sub_78CE70((int)(uintptr_t)(v6), v4);
-  if ( v7 != 0 )
-    v5 = v7 + 12;
-  sub_962000(*(uint32_t *)(a1 + 4) + 4 * *(uint32_t *)(a1 + 52), v5);
-  HIDWORD(v9) = 1;
-  LODWORD(v9) = *(uint32_t *)(*(uint32_t *)(a1 + 4) + 4 * *(uint32_t *)(a1 + 52));
-  sub_5B2D10(v9);
-  *(uint8_t *)(a1 + 56) = 1;
-  return 1;
+  return reinterpret_cast<Inventory *>(static_cast<uintptr_t>(a1))->Inventory::InitEquipment() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -42415,156 +41916,30 @@ LABEL_5:
 
 // ----------------------------------------------------------------------------
 // Function: sub_92F8F0  (binary VA: 0x92f8f0)
-// Original: sub_92F8F0
+// Original: Inventory::Release()
 // ----------------------------------------------------------------------------
 int sub_92F8F0(int a1)
 {
-  int v1;
-  g4_cxa_guard_t *v2;
-  g4_cxa_guard_t *v3;
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  g4_cxa_guard_t *v8;
-  g4_cxa_guard_t *v9;
-  g4_cxa_guard_t *v11;
-  int v12;
-  int v13;
-
-  v1 = a1;
-  v2 = *(g4_cxa_guard_t **)(a1 + 8);
-  v3 = *(g4_cxa_guard_t **)(a1 + 4);
-  v13 = v2 - v3;
-  if ( v13 > 0 )
-  {
-    v4 = 0;
-    while ( 1 )
-    {
-      v6 = 4 * v4;
-      v7 = v3[v4];
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B134)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
-        && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-      {
-        dword_20D5148 = 0;
-        dword_20D514C = 0;
-        dword_20D5150 = 0;
-        dword_20D5154 = 0;
-        dword_20D5158 = 0;
-        dword_20D515C = 0;
-        *(&reinterpret_cast<G4Elf32Sym *>(stru_1B144)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-        dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-        __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-      }
-      v5 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1B144)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v5 = (int *)(&dword_20D5140);
-      ++v4;
-      sub_78D050((int)(uintptr_t)(v5), v7);
-      sub_962000(*(uint32_t *)(a1 + 4) + v6, 0);
-      if ( v4 == v13 )
-        break;
-      v3 = *(g4_cxa_guard_t **)(a1 + 4);
-    }
-    v1 = a1;
-    v3 = *(g4_cxa_guard_t **)(a1 + 4);
-    v2 = *(g4_cxa_guard_t **)(a1 + 8);
-  }
-  if ( v3 != v2 )
-  {
-    v12 = v1;
-    v8 = v3;
-    v9 = v3;
-    do
-    {
-      v11 = v8++;
-      sub_962000(v11, 0);
-    }
-    while ( v8 != v2 );
-    v3 = v9;
-    v1 = v12;
-  }
-  *(uint32_t *)(v1 + 8) = (uint32_t)(uintptr_t)(v3);
-  *(uint32_t *)(v1 + 20) = *(uint32_t *)(v1 + 16);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    v1 + 28,
-    *(void **)(v1 + 36));
-  *(uint32_t *)(v1 + 36) = 0;
-  *(uint32_t *)(v1 + 48) = 0;
-  *(uint32_t *)(v1 + 40) = v1 + 32;
-  *(uint32_t *)(v1 + 44) = v1 + 32;
-  return v1 + 32;
+  reinterpret_cast<Inventory *>(static_cast<uintptr_t>(a1))->Inventory::Release();
+  return a1 + 32;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92FAB0  (binary VA: 0x92fab0)
-// Original: sub_92FAB0
+// Original: Inventory::~Inventory()
 // ----------------------------------------------------------------------------
 void sub_92FAB0(int a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20643C8);
-  sub_92F8F0(a1);
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    a1 + 28,
-    *(void **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  v1 = *(char **)(a1 + 8);
-  v2 = *(char **)(a1 + 4);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 += 4;
-      sub_962000(v3, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 4);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<Inventory *>(static_cast<uintptr_t>(a1))->Inventory::~Inventory();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_92FB40  (binary VA: 0x92fb40)
-// Original: sub_92FB40
+// Original: Inventory::~Inventory() [deleting]
 // ----------------------------------------------------------------------------
 void sub_92FB40(void **a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  *a1 = &off_20643C8;
-  sub_92F8F0((int)(uintptr_t)(a1));
-  g4_std::string::Destroy(a1 + 18);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    (int)(uintptr_t)(a1 + 7),
-    a1[9]);
-  if ( a1[4] != nullptr )
-    opDelete(a1[4]);
-  v1 = (char *)a1[2];
-  v2 = (char *)a1[1];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 += 4;
-      sub_962000(v3, 0);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[1];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<Inventory *>(a1)->Inventory::~Inventory();
   opDelete(a1);
 }
 
@@ -46282,13 +45657,11 @@ int sub_93FDE0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_93FFE0  (binary VA: 0x93ffe0)
-// Original: sub_93FFE0
+// Original: UnlimitedInventory::Init()
 // ----------------------------------------------------------------------------
 int sub_93FFE0(uint32_t *a1)
 {
-  sub_93F690(a1);
-  sub_8E80B0(a1);
-  return 1;
+  return reinterpret_cast<UnlimitedInventory *>(a1)->UnlimitedInventory::Init() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -54564,140 +53937,40 @@ void sub_962000(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_962070  (binary VA: 0x962070)
-// Original: sub_962070
+// Original: UnlimitedInventory::~UnlimitedInventory()
 // ----------------------------------------------------------------------------
 void sub_962070(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20643C8);
-  sub_92F8F0(a1);
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    a1 + 28,
-    *(uint32_t **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  v1 = *(uint32_t **)(a1 + 8);
-  v2 = *(uint32_t **)(a1 + 4);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2++;
-      sub_962000(v3, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t **)(a1 + 4);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<UnlimitedInventory *>(static_cast<uintptr_t>(a1))->UnlimitedInventory::~UnlimitedInventory();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_962100  (binary VA: 0x962100)
-// Original: sub_962100
+// Original: VehicleInventory::~VehicleInventory() [deleting]
 // ----------------------------------------------------------------------------
 void sub_962100(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20643C8);
-  sub_92F8F0((int)(uintptr_t)(a1));
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    (int)(uintptr_t)(a1 + 28),
-    *((uint32_t **)a1 + 9));
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  v1 = *((uint32_t **)a1 + 2);
-  v2 = *((uint32_t **)a1 + 1);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2++;
-      sub_962000(v3, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t **)a1 + 1);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<VehicleInventory *>(a1)->VehicleInventory::~VehicleInventory();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9621A0  (binary VA: 0x9621a0)
-// Original: sub_9621A0
+// Original: UnlimitedInventory::~UnlimitedInventory() [deleting]
 // ----------------------------------------------------------------------------
 void sub_9621A0(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20643C8);
-  sub_92F8F0((int)(uintptr_t)(a1));
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    (int)(uintptr_t)(a1 + 28),
-    *((uint32_t **)a1 + 9));
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  v1 = *((uint32_t **)a1 + 2);
-  v2 = *((uint32_t **)a1 + 1);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2++;
-      sub_962000(v3, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t **)a1 + 1);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<UnlimitedInventory *>(a1)->UnlimitedInventory::~UnlimitedInventory();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_962240  (binary VA: 0x962240)
-// Original: sub_962240
+// Original: VehicleInventory::~VehicleInventory()
 // ----------------------------------------------------------------------------
 void sub_962240(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20643C8);
-  sub_92F8F0(a1);
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase(
-    a1 + 28,
-    *(uint32_t **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  v1 = *(uint32_t **)(a1 + 8);
-  v2 = *(uint32_t **)(a1 + 4);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2++;
-      sub_962000(v3, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t **)(a1 + 4);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<VehicleInventory *>(static_cast<uintptr_t>(a1))->VehicleInventory::~VehicleInventory();
 }
 
 // ----------------------------------------------------------------------------

@@ -9,6 +9,40 @@
 
 class GameObjectList;
 
+// Axis-aligned 3D bounding box (24 bytes, align 4).
+struct G4AABBox3Df {
+    G4Vec3f minEdge;
+    G4Vec3f maxEdge;
+};
+
+// Salted/obfuscated 32-bit integer (sub_BDECE0, 8 bytes, align 4).
+struct G4SecureInt32 {
+    int32_t m_value;
+    int32_t m_salted;
+};
+
+// TemplateID (sub_AB7AC0, 12 bytes, align 4).
+struct G4TemplateID {
+    uint32_t        m_hash;     // +0x00
+    void           *m_template; // +0x04
+    G4CowStringSlot m_name;     // +0x08
+};
+
+// vox::EmitterHandle raw layout (off_208D8A8 at +0x00, 12 bytes, align 4).
+struct G4VoxEmitterHandle {
+    void   *m_vptr;      // +0x00
+    int32_t m_emitterId; // +0x04
+    int32_t m_groupId;   // +0x08
+};
+
+// Raw GNU libstdc++ 32-bit std::list sentinel header (8 bytes, align 4).
+// User-defined default ctor constructs circular empty list directly in caller's sret buffer.
+struct G4ListRaw {
+    void *m_next;
+    void *m_prev;
+    G4ListRaw() : m_next(this), m_prev(this) {}
+};
+
 // Core abstract world entity interface (original: GameObjectInterface.cpp / TU09 & TU03,
 // vtables off_2059548 [+0, 15 slots] / off_205958C [+12, 2 slots], sizeof == 0x3c).
 class GameObjectInterface : public XmlMap, public Gangstar::Handleable {

@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
+#include "Game/Weapon/Inventory.h"
 extern "C" void g4r_874a30(void);
 extern "C" void g4r_872ff0(void);
 extern "C" void g4r_873060(void);
@@ -35016,7 +35017,7 @@ void nullsub_324()
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AD460  (binary VA: 0x8ad460)
-// Original: sub_8AD460
+// Original: EmptyInventory::Equip(int, bool)
 // ----------------------------------------------------------------------------
 int sub_8AD460()
 {
@@ -35025,7 +35026,7 @@ int sub_8AD460()
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AD470  (binary VA: 0x8ad470)
-// Original: sub_8AD470
+// Original: EmptyInventory::Unequip(int)
 // ----------------------------------------------------------------------------
 int sub_8AD470()
 {
@@ -37014,12 +37015,12 @@ int (**sub_8AEDA0(glitch::scene::ISceneNode::Self *a1))(int)
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8AEE30  (binary VA: 0x8aee30)
-// Original: sub_8AEE30
+// Original: EmptyInventory::~EmptyInventory()
 // ----------------------------------------------------------------------------
 int sub_8AEE30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2064408);
-  return ((sub_92FAB0(a1)), (int)0);
+  reinterpret_cast<EmptyInventory *>(a1)->EmptyInventory::~EmptyInventory();
+  return 0;
 }
 
 
@@ -37789,12 +37790,11 @@ void sub_8AFA80(glitch::CIrrFactory::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AFAC0  (binary VA: 0x8afac0)
-// Original: sub_8AFAC0
+// Original: EmptyInventory::~EmptyInventory() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AFAC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2064408);
-  sub_92FAB0(a1);
+  reinterpret_cast<EmptyInventory *>(a1)->EmptyInventory::~EmptyInventory();
   opDelete(a1);
 }
 
