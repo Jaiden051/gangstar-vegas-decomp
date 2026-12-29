@@ -4,6 +4,7 @@
 #include "Game/Entity/BaseObject.h"
 #include "Game/Entity/TriggerZone.h"
 #include "Game/Spawn/SpawnEntities.h"
+#include "Game/Spawn/Pickupable.h"
 
 #include <cstring>
 #include <new>
@@ -320,14 +321,7 @@ void nullsub_194()
 // ----------------------------------------------------------------------------
 bool sub_714BA0(int a1)
 {
-  int v1;
-  bool result;
-
-  v1 = *(uint32_t *)(a1 + 104);
-  result = false;
-  if ( v1 >= 0 )
-    return v1 < (unsigned int)dword_20D9EE0;
-  return result;
+  return reinterpret_cast<const Collectible *>(static_cast<uintptr_t>(a1))->Collectible::IsValid(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -336,14 +330,8 @@ bool sub_714BA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_714BD0(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 16);
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetCollectedVisualFilename())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -352,14 +340,8 @@ int sub_714BD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_714C20(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 20);
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetIconNameFilename())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -368,14 +350,8 @@ int sub_714C20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_714C70(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 28);
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetPickedUpSoundLabel())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -384,14 +360,7 @@ int sub_714C70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_714CC0(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = -1;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 44);
-  return v2;
+  return reinterpret_cast<const Collectible *>(a1)->Collectible::GetStatCounterID();
 }
 
 // ----------------------------------------------------------------------------
@@ -400,14 +369,7 @@ int sub_714CC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_714D20(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = -1;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 48);
-  return v2;
+  return reinterpret_cast<const Collectible *>(a1)->Collectible::GetStockRewardID();
 }
 
 // ----------------------------------------------------------------------------
@@ -434,14 +396,7 @@ void nullsub_196()
 // ----------------------------------------------------------------------------
 bool sub_714DA0(int a1)
 {
-  int v1;
-  bool result;
-
-  v1 = *(uint32_t *)(a1 + 132);
-  result = false;
-  if ( v1 >= 0 )
-    return v1 < (unsigned int)dword_20D7EA0;
-  return result;
+  return reinterpret_cast<const ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::IsValid(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -450,8 +405,8 @@ bool sub_714DA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_714DD0(int a1)
 {
-  G4_VCALL<void>(a1, 60);
-  return 0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::GetCollectedVisualFilename())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -460,14 +415,8 @@ int sub_714DD0(int a1)
 // ----------------------------------------------------------------------------
 int sub_714DF0(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D7E90 + 276 * a1[33] + 20);
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetIconNameFilename())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -476,18 +425,8 @@ int sub_714DF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_714E40(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-  {
-    v2 = a1[26];
-    if ( *(uint32_t *)(v2 - 12) == 0 )
-      return 0;
-  }
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetPickedUpSoundLabel())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -496,14 +435,7 @@ int sub_714E40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_714E70(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-    return a1[32];
-  return v2;
+  return reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetPickedUpVFXID();
 }
 
 // ----------------------------------------------------------------------------
@@ -732,21 +664,8 @@ int sub_715240(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_715280(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 == 0 )
-    return v2;
-  if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 163) == 0 || *(uint32_t *)(a1[28] - 12) == 0 )
-  {
-    v2 = a1[27];
-    if ( *(uint32_t *)(v2 - 12) == 0 )
-      return 0;
-    return v2;
-  }
-  return a1[28];
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetNormalVisualFilename())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -766,14 +685,7 @@ int sub_715300()
 // ----------------------------------------------------------------------------
 int sub_715360(uint32_t *a1)
 {
-  char v1;
-  int v2;
-
-  v1 = G4_VCALL<int>(a1, 60);
-  v2 = 0;
-  if ( v1 != 0 )
-    return *(uint32_t *)(dword_20D9ED0 + 68 * a1[26] + 24);
-  return v2;
+  return reinterpret_cast<const Collectible *>(a1)->Collectible::GetPickedUpVFXID();
 }
 
 // ----------------------------------------------------------------------------
@@ -782,24 +694,8 @@ int sub_715360(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_7153B0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  const char *v4;
-
-  v1 = 0;
-  if ( G4_VCALL<uint8_t>(a1, 60) != 0 )
-  {
-    v2 = dword_20D9ED0 + 68 * a1[26];
-    v1 = *(uint32_t *)(v2 + 12);
-    if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 162) == 0 || v1 == 0 )
-      return *(uint32_t *)(v2 + 8);
-    if ( glf::Strlen(*(glf::Self **)(v2 + 12), v4) == 0 )
-    {
-      v2 = dword_20D9ED0 + 68 * a1[26];
-      return *(uint32_t *)(v2 + 8);
-    }
-  }
-  return v1;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetNormalVisualFilename())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -4218,57 +4114,8 @@ int sub_71C140(int a1)
 // ============================================================================
 void ( **sub_71C150(int a1))()
 {
-  void *v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  v1 = *(void **)(a1 + 100);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059708);
-  if ( v1 != nullptr )
-  {
-    sub_880700(v1);
-    opDelete(v1);
-    *(uint32_t *)(a1 + 100) = 0;
-  }
-  v2 = *(uint32_t ***)(a1 + 20);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v3 = *(uint32_t ***)(a1 + 16);
-  if ( v3 != v2 )
-  {
-    do
-    {
-      v4 = *v3++;
-      *v4 = 0;
-    }
-    while ( v2 != v3 );
-    v3 = *(uint32_t ***)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v3);
-  v5 = *(uint32_t **)(a1 + 32);
-  v6 = *(uint32_t **)(a1 + 28);
-  if ( v6 != v5 )
-  {
-    do
-    {
-      v7 = (uint32_t *)*v6++;
-      *v7 = 0;
-    }
-    while ( v5 != v6 );
-    v6 = *(uint32_t **)(a1 + 28);
-  }
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(v6);
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  reinterpret_cast<Pickupable *>(static_cast<uintptr_t>(a1))->Pickupable::~Pickupable(); // G4_PTR32
+  return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71C210  (binary VA: 0x71c210)
@@ -4554,60 +4401,8 @@ int sub_71CD20(int a1)
 // ============================================================================
 void ( **sub_71CD30(int a1))()
 {
-  void *v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20595A8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059610);
-  g4_std::string::Destroy(a1 + 108);
-  v1 = *(void **)(a1 + 100);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059708);
-  if ( v1 != nullptr )
-  {
-    sub_880700(v1);
-    opDelete(v1);
-    *(uint32_t *)(a1 + 100) = 0;
-  }
-  v2 = *(uint32_t ***)(a1 + 20);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v3 = *(uint32_t ***)(a1 + 16);
-  if ( v3 != v2 )
-  {
-    do
-    {
-      v4 = *v3++;
-      *v4 = 0;
-    }
-    while ( v2 != v3 );
-    v3 = *(uint32_t ***)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v3);
-  v5 = *(uint32_t **)(a1 + 32);
-  v6 = *(uint32_t **)(a1 + 28);
-  if ( v6 != v5 )
-  {
-    do
-    {
-      v7 = (uint32_t *)*v6++;
-      *v7 = 0;
-    }
-    while ( v5 != v6 );
-    v6 = *(uint32_t **)(a1 + 28);
-  }
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(v6);
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  reinterpret_cast<Collectible *>(static_cast<uintptr_t>(a1))->Collectible::~Collectible(); // G4_PTR32
+  return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71CE10  (binary VA: 0x71ce10)
@@ -4620,64 +4415,13 @@ int sub_71CE10(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71CE20  (binary VA: 0x71ce20)
-// Original: sub_71CE20
+// Original: Collectible::~Collectible() [D0]
 // ----------------------------------------------------------------------------
 void sub_71CE20(char *a1)
 {
-  void *v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20595A8);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2059610);
-  g4_std::string::Destroy(a1 + 108);
-  v1 = *((void **)a1 + 25);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2059708);
-  if ( v1 != nullptr )
-  {
-    sub_880700(v1);
-    opDelete(v1);
-    *((uint32_t *)a1 + 25) = 0;
-  }
-  v2 = *((uint32_t ***)a1 + 5);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v3 = *((uint32_t ***)a1 + 4);
-  if ( v3 != v2 )
-  {
-    do
-    {
-      v4 = *v3++;
-      *v4 = 0;
-    }
-    while ( v2 != v3 );
-    v3 = *((uint32_t ***)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v3);
-  v5 = *((uint32_t **)a1 + 8);
-  v6 = *((uint32_t **)a1 + 7);
-  if ( v6 != v5 )
-  {
-    do
-    {
-      v7 = (uint32_t *)*v6++;
-      *v7 = 0;
-    }
-    while ( v5 != v6 );
-    v6 = *((uint32_t **)a1 + 7);
-  }
-  *((uint32_t *)a1 + 8) = (uint32_t)(uintptr_t)(v6);
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  opDelete(a1);
+  auto *self = reinterpret_cast<Collectible *>(a1);
+  self->Collectible::~Collectible();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -4691,61 +4435,13 @@ int sub_71CF00(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71CF10  (binary VA: 0x71cf10)
-// Original: sub_71CF10
+// Original: Pickupable::~Pickupable() [D0]
 // ----------------------------------------------------------------------------
 void sub_71CF10(void *a1)
 {
-  void *v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  v1 = *((void **)a1 + 25);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2059708);
-  if ( v1 != nullptr )
-  {
-    sub_880700(v1);
-    opDelete(v1);
-    *((uint32_t *)a1 + 25) = 0;
-  }
-  v2 = *((uint32_t ***)a1 + 5);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v3 = *((uint32_t ***)a1 + 4);
-  if ( v3 != v2 )
-  {
-    do
-    {
-      v4 = *v3++;
-      *v4 = 0;
-    }
-    while ( v2 != v3 );
-    v3 = *((uint32_t ***)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v3);
-  v5 = *((uint32_t **)a1 + 8);
-  v6 = *((uint32_t **)a1 + 7);
-  if ( v6 != v5 )
-  {
-    do
-    {
-      v7 = (uint32_t *)*v6++;
-      *v7 = 0;
-    }
-    while ( v5 != v6 );
-    v6 = *((uint32_t **)a1 + 7);
-  }
-  *((uint32_t *)a1 + 8) = (uint32_t)(uintptr_t)(v6);
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  opDelete(a1);
+  auto *self = reinterpret_cast<Pickupable *>(a1);
+  self->Pickupable::~Pickupable();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -4762,67 +4458,12 @@ int sub_71CFE0(int a1)
 // ============================================================================
 // Address:   0x71cff0 (size: 256 bytes)
 // Symbol:    sub_71CFF0
-// Demangled: sub_71CFF0
+// Demangled: ItemDrop::~ItemDrop() [D1]
 // ============================================================================
 void ( **sub_71CFF0(int a1))()
 {
-  void *v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059628);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059688);
-  g4_std::string::Destroy(a1 + 144);
-  g4_std::string::Destroy(a1 + 112);
-  g4_std::string::Destroy(a1 + 108);
-  g4_std::string::Destroy(a1 + 104);
-  v1 = *(void **)(a1 + 100);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059708);
-  if ( v1 != nullptr )
-  {
-    sub_880700(v1);
-    opDelete(v1);
-    *(uint32_t *)(a1 + 100) = 0;
-  }
-  v2 = *(uint32_t ***)(a1 + 20);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v3 = *(uint32_t ***)(a1 + 16);
-  if ( v3 != v2 )
-  {
-    do
-    {
-      v4 = *v3++;
-      *v4 = 0;
-    }
-    while ( v2 != v3 );
-    v3 = *(uint32_t ***)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v3);
-  v5 = *(uint32_t **)(a1 + 32);
-  v6 = *(uint32_t **)(a1 + 28);
-  if ( v6 != v5 )
-  {
-    do
-    {
-      v7 = (uint32_t *)*v6++;
-      *v7 = 0;
-    }
-    while ( v5 != v6 );
-    v6 = *(uint32_t **)(a1 + 28);
-  }
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(v6);
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  reinterpret_cast<ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::~ItemDrop(); // G4_PTR32
+  return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71D0F0  (binary VA: 0x71d0f0)
@@ -4835,113 +4476,23 @@ int sub_71D0F0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71D100  (binary VA: 0x71d100)
-// Original: sub_71D100
+// Original: ItemDrop::~ItemDrop() [D0]
 // ----------------------------------------------------------------------------
 void sub_71D100(char *a1)
 {
-  void *v1;
-  uint32_t **v2;
-  uint32_t **v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059628);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2059688);
-  g4_std::string::Destroy(a1 + 144);
-  g4_std::string::Destroy(a1 + 112);
-  g4_std::string::Destroy(a1 + 108);
-  g4_std::string::Destroy(a1 + 104);
-  v1 = *((void **)a1 + 25);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2059708);
-  if ( v1 != nullptr )
-  {
-    sub_880700(v1);
-    opDelete(v1);
-    *((uint32_t *)a1 + 25) = 0;
-  }
-  v2 = *((uint32_t ***)a1 + 5);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v3 = *((uint32_t ***)a1 + 4);
-  if ( v3 != v2 )
-  {
-    do
-    {
-      v4 = *v3++;
-      *v4 = 0;
-    }
-    while ( v2 != v3 );
-    v3 = *((uint32_t ***)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v3);
-  v5 = *((uint32_t **)a1 + 8);
-  v6 = *((uint32_t **)a1 + 7);
-  if ( v6 != v5 )
-  {
-    do
-    {
-      v7 = (uint32_t *)*v6++;
-      *v7 = 0;
-    }
-    while ( v5 != v6 );
-    v6 = *((uint32_t **)a1 + 7);
-  }
-  *((uint32_t *)a1 + 8) = (uint32_t)(uintptr_t)(v6);
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  opDelete(a1);
+  auto *self = reinterpret_cast<ItemDrop *>(a1);
+  self->ItemDrop::~ItemDrop();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_71D210  (binary VA: 0x71d210)
-// Original: sub_71D210
+// Original: Pickupable::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71D210(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  char *v6;
-  int v8[3];
-
-  v1 = (uint32_t *)opNew(0x18u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "position";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v8));
-  v1[1] = 60;
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204B1E8);
-  sub_A7A910(a1, "position", v1);
-  v4 = (uint32_t *)opNew(0x1Cu);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v4;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "rotation";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5 + 2), v6, (int)(uintptr_t)(v8) + 1);
-  v5[1] = 72;
-  v5[3] = 0;
-  v5[4] = 0;
-  v5[5] = 0;
-  v5[6] = 1065353216;
-  *v5 = (uint32_t)(uintptr_t)(&off_2059F48);
-  return sub_A7A910(a1, "rotation", v5);
+  reinterpret_cast<Pickupable *>(static_cast<uintptr_t>(a1))->Pickupable::DeclareProperties(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4980,362 +4531,18 @@ int sub_71D850(int a1)
 // ----------------------------------------------------------------------------
 int sub_71DAB0(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  char *v11;
-  uint32_t *v12;
-  char *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  char *v16;
-  uint32_t *v17;
-  char *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  char *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  char *v24;
-  typedef uint32_t *_g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef uint32_t *_g4_t_v28;
-  typedef uint32_t *_g4_t_v29;
-  typedef uint32_t *_g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int64_t _g4_t_v34;
-  typedef uint8_t _g4_t_v35[4];
-  typedef uint8_t _g4_t_v36[4];
-  typedef uint32_t *_g4_t_v37;
-  typedef uint8_t _g4_t_v38[4];
-  typedef uint8_t _g4_t_v39[4];
-  typedef uint32_t *_g4_t_v40;
-  typedef uint8_t _g4_t_v41[4];
-  typedef uint8_t _g4_t_v42[32];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v26)) > _g4_s0 ? (8u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v27)) > _g4_s1 ? (8u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v28)) > _g4_s2 ? (8u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v29)) > _g4_s3 ? (8u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v30)) > _g4_s4 ? (8u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v31)) > _g4_s5 ? (8u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (35u + sizeof(_g4_t_v32)) > _g4_s6 ? (35u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v33)) > _g4_s7 ? (36u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v34)) > _g4_s8 ? (40u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v35)) > _g4_s9 ? (48u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v36)) > _g4_s10 ? (52u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v37)) > _g4_s11 ? (56u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v38)) > _g4_s12 ? (60u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v39)) > _g4_s13 ? (64u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v40)) > _g4_s14 ? (68u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v41)) > _g4_s15 ? (72u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (76u + sizeof(_g4_t_v42)) > _g4_s16 ? (76u + sizeof(_g4_t_v42)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 8u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 8u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 8u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 35u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 36u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 40u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 48u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 52u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 56u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 60u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 64u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 68u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 72u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 76u);
-
-  v1 = (uint32_t *)opNew(0x18u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "position";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(&v32));
-  v1[1] = 60;
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204B1E8);
-  sub_A7A910(a1, "position", v1);
-  v4 = (uint32_t *)opNew(0x1Cu);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v4;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "rotation";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v6, (int)(uintptr_t)(&v33));
-  v5[1] = 72;
-  v5[3] = 0;
-  v5[4] = 0;
-  v5[5] = 0;
-  v5[6] = 1065353216;
-  *v5 = (uint32_t)(uintptr_t)(&off_2059F48);
-  sub_A7A910(a1, "rotation", v5);
-  v7 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v8 = v7;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v9 = "NonEmptyString";
-  else
-    v9 = "shopItemOid";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v9, (int)(uintptr_t)(&v33) + 1);
-  v8[1] = 132;
-  v8[3] = 0;
-  *v8 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "shopItemOid", v8);
-  HIDWORD(v34) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(v35, (char *)&v34 + 4);
-  v26 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v36, v35);
-    v10 = v26;
-    v11 = "bdae";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v36, v35);
-    v10 = v26;
-    v11 = "NonEmptyString";
-  }
-  *v26 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v27 = v10;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 2), v11, (int)(uintptr_t)(&v33) + 2);
-  *v27 = (uint32_t)(uintptr_t)(&off_204A488);
-  v27[1] = 108;
-  g4_std::string::construct_copy(v27 + 3, v36);
-  g4_std::string::Destroy(v36);
-  *v27 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v27 + 4, v35);
-  sub_A7A910(a1, "bdae", v27);
-  g4_std::string::Destroy(v35);
-  g4_std::string::Destroy((char *)&v34 + 4);
-  v37 = &dword_213B814;
-  g4_std::string::construct_copy(v38, &v37);
-  v28 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v39, v38);
-    v12 = v28;
-    v13 = "bdaeLowRes";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v39, v38);
-    v12 = v28;
-    v13 = "NonEmptyString";
-  }
-  *v28 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v29 = v12;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v13, (int)(uintptr_t)(&v33) + 3);
-  *v29 = (uint32_t)(uintptr_t)(&off_204A488);
-  v29[1] = 112;
-  g4_std::string::construct_copy(v29 + 3, v39);
-  g4_std::string::Destroy(v39);
-  *v29 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v29 + 4, v38);
-  sub_A7A910(a1, "bdaeLowRes", v29);
-  g4_std::string::Destroy(v38);
-  g4_std::string::Destroy(&v37);
-  v14 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v15 = v14;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v16 = "NonEmptyString";
-  else
-    v16 = "pickupVFXID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v14 + 2), v16, (int)(uintptr_t)(&v34));
-  v15[1] = 128;
-  *v15 = (uint32_t)(uintptr_t)(&off_204A188);
-  v15[3] = 0;
-  sub_A7A910(a1, "pickupVFXID", v15);
-  v40 = &dword_213B814;
-  g4_std::string::construct_copy(v41, &v40);
-  v30 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v42, v41);
-    v17 = v30;
-    v18 = "pickupSound";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v42, v41);
-    v17 = v30;
-    v18 = "NonEmptyString";
-  }
-  *v30 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v31 = v17;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17 + 2), v18, (int)(uintptr_t)(&v34) + 1);
-  *v31 = (uint32_t)(uintptr_t)(&off_204A488);
-  v31[1] = 104;
-  g4_std::string::construct_copy(v31 + 3, v42);
-  g4_std::string::Destroy(v42);
-  *v31 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v31 + 4, v41);
-  sub_A7A910(a1, "pickupSound", v31);
-  g4_std::string::Destroy(v41);
-  g4_std::string::Destroy(&v40);
-  v19 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v20 = v19;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v21 = "NonEmptyString";
-  else
-    v21 = "despawnTimer";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19 + 2), v21, (int)(uintptr_t)(&v34) + 2);
-  v20[1] = 124;
-  *v20 = (uint32_t)(uintptr_t)(&off_204A188);
-  v20[3] = 0;
-  sub_A7A910(a1, "despawnTimer", v20);
-  v22 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v23 = v22;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v24 = "NonEmptyString";
-  else
-    v24 = "despawnTimerWarning";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v23 + 2), v24, (int)(uintptr_t)(&v34) + 3);
-  v23[1] = 120;
-  v23[3] = 0;
-  *v23 = (uint32_t)(uintptr_t)(&off_204A188);
-  return sub_A7A910(a1, "despawnTimerWarning", v23);
+  reinterpret_cast<ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::DeclareProperties(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_71E170  (binary VA: 0x71e170)
-// Original: sub_71E170
+// Original: Collectible::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71E170(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  char *v11;
-  typedef uint32_t *_g4_t_v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef uint8_t _g4_t_v17[4];
-  typedef uint8_t _g4_t_v18[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v18)) > _g4_s5 ? (28u + sizeof(_g4_t_v18)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-
-  v1 = (uint32_t *)opNew(0x18u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "position";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(&v15));
-  v1[1] = 60;
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204B1E8);
-  sub_A7A910(a1, "position", v1);
-  v4 = (uint32_t *)opNew(0x1Cu);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v4;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "rotation";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v6, (int)(uintptr_t)(&v15) + 1);
-  v5[1] = 72;
-  v5[3] = 0;
-  v5[4] = 0;
-  v5[5] = 0;
-  v5[6] = 1065353216;
-  *v5 = (uint32_t)(uintptr_t)(&off_2059F48);
-  sub_A7A910(a1, "rotation", v5);
-  v7 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v8 = v7;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v9 = "NonEmptyString";
-  else
-    v9 = "collectibleID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v9, (int)(uintptr_t)(&v15) + 2);
-  v8[1] = 104;
-  v8[3] = 0;
-  *v8 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "collectibleID", v8);
-  v16 = &dword_213B814;
-  g4_std::string::construct_copy(v17, &v16);
-  v13 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v18, v17);
-    v10 = v13;
-    *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v11 = "name";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v18, v17);
-    v10 = v13;
-    v11 = "NonEmptyString";
-    *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v14 = v10;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 2), v11, (int)(uintptr_t)(&v15) + 3);
-  v14[1] = 108;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::construct_copy(v14 + 3, v18);
-  g4_std::string::Destroy(v18);
-  *v14 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v14 + 4, v17);
-  sub_A7A910(a1, "name", v14);
-  g4_std::string::Destroy(v17);
-  return ((g4_std::string::Destroy(&v16)), (int)0);
+  reinterpret_cast<Collectible *>(static_cast<uintptr_t>(a1))->Collectible::DeclareProperties(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -35938,56 +35145,8 @@ int sub_765480(int a1, gameswf::Self **a2, unsigned int a3)
 // ----------------------------------------------------------------------------
 int * sub_765990(int a1)
 {
-  int *v1;
-  int *v2;
-  int *result;
-  typedef g4_cxa_guard_t *_g4_t_v4;
-  typedef uint32_t _g4_t_v5[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
-
-  v5[1] = 27;
-  v5[0] = (uint32_t)(uintptr_t)(&off_2059F70);
-  v5[2] = *(uint32_t *)(a1 + 132);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A736A0(v1, v5);
-  if ( byte_20D2430 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2430) != 0 )
-  {
-    sub_7D1280(&dword_20D2438);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2430);
-    __cxa_atexit((void (*)(void *))sub_789DF0, &dword_20D2438, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D243C == 0 )
-    v2 = (int *)(&dword_20D2438);
-  sub_7E0DC0(v2, a1);
-  sub_765480(a1, (gameswf::Self **)(a1 + 144), *(uint32_t *)(dword_20D7E90 + 276 * *(uint32_t *)(a1 + 132) + 164));
-  if ( byte_20D5D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D00) != 0 )
-  {
-    sub_71FF00((int)(uintptr_t)(v4));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D00);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_71FE50), &dword_20D5D20, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D5D24 == 0 )
-    result = (int *)(&dword_20D5D20);
-  result[2] = *(uint32_t *)(a1 + 132);
-  *(uint8_t *)(a1 + 88) = 1;
-  return result;
+  reinterpret_cast<ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::OnCollect(); // G4_PTR32
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -37592,212 +36751,17 @@ int * sub_768340(int a1, char *a2, unsigned int a3)
 // ----------------------------------------------------------------------------
 int sub_768500(int a1, char *a2)
 {
-  bool v2;
-  int *v3;
-  unsigned int v4;
-  int *v6;
-  uint32_t *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef unsigned int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[29];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v10)) > _g4_s2 ? (24u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (47u + sizeof(_g4_t_v12)) > _g4_s4 ? (47u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 47u);
-
-  sub_A6A8F0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  v2 = byte_20D5D00 == 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = -1;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059708);
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 96) = 0;
-  *(uint8_t *)(a1 + 97) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D00) != 0 )
-  {
-    sub_71FF00(v8);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D00);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_71FE50), &dword_20D5D20, &unk_20D1280);
-  }
-  v3 = nullptr;
-  *(uint32_t *)&v12[1] = a1;
-  if ( byte_20D5D24 == 0 )
-    v3 = (int *)(&dword_20D5D20);
-  if ( a1 != 0 )
-  {
-    v4 = *(uint32_t *)(a1 + 92);
-    if ( v4 <= 1 )
-    {
-      v6 = &v3[3 * v4 + 8];
-      v7 = (uint32_t *)v3[3 * v4 + 9];
-      if ( v7 == (uint32_t *)v3[3 * v4 + 10] )
-      {
-        v10 = *(uint32_t *)(a1 + 92);
-        v9 = (int)(uintptr_t)(&v3[3 * v4 + 8]);
-        g4_std::vector_Pickupable_55f798::M_insert_aux(v9, (void *)v3[3 * v4 + 9], (int)(uintptr_t)(&v12[1]));
-        v6 = (int *)v9;
-        v4 = v10;
-      }
-      else
-      {
-        v11 = 0;
-        if ( v7 != nullptr )
-        {
-          *v7 = a1;
-          v11 = v3[3 * v4 + 9];
-        }
-        v3[3 * v4 + 9] = v11 + 4;
-      }
-      v3[v4 + 14] = *v6;
-    }
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20595A8);
-  *(uint32_t *)(a1 + 104) = -1;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059610);
-  return (int)(uintptr_t)(g4_std::string::construct_from_cstr(a1 + 108, (char *)&unk_1B15112, (int)(uintptr_t)(v12)));
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Collectible(a2); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_768700  (binary VA: 0x768700)
-// Original: sub_768700
+// Original: ItemDrop::ItemDrop(const char *)
 // ----------------------------------------------------------------------------
 uint32_t * sub_768700(int a1, char *a2)
 {
-  bool v2;
-  int *v3;
-  unsigned int v4;
-  int *v6;
-  int *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef unsigned int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v10)) > _g4_s2 ? (24u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v12)) > _g4_s4 ? (32u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-
-  sub_A6A8F0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20596A8);
-  v2 = byte_20D5D00 == 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = -1;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059708);
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 1;
-  *(uint8_t *)(a1 + 96) = 0;
-  *(uint8_t *)(a1 + 97) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D00) != 0 )
-  {
-    sub_71FF00(v8);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D00);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_71FE50), &dword_20D5D20, &unk_20D1280);
-  }
-  v3 = nullptr;
-  v12[0] = a1;
-  if ( byte_20D5D24 == 0 )
-    v3 = (int *)(&dword_20D5D20);
-  if ( a1 != 0 )
-  {
-    v4 = *(uint32_t *)(a1 + 92);
-    if ( v4 <= 1 )
-    {
-      v6 = &v3[3 * v4 + 8];
-      v7 = (int *)v3[3 * v4 + 9];
-      if ( v7 == (int *)v3[3 * v4 + 10] )
-      {
-        v10 = *(uint32_t *)(a1 + 92);
-        v9 = (int)(uintptr_t)(&v3[3 * v4 + 8]);
-        g4_std::vector_Pickupable_55f798::M_insert_aux(v9, (void *)v3[3 * v4 + 9], (int)(uintptr_t)(v12));
-        v6 = (int *)v9;
-        v4 = v10;
-      }
-      else
-      {
-        v11 = 0;
-        if ( v7 != nullptr )
-        {
-          *v7 = a1;
-          v11 = v3[3 * v4 + 9];
-        }
-        v3[3 * v4 + 9] = v11 + 4;
-      }
-      v3[v4 + 14] = *v6;
-    }
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059628);
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2059688);
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 104) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 108) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 112) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = -1;
-  *(uint32_t *)(a1 + 132) = -1;
-  *(uint32_t *)(a1 + 136) = 1;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 148) = 0;
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ItemDrop(a2); // G4_PTR32
   return &dword_213B814;
 }
 
@@ -42135,25 +41099,25 @@ int sub_7741E0(int a1)
 // ----------------------------------------------------------------------------
 int * sub_7741F0()
 {
-  return (int *)(&dword_20D61C4);
+  return const_cast<int *>(reinterpret_cast<const int *>(Pickupable::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_774210  (binary VA: 0x774210)
-// Original: sub_774210
+// Original: Pickupable::getFrameActions() const
 // ----------------------------------------------------------------------------
 int sub_774210()
 {
-  return -1;
+  return Pickupable::GetPickupableFrameActions();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_774220  (binary VA: 0x774220)
-// Original: sub_774220
+// Original: Collectible::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_774220()
 {
-  return (int *)(&dword_20D61DC);
+  return const_cast<int *>(reinterpret_cast<const int *>(Collectible::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -42243,7 +41207,7 @@ int sub_774330()
 // ----------------------------------------------------------------------------
 int * sub_774340()
 {
-  return (int *)(&dword_20D61D0);
+  return const_cast<int *>(reinterpret_cast<const int *>(ItemDrop::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
