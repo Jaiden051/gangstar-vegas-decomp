@@ -141,7 +141,7 @@ int hkpToiContactPointViewer::registerViewer()
 // Demangled: hkpToiContactPointViewer::hkpToiContactPointViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN24hkpToiContactPointViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-int (**hkpToiContactPointViewer::hkpToiContactPointViewer(uint32_t *a1, int a2))(int)
+int (**hkpToiContactPointViewer::ConstructLegacy(uint32_t *a1, int a2))(int)
 {
   hkpWorldViewerBase::Construct(a1, a2);
   *a1 = ((uint32_t)(uintptr_t)&off_20A2F48);
@@ -163,7 +163,7 @@ uint32_t * hkpToiContactPointViewer::create(int a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    44);
-  hkpToiContactPointViewer::hkpToiContactPointViewer(v2, a1);
+  hkpToiContactPointViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else

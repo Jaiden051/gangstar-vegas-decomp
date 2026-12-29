@@ -876,7 +876,7 @@ int hkpRigidBodyLocalFrameViewer::registerViewer()
 // Demangled: hkpRigidBodyLocalFrameViewer::hkpRigidBodyLocalFrameViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN28hkpRigidBodyLocalFrameViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpRigidBodyLocalFrameViewer::hkpRigidBodyLocalFrameViewer(
+void (**hkpRigidBodyLocalFrameViewer::ConstructLegacy(
         uint32_t *a1,
         int a2))(hkpRigidBodyLocalFrameViewer::Self * self)
 {
@@ -900,7 +900,7 @@ uint32_t * hkpRigidBodyLocalFrameViewer::create(int a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    44);
-  hkpRigidBodyLocalFrameViewer::hkpRigidBodyLocalFrameViewer(v2, a1);
+  hkpRigidBodyLocalFrameViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else
@@ -997,7 +997,7 @@ int hkpRigidBodyInertiaViewer::registerViewer()
 // Demangled: hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN25hkpRigidBodyInertiaViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer(
+void (**hkpRigidBodyInertiaViewer::ConstructLegacy(
         uint32_t *a1,
         int a2))(hkpRigidBodyInertiaViewer::Self * self)
 {
@@ -1028,7 +1028,7 @@ uint32_t * hkpRigidBodyInertiaViewer::create(int a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    72);
-  hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer(v2, a1);
+  hkpRigidBodyInertiaViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else
@@ -1435,7 +1435,7 @@ int hkpRigidBodyCentreOfMassViewer::registerViewer()
 // Demangled: hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN30hkpRigidBodyCentreOfMassViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer(
+void (**hkpRigidBodyCentreOfMassViewer::ConstructLegacy(
         uint32_t *a1,
         uint32_t *a2))(hkpRigidBodyCentreOfMassViewer::Self * self)
 {
@@ -1463,7 +1463,7 @@ uint32_t * hkpRigidBodyCentreOfMassViewer::create(uint32_t *a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    60);
-  hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer(v2, a1);
+  hkpRigidBodyCentreOfMassViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else

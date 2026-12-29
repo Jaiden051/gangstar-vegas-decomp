@@ -53,7 +53,7 @@ int hkpMousePickingViewer::registerViewer()
 // Demangled: hkpMousePickingViewer::hkpMousePickingViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN21hkpMousePickingViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpMousePickingViewer::hkpMousePickingViewer(
+void (**hkpMousePickingViewer::ConstructLegacy(
         uint32_t *a1,
         int a2))(hkpMousePickingViewer::Self * self)
 {
@@ -79,7 +79,7 @@ uint32_t * hkpMousePickingViewer::create(int a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    52);
-  hkpMousePickingViewer::hkpMousePickingViewer(v2, a1);
+  hkpMousePickingViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else

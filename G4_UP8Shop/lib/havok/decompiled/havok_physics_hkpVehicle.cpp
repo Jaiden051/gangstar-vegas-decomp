@@ -521,7 +521,7 @@ int hkpVehicleViewer::registerViewer()
 // Demangled: hkpVehicleViewer::hkpVehicleViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN16hkpVehicleViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpVehicleViewer::hkpVehicleViewer(uint32_t *a1, uint32_t *a2))(hkpVehicleViewer::Self * self)
+void (**hkpVehicleViewer::ConstructLegacy(uint32_t *a1, uint32_t *a2))(hkpVehicleViewer::Self * self)
 {
   hkpWorldViewerBase::Construct((int)(uintptr_t)(a1), a2);
   a1[12] = 0;
@@ -547,7 +547,7 @@ uint32_t * hkpVehicleViewer::create(uint32_t *a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    60);
-  hkpVehicleViewer::hkpVehicleViewer(v2, a1);
+  hkpVehicleViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else

@@ -326,7 +326,7 @@ void hkpToiCountViewer::Destroy_ea1835540(hkpToiCountViewer::Self *self)
 // Demangled: hkpToiCountViewer::hkpToiCountViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN17hkpToiCountViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpToiCountViewer::hkpToiCountViewer(uint32_t *a1, int a2))(hkpToiCountViewer::Self * self)
+void (**hkpToiCountViewer::ConstructLegacy(uint32_t *a1, int a2))(hkpToiCountViewer::Self * self)
 {
   hkpWorldViewerBase::Construct(a1, a2);
   a1[13] = 0;
@@ -353,7 +353,7 @@ uint32_t * hkpToiCountViewer::create(int a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    64);
-  hkpToiCountViewer::hkpToiCountViewer(v2, a1);
+  hkpToiCountViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else

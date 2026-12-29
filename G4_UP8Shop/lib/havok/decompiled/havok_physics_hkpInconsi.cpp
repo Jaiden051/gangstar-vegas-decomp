@@ -250,7 +250,7 @@ int hkpInconsistentWindingViewer::registerViewer()
 // Demangled: hkpInconsistentWindingViewer::hkpInconsistentWindingViewer(hkArray<hkProcessContext *,hkContainerHeapAllocator> const&)
 // ============================================================================
 // Alternative name is '_ZN28hkpInconsistentWindingViewerC1ERK7hkArrayIP16hkProcessContext24hkContainerHeapAllocatorE'
-void (**hkpInconsistentWindingViewer::hkpInconsistentWindingViewer(
+void (**hkpInconsistentWindingViewer::ConstructLegacy(
         uint32_t *a1,
         int a2))(hkpInconsistentWindingViewer::Self * self)
 {
@@ -275,7 +275,7 @@ uint32_t * hkpInconsistentWindingViewer::create(int a1)
   v2 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                    *(uint32_t *)(*(uint32_t *)address + 44),
                    48);
-  hkpInconsistentWindingViewer::hkpInconsistentWindingViewer(v2, a1);
+  hkpInconsistentWindingViewer::ConstructLegacy(v2, a1);
   if ( v2 != nullptr )
     return v2 + 2;
   else
