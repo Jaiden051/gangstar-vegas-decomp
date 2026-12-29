@@ -3602,39 +3602,10 @@ int glf::fs2::FileSystem::AddIndex(int a1, int *a2)
 // Function: glf::fs2::FileSystem::Index  (binary VA: 0xca0ca0)
 // Original: glf::fs2::FileSystem::Index
 // ----------------------------------------------------------------------------
-glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, int a3)
+glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, int a3, int a4)
 {
-  pthread_mutex_t *v3;
-  pthread_mutex_t *v4;
-  int v5;
-  bool v6;
-
-  ((void (*)(glf::fs2::FileSystem::Self *))(intptr_t)(((uintptr_t *)(*a2))[13]))(self);
-  glf::Mutex::Lock(a2 + 43);
-  v3 = a2[41];
-  if ( v3 == a2[42] )
-  {
-    g4_std_compat::vector_insert_aux(
-      a2 + 40,
-      v3,
-      self);
-  }
-  else
-  {
-    v4 = nullptr;
-    if ( v3 != nullptr )
-    {
-      v5 = *(uint32_t *)self;
-      v6 = *(uint32_t *)self == 0;
-      ((int32_t *)(v3))[0] = *(uint32_t *)self;
-      if ( !v6 )
-        __sync_add_and_fetch((volatile int32_t *)(v5 + 4), 1u);
-      v4 = a2[41];
-    }
-    a2[41] = (pthread_mutex_t *)(&((int32_t *)(v4))[0] + 1);
-  }
-  glf::Mutex::Unlock(a2 + 43);
-  return self;
+  extern int32_t **g4r_ca0ca0(int32_t **, uint32_t *, int32_t, int32_t) __asm__("g4r_ca0ca0");
+  return (glf::fs2::FileSystem::Self *)g4r_ca0ca0((int32_t **)self, (uint32_t *)a2, (int32_t)a3, (int32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

@@ -925,9 +925,9 @@ int gaia::Gaia_Seshat::StartAndAuthorizeSeshat(gaia::Gaia::Self *a1, int a2, uin
 // Function: gaia::Gaia_Seshat::DeleteMatcher  (binary VA: 0x1480b70)
 // Original: gaia::Gaia_Seshat::DeleteMatcher
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Seshat::DeleteMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6)
+int gaia::Gaia_Seshat::DeleteMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1480b70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1480b70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -943,9 +943,9 @@ int gaia::Gaia_Seshat::GetMatches(gaia::Gaia::Self *a1, int a2, int a3, uint32_t
 // Function: gaia::Gaia_Seshat::CreateMatcher  (binary VA: 0x1481170)
 // Original: gaia::Gaia_Seshat::CreateMatcher
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Seshat::CreateMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, uint32_t *a4, char a5, int a6, int a7)
+int gaia::Gaia_Seshat::CreateMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, uint32_t *a4, char a5, int a6, int a7)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1481170)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1481170)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
@@ -1720,9 +1720,9 @@ int gaia::Gaia_Seshat::SetProfile(long double a1, gaia::Gaia::Self *a2, int a3, 
 // Function: gaia::Gaia_Seshat::DeleteData  (binary VA: 0x14835e0)
 // Original: gaia::Gaia_Seshat::DeleteData
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Seshat::DeleteData(gaia::Gaia::Self *a1, uint32_t *a2, int a3, char a4, int a5, int a6)
+int gaia::Gaia_Seshat::DeleteData(gaia::Gaia::Self *a1, uint32_t *a2, int a3, char a4, int a5, int a6)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14835e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14835e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -1795,21 +1795,21 @@ int gaia::Gaia_Seshat::PutData(gaia::Gaia::Self *a1, uint32_t *a2, void *a3, int
 // Function: gaia::Gaia_Seshat::PutDataCheckEtag  (binary VA: 0x1484640)
 // Original: gaia::Gaia_Seshat::PutDataCheckEtag
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Seshat::PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11)
+int gaia::Gaia_Seshat::PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1484640)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8, (uint32_t)a9, (uint32_t)a10, (uint32_t)a11);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1484640)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8, (uint32_t)a9, (uint32_t)a10, (uint32_t)a11);
 }
 
 // ----------------------------------------------------------------------------
 // Function: gaia::Gaia_Seshat::PutDataCheckEtag  (binary VA: 0x1484b20)
 // Original: gaia::Gaia_Seshat::PutDataCheckEtag
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Seshat::PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, void *a4, int a5, int a6, int a7, uint32_t *a8, int a9, char a10, int a11, int a12)
+int gaia::Gaia_Seshat::PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, void *a4, int a5, int a6, int a7, uint32_t *a8, int a9, char a10, int a11, int a12)
 {
   char IsInitialized;
-  char result;
+  int result;
   void *v14;
-  typedef char _g4_t_v15;
+  typedef int _g4_t_v15;
   typedef int _g4_t_v16;
   typedef uint32_t _g4_t_v17[4];
   enum : size_t {

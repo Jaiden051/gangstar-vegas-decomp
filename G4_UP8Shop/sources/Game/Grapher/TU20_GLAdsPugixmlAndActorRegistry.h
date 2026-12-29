@@ -1116,13 +1116,13 @@
 // [0xb8a3f0] (1147 bytes) sub_B8A3F0
 // int sub_B8A3F0(long double a1, int a2);
 // [0xb8a870] (2993 bytes) sub_B8A870
-// void sub_B8A870(long double a1, vox::VoxThread *a2, int a3, int a4);
+// void sub_B8A870(vox::VoxThread *a1, int a2, int a3, int a4);
 // [0xb8b430] (2767 bytes) sub_B8B430
 // int sub_B8B430(int a1, unsigned int a2, int a3);
 // [0xb8bf00] (7084 bytes) sub_B8BF00
 // int sub_B8BF00(vox::VoxThread *a1, uint32_t *a2, int a3);
 // [0xb8dab0] (448 bytes) sub_B8DAB0
-// int sub_B8DAB0(long double a1, vox::VoxThread *a2, uint32_t *a3, int a4);
+// int sub_B8DAB0(vox::VoxThread *a1, uint32_t *a2, int a3, int a4);
 // [0xb8dc70] (1009 bytes) sub_B8DC70
 // vox::Mutex *sub_B8DC70(uint32_t *a1);
 // [0xb8e070] (213 bytes) sub_B8E070
@@ -1910,13 +1910,13 @@
 // [0xbbefc0] (948 bytes) sub_BBEFC0
 // int sub_BBEFC0( int a1, int a2, int a3, int a4, int a5, int a6, int a7, uint16_t a8, int a9, int a10, int a11, uint16_t a12, int a13, int a14, int a15, unsigned int a16, unsigned int a17, unsigned int a18, __m128i a19, int a20, unsigned int a21, __m128i a22, int a23, unsigned int a24);
 // [0xbbf380] (1605 bytes) sub_BBF380
-// int sub_BBF380(__m128i a1, __m128i a2, int a3, int a4, unsigned int a5, int a6, char a7);
+// int sub_BBF380(int a3, int a4, unsigned int a5, int a6, char a7);
 // [0xbbf9d0] (250 bytes) sub_BBF9D0
 // 0xbbf9d0 sub_BBF9D0
 // [0xbbfad0] (429 bytes) sub_BBFAD0
-// unsigned int sub_BBFAD0( __m128i a1, __m128i a2, int *a3, int a4, unsigned int a5, char a6);
+// unsigned int sub_BBFAD0(int *a3, int a4, unsigned int a5, char a6);
 // [0xbbfc80] (445 bytes) sub_BBFC80
-// unsigned int sub_BBFC80( __m128i a1, __m128i a2, int *a3, int16_t a4, int a5, unsigned int a6, char a7);
+// unsigned int sub_BBFC80(int *a3, int16_t a4, int a5, unsigned int a6, char a7);
 // [0xbbfe40] (1176 bytes) sub_BBFE40
 // uint32_t *sub_BBFE40(int a1);
 // [0xbc02e0] (1310 bytes) sub_BC02E0

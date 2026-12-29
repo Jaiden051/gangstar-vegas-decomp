@@ -1039,19 +1039,19 @@ int gaia::Gaia_Hermes::ShowSubscriptions(gaia::Gaia::Self *a1, int a2, int a3, c
 // Function: gaia::Gaia_Hermes::UpdateListSubscription  (binary VA: 0x1493990)
 // Original: gaia::Gaia_Hermes::UpdateListSubscription
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Hermes::UpdateListSubscription(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, char a5, int a6, int a7)
+int gaia::Gaia_Hermes::UpdateListSubscription(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, char a5, int a6, int a7)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1493990)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1493990)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------
 // Function: gaia::Gaia_Hermes::UnSubscribeFromList  (binary VA: 0x1493c70)
 // Original: gaia::Gaia_Hermes::UnSubscribeFromList
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Hermes::UnSubscribeFromList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6)
+int gaia::Gaia_Hermes::UnSubscribeFromList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6)
 {
   char IsInitialized;
-  char result;
+  int result;
 
   gaia::Gaia::GetInstance();
   IsInitialized = gaia::Gaia::IsInitialized();
@@ -1065,10 +1065,10 @@ char gaia::Gaia_Hermes::UnSubscribeFromList(gaia::Gaia::Self *a1, int a2, uint32
 // Function: gaia::Gaia_Hermes::SubscribeToList  (binary VA: 0x1493ce0)
 // Original: gaia::Gaia_Hermes::SubscribeToList
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Hermes::SubscribeToList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6)
+int gaia::Gaia_Hermes::SubscribeToList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6)
 {
   char IsInitialized;
-  char result;
+  int result;
 
   gaia::Gaia::GetInstance();
   IsInitialized = gaia::Gaia::IsInitialized();
@@ -1091,9 +1091,9 @@ int gaia::Gaia_Hermes::DeleteAllMessages(gaia::Gaia::Self *a1, int a2, int a3, u
 // Function: gaia::Gaia_Hermes::DeleteMessage  (binary VA: 0x1494030)
 // Original: gaia::Gaia_Hermes::DeleteMessage
 // ----------------------------------------------------------------------------
-char gaia::Gaia_Hermes::DeleteMessage(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7)
+int gaia::Gaia_Hermes::DeleteMessage(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1494030)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1494030)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
 }
 
 // ----------------------------------------------------------------------------

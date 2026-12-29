@@ -64,11 +64,11 @@
 // [0x1480b00] (112 bytes) gaia::Gaia_Seshat::StartAndAuthorizeSeshat(gaia::BaseServiceManager::Credentials,std::string const&)
 // int gaia::Gaia_Seshat::StartAndAuthorizeSeshat(gaia::Gaia *a1, int a2, uint32_t *a3);
 // [0x1480b70] (599 bytes) gaia::Gaia_Seshat::DeleteMatcher(gaia::BaseServiceManager::Credentials,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Seshat::DeleteMatcher(gaia::Gaia *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
+// int gaia::Gaia_Seshat::DeleteMatcher(gaia::Gaia *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
 // [0x1480dd0] (918 bytes) gaia::Gaia_Seshat::GetMatches(gaia::BaseServiceManager::Credentials,std::vector<gaia::BaseJSONServiceResponse,std::allocator<gaia::BaseJSONServiceResponse>> &,std::string const&,std::string const&,unsigned int,std::map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>> *,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia_Seshat::GetMatches( gaia::Gaia *a1, int a2, int a3, uint32_t *a4, uint32_t *a5, unsigned int a6, int a7, char a8, int a9, int a10);
 // [0x1481170] (706 bytes) gaia::Gaia_Seshat::CreateMatcher(gaia::BaseServiceManager::Credentials,std::string const&,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Seshat::CreateMatcher(gaia::Gaia *a1, int a2, uint32_t *a3, uint32_t *a4, char a5, int a6, int a7);
+// int gaia::Gaia_Seshat::CreateMatcher(gaia::Gaia *a1, int a2, uint32_t *a3, uint32_t *a4, char a5, int a6, int a7);
 // [0x1481440] (814 bytes) gaia::Gaia_Seshat::GetBatchProfiles(gaia::BaseServiceManager::Credentials,std::vector<gaia::BaseJSONServiceResponse,std::allocator<gaia::BaseJSONServiceResponse>> &,std::string const&,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia_Seshat::GetBatchProfiles( gaia::Gaia *a1, int a2, int a3, uint32_t *a4, uint32_t *a5, char a6, int a7, int a8);
 // [0x1481770] (947 bytes) gaia::Gaia_Seshat::GetProfileVisibility(gaia::BaseServiceManager::Credentials,std::vector<gaia::BaseJSONServiceResponse,std::allocator<gaia::BaseJSONServiceResponse>> &,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
@@ -84,7 +84,7 @@
 // [0x1482e30] (1953 bytes) gaia::Gaia_Seshat::SetProfile(gaia::BaseServiceManager::Credentials,Json::Value const&,gaia::Seshat::dataVisibility,std::string const&,std::string const&,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia_Seshat::SetProfile( long double a1, gaia::Gaia *a2, int a3, Json::Value *a4, int a5, uint32_t *a6, uint32_t *a7, uint32_t *a8, char a9, int a10, int a11);
 // [0x14835e0] (599 bytes) gaia::Gaia_Seshat::DeleteData(std::string const&,gaia::BaseServiceManager::Credentials,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Seshat::DeleteData(gaia::Gaia *a1, uint32_t *a2, int a3, char a4, int a5, int a6);
+// int gaia::Gaia_Seshat::DeleteData(gaia::Gaia *a1, uint32_t *a2, int a3, char a4, int a5, int a6);
 // [0x1483840] (1056 bytes) gaia::Gaia_Seshat::DeprecatedGetData(std::string const&,void **,int *,gaia::BaseServiceManager::Credentials,gaia::BaseServiceManager::Credentials,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // char gaia::Gaia_Seshat::DeprecatedGetData( gaia::Gaia *a1, uint32_t *a2, void **a3, int *a4, int a5, int a6, uint32_t *a7, char a8, int a9, int a10);
 // [0x1483c60] (1084 bytes) gaia::Gaia_Seshat::GetDataCheckEtag(std::string const&,std::string const&,void **,int *,gaia::BaseServiceManager::Credentials,gaia::BaseServiceManager::Credentials,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
@@ -94,6 +94,6 @@
 // [0x1484540] (254 bytes) gaia::Gaia_Seshat::PutData(std::string const&,void const*,int,gaia::BaseServiceManager::Credentials,gaia::BaseServiceManager::Credentials,std::string const&,gaia::Seshat::dataVisibility,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // char gaia::Gaia_Seshat::PutData( gaia::Gaia *a1, uint32_t *a2, void *a3, int a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11);
 // [0x1484640] (1248 bytes) gaia::Gaia_Seshat::PutDataCheckEtag(std::string const&,std::string const&,std::string const&,gaia::BaseServiceManager::Credentials,gaia::BaseServiceManager::Credentials,std::string const&,gaia::Seshat::dataVisibility,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Seshat::PutDataCheckEtag( gaia::Gaia *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11);
+// int gaia::Gaia_Seshat::PutDataCheckEtag( gaia::Gaia *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11);
 // [0x1484b20] (247 bytes) gaia::Gaia_Seshat::PutDataCheckEtag(std::string const&,std::string const&,void *,int,gaia::BaseServiceManager::Credentials,gaia::BaseServiceManager::Credentials,std::string const&,gaia::Seshat::dataVisibility,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Seshat::PutDataCheckEtag( gaia::Gaia *a1, uint32_t *a2, uint32_t *a3, void *a4, int a5, int a6, int a7, uint32_t *a8, int a9, char a10, int a11, int a12);
+// int gaia::Gaia_Seshat::PutDataCheckEtag( gaia::Gaia *a1, uint32_t *a2, uint32_t *a3, void *a4, int a5, int a6, int a7, uint32_t *a8, int a9, char a10, int a11, int a12);

@@ -140,7 +140,7 @@
 // [0x1275d30] (2034 bytes) chatv2::Connectivity::HTTPClient::ReadHeaders(boost::system::error_code const&,unsigned int,boost::shared_ptr<chatv2::Connectivity::HTTPResponse>)
 // 0x1275d30 chatv2::Connectivity::HTTPClient::ReadHeaders(boost::system::error_code const&,unsigned int,boost::shared_ptr<chatv2::Connectivity::HTTPResponse>)
 // [0x12771d0] (88 bytes) chatv2::Connectivity::HTTPClient::ReadStatusLine(boost::system::error_code const&,unsigned int)
-// void chatv2::Connectivity::HTTPClient::ReadStatusLine( int a1, int a2, int a3, chatv2::Connectivity::HTTPClient *this, const boost::system::error_code *a5);
+// void chatv2::Connectivity::HTTPClient::ReadStatusLine(chatv2::Connectivity::HTTPClient *this, const boost::system::error_code *a5);
 // [0x1277230] (1076 bytes) chatv2::Connectivity::HTTPClient::ClearRequests(void)
 // void chatv2::Connectivity::HTTPClient::ClearRequests(chatv2::Connectivity::HTTPClient *this);
 // [0x1277670] (458 bytes) chatv2::Connectivity::HTTPClient::OnStartupCompleted(void)

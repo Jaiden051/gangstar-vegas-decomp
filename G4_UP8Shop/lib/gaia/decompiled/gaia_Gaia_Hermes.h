@@ -50,15 +50,15 @@
 // [0x1493710] (631 bytes) gaia::Gaia_Hermes::ShowSubscriptions(gaia::BaseServiceManager::Credentials,std::vector<gaia::BaseJSONServiceResponse,std::allocator<gaia::BaseJSONServiceResponse>> &,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia_Hermes::ShowSubscriptions(gaia::Gaia *a1, int a2, int a3, char a4, int a5, int a6);
 // [0x1493990] (728 bytes) gaia::Gaia_Hermes::UpdateListSubscription(gaia::BaseServiceManager::Credentials,std::string const&,bool,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Hermes::UpdateListSubscription( gaia::Gaia *a1, int a2, uint32_t *a3, char a4, char a5, int a6, int a7);
+// int gaia::Gaia_Hermes::UpdateListSubscription( gaia::Gaia *a1, int a2, uint32_t *a3, char a4, char a5, int a6, int a7);
 // [0x1493c70] (112 bytes) gaia::Gaia_Hermes::UnSubscribeFromList(gaia::BaseServiceManager::Credentials,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Hermes::UnSubscribeFromList(gaia::Gaia *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
+// int gaia::Gaia_Hermes::UnSubscribeFromList(gaia::Gaia *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
 // [0x1493ce0] (112 bytes) gaia::Gaia_Hermes::SubscribeToList(gaia::BaseServiceManager::Credentials,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Hermes::SubscribeToList(gaia::Gaia *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
+// int gaia::Gaia_Hermes::SubscribeToList(gaia::Gaia *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
 // [0x1493d50] (731 bytes) gaia::Gaia_Hermes::DeleteAllMessages(gaia::BaseServiceManager::Credentials,gaia::Hermes::TransportTypes,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia_Hermes::DeleteAllMessages(gaia::Gaia *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7);
 // [0x1494030] (714 bytes) gaia::Gaia_Hermes::DeleteMessage(gaia::BaseServiceManager::Credentials,gaia::Hermes::TransportTypes,std::string const&,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
-// char gaia::Gaia_Hermes::DeleteMessage(gaia::Gaia *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7);
+// int gaia::Gaia_Hermes::DeleteMessage(gaia::Gaia *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7);
 // [0x1494300] (918 bytes) gaia::Gaia_Hermes::RetrieveMessage(gaia::BaseServiceManager::Credentials,gaia::Hermes::TransportTypes,std::string const&,std::vector<gaia::BaseJSONServiceResponse,std::allocator<gaia::BaseJSONServiceResponse>> &,bool,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)
 // int gaia::Gaia_Hermes::RetrieveMessage( gaia::Gaia *a1, int a2, int a3, uint32_t *a4, int a5, char a6, char a7, int a8, int a9);
 // [0x14946a0] (830 bytes) gaia::Gaia_Hermes::RetrieveMessages(gaia::BaseServiceManager::Credentials,gaia::Hermes::TransportTypes,std::vector<gaia::BaseJSONServiceResponse,std::allocator<gaia::BaseJSONServiceResponse>> &,bool,bool,void (*)(gaia::OpCodes,std::string const&,int,void *),void *)

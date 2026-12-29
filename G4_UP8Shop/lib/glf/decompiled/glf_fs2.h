@@ -248,7 +248,7 @@
 // [0xca0c00] (160 bytes) glf::fs2::FileSystem::AddIndex(glf::intrusive_ptr<glf::fs2::IndexData>)
 // int glf::fs2::FileSystem::AddIndex(int a1, int *a2);
 // [0xca0ca0] (192 bytes) glf::fs2::FileSystem::Index(glf::fs2::Path const&,int)
-// glf::fs2::FileSystem *glf::fs2::FileSystem::Index(glf::fs2::FileSystem *this, pthread_mutex_t **a2, int a3);
+// glf::fs2::FileSystem *glf::fs2::FileSystem::Index(glf::fs2::FileSystem *this, pthread_mutex_t **a2, int a3, int a4);
 // [0xca0d60] (1363 bytes) glf::fs2::FileSystem::ListDir(glf::fs2::Path const&,glf::fs2::Dir::Filter,std::vector<glf::fs2::FileEntry,glf::allocator<glf::fs2::FileEntry>> &,std::vector<glf::fs2::FileEntry,glf::allocator<glf::fs2::FileEntry>> &)
 // int glf::fs2::FileSystem::ListDir(pthread_mutex_t **a1, glf::fs2::Path *a2, int a3, int a4, int a5);
 // [0xca1310] (97 bytes) glf::fs2::PathInfo::LesserThan(glf::fs2::PathInfo const*,glf::fs2::PathInfo const*)

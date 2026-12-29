@@ -974,9 +974,9 @@
 // [0x5c5150] (151 bytes) sub_5C5150
 // void sub_5C5150(uint8_t *a1);
 // [0x5c51f0] (85 bytes) sub_5C51F0
-// bool sub_5C51F0(int a1);
+// bool sub_5C51F0(int a1, int a2);
 // [0x5c5250] (85 bytes) sub_5C5250
-// bool sub_5C5250(int a1);
+// bool sub_5C5250(int a1, int a2);
 // [0x5c52b0] (101 bytes) sub_5C52B0
 // void sub_5C52B0(int a1, int a2);
 // [0x5c5320] (3832 bytes) sub_5C5320

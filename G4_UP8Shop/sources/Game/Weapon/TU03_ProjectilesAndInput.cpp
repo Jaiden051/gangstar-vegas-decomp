@@ -18798,7 +18798,7 @@ void sub_5C5150(uint8_t *a1)
 // Function: sub_5C51F0  (binary VA: 0x5c51f0)
 // Original: sub_5C51F0
 // ----------------------------------------------------------------------------
-bool sub_5C51F0(int a1)
+bool sub_5C51F0(int a1, int a2)
 {
   int v1;
   typedef int _g4_t_v3;
@@ -18810,7 +18810,7 @@ bool sub_5C51F0(int a1)
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
   v1 = *(uint32_t *)(a1 + 12);
-  g4_std::find_gnu_cxx_normal_iterator_666ef6(&v3);
+  g4_std::find_gnu_cxx_normal_iterator_666ef6((uint32_t *)&v3, *(uint32_t **)(a1 + 8), v1, &a2);
   return v1 != v3;
 }
 
@@ -18818,7 +18818,7 @@ bool sub_5C51F0(int a1)
 // Function: sub_5C5250  (binary VA: 0x5c5250)
 // Original: sub_5C5250
 // ----------------------------------------------------------------------------
-bool sub_5C5250(int a1)
+bool sub_5C5250(int a1, int a2)
 {
   int v1;
   typedef int _g4_t_v3;
@@ -18830,7 +18830,7 @@ bool sub_5C5250(int a1)
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
   v1 = *(uint32_t *)(a1 + 24);
-  g4_std::find_gnu_cxx_normal_iterator_666ef6(&v3);
+  g4_std::find_gnu_cxx_normal_iterator_666ef6((uint32_t *)&v3, *(uint32_t **)(a1 + 20), v1, &a2);
   return v1 != v3;
 }
 

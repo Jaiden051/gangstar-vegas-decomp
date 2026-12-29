@@ -406,7 +406,7 @@
 // [0x50f5b0] (1871 bytes) sub_50F5B0
 // void sub_50F5B0(int a1, int a2);
 // [0x50fd00] (4957 bytes) sub_50FD00
-// int sub_50FD00( int a1, int a2, int a3, const char **a4, int a5, int a6, int a7, int a8, int a9, int a10, char a11);
+// int sub_50FD00( int a1, int a2, int a3, const char **a4, int a5, int a6, int a7, int a8, int a9, int a10, char a11, int a12);
 // [0x511060] (2440 bytes) sub_511060
 // void sub_511060(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 // [0x5119f0] (1866 bytes) sub_5119F0

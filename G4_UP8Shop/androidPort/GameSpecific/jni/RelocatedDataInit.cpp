@@ -4872,7 +4872,7 @@ extern "C" {
   void g4_relfn_13876(void) __asm__("_ZN3glf3fs210FileSystem4CopyEPNS1_4SelfE");
   void g4_relfn_13877(void) __asm__("_ZN3glf3fs210FileSystem4MoveEPNS1_4SelfE");
   void g4_relfn_13878(void) __asm__("_ZN3glf3fs210FileSystem5IndexEPNS1_4SelfEPP15pthread_mutex_tPjPNS0_9IndexData4SelfE");
-  void g4_relfn_13878_xca0ca0(void) __asm__("_ZN3glf3fs210FileSystem5IndexEPNS1_4SelfEPP15pthread_mutex_ti"); // overload fixed by audit_fnmap_overloads.py
+  void g4_relfn_13878_xca0ca0(void) __asm__("_ZN3glf3fs210FileSystem5IndexEPNS1_4SelfEPP15pthread_mutex_tii"); // overload fixed by audit_fnmap_overloads.py
   void g4_relfn_13879(void) __asm__("_ZN3glf3fs210FileSystem5MkdirEPNS1_4SelfE");
   void g4_relfn_1388(void) __asm__("_Z10sub_684230iii");
   void g4_relfn_13880(void) __asm__("_ZN3glf3fs210FileSystem5OpenVEPNS1_4SelfE");
@@ -6411,8 +6411,8 @@ extern "C" {
   void g4_relfn_15240(void) __asm__("_ZN5boost9function0IvE5dummy7nonnullEv");
   void g4_relfn_15241(void) __asm__("_ZN6chatv212Connectivity10HTTPClient11ReadContentEPjiiPi");
   void g4_relfn_15242(void) __asm__("_ZN6chatv212Connectivity10HTTPClient11ReadHeadersE");
-  void g4_relfn_15242_f1275d30(void) __asm__("_ZN6chatv212Connectivity10HTTPClient14ReadStatusLineEiiiPNS1_4SelfEPKN5boost6system10error_code4SelfE"); // was a data symbol; fixed by audit_fnmap_overloads.py
-  void g4_relfn_15243(void) __asm__("_ZN6chatv212Connectivity10HTTPClient14ReadStatusLineEiiiPNS1_4SelfEPKN5boost6system10error_code4SelfE");
+  void g4_relfn_15242_f1275d30(void) __asm__("g4r_1275d30"); // fixed: 0x1275d30 recovered
+  void g4_relfn_15243(void) __asm__("_ZN6chatv212Connectivity10HTTPClient14ReadStatusLineEPNS1_4SelfEPKN5boost6system10error_code4SelfE");
   void g4_relfn_15244(void) __asm__("_ZN6chatv212Connectivity10HTTPClient17Destroy_ea1273e30EPNS1_4SelfE");
   void g4_relfn_15245(void) __asm__("_ZN6chatv212Connectivity10HTTPClient18DirectWriteRequestEPNS0_7IClient4SelfEPi");
   void g4_relfn_15246(void) __asm__("_ZN6chatv212Connectivity10HTTPClient18OnStartupCompletedEPNS1_4SelfE");
@@ -17424,7 +17424,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_6832(void) __asm__("_Z10sub_B795E0ih");
   void g4_relfn_6833(void) __asm__("_Z10sub_B85DA0iPii");
   void g4_relfn_6834(void) __asm__("_Z10sub_B86DB0iPjPi");
-  uint64_t g4_relreal_6835(long double, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z10sub_B8DAB0ePN3vox9VoxThread4SelfEPji");
+  void g4_relfn_6835(void) __asm__("_Z10sub_B8DAB0PN3vox9VoxThread4SelfEPjii");
   void g4_relfn_6836(void) __asm__("_Z10sub_B8E9F0i");
   void g4_relfn_6837(void) __asm__("_Z10sub_B8EC10Pv");
   void g4_relfn_6838(void) __asm__("_Z10sub_B8EC50i");
@@ -21836,7 +21836,6 @@ static uint64_t g4_relfn_5456(uintptr_t a0, uintptr_t a1) { return g4_relreal_54
 static uint64_t g4_relfn_5457(uintptr_t a0, uintptr_t a1) { return g4_relreal_5457(0.0L, a0, a1); }
 static uint64_t g4_relfn_6157(uintptr_t a0, uintptr_t a1) { return g4_relreal_6157(0.0L, a0, a1); }
 static uint64_t g4_relfn_6806(uintptr_t a0) { return g4_relreal_6806(0.0L, a0); }
-static uint64_t g4_relfn_6835(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_6835(0.0L, a0, a1, a2); }
 static uint64_t g4_relfn_6859(uintptr_t a0, uintptr_t a1) { return g4_relreal_6859(0.0L, a0, a1); }
 static uint64_t g4_relfn_7027(uintptr_t a0, uintptr_t a1) { return g4_relreal_7027(0.0L, a0, a1); }
 static uint64_t g4_relfn_7192(uintptr_t a0, uintptr_t a1, uintptr_t a2) { return g4_relreal_7192(0.0L, a0, a1, a2); }

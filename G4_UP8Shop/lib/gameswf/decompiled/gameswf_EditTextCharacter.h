@@ -52,7 +52,7 @@
 // [0x10ff500] (3752 bytes) gameswf::EditTextCharacter::display(void)
 // void gameswf::EditTextCharacter::display(long double a1, gameswf::EditTextCharacter *this);
 // [0x1100440] (601 bytes) gameswf::EditTextCharacter::preloadGlyphs(gameswf::Filter const*)
-// gameswf *gameswf::EditTextCharacter::preloadGlyphs(uint32_t *a1);
+// gameswf *gameswf::EditTextCharacter::preloadGlyphs(uint32_t *a1, int a2);
 // [0x11006a0] (96 bytes) gameswf::EditTextCharacter::preloadGlyphs(void)
 // gameswf *gameswf::EditTextCharacter::preloadGlyphs(gameswf::EditTextCharacter *this);
 // [0x1100700] (1294 bytes) gameswf::EditTextCharacter::~EditTextCharacter()

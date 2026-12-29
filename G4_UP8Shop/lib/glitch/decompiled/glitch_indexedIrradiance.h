@@ -104,7 +104,7 @@
 // [0xda6e70] (107 bytes) glitch::indexedIrradiance::CIndexedIrradiancePoint::absDifference(glitch::indexedIrradiance::CIndexedIrradiancePoint const&,glitch::indexedIrradiance::CIndexedIrradiancePoint const&)
 // glitch::indexedIrradiance::CIndexedIrradiancePoint *glitch::indexedIrradiance::CIndexedIrradiancePoint::absDifference( glitch::indexedIrradiance::CIndexedIrradiancePoint *this, const glitch::indexedIrradiance::CIndexedIrradiancePoint *a2, const glitch::indexedIrradiance::CIndexedIrradiancePoint *a3);
 // [0xda6ee0] (4095 bytes) glitch::indexedIrradiance::CIndexedIrradianceManager::loadAndCompare(char const*,char const*,glitch::core::vector3d<float> const&)
-// void glitch::indexedIrradiance::CIndexedIrradianceManager::loadAndCompare( glitch::indexedIrradiance::CIndexedIrradianceManager *a1, const char *a2, const char *a3);
+// void glitch::indexedIrradiance::CIndexedIrradianceManager::loadAndCompare( glitch::indexedIrradiance::CIndexedIrradianceManager *a1, const char *a2, const char *a3, const void *a4);
 // [0xda7f20] (146 bytes) glitch::indexedIrradiance::CIndexedIrradianceManager::CIndexedIrradianceManager(glitch::IDevice *)
 // glitch::indexedIrradiance::CIndexedIrradianceManager *glitch::indexedIrradiance::CIndexedIrradianceManager::CIndexedIrradianceManager( glitch::indexedIrradiance::CIndexedIrradianceManager *this, glitch::IDevice *a2);
 // [0xde03c0] (137 bytes) glitch::indexedIrradiance::CIndexedIrradianceManager::getProbeIndexWithClamp(int,int,int,int)const

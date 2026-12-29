@@ -16613,7 +16613,7 @@ namespace chatv2 {
       void OnReadEnded(int a1, int *a2);
       int SetContent(uint32_t *a1, int a2);
       void ReadContent(uint32_t *a1, int a2, int a3, int *a4);
-      void ReadStatusLine(int a1, int a2, int a3, chatv2::Connectivity::HTTPClient::Self *self, const boost::system::error_code::Self *a5);
+      void ReadStatusLine(chatv2::Connectivity::HTTPClient::Self *self, const boost::system::error_code::Self *a5);
       void ClearRequests(chatv2::Connectivity::HTTPClient::Self *self);
       int OnStartupCompleted(chatv2::Connectivity::HTTPClient::Self *self);
       void DoWrite(int **a1, int *a2);
@@ -19543,11 +19543,11 @@ namespace gaia {
     int StartAndAuthorizeHermes(gaia::Gaia::Self *a1, int a2, uint32_t *a3);
     int ListRegisteredDevices(gaia::Gaia::Self *a1, int a2, int a3, int a4, char a5, int a6, int a7);
     int ShowSubscriptions(gaia::Gaia::Self *a1, int a2, int a3, char a4, int a5, int a6);
-    char UpdateListSubscription(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, char a5, int a6, int a7);
-    char UnSubscribeFromList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
-    char SubscribeToList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
+    int UpdateListSubscription(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, char a5, int a6, int a7);
+    int UnSubscribeFromList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
+    int SubscribeToList(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
     int DeleteAllMessages(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7);
-    char DeleteMessage(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7);
+    int DeleteMessage(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, char a5, int a6, int a7);
     int RetrieveMessage(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, int a5, char a6, char a7, int a8, int a9);
     int RetrieveMessages(gaia::Gaia::Self *a1, int a2, int a3, int a4, char a5, char a6, int a7, int a8);
     int SendMessageToMultipleUsers(long double a1, gaia::Gaia::Self *a2, int a3, Json::Value::Self *a4, int a5, void *a6, int a7, char a8, int a9, int a10);
@@ -19845,9 +19845,9 @@ namespace gaia {
     int PutData(gaia::Gaia_Seshat::Self *self, gaia::GaiaRequest::Self *a2);
     int PutDataCheckEtag(gaia::Gaia_Seshat::Self *self, gaia::GaiaRequest::Self *a2);
     int StartAndAuthorizeSeshat(gaia::Gaia::Self *a1, int a2, uint32_t *a3);
-    char DeleteMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
+    int DeleteMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, char a4, int a5, int a6);
     int GetMatches(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, uint32_t *a5, unsigned int a6, int a7, char a8, int a9, int a10);
-    char CreateMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, uint32_t *a4, char a5, int a6, int a7);
+    int CreateMatcher(gaia::Gaia::Self *a1, int a2, uint32_t *a3, uint32_t *a4, char a5, int a6, int a7);
     int GetBatchProfiles(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, uint32_t *a5, char a6, int a7, int a8);
     int GetProfileVisibility(gaia::Gaia::Self *a1, int a2, int a3, char a4, int a5, int a6);
     int SetProfileVisibilitySelector(long double a1, gaia::Gaia::Self *a2, int a3, Json::Value::Self *a4, Json::Value::Self *a5, char a6, int a7, int a8);
@@ -19855,13 +19855,13 @@ namespace gaia {
     int DeleteProfile(gaia::Gaia::Self *a1, int a2, char a3, int a4, int a5);
     int GetProfile(gaia::Gaia::Self *a1, int a2, int a3, uint32_t *a4, uint32_t *a5, uint32_t *a6, char a7, int a8, int a9);
     int SetProfile(long double a1, gaia::Gaia::Self *a2, int a3, Json::Value::Self *a4, int a5, uint32_t *a6, uint32_t *a7, uint32_t *a8, char a9, int a10, int a11);
-    char DeleteData(gaia::Gaia::Self *a1, uint32_t *a2, int a3, char a4, int a5, int a6);
+    int DeleteData(gaia::Gaia::Self *a1, uint32_t *a2, int a3, char a4, int a5, int a6);
     int DeprecatedGetData(gaia::Gaia::Self *a1, uint32_t *a2, void **a3, int *a4, int a5, int a6, uint32_t *a7, char a8, int a9, int a10);
     int GetDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, int a4, int a5, int a6, int a7, uint32_t *a8, char a9, int a10, int a11);
     int PutData(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, int a4, int a5, uint32_t *a6, int a7, char a8, int a9, int a10);
     int PutData(gaia::Gaia::Self *a1, uint32_t *a2, void *a3, int a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11);
-    char PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11);
-    char PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, void *a4, int a5, int a6, int a7, uint32_t *a8, int a9, char a10, int a11, int a12);
+    int PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a6, uint32_t *a7, int a8, char a9, int a10, int a11);
+    int PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint32_t *a3, void *a4, int a5, int a6, int a7, uint32_t *a8, int a9, char a10, int a11, int a12);
   } // namespace Gaia_Seshat
   namespace GameloftID {
     extern uintptr_t s_mutex;
@@ -21714,7 +21714,7 @@ namespace gameswf {
     float * updateCursorPosition(gameswf::EditTextCharacter::Self *self);
     int flushPendingWord(gameswf::EditTextCharacter::Self *self, bool a2);
     void display(long double a1, gameswf::EditTextCharacter::Self *self);
-    gameswf::Self * preloadGlyphs(uint32_t *a1);
+    gameswf::Self * preloadGlyphs(uint32_t *a1, int a2);
     gameswf::Self * preloadGlyphs(gameswf::EditTextCharacter::Self *self);
     void Destroy(gameswf::EditTextCharacter::Self *self);
     void Destroy_ea1100c10(gameswf::EditTextCharacter::Self *self);
@@ -22204,8 +22204,8 @@ namespace gameswf {
     uint32_t * flushBufferedText();
     int setAutoLoadGlyphsEnabled(gameswf::RenderFX::Self *self, bool a2);
     int setRenderCachingEnabled(gameswf::RenderFX::Self *self, bool a2);
-    int preloadGlyphs(int a1, int a2, int a3, char *s, int a5, char a6, char a7);
-    int preloadGlyphs(int a1, char *a2, char *s, int a4, char a5, char a6);
+    int preloadGlyphs(int a1, int a2, int a3, char *s, int a5, char a6, char a7, int a8);
+    int preloadGlyphs(int a1, char *a2, char *s, int a4, char a5, char a6, int a7);
     uint32_t * replaceTexture(int a1, char *s, int a3, int *a4, int a5, int a6, gameswf::Self *a7, int a8);
     void traceHierarchy(gameswf::RenderFX::Self *self, gameswf::Character::Self *a2, int a3, int a4);
     void traceHierarchy(gameswf::RenderFX::Self *a1, gameswf::CharacterHandle::Self *a2, int a3);
@@ -24770,7 +24770,7 @@ namespace glf {
       glf::fs2::FileSystem::Self * Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, uint32_t *a3, glf::fs2::IndexData::Self *a4);
       glf::fs2::FileSystem::Self * IndexAll(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, glf::fs2::IndexData::Self *a3);
       int AddIndex(int a1, int *a2);
-      glf::fs2::FileSystem::Self * Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, int a3);
+      glf::fs2::FileSystem::Self * Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, int a3, int a4);
       int ListDir(pthread_mutex_t **a1, glf::fs2::Path::Self *a2, int a3, int a4, int a5);
       glf::fs2::FileSystem::Self * NewNative(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2);
     } // namespace FileSystem
@@ -26028,7 +26028,7 @@ namespace glitch {
       const glitch::collada::CAnimationFilterBase::Self * applyAnimationHandlingValues(glitch::collada::ISceneNodeAnimator::Self *a1, void *a2, volatile int32_t **a3);
       const glitch::collada::CAnimationFilterBase::Self * computeAnimationHandlingValues(glitch::collada::ISceneNodeAnimator::Self *a1, void *a2, volatile int32_t **a3);
       int computeAnimationValues(glitch::collada::ISceneNodeAnimator::Self *a1, void *a2, volatile int32_t **a3, uint32_t *a4);
-      const glitch::collada::CAnimationFilterBase::Self * computeAnimationHandlingValues(int **a1, unsigned int a2, int64_t a3);
+      const glitch::collada::CAnimationFilterBase::Self * computeAnimationHandlingValues(int **a1, unsigned int a2, int64_t a3, uint32_t *a4);
       int getAnimationValues(int **a1, unsigned int a2, int64_t a3, uint32_t *a4);
       char * getAnimationSet(glitch::collada::CSceneNodeAnimatorSet::Self *self);
     } // namespace CSceneNodeAnimatorSet
@@ -28272,7 +28272,7 @@ namespace glitch {
       glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPoint(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3);
       void getParameters(int a1, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float *a9, float *a10, float *a11);
       void compressIrradiance(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, float a2, char *a3);
-      void loadAndCompare(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *a1, const char *a2, const char *a3);
+      void loadAndCompare(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *a1, const char *a2, const char *a3, const void *a4);
       glitch::indexedIrradiance::CIndexedIrradianceManager::Self * Construct(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, glitch::IDevice::Self *a2);
       int getProbeIndexWithClamp(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, int a2, int a3, int a4, int a5);
       int getProbeIndexWithClamp(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -50109,7 +50109,7 @@ void sub_50DE20(int a1, int a2);
 void sub_50E570(int a1, const char **a2, int a3, int a4, char a5, int a6);
 void sub_50EE30(int a1);
 void sub_50F5B0(int a1, int a2);
-int sub_50FD00(int a1, int a2, int a3, const char **a4, int a5, int a6, int a7, int a8, int a9, int a10, char a11);
+int sub_50FD00(int a1, int a2, int a3, const char **a4, int a5, int a6, int a7, int a8, int a9, int a10, char a11, int a12);
 void sub_511060(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 void sub_5119F0(int a1, int a2);
 void sub_512140(int a1, int a2);
@@ -57116,10 +57116,10 @@ int sub_B8A050(long double a1, int a2, int *a3);
 int sub_B8A210(int a1);
 int sub_B8A380(int a1);
 int sub_B8A3F0(long double a1, int a2);
-void sub_B8A870(long double a1, vox::VoxThread::Self *a2, int a3, int a4);
+void sub_B8A870(vox::VoxThread::Self *a1, int a2, int a3, int a4);
 int sub_B8B430(int a1, unsigned int a2, int a3);
 int sub_B8BF00(vox::VoxThread::Self *a1, uint32_t *a2, int a3);
-int sub_B8DAB0(long double a1, vox::VoxThread::Self *a2, uint32_t *a3, int a4);
+int sub_B8DAB0(vox::VoxThread::Self *a1, uint32_t *a2, int a3, int a4);
 vox::Mutex::Self * sub_B8DC70(uint32_t *a1);
 uint32_t * sub_B8E070(uint32_t *a1);
 int sub_B8E150(int *a1);
@@ -57488,9 +57488,9 @@ void sub_BBE6F0(void *a1);
 void sub_BBE8C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, void *a20, void *a21, int a22, int a23, void **a24, void **a25);
 int sub_BBEE80(int a1, int *a2);
 int sub_BBEFC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, uint16_t a8, int a9, int a10, int a11, uint16_t a12, int a13, int a14, int a15, unsigned int a16, unsigned int a17, unsigned int a18, __m128i a19, int a20, unsigned int a21, __m128i a22, int a23, unsigned int a24);
-int sub_BBF380(__m128i a1, __m128i a2, int a3, int a4, unsigned int a5, int a6, char a7);
-unsigned int sub_BBFAD0(__m128i a1, __m128i a2, int *a3, int a4, unsigned int a5, char a6);
-unsigned int sub_BBFC80(__m128i a1, __m128i a2, int *a3, int16_t a4, int a5, unsigned int a6, char a7);
+int sub_BBF380(int a3, int a4, unsigned int a5, int a6, char a7);
+unsigned int sub_BBFAD0(int *a3, int a4, unsigned int a5, char a6);
+unsigned int sub_BBFC80(int *a3, int16_t a4, int a5, unsigned int a6, char a7);
 uint32_t * sub_BBFE40(int a1);
 void sub_BC02E0(uint32_t *a1, int a2);
 uint32_t * sub_BC0800(uint32_t *a1, int a2, int *a3, int *a4);
@@ -65298,8 +65298,8 @@ uint32_t * sub_5C4D10(uint32_t *a1, int *a2, float *a3);
 int sub_5C5010(uint32_t *a1);
 uint32_t * sub_5C5020(uint32_t *a1);
 void sub_5C5150(uint8_t *a1);
-bool sub_5C51F0(int a1);
-bool sub_5C5250(int a1);
+bool sub_5C51F0(int a1, int a2);
+bool sub_5C5250(int a1, int a2);
 void sub_5C52B0(int a1, int a2);
 void sub_5C5320(uint32_t *a1, int a2);
 int sub_5C6220(int a1);
@@ -85904,7 +85904,7 @@ namespace gaia { namespace Gaia_Osiris {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Osiris::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int ListSentRequests(A1 a1, A2 a2) { return gaia::Gaia_Osiris::ListSentRequests(g4_arg_cast<gaia::Gaia_Osiris::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2)); }
 } }
 namespace gaia { namespace Gaia_Seshat {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9> inline char DeleteMatcher(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7, A8, A9) { return gaia::Gaia_Seshat::DeleteMatcher(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9> inline int DeleteMatcher(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7, A8, A9) { return gaia::Gaia_Seshat::DeleteMatcher(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Seshat::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int DeleteProfile(A1 a1, A2 a2) { return gaia::Gaia_Seshat::DeleteProfile(g4_arg_cast<gaia::Gaia_Seshat::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2)); }
 } }
 namespace gaia { namespace Hermes {
@@ -91450,7 +91450,7 @@ namespace gaia { namespace Gaia_GlobalDeviceID {
 } }
 namespace gaia { namespace Gaia_Hermes {
   template <typename A1> inline int GetAccessToken(A1 a1) { return gaia::Gaia_Hermes::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline char UnSubscribeFromList(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Hermes::UnSubscribeFromList(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int UnSubscribeFromList(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Hermes::UnSubscribeFromList(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 } }
 namespace gaia { namespace Gaia_Hestia {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, uint32_t *>::value && g4_can_pass<A8, uint32_t *>::value && g4_can_pass<A9, char>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline int GetClientConfig(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return gaia::Gaia_Hestia::GetClientConfig(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<uint32_t *>(a8), g4_arg_cast<char>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
@@ -92262,7 +92262,7 @@ namespace gaia { namespace GaiaRequest {
 } }
 namespace gaia { namespace Gaia_Hermes {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int GetAccessToken(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::Gaia_Hermes::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline char SubscribeToList(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Hermes::SubscribeToList(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int SubscribeToList(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Hermes::SubscribeToList(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 } }
 namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int GetAccessToken(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::Gaia_Janus::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
@@ -92282,7 +92282,7 @@ namespace gaia { namespace Gaia_Pandora {
 namespace gaia { namespace Gaia_Seshat {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int GetAccessToken(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::Gaia_Seshat::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Seshat::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, std::vector<gaia::BaseJSONServiceResponse::Self> *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int ListMatchers(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Seshat::ListMatchers(g4_arg_cast<gaia::Gaia_Seshat::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<std::vector<gaia::BaseJSONServiceResponse::Self> *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, uint32_t *>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, char>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline char PutDataCheckEtag(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return gaia::Gaia_Seshat::PutDataCheckEtag(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<int>(a8), g4_arg_cast<char>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, uint32_t *>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, char>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline int PutDataCheckEtag(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return gaia::Gaia_Seshat::PutDataCheckEtag(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<int>(a8), g4_arg_cast<char>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int StartAndAuthorizeSeshat(A1 a1, A2 a2, A3 a3) { return gaia::Gaia_Seshat::StartAndAuthorizeSeshat(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 } }
 namespace gaia { namespace Hermes {
@@ -93113,9 +93113,9 @@ namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int StartAndAuthorizeJanus(A1 a1, A2 a2, A3 a3) { return gaia::Gaia_Janus::StartAndAuthorizeJanus(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 } }
 namespace gaia { namespace Gaia_Seshat {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline char CreateMatcher(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Seshat::CreateMatcher(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline char DeleteData(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Seshat::DeleteData(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline char DeleteMatcher(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Seshat::DeleteMatcher(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int CreateMatcher(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Seshat::CreateMatcher(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int DeleteData(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Seshat::DeleteData(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int DeleteMatcher(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Seshat::DeleteMatcher(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, uint32_t *>::value && g4_can_pass<A9, char>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline int GetDataCheckEtag(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return gaia::Gaia_Seshat::GetDataCheckEtag(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<uint32_t *>(a8), g4_arg_cast<char>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, unsigned int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, char>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> inline int GetMatches(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return gaia::Gaia_Seshat::GetMatches(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<unsigned int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<char>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10> inline int SetProfile(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return gaia::Gaia_Seshat::SetProfile(0.0L, g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<Json::Value::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<char>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
@@ -96859,9 +96859,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline void sub_BB1E70(A1 a1, A2 a2, A3 a3) { ::sub_BB1E70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::App::Self *>::value && g4_can_pass<A2, volatile int32_t **>::value)), int>::type = 0> inline int sub_BB3B30(A1 a1, A2 a2) { return ::sub_BB3B30(g4_arg_cast<glf::App::Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int sub_BBEE80(A1 a1, A2 a2) { return ::sub_BBEE80(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int sub_BBF380(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_BBF380(g4_arg_cast<__m128i>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<int>(0), g4_arg_cast<char>(0)); }
-template <typename A1, typename A2, typename A3, typename A4> inline unsigned int sub_BBFAD0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_BBFAD0(g4_arg_cast<__m128i>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<unsigned int>(0), g4_arg_cast<char>(0)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5> inline unsigned int sub_BBFC80(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_BBFC80(g4_arg_cast<__m128i>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int16_t>(a4), g4_arg_cast<int>(a5), g4_arg_cast<unsigned int>(0), g4_arg_cast<char>(0)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_BC1960(A1 a1, A2 a2, A3 a3) { return ::sub_BC1960(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_BCFD50(A1 a1) { ::sub_BCFD50(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_BD24E0(A1 a1, A2 a2) { return ::sub_BD24E0(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
@@ -98330,7 +98327,7 @@ namespace gaia { namespace GaiaRequest {
 } }
 namespace gaia { namespace Gaia_Hermes {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int DeleteAllMessages(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Hermes::DeleteAllMessages(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline char DeleteMessage(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Hermes::DeleteMessage(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int DeleteMessage(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Hermes::DeleteMessage(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, char>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int RetrieveMessage(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return gaia::Gaia_Hermes::RetrieveMessage(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<char>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
 } }
 namespace gaia { namespace Gaia_Hestia {
@@ -102661,7 +102658,7 @@ namespace gaia { namespace GaiaRequest {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetResponseCode(A1 a1, A2 a2) { return gaia::GaiaRequest::SetResponseCode(g4_arg_cast<gaia::GaiaRequest::Self *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace gaia { namespace Gaia_Seshat {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename A12, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, void *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, uint32_t *>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, char>::value && g4_can_pass<A11, int>::value && g4_can_pass<A12, int>::value)), int>::type = 0> inline char PutDataCheckEtag(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11, A12 a12) { return gaia::Gaia_Seshat::PutDataCheckEtag(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<void *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<uint32_t *>(a8), g4_arg_cast<int>(a9), g4_arg_cast<char>(a10), g4_arg_cast<int>(a11), g4_arg_cast<int>(a12)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename A12, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, void *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, uint32_t *>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, char>::value && g4_can_pass<A11, int>::value && g4_can_pass<A12, int>::value)), int>::type = 0> inline int PutDataCheckEtag(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11, A12 a12) { return gaia::Gaia_Seshat::PutDataCheckEtag(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<void *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<uint32_t *>(a8), g4_arg_cast<int>(a9), g4_arg_cast<char>(a10), g4_arg_cast<int>(a11), g4_arg_cast<int>(a12)); }
 } }
 namespace gameswf { namespace CharacterHandle {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::CharacterHandle::Self *>::value)), int>::type = 0> inline gameswf::CharacterHandle::Self * getCxForm(A1 a1, A2 a2) { return gameswf::CharacterHandle::getCxForm(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2)); }

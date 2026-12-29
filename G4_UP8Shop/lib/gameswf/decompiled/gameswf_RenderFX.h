@@ -46,9 +46,9 @@
 // [0x11163c0] (18 bytes) gameswf::RenderFX::setRenderCachingEnabled(bool)
 // int gameswf::RenderFX::setRenderCachingEnabled(gameswf::RenderFX *this, bool a2);
 // [0x11163e0] (704 bytes) gameswf::RenderFX::preloadGlyphs(unsigned short *,int,char const*,int,bool,bool,gameswf::Filter const*)
-// int gameswf::RenderFX::preloadGlyphs(int a1, int a2, int a3, char *s, int a5, char a6, char a7);
+// int gameswf::RenderFX::preloadGlyphs(int a1, int a2, int a3, char *s, int a5, char a6, char a7, int a8);
 // [0x11166a0] (350 bytes) gameswf::RenderFX::preloadGlyphs(char const*,char const*,int,bool,bool,gameswf::Filter const*)
-// int gameswf::RenderFX::preloadGlyphs(int a1, char *a2, char *s, int a4, char a5, char a6);
+// int gameswf::RenderFX::preloadGlyphs(int a1, char *a2, char *s, int a4, char a5, char a6, int a7);
 // [0x1116800] (605 bytes) gameswf::RenderFX::replaceTexture(char const*,boost::intrusive_ptr<glitch::video::ITexture> const&,gameswf::Size const*)
 // uint32_t *gameswf::RenderFX::replaceTexture( int a1, char *s, int a3, int *a4, int a5, int a6, gameswf *a7, int a8);
 // [0x1116a60] (701 bytes) gameswf::RenderFX::traceHierarchy(gameswf::Character *,int,int)
