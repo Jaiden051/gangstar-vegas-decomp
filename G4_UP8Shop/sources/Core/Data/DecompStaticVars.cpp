@@ -1507,7 +1507,6 @@ uintptr_t hkMemorySnapshot::Allocation = 0;
 // [relocated -> GlobalSymbols @ 0x2120430 (_ZN18hkMultiThreadCheck11s_stackTreeE)] uintptr_t hkMultiThreadCheck::s_stackTree = 0;
 uintptr_t hkMxVectorf_Implementation::reduceAddH = 0;
 uintptr_t hkObjectCopier::ObjectCopierFlagBits = 0;
-uintptr_t hkOffsetOnlyStreamWriter::seek = 0;
 // [relocated -> GlobalSymbols @ 0x20c98d0 (_ZN16hkPackfileWriter16SECTION_TAG_DATAE)] uintptr_t hkPackfileWriter::SECTION_TAG_DATA = 0;
 // [relocated -> GlobalSymbols @ 0x20c98c0 (_ZN16hkPackfileWriter17SECTION_TAG_TYPESE)] uintptr_t hkPackfileWriter::SECTION_TAG_TYPES = 0;
 uintptr_t hkPredGskAgent3::sepNormal = 0;

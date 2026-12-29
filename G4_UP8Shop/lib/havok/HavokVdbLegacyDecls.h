@@ -70,12 +70,6 @@ namespace hkInspectProcess {
 namespace hkMemorySnapshotProcess {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemorySnapshotProcess
-namespace hkMonitorStreamColorTable {
-  struct Self { uint8_t opaque[256]; };
-  namespace ColorPair {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ColorPair
-} // namespace hkMonitorStreamColorTable
 namespace hkProcess {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkProcess
@@ -520,17 +514,6 @@ namespace hkMemorySnapshotProcess {
   int create();
   int step(hkOArchive::Self **self);
 } // namespace hkMemorySnapshotProcess
-namespace hkMonitorStreamColorTable {
-  namespace ColorPair {
-    void * staticClass();
-  } // namespace ColorPair
-  void Destroy(hkMonitorStreamColorTable::Self *self);
-  void Destroy_ea1545a80(hkMonitorStreamColorTable::Self *self);
-  void * staticClass();
-  int findColor(hkMonitorStreamColorTable::Self *self, char *a2);
-  void addColor(hkMonitorStreamColorTable::Self *self, hkString::Self *a2, unsigned int a3);
-  void setupDefaultColorTable(hkMonitorStreamColorTable::Self *self);
-} // namespace hkMonitorStreamColorTable
 namespace hkProcess {
   int getType();
   void init();
@@ -1272,9 +1255,6 @@ namespace hkpShapeDisplayBuilder {
 }
 namespace hkDisplayCapsule {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkDisplayCapsule::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkDisplayCapsule::Destroy(g4_arg_cast<hkDisplayCapsule::Self *>(a1)); }
-}
-namespace hkMonitorStreamColorTable {
-  template <typename A1, typename A2> inline void * staticClass(A1, A2) { return hkMonitorStreamColorTable::staticClass(); }
 }
 namespace hkProcess {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkProcess::Self *>::value)), int>::type = 0> inline bool isOk(A1 a1) { return hkProcess::isOk(g4_arg_cast<hkProcess::Self *>(a1)); }

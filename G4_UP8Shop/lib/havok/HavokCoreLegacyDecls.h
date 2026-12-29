@@ -18,7 +18,6 @@ template <typename T0> struct hkArrayBase;
 template <typename T0, typename T1, typename T2, typename T3> struct hkMap;
 template <typename T0, typename T1> struct hkStringMap;
 template <typename T0, unsigned long long N1, typename T2> struct hkHandle;
-template <typename T0, unsigned long long N1> struct hkCrcStreamWriter;
 template <typename T0> struct hkLocalBuffer {
   uint8_t opaque[64];
   template <typename... A> static inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_1628260, a...); }
@@ -47,21 +46,10 @@ struct hkStringMapOperations;
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
 namespace hkVector4f { struct Self; }
-namespace hkLeakDetectAllocator {
-  struct AllocInfo;
-} // namespace hkLeakDetectAllocator
 namespace hkIntSpaceUtil { struct Self; }
 namespace hkAabb { struct Self; }
-namespace hkMemoryAllocator { struct Self; }
-template <typename K, typename V, typename C, int N> struct hkSortedTree { typedef hkSortedTree Self; uint8_t opaque[64]; template <typename T> static int traverseMinMax(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3); };
 template <typename... T> struct hkSet { typedef hkSet Self; static uint8_t Members[64]; uint8_t opaque[32]; };
 template <typename... T> uint8_t hkSet<T...>::Members[64] = {};
-namespace ArrayOfTuplesImplementation {
-  struct Self { uint8_t opaque[256]; };
-  namespace View {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace View
-} // namespace ArrayOfTuplesImplementation
 namespace hk1AxisSweep {
   struct Self { uint8_t opaque[256]; };
   namespace AabbInt {
@@ -92,9 +80,6 @@ namespace hkAlgorithm {
 namespace hkAlignSceneToNodeOptions {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkAlignSceneToNodeOptions
-namespace hkAndroidAssetManagerFileSystem {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkAndroidAssetManagerFileSystem
 namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5
@@ -107,9 +92,6 @@ namespace hkArrayBase_hkVector4f_891383 {
 namespace hkArrayBase_unsigned_long_ff3313 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayBase_unsigned_long_ff3313
-namespace hkArrayStreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkArrayStreamWriter
 namespace hkArrayTypeAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayTypeAttribute
@@ -143,15 +125,6 @@ namespace hkBaseSystem {
 namespace hkBitField {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkBitField
-namespace hkBufferedStreamReader {
-  struct Self { uint8_t opaque[256]; };
-  namespace Buffer {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Buffer
-} // namespace hkBufferedStreamReader
-namespace hkBufferedStreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkBufferedStreamWriter
 namespace hkCachedHashMap_hkStringMapOperations_ex_c7ef5f {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkCachedHashMap_hkStringMapOperations_ex_c7ef5f
@@ -185,36 +158,12 @@ namespace hkContactPoint {
 namespace hkContactPointMaterial {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkContactPointMaterial
-namespace hkContainerDebugAllocator {
-  struct Self { uint8_t opaque[256]; };
-  namespace Allocator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Allocator
-} // namespace hkContainerDebugAllocator
 namespace hkContainerDefaultMallocAllocator {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkContainerDefaultMallocAllocator
-namespace hkContainerHeapAllocator {
-  struct Self { uint8_t opaque[256]; };
-  namespace Allocator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Allocator
-} // namespace hkContainerHeapAllocator
-namespace hkContainerTempAllocator {
-  struct Self { uint8_t opaque[256]; };
-  namespace Allocator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Allocator
-} // namespace hkContainerTempAllocator
 namespace hkContentPredicate {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkContentPredicate
-namespace hkCrc32StreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkCrc32StreamWriter
-namespace hkCrc64StreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkCrc64StreamWriter
 namespace hkCrcStreamWriter_unsigned_int_3988292384u_79541a {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkCrcStreamWriter_unsigned_int_3988292384u_79541a
@@ -233,18 +182,6 @@ namespace hkCustomAttributes {
 namespace hkDeepCopier {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDeepCopier
-namespace hkDefaultBuiltinTypeRegistry {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDefaultBuiltinTypeRegistry
-namespace hkDefaultError {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDefaultError
-namespace hkDefaultMemoryTracker {
-  struct Self { uint8_t opaque[256]; };
-  namespace ClassAlloc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ClassAlloc
-} // namespace hkDefaultMemoryTracker
 namespace hkDescriptionAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDescriptionAttribute
@@ -254,39 +191,9 @@ namespace hkDocumentationAttribute {
 namespace hkDrawUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDrawUtil
-namespace hkDummyMemoryTrackerImpl {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDummyMemoryTrackerImpl
-namespace hkDummySingleton {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDummySingleton
-namespace hkErrStream {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkErrStream
-namespace hkError {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkError
-namespace hkFileSystem {
-  struct Self { uint8_t opaque[256]; };
-  namespace Entry {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Entry
-  namespace Iterator {
-    struct Self { uint8_t opaque[256]; };
-    namespace Impl {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace Impl
-  } // namespace Iterator
-  namespace TimeStamp {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace TimeStamp
-} // namespace hkFileSystem
 namespace hkFindUniquePositionsUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFindUniquePositionsUtil
-namespace hkFixedSizeAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkFixedSizeAllocator
 namespace hkFloat16 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFloat16
@@ -302,24 +209,9 @@ namespace hkFourTransposedPointsf {
 namespace hkFreeList {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFreeList
-namespace hkFreeListAllocator {
-  struct Self { uint8_t opaque[256]; };
-  namespace Cinfo {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Cinfo
-} // namespace hkFreeListAllocator
-namespace hkFreeListMemorySystem {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkFreeListMemorySystem
 namespace hkGizmoAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkGizmoAttribute
-namespace hkHardwareInfo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkHardwareInfo
-namespace hkIArchive {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkIArchive
 namespace hkIndexedTransformSet {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkIndexedTransformSet
@@ -335,9 +227,6 @@ namespace hkIntRealPair {
 namespace hkIntSpaceUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkIntSpaceUtil
-namespace hkIstream {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkIstream
 namespace hkJacobianBuilder {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkJacobianBuilder
@@ -347,18 +236,6 @@ namespace hkJobQueue {
 namespace hkJobQueueHwSetup {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkJobQueueHwSetup
-namespace hkLargeBlockAllocator {
-  struct Self { uint8_t opaque[256]; };
-  namespace FixedMemoryBlockServer {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace FixedMemoryBlockServer
-} // namespace hkLargeBlockAllocator
-namespace hkLeakDetectAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLeakDetectAllocator
-namespace hkLifoAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLifoAllocator
 namespace hkLineSegmentUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkLineSegmentUtil
@@ -377,18 +254,9 @@ namespace hkLocalArray_unsigned_short_375ea3 {
 namespace hkLocalBuffer_hkVector4f_a4f5c1 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkLocalBuffer_hkVector4f_a4f5c1
-namespace hkLocalFrame {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLocalFrame
-namespace hkLocalFrameGroup {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLocalFrameGroup
 namespace hkMT19937RandomGenerator {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMT19937RandomGenerator
-namespace hkMallocAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMallocAllocator
 namespace hkMapBase_unsigned_long_hkLeakDete_b60829 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMapBase_unsigned_long_hkLeakDete_b60829
@@ -434,12 +302,6 @@ namespace hkMatrixDecompositionImpl_float_id_8c470d {
 namespace hkMemUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemUtil
-namespace hkMemoryAllocator {
-  struct Self { uint8_t opaque[256]; };
-  namespace ExtendedInterface {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ExtendedInterface
-} // namespace hkMemoryAllocator
 namespace hkMemoryExceptionTestingUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemoryExceptionTestingUtil
@@ -455,24 +317,9 @@ namespace hkMemoryRouter {
 namespace hkMemorySnapshot {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemorySnapshot
-namespace hkMemoryStreamReader {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMemoryStreamReader
-namespace hkMemorySystem {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMemorySystem
 namespace hkMemoryTrack {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemoryTrack
-namespace hkMemoryTrackStreamReader {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMemoryTrackStreamReader
-namespace hkMemoryTrackStreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMemoryTrackStreamWriter
-namespace hkMemoryTracker {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMemoryTracker
 namespace hkMeshBody {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMeshBody
@@ -539,30 +386,18 @@ namespace hkMultiThreadCheck {
 namespace hkMxVectorf_Implementation {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMxVectorf_Implementation
-namespace hkOArchive {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkOArchive
 namespace hkOffsetBitField {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkOffsetBitField
-namespace hkOffsetOnlyStreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkOffsetOnlyStreamWriter
 namespace hkOptionalComponent {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkOptionalComponent
-namespace hkOstream {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkOstream
 namespace hkPackedVector3 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkPackedVector3
 namespace hkPackedVector8_3 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkPackedVector8_3
-namespace hkParserBuffer {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkParserBuffer
 namespace hkPlaneEquationUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkPlaneEquationUtil
@@ -602,9 +437,6 @@ namespace hkRangeInt32Attribute {
 namespace hkRangeRealAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkRangeRealAttribute
-namespace hkRecallAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkRecallAllocator
 namespace hkRefCountedProperties {
   struct Self { uint8_t opaque[256]; };
   namespace Entry {
@@ -614,12 +446,6 @@ namespace hkRefCountedProperties {
 namespace hkRefVariant {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkRefVariant
-namespace hkReferencedObject {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkReferencedObject
-namespace hkReferencedObjectLock {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkReferencedObjectLock
 namespace hkRelocationInfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkRelocationInfo
@@ -668,9 +494,6 @@ namespace hkSimdInt_256_cd9042 {
 namespace hkSimdInt_512_c37013 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSimdInt_512_c37013
-namespace hkSimpleLocalFrame {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSimpleLocalFrame
 namespace hkSimpleProperty {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSimpleProperty
@@ -683,30 +506,12 @@ namespace hkSingletonInitNode {
 namespace hkSmallArrayUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSmallArrayUtil
-namespace hkSolverAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSolverAllocator
 namespace hkSphere {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSphere
-namespace hkStackTracer {
-  struct Self { uint8_t opaque[256]; };
-  namespace CallTree {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CallTree
-} // namespace hkStackTracer
-namespace hkStaticClassNameRegistry {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkStaticClassNameRegistry
 namespace hkStopwatch {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkStopwatch
-namespace hkStreamReader {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkStreamReader
-namespace hkStreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkStreamWriter
 namespace hkString {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkString
@@ -716,15 +521,9 @@ namespace hkStringBuf {
 namespace hkStringMap_unsigned_int_hkContainer_096aa1 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkStringMap_unsigned_int_hkContainer_096aa1
-namespace hkStringObject {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkStringObject
 namespace hkStringPtr {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkStringPtr
-namespace hkSubStreamWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSubStreamWriter
 namespace hkSubString {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSubString
@@ -737,78 +536,24 @@ namespace hkSystemClock {
 namespace hkThread {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkThread
-namespace hkThreadMemory {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkThreadMemory
 namespace hkTraceStream {
   struct Self { uint8_t opaque[256]; };
   namespace Title {
     struct Self { uint8_t opaque[256]; };
   } // namespace Title
 } // namespace hkTraceStream
-namespace hkTrackerArrayLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerArrayLayoutHandler
-namespace hkTrackerEnumLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerEnumLayoutHandler
-namespace hkTrackerFlagsLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerFlagsLayoutHandler
-namespace hkTrackerJobQueueDynamicDataLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerJobQueueDynamicDataLayoutHandler
-namespace hkTrackerJobQueueLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerJobQueueLayoutHandler
-namespace hkTrackerLayoutCalculator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerLayoutCalculator
-namespace hkTrackerLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerLayoutHandler
-namespace hkTrackerPadSpuLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerPadSpuLayoutHandler
-namespace hkTrackerPointerMapLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerPointerMapLayoutHandler
-namespace hkTrackerQueueLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerQueueLayoutHandler
-namespace hkTrackerRefPtrLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerRefPtrLayoutHandler
 namespace hkTrackerScanCalculator {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTrackerScanCalculator
-namespace hkTrackerScanSnapshot {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerScanSnapshot
-namespace hkTrackerSetLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerSetLayoutHandler
 namespace hkTrackerSnapshot {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTrackerSnapshot
 namespace hkTrackerSnapshotUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTrackerSnapshotUtil
-namespace hkTrackerStringMapLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerStringMapLayoutHandler
-namespace hkTrackerStringPtrLayoutHandler {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerStringPtrLayoutHandler
 namespace hkTrackerTypeInit {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTrackerTypeInit
-namespace hkTrackerTypeLayout {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerTypeLayout
-namespace hkTrackerTypeTreeCache {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTrackerTypeTreeCache
 namespace hkTrackerTypeTreeNode {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTrackerTypeTreeNode
@@ -818,15 +563,6 @@ namespace hkTrackerTypeTreeParser {
 namespace hkTransformf {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTransformf
-namespace hkTypeInfoRegistry {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkTypeInfoRegistry
-namespace hkTypeManager {
-  struct Self { uint8_t opaque[256]; };
-  namespace Type {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Type
-} // namespace hkTypeManager
 namespace hkUFloat8 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkUFloat8
@@ -839,9 +575,6 @@ namespace hkUnionFind {
 namespace hkUuid {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkUuid
-namespace hkUuidPseudoRandomGenerator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkUuidPseudoRandomGenerator
 namespace hkVdbCommandWriter {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVdbCommandWriter
@@ -868,18 +601,14 @@ namespace hkVertexFormat {
     struct Self { uint8_t opaque[256]; };
   } // namespace Element
 } // namespace hkVertexFormat
-namespace hkVtableClassRegistry {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkVtableClassRegistry
-namespace hkWorldMemoryAvailableWatchDog {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkWorldMemoryAvailableWatchDog
 struct hkCriticalSection {
   uint8_t opaque[64];
   static hkCriticalSection *Construct(pthread_mutex_t *mutex, unsigned int a2);
   template <typename A1, typename A2> static inline hkCriticalSection *Construct(A1 a1, A2 a2) { return Construct((pthread_mutex_t *)(uintptr_t)a1, (unsigned int)a2); }
   template <typename... A> static inline void Destroy(A...) {}
 };
+#include "havok/HavokCoreTypes.h"
+template <typename K, typename V, typename C, int N> struct hkSortedTree { typedef hkSortedTree Self; uint8_t opaque[64]; template <typename T> static int traverseMinMax(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3); };
 struct hkEntry;
 struct hkIntVector;
 struct hkLeakDetectorAllocator;
@@ -889,21 +618,6 @@ struct hkTypeInfo {
   static int (*finishLoadedObjectWithoutTracker(hkTypeInfo *self, void *a2, int a3))(void *, int);
   static int (*cleanupLoadedObject(hkTypeInfo *self, void *a2))(void *);
 };
-namespace ArrayOfTuplesImplementation {
-  namespace View {
-    void Destroy(ArrayOfTuplesImplementation::View::Self *self);
-    int getSize(ArrayOfTuplesImplementation::View::Self *self);
-    int getClass(ArrayOfTuplesImplementation::View::Self *self);
-    void Destroy_ea18a84b0(ArrayOfTuplesImplementation::View::Self *self);
-    uint32_t * swizzleObjectMember(ArrayOfTuplesImplementation::View::Self *self, const char *a2);
-  } // namespace View
-  int getClass(ArrayOfTuplesImplementation::Self *self);
-  uint32_t * getType(ArrayOfTuplesImplementation::Self *self);
-  uint32_t * asArray(ArrayOfTuplesImplementation::Self *self, int a2);
-  void Destroy(ArrayOfTuplesImplementation::Self *self);
-  int swizzleObjectMember(ArrayOfTuplesImplementation::Self *self, const char *a2);
-  void Destroy_ea18aaa20(ArrayOfTuplesImplementation::Self *self);
-} // namespace ArrayOfTuplesImplementation
 namespace hk1AxisSweep {
   namespace AabbInt {
     hk1AxisSweep::AabbInt::Self * set(hk1AxisSweep::AabbInt::Self *self, const hkAabb::Self *a2, int a3);
@@ -994,15 +708,6 @@ namespace hkAlignSceneToNodeOptions {
   char * getNodeName(hkAlignSceneToNodeOptions::Self *self);
   hkStringPtr::Self * setNodeName(hkAlignSceneToNodeOptions::Self *self, hkString::Self *a2);
 } // namespace hkAlignSceneToNodeOptions
-namespace hkAndroidAssetManagerFileSystem {
-  extern uintptr_t s_manager;
-  uint32_t * openWriter(uint32_t *a1);
-  void Destroy(hkAndroidAssetManagerFileSystem::Self *self);
-  void Destroy_ea15466d0(hkAndroidAssetManagerFileSystem::Self *self);
-  hkAndroidAssetManagerFileSystem::Self * createIterator(hkAndroidAssetManagerFileSystem::Self *self, const char *a2, hkString::Self *a3, hkString::Self *a4);
-  uint32_t * openReader(uint32_t *a1, int a2, int a3, char a4);
-  int stat(hkAndroidAssetManagerFileSystem::Self *self, hkString::Self *a2, hkFileSystem::Entry::Self *a3);
-} // namespace hkAndroidAssetManagerFileSystem
 namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5 {
   hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator::Self>> * setSize(hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator::Self>> *self, hkMemoryAllocator::Self *a2, int a3);
 } // namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5
@@ -1016,17 +721,6 @@ namespace hkArrayBase_hkVector4f_891383 {
 namespace hkArrayBase_unsigned_long_ff3313 {
   unsigned int * copyFromArray(unsigned int *a1, int *a2, int *a3);
 } // namespace hkArrayBase_unsigned_long_ff3313
-namespace hkArrayStreamWriter {
-  hkArrayStreamWriter::Self * isOk(hkArrayStreamWriter::Self *self);
-  hkArrayStreamWriter::Self * seekTellSupported(hkArrayStreamWriter::Self *self);
-  int tell(hkArrayStreamWriter::Self *self);
-  void * getClassType();
-  int write(hkArrayStreamWriter::Self *self, void *a2, int a3);
-  void Destroy(hkArrayStreamWriter::Self *self);
-  int clear(hkArrayStreamWriter::Self *self);
-  uint32_t * seek(uint32_t *a1, int a2, int a3, int a4);
-  void Destroy_ea1589b00(hkArrayStreamWriter::Self *self);
-} // namespace hkArrayStreamWriter
 namespace hkArrayTypeAttribute {
   void * staticClass();
 } // namespace hkArrayTypeAttribute
@@ -1071,36 +765,6 @@ namespace hkBaseSystem {
 namespace hkBitField {
   void * staticClass();
 } // namespace hkBitField
-namespace hkBufferedStreamReader {
-  namespace Buffer {
-    void Destroy(hkMemoryAllocator::Self **self);
-  } // namespace Buffer
-  hkBufferedStreamReader::Self * isOk(hkBufferedStreamReader::Self *self, int a2);
-  hkBufferedStreamReader::Self * isSeekTellSupported(hkBufferedStreamReader::Self *self);
-  int seek(int a1, uint32_t *a2, int a3, int a4);
-  int tell(hkBufferedStreamReader::Self *self);
-  int skip(hkBufferedStreamReader::Self *self, int a2);
-  int read(hkBufferedStreamReader::Self *self, char *a2, signed int a3);
-  int peek(hkBufferedStreamReader::Self *self, hkMemUtil::Self *a2, signed int a3);
-  void Destroy(hkBufferedStreamReader::Self *self);
-  void Destroy_ea1581690(hkBufferedStreamReader::Self *self);
-  void Construct(hkBufferedStreamReader::Self *self, hkStreamReader::Self *a2, hkMemoryAllocator::Self *a3);
-} // namespace hkBufferedStreamReader
-namespace hkBufferedStreamWriter {
-  void * getClassType();
-  hkBufferedStreamWriter::Self * seekTellSupported(hkBufferedStreamWriter::Self *self, int a2);
-  int tell(hkBufferedStreamWriter::Self *self);
-  hkBufferedStreamWriter::Self * isBuffered(hkBufferedStreamWriter::Self *self);
-  hkBufferedStreamWriter::Self * isOk(hkBufferedStreamWriter::Self *self, uint32_t *a2);
-  void Construct(hkBufferedStreamWriter::Self *self, hkStreamWriter::Self *a2, hkMemoryAllocator::Self *a3);
-  int Construct(int a1, hkString::Self *a2, size_t a3, char a4);
-  int flushBuffer(hkBufferedStreamWriter::Self *self);
-  signed int write(hkBufferedStreamWriter::Self *self, char *a2, signed int a3);
-  int flush(hkBufferedStreamWriter::Self *self);
-  void Destroy(hkMemoryAllocator::Self **self);
-  void Destroy_ea1551070(hkMemoryAllocator::Self **self);
-  int * seek(int *a1, hkBufferedStreamWriter::Self *a2, int a3, int a4);
-} // namespace hkBufferedStreamWriter
 namespace hkCachedHashMap_hkStringMapOperations_ex_c7ef5f {
   int opNew();
   void opDelete(void *a1);
@@ -1462,66 +1126,15 @@ namespace hkContactPointMaterial {
   extern uintptr_t Members;
   void * staticClass();
 } // namespace hkContactPointMaterial
-namespace hkContainerDebugAllocator {
-  namespace Allocator {
-    void Destroy(hkContainerDebugAllocator::Allocator::Self *self);
-    void Destroy_ea1553c40(hkContainerDebugAllocator::Allocator::Self *self);
-    int getAllocatedSize(hkContainerDebugAllocator::Allocator::Self *self, const void *a2, int a3);
-    int getMemoryStatistics(int a1, int a2);
-    int bufRealloc(hkContainerDebugAllocator::Allocator::Self *self, void *a2, int a3, int *a4);
-    int bufFree(hkContainerDebugAllocator::Allocator::Self *self, void *a2, int a3);
-    int bufAlloc(hkContainerDebugAllocator::Allocator::Self *self, int *a2);
-    int blockFree(hkContainerDebugAllocator::Allocator::Self *self, void *a2, int a3);
-    int blockAlloc(hkContainerDebugAllocator::Allocator::Self *self, int a2);
-  } // namespace Allocator
-  extern uintptr_t s_alloc[64];
-} // namespace hkContainerDebugAllocator
 namespace hkContainerDefaultMallocAllocator {
   int get();
 } // namespace hkContainerDefaultMallocAllocator
-namespace hkContainerHeapAllocator {
-  namespace Allocator {
-    void Destroy(hkContainerHeapAllocator::Allocator::Self *self);
-    void Destroy_ea1553ca0(hkContainerHeapAllocator::Allocator::Self *self);
-    int getAllocatedSize(hkContainerHeapAllocator::Allocator::Self *self, const void *a2, int a3);
-    int getMemoryStatistics(int a1, int a2);
-    int bufRealloc(hkContainerHeapAllocator::Allocator::Self *self, void *a2, int a3, int *a4);
-    int bufFree(hkContainerHeapAllocator::Allocator::Self *self, void *a2, int a3);
-    int bufAlloc(hkContainerHeapAllocator::Allocator::Self *self, int *a2);
-    int blockFree(hkContainerHeapAllocator::Allocator::Self *self, void *a2, int a3);
-    int blockAlloc(hkContainerHeapAllocator::Allocator::Self *self, int a2);
-  } // namespace Allocator
-  extern uintptr_t s_alloc;
-} // namespace hkContainerHeapAllocator
-namespace hkContainerTempAllocator {
-  namespace Allocator {
-    void Destroy(hkContainerTempAllocator::Allocator::Self *self);
-    void Destroy_ea1553be0(hkContainerTempAllocator::Allocator::Self *self);
-    int getAllocatedSize(hkContainerTempAllocator::Allocator::Self *self, const void *a2, int a3);
-    int getMemoryStatistics(int a1, int a2);
-    int bufRealloc(hkContainerTempAllocator::Allocator::Self *self, void *a2, int a3, int *a4);
-    int bufFree(hkContainerTempAllocator::Allocator::Self *self, void *a2, int a3);
-    int bufAlloc(hkContainerTempAllocator::Allocator::Self *self, int *a2);
-    int blockFree(hkContainerTempAllocator::Allocator::Self *self, void *a2, int a3);
-    int blockAlloc(hkContainerTempAllocator::Allocator::Self *self, int a2);
-  } // namespace Allocator
-  extern uintptr_t s_alloc[64];
-} // namespace hkContainerTempAllocator
 namespace hkContentPredicate {
   extern uintptr_t m_head;
   int Construct(int a1, int16_t a2, int a3, int a4);
   uint16_t * findPredicate(int16_t a1);
   void mergePredicateList(hkContentPredicate::Self *self);
 } // namespace hkContentPredicate
-namespace hkCrc32StreamWriter {
-  void Destroy(hkCrc32StreamWriter::Self *self);
-  void Destroy_ea154a900(hkCrc32StreamWriter::Self *self);
-} // namespace hkCrc32StreamWriter
-namespace hkCrc64StreamWriter {
-  extern const uint64_t g_crc64lookupTable[256];
-  void Destroy(hkCrc64StreamWriter::Self *self);
-  void Destroy_ea183bdb0(hkCrc64StreamWriter::Self *self);
-} // namespace hkCrc64StreamWriter
 namespace hkCrcStreamWriter_unsigned_int_3988292384u_79541a {
   void Destroy(hkCrcStreamWriter<unsigned int, 3988292384u> *self);
   hkCrcStreamWriter<unsigned int, 3988292384u> * isOk(hkCrcStreamWriter<unsigned int, 3988292384u> *self);
@@ -1548,53 +1161,6 @@ namespace hkDeepCopier {
   hkDeepCopier::Self * freeDeepCopy(hkDeepCopier::Self *self, hkMemoryAllocator::Self *a2);
   hkString::Self * deepCopy(unsigned int a1, unsigned int a2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a3, int a4, int a5, int a6);
 } // namespace hkDeepCopier
-namespace hkDefaultBuiltinTypeRegistry {
-  int getTypeInfoRegistry();
-  int getClassNameRegistry();
-  int getVtableClassRegistry();
-  void Destroy(hkDefaultBuiltinTypeRegistry::Self *self);
-  void Destroy_ea1884ad0(hkDefaultBuiltinTypeRegistry::Self *self);
-  int reinitialize();
-} // namespace hkDefaultBuiltinTypeRegistry
-namespace hkDefaultError {
-  int setMinimumMessageLevel(int a1, int a2);
-  int getMinimumMessageLevel(hkDefaultError::Self *self);
-  bool message(int *a1, int a2, int a3, int a4, int a5, int a6);
-  hkDefaultError::Self * sectionEnd(hkDefaultError::Self *self);
-  hkDefaultError::Self * isEnabled(hkDefaultError::Self *self, int a2, unsigned int a3);
-  int enableAll(hkDefaultError::Self *self);
-  int sectionBegin(hkDefaultError::Self *self, int a2);
-  void Destroy(hkDefaultError::Self *self);
-  int setEnabled(int a1, unsigned int a2, char a3);
-  void Destroy_ea15547f0(hkDefaultError::Self *self);
-  void Construct(hkDefaultError::Self *self, void (*a2)(const char *, void *), void *a3);
-} // namespace hkDefaultError
-namespace hkDefaultMemoryTracker {
-  namespace ClassAlloc {
-    hkDefaultMemoryTracker::ClassAlloc::Self * opEq(hkDefaultMemoryTracker::ClassAlloc::Self *self, hkString::Self **a2, int a3);
-  } // namespace ClassAlloc
-  extern uintptr_t _addClassAlloc;
-  extern uintptr_t _removeClassAlloc;
-  void * getClassType();
-  uint32_t * addClassAlloc(pthread_mutex_t *self, const char *a2, unsigned int a3, void *a4, int a5);
-  uint32_t * onNewReferencedObject(hkDefaultMemoryTracker::Self *self, char *a2, unsigned int a3, void *a4);
-  uint32_t * onNewObject(hkDefaultMemoryTracker::Self *self, char *a2, unsigned int a3, void *a4);
-  uint32_t * onNewRaw(hkDefaultMemoryTracker::Self *self, char *a2, unsigned int a3, void *a4);
-  void removeClassAlloc(pthread_mutex_t *self, void *a2);
-  void onDeleteReferencedObject(hkDefaultMemoryTracker::Self *self, void *a2);
-  void onDeleteObject(hkDefaultMemoryTracker::Self *self, void *a2);
-  void onDeleteRaw(hkDefaultMemoryTracker::Self *self, void *a2);
-  int clearTrackingHistory(hkDefaultMemoryTracker::Self *self);
-  unsigned int findClassAlloc(hkDefaultMemoryTracker::Self *self, void *a2);
-  int setAssertRemoveAlloc(hkDefaultMemoryTracker::Self *self, const hkDefaultMemoryTracker::ClassAlloc::Self *a2);
-  void Destroy(pthread_mutex_t *self);
-  void Destroy_ea1a92d10(pthread_mutex_t *self);
-  int getTypeDefinitions(int a1, int *a2);
-  int findTypeDefinition(hkDefaultMemoryTracker::Self *self, hkString::Self *a2);
-  int clearTypeDefinitions(hkDefaultMemoryTracker::Self *self);
-  int addTypeDefinition(pthread_mutex_t *a1, hkString::Self **a2);
-  void Construct(hkDefaultMemoryTracker::Self *self, hkMemoryAllocator::Self *a2);
-} // namespace hkDefaultMemoryTracker
 namespace hkDescriptionAttribute {
   void * staticClass();
 } // namespace hkDescriptionAttribute
@@ -1619,69 +1185,6 @@ namespace hkDrawUtil {
   int displayOrientedRectangle();
   int displayMinMaxRectangleWidget(hkDrawUtil::Self *self, __m128 *a2, __m128 *a3, uint32_t a4_lo, uint32_t a4_hi, unsigned int a5, unsigned int a6, const hkStringPtr::Self *a7, unsigned int a8, int a9);
 } // namespace hkDrawUtil
-namespace hkDummyMemoryTrackerImpl {
-  void onNewReferencedObject();
-  void onDeleteReferencedObject();
-  void onNewObject();
-  void onDeleteObject();
-  void onNewRaw();
-  void onDeleteRaw();
-  void addTypeDefinition();
-  int findTypeDefinition();
-  int getTypeDefinitions();
-  void clearTypeDefinitions();
-  void Destroy(hkDummyMemoryTrackerImpl::Self *self);
-  void Destroy_ea1a98b00(hkDummyMemoryTrackerImpl::Self *self);
-} // namespace hkDummyMemoryTrackerImpl
-namespace hkDummySingleton {
-  void forceLinkage();
-  void Destroy(hkDummySingleton::Self *self);
-  void Destroy_ea1551550(hkDummySingleton::Self *self);
-} // namespace hkDummySingleton
-namespace hkErrStream {
-  void Destroy(hkErrStream::Self *self);
-  void Destroy_ea1546bc0(hkErrStream::Self *self);
-  void Construct(hkErrStream::Self *self, hkString::Self *a2, int a3);
-} // namespace hkErrStream
-namespace hkError {
-  int messageReport(hkError::Self *self, int a2, const char *a3, const char *a4);
-  int messageWarning(hkError::Self *self, int a2, const char *a3, const char *a4);
-  int messageAssert(hkError::Self *self, int a2, const char *a3, const char *a4);
-  int messageError(hkError::Self *self, int a2, const char *a3, const char *a4);
-  void setMinimumMessageLevel();
-  int getMinimumMessageLevel();
-  void sectionBegin();
-  void sectionEnd();
-  void Destroy(hkError::Self *self);
-  void Destroy_ea1554790(hkError::Self *self);
-} // namespace hkError
-namespace hkFileSystem {
-  namespace Entry {
-    int openReader(int a1, uint32_t *a2, int a3);
-    int openWriter(int a1, uint32_t *a2, int a3);
-    hkStringPtr::Self * setPath(uint32_t *a1, int a2, hkString::Self *a3);
-    char * getName(hkFileSystem::Entry::Self *self);
-    int setAll(uint32_t *a1, int a2, hkString::Self *a3, int a4, int a5, int a6, int a7, int a8);
-  } // namespace Entry
-  namespace Iterator {
-    namespace Impl {
-      void Destroy(hkFileSystem::Iterator::Impl::Self *self);
-      void Destroy_ea1546850(hkFileSystem::Iterator::Impl::Self *self);
-    } // namespace Impl
-    void Construct(uint32_t *a1, int a2, hkString::Self *a3, int a4);
-    int advance(hkFileSystem::Iterator::Self *self);
-    bool nameAcceptable(hkFileSystem::Iterator::Self *self, const char *a2);
-  } // namespace Iterator
-  namespace TimeStamp {
-    uint64_t set(hkFileSystem::TimeStamp::Self *self, uint64_t a2);
-    int64_t get(hkFileSystem::TimeStamp::Self *self);
-    hkFileSystem::TimeStamp::Self * isValid(hkFileSystem::TimeStamp::Self *self, uint64_t *a2);
-  } // namespace TimeStamp
-  extern uintptr_t _handleFlags;
-  uint32_t * listDirectory(uint32_t *a1, int a2, hkString::Self *a3, hkMemoryAllocator::Self *a4);
-  hkBufferedStreamReader::Self * handleFlags(int a1, hkStreamReader::Self *a2, char a3);
-  hkBufferedStreamWriter::Self * handleFlags(int a1, hkStreamWriter::Self *a2, char a3);
-} // namespace hkFileSystem
 namespace hkFindUniquePositionsUtil {
   hkArrayUtil::Self * reset(hkFindUniquePositionsUtil::Self *self, int a2);
   int addPosition(hkFindUniquePositionsUtil::Self *self, const hkVector4f::Self *a2);
@@ -1690,20 +1193,6 @@ namespace hkFindUniquePositionsUtil {
   unsigned int getSizeInBytesFor(hkFindUniquePositionsUtil::Self *self);
   void setBuffer(hkFindUniquePositionsUtil::Self *self, char *a2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a3);
 } // namespace hkFindUniquePositionsUtil
-namespace hkFixedSizeAllocator {
-  hkFixedSizeAllocator::Self * blockFree(hkFixedSizeAllocator::Self *self, uint32_t *a2);
-  hkFixedSizeAllocator::Self * bufFree(hkFixedSizeAllocator::Self *self, uint32_t *a2);
-  void * bufRealloc(hkFixedSizeAllocator::Self *self, void *a2);
-  void blockFreeBatch(hkFixedSizeAllocator::Self *self, void **a2, int a3);
-  int getAllocatedSize(hkFixedSizeAllocator::Self *self);
-  int blockAllocBatch(hkFixedSizeAllocator::Self *self, void **a2, int a3);
-  int getMemoryStatistics(int a1, int a2);
-  void Destroy(hkFixedSizeAllocator::Self *self);
-  void Destroy_ea157bfb0(hkFixedSizeAllocator::Self *self);
-  uint32_t * bufAlloc(hkFixedSizeAllocator::Self *self);
-  uint32_t * blockAlloc(hkFixedSizeAllocator::Self *self);
-  int init(hkFixedSizeAllocator::Self *self, unsigned int a2, unsigned int a3, unsigned int a4, hkMemoryAllocator::Self *a5);
-} // namespace hkFixedSizeAllocator
 namespace hkFloat16 {
   extern uintptr_t Members;
   void * staticClass();
@@ -1772,86 +1261,9 @@ namespace hkFreeList {
   int calcBlockFree(uint32_t *a1, int a2);
   hkFreeList::Self * incrementalFindGarbage(hkFreeList::Self *self, uint32_t *a2, int *a3, int **a4);
 } // namespace hkFreeList
-namespace hkFreeListAllocator {
-  namespace Cinfo {
-    int findInfoIndex(hkFreeListAllocator::Cinfo::Self *self, unsigned int a2);
-    uint32_t * add(hkFreeListAllocator::Cinfo::Self *self, unsigned int a2, unsigned int a3, unsigned int a4);
-    hkFreeListAllocator::Cinfo::Self * removeAt(hkFreeListAllocator::Cinfo::Self *self, int a2);
-  } // namespace Cinfo
-  extern uintptr_t _deleteFreeList;
-  extern uintptr_t _newFreeList;
-  extern uintptr_t s_fillReturnedToUser;
-  char * getExtendedInterface(hkFreeListAllocator::Self *self);
-  int getApproxTotalAllocated(hkFreeListAllocator::Self *self);
-  int resetPeakMemoryStatistics(hkFreeListAllocator::Self *self);
-  int blockAlloc(hkFreeListAllocator::Self *self, ...);
-  int getMemorySoftLimit(hkFreeListAllocator::Self *self);
-  int garbageCollect(hkFreeListAllocator::Self *self);
-  int getAllocatedSize(hkFreeListAllocator::Self *self, const void *a2, int a3);
-  bool canAllocTotal(hkFreeListAllocator::Self *self, int a2);
-  int setScrubValues(hkFreeListAllocator::Self *self, unsigned int a2);
-  hkFreeListAllocator::Self * setMemorySoftLimit(hkFreeListAllocator::Self *self, unsigned int a2, int a3);
-  void blockFree(hkFreeListAllocator::Self *self, uint32_t *a2, int a3);
-  uint32_t * bufAlloc(hkFreeListAllocator::Self *self, int *a2);
-  int blockFreeBatch(hkFreeListAllocator::Self *self, void **a2, int a3, int a4);
-  hkFreeListAllocator::Self * isOk(hkFreeListAllocator::Self *self, int a2);
-  int getMemoryStatistics(int a1, pthread_mutex_t *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13);
-  int blockAllocBatch(hkFreeListAllocator::Self *self, void **a2, int a3, int a4);
-  int incrementalGarbageCollect(hkFreeListAllocator::Self *self, int *a2);
-  int addToSnapshot(hkFreeListAllocator::Self *self, hkMemorySnapshot::Self *a2, int a3);
-  void Construct(hkFreeListAllocator::Self *self);
-  uint32_t * setFixedSizeCinfo(hkFreeListAllocator::Self *self, hkFreeListAllocator::Cinfo::Self *a2);
-  uint32_t * setDefaultCinfo(hkFreeListAllocator::Self *self);
-  char * deleteFreeList(hkFreeListAllocator::Self *self, hkFreeList::Self *a2);
-  void Destroy(hkFreeListAllocator::Self *self);
-  void Destroy_ea1549390(hkFreeListAllocator::Self *self);
-  hkFreeList::Self * newFreeList(hkFreeListAllocator::Self *self, unsigned int a2, unsigned int a3, unsigned int a4);
-  void Construct(hkFreeListAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::ExtendedInterface::Self *a3, const hkFreeListAllocator::Cinfo::Self *a4);
-  int init(hkFreeListAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::ExtendedInterface::Self *a3, const hkFreeListAllocator::Cinfo::Self *a4);
-  hkFreeListAllocator::Self * walkMemory(hkFreeListAllocator::Self *self, void (*a2)(void *, unsigned int, bool, int, void *), void (*a3)(void *, unsigned int, bool, int, void *), void *a4);
-} // namespace hkFreeListAllocator
-namespace hkFreeListMemorySystem {
-  int garbageCollectShared(hkFreeListMemorySystem::Self *self);
-  hkFreeListMemorySystem::Self * setHeapSoftLimit(hkFreeListMemorySystem::Self *self, int a2, int a3);
-  int getHeapSoftLimit(hkFreeListMemorySystem::Self *self);
-  int heapCanAllocTotal(hkFreeListMemorySystem::Self *self, int a2);
-  int getUncachedLockedHeapAllocator(hkFreeListMemorySystem::Self *self);
-  int setHeapScrubValues(hkFreeListMemorySystem::Self *self, unsigned int a2, unsigned int a3);
-  int mainInit(int a1, int *a2, int a3);
-  uint32_t * mainQuit(uint32_t *a1, int a2, int a3);
-  char * threadQuit(int a1, hkMemUtil::Self *a2, char a3);
-  int solverCanAllocSingleBlock(hkFreeListMemorySystem::Self *self, int a2);
-  hkFreeListMemorySystem::Self * garbageCollectThread(hkFreeListMemorySystem::Self *self, hkMemoryRouter::Self *a2);
-  int printStatistics(hkFreeListMemorySystem::Self *self, int64_t a2, pthread_mutex_t *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34);
-  hkFreeListMemorySystem::Self * getMemorySnapshot(hkFreeListMemorySystem::Self *self, hkMemorySnapshot::Self *a2, hkMemorySnapshot::Self *a3);
-  int Construct(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3, int a4, int a5);
-  void Destroy(hkFreeListMemorySystem::Self *self);
-  void Destroy_ea15562e0(hkFreeListMemorySystem::Self *self);
-  void threadInit(int a1, hkLifoAllocator::Self *a2, int a3, char a4);
-  int getMemoryStatistics(int a1, hkMemoryAllocator::Self *a2);
-} // namespace hkFreeListMemorySystem
 namespace hkGizmoAttribute {
   void * staticClass();
 } // namespace hkGizmoAttribute
-namespace hkHardwareInfo {
-  void Destroy(hkHardwareInfo::Self *self);
-  void Destroy_ea1a76de0(hkHardwareInfo::Self *self);
-  int calcNumHardwareThreads();
-  void Construct(hkHardwareInfo::Self *self);
-} // namespace hkHardwareInfo
-namespace hkIArchive {
-  void Destroy(hkIArchive::Self *self);
-  void Destroy_ea1a85950(hkIArchive::Self *self);
-  int Construct(int a1, int a2, uint8_t a3);
-  int Construct(int a1, int a2, char a3);
-  int Construct(int a1, void *a2, size_t a3, char a4);
-  __m128i * readArrayGeneric(hkIArchive::Self *self, __m128i *a2, int a3, int a4);
-  double * readArrayFloat32(hkIArchive::Self *self, double *a2, double *a3);
-  int readRaw(hkIArchive::Self *self, void *a2, int a3);
-  hkIArchive::Self * isOk(hkIArchive::Self *self, int a2);
-  int getStreamReader(hkIArchive::Self *self);
-  int setStreamReader(hkIArchive::Self *self, hkStreamReader::Self *a2);
-} // namespace hkIArchive
 namespace hkIndexedTransformSet {
   void Destroy(hkIndexedTransformSet::Self *self);
   void Destroy_ea1ab10d0(hkIndexedTransformSet::Self *self);
@@ -1884,28 +1296,6 @@ namespace hkIntRealPair {
 namespace hkIntSpaceUtil {
   int restoreAabb(hkIntSpaceUtil::Self *self, const hkAabb16::Self *a2, hkAabb::Self *a3);
 } // namespace hkIntSpaceUtil
-namespace hkIstream {
-  void Destroy(hkIstream::Self *self);
-  void Destroy_ea1a86ad0(hkIstream::Self *self);
-  void Construct(hkIstream::Self *self, hkStreamReader::Self *a2);
-  void Construct(hkIstream::Self *self, const char *a2);
-  void Construct(hkIstream::Self *self, void *a2, size_t a3);
-  void Construct(hkIstream::Self *self, const hkMemoryTrack::Self *a2);
-  hkIstream::Self * isOk(hkIstream::Self *self, int a2);
-  int opShr(int a1, uint8_t *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, char *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, int16_t *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, uint16_t *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, int *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, unsigned int *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, int64_t *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, uint64_t *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, hkStringBuf::Self *a2);
-  hkIstream::Self * opShr(hkIstream::Self *self, hkStringPtr::Self *a2);
-  int getline(hkIstream::Self *self, char *a2, int a3, char a4);
-  int read(hkIstream::Self *self, void *a2, int a3);
-  int setStreamReader(hkIstream::Self *self, hkStreamReader::Self *a2);
-} // namespace hkIstream
 namespace hkJacobianBuilder {
   int buildLinearJacobian(int a1, float *a2, float *a3, float *a4, float a5, int a6);
   float * buildLinearAndRhs(int a1, float *a2, float *a3, float *a4, float *a5, float *a6, float a7, float *a8);
@@ -1947,113 +1337,6 @@ namespace hkJobQueue {
 namespace hkJobQueueHwSetup {
   void Construct(hkJobQueueHwSetup::Self *self);
 } // namespace hkJobQueueHwSetup
-namespace hkLargeBlockAllocator {
-  namespace FixedMemoryBlockServer {
-    int blockAlloc();
-    void blockFree();
-    int getAllocatedSize(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self, const void *a2, int a3);
-    int bufAlloc(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self, int *a2);
-    hkLargeBlockAllocator::FixedMemoryBlockServer::Self * bufFree(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self, void *a2, int a3);
-    int * getMemoryStatistics(uint32_t *a1, int *a2);
-    void Destroy(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self);
-    void Destroy_ea1574320(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self);
-    hkLargeBlockAllocator::FixedMemoryBlockServer::Self * Construct(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self, void *a2, int a3);
-    int resize(hkLargeBlockAllocator::FixedMemoryBlockServer::Self *self, char *a2, int a3, unsigned int a4, unsigned int *a5);
-  } // namespace FixedMemoryBlockServer
-  extern uintptr_t _addAlloc;
-  extern uintptr_t _alloc;
-  extern uintptr_t _allocFromTop;
-  extern uintptr_t _allocLarge;
-  extern uintptr_t _calculateUsed;
-  extern uintptr_t _checkFreeChunk;
-  extern uintptr_t _checkUsedAlloc;
-  extern uintptr_t _findLargestTreeBlockSize;
-  extern uintptr_t _init;
-  extern uintptr_t _insertLargeChunk;
-  extern uintptr_t _makeTopValid;
-  extern uintptr_t _resizeSingleBlockServerPage;
-  extern uintptr_t _unlinkLargeChunk;
-  char * getExtendedInterface(hkLargeBlockAllocator::Self *self);
-  void incrementalGarbageCollect();
-  hkLargeBlockAllocator::Self * setMemorySoftLimit(hkLargeBlockAllocator::Self *self, unsigned int a2);
-  int getMemorySoftLimit();
-  int getApproxTotalAllocated(hkLargeBlockAllocator::Self *self);
-  void setScrubValues();
-  int canAllocTotal(hkLargeBlockAllocator::Self *self, int a2);
-  unsigned int getAllocatedSize(hkLargeBlockAllocator::Self *self, uint32_t *a2);
-  void Destroy(hkLargeBlockAllocator::Self *self);
-  void Destroy_ea15742e0(hkLargeBlockAllocator::Self *self);
-  int addToSnapshot(hkLargeBlockAllocator::Self *self, hkMemorySnapshot::Self *a2, int a3);
-  char * init(hkLargeBlockAllocator::Self *self);
-  void Construct(hkLargeBlockAllocator::Self *self, hkMemoryAllocator::Self *a2);
-  void Construct(hkLargeBlockAllocator::Self *self, void *a2, int a3);
-  char * freeAll(hkLargeBlockAllocator::Self *self);
-  int insertLargeChunk(int a1, uint32_t *a2, unsigned int a3);
-  unsigned int unlinkLargeChunk(int a1, uint32_t *a2);
-  int blockFree(hkLargeBlockAllocator::Self *self, uint32_t *a2);
-  uint32_t * allocLarge(hkLargeBlockAllocator::Self *self, unsigned int a2);
-  unsigned int findLargestTreeBlockSize(int a1, uint32_t *a2, unsigned int a3);
-  unsigned int findLargestBlockSize(hkLargeBlockAllocator::Self *self);
-  int makeTopValid(hkLargeBlockAllocator::Self *self);
-  int allocFromTop(hkLargeBlockAllocator::Self *self, unsigned int a2);
-  hkLargeBlockAllocator::Self * resizeSingleBlockServerPage(hkLargeBlockAllocator::Self *self, uint32_t *a2, unsigned int a3);
-  hkLargeBlockAllocator::Self * garbageCollect(hkLargeBlockAllocator::Self *self);
-  uint32_t * alloc(hkLargeBlockAllocator::Self *self, unsigned int a2);
-  int blockAlloc(hkLargeBlockAllocator::Self *self, int a2);
-  hkLargeBlockAllocator::Self * isValidAlloc(hkLargeBlockAllocator::Self *self, uint32_t *a2, unsigned int a3);
-  int forAllAllocs(hkLargeBlockAllocator::Self *self, void (*a2)(void *, unsigned int, void *), void *a3);
-  hkLargeBlockAllocator::Self * getIterator(hkLargeBlockAllocator::Self *self, uint32_t *a2);
-  uint8_t * nextBlock(uint8_t *a1, int a2, unsigned int *a3);
-  hkLargeBlockAllocator::Self * walkMemory(hkLargeBlockAllocator::Self *self, void (*a2)(void *, unsigned int, bool, int, void *), void (*a3)(unsigned int, unsigned int, bool, uint32_t, int), int a4);
-  int calculateUsed(hkLargeBlockAllocator::Self *self);
-  int calculateMemoryUsedByThisAllocator(hkLargeBlockAllocator::Self *self);
-  unsigned int getMemoryStatistics(hkLargeBlockAllocator::Self *a1, int *a2);
-  int checkUsedAlloc(hkLargeBlockAllocator::Self *self, uint32_t *a2);
-  bool * checkFreeChunk(bool *a1, int a2, unsigned int a3);
-  hkLargeBlockAllocator::Self * checkAllocations(hkLargeBlockAllocator::Self *self, void **a2, int a3, int a4);
-  int addAlloc(hkLargeBlockAllocator::Self *self, void *a2, hkMemoryAllocator::Self *a3);
-  hkLargeBlockAllocator::Self * thunk_walkMemory(hkLargeBlockAllocator::Self *self, void (*a2)(void *, unsigned int, bool, int, void *), void (*a3)(unsigned int, unsigned int, bool, uint32_t, int), int a4);
-} // namespace hkLargeBlockAllocator
-namespace hkLeakDetectAllocator {
-  struct AllocInfo;
-  void Destroy(hkLeakDetectAllocator::Self *self);
-  void Destroy_ea1570c50(hkLeakDetectAllocator::Self *self);
-  int getMemoryStatistics(int a1, int a2);
-  int getAllocatedSize(hkLeakDetectAllocator::Self *self, const void *a2, int a3);
-  uint32_t * init(hkLeakDetectAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::Self *a3, void (*a4)(const char *, void *), void *a5);
-  int danger(int a1, int a2, char *a3, int a4);
-  int checkedFree(hkLeakDetectAllocator::Self *self, unsigned int a2, char *a3, int a4);
-  int blockFree(hkLeakDetectAllocator::Self *self, char *a2, int a3);
-  int bufFree(hkLeakDetectAllocator::Self *self, char *a2, int a3);
-  unsigned int checkedAlloc(hkLeakDetectAllocator::Self *self, unsigned int a2, int a3);
-  unsigned int blockAlloc(hkLeakDetectAllocator::Self *self, int a2);
-  unsigned int bufAlloc(hkLeakDetectAllocator::Self *self, int *a2);
-  hkMemUtil::Self * bufRealloc(hkLeakDetectAllocator::Self *self, char *a2, signed int a3, int *a4);
-  int quit(hkLeakDetectAllocator::Self *self);
-  int printAllocationsByCallTree(hkLeakDetectAllocator::Self *self, hkOstream::Self *a2);
-} // namespace hkLeakDetectAllocator
-namespace hkLifoAllocator {
-  void getMemoryStatistics();
-  int getAllocatedSize(hkLifoAllocator::Self *self, const void *a2, int a3);
-  char * bufRealloc(hkLifoAllocator::Self *self, char *a2, int a3, int *a4);
-  void Destroy(hkLifoAllocator::Self *self);
-  void Destroy_ea1564c00(hkLifoAllocator::Self *self);
-  void Construct(hkLifoAllocator::Self *self, int a2);
-  hkMemoryAllocator::Self * init(hkLifoAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::Self *a3, hkMemoryAllocator::Self *a4);
-  hkMemoryAllocator::Self * quit(hkLifoAllocator::Self *self, hkMemoryAllocator::Self **a2);
-  bool isEmpty(hkLifoAllocator::Self *self);
-  int numExternalAllocations(hkLifoAllocator::Self *self);
-  int allocateFromNewSlab(hkLifoAllocator::Self *self, int a2);
-  int bufAlloc(hkLifoAllocator::Self *self, int *a2);
-  int blockAlloc(hkLifoAllocator::Self *self, int a2);
-  uint32_t * popNonLifoFrees(hkLifoAllocator::Self *self);
-  hkLifoAllocator::Self * insertNonLifoFree(hkLifoAllocator::Self *self, char *a2, int a3);
-  hkLifoAllocator::Self * slowBlockFree(hkLifoAllocator::Self *self, char *a2, int a3);
-  hkLifoAllocator::Self * bufFree(hkLifoAllocator::Self *self, char *a2, int a3);
-  hkLifoAllocator::Self * blockFree(hkLifoAllocator::Self *self, char *a2, int a3);
-  int fastBlockAlloc(hkLifoAllocator::Self *self, int a2);
-  hkLifoAllocator::Self * fastBlockFree(hkLifoAllocator::Self *self, char *a2, int a3);
-} // namespace hkLifoAllocator
 namespace hkLineSegmentUtil {
   int closestLineSegLineSeg(float *a1, float *a2, float *a3, float *a4, float *a5);
   int capsuleCapsuleManifold(__m128 *self, const hkVector4f::Self *a2, float *a3, const hkVector4f::Self *a4, float *a5);
@@ -2076,21 +1359,6 @@ namespace hkLocalArray_unsigned_short_375ea3 {
 namespace hkLocalBuffer_hkVector4f_a4f5c1 {
   void Destroy(char **self);
 } // namespace hkLocalBuffer_hkVector4f_a4f5c1
-namespace hkLocalFrame {
-  void * staticClass();
-  void Destroy(hkLocalFrame::Self *self);
-  int getLocalPosition(hkLocalFrame::Self *self, hkVector4f::Self *a2);
-  int getDescendants(int a1, hkMemoryAllocator::Self *a2, hkArrayUtil::Self *a3);
-  void Destroy_ea1590890(hkLocalFrame::Self *self);
-  hkTransformf::Self * getTransformToRoot(hkLocalFrame::Self *self, hkTransformf::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, ...);
-  int getPositionInRoot(hkLocalFrame::Self *self, hkVector4f::Self *a2);
-} // namespace hkLocalFrame
-namespace hkLocalFrameGroup {
-  extern uintptr_t Members;
-  void Destroy(hkLocalFrameGroup::Self *self);
-  void Destroy_ea1587360(hkLocalFrameGroup::Self *self);
-  void * staticClass();
-} // namespace hkLocalFrameGroup
 namespace hkMT19937RandomGenerator {
   void Construct(hkMT19937RandomGenerator::Self *self);
   void Destroy(hkMT19937RandomGenerator::Self *self);
@@ -2098,14 +1366,6 @@ namespace hkMT19937RandomGenerator {
   unsigned int * generateNumbers(hkMT19937RandomGenerator::Self *self);
   unsigned int getRand(hkMT19937RandomGenerator::Self *self);
 } // namespace hkMT19937RandomGenerator
-namespace hkMallocAllocator {
-  extern uintptr_t m_defaultMallocAllocator[64];
-  uint32_t * getMemoryStatistics(int a1, uint32_t *a2);
-  hkMallocAllocator::Self * resetPeakMemoryStatistics(hkMallocAllocator::Self *self);
-  int getAllocatedSize(hkMallocAllocator::Self *self, const void *a2, int a3);
-  void * blockAlloc(hkMallocAllocator::Self *self, size_t size);
-  void blockFree(hkMallocAllocator::Self *self, void *ptr, int a3);
-} // namespace hkMallocAllocator
 namespace hkMapBase_unsigned_long_hkLeakDete_b60829 {
   hkMapBase<unsigned long, hkLeakDetectAllocator::AllocInfo, hkMapOperations<unsigned long>> * Construct(hkMapBase<unsigned long, hkLeakDetectAllocator::AllocInfo, hkMapOperations<unsigned long>> *self);
   void Destroy();
@@ -2381,21 +1641,6 @@ namespace hkMemUtil {
   unsigned int memCpyBackwards(hkMemUtil::Self *self, char *a2, unsigned int a3);
   hkMemUtil::Self * memMove(hkMemUtil::Self *self, char *src, size_t n);
 } // namespace hkMemUtil
-namespace hkMemoryAllocator {
-  namespace ExtendedInterface {
-    void Destroy(hkMemoryAllocator::ExtendedInterface::Self *self);
-    void Destroy_ea15478a0(hkMemoryAllocator::ExtendedInterface::Self *self);
-  } // namespace ExtendedInterface
-  int getExtendedInterface();
-  void resetPeakMemoryStatistics();
-  void Destroy(hkMemoryAllocator::Self *self);
-  void Destroy_ea1550a90(hkMemoryAllocator::Self *self);
-  int bufAlloc(hkMemoryAllocator::Self *self, int *a2);
-  int bufFree(hkMemoryAllocator::Self *self, void *a2, int a3);
-  void * blockAllocBatch(hkMemoryAllocator::Self *self, void **a2, void *a3, int a4);
-  void blockFreeBatch(hkMemoryAllocator::Self *self, void **a2, int a3, int a4);
-  hkMemUtil::Self * bufRealloc(hkMemoryAllocator::Self *self, void *a2, signed int a3, int *a4);
-} // namespace hkMemoryAllocator
 namespace hkMemoryExceptionTestingUtil {
   extern uintptr_t s_instance;
   void Construct(hkMemoryExceptionTestingUtil::Self *self);
@@ -2472,44 +1717,6 @@ namespace hkMemorySnapshot {
   void dumpAllocation(int a1, int a2, hkOstream::Self *a3);
   int sort(hkMemorySnapshot::Self *self);
 } // namespace hkMemorySnapshot
-namespace hkMemoryStreamReader {
-  int skip(hkMemoryStreamReader::Self *self, int a2);
-  hkMemoryStreamReader::Self * isOk(hkMemoryStreamReader::Self *self, int a2);
-  uint32_t * seek(uint32_t *a1, int a2, int a3, int a4);
-  int tell(hkMemoryStreamReader::Self *self);
-  signed int read(hkMemoryStreamReader::Self *self, hkString::Self *a2, signed int a3);
-  size_t peek(hkMemoryStreamReader::Self *self, hkMemUtil::Self *a2, int a3);
-  void Destroy(hkMemoryStreamReader::Self *self);
-  void Destroy_ea1a88f00(hkMemoryStreamReader::Self *self);
-  void * Construct(int a1, void *a2, hkMemoryAllocator::Self *a3, int a4);
-} // namespace hkMemoryStreamReader
-namespace hkMemorySystem {
-  namespace FrameInfo {
-    struct Self { uint8_t opaque[128]; };
-    Self * Construct(Self *self, int a2 = 0);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, Self *>::value && std::is_same<A2, int>::value), int>::type = 0>
-    inline Self * Construct(A1 a1, A2) { return reinterpret_cast<Self *>(uintptr_t(a1)); }
-  }
-  extern uintptr_t s_instance[64];
-  void advanceFrame();
-  int getDebugInterface();
-  hkMemorySystem::Self * getMemorySnapshot(hkMemorySystem::Self *self, hkMemorySnapshot::Self *a2);
-  hkMemorySystem::Self * getAllocationCallStack(hkMemorySystem::Self *self, const void *a2, unsigned int *a3, int *a4, unsigned int *a5);
-  void setHeapScrubValues();
-  int isOk();
-  void Destroy(hkMemorySystem::Self *self);
-  void Destroy_ea154e230(hkMemorySystem::Self *self);
-  void garbageCollectThread();
-  void garbageCollectShared();
-  hkMemorySystem::Self * setHeapSoftLimit(hkMemorySystem::Self *self, int a2);
-  int getHeapSoftLimit();
-  int solverCanAllocSingleBlock();
-  int heapCanAllocTotal();
-  int garbageCollect(hkMemorySystem::Self *self);
-  uint32_t * replaceInstance(hkMemorySystem::Self *self);
-  int getInstance();
-  int getInstancePtr();
-} // namespace hkMemorySystem
 namespace hkMemoryTrack {
   void Construct(hkMemoryTrack::Self *self, int a2);
   int clear(hkMemoryTrack::Self *self);
@@ -2519,36 +1726,6 @@ namespace hkMemoryTrack {
   char * read(hkMemoryTrack::Self *self, hkString::Self *a2, signed int a3);
   int unloadReadSectors(hkMemoryTrack::Self *self);
 } // namespace hkMemoryTrack
-namespace hkMemoryTrackStreamReader {
-  hkMemoryTrackStreamReader::Self * isOk(hkMemoryTrackStreamReader::Self *self, int a2);
-  int skip();
-  void Destroy(hkMemoryTrackStreamReader::Self *self);
-  void Destroy_ea1589e00(hkMemoryTrackStreamReader::Self *self);
-  signed int read(hkMemoryTrackStreamReader::Self *self, hkString::Self *a2, signed int a3);
-  int Construct(int a1, int a2, int a3, char a4);
-} // namespace hkMemoryTrackStreamReader
-namespace hkMemoryTrackStreamWriter {
-  hkMemoryTrackStreamWriter::Self * isOk(hkMemoryTrackStreamWriter::Self *self);
-  hkMemoryTrackStreamWriter::Self * seekTellSupported(hkMemoryTrackStreamWriter::Self *self);
-  uint32_t * seek(uint32_t *a1);
-  int tell(hkMemoryTrackStreamWriter::Self *self);
-  void Destroy(hkMemoryTrackStreamWriter::Self *self);
-  void Destroy_ea1589e60(hkMemoryTrackStreamWriter::Self *self);
-  int clear(hkMemoryTrack::Self **self);
-  size_t write(hkMemoryTrack::Self **self, char *a2, size_t a3);
-} // namespace hkMemoryTrackStreamWriter
-namespace hkMemoryTracker {
-  extern uintptr_t s_singleton[64];
-  int getClassType();
-  void Destroy(hkMemoryTracker::Self *self);
-  void Destroy_ea1a922c0(hkMemoryTracker::Self *self);
-  int * getInstance();
-  uint32_t * setInstance(hkMemoryTracker::Self *self);
-  int findTypeDefinition(hkMemoryTracker::Self *self, const hkSubString::Self *a2);
-  hkMemoryTracker::Self * isBasicType(hkMemoryTracker::Self *self, const hkSubString::Self *a2, hkSubString::Self *a3);
-  int findClassDefinition(hkMemoryTracker::Self *self, const hkSubString::Self *a2);
-  int findClassDefinition(hkMemoryTracker::Self *self, const char *a2);
-} // namespace hkMemoryTracker
 namespace hkMeshBody {
   int getIndexTransformsOrder();
   int getIndexTransformNames();
@@ -2813,57 +1990,9 @@ namespace hkMxVectorf_Implementation {
   extern uintptr_t reduceAddH;
   void reduceAddH_3_8f1f53(hkMxVectorf_Implementation::Self *self, const hkVector4f::Self *a2);
 } // namespace hkMxVectorf_Implementation
-namespace hkOArchive {
-  void Destroy(hkOArchive::Self *self);
-  void Destroy_ea1552550(hkOArchive::Self *self);
-  int Construct(int a1, int a2, uint8_t a3);
-  int Construct(int a1, int a2, char a3);
-  inline int Construct(int a1, int a2, int a3) { return Construct(a1, a2, static_cast<char>(a3)); }
-  inline int Construct(int a1, int a2, bool a3) { return Construct(a1, a2, static_cast<uint8_t>(a3)); }
-  int Construct(int a1, hkString::Self *a2, size_t a3, char a4);
-  int write8(hkOArchive::Self *self, char a2);
-  int write8u(hkOArchive::Self *self, uint8_t a2);
-  uint8_t * writeArrayGeneric(hkOArchive::Self *self, char *a2, int a3, int a4);
-  uint8_t * write16(hkOArchive::Self *self, int16_t a2);
-  uint8_t * write16u(hkOArchive::Self *self, uint16_t a2);
-  uint8_t * write32(hkOArchive::Self *self, ...);
-  uint8_t * write32u(hkOArchive::Self *self, ...);
-  uint8_t * write64(hkOArchive::Self *self, int64_t a2);
-  uint8_t * write64u(hkOArchive::Self *self, uint64_t a2);
-  uint8_t * writeFloat32(hkOArchive::Self *self, float a2);
-  uint8_t * writeArrayFloat32(hkOArchive::Self *self, const double *a2, uint8_t *a3);
-  uint8_t * writeDouble64(hkOArchive::Self *self, double a2);
-  uint8_t * writeArray8(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray8u(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray16(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray16u(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray32(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray32u(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray64(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArray64u(hkOArchive::Self *self, char *a2, int a3);
-  uint8_t * writeArrayFloat32(hkOArchive::Self *self, float *a2, int a3);
-  uint8_t * writeArrayDouble64(hkOArchive::Self *self, double *a2, int a3);
-  int writeRaw(hkOArchive::Self *self, const void *a2, int a3);
-  int setByteSwap(int a1, uint8_t a2);
-  hkOArchive::Self * getByteSwap(hkOArchive::Self *self, int a2);
-  hkOArchive::Self * isOk(hkOArchive::Self *self, int a2);
-  int getStreamWriter(hkOArchive::Self *self);
-  int setStreamWriter(hkOArchive::Self *self, hkStreamWriter::Self *a2);
-} // namespace hkOArchive
 namespace hkOffsetBitField {
   void * staticClass();
 } // namespace hkOffsetBitField
-namespace hkOffsetOnlyStreamWriter {
-  extern uintptr_t seek;
-  hkOffsetOnlyStreamWriter::Self * isOk(hkOffsetOnlyStreamWriter::Self *self);
-  int write(hkOffsetOnlyStreamWriter::Self *self, const void *a2, int a3);
-  hkOffsetOnlyStreamWriter::Self * seekTellSupported(hkOffsetOnlyStreamWriter::Self *self);
-  int64_t seek_edx_eax_89c24a(int64_t a1, int a2, int a3);
-  int tell(hkOffsetOnlyStreamWriter::Self *self);
-  void Destroy(hkOffsetOnlyStreamWriter::Self *self);
-  void Destroy_ea1a868f0(hkOffsetOnlyStreamWriter::Self *self);
-  void Construct(hkOffsetOnlyStreamWriter::Self *self);
-} // namespace hkOffsetOnlyStreamWriter
 namespace hkOptionalComponent {
   void Construct(hkOptionalComponent::Self *self, const char *a2, void (*a3)());
   void Construct(hkOptionalComponent::Self *self, const char *a2, void **a3, void *a4);
@@ -2871,65 +2000,12 @@ namespace hkOptionalComponent {
   uint32_t * request(hkOptionalComponent::Self *self);
   int writeReport(hkOptionalComponent::Self *self);
 } // namespace hkOptionalComponent
-namespace hkOstream {
-  void * getClassType();
-  void Destroy(hkOstream::Self *self);
-  void Destroy_ea154f650(hkOstream::Self *self);
-  void Construct(hkOstream::Self *self, hkStreamWriter::Self *a2);
-  void Construct(hkOstream::Self *self, const char *a2);
-  int Construct(uint32_t *a1, hkString::Self *a2, size_t a3, char a4);
-  void Construct(hkOstream::Self *self, hkMemoryTrack::Self *a2);
-  hkOstream::Self * isOk(hkOstream::Self *self, int a2);
-  int opShl(int a1, char *a2);
-  int opShl(int a1, char a2);
-  inline int opShl(int a1, unsigned int a2) { return opShl(a1, static_cast<char>(a2)); }
-  int opShl_ea154fc10(int a1, char a2);
-  int opShl(int a1, hkString::Self *a2);
-  int opShl(int a1, int16_t a2);
-  int opShl(int a1, uint16_t a2);
-  int opShl_ea154fdd0(int a1, char *a2);
-  int opShl_ea154fe50(int a1, char *a2);
-  int opShl(int a1, float *a2);
-  int opShl(int a1, const char **a2);
-  int opShl(int a1, float a2);
-  inline int opShl(int a1, double a2) { return opShl(a1, static_cast<float>(a2)); }
-  int opShl_ea1550050(int a1, int64_t a2);
-  int opShl_ea15500e0(int a1, uint64_t a2);
-  int printf(hkOstream::Self *self, char *a2, ...);
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!g4_can_pass<A1, hkOstream::Self *>::value, int>::type = 0> inline int printf(A1 a1, A2 a2, A3 a3) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2), a3); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!g4_can_pass<A1, hkOstream::Self *>::value, int>::type = 0> inline int printf(A1 a1, A2 a2, A3 a3, A4 a4) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2), a3, a4); }
-  hkOstream::Self * opShl(hkOstream::Self *a1, float *a2);
-  hkOstream::Self * opShl(hkOstream::Self *a1, double *a2);
-  hkOstream::Self * opShl_ea15502a0(hkOstream::Self *a1, float *a2);
-  hkOstream::Self * opShl_ea1550300(hkOstream::Self *a1, double *a2);
-  hkOstream::Self * opShl(hkOstream::Self *a1, int a2);
-  hkOstream::Self * opShl_ea15503f0(hkOstream::Self *a1, int a2);
-  hkOstream::Self * opShl_ea1550430(hkOstream::Self *a1, int a2);
-  hkOstream::Self * opShl_ea15504c0(hkOstream::Self *a1, int a2);
-  int opShl(int a1, hkStringPtr::Self *a2);
-  int opShl(int a1, uint32_t *a2);
-  int flush(hkOstream::Self *self);
-  int write(hkOstream::Self *self, const char *a2, int a3);
-  int setStreamWriter(hkOstream::Self *self, hkStreamWriter::Self *a2);
-} // namespace hkOstream
 namespace hkPackedVector3 {
   void * staticClass();
 } // namespace hkPackedVector3
 namespace hkPackedVector8_3 {
   void * staticClass();
 } // namespace hkPackedVector8_3
-namespace hkParserBuffer {
-  void Destroy(hkParserBuffer::Self *self);
-  void Destroy_ea18bb0c0(hkParserBuffer::Self *self);
-  void Construct(hkParserBuffer::Self *self, hkStreamReader::Self *a2);
-  int read(hkParserBuffer::Self *self, int a2);
-  uint8_t * lexemeCommit(hkParserBuffer::Self *self);
-  int bufferCommit(hkParserBuffer::Self *self);
-  int setLexemePosition(hkParserBuffer::Self *self, int a2);
-  hkParserBuffer::Self * match(hkParserBuffer::Self *self, hkParserBuffer::Self *a2, char *a3, int a4);
-  hkParserBuffer::Self * match(hkParserBuffer::Self *self, char *a2, hkString::Self *a3);
-  hkParserBuffer::Self * matchAndConsume(hkParserBuffer::Self *self, char *a2, hkString::Self *a3);
-} // namespace hkParserBuffer
 namespace hkPlaneEquationUtil {
   uint32_t * findTriPlaneIntersectionPoint(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5, int a6);
   uint32_t * findPlanarIntersections(uint32_t *a1, float *a2, uint32_t *a3, int a4, int a5, float *a6, float *a7);
@@ -3024,17 +2100,6 @@ namespace hkRangeInt32Attribute {
 namespace hkRangeRealAttribute {
   void * staticClass();
 } // namespace hkRangeRealAttribute
-namespace hkRecallAllocator {
-  hkRecallAllocator::Self * resetPeakMemoryStatistics(hkRecallAllocator::Self *self);
-  int getAllocatedSize(hkRecallAllocator::Self *self, const void *a2, int a3);
-  void Destroy(hkRecallAllocator::Self *self);
-  void Destroy_ea15885e0(hkRecallAllocator::Self *self);
-  uint32_t * blockFree(hkRecallAllocator::Self *self, uint32_t *a2, int a3);
-  int getMemoryStatistics(uint32_t *a1, uint32_t *a2);
-  uint32_t * blockAlloc(hkRecallAllocator::Self *self, int a2);
-  void Construct(hkRecallAllocator::Self *self, hkMemoryAllocator::Self *a2);
-  hkRecallAllocator::Self * init(hkRecallAllocator::Self *self, hkMemoryAllocator::Self *a2);
-} // namespace hkRecallAllocator
 namespace hkRefCountedProperties {
   namespace Entry {
     void * staticClass();
@@ -3056,28 +2121,6 @@ namespace hkRefVariant {
   int set(hkRefVariant::Self *self, int32_t *a2);
   int getClass(hkRefVariant::Self *self);
 } // namespace hkRefVariant
-namespace hkReferencedObject {
-  extern uintptr_t Members;
-  void Destroy(hkReferencedObject::Self *self);
-  int getClassType();
-  hkReferencedObject::Self * deleteThisReferencedObject(hkReferencedObject::Self *self);
-  void Destroy_ea154bec0(hkReferencedObject::Self *self);
-  int initializeLock();
-  int deinitializeLock();
-  int setLockMode(int a1);
-  uint32_t * lockInit(int a1);
-  int getLockMode();
-  int lockAll();
-  int unlockAll();
-  const hkReferencedObject::Self *const * addReferences(hkReferencedObject::Self *self, const hkReferencedObject::Self *const *a2, int a3);
-  int removeReferences(hkReferencedObject::Self *self, const hkReferencedObject::Self *const *a2, int a3);
-  int getLockCriticalSection();
-  void * staticClass();
-} // namespace hkReferencedObject
-namespace hkReferencedObjectLock {
-  void Destroy(hkReferencedObjectLock::Self *self);
-  void Destroy_ea154bfa0(hkReferencedObjectLock::Self *self);
-} // namespace hkReferencedObjectLock
 namespace hkRelocationInfo {
   void Destroy(hkRelocationInfo::Self *self);
   int applyLocalAndGlobal(hkRelocationInfo::Self *self, char *a2);
@@ -3173,22 +2216,6 @@ namespace hkSimdInt_512_c37013 {
   void setShiftLeft_256_af816c(hkSimdInt<512> *self, const hkSimdInt<512> *a2);
   void setShiftRight_256_a7680b(hkSimdInt<512> *self, const hkSimdInt<512> *a2);
 } // namespace hkSimdInt_512_c37013
-namespace hkSimpleLocalFrame {
-  void * staticClass();
-  unsigned int getName(hkSimpleLocalFrame::Self *self);
-  int getParentFrame(hkSimpleLocalFrame::Self *self);
-  hkSimpleLocalFrame::Self * setParentFrame(hkSimpleLocalFrame::Self *self, const hkLocalFrame::Self *a2);
-  int getGroup(hkSimpleLocalFrame::Self *self);
-  hkTransformf::Self * getLocalTransform(hkSimpleLocalFrame::Self *self, hkTransformf::Self *a2);
-  hkVector4f::Self * getLocalPosition(hkSimpleLocalFrame::Self *self, hkVector4f::Self *a2);
-  int getNumChildFrames(hkSimpleLocalFrame::Self *self);
-  int getChildFrame(hkSimpleLocalFrame::Self *self, int a2);
-  int getNearbyFrames(int a1, hkVector4f::Self *a2, int64_t a3);
-  hkSimpleLocalFrame::Self * setLocalTransform(hkSimpleLocalFrame::Self *self, const hkTransformf::Self *a2);
-  void Destroy(hkSimpleLocalFrame::Self *self);
-  void Destroy_ea1590a70(hkSimpleLocalFrame::Self *self);
-  int setGroup(hkSimpleLocalFrame::Self *self, const hkLocalFrameGroup::Self *a2);
-} // namespace hkSimpleLocalFrame
 namespace hkSimpleProperty {
   void * staticClass();
 } // namespace hkSimpleProperty
@@ -3206,86 +2233,16 @@ namespace hkSmallArrayUtil {
   void * reserve(const void **self, void *a2, int a3);
   void * reserveMore(const void **self, void *a2);
 } // namespace hkSmallArrayUtil
-namespace hkSolverAllocator {
-  int getAllocatedSize(hkSolverAllocator::Self *self, const void *a2, int a3);
-  int getMemoryStatistics(uint32_t *a1, uint32_t *a2);
-  hkSolverAllocator::Self * resetPeakMemoryStatistics(hkSolverAllocator::Self *self);
-  void * blockFree(hkSolverAllocator::Self *self, void *a2, int a3);
-  int bufFree(char **self, char *a2, int a3);
-  void Destroy(hkSolverAllocator::Self *self);
-  void Destroy_ea15890b0(hkSolverAllocator::Self *self);
-  void Construct(hkSolverAllocator::Self *self);
-  int setBuffer(hkSolverAllocator::Self *self, char *a2, int a3);
-  pthread_mutex_t * allocate(hkSolverAllocator::Self *self, int *a2, bool a3);
-  pthread_mutex_t * blockAlloc(hkSolverAllocator::Self *self, int a2);
-  pthread_mutex_t * bufAlloc(hkSolverAllocator::Self *self, int *a2);
-  bool canAllocSingleBlock(hkSolverAllocator::Self *self, int a2);
-} // namespace hkSolverAllocator
 namespace hkSphere {
   extern uintptr_t Members;
   void * staticClass();
 } // namespace hkSphere
-namespace hkStackTracer {
-  namespace CallTree {
-    int quit(hkStackTracer::CallTree::Self *self);
-    void Destroy(hkStackTracer::CallTree::Self *self);
-    int getTraces(hkStackTracer::CallTree::Self *self, hkArray<unsigned long, hkContainerHeapAllocator::Self> *a2, hkArray<int, hkContainerHeapAllocator::Self> *a3);
-    hkStackTracer::CallTree::Self * swap(hkStackTracer::CallTree::Self *self, hkStackTracer::CallTree::Self *a2);
-    hkStackTracer::CallTree::Self * Construct(hkStackTracer::CallTree::Self *self, const hkStackTracer::CallTree::Self *a2);
-    int opAssign(hkStackTracer::CallTree::Self *self, const hkStackTracer::CallTree::Self *a2);
-    int getCallStack(hkStackTracer::CallTree::Self *self, int a2, unsigned int *a3, int a4);
-    int getCallStackSize(hkStackTracer::CallTree::Self *self, int a2);
-    int removeNodeIfUnused(hkStackTracer::CallTree::Self *self, int a2);
-    int releaseCallStack(hkStackTracer::CallTree::Self *self, int a2);
-    int getFreeNode(hkStackTracer::CallTree::Self *self);
-    int insertCallStack(hkStackTracer::CallTree::Self *self, const unsigned int *a2, int a3);
-    hkStackTracer::CallTree::Self * isEmpty(hkStackTracer::CallTree::Self *self, int a2);
-    void dumpTrace(hkStackTracer::CallTree::Self *self, int a2, hkOstream::Self *a3);
-    int insertCallStack(hkStackTracer::CallTree::Self *self);
-  } // namespace CallTree
-  void Destroy(hkStackTracer::Self *self);
-  void Destroy_ea15617b0(hkStackTracer::Self *self);
-  void Construct(hkStackTracer::Self *self);
-  int dumpStackTrace(hkStackTracer::Self *self, const unsigned int *a2, int a3, void (*a4)(const char *, void *), void *a5);
-  int getStackTrace();
-  void refreshSymbols();
-  void getModuleInfo();
-  int getImplementation();
-  void replaceImplementation();
-  void setNeedsSymInitialize();
-} // namespace hkStackTracer
-namespace hkStaticClassNameRegistry {
-  void Destroy(hkStaticClassNameRegistry::Self *self);
-  void Destroy_ea18849f0(hkStaticClassNameRegistry::Self *self);
-  int getName(hkStaticClassNameRegistry::Self *self);
-  void Construct(hkStaticClassNameRegistry::Self *self, hkClass::Self *const *a2, int a3, const char *a4);
-  void Construct(hkStaticClassNameRegistry::Self *self, const hkClass::Self *const *a2, int a3, const char *a4);
-  int checkIfReady(hkStaticClassNameRegistry::Self *self);
-  int getClassByName(hkClass::Self ***self, hkString::Self *a2);
-  int getClasses(hkStaticClassNameRegistry::Self *a1, int *a2);
-} // namespace hkStaticClassNameRegistry
 namespace hkStopwatch {
   long double divide64(int64_t self, int64_t a2);
   int64_t getTickCounter();
   int64_t getTicksPerSecond();
   long double secondsFromTicks(uint64_t ticks);
 } // namespace hkStopwatch
-namespace hkStreamReader {
-  int isSeekTellSupported();
-  int skip(hkStreamReader::Self *self, int a2);
-  int peek();
-  void Destroy(hkStreamReader::Self *self);
-  void Destroy_ea154a510(hkStreamReader::Self *self);
-} // namespace hkStreamReader
-namespace hkStreamWriter {
-  void flush();
-  hkStreamWriter::Self * seekTellSupported(hkStreamWriter::Self *self);
-  uint32_t * seek(uint32_t *a1);
-  int tell();
-  hkStreamWriter::Self * isBuffered(hkStreamWriter::Self *self);
-  void Destroy(hkStreamWriter::Self *self);
-  void Destroy_ea158a5b0(hkStreamWriter::Self *self);
-} // namespace hkStreamWriter
 namespace hkString {
   hkString::Self * toUpper(hkString::Self *self);
   hkString::Self * toLower(hkString::Self *self);
@@ -3407,11 +2364,6 @@ namespace hkStringMap_unsigned_int_hkContainer_096aa1 {
   int getCapacity(hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *self);
   int reserve(hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *self, int a2);
 } // namespace hkStringMap_unsigned_int_hkContainer_096aa1
-namespace hkStringObject {
-  void Destroy(hkStringObject::Self *self);
-  void Destroy_ea15668a0(hkStringObject::Self *self);
-  void * staticClass();
-} // namespace hkStringObject
 namespace hkStringPtr {
   void Construct(hkStringPtr::Self *self);
   void Construct(hkStringPtr::Self *self, hkString::Self *a2);
@@ -3428,16 +2380,6 @@ namespace hkStringPtr {
   hkString::Self * set(hkStringPtr::Self *self, hkString::Self *a2, int a3);
   const char * setPointerAligned(hkStringPtr::Self *self, const char *a2);
 } // namespace hkStringPtr
-namespace hkSubStreamWriter {
-  hkSubStreamWriter::Self * isOk(hkSubStreamWriter::Self *self, int a2);
-  int write(hkSubStreamWriter::Self *self, const void *a2, int a3);
-  int flush(hkSubStreamWriter::Self *self);
-  hkSubStreamWriter::Self * seekTellSupported(hkSubStreamWriter::Self *self, int a2);
-  int seek(int a1, int a2, int a3, int a4);
-  int tell(hkSubStreamWriter::Self *self);
-  void Destroy(hkSubStreamWriter::Self *self);
-  void Destroy_ea18a09a0(hkSubStreamWriter::Self *self);
-} // namespace hkSubStreamWriter
 namespace hkSubString {
   hkSubString::Self * opEq(hkSubString::Self *self, const hkSubString::Self *a2, int a3);
   hkSubString::Self * opEq(hkSubString::Self *self, const char *a2, char *a3);
@@ -3463,149 +2405,16 @@ namespace hkThread {
   int getHandle(hkThread::Self *self);
   int64_t getMyThreadId();
 } // namespace hkThread
-namespace hkThreadMemory {
-  int bufAlloc(hkThreadMemory::Self *self, int *a2);
-  int bufFree(hkThreadMemory::Self *self, void *a2, int a3);
-  int getMemoryStatistics(int a1, uint32_t *a2);
-  int getAllocatedSize(hkThreadMemory::Self *self, const void *a2, int a3);
-  void * blockAllocBatch(hkThreadMemory::Self *self, void **a2, void *a3, int a4);
-  int blockFreeBatch(hkThreadMemory::Self *self, void **a2, int a3, int a4);
-  char initLookupTables(hkThreadMemory::Self *self);
-  int getCachedSizeUnchecked(hkThreadMemory::Self *self);
-  hkMemoryAllocator::Self * setMemory(hkThreadMemory::Self *self, hkMemoryAllocator::Self *a2, int a3);
-  void Construct(hkThreadMemory::Self *self);
-  void Construct(hkThreadMemory::Self *self, hkMemoryAllocator::Self *a2);
-  int onRowEmpty(hkThreadMemory::Self *self, int a2);
-  uint32_t * blockAlloc(hkThreadMemory::Self *self, int a2);
-  char * onRowFull(hkThreadMemory::Self *self, int a2, uint32_t *a3);
-  char * blockFree(hkThreadMemory::Self *self, uint32_t *a2, int a3);
-  hkMemUtil::Self * bufRealloc(hkThreadMemory::Self *self, uint32_t *a2, signed int a3, int *a4);
-  uint32_t * clearRow(hkThreadMemory::Self *self, int a2);
-  uint32_t * releaseCachedMemory(hkThreadMemory::Self *self);
-  void Destroy(hkThreadMemory::Self *self);
-  void Destroy_ea1579a30(hkThreadMemory::Self *self);
-} // namespace hkThreadMemory
 namespace hkTraceStream {
   namespace Title {
     void * staticClass();
   } // namespace Title
 } // namespace hkTraceStream
-namespace hkTrackerArrayLayoutHandler {
-  void Destroy(hkTrackerArrayLayoutHandler::Self *self);
-  int getSize(hkTrackerArrayLayoutHandler::Self *self, const hkTrackerTypeTreeNode::Self *a2, hkTrackerLayoutCalculator::Self *a3);
-  void Destroy_ea1a9a440(hkTrackerArrayLayoutHandler::Self *self);
-  int getReferences(int a1, hkTrackerTypeTreeCache::Self **a2, int a3, int a4, hkTrackerLayoutCalculator::Self *a5, hkMemoryAllocator::Self *a6);
-} // namespace hkTrackerArrayLayoutHandler
-namespace hkTrackerEnumLayoutHandler {
-  void getReferences();
-  void Destroy(hkTrackerEnumLayoutHandler::Self *self);
-  int getSize(hkTrackerEnumLayoutHandler::Self *self, const hkTrackerTypeTreeNode::Self *a2, hkTrackerLayoutCalculator::Self *a3);
-  void Destroy_ea1a99ea0(hkTrackerEnumLayoutHandler::Self *self);
-} // namespace hkTrackerEnumLayoutHandler
-namespace hkTrackerFlagsLayoutHandler {
-  void getReferences();
-  void Destroy(hkTrackerFlagsLayoutHandler::Self *self);
-  int getSize(hkTrackerFlagsLayoutHandler::Self *self, const hkTrackerTypeTreeNode::Self *a2, hkTrackerLayoutCalculator::Self *a3);
-  void Destroy_ea1a9c6b0(hkTrackerFlagsLayoutHandler::Self *self);
-} // namespace hkTrackerFlagsLayoutHandler
-namespace hkTrackerJobQueueDynamicDataLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerJobQueueDynamicDataLayoutHandler::Self *self);
-  const char * getReferences(int a1, uint32_t *a2, int a3, hkTrackerTypeTreeNode::Self *a4, hkTrackerLayoutCalculator::Self *a5, int *a6);
-  void Destroy_ea1a9ce70(hkTrackerJobQueueDynamicDataLayoutHandler::Self *self);
-} // namespace hkTrackerJobQueueDynamicDataLayoutHandler
-namespace hkTrackerJobQueueLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerJobQueueLayoutHandler::Self *self);
-  int getReferences(int a1, uint32_t *a2, int a3, hkTrackerTypeTreeNode::Self *a4, hkTrackerLayoutCalculator::Self *a5, int *a6);
-  void Destroy_ea1a9ce10(hkTrackerJobQueueLayoutHandler::Self *self);
-} // namespace hkTrackerJobQueueLayoutHandler
-namespace hkTrackerLayoutCalculator {
-  extern uintptr_t _calcMemberNames;
-  extern uintptr_t _calcTypeSizeFromMember;
-  extern uintptr_t _createClassLayout;
-  hkTrackerLayoutCalculator::Self * isDerived(hkTrackerLayoutCalculator::Self *self, const hkSubString::Self *a2, const hkSubString::Self *a3, char *a4);
-  int clear(hkTrackerLayoutCalculator::Self *self);
-  void Destroy(hkTrackerLayoutCalculator::Self *self);
-  void Destroy_ea1a96940(hkTrackerLayoutCalculator::Self *self);
-  int addHandler(hkTrackerLayoutCalculator::Self *self, hkString::Self *a2, hkTrackerLayoutHandler::Self *a3);
-  void Construct(hkTrackerLayoutCalculator::Self *self, hkTrackerTypeTreeCache::Self *a2);
-  int getHandler(hkTrackerLayoutCalculator::Self *self, const hkSubString::Self *a2);
-  int setLayout(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2, const hkTrackerTypeLayout::Self *a3);
-  int calcBasicSize(int a1);
-  int calcBasicAlignment(int a1);
-  int calcTypeSizeFromMember(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2);
-  int setTypeSize(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2, unsigned int a3);
-  int createClassLayout(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2, int a3, int a4, int a5, int a6);
-  unsigned int getLayout(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2);
-  uint32_t * calcTypeInfo(uint32_t *a1, int a2, int *a3, int *a4);
-  int calcTypeSize(hkTrackerLayoutCalculator::Self *self, const hkTrackerTypeTreeNode::Self *a2);
-  int getReferencesRecursive(hkTrackerLayoutCalculator::Self *a1, uint32_t *a2, uint32_t *a3, int *a4, int *a5);
-  int getReferences(hkTrackerLayoutCalculator::Self *a1, int a2, int *a3);
-  unsigned int calcMembers(hkTrackerLayoutCalculator::Self *a1, hkTrackerTypeTreeNode::Self *a2, int16_t a3, int *a4, int a5, int a6);
-  void calcMemberNames(hkTrackerLayoutCalculator::Self *a1, hkTrackerTypeTreeNode::Self *a2, hkStringBuf::Self *a3, int *a4, hkMemoryAllocator::Self *a5);
-  int calcMemberNames(hkTrackerLayoutCalculator::Self *a1, hkTrackerTypeTreeNode::Self *a2, int *a3, hkMemoryAllocator::Self *a4);
-  int flattenTypes(hkTrackerLayoutCalculator::Self *self);
-} // namespace hkTrackerLayoutCalculator
-namespace hkTrackerLayoutHandler {
-  void Destroy(hkTrackerLayoutHandler::Self *self);
-  void Destroy_ea1a96280(hkTrackerLayoutHandler::Self *self);
-} // namespace hkTrackerLayoutHandler
-namespace hkTrackerPadSpuLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerPadSpuLayoutHandler::Self *self);
-  int getReferences(int a1, uint32_t *a2, uint32_t *a3, int a4, hkTrackerLayoutCalculator::Self *a5, int *a6);
-  void Destroy_ea1a989e0(hkTrackerPadSpuLayoutHandler::Self *self);
-} // namespace hkTrackerPadSpuLayoutHandler
-namespace hkTrackerPointerMapLayoutHandler {
-  void Destroy(hkTrackerPointerMapLayoutHandler::Self *self);
-  int getSize(hkTrackerPointerMapLayoutHandler::Self *self, const hkTrackerTypeTreeNode::Self *a2);
-  void Destroy_ea1a9a880(hkTrackerPointerMapLayoutHandler::Self *self);
-  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * getReferences(int a1, uint32_t *a2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a3, int a4, hkTrackerLayoutCalculator::Self *a5, hkMemoryAllocator::Self *a6);
-} // namespace hkTrackerPointerMapLayoutHandler
-namespace hkTrackerQueueLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerQueueLayoutHandler::Self *self);
-  void Destroy_ea1a9a130(hkTrackerQueueLayoutHandler::Self *self);
-  int getReferences(int a1, uint32_t *a2, int *a3, int a4, hkTrackerLayoutCalculator::Self *a5, hkMemoryAllocator::Self *a6);
-} // namespace hkTrackerQueueLayoutHandler
-namespace hkTrackerRefPtrLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerRefPtrLayoutHandler::Self *self);
-  uint32_t * getReferences(int a1, uint32_t *a2, uint32_t *a3);
-  void Destroy_ea1a99580(hkTrackerRefPtrLayoutHandler::Self *self);
-} // namespace hkTrackerRefPtrLayoutHandler
 namespace hkTrackerScanCalculator {
   extern uintptr_t _createSnapshot;
   hkTrackerScanSnapshot::Self * createSnapshot(hkTrackerScanCalculator::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
   hkTrackerScanSnapshot::Self * createSnapshot_ea1a96180(hkTrackerScanCalculator::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
 } // namespace hkTrackerScanCalculator
-namespace hkTrackerScanSnapshot {
-  namespace Block { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
-  void Construct(hkTrackerScanSnapshot::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
-  void Construct(hkTrackerScanSnapshot::Self *self);
-  int getTraceText(hkTrackerScanSnapshot::Self *self, unsigned int a2);
-  signed int setTraceText(hkTrackerScanSnapshot::Self *self, unsigned int a2, hkString::Self *a3);
-  int clear(hkTrackerScanSnapshot::Self *self);
-  void Destroy(hkTrackerScanSnapshot::Self *self);
-  void Destroy_ea1a84c10(hkTrackerScanSnapshot::Self *self);
-  uint32_t * addBlock(hkTrackerScanSnapshot::Self *self, const hkTrackerTypeTreeNode::Self *a2, const void *a3, unsigned int a4);
-  unsigned int findBlock(hkTrackerScanSnapshot::Self *self, const void *a2);
-  int getMemorySystemStatistics(hkTrackerScanSnapshot::Self *self);
-  int calcOrderedTotalUsed(int a1, int a2);
-  int calcTotalUsed(hkTrackerScanSnapshot::Self *self);
-  hkMemoryAllocator::Self * findBlocksByType(int a1, int a2, hkMemoryAllocator::Self *a3);
-  int findReferenceIndex(int a1, int a2, int a3);
-  int orderBlocks(hkTrackerScanSnapshot::Self *self);
-  int orderBlocks(int a1, int a2);
-  int calcTotalUsed(void *a1, int a2);
-} // namespace hkTrackerScanSnapshot
-namespace hkTrackerSetLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerSetLayoutHandler::Self *self);
-  int getReferences(int a1, uint32_t *a2, uint32_t *a3, int a4, hkTrackerLayoutCalculator::Self *a5, int *a6);
-  void Destroy_ea1a98e50(hkTrackerSetLayoutHandler::Self *self);
-} // namespace hkTrackerSetLayoutHandler
 namespace hkTrackerSnapshot {
   void Construct(hkTrackerSnapshot::Self *self);
   void Construct(hkTrackerSnapshot::Self *self, hkMemoryAllocator::Self *a2);
@@ -3623,41 +2432,11 @@ namespace hkTrackerSnapshotUtil {
   int createSnapshot(hkTrackerSnapshotUtil::Self *self);
   int createSnapshot();
 } // namespace hkTrackerSnapshotUtil
-namespace hkTrackerStringMapLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerStringMapLayoutHandler::Self *self);
-  void Destroy_ea1a9c740(hkTrackerStringMapLayoutHandler::Self *self);
-  bool * getReferences(int a1, uint32_t *a2, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *a3, int a4, int a5, hkMemoryAllocator::Self *a6);
-} // namespace hkTrackerStringMapLayoutHandler
-namespace hkTrackerStringPtrLayoutHandler {
-  int getSize();
-  void Destroy(hkTrackerStringPtrLayoutHandler::Self *self);
-  void Destroy_ea1a99f30(hkTrackerStringPtrLayoutHandler::Self *self);
-  hkTrackerTypeTreeCache::Self * getReferences(int a1, uint32_t *a2, hkStringPtr::Self *a3, int a4, int a5, hkMemoryAllocator::Self *a6);
-} // namespace hkTrackerStringPtrLayoutHandler
 namespace hkTrackerTypeInit {
   extern uintptr_t s_initLinkedList[64];
   uint32_t * Construct(uint32_t *a1, int a2);
   uint32_t * registerTypes(hkTrackerTypeInit::Self *self);
 } // namespace hkTrackerTypeInit
-namespace hkTrackerTypeLayout {
-  void Destroy(hkTrackerTypeLayout::Self *self);
-  void Destroy_ea1a964c0(hkTrackerTypeLayout::Self *self);
-} // namespace hkTrackerTypeLayout
-namespace hkTrackerTypeTreeCache {
-  void Destroy(hkTrackerTypeTreeCache::Self *self);
-  void Destroy_ea1a99700(hkTrackerTypeTreeCache::Self *self);
-  hkTrackerTypeTreeCache::Self * getTypeExpressionTree(hkTrackerTypeTreeCache::Self *self, const char *a2, const hkTrackerTypeTreeNode::Self **a3, int *a4);
-  int getTypeExpressionTree(hkTrackerTypeTreeCache::Self *self, hkString::Self *a2);
-  int setTypeExpressionTree(hkTrackerTypeTreeCache::Self *self, hkString::Self *a2, const hkTrackerTypeTreeNode::Self *a3);
-  uint32_t * newNode(uint32_t *a1, int a2);
-  void Construct(hkTrackerTypeTreeCache::Self *self);
-  int getNamedNode(hkTrackerTypeTreeCache::Self *self, hkString::Self *a2);
-  int newText(hkTrackerTypeTreeCache::Self *self, hkString::Self *a2);
-  uint32_t * newNamedNode(hkTrackerTypeTreeCache::Self *a1, int a2, hkString::Self *a3, char a4);
-  uint32_t * newNamedNode(hkTrackerTypeTreeCache::Self *a1, int a2, int a3);
-  int clear(hkTrackerTypeTreeCache::Self *self);
-} // namespace hkTrackerTypeTreeCache
 namespace hkTrackerTypeTreeNode {
   uint32_t * Construct(uint32_t *a1, int a2);
   hkTrackerTypeTreeNode::Self * isNamedType(hkTrackerTypeTreeNode::Self *self, uint32_t *a2);
@@ -3693,63 +2472,6 @@ namespace hkTransformf {
   int isApproximatelyEqual(hkTransformf::Self *self, const hkTransformf::Self *a2, float a3);
   bool isApproximatelyEqualSimd(float *a1, float *a2, float *a3);
 } // namespace hkTransformf
-namespace hkTypeInfoRegistry {
-  int registerTypeInfo(hkTypeInfoRegistry::Self *self, hkString::Self **a2);
-  hkTypeInfo * finishLoadedObject(hkTypeInfoRegistry::Self *self, void *a2, hkString::Self *a3);
-  int getTypeInfo(hkTypeInfoRegistry::Self *self, hkString::Self *a2);
-  hkTypeInfo * cleanupLoadedObject(hkTypeInfoRegistry::Self *self, void *a2, hkString::Self *a3);
-  bool * merge(hkTypeInfoRegistry::Self *self, const hkTypeInfoRegistry::Self *a2);
-  void Destroy(hkTypeInfoRegistry::Self *self);
-  void Destroy_ea187ee90(hkTypeInfoRegistry::Self *self);
-} // namespace hkTypeInfoRegistry
-namespace hkTypeManager {
-  namespace Type {
-    extern uintptr_t _calcHash;
-    extern uintptr_t _equals;
-    extern uintptr_t _isEqual;
-    int getTupleSize(hkTypeManager::Type::Self *self);
-    int getTypeName(hkTypeManager::Type::Self *self);
-    int calcHash(hkTypeManager::Type::Self *self);
-    int calcHash_ea188f4f0(hkTypeManager::Type::Self *self);
-    hkTypeManager::Type::Self * equals(hkTypeManager::Type::Self *self, const hkTypeManager::Type::Self *a2, uint32_t *a3);
-    hkTypeManager::Type::Self * findTerminal(hkTypeManager::Type::Self *self);
-    int asText(hkTypeManager::Type::Self *self, const hkTypeManager::Type::Self *a2);
-    int asText(hkTypeManager::Type::Self *self, hkOstream::Self *a2);
-    int getTypePath(int a1, hkMemoryAllocator::Self *a2);
-    hkTypeManager::Type::Self * isEqual(hkTypeManager::Type::Self *self, const hkTypeManager::Type::Self *a2, const hkTypeManager::Type::Self *a3);
-    hkTypeManager::Type::Self * isEqual(hkTypeManager::Type::Self *self, const hkTypeManager::Type::Self *a2, hkTypeManager::Type::Self *a3);
-    hkTypeManager::Type::Self * asString(hkTypeManager::Type::Self *self, hkTypeManager::Type::Self *a2);
-  } // namespace Type
-  extern uintptr_t _addBuiltIn;
-  extern uintptr_t _addType;
-  extern uintptr_t _isValidClassName;
-  void Destroy(hkTypeManager::Self *self);
-  void Destroy_ea188f3a0(hkTypeManager::Self *self);
-  uint32_t * addType(hkTypeManager::Self *self, const hkTypeManager::Type::Self *a2);
-  uint32_t * addBuiltIn(hkTypeManager::Self *a1, int a2);
-  void Construct(hkTypeManager::Self *self);
-  uint32_t * findTypesUsingClass(int a1, hkTypeManager::Type::Self *a2, hkMemoryAllocator::Self *a3);
-  int removeClass(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2);
-  int garbageCollect(hkTypeManager::Self *self);
-  uint32_t * makePointer(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2);
-  uint32_t * makeArray(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2);
-  uint32_t * makeTuple(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2, int a3);
-  hkTypeManager::Self * isValidClassName(hkTypeManager::Self *self, const char *a2);
-  int getClass(hkTypeManager::Self *self, hkString::Self *a2);
-  int renameClass(hkTypeManager::Self *self, hkString::Self *a2, hkString::Self *a3);
-  int addClass(hkTypeManager::Type::Self **self, hkString::Self *a2);
-  hkTypeManager::Type::Self * replaceParent(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2, hkTypeManager::Type::Self *a3);
-  hkTypeManager::Type::Self * replaceTerminal(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2, hkTypeManager::Type::Self *a3);
-  uint32_t * makeArray(hkTypeManager::Self *a1, int a2);
-  uint32_t * getClassPointer(hkTypeManager::Type::Self **self, hkString::Self *a2);
-  hkTypeManager::Self * isOwned(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2, hkTypeManager::Type::Self *a3);
-  hkTypeManager::Type::Self * copyType(hkTypeManager::Self *self, hkTypeManager::Type::Self *a2);
-  int appendTypeExpression(hkTypeManager::Self *self, const hkTypeManager::Type::Self *a2);
-  uint32_t * parseTypeExpression(hkTypeManager::Self *self, const char *a2);
-  hkTypeManager::Type::Self * getType(hkTypeManager::Self *a1, char a2, hkString::Self *a3, int a4);
-  char getTerminalLegacyType(hkTypeManager::Type::Self **self, hkTypeManager::Type::Self *a2);
-  int getLegacyType(hkTypeManager::Type::Self ***self, hkTypeManager::Type::Self *a2, const char **a3);
-} // namespace hkTypeManager
 namespace hkUFloat8 {
   int getEncodedFloat(hkUFloat8::Self *self);
   void * staticClass();
@@ -3785,10 +2507,6 @@ namespace hkUuid {
   __m128i * setCombination(__m128i *self, __m128i *a2, const char *a3);
   int toString(__m128i *self, hkStringBuf::Self *a2);
 } // namespace hkUuid
-namespace hkUuidPseudoRandomGenerator {
-  void Destroy(hkUuidPseudoRandomGenerator::Self *self);
-  void Destroy_ea15622b0(hkUuidPseudoRandomGenerator::Self *self);
-} // namespace hkUuidPseudoRandomGenerator
 namespace hkVdbCommandWriter {
   hkVdbCommandWriter::Self * isOk(hkVdbCommandWriter::Self *self, int a2);
   void Construct(hkVdbCommandWriter::Self *self, hkStreamWriter::Self *a2, uint8_t a3, unsigned int a4);
@@ -3860,21 +2578,6 @@ namespace hkVertexFormat {
   int makeCanonicalOrder(hkVertexFormat::Self *self);
   void * staticClass();
 } // namespace hkVertexFormat
-namespace hkVtableClassRegistry {
-  unsigned int getClassFromVtable(hkVtableClassRegistry::Self *self, const void *a2);
-  unsigned int getClassFromVirtualInstance(hkVtableClassRegistry::Self *self, unsigned int *a2);
-  uint32_t * getClasses(int a1, hkMemoryAllocator::Self *a2);
-  int registerVtable(hkVtableClassRegistry::Self *self, const void *a2, const hkClass::Self *a3);
-  void Destroy(hkVtableClassRegistry::Self *self);
-  void Destroy_ea1a7fa40(hkVtableClassRegistry::Self *self);
-  const hkTypeInfo * registerList(hkVtableClassRegistry::Self *self, const hkTypeInfo *const *a2, const hkClass::Self *const *a3);
-  uint32_t * merge(hkVtableClassRegistry::Self *self, const hkVtableClassRegistry::Self *a2);
-} // namespace hkVtableClassRegistry
-namespace hkWorldMemoryAvailableWatchDog {
-  void Destroy(hkWorldMemoryAvailableWatchDog::Self *self);
-  void Destroy_ea172ce60(hkWorldMemoryAvailableWatchDog::Self *self);
-  void * staticClass();
-} // namespace hkWorldMemoryAvailableWatchDog
 struct hkStepInfo;
 void hkCheckFlushDenormals();
 void hkReferenceCountError(const hkReferencedObject::Self *a1, hkString::Self *a2);
@@ -3984,19 +2687,12 @@ namespace hkFreeList {
   inline int addSpace() { return hkFreeList::addSpace(g4_arg_cast<hkFreeList::Self *>(0)); }
   inline int freeAll() { return hkFreeList::freeAll(g4_arg_cast<hkFreeList::Self *>(0)); }
 }
-namespace hkIArchive {
-  template <typename A1> inline hkIArchive::Self * isOk(A1 a1) { return hkIArchive::isOk(g4_arg_cast<hkIArchive::Self *>(a1), g4_arg_cast<int>(0)); }
-}
 namespace hkMapBase_unsigned_long_unsigned_l_393416 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && std::is_same<A2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && std::is_same<A3, unsigned int>::value), int>::type = 0> inline hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * remove(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_unsigned_l_393416::remove(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<unsigned int>(a3)); }
   inline int clear() { return hkMapBase_unsigned_long_unsigned_l_393416::clear(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(0)); }
 }
 namespace hkMT19937RandomGenerator {
   inline void Destroy() { hkMT19937RandomGenerator::Destroy(g4_arg_cast<hkMT19937RandomGenerator::Self *>(0)); }
-}
-namespace hkError {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int messageWarning(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkError::messageWarning(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int messageReport(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkError::messageReport(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
 }
 namespace hkRefVariant {
   template <typename A1, typename A2, typename A3> inline int set(A1 a1, A2 a2, A3) { return hkRefVariant::set(g4_arg_cast<hkRefVariant::Self *>(a1), g4_arg_cast<int32_t *>(a2)); }
@@ -4027,26 +2723,11 @@ namespace hkMemUtil {
 namespace hkVector4UtilImpl_float_id_0c2ad1 {
   inline int packQuaternionIntoInt32() { return hkVector4UtilImpl_float_id_0c2ad1::packQuaternionIntoInt32(g4_arg_cast<hkVector4UtilImpl<float> *>(0)); }
 }
-namespace hkReferencedObject {
-  template <typename A1, typename A2, typename A3, typename A4> inline int removeReferences(A1 a1, A2 a2, A3 a3, A4) { return hkReferencedObject::removeReferences(g4_arg_cast<hkReferencedObject::Self *>(a1), g4_arg_cast<const hkReferencedObject::Self *const *>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace hkUnionFind {
   template <typename A1, typename A2> inline hkUnionFind::Self * assignGroups(A1 a1, A2 a2) { return hkUnionFind::assignGroups(g4_arg_cast<hkUnionFind::Self *>(a1), g4_arg_cast<hkArray<int, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<int *>(0)); }
 }
-template <typename T>
-struct hkSingleton {
-  static uint32_t *s_instance;
-};
-template <typename T>
-uint32_t *hkSingleton<T>::s_instance = nullptr;
 namespace hkAabb16 {
   template <typename A1, typename A2, typename A3, typename A4> inline void * staticClass(A1, A2, A3, A4) { return hkAabb16::staticClass(); }
-}
-namespace hkArrayStreamWriter {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkArrayStreamWriter::Self *>::value)), int>::type = 0> inline void Destroy_ea1589b00(A1 a1) { hkArrayStreamWriter::Destroy_ea1589b00(g4_arg_cast<hkArrayStreamWriter::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkArrayStreamWriter::Self *>::value)), int>::type = 0> inline int clear(A1 a1) { return hkArrayStreamWriter::clear(g4_arg_cast<hkArrayStreamWriter::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3> inline uint32_t * seek(A1 a1, A2 a2, A3 a3) { return hkArrayStreamWriter::seek(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline uint32_t * seek(A1 a1, A2 a2, A3 a3, A4 a4) { return hkArrayStreamWriter::seek(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 }
 namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkString::Self **>::value)), int>::type = 0> inline int Construct(A1 a1) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Construct(g4_arg_cast<hkString::Self **>(a1)); }
@@ -4060,15 +2741,8 @@ namespace hkFreeList {
 namespace hkGizmoAttribute {
   template <typename A1, typename A2, typename A3> inline void * staticClass(A1, A2, A3) { return hkGizmoAttribute::staticClass(); }
 }
-namespace hkHardwareInfo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkHardwareInfo::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkHardwareInfo::Destroy(g4_arg_cast<hkHardwareInfo::Self *>(a1)); }
-}
 namespace hkJobQueue {
   template <typename A1, typename A2, typename A3> inline void registerJobWithCpuThread(A1 a1, A2 a2, A3 a3) { hkJobQueue::registerJobWithCpuThread(g4_arg_cast<hkJobQueue::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(0)); }
-}
-namespace hkLifoAllocator {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int bufAlloc(A1 a1, A2 a2) { return hkLifoAllocator::bufAlloc(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<int *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value)), int>::type = 0> inline uint32_t * popNonLifoFrees(A1 a1) { return hkLifoAllocator::popNonLifoFrees(g4_arg_cast<hkLifoAllocator::Self *>(a1)); }
 }
 namespace hkMapBase_unsigned_long_long_unsig_cbedf5 {
   template <typename A1, typename A2, typename A3> inline bool isPower2(A1 a1, A2, A3) { return hkMapBase_unsigned_long_long_unsig_cbedf5::isPower2(g4_arg_cast<hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>(a1)); }
@@ -4093,13 +2767,6 @@ namespace hkMemoryRouter {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryRouter::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline uint32_t * easyAlloc(A1 a1, A2 a2) { return hkMemoryRouter::easyAlloc(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
   template <typename A1> inline char * getEasyAllocStartAddress(A1 a1) { return hkMemoryRouter::getEasyAllocStartAddress(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
 }
-namespace hkOffsetOnlyStreamWriter {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkOffsetOnlyStreamWriter::Self *>::value)), int>::type = 0> inline hkOffsetOnlyStreamWriter::Self * seekTellSupported(A1 a1) { return hkOffsetOnlyStreamWriter::seekTellSupported(g4_arg_cast<hkOffsetOnlyStreamWriter::Self *>(a1)); }
-  template <typename A1, typename A2> inline int tell(A1 a1, A2) { return hkOffsetOnlyStreamWriter::tell(g4_arg_cast<hkOffsetOnlyStreamWriter::Self *>(a1)); }
-}
-namespace hkOstream {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int write(A1 a1, A2 a2, A3 a3) { return hkOstream::write(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace hkPseudoRandomGenerator {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkPseudoRandomGenerator::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, hkVector4f::Self *>::value)), int>::type = 0> inline const hkVector4f::Self * getRandomVectorRange(A1 a1, A2 a2, A3 a3, A4 a4) { return hkPseudoRandomGenerator::getRandomVectorRange(g4_arg_cast<hkPseudoRandomGenerator::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<hkVector4f::Self *>(a4)); }
 }
@@ -4109,12 +2776,6 @@ namespace hkQuaterniond {
 }
 namespace hkRotationf {
   template <typename A1, typename A2> inline hkRotationf::Self * setAxisAngle(A1 a1, A2 a2) { return hkRotationf::setAxisAngle(g4_arg_cast<hkRotationf::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float>(0)); }
-}
-namespace hkSolverAllocator {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value)), int>::type = 0> inline hkSolverAllocator::Self * resetPeakMemoryStatistics(A1 a1) { return hkSolverAllocator::resetPeakMemoryStatistics(g4_arg_cast<hkSolverAllocator::Self *>(a1)); }
-}
-namespace hkStreamWriter {
-  template <typename A1, typename A2> inline hkStreamWriter::Self * isBuffered(A1 a1, A2) { return hkStreamWriter::isBuffered(g4_arg_cast<hkStreamWriter::Self *>(a1)); }
 }
 namespace hkString {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline unsigned int atoi(A1 a1, A2 a2) { return hkString::atoi(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
@@ -4130,15 +2791,9 @@ namespace hkStringMap_unsigned_int_hkContainer_096aa1 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, const hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline void merge(A1 a1, A2 a2) { hkStringMap_unsigned_int_hkContainer_096aa1::merge(g4_arg_cast<hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<const hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *>(a2)); }
   template <typename A1> inline hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * swap(A1 a1) { return hkStringMap_unsigned_int_hkContainer_096aa1::swap(g4_arg_cast<hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *>(0)); }
 }
-namespace hkSubStreamWriter {
-  template <typename A1, typename A2, typename A3, typename A4> inline int tell(A1 a1, A2, A3, A4) { return hkSubStreamWriter::tell(g4_arg_cast<hkSubStreamWriter::Self *>(a1)); }
-}
 namespace hkTrackerTypeTreeParser {
   template <typename A1, typename A2, typename A3> inline int calcBuiltInType(A1 a1, A2, A3) { return hkTrackerTypeTreeParser::calcBuiltInType(g4_arg_cast<hkTrackerTypeTreeParser::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, hkTrackerTypeTreeParser::Self **>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline uint8_t * parseTokens(A1 a1, A2 a2, A3 a3) { return hkTrackerTypeTreeParser::parseTokens(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<hkTrackerTypeTreeParser::Self **>(a2), g4_arg_cast<uint32_t *>(a3)); }
-}
-namespace hkTypeManager {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkTypeManager::Type::Self **>::value && g4_can_pass<A2, hkString::Self *>::value)), int>::type = 0> inline int addClass(A1 a1, A2 a2) { return hkTypeManager::addClass(g4_arg_cast<hkTypeManager::Type::Self **>(a1), g4_arg_cast<hkString::Self *>(a2)); }
 }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline const hkVector4f::Self * hkCollideCapsuleUtilClostestPointCapsVsCaps(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkCollideCapsuleUtilClostestPointCapsVsCaps(g4_arg_cast<const hkVector4f::Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const float *>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<hkContactPoint::Self *>(a6), g4_arg_cast<float *>(0)); }
 namespace hk1AxisSweep {
@@ -4166,13 +2821,6 @@ namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
 namespace hkClass {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value && g4_can_pass<A2, const hkClass::Self *>::value && g4_can_pass<A3, hkClass::Self *>::value)), int>::type = 0> inline hkClass::Self * isSuperClass(A1 a1, A2 a2, A3 a3) { return hkClass::isSuperClass(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<const hkClass::Self *>(a2), g4_arg_cast<hkClass::Self *>(a3)); }
 }
-namespace hkError {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkError::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, const char *>::value)), int>::type = 0> inline int messageReport(A1 a1, A2 a2, A3 a3, A4 a4) { return hkError::messageReport(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkError::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, const char *>::value)), int>::type = 0> inline int messageWarning(A1 a1, A2 a2, A3 a3, A4 a4) { return hkError::messageWarning(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
-}
-namespace hkFileSystem { namespace Entry {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkString::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline int setAll(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkFileSystem::Entry::setAll(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkString::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
-} }
 namespace hkFreeList {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkFreeList::Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, hkMemoryAllocator::Self *>::value && g4_can_pass<A6, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { hkFreeList::Construct(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<hkMemoryAllocator::Self *>(a5), g4_arg_cast<hkMemoryAllocator::Self *>(a6)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkFreeList::Self *>::value)), int>::type = 0> inline int addSpace(A1 a1) { return hkFreeList::addSpace(g4_arg_cast<hkFreeList::Self *>(a1)); }
@@ -4181,19 +2829,8 @@ namespace hkFreeList {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int getMemoryStatistics(A1 a1, A2 a2) { return hkFreeList::getMemoryStatistics(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkFreeList::Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, hkMemoryAllocator::Self *>::value && g4_can_pass<A6, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline unsigned int init(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkFreeList::init(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<hkMemoryAllocator::Self *>(a5), g4_arg_cast<hkMemoryAllocator::Self *>(a6)); }
 }
-namespace hkFreeListMemorySystem {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkFreeListMemorySystem::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-}
-namespace hkIArchive {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3) { return hkIArchive::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t>(a3)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkIArchive::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkIArchive::Destroy(g4_arg_cast<hkIArchive::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkIArchive::Self *>::value && g4_can_pass<A2, __m128i *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline __m128i * readArrayGeneric(A1 a1, A2 a2, A3 a3, A4 a4) { return hkIArchive::readArrayGeneric(g4_arg_cast<hkIArchive::Self *>(a1), g4_arg_cast<__m128i *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-}
 namespace hkJobQueue {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, uint16_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int addJob(A1 a1, A2 a2, A3 a3) { return hkJobQueue::addJob(g4_arg_cast<pthread_mutex_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace hkLargeBlockAllocator {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLargeBlockAllocator::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkLargeBlockAllocator::Construct(g4_arg_cast<hkLargeBlockAllocator::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
 }
 namespace hkLineSegmentUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> inline int closestLineSegLineSeg(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkLineSegmentUtil::closestLineSegLineSeg(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<float *>(a5)); }
@@ -4219,26 +2856,16 @@ namespace hkMatrix3f {
 namespace hkMemUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMemUtil::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline hkMemUtil::Self * memMove(A1 a1, A2 a2, A3 a3) { return hkMemUtil::memMove(g4_arg_cast<hkMemUtil::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<size_t>(a3)); }
 }
-namespace hkMemoryAllocator {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkMemoryAllocator::Destroy(g4_arg_cast<hkMemoryAllocator::Self *>(a1)); }
-}
 namespace hkMemorySnapshot {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemorySnapshot::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value) || (g4_can_pass<A1, hkMemorySnapshot::Self *>::value && g4_can_pass<A2, const hkMemorySnapshot::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkMemorySnapshot::Construct(g4_arg_cast<hkMemorySnapshot::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMemorySnapshot::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkMemorySnapshot::Destroy(g4_arg_cast<hkMemorySnapshot::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemorySnapshot::Self *>::value && g4_can_pass<A2, hkMemorySnapshot::Self *>::value)), int>::type = 0> inline int swap(A1 a1, A2 a2) { return hkMemorySnapshot::swap(g4_arg_cast<hkMemorySnapshot::Self *>(a1), g4_arg_cast<hkMemorySnapshot::Self *>(a2)); }
-}
-namespace hkMemorySystem {
-  template <typename A1, typename A2> inline uint32_t * replaceInstance(A1 a1, A2) { return hkMemorySystem::replaceInstance(g4_arg_cast<hkMemorySystem::Self *>(a1)); }
 }
 namespace hkMonitorStreamStringMap {
   template <typename A1, typename A2> inline void Construct(A1 a1, A2) { hkMonitorStreamStringMap::Construct(g4_arg_cast<hkMonitorStreamStringMap::Self *>(a1)); }
 }
 namespace hkMotionState {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMotionState::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> inline hkUFloat8::Self * initMotionState(A1 a1, A2 a2, A3 a3) { return hkMotionState::initMotionState(g4_arg_cast<hkMotionState::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
-}
-namespace hkOstream {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, hkStreamWriter::Self *>::value) || (g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, hkMemoryTrack::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkOstream::Construct(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<hkStreamWriter::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkOstream::Destroy(g4_arg_cast<hkOstream::Self *>(a1)); }
 }
 namespace hkQsTransformf {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkQsTransformf::Self *>::value && g4_can_pass<A2, hkTransformf::Self *>::value)), int>::type = 0> inline int copyToTransformNoScale(A1 a1, A2 a2) { return hkQsTransformf::copyToTransformNoScale(g4_arg_cast<hkQsTransformf::Self *>(a1), g4_arg_cast<hkTransformf::Self *>(a2)); }
@@ -4295,12 +2922,6 @@ namespace hkClass {
 namespace hkFourTransposedPointsf {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int getOriginalVertices(A1 a1, A2 a2, A3 a3) { return hkFourTransposedPointsf::getOriginalVertices(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 }
-namespace hkFreeListAllocator {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkFreeListAllocator::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, hkMemoryAllocator::ExtendedInterface::Self *>::value && g4_can_pass<A4, const hkFreeListAllocator::Cinfo::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkFreeListAllocator::Construct(g4_arg_cast<hkFreeListAllocator::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<hkMemoryAllocator::ExtendedInterface::Self *>(a3), g4_arg_cast<const hkFreeListAllocator::Cinfo::Self *>(a4)); }
-}
-namespace hkLifoAllocator {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline hkLifoAllocator::Self * slowBlockFree(A1 a1, A2 a2, A3 a3) { return hkLifoAllocator::slowBlockFree(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace hkMapBase_unsigned_long_long_unsig_cbedf5 {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>::value)), int>::type = 0> inline int clear(A1 a1) { return hkMapBase_unsigned_long_long_unsig_cbedf5::clear(g4_arg_cast<hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline int clearAndDeallocate(A1 a1, A2 a2) { return hkMapBase_unsigned_long_long_unsig_cbedf5::clearAndDeallocate(g4_arg_cast<hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
@@ -4314,9 +2935,6 @@ namespace hkMatrix3f {
 namespace hkMemoryRouter {
   template <typename A1, typename A2, typename A3> inline uint32_t * easyAlloc(A1 a1, A2 a2, A3) { return hkMemoryRouter::easyAlloc(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
 }
-namespace hkMemoryStreamReader {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, hkMemoryAllocator::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline void * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkMemoryStreamReader::Construct(g4_arg_cast<int>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3), g4_arg_cast<int>(a4)); }
-}
 namespace hkString {
   template <typename A1, typename A2, typename A3> inline unsigned int atoi(A1 a1, A2 a2, A3) { return hkString::atoi(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
   template <typename A1, typename A2, typename A3> inline uint64_t atoull(A1 a1, A2 a2, A3) { return hkString::atoull(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
@@ -4326,18 +2944,9 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, f
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline float * hkVehicleFrictionApplyVehicleFriction(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkVehicleFrictionApplyVehicleFriction(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void hkVehicleFrictionDescriptionInitValues(A1 a1, A2 a2) { ::hkVehicleFrictionDescriptionInitValues(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, hkMemoryAllocator::Self *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int sub_18B6580(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_18B6580(g4_arg_cast<unsigned int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<hkMemoryAllocator::Self *>(a5), g4_arg_cast<int>(a6)); }
-namespace hkIArchive {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkIArchive::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int readRaw(A1 a1, A2 a2, A3 a3) { return hkIArchive::readRaw(g4_arg_cast<hkIArchive::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace hkMapBase_unsigned_long_long_unsig_cbedf5 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>::value && g4_can_pass<A2, uint64_t>::value && g4_can_pass<A3, uint64_t>::value)), int>::type = 0> inline uint64_t getWithDefault(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_long_unsig_cbedf5::getWithDefault(g4_arg_cast<hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>(a1), g4_arg_cast<uint64_t>(a2), g4_arg_cast<uint64_t>(a3)); }
 }
-namespace hkStackTracer { namespace CallTree {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, const hkStackTracer::CallTree::Self *>::value)), int>::type = 0> inline hkStackTracer::CallTree::Self * Construct(A1 a1, A2 a2) { return hkStackTracer::CallTree::Construct(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<const hkStackTracer::CallTree::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkStackTracer::CallTree::Destroy(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, const unsigned int *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int insertCallStack(A1 a1, A2 a2, A3 a3) { return hkStackTracer::CallTree::insertCallStack(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<const unsigned int *>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, hkStackTracer::CallTree::Self *>::value)), int>::type = 0> inline hkStackTracer::CallTree::Self * swap(A1 a1, A2 a2) { return hkStackTracer::CallTree::swap(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<hkStackTracer::CallTree::Self *>(a2)); }
-} }
 namespace hkUFloat8 {
   template <typename A1, typename A2> inline int getEncodedFloat(A1 a1, A2) { return hkUFloat8::getEncodedFloat(g4_arg_cast<hkUFloat8::Self *>(a1)); }
 }
@@ -4360,9 +2969,6 @@ namespace hkMapBase_unsigned_long_unsigned_l_393416 {
 namespace hkMatrix3d {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMatrix3d::Self *>::value)), int>::type = 0> inline bool isOk(A1 a1) { return hkMatrix3d::isOk(g4_arg_cast<hkMatrix3d::Self *>(a1)); }
 }
-namespace hkMemorySystem {
-  template <typename A1> inline int getInstance(A1) { return hkMemorySystem::getInstance(); }
-}
 namespace hkSmallArrayUtil {
   template <typename A1, typename A2, typename A3> inline void * reserveMore(A1 a1, A2 a2, A3) { return hkSmallArrayUtil::reserveMore(g4_arg_cast<const void **>(a1), g4_arg_cast<void *>(a2)); }
 }
@@ -4383,9 +2989,6 @@ template <typename A1, typename A2> inline uint32_t * sub_18BC720(A1 a1, A2 a2) 
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkIArchive::Self *>::value)), int>::type = 0> inline uint32_t * sub_18BC720(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_18BC720(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkIArchive::Self *>(a4)); }
 namespace hkColor {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkColor::Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline int rgbFromFloats(A1 a1, A2 a2, A3 a3, A4 a4) { return hkColor::rgbFromFloats(g4_arg_cast<hkColor::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3), g4_arg_cast<unsigned int>(a4)); }
-}
-namespace hkFreeListAllocator {
-  int _construct(hkFreeListAllocator::Self *self, const hkFreeListAllocator::Cinfo::Self *a2);
 }
 namespace hkMatrix3d {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, double *>::value && g4_can_pass<A2, double *>::value && g4_can_pass<A3, double *>::value) || (g4_can_pass<A1, hkMatrix3d::Self *>::value && g4_can_pass<A2, const hkMatrix3d::Self *>::value && g4_can_pass<A3, const hkMatrix3d::Self *>::value)), int>::type = 0> inline double * setMul(A1 a1, A2 a2, A3 a3) { return hkMatrix3d::setMul(g4_arg_cast<double *>(a1), g4_arg_cast<double *>(a2), g4_arg_cast<double *>(a3)); }
@@ -4409,12 +3012,6 @@ namespace hkColor {
 namespace hkDeepCopier {
   template <typename A1, typename A2, typename A3> inline hkString::Self * deepCopy(A1 a1, A2 a2, A3 a3) { return hkDeepCopier::deepCopy(g4_arg_cast<unsigned int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 }
-namespace hkError {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int messageError(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkError::messageError(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
-}
-namespace hkFileSystem { namespace Iterator {
-  template <typename A1, typename A2, typename A3> inline bool nameAcceptable(A1 a1, A2 a2, A3) { return hkFileSystem::Iterator::nameAcceptable(g4_arg_cast<hkFileSystem::Iterator::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-} }
 namespace hkFreeList {
   template <typename A1> inline hkFreeList::Self * checkFreeBlocks(A1 a1) { return hkFreeList::checkFreeBlocks(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<hkFreeList::Self *>(0)); }
   template <typename A1, typename A2, typename A3> inline hkFreeList::Self * incrementalFindGarbage(A1 a1, A2 a2, A3 a3) { return hkFreeList::incrementalFindGarbage(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int **>(0)); }
@@ -4487,9 +3084,6 @@ namespace hkMatrix3f {
 namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline unsigned int findKey(A1 a1, A2 a2) { return hkMultiMap_unsigned_long_unsigned_l_56398e::findKey(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace hkOArchive {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3) { return hkOArchive::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t>(a3)); }
-}
 namespace hkOptionalComponent {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkOptionalComponent::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, void **>::value && g4_can_pass<A4, void *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkOptionalComponent::Construct(g4_arg_cast<hkOptionalComponent::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<void **>(a3), g4_arg_cast<void *>(a4)); }
 }
@@ -4518,9 +3112,6 @@ namespace hkClass {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value)), int>::type = 0> inline int getNumInterfaces(A1 a1) { return hkClass::getNumInterfaces(g4_arg_cast<hkClass::Self *>(a1)); }
   template <typename A1, typename A2> inline hkClass::Self * isSuperClass(A1 a1, A2 a2) { return hkClass::isSuperClass(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<const hkClass::Self *>(a2), g4_arg_cast<hkClass::Self *>(0)); }
 }
-namespace hkStackTracer {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkStackTracer::Destroy(g4_arg_cast<hkStackTracer::Self *>(a1)); }
-}
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int hkpCvxCvxDistByHeuristicSampling(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkpCvxCvxDistByHeuristicSampling(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkStackTracer::Self *>::value && g4_can_pass<A5, int *>::value && g4_can_pass<A6, uint32_t *>::value)), int>::type = 0> inline int sub_1579AC0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_1579AC0(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkStackTracer::Self *>(a4), g4_arg_cast<int *>(a5), g4_arg_cast<uint32_t *>(a6)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline void sub_1590040(A1 a1, A2 a2) { ::sub_1590040(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<char *>(a2)); }
@@ -4536,9 +3127,6 @@ namespace hk1AxisSweep {
   template <typename A1, typename A2, typename A3> inline __m128i * sortAabbs(A1 a1, A2 a2, A3 a3) { return hk1AxisSweep::sortAabbs(g4_arg_cast<__m128i *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t **>(a3), g4_arg_cast<uint8_t **>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, __m128i *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t **>::value && g4_can_pass<A4, uint8_t **>::value)), int>::type = 0> inline __m128i * sortAabbs(A1 a1, A2 a2, A3 a3, A4 a4) { return hk1AxisSweep::sortAabbs(g4_arg_cast<__m128i *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t **>(a3), g4_arg_cast<uint8_t **>(a4)); }
 }
-namespace hkBufferedStreamReader { namespace Buffer {
-  Self *Construct( Self *self, hkMemoryAllocator::Self *a2);
-} }
 namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline int clear(A1 a1) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::clear(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkString::Self *>::value)), int>::type = 0> inline int findKey(A1 a1, A2 a2) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkString::Self *>(a2)); }
@@ -4581,21 +3169,8 @@ namespace hkIndexedTransformSet {
 namespace hkIntSpaceUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkIntSpaceUtil::Self *>::value && g4_can_pass<A2, const hkAabb16::Self *>::value && g4_can_pass<A3, hkAabb::Self *>::value)), int>::type = 0> inline int restoreAabb(A1 a1, A2 a2, A3 a3) { return hkIntSpaceUtil::restoreAabb(g4_arg_cast<hkIntSpaceUtil::Self *>(a1), g4_arg_cast<const hkAabb16::Self *>(a2), g4_arg_cast<hkAabb::Self *>(a3)); }
 }
-namespace hkIstream {
-  template <typename A1> inline hkIstream::Self * isOk(A1 a1) { return hkIstream::isOk(g4_arg_cast<hkIstream::Self *>(a1), g4_arg_cast<int>(0)); }
-}
 namespace hkJobQueue {
   template <typename A1> inline int checkQueueAndReleaseOneWaitingThread(A1 a1) { return hkJobQueue::checkQueueAndReleaseOneWaitingThread(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
-namespace hkLargeBlockAllocator {
-  template <typename A1> inline hkLargeBlockAllocator::Self * resizeSingleBlockServerPage(A1 a1) { return hkLargeBlockAllocator::resizeSingleBlockServerPage(g4_arg_cast<hkLargeBlockAllocator::Self *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<unsigned int>(0)); }
-}
-namespace hkLifoAllocator {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkLifoAllocator::Construct(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self **>::value)), int>::type = 0> inline hkMemoryAllocator::Self * quit(A1 a1, A2 a2) { return hkLifoAllocator::quit(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self **>(a2)); }
-}
-namespace hkLocalFrame {
-  template <typename A1, typename A2> inline hkTransformf::Self * getTransformToRoot(A1 a1, A2 a2) { return hkLocalFrame::getTransformToRoot(g4_arg_cast<hkLocalFrame::Self *>(a1), g4_arg_cast<hkTransformf::Self *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 }
 namespace hkMapBase_unsigned_long_hkLeakDete_b60829 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, hkLeakDetectAllocator::AllocInfo, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_hkLeakDete_b60829::Construct(g4_arg_cast<hkMapBase<unsigned long, hkLeakDetectAllocator::AllocInfo, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3)); }
@@ -4626,11 +3201,6 @@ namespace hkMemoryRouter {
 namespace hkMemorySnapshot {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int addItem(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkMemorySnapshot::addItem(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 }
-namespace hkMemoryTracker {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryTracker::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, hkMemoryTracker::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value)), int>::type = 0> inline int findClassDefinition(A1 a1, A2 a2) { return hkMemoryTracker::findClassDefinition(g4_arg_cast<hkMemoryTracker::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryTracker::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value)), int>::type = 0> inline int findTypeDefinition(A1 a1, A2 a2) { return hkMemoryTracker::findTypeDefinition(g4_arg_cast<hkMemoryTracker::Self *>(a1), g4_arg_cast<const hkSubString::Self *>(a2)); }
-  template <typename A1> inline int * getInstance(A1) { return hkMemoryTracker::getInstance(); }
-}
 namespace hkMonitorStream {
   template <typename A1> inline int * init(A1) { return hkMonitorStream::init(); }
   template <typename A1> inline int quit(A1) { return hkMonitorStream::quit(); }
@@ -4648,28 +3218,6 @@ namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline int getMemSize(A1 a1) { return hkMultiMap_unsigned_long_unsigned_l_56398e::getMemSize(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int insert(A1 a1, A2 a2, A3 a3) { return hkMultiMap_unsigned_long_unsigned_l_56398e::insert(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3)); }
 }
-namespace hkOArchive {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkOArchive::Destroy(g4_arg_cast<hkOArchive::Self *>(a1)); }
-  template <typename A1, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value)), int>::type = 0> inline uint8_t * write32(A1 a1, Rest... rest) { return hkOArchive::write32(g4_arg_cast<hkOArchive::Self *>(a1), rest...); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, uint64_t>::value)), int>::type = 0> inline uint8_t * write64u(A1 a1, A2 a2) { return hkOArchive::write64u(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<uint64_t>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, const double *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline uint8_t * writeArrayFloat32(A1 a1, A2 a2, A3 a3) { return hkOArchive::writeArrayFloat32(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline uint8_t * writeArrayGeneric(A1 a1, A2 a2, A3 a3, A4 a4) { return hkOArchive::writeArrayGeneric(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline uint8_t * writeFloat32(A1 a1, A2 a2) { return hkOArchive::writeFloat32(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<float>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int writeRaw(A1 a1, A2 a2, A3 a3) { return hkOArchive::writeRaw(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace hkOstream {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkString::Self *>::value && g4_can_pass<A3, size_t>::value && g4_can_pass<A4, char>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkOstream::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkString::Self *>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<char>(a4)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, hkString::Self *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int16_t>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, uint16_t>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline int opShl(A1 a1, A2 a2) { return hkOstream::opShl(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2)); }
-  template <typename A1> inline int printf(A1 a1) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(0)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int printf(A1 a1, A2 a2) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2)); }
-}
-namespace hkParserBuffer {
-  template <typename A1> inline void Construct(A1 a1) { hkParserBuffer::Construct(g4_arg_cast<hkParserBuffer::Self *>(a1), g4_arg_cast<hkStreamReader::Self *>(0)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkParserBuffer::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkParserBuffer::Destroy(g4_arg_cast<hkParserBuffer::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkParserBuffer::Self *>::value)), int>::type = 0> inline int bufferCommit(A1 a1) { return hkParserBuffer::bufferCommit(g4_arg_cast<hkParserBuffer::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkParserBuffer::Self *>::value)), int>::type = 0> inline uint8_t * lexemeCommit(A1 a1) { return hkParserBuffer::lexemeCommit(g4_arg_cast<hkParserBuffer::Self *>(a1)); }
-  template <typename A1> inline int read(A1 a1) { return hkParserBuffer::read(g4_arg_cast<hkParserBuffer::Self *>(a1), g4_arg_cast<int>(0)); }
-}
 namespace hkPlaneEquationUtil {
   template <typename A1> inline uint32_t * findTriPlaneIntersectionPoint(A1 a1) { return hkPlaneEquationUtil::findTriPlaneIntersectionPoint(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkPlaneEquationUtil::Self *>::value && g4_can_pass<A2, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A3, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkPlaneEquationUtil::Self * getConvexVerticesFromPlaneEquations(A1 a1, A2 a2, A3 a3) { return hkPlaneEquationUtil::getConvexVerticesFromPlaneEquations(g4_arg_cast<hkPlaneEquationUtil::Self *>(a1), g4_arg_cast<const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a3)); }
@@ -4679,14 +3227,6 @@ namespace hkProcessRegisterUtil {
 }
 namespace hkQuaternionUtilImpl_float_id_b67eb8 {
   template <typename A1, typename A2, typename A3, typename A4> inline void computeShortestRotation(A1 a1, A2 a2, A3 a3, A4) { hkQuaternionUtilImpl_float_id_b67eb8::computeShortestRotation(g4_arg_cast<hkQuaternionUtilImpl<float> *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3)); }
-}
-namespace hkRecallAllocator {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int getMemoryStatistics(A1 a1, A2 a2) { return hkRecallAllocator::getMemoryStatistics(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
-namespace hkReferencedObject {
-  template <typename A1> inline int lockAll(A1) { return hkReferencedObject::lockAll(); }
-  template <typename A1> inline void * staticClass(A1) { return hkReferencedObject::staticClass(); }
-  template <typename A1> inline int unlockAll(A1) { return hkReferencedObject::unlockAll(); }
 }
 namespace hkRotationf {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkRotationf::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, float>::value) || (g4_can_pass<A1, hkRotationf::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline hkRotationf::Self * setAxisAngle(A1 a1, A2 a2, A3 a3) { return hkRotationf::setAxisAngle(g4_arg_cast<hkRotationf::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float>(a3)); }
@@ -4701,16 +3241,6 @@ namespace hkSimdInt_128_cf2f01 {
 namespace hkSimdInt_256_cd9042 {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkSimdInt<256> *>::value)), int>::type = 0> inline int countLeadingZeros(A1 a1) { return hkSimdInt_256_cd9042::countLeadingZeros(g4_arg_cast<hkSimdInt<256> *>(a1)); }
 }
-namespace hkSolverAllocator {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkSolverAllocator::Destroy(g4_arg_cast<hkSolverAllocator::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline bool canAllocSingleBlock(A1 a1, A2 a2) { return hkSolverAllocator::canAllocSingleBlock(g4_arg_cast<hkSolverAllocator::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int getMemoryStatistics(A1 a1, A2 a2) { return hkSolverAllocator::getMemoryStatistics(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setBuffer(A1 a1, A2 a2, A3 a3) { return hkSolverAllocator::setBuffer(g4_arg_cast<hkSolverAllocator::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace hkStackTracer { namespace CallTree {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value)), int>::type = 0> inline int quit(A1 a1) { return hkStackTracer::CallTree::quit(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int releaseCallStack(A1 a1, A2 a2) { return hkStackTracer::CallTree::releaseCallStack(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<int>(a2)); }
-} }
 namespace hkStopwatch {
   template <typename A1> inline int64_t getTickCounter(A1) { return hkStopwatch::getTickCounter(); }
 }
@@ -4743,26 +3273,8 @@ namespace hkSystemClock {
 namespace hkThread {
   template <typename A1> inline int64_t getMyThreadId(A1) { return hkThread::getMyThreadId(); }
 }
-namespace hkThreadMemory {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int getMemoryStatistics(A1 a1, A2 a2) { return hkThreadMemory::getMemoryStatistics(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
-namespace hkTrackerLayoutCalculator {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkTrackerLayoutCalculator::Self *>::value && g4_can_pass<A2, hkTrackerTypeTreeNode::Self *>::value && g4_can_pass<A3, hkStringBuf::Self *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline void calcMemberNames(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { hkTrackerLayoutCalculator::calcMemberNames(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<hkTrackerTypeTreeNode::Self *>(a2), g4_arg_cast<hkStringBuf::Self *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<hkMemoryAllocator::Self *>(a5)); }
-  template <typename A1> inline unsigned int calcMembers(A1 a1) { return hkTrackerLayoutCalculator::calcMembers(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<hkTrackerTypeTreeNode::Self *>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-  template <typename A1> inline uint32_t * calcTypeInfo(A1 a1) { return hkTrackerLayoutCalculator::calcTypeInfo(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<int *>(0)); }
-  template <typename A1> inline int getHandler(A1 a1) { return hkTrackerLayoutCalculator::getHandler(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<const hkSubString::Self *>(0)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkTrackerLayoutCalculator::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline int getReferences(A1 a1, A2 a2, A3 a3) { return hkTrackerLayoutCalculator::getReferences(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
-  template <typename A1> inline int getReferencesRecursive(A1 a1) { return hkTrackerLayoutCalculator::getReferencesRecursive(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0), g4_arg_cast<int *>(0)); }
-}
-namespace hkTrackerScanSnapshot {
-  template <typename A1> inline uint32_t * addBlock(A1 a1) { return hkTrackerScanSnapshot::addBlock(g4_arg_cast<hkTrackerScanSnapshot::Self *>(a1), g4_arg_cast<const hkTrackerTypeTreeNode::Self *>(0), g4_arg_cast<const void *>(0), g4_arg_cast<unsigned int>(0)); }
-}
 namespace hkTrackerTypeInit {
   template <typename A1, typename A2> inline uint32_t * registerTypes(A1 a1, A2) { return hkTrackerTypeInit::registerTypes(g4_arg_cast<hkTrackerTypeInit::Self *>(a1)); }
-}
-namespace hkTrackerTypeTreeCache {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * newNode(A1 a1, A2 a2) { return hkTrackerTypeTreeCache::newNode(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkTrackerTypeTreeCache::Self *>::value && g4_can_pass<A2, hkString::Self *>::value)), int>::type = 0> inline int newText(A1 a1, A2 a2) { return hkTrackerTypeTreeCache::newText(g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a1), g4_arg_cast<hkString::Self *>(a2)); }
 }
 namespace hkTrackerTypeTreeNode {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkTrackerTypeTreeNode::Self *>::value && g4_can_pass<A2, hkOstream::Self *>::value) || (g4_can_pass<A1, hkTrackerTypeTreeNode::Self *>::value && g4_can_pass<A2, const hkTrackerTypeTreeNode::Self *>::value)), int>::type = 0> inline void dumpType(A1 a1, A2 a2) { hkTrackerTypeTreeNode::dumpType(g4_arg_cast<hkTrackerTypeTreeNode::Self *>(a1), g4_arg_cast<hkOstream::Self *>(a2)); }
@@ -4773,46 +3285,18 @@ namespace hkTrackerTypeTreeParser {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, hkTrackerTypeTreeCache::Self *>::value) || (g4_can_pass<A1, const hkTrackerTypeTreeNode::Self **>::value && g4_can_pass<A2, const hkSubString::Self *>::value) || (g4_can_pass<A1, hkTrackerTypeTreeParser::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value)), int>::type = 0> inline uint32_t * parseType(A1 a1, A2 a2) { return hkTrackerTypeTreeParser::parseType(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a2)); }
   template <typename A1, typename A2, typename A3> inline uint32_t * parseType(A1 a1, A2 a2, A3) { return hkTrackerTypeTreeParser::parseType(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a2)); }
 }
-namespace hkTypeManager {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkTypeManager::Self *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkTypeManager::Construct(g4_arg_cast<hkTypeManager::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkTypeManager::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkTypeManager::Destroy(g4_arg_cast<hkTypeManager::Self *>(a1)); }
-  template <typename A1> inline int getClass(A1 a1) { return hkTypeManager::getClass(g4_arg_cast<hkTypeManager::Self *>(a1), g4_arg_cast<hkString::Self *>(0)); }
-  template <typename A1> inline int renameClass(A1 a1) { return hkTypeManager::renameClass(g4_arg_cast<hkTypeManager::Self *>(a1), g4_arg_cast<hkString::Self *>(0), g4_arg_cast<hkString::Self *>(0)); }
-}
 namespace hkVersionUtil {
   template <typename A1, typename A2, typename A3> inline void recomputeClassMemberOffsets(A1 a1, A2 a2, A3) { hkVersionUtil::recomputeClassMemberOffsets(g4_arg_cast<hkVersionUtil::Self *>(a1), g4_arg_cast<hkClass::Self **>(a2)); }
-}
-namespace hkOArchive {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int write8(A1 a1, A2 a2) { return hkOArchive::write8(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char>(a2)); }
 }
 namespace hkSimdInt_128_cf2f01 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkSimdInt<128> *>::value && g4_can_pass<A2, const hkSimdInt<128> *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setShiftLeft(A1 a1, A2 a2, A3 a3) { return hkSimdInt_128_cf2f01::setShiftLeft(g4_arg_cast<hkSimdInt<128> *>(a1), g4_arg_cast<const hkSimdInt<128> *>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace hkTrackerLayoutCalculator {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkTrackerLayoutCalculator::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline int getReferencesRecursive(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkTrackerLayoutCalculator::getReferencesRecursive(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int *>(a5)); }
-}
 namespace hkTrackerTypeTreeParser {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, hkTrackerTypeTreeCache::Self *>::value && g4_can_pass<A3, const hkStringBuf::Self *>::value)), int>::type = 0> inline uint32_t * parseTerminalType(A1 a1, A2 a2, A3 a3) { return hkTrackerTypeTreeParser::parseTerminalType(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a2), g4_arg_cast<const hkStringBuf::Self *>(a3)); }
 }
-namespace hkVtableClassRegistry {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkVtableClassRegistry::Self *>::value && g4_can_pass<A2, const hkTypeInfo *const *>::value && g4_can_pass<A3, const hkClass::Self *const *>::value)), int>::type = 0> inline const hkTypeInfo * registerList(A1 a1, A2 a2, A3 a3) { return hkVtableClassRegistry::registerList(g4_arg_cast<hkVtableClassRegistry::Self *>(a1), g4_arg_cast<const hkTypeInfo *const *>(a2), g4_arg_cast<const hkClass::Self *const *>(a3)); }
-}
-namespace hkBufferedStreamReader { namespace Buffer {
-  template <typename A1> inline Self * Construct(A1 a1) { return hkBufferedStreamReader::Buffer::Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
-} }
 enum hkMathAccuracyMode : int {};
 namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> * swap(A1 a1, A2 a2) { return hkMultiMap_unsigned_long_unsigned_l_56398e::swap(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a2)); }
-}
-namespace hkOArchive {
-  template <typename A1, typename A2, typename A3> inline int write8(A1 a1, A2 a2, A3) { return hkOArchive::write8(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline int write8(A1 a1, A2 a2, A3, A4) { return hkOArchive::write8(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char>(a2)); }
-}
-namespace hkMemorySystem { namespace FrameInfo {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline Self * Construct(A1 a1, A2 a2) { return hkMemorySystem::FrameInfo::Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace hkOstream {
-  inline hkOstream::Self * opShl(int a1, int a2) { return hkOstream::opShl(reinterpret_cast<hkOstream::Self *>(uintptr_t(a1)), a2); }
 }
 namespace hkAlgorithm {
   template <typename... Args> inline int quickSortRecursive_f0995c(Args... a) { return g4_recovered_call<int, 4>(&g4r_1564610, a...); }
@@ -4847,13 +3331,4 @@ namespace hkPseudoRandomGenerator {
 }
 namespace hkQuaternionf {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkQuaternionf::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> inline hkQuaternionf::Self * setFlippedRotation(A1 a1, A2 a2) { return hkQuaternionf::setFlippedRotation(g4_arg_cast<hkQuaternionf::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
-}
-namespace hkBufferedStreamWriter {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamWriter::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline hkBufferedStreamWriter::Self * isOk(A1 a1, A2 a2) { return hkBufferedStreamWriter::isOk(g4_arg_cast<hkBufferedStreamWriter::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
-namespace hkBufferedStreamReader {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamReader::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int skip(A1 a1, A2 a2) { return hkBufferedStreamReader::skip(g4_arg_cast<hkBufferedStreamReader::Self *>(a1), g4_arg_cast<int>(a2)); }
-}
-namespace hkBufferedStreamReader {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamReader::Self *>::value && g4_can_pass<A2, hkMemUtil::Self *>::value && g4_can_pass<A3, signed int>::value)), int>::type = 0> inline int peek(A1 a1, A2 a2, A3 a3) { return hkBufferedStreamReader::peek(g4_arg_cast<hkBufferedStreamReader::Self *>(a1), g4_arg_cast<hkMemUtil::Self *>(a2), g4_arg_cast<signed int>(a3)); }
 }
