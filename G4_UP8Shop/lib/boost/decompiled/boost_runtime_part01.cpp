@@ -3325,7 +3325,7 @@ int boost::detail::function::void_function_obj_invoker1_bi_bind_t_void_mfi_mf3_v
   int (*v2)(char *, char *, char *, int);
 
   v2 = **a1;
-  if ( ((uint8_t)(uintptr_t)(v2) & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v2) )
     v2 = *(int (**)(char *, char *, char *, int))((char *)v2
                                                         + *(uint32_t *)((char *)(*a1)[2] + (uint32_t)(uintptr_t)(*a1)[1])
                                                         - 1);
@@ -9885,7 +9885,7 @@ int boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,
     __sync_add_and_fetch(v2 + 1, 1);
   v3 = *a1;
   v4 = a1[2];
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)&a1[1][(uintptr_t)v4] - 1];
   v8 = v7;
   v9 = v2;
@@ -9951,7 +9951,7 @@ int boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,
     __sync_add_and_fetch(v2 + 1, 1);
   v3 = *a1;
   v4 = a1[2];
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)&a1[1][(uintptr_t)v4] - 1];
   v8 = v7;
   v9 = v2;
@@ -10017,7 +10017,7 @@ int boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,
     __sync_add_and_fetch(v2 + 1, 1);
   v3 = *a1;
   v4 = a1[2];
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)&a1[1][(uintptr_t)v4] - 1];
   v8 = v7;
   v9 = v2;
@@ -11546,7 +11546,7 @@ int boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void,
   char *v2;
 
   v2 = *a1;
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v2) )
     v2 = *(char **)&v2[*(uint32_t *)&a1[2][(uintptr_t)a1[1]] - 1];
   return ((int (*)(char *, int))v2)(&a1[2][(uintptr_t)a1[1]], a2);
 }
@@ -12831,7 +12831,7 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
   }
   v10 = *v5;
   v12 = v5[2];
-  if ( ((uintptr_t)*v5 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v10) )
     v10 = *(char **)&v10[*(uint32_t *)&v5[1][(uintptr_t)v5[2]] - 1];
   v13[0] = (uint32_t)(uintptr_t)(v7);
   v13[1] = (uint32_t)(uintptr_t)(v4);
@@ -12917,7 +12917,7 @@ void boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<void
   }
   v15 = *v8;
   v19 = v8[2];
-  if ( ((unsigned int)(uintptr_t)*v8 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v15) )
     v15 = *(char **)&v15[*(uint32_t *)&v8[1][(uint32_t)(uintptr_t)v8[2]] - 1];
   v20[0] = (uint32_t)(uintptr_t)(v10);
   v20[1] = (uint32_t)(uintptr_t)(v11);
@@ -15587,7 +15587,7 @@ static int g4_boost_function_obj_invoker2_invoke_1262ef0(
   char *v3;
 
   v3 = *a1;
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)&a1[2][(uintptr_t)a1[1]] - 1];
   return ((int (*)(char *, int, int))v3)(&a1[2][(uintptr_t)a1[1]], a2, a3);
 }
@@ -15606,7 +15606,7 @@ int boost::detail::function::void_function_obj_invoker2<boost::_bi::bind_t<void,
   char *v3;
 
   v3 = *a1;
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)&a1[2][(uintptr_t)a1[1]] - 1];
   return ((int (*)(char *, int, int))v3)(&a1[2][(uintptr_t)a1[1]], a2, a3);
 }
@@ -16281,7 +16281,7 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
   v9 = v13;
   v12 = *v5;
   v11 = v5[2];
-  if ( ((uintptr_t)*v5 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v12) )
     v12 = *(char **)&v12[*(uint32_t *)&v5[1][(uintptr_t)v5[2]] - 1];
   v15[0] = (uint32_t)(uintptr_t)(v7);
   v15[1] = (uint32_t)(uintptr_t)(v4);
@@ -18285,7 +18285,7 @@ int boost::detail::function::void_function_obj_invoker2<boost::_bi::bind_t<void,
   char *v3;
 
   v3 = *a1;
-  if ( ((uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)&a1[2][(uintptr_t)a1[1]] - 1];
   return ((int (*)(char *, int, int))v3)(&a1[2][(uintptr_t)a1[1]], a2, a3);
 }
@@ -18668,7 +18668,7 @@ void boost::detail::function::void_function_obj_invoker1<boost::_bi::bind_t<void
   }
   v10 = *a1;
   v12 = a1[2];
-  if ( ((unsigned int)(uintptr_t)*a1 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v10) )
     v10 = *(char **)&v10[*(uint32_t *)&a1[1][(uint32_t)(uintptr_t)a1[2]] - 1];
   v13[0] = v5;
   v13[1] = v6;
@@ -18742,7 +18742,7 @@ void boost::detail::function::void_function_obj_invoker2<boost::_bi::bind_t<void
   }
   v9 = *v5;
   v11 = v5[2];
-  if ( ((uintptr_t)*v5 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v9) )
     v9 = *(char **)&v9[*(uint32_t *)&v5[1][(uintptr_t)v5[2]] - 1];
   v12[0] = (uint32_t)(uintptr_t)(v7);
   v12[1] = (uint32_t)(uintptr_t)(v4);
@@ -23928,7 +23928,7 @@ static int g4_boost_call_1283b10(
   char *v3;
 
   v3 = (char *)a1[1];
-  if ( ((uint8_t)(uintptr_t)v3 & 1) != 0 )
+  if ( G4_PMF_IS_VIRTUAL(v3) )
     v3 = *(char **)&v3[*(uint32_t *)(a1[2] + a1[3]) - 1];
   return ((int (*)(int, uint32_t, int))v3)(a1[2] + a1[3], a2, a3);
 }

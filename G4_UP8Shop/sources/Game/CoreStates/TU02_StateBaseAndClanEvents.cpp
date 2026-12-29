@@ -5379,17 +5379,17 @@ LABEL_9:
     v11 = nullptr;
   v12 = iap::StoreItemLegacy::GetAmount(v11);
   BillingMethod = (iap::BillingMethod::Self *)iap::StoreItemLegacy::GetBillingMethod(v11, 0);
-  iap::BillingMethod::GetPrice(BillingMethod);
+  double basePrice = (double)iap::BillingMethod::GetPrice(BillingMethod);
   v14 = iap::StoreItemLegacy::GetAmount(a4);
   v15 = (iap::BillingMethod::Self *)iap::StoreItemLegacy::GetBillingMethod(a4, 0);
-  iap::BillingMethod::GetPrice(v15);
-  if ( v12 == 0 || v14 == 0 || (v16 = (double)a1 / (double)v14) == 0.0 || v16 == 1.0 )
+  double itemPrice = (double)iap::BillingMethod::GetPrice(v15);
+  if ( v12 == 0 || v14 == 0 || (v16 = itemPrice / (double)v14) == 0.0 || v16 == 1.0 )
   {
     v17 = 0;
   }
   else
   {
-    v21 = (int)(((double)a1 / (double)v12 / v16 + -1.0) * 100.0 + 0.5);
+    v21 = (int)((basePrice / (double)v12 / v16 + -1.0) * 100.0 + 0.5);
     v22 = v21 % 5;
     if ( v21 % 5 <= 2 )
       v17 = v21 - v22;
@@ -14698,7 +14698,7 @@ LABEL_4:
   if ( sub_557AC0(1) && v24[42] != 0 && v7 != nullptr )
   {
     v8 = (iap::BillingMethod::Self *)iap::StoreItemLegacy::GetBillingMethod(v7, 0);
-    iap::BillingMethod::GetPrice(v8);
+    double price = (double)iap::BillingMethod::GetPrice(v8);
     v10 = (iap::BillingMethod::Self *)iap::StoreItemLegacy::GetBillingMethod(v7, 0);
     Currency = (char *)iap::BillingMethod::GetCurrency(v10);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), Currency, (int)(uintptr_t)(&s[1]));
@@ -14717,7 +14717,7 @@ LABEL_4:
     v16 = 0;
     if ( v15 )
       v16 = v14[42];
-    *(float *)&v9 = a1;
+    *(float *)&v9 = (float)price;
     sub_503600(v16, (int)(uintptr_t)(&v29), (int)(uintptr_t)(&v30), v9);
     g4_std::string::Destroy(&v29);
     g4_std::string::Destroy(&v28);
@@ -29645,9 +29645,11 @@ LABEL_8:
       }
 LABEL_4:
       BillingMethod = (iap::BillingMethod::Self *)iap::StoreItemLegacy::GetBillingMethod(a2, 0);
-      iap::BillingMethod::GetPrice(BillingMethod);
+      int price1 = (int)(double)iap::BillingMethod::GetPrice(BillingMethod);
       v10 = (iap::BillingMethod::Self *)iap::StoreItemLegacy::GetBillingMethod(a3, 0);
-      iap::BillingMethod::GetPrice(v10);
+      int price2 = (int)(double)iap::BillingMethod::GetPrice(v10);
+      if ( price1 != price2 )
+        return price1 < price2;
       goto LABEL_8;
     }
   }

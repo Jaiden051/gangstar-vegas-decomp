@@ -22487,9 +22487,9 @@ int sub_905F00(long double a1)
   v2 = -1;
   if ( gaia::UserProfile::GetProfileField(Instance, (int)(uintptr_t)(&unk_20D715C), (Json::Value::Self *)v6) == 0 )
   {
-    Json::Value::asDouble((Json::Value::Self *)v6);
+    double v_val = (double)Json::Value::asDouble((Json::Value::Self *)v6);
     v3 = sub_59D770();
-    v2 = sub_7859E0(v3[20], a1);
+    v2 = sub_7859E0(v3[20], v_val);
   }
   Json::Value::Destroy((Json::Value::Self *)v6);
   return v2;

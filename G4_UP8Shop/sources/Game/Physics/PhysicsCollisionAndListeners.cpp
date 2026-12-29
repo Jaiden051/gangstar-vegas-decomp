@@ -98,6 +98,15 @@ void PhysicsBodyCInfo::VerifyLayout()
     static_assert(offsetof(PhysicsBodyCInfo, m_boxes) == 0x10, "PhysicsBodyCInfo::m_boxes offset mismatch");
 }
 
+PhysicsBodyCInfo::PhysicsBodyCInfo()
+    : m_userDataOrFlags(0),
+      m_name08{ reinterpret_cast<char *>(&dword_213B814) },
+      m_name0C{ reinterpret_cast<char *>(&dword_213B814) },
+      m_boxes{ nullptr, nullptr, nullptr },
+      m_bodyParams1C{}
+{
+}
+
 // Binary VA: 0x6b4fb0 (non-virtual)
 PhysicsBodyCInfo::~PhysicsBodyCInfo()
 {

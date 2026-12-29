@@ -1326,7 +1326,7 @@ uint32_t * appGLSocialLib_OnFBDialogDidComplete()
       case 0x3F:
         v2 = (char *)result[7];
         v3 = result[8];
-        if ( ((uint8_t)(uintptr_t)v2 & 1) != 0 )
+        if ( G4_PMF_IS_VIRTUAL(v2) )
           v2 = *(char **)&v2[*(uint32_t *)(m_fbWrapper + v3) - 1];
         result = (uint32_t *)((int (*)(int, uint32_t *))v2)((int)(uintptr_t)(m_fbWrapper + v3), result);
         break;

@@ -12688,7 +12688,7 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
       if ( byte_20D4AC4 == 0 )
         v36 = (int *)(&dword_20D4AC0);
       if ( *((uint8_t *)v36 + 72) == 0
-        || (vox::VoxEngine::GetGain((vox::VoxEngine::Self *)v36[2], (vox::EmitterHandle::Self *)v88), (v54 = a1) < 1.0) )
+        || (v54 = (double)vox::VoxEngine::GetGain((vox::VoxEngine::Self *)v36[2], (vox::EmitterHandle::Self *)v88)) < 1.0 )
       {
         if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
         {

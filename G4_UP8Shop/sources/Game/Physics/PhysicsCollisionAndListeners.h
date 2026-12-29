@@ -67,7 +67,7 @@ struct PhysicsBox {
 // sizeof == 0x94 [148 B], dsize == 0x94, align == 4).
 class PhysicsBodyCInfo {
 public:
-    PhysicsBodyCInfo() = default;
+    PhysicsBodyCInfo();
     ~PhysicsBodyCInfo();                                                // non-virtual: 0x6b4fb0
 
     virtual uint32_t GetType() const;                                   // [0] +0x00 (0x5e6560 -> 0x2)

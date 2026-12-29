@@ -4673,7 +4673,7 @@ LABEL_24:
   }
   if ( v9 == 2 )
   {
-    v31 = (uint8_t)(uintptr_t)(a4) & 1;
+    v31 = G4_PMF_IS_VIRTUAL(a4);
     v29 = (uint32_t *)(a5 + a6);
 LABEL_36:
     v43 = *v7;
@@ -4714,7 +4714,7 @@ LABEL_36:
     else
       v44 = (uint8_t (*)(int, int, int))a4;
     v13 = v44(a5 + a6, *v7, a7) == 0;
-    v31 = (uint8_t)(uintptr_t)(a4) & 1;
+    v31 = G4_PMF_IS_VIRTUAL(a4);
     v34 = *a2;
     if ( !v13 )
     {
@@ -4740,7 +4740,7 @@ LABEL_36:
   }
   if ( v9 != 1 )
     goto LABEL_28;
-  v28 = (uint8_t)(uintptr_t)(a4) & 1;
+  v28 = G4_PMF_IS_VIRTUAL(a4);
   v29 = (uint32_t *)(a5 + a6);
 LABEL_30:
   if ( v28 != 0 )
