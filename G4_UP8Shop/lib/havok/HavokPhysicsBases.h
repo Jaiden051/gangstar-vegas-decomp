@@ -317,7 +317,7 @@ public:
     static int copy(hkpPhysicsSystem::Self *self, const hkpPhysicsSystem::Self *a2);
     static int addRigidBody(hkpPhysicsSystem::Self *self, hkpRigidBody::Self *a2);
     static int addPhantom(hkpPhysicsSystem::Self *self, void *a2) __asm__("_ZN16hkpPhysicsSystem10addPhantomEPNS_4SelfEPN10hkpPhantom4SelfE");
-    static int addConstraint(hkpPhysicsSystem::Self *self, hkpConstraintInstance::Self *a2);
+    static int addConstraint(hkpPhysicsSystem::Self *self, void *a2) __asm__("_ZN16hkpPhysicsSystem13addConstraintEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
     static int addAction(hkpPhysicsSystem::Self *self, hkpAction::Self *a2);
     static int removeRigidBody(hkpPhysicsSystem::Self *self, int a2);
     static int removePhantom(hkpPhysicsSystem::Self *self, int a2);

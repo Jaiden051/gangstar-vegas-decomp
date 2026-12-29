@@ -475,7 +475,7 @@ hkpWorld::Self * hkpCollisionCallbackUtil::performDetachments(hkpCollisionCallba
 // Function: hkpCollisionCallbackUtil::constraintRemovedCallback  (binary VA: 0x177cbd0)
 // Original: hkpCollisionCallbackUtil::constraintRemovedCallback
 // ----------------------------------------------------------------------------
-int hkpCollisionCallbackUtil::constraintRemovedCallback(hkpCollisionCallbackUtil::Self *self, hkpConstraintInstance::Self *a2)
+int hkpCollisionCallbackUtil::constraintRemovedCallback(hkpCollisionCallbackUtil::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_177cbd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -484,7 +484,7 @@ int hkpCollisionCallbackUtil::constraintRemovedCallback(hkpCollisionCallbackUtil
 // Function: hkpCollisionCallbackUtil::constraintAddedCallback  (binary VA: 0x177ccd0)
 // Original: hkpCollisionCallbackUtil::constraintAddedCallback
 // ----------------------------------------------------------------------------
-int hkpCollisionCallbackUtil::constraintAddedCallback(hkpCollisionCallbackUtil::Self *self, hkpConstraintInstance::Self *a2)
+int hkpCollisionCallbackUtil::constraintAddedCallback(hkpCollisionCallbackUtil::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_177ccd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

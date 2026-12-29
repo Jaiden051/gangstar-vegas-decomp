@@ -498,7 +498,7 @@ int hkpConstraintCollisionFilter::init(hkpConstraintCollisionFilter::Self *self,
 // Function: hkpConstraintCollisionFilter::constraintRemovedCallback  (binary VA: 0x174a7d0)
 // Original: hkpConstraintCollisionFilter::constraintRemovedCallback
 // ----------------------------------------------------------------------------
-void hkpConstraintCollisionFilter::constraintRemovedCallback(hkpConstraintCollisionFilter::Self *self, hkpConstraintInstance::Self *a2)
+void hkpConstraintCollisionFilter::constraintRemovedCallback(hkpConstraintCollisionFilter::Self *self, void *a2)
 {
   reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_174a7d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -516,7 +516,7 @@ void hkpConstraintCollisionFilter::Destroy_ea174a900(hkpConstraintCollisionFilte
 // Function: hkpConstraintCollisionFilter::constraintAddedCallback  (binary VA: 0x174a9b0)
 // Original: hkpConstraintCollisionFilter::constraintAddedCallback
 // ----------------------------------------------------------------------------
-void hkpConstraintCollisionFilter::constraintAddedCallback(hkpConstraintCollisionFilter::Self *self, hkpConstraintInstance::Self *a2)
+void hkpConstraintCollisionFilter::constraintAddedCallback(hkpConstraintCollisionFilter::Self *self, void *a2)
 {
   reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_174a9b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -1360,8 +1360,9 @@ const hkTransformf::Self * hkpConstraintInstance::getPivotsInWorld(hkpConstraint
 // Function: hkpConstraintInstance::setVirtualMassInverse  (binary VA: 0x1761040)
 // Original: hkpConstraintInstance::setVirtualMassInverse
 // ----------------------------------------------------------------------------
-uint16_t * hkpConstraintInstance::setVirtualMassInverse(__m128i a1, hkpConstraintOwner::Self **self, const hkVector4f::Self *a3, const hkVector4f::Self *a4)
+uint16_t * hkpConstraintInstance::setVirtualMassInverse(__m128i a1, void *self_raw, const hkVector4f::Self *a3, const hkVector4f::Self *a4)
 {
+  hkpConstraintOwner::Self **self = (hkpConstraintOwner::Self **)self_raw;
   uint16_t *result;
   int address;
   int v6;
@@ -1451,7 +1452,7 @@ hkpConstraintInstance::Self * hkpConstraintInstance::isEnabled(hkpConstraintInst
 // Function: hkpConstraintInstance::replaceEntity  (binary VA: 0x1761210)
 // Original: hkpConstraintInstance::replaceEntity
 // ----------------------------------------------------------------------------
-int hkpConstraintInstance::replaceEntity(hkpConstraintInstance::Self *self, hkpEntity::Self *a2, hkpEntity::Self *a3)
+int hkpConstraintInstance::replaceEntity(hkpConstraintInstance::Self *self, void *a2, void *a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1761210)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
@@ -1460,7 +1461,7 @@ int hkpConstraintInstance::replaceEntity(hkpConstraintInstance::Self *self, hkpE
 // Function: hkpConstraintInstance::setFixedRigidBodyPointersToZero  (binary VA: 0x17612b0)
 // Original: hkpConstraintInstance::setFixedRigidBodyPointersToZero
 // ----------------------------------------------------------------------------
-int hkpConstraintInstance::setFixedRigidBodyPointersToZero(hkpConstraintInstance::Self *self, hkpWorld::Self *a2)
+int hkpConstraintInstance::setFixedRigidBodyPointersToZero(hkpConstraintInstance::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17612b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -1667,7 +1668,7 @@ int hkpConstraintChainInstance::getType()
 // Function: hkpConstraintChainInstance::entityRemovedCallback  (binary VA: 0x1785310)
 // Original: hkpConstraintChainInstance::entityRemovedCallback
 // ----------------------------------------------------------------------------
-int hkpConstraintChainInstance::entityRemovedCallback(hkpAction::Self **self, hkpEntity::Self *a2)
+int hkpConstraintChainInstance::entityRemovedCallback(void *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1785310)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -1703,7 +1704,7 @@ void hkpConstraintChainInstance::Construct(hkpConstraintChainInstance::Self *sel
 // Function: hkpConstraintChainInstance::addEntity  (binary VA: 0x1785620)
 // Original: hkpConstraintChainInstance::addEntity
 // ----------------------------------------------------------------------------
-int hkpConstraintChainInstance::addEntity(hkpConstraintChainInstance::Self *self, hkpEntity::Self *a2)
+int hkpConstraintChainInstance::addEntity(hkpConstraintChainInstance::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1785620)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -2036,7 +2037,7 @@ hkpConstrainedSystemFilter::Self * hkpConstrainedSystemFilter::isCollisionEnable
 // Function: hkpConstrainedSystemFilter::constraintAddedCallback  (binary VA: 0x18342e0)
 // Original: hkpConstrainedSystemFilter::constraintAddedCallback
 // ----------------------------------------------------------------------------
-unsigned int hkpConstrainedSystemFilter::constraintAddedCallback(hkpConstrainedSystemFilter::Self *self, hkpConstraintInstance::Self *a2)
+unsigned int hkpConstrainedSystemFilter::constraintAddedCallback(hkpConstrainedSystemFilter::Self *self, void *a2)
 {
   return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18342e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

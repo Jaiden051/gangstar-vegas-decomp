@@ -271,12 +271,12 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static int performAttachments(hkpCollisionCallbackUtil::Self *self, hkpWorld::Self *a2);
     static hkpWorld::Self * performDetachments(hkpCollisionCallbackUtil::Self *self, hkpWorld::Self *a2);
-    static int constraintRemovedCallback(hkpCollisionCallbackUtil::Self *self, hkpConstraintInstance::Self *a2);
-    static int constraintAddedCallback(hkpCollisionCallbackUtil::Self *self, hkpConstraintInstance::Self *a2);
+    static int constraintRemovedCallback(hkpCollisionCallbackUtil::Self *self, void *a2) __asm__("_ZN24hkpCollisionCallbackUtil25constraintRemovedCallbackEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
+    static int constraintAddedCallback(hkpCollisionCallbackUtil::Self *self, void *a2) __asm__("_ZN24hkpCollisionCallbackUtil23constraintAddedCallbackEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
     static void Destroy(hkpCollisionCallbackUtil::Self *self);
     static void Destroy_ea177cf60(hkpCollisionCallbackUtil::Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value)), int>::type = 0> static inline void Destroy_ea177cf60(A1 a1) { hkpCollisionCallbackUtil::Destroy_ea177cf60(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value && g4_can_pass<A2, hkpConstraintInstance::Self *>::value)), int>::type = 0> static inline int constraintRemovedCallback(A1 a1, A2 a2) { return hkpCollisionCallbackUtil::constraintRemovedCallback(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1), g4_arg_cast<hkpConstraintInstance::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline int constraintRemovedCallback(A1 a1, A2 a2) { return hkpCollisionCallbackUtil::constraintRemovedCallback(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value && g4_can_pass<A2, hkpWorld::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * performDetachments(A1 a1, A2 a2) { return hkpCollisionCallbackUtil::performDetachments(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
 };
 
@@ -401,7 +401,7 @@ public:
     static bool * isCollisionEnabled_ea1834100(bool *a1, int a2, int a3, int a4);
     static void constraintRemovedCallback();
     static hkpConstrainedSystemFilter::Self * isCollisionEnabled(hkpConstrainedSystemFilter::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, int a4);
-    static unsigned int constraintAddedCallback(hkpConstrainedSystemFilter::Self *self, hkpConstraintInstance::Self *a2);
+    static unsigned int constraintAddedCallback(hkpConstrainedSystemFilter::Self *self, void *a2) __asm__("_ZN26hkpConstrainedSystemFilter23constraintAddedCallbackEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
     static void Destroy(hkpConstrainedSystemFilter::Self *self);
     static void Destroy_ea1834470(hkpConstrainedSystemFilter::Self *self);
     static void Construct(hkpConstrainedSystemFilter::Self *self, const hkpCollisionFilter::Self *a2);
@@ -460,9 +460,9 @@ public:
     static void * staticClass();
     static void Destroy(hkpConstraintCollisionFilter::Self *self);
     static int init(hkpConstraintCollisionFilter::Self *self, hkpWorld::Self *a2);
-    static void constraintRemovedCallback(hkpConstraintCollisionFilter::Self *self, hkpConstraintInstance::Self *a2);
+    static void constraintRemovedCallback(hkpConstraintCollisionFilter::Self *self, void *a2) __asm__("_ZN28hkpConstraintCollisionFilter25constraintRemovedCallbackEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
     static void Destroy_ea174a900(hkpConstraintCollisionFilter::Self *self);
-    static void constraintAddedCallback(hkpConstraintCollisionFilter::Self *self, hkpConstraintInstance::Self *a2);
+    static void constraintAddedCallback(hkpConstraintCollisionFilter::Self *self, void *a2) __asm__("_ZN28hkpConstraintCollisionFilter23constraintAddedCallbackEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
     static void Construct(hkpConstraintCollisionFilter::Self *self, const hkpCollisionFilter::Self *a2);
     static int updateFromWorld(hkpConstraintCollisionFilter::Self *self, hkpWorld::Self *a2);
     static int constraintBreakingCallbackImmediate(int *a1, int a2, char a3);
@@ -910,7 +910,7 @@ public:
     static void Destroy(hkpSimpleContactConstraintData::Self *self);
     static void Destroy_ea1765ab0(hkpSimpleContactConstraintData::Self *self);
     static int allocateContactPoint(int a1, uint32_t *a2, uint32_t *a3, int *a4);
-    static void Construct(hkpSimpleContactConstraintData::Self *self, hkpConstraintInstance::Self *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4);
+    static void Construct(hkpSimpleContactConstraintData::Self *self, void *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4) __asm__("_ZN30hkpSimpleContactConstraintData9ConstructEPNS_4SelfEPN21hkpConstraintInstance4SelfEPN12hkpRigidBody4SelfES7_");
     static char * getSimpleConstraintContactMgr(hkpSimpleContactConstraintData::Self *self);
     static int freeContactPoint(hkpSimpleContactConstraintData::Self *self, hkpConstraintOwner::Self *a2, uint16_t a3);
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, uint32_t *>::value && std::is_same<A4, int *>::value), int>::type = 0> static inline int allocateContactPoint(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpSimpleContactConstraintData::allocateContactPoint(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int *>(a4)); }

@@ -205,7 +205,7 @@ int hkpSimpleContactConstraintData::allocateContactPoint(int a1, uint32_t *a2, u
 // Function: hkpSimpleContactConstraintData::Construct  (binary VA: 0x1765e50)
 // Original: hkpSimpleContactConstraintData::hkpSimpleContactConstraintData
 // ----------------------------------------------------------------------------
-void hkpSimpleContactConstraintData::Construct(hkpSimpleContactConstraintData::Self *self, hkpConstraintInstance::Self *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4)
+void hkpSimpleContactConstraintData::Construct(hkpSimpleContactConstraintData::Self *self, void *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4)
 {
   reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1765e50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }

@@ -156,7 +156,7 @@ int hkpPhysicsSystem::addPhantom(hkpPhysicsSystem::Self *self, void *a2)
 // Function: hkpPhysicsSystem::addConstraint  (binary VA: 0x1764e00)
 // Original: hkpPhysicsSystem::addConstraint
 // ----------------------------------------------------------------------------
-int hkpPhysicsSystem::addConstraint(hkpPhysicsSystem::Self *self, hkpConstraintInstance::Self *a2)
+int hkpPhysicsSystem::addConstraint(hkpPhysicsSystem::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1764e00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
