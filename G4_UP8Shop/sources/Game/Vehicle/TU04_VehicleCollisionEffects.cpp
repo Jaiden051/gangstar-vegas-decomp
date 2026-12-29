@@ -2,6 +2,7 @@
 #include "TU04_VehicleCollisionEffects.h"
 #include "Game/Combat/WorldCombatEntities.h"
 #include "Game/CoreStates/CoreSubManagers.h"
+#include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/GameStates.h"
 #include "Game/CoreStates/StateBase.h"
 #include "Game/Online/LargeCoreManagers.h"
@@ -4965,129 +4966,25 @@ uint32_t * sub_625C20(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_625E70  (binary VA: 0x625e70)
-// Original: sub_625E70
+// Original: Trail::~Trail()
 // ----------------------------------------------------------------------------
 int32_t sub_625E70(int a1)
 {
-  int v1;
-  volatile int32_t *v2;
-  void *v3;
-  uint32_t *v4;
-  int32_t result;
-  glitch::video::CMaterial::Self *v6;
-  bool v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B618);
-  v1 = *(uint32_t *)(a1 + 100);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 132))(*(uint32_t *)(a1 + 100));
-  v2 = *(volatile int32_t **)(a1 + 96);
-  if ( v2 != nullptr )
-  {
-    *(uint32_t *)(a1 + 96) = 0;
-    sub_5459C0(v2);
-  }
-  v3 = *(void **)(a1 + 36);
-  *(uint32_t *)(a1 + 4) = 600;
-  *(uint32_t *)(a1 + 8) = 1103626240;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  if ( v3 != nullptr )
-    opDeleteArray(v3);
-  v4 = *(uint32_t **)(a1 + 100);
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint8_t *)(a1 + 84) = 0;
-  if ( v4 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 16)));
-  if ( *(uint32_t *)(a1 + 96) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 96));
-  result = *(uint32_t *)(a1 + 92);
-  if ( result != 0 )
-    result = sub_5459C0(*(volatile int32_t **)(a1 + 92));
-  v6 = *(glitch::video::CMaterial::Self **)(a1 + 88);
-  if ( v6 != nullptr )
-  {
-    v7 = *(uint32_t *)v6 == 2;
-    _mm_mfence();
-    if ( v7 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v6);
-    result = __sync_fetch_and_add((volatile int32_t *)v6, 0xFFFFFFFF);
-    if ( result == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v6);
-      return gll_operator_delete_arr((int)(uintptr_t)(v6));
-    }
-  }
-  return result;
+  auto *self = reinterpret_cast<Trail *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  self->Trail::~Trail();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_625F90  (binary VA: 0x625f90)
-// Original: sub_625F90
+// Original: Trail::~Trail() [D0]
 // ----------------------------------------------------------------------------
 void sub_625F90(void *a1)
 {
-  int v1;
-  volatile int32_t *v2;
-  void *v3;
-  uint32_t *v4;
-  glitch::video::CMaterial::Self *v5;
-  bool v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B618);
-  v1 = *((uint32_t *)a1 + 25);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 132))(*((uint32_t *)a1 + 25));
-  v2 = *((volatile int32_t **)a1 + 24);
-  if ( v2 != nullptr )
-  {
-    *((uint32_t *)a1 + 24) = 0;
-    sub_5459C0(v2);
-  }
-  v3 = *((void **)a1 + 9);
-  *((uint32_t *)a1 + 1) = 600;
-  *((uint32_t *)a1 + 2) = 1103626240;
-  *((uint32_t *)a1 + 4) = 0;
-  *((uint32_t *)a1 + 5) = 0;
-  *((uint32_t *)a1 + 6) = 0;
-  *((uint32_t *)a1 + 7) = 0;
-  *((uint32_t *)a1 + 8) = 0;
-  *((uint32_t *)a1 + 10) = 0;
-  *((uint32_t *)a1 + 11) = 0;
-  if ( v3 != nullptr )
-    opDeleteArray(v3);
-  v4 = *((uint32_t **)a1 + 25);
-  *((uint32_t *)a1 + 9) = 0;
-  *((uint8_t *)a1 + 84) = 0;
-  if ( v4 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 16)));
-  if ( *((uint32_t *)a1 + 24) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 24));
-  if ( *((uint32_t *)a1 + 23) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 23));
-  v5 = *((glitch::video::CMaterial::Self **)a1 + 22);
-  if ( v5 == nullptr )
-    goto LABEL_17;
-  v6 = *(uint32_t *)v5 == 2;
-  _mm_mfence();
-  if ( v6 )
-    glitch::video::CMaterial::removeFromRootSceneNode(v5);
-  if ( __sync_fetch_and_add((volatile int32_t *)v5, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterial::Destroy(v5);
-    gll_operator_delete_arr((int)(uintptr_t)(v5));
-    opDelete(a1);
-  }
-  else
-  {
-LABEL_17:
-    opDelete(a1);
-  }
+  auto *self = static_cast<Trail *>(a1);
+  self->Trail::~Trail();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -11090,39 +10987,11 @@ uint32_t * sub_6347A0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_634800  (binary VA: 0x634800)
-// Original: sub_634800
+// Original: Trail::Trail()
 // ----------------------------------------------------------------------------
 int sub_634800(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B618);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 4) = 600;
-  *(uint32_t *)(a1 + 8) = 1103626240;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint8_t *)(a1 + 80) = -1;
-  *(uint8_t *)(a1 + 81) = -1;
-  *(uint8_t *)(a1 + 82) = -1;
-  *(uint8_t *)(a1 + 83) = -1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 84) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) Trail(); // G4_PTR32
   return a1;
 }
 

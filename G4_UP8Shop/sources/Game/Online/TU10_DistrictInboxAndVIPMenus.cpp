@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/Online/DialogAndGPSManagers.h"
 #include "Game/Online/FactionManager.h"
 #include "Game/Online/GameplaySingletonManagers.h"
@@ -56485,11 +56486,12 @@ void nullsub_246()
 
 // ----------------------------------------------------------------------------
 // Function: sub_7E4490  (binary VA: 0x7e4490)
-// Original: sub_7E4490
+// Original: ITimeBasedEventListener::~ITimeBasedEventListener()
 // ----------------------------------------------------------------------------
 uint32_t * sub_7E4490(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  auto *self = reinterpret_cast<ITimeBasedEventListener *>(a1);
+  self->ITimeBasedEventListener::~ITimeBasedEventListener();
   return a1;
 }
 
@@ -57606,11 +57608,12 @@ void sub_7E50D0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7E5100  (binary VA: 0x7e5100)
-// Original: sub_7E5100
+// Original: ITimeBasedEventListener::~ITimeBasedEventListener() [D0]
 // ----------------------------------------------------------------------------
 void sub_7E5100(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  auto *self = reinterpret_cast<ITimeBasedEventListener *>(a1);
+  self->ITimeBasedEventListener::~ITimeBasedEventListener();
   opDelete(a1);
 }
 

@@ -35035,13 +35035,13 @@ int sub_AF5600(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_AF5610  (binary VA: 0xaf5610)
-// Original: sub_AF5610
+// Original: TweakerRangeTypeBoolSaveable::~TweakerRangeTypeBoolSaveable()
 // ----------------------------------------------------------------------------
 int sub_AF5610(uint32_t *a1)
 {
-  a1[3] = ((uint32_t)(uintptr_t)&off_204A768);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0F0);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  auto *self = reinterpret_cast<TweakerRangeTypeBoolSaveable *>(a1);
+  self->TweakerRangeTypeBoolSaveable::~TweakerRangeTypeBoolSaveable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -35067,17 +35067,13 @@ int sub_AF56D0(int a1)
 // ============================================================================
 // Address:   0xaf56e0 (size: 96 bytes)
 // Symbol:    sub_AF56E0
-// Demangled: sub_AF56E0
+// Demangled: Trace::ScopeData::~ScopeData()
 // ============================================================================
 void ( **sub_AF56E0(uint32_t *a1))()
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069368);
-  a1[1] = ((uint32_t)(uintptr_t)&off_2069388);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 5);
-  a1[1] = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  auto *self = reinterpret_cast<Trace::ScopeData *>(a1);
+  self->Trace::ScopeData::~ScopeData();
+  return reinterpret_cast<void (**)()>(*reinterpret_cast<uintptr_t *>(static_cast<XmlMap *>(self)));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_AF5740  (binary VA: 0xaf5740)
@@ -39713,13 +39709,12 @@ int sub_AF9E60(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_AF9E70  (binary VA: 0xaf9e70)
-// Original: sub_AF9E70
+// Original: TweakerRangeTypeBoolSaveable::~TweakerRangeTypeBoolSaveable() [D0]
 // ----------------------------------------------------------------------------
 void sub_AF9E70(uint32_t *a1)
 {
-  a1[3] = ((uint32_t)(uintptr_t)&off_204A768);
-  *a1 = (uint32_t)(uintptr_t)(&off_206A0F0);
-  g4_std::string::Destroy(a1 + 1);
+  auto *self = reinterpret_cast<TweakerRangeTypeBoolSaveable *>(a1);
+  self->TweakerRangeTypeBoolSaveable::~TweakerRangeTypeBoolSaveable();
   opDelete(a1);
 }
 
@@ -39932,16 +39927,12 @@ int sub_AFA360(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_AFA370  (binary VA: 0xafa370)
-// Original: sub_AFA370
+// Original: Trace::ScopeData::~ScopeData() [D0]
 // ----------------------------------------------------------------------------
 void sub_AFA370(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2069368);
-  a1[1] = ((uint32_t)(uintptr_t)&off_2069388);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 5);
-  a1[1] = ((uint32_t)(uintptr_t)&off_204A768);
+  auto *self = reinterpret_cast<Trace::ScopeData *>(a1);
+  self->Trace::ScopeData::~ScopeData();
   opDelete(a1);
 }
 

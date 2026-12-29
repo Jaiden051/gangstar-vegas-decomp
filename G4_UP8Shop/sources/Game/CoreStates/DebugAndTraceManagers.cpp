@@ -4,31 +4,15 @@
 
 #include <new>
 
+extern "C" int32_t g4r_bc18b0(int32_t g4p_a1);
+extern "C" int32_t g4r_af4730(int32_t g4p_a1);
+
 namespace {
 
 template <typename Base>
 struct TailProbe : public Base {
     uint8_t m_probe;
 };
-
-// Local layout of temporary DebugSwitchData constructed in DebugSwitches::DebugSwitches()
-// to register its XmlMap reflection schema before discarding the temporary.
-struct DebugSwitchDataTemp {
-    uint32_t        m_primaryVptr;       // +0x00
-    uint32_t        m_xmlMapVptr;        // +0x04
-    bool            m_alwaysNeedSymbols; // +0x08
-    uint32_t        m_classNameHash;     // +0x0c
-    G4CowStringSlot m_name;              // +0x10
-    uint8_t         m_flag14;            // +0x14
-    uint8_t         m_flag15;            // +0x15
-    uint8_t         m_flag16;            // +0x16
-};
-
-static_assert(offsetof(DebugSwitchDataTemp, m_xmlMapVptr) == 0x04, "DebugSwitchDataTemp::m_xmlMapVptr");
-static_assert(offsetof(DebugSwitchDataTemp, m_name) == 0x10, "DebugSwitchDataTemp::m_name");
-static_assert(offsetof(DebugSwitchDataTemp, m_flag14) == 0x14, "DebugSwitchDataTemp::m_flag14");
-static_assert(offsetof(DebugSwitchDataTemp, m_flag15) == 0x15, "DebugSwitchDataTemp::m_flag15");
-static_assert(offsetof(DebugSwitchDataTemp, m_flag16) == 0x16, "DebugSwitchDataTemp::m_flag16");
 
 static void RegisterBoolXmlProperty(XmlMap *xmlMap, const char *propName, uint32_t fieldOffsetFromXmlMap)
 {
@@ -50,6 +34,61 @@ static void RegisterBoolXmlProperty(XmlMap *xmlMap, const char *propName, uint32
 }
 
 } // namespace
+
+// ============================================================================
+// DebugSwitches::SwitchData
+// ============================================================================
+
+void DebugSwitches::SwitchData::VerifyLayout()
+{
+    static_assert(sizeof(SwitchData) == 0x18, "DebugSwitches::SwitchData size mismatch");
+    static_assert(alignof(SwitchData) == 4, "DebugSwitches::SwitchData align mismatch");
+    static_assert(offsetof(SwitchData, m_name) == 0x10, "DebugSwitches::SwitchData::m_name");
+    static_assert(offsetof(SwitchData, m_isOn) == 0x14, "DebugSwitches::SwitchData::m_isOn");
+    static_assert(offsetof(SwitchData, m_isDevOnly) == 0x15, "DebugSwitches::SwitchData::m_isDevOnly");
+    static_assert(offsetof(SwitchData, m_flag16) == 0x16, "DebugSwitches::SwitchData::m_flag16");
+    static_assert(offsetof(TailProbe<SwitchData>, m_probe) == 0x17, "DebugSwitches::SwitchData dsize must be 23");
+}
+
+DebugSwitches::SwitchData::SwitchData()
+    : XmlMap("DebugSwitchData")
+    , m_name{nullptr}
+    , m_isOn(false)
+    , m_isDevOnly(true)
+    , m_flag16(false)
+{
+    uint32_t allocTag = 0;
+    g4_std::string::construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&m_name)), // G4_PTR32
+        reinterpret_cast<char *>(&unk_1B15112),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
+    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
+    SwitchData::DeclareProperties();
+}
+
+// Binary VA: 0xbc18b0 -> g4r_bc18b0
+const char *DebugSwitches::SwitchData::GetTweakerRangeName() const
+{
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(
+        static_cast<uint32_t>(g4r_bc18b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))))); // G4_PTR32
+}
+
+// Binary VA: 0xbc1b10 (D1) / 0xbcfd50 (D0); Thn4: 0xbc1b00 / 0xbcfd40
+DebugSwitches::SwitchData::~SwitchData()
+{
+    g4_std::string::Destroy(&m_name);
+}
+
+// Binary VA: 0xb6b600; Thn4: 0xb6b5f0
+void DebugSwitches::SwitchData::DeclareProperties()
+{
+    sub_B6B600(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+
+// Binary VA: 0xbc1870 (NOP); Thn4: 0xbc1860 (NOP)
+void DebugSwitches::SwitchData::PostLoadProperties()
+{
+}
 
 // ============================================================================
 // DebugSwitches
@@ -83,24 +122,8 @@ DebugSwitches::DebugSwitches()
     sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
     DebugSwitches::DeclareProperties();
 
-    DebugSwitchDataTemp tmp = {};
-    tmp.m_primaryVptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2063528)); // G4_PTR32
-    sub_A6A8F0(static_cast<int>(reinterpret_cast<uintptr_t>(&tmp.m_xmlMapVptr)), const_cast<char *>("DebugSwitchData")); // G4_PTR32
-    tmp.m_primaryVptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206ACE8)); // G4_PTR32
-    tmp.m_xmlMapVptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206AD08)); // G4_PTR32
-    uint32_t allocTag = 0;
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&tmp.m_name)), // G4_PTR32
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
-    tmp.m_flag14 = 0;
-    tmp.m_flag15 = 1;
-    tmp.m_flag16 = 0;
-    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(&tmp.m_xmlMapVptr)), 1); // G4_PTR32
-    sub_B6B600(static_cast<int>(reinterpret_cast<uintptr_t>(&tmp))); // G4_PTR32
-    tmp.m_primaryVptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206ACE8)); // G4_PTR32
-    tmp.m_xmlMapVptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206AD08)); // G4_PTR32
-    g4_std::string::Destroy(&tmp.m_name);
+    SwitchData tmp;
+    (void)tmp;
 }
 
 // Binary VA: 0xbbe680 (D1) / 0xbbe6f0 (D0); Thn8: 0xbbe670 / 0xbbe6e0
@@ -120,6 +143,61 @@ void DebugSwitches::DeclareProperties()
 // Binary VA: 0xbc18d0 (NOP); Thn8: 0xbc18c0 (NOP)
 void DebugSwitches::PostLoadProperties()
 {
+}
+
+// ============================================================================
+// Trace::ScopeData
+// ============================================================================
+
+void Trace::ScopeData::VerifyLayout()
+{
+    static_assert(sizeof(ScopeData) == 0x28, "Trace::ScopeData size mismatch");
+    static_assert(alignof(ScopeData) == 4, "Trace::ScopeData align mismatch");
+    static_assert(offsetof(ScopeData, m_field10) == 0x10, "Trace::ScopeData::m_field10");
+    static_assert(offsetof(ScopeData, m_scope) == 0x14, "Trace::ScopeData::m_scope");
+    static_assert(offsetof(ScopeData, m_isInConsole) == 0x18, "Trace::ScopeData::m_isInConsole");
+    static_assert(offsetof(ScopeData, m_isOnScreen) == 0x19, "Trace::ScopeData::m_isOnScreen");
+    static_assert(offsetof(ScopeData, m_dbgTabName) == 0x1c, "Trace::ScopeData::m_dbgTabName");
+    static_assert(offsetof(ScopeData, m_filename) == 0x20, "Trace::ScopeData::m_filename");
+    static_assert(offsetof(ScopeData, m_field24) == 0x24, "Trace::ScopeData::m_field24");
+}
+
+Trace::ScopeData::ScopeData()
+    : XmlMap("TraceScopeData")
+    , m_field10(0)
+    , m_scope{reinterpret_cast<char *>(&dword_213B814)}
+    , m_isInConsole(false)
+    , m_isOnScreen(false)
+    , m_dbgTabName{reinterpret_cast<char *>(&dword_213B814)}
+    , m_filename{reinterpret_cast<char *>(&dword_213B814)}
+    , m_field24(0)
+{
+}
+
+// Binary VA: 0xaf4730 -> g4r_af4730
+const char *Trace::ScopeData::GetTweakerRangeName() const
+{
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(
+        static_cast<uint32_t>(g4r_af4730(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))))); // G4_PTR32
+}
+
+// Binary VA: 0xa988b0; Thn4: 0xa988a0
+void Trace::ScopeData::DeclareProperties()
+{
+    sub_A988B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+
+// Binary VA: 0xaf4720 (NOP); Thn4: 0xaf4710 (NOP)
+void Trace::ScopeData::PostLoadProperties()
+{
+}
+
+// Binary VA: 0xaf56e0 (D1) / 0xafa370 (D0); Thn4: 0xaf56d0 / 0xafa360
+Trace::ScopeData::~ScopeData()
+{
+    g4_std::string::Destroy(&m_filename);
+    g4_std::string::Destroy(&m_dbgTabName);
+    g4_std::string::Destroy(&m_scope);
 }
 
 // ============================================================================

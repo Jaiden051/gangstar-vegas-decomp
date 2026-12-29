@@ -40023,15 +40023,13 @@ int sub_BC1B00(int a1)
 // ============================================================================
 // Address:   0xbc1b10 (size: 74 bytes)
 // Symbol:    sub_BC1B10
-// Demangled: sub_BC1B10
+// Demangled: DebugSwitches::SwitchData::~SwitchData()
 // ============================================================================
 void ( **sub_BC1B10(uint32_t *a1))()
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206ACE8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_206AD08);
-  g4_std::string::Destroy(a1 + 4);
-  a1[1] = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  auto *self = reinterpret_cast<DebugSwitches::SwitchData *>(a1);
+  self->DebugSwitches::SwitchData::~SwitchData();
+  return reinterpret_cast<void (**)()>(*reinterpret_cast<uintptr_t *>(static_cast<XmlMap *>(self)));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_BC1B60  (binary VA: 0xbc1b60)
@@ -48321,14 +48319,12 @@ int sub_BCFD40(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_BCFD50  (binary VA: 0xbcfd50)
-// Original: sub_BCFD50
+// Original: DebugSwitches::SwitchData::~SwitchData() [D0]
 // ----------------------------------------------------------------------------
 void sub_BCFD50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206ACE8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_206AD08);
-  g4_std::string::Destroy(a1 + 4);
-  a1[1] = ((uint32_t)(uintptr_t)&off_204A768);
+  auto *self = reinterpret_cast<DebugSwitches::SwitchData *>(a1);
+  self->DebugSwitches::SwitchData::~SwitchData();
   opDelete(a1);
 }
 

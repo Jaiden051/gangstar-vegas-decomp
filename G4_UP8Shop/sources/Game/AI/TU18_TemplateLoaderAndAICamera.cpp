@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
+#include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/XmlMap.h"
 #include "Game/Online/SystemSingletons.h"
@@ -5105,16 +5106,12 @@ void sub_A23AF0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A23B50  (binary VA: 0xa23b50)
-// Original: sub_A23B50
+// Original: ServerTimerNotifier::~ServerTimerNotifier()
 // ----------------------------------------------------------------------------
 void sub_A23B50(uint32_t *a1)
 {
-  void *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067C40);
-  v1 = (void *)a1[1];
-  if ( v1 != nullptr )
-    opDelete(v1);
+  auto *self = reinterpret_cast<ServerTimerNotifier *>(a1);
+  self->ServerTimerNotifier::~ServerTimerNotifier();
 }
 
 // ----------------------------------------------------------------------------
@@ -18564,13 +18561,12 @@ void sub_A38A60(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A38AC0  (binary VA: 0xa38ac0)
-// Original: sub_A38AC0
+// Original: ServerTimerNotifier::~ServerTimerNotifier() [D0]
 // ----------------------------------------------------------------------------
 void sub_A38AC0(void **a1)
 {
-  *a1 = &off_2067C40;
-  if ( a1[1] != nullptr )
-    opDelete(a1[1]);
+  auto *self = reinterpret_cast<ServerTimerNotifier *>(a1);
+  self->ServerTimerNotifier::~ServerTimerNotifier();
   opDelete(a1);
 }
 
@@ -20636,82 +20632,13 @@ int sub_A3C1E0(int a1)
 // ============================================================================
 // Address:   0xa3c1f0 (size: 528 bytes)
 // Symbol:    sub_A3C1F0
-// Demangled: sub_A3C1F0
+// Demangled: ServerTimer::~ServerTimer()
 // ============================================================================
 int (**sub_A3C1F0(unsigned int a1))(int)
 {
-  bool v1;
-  int *v2;
-  int *v3;
-  void *v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067C68);
-  v1 = byte_20D12E0 == 0;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_2067C7C);
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    byte_20D1304 = 0;
-    dword_20D1300 = (int)(uintptr_t)(&off_2067BE8);
-    byte_20D1311 = 0;
-    dword_20D1318 = 0;
-    dword_20D131C = 0;
-    dword_20D1328 = 0;
-    dword_20D1320 = (int)(uintptr_t)(&dword_20D1318);
-    dword_20D1324 = (int)(uintptr_t)(&dword_20D1318);
-    dword_20D1330 = 0;
-    dword_20D1334 = 0;
-    dword_20D1340 = 0;
-    dword_20D1338 = (int)(uintptr_t)(&dword_20D1330);
-    dword_20D133C = (int)(uintptr_t)(&dword_20D1330);
-    dword_20D1344 = time(nullptr);
-    dword_20D1348 = dword_20D1344;
-    dword_20D134C = 0;
-    dword_20D1350 = 0;
-    dword_20D1354 = 0;
-    dword_20D1358 = 0;
-    dword_20D135C = 0;
-    byte_20D1360 = 0;
-    byte_20D1310 = getDeviceRooted() != 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1318 - 6, &unk_20D1280);
-  }
-  if ( byte_20D1304 == 0 )
-  {
-    v2 = (int *)dword_20D131C;
-    if ( dword_20D131C != 0 )
-    {
-      v3 = (int *)(&dword_20D1318);
-      do
-      {
-        while ( a1 <= v2[4] )
-        {
-          v3 = v2;
-          v2 = (int *)v2[2];
-          if ( v2 == nullptr )
-            goto LABEL_8;
-        }
-        v2 = (int *)v2[3];
-      }
-      while ( v2 != nullptr );
-LABEL_8:
-      if ( v3 != (int *)(uintptr_t)(&dword_20D1318) && a1 >= v3[4] )
-      {
-        v5 = (void *)sub_1904AE0(v3, &dword_20D1318);
-        opDelete(v5);
-        --dword_20D1328;
-      }
-    }
-  }
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 28);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 24));
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2067C40);
-  if ( *(uint32_t *)(a1 + 12) != 0 )
-    opDelete(*(void **)(a1 + 12));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A410);
-  return (int (**)(int))(uintptr_t)(&off_205A410);
+  auto *self = reinterpret_cast<ServerTimer *>(static_cast<uintptr_t>(a1)); // G4_PTR32
+  self->ServerTimer::~ServerTimer();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_A3C400  (binary VA: 0xa3c400)
@@ -20988,81 +20915,12 @@ int sub_A3CC40(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A3CC50  (binary VA: 0xa3cc50)
-// Original: sub_A3CC50
+// Original: ServerTimer::~ServerTimer() [D0]
 // ----------------------------------------------------------------------------
 void sub_A3CC50(char *a1)
 {
-  bool v1;
-  int *v2;
-  int *v3;
-  void *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067C68);
-  v1 = byte_20D12E0 == 0;
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_2067C7C);
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    byte_20D1304 = 0;
-    dword_20D1300 = (int)(uintptr_t)(&off_2067BE8);
-    byte_20D1311 = 0;
-    dword_20D1318 = 0;
-    dword_20D131C = 0;
-    dword_20D1328 = 0;
-    dword_20D1320 = (int)(uintptr_t)(&dword_20D1318);
-    dword_20D1324 = (int)(uintptr_t)(&dword_20D1318);
-    dword_20D1330 = 0;
-    dword_20D1334 = 0;
-    dword_20D1340 = 0;
-    dword_20D1338 = (int)(uintptr_t)(&dword_20D1330);
-    dword_20D133C = (int)(uintptr_t)(&dword_20D1330);
-    dword_20D1344 = time(nullptr);
-    dword_20D1348 = dword_20D1344;
-    dword_20D134C = 0;
-    dword_20D1350 = 0;
-    dword_20D1354 = 0;
-    dword_20D1358 = 0;
-    dword_20D135C = 0;
-    byte_20D1360 = 0;
-    byte_20D1310 = getDeviceRooted() != 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1318 - 6, &unk_20D1280);
-  }
-  if ( byte_20D1304 == 0 )
-  {
-    v2 = (int *)dword_20D131C;
-    if ( dword_20D131C != 0 )
-    {
-      v3 = (int *)(&dword_20D1318);
-      do
-      {
-        while ( (unsigned int)(uintptr_t)(a1) <= v2[4] )
-        {
-          v3 = v2;
-          v2 = (int *)v2[2];
-          if ( v2 == nullptr )
-            goto LABEL_8;
-        }
-        v2 = (int *)v2[3];
-      }
-      while ( v2 != nullptr );
-LABEL_8:
-      if ( v3 != (int *)(uintptr_t)(&dword_20D1318) && (unsigned int)(uintptr_t)(a1) >= v3[4] )
-      {
-        v4 = (void *)sub_1904AE0(v3, &dword_20D1318);
-        opDelete(v4);
-        --dword_20D1328;
-      }
-    }
-  }
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 28);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 24));
-  *((uint32_t *)a1 + 2) = (uint32_t)(uintptr_t)(&off_2067C40);
-  if ( *((uint32_t *)a1 + 3) != 0 )
-    opDelete(*((void **)a1 + 3));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  auto *self = reinterpret_cast<ServerTimer *>(a1);
+  self->ServerTimer::~ServerTimer();
   opDelete(a1);
 }
 
@@ -26134,14 +25992,11 @@ void sub_A453F0(void **a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A45420  (binary VA: 0xa45420)
-// Original: sub_A45420
+// Original: ServerTimerNotifier::ServerTimerNotifier()
 // ----------------------------------------------------------------------------
 uint32_t * sub_A45420(uint32_t *a1)
 {
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2067C40);
-  a1[2] = 0;
-  a1[3] = 0;
+  new (a1) ServerTimerNotifier();
   return a1;
 }
 
@@ -47678,11 +47533,14 @@ LABEL_19:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_A77410  (binary VA: 0xa77410)
-// Original: sub_A77410
+// Helper: g4_ServerTimer_InitOwnFields (for 0xa77410)
 // ----------------------------------------------------------------------------
-int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, char *a4)
+void g4_ServerTimer_InitOwnFields(ServerTimer *self, bool registerNow, bool flag49, const char *name)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(self);
+  char a2 = registerNow ? 1 : 0;
+  uint8_t a3 = flag49 ? 1u : 0u;
+  char *a4 = const_cast<char *>(name);
   uint32_t *v4;
   char *v5;
   char v6;
@@ -47729,13 +47587,6 @@ int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, char *a4)
   v5 = a4;
   v17 = a3;
   v6 = a2;
-  *a1 = (uint32_t)(uintptr_t)(&off_2067C68);
-  v4[2] = ((uint32_t)(uintptr_t)&off_2067C7C);
-  *((uint8_t *)v4 + 4) = 0;
-  *((uint8_t *)v4 + 5) = 1;
-  v4[3] = 0;
-  v4[4] = 0;
-  v4[5] = 0;
   v13 = v6;
   glf::Mutex::Construct(v4 + 6, 1);
   v4[7] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -47755,43 +47606,15 @@ int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, char *a4)
   *((uint8_t *)v4 + 73) = (uint8_t)v17;
   *((uint8_t *)v4 + 74) = 0;
   if ( v13 == 0 )
-    return result;
+    return;
   v15 = v4;
-  if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    dword_20D1320 = (int)(uintptr_t)(&dword_20D1318);
-    dword_20D1324 = (int)(uintptr_t)(&dword_20D1318);
-    dword_20D1300 = (int)(uintptr_t)(&off_2067BE8);
-    byte_20D1304 = 0;
-    byte_20D1311 = 0;
-    dword_20D1318 = 0;
-    dword_20D131C = 0;
-    dword_20D1328 = 0;
-    dword_20D1330 = 0;
-    dword_20D1334 = 0;
-    dword_20D1340 = 0;
-    dword_20D1338 = (int)(uintptr_t)(&dword_20D1330);
-    dword_20D133C = (int)(uintptr_t)(&dword_20D1330);
-    dword_20D1344 = time(nullptr);
-    dword_20D1348 = dword_20D1344;
-    dword_20D134C = 0;
-    dword_20D1350 = 0;
-    dword_20D1354 = 0;
-    dword_20D1358 = 0;
-    dword_20D135C = 0;
-    byte_20D1360 = 0;
-    byte_20D1310 = getDeviceRooted() != 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_A731A0), &dword_20D1318 - 6, &unk_20D1280);
-  }
-  result = (int *)(&dword_20D1300);
-  if ( byte_20D1304 != 0 )
-    result = nullptr;
+  TimeBasedManager *tbm = TimeBasedManager::GetInstance();
+  result = reinterpret_cast<int *>(tbm);
   v8 = *((uint8_t *)v4 + 4) == 0;
   v18 = result;
   *(uint32_t *)&v20[1] = (uint32_t)(uintptr_t)(v4);
   if ( !v8 )
-    return result;
+    return;
   v9 = (int *)result[7];
   v14 = result + 6;
   if ( v9 == nullptr )
@@ -47844,7 +47667,17 @@ LABEL_18:
   }
   *((uint8_t *)v15 + 4) = 1;
   *((uint8_t *)v15 + 5) = 0;
-  return result;
+  (void)result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_A77410  (binary VA: 0xa77410)
+// Original: ServerTimer::ServerTimer(bool, bool, const char *) [g4sym_a77410]
+// ----------------------------------------------------------------------------
+int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, char *a4)
+{
+  new (a1) ServerTimer(a2 != 0, a3 != 0, a4);
+  return reinterpret_cast<int *>(static_cast<uintptr_t>(a3));
 }
 
 // ----------------------------------------------------------------------------
