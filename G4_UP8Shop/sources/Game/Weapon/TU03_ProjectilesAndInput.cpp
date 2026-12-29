@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
+#include "Game/Audio/SoundEmitter.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
@@ -573,34 +574,31 @@ int sub_5A7DF0(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7E40  (binary VA: 0x5a7e40)
-// Original: sub_5A7E40
+// Original: SoundEmitter::PostLoadProperties()
 // ----------------------------------------------------------------------------
 int sub_5A7E40(int a1)
 {
-  G4_VCALL<void>(a1, 112);
-  return G4_VCALL<int>(a1, 116);
+  reinterpret_cast<SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7E60  (binary VA: 0x5a7e60)
-// Original: sub_5A7E60
+// Original: SoundEmitter::Reset()
 // ----------------------------------------------------------------------------
 int sub_5A7E60(int a1)
 {
-  return G4_VCALL<int>(a1, 88);
+  reinterpret_cast<SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::Reset();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7E80  (binary VA: 0x5a7e80)
-// Original: sub_5A7E80
+// Original: SoundEmitter::SetMinMaxDistance()
 // ----------------------------------------------------------------------------
 float * sub_5A7E80(float *a1)
 {
-  float v2; // xmm1_4
-
-  v2 = a1[23];
-  a1[31] = v2;
-  a1[30] = (float)(1.0 - a1[22]) * v2;
+  reinterpret_cast<SoundEmitter *>(a1)->SoundEmitter::SetMinMaxDistance();
   return a1;
 }
 
@@ -615,15 +613,12 @@ int sub_5A7EB0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7EC0  (binary VA: 0x5a7ec0)
-// Original: sub_5A7EC0
+// Original: SplineSoundEmitter::Reset()
 // ----------------------------------------------------------------------------
 int sub_5A7EC0(uint32_t *a1)
 {
-  int result;
-
-  result = G4_VCALL<int>(a1, 28);
-  a1[8] = -1;
-  return result;
+  reinterpret_cast<SplineSoundEmitter *>(a1)->SplineSoundEmitter::Reset();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -637,19 +632,12 @@ int sub_5A7EE0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7EF0  (binary VA: 0x5a7ef0)
-// Original: sub_5A7EF0
+// Original: VoxAmbienceZone::PostLoadProperties()
 // ----------------------------------------------------------------------------
 int sub_5A7EF0(uint32_t *a1)
 {
-  char *v1;
-  int result;
-
-  v1 = (char *)a1 + *(uint32_t *)(*a1 - 12);
-  G4_VCALL<void>(v1, 112);
-  G4_VCALL<void>(v1, 116);
-  result = *(uint32_t *)(*a1 - 12);
-  *((uint8_t *)a1 + result + 84) = 1;
-  return result;
+  reinterpret_cast<VoxAmbienceZone *>(a1)->VoxAmbienceZone::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -663,16 +651,13 @@ int sub_5A7F30(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7F40  (binary VA: 0x5a7f40)
-// Original: sub_5A7F40
+// Original: VoxAmbienceZone::SetMinMaxDistance()
 // ----------------------------------------------------------------------------
 char * sub_5A7F40(uint32_t *a1)
 {
-  char *result;
-
-  *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 120) = *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 92);
-  result = (char *)a1 + *(uint32_t *)(*a1 - 12);
-  *((uint32_t *)result + 31) = *((uint32_t *)result + 23);
-  return result;
+  auto *self = reinterpret_cast<VoxAmbienceZone *>(a1);
+  self->VoxAmbienceZone::SetMinMaxDistance();
+  return reinterpret_cast<char *>(static_cast<SoundEmitter *>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -1208,18 +1193,12 @@ int sub_5A8A20(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8A30  (binary VA: 0x5a8a30)
-// Original: sub_5A8A30
+// Original: SoundEmitter::~SoundEmitter() [D1]
 // ----------------------------------------------------------------------------
 int sub_5A8A30(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2049BA8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2049C28);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 34));
-  g4_std::string::Destroy(a1 + 27);
-  g4_std::string::Destroy(a1 + 26);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  return sub_71C220(a1);
+  reinterpret_cast<SoundEmitter *>(a1)->SoundEmitter::~SoundEmitter();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3491,18 +3470,12 @@ uint32_t * sub_5AC2E0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5AC3F0  (binary VA: 0x5ac3f0)
-// Original: sub_5AC3F0
+// Original: SoundEmitter::GetDistanceFromPoint(const G4Vec3f &)
 // ----------------------------------------------------------------------------
 long double sub_5AC3F0(float *a1, float *a2)
 {
-  float v2; // xmm0_4
-
-  v2 = fsqrt(
-         (float)((float)((float)(a1[18] - a2[1]) * (float)(a1[18] - a2[1]))
-               + (float)((float)(a1[17] - *a2) * (float)(a1[17] - *a2)))
-       + (float)((float)(a1[19] - a2[2]) * (float)(a1[19] - a2[2])));
-  a1[32] = v2;
-  return v2;
+  return reinterpret_cast<SoundEmitter *>(a1)->SoundEmitter::GetDistanceFromPoint(
+      *reinterpret_cast<const G4Vec3f *>(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -3733,22 +3706,12 @@ int sub_5ACE10(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5ACE20  (binary VA: 0x5ace20)
-// Original: sub_5ACE20
+// Original: VoxAmbienceZone::~VoxAmbienceZone() [D1]
 // ----------------------------------------------------------------------------
 int sub_5ACE20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049DAC);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2049E50);
-  a1[6] = (uint32_t)(uintptr_t)(&off_2049ED0);
-  g4_std::string::Destroy(a1 + 1);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2049BA8);
-  a1[6] = ((uint32_t)(uintptr_t)&off_2049C28);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 37));
-  g4_std::string::Destroy(a1 + 30);
-  g4_std::string::Destroy(a1 + 29);
-  g4_std::string::Destroy(a1 + 19);
-  g4_std::string::Destroy(a1 + 18);
-  return sub_71C220(a1 + 3);
+  reinterpret_cast<VoxAmbienceZone *>(a1)->VoxAmbienceZone::~VoxAmbienceZone();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3771,23 +3734,13 @@ int sub_5ACEF0(char *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5ACF00  (binary VA: 0x5acf00)
-// Original: sub_5ACF00
+// Original: VoxAmbienceZone::~VoxAmbienceZone() [D0]
 // ----------------------------------------------------------------------------
 void sub_5ACF00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049DAC);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2049E50);
-  a1[6] = (uint32_t)(uintptr_t)(&off_2049ED0);
-  g4_std::string::Destroy(a1 + 1);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2049BA8);
-  a1[6] = ((uint32_t)(uintptr_t)&off_2049C28);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 37));
-  g4_std::string::Destroy(a1 + 30);
-  g4_std::string::Destroy(a1 + 29);
-  g4_std::string::Destroy(a1 + 19);
-  g4_std::string::Destroy(a1 + 18);
-  sub_71C220(a1 + 3);
-  opDelete(a1);
+  auto *self = reinterpret_cast<VoxAmbienceZone *>(a1);
+  self->VoxAmbienceZone::~VoxAmbienceZone();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3801,19 +3754,13 @@ int sub_5ACFB0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5ACFC0  (binary VA: 0x5acfc0)
-// Original: sub_5ACFC0
+// Original: SoundEmitter::~SoundEmitter() [D0]
 // ----------------------------------------------------------------------------
 void sub_5ACFC0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2049BA8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2049C28);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 34));
-  g4_std::string::Destroy(a1 + 27);
-  g4_std::string::Destroy(a1 + 26);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  sub_71C220(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SoundEmitter *>(a1);
+  self->SoundEmitter::~SoundEmitter();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -3836,33 +3783,12 @@ int sub_5AD060(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5AD070  (binary VA: 0x5ad070)
-// Original: sub_5AD070
+// Original: SplineSoundEmitter::~SplineSoundEmitter() [D1]
 // ----------------------------------------------------------------------------
 int sub_5AD070(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2049C4C);
-  a1[18] = (uint32_t)(uintptr_t)(&off_2049D70);
-  v1 = a1[5];
-  a1[15] = ((uint32_t)(uintptr_t)&off_2049CF0);
-  a1[6] = v1;
-  g4_std::string::Destroy(a1 + 13);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 11);
-  if ( a1[5] != 0 )
-    sub_4EB870(a1[5]);
-  if ( a1[2] != 0 )
-    sub_4EB870(a1[2]);
-  g4_std::string::Destroy(a1 + 1);
-  a1[15] = ((uint32_t)(uintptr_t)&off_2049BA8);
-  a1[18] = ((uint32_t)(uintptr_t)&off_2049C28);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 49));
-  g4_std::string::Destroy(a1 + 42);
-  g4_std::string::Destroy(a1 + 41);
-  g4_std::string::Destroy(a1 + 31);
-  g4_std::string::Destroy(a1 + 30);
-  return sub_71C220(a1 + 15);
+  reinterpret_cast<SplineSoundEmitter *>(a1)->SplineSoundEmitter::~SplineSoundEmitter();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4440,34 +4366,13 @@ int sub_5ADBF0(char *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5ADC00  (binary VA: 0x5adc00)
-// Original: sub_5ADC00
+// Original: SplineSoundEmitter::~SplineSoundEmitter() [D0]
 // ----------------------------------------------------------------------------
 void sub_5ADC00(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2049C4C);
-  a1[18] = (uint32_t)(uintptr_t)(&off_2049D70);
-  v1 = a1[5];
-  a1[15] = ((uint32_t)(uintptr_t)&off_2049CF0);
-  a1[6] = v1;
-  g4_std::string::Destroy(a1 + 13);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 11);
-  if ( a1[5] != 0 )
-    sub_4EB870(a1[5]);
-  if ( a1[2] != 0 )
-    sub_4EB870(a1[2]);
-  g4_std::string::Destroy(a1 + 1);
-  a1[15] = ((uint32_t)(uintptr_t)&off_2049BA8);
-  a1[18] = ((uint32_t)(uintptr_t)&off_2049C28);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 49));
-  g4_std::string::Destroy(a1 + 42);
-  g4_std::string::Destroy(a1 + 41);
-  g4_std::string::Destroy(a1 + 31);
-  g4_std::string::Destroy(a1 + 30);
-  sub_71C220(a1 + 15);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SplineSoundEmitter *>(a1);
+  self->SplineSoundEmitter::~SplineSoundEmitter();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13891,45 +13796,12 @@ int sub_5BC030(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5BC060  (binary VA: 0x5bc060)
-// Original: sub_5BC060
+// Original: SoundEmitter::SoundEmitter(const char *)
 // ----------------------------------------------------------------------------
 int sub_5BC060(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v5[3];
-
-  sub_734B50(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2049BA8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049C28);
-  g4_std::string::construct_from_cstr(a1 + 60, (char *)&unk_1B15112, (int)(uintptr_t)(v5));
-  g4_std::string::construct_from_cstr(a1 + 64, (char *)&unk_1B15112, (int)(uintptr_t)(v5) + 1);
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint8_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 96) = -1;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 128) = 2139095039;
-  *(uint8_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 140) = -1;
-  v2 = dword_20D56A8;
-  *(uint32_t *)(a1 + 144) = -1;
-  *(uint32_t *)(a1 + 68) = v2;
-  v3 = dword_20D56B0;
-  *(uint32_t *)(a1 + 72) = dword_20D56AC;
-  *(uint32_t *)(a1 + 76) = v3;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 104) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 108) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 136) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 1065353216;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SoundEmitter(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return 0;
 }
 
@@ -14058,61 +13930,12 @@ int * sub_5BC3D0(int *a1, int *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5BC460  (binary VA: 0x5bc460)
-// Original: sub_5BC460
+// Original: SplineSoundEmitter::SplineSoundEmitter(const char *)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5BC460(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v5[3];
-
-  sub_734B50(a1 + 60, a2);
-  *(uint32_t *)(a1 + 60) = ((uint32_t)(uintptr_t)&off_2049BA8);
-  *(uint32_t *)(a1 + 72) = ((uint32_t)(uintptr_t)&off_2049C28);
-  g4_std::string::construct_from_cstr(a1 + 120, (char *)&unk_1B15112, (int)(uintptr_t)(v5));
-  g4_std::string::construct_from_cstr(a1 + 124, (char *)&unk_1B15112, (int)(uintptr_t)(v5) + 1);
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint8_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 156) = -1;
-  *(uint32_t *)(a1 + 160) = -1;
-  *(uint32_t *)(a1 + 188) = 2139095039;
-  *(uint8_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 200) = -1;
-  v2 = dword_20D56A8;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 128) = v2;
-  *(uint32_t *)(a1 + 132) = dword_20D56AC;
-  v3 = dword_20D56B0;
-  *(uint32_t *)(a1 + 196) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 136) = v3;
-  *(uint32_t *)(a1 + 232) = 0;
-  *(uint32_t *)(a1 + 236) = 0;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049C4C);
-  *(uint32_t *)(a1 + 164) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 168) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint32_t *)(a1 + 228) = 0;
-  *(uint32_t *)(a1 + 244) = 1065353216;
-  *(uint32_t *)(a1 + 60) = ((uint32_t)(uintptr_t)&off_2049CF0);
-  *(uint32_t *)(a1 + 72) = (uint32_t)(uintptr_t)(&off_2049D70);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = -1;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 52) = (uint32_t)(uintptr_t)(&dword_213B814);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SplineSoundEmitter(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return &dword_213B814;
 }
 
@@ -14157,49 +13980,12 @@ int * sub_5BC6C0(int *a1, int *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5BC710  (binary VA: 0x5bc710)
-// Original: sub_5BC710
+// Original: VoxAmbienceZone::VoxAmbienceZone(const char *)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5BC710(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v5[3];
-
-  sub_734B50(a1 + 12, a2);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049BA8);
-  *(uint32_t *)(a1 + 24) = ((uint32_t)(uintptr_t)&off_2049C28);
-  g4_std::string::construct_from_cstr(a1 + 72, (char *)&unk_1B15112, (int)(uintptr_t)(v5));
-  g4_std::string::construct_from_cstr(a1 + 76, (char *)&unk_1B15112, (int)(uintptr_t)(v5) + 1);
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 112) = -1;
-  *(uint32_t *)(a1 + 140) = 2139095039;
-  *(uint8_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 152) = -1;
-  v2 = dword_20D56A8;
-  *(uint32_t *)(a1 + 156) = -1;
-  *(uint32_t *)(a1 + 80) = v2;
-  *(uint32_t *)(a1 + 84) = dword_20D56AC;
-  v3 = dword_20D56B0;
-  *(uint32_t *)(a1 + 148) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 88) = v3;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049DAC);
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 120) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 196) = 1065353216;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049E50);
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&off_2049ED0);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) VoxAmbienceZone(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return &dword_213B814;
 }
 
@@ -28065,16 +27851,16 @@ int sub_5E68B0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E68C0  (binary VA: 0x5e68c0)
-// Original: sub_5E68C0
+// Original: SoundEmitter::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_5E68C0()
 {
-  return (int *)(&dword_20D42F0);
+  return reinterpret_cast<int *>(const_cast<void *>(SoundEmitter::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E68E0  (binary VA: 0x5e68e0)
-// Original: sub_5E68E0
+// Original: SoundEmitter::getFrameActions() const
 // ----------------------------------------------------------------------------
 int sub_5E68E0()
 {
@@ -28083,62 +27869,62 @@ int sub_5E68E0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E68F0  (binary VA: 0x5e68f0)
-// Original: sub_5E68F0
+// Original: SoundEmitter::GetPosition() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E68F0(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[17];
-  a1[1] = a2[18];
-  a1[2] = a2[19];
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const SoundEmitter *>(a2)->SoundEmitter::GetPosition();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6910  (binary VA: 0x5e6910)
-// Original: sub_5E6910
+// Original: SoundEmitter::GetRotation() const
 // ----------------------------------------------------------------------------
 int sub_5E6910(int a1)
 {
-  return a1 + 172;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetRotation())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6920  (binary VA: 0x5e6920)
-// Original: sub_5E6920
+// Original: SoundEmitter::GetPosition(const G4Vec3f &) const
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6920(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[17];
-  a1[1] = a2[18];
-  a1[2] = a2[19];
+  static const G4Vec3f kZero{};
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const SoundEmitter *>(a2)->SoundEmitter::GetPosition(kZero);
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6940  (binary VA: 0x5e6940)
-// Original: sub_5E6940
+// Original: SoundEmitter::GetMaxDistance() const
 // ----------------------------------------------------------------------------
 long double sub_5E6940(int a1)
 {
-  return *(float *)(a1 + 124);
+  return reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetMaxDistance();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6950  (binary VA: 0x5e6950)
-// Original: sub_5E6950
+// Original: SoundEmitter::GetMinDistance() const
 // ----------------------------------------------------------------------------
 long double sub_5E6950(int a1)
 {
-  return *(float *)(a1 + 120);
+  return reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetMinDistance();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6960  (binary VA: 0x5e6960)
-// Original: sub_5E6960
+// Original: SoundEmitter::GetDistance() const
 // ----------------------------------------------------------------------------
 long double sub_5E6960(int a1)
 {
-  return *(float *)(a1 + 128);
+  return reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetDistance();
 }
 
 // ----------------------------------------------------------------------------
@@ -28152,29 +27938,31 @@ void nullsub_66()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6980  (binary VA: 0x5e6980)
-// Original: sub_5E6980
+// Original: SoundEmitter::IsLoaded() const
 // ----------------------------------------------------------------------------
 int sub_5E6980(int a1)
 {
-  return *(uint8_t *)(a1 + 132);
+  return reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::IsLoaded() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6990  (binary VA: 0x5e6990)
-// Original: sub_5E6990
+// Original: SoundEmitter::GetSoundName() const
 // ----------------------------------------------------------------------------
 int sub_5E6990(int a1)
 {
-  return *(uint32_t *)(a1 + 60);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetSoundName())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E69A0  (binary VA: 0x5e69a0)
-// Original: sub_5E69A0
+// Original: SoundEmitter::GetSoundLabel() const
 // ----------------------------------------------------------------------------
 int sub_5E69A0(int a1)
 {
-  return *(uint32_t *)(a1 + 64);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetSoundLabel())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -28188,11 +27976,11 @@ int sub_5E69B0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E69C0  (binary VA: 0x5e69c0)
-// Original: sub_5E69C0
+// Original: SplineSoundEmitter::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_5E69C0()
 {
-  return (int *)(&dword_20D42E4);
+  return reinterpret_cast<int *>(const_cast<void *>(SplineSoundEmitter::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -28206,11 +27994,11 @@ int sub_5E69E0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E69F0  (binary VA: 0x5e69f0)
-// Original: sub_5E69F0
+// Original: VoxAmbienceZone::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_5E69F0()
 {
-  return (int *)(&dword_20D42D8);
+  return reinterpret_cast<int *>(const_cast<void *>(VoxAmbienceZone::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -28224,18 +28012,12 @@ int sub_5E6A10(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6A20  (binary VA: 0x5e6a20)
-// Original: sub_5E6A20
+// Original: VoxAmbienceZone::GetEmitter() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6A20(uint32_t *a1)
 {
-  a1[1] = -1;
-  a1[2] = -1;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  *a1 = ((uint32_t)(uintptr_t)&off_208D8A8);
+  *reinterpret_cast<G4VoxEmitterHandleFull *>(a1) =
+      static_cast<const VoxAmbienceZone *>(nullptr)->VoxAmbienceZone::GetEmitter();
   return a1;
 }
 
@@ -30122,11 +29904,12 @@ LABEL_6:
 }
 // ----------------------------------------------------------------------------
 // Function: sub_5E89E0  (binary VA: 0x5e89e0)
-// Original: sub_5E89E0
+// Original: SoundEmitter::GetEmitter() const
 // ----------------------------------------------------------------------------
 vox::EmitterHandle::Self * sub_5E89E0(vox::EmitterHandle::Self *a1, int a2)
 {
-  vox::EmitterHandle::Construct(a1, (const vox::EmitterHandle::Self *)(a2 + 136));
+  *reinterpret_cast<G4VoxEmitterHandleFull *>(a1) =
+      reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a2))->SoundEmitter::GetEmitter();
   return a1;
 }
 
@@ -36010,40 +35793,7 @@ int sub_5F1360(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 != nullptr )
   {
     v4 = sub_4EBBF0(0xC8u, 1);
-    sub_734B50(v4 + 12, "VoxAmbienceZone");
-    *(uint32_t *)(v4 + 12) = ((uint32_t)(uintptr_t)&off_2049BA8);
-    *(uint32_t *)(v4 + 24) = ((uint32_t)(uintptr_t)&off_2049C28);
-    g4_std::string::construct_from_cstr(v4 + 72, (char *)&unk_1B15112, (int)(uintptr_t)(&v8));
-    g4_std::string::construct_from_cstr(v4 + 76, (char *)&unk_1B15112, (int)(uintptr_t)(&v8) + 1);
-    *(uint32_t *)(v4 + 92) = 0;
-    *(uint8_t *)(v4 + 96) = 0;
-    *(uint32_t *)(v4 + 108) = -1;
-    *(uint32_t *)(v4 + 112) = -1;
-    *(uint32_t *)(v4 + 140) = 2139095039;
-    *(uint8_t *)(v4 + 144) = 0;
-    *(uint32_t *)(v4 + 152) = -1;
-    v5 = dword_20D56A8;
-    *(uint32_t *)(v4 + 156) = -1;
-    *(uint32_t *)(v4 + 80) = v5;
-    *(uint32_t *)(v4 + 84) = dword_20D56AC;
-    *(uint32_t *)(v4 + 88) = dword_20D56B0;
-    *(uint32_t *)(v4 + 148) = ((uint32_t)(uintptr_t)&off_208D8A8);
-    *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_2049DAC);
-    *(uint32_t *)(v4 + 116) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 120) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 12) = ((uint32_t)(uintptr_t)&off_2049E50);
-    *(uint32_t *)(v4 + 24) = (uint32_t)(uintptr_t)(&off_2049ED0);
-    *(uint32_t *)(v4 + 160) = 0;
-    *(uint32_t *)(v4 + 164) = 0;
-    *(uint32_t *)(v4 + 168) = 0;
-    *(uint32_t *)(v4 + 172) = 0;
-    *(uint32_t *)(v4 + 176) = 0;
-    *(uint32_t *)(v4 + 180) = 0;
-    *(uint32_t *)(v4 + 184) = 0;
-    *(uint32_t *)(v4 + 188) = 0;
-    *(uint32_t *)(v4 + 192) = 0;
-    *(uint32_t *)(v4 + 196) = 1065353216;
-    *(uint32_t *)(v4 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) VoxAmbienceZone("VoxAmbienceZone");
     v6 = sub_5EE7E0(v4 + 12);
     if ( v6 != 0 )
     {
@@ -36118,37 +35868,7 @@ int sub_5F1640(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0xBCu, 1);
-  sub_734B50(v4, "SoundEmitter");
-  *(uint32_t *)v4 = ((uint32_t)(uintptr_t)&off_2049BA8);
-  *(uint32_t *)(v4 + 12) = ((uint32_t)(uintptr_t)&off_2049C28);
-  g4_std::string::construct_from_cstr(v4 + 60, (char *)&unk_1B15112, (int)(uintptr_t)(&v10));
-  g4_std::string::construct_from_cstr(v4 + 64, (char *)&unk_1B15112, (int)(uintptr_t)(&v10) + 1);
-  *(uint32_t *)(v4 + 80) = 0;
-  *(uint8_t *)(v4 + 84) = 0;
-  *(uint32_t *)(v4 + 96) = -1;
-  *(uint32_t *)(v4 + 100) = -1;
-  *(uint32_t *)(v4 + 128) = 2139095039;
-  *(uint8_t *)(v4 + 132) = 0;
-  *(uint32_t *)(v4 + 140) = -1;
-  v5 = dword_20D56A8;
-  *(uint32_t *)(v4 + 144) = -1;
-  *(uint32_t *)(v4 + 68) = v5;
-  v6 = dword_20D56B0;
-  *(uint32_t *)(v4 + 72) = dword_20D56AC;
-  *(uint32_t *)(v4 + 76) = v6;
-  *(uint32_t *)(v4 + 148) = 0;
-  *(uint32_t *)(v4 + 104) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v4 + 108) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v4 + 152) = 0;
-  *(uint32_t *)(v4 + 156) = 0;
-  *(uint32_t *)(v4 + 160) = 0;
-  *(uint32_t *)(v4 + 164) = 0;
-  *(uint32_t *)(v4 + 136) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(v4 + 168) = 0;
-  *(uint32_t *)(v4 + 172) = 0;
-  *(uint32_t *)(v4 + 176) = 0;
-  *(uint32_t *)(v4 + 180) = 0;
-  *(uint32_t *)(v4 + 184) = 1065353216;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) SoundEmitter("SoundEmitter");
   v9 = sub_5EE7E0(v4);
   if ( v9 != 0 )
   {
@@ -36215,52 +35935,7 @@ int sub_5F18D0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 != nullptr )
   {
     v4 = sub_4EBBF0(0xF8u, 1);
-    sub_734B50(v4 + 60, "SplineSoundEmitter");
-    *(uint32_t *)(v4 + 60) = ((uint32_t)(uintptr_t)&off_2049BA8);
-    *(uint32_t *)(v4 + 72) = ((uint32_t)(uintptr_t)&off_2049C28);
-    g4_std::string::construct_from_cstr(v4 + 120, (char *)&unk_1B15112, (int)(uintptr_t)(&v8));
-    g4_std::string::construct_from_cstr(v4 + 124, (char *)&unk_1B15112, (int)(uintptr_t)(&v8) + 1);
-    *(uint32_t *)(v4 + 140) = 0;
-    *(uint8_t *)(v4 + 144) = 0;
-    *(uint32_t *)(v4 + 156) = -1;
-    *(uint32_t *)(v4 + 160) = -1;
-    *(uint32_t *)(v4 + 188) = 2139095039;
-    *(uint8_t *)(v4 + 192) = 0;
-    *(uint32_t *)(v4 + 200) = -1;
-    v5 = dword_20D56A8;
-    *(uint32_t *)(v4 + 204) = -1;
-    *(uint32_t *)(v4 + 128) = v5;
-    *(uint32_t *)(v4 + 132) = dword_20D56AC;
-    *(uint32_t *)(v4 + 136) = dword_20D56B0;
-    *(uint32_t *)(v4 + 196) = ((uint32_t)(uintptr_t)&off_208D8A8);
-    *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_2049C4C);
-    *(uint32_t *)(v4 + 164) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 168) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 60) = ((uint32_t)(uintptr_t)&off_2049CF0);
-    *(uint32_t *)(v4 + 72) = (uint32_t)(uintptr_t)(&off_2049D70);
-    *(uint32_t *)(v4 + 208) = 0;
-    *(uint32_t *)(v4 + 212) = 0;
-    *(uint32_t *)(v4 + 216) = 0;
-    *(uint32_t *)(v4 + 220) = 0;
-    *(uint32_t *)(v4 + 224) = 0;
-    *(uint32_t *)(v4 + 228) = 0;
-    *(uint32_t *)(v4 + 232) = 0;
-    *(uint32_t *)(v4 + 236) = 0;
-    *(uint32_t *)(v4 + 240) = 0;
-    *(uint32_t *)(v4 + 244) = 1065353216;
-    *(uint32_t *)(v4 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 8) = 0;
-    *(uint32_t *)(v4 + 12) = 0;
-    *(uint32_t *)(v4 + 16) = 0;
-    *(uint32_t *)(v4 + 20) = 0;
-    *(uint32_t *)(v4 + 24) = 0;
-    *(uint32_t *)(v4 + 28) = 0;
-    *(uint32_t *)(v4 + 32) = -1;
-    *(uint32_t *)(v4 + 36) = -1;
-    *(uint32_t *)(v4 + 40) = 0;
-    *(uint32_t *)(v4 + 44) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)(v4 + 52) = (uint32_t)(uintptr_t)(&dword_213B814);
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) SplineSoundEmitter("SplineSoundEmitter");
     v6 = sub_5EE7E0(v4 + 60);
     if ( v6 != 0 )
     {
