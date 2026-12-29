@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Navigation/NavMeshManager.h"
 #include "Game/Navigation/NavMeshAndPathFinding.h"

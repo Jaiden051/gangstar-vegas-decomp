@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
 #include "Game/Character/CharacterAnimAndSpawnTasks.h"

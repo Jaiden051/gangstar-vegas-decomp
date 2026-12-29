@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameHUDGenericText.h"
 extern "C" void g4r_c55920(void);

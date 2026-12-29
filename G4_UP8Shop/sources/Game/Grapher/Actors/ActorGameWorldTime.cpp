@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameWorldTime.h"
 extern "C" void g4r_832ca0(void);

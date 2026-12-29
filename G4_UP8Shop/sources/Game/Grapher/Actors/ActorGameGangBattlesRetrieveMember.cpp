@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameGangBattlesRetrieveMember.h"
 extern "C" void g4r_c532e0(void);

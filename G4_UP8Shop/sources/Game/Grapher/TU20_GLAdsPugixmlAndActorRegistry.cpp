@@ -1,3 +1,5 @@
+#include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CheatSystem.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"

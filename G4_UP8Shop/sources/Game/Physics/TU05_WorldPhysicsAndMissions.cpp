@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Gameplay/SideMissions.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"

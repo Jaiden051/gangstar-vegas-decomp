@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/Actors/ActorGameCharacterToggleRubberBanding.h"
 extern "C" void g4r_84a4a0(void);

@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/GrapherHelpers.h"
 #include "TU14_GrapherActorsBatch2.h"

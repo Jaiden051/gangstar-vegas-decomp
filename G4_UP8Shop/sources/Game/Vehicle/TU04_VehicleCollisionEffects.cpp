@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
 #include "Game/Combat/WorldCombatEntities.h"

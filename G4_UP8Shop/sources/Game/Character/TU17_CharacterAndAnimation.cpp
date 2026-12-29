@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Camera/Camera.h"
 #include "Game/Camera/CameraManager.h"

@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU41_GrapherActorsBatch5_Character.h"
 extern "C" void g4r_c6a190(void);

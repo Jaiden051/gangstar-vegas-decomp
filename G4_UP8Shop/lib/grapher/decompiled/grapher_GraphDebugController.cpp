@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_GraphDebugController.h"
 extern "C" void g4r_13d3380(void);

@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 // Reconstructed from lib/x86/libGangstar4.so via IDA Pro MCP (Hex-Rays)
 // Exact embedded __FILE__ path string in .rodata (0x1bdc744):
 //   F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorProperty.cpp

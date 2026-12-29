@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorFile.h"
 extern "C" void g4r_13c2020(void);

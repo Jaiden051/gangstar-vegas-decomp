@@ -1,3 +1,4 @@
+#include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU39_GrapherActorsBatch3_MenuMission.h"
 extern "C" void g4r_c3a070(void);

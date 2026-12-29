@@ -1,3 +1,5 @@
+#include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Core/Utils/StreamBase.h"
 #include "TU18_TemplateLoaderAndAICamera.h"

@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_PinInfo.h"
 extern "C" void g4r_13b51a0(void);

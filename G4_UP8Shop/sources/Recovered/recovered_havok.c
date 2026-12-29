@@ -3285,7 +3285,7 @@ extern char g4sym_960200[] __asm__("_Z10sub_960200i");
 extern char g4sym_960260[] __asm__("_Z10sub_960260i");
 extern char g4sym_960fa0[] __asm__("_Z10sub_960FA0i");
 extern char g4sym_962000[] __asm__("_Z10sub_962000Pji");
-extern char g4sym_962680[] __asm__("_ZN6g4_std38vector_Gangstar_Handle_VFX_fals_20ea5b7DestroyEPNSt6__ndk16vectorIN8Gangstar6HandleI3VFXLy0EEENS1_9allocatorIS6_EEEE");
+extern char g4sym_962680[] __asm__("_ZN6g4_std38vector_Gangstar_Handle_VFX_fals_20ea5b7DestroyEPNSt6__ndk16vectorIN8Gangstar6HandleI3VFXLb0EEENS1_9allocatorIS6_EEEE");
 extern char g4sym_963670[] __asm__("_ZN6g4_std28vector_AmmoDefinition_4ffde813M_fill_insertEiPcjPj");
 extern char g4sym_964d30[] __asm__("_Z10sub_964D30i");
 extern char g4sym_9655c0[] __asm__("_Z10sub_9655C0ic");

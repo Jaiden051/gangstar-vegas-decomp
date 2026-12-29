@@ -1,3 +1,4 @@
+#include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/XmlData/DataManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
 #include "Game/CoreStates/TweakerSystem.h"

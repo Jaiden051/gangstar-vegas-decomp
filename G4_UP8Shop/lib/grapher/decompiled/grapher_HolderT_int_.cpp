@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_HolderT_int_.h"

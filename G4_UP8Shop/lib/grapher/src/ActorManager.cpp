@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 // ============================================================================
 // Gangstar Vegas (G4_UP8Shop) - lib/grapher/src/ActorFactoryRegistry.cpp
 // ============================================================================

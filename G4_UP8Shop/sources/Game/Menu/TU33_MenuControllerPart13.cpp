@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU33_MenuControllerPart13.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"

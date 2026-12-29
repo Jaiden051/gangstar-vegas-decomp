@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorProperty.h"
 extern "C" void g4r_13cc6f0(void);

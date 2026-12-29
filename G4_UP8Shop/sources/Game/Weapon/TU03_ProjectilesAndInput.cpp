@@ -1,3 +1,4 @@
+#include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Audio/SoundEmitter.h"

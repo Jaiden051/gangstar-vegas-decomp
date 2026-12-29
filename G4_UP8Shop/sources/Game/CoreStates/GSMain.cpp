@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/GSMain.h"
 #include "Game/CoreStates/StateMachine.h"

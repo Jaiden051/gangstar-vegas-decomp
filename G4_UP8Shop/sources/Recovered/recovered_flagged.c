@@ -1989,7 +1989,7 @@ extern char g4sym_960060[] __asm__("_Z10sub_960060i");
 extern char g4sym_960120[] __asm__("_Z10sub_960120i");
 extern char g4sym_961200[] __asm__("_ZN6g4_std32map_int_vox_EmitterHandle_d40ab17opIndexEPNSt6__ndk13mapIiN3vox13EmitterHandle4SelfENS1_4lessIiEENS1_9allocatorINS1_4pairIKiS5_EEEEEEPi");
 extern char g4sym_9613d0[] __asm__("_ZN6g4_std35find_gnu_cxx_normal_iterator_7fa00dEPjS0_iPi");
-extern char g4sym_962680[] __asm__("_ZN6g4_std38vector_Gangstar_Handle_VFX_fals_20ea5b7DestroyEPNSt6__ndk16vectorIN8Gangstar6HandleI3VFXLy0EEENS1_9allocatorIS6_EEEE");
+extern char g4sym_962680[] __asm__("_ZN6g4_std38vector_Gangstar_Handle_VFX_fals_20ea5b7DestroyEPNSt6__ndk16vectorIN8Gangstar6HandleI3VFXLb0EEENS1_9allocatorIS6_EEEE");
 extern char g4sym_964d30[] __asm__("_Z10sub_964D30i");
 extern char g4sym_9657f0[] __asm__("_Z10sub_9657F0i");
 extern char g4sym_966db0[] __asm__("_Z10sub_966DB0PiPcS_");

@@ -1,3 +1,4 @@
+#include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"

@@ -1,3 +1,4 @@
+#include "GrapherLegacyDecls.h"
 #include "TU19_VFXAndXmlDataSchemas.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"

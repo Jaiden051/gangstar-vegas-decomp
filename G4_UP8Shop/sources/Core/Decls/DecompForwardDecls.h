@@ -282,7 +282,7 @@ struct RewardInfo;
 struct SavedClanSocialEvent { uint8_t opaque[256]; };
 struct TriggerZone;
 struct VFX;
-struct ValueMap { uint8_t opaque[256]; };
+struct ValueMap;
 struct WorldPhysicsLoadTask;
 struct extContainerAllocator;
 struct g4_int128_t;
@@ -311,39 +311,20 @@ struct hkStringMapOperations;
 struct hkcdGsk_Vector4Shape;
 struct hkpTreeBroadPhaseSpatialTree16;
 struct hkpTreeBroadPhaseSpatialTree32;
-namespace AbilityManager {
-  struct Ability;
-  struct AbilityDefinition;
-} // namespace AbilityManager
-namespace ActorGameCharacterState {
-  struct CharacterState;
-} // namespace ActorGameCharacterState
 namespace Data {
   struct AnimationDescriptor;
 } // namespace Data
-namespace DistrictManager {
-  struct Property;
-} // namespace DistrictManager
 namespace GLFUtils {
   struct FileListEntry { uint8_t opaque[64]; static uint8_t s_isForcingLowercase; };
 } // namespace GLFUtils
-namespace GameObjectManager {
-  struct Alias;
-} // namespace GameObjectManager
 namespace Gangstar {
-  template <typename T0, unsigned long long N1> struct Handle { uint32_t opaque[4]; };
+  template <typename T0, bool N1 = false> struct Handle { uint32_t m_id; };
 } // namespace Gangstar
-namespace InboxManager {
-  struct FriendTimeEvent;
-} // namespace InboxManager
 namespace Json {
   namespace Reader {
     struct ErrorInfo { uint8_t opaque[64]; };
   } // namespace Reader
 } // namespace Json
-namespace MenuModelHandler {
-  struct MenuModel;
-} // namespace MenuModelHandler
 namespace OT {
   namespace hb_sanitize_context_t { struct Self; }
   template <typename T0, typename T1> struct ArrayOf;
@@ -379,9 +360,6 @@ namespace OT {
     template <typename T = void, typename... A> static inline int dispatch(A...) { return 0; }
   };
 } // namespace OT
-namespace PhysicsWorld {
-  struct CollideOutput;
-} // namespace PhysicsWorld
 namespace __cxxabiv1 {
   extern void (*__terminate_handler)();
   extern void (*__unexpected_handler)();
@@ -1236,9 +1214,6 @@ namespace grapher {
     allocator() noexcept = default;
     template <typename U> allocator(const allocator<U>&) noexcept {}
   };
-  namespace ActorContext {
-    struct ICVar;
-  } // namespace ActorContext
 } // namespace grapher
 namespace hkGeometryProcessing {
   template <typename T0, typename T1> struct IFunction;
@@ -1559,627 +1534,6 @@ namespace __cxxabiv1 {
 namespace ABundle {
   struct Self { uint8_t opaque[256]; };
 } // namespace ABundle
-namespace ActorAddFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorAddFloat
-namespace ActorAddInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorAddInt
-namespace ActorAnimation {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorAnimation
-namespace ActorBehavior {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorBehavior
-namespace ActorBehaviorChild {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorBehaviorChild
-namespace ActorCancel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorCancel
-namespace ActorCompareBool {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorCompareBool
-namespace ActorCompareFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorCompareFloat
-namespace ActorCompareInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorCompareInt
-namespace ActorConvertorDoubleInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorConvertorDoubleInt
-namespace ActorConvertorFloatDouble {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorConvertorFloatDouble
-namespace ActorConvertorFloatInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorConvertorFloatInt
-namespace ActorConvertorIntFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorConvertorIntFloat
-namespace ActorDelay {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorDelay
-namespace ActorDivideFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorDivideFloat
-namespace ActorDivideInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorDivideInt
-namespace ActorEnd {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorEnd
-namespace ActorGameBase {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameBase
-namespace ActorGameCameraPreset {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCameraPreset
-namespace ActorGameCharacterAim {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterAim
-namespace ActorGameCharacterAssignObject {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterAssignObject
-namespace ActorGameCharacterAttack {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterAttack
-namespace ActorGameCharacterBurst {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterBurst
-namespace ActorGameCharacterCheckCollision {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterCheckCollision
-namespace ActorGameCharacterClimb {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterClimb
-namespace ActorGameCharacterCorrectCrash {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterCorrectCrash
-namespace ActorGameCharacterCover {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterCover
-namespace ActorGameCharacterCoverObject {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterCoverObject
-namespace ActorGameCharacterDrive {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterDrive
-namespace ActorGameCharacterDrivingManeuver {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterDrivingManeuver
-namespace ActorGameCharacterEjectVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterEjectVehicle
-namespace ActorGameCharacterEnterVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterEnterVehicle
-namespace ActorGameCharacterEquipWeapon {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterEquipWeapon
-namespace ActorGameCharacterExitVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterExitVehicle
-namespace ActorGameCharacterFlinch {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterFlinch
-namespace ActorGameCharacterFollow {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterFollow
-namespace ActorGameCharacterGetIn {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGetIn
-namespace ActorGameCharacterGetOut {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGetOut
-namespace ActorGameCharacterGetWeaponDamage {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGetWeaponDamage
-namespace ActorGameCharacterGoTo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterGoTo
-namespace ActorGameCharacterKill {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterKill
-namespace ActorGameCharacterLaunchCharacter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterLaunchCharacter
-namespace ActorGameCharacterLockWantedLevel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterLockWantedLevel
-namespace ActorGameCharacterMelee {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterMelee
-namespace ActorGameCharacterMeleeAttack {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterMeleeAttack
-namespace ActorGameCharacterMove {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterMove
-namespace ActorGameCharacterParachute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterParachute
-namespace ActorGameCharacterPickUpVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterPickUpVehicle
-namespace ActorGameCharacterPlayAnim {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterPlayAnim
-namespace ActorGameCharacterProstrate {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterProstrate
-namespace ActorGameCharacterPushOutOfVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterPushOutOfVehicle
-namespace ActorGameCharacterRaiseWeapon {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterRaiseWeapon
-namespace ActorGameCharacterReloadWeapon {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterReloadWeapon
-namespace ActorGameCharacterRequestToken {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterRequestToken
-namespace ActorGameCharacterSetDriveBehaviour {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetDriveBehaviour
-namespace ActorGameCharacterSetInVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetInVehicle
-namespace ActorGameCharacterSetInteractionPreset {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetInteractionPreset
-namespace ActorGameCharacterSetMonitoredAnim {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetMonitoredAnim
-namespace ActorGameCharacterSetMood {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetMood
-namespace ActorGameCharacterSetMoveAnimation {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetMoveAnimation
-namespace ActorGameCharacterSetPath {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetPath
-namespace ActorGameCharacterSetPathDestination {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetPathDestination
-namespace ActorGameCharacterSetRandomDestination {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetRandomDestination
-namespace ActorGameCharacterSetWeapon {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSetWeapon
-namespace ActorGameCharacterShoot {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterShoot
-namespace ActorGameCharacterSnapToTarget {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSnapToTarget
-namespace ActorGameCharacterSpawnAI {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSpawnAI
-namespace ActorGameCharacterState {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterState
-namespace ActorGameCharacterSteerTowardDeepWater {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSteerTowardDeepWater
-namespace ActorGameCharacterStopForObject {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterStopForObject
-namespace ActorGameCharacterSwitchJetpackMode {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterSwitchJetpackMode
-namespace ActorGameCharacterThrowOutOfVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterThrowOutOfVehicle
-namespace ActorGameCharacterThrownOutVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterThrownOutVehicle
-namespace ActorGameCharacterToggleAggro {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleAggro
-namespace ActorGameCharacterToggleFight {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleFight
-namespace ActorGameCharacterToggleFlee {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleFlee
-namespace ActorGameCharacterToggleRubberBanding {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleRubberBanding
-namespace ActorGameCharacterToggleScripted {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleScripted
-namespace ActorGameCharacterToggleUseCover {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterToggleUseCover
-namespace ActorGameCharacterTurnToward {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterTurnToward
-namespace ActorGameCharacterUseCover {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterUseCover
-namespace ActorGameCharacterVehicleDoor {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterVehicleDoor
-namespace ActorGameCharacterWantedLevel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCharacterWantedLevel
-namespace ActorGameCinematicDialog {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicDialog
-namespace ActorGameCinematicFadeIn {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicFadeIn
-namespace ActorGameCinematicFadeOut {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicFadeOut
-namespace ActorGameCinematicPlay {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicPlay
-namespace ActorGameCinematicPlayFX {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicPlayFX
-namespace ActorGameCinematicSetCam {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicSetCam
-namespace ActorGameCinematicSetPreanimatedCam {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicSetPreanimatedCam
-namespace ActorGameCinematicShakeCam {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicShakeCam
-namespace ActorGameCinematicStart {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicStart
-namespace ActorGameCinematicStop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameCinematicStop
-namespace ActorGameConditionAnimEnded {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionAnimEnded
-namespace ActorGameConditionHasVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionHasVehicle
-namespace ActorGameConditionInRange {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionInRange
-namespace ActorGameConditionIsAlive {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionIsAlive
-namespace ActorGameConditionIsAttacked {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionIsAttacked
-namespace ActorGameConditionIsIdle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionIsIdle
-namespace ActorGameConditionLanded {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionLanded
-namespace ActorGameConditionStolen {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionStolen
-namespace ActorGameConditionWantedLevel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionWantedLevel
-namespace ActorGameConditionWithin {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionWithin
-namespace ActorGameEventLockLootDrop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventLockLootDrop
-namespace ActorGameEventOnKill {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventOnKill
-namespace ActorGameEventOnPickUp {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventOnPickUp
-namespace ActorGameEventsHudOnTouch {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventsHudOnTouch
-namespace ActorGameGangBattlesApplyProfile {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameGangBattlesApplyProfile
-namespace ActorGameGangBattlesResetMemberList {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameGangBattlesResetMemberList
-namespace ActorGameGangBattlesRetrieveMember {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameGangBattlesRetrieveMember
-namespace ActorGameHUD {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUD
-namespace ActorGameHUDControls {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDControls
-namespace ActorGameHUDFollowerStatus {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDFollowerStatus
-namespace ActorGameHUDGenericText {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDGenericText
-namespace ActorGameHUDHighlight {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDHighlight
-namespace ActorGameHUDRaceLockControls {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDRaceLockControls
-namespace ActorGameHUDSetInteractionButton {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDSetInteractionButton
-namespace ActorGameHUDSetText {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDSetText
-namespace ActorGameHUDSetVarText {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDSetVarText
-namespace ActorGameHUDTutorial {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDTutorial
-namespace ActorGameHudSetObjective {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHudSetObjective
-namespace ActorGameHudSetWarning {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHudSetWarning
-namespace ActorGameItemShop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameItemShop
-namespace ActorGameMenu {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMenu
-namespace ActorGameMenuVideo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMenuVideo
-namespace ActorGameMissionIsCompleted {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionIsCompleted
-namespace ActorGameMissionStart {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionStart
-namespace ActorGameMissionStop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionStop
-namespace ActorGameMissionUnload {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionUnload
-namespace ActorGameObjectApplyDamage {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectApplyDamage
-namespace ActorGameObjectAttach {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectAttach
-namespace ActorGameObjectConvertToAsset {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectConvertToAsset
-namespace ActorGameObjectCount {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectCount
-namespace ActorGameObjectEnable {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectEnable
-namespace ActorGameObjectExists {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectExists
-namespace ActorGameObjectFindRandom {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectFindRandom
-namespace ActorGameObjectGetHealth {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectGetHealth
-namespace ActorGameObjectGetProperty {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectGetProperty
-namespace ActorGameObjectGiveHealth {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectGiveHealth
-namespace ActorGameObjectHide {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectHide
-namespace ActorGameObjectHighlight {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectHighlight
-namespace ActorGameObjectList {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectList
-namespace ActorGameObjectMoveTo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectMoveTo
-namespace ActorGameObjectReplacement {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectReplacement
-namespace ActorGameObjectSetAnim {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectSetAnim
-namespace ActorGameObjectSetMovability {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectSetMovability
-namespace ActorGameObjectSetProperty {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectSetProperty
-namespace ActorGameObjectStop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectStop
-namespace ActorGameObjectTeleport {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectTeleport
-namespace ActorGameObjectTestProperty {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectTestProperty
-namespace ActorGameObjectToggleCollisions {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectToggleCollisions
-namespace ActorGameObjectToggleImmobilized {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectToggleImmobilized
-namespace ActorGameObjectToggleIndestructible {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectToggleIndestructible
-namespace ActorGameObjectToggleSpawn {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectToggleSpawn
-namespace ActorGameObjectToggleTargetable {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectToggleTargetable
-namespace ActorGameObjectValue {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameObjectValue
-namespace ActorGamePhysicsExplosion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePhysicsExplosion
-namespace ActorGamePlayerEquipGear {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerEquipGear
-namespace ActorGamePlayerGiveCurrency {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerGiveCurrency
-namespace ActorGamePlayerGiveItem {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerGiveItem
-namespace ActorGamePlayerGiveRespect {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerGiveRespect
-namespace ActorGamePlayerRemoveItem {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerRemoveItem
-namespace ActorGamePlayerSetThrowable {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerSetThrowable
-namespace ActorGamePlayerTeleportToEstate {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameScriptExec {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameScriptExec
-namespace ActorGameScriptLODFilter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameScriptLODFilter
-namespace ActorGameSetActionZone {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSetActionZone
-namespace ActorGameSkillsMenu {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSkillsMenu
-namespace ActorGameSoundAmbience {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSoundAmbience
-namespace ActorGameSoundFX {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSoundFX
-namespace ActorGameSoundMusic {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSoundMusic
-namespace ActorGameSoundOneLiners {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSoundOneLiners
-namespace ActorGameStartModule {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameStartModule
-namespace ActorGameStatCounters {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameStatCounters
-namespace ActorGameTimer {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameTimer
-namespace ActorGameTrackVehicleSold {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameTrackVehicleSold
-namespace ActorGameVehicleDestroy {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleDestroy
-namespace ActorGameVehicleLockDoors {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleLockDoors
-namespace ActorGameVehicleSetSpeed {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleSetSpeed
-namespace ActorGameVehicleToggleRadio {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameVehicleToggleRadio
-namespace ActorGameWorldChangeLocation {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldChangeLocation
-namespace ActorGameWorldCoverEligible {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldCoverEligible
-namespace ActorGameWorldItem {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldItem
-namespace ActorGameWorldRace {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldRace
-namespace ActorGameWorldSetLock {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldSetLock
-namespace ActorGameWorldTime {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldTime
-namespace ActorGameWorldTimeFormat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldTimeFormat
-namespace ActorGameWorldTimeScale {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameWorldTimeScale
-namespace ActorIncrement {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorIncrement
-namespace ActorMultiplyFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorMultiplyFloat
-namespace ActorMultiplyInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorMultiplyInt
-namespace ActorPrint {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorPrint
-namespace ActorRandomNumber {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorRandomNumber
-namespace ActorSequenceIn {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSequenceIn
-namespace ActorSequenceOut {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSequenceOut
-namespace ActorSetterBool {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSetterBool
-namespace ActorSetterCst {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSetterCst
-namespace ActorSetterFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSetterFloat
-namespace ActorSetterInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSetterInt
-namespace ActorSoundAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSoundAction
-namespace ActorStart {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorStart
-namespace ActorSubstractFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSubstractFloat
-namespace ActorSubstractInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSubstractInt
-namespace ActorSwitchRandom {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSwitchRandom
-namespace ActorSwitchSwitch {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorSwitchSwitch
-namespace ActorTimer {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorTimer
-namespace ActorTrigger {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorTrigger
 namespace AdpcmState {
   struct Self { uint8_t opaque[256]; };
 } // namespace AdpcmState
@@ -2579,9 +1933,6 @@ namespace SecureStorageManager {
 namespace SimplifiedPN {
   struct Self { uint8_t opaque[256]; };
 } // namespace SimplifiedPN
-namespace StringManager {
-  struct Self { uint8_t opaque[256]; };
-} // namespace StringManager
 namespace StructArrayImplementation {
   struct Self { uint8_t opaque[256]; };
   namespace Object {
@@ -3835,9 +3186,6 @@ namespace g4_std {
   namespace deque_unsigned_int_SAllocator_c4852f {
     struct Self { uint8_t opaque[256]; };
   } // namespace deque_unsigned_int_SAllocator_c4852f
-  namespace list_ActorGameCharacterState_fcbfea {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace list_ActorGameCharacterState_fcbfea
   namespace list_Json_Value_f7971b {
     struct Self { uint8_t opaque[256]; };
   } // namespace list_Json_Value_f7971b
@@ -3868,9 +3216,6 @@ namespace g4_std {
   namespace map_gaia_BaseServiceManager_2de1d3 {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_gaia_BaseServiceManager_2de1d3
-  namespace map_gameswf_String_MenuModel_05b907 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_gameswf_String_MenuModel_05b907
   namespace map_grapher_ActorContext_con_06ea92 {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_grapher_ActorContext_con_06ea92
@@ -3964,9 +3309,6 @@ namespace g4_std {
   namespace map_string_vector_Gangstar_H_5c11dd {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_string_vector_Gangstar_H_5c11dd
-  namespace map_unsigned_int_InboxManage_43f65c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_InboxManage_43f65c
   namespace map_unsigned_int_ObjectCreat_c5b022 {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_unsigned_int_ObjectCreat_c5b022
@@ -4024,12 +3366,6 @@ namespace g4_std {
   namespace uninitialized_copy_false_id_253916 {
     struct Self { uint8_t opaque[256]; };
   } // namespace uninitialized_copy_false_id_253916
-  namespace vector_AbilityManager_AbilityDe_814ac8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_AbilityManager_AbilityDe_814ac8
-  namespace vector_AbilityManager_Ability_05fc6a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_AbilityManager_Ability_05fc6a
   namespace vector_AmmoDefinition_4ffde8 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_AmmoDefinition_4ffde8
@@ -4114,9 +3450,6 @@ namespace g4_std {
   namespace vector_DistrictManager_District_1d8a56 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_DistrictManager_District_1d8a56
-  namespace vector_DistrictManager_Property_cfc984 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_DistrictManager_Property_cfc984
   namespace vector_FadeContext_eec450 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_FadeContext_eec450
@@ -4138,9 +3471,6 @@ namespace g4_std {
   namespace vector_GameDataFilesMgr_FileInf_593812 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_GameDataFilesMgr_FileInf_593812
-  namespace vector_GameObjectManager_Alias_00b215 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_GameObjectManager_Alias_00b215
   namespace vector_Gangstar_Handle_Characte_01c66e {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_Gangstar_Handle_Characte_01c66e
@@ -8089,159 +7419,6 @@ namespace glwebtools {
 } // namespace glwebtools
 namespace grapher {
   struct Self { uint8_t opaque[256]; };
-  namespace ActorAdd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorAdd
-  namespace ActorAddFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorAddFloat
-  namespace ActorAddInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorAddInt
-  namespace ActorBase {
-    struct Self { uint8_t opaque[256]; };
-    namespace DebugInfos {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace DebugInfos
-  } // namespace ActorBase
-  namespace ActorCancel {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCancel
-  namespace ActorCompare {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompare
-  namespace ActorCompareBool {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompareBool
-  namespace ActorCompareFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompareFloat
-  namespace ActorCompareInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorCompareInt
-  namespace ActorContext {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorContext
-  namespace ActorConvertor {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertor
-  namespace ActorConvertorDoubleInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorDoubleInt
-  namespace ActorConvertorFloatDouble {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorFloatDouble
-  namespace ActorConvertorFloatInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorFloatInt
-  namespace ActorConvertorIntFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorConvertorIntFloat
-  namespace ActorDelay {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDelay
-  namespace ActorDivide {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDivide
-  namespace ActorDivideFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDivideFloat
-  namespace ActorDivideInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorDivideInt
-  namespace ActorEnd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorEnd
-  namespace ActorFile {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorFile
-  namespace ActorIncrement {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorIncrement
-  namespace ActorInputEvent {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorInputEvent
-  namespace ActorManager {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorManager
-  namespace ActorMultiply {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorMultiply
-  namespace ActorMultiplyFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorMultiplyFloat
-  namespace ActorMultiplyInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorMultiplyInt
-  namespace ActorPrint {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorPrint
-  namespace ActorProperty {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorProperty
-  namespace ActorRandomNumber {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorRandomNumber
-  namespace ActorSequence {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSequence
-  namespace ActorSequenceIn {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSequenceIn
-  namespace ActorSequenceOut {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSequenceOut
-  namespace ActorSetter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetter
-  namespace ActorSetterBool {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterBool
-  namespace ActorSetterCst {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterCst
-  namespace ActorSetterFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterFloat
-  namespace ActorSetterInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSetterInt
-  namespace ActorStart {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorStart
-  namespace ActorSubstract {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSubstract
-  namespace ActorSubstractFloat {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSubstractFloat
-  namespace ActorSubstractInt {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSubstractInt
-  namespace ActorSwitch {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSwitch
-  namespace ActorSwitchRandom {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSwitchRandom
-  namespace ActorSwitchSwitch {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorSwitchSwitch
-  namespace ActorTrigger {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorTrigger
-  namespace ActorVariable {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorVariable
-  namespace DebugConstants {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace DebugConstants
-  namespace FileMonitor {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace FileMonitor
-  namespace GraphDebugController {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace GraphDebugController
   namespace HolderT_bool_id_87484c {
     struct Self { uint8_t opaque[256]; };
   } // namespace HolderT_bool_id_87484c
@@ -8257,9 +7434,6 @@ namespace grapher {
   namespace HolderT_string_e830be {
     struct Self { uint8_t opaque[256]; };
   } // namespace HolderT_string_e830be
-  namespace PinInfo {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace PinInfo
 } // namespace grapher
 namespace hk1AxisSweep {
   struct Self { uint8_t opaque[256]; };
@@ -13798,528 +12972,6 @@ namespace ABundle {
   extern uintptr_t mPutLong;
   extern uintptr_t mPutString;
 } // namespace ABundle
-namespace ActorAddFloat {
-} // namespace ActorAddFloat
-namespace ActorAddInt {
-} // namespace ActorAddInt
-namespace ActorAnimation {
-} // namespace ActorAnimation
-namespace ActorBehavior {
-} // namespace ActorBehavior
-namespace ActorBehaviorChild {
-} // namespace ActorBehaviorChild
-namespace ActorCancel {
-} // namespace ActorCancel
-namespace ActorCompareBool {
-} // namespace ActorCompareBool
-namespace ActorCompareFloat {
-} // namespace ActorCompareFloat
-namespace ActorCompareInt {
-} // namespace ActorCompareInt
-namespace ActorConvertorDoubleInt {
-} // namespace ActorConvertorDoubleInt
-namespace ActorConvertorFloatDouble {
-} // namespace ActorConvertorFloatDouble
-namespace ActorConvertorFloatInt {
-} // namespace ActorConvertorFloatInt
-namespace ActorConvertorIntFloat {
-} // namespace ActorConvertorIntFloat
-namespace ActorDelay {
-} // namespace ActorDelay
-namespace ActorDivideFloat {
-} // namespace ActorDivideFloat
-namespace ActorDivideInt {
-} // namespace ActorDivideInt
-namespace ActorEnd {
-} // namespace ActorEnd
-namespace ActorGameBase {
-} // namespace ActorGameBase
-namespace ActorGameCameraPreset {
-} // namespace ActorGameCameraPreset
-namespace ActorGameCharacterAim {
-} // namespace ActorGameCharacterAim
-namespace ActorGameCharacterAssignObject {
-} // namespace ActorGameCharacterAssignObject
-namespace ActorGameCharacterAttack {
-} // namespace ActorGameCharacterAttack
-namespace ActorGameCharacterBurst {
-} // namespace ActorGameCharacterBurst
-namespace ActorGameCharacterCheckCollision {
-} // namespace ActorGameCharacterCheckCollision
-namespace ActorGameCharacterClimb {
-} // namespace ActorGameCharacterClimb
-namespace ActorGameCharacterCorrectCrash {
-} // namespace ActorGameCharacterCorrectCrash
-namespace ActorGameCharacterCover {
-} // namespace ActorGameCharacterCover
-namespace ActorGameCharacterCoverObject {
-} // namespace ActorGameCharacterCoverObject
-namespace ActorGameCharacterDrive {
-} // namespace ActorGameCharacterDrive
-namespace ActorGameCharacterDrivingManeuver {
-} // namespace ActorGameCharacterDrivingManeuver
-namespace ActorGameCharacterEjectVehicle {
-} // namespace ActorGameCharacterEjectVehicle
-namespace ActorGameCharacterEnterVehicle {
-} // namespace ActorGameCharacterEnterVehicle
-namespace ActorGameCharacterEquipWeapon {
-} // namespace ActorGameCharacterEquipWeapon
-namespace ActorGameCharacterExitVehicle {
-} // namespace ActorGameCharacterExitVehicle
-namespace ActorGameCharacterFlinch {
-} // namespace ActorGameCharacterFlinch
-namespace ActorGameCharacterFollow {
-} // namespace ActorGameCharacterFollow
-namespace ActorGameCharacterGetIn {
-} // namespace ActorGameCharacterGetIn
-namespace ActorGameCharacterGetOut {
-} // namespace ActorGameCharacterGetOut
-namespace ActorGameCharacterGetWeaponDamage {
-} // namespace ActorGameCharacterGetWeaponDamage
-namespace ActorGameCharacterGoTo {
-} // namespace ActorGameCharacterGoTo
-namespace ActorGameCharacterKill {
-} // namespace ActorGameCharacterKill
-namespace ActorGameCharacterLaunchCharacter {
-} // namespace ActorGameCharacterLaunchCharacter
-namespace ActorGameCharacterLockWantedLevel {
-} // namespace ActorGameCharacterLockWantedLevel
-namespace ActorGameCharacterMelee {
-} // namespace ActorGameCharacterMelee
-namespace ActorGameCharacterMeleeAttack {
-} // namespace ActorGameCharacterMeleeAttack
-namespace ActorGameCharacterMove {
-} // namespace ActorGameCharacterMove
-namespace ActorGameCharacterParachute {
-} // namespace ActorGameCharacterParachute
-namespace ActorGameCharacterPickUpVehicle {
-} // namespace ActorGameCharacterPickUpVehicle
-namespace ActorGameCharacterPlayAnim {
-} // namespace ActorGameCharacterPlayAnim
-namespace ActorGameCharacterProstrate {
-} // namespace ActorGameCharacterProstrate
-namespace ActorGameCharacterPushOutOfVehicle {
-} // namespace ActorGameCharacterPushOutOfVehicle
-namespace ActorGameCharacterRaiseWeapon {
-} // namespace ActorGameCharacterRaiseWeapon
-namespace ActorGameCharacterReloadWeapon {
-} // namespace ActorGameCharacterReloadWeapon
-namespace ActorGameCharacterRequestToken {
-} // namespace ActorGameCharacterRequestToken
-namespace ActorGameCharacterSetDriveBehaviour {
-} // namespace ActorGameCharacterSetDriveBehaviour
-namespace ActorGameCharacterSetInVehicle {
-} // namespace ActorGameCharacterSetInVehicle
-namespace ActorGameCharacterSetInteractionPreset {
-} // namespace ActorGameCharacterSetInteractionPreset
-namespace ActorGameCharacterSetMonitoredAnim {
-} // namespace ActorGameCharacterSetMonitoredAnim
-namespace ActorGameCharacterSetMood {
-} // namespace ActorGameCharacterSetMood
-namespace ActorGameCharacterSetMoveAnimation {
-} // namespace ActorGameCharacterSetMoveAnimation
-namespace ActorGameCharacterSetPath {
-} // namespace ActorGameCharacterSetPath
-namespace ActorGameCharacterSetPathDestination {
-} // namespace ActorGameCharacterSetPathDestination
-namespace ActorGameCharacterSetRandomDestination {
-} // namespace ActorGameCharacterSetRandomDestination
-namespace ActorGameCharacterSetWeapon {
-} // namespace ActorGameCharacterSetWeapon
-namespace ActorGameCharacterShoot {
-} // namespace ActorGameCharacterShoot
-namespace ActorGameCharacterSnapToTarget {
-} // namespace ActorGameCharacterSnapToTarget
-namespace ActorGameCharacterSpawnAI {
-} // namespace ActorGameCharacterSpawnAI
-namespace ActorGameCharacterState {
-  struct CharacterState;
-} // namespace ActorGameCharacterState
-namespace ActorGameCharacterSteerTowardDeepWater {
-} // namespace ActorGameCharacterSteerTowardDeepWater
-namespace ActorGameCharacterStopForObject {
-} // namespace ActorGameCharacterStopForObject
-namespace ActorGameCharacterSwitchJetpackMode {
-} // namespace ActorGameCharacterSwitchJetpackMode
-namespace ActorGameCharacterThrowOutOfVehicle {
-} // namespace ActorGameCharacterThrowOutOfVehicle
-namespace ActorGameCharacterThrownOutVehicle {
-} // namespace ActorGameCharacterThrownOutVehicle
-namespace ActorGameCharacterToggleAggro {
-} // namespace ActorGameCharacterToggleAggro
-namespace ActorGameCharacterToggleFight {
-} // namespace ActorGameCharacterToggleFight
-namespace ActorGameCharacterToggleFlee {
-} // namespace ActorGameCharacterToggleFlee
-namespace ActorGameCharacterToggleRubberBanding {
-} // namespace ActorGameCharacterToggleRubberBanding
-namespace ActorGameCharacterToggleScripted {
-} // namespace ActorGameCharacterToggleScripted
-namespace ActorGameCharacterToggleUseCover {
-} // namespace ActorGameCharacterToggleUseCover
-namespace ActorGameCharacterTurnToward {
-} // namespace ActorGameCharacterTurnToward
-namespace ActorGameCharacterUseCover {
-} // namespace ActorGameCharacterUseCover
-namespace ActorGameCharacterVehicleDoor {
-} // namespace ActorGameCharacterVehicleDoor
-namespace ActorGameCharacterWantedLevel {
-} // namespace ActorGameCharacterWantedLevel
-namespace ActorGameCinematicDialog {
-} // namespace ActorGameCinematicDialog
-namespace ActorGameCinematicFadeIn {
-} // namespace ActorGameCinematicFadeIn
-namespace ActorGameCinematicFadeOut {
-} // namespace ActorGameCinematicFadeOut
-namespace ActorGameCinematicPlay {
-} // namespace ActorGameCinematicPlay
-namespace ActorGameCinematicPlayFX {
-} // namespace ActorGameCinematicPlayFX
-namespace ActorGameCinematicSetCam {
-} // namespace ActorGameCinematicSetCam
-namespace ActorGameCinematicSetPreanimatedCam {
-} // namespace ActorGameCinematicSetPreanimatedCam
-namespace ActorGameCinematicShakeCam {
-} // namespace ActorGameCinematicShakeCam
-namespace ActorGameCinematicStart {
-} // namespace ActorGameCinematicStart
-namespace ActorGameCinematicStop {
-} // namespace ActorGameCinematicStop
-namespace ActorGameConditionAnimEnded {
-} // namespace ActorGameConditionAnimEnded
-namespace ActorGameConditionHasVehicle {
-} // namespace ActorGameConditionHasVehicle
-namespace ActorGameConditionInRange {
-} // namespace ActorGameConditionInRange
-namespace ActorGameConditionIsAlive {
-} // namespace ActorGameConditionIsAlive
-namespace ActorGameConditionIsAttacked {
-} // namespace ActorGameConditionIsAttacked
-namespace ActorGameConditionIsIdle {
-} // namespace ActorGameConditionIsIdle
-namespace ActorGameConditionLanded {
-} // namespace ActorGameConditionLanded
-namespace ActorGameConditionStolen {
-} // namespace ActorGameConditionStolen
-namespace ActorGameConditionWantedLevel {
-} // namespace ActorGameConditionWantedLevel
-namespace ActorGameConditionWithin {
-} // namespace ActorGameConditionWithin
-namespace ActorGameEventLockLootDrop {
-} // namespace ActorGameEventLockLootDrop
-namespace ActorGameEventOnKill {
-} // namespace ActorGameEventOnKill
-namespace ActorGameEventOnPickUp {
-} // namespace ActorGameEventOnPickUp
-namespace ActorGameEventsHudOnTouch {
-} // namespace ActorGameEventsHudOnTouch
-namespace ActorGameGangBattlesApplyProfile {
-} // namespace ActorGameGangBattlesApplyProfile
-namespace ActorGameGangBattlesResetMemberList {
-} // namespace ActorGameGangBattlesResetMemberList
-namespace ActorGameGangBattlesRetrieveMember {
-} // namespace ActorGameGangBattlesRetrieveMember
-namespace ActorGameHUD {
-} // namespace ActorGameHUD
-namespace ActorGameHUDControls {
-} // namespace ActorGameHUDControls
-namespace ActorGameHUDFollowerStatus {
-} // namespace ActorGameHUDFollowerStatus
-namespace ActorGameHUDGenericText {
-} // namespace ActorGameHUDGenericText
-namespace ActorGameHUDHighlight {
-} // namespace ActorGameHUDHighlight
-namespace ActorGameHUDRaceLockControls {
-} // namespace ActorGameHUDRaceLockControls
-namespace ActorGameHUDSetInteractionButton {
-} // namespace ActorGameHUDSetInteractionButton
-namespace ActorGameHUDSetText {
-} // namespace ActorGameHUDSetText
-namespace ActorGameHUDSetVarText {
-} // namespace ActorGameHUDSetVarText
-namespace ActorGameHUDTutorial {
-} // namespace ActorGameHUDTutorial
-namespace ActorGameHudSetObjective {
-} // namespace ActorGameHudSetObjective
-namespace ActorGameHudSetWarning {
-} // namespace ActorGameHudSetWarning
-namespace ActorGameItemShop {
-} // namespace ActorGameItemShop
-namespace ActorGameMenu {
-} // namespace ActorGameMenu
-namespace ActorGameMenuVideo {
-} // namespace ActorGameMenuVideo
-namespace ActorGameMissionIsCompleted {
-} // namespace ActorGameMissionIsCompleted
-namespace ActorGameMissionStart {
-} // namespace ActorGameMissionStart
-namespace ActorGameMissionStop {
-} // namespace ActorGameMissionStop
-namespace ActorGameMissionUnload {
-} // namespace ActorGameMissionUnload
-namespace ActorGameObjectApplyDamage {
-} // namespace ActorGameObjectApplyDamage
-namespace ActorGameObjectAttach {
-} // namespace ActorGameObjectAttach
-namespace ActorGameObjectConvertToAsset {
-} // namespace ActorGameObjectConvertToAsset
-namespace ActorGameObjectCount {
-} // namespace ActorGameObjectCount
-namespace ActorGameObjectEnable {
-} // namespace ActorGameObjectEnable
-namespace ActorGameObjectExists {
-} // namespace ActorGameObjectExists
-namespace ActorGameObjectFindRandom {
-} // namespace ActorGameObjectFindRandom
-namespace ActorGameObjectGetHealth {
-} // namespace ActorGameObjectGetHealth
-namespace ActorGameObjectGetProperty {
-} // namespace ActorGameObjectGetProperty
-namespace ActorGameObjectGiveHealth {
-} // namespace ActorGameObjectGiveHealth
-namespace ActorGameObjectHide {
-} // namespace ActorGameObjectHide
-namespace ActorGameObjectHighlight {
-} // namespace ActorGameObjectHighlight
-namespace ActorGameObjectList {
-} // namespace ActorGameObjectList
-namespace ActorGameObjectMoveTo {
-} // namespace ActorGameObjectMoveTo
-namespace ActorGameObjectReplacement {
-  int Construct_eac38870(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameObjectReplacement
-namespace ActorGameObjectSetAnim {
-  int CreateInstance_eabcc630(int a1, int a2, int a3);
-  void Destroy_eac2aed0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectSetAnim
-namespace ActorGameObjectSetMovability {
-  int CreateInstance_eabccae0(int a1, int a2, int a3);
-  void Destroy_eac2ade0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectSetMovability
-namespace ActorGameObjectSetProperty {
-  int CreateInstance_eabcc720(int a1, int a2, int a3);
-  void Destroy_eac2aea0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectSetProperty
-namespace ActorGameObjectStop {
-  int CreateInstance_eabcc810(int a1, int a2, int a3);
-  void Destroy_eac2ae70(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectStop
-namespace ActorGameObjectTeleport {
-  grapher::ActorBase::Self * CreateInstance_eabcebb0(unsigned int a1, int a2, int a3);
-} // namespace ActorGameObjectTeleport
-namespace ActorGameObjectTestProperty {
-  int CreateInstance_eabcc900(int a1, int a2, int a3);
-  void Destroy_eac2ae40(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectTestProperty
-namespace ActorGameObjectToggleCollisions {
-  int CreateInstance_eabcc9f0(int a1, int a2, int a3);
-  void Destroy_eac2ae10(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleCollisions
-namespace ActorGameObjectToggleImmobilized {
-  int CreateInstance_eabccbd0(int a1, int a2, int a3);
-  void Destroy_eac2adb0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleImmobilized
-namespace ActorGameObjectToggleIndestructible {
-  int CreateInstance_eabcccc0(int a1, int a2, int a3);
-  void Destroy_eac2ad80(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleIndestructible
-namespace ActorGameObjectToggleSpawn {
-  int CreateInstance_eabccdb0(int a1, int a2, int a3);
-  void Destroy_eac2ad50(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleSpawn
-namespace ActorGameObjectToggleTargetable {
-  int CreateInstance_eabccea0(int a1, int a2, int a3);
-  void Destroy_eac2ad20(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleTargetable
-namespace ActorGameObjectValue {
-  int CreateInstance_eabccf90(int a1, int a2, int a3);
-  void Destroy_eac2acf0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectValue
-namespace ActorGamePhysicsExplosion {
-  int Destroy_ea81edf0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd080(int a1, int a2, int a3);
-} // namespace ActorGamePhysicsExplosion
-namespace ActorGamePlayerEquipGear {
-  int Destroy_ea81edc0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd170(int a1, int a2, int a3);
-} // namespace ActorGamePlayerEquipGear
-namespace ActorGamePlayerGiveCurrency {
-  int Destroy_ea81ed90(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd260(int a1, int a2, int a3);
-} // namespace ActorGamePlayerGiveCurrency
-namespace ActorGamePlayerGiveItem {
-  int Destroy_ea81ed60(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd350(int a1, int a2, int a3);
-} // namespace ActorGamePlayerGiveItem
-namespace ActorGamePlayerGiveRespect {
-  int Destroy_ea81ed30(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd440(int a1, int a2, int a3);
-} // namespace ActorGamePlayerGiveRespect
-namespace ActorGamePlayerRemoveItem {
-  grapher::ActorBase::Self * CreateInstance_eabced90(unsigned int a1, int a2, int a3);
-} // namespace ActorGamePlayerRemoveItem
-namespace ActorGamePlayerSetThrowable {
-  int Destroy_ea81ed00(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd530(int a1, int a2, int a3);
-} // namespace ActorGamePlayerSetThrowable
-namespace ActorGamePlayerTeleportToEstate {
-  grapher::ActorBase::Self * CreateInstance_eabceca0(unsigned int a1, int a2, int a3);
-} // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameScriptExec {
-  int Destroy_ea81ecd0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd620(int a1, int a2, int a3);
-} // namespace ActorGameScriptExec
-namespace ActorGameScriptLODFilter {
-  int CreateInstance_eabca380(int a1, int a2, int a3);
-  void Destroy_eac3f4d0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameScriptLODFilter
-namespace ActorGameSetActionZone {
-  int Destroy_ea838b90(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8b20(int a1, int a2, int a3);
-} // namespace ActorGameSetActionZone
-namespace ActorGameSkillsMenu {
-  grapher::ActorBase::Self * CreateInstance_eabce7f0(unsigned int a1, int a2, int a3);
-} // namespace ActorGameSkillsMenu
-namespace ActorGameSoundAmbience {
-  int Destroy_ea81ec70(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd800(int a1, int a2, int a3);
-} // namespace ActorGameSoundAmbience
-namespace ActorGameSoundFX {
-  int Destroy_ea81eca0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd710(int a1, int a2, int a3);
-} // namespace ActorGameSoundFX
-namespace ActorGameSoundMusic {
-  int Destroy_ea81ec10(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd9e0(int a1, int a2, int a3);
-} // namespace ActorGameSoundMusic
-namespace ActorGameSoundOneLiners {
-  int Destroy_ea81ec40(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd8f0(int a1, int a2, int a3);
-} // namespace ActorGameSoundOneLiners
-namespace ActorGameStartModule {
-  int CreateInstance_eabcb910(int a1, int a2, int a3);
-  void Destroy_eac2b140(grapher::ActorBase::Self *a1);
-} // namespace ActorGameStartModule
-namespace ActorGameStatCounters {
-  int Destroy_ea81ebe0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdad0(int a1, int a2, int a3);
-} // namespace ActorGameStatCounters
-namespace ActorGameTimer {
-  int CreateInstance_eabcb280(int a1, int a2, int a3);
-  void Destroy_eac3f200(grapher::ActorBase::Self *a1);
-  int Construct_eac4feb0(int a1, unsigned int a2);
-} // namespace ActorGameTimer
-namespace ActorGameTrackVehicleSold {
-  int Destroy_ea81ebb0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdbc0(int a1, int a2, int a3);
-} // namespace ActorGameTrackVehicleSold
-namespace ActorGameVehicleDestroy {
-  int Destroy_ea81eb80(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdcb0(int a1, int a2, int a3);
-} // namespace ActorGameVehicleDestroy
-namespace ActorGameVehicleLockDoors {
-  int Destroy_ea81eb50(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdda0(int a1, int a2, int a3);
-} // namespace ActorGameVehicleLockDoors
-namespace ActorGameVehicleSetSpeed {
-  int Destroy_ea81eb20(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcde90(int a1, int a2, int a3);
-} // namespace ActorGameVehicleSetSpeed
-namespace ActorGameVehicleToggleRadio {
-  int Destroy_ea81eaf0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdf80(int a1, int a2, int a3);
-} // namespace ActorGameVehicleToggleRadio
-namespace ActorGameWorldChangeLocation {
-  int Destroy_ea81ea60(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce250(int a1, int a2, int a3);
-} // namespace ActorGameWorldChangeLocation
-namespace ActorGameWorldCoverEligible {
-  int Destroy_ea81eac0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce070(int a1, int a2, int a3);
-} // namespace ActorGameWorldCoverEligible
-namespace ActorGameWorldItem {
-  int Destroy_ea81ea90(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce160(int a1, int a2, int a3);
-} // namespace ActorGameWorldItem
-namespace ActorGameWorldRace {
-  int Destroy_ea81ee20(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce340(int a1, int a2, int a3);
-} // namespace ActorGameWorldRace
-namespace ActorGameWorldSetLock {
-  int Destroy_ea81ea30(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce430(int a1, int a2, int a3);
-} // namespace ActorGameWorldSetLock
-namespace ActorGameWorldTime {
-  int Destroy_ea81ea00(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce520(int a1, int a2, int a3);
-} // namespace ActorGameWorldTime
-namespace ActorGameWorldTimeFormat {
-  int Destroy_ea81e9d0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabce610(int a1, int a2, int a3);
-} // namespace ActorGameWorldTimeFormat
-namespace ActorGameWorldTimeScale {
-  int CreateInstance_eabce700(int a1, int a2, int a3);
-} // namespace ActorGameWorldTimeScale
-namespace ActorIncrement {
-  grapher::ActorIncrement::Self * CreateInstance_eabc3d50(unsigned int a1, int a2, int a3);
-} // namespace ActorIncrement
-namespace ActorMultiplyFloat {
-  grapher::ActorMultiplyFloat::Self * CreateInstance_eabc36c0(unsigned int a1, int a2, int a3);
-} // namespace ActorMultiplyFloat
-namespace ActorMultiplyInt {
-  grapher::ActorMultiplyInt::Self * CreateInstance_eabc35d0(unsigned int a1, int a2, int a3);
-} // namespace ActorMultiplyInt
-namespace ActorPrint {
-  grapher::ActorPrint::Self * CreateInstance_eabc3e40(unsigned int a1, int a2, int a3);
-} // namespace ActorPrint
-namespace ActorRandomNumber {
-  grapher::ActorRandomNumber::Self * CreateInstance_eabc3f30(unsigned int a1, int a2, int a3);
-} // namespace ActorRandomNumber
-namespace ActorSequenceIn {
-  grapher::ActorSequenceIn::Self * CreateInstance_eabc4020(unsigned int a1, int a2, int a3);
-} // namespace ActorSequenceIn
-namespace ActorSequenceOut {
-  grapher::ActorSequenceOut::Self * CreateInstance_eabc4110(unsigned int a1, int a2, int a3);
-} // namespace ActorSequenceOut
-namespace ActorSetterBool {
-  grapher::ActorSetterBool::Self * CreateInstance_eabc44d0(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterBool
-namespace ActorSetterCst {
-  grapher::ActorSetterCst::Self * CreateInstance_eabc42f0(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterCst
-namespace ActorSetterFloat {
-  grapher::ActorSetterFloat::Self * CreateInstance_eabc43e0(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterFloat
-namespace ActorSetterInt {
-  grapher::ActorSetterInt::Self * CreateInstance_eabc4200(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterInt
-namespace ActorSoundAction {
-  void Destroy_ea84d120(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc8c10(unsigned int a1, int a2, int a3);
-} // namespace ActorSoundAction
-namespace ActorStart {
-  grapher::ActorStart::Self * CreateInstance_eabc45c0(unsigned int a1, int a2, int a3);
-} // namespace ActorStart
-namespace ActorSubstractFloat {
-  grapher::ActorSubstractFloat::Self * CreateInstance_eabc3a80(unsigned int a1, int a2, int a3);
-} // namespace ActorSubstractFloat
-namespace ActorSubstractInt {
-  grapher::ActorSubstractInt::Self * CreateInstance_eabc3990(unsigned int a1, int a2, int a3);
-} // namespace ActorSubstractInt
-namespace ActorSwitchRandom {
-  grapher::ActorSwitchRandom::Self * CreateInstance_eabc47a0(unsigned int a1, int a2, int a3);
-} // namespace ActorSwitchRandom
-namespace ActorSwitchSwitch {
-  grapher::ActorSwitchSwitch::Self * CreateInstance_eabc46b0(unsigned int a1, int a2, int a3);
-} // namespace ActorSwitchSwitch
-namespace ActorTimer {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_ea855910(grapher::ActorBase::Self *a1, unsigned int a2);
-  grapher::ActorBase::Self * CreateInstance_eabc4d40(unsigned int a1, int a2, int a3);
-} // namespace ActorTimer
-namespace ActorTrigger {
-  grapher::ActorTrigger::Self * CreateInstance_eabc4890(unsigned int a1, int a2, int a3);
-} // namespace ActorTrigger
 namespace AdpcmState {
   void Construct(AdpcmState::Self *self);
   void Destroy();
@@ -15407,14 +14059,6 @@ namespace SimplifiedPN {
   int charToString(SimplifiedPN::Self *self);
   int SendMessage(SimplifiedPN::Self *self, std::map<std::string,std::string> *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, SimplifiedPN::Self *a17, volatile int32_t *a18, volatile int32_t *a19, int (**a20)(int), int a21, int (**a22)(int), int (**a23)(int), int a24, int a25, uint8_t *a26, uint8_t *a27, uint8_t *a28, int a29, int a30, int a31, volatile int32_t *a32, int (**a33)(int), int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59, int a60, int a61, int16_t a62, int a63, int a64);
 } // namespace SimplifiedPN
-namespace StringManager {
-  extern uintptr_t Sheet;
-  extern uintptr_t String;
-  int GetCount(int a1);
-  const char * GetString(int a1, int a2);
-  int GetStringId(int a1, int a2);
-  const char * GetSectionString(int a1, int a2, int a3);
-} // namespace StringManager
 namespace StructArrayImplementation {
   namespace Object {
     int getClass(StructArrayImplementation::Object::Self *self);
@@ -17847,9 +16491,6 @@ namespace g4_std {
   namespace deque_unsigned_int_SAllocator_c4852f {
     uint32_t * push_back(std::deque<unsigned int, glitch::core::SAllocator<unsigned int, (int)0>> *self, const unsigned int *a2);
   } // namespace deque_unsigned_int_SAllocator_c4852f
-  namespace list_ActorGameCharacterState_fcbfea {
-    void Destroy(std::list<ActorGameCharacterState::CharacterState, GameAllocator<ActorGameCharacterState::CharacterState>> *self);
-  } // namespace list_ActorGameCharacterState_fcbfea
   namespace list_Json_Value_f7971b {
     int push_back(std::list<Json::Value::Self> *self, const Json::Value::Self *a2);
     void pop_front(std::list<Json::Value::Self> *self);
@@ -17881,13 +16522,6 @@ namespace g4_std {
   namespace map_gaia_BaseServiceManager_2de1d3 {
     int opIndex(uint32_t *a1, int *a2);
   } // namespace map_gaia_BaseServiceManager_2de1d3
-  namespace map_gameswf_String_MenuModel_05b907 {
-    std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> * find(std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> *self, const String *a2, char *a3);
-    char * opIndex(std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> *self, const gameswf::String::Self *a2);
-  } // namespace map_gameswf_String_MenuModel_05b907
-  namespace map_grapher_ActorContext_con_06ea92 {
-    void Destroy(std::map<grapher::ActorContext::Self const*,LevelObject *> *self);
-  } // namespace map_grapher_ActorContext_con_06ea92
   namespace map_int_AnalogStickMov_b7e78f {
     uint32_t * opIndex(std::map<int,AnalogStickMov> *self, int *a2);
   } // namespace map_int_AnalogStickMov_b7e78f
@@ -17984,9 +16618,6 @@ namespace g4_std {
   namespace map_string_vector_Gangstar_H_5c11dd {
     int opIndex(uint32_t *a1, const void **a2);
   } // namespace map_string_vector_Gangstar_H_5c11dd
-  namespace map_unsigned_int_InboxManage_43f65c {
-    uint32_t * opIndex(std::map<unsigned int,InboxManager::FriendTimeEvent *> *self, unsigned int *a2);
-  } // namespace map_unsigned_int_InboxManage_43f65c
   namespace map_unsigned_int_ObjectCreat_c5b022 {
     void Destroy(std::map<unsigned int,ObjectCreationMapItem> *self);
   } // namespace map_unsigned_int_ObjectCreat_c5b022
@@ -18005,10 +16636,6 @@ namespace g4_std {
   namespace map_unsigned_int_xmldata_bas_8660d0 {
     void Destroy(char **self);
   } // namespace map_unsigned_int_xmldata_bas_8660d0
-  namespace map_void_grapher_ActorContex_7fce1e {
-    uint32_t * opIndex(std::map<void *,grapher::ActorContext::ICVar *> *self, void *const *a2);
-    std::map<void *,grapher::ActorContext::ICVar *> * find(std::map<void *,grapher::ActorContext::ICVar *> *self, void *const *a2, unsigned int *a3);
-  } // namespace map_void_grapher_ActorContex_7fce1e
   namespace multiset_NavMeshPathFindingNode_P_80d1db {
     int * insert(int *a1, uint32_t *a2, int a3);
   } // namespace multiset_NavMeshPathFindingNode_P_80d1db
@@ -18097,12 +16724,6 @@ namespace g4_std {
     char * uninit_copy_gnu_cxx_normal_iterator_498231(uint32_t *a1, uint32_t *a2, uint32_t *a3);
     int uninit_copy_gnu_cxx_normal_iterator_c1e796(int a1, int a2, int a3);
   } // namespace uninitialized_copy_false_id_253916
-  namespace vector_AbilityManager_AbilityDe_814ac8 {
-    int M_check_len(std::vector<AbilityManager::AbilityDefinition *> *self, unsigned int a2, char *a3);
-  } // namespace vector_AbilityManager_AbilityDe_814ac8
-  namespace vector_AbilityManager_Ability_05fc6a {
-    int M_check_len(std::vector<AbilityManager::Ability *> *self, unsigned int a2, char *a3);
-  } // namespace vector_AbilityManager_Ability_05fc6a
   namespace vector_AmmoDefinition_4ffde8 {
     unsigned int M_fill_insert(int a1, char *a2, unsigned int a3, uint32_t *a4);
   } // namespace vector_AmmoDefinition_4ffde8
@@ -18187,11 +16808,6 @@ namespace g4_std {
   namespace vector_DistrictManager_District_1d8a56 {
     void M_fill_insert(int *a1, char *src, unsigned int a3, unsigned int *a4);
   } // namespace vector_DistrictManager_District_1d8a56
-  namespace vector_DistrictManager_Property_cfc984 {
-    void Destroy(std::vector<DistrictManager::Property *, GameAllocator<DistrictManager::Property *>> *self);
-    void M_fill_insert(int *a1, char *src, unsigned int a3, unsigned int *a4);
-    int M_check_len(std::vector<DistrictManager::Property *, GameAllocator<DistrictManager::Property *>> *self, unsigned int a2, char *a3);
-  } // namespace vector_DistrictManager_Property_cfc984
   namespace vector_FadeContext_eec450 {
     void M_fill_insert(int *a1, char *a2, unsigned int a3, int *a4);
   } // namespace vector_FadeContext_eec450
@@ -18213,9 +16829,6 @@ namespace g4_std {
   namespace vector_GameDataFilesMgr_FileInf_593812 {
     int M_insert_aux(int *a1, uint32_t *a2, int *a3);
   } // namespace vector_GameDataFilesMgr_FileInf_593812
-  namespace vector_GameObjectManager_Alias_00b215 {
-    int M_check_len(std::vector<GameObjectManager::Alias, GameAllocator<GameObjectManager::Alias>> *self, unsigned int a2, char *a3);
-  } // namespace vector_GameObjectManager_Alias_00b215
   namespace vector_Gangstar_Handle_Characte_01c66e {
     uint32_t * erase(uint32_t *a1, int a2, uint32_t *a3);
   } // namespace vector_Gangstar_Handle_Characte_01c66e
@@ -18328,7 +16941,6 @@ namespace g4_std {
   namespace vector_PhysicsWorld_CollideOutp_39a418 {
     void M_fill_insert(int *a1, char *a2, unsigned int a3, uint32_t *a4);
     void resize(int *a1, unsigned int a2, uint32_t *a3);
-    void Destroy(std::vector<PhysicsWorld::CollideOutput> *self);
   } // namespace vector_PhysicsWorld_CollideOutp_39a418
   namespace vector_Pickupable_55f798 {
     void M_insert_aux(int a1, char *src, int *a3);
@@ -29627,19 +28239,15 @@ namespace glitch {
     struct ICullingDataConsumer;
     namespace IEndOfBatchCallback { struct Self { uint8_t opaque[256]; }; }
     struct ILODSelector;
-    extern uintptr_t IMesh;
     namespace IMeshSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
     namespace IRenderable { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_f1bff0, a...); } }
     namespace ISceneNode { /* Self already defined */ }
     namespace ISceneNodeAnimator { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 2>(&g4r_ea8f20, a...); } }
-    extern uintptr_t ISceneNodeFactory;
     extern uintptr_t ISceneUserDataSerializer;
     namespace ISegmentCompileCallback { struct Self { uint8_t opaque[256]; }; }
-    extern uintptr_t IShadowReceiverTarget;
     namespace IShadowVolumeSceneNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t ISplitSegmentChoiceCallback;
     namespace IStartOfBatchCallback { struct Self { uint8_t opaque[256]; }; }
-    extern uintptr_t ITriangleSelector;
     extern uintptr_t Range;
     struct SAddChildTask;
     namespace SAnimateAndUpdateAbsolutePositionTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
@@ -33283,419 +31891,6 @@ namespace glwebtools {
   glwebtools::Self * opShr_223bbf(glwebtools::Json::Value::Self *a1, int a2);
 } // namespace glwebtools
 namespace grapher {
-  namespace ActorAdd {
-    void Destroy(grapher::ActorAdd::Self *self);
-    void Destroy_ea13ae7f0(grapher::ActorAdd::Self *self);
-  } // namespace ActorAdd
-  namespace ActorAddFloat {
-    void Destroy(grapher::ActorAddFloat::Self *self);
-    void Destroy_ea13a75c0(grapher::ActorAddFloat::Self *self);
-    int Init(grapher::ActorAddFloat::Self *self);
-    int Event(grapher::ActorAddFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorAddFloat
-  namespace ActorAddInt {
-    void Destroy(grapher::ActorAddInt::Self *self);
-    void Destroy_ea13a7630(grapher::ActorAddInt::Self *self);
-    int Init(grapher::ActorAddInt::Self *self);
-    void Event(grapher::ActorAddInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorAddInt
-  namespace ActorBase {
-    namespace DebugInfos {
-      grapher::ActorBase::DebugInfos::Self * opAssign(grapher::ActorBase::DebugInfos::Self *self, const grapher::ActorBase::DebugInfos::Self *a2);
-    } // namespace DebugInfos
-    extern uintptr_t _FireEvent;
-    extern uintptr_t _GetFromVar;
-    int Cancel(grapher::ActorBase::Self *self, grapher::ActorContext::Self *a2);
-    int Update(grapher::ActorBase::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int SetNewFileId(grapher::ActorBase::Self *self);
-    grapher::ActorBase::Self * Construct(grapher::ActorBase::Self *self);
-    grapher::ActorProperty::Self ** Release(grapher::ActorBase::Self *self);
-    int SetPinInLogType(grapher::ActorBase::Self *self, int a2);
-    int SetPinOutLogType(grapher::ActorBase::Self *self, int a2);
-    int GetName(grapher::ActorBase::Self *self);
-    int GetTemplateName(grapher::ActorBase::Self *self);
-    int SetTemplateName(int a1, int a2);
-    template <typename A1, typename A2> inline int SetTemplateName(A1 a1, A2 a2) { return SetTemplateName((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    int SetDisplayName(int a1, int a2);
-    template <typename A1, typename A2> inline int SetDisplayName(A1 a1, A2 a2) { return SetDisplayName((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    void SetCategoryName(int a1, int a2);
-    template <typename A1, typename A2> inline void SetCategoryName(A1 a1, A2 a2) { SetCategoryName((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    grapher::ActorBase::Self * Construct(grapher::ActorBase::Self *self, unsigned int a2);
-    uint32_t * GetActorInputEventList(grapher::ActorBase::Self *self, int a2);
-    int GetPinIndex(int a1, void **a2, char a3);
-    int FindPinInfo(grapher::ActorBase::Self *self, int a2, bool a3);
-    int GetPropertyIndex(int a1, void **a2);
-    int GetNumProperties(grapher::ActorBase::Self *self);
-    int GetProperty(grapher::ActorBase::Self *self, int a2);
-    grapher::ActorProperty::Self * AddVariable(grapher::ActorBase::Self *self, int a2, grapher::ActorVariable::Self *a3);
-    int GetVariable(grapher::ActorBase::Self *self, int a2);
-    void ParseAttributes(grapher::ActorBase::Self *a1, int a2);
-    template <typename A1, typename A2> inline void ParseAttributes(A1 a1, A2 a2) { ParseAttributes((grapher::ActorBase::Self *)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    grapher::ActorBase::Self * GetVariables(grapher::ActorBase::Self *self, grapher::ActorBase::Self *a2, int a3);
-    void GetVariables(grapher::ActorBase::Self *a1, int a2, int a3);
-    grapher::ActorBase::Self * GetPropertyName(grapher::ActorBase::Self *self, int a2, int a3);
-    grapher::ActorBase::Self * GenerateXMLTemplate(grapher::ActorBase::Self *self, uint32_t *a2);
-    int SerializeConnections(uint32_t *a1, int a2);
-    void ClearBreakpoints(grapher::ActorBase::Self *self);
-    int HasBreakpoint(grapher::ActorBase::Self *self);
-    int HasBreakpoint(grapher::ActorBase::Self *self, int a2);
-    void InitProperties(grapher::ActorBase::Self *self);
-    void UpdateDisplay();
-    int SetGraphName(int a1, int a2);
-    int * GetGraphName(grapher::ActorBase::Self *self);
-    int GetDebugName(grapher::ActorBase::Self *self);
-    int VerifyPin(grapher::ActorBase::Self *self, const grapher::PinInfo::Self *a2);
-    int VerifyPins(grapher::ActorBase::Self *a1, int a2);
-    int * Verify(grapher::ActorBase::Self *self);
-    grapher::ActorBase::Self * DBG_IncrementPinConnectionCount(grapher::ActorBase::Self *self, int a2, bool a3);
-    grapher::ActorBase::Self * GetRawValue(grapher::ActorBase::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3, grapher::ActorContext::Self *a4);
-    unsigned int DBG_Print(grapher::ActorBase::Self *a1, uint32_t *a2);
-    int * OnEvent(grapher::ActorBase::Self *self, int a2);
-    grapher::ActorBase::Self ** FireEvent(grapher::ActorBase::Self *self, grapher::ActorBase::Self **a2, grapher::ActorContext::Self *a3);
-    grapher::ActorBase::Self ** FireEvent_ea13b95b0(grapher::ActorBase::Self *self, grapher::ActorBase::Self **a2, grapher::ActorContext::Self *a3);
-    uint32_t * FlushStringTables(grapher::ActorBase::Self *self);
-    void Destroy(grapher::ActorBase::Self *self);
-    void Destroy_ea13b9a80(grapher::ActorBase::Self *self);
-    grapher::ActorBase::Self * AddOutputPinConnection(grapher::ActorBase::Self *self, int a2, grapher::ActorBase::Self *a3, int a4);
-    grapher::ActorBase::Self * opAssign(grapher::ActorBase::Self *self, const grapher::ActorBase::Self *a2);
-    unsigned int SetArraySize(grapher::ActorBase::Self *self, int a2, unsigned int a3);
-    unsigned int UnSerializeConnections(void **a1, int a2, grapher::ActorFile::Self *a3);
-    int HasBreakpoint_ea13ba1f0(grapher::ActorBase::Self *a1, int a2);
-    int SwapBreakpoint(int a1, int a2);
-    int AddPin(int a1, int a2, int a3, char a4, int a5);
-    template <typename A1, typename A2, typename A3, typename A5> inline int AddPin(A1 a1, A2 a2, A3 a3, char a4, A5 a5) { return AddPin((int)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, a4, (int)(uintptr_t)a5); }
-    void AddProperty(int a1, int a2, void **a3, grapher::ActorVariable::Self *a4, char a5, char a6, int a7, int a8);
-    long double GetFromVar_double_id_76447b(grapher::ActorBase::Self *self, grapher::ActorVariable::Self *a2, const grapher::ActorContext::Self *a3);
-  } // namespace ActorBase
-  namespace ActorCancel {
-    void Destroy(grapher::ActorCancel::Self *self);
-    void Destroy_ea139f900(grapher::ActorCancel::Self *self);
-    int Init(grapher::ActorCancel::Self *self);
-    int Event(grapher::ActorCancel::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorCancel
-  namespace ActorCompare {
-    void Destroy(grapher::ActorCompare::Self *self);
-    void Destroy_ea13a1970(grapher::ActorCompare::Self *self);
-  } // namespace ActorCompare
-  namespace ActorCompareBool {
-    void Destroy(grapher::ActorCompareBool::Self *self);
-    void Destroy_ea139feb0(grapher::ActorCompareBool::Self *self);
-    int Init(grapher::ActorCompareBool::Self *self);
-    void Event(grapher::ActorCompareBool::Self *self, int a5, grapher::ActorContext::Self *a6);
-  } // namespace ActorCompareBool
-  namespace ActorCompareFloat {
-    void Destroy(grapher::ActorCompareFloat::Self *self);
-    void Destroy_ea139ff20(grapher::ActorCompareFloat::Self *self);
-    int Init(grapher::ActorCompareFloat::Self *self);
-    void Event(grapher::ActorCompareFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorCompareFloat
-  namespace ActorCompareInt {
-    void Destroy(grapher::ActorCompareInt::Self *self);
-    void Destroy_ea139ff90(grapher::ActorCompareInt::Self *self);
-    int Init(grapher::ActorCompareInt::Self *self);
-    int Event(grapher::ActorContext::Self *a1, grapher::ActorCompareInt::Self *self, int a3, grapher::ActorContext::Self *a4);
-  } // namespace ActorCompareInt
-  namespace ActorContext {
-    struct ICVar;
-    extern uintptr_t _DelCValue;
-    extern uintptr_t _GetAValue;
-    extern uintptr_t _Release;
-    extern uintptr_t _ResetAValue;
-    extern uintptr_t _SetAValue;
-    grapher::ActorContext::Self * Construct(grapher::ActorContext::Self *self, char *s);
-    int GetAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    void ResetAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    grapher::ActorVariable::Self * SetAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2, grapher::ActorVariable::Self *a3);
-    int RegisterAVar(grapher::ActorContext::Self *self);
-    int LoadAVar(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    int SaveAVar(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    void DelAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    void UnRegisterAVar(grapher::ActorContext::Self *self);
-    void DelCValue(grapher::ActorContext::Self *self, void *a2);
-    void Reset(grapher::ActorContext::Self *self);
-    void Release(grapher::ActorContext::Self *self);
-    void Destroy(grapher::ActorContext::Self *self);
-    void Destroy_ea13c11e0(grapher::ActorContext::Self *self);
-  } // namespace ActorContext
-  namespace ActorConvertor {
-    void Destroy(grapher::ActorConvertor::Self *self);
-    void Destroy_ea13a3c60(grapher::ActorConvertor::Self *self);
-  } // namespace ActorConvertor
-  namespace ActorConvertorDoubleInt {
-    void Destroy(grapher::ActorConvertorDoubleInt::Self *self);
-    void Destroy_ea13a19f0(grapher::ActorConvertorDoubleInt::Self *self);
-    int Init(grapher::ActorConvertorDoubleInt::Self *self);
-    void Event(grapher::ActorConvertorDoubleInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorDoubleInt
-  namespace ActorConvertorFloatDouble {
-    void Destroy(grapher::ActorConvertorFloatDouble::Self *self);
-    void Destroy_ea13a1ad0(grapher::ActorConvertorFloatDouble::Self *self);
-    int Init(grapher::ActorConvertorFloatDouble::Self *self);
-    void Event(grapher::ActorConvertorFloatDouble::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorFloatDouble
-  namespace ActorConvertorFloatInt {
-    void Destroy(grapher::ActorConvertorFloatInt::Self *self);
-    void Destroy_ea13a1a60(grapher::ActorConvertorFloatInt::Self *self);
-    int Init(grapher::ActorConvertorFloatInt::Self *self);
-    void Event(grapher::ActorConvertorFloatInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorFloatInt
-  namespace ActorConvertorIntFloat {
-    void Destroy(grapher::ActorConvertorIntFloat::Self *self);
-    void Destroy_ea13a1b40(grapher::ActorConvertorIntFloat::Self *self);
-    int Init(grapher::ActorConvertorIntFloat::Self *self);
-    int Event(grapher::ActorConvertorIntFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorConvertorIntFloat
-  namespace ActorDelay {
-    void Destroy(grapher::ActorDelay::Self *self);
-    void Destroy_ea13a4370(grapher::ActorDelay::Self *self);
-    int Init(grapher::ActorDelay::Self *self);
-    int * Update(grapher::ActorDelay::Self *self, int a2, grapher::ActorContext::Self *a3);
-    grapher::ActorDelay::Self * Construct(grapher::ActorDelay::Self *self, unsigned int a2);
-    int * Event(grapher::ActorDelay::Self *self, int *a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorDelay
-  namespace ActorDivide {
-    void Destroy(grapher::ActorDivide::Self *self);
-    void Destroy_ea13ae750(grapher::ActorDivide::Self *self);
-  } // namespace ActorDivide
-  namespace ActorDivideFloat {
-    void Destroy(grapher::ActorDivideFloat::Self *self);
-    void Destroy_ea13a7400(grapher::ActorDivideFloat::Self *self);
-    int Init(grapher::ActorDivideFloat::Self *self);
-    int Event(grapher::ActorDivideFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorDivideFloat
-  namespace ActorDivideInt {
-    void Destroy(grapher::ActorDivideInt::Self *self);
-    void Destroy_ea13a7470(grapher::ActorDivideInt::Self *self);
-    int Init(grapher::ActorDivideInt::Self *self);
-    void Event(grapher::ActorDivideInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorDivideInt
-  namespace ActorEnd {
-    void Destroy(grapher::ActorEnd::Self *self);
-    void Destroy_ea13a6c60(grapher::ActorEnd::Self *self);
-    int Init(grapher::ActorEnd::Self *self);
-    char * Event(grapher::ActorEnd::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorEnd
-  namespace ActorFile {
-    int Construct(uint32_t *a1, int a2, int a3, int a4);
-    grapher::ActorBase::Self * FindActor(int a1, const void **a2);
-    uint32_t * FindVariable(grapher::ActorFile::Self *self, int a2);
-    grapher::ActorVariable::Self * FindVariable(int a1, const void **a2, uint8_t *a3);
-    grapher::ActorBase::Self * ConnectActorToActor(int a1, const void **a2, void **a3, const void **a4, void **a5);
-    grapher::ActorVariable::Self * ConnectActorToVariable(int a1, const void **a2, void **a3, const void **a4);
-    int HasStartScript(grapher::ActorFile::Self *self, unsigned int a2);
-    int Unload(grapher::ActorFile::Self *self, grapher::ActorContext::Self *a2);
-    int GetActor(grapher::ActorFile::Self *self, int a2);
-    void RemoveActorVariable(grapher::ActorFile::Self *self, unsigned int a2);
-    int Save(uint32_t *a1, const char **a2);
-    int Load(grapher::ActorFile::Self *self, bool a2);
-    int Reload(grapher::ActorFile::Self *self);
-    void SetAutoReload();
-  } // namespace ActorFile
-  namespace ActorIncrement {
-    void Destroy(grapher::ActorIncrement::Self *self);
-    void Destroy_ea13a72b0(grapher::ActorIncrement::Self *self);
-    int Init(grapher::ActorIncrement::Self *self);
-    grapher::ActorContext::Self * Event(grapher::ActorIncrement::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorIncrement
-  namespace ActorInputEvent {
-    int Event(grapher::ActorInputEvent::Self *self, grapher::ActorContext::Self *a2);
-  } // namespace ActorInputEvent
-  namespace ActorManager {
-    grapher::ActorManager::Self * Construct(grapher::ActorManager::Self *self);
-    int * FlushStringTables(grapher::ActorManager::Self *self);
-    void AddIntoUpdateList(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3);
-    void RemoveFromUpdateList(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3);
-    void RemoveFromUpdateList(grapher::ActorManager::Self *self, grapher::ActorContext::Self *a2);
-    int GetActorFile(int a1, int a2);
-    int GetActorFileFromUniqueId(grapher::ActorManager::Self *self, int a2);
-    int AddActorVariable(grapher::ActorManager::Self *self, grapher::ActorVariable::Self *a2);
-    uint32_t * GetVariable(grapher::ActorManager::Self *self, unsigned int a2);
-    void DeleteActorVariable(grapher::ActorManager::Self *self, unsigned int a2);
-    char * RegisterActorForManualEvent(uint32_t *a1, char **a2, char *a3, int a4);
-    bool IsActorRegisteredForManualEvent(int a1, char **a2, int a3, int a4);
-    void Cancel(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3, bool a4, int a5);
-    grapher::ActorFile::Self * AddFile(grapher::ActorFile::Self ***self, char *a2);
-  } // namespace ActorManager
-  namespace ActorMultiply {
-    void Destroy(grapher::ActorMultiply::Self *self);
-    void Destroy_ea13ae700(grapher::ActorMultiply::Self *self);
-  } // namespace ActorMultiply
-  namespace ActorMultiplyFloat {
-    void Destroy(grapher::ActorMultiplyFloat::Self *self);
-    void Destroy_ea13a7320(grapher::ActorMultiplyFloat::Self *self);
-    int Init(grapher::ActorMultiplyFloat::Self *self);
-    int Event(grapher::ActorMultiplyFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorMultiplyFloat
-  namespace ActorMultiplyInt {
-    void Destroy(grapher::ActorMultiplyInt::Self *self);
-    void Destroy_ea13a7390(grapher::ActorMultiplyInt::Self *self);
-    int Init(grapher::ActorMultiplyInt::Self *self);
-    int Event(grapher::ActorMultiplyInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorMultiplyInt
-  namespace ActorPrint {
-    void Destroy(grapher::ActorPrint::Self *self);
-    void Destroy_ea13ae870(grapher::ActorPrint::Self *self);
-    int Event(grapher::ActorPrint::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int Init(grapher::ActorPrint::Self *self);
-  } // namespace ActorPrint
-  namespace ActorProperty {
-    uint8_t * Construct(int a1, char a2, char a3, int a4, int a5);
-    grapher::ActorProperty::Self * opAssign(grapher::ActorProperty::Self *self, const grapher::ActorProperty::Self *a2);
-    grapher::ActorProperty::Self * Construct(grapher::ActorProperty::Self *self, const grapher::ActorProperty::Self *a2);
-    uint8_t * Set(int a1, char a2, char a3, int a4, int a5);
-    void DeleteDefaultVariable(grapher::ActorProperty::Self *self);
-    void Destroy(void **self);
-    char * AddVariable(const void **self, grapher::ActorVariable::Self *a2);
-    int Serialize(int a1, int a2);
-    grapher::ActorVariable::Self * UnSerialize(const void **a1, int a2, grapher::ActorFile::Self *a3);
-    int SetActorName(int a1, int a2);
-  } // namespace ActorProperty
-  namespace ActorRandomNumber {
-    void Destroy(grapher::ActorRandomNumber::Self *self);
-    void Destroy_ea13aeda0(grapher::ActorRandomNumber::Self *self);
-    int Init(grapher::ActorRandomNumber::Self *self);
-    int Event(grapher::ActorRandomNumber::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorRandomNumber
-  namespace ActorSequence {
-    int Event(grapher::ActorSequence::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int Init(grapher::ActorSequence::Self *self);
-    void Destroy(grapher::ActorSequence::Self *self);
-    void Destroy_ea13afca0(grapher::ActorSequence::Self *self);
-  } // namespace ActorSequence
-  namespace ActorSequenceIn {
-    void Destroy(grapher::ActorSequenceIn::Self *self);
-    void Destroy_ea13af800(grapher::ActorSequenceIn::Self *self);
-    int Init(grapher::ActorSequenceIn::Self *self);
-    int Event(grapher::ActorSequenceIn::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSequenceIn
-  namespace ActorSequenceOut {
-    void Destroy(grapher::ActorSequenceOut::Self *self);
-    void Destroy_ea13af790(grapher::ActorSequenceOut::Self *self);
-    int Init(grapher::ActorSequenceOut::Self *self);
-    int Event(grapher::ActorSequenceOut::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSequenceOut
-  namespace ActorSetter {
-    void Destroy(grapher::ActorSetter::Self *self);
-    void Destroy_ea13b1ca0(grapher::ActorSetter::Self *self);
-  } // namespace ActorSetter
-  namespace ActorSetterBool {
-    void Destroy(grapher::ActorSetterBool::Self *self);
-    void Destroy_ea13afd90(grapher::ActorSetterBool::Self *self);
-    int Init(grapher::ActorSetterBool::Self *self);
-    void Event(grapher::ActorSetterBool::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSetterBool
-  namespace ActorSetterCst {
-    void Destroy(grapher::ActorSetterCst::Self *self);
-    void Destroy_ea13afd20(grapher::ActorSetterCst::Self *self);
-    int Event(grapher::ActorSetterCst::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int Init(grapher::ActorSetterCst::Self *self);
-  } // namespace ActorSetterCst
-  namespace ActorSetterFloat {
-    void Destroy(grapher::ActorSetterFloat::Self *self);
-    void Destroy_ea13afe00(grapher::ActorSetterFloat::Self *self);
-    int Init(grapher::ActorSetterFloat::Self *self);
-    void Event(grapher::ActorSetterFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSetterFloat
-  namespace ActorSetterInt {
-    void Destroy(grapher::ActorSetterInt::Self *self);
-    void Destroy_ea13afe70(grapher::ActorSetterInt::Self *self);
-    int Init(grapher::ActorSetterInt::Self *self);
-    void Event(grapher::ActorSetterInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSetterInt
-  namespace ActorStart {
-    int Event(grapher::ActorStart::Self *self, int a2, grapher::ActorContext::Self *a3);
-    void Destroy(grapher::ActorStart::Self *self);
-    void Destroy_ea13b1d60(grapher::ActorStart::Self *self);
-    int Init(grapher::ActorStart::Self *self);
-    int Loaded(grapher::ActorStart::Self *self);
-    int IsStart();
-  } // namespace ActorStart
-  namespace ActorSubstract {
-    void Destroy(grapher::ActorSubstract::Self *self);
-    void Destroy_ea13ae7a0(grapher::ActorSubstract::Self *self);
-  } // namespace ActorSubstract
-  namespace ActorSubstractFloat {
-    void Destroy(grapher::ActorSubstractFloat::Self *self);
-    void Destroy_ea13a74e0(grapher::ActorSubstractFloat::Self *self);
-    int Init(grapher::ActorSubstractFloat::Self *self);
-    int Event(grapher::ActorSubstractFloat::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSubstractFloat
-  namespace ActorSubstractInt {
-    void Destroy(grapher::ActorSubstractInt::Self *self);
-    void Destroy_ea13a7550(grapher::ActorSubstractInt::Self *self);
-    int Init(grapher::ActorSubstractInt::Self *self);
-    void Event(grapher::ActorSubstractInt::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSubstractInt
-  namespace ActorSwitch {
-    void Destroy(grapher::ActorSwitch::Self *self);
-    void Destroy_ea13b3f10(grapher::ActorSwitch::Self *self);
-  } // namespace ActorSwitch
-  namespace ActorSwitchRandom {
-    void Destroy(grapher::ActorSwitchRandom::Self *self);
-    void Destroy_ea13b27e0(grapher::ActorSwitchRandom::Self *self);
-    int Init(grapher::ActorSwitchRandom::Self *self);
-    void Event(grapher::ActorSwitchRandom::Self *self, int a2, grapher::ActorContext::Self *a3);
-  } // namespace ActorSwitchRandom
-  namespace ActorSwitchSwitch {
-    void Destroy(grapher::ActorSwitchSwitch::Self *self);
-    void Destroy_ea13b2770(grapher::ActorSwitchSwitch::Self *self);
-    int Init(grapher::ActorSwitchSwitch::Self *self);
-  } // namespace ActorSwitchSwitch
-  namespace ActorTrigger {
-    void Loaded();
-    void Update();
-    void Destroy(grapher::ActorTrigger::Self *self);
-    void Destroy_ea13b3fb0(grapher::ActorTrigger::Self *self);
-    int Init(grapher::ActorTrigger::Self *self);
-  } // namespace ActorTrigger
-  namespace ActorVariable {
-    extern uintptr_t VARIABLE_TYPE;
-    int SetNewFileId(grapher::ActorVariable::Self *self);
-    grapher::ActorVariable::Self * opAssign(grapher::ActorVariable::Self *self, const grapher::ActorVariable::Self *a2);
-    grapher::ActorVariable::Self * Construct(grapher::ActorVariable::Self *self, const grapher::ActorVariable::Self *a2);
-    grapher::ActorVariable::Self * Construct(grapher::ActorVariable::Self *self);
-    void Destroy(grapher::ActorVariable::Self *self);
-    int UpdateDisplay(grapher::ActorVariable::Self *self);
-    int * ConvertType(int a1, int a2);
-    int Init(int *a1, int a2, int a3, uint32_t *a4);
-    int Construct(int *a1, int a2, int a3, uint32_t *a4);
-    int Construct(int *a1, int a2, int a3, double a4);
-    int Construct(int *a1, int a2, int a3, float a4);
-    int Construct(int *a1, int a2, unsigned int a3, int a4);
-    int ConvertType_ea13cdf10(int a1, int a2);
-    char * FromString(char *a1, int a2, const char **a3);
-    int ParseAttributes(int a1, int a2);
-    int Construct(grapher::Self *a1, int a2);
-    int Construct(grapher::Self *a1, int a2, int a3, int a4);
-    grapher::ActorVariable::Self * ToString(grapher::ActorVariable::Self *self, int a2);
-    int Serialize(uint32_t *a1, int a2);
-    int UnSerialize(int a1, int a2);
-    int * GetName(grapher::ActorVariable::Self *self);
-    int * GetAliasName(grapher::ActorVariable::Self *self);
-    int * GetTypeName(grapher::ActorVariable::Self *self);
-    int SetGraphName(int a1, int a2);
-    int SetActorName(int a1, int a2);
-  } // namespace ActorVariable
-  namespace DebugConstants {
-    extern uintptr_t compareMap;
-    bool HasConstant(int a1, const char **a2, const char **a3);
-    void Export(int a1, const char **a2);
-    void Destroy(void **self);
-    void Destroy_ea13d0e40(void **self);
-    void AddConstant(int a1, const char **a2, const char **a3, int a4);
-    int GetConstant(int a1, const char **a2, const char **a3);
-  } // namespace DebugConstants
-  namespace FileMonitor {
-    int FileChanged();
-  } // namespace FileMonitor
-  namespace GraphDebugController {
-    void Destroy(grapher::GraphDebugController::Self *self);
-    void Destroy_ea13d3310(grapher::GraphDebugController::Self *self);
-    grapher::GraphDebugController::Self * Construct(grapher::GraphDebugController::Self *self);
-    void Break();
-    grapher::GraphDebugController::Self * Continue(grapher::GraphDebugController::Self *self);
-    void OnBreak();
-  } // namespace GraphDebugController
   namespace HolderT_bool_id_87484c {
     grapher::HolderT<bool> * From(grapher::HolderT<bool> *self, const int *a2);
     grapher::HolderT<bool> * From(grapher::HolderT<bool> *self, const float *a2);
@@ -33731,18 +31926,7 @@ namespace grapher {
     int From(grapher::HolderT<std::string> *self, const bool *a2);
     int From(int a1, int a2);
   } // namespace HolderT_string_e830be
-  namespace PinInfo {
-    int * GetName(grapher::PinInfo::Self *self);
-    grapher::PinInfo::Self * Construct(grapher::PinInfo::Self *self);
-    int Construct(uint32_t *a1, int a2, int a3, char a4, int a5);
-    grapher::PinInfo::Self * opAssign(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2);
-    grapher::PinInfo::Self * Construct(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2);
-  } // namespace PinInfo
-  extern uintptr_t Any;
-  extern uintptr_t ContextualActor;
 
-  struct ManualEventActor { typedef ManualEventActor Self; uint8_t opaque[64]; };
-  extern uintptr_t PropertyHint;
 
   extern uintptr_t g_actorUniqueId;
   extern uintptr_t g_variableUniqueId;
@@ -49209,306 +47393,13 @@ int Java_com_gameloft_GLSocialLib_GameAPI_GameAPIAndroidGLSocialLib_nativeGameAP
 void Java_com_gameloft_android_GAND_GloftGGSS_PopUpsBridgeClass_nativeOnErrorMessage();
 void Java_com_gameloft_android_GAND_GloftGGSS_PopUpsBridgeClass_nativeOnViewState(int a1, int a2, int a3);
 int Java_com_gameloft_android_GAND_GloftGGSS_PopUpsBridgeClass_nativeOnAssetTracking(int a1, int a2, int a3);
-void sub_84D310(grapher::ActorBase::Self *a1);
-int sub_84CB30(grapher::ActorBase::Self *a1);
-int * sub_858760(grapher::ActorBase::Self *a1, int *a2, grapher::ActorContext::Self *a3);
-void sub_84D850(grapher::ActorBase::Self *a1);
-int sub_84F1E0(grapher::ActorBase::Self *a1);
-int sub_8583A0(grapher::ActorBase::Self *a1);
-int sub_84D9A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D890(grapher::ActorBase::Self *a1);
-int sub_84EC10(grapher::ActorBase::Self *a1);
-int sub_855F30(grapher::ActorBase::Self *a1);
-int sub_84D900(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D2D0(grapher::ActorBase::Self *a1);
-int sub_84C720(grapher::ActorBase::Self *a1);
 void sub_85A400();
-void sub_84D4D0(grapher::ActorBase::Self *a1);
-int sub_84E170(grapher::ActorBase::Self *a1);
-int sub_855B10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D6D0(grapher::ActorBase::Self *a1);
-int sub_8527A0(grapher::ActorBase::Self *a1);
-int sub_857BA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D610(grapher::ActorBase::Self *a1);
-int sub_852110(grapher::ActorBase::Self *a1);
-int sub_859310(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D7D0(grapher::ActorBase::Self *a1);
-int sub_84E480(grapher::ActorBase::Self *a1);
-int sub_859E00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D490(grapher::ActorBase::Self *a1);
-int sub_851E00(grapher::ActorBase::Self *a1);
-int sub_857AD0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D690(grapher::ActorBase::Self *a1);
-int sub_851AB0(grapher::ActorBase::Self *a1);
-int sub_857980(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D5D0(grapher::ActorBase::Self *a1);
-int sub_851760(grapher::ActorBase::Self *a1);
-int sub_857870(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D790(grapher::ActorBase::Self *a1);
-int sub_851450(grapher::ActorBase::Self *a1);
-int sub_8572D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D550(grapher::ActorBase::Self *a1);
-int sub_84F7E0(grapher::ActorBase::Self *a1);
-int sub_84DB80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B1D0(grapher::ActorBase::Self *a1);
-int sub_C5D330(grapher::ActorBase::Self *a1);
-int sub_C681F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D710(grapher::ActorBase::Self *a1);
-int sub_8510B0(grapher::ActorBase::Self *a1);
-int sub_8576F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D650(grapher::ActorBase::Self *a1);
-int sub_850C80(grapher::ActorBase::Self *a1);
-int sub_8575E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D810(grapher::ActorBase::Self *a1);
-int sub_8507B0(grapher::ActorBase::Self *a1);
-int sub_8574C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D350(grapher::ActorBase::Self *a1);
-int sub_8502E0(grapher::ActorBase::Self *a1);
-int sub_857EC0(grapher::ActorBase::Self *a1, int a2, int a3);
-void sub_84D450(grapher::ActorBase::Self *a1);
-int sub_84FF40(grapher::ActorBase::Self *a1);
-void sub_856FE0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D3D0(grapher::ActorBase::Self *a1);
-int sub_84FA70(grapher::ActorBase::Self *a1);
-int sub_8573A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B7D0(grapher::ActorBase::Self *a1);
-int sub_C5C9F0(grapher::ActorBase::Self *a1);
-int sub_C65A00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B190(grapher::ActorBase::Self *a1);
-int sub_C5CE30(grapher::ActorBase::Self *a1);
-int sub_C5BAD0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C68010(int a1, int a2, int a3, grapher::ActorBase::Self *a4, int a5, grapher::ActorContext::Self *a6);
-void sub_C5B210(grapher::ActorBase::Self *a1);
-int sub_C5DBA0(grapher::ActorBase::Self *a1);
-int * sub_C66180(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-char sub_C69970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B250(grapher::ActorBase::Self *a1);
-int sub_C5E5F0(grapher::ActorBase::Self *a1);
-int sub_C65910(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C688D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B290(grapher::ActorBase::Self *a1);
-int sub_C5EBC0(grapher::ActorBase::Self *a1);
-int sub_C669A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C66D50(grapher::ActorBase::Self *a1);
-int sub_C5F1A0(grapher::ActorBase::Self *a1);
-int sub_C5B120(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B2D0(grapher::ActorBase::Self *a1);
-int sub_C5F9A0(grapher::ActorBase::Self *a1);
-int sub_C6A620(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D390(grapher::ActorBase::Self *a1);
-int sub_853B20(grapher::ActorBase::Self *a1);
-int sub_8581C0(grapher::ActorBase::Self *a1, int a2, int a3);
-void sub_C5B310(grapher::ActorBase::Self *a1);
-int sub_C64F90(grapher::ActorBase::Self *a1);
-int sub_C690F0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C5B350(grapher::ActorBase::Self *a1);
-int sub_C652F0(grapher::ActorBase::Self *a1);
-int sub_C67DD0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B390(grapher::ActorBase::Self *a1);
-int sub_C5C120(grapher::ActorBase::Self *a1);
-int sub_C6BAA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B3D0(grapher::ActorBase::Self *a1);
-int sub_C5FFA0(grapher::ActorBase::Self *a1);
-int sub_C65850(__m128i a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_84CE70(grapher::ActorBase::Self *a1);
-int sub_8537D0(grapher::ActorBase::Self *a1);
-int sub_857DC0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D590(grapher::ActorBase::Self *a1);
-int sub_853300(grapher::ActorBase::Self *a1);
-int sub_858050(grapher::ActorBase::Self *a1, int a2, int a3);
-void sub_C5B410(grapher::ActorBase::Self *a1);
-int sub_C60230(grapher::ActorBase::Self *a1);
-void sub_C6A920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B450(grapher::ActorBase::Self *a1);
-int sub_C5C8B0(grapher::ActorBase::Self *a1);
-int sub_C5B9C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B490(grapher::ActorBase::Self *a1);
-int sub_C60BB0(grapher::ActorBase::Self *a1);
-int sub_C65B60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B4D0(grapher::ActorBase::Self *a1);
-int sub_C60FF0(grapher::ActorBase::Self *a1);
-int sub_C65790(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B510(grapher::ActorBase::Self *a1);
-int sub_C612D0(grapher::ActorBase::Self *a1);
-int sub_C656C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B550(grapher::ActorBase::Self *a1);
-int sub_C615B0(grapher::ActorBase::Self *a1);
-int sub_C67C80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B590(grapher::ActorBase::Self *a1);
-int sub_C619D0(grapher::ActorBase::Self *a1);
-int sub_C655E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B610(grapher::ActorBase::Self *a1);
-int sub_C62130(grapher::ActorBase::Self *a1);
-int sub_C65520(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B5D0(grapher::ActorBase::Self *a1);
-int sub_C61D00(grapher::ActorBase::Self *a1);
-void sub_C65C50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B650(grapher::ActorBase::Self *a1);
-int sub_C623C0(grapher::ActorBase::Self *a1);
-int sub_C6A4A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B690(grapher::ActorBase::Self *a1);
-int sub_C628C0(grapher::ActorBase::Self *a1);
-int sub_C6B8B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B6D0(grapher::ActorBase::Self *a1);
-int sub_C62CC0(grapher::ActorBase::Self *a1);
-int sub_C68750(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C66CF0(grapher::ActorBase::Self *a1);
-int sub_C63140(grapher::ActorBase::Self *a1);
-int sub_C5B030(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C692B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B710(grapher::ActorBase::Self *a1);
-int sub_C64080(grapher::ActorBase::Self *a1);
-int sub_C67BA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B750(grapher::ActorBase::Self *a1);
-int sub_C64410(grapher::ActorBase::Self *a1);
-int sub_C67340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B790(grapher::ActorBase::Self *a1);
-int sub_C64A20(grapher::ActorBase::Self *a1);
-int sub_C68B80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839470(grapher::ActorBase::Self *a1);
-int sub_83B5F0(grapher::ActorBase::Self *a1);
-int sub_83A800(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8394B0(grapher::ActorBase::Self *a1);
-int sub_83AD50(grapher::ActorBase::Self *a1);
-int sub_839E40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8394F0(grapher::ActorBase::Self *a1);
-int sub_83B8D0(grapher::ActorBase::Self *a1);
 void sub_84ADB0(int a1, int a2);
-uint32_t * sub_849FA0(grapher::ActorBase::Self *a1, int a2, uint32_t *a3);
-int sub_845CD0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_849570(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839530(grapher::ActorBase::Self *a1);
-int sub_83C550(grapher::ActorBase::Self *a1);
-int sub_844F20(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839570(grapher::ActorBase::Self *a1);
-int sub_83C830(grapher::ActorBase::Self *a1);
-int sub_83A8D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8395B0(grapher::ActorBase::Self *a1);
-int sub_83CAC0(grapher::ActorBase::Self *a1);
-int sub_83A980(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D750(grapher::ActorBase::Self *a1);
-int sub_852EB0(grapher::ActorBase::Self *a1);
-void sub_857C70(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_858510(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839630(grapher::ActorBase::Self *a1);
-int sub_83D190(grapher::ActorBase::Self *a1);
-int sub_83A5E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8395F0(grapher::ActorBase::Self *a1);
-int sub_83CD50(grapher::ActorBase::Self *a1);
-int sub_83A510(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839670(grapher::ActorBase::Self *a1);
-int sub_83D5D0(grapher::ActorBase::Self *a1);
-void sub_84ABD0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8396B0(grapher::ActorBase::Self *a1);
-int sub_83DC00(grapher::ActorBase::Self *a1);
-int sub_846D60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8396F0(grapher::ActorBase::Self *a1);
-int sub_83E190(grapher::ActorBase::Self *a1);
-int sub_83AA60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839730(grapher::ActorBase::Self *a1);
-int sub_83E4C0(grapher::ActorBase::Self *a1);
-void sub_84A4A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839770(grapher::ActorBase::Self *a1);
-int sub_83EC20(grapher::ActorBase::Self *a1);
-void sub_8479E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8397B0(grapher::ActorBase::Self *a1);
-int sub_83F0C0(grapher::ActorBase::Self *a1);
-int sub_83AB40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8397F0(grapher::ActorBase::Self *a1);
-int sub_83F3F0(grapher::ActorBase::Self *a1);
-int sub_846F00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839830(grapher::ActorBase::Self *a1);
-int sub_83F8F0(grapher::ActorBase::Self *a1);
-int sub_84B2E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839870(grapher::ActorBase::Self *a1);
-int sub_83FC20(grapher::ActorBase::Self *a1);
-int sub_83A6D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8398B0(grapher::ActorBase::Self *a1);
-int sub_83AE90(grapher::ActorBase::Self *a1);
-int sub_846140(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_839930(grapher::ActorBase::Self *a1);
-int sub_8400C0(grapher::ActorBase::Self *a1);
-int sub_843E30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_843D70(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_847B80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839970(grapher::ActorBase::Self *a1);
-int sub_840D90(grapher::ActorBase::Self *a1);
-int sub_843A60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A430(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_846830(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_8399B0(grapher::ActorBase::Self *a1);
-int sub_841190(grapher::ActorBase::Self *a1);
-int sub_838F60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A350(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_8464A0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_8399F0(grapher::ActorBase::Self *a1);
-int sub_841590(grapher::ActorBase::Self *a1);
-void sub_8470D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_843F10(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_847F40(long double a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_839A30(grapher::ActorBase::Self *a1);
-int sub_841DB0(grapher::ActorBase::Self *a1);
 int sub_838F20(int a1, int a2);
-uint32_t * sub_845D20(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_848450(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839A70(grapher::ActorBase::Self *a1);
-int sub_842450(grapher::ActorBase::Self *a1);
-uint8_t * sub_83A200(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_84A690(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839AB0(grapher::ActorBase::Self *a1);
-int sub_842BB0(grapher::ActorBase::Self *a1);
-int sub_8390F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_844690(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_848A00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839AF0(grapher::ActorBase::Self *a1);
-int sub_83B150(grapher::ActorBase::Self *a1);
-int sub_838970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839B30(grapher::ActorBase::Self *a1);
-int sub_83B290(grapher::ActorBase::Self *a1);
-int sub_847700(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_843990(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_83A080(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_839B70(grapher::ActorBase::Self *a1);
-int sub_839180(grapher::ActorBase::Self *a1);
-int * sub_8438B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_843810();
-int sub_8440D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_C5A670(uint32_t *a1);
-void sub_C3FE50(grapher::ActorBase::Self *a1);
-int sub_C42AF0(grapher::ActorBase::Self *a1);
-int sub_C54850(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C548A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C50340(grapher::ActorBase::Self *a1);
-int sub_C43290(grapher::ActorBase::Self *a1);
-int sub_C4EA40(char *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C57050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_C573A0(void **a1);
-int sub_C4C0E0(grapher::ActorBase::Self *a1);
-void sub_C4DD40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C57240(void **a1, grapher::ActorContext::Self *a2);
-void sub_C514C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FF50(grapher::ActorBase::Self *a1);
-int sub_C439E0(grapher::ActorBase::Self *a1);
-void sub_C53110(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C418F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FF90(grapher::ActorBase::Self *a1);
-int sub_C44010(grapher::ActorBase::Self *a1);
-int sub_C3F7F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FF10(grapher::ActorBase::Self *a1);
-int sub_C44340(grapher::ActorBase::Self *a1);
-char sub_C419C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C41820(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C503A0(grapher::ActorBase::Self *a1);
-int sub_C44620(grapher::ActorBase::Self *a1);
-int sub_C543E0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C543F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FE90(grapher::ActorBase::Self *a1);
-int sub_C426B0(grapher::ActorBase::Self *a1);
-int sub_C4E300(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C52E40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_C57960(uint32_t *a1);
-int sub_C4C550(grapher::ActorBase::Self *a1);
-int sub_C50A20(int a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C40EE0(int a1);
 int sub_C41350(int a1);
 int sub_C3F180(int a1, int a2);
@@ -49518,270 +47409,26 @@ int sub_C527E0(int a1, int a2);
 int sub_C40CE0(int a1);
 int sub_C40BD0(int a1);
 int sub_C524F0(int a1, int a2);
-void sub_C40050(grapher::ActorBase::Self *a1);
-int sub_C45B70(grapher::ActorBase::Self *a1);
 int sub_C3F730(int a1, int a2);
-int sub_C52BD0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C52D50(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C3FFD0(grapher::ActorBase::Self *a1);
-int sub_C46510(grapher::ActorBase::Self *a1);
-int sub_C53A80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FED0(grapher::ActorBase::Self *a1);
-int sub_C46AA0(grapher::ActorBase::Self *a1);
-int sub_C52A00(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C40220(grapher::ActorBase::Self *a1);
-int sub_C46D30(grapher::ActorBase::Self *a1);
-int sub_C532E0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C40260(grapher::ActorBase::Self *a1);
-int sub_C470C0(grapher::ActorBase::Self *a1);
-int sub_C533F0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C401E0(grapher::ActorBase::Self *a1);
-int sub_C423B0(grapher::ActorBase::Self *a1);
-int sub_C4D590(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C40160(grapher::ActorBase::Self *a1);
-int sub_C478A0(grapher::ActorBase::Self *a1);
-int sub_C52840(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C40090(grapher::ActorBase::Self *a1);
-int sub_C47D20(grapher::ActorBase::Self *a1);
-grapher::ActorContext::Self * sub_C55920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C400D0(grapher::ActorBase::Self *a1);
-int sub_C42180(grapher::ActorBase::Self *a1);
-int sub_C54000(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C401A0(grapher::ActorBase::Self *a1);
-int sub_C42530(grapher::ActorBase::Self *a1);
 int sub_C3F6F0(int a1, int a2);
-int * sub_C4D420(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C4D4D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C57DA0(int a1, int a2, int a3);
 int sub_653120();
-void sub_C3FCD0(grapher::ActorBase::Self *a1);
-int sub_C49BD0(grapher::ActorBase::Self *a1);
-int sub_C57E40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FD50(grapher::ActorBase::Self *a1);
-int sub_C4B1F0(grapher::ActorBase::Self *a1);
-int sub_C58ED0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FD90(grapher::ActorBase::Self *a1);
-int sub_C42000(grapher::ActorBase::Self *a1);
-int sub_C4D8D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C402A0(grapher::ActorBase::Self *a1);
-int sub_C49FF0(grapher::ActorBase::Self *a1);
-int * sub_C55FB0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FD10(grapher::ActorBase::Self *a1);
-int sub_C4AAD0(grapher::ActorBase::Self *a1);
 int * sub_C3F6B0(int a1, int a2);
-int sub_C59BA0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C59AB0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C41750(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FE10(grapher::ActorBase::Self *a1);
-int sub_C41E80(grapher::ActorBase::Self *a1);
-int sub_C40920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D2D0_ov2(grapher::ActorBase::Self *a1);
-int sub_84C720_ov2(grapher::ActorBase::Self *a1);
 void sub_85A400_ov2();
-void sub_C2B5B0(grapher::ActorBase::Self *a1);
-int sub_C2E5F0(grapher::ActorBase::Self *a1);
-unsigned int sub_C2B430(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3D290(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B6B0(grapher::ActorBase::Self *a1);
-int sub_C2D8F0(grapher::ActorBase::Self *a1);
-int sub_C395A0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C2B5F0(grapher::ActorBase::Self *a1);
-int sub_C2EA10(grapher::ActorBase::Self *a1);
-char sub_C3B760(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C2C730(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B630(grapher::ActorBase::Self *a1);
-int sub_C2EEE0(grapher::ActorBase::Self *a1);
-int sub_C3D040(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C2B670(grapher::ActorBase::Self *a1);
-int sub_C2D6C0(grapher::ActorBase::Self *a1);
-int sub_C3B4C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B730(grapher::ActorBase::Self *a1);
-int sub_C2FCD0(grapher::ActorBase::Self *a1);
-int sub_C39AD0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B770(grapher::ActorBase::Self *a1);
-int sub_C303E0(grapher::ActorBase::Self *a1);
 uint32_t * sub_84B640(uint32_t *a1);
 void sub_84B660(uint32_t *a1);
-void sub_C2B7F0(grapher::ActorBase::Self *a1);
-int sub_C30C30(grapher::ActorBase::Self *a1);
-void sub_C38F30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B830(grapher::ActorBase::Self *a1);
-int sub_C30FC0(grapher::ActorBase::Self *a1);
-void sub_C2CD40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2CF50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B8B0(grapher::ActorBase::Self *a1);
-int sub_C31610(grapher::ActorBase::Self *a1);
-void sub_C2B8F0(grapher::ActorBase::Self *a1);
-int sub_C31A30(grapher::ActorBase::Self *a1);
-void sub_C2DD10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D2D0_ov3(grapher::ActorBase::Self *a1);
-int sub_84C720_ov3(grapher::ActorBase::Self *a1);
 void sub_85A400_ov3();
-void sub_C2B930(grapher::ActorBase::Self *a1);
-int sub_C31E30(grapher::ActorBase::Self *a1);
-void sub_84D2D0_ov4(grapher::ActorBase::Self *a1);
-int sub_84C720_ov4(grapher::ActorBase::Self *a1);
 void sub_85A400_ov4();
-void sub_C2B870(grapher::ActorBase::Self *a1);
-int sub_C31330(grapher::ActorBase::Self *a1);
-void sub_C2C300(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B970(grapher::ActorBase::Self *a1);
-int sub_C32F90(grapher::ActorBase::Self *a1);
-void sub_C3C8E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BCF0(grapher::ActorBase::Self *a1);
-int sub_C33620(grapher::ActorBase::Self *a1);
-unsigned int sub_C2DE30(grapher::ActorBase::Self *a1, unsigned int a2, grapher::ActorContext::Self *a3);
-void sub_C2B9B0(grapher::ActorBase::Self *a1);
-int sub_C33AC0(grapher::ActorBase::Self *a1);
-grapher::ActorContext::Self * sub_C3A130(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3A700(int a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_84B640_ov2(uint32_t *a1);
 void sub_84B660_ov2(uint32_t *a1);
-void sub_C2BA30(grapher::ActorBase::Self *a1);
-int sub_C34BF0(grapher::ActorBase::Self *a1);
-int sub_C3B2E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BB70(grapher::ActorBase::Self *a1);
-int sub_C36770(grapher::ActorBase::Self *a1);
-void sub_C3BA80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BA70(grapher::ActorBase::Self *a1);
-int sub_C34FF0(grapher::ActorBase::Self *a1);
-void sub_C399A0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BAB0(grapher::ActorBase::Self *a1);
-int sub_C35470(grapher::ActorBase::Self *a1);
-void sub_C3C640(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D2D0_ov5(grapher::ActorBase::Self *a1);
-int sub_84C720_ov5(grapher::ActorBase::Self *a1);
 void sub_85A400_ov5();
-void sub_C2BAF0(grapher::ActorBase::Self *a1);
-int sub_C35E10(grapher::ActorBase::Self *a1);
-void sub_C39800(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BB30(grapher::ActorBase::Self *a1);
-int sub_C36440(grapher::ActorBase::Self *a1);
-void sub_C2C170(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BBB0(grapher::ActorBase::Self *a1);
-int sub_C36BF0(grapher::ActorBase::Self *a1);
-void sub_C2BFF0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BBF0(grapher::ActorBase::Self *a1);
-int sub_C36F20(grapher::ActorBase::Self *a1);
-void sub_C2BEA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BC30(grapher::ActorBase::Self *a1);
-int sub_C37250(grapher::ActorBase::Self *a1);
-int sub_C39290(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C2BC70(grapher::ActorBase::Self *a1);
-int sub_C375A0(grapher::ActorBase::Self *a1);
-void sub_C2BD50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BCB0(grapher::ActorBase::Self *a1);
-int sub_C378D0(grapher::ActorBase::Self *a1);
-void sub_C38DB0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820AB0(grapher::ActorBase::Self *a1);
-int sub_823150(grapher::ActorBase::Self *a1);
-int sub_831FA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820A70(grapher::ActorBase::Self *a1);
-int sub_8238A0(grapher::ActorBase::Self *a1);
-int sub_8329E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8204F0(grapher::ActorBase::Self *a1);
-int sub_823BB0(grapher::ActorBase::Self *a1);
-int sub_831A20(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820530(grapher::ActorBase::Self *a1);
-int sub_823F60(grapher::ActorBase::Self *a1);
-int sub_8331C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820570(grapher::ActorBase::Self *a1);
-int sub_8285A0(grapher::ActorBase::Self *a1);
-int sub_831970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D2D0_ov6(grapher::ActorBase::Self *a1);
-int sub_84C720_ov6(grapher::ActorBase::Self *a1);
 void sub_85A400_ov6();
-void sub_8205B0(grapher::ActorBase::Self *a1);
-int sub_824880(grapher::ActorBase::Self *a1);
-int * sub_831770(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D2D0_ov7(grapher::ActorBase::Self *a1);
-int sub_84C720_ov7(grapher::ActorBase::Self *a1);
 void sub_85A400_ov7();
-void sub_8205F0(grapher::ActorBase::Self *a1);
-int sub_824CD0(grapher::ActorBase::Self *a1);
-int sub_8347D0(grapher::ActorBase::Self *a1);
-int sub_834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C40010(grapher::ActorBase::Self *a1);
-int sub_C461C0(grapher::ActorBase::Self *a1);
-void sub_8398F0(grapher::ActorBase::Self *a1);
-int sub_8431B0(grapher::ActorBase::Self *a1);
-void sub_84D2D0_ov8(grapher::ActorBase::Self *a1);
-int sub_84C720_ov8(grapher::ActorBase::Self *a1);
 void sub_85A400_ov8();
-void sub_820670(grapher::ActorBase::Self *a1);
-int sub_8287D0(grapher::ActorBase::Self *a1);
-int sub_822CB0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820630(grapher::ActorBase::Self *a1);
-int sub_824FB0(grapher::ActorBase::Self *a1);
-int sub_833E50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
-void sub_8206F0(grapher::ActorBase::Self *a1);
-int sub_825290(grapher::ActorBase::Self *a1);
 int * sub_81FAD0(int a1, int a2);
-int sub_833C80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_834A80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
-void sub_8206B0(grapher::ActorBase::Self *a1);
-int sub_828950(grapher::ActorBase::Self *a1);
-int sub_8229E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2B6F0(grapher::ActorBase::Self *a1);
-int sub_C2F920(grapher::ActorBase::Self *a1);
-int sub_C3B1C0(grapher::ActorBase::Self *a1);
-int sub_C3CDC0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820730(grapher::ActorBase::Self *a1);
-int sub_825670(grapher::ActorBase::Self *a1);
-int sub_8316B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3FDD0(grapher::ActorBase::Self *a1);
-int sub_C4CC70(grapher::ActorBase::Self *a1);
 int sub_C3F670(int a1, int a2);
 uint32_t * sub_C54CD0(int a1, g4_cxa_guard_t *a2, uint32_t *a3);
-int sub_C55460(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820770(grapher::ActorBase::Self *a1);
-int sub_825A20(grapher::ActorBase::Self *a1);
-int sub_831C50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8207B0(grapher::ActorBase::Self *a1);
-int sub_825DB0(grapher::ActorBase::Self *a1);
-void sub_833400(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8207F0(grapher::ActorBase::Self *a1);
-int sub_826340(grapher::ActorBase::Self *a1);
-void sub_821440(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820830(grapher::ActorBase::Self *a1);
-int sub_826670(grapher::ActorBase::Self *a1);
-void sub_832F30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820870(grapher::ActorBase::Self *a1);
-int sub_826AF0(grapher::ActorBase::Self *a1);
-int sub_832340(long double a1, grapher::ActorBase::Self *a2, unsigned int a3, grapher::ActorContext::Self *a4);
-void sub_820930(grapher::ActorBase::Self *a1);
-int sub_8273B0(grapher::ActorBase::Self *a1);
-char sub_8339E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_833630(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8208B0(grapher::ActorBase::Self *a1);
-int sub_828AD0(grapher::ActorBase::Self *a1);
-void sub_821180(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8208F0(grapher::ActorBase::Self *a1);
-int sub_826E40(grapher::ActorBase::Self *a1);
-int sub_831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_821F30(grapher::ActorBase::Self *a1);
-int sub_8277B0(grapher::ActorBase::Self *a1);
 int sub_81FA90(int a1, int a2);
-char sub_82C8E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int * sub_822540(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-void sub_834CE0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_820970(grapher::ActorBase::Self *a1);
-int sub_828270(grapher::ActorBase::Self *a1);
-int sub_81F960(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8209B0(grapher::ActorBase::Self *a1);
-int sub_828E80(grapher::ActorBase::Self *a1);
-int sub_832CA0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8209F0(grapher::ActorBase::Self *a1);
-int sub_829280(grapher::ActorBase::Self *a1);
-int sub_831B50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_81E9A0(grapher::ActorBase::Self *a1);
-void sub_820A30(grapher::ActorBase::Self *a1);
-int sub_8201D0(grapher::ActorBase::Self *a1);
-int sub_835340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84D510(grapher::ActorBase::Self *a1);
-int sub_852AB0(grapher::ActorBase::Self *a1);
-int sub_8590C0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_85A430(uint32_t *a1);
 void sub_85A450(uint32_t *a1);
 bool sub_AA3FB0(int a1, bool a2, int a3);
@@ -56008,7 +53655,6 @@ char ** sub_5A5C90(char **a1, char **a2, char *a3, char *a4);
 int sub_81E660();
 int sub_81E920(int a1);
 int sub_81E930(int a1, int a2);
-int sub_81E9A0_ea81e9a0(grapher::ActorBase::Self *a1);
 int sub_81EF80(int a1);
 int sub_81EFF0(int a1);
 int sub_81F080(int a1);
@@ -56020,39 +53666,12 @@ int sub_81F5C0(int a1);
 int sub_81F610(int a1);
 int * sub_81F660(int *a1, int *a2, int a3, int a4);
 int sub_81F900(uint32_t *a1);
-int sub_81F960_ea81f960(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_81FA90_ea81fa90(int a1, int a2);
 int * sub_81FAD0_ea81fad0(int a1, int a2);
 int sub_81FB10(int a1);
 int sub_81FC80(int a1);
 int16_t sub_81FDE0(int a1, int a2);
 size_t sub_820050(int *a1, uint32_t *a2);
-int sub_8201D0_ea8201d0(grapher::ActorBase::Self *a1);
-void sub_820400(grapher::ActorBase::Self *a1, int a2, int a3, int a4);
-void sub_8204F0_ea8204f0(grapher::ActorBase::Self *a1);
-void sub_820530_ea820530(grapher::ActorBase::Self *a1);
-void sub_820570_ea820570(grapher::ActorBase::Self *a1);
-void sub_8205B0_ea8205b0(grapher::ActorBase::Self *a1);
-void sub_8205F0_ea8205f0(grapher::ActorBase::Self *a1);
-void sub_820630_ea820630(grapher::ActorBase::Self *a1);
-void sub_820670_ea820670(grapher::ActorBase::Self *a1);
-void sub_8206B0_ea8206b0(grapher::ActorBase::Self *a1);
-void sub_8206F0_ea8206f0(grapher::ActorBase::Self *a1);
-void sub_820730_ea820730(grapher::ActorBase::Self *a1);
-void sub_820770_ea820770(grapher::ActorBase::Self *a1);
-void sub_8207B0_ea8207b0(grapher::ActorBase::Self *a1);
-void sub_8207F0_ea8207f0(grapher::ActorBase::Self *a1);
-void sub_820830_ea820830(grapher::ActorBase::Self *a1);
-void sub_820870_ea820870(grapher::ActorBase::Self *a1);
-void sub_8208B0_ea8208b0(grapher::ActorBase::Self *a1);
-void sub_8208F0_ea8208f0(grapher::ActorBase::Self *a1);
-void sub_820930_ea820930(grapher::ActorBase::Self *a1);
-void sub_820970_ea820970(grapher::ActorBase::Self *a1);
-void sub_8209B0_ea8209b0(grapher::ActorBase::Self *a1);
-void sub_8209F0_ea8209f0(grapher::ActorBase::Self *a1);
-void sub_820A30_ea820a30(grapher::ActorBase::Self *a1);
-void sub_820A70_ea820a70(grapher::ActorBase::Self *a1);
-void sub_820AB0_ea820ab0(grapher::ActorBase::Self *a1);
 void sub_820AF0(uint32_t *a1);
 void sub_820B40(uint32_t *a1);
 void sub_820B90(uint32_t *a1);
@@ -56062,48 +53681,17 @@ void sub_820C80(uint32_t *a1);
 int sub_820CD0(int *a1);
 void sub_820E90(int a1);
 void sub_820FD0(int a1, uint32_t *a2);
-void sub_821180_ea821180(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_821440_ea821440(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_821560(int a1, int a2);
 int sub_8219C0(int a1);
 int sub_821AB0(int a1);
 void sub_821BA0(int a1);
-void sub_821F30_ea821f30(grapher::ActorBase::Self *a1);
 uint32_t * sub_821FB0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5);
 int sub_8220F0(int a1, int a2, unsigned int *a3);
 void sub_8221D0(int a1);
 unsigned int sub_8223C0(int *a1);
-int * sub_822540_ea822540(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 void sub_822670(int a1);
-int sub_8229E0_ea8229e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_822AC0(int *a1);
-int sub_822CB0_ea822cb0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_822DF0(int a1);
-int sub_823150_ea823150(grapher::ActorBase::Self *a1);
-int sub_8238A0_ea8238a0(grapher::ActorBase::Self *a1);
-int sub_823BB0_ea823bb0(grapher::ActorBase::Self *a1);
-int sub_823F60_ea823f60(grapher::ActorBase::Self *a1);
-int sub_824410(grapher::ActorBase::Self *a1);
-int sub_824880_ea824880(grapher::ActorBase::Self *a1);
-int sub_824CD0_ea824cd0(grapher::ActorBase::Self *a1);
-int sub_824FB0_ea824fb0(grapher::ActorBase::Self *a1);
-int sub_825290_ea825290(grapher::ActorBase::Self *a1);
-int sub_825670_ea825670(grapher::ActorBase::Self *a1);
-int sub_825A20_ea825a20(grapher::ActorBase::Self *a1);
-int sub_825DB0_ea825db0(grapher::ActorBase::Self *a1);
-int sub_826340_ea826340(grapher::ActorBase::Self *a1);
-int sub_826670_ea826670(grapher::ActorBase::Self *a1);
-int sub_826AF0_ea826af0(grapher::ActorBase::Self *a1);
-int sub_826E40_ea826e40(grapher::ActorBase::Self *a1);
-int sub_8273B0_ea8273b0(grapher::ActorBase::Self *a1);
-int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1);
-int sub_828270_ea828270(grapher::ActorBase::Self *a1);
-int sub_8285A0_ea8285a0(grapher::ActorBase::Self *a1);
-int sub_8287D0_ea8287d0(grapher::ActorBase::Self *a1);
-int sub_828950_ea828950(grapher::ActorBase::Self *a1);
-int sub_828AD0_ea828ad0(grapher::ActorBase::Self *a1);
-int sub_828E80_ea828e80(grapher::ActorBase::Self *a1);
-int sub_829280_ea829280(grapher::ActorBase::Self *a1);
 void sub_829770(uint32_t *a1);
 int sub_829DB0(int *a1, int a2);
 void sub_82A1A0(int a1, int a2);
@@ -56167,7 +53755,6 @@ int sub_82C580(int a1, int a2, int a3);
 uint32_t * sub_82C5E0();
 int sub_82C650(int a1, int a2, char *a3, int a4);
 int sub_82C750(uint32_t *a1, int a2, char *a3);
-char sub_82C8E0_ea82c8e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_82CB90(int a1, unsigned int a2, int a3, int a4, uint8_t a5);
 int sub_82CF90(int a1, char a2);
 int sub_82D060(int a1, char a2);
@@ -56200,31 +53787,6 @@ uint32_t * sub_82F8A0(uint32_t *a1, int a2, char *a3);
 void sub_82FB50(int a1);
 void sub_8313C0(int a1, int a2);
 int sub_831460(int *a1, int a2);
-int sub_831500_ea831500(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_8316B0_ea8316b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int * sub_831770_ea831770(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_831970_ea831970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_831A20_ea831a20(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_831B50_ea831b50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_831C50_ea831c50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_831FA0_ea831fa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_832340_ea832340(long double a1, grapher::ActorBase::Self *a2, unsigned int a3, grapher::ActorContext::Self *a4);
-int sub_8329E0_ea8329e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_832A70(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_832CA0_ea832ca0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_832F30_ea832f30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_8331C0_ea8331c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_833400_ea833400(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_833630_ea833630(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-char sub_8339E0_ea8339e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_833C80_ea833c80(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_833E50_ea833e50(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
-int sub_834050_ea834050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_834450_ea834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_8347D0_ea8347d0(grapher::ActorBase::Self *a1);
-int sub_834A80_ea834a80(grapher::ActorBase::Self *a1, char *a2, grapher::ActorContext::Self *a3);
-void sub_834CE0_ea834ce0(g4_cxa_guard_t *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_835340_ea835340(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_8353C0(int a1);
 int sub_835480(int a1);
 int sub_835510(int a1);
@@ -56258,7 +53820,6 @@ void sub_836090(uint32_t *a1);
 void sub_8360C0(uint32_t *a1);
 void sub_8360F0(uint32_t *a1);
 void sub_836120(uint8_t *a1);
-int sub_836150(grapher::ActorBase::Self *a1);
 grapher::HolderT<float> * sub_836230(int a1);
 uint32_t * sub_8362A0(int a1, uint32_t *a2);
 uint32_t * sub_8362F0(int a1, uint32_t *a2);
@@ -56285,7 +53846,6 @@ uint32_t * sub_8369B0(int a1, uint32_t *a2);
 uint32_t * sub_836A00(int a1, uint32_t *a2);
 uint32_t * sub_836A50(int a1, uint32_t *a2);
 void sub_836AD0(uint32_t *a1);
-void sub_836B20(grapher::ActorBase::Self *a1);
 void sub_836B60(char *a1);
 int sub_836BB0(int a1, int a2);
 int sub_836C30(int a1, int a2);
@@ -56295,149 +53855,36 @@ int sub_836DB0(int a1, int a2);
 void sub_836E30(uint32_t *a1);
 bool sub_836EA0(int a1);
 bool sub_836F00(int a1);
-void sub_836F40(grapher::ActorBase::Self *a1, int a2, int a3, grapher::ActorContext::Self *obj);
-grapher::ActorContext::Self * sub_837200(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext::Self *a12);
-int sub_837730(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, ...);
-uint32_t * sub_837C70(uint32_t *a1, int a2, grapher::ActorVariable::Self *a3, grapher::ActorContext::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
-long double sub_838060(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext::Self *a12);
 int sub_838820();
 void nullsub_295();
 int sub_838960(int a1, int a2);
-int sub_838970_ea838970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_838F20_ea838f20(int a1, int a2);
-int sub_838F60_ea838f60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_838FD0(uint32_t *a1);
-int sub_8390F0_ea8390f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_839180_ea839180(grapher::ActorBase::Self *a1);
-void sub_8392C0(grapher::ActorBase::Self *a1, int a2, int a3, int a4);
 int * sub_8393B0(int *a1, int a2, int a3, int a4, int *a5);
-void sub_839470_ea839470(grapher::ActorBase::Self *a1);
-void sub_8394B0_ea8394b0(grapher::ActorBase::Self *a1);
-void sub_8394F0_ea8394f0(grapher::ActorBase::Self *a1);
-void sub_839530_ea839530(grapher::ActorBase::Self *a1);
-void sub_839570_ea839570(grapher::ActorBase::Self *a1);
-void sub_8395B0_ea8395b0(grapher::ActorBase::Self *a1);
-void sub_8395F0_ea8395f0(grapher::ActorBase::Self *a1);
-void sub_839630_ea839630(grapher::ActorBase::Self *a1);
-void sub_839670_ea839670(grapher::ActorBase::Self *a1);
-void sub_8396B0_ea8396b0(grapher::ActorBase::Self *a1);
-void sub_8396F0_ea8396f0(grapher::ActorBase::Self *a1);
-void sub_839730_ea839730(grapher::ActorBase::Self *a1);
-void sub_839770_ea839770(grapher::ActorBase::Self *a1);
-void sub_8397B0_ea8397b0(grapher::ActorBase::Self *a1);
-void sub_8397F0_ea8397f0(grapher::ActorBase::Self *a1);
-void sub_839830_ea839830(grapher::ActorBase::Self *a1);
-void sub_839870_ea839870(grapher::ActorBase::Self *a1);
-void sub_8398B0_ea8398b0(grapher::ActorBase::Self *a1);
-void sub_8398F0_ea8398f0(grapher::ActorBase::Self *a1);
-void sub_839930_ea839930(grapher::ActorBase::Self *a1);
-void sub_839970_ea839970(grapher::ActorBase::Self *a1);
-void sub_8399B0_ea8399b0(grapher::ActorBase::Self *a1);
-void sub_8399F0_ea8399f0(grapher::ActorBase::Self *a1);
-void sub_839A30_ea839a30(grapher::ActorBase::Self *a1);
-void sub_839A70_ea839a70(grapher::ActorBase::Self *a1);
-void sub_839AB0_ea839ab0(grapher::ActorBase::Self *a1);
-void sub_839AF0_ea839af0(grapher::ActorBase::Self *a1);
-void sub_839B30_ea839b30(grapher::ActorBase::Self *a1);
-void sub_839B70_ea839b70(grapher::ActorBase::Self *a1);
 void sub_839BB0(int a1, uint32_t *a2);
 int * sub_839D60(int a1, int a2);
-int sub_839E40_ea839e40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_839F50(uint32_t *a1);
 bool sub_83A000(int a1);
 bool sub_83A040(int a1);
-int sub_83A080_ea83a080(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-uint8_t * sub_83A200_ea83a200(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A350_ea83a350(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_83A430_ea83a430(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_83A510_ea83a510(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A5E0_ea83a5e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A6D0_ea83a6d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A800_ea83a800(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A8D0_ea83a8d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83A980_ea83a980(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83AA60_ea83aa60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_83AB40_ea83ab40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_83AC10(int a1, uint32_t *a2, int *a3);
-int sub_83AD50_ea83ad50(grapher::ActorBase::Self *a1);
-int sub_83AE90_ea83ae90(grapher::ActorBase::Self *a1);
-int sub_83B150_ea83b150(grapher::ActorBase::Self *a1);
-int sub_83B290_ea83b290(grapher::ActorBase::Self *a1);
-int sub_83B5F0_ea83b5f0(grapher::ActorBase::Self *a1);
-int sub_83B8D0_ea83b8d0(grapher::ActorBase::Self *a1);
-int sub_83C550_ea83c550(grapher::ActorBase::Self *a1);
-int sub_83C830_ea83c830(grapher::ActorBase::Self *a1);
-int sub_83CAC0_ea83cac0(grapher::ActorBase::Self *a1);
-int sub_83CD50_ea83cd50(grapher::ActorBase::Self *a1);
-int sub_83D190_ea83d190(grapher::ActorBase::Self *a1);
-int sub_83D5D0_ea83d5d0(grapher::ActorBase::Self *a1);
-int sub_83DC00_ea83dc00(grapher::ActorBase::Self *a1);
-int sub_83E190_ea83e190(grapher::ActorBase::Self *a1);
-int sub_83E4C0_ea83e4c0(grapher::ActorBase::Self *a1);
-int sub_83EC20_ea83ec20(grapher::ActorBase::Self *a1);
-int sub_83F0C0_ea83f0c0(grapher::ActorBase::Self *a1);
-int sub_83F3F0_ea83f3f0(grapher::ActorBase::Self *a1);
-int sub_83F8F0_ea83f8f0(grapher::ActorBase::Self *a1);
-int sub_83FC20_ea83fc20(grapher::ActorBase::Self *a1);
-int sub_8400C0_ea8400c0(grapher::ActorBase::Self *a1);
-int sub_840D90_ea840d90(grapher::ActorBase::Self *a1);
-int sub_841190_ea841190(grapher::ActorBase::Self *a1);
-int sub_841590_ea841590(grapher::ActorBase::Self *a1);
-int sub_841DB0_ea841db0(grapher::ActorBase::Self *a1);
-int sub_842450_ea842450(grapher::ActorBase::Self *a1);
-int sub_842BB0_ea842bb0(grapher::ActorBase::Self *a1);
-int sub_8431B0_ea8431b0(grapher::ActorBase::Self *a1);
 int sub_843810_ea843810();
-int * sub_8438B0_ea8438b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_843990_ea843990(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_843A60_ea843a60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_843D70_ea843d70(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_843E30_ea843e30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_843F10_ea843f10(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_8440D0_ea8440d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int * sub_8443E0(uint32_t *a1);
 int sub_844460();
-int sub_844690_ea844690(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int * sub_8446D0(int *result, uint32_t *a2, int a3, int *a4);
 int sub_844A80(int a1, int a2);
 int sub_844CE0(int a1, uint32_t *a2);
-int sub_844F20_ea844f20(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int * sub_844FF0(int a1, int a2);
 int sub_845180(int a1, int a2);
 int sub_845570(int a1);
 int sub_8456D0();
 int sub_845700(const char **a1, int a2);
-int sub_845CD0_ea845cd0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-uint32_t * sub_845D20_ea845d20(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_846140_ea845ea0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_8464A0_ea8464a0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_846830_ea846830(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_846AB0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_846C40(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_846D60_ea846d60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_846F00_ea846f00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8470D0_ea8470d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_847700_ea847700(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_8479E0_ea8479e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_847B80_ea847b80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_847F40_ea847f40(long double a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_848450_ea848450(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_848A00_ea848a00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_849160(uint32_t *a1, int a2, int *a3, uint32_t *a4);
 int sub_849290(int a1, int *a2);
 int * sub_849360(int *a1);
-int sub_849570_ea849570(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_849B30(int a1, ...);
-int sub_849BA0(grapher::ActorBase::Self *a1, int a2, int a3, grapher::ActorContext::Self *a4);
-uint32_t * sub_849FA0_ea849fa0(grapher::ActorBase::Self *a1, int a2, uint32_t *a3);
-void sub_84A4A0_ea84a4a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_84A690_ea84a690(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_84AAD0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3);
-void sub_84ABD0_ea84abd0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_84ADB0_ea84adb0(int a1, int a2);
 uint32_t * sub_84B0E0(uint32_t *a1, int a2, int *a3, int *a4);
 int sub_84B200(int a1, int *a2);
-int sub_84B2E0_ea84b2e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_84B620(uint32_t *a1);
 uint32_t * sub_84B640_ea84b640(uint32_t *a1);
 void sub_84B660_ea84b660(uint32_t *a1);
@@ -56456,39 +53903,8 @@ int sub_84C670(int a1, int a2);
 void nullsub_296();
 void nullsub_297();
 void sub_84C6F0(uint8_t *a1);
-int sub_84C720_ea84c720(grapher::ActorBase::Self *a1);
-int sub_84C7D0(grapher::ActorBase::Self *a1);
-int sub_84CB30_ea84cb30(grapher::ActorBase::Self *a1);
 int * sub_84CD80(int *a1, int a2, int a3, int a4, int *a5);
-void sub_84CE70_ea84ce70(grapher::ActorBase::Self *a1);
-void sub_84D2D0_ea84d2d0(grapher::ActorBase::Self *a1);
-void sub_84D310_ea84d310(grapher::ActorBase::Self *a1);
-void sub_84D350_ea84d350(grapher::ActorBase::Self *a1);
-void sub_84D390_ea84d390(grapher::ActorBase::Self *a1);
-void sub_84D3D0_ea84d3d0(grapher::ActorBase::Self *a1);
-void sub_84D410(grapher::ActorBase::Self *a1);
-void sub_84D450_ea84d450(grapher::ActorBase::Self *a1);
-void sub_84D490_ea84d490(grapher::ActorBase::Self *a1);
-void sub_84D4D0_ea84d4d0(grapher::ActorBase::Self *a1);
-void sub_84D510_ea84d510(grapher::ActorBase::Self *a1);
-void sub_84D550_ea84d550(grapher::ActorBase::Self *a1);
-void sub_84D590_ea84d590(grapher::ActorBase::Self *a1);
-void sub_84D5D0_ea84d5d0(grapher::ActorBase::Self *a1);
-void sub_84D610_ea84d610(grapher::ActorBase::Self *a1);
-void sub_84D650_ea84d650(grapher::ActorBase::Self *a1);
-void sub_84D690_ea84d690(grapher::ActorBase::Self *a1);
-void sub_84D6D0_ea84d6d0(grapher::ActorBase::Self *a1);
-void sub_84D710_ea84d710(grapher::ActorBase::Self *a1);
-void sub_84D750_ea84d750(grapher::ActorBase::Self *a1);
-void sub_84D790_ea84d790(grapher::ActorBase::Self *a1);
-void sub_84D7D0_ea84d7d0(grapher::ActorBase::Self *a1);
-void sub_84D810_ea84d810(grapher::ActorBase::Self *a1);
-void sub_84D850_ea84d850(grapher::ActorBase::Self *a1);
-void sub_84D890_ea84d890(grapher::ActorBase::Self *a1);
-int sub_84D900_ea84d900(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_84D9A0_ea84d9a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_84DA40(int a1, uint32_t *a2, int *a3);
-int sub_84DB80_ea84db80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_84DD20(char *a1);
 int sub_84DD30(char *a1);
 int sub_84DD40(int a1);
@@ -56496,28 +53912,6 @@ void sub_84DD50(uint32_t *a1);
 int sub_84DF50(uint32_t *a1);
 int sub_84DF60(uint32_t *a1);
 int sub_84DF70(int a1);
-int sub_84E170_ea84e170(grapher::ActorBase::Self *a1);
-int sub_84E480_ea84e480(grapher::ActorBase::Self *a1);
-int sub_84EC10_ea84ec10(grapher::ActorBase::Self *a1);
-int sub_84F1E0_ea84f1e0(grapher::ActorBase::Self *a1);
-int sub_84F7E0_ea84f7e0(grapher::ActorBase::Self *a1);
-int sub_84FA70_ea84fa70(grapher::ActorBase::Self *a1);
-int sub_84FF40_ea84ff40(grapher::ActorBase::Self *a1);
-int sub_8502E0_ea8502e0(grapher::ActorBase::Self *a1);
-int sub_8507B0_ea8507b0(grapher::ActorBase::Self *a1);
-int sub_850C80_ea850c80(grapher::ActorBase::Self *a1);
-int sub_8510B0_ea8510b0(grapher::ActorBase::Self *a1);
-int sub_851450_ea851450(grapher::ActorBase::Self *a1);
-int sub_851760_ea851760(grapher::ActorBase::Self *a1);
-int sub_851AB0_ea851ab0(grapher::ActorBase::Self *a1);
-int sub_851E00_ea851e00(grapher::ActorBase::Self *a1);
-int sub_852110_ea852110(grapher::ActorBase::Self *a1);
-int sub_8527A0_ea8527a0(grapher::ActorBase::Self *a1);
-int sub_852AB0_ea852ab0(grapher::ActorBase::Self *a1);
-int sub_852EB0_ea852eb0(grapher::ActorBase::Self *a1);
-int sub_853300_ea853300(grapher::ActorBase::Self *a1);
-int sub_8537D0_ea8537d0(grapher::ActorBase::Self *a1);
-int sub_853B20_ea853b20(grapher::ActorBase::Self *a1);
 bool sub_853FA0(int a1, int a2);
 int * sub_8541D0(int *result, uint32_t *a2, int a3, int *a4);
 int sub_8544C0(int a1);
@@ -56530,35 +53924,6 @@ const char * sub_854A80();
 const char * sub_854AA0();
 const char * sub_854AC0();
 void sub_8550D0(uint32_t *a1, int a2, int a3, int a4, int a5, char *a6, int a7, int a8);
-int sub_855B10_ea855b10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_855F30_ea855f30(grapher::ActorBase::Self *a1);
-void sub_8560A0(grapher::ActorBase::Self *a1, int a2, int a3, int a4, int a5);
-void sub_856780(grapher::ActorBase::Self *a1, int a2, int a3, int a4, int a5);
-void sub_856EF0(grapher::ActorBase::Self *a1, int a2, int a3);
-void sub_856FE0_ea856fe0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void ** sub_8571D0(grapher::ActorBase::Self *a1, int a2, void *a3, int a4);
-int sub_857260(grapher::ActorBase::Self *a1, int a2, int a3);
-int sub_8572D0_ea8572d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_8573A0_ea8573a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_8574C0_ea8574c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_8575E0_ea8575e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_8576F0_ea8576f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_857870_ea857870(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_857980_ea857980(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_857AD0_ea857ad0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_857BA0_ea857ba0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_857C70_ea857c70(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_857DC0_ea857dc0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_857EC0_ea857ec0(grapher::ActorBase::Self *a1, int a2, int a3);
-int sub_858050_ea858050(grapher::ActorBase::Self *a1, int a2, int a3);
-int sub_8581C0_ea8581c0(grapher::ActorBase::Self *a1, int a2, int a3);
-int sub_8583A0_ea8583a0(grapher::ActorBase::Self *a1);
-int sub_858510_ea858510(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int * sub_858760_ea858760(grapher::ActorBase::Self *a1, int *a2, grapher::ActorContext::Self *a3);
-uint32_t * sub_858B80(grapher::ActorBase::Self *a1, uint32_t *a2, grapher::ActorContext::Self *a3);
-int sub_8590C0_ea8590c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_859310_ea859310(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_859E00_ea859e00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_85A3E0(uint32_t *a1);
 void sub_85A400_ea85a400();
 int sub_85A410(int a1);
@@ -56724,7 +54089,6 @@ int * sub_B69960(int *a1, int a2, int a3, int a4, int a5);
 int * sub_B69A60(int *a1, int a2, int a3, int a4, int a5);
 int sub_B69BA0(int a1, int a2, int a3);
 int sub_B69CA0(uint32_t *a1, const void **a2);
-uint32_t * sub_B69FC0(uint32_t *a1, grapher::ActorVariable::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, ...);
 uint32_t * sub_B6A3A0(uint32_t *a1, int a2);
 char sub_B6A540();
 char sub_B6A660();
@@ -57692,132 +55056,15 @@ int sub_BDC870(char **a1, int a2, char *a3, char *a4, char *a5, char *a6);
 int sub_C2ABA0();
 void nullsub_528();
 void nullsub_529();
-int sub_C2ACC0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 unsigned int sub_C2B260(int a1, int a2);
-int sub_C2B2C0(long double a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C2B3D0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-unsigned int sub_C2B430_eac2b430(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int * sub_C2B4B0(int a1, int a2);
 int * sub_C2B4F0(int *a1, int a2, int a3, int a4, int *a5);
-void sub_C2B5B0_eac2b5b0(grapher::ActorBase::Self *a1);
-void sub_C2B5F0_eac2b5f0(grapher::ActorBase::Self *a1);
-void sub_C2B630_eac2b630(grapher::ActorBase::Self *a1);
-void sub_C2B670_eac2b670(grapher::ActorBase::Self *a1);
-void sub_C2B6B0_eac2b6b0(grapher::ActorBase::Self *a1);
-void sub_C2B6F0_eac2b6f0(grapher::ActorBase::Self *a1);
-void sub_C2B730_eac2b730(grapher::ActorBase::Self *a1);
-void sub_C2B770_eac2b770(grapher::ActorBase::Self *a1);
-void sub_C2B7B0(grapher::ActorBase::Self *a1);
-void sub_C2B7F0_eac2b7f0(grapher::ActorBase::Self *a1);
-void sub_C2B830_eac2b830(grapher::ActorBase::Self *a1);
-void sub_C2B870_eac2b870(grapher::ActorBase::Self *a1);
-void sub_C2B8B0_eac2b8b0(grapher::ActorBase::Self *a1);
-void sub_C2B8F0_eac2b8f0(grapher::ActorBase::Self *a1);
-void sub_C2B930_eac2b930(grapher::ActorBase::Self *a1);
-void sub_C2B970_eac2b970(grapher::ActorBase::Self *a1);
-void sub_C2B9B0_eac2b9b0(grapher::ActorBase::Self *a1);
-void sub_C2B9F0(grapher::ActorBase::Self *a1);
-void sub_C2BA30_eac2ba30(grapher::ActorBase::Self *a1);
-void sub_C2BA70_eac2ba70(grapher::ActorBase::Self *a1);
-void sub_C2BAB0_eac2bab0(grapher::ActorBase::Self *a1);
-void sub_C2BAF0_eac2baf0(grapher::ActorBase::Self *a1);
-void sub_C2BB30_eac2bb30(grapher::ActorBase::Self *a1);
-void sub_C2BB70_eac2bb70(grapher::ActorBase::Self *a1);
-void sub_C2BBB0_eac2bbb0(grapher::ActorBase::Self *a1);
-void sub_C2BBF0_eac2bbf0(grapher::ActorBase::Self *a1);
-void sub_C2BC30_eac2bc30(grapher::ActorBase::Self *a1);
-void sub_C2BC70_eac2bc70(grapher::ActorBase::Self *a1);
-void sub_C2BCB0_eac2bcb0(grapher::ActorBase::Self *a1);
-void sub_C2BCF0_eac2bcf0(grapher::ActorBase::Self *a1);
-void sub_C2BD50_eac2bd50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BEA0_eac2bea0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2BFF0_eac2bff0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2C170_eac2c170(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2C300_eac2c300(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_C2C400(uint32_t *a1);
-int sub_C2C730_eac2c730(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2CB30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2CD40_eac2cd40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2CF50_eac2cf50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C2D580(grapher::ActorBase::Self *a1);
-int sub_C2D6C0_eac2d6c0(grapher::ActorBase::Self *a1);
-int sub_C2D8F0_eac2d8f0(grapher::ActorBase::Self *a1);
-void sub_C2DB70(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C2DD10_eac2dd10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-unsigned int sub_C2DE30_eac2de30(grapher::ActorBase::Self *a1, unsigned int a2, grapher::ActorContext::Self *a3);
-int sub_C2DFA0(grapher::ActorBase::Self *a1);
-int sub_C2E5F0_eac2e5f0(grapher::ActorBase::Self *a1);
-int sub_C2EA10_eac2ea10(grapher::ActorBase::Self *a1);
-int sub_C2EEE0_eac2eee0(grapher::ActorBase::Self *a1);
-int sub_C2F920_eac2f920(grapher::ActorBase::Self *a1);
-int sub_C2FCD0_eac2fcd0(grapher::ActorBase::Self *a1);
-int sub_C303E0_eac303e0(grapher::ActorBase::Self *a1);
-int sub_C30830(grapher::ActorBase::Self *a1);
-int sub_C30C30_eac30c30(grapher::ActorBase::Self *a1);
-int sub_C30FC0_eac30fc0(grapher::ActorBase::Self *a1);
-int sub_C31330_eac31330(grapher::ActorBase::Self *a1);
-int sub_C31610_eac31610(grapher::ActorBase::Self *a1);
-int sub_C31A30_eac31a30(grapher::ActorBase::Self *a1);
-int sub_C31E30_eac31e30(grapher::ActorBase::Self *a1);
-int sub_C322B0(grapher::ActorBase::Self *a1);
-int sub_C32A00(grapher::ActorBase::Self *a1);
-int sub_C32F90_eac32f90(grapher::ActorBase::Self *a1);
-int sub_C33620_eac33620(grapher::ActorBase::Self *a1);
-int sub_C33AC0_eac33ac0(grapher::ActorBase::Self *a1);
-int sub_C343D0(grapher::ActorBase::Self *a1);
-int sub_C34BF0_eac34bf0(grapher::ActorBase::Self *a1);
-int sub_C34FF0_eac34ff0(grapher::ActorBase::Self *a1);
-int sub_C35470_eac35470(grapher::ActorBase::Self *a1);
-int sub_C35800(grapher::ActorBase::Self *a1);
-int sub_C35E10_eac35e10(grapher::ActorBase::Self *a1);
-int sub_C36440_eac36440(grapher::ActorBase::Self *a1);
-int sub_C36770_eac36770(grapher::ActorBase::Self *a1);
-int sub_C36BF0_eac36bf0(grapher::ActorBase::Self *a1);
-int sub_C36F20_eac36f20(grapher::ActorBase::Self *a1);
-int sub_C37250_eac37250(grapher::ActorBase::Self *a1);
-int sub_C375A0_eac375a0(grapher::ActorBase::Self *a1);
-int sub_C378D0_eac378d0(grapher::ActorBase::Self *a1);
 int sub_C37C60(int a1, uint32_t *a2, unsigned int *a3);
 int * sub_C37DE0(int *result, uint32_t *a2, int a3, int *a4);
 void sub_C38550(uint32_t *a1);
 int sub_C38770(int a1);
 void sub_C38A60(uint32_t *a1);
-void sub_C38DB0_eac38db0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C38F30_eac38f30(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C38FF0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C39290_eac39290(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C395A0_eac395a0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C396C0(grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C39800_eac39800(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C399A0_eac399a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C39AD0_eac39ad0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-grapher::ActorContext::Self * sub_C3A130_eac3a070(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3A700_eac3a700(int a1, int a2, grapher::ActorContext::Self *a3);
-unsigned int sub_C3AEE0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3B1C0_eac3b1c0(grapher::ActorBase::Self *a1);
-int sub_C3B2E0_eac3b2e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3B4C0_eac3b400(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-char sub_C3B760_eac3b760(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3BA80_eac3ba80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3BD60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3C640_eac3c640(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3C8E0_eac3c8e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3CA70(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3CDC0_eac3cdc0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3D040_eac3d040(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C3D290_eac3d290(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C3D810(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3DBE0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C3EBE0(grapher::ActorBase::Self *a1);
-void sub_C3EC10(grapher::ActorBase::Self *a1);
-void sub_C3EC40(grapher::ActorBase::Self *a1);
-void sub_C3EC70(grapher::ActorBase::Self *a1);
-void sub_C3ECA0(grapher::ActorBase::Self *a1);
-void sub_C3ECD0(grapher::ActorBase::Self *a1);
-void sub_C3ED10(grapher::ActorBase::Self *a1);
-void sub_C3ED50(grapher::ActorBase::Self *a1);
-void sub_C3ED90(grapher::ActorBase::Self *a1);
-void sub_C3EDD0(grapher::ActorBase::Self *a1);
 int sub_C3F080();
 int sub_C3F180_eac3f180(int a1, int a2);
 void sub_C3F190(int a1, uint8_t *a2);
@@ -57827,286 +55074,63 @@ int sub_C3F6F0_eac3f6f0(int a1, int a2);
 int sub_C3F730_eac3f730(int a1, int a2);
 int sub_C3F770(int a1, int a2);
 int sub_C3F7B0(int a1, int a2);
-int sub_C3F7F0_eac3f7f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int * sub_C3F8C0(int *a1, int a2, int a3, int a4, int *a5);
 int * sub_C3F980(int *a1, int a2, int a3, int a4, int *a5);
 int sub_C3FA40(int a1, int a2, int *a3);
 int * sub_C3FB20(int *a1, uint32_t *a2, int a3, int *a4);
-void sub_C3FCD0_eac3fcd0(grapher::ActorBase::Self *a1);
-void sub_C3FD10_eac3fd10(grapher::ActorBase::Self *a1);
-void sub_C3FD50_eac3fd50(grapher::ActorBase::Self *a1);
-void sub_C3FD90_eac3fd90(grapher::ActorBase::Self *a1);
-void sub_C3FDD0_eac3fdd0(grapher::ActorBase::Self *a1);
-void sub_C3FE10_eac3fe10(grapher::ActorBase::Self *a1);
-void sub_C3FE50_eac3fe50(grapher::ActorBase::Self *a1);
-void sub_C3FE90_eac3fe90(grapher::ActorBase::Self *a1);
-void sub_C3FED0_eac3fed0(grapher::ActorBase::Self *a1);
-void sub_C3FF10_eac3ff10(grapher::ActorBase::Self *a1);
-void sub_C3FF50_eac3ff50(grapher::ActorBase::Self *a1);
-void sub_C3FF90_eac3ff90(grapher::ActorBase::Self *a1);
-void sub_C3FFD0_eac3ffd0(grapher::ActorBase::Self *a1);
-void sub_C40010_eac40010(grapher::ActorBase::Self *a1);
-void sub_C40050_eac40050(grapher::ActorBase::Self *a1);
-void sub_C40090_eac40090(grapher::ActorBase::Self *a1);
-void sub_C400D0_eac400d0(grapher::ActorBase::Self *a1);
-void sub_C40110(grapher::ActorBase::Self *a1);
-void sub_C40160_eac40160(grapher::ActorBase::Self *a1);
-void sub_C401A0_eac401a0(grapher::ActorBase::Self *a1);
-void sub_C401E0_eac401e0(grapher::ActorBase::Self *a1);
-void sub_C40220_eac40220(grapher::ActorBase::Self *a1);
-void sub_C40260_eac40260(grapher::ActorBase::Self *a1);
-void sub_C402A0_eac402a0(grapher::ActorBase::Self *a1);
 int * sub_C402F0(int *result);
 void sub_C40350(int a1, uint32_t *a2);
 int sub_C40500(int a1, char *a2, int a3, int a4, int a5, gameswf::ASValue::Self *a6, int *a7);
 int sub_C40640(int *a1, int a2, int a3);
-int sub_C40920_eac40920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C409E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 void sub_C40AA0(int a1, void *a2);
 int sub_C40BD0_eac40bd0(int a1);
-void sub_C40BE0(grapher::ActorBase::Self *a1);
 int sub_C40CE0_eac40ce0(int a1);
 int sub_C40DE0_eac40de0(int a1);
 int sub_C40EE0_eac40ee0(int a1);
 int sub_C40FE0(int a1, int a2);
 int sub_C41110(int a1, int a2);
 int sub_C41240_eac41240(int a1);
-void sub_C41250(grapher::ActorBase::Self *a1);
 int sub_C41350_eac41350(int a1);
-void sub_C41360(grapher::ActorBase::Self *a1);
-int sub_C41460(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C41590(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C416C0(uint32_t *a1);
-int sub_C41750_eac41750(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C41820_eac41820(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C418F0_eac418f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-char sub_C419C0_eac419c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C41BC0(int a1, uint32_t *a2, int *a3);
-int sub_C41D00(grapher::ActorBase::Self *a1);
-int sub_C41E80_eac41e80(grapher::ActorBase::Self *a1);
-int sub_C42000_eac42000(grapher::ActorBase::Self *a1);
-int sub_C42180_eac42180(grapher::ActorBase::Self *a1);
-int sub_C423B0_eac423b0(grapher::ActorBase::Self *a1);
-int sub_C42530_eac42530(grapher::ActorBase::Self *a1);
-int sub_C426B0_eac426b0(grapher::ActorBase::Self *a1);
-int sub_C42AF0_eac42af0(grapher::ActorBase::Self *a1);
-int sub_C43290_eac43290(grapher::ActorBase::Self *a1);
-int sub_C439E0_eac439e0(grapher::ActorBase::Self *a1);
-int sub_C44010_eac44010(grapher::ActorBase::Self *a1);
-int sub_C44340_eac44340(grapher::ActorBase::Self *a1);
-int sub_C44620_eac44620(grapher::ActorBase::Self *a1);
-int sub_C44B40(grapher::ActorBase::Self *a1);
-int sub_C44ED0(grapher::ActorBase::Self *a1);
-int sub_C45720(grapher::ActorBase::Self *a1);
-int sub_C45B70_eac45b70(grapher::ActorBase::Self *a1);
-int sub_C461C0_eac461c0(grapher::ActorBase::Self *a1);
-int sub_C46510_eac46510(grapher::ActorBase::Self *a1);
-int sub_C46AA0_eac46aa0(grapher::ActorBase::Self *a1);
-int sub_C46D30_eac46d30(grapher::ActorBase::Self *a1);
-int sub_C470C0_eac470c0(grapher::ActorBase::Self *a1);
-int sub_C478A0_eac478a0(grapher::ActorBase::Self *a1);
-int sub_C47D20_eac47d20(grapher::ActorBase::Self *a1);
-int sub_C48F10(grapher::ActorBase::Self *a1);
-int sub_C49BD0_eac49bd0(grapher::ActorBase::Self *a1);
-int sub_C49FF0_eac49ff0(grapher::ActorBase::Self *a1);
-int sub_C4AAD0_eac4aad0(grapher::ActorBase::Self *a1);
-int sub_C4B1F0_eac4b1f0(grapher::ActorBase::Self *a1);
-int sub_C4BB00(grapher::ActorBase::Self *a1);
-int sub_C4C0E0_eac4c0e0(grapher::ActorBase::Self *a1);
-int sub_C4C550_eac4c550(grapher::ActorBase::Self *a1);
-int sub_C4CC70_eac4cc70(grapher::ActorBase::Self *a1);
-int * sub_C4D420_eac4d420(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C4D4D0_eac4d4d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C4D590_eac4d590(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C4D8D0_eac4d8d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C4DA10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C4DBA0(grapher::ActorBase::Self *a1, int a2, int a3, grapher::ActorContext::Self *a4);
-void sub_C4DD40_eac4dd40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C4E300_eac4e300(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int * sub_C4E4B0(int *result, uint32_t *a2, int a3, int *a4);
-int sub_C4E7B0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C4E810(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C4EA40_eac4ea40(char *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C4EAA0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C4EAF0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2, int a3);
 int sub_C4EB90(int a1);
-int * sub_C4EC50(grapher::ActorBase::Self *a1, unsigned int a2, grapher::ActorContext::Self *a3);
-int sub_C4EE40(grapher::ActorBase::Self *a1, unsigned int a2, grapher::ActorContext::Self *a3);
 int sub_C4EF00(int a1, unsigned int a2);
 int * sub_C4EF70(int a1, unsigned int a2, char a3);
-int sub_C4F120(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C4F280(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C4F3E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C4F4E0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2, int a3);
 int sub_C4F650(int a1, const void **a2, int a3);
 int sub_C4FF50(int a1, int a2);
 int sub_C50000(int a1, int a2);
 int * sub_C500D0(int *a1, int a2, int a3, int a4, int a5);
 int sub_C50260(int a1, int a2, int *a3);
-void sub_C50340_eac50340(grapher::ActorBase::Self *a1);
-void sub_C503A0_eac503a0(grapher::ActorBase::Self *a1);
-int sub_C504B0(int a1, grapher::ActorContext::Self *a2);
-int * sub_C50950(int a1, grapher::ActorContext::Self *a2);
-int sub_C50A20_eac50a20(int a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C50ED0(grapher::ActorBase::Self *a1);
 int sub_C50F30(uint32_t *a1, char *a2);
 int sub_C514B0(uint32_t *a1, int a2, char *a3);
-void sub_C514C0_eac514c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C519A0(int a1, int a2, char *a3);
-int sub_C52190(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C522E0(grapher::ActorBase::Self *a1, int a2);
 int sub_C524F0_eac524f0(int a1, int a2);
-void sub_C52500(grapher::ActorBase::Self *a1, int a2);
-grapher::ActorContext::Self * sub_C52560(uint32_t *a1, void *a2, void *a3, int a4);
 int sub_C527E0_eac527e0(int a1, int a2);
 void sub_C527F0(uint32_t *a1, int a2);
-int sub_C52840_eac52840(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C52A00_eac52a00(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C52BD0_eac52b00(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C52D50_eac52d50(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C52E40_eac52e40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C53110_eac53110(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C532E0_eac532e0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C533F0_eac533f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C53A80_eac53940(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C54000_eac54000(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C54180(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3);
-int sub_C543E0_eac543e0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C543F0_eac543f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-uint32_t * sub_C544E0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C54850_eac54850(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C548A0_eac548a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_C54CD0_eac54a30(int a1, g4_cxa_guard_t *a2, uint32_t *a3);
-int sub_C55460_eac55350(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-grapher::ActorContext::Self * sub_C55920_eac55920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int * sub_C55FB0_eac55fb0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C57050_eac57050(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C57240_eac57240(void **a1, grapher::ActorContext::Self *a2);
 void sub_C573A0_eac573a0(void **a1);
 void sub_C57960_eac574b0(uint32_t *a1);
-int sub_C579F0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C57AF0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C57BF0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int sub_C57DA0_eac57da0(int a1, int a2, int a3);
-void sub_C57DB0(grapher::ActorBase::Self *a1, int a2, int a3);
-int sub_C57E40_eac57e40(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C58100(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2, char a3);
-int sub_C58A60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_C58CD0(uint32_t *a1, int a2, int *a3, int *a4);
 int sub_C58DF0(int a1, int *a2);
-int sub_C58ED0_eac58ed0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C595B0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C59AB0_eac59ab0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
-int sub_C59BA0_eac59ba0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-void * sub_C59D60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_C5A1B0(uint32_t *a1);
 void sub_C5A1D0(uint32_t *a1);
-void sub_C5A200(grapher::ActorBase::Self *a1);
-void sub_C5A230(grapher::ActorBase::Self *a1);
 const char * sub_C5A270(int a1);
 int sub_C5A390(uint8_t *a1, uint8_t a2);
 void sub_C5A550(uint32_t *a1, int a2, char a3);
 void sub_C5A670_eac5a670(uint32_t *a1);
 uint32_t * sub_C5A720(uint32_t *a1, uint8_t *a2);
 int sub_C5AA50();
-int sub_C5B030_eac5b030(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C5B120_eac5b120(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C5B190_eac5b190(grapher::ActorBase::Self *a1);
-void sub_C5B1D0_eac5b1d0(grapher::ActorBase::Self *a1);
-void sub_C5B210_eac5b210(grapher::ActorBase::Self *a1);
-void sub_C5B250_eac5b250(grapher::ActorBase::Self *a1);
-void sub_C5B290_eac5b290(grapher::ActorBase::Self *a1);
-void sub_C5B2D0_eac5b2d0(grapher::ActorBase::Self *a1);
-void sub_C5B310_eac5b310(grapher::ActorBase::Self *a1);
-void sub_C5B350_eac5b350(grapher::ActorBase::Self *a1);
-void sub_C5B390_eac5b390(grapher::ActorBase::Self *a1);
-void sub_C5B3D0_eac5b3d0(grapher::ActorBase::Self *a1);
-void sub_C5B410_eac5b410(grapher::ActorBase::Self *a1);
-void sub_C5B450_eac5b450(grapher::ActorBase::Self *a1);
-void sub_C5B490_eac5b490(grapher::ActorBase::Self *a1);
-void sub_C5B4D0_eac5b4d0(grapher::ActorBase::Self *a1);
-void sub_C5B510_eac5b510(grapher::ActorBase::Self *a1);
-void sub_C5B550_eac5b550(grapher::ActorBase::Self *a1);
-void sub_C5B590_eac5b590(grapher::ActorBase::Self *a1);
-void sub_C5B5D0_eac5b5d0(grapher::ActorBase::Self *a1);
-void sub_C5B610_eac5b610(grapher::ActorBase::Self *a1);
-void sub_C5B650_eac5b650(grapher::ActorBase::Self *a1);
-void sub_C5B690_eac5b690(grapher::ActorBase::Self *a1);
-void sub_C5B6D0_eac5b6d0(grapher::ActorBase::Self *a1);
-void sub_C5B710_eac5b710(grapher::ActorBase::Self *a1);
-void sub_C5B750_eac5b750(grapher::ActorBase::Self *a1);
-void sub_C5B790_eac5b790(grapher::ActorBase::Self *a1);
-void sub_C5B7D0_eac5b7d0(grapher::ActorBase::Self *a1);
 void sub_C5B810(int a1, uint32_t *a2);
-int sub_C5B9C0_eac5b9c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C5BAD0_eac5bad0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2);
 int sub_C5BBB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
 g4_cxa_guard_t * sub_C5BDB0(uint32_t *a1);
 void * sub_C5BFC0(uint32_t *a1, unsigned int a2);
-int sub_C5C120_eac5c120(grapher::ActorBase::Self *a1);
-void sub_C5C710(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C5C8B0_eac5c8b0(grapher::ActorBase::Self *a1);
-int sub_C5C9F0_eac5c9f0(grapher::ActorBase::Self *a1);
-int sub_C5CE30_eac5ce30(grapher::ActorBase::Self *a1);
-int sub_C5D330_eac5d330(grapher::ActorBase::Self *a1);
-int sub_C5DBA0_eac5dba0(grapher::ActorBase::Self *a1);
-int sub_C5E5F0_eac5e5f0(grapher::ActorBase::Self *a1);
-int sub_C5EBC0_eac5ebc0(grapher::ActorBase::Self *a1);
-int sub_C5F1A0_eac5f1a0(grapher::ActorBase::Self *a1);
-int sub_C5F9A0_eac5f9a0(grapher::ActorBase::Self *a1);
-int sub_C5FFA0_eac5ffa0(grapher::ActorBase::Self *a1);
-int sub_C60230_eac60230(grapher::ActorBase::Self *a1);
-int sub_C60BB0_eac60bb0(grapher::ActorBase::Self *a1);
-int sub_C60FF0_eac60ff0(grapher::ActorBase::Self *a1);
-int sub_C612D0_eac612d0(grapher::ActorBase::Self *a1);
-int sub_C615B0_eac615b0(grapher::ActorBase::Self *a1);
-int sub_C619D0_eac619d0(grapher::ActorBase::Self *a1);
-int sub_C61D00_eac61d00(grapher::ActorBase::Self *a1);
-int sub_C62130_eac62130(grapher::ActorBase::Self *a1);
-int sub_C623C0_eac623c0(grapher::ActorBase::Self *a1);
-int sub_C628C0_eac628c0(grapher::ActorBase::Self *a1);
-int sub_C62CC0_eac62cc0(grapher::ActorBase::Self *a1);
-int sub_C63140_eac63140(grapher::ActorBase::Self *a1);
-int sub_C64080_eac64080(grapher::ActorBase::Self *a1);
-int sub_C64410_eac64410(grapher::ActorBase::Self *a1);
-int sub_C64A20_eac64a20(grapher::ActorBase::Self *a1);
-int sub_C64F90_eac64f90(grapher::ActorBase::Self *a1);
-int sub_C652F0_eac652f0(grapher::ActorBase::Self *a1);
-int sub_C65520_eac65520(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C655E0_eac655e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C656C0_eac656c0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C65790_eac65790(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C65850_eac65850(__m128i a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C65910_eac65910(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C65A00_eac65a00(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C65B60_eac65b60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C65C50_eac65c50(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int * sub_C66180_eac66180(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C669A0_eac669a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C66CF0_eac66cf0(grapher::ActorBase::Self *a1);
-void sub_C66D50_eac66d50(grapher::ActorBase::Self *a1);
-int sub_C67340_eac66dd0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C67BA0_eac67ba0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C67C80_eac67c80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C67DD0_eac67dd0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C68010_eac67f20(int a1, int a2, int a3, grapher::ActorBase::Self *a4, int a5, grapher::ActorContext::Self *a6);
-int sub_C681F0_eac681f0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C68750_eac68750(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C688D0_eac688d0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C68B80_eac68b80(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C690F0_eac690f0(grapher::ActorContext::Self *a1, grapher::ActorBase::Self *a2, int a3, grapher::ActorContext::Self *a4);
-int sub_C692B0_eac692b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-char sub_C69970_eac69970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_C69F90(uint32_t *a1, int a2, int *a3, int *a4);
 int sub_C6A0B0(int a1, int *a2);
 int sub_C6A190(const char *a1);
-int sub_C6A4A0_eac6a4a0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C6A620_eac6a620(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-void sub_C6A920_eac6a920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_C6B6B0(uint32_t *a1, int a2, int *a3, int *a4);
 int sub_C6B7D0(int a1, int *a2);
-int sub_C6B8B0_eac6b8b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-int sub_C6BAA0_eac6baa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 const char * sub_7F36B0();
 int sub_7F3B10(int a1);
 void nullsub_266();
@@ -69872,7 +66896,6 @@ int sub_13B4810(int a1, uint32_t *a2, int *a3);
 int sub_13B49D0(int a1, uint32_t *a2, int *a3);
 int * sub_13B4C20(int *a1, uint32_t *a2, uint32_t *a3, int *a4);
 int sub_13BFDE0();
-uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2);
 int sub_13C55F0();
 void sub_13C5640(int a1, uint32_t *a2);
 void sub_13C57F0(int a1, uint32_t *a2);
@@ -78003,964 +75026,6 @@ template <typename T> inline uint32_t * _emutls_get_address(T *p) { return _emut
 inline uint32_t * _emutls_get_address(uintptr_t p) { return _emutls_get_address(reinterpret_cast<unsigned int *>(p)); }
 
 // === Constructor & Actor Forward Declarations ===
-namespace ActorAddFloat {
-  grapher::ActorAddFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorAddFloat
-namespace ActorAddInt {
-  grapher::ActorAddInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorAddInt
-namespace ActorAnimation {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorAnimation
-namespace ActorBehavior {
-  int (**ActorBehavior(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorBehavior
-namespace ActorBehaviorChild {
-  int (**ActorBehaviorChild(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorBehaviorChild
-namespace ActorCancel {
-  grapher::ActorCancel::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorCancel
-namespace ActorCompareBool {
-  grapher::ActorCompareBool::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorCompareBool
-namespace ActorCompareFloat {
-  grapher::ActorCompareFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorCompareFloat
-namespace ActorCompareInt {
-  grapher::ActorCompareInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorCompareInt
-namespace ActorConvertorDoubleInt {
-  grapher::ActorConvertorDoubleInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorConvertorDoubleInt
-namespace ActorConvertorFloatDouble {
-  grapher::ActorConvertorFloatDouble::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorConvertorFloatDouble
-namespace ActorConvertorFloatInt {
-  grapher::ActorConvertorFloatInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorConvertorFloatInt
-namespace ActorConvertorIntFloat {
-  grapher::ActorConvertorIntFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorConvertorIntFloat
-namespace ActorDelay {
-  grapher::ActorDelay::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorDelay
-namespace ActorDivideFloat {
-  grapher::ActorDivideFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorDivideFloat
-namespace ActorDivideInt {
-  grapher::ActorDivideInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorDivideInt
-namespace ActorEnd {
-  grapher::ActorEnd::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorEnd
-namespace ActorGameBase {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameBase
-namespace ActorGameCameraPreset {
-  int (**ActorGameCameraPreset(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCameraPreset
-namespace ActorGameCharacterAim {
-  int (**ActorGameCharacterAim(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterAim
-namespace ActorGameCharacterAssignObject {
-  int (**ActorGameCharacterAssignObject(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterAssignObject
-namespace ActorGameCharacterAttack {
-  int (**ActorGameCharacterAttack(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterAttack
-namespace ActorGameCharacterBurst {
-  int (**ActorGameCharacterBurst(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterBurst
-namespace ActorGameCharacterCheckCollision {
-  int (**ActorGameCharacterCheckCollision(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterCheckCollision
-namespace ActorGameCharacterClimb {
-  int (**ActorGameCharacterClimb(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterClimb
-namespace ActorGameCharacterCorrectCrash {
-  int (**ActorGameCharacterCorrectCrash(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterCorrectCrash
-namespace ActorGameCharacterCover {
-  int (**ActorGameCharacterCover(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterCover
-namespace ActorGameCharacterCoverObject {
-  int (**ActorGameCharacterCoverObject(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterCoverObject
-namespace ActorGameCharacterDrive {
-  int (**ActorGameCharacterDrive(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterDrive
-namespace ActorGameCharacterDrivingManeuver {
-  int (**ActorGameCharacterDrivingManeuver(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterDrivingManeuver
-namespace ActorGameCharacterEjectVehicle {
-  int (**ActorGameCharacterEjectVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterEjectVehicle
-namespace ActorGameCharacterEnterVehicle {
-  int (**ActorGameCharacterEnterVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterEnterVehicle
-namespace ActorGameCharacterEquipWeapon {
-  int (**ActorGameCharacterEquipWeapon(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterEquipWeapon
-namespace ActorGameCharacterExitVehicle {
-  int (**ActorGameCharacterExitVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterExitVehicle
-namespace ActorGameCharacterFlinch {
-  int (**ActorGameCharacterFlinch(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterFlinch
-namespace ActorGameCharacterFollow {
-  int (**ActorGameCharacterFollow(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterFollow
-namespace ActorGameCharacterGetIn {
-  int (**ActorGameCharacterGetIn(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGetIn
-namespace ActorGameCharacterGetOut {
-  int (**ActorGameCharacterGetOut(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGetOut
-namespace ActorGameCharacterGetWeaponDamage {
-  int (**ActorGameCharacterGetWeaponDamage(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGetWeaponDamage
-namespace ActorGameCharacterGoTo {
-  int (**ActorGameCharacterGoTo(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterGoTo
-namespace ActorGameCharacterKill {
-  int (**ActorGameCharacterKill(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterKill
-namespace ActorGameCharacterLaunchCharacter {
-  int (**ActorGameCharacterLaunchCharacter(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterLaunchCharacter
-namespace ActorGameCharacterLockWantedLevel {
-  int (**ActorGameCharacterLockWantedLevel(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterLockWantedLevel
-namespace ActorGameCharacterMelee {
-  int (**ActorGameCharacterMelee(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterMelee
-namespace ActorGameCharacterMeleeAttack {
-  int (**ActorGameCharacterMeleeAttack(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterMeleeAttack
-namespace ActorGameCharacterMove {
-  int (**ActorGameCharacterMove(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterMove
-namespace ActorGameCharacterParachute {
-  int (**ActorGameCharacterParachute(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterParachute
-namespace ActorGameCharacterPickUpVehicle {
-  int (**ActorGameCharacterPickUpVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterPickUpVehicle
-namespace ActorGameCharacterPlayAnim {
-  int (**ActorGameCharacterPlayAnim(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterPlayAnim
-namespace ActorGameCharacterProstrate {
-  int (**ActorGameCharacterProstrate(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterProstrate
-namespace ActorGameCharacterPushOutOfVehicle {
-  int (**ActorGameCharacterPushOutOfVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterPushOutOfVehicle
-namespace ActorGameCharacterRaiseWeapon {
-  int (**ActorGameCharacterRaiseWeapon(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterRaiseWeapon
-namespace ActorGameCharacterReloadWeapon {
-  int (**ActorGameCharacterReloadWeapon(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterReloadWeapon
-namespace ActorGameCharacterRequestToken {
-  int (**ActorGameCharacterRequestToken(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterRequestToken
-namespace ActorGameCharacterSetDriveBehaviour {
-  int (**ActorGameCharacterSetDriveBehaviour(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetDriveBehaviour
-namespace ActorGameCharacterSetInVehicle {
-  int (**ActorGameCharacterSetInVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetInVehicle
-namespace ActorGameCharacterSetInteractionPreset {
-  int (**ActorGameCharacterSetInteractionPreset(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetInteractionPreset
-namespace ActorGameCharacterSetMonitoredAnim {
-  int (**ActorGameCharacterSetMonitoredAnim(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetMonitoredAnim
-namespace ActorGameCharacterSetMood {
-  int (**ActorGameCharacterSetMood(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetMood
-namespace ActorGameCharacterSetMoveAnimation {
-  int (**ActorGameCharacterSetMoveAnimation(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetMoveAnimation
-namespace ActorGameCharacterSetPath {
-  int (**ActorGameCharacterSetPath(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetPath
-namespace ActorGameCharacterSetPathDestination {
-  int (**ActorGameCharacterSetPathDestination(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetPathDestination
-namespace ActorGameCharacterSetRandomDestination {
-  int (**ActorGameCharacterSetRandomDestination(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetRandomDestination
-namespace ActorGameCharacterSetWeapon {
-  int (**ActorGameCharacterSetWeapon(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSetWeapon
-namespace ActorGameCharacterShoot {
-  int (**ActorGameCharacterShoot(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterShoot
-namespace ActorGameCharacterSnapToTarget {
-  int (**ActorGameCharacterSnapToTarget(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSnapToTarget
-namespace ActorGameCharacterSpawnAI {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSpawnAI
-namespace ActorGameCharacterState {
-  int (**ActorGameCharacterState(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterState
-namespace ActorGameCharacterSteerTowardDeepWater {
-  int (**ActorGameCharacterSteerTowardDeepWater(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSteerTowardDeepWater
-namespace ActorGameCharacterStopForObject {
-  int (**ActorGameCharacterStopForObject(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterStopForObject
-namespace ActorGameCharacterSwitchJetpackMode {
-  int (**ActorGameCharacterSwitchJetpackMode(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterSwitchJetpackMode
-namespace ActorGameCharacterThrowOutOfVehicle {
-  int (**ActorGameCharacterThrowOutOfVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterThrowOutOfVehicle
-namespace ActorGameCharacterThrownOutVehicle {
-  int (**ActorGameCharacterThrownOutVehicle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterThrownOutVehicle
-namespace ActorGameCharacterToggleAggro {
-  int (**ActorGameCharacterToggleAggro(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleAggro
-namespace ActorGameCharacterToggleFight {
-  int (**ActorGameCharacterToggleFight(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleFight
-namespace ActorGameCharacterToggleFlee {
-  int (**ActorGameCharacterToggleFlee(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleFlee
-namespace ActorGameCharacterToggleRubberBanding {
-  int (**ActorGameCharacterToggleRubberBanding(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleRubberBanding
-namespace ActorGameCharacterToggleScripted {
-  int (**ActorGameCharacterToggleScripted(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleScripted
-namespace ActorGameCharacterToggleUseCover {
-  int (**ActorGameCharacterToggleUseCover(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterToggleUseCover
-namespace ActorGameCharacterTurnToward {
-  int (**ActorGameCharacterTurnToward(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterTurnToward
-namespace ActorGameCharacterUseCover {
-  int (**ActorGameCharacterUseCover(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterUseCover
-namespace ActorGameCharacterVehicleDoor {
-  int (**ActorGameCharacterVehicleDoor(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterVehicleDoor
-namespace ActorGameCharacterWantedLevel {
-  int (**ActorGameCharacterWantedLevel(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCharacterWantedLevel
-namespace ActorGameCinematicDialog {
-  int (**ActorGameCinematicDialog(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicDialog
-namespace ActorGameCinematicFadeIn {
-  int (**ActorGameCinematicFadeIn(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicFadeIn
-namespace ActorGameCinematicFadeOut {
-  int (**ActorGameCinematicFadeOut(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicFadeOut
-namespace ActorGameCinematicPlay {
-  int (**ActorGameCinematicPlay(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicPlay
-namespace ActorGameCinematicPlayFX {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicPlayFX
-namespace ActorGameCinematicSetCam {
-  int (**ActorGameCinematicSetCam(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicSetCam
-namespace ActorGameCinematicSetPreanimatedCam {
-  int (**ActorGameCinematicSetPreanimatedCam(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicSetPreanimatedCam
-namespace ActorGameCinematicShakeCam {
-  int (**ActorGameCinematicShakeCam(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicShakeCam
-namespace ActorGameCinematicStart {
-  int (**ActorGameCinematicStart(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicStart
-namespace ActorGameCinematicStop {
-  int (**ActorGameCinematicStop(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameCinematicStop
-namespace ActorGameConditionAnimEnded {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-} // namespace ActorGameConditionAnimEnded
-namespace ActorGameConditionHasVehicle {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionHasVehicle
-namespace ActorGameConditionInRange {
-  int (**ActorGameConditionInRange(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionInRange
-namespace ActorGameConditionIsAlive {
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(int a1);
-} // namespace ActorGameConditionIsAlive
-namespace ActorGameConditionIsAttacked {
-  int (**ActorGameConditionIsAttacked(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionIsAttacked
-namespace ActorGameConditionIsIdle {
-  int (**ActorGameConditionIsIdle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionIsIdle
-namespace ActorGameConditionLanded {
-  int (**ActorGameConditionLanded(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionLanded
-namespace ActorGameConditionStolen {
-  int (**ActorGameConditionStolen(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionStolen
-namespace ActorGameConditionWantedLevel {
-  int (**ActorGameConditionWantedLevel(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionWantedLevel
-namespace ActorGameConditionWithin {
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(uint32_t *a1);
-} // namespace ActorGameConditionWithin
-namespace ActorGameEventLockLootDrop {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameEventLockLootDrop
-namespace ActorGameEventOnKill {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameEventOnKill
-namespace ActorGameEventOnPickUp {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameEventOnPickUp
-namespace ActorGameEventsHudOnTouch {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameEventsHudOnTouch
-namespace ActorGameGangBattlesApplyProfile {
-  int (**ActorGameGangBattlesApplyProfile(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameGangBattlesApplyProfile
-namespace ActorGameGangBattlesResetMemberList {
-  int (**ActorGameGangBattlesResetMemberList(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameGangBattlesResetMemberList
-namespace ActorGameGangBattlesRetrieveMember {
-  int (**ActorGameGangBattlesRetrieveMember(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameGangBattlesRetrieveMember
-namespace ActorGameHUD {
-  int (**ActorGameHUD(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUD
-namespace ActorGameHUDControls {
-  int (**ActorGameHUDControls(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDControls
-namespace ActorGameHUDFollowerStatus {
-  int (**ActorGameHUDFollowerStatus(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDFollowerStatus
-namespace ActorGameHUDGenericText {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(uint8_t *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDGenericText
-namespace ActorGameHUDHighlight {
-  int (**ActorGameHUDHighlight(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDHighlight
-namespace ActorGameHUDRaceLockControls {
-  int (**ActorGameHUDRaceLockControls(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDRaceLockControls
-namespace ActorGameHUDSetInteractionButton {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameHUDSetInteractionButton
-namespace ActorGameHUDSetText {
-  int (**ActorGameHUDSetText(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDSetText
-namespace ActorGameHUDSetVarText {
-  int (**ActorGameHUDSetVarText(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDSetVarText
-namespace ActorGameHUDTutorial {
-  int (**ActorGameHUDTutorial(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDTutorial
-namespace ActorGameHudSetObjective {
-  int CreateInstance(int a1, int a2, int a3);
-  void * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHudSetObjective
-namespace ActorGameHudSetWarning {
-  int (**ActorGameHudSetWarning(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHudSetWarning
-namespace ActorGameItemShop {
-  int (**ActorGameItemShop(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameItemShop
-namespace ActorGameMenu {
-  grapher::ActorBase::Self * CreateInstance(int a1, int a2, int a3);
-} // namespace ActorGameMenu
-namespace ActorGameMenuVideo {
-  int (**ActorGameMenuVideo(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMenuVideo
-namespace ActorGameMissionIsCompleted {
-  int (**ActorGameMissionIsCompleted(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionIsCompleted
-namespace ActorGameMissionStart {
-  int (**ActorGameMissionStart(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionStart
-namespace ActorGameMissionStop {
-  int (**ActorGameMissionStop(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionStop
-namespace ActorGameMissionUnload {
-  int (**ActorGameMissionUnload(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionUnload
-namespace ActorGameObjectApplyDamage {
-  int (**ActorGameObjectApplyDamage(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectApplyDamage
-namespace ActorGameObjectAttach {
-  int (**ActorGameObjectAttach(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectAttach
-namespace ActorGameObjectConvertToAsset {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameObjectConvertToAsset
-namespace ActorGameObjectCount {
-  int (**ActorGameObjectCount(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectCount
-namespace ActorGameObjectEnable {
-  int (**ActorGameObjectEnable(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectEnable
-namespace ActorGameObjectExists {
-  int (**ActorGameObjectExists(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectExists
-namespace ActorGameObjectFindRandom {
-  int (**ActorGameObjectFindRandom(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectFindRandom
-namespace ActorGameObjectGetHealth {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGameObjectGetHealth
-namespace ActorGameObjectGetProperty {
-  int (**ActorGameObjectGetProperty(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectGetProperty
-namespace ActorGameObjectGiveHealth {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGameObjectGiveHealth
-namespace ActorGameObjectHide {
-  int (**ActorGameObjectHide(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectHide
-namespace ActorGameObjectHighlight {
-  int (**ActorGameObjectHighlight(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectHighlight
-namespace ActorGameObjectList {
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectList
-namespace ActorGameObjectMoveTo {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectMoveTo
-namespace ActorGameObjectReplacement {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameObjectReplacement
-namespace ActorGameObjectSetAnim {
-  int (**ActorGameObjectSetAnim(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectSetAnim
-namespace ActorGameObjectSetMovability {
-  int (**ActorGameObjectSetMovability(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectSetMovability
-namespace ActorGameObjectSetProperty {
-  int (**ActorGameObjectSetProperty(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectSetProperty
-namespace ActorGameObjectStop {
-  int (**ActorGameObjectStop(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectStop
-namespace ActorGameObjectTeleport {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGameObjectTeleport
-namespace ActorGameObjectTestProperty {
-  int (**ActorGameObjectTestProperty(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectTestProperty
-namespace ActorGameObjectToggleCollisions {
-  int (**ActorGameObjectToggleCollisions(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleCollisions
-namespace ActorGameObjectToggleImmobilized {
-  int (**ActorGameObjectToggleImmobilized(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleImmobilized
-namespace ActorGameObjectToggleIndestructible {
-  int (**ActorGameObjectToggleIndestructible(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleIndestructible
-namespace ActorGameObjectToggleSpawn {
-  int (**ActorGameObjectToggleSpawn(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleSpawn
-namespace ActorGameObjectToggleTargetable {
-  int (**ActorGameObjectToggleTargetable(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectToggleTargetable
-namespace ActorGameObjectValue {
-  int (**ActorGameObjectValue(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameObjectValue
-namespace ActorGamePhysicsExplosion {
-  int (**ActorGamePhysicsExplosion(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePhysicsExplosion
-namespace ActorGamePlayerEquipGear {
-  int (**ActorGamePlayerEquipGear(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePlayerEquipGear
-namespace ActorGamePlayerGiveCurrency {
-  int (**ActorGamePlayerGiveCurrency(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePlayerGiveCurrency
-namespace ActorGamePlayerGiveItem {
-  int (**ActorGamePlayerGiveItem(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePlayerGiveItem
-namespace ActorGamePlayerGiveRespect {
-  int (**ActorGamePlayerGiveRespect(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePlayerGiveRespect
-namespace ActorGamePlayerRemoveItem {
-  int (**ActorGamePlayerRemoveItem(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGamePlayerRemoveItem
-namespace ActorGamePlayerSetThrowable {
-  int (**ActorGamePlayerSetThrowable(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGamePlayerSetThrowable
-namespace ActorGamePlayerTeleportToEstate {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameScriptExec {
-  int (**ActorGameScriptExec(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameScriptExec
-namespace ActorGameScriptLODFilter {
-  int (**ActorGameScriptLODFilter(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameScriptLODFilter
-namespace ActorGameSetActionZone {
-  int (**ActorGameSetActionZone(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameSetActionZone
-namespace ActorGameSkillsMenu {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGameSkillsMenu
-namespace ActorGameSoundAmbience {
-  int (**ActorGameSoundAmbience(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameSoundAmbience
-namespace ActorGameSoundFX {
-  int (**ActorGameSoundFX(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameSoundFX
-namespace ActorGameSoundMusic {
-  int (**ActorGameSoundMusic(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameSoundMusic
-namespace ActorGameSoundOneLiners {
-  int (**ActorGameSoundOneLiners(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameSoundOneLiners
-namespace ActorGameStartModule {
-  int (**ActorGameStartModule(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameStartModule
-namespace ActorGameStatCounters {
-  int (**ActorGameStatCounters(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameStatCounters
-namespace ActorGameTimer {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameTimer
-namespace ActorGameTrackVehicleSold {
-  int (**ActorGameTrackVehicleSold(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameTrackVehicleSold
-namespace ActorGameVehicleDestroy {
-  int (**ActorGameVehicleDestroy(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleDestroy
-namespace ActorGameVehicleLockDoors {
-  int (**ActorGameVehicleLockDoors(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleLockDoors
-namespace ActorGameVehicleSetSpeed {
-  int (**ActorGameVehicleSetSpeed(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleSetSpeed
-namespace ActorGameVehicleToggleRadio {
-  int (**ActorGameVehicleToggleRadio(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameVehicleToggleRadio
-namespace ActorGameWorldChangeLocation {
-  int (**ActorGameWorldChangeLocation(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldChangeLocation
-namespace ActorGameWorldCoverEligible {
-  int (**ActorGameWorldCoverEligible(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldCoverEligible
-namespace ActorGameWorldItem {
-  int (**ActorGameWorldItem(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldItem
-namespace ActorGameWorldRace {
-  int (**ActorGameWorldRace(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldRace
-namespace ActorGameWorldSetLock {
-  int (**ActorGameWorldSetLock(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldSetLock
-namespace ActorGameWorldTime {
-  int (**ActorGameWorldTime(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldTime
-namespace ActorGameWorldTimeFormat {
-  int (**ActorGameWorldTimeFormat(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameWorldTimeFormat
-namespace ActorGameWorldTimeScale {
-  int (**ActorGameWorldTimeScale(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-} // namespace ActorGameWorldTimeScale
-namespace ActorIncrement {
-  grapher::ActorIncrement::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorIncrement
-namespace ActorMultiplyFloat {
-  grapher::ActorMultiplyFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorMultiplyFloat
-namespace ActorMultiplyInt {
-  grapher::ActorMultiplyInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorMultiplyInt
-namespace ActorPrint {
-  grapher::ActorPrint::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorPrint
-namespace ActorRandomNumber {
-  grapher::ActorRandomNumber::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorRandomNumber
-namespace ActorSequenceIn {
-  grapher::ActorSequenceIn::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSequenceIn
-namespace ActorSequenceOut {
-  grapher::ActorSequenceOut::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSequenceOut
-namespace ActorSetterBool {
-  grapher::ActorSetterBool::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterBool
-namespace ActorSetterCst {
-  grapher::ActorSetterCst::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterCst
-namespace ActorSetterFloat {
-  grapher::ActorSetterFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterFloat
-namespace ActorSetterInt {
-  grapher::ActorSetterInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSetterInt
-namespace ActorSoundAction {
-  int (**ActorSoundAction(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorSoundAction
-namespace ActorStart {
-  grapher::ActorStart::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorStart
-namespace ActorSubstractFloat {
-  grapher::ActorSubstractFloat::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSubstractFloat
-namespace ActorSubstractInt {
-  grapher::ActorSubstractInt::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSubstractInt
-namespace ActorSwitchRandom {
-  grapher::ActorSwitchRandom::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSwitchRandom
-namespace ActorSwitchSwitch {
-  grapher::ActorSwitchSwitch::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorSwitchSwitch
-namespace ActorTimer {
-  void Destroy(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorTimer
-namespace ActorTrigger {
-  grapher::ActorTrigger::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorTrigger
 namespace chatv2 {
   namespace Connectivity {
     namespace HTTPSClient {
@@ -79294,156 +75359,6 @@ namespace glwebtools {
     int (**IOStream(::glwebtools::IOStream::Self *self))(glf::FileStreamImpl::Self *);
   } // namespace IOStream
 } // namespace glwebtools
-namespace grapher {
-  namespace ActorAddFloat {
-    void (**ActorAddFloat(::grapher::ActorAddFloat::Self *self, unsigned int a2))(::grapher::ActorAddFloat::Self *);
-  } // namespace ActorAddFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorAddInt {
-    void (**ActorAddInt(::grapher::ActorAddInt::Self *self, unsigned int a2))(::grapher::ActorAddInt::Self *);
-  } // namespace ActorAddInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorCancel {
-    void (**ActorCancel(::grapher::ActorCancel::Self *self, unsigned int a2))(::grapher::ActorCancel::Self *);
-  } // namespace ActorCancel
-} // namespace grapher
-namespace grapher {
-  namespace ActorCompareBool {
-    void (**ActorCompareBool(::grapher::ActorCompareBool::Self *self, unsigned int a2))(::grapher::ActorCompareBool::Self *);
-  } // namespace ActorCompareBool
-} // namespace grapher
-namespace grapher {
-  namespace ActorCompareFloat {
-    void (**ActorCompareFloat(::grapher::ActorCompareFloat::Self *self, unsigned int a2))(::grapher::ActorCompareFloat::Self *);
-  } // namespace ActorCompareFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorCompareInt {
-    void (**ActorCompareInt(::grapher::ActorCompareInt::Self *self, unsigned int a2))(::grapher::ActorCompareInt::Self *);
-  } // namespace ActorCompareInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorConvertorDoubleInt {
-    void (**ActorConvertorDoubleInt(::grapher::ActorConvertorDoubleInt::Self *self, unsigned int a2))(::grapher::ActorConvertorDoubleInt::Self *);
-  } // namespace ActorConvertorDoubleInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorConvertorFloatDouble {
-    void (**ActorConvertorFloatDouble(::grapher::ActorConvertorFloatDouble::Self *self, unsigned int a2))(::grapher::ActorConvertorFloatDouble::Self *);
-  } // namespace ActorConvertorFloatDouble
-} // namespace grapher
-namespace grapher {
-  namespace ActorConvertorFloatInt {
-    void (**ActorConvertorFloatInt(::grapher::ActorConvertorFloatInt::Self *self, unsigned int a2))(::grapher::ActorConvertorFloatInt::Self *);
-  } // namespace ActorConvertorFloatInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorConvertorIntFloat {
-    void (**ActorConvertorIntFloat(::grapher::ActorConvertorIntFloat::Self *self, unsigned int a2))(::grapher::ActorConvertorIntFloat::Self *);
-  } // namespace ActorConvertorIntFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorDivideFloat {
-    void (**ActorDivideFloat(::grapher::ActorDivideFloat::Self *self, unsigned int a2))(::grapher::ActorDivideFloat::Self *);
-  } // namespace ActorDivideFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorDivideInt {
-    void (**ActorDivideInt(::grapher::ActorDivideInt::Self *self, unsigned int a2))(::grapher::ActorDivideInt::Self *);
-  } // namespace ActorDivideInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorEnd {
-    void (**ActorEnd(::grapher::ActorEnd::Self *self, unsigned int a2))(::grapher::ActorEnd::Self *);
-  } // namespace ActorEnd
-} // namespace grapher
-namespace grapher {
-  namespace ActorIncrement {
-    void (**ActorIncrement(::grapher::ActorIncrement::Self *self, unsigned int a2))(::grapher::ActorIncrement::Self *);
-  } // namespace ActorIncrement
-} // namespace grapher
-namespace grapher {
-  namespace ActorMultiplyFloat {
-    void (**ActorMultiplyFloat(::grapher::ActorMultiplyFloat::Self *self, unsigned int a2))(::grapher::ActorMultiplyFloat::Self *);
-  } // namespace ActorMultiplyFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorMultiplyInt {
-    void (**ActorMultiplyInt(::grapher::ActorMultiplyInt::Self *self, unsigned int a2))(::grapher::ActorMultiplyInt::Self *);
-  } // namespace ActorMultiplyInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorPrint {
-    void (**ActorPrint(::grapher::ActorPrint::Self *self, unsigned int a2))(::grapher::ActorPrint::Self *);
-  } // namespace ActorPrint
-} // namespace grapher
-namespace grapher {
-  namespace ActorRandomNumber {
-    void (**ActorRandomNumber(::grapher::ActorRandomNumber::Self *self, unsigned int a2))(::grapher::ActorRandomNumber::Self *);
-  } // namespace ActorRandomNumber
-} // namespace grapher
-namespace grapher {
-  namespace ActorSequenceIn {
-    void (**ActorSequenceIn(::grapher::ActorSequenceIn::Self *self, unsigned int a2))(::grapher::ActorSequenceIn::Self *);
-  } // namespace ActorSequenceIn
-} // namespace grapher
-namespace grapher {
-  namespace ActorSequenceOut {
-    void (**ActorSequenceOut(::grapher::ActorSequenceOut::Self *self, unsigned int a2))(::grapher::ActorSequenceOut::Self *);
-  } // namespace ActorSequenceOut
-} // namespace grapher
-namespace grapher {
-  namespace ActorSetterBool {
-    void (**ActorSetterBool(::grapher::ActorSetterBool::Self *self, unsigned int a2))(::grapher::ActorSetterBool::Self *);
-  } // namespace ActorSetterBool
-} // namespace grapher
-namespace grapher {
-  namespace ActorSetterCst {
-    void (**ActorSetterCst(::grapher::ActorSetterCst::Self *self, unsigned int a2))(::grapher::ActorSetterCst::Self *);
-  } // namespace ActorSetterCst
-} // namespace grapher
-namespace grapher {
-  namespace ActorSetterFloat {
-    void (**ActorSetterFloat(::grapher::ActorSetterFloat::Self *self, unsigned int a2))(::grapher::ActorSetterFloat::Self *);
-  } // namespace ActorSetterFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorSetterInt {
-    void (**ActorSetterInt(::grapher::ActorSetterInt::Self *self, unsigned int a2))(::grapher::ActorSetterInt::Self *);
-  } // namespace ActorSetterInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorStart {
-    void (**ActorStart(::grapher::ActorStart::Self *self, unsigned int a2))(::grapher::ActorStart::Self *);
-  } // namespace ActorStart
-} // namespace grapher
-namespace grapher {
-  namespace ActorSubstractFloat {
-    void (**ActorSubstractFloat(::grapher::ActorSubstractFloat::Self *self, unsigned int a2))(::grapher::ActorSubstractFloat::Self *);
-  } // namespace ActorSubstractFloat
-} // namespace grapher
-namespace grapher {
-  namespace ActorSubstractInt {
-    void (**ActorSubstractInt(::grapher::ActorSubstractInt::Self *self, unsigned int a2))(::grapher::ActorSubstractInt::Self *);
-  } // namespace ActorSubstractInt
-} // namespace grapher
-namespace grapher {
-  namespace ActorSwitchRandom {
-    void (**ActorSwitchRandom(::grapher::ActorSwitchRandom::Self *self, unsigned int a2))(::grapher::ActorSwitchRandom::Self *);
-  } // namespace ActorSwitchRandom
-} // namespace grapher
-namespace grapher {
-  namespace ActorSwitchSwitch {
-    void (**ActorSwitchSwitch(::grapher::ActorSwitchSwitch::Self *self, unsigned int a2))(::grapher::ActorSwitchSwitch::Self *);
-  } // namespace ActorSwitchSwitch
-} // namespace grapher
-namespace grapher {
-  namespace ActorTrigger {
-    void (**ActorTrigger(::grapher::ActorTrigger::Self *self, unsigned int a2))(::grapher::ActorTrigger::Self *);
-  } // namespace ActorTrigger
-} // namespace grapher
 namespace hkcdVertexGeometry {
   void (**hkcdVertexGeometry(uint32_t *a1, int a2, int a3))(hkcdVertexGeometry::VPolygonCollection::Self *);
 } // namespace hkcdVertexGeometry
@@ -80040,15 +75955,6 @@ namespace glwebtools { namespace UrlConnection {
 namespace glwebtools { namespace UrlResponse {
   struct glwebtools::UrlResponse::Self *Construct(glwebtools::UrlResponse::Self *self);
 } }
-namespace grapher { namespace ActorInputEvent {
-  struct grapher::ActorInputEvent::Self *ActorInputEvent( grapher::ActorInputEvent::Self *self, grapher::ActorBase::Self *a2, int a3);
-} }
-namespace grapher { namespace ActorProperty {
-  struct grapher::ActorProperty::Self *Construct(grapher::ActorProperty::Self *self);
-} }
-namespace grapher { namespace DebugConstants {
-  struct grapher::DebugConstants::Self *DebugConstants(grapher::DebugConstants::Self *self);
-} }
 namespace hkpCollidable { namespace BoundingVolumeData {
   struct hkpCollidable::BoundingVolumeData::Self *BoundingVolumeData( hkpCollidable::BoundingVolumeData::Self *self);
 } }
@@ -80139,286 +76045,6 @@ namespace vox { namespace VoxGroupsSnapshotsManager {
 namespace vox { namespace block_allocator {
   struct vox::block_allocator::Self *block_allocator(vox::block_allocator::Self *self, unsigned int a2);
 } }
-namespace ActorGameCharacterToggleScripted {
-  int CreateInstance_eabc8580(int a1, int a2, int a3);
-  int Destroy_ea838cb0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterToggleUseCover {
-  int Destroy_ea838c80(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8670(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterTurnToward {
-  int Destroy_ea838c50(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8760(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterUseCover {
-  int Destroy_ea838c20(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8850(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterVehicleDoor {
-  int Destroy_ea838bf0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8940(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterWantedLevel {
-  int Destroy_ea838bc0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8a30(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicDialog {
-  int Destroy_ea838b60(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8d00(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicFadeIn {
-  int Destroy_ea838b30(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8df0(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicFadeOut {
-  int Destroy_ea838b00(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8ee0(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicPlay {
-  int Destroy_ea838ad0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8fd0(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicPlayFX {
-  int Destroy_ea838aa0(grapher::ActorBase::Self *a1);
-  int Construct_ea845bd0(grapher::ActorBase::Self *a1, unsigned int a2);
-  int CreateInstance_eabc90c0(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicSetCam {
-  int Destroy_ea838a70(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc91b0(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicSetPreanimatedCam {
-  int Destroy_ea838a40(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc92a0(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicShakeCam {
-  int Destroy_ea838a10(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc9390(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicStart {
-  int Destroy_ea8389e0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc9480(int a1, int a2, int a3);
-}
-namespace ActorGameCinematicStop {
-  int Destroy_ea8389b0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc9570(int a1, int a2, int a3);
-}
-namespace ActorGameConditionAnimEnded {
-  int CreateInstance_eabc9660(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac50c10(int a1, unsigned int a2);
-}
-namespace ActorGameConditionHasVehicle {
-  int CreateInstance_eabc9750(int a1, int a2, int a3);
-  void Destroy_eac3f5f0(grapher::ActorBase::Self *a1);
-  int Construct_eac4fe50(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameConditionInRange {
-  int CreateInstance_eabc9840(int a1, int a2, int a3);
-  void Destroy_eac50af0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionIsAlive {
-  int CreateInstance_eabc9930(int a1, int a2, int a3);
-  uint32_t * Construct_eac4ebf0(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy_eac57320(int a1);
-}
-namespace ActorGameConditionIsAttacked {
-  int CreateInstance_eabc9a20(int a1, int a2, int a3);
-  void Destroy_eac3f5c0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionIsIdle {
-  int CreateInstance_eabc9b10(int a1, int a2, int a3);
-  void Destroy_eac3f590(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionLanded {
-  int CreateInstance_eabc9c00(int a1, int a2, int a3);
-  void Destroy_eac3f560(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionStolen {
-  int CreateInstance_eabc9cf0(int a1, int a2, int a3);
-  void Destroy_eac50450(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionWantedLevel {
-  int CreateInstance_eabc9de0(int a1, int a2, int a3);
-  void Destroy_eac3f530(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionWithin {
-  int CreateInstance_eabc9ed0(int a1, int a2, int a3);
-  uint32_t * Construct_eac4f480(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy_eac57430(uint32_t *a1);
-}
-namespace ActorGameEventLockLootDrop {
-  int CreateInstance_eabc9fc0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  uint32_t * Construct_eac4f580(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameEventOnKill {
-  int CreateInstance_eabca0b0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac4fde0(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameEventOnPickUp {
-  int CreateInstance_eabca1a0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac4fd70(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameEventsHudOnTouch {
-  int CreateInstance_eabca290(int a1, int a2, int a3);
-  void Destroy_eac3f500(grapher::ActorBase::Self *a1);
-  int Construct_eac4fd10(int a1, unsigned int a2);
-}
-namespace ActorGameGangBattlesApplyProfile {
-  int CreateInstance_eabca470(int a1, int a2, int a3);
-  void Destroy_eac3f4a0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameGangBattlesResetMemberList {
-  int CreateInstance_eabca560(int a1, int a2, int a3);
-  void Destroy_eac3f470(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameGangBattlesRetrieveMember {
-  int CreateInstance_eabca650(int a1, int a2, int a3);
-  void Destroy_eac3f440(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUD {
-  int CreateInstance_eabca740(int a1, int a2, int a3);
-  void Destroy_eac3f410(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDControls {
-  int CreateInstance_eabcaa10(int a1, int a2, int a3);
-  void Destroy_eac3f380(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDFollowerStatus {
-  int CreateInstance_eabca830(int a1, int a2, int a3);
-  void Destroy_eac3f3e0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDGenericText {
-  int CreateInstance_eabcab00(int a1, int a2, int a3);
-  void Destroy_eac3f350(grapher::ActorBase::Self *a1);
-  int Construct_eac4fa00(uint8_t *a1, unsigned int a2);
-}
-namespace ActorGameHUDHighlight {
-  int CreateInstance_eabcabf0(int a1, int a2, int a3);
-  void Destroy_eac3f320(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDRaceLockControls {
-  int CreateInstance_eabca920(int a1, int a2, int a3);
-  void Destroy_eac3f3b0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDSetInteractionButton {
-  int CreateInstance_eabcace0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac4fcb0(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameHUDSetText {
-  int CreateInstance_eabcadd0(int a1, int a2, int a3);
-  void Destroy_eac3f2c0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDSetVarText {
-  int CreateInstance_eabcb0a0(int a1, int a2, int a3);
-  void Destroy_eac3f260(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDTutorial {
-  int CreateInstance_eabcb190(int a1, int a2, int a3);
-  void Destroy_eac3f230(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHudSetObjective {
-  int CreateInstance_eabcaec0(int a1, int a2, int a3);
-  void Destroy_eac3f620(grapher::ActorBase::Self *a1);
-  void * Construct_eac4fb40(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameHudSetWarning {
-  int CreateInstance_eabcafb0(int a1, int a2, int a3);
-  void Destroy_eac3f290(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameItemShop {
-  int CreateInstance_eabcb370(int a1, int a2, int a3);
-  void Destroy_eac3f1d0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMenu {
-  grapher::ActorBase::Self * CreateInstance_eabce8e0(int a1, int a2, int a3);
-}
-namespace ActorGameMenuVideo {
-  int CreateInstance_eabcb460(int a1, int a2, int a3);
-  void Destroy_eac2b230(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionIsCompleted {
-  int CreateInstance_eabcb820(int a1, int a2, int a3);
-  void Destroy_eac2b170(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionStart {
-  int CreateInstance_eabcb550(int a1, int a2, int a3);
-  void Destroy_eac2b200(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionStop {
-  int CreateInstance_eabcb640(int a1, int a2, int a3);
-  void Destroy_eac2b1d0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionUnload {
-  int CreateInstance_eabcb730(int a1, int a2, int a3);
-  void Destroy_eac2b1a0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectApplyDamage {
-  int CreateInstance_eabcba00(int a1, int a2, int a3);
-  void Destroy_eac2b110(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectAttach {
-  int CreateInstance_eabcbaf0(int a1, int a2, int a3);
-  void Destroy_eac2b0e0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectConvertToAsset {
-  int CreateInstance_eabcbbe0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  uint32_t * Construct_eac382e0(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameObjectCount {
-  int CreateInstance_eabcbcd0(int a1, int a2, int a3);
-  void Destroy_eac2b080(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectEnable {
-  int CreateInstance_eabcbdc0(int a1, int a2, int a3);
-  void Destroy_eac2b050(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectExists {
-  int CreateInstance_eabcbfa0(int a1, int a2, int a3);
-  void Destroy_eac2aff0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectFindRandom {
-  int CreateInstance_eabcc090(int a1, int a2, int a3);
-  void Destroy_eac2afc0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectGetHealth {
-  grapher::ActorBase::Self * CreateInstance_eabceac0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameObjectGetProperty {
-  int CreateInstance_eabcc180(int a1, int a2, int a3);
-  void Destroy_eac2af90(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectGiveHealth {
-  grapher::ActorBase::Self * CreateInstance_eabce9d0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameObjectHide {
-  int CreateInstance_eabcbeb0(int a1, int a2, int a3);
-  void Destroy_eac2b020(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectHighlight {
-  int CreateInstance_eabcc270(int a1, int a2, int a3);
-  void Destroy_eac2af60(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameObjectList {
-  int CreateInstance_eabcc360(int a1, int a2, int a3);
-  void Destroy_eac2c2a0(grapher::ActorBase::Self *a1);
-  uint32_t * Construct_eac38720(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameObjectMoveTo {
-  int CreateInstance_eabcc450(int a1, int a2, int a3);
-  void Destroy_eac2af30(grapher::ActorBase::Self *a1);
-  int Construct_eac387d0(int a1, unsigned int a2);
-}
-namespace ActorGameObjectReplacement {
-  int CreateInstance_eabcc540(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-}
 namespace gaia { namespace GaiaRequest {
 } }
 namespace glwebtools { namespace Thread {
@@ -80537,309 +76163,6 @@ namespace ABundle {
   int ReadString(ABundle::Self *a1, int a2);
   int PutString(ABundle::Self *a1, ABundle::Self *a2, int a3);
 }
-namespace ActorAddFloat {
-  grapher::ActorAddFloat::Self * CreateInstance_eabc3c60(unsigned int a1, int a2, int a3);
-}
-namespace ActorAddInt {
-  grapher::ActorAddInt::Self * CreateInstance_eabc3b70(unsigned int a1, int a2, int a3);
-}
-namespace ActorAnimation {
-  void Destroy_ea84d2a0(grapher::ActorBase::Self *a1);
-  int Construct_ea8558b0(grapher::ActorBase::Self *a1, unsigned int a2);
-  grapher::ActorBase::Self * CreateInstance_eabc4a70(unsigned int a1, int a2, int a3);
-}
-namespace ActorBehavior {
-  void Destroy_ea84d8d0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc4b60(unsigned int a1, int a2, int a3);
-}
-namespace ActorBehaviorChild {
-  void Destroy_ea84d270(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc4c50(unsigned int a1, int a2, int a3);
-}
-namespace ActorCancel {
-  grapher::ActorCancel::Self * CreateInstance_eabc2c70(unsigned int a1, int a2, int a3);
-}
-namespace ActorCompareBool {
-  grapher::ActorCompareBool::Self * CreateInstance_eabc2f40(unsigned int a1, int a2, int a3);
-}
-namespace ActorCompareFloat {
-  grapher::ActorCompareFloat::Self * CreateInstance_eabc2e50(unsigned int a1, int a2, int a3);
-}
-namespace ActorCompareInt {
-  grapher::ActorCompareInt::Self * CreateInstance_eabc2d60(unsigned int a1, int a2, int a3);
-}
-namespace ActorConvertorDoubleInt {
-  grapher::ActorConvertorDoubleInt::Self * CreateInstance_eabc3300(unsigned int a1, int a2, int a3);
-}
-namespace ActorConvertorFloatDouble {
-  grapher::ActorConvertorFloatDouble::Self * CreateInstance_eabc3120(unsigned int a1, int a2, int a3);
-}
-namespace ActorConvertorFloatInt {
-  grapher::ActorConvertorFloatInt::Self * CreateInstance_eabc3210(unsigned int a1, int a2, int a3);
-}
-namespace ActorConvertorIntFloat {
-  grapher::ActorConvertorIntFloat::Self * CreateInstance_eabc3030(unsigned int a1, int a2, int a3);
-}
-namespace ActorDelay {
-  grapher::ActorDelay::Self * CreateInstance_eabc33f0(unsigned int a1, int a2, int a3);
-}
-namespace ActorDivideFloat {
-  grapher::ActorDivideFloat::Self * CreateInstance_eabc38a0(unsigned int a1, int a2, int a3);
-}
-namespace ActorDivideInt {
-  grapher::ActorDivideInt::Self * CreateInstance_eabc37b0(unsigned int a1, int a2, int a3);
-}
-namespace ActorEnd {
-  grapher::ActorEnd::Self * CreateInstance_eabc34e0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameBase {
-  void Destroy_ov2(grapher::ActorBase::Self *a1);
-  void Destroy_ov3(grapher::ActorBase::Self *a1);
-  void Destroy_ov4(grapher::ActorBase::Self *a1);
-  void Destroy_ov5(grapher::ActorBase::Self *a1);
-  void Destroy_ov6(grapher::ActorBase::Self *a1);
-  void Destroy_ov7(grapher::ActorBase::Self *a1);
-  void Destroy_ov8(grapher::ActorBase::Self *a1);
-  void Destroy_ea84cd50(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc4980(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCameraPreset {
-  void Destroy_ea84d210(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc4e30(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterAim {
-  void Destroy_ea84d0f0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc4f20(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterAssignObject {
-  void Destroy_ea84d0c0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5010(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterAttack {
-  void Destroy_ea84d090(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5100(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterBurst {
-  void Destroy_ea84d060(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc51f0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterCheckCollision {
-  void Destroy_ea84d030(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc52e0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterClimb {
-  void Destroy_ea84d000(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc53d0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterCorrectCrash {
-  void Destroy_ea84cfd0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc54c0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterCover {
-  void Destroy_ea84cfa0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc55b0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterCoverObject {
-  int CreateInstance_eabc56a0(int a1, int a2, int a3);
-  void Destroy_eac5afa0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterDrive {
-  void Destroy_ea84cf70(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5790(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterDrivingManeuver {
-  void Destroy_ea84cf40(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5880(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterEjectVehicle {
-  void Destroy_ea84cf10(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5970(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterEnterVehicle {
-  void Destroy_ea84ce40(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5a60(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterEquipWeapon {
-  void Destroy_ea84cee0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5b50(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterExitVehicle {
-  void Destroy_ea84ceb0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc5c40(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterFlinch {
-  int CreateInstance_eabc5d30(int a1, int a2, int a3);
-  void Destroy_eac5b000(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterFollow {
-  int CreateInstance_eabc5e20(int a1, int a2, int a3);
-  void Destroy_eac5afd0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGetIn {
-  int CreateInstance_eabc5f10(int a1, int a2, int a3);
-  void Destroy_eac5af70(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGetOut {
-  int CreateInstance_eabc6000(int a1, int a2, int a3);
-  void Destroy_eac5af40(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGetWeaponDamage {
-  int CreateInstance_eabc60f0(int a1, int a2, int a3);
-  void Destroy_eac5af10(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterGoTo {
-  int CreateInstance_eabc61e0(int a1, int a2, int a3);
-  void Destroy_eac66c80(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterKill {
-  int CreateInstance_eabc62d0(int a1, int a2, int a3);
-  void Destroy_eac5aee0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterLaunchCharacter {
-  void Destroy_ea84d1e0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc63c0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterLockWantedLevel {
-  int CreateInstance_eabc64b0(int a1, int a2, int a3);
-  void Destroy_eac5aeb0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterMelee {
-  int CreateInstance_eabc65a0(int a1, int a2, int a3);
-  void Destroy_eac5ae80(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterMeleeAttack {
-  int CreateInstance_eabc6690(int a1, int a2, int a3);
-  void Destroy_eac5ae50(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterMove {
-  int CreateInstance_eabc6780(int a1, int a2, int a3);
-  void Destroy_eac5ae20(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterParachute {
-  void Destroy_ea84d1b0(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc6870(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterPickUpVehicle {
-  void Destroy_ea84d180(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc6960(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterPlayAnim {
-  int CreateInstance_eabc6a50(int a1, int a2, int a3);
-  void Destroy_eac5adf0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterProstrate {
-  int CreateInstance_eabc6b40(int a1, int a2, int a3);
-  void Destroy_eac5adc0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterPushOutOfVehicle {
-  int CreateInstance_eabc6c30(int a1, int a2, int a3);
-  void Destroy_eac5ad90(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterRaiseWeapon {
-  int CreateInstance_eabc6d20(int a1, int a2, int a3);
-  void Destroy_eac5ad60(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterReloadWeapon {
-  int CreateInstance_eabc6e10(int a1, int a2, int a3);
-  void Destroy_eac5ad30(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterRequestToken {
-  int CreateInstance_eabc6f00(int a1, int a2, int a3);
-  void Destroy_eac5ad00(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetDriveBehaviour {
-  int CreateInstance_eabc6ff0(int a1, int a2, int a3);
-  void Destroy_eac5acd0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetInVehicle {
-  int CreateInstance_eabc71d0(int a1, int a2, int a3);
-  void Destroy_eac5ac70(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetInteractionPreset {
-  int CreateInstance_eabc70e0(int a1, int a2, int a3);
-  void Destroy_eac5aca0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetMonitoredAnim {
-  int CreateInstance_eabc72c0(int a1, int a2, int a3);
-  void Destroy_eac5ac40(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetMood {
-  int CreateInstance_eabc73b0(int a1, int a2, int a3);
-  void Destroy_eac5ac10(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetMoveAnimation {
-  int CreateInstance_eabc74a0(int a1, int a2, int a3);
-  void Destroy_eac5abe0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetPath {
-  int CreateInstance_eabc7590(int a1, int a2, int a3);
-  void Destroy_eac66bd0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetPathDestination {
-  int CreateInstance_eabc7680(int a1, int a2, int a3);
-  void Destroy_eac5abb0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetRandomDestination {
-  int CreateInstance_eabc7770(int a1, int a2, int a3);
-  void Destroy_eac5ab80(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterSetWeapon {
-  int CreateInstance_eabc7860(int a1, int a2, int a3);
-  void Destroy_eac5ab50(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameCharacterShoot {
-  int Destroy_ea838ef0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7950(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterSnapToTarget {
-  int Destroy_ea838ec0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7a40(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterSpawnAI {
-  int Destroy_ea838e90(grapher::ActorBase::Self *a1);
-  int Construct_ea845c30(grapher::ActorBase::Self *a1, unsigned int a2);
-  int CreateInstance_eabc7b30(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterState {
-  int Destroy_ea838e60(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7c20(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterSteerTowardDeepWater {
-  int Destroy_ea838e30(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7d10(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterStopForObject {
-  int Destroy_ea838e00(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7e00(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterSwitchJetpackMode {
-  void Destroy_ea84d150(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc7ef0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameCharacterThrowOutOfVehicle {
-  int Destroy_ea838da0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc80d0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterThrownOutVehicle {
-  int Destroy_ea838dd0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc7fe0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterToggleAggro {
-  int Destroy_ea838d70(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc81c0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterToggleFight {
-  int Destroy_ea838d40(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc82b0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterToggleFlee {
-  int Destroy_ea838d10(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc83a0(int a1, int a2, int a3);
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  int Destroy_ea838ce0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8490(int a1, int a2, int a3);
-}
 
 // Batch 3/PCH8: Inline & template forwarding adapters (after all declarations)
 namespace glwebtools { namespace Json { namespace Value {
@@ -80913,21 +76236,6 @@ namespace glotv3 { namespace EventValue {
 namespace glwebtools { namespace JsonReader {
   inline int IsValid(const glwebtools::JsonReader::Self *self) { return IsValid(const_cast<glwebtools::JsonReader::Self *>(self)); }
   inline int isObject(const glwebtools::JsonReader::Self *self) { return isObject(const_cast<glwebtools::JsonReader::Self *>(self)); }
-} }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline void AddProperty(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { AddProperty((int)(uintptr_t)a1, (int)(uintptr_t)a2, (void **)(uintptr_t)a3, (grapher::ActorVariable::Self *)(uintptr_t)a4, (char)(uintptr_t)a5, (char)(uintptr_t)a6, (int)(uintptr_t)a7, (int)(uintptr_t)a8); }
-  template <typename A1, typename A2, typename A3> inline grapher::ActorBase::Self ** FireEvent(A1 a1, A2 a2, A3 a3) { return FireEvent((grapher::ActorBase::Self *)(uintptr_t)a1, (grapher::ActorBase::Self **)(uintptr_t)a2, (grapher::ActorContext::Self *)(uintptr_t)a3); }
-  template <typename A1, typename A3> inline void GetVariables(A1 a1, int a2, A3 a3) { GetVariables((grapher::ActorBase::Self *)(uintptr_t)a1, a2, (int)(uintptr_t)a3); }
-  template <typename A1, typename std::enable_if<!std::is_convertible<A1, grapher::ActorBase::Self *>::value, int>::type = 0> inline grapher::ActorBase::Self * Construct(A1 a1, unsigned int a2) { return Construct((grapher::ActorBase::Self *)(uintptr_t)a1, a2); }
-  template <typename A1, typename std::enable_if<!std::is_convertible<A1, grapher::ActorBase::Self *>::value, int>::type = 0> inline grapher::ActorBase::Self * Construct(A1 a1) { return Construct((grapher::ActorBase::Self *)(uintptr_t)a1); }
-} }
-namespace grapher { namespace ActorVariable {
-  // ActorVariable(name, type, X) has float, Any (passed by invisible reference) and int overloads; pick by X's type.
-  template <typename A1, typename A2, typename A3, typename A4> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
-    if constexpr (std::is_floating_point<A4>::value) return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (float)a4);
-    else if constexpr (std::is_pointer<A4>::value) return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (uint32_t *)(uintptr_t)a4);
-    else return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (unsigned int)(uintptr_t)a3, (int)a4);
-  }
 } }
 namespace grapher { namespace HolderT_bool_id_87484c {
   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, grapher::HolderT<bool> *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline grapher::HolderT<bool> * From(A1 a1, A2 a2) { return From((grapher::HolderT<bool> *)(uintptr_t)a1, (const bool *)(uintptr_t)a2); }
@@ -81542,12 +76850,6 @@ namespace g4_std { namespace uninitialized_copy_false_id_253916 {
   int uninit_copy_gnu_cxx_normal_iterator_c1e796(int a1, int a2, int a3);
   char * uninit_copy_gnu_cxx_normal_iterator_498231(uint32_t *a1, uint32_t *a2, uint32_t *a3);
 } }
-namespace g4_std { namespace vector_AbilityManager_AbilityDe_814ac8 {
-  int M_check_len(std::vector<AbilityManager::AbilityDefinition *> *self, unsigned int a2, char *a3);
-} }
-namespace g4_std { namespace vector_AbilityManager_Ability_05fc6a {
-  int M_check_len(std::vector<AbilityManager::Ability *> *self, unsigned int a2, char *a3);
-} }
 namespace g4_std { namespace vector_AmmoDefinition_4ffde8 {
   unsigned int M_fill_insert(int a1, char *a2, unsigned int a3, uint32_t *a4);
 } }
@@ -81632,11 +76934,6 @@ namespace g4_std { namespace vector_Data_AnimationDescriptor_f287e0 {
 namespace g4_std { namespace vector_DistrictManager_District_1d8a56 {
   void M_fill_insert(int *a1, char *src, unsigned int a3, unsigned int *a4);
 } }
-namespace g4_std { namespace vector_DistrictManager_Property_cfc984 {
-  void Destroy(std::vector<DistrictManager::Property *, GameAllocator<DistrictManager::Property *>> *self);
-  void M_fill_insert(int *a1, char *src, unsigned int a3, unsigned int *a4);
-  int M_check_len(std::vector<DistrictManager::Property *, GameAllocator<DistrictManager::Property *>> *self, unsigned int a2, char *a3);
-} }
 namespace g4_std { namespace vector_FadeContext_eec450 {
   void M_fill_insert(int *a1, char *a2, unsigned int a3, int *a4);
 } }
@@ -81657,9 +76954,6 @@ namespace g4_std { namespace vector_GLFUtils_FileListEntry_G_fe1271 {
 } }
 namespace g4_std { namespace vector_GameDataFilesMgr_FileInf_593812 {
   int M_insert_aux(int *a1, uint32_t *a2, int *a3);
-} }
-namespace g4_std { namespace vector_GameObjectManager_Alias_00b215 {
-  int M_check_len(std::vector<GameObjectManager::Alias, GameAllocator<GameObjectManager::Alias>> *self, unsigned int a2, char *a3);
 } }
 namespace g4_std { namespace vector_Gangstar_Handle_Characte_01c66e {
   uint32_t * erase(uint32_t *a1, int a2, uint32_t *a3);
@@ -81770,7 +77064,6 @@ namespace g4_std { namespace vector_PhysicsTyremarkInfo_a19115 {
 namespace g4_std { namespace vector_PhysicsWorld_CollideOutp_39a418 {
   void M_fill_insert(int *a1, char *a2, unsigned int a3, uint32_t *a4);
   void resize(int *a1, unsigned int a2, uint32_t *a3);
-  void Destroy(std::vector<PhysicsWorld::CollideOutput> *self);
 } }
 namespace g4_std { namespace vector_Pickupable_55f798 {
   void M_insert_aux(int a1, char *src, int *a3);
@@ -83255,27 +78548,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
 namespace glwebtools { namespace Job {
   int opCall(int a1);
 } }
-namespace grapher { namespace ActorManager {
-  void DeregisterActorForManualEvent(uint32_t *a1, char **a2);
-  void ManualCancel(grapher::ActorManager::Self *self, char *a2, grapher::ActorContext::Self *obj, bool a4, int a5);
-  unsigned int Update(grapher::ActorManager::Self *self, int a2);
-  void GenerateXMLTemplate(grapher::ActorManager::Self *self);
-  int GenerateBinaryFiles(int a1, const char **a2);
-  void UnloadAll(grapher::ActorManager::Self *self);
-  int ValidateWithTemplate(int a1, int *a2);
-  int Init(grapher::ActorManager::Self *self);
-  int NewActor(int a1, void **a2, int a3, int a4);
-  int LoadActorFiles(grapher::ActorManager::Self *self, std::vector<GLFUtils::FileListEntry> *a2, bool a3, char a4, char a5);
-  int FindActor(grapher::ActorManager::Self *self, unsigned int a2);
-  int GetActor(grapher::ActorManager::Self *self, unsigned int a2);
-  unsigned int DBG_Print(uint32_t *a1, uint32_t *a2);
-  int FlushDataTables(grapher::ActorManager::Self *self);
-  int ClearAll(grapher::ActorManager::Self *self);
-  void Terminate(grapher::ActorManager::Self *self);
-  uintptr_t GetInstance();
-  grapher::ActorFile::Self * Serialize(grapher::ActorManager::Self *self, char *a2, char *a3);
-  grapher::ActorFile::Self * Unload(grapher::ActorManager::Self *self, char *a2, grapher::ActorContext::Self *a3);
-} }
   int64_t em_scale_y(hb_font_t *self, int16_t a2);
 namespace highlights_array {
   void Unload();
@@ -83635,9 +78907,6 @@ namespace glwebtools {
     void * Construct(void *self);
   } } }
 }
-namespace grapher { namespace ActorManager {
-  void Destroy(void *self);
-} }
 namespace glf {
   namespace Thread {
     int sIsMain(int a1);
@@ -84015,10 +79284,8 @@ extern uintptr_t g4_fnstatic_febf7ad827[64];
 extern uint8_t g4_fnstatic_feeaa548c4[];
 
 // Batch 5B: Upgraded ADL-safe SFINAE, extra-arg, fewer-arg & fnptr adapters
-template <typename A1, typename A2, typename A3> inline grapher::ActorContext::Self * sub_837200(A1 a1, A2 a2, A3 a3) { return ::sub_837200(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
 inline int sub_5459C0() { return ::sub_5459C0(g4_arg_cast<volatile int32_t *>(0)); }
 template <typename A1, typename A2> inline uint32_t * sub_ADDA70(A1 a1, A2 a2) { return ::sub_ADDA70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(0), g4_arg_cast<int *>(0)); }
-template <typename A1> inline uint32_t * sub_837C70(A1 a1) { return ::sub_837C70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorVariable::Self *>(0), g4_arg_cast<grapher::ActorContext::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2> inline int sub_C058F0(A1 a1, A2 a2) { return ::sub_C058F0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 inline int sub_13EAE30() { return ::sub_13EAE30(g4_arg_cast<uint16_t *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, wchar_t *>::value && std::is_same<A3, size_t>::value && std::is_same<A4, unsigned int>::value), int>::type = 0> inline size_t sub_194D130(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_194D130(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<wchar_t *>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<unsigned int>(a4)); }
@@ -84082,7 +79349,6 @@ inline uint32_t * sub_968330() { return ::sub_968330(g4_arg_cast<int>(0), g4_arg
 template <typename A1> inline uint32_t * sub_986B80(A1 a1) { return ::sub_986B80(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value), int>::type = 0> inline int sub_5EC9B0(A1 a1) { return ::sub_5EC9B0(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1> inline uint32_t * sub_986390(A1 a1) { return ::sub_986390(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0)); }
-template <typename A1> inline void sub_856EF0(A1 a1) { ::sub_856EF0(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value && std::is_same<A4, char>::value && std::is_same<A5, char>::value), int>::type = 0> inline int sub_9FFF40(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_9FFF40(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5)); }
 template <typename A1, typename std::enable_if<!(std::is_same<A1, int>::value), int>::type = 0> inline const char * sub_84B760(A1 a1) { return ::sub_84B760(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!(std::is_same<A1, int>::value), int>::type = 0> inline int sub_8F71A0(A1 a1) { return ::sub_8F71A0(g4_arg_cast<int>(a1)); }
@@ -84102,17 +79368,11 @@ template <typename A1, typename std::enable_if<!(std::is_same<A1, int>::value), 
 template <typename A1, typename A2, typename A3> inline int * sub_8443E0(A1 a1, A2, A3) { return ::sub_8443E0(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!(std::is_same<A1, volatile int32_t *>::value), int>::type = 0> inline int sub_5459C0(A1 a1) { return ::sub_5459C0(g4_arg_cast<volatile int32_t *>(a1)); }
 template <typename A1, typename A2> inline int * sub_C4E4B0(A1 a1, A2 a2) { return ::sub_C4E4B0(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int *>(0)); }
-inline void sub_C41360() { ::sub_C41360(g4_arg_cast<grapher::ActorBase::Self *>(0)); }
-inline void sub_C41250() { ::sub_C41250(g4_arg_cast<grapher::ActorBase::Self *>(0)); }
-inline void sub_C40BE0() { ::sub_C40BE0(g4_arg_cast<grapher::ActorBase::Self *>(0)); }
 template <typename A1> inline int sub_A44DC0(A1 a1) { return ::sub_A44DC0(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, uint32_t **>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, uint8_t>::value), int>::type = 0> inline int sub_970B40(A1 a1, A2 a2, A3 a3) { return ::sub_970B40(g4_arg_cast<uint32_t **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint8_t>(a3)); }
 template <typename A1, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value), int>::type = 0> inline void sub_8EB500(A1 a1) { ::sub_8EB500(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2> inline void sub_820400(A1 a1, A2 a2) { ::sub_820400(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value && std::is_same<A4, int>::value && std::is_same<A5, int>::value), int>::type = 0> inline void sub_8560A0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { ::sub_8560A0(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int sub_829DB0(A1 a1, A2 a2) { return ::sub_829DB0(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value && std::is_same<A4, int>::value && std::is_same<A5, int>::value), int>::type = 0> inline int sub_67A3E0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_67A3E0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-template <typename A1, typename A2, typename A3> inline long double sub_838060(A1 a1, A2 a2, A3 a3) { return ::sub_838060(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
 template <typename A1, typename A2> inline int * sub_8541D0(A1 a1, A2 a2) { return ::sub_8541D0(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int *>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> inline void sub_C5B810(A1 a1, A2 a2) { ::sub_C5B810(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> inline int sub_BDF6F0(A1 a1, A2 a2) { return ::sub_BDF6F0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -84448,374 +79708,8 @@ namespace vox { namespace VoxGroupsSnapshot {
   inline void Destroy() { vox::VoxGroupsSnapshot::Destroy(g4_arg_cast<vox::VoxGroupsSnapshot::Self *>(0)); }
   inline vox::VoxGroupsSnapshot::Self * Reset() { return vox::VoxGroupsSnapshot::Reset(g4_arg_cast<vox::VoxGroupsSnapshot::Self *>(0)); }
 } }
-namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::map<void *,grapher::ActorContext::ICVar *> *>::value && std::is_same<A2, void *const *>::value), int>::type = 0> inline uint32_t * opIndex(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::opIndex(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2)); }
-} }
 namespace glwebtools {
   template <typename A1, typename A2> inline bool IsOperationSuccess(A1 a1, A2) { return glwebtools::IsOperationSuccess(g4_arg_cast<glwebtools::Self *>(a1)); }
-}
-namespace ActorGameCharacterCoverObject {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterCoverObject(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterCoverObject::ActorGameCharacterCoverObject(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterFlinch {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterFlinch(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterFlinch::ActorGameCharacterFlinch(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterFollow {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterFollow(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterFollow::ActorGameCharacterFollow(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGetWeaponDamage {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGetWeaponDamage(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGetWeaponDamage::ActorGameCharacterGetWeaponDamage(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGoTo {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGoTo(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGoTo::ActorGameCharacterGoTo(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGetOut {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGetOut(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGetOut::ActorGameCharacterGetOut(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterKill {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterKill(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterKill::ActorGameCharacterKill(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterGetIn {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterGetIn(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterGetIn::ActorGameCharacterGetIn(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterLockWantedLevel {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterLockWantedLevel(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterLockWantedLevel::ActorGameCharacterLockWantedLevel(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterMelee {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterMelee(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterMelee::ActorGameCharacterMelee(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterMeleeAttack {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterMeleeAttack(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterMeleeAttack::ActorGameCharacterMeleeAttack(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterMove {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterMove(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterMove::ActorGameCharacterMove(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterRaiseWeapon {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterRaiseWeapon(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterRaiseWeapon::ActorGameCharacterRaiseWeapon(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterProstrate {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterProstrate(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterProstrate::ActorGameCharacterProstrate(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterPushOutOfVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterPushOutOfVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterPushOutOfVehicle::ActorGameCharacterPushOutOfVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterPlayAnim {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterPlayAnim(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterPlayAnim::ActorGameCharacterPlayAnim(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterReloadWeapon {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterReloadWeapon(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterReloadWeapon::ActorGameCharacterReloadWeapon(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterRequestToken {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterRequestToken(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterRequestToken::ActorGameCharacterRequestToken(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetDriveBehaviour {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetDriveBehaviour(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetDriveBehaviour::ActorGameCharacterSetDriveBehaviour(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetInVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetInVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetInVehicle::ActorGameCharacterSetInVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetMonitoredAnim {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetMonitoredAnim(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetMonitoredAnim::ActorGameCharacterSetMonitoredAnim(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetInteractionPreset {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetInteractionPreset(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetInteractionPreset::ActorGameCharacterSetInteractionPreset(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetMood {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetMood(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetMood::ActorGameCharacterSetMood(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetMoveAnimation {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetMoveAnimation(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetMoveAnimation::ActorGameCharacterSetMoveAnimation(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetPathDestination {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetPathDestination(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetPathDestination::ActorGameCharacterSetPathDestination(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetPath {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetPath(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetPath::ActorGameCharacterSetPath(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetRandomDestination {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetRandomDestination(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetRandomDestination::ActorGameCharacterSetRandomDestination(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSnapToTarget {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSnapToTarget(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSnapToTarget::ActorGameCharacterSnapToTarget(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterShoot {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterShoot(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterShoot::ActorGameCharacterShoot(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSetWeapon {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSetWeapon(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSetWeapon::ActorGameCharacterSetWeapon(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterState {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterState(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterState::ActorGameCharacterState(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterSteerTowardDeepWater {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterSteerTowardDeepWater(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterSteerTowardDeepWater::ActorGameCharacterSteerTowardDeepWater(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterStopForObject {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterStopForObject(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterStopForObject::ActorGameCharacterStopForObject(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterThrowOutOfVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterThrowOutOfVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterThrowOutOfVehicle::ActorGameCharacterThrowOutOfVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterThrownOutVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterThrownOutVehicle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterThrownOutVehicle::ActorGameCharacterThrownOutVehicle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleAggro {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleAggro(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleAggro::ActorGameCharacterToggleAggro(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleFight {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleFight(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleFight::ActorGameCharacterToggleFight(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleFlee {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleFlee(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleFlee::ActorGameCharacterToggleFlee(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleRubberBanding(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleRubberBanding::ActorGameCharacterToggleRubberBanding(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleScripted {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleScripted(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleScripted::ActorGameCharacterToggleScripted(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterToggleUseCover {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterToggleUseCover(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleUseCover::ActorGameCharacterToggleUseCover(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterTurnToward {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterTurnToward(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterTurnToward::ActorGameCharacterTurnToward(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterUseCover {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterUseCover(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterUseCover::ActorGameCharacterUseCover(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterWantedLevel {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterWantedLevel(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterWantedLevel::ActorGameCharacterWantedLevel(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCharacterVehicleDoor {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCharacterVehicleDoor(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterVehicleDoor::ActorGameCharacterVehicleDoor(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicDialog {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicDialog(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicDialog::ActorGameCinematicDialog(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicFadeIn {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicFadeIn(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicFadeIn::ActorGameCinematicFadeIn(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicShakeCam {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicShakeCam(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicShakeCam::ActorGameCinematicShakeCam(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicFadeOut {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicFadeOut(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicFadeOut::ActorGameCinematicFadeOut(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicSetCam {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicSetCam(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicSetCam::ActorGameCinematicSetCam(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicSetPreanimatedCam {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicSetPreanimatedCam(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicSetPreanimatedCam::ActorGameCinematicSetPreanimatedCam(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicStart {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicStart(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicStart::ActorGameCinematicStart(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameCinematicStop {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicStop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicStop::ActorGameCinematicStop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameConditionIsIdle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameConditionIsIdle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsIdle::ActorGameConditionIsIdle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameConditionIsAttacked {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameConditionIsAttacked(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsAttacked::ActorGameConditionIsAttacked(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameConditionLanded {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameConditionLanded(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionLanded::ActorGameConditionLanded(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameGangBattlesApplyProfile {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameGangBattlesApplyProfile(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesApplyProfile::ActorGameGangBattlesApplyProfile(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameGangBattlesResetMemberList {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameGangBattlesResetMemberList(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesResetMemberList::ActorGameGangBattlesResetMemberList(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameGangBattlesRetrieveMember {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameGangBattlesRetrieveMember(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesRetrieveMember::ActorGameGangBattlesRetrieveMember(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUD {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUD(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUD::ActorGameHUD(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDControls {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDControls(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDControls::ActorGameHUDControls(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDFollowerStatus {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDFollowerStatus(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDFollowerStatus::ActorGameHUDFollowerStatus(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDHighlight {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDHighlight(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDHighlight::ActorGameHUDHighlight(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDRaceLockControls {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDRaceLockControls(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDRaceLockControls::ActorGameHUDRaceLockControls(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDSetText {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDSetText(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDSetText::ActorGameHUDSetText(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDTutorial {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDTutorial(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDTutorial::ActorGameHUDTutorial(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDSetVarText {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDSetVarText(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDSetVarText::ActorGameHUDSetVarText(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameItemShop {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameItemShop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameItemShop::ActorGameItemShop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionIsCompleted {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionIsCompleted(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionIsCompleted::ActorGameMissionIsCompleted(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionStop {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionStop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionStop::ActorGameMissionStop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMenuVideo {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMenuVideo(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMenuVideo::ActorGameMenuVideo(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionUnload {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionUnload(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionUnload::ActorGameMissionUnload(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectApplyDamage {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectApplyDamage(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectApplyDamage::ActorGameObjectApplyDamage(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionStart {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionStart(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionStart::ActorGameMissionStart(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectAttach {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectAttach(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectAttach::ActorGameObjectAttach(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectCount {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectCount(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectCount::ActorGameObjectCount(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectEnable {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectEnable(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectEnable::ActorGameObjectEnable(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectExists {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectExists(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectExists::ActorGameObjectExists(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectFindRandom {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectFindRandom(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectFindRandom::ActorGameObjectFindRandom(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectGetProperty {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectGetProperty(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectGetProperty::ActorGameObjectGetProperty(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectHide {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectHide(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectHide::ActorGameObjectHide(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectHighlight {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectHighlight(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectHighlight::ActorGameObjectHighlight(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectSetAnim {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectSetAnim(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectSetAnim::ActorGameObjectSetAnim(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectSetProperty {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectSetProperty(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectSetProperty::ActorGameObjectSetProperty(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectSetMovability {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectSetMovability(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectSetMovability::ActorGameObjectSetMovability(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectStop {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectStop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectStop::ActorGameObjectStop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectTestProperty {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectTestProperty(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectTestProperty::ActorGameObjectTestProperty(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectToggleCollisions {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectToggleCollisions(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectToggleCollisions::ActorGameObjectToggleCollisions(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectToggleImmobilized {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectToggleImmobilized(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectToggleImmobilized::ActorGameObjectToggleImmobilized(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectToggleIndestructible {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectToggleIndestructible(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectToggleIndestructible::ActorGameObjectToggleIndestructible(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectToggleSpawn {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectToggleSpawn(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectToggleSpawn::ActorGameObjectToggleSpawn(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectToggleTargetable {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectToggleTargetable(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectToggleTargetable::ActorGameObjectToggleTargetable(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectValue {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectValue(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectValue::ActorGameObjectValue(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGamePhysicsExplosion {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePhysicsExplosion(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePhysicsExplosion::ActorGamePhysicsExplosion(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGamePlayerGiveCurrency {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerGiveCurrency(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerGiveCurrency::ActorGamePlayerGiveCurrency(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGamePlayerEquipGear {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerEquipGear(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerEquipGear::ActorGamePlayerEquipGear(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGamePlayerGiveItem {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerGiveItem(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerGiveItem::ActorGamePlayerGiveItem(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGamePlayerGiveRespect {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerGiveRespect(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerGiveRespect::ActorGamePlayerGiveRespect(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGamePlayerSetThrowable {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerSetThrowable(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerSetThrowable::ActorGamePlayerSetThrowable(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameScriptLODFilter {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameScriptLODFilter(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptLODFilter::ActorGameScriptLODFilter(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameSetActionZone {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSetActionZone(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSetActionZone::ActorGameSetActionZone(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameSoundAmbience {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundAmbience(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundAmbience::ActorGameSoundAmbience(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameSoundFX {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundFX(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundFX::ActorGameSoundFX(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameSoundMusic {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundMusic(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundMusic::ActorGameSoundMusic(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameSoundOneLiners {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundOneLiners(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundOneLiners::ActorGameSoundOneLiners(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameStatCounters {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStatCounters(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStatCounters::ActorGameStatCounters(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameTrackVehicleSold {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameTrackVehicleSold(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameTrackVehicleSold::ActorGameTrackVehicleSold(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameScriptExec {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameScriptExec(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptExec::ActorGameScriptExec(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameStartModule {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStartModule(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStartModule::ActorGameStartModule(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleDestroy {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleDestroy(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleDestroy::ActorGameVehicleDestroy(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleLockDoors {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleLockDoors(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleLockDoors::ActorGameVehicleLockDoors(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleSetSpeed {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleSetSpeed(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleSetSpeed::ActorGameVehicleSetSpeed(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameVehicleToggleRadio {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameVehicleToggleRadio(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameVehicleToggleRadio::ActorGameVehicleToggleRadio(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldCoverEligible {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldCoverEligible(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldCoverEligible::ActorGameWorldCoverEligible(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldChangeLocation {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldChangeLocation(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldChangeLocation::ActorGameWorldChangeLocation(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldItem {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldItem(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldItem::ActorGameWorldItem(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldSetLock {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldSetLock(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldSetLock::ActorGameWorldSetLock(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldRace {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldRace(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldRace::ActorGameWorldRace(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldTime {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldTime(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldTime::ActorGameWorldTime(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldTimeFormat {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldTimeFormat(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldTimeFormat::ActorGameWorldTimeFormat(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameWorldTimeScale {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldTimeScale(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldTimeScale::ActorGameWorldTimeScale(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace chatv2 { namespace Core { namespace ArionUser {
   inline chatv2::Core::ArionUser::Self * GetCredential() { return chatv2::Core::ArionUser::GetCredential(g4_arg_cast<chatv2::Core::ArionUser::Self *>(0)); }
@@ -84920,9 +79814,6 @@ namespace glwebtools { namespace Json { namespace ValueConstIterator {
 namespace glwebtools { namespace UrlConnection { namespace CreationSettings {
   inline int Construct() { return glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<char *>(0)); }
 } } }
-namespace grapher { namespace ActorSequence {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, grapher::ActorSequence::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, grapher::ActorContext::Self *>::value), int>::type = 0> inline int Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorSequence::Event(g4_arg_cast<grapher::ActorSequence::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
 namespace hkMT19937RandomGenerator {
   inline void Destroy() { hkMT19937RandomGenerator::Destroy(g4_arg_cast<hkMT19937RandomGenerator::Self *>(0)); }
 }
@@ -85356,17 +80247,6 @@ namespace glwebtools { namespace IOStream {
 namespace g4_std { namespace Rb_tree_string_pair_string_const_957cd7 {
   template <typename A1> inline int M_insert_unique(A1 a1) { return g4_std::Rb_tree_string_pair_string_const_957cd7::M_insert_unique(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<const char **>(0)); }
 } }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int Serialize(A1 a1, A2 a2) { return grapher::ActorVariable::Serialize(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1> inline grapher::ActorVariable::Self * ToString(A1 a1) { return grapher::ActorVariable::ToString(g4_arg_cast<grapher::ActorVariable::Self *>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> inline int SetActorName(A1 a1, A2 a2) { return grapher::ActorVariable::SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3> inline grapher::ActorBase::Self * GetRawValue(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::GetRawValue(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
-} }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value && std::is_same<A4, int>::value), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorFile::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-} }
 namespace hkxMeshSection {
   template <typename A1> inline hkxVertexBuffer::Self * collectVertexPositions(A1 a1) { return hkxMeshSection::collectVertexPositions(g4_arg_cast<hkxMeshSection::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
 }
@@ -85690,34 +80570,8 @@ struct hkSingleton {
 template <typename T>
 uint32_t *hkSingleton<T>::s_instance = nullptr;
 
-namespace grapher { namespace ActorManager {
-  grapher::ActorFile::Self * FireManualEvent(grapher::ActorManager::Self *self, char *a2, grapher::ActorContext::Self *obj);
-  template <typename A1, typename A2, typename A3,
-            typename std::enable_if<!(g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value), int>::type = 0>
-  inline grapher::ActorFile::Self * FireManualEvent(A1 a1, A2 a2, A3 a3) {
-    return grapher::ActorManager::FireManualEvent(
-      g4_arg_cast<grapher::ActorManager::Self *>(a1),
-      g4_arg_cast<char *>(a2),
-      g4_arg_cast<grapher::ActorContext::Self *>(a3));
-  }
-} }
 
 // Batch 6B: SFINAE multi-overload & arity adapters from build 7
-namespace ActorGameCharacterToggleFlee {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance_eabc83a0(A1 a1, A2 a2, A3 a3) { return ActorGameCharacterToggleFlee::CreateInstance_eabc83a0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  template <typename A1, typename A2> inline int Destroy_ea838ce0(A1 a1, A2) { return ActorGameCharacterToggleRubberBanding::Destroy_ea838ce0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionStolen {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance_eabc9cf0(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance_eabc9cf0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy_eac3f530(A1 a1) { ActorGameConditionWantedLevel::Destroy_eac3f530(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorTrigger {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline grapher::ActorTrigger::Self * CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorTrigger::CreateInstance(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace AdpcmState {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, AdpcmState::Self *>::value)), int>::type = 0> inline void Construct(A1 a1) { AdpcmState::Construct(g4_arg_cast<AdpcmState::Self *>(a1)); }
 }
@@ -86682,33 +81536,6 @@ namespace glwebtools { namespace UrlResponse {
 namespace glwebtools { namespace internal {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::internal::Self *>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int SHA256_Data(A1 a1, A2 a2, A3 a3) { return glwebtools::internal::SHA256_Data(g4_arg_cast<glwebtools::internal::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<unsigned int>(a3)); }
 } }
-namespace grapher {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int Stricmp(A1 a1, A2 a2, A3, A4, A5, A6, A7) { return grapher::Stricmp(g4_arg_cast<grapher::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-}
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, bool>::value)), int>::type = 0> inline grapher::ActorBase::Self * DBG_IncrementPinConnectionCount(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::DBG_IncrementPinConnectionCount(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<bool>(a3)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorBase::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int GetDebugName(A1 a1) { return grapher::ActorBase::GetDebugName(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorIncrement {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorIncrement::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline grapher::ActorContext::Self * Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorIncrement::Event(g4_arg_cast<grapher::ActorIncrement::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value)), int>::type = 0> inline grapher::ActorManager::Self * Construct(A1 a1) { return grapher::ActorManager::Construct(g4_arg_cast<grapher::ActorManager::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorManager::Destroy(g4_arg_cast<void *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value)), int>::type = 0> inline int * FlushStringTables(A1 a1) { return grapher::ActorManager::FlushStringTables(g4_arg_cast<grapher::ActorManager::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorPrint {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorPrint::Destroy(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> inline void Destroy_ea13ae870(A1 a1) { grapher::ActorPrint::Destroy_ea13ae870(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorProperty {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorFile::Self *>::value)), int>::type = 0> inline grapher::ActorVariable::Self * UnSerialize(A1 a1, A2 a2, A3 a3) { return grapher::ActorProperty::UnSerialize(g4_arg_cast<const void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorFile::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline int * GetTypeName(A1 a1) { return grapher::ActorVariable::GetTypeName(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int SetNewFileId(A1 a1, A2, A3, A4, A5) { return grapher::ActorVariable::SetNewFileId(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
-} }
 namespace hkAabb16 {
   template <typename A1, typename A2, typename A3, typename A4> inline void * staticClass(A1, A2, A3, A4) { return hkAabb16::staticClass(); }
 }
@@ -87623,7 +82450,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, char **>::value && g4_can_pass<A5, unsigned int *>::value)), int>::type = 0> inline int sub_11B1E30(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_11B1E30(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char **>(a4), g4_arg_cast<unsigned int *>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, char **>::value && g4_can_pass<A5, unsigned int *>::value)), int>::type = 0> inline int sub_11B2110(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_11B2110(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char **>(a4), g4_arg_cast<unsigned int *>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, unsigned int *>::value)), int>::type = 0> inline int * sub_13A4C00(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_13A4C00(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<unsigned int *>(a4)); }
-template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline uint32_t * sub_13C1580(A1 a1, A2 a2) { return ::sub_13C1580(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint16_t *>::value)), int>::type = 0> inline int sub_13EAE30(A1 a1) { return ::sub_13EAE30(g4_arg_cast<uint16_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int sub_13EAE60(A1 a1, A2 a2) { return ::sub_13EAE60(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_14AA000(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_14AA000(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
@@ -87778,11 +82604,9 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline void sub_82DAB0(A1 a1) { ::sub_82DAB0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int sub_82DD80(A1 a1, A2 a2) { return ::sub_82DD80(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_82E600(A1 a1) { return ::sub_82E600(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorVariable::Self *>::value && g4_can_pass<A4, grapher::ActorContext::Self *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline uint32_t * sub_837C70(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return ::sub_837C70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorVariable::Self *>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_84BD50(A1 a1, A2 a2) { return ::sub_84BD50(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_84BEC0(A1 a1, A2 a2) { return ::sub_84BEC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_84DD50(A1 a1) { ::sub_84DD50(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_857260(A1 a1, A2 a2, A3 a3) { return ::sub_857260(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3> inline int64_t sub_86F550(A1 a1, A2 a2, A3 a3) { return ::sub_86F550((int64_t)g4_pack64(a1, a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_871670(A1 a1) { return ::sub_871670(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, void **>::value)), int>::type = 0> inline int sub_8719D0(A1 a1, A2 a2, A3 a3) { return ::sub_8719D0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<void **>(a3)); }
@@ -87917,9 +82741,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 inline int * sub_C402F0() { return ::sub_C402F0(g4_arg_cast<int *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int sub_C40500(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_C40500(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<gameswf::ASValue::Self *>(0), g4_arg_cast<int *>(0)); }
 template <typename A1> inline int sub_C40640(A1 a1) { return ::sub_C40640(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void sub_C40BE0(A1 a1) { ::sub_C40BE0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void sub_C41250(A1 a1) { ::sub_C41250(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void sub_C41360(A1 a1) { ::sub_C41360(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 inline int sub_C416C0() { return ::sub_C416C0(g4_arg_cast<uint32_t *>(0)); }
 inline int sub_C4FF50() { return ::sub_C4FF50(g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void sub_C527F0(A1 a1, A2 a2) { ::sub_C527F0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
@@ -87939,15 +82760,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int sub_FFE9C0(A1 a1, A2 a2, A3 a3) { return ::sub_FFE9C0(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline void th_comment_clear(A1 a1) { ::th_comment_clear(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value)), int>::type = 0> inline int th_info_clear(A1 a1) { return ::th_info_clear(g4_arg_cast<uint8_t *>(a1)); }
-namespace ActorGameEventLockLootDrop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventLockLootDrop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameEventOnKill {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventOnKill::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameEventOnPickUp {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventOnPickUp::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace CrmGlotEvent {
 }
 namespace FacebookInstallEvent {
@@ -89141,38 +83953,6 @@ namespace glwebtools { namespace UrlResponseCore {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponseCore::Self *>::value)), int>::type = 0> inline glwebtools::UrlResponseCore::Self * Construct(A1 a1) { return glwebtools::UrlResponseCore::Construct(g4_arg_cast<glwebtools::UrlResponseCore::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::MutableData::Self **>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, unsigned int *>::value)), int>::type = 0> inline unsigned int GetData(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlResponseCore::GetData(g4_arg_cast<glwebtools::MutableData::Self **>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<unsigned int *>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponseCore::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline const char * GetHeaderField(A1 a1, A2 a2) { return glwebtools::UrlResponseCore::GetHeaderField(g4_arg_cast<glwebtools::UrlResponseCore::Self *>(a1), g4_arg_cast<char *>(a2)); }
-} }
-namespace grapher {
-  template <typename A1, typename A2> inline bool IsGrapherModeOn(A1 a1, A2) { return grapher::IsGrapherModeOn(g4_arg_cast<grapher::Self *>(a1)); }
-}
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value && g4_can_pass<A3, const grapher::ActorContext::Self *>::value)), int>::type = 0> inline long double GetFromVar_double_id_76447b(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::GetFromVar_double_id_76447b(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<const grapher::ActorContext::Self *>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int GetVariable(A1 a1, A2 a2) { return grapher::ActorBase::GetVariable(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline unsigned int SetArraySize(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::SetArraySize(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3)); }
-} }
-namespace grapher { namespace ActorContext {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorContext::Self *>::value)), int>::type = 0> inline int RegisterAVar(A1 a1) { return grapher::ActorContext::RegisterAVar(g4_arg_cast<grapher::ActorContext::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorContext::Self *>::value)), int>::type = 0> inline void UnRegisterAVar(A1 a1) { grapher::ActorContext::UnRegisterAVar(g4_arg_cast<grapher::ActorContext::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline void Cancel(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { grapher::ActorManager::Cancel(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<int>(a5)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline void DeregisterActorForManualEvent(A1 a1, A2 a2) { grapher::ActorManager::DeregisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int GetActorFile(A1 a1, A2 a2) { return grapher::ActorManager::GetActorFile(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline bool IsActorRegisteredForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorManager::IsActorRegisteredForManualEvent(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline char * RegisterActorForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorManager::RegisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace grapher { namespace ActorProperty {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline char * AddVariable(A1 a1, A2 a2) { return grapher::ActorProperty::AddVariable(g4_arg_cast<const void **>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorProperty::Destroy(g4_arg_cast<void **>(a1)); }
-} }
-namespace grapher { namespace ActorSequence {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorSequence::Self *>::value)), int>::type = 0> inline int Init(A1 a1) { return grapher::ActorSequence::Init(g4_arg_cast<grapher::ActorSequence::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return grapher::ActorVariable::Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4)); }
-} }
-namespace grapher { namespace DebugConstants {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value)), int>::type = 0> inline int GetConstant(A1 a1, A2 a2, A3 a3) { return grapher::DebugConstants::GetConstant(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }
 } }
 namespace hk1AxisSweep {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, uint32_t *>::value)), int>::type = 0> inline int collide(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hk1AxisSweep::collide(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<uint32_t *>(a7)); }
@@ -90433,9 +85213,6 @@ namespace glwebtools { namespace ThreadPool {
 namespace glwebtools { namespace UrlConnectionCore {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetIntanceName(A1 a1, A2 a2) { return glwebtools::UrlConnectionCore::SetIntanceName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 } }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline void RemoveFromUpdateList(A1 a1, A2 a2, A3 a3) { grapher::ActorManager::RemoveFromUpdateList(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
 namespace hkAabbUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkAabbUtil::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, float *>::value) || (g4_can_pass<A1, hkAabbUtil::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, const hkAabb::Self *>::value) || (g4_can_pass<A1, hkAabbUtil::Self *>::value && g4_can_pass<A2, const hkQsTransformf::Self *>::value && g4_can_pass<A3, const hkAabb::Self *>::value) || (g4_can_pass<A1, hkAabbUtil::Self *>::value && g4_can_pass<A2, const hkQTransform::Self *>::value && g4_can_pass<A3, const hkAabb::Self *>::value) || (g4_can_pass<A1, hkAabbUtil::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *const *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline int calcAabb(A1 a1, A2 a2, A3 a3) { return hkAabbUtil::calcAabb(g4_arg_cast<hkAabbUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int calcAabb(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkAabbUtil::calcAabb(g4_arg_cast<hkAabbUtil::Self *>(a1), g4_arg_cast<const float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float *>(a4)); }
@@ -91061,18 +85838,6 @@ namespace glwebtools { namespace Json { namespace ValueIterator {
 namespace glwebtools { namespace Json { namespace ValueIteratorBase {
   glwebtools::Json::ValueIteratorBase::Self *Construct( glwebtools::Json::ValueIteratorBase::Self *self);
 } } }
-namespace grapher { namespace ActorFile {
-  void LoadingFinish(grapher::ActorFile::Self *self);
-} }
-namespace grapher { namespace ActorProperty {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetActorName(A1 a1, A2 a2) { return grapher::ActorProperty::SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace grapher { namespace DebugConstants {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value)), int>::type = 0> inline bool HasConstant(A1 a1, A2 a2, A3 a3) { return grapher::DebugConstants::HasConstant(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }
-} }
-namespace grapher { namespace PinInfo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::PinInfo::Self *>::value)), int>::type = 0> inline int * GetName(A1 a1) { return grapher::PinInfo::GetName(g4_arg_cast<grapher::PinInfo::Self *>(a1)); }
-} }
 namespace hkBinaryPackfileWriter {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkPackfileWriter::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return hkBinaryPackfileWriter::Construct(g4_arg_cast<hkPackfileWriter::Self *>(a1), g4_arg_cast<int>(a2)); }
 }
@@ -91744,20 +86509,6 @@ namespace glwebtools { namespace UrlRequest {
 } }
 namespace grapher {
 }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const void **>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline grapher::ActorVariable::Self * FindVariable(A1 a1, A2 a2, A3 a3) { return grapher::ActorFile::FindVariable(g4_arg_cast<int>(a1), g4_arg_cast<const void **>(a2), g4_arg_cast<uint8_t *>(a3)); }
-} }
-namespace grapher { namespace ActorInputEvent {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorInputEvent::Self *>::value && g4_can_pass<A2, grapher::ActorContext::Self *>::value)), int>::type = 0> inline int Event(A1 a1, A2 a2) { return grapher::ActorInputEvent::Event(g4_arg_cast<grapher::ActorInputEvent::Self *>(a1), g4_arg_cast<grapher::ActorContext::Self *>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  // [Step 2: grapher::ActorManager::QueueEvent wired at end of header]
-  // [Step 2: grapher::ActorManager::UnloadActor wired at end of header]
-  // [Step 2: grapher::ActorManager::Reload wired at end of header]
-} }
-namespace grapher { namespace GraphDebugController {
-  template <typename A1> inline void Break(A1) { grapher::GraphDebugController::Break(); }
-} }
 namespace hkBinaryPackfileWriter {
   template <typename... Args> inline int save(Args...) { return 0; }
 }
@@ -92410,9 +87161,6 @@ namespace glotv3 { namespace configuration {
 namespace glwebtools { namespace Json { namespace Value {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setComment(A1 a1, A2 a2, A3 a3) { return glwebtools::Json::Value::setComment(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
 } } }
-namespace grapher { namespace GraphDebugController {
-  template <typename A1, typename A2, typename A3, typename A4> inline void Break(A1, A2, A3, A4) { grapher::GraphDebugController::Break(); }
-} }
 namespace hkColor {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkColor::Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline int rgbFromFloats(A1 a1, A2 a2, A3 a3, A4 a4) { return hkColor::rgbFromFloats(g4_arg_cast<hkColor::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3), g4_arg_cast<unsigned int>(a4)); }
 }
@@ -92548,9 +87296,6 @@ namespace g4_std { namespace map_int_quickhull2d_detail_S_14526e {
 } }
 namespace g4_std { namespace map_string_sociallib_SNSUser_c2a660 {
   template <typename A1, typename A2> inline std::map<std::string,sociallib::SNSUserData::Self> * insert(A1 a1, A2 a2) { return g4_std::map_string_sociallib_SNSUser_c2a660::insert(g4_arg_cast<std::map<std::string,sociallib::SNSUserData::Self> *>(a1), g4_arg_cast<const std::pair<std::string const, sociallib::SNSUserData::Self> *>(a2), g4_arg_cast<void **>(0)); }
-} }
-namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
-  template <typename A1, typename A2> inline std::map<void *,grapher::ActorContext::ICVar *> * find(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::find(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2), g4_arg_cast<unsigned int *>(0)); }
 } }
 namespace g4_std { namespace set_sociallib_ClientSNSEnum_c5a1e1 {
   template <typename A1> inline int insert(A1 a1) { return g4_std::set_sociallib_ClientSNSEnum_c5a1e1::insert(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0)); }
@@ -92750,9 +87495,6 @@ namespace glwebtools { namespace SystemClock {
 namespace grapher {
   template <typename A1> inline int NewVariableUniqueId(A1) { return grapher::NewVariableUniqueId(); }
 }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2> inline char * FromString(A1 a1, A2 a2) { return grapher::ActorVariable::FromString(nullptr, g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2)); }
-} }
 namespace hkBinaryTagfileReader {
   template <typename A1> inline uint32_t * readHeader(A1 a1) { return hkBinaryTagfileReader::readHeader(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 }
@@ -93043,7 +87785,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)),
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline uint32_t * sub_804900(A1 a1) { return ::sub_804900(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_804A50(A1 a1) { return ::sub_804A50(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_804A60(A1 a1) { return ::sub_804A60(g4_arg_cast<int>(a1)); }
-template <typename A1, typename A2, typename A3> inline int sub_837730(A1 a1, A2 a2, A3 a3) { return ::sub_837730(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_871960(A1 a1) { return ::sub_871960(g4_arg_cast<uint32_t *>(a1), nullptr); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline uint32_t * sub_871960(A1 a1, A2 a2) { return ::sub_871960(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const char *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_8E1130(A1 a1) { ::sub_8E1130(g4_arg_cast<uint32_t *>(a1)); }
@@ -93228,13 +87969,6 @@ namespace glwebtools { namespace OpenSSL {
 namespace glwebtools { namespace UrlConnection {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int GetLastError(A1 a1) { return glwebtools::UrlConnection::GetLastError(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int IsError(A1 a1) { return glwebtools::UrlConnection::IsError(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2> inline int SetNewFileId(A1 a1, A2) { return grapher::ActorBase::SetNewFileId(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline int * GetName(A1 a1) { return grapher::ActorVariable::GetName(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
-  template <typename A1, typename A2> inline int SetNewFileId(A1 a1, A2) { return grapher::ActorVariable::SetNewFileId(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
 } }
 namespace hkClass {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value)), int>::type = 0> inline int getObjectSize(A1 a1) { return hkClass::getObjectSize(g4_arg_cast<hkClass::Self *>(a1)); }
@@ -93644,16 +88378,6 @@ namespace glotv3 { namespace Porting {
 namespace glwebtools { namespace UrlConnection {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> inline int IsRunning(A1 a1) { return glwebtools::UrlConnection::IsRunning(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
 } }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetGraphName(A1 a1, A2 a2) { return grapher::ActorBase::SetGraphName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorFile::Self *>::value)), int>::type = 0> inline unsigned int UnSerializeConnections(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::UnSerializeConnections(g4_arg_cast<void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorFile::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int NewActor(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorManager::NewActor(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int UnSerialize(A1 a1, A2 a2) { return grapher::ActorVariable::UnSerialize(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
 namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkArrayBase<hkpBallSocketChainData::ConstraintInfo::Self> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, const hkpBallSocketChainData::ConstraintInfo::Self *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int spliceInto(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkArrayBase_hkpBallSocketChainData_C_f2ba7a::spliceInto(g4_arg_cast<hkArrayBase<hkpBallSocketChainData::ConstraintInfo::Self> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<const hkpBallSocketChainData::ConstraintInfo::Self *>(a5), g4_arg_cast<int>(a6)); }
 }
@@ -93945,12 +88669,6 @@ namespace glitch { namespace video { namespace detail { namespace IMaterialParam
 } } } }
 namespace glwebtools { namespace Codec {
   template <typename A1, typename A2, typename A3, typename A4> inline int GenerateMD5(A1 a1, A2 a2, A3 a3, A4) { return glwebtools::Codec::GenerateMD5(g4_arg_cast<glwebtools::Codec::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<unsigned int>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  // [Step 2: grapher::ActorManager::LoadFile wired at end of header]
-} }
-namespace grapher { namespace FileMonitor {
-  template <typename A1, typename A2> inline int FileChanged(A1, A2) { return grapher::FileMonitor::FileChanged(); }
 } }
 namespace hkClass {
   template <typename A1> inline hkClass::Self * hasVtable(A1 a1) { return hkClass::hasVtable(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkClass::Self *>(0)); }
@@ -96022,7 +90740,6 @@ template <typename A1> inline double * sub_81A290(A1 a1) { return ::sub_81A290(g
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline void sub_81A450(A1 a1, A2 a2) { ::sub_81A450(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_81A520(A1 a1, A2 a2, A3 a3) { return ::sub_81A520(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_81BC40(A1 a1, A2 a2) { return ::sub_81BC40(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int sub_81E9A0(A1 a1) { return ::sub_81E9A0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline size_t sub_820050(A1 a1, A2 a2) { return ::sub_820050(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_821FB0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_821FB0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_82A560(A1 a1, A2 a2) { return ::sub_82A560(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -96750,7 +91467,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline void * sub_B68BC0(A1 a1, A2 a2, A3 a3) { return ::sub_B68BC0(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<size_t>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, void **>::value)), int>::type = 0> inline uint32_t * sub_B69660(A1 a1, A2 a2, A3 a3) { return ::sub_B69660(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<void **>(a3)); }
 template <typename A1, typename A2, typename A3> inline int * sub_B69960(A1 a1, A2 a2, A3 a3) { return ::sub_B69960(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename A12, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value && g4_can_pass<A12, int>::value)), int>::type = 0> inline uint32_t * sub_B69FC0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11, A12 a12) { return ::sub_B69FC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11), g4_arg_cast<int>(a12)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_B6A3A0(A1 a1, A2 a2) { return ::sub_B6A3A0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_B6B110(A1 a1) { return ::sub_B6B110(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, size_t>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, size_t>::value && g4_can_pass<A6, char>::value)), int>::type = 0> inline int sub_B6D930(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_B6D930(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<size_t>(a5), g4_arg_cast<char>(a6)); }
@@ -96997,449 +91713,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int tree_find_sk(A1 a1, A2 a2) { return ::tree_find_sk(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline void ** v2i_GENERAL_NAMES(A1 a1, A2 a2, A3 a3) { return ::v2i_GENERAL_NAMES(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline uint32_t * v2i_GENERAL_NAME_ex(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::v2i_GENERAL_NAME_ex(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-namespace ActorGameCharacterCoverObject {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterCoverObject::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterFlinch {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterFlinch::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterFollow {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterFollow::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGetIn {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGetIn::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGetOut {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGetOut::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGetWeaponDamage {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGetWeaponDamage::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterGoTo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterGoTo::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterKill {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterKill::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterLockWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterLockWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterMelee {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterMelee::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterMeleeAttack {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterMeleeAttack::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterMove {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterMove::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterPlayAnim {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterPlayAnim::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterProstrate {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterProstrate::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterPushOutOfVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterPushOutOfVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterRaiseWeapon {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterRaiseWeapon::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterReloadWeapon {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterReloadWeapon::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterRequestToken {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterRequestToken::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetDriveBehaviour {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetDriveBehaviour::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetInVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetInVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetInteractionPreset {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetInteractionPreset::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetMonitoredAnim {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetMonitoredAnim::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetMood {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetMood::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetMoveAnimation {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetMoveAnimation::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetPath {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetPath::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetPathDestination {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetPathDestination::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetRandomDestination {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetRandomDestination::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSetWeapon {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameCharacterSetWeapon::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterShoot {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterShoot::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSnapToTarget {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterSnapToTarget::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSpawnAI {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameCharacterSpawnAI::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterSpawnAI::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterState {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterState::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterSteerTowardDeepWater {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterSteerTowardDeepWater::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterStopForObject {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterStopForObject::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterThrowOutOfVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterThrowOutOfVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterThrownOutVehicle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterThrownOutVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleAggro {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleAggro::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleFight {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleFight::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleFlee {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleFlee::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleRubberBanding {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleRubberBanding::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleScripted {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleScripted::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterToggleUseCover {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterToggleUseCover::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterTurnToward {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterTurnToward::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterUseCover {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterUseCover::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterVehicleDoor {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterVehicleDoor::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCharacterWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCharacterWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicDialog {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicDialog::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicFadeIn {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicFadeIn::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicFadeOut {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicFadeOut::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicPlay {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicPlay::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicPlayFX {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameCinematicPlayFX::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicPlayFX::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicSetCam {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicSetCam::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicSetPreanimatedCam {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicSetPreanimatedCam::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicShakeCam {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicShakeCam::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicStart {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicStart::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameCinematicStop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicStop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionAnimEnded {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameConditionAnimEnded::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionAnimEnded::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionHasVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameConditionHasVehicle::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionHasVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionInRange {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionInRange::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionIsAlive {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameConditionIsAlive::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionIsAlive::Destroy(g4_arg_cast<int>(a1)); }
-}
-namespace ActorGameConditionIsAttacked {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionIsAttacked::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionIsIdle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionIsIdle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionLanded {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionLanded::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionStolen {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionStolen::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionWithin {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameConditionWithin::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventLockLootDrop {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameEventLockLootDrop::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventOnKill {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameEventOnKill::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventOnPickUp {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameEventOnPickUp::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventsHudOnTouch {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameEventsHudOnTouch::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventsHudOnTouch::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameGangBattlesApplyProfile {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameGangBattlesApplyProfile::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameGangBattlesResetMemberList {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameGangBattlesResetMemberList::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameGangBattlesRetrieveMember {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameGangBattlesRetrieveMember::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUD {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUD::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDControls {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDControls::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDFollowerStatus {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDFollowerStatus::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDGenericText {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameHUDGenericText::Construct(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDGenericText::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDHighlight {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDHighlight::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDRaceLockControls {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDRaceLockControls::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDSetInteractionButton {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameHUDSetInteractionButton::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDSetInteractionButton::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDSetText {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDSetText::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDSetVarText {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDSetVarText::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDTutorial {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDTutorial::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHudSetObjective {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline void * Construct(A1 a1, A2 a2) { return ActorGameHudSetObjective::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHudSetObjective::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHudSetWarning {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHudSetWarning::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameItemShop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameItemShop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMenuVideo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMenuVideo::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionIsCompleted {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionIsCompleted::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionStart {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionStart::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionStop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionStop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionUnload {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionUnload::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectApplyDamage {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectApplyDamage::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectAttach {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectAttach::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectConvertToAsset {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameObjectConvertToAsset::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectConvertToAsset::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectCount {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectCount::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectEnable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectEnable::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectExists {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectExists::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectFindRandom {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectFindRandom::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectGetProperty {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectGetProperty::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectHide {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectHide::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectHighlight {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectHighlight::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectList {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameObjectList::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectList::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectMoveTo {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameObjectMoveTo::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectMoveTo::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectReplacement {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameObjectReplacement::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectReplacement::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectSetAnim {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectSetAnim::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectSetMovability {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectSetMovability::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectSetProperty {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectSetProperty::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectStop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectStop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectTestProperty {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectTestProperty::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectToggleCollisions {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectToggleCollisions::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectToggleImmobilized {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectToggleImmobilized::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectToggleIndestructible {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectToggleIndestructible::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectToggleSpawn {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectToggleSpawn::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectToggleTargetable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectToggleTargetable::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameObjectValue {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectValue::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGamePhysicsExplosion {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePhysicsExplosion::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGamePlayerEquipGear {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerEquipGear::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGamePlayerGiveCurrency {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerGiveCurrency::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGamePlayerGiveItem {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerGiveItem::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGamePlayerGiveRespect {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerGiveRespect::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGamePlayerSetThrowable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerSetThrowable::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameScriptExec {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameScriptExec::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameScriptLODFilter {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameScriptLODFilter::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameSetActionZone {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSetActionZone::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameSoundAmbience {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSoundAmbience::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameSoundFX {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSoundFX::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameSoundMusic {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSoundMusic::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameSoundOneLiners {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSoundOneLiners::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameStartModule {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameStartModule::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameStatCounters {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameStatCounters::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameTimer {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameTimer::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameTimer::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameTrackVehicleSold {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameTrackVehicleSold::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleDestroy {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleDestroy::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleLockDoors {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleLockDoors::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleSetSpeed {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleSetSpeed::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameVehicleToggleRadio {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameVehicleToggleRadio::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldChangeLocation {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldChangeLocation::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldCoverEligible {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldCoverEligible::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldItem {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldItem::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldRace {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldRace::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldSetLock {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldSetLock::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldTime {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldTime::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameWorldTimeFormat {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldTimeFormat::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace GLFUtils {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, uint8_t>::value && g4_can_pass<A4, char>::value) || (g4_can_pass<A1, GLFUtils::Self *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, bool>::value)), int>::type = 0> inline void ListDir(A1 a1, A2 a2, A3 a3, A4 a4) { GLFUtils::ListDir(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<uint8_t>(a3), g4_arg_cast<char>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void ListDir(A1 a1, A2 a2, A3 a3, A4 a4, A5) { GLFUtils::ListDir(g4_arg_cast<GLFUtils::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<bool>(a4)); }
@@ -97856,9 +92129,6 @@ namespace g4_std { namespace deque_online_socialNetwork_Soc_9f85f1 {
 namespace g4_std { namespace deque_quickhull3d_detail_SEdge_c3a971 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * push_back(A1 a1, A2 a2) { return g4_std::deque_quickhull3d_detail_SEdge_c3a971::push_back(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 } }
-namespace g4_std { namespace map_gameswf_String_MenuModel_05b907 {
-  template <typename A1, typename A2> inline std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> * find(A1 a1, A2 a2) { return g4_std::map_gameswf_String_MenuModel_05b907::find(g4_arg_cast<std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> *>(a1), g4_arg_cast<const String *>(a2), g4_arg_cast<char *>(0)); }
-} }
 namespace g4_std { namespace map_int_bool_89bed7 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::map<int,bool> *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline char * opIndex(A1 a1, A2 a2) { return g4_std::map_int_bool_89bed7::opIndex(g4_arg_cast<std::map<int,bool> *>(a1), g4_arg_cast<int *>(a2)); }
 } }
@@ -97967,9 +92237,6 @@ namespace g4_std { namespace vector_DataManager_Structure_Fi_88ea59 {
 } }
 namespace g4_std { namespace vector_DistrictManager_District_1d8a56 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int *>::value)), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_DistrictManager_District_1d8a56::M_fill_insert(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int *>(a4)); }
-} }
-namespace g4_std { namespace vector_DistrictManager_Property_cfc984 {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int *>::value)), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_DistrictManager_Property_cfc984::M_fill_insert(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int *>(a4)); }
 } }
 namespace g4_std { namespace vector_FadeContext_eec450 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_FadeContext_eec450::M_fill_insert(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(a4)); }
@@ -99477,14 +93744,6 @@ namespace glwebtools { namespace UrlRequest {
 namespace glwebtools { namespace UrlResponse {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponse::Self *>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, unsigned int *>::value)), int>::type = 0> inline int GetData(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlResponse::GetData(g4_arg_cast<glwebtools::UrlResponse::Self *>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<unsigned int *>(a3)); }
 } }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const char **>::value)), int>::type = 0> inline int Save(A1 a1, A2 a2) { return grapher::ActorFile::Save(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const char **>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline grapher::ActorFile::Self * Serialize(A1 a1, A2 a2, A3 a3) { return grapher::ActorManager::Serialize(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline grapher::ActorFile::Self * Unload(A1 a1, A2 a2, A3 a3) { return grapher::ActorManager::Unload(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline int LoadActorFiles(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return grapher::ActorManager::LoadActorFiles(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5)); }
-} }
 namespace hk1AxisSweep {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline uint32_t * collide(A1 a1, A2 a2, A3 a3) { return hk1AxisSweep::collide(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3)); }
   template <typename A1, typename A2, typename A3> inline __m128i * sortAabbs(A1 a1, A2 a2, A3 a3) { return hk1AxisSweep::sortAabbs(g4_arg_cast<__m128i *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t **>(a3), g4_arg_cast<uint8_t **>(0)); }
@@ -100429,10 +94688,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
   void PurgeBufferQueue(glotv3::SingletonMutexedProcessor::Self *self);
   void Destroy(glotv3::SingletonMutexedProcessor::Self *self);
 } }
-namespace grapher { namespace ActorManager {
-  int LoadFile(grapher::ActorFile::Self ***self, char *a2, bool a3);
-  // [Step 2: grapher::ActorManager::LoadActorsFromFilesList wired at end of header]
-} }
 namespace hkBufferedStreamReader { namespace Buffer {
   template <typename A1> inline Self * Construct(A1 a1) { return hkBufferedStreamReader::Buffer::Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
 } }
@@ -100473,9 +94728,6 @@ template <typename A1, typename A2, typename A3, typename A4> inline int sub_1A4
 template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int sub_1A45360(A1 a1, A2 a2, A3, A4, A5) { return ::sub_1A45360(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3> inline void sub_9C5C00(A1 a1, A2, A3) { ::sub_9C5C00(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3> inline int sub_B72270(A1 a1, A2, A3) { return ::sub_B72270(g4_arg_cast<uint32_t *>(a1)); }
-namespace ActorSwitchRandom {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline grapher::ActorSwitchRandom::Self * CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorSwitchRandom::CreateInstance(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace boost { namespace detail { namespace sp_counted_impl_pda_glotv3_EventOfInstallRef_1ad983 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline int get_deleter(A1 a1, A2 a2) { return boost::detail::sp_counted_impl_pda_glotv3_EventOfInstallRef_1ad983::get_deleter(g4_arg_cast<int>(a1), g4_arg_cast<void *>(a2)); }
 } } }
@@ -100589,20 +94841,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::SingletonMutexedProcessor::Self *>::value)), int>::type = 0> inline int RecoverTokenFromV2(A1 a1) { return glotv3::SingletonMutexedProcessor::RecoverTokenFromV2(g4_arg_cast<glotv3::SingletonMutexedProcessor::Self *>(a1)); }
   template <typename A1> inline int SetAutomaticEventParameters(A1 a1) { return glotv3::SingletonMutexedProcessor::SetAutomaticEventParameters(g4_arg_cast<glotv3::TrackingManager::Self **>(a1), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2> inline void WriteToLibSpy(A1 a1, A2 a2) { glotv3::SingletonMutexedProcessor::WriteToLibSpy(0, 0, 0, g4_arg_cast<int>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  grapher::ActorFile::Self *GetActorFileFromEventNameHash( Self *self, unsigned int a2);
-  grapher::ActorBase::Self **QueueEvent( Self *self, grapher::ActorBase::Self *a2, grapher::ActorBase::Self **a3, grapher::ActorContext::Self *a4);
-  void UnloadActor(Self *self, grapher::ActorBase::Self *a2);
-  grapher::ActorFile::Self *Unload( Self *self, char *a2, grapher::ActorContext::Self *a3);
-  int LoadActorsFromFilesList(grapher::ActorFile::Self ***self, char ***a2, bool a3, char *s);
-  uint32_t *FindVariable(Self *self, unsigned int a2);
-  grapher::ActorBase::Self *GetActor(int a1, const void **a2, const void **a3);
-  int *ClearBreakpoints(Self *self);
-  int *UpdateVariableDisplay(Self *self);
-  grapher::ActorFile::Self *Serialize(Self *self, char *a2, char *a3);
-  Self *CancelAll(Self *self);
-  int Reload(grapher::ActorFile::Self ***self);
 } }
 namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> * swap(A1 a1, A2 a2) { return hkMultiMap_unsigned_long_unsigned_l_56398e::swap(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a2)); }
@@ -101010,9 +95248,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
   int AsyncTimer(Self *self);
   int AsyncNetwork(Self *self);
 } }
-namespace grapher { namespace ActorManager {
-  void Destroy(Self *self);
-} }
 namespace hkMemorySystem { namespace FrameInfo {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline Self * Construct(A1 a1, A2 a2) { return hkMemorySystem::FrameInfo::Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2)); }
 } }
@@ -101037,7 +95272,6 @@ namespace glitch { namespace collada { namespace ps { namespace CParticleSystemS
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemSizeModel { void DestroyDeleting(Self *self); } } } }
 namespace glitch { namespace collada { namespace CMesh { void DestroyDeleting(Self *self); } } }
 namespace glitch { namespace collada { namespace CSkinnedMesh { void DestroyDeleting(Self *self); } } }
-namespace grapher { namespace ActorManager { void DestroyDeleting(Self *self); } }
 
 // Batch 24: OOL decls, missing stubs, SFINAE & arity adapters from _core_build27_all.log
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_18FA520(A1 a1) { return ::sub_18FA520(g4_arg_cast<uint32_t *>(a1)); }
@@ -101837,21 +96071,6 @@ template <typename A1, typename A2, typename A3, typename A4> inline int ASN1_it
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int PEM_do_header(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return ::PEM_do_header(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<size_t *>(a3), g4_arg_cast<int (*)(uint8_t *, int, uint32_t, char *)>(a4), g4_arg_cast<char *>(a5)); }
 template <typename A1> inline int sub_A44900(A1 a1) { return ::sub_A44900(g4_arg_cast<const char **>(a1), g4_arg_cast<uint8_t *>(0)); }
 template <typename A1> inline int sub_FFE9C0(A1 a1) { return ::sub_FFE9C0(g4_arg_cast<int>(a1), g4_arg_cast<char *>(0), g4_arg_cast<uint32_t *>(0)); }
-namespace ActorGameCinematicPlay {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameCinematicPlay::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionInRange {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionInRange::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionStolen {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionWantedLevel {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionWantedLevel::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameHudSetWarning {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetWarning::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace chatv2 { namespace Responses { namespace ReportUserResponse {
   Self *Construct( Self *self, chatv2::Core::ArionExecutor::Self *a2);
 } } }
@@ -102495,12 +96714,6 @@ template <typename A1, typename A2> inline void * BIO_f_base64(A1, A2) { return 
 template <typename A1, typename A2> inline int sub_1B11AA0(A1 a1, A2 a2) { return ::sub_1B11AA0(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int *>(0), g4_arg_cast<int *>(0)); }
 template <typename A1> inline int sub_A42BE0(A1) { return ::sub_A42BE0(); }
 template <typename A1> inline int sub_FBF9E0(A1 a1) { return ::sub_FBF9E0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
-namespace ActorGameObjectMoveTo {
-  template <typename A1, typename A2> inline int CreateInstance_eabcc450(A1 a1, A2 a2) { return ActorGameObjectMoveTo::CreateInstance_eabcc450(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }
-}
-namespace ActorGameObjectReplacement {
-  template <typename A1, typename A2> inline void Destroy(A1 a1, A2) { ActorGameObjectReplacement::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace Json { namespace Value { namespace CommentInfo {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::CommentInfo::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline int setComment(A1 a1, A2 a2) { return Json::Value::CommentInfo::setComment(g4_arg_cast<Json::Value::CommentInfo::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 } } }
@@ -102563,9 +96776,6 @@ namespace glitch { namespace video {
 namespace glitch { namespace video { namespace CGLSLShader {
   int linkProgram(Self *self);
 } } }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2> inline void LoadingFinish(A1 a1, A2) { grapher::ActorFile::LoadingFinish(g4_arg_cast<grapher::ActorFile::Self *>(a1)); }
-} }
 namespace hkBufferedStreamReader {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamReader::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int skip(A1 a1, A2 a2) { return hkBufferedStreamReader::skip(g4_arg_cast<hkBufferedStreamReader::Self *>(a1), g4_arg_cast<int>(a2)); }
 }
@@ -102593,15 +96803,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline uint32_t * sub_1B10610(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_1B10610(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char *>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline uint32_t * sub_CE5400(A1 a1, A2, A3, A4, A5, A6, A7, A8) { return ::sub_CE5400(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1> inline int sub_FBD300(A1 a1) { return ::sub_FBD300(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0)); }
-namespace ActorGameObjectHighlight {
-  template <typename A1, typename A2> inline int CreateInstance_eabcc270(A1 a1, A2 a2) { return ActorGameObjectHighlight::CreateInstance_eabcc270(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }
-}
-namespace ActorGameObjectList {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct_eac38720(A1 a1, A2 a2) { return ActorGameObjectList::Construct_eac38720(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameObjectMoveTo {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct_eac387d0(A1 a1, A2 a2) { return ActorGameObjectMoveTo::Construct_eac387d0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace Json { namespace Value { namespace CZString {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::CZString::Self *>::value && g4_can_pass<A2, const Json::Value::CZString::Self *>::value)), int>::type = 0> inline Json::Value::CZString::Self * opAssign(A1 a1, A2 a2) { return Json::Value::CZString::opAssign(g4_arg_cast<Json::Value::CZString::Self *>(a1), g4_arg_cast<const Json::Value::CZString::Self *>(a2)); }
 } } }
@@ -103292,9 +97493,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2> inline int sub_CFC890(A1 a1, A2) { return ::sub_CFC890(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline int * sub_CFE550(A1 a1, A2, A3, A4, A5, A6, A7, A8) { return ::sub_CFE550(g4_arg_cast<int *>(a1)); }
 template <typename A1> inline int sub_FC2E60(A1 a1) { return ::sub_FC2E60(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-namespace ActorGameConditionIsAlive {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionIsAlive::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace Json { namespace Value {
   template <typename A1, typename A2> inline int type(A1 a1, A2) { return Json::Value::type(g4_arg_cast<Json::Value::Self *>(a1)); }
 } }
@@ -103821,12 +98019,6 @@ template <typename A1> inline int sub_A44330(A1 a1) { return ::sub_A44330(g4_arg
 template <typename A1, typename A2, typename A3> inline int * sub_CFE240(A1 a1, A2 a2, A3) { return ::sub_CFE240(g4_arg_cast<int *>(a1), g4_arg_cast<uint8_t *>(a2)); }
 template <typename A1, typename A2> inline int sub_CFE8C0(A1 a1, A2 a2) { return ::sub_CFE8C0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<float>(0), g4_arg_cast<int *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline char * sub_D01C90(A1 a1, A2 a2, A3 a3, A4, A5, A6, A7, A8) { return ::sub_D01C90(g4_arg_cast<char *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
-namespace ActorGameConditionHasVehicle {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionHasVehicle::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameHudSetObjective {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetObjective::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace Json { namespace Value {
   template <typename A1, typename A2> inline int asInt(A1 a1, A2) { return Json::Value::asInt(g4_arg_cast<Json::Value::Self *>(a1)); }
 } }
@@ -104134,12 +98326,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t **>::value)), int>::type = 0> inline uint32_t ** sub_FE5CB0(A1 a1) { return ::sub_FE5CB0(g4_arg_cast<uint32_t **>(a1)); }
 namespace ABundle {
   template <typename A1, typename A2> inline int init(A1, A2) { return ABundle::init(); }
-}
-namespace ActorGameCinematicFadeOut {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameCinematicFadeOut::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionLanded {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionLanded::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace boost {
   template <typename A1, typename A2> inline char ** make_shared_c74ee0(A1 a1, A2 a2) { return boost::make_shared_c74ee0(g4_arg_cast<char **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<char *>(0), g4_arg_cast<uint32_t *>(0)); }
@@ -104970,9 +99156,6 @@ template <typename A1, typename A2, typename A3> inline int sub_CDFE20(A1 a1, A2
 template <typename A1, typename A2> inline int * sub_CE5320(A1 a1, A2 a2) { return ::sub_CE5320(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline int sub_CFC8D0(A1 a1, A2, A3, A4, A5, A6, A7, A8) { return ::sub_CFC8D0(g4_arg_cast<int>(a1)); }
 template <typename A1> inline char * sub_FC0150(A1 a1) { return ::sub_FC0150(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0)); }
-namespace ActorGameObjectReplacement {
-  template <typename A1, typename A2> inline int CreateInstance_eabcc540(A1 a1, A2 a2) { return ActorGameObjectReplacement::CreateInstance_eabcc540(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }
-}
 namespace animationdescriptors {
   template <typename A1> inline void Unload(A1) { animationdescriptors::Unload(); }
 }
@@ -105119,12 +99302,6 @@ template <typename A1, typename A2, typename A3> inline int sub_CFC930(A1, A2, A
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline void sub_CFE0C0(A1 a1, A2 a2) { ::sub_CFE0C0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline int sub_CFF380(A1 a1, A2, A3, A4, A5, A6, A7, A8) { return ::sub_CFF380(g4_arg_cast<int *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_FE0D50(A1 a1) { return ::sub_FE0D50(g4_arg_cast<int>(a1)); }
-namespace ActorGameCharacterToggleScripted {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance_eabc8580(A1 a1, A2 a2, A3 a3) { return ActorGameCharacterToggleScripted::CreateInstance_eabc8580(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameObjectReplacement {
-  template <typename A1, typename A2, typename A3> inline int Construct_eac38870(A1 a1, A2 a2, A3) { return ActorGameObjectReplacement::Construct_eac38870(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace g4_std {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::core::triangle3d<float> *>::value && g4_can_pass<A2, glitch::core::triangle3d<float> *>::value && g4_can_pass<A3, glitch::core::triangle3d<float> *>::value)), int>::type = 0> inline glitch::core::triangle3d<float> * copy_backward_triangle3d_float_triangl_e88992(A1 a1, A2 a2, A3 a3) { return g4_std::copy_backward_triangle3d_float_triangl_e88992(g4_arg_cast<glitch::core::triangle3d<float> *>(a1), g4_arg_cast<glitch::core::triangle3d<float> *>(a2), g4_arg_cast<glitch::core::triangle3d<float> *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CParametricControllerBlender::SControllerSlot *>::value && g4_can_pass<A2, glitch::collada::CParametricControllerBlender::SControllerSlot *>::value && g4_can_pass<A3, const glitch::collada::CParametricControllerBlender::SControllerSlot *>::value)), int>::type = 0> inline void fill_collada_CParametricContr_19761f(A1 a1, A2 a2, A3 a3) { g4_std::fill_collada_CParametricContr_19761f(g4_arg_cast<glitch::collada::CParametricControllerBlender::SControllerSlot *>(a1), g4_arg_cast<glitch::collada::CParametricControllerBlender::SControllerSlot *>(a2), g4_arg_cast<const glitch::collada::CParametricControllerBlender::SControllerSlot *>(a3)); }
@@ -106674,30 +100851,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::SingletonMutexedProcessor::Self *>::value && g4_can_pass<A2, pthread_mutex_t *>::value)), int>::type = 0> inline auto TryToAcquireNetworkWorker(A1 a1, A2 a2) { return ::glotv3::SingletonMutexedProcessor::TryToAcquireNetworkWorker(g4_arg_cast<glotv3::SingletonMutexedProcessor::Self *>(a1), g4_arg_cast<pthread_mutex_t *>(a2)); }
   template <typename A1> inline auto TryToAcquireNetworkWorker(A1 a1) { return ::glotv3::SingletonMutexedProcessor::TryToAcquireNetworkWorker(g4_arg_cast<glotv3::SingletonMutexedProcessor::Self *>(a1), g4_arg_cast<pthread_mutex_t *>(0)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto TryToAcquireNetworkWorker(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glotv3::SingletonMutexedProcessor::TryToAcquireNetworkWorker(g4_arg_cast<glotv3::SingletonMutexedProcessor::Self *>(a1), g4_arg_cast<pthread_mutex_t *>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorFile::Self ***>::value && g4_can_pass<A2, char ***>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline auto LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4) { return ::grapher::ActorManager::LoadActorsFromFilesList(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-  template <typename A1, typename A2, typename A3> inline auto LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3) { return ::grapher::ActorManager::LoadActorsFromFilesList(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::grapher::ActorManager::LoadActorsFromFilesList(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorFile::Self ***>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, bool>::value)), int>::type = 0> inline auto LoadFile(A1 a1, A2 a2, A3 a3) { return ::grapher::ActorManager::LoadFile(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
-  template <typename A1, typename A2> inline auto LoadFile(A1 a1, A2 a2) { return ::grapher::ActorManager::LoadFile(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(0)); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto LoadFile(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::grapher::ActorManager::LoadFile(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value && g4_can_pass<A3, grapher::ActorBase::Self **>::value && g4_can_pass<A4, grapher::ActorContext::Self *>::value)), int>::type = 0> inline auto QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return ::grapher::ActorManager::QueueEvent(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorBase::Self **>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4)); }
-  template <typename A1, typename A2, typename A3> inline auto QueueEvent(A1 a1, A2 a2, A3 a3) { return ::grapher::ActorManager::QueueEvent(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorBase::Self **>(a3), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::grapher::ActorManager::QueueEvent(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorBase::Self **>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorFile::Self ***>::value)), int>::type = 0> inline auto Reload(A1 a1) { return ::grapher::ActorManager::Reload(g4_arg_cast<grapher::ActorFile::Self ***>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto Reload(A1 a1, Extra1, ExtraRest...) { return ::grapher::ActorManager::Reload(g4_arg_cast<grapher::ActorFile::Self ***>(a1)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int UnloadActor(A1 a1, A2 a2) { ::grapher::ActorManager::UnloadActor(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2)); return 0; }
-  template <typename A1> inline int UnloadActor(A1 a1) { ::grapher::ActorManager::UnloadActor(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(0)); return 0; }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline int UnloadActor(A1 a1, A2 a2, Extra1, ExtraRest...) { ::grapher::ActorManager::UnloadActor(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2)); return 0; }
 } }
   int hasDifferentMaterials(const hkGeometry::Self * a1);
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const hkGeometry::Self *>::value)), int>::type = 0> inline auto hasDifferentMaterials(A1 a1) { return ::hasDifferentMaterials(g4_arg_cast<const hkGeometry::Self *>(a1)); }
