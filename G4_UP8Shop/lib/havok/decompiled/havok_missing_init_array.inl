@@ -17,21 +17,6 @@ namespace hkpExtendedMeshShapeBreakableMaterial {
 namespace hkpListShapeBreakableMaterial {
   void (**Construct(uint32_t *a1))(Self *);
 }
-namespace hkDebugDisplay {
-  static void Construct(hkDebugDisplay::Self *self) {
-    *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20A8708);
-    *((uint32_t *)self + 1) = (uint32_t)-65535;
-    *((uint32_t *)self + 2) = 0;
-    *((uint32_t *)self + 3) = 0;
-    *((uint32_t *)self + 4) = 0x80000000u;
-    void *addr = _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
-    uint32_t *alloc_obj = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uintptr_t *>(addr) + 44);
-    pthread_mutex_t *m = reinterpret_cast<pthread_mutex_t *>(
-        (*(uintptr_t (**)(uint32_t *, int))(*alloc_obj + 8))(alloc_obj, 8));
-    hkCriticalSection::Construct(m, 1000u);
-    *((uintptr_t *)self + 5) = reinterpret_cast<uintptr_t>(m);
-  }
-}
 
 // Existing external sub_* forward declarations:
 void sub_6B1E30(hkMemoryAllocator::Self *a1);

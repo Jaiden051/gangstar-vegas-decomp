@@ -77,9 +77,6 @@ namespace hkAgent3Bridge {
 namespace hkAlgorithm {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkAlgorithm
-namespace hkAlignSceneToNodeOptions {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkAlignSceneToNodeOptions
 namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5
@@ -188,9 +185,6 @@ namespace hkDescriptionAttribute {
 namespace hkDocumentationAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDocumentationAttribute
-namespace hkDrawUtil {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDrawUtil
 namespace hkFindUniquePositionsUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFindUniquePositionsUtil
@@ -212,9 +206,6 @@ namespace hkFreeList {
 namespace hkGizmoAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkGizmoAttribute
-namespace hkIndexedTransformSet {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkIndexedTransformSet
 namespace hkIndexedTransformSetCinfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkIndexedTransformSetCinfo
@@ -308,9 +299,6 @@ namespace hkMemoryExceptionTestingUtil {
 namespace hkMemoryInitUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemoryInitUtil
-namespace hkMemoryMeshBody {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMemoryMeshBody
 namespace hkMemoryRouter {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemoryRouter
@@ -320,9 +308,6 @@ namespace hkMemorySnapshot {
 namespace hkMemoryTrack {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemoryTrack
-namespace hkMeshBody {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMeshBody
 namespace hkMeshBoneIndexMapping {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMeshBoneIndexMapping
@@ -335,9 +320,6 @@ namespace hkMeshSection {
 namespace hkMeshSectionCinfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMeshSectionCinfo
-namespace hkMeshShape {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMeshShape
 namespace hkMeshVertexBuffer {
   struct Self { uint8_t opaque[256]; };
   namespace LockedVertices {
@@ -449,9 +431,6 @@ namespace hkRefVariant {
 namespace hkRelocationInfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkRelocationInfo
-namespace hkReplayStreamReader {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkReplayStreamReader
 namespace hkRotationd {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkRotationd
@@ -575,9 +554,6 @@ namespace hkUnionFind {
 namespace hkUuid {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkUuid
-namespace hkVdbCommandWriter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkVdbCommandWriter
 namespace hkVector4UtilImpl_float_id_0c2ad1 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVector4UtilImpl_float_id_0c2ad1
@@ -633,6 +609,7 @@ struct hkCriticalSection {
   template <typename... A> static inline void Destroy(A...) {}
 };
 #include "havok/HavokCoreTypes.h"
+#include "havok/HavokDisplayMeshTypes.h"
 template <typename K, typename V, typename C, int N> struct hkSortedTree { typedef hkSortedTree Self; uint8_t opaque[64]; template <typename T> static int traverseMinMax(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3); };
 struct hkEntry;
 struct hkIntVector;
@@ -723,16 +700,6 @@ namespace hkAlgorithm {
   int quickSortRecursive_hkVector4f_hkpTreeBroadP_ad60fc(int a1, int a2, int a3);
   uint16_t * explicitStackQuickSort_unsigned_short_hkcdDynam_6c2159(uint16_t *a1, int a2, int a3, int *a4);
 } // namespace hkAlgorithm
-namespace hkAlignSceneToNodeOptions {
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkAlignSceneToNodeOptions::Self *self);
-  void Destroy_ea187d790(hkAlignSceneToNodeOptions::Self *self);
-  void Construct(hkAlignSceneToNodeOptions::Self *self);
-  void Construct(uint32_t *a1);
-  char * getNodeName(hkAlignSceneToNodeOptions::Self *self);
-  hkStringPtr::Self * setNodeName(hkAlignSceneToNodeOptions::Self *self, hkString::Self *a2);
-} // namespace hkAlignSceneToNodeOptions
 namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5 {
   hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator::Self>> * setSize(hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator::Self>> *self, hkMemoryAllocator::Self *a2, int a3);
 } // namespace hkArrayBase_hkPointerMap_int_int_hkC_5907f5
@@ -1192,24 +1159,6 @@ namespace hkDescriptionAttribute {
 namespace hkDocumentationAttribute {
   void * staticClass();
 } // namespace hkDocumentationAttribute
-namespace hkDrawUtil {
-  void Destroy(hkDrawUtil::Self *self);
-  void Destroy_ea18e5af0(hkDrawUtil::Self *self);
-  void Construct(hkDrawUtil::Self *self, float a2);
-  int displayOrientedPoint();
-  int displayPoint();
-  int displaySegment();
-  long double getScale(hkDrawUtil::Self *self);
-  hkDrawUtil::Self * setScale(hkDrawUtil::Self *self, float a2);
-  hkMemoryAllocator::Self * displayCone(hkDrawUtil::Self *self, float a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, int a6);
-  hkVector4f::Self * drawSemiCircle(hkDrawUtil::Self *self, const hkVector4f::Self *a2, hkVector4f::Self *a3, hkVector4f::Self *a4, float a5, float a6, float a7, hkVector4f::Self *a8);
-  int displayArrow(hkDrawUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, unsigned int a5);
-  int displayPlane(hkDrawUtil::Self *a1, hkVector4f::Self *a2, hkVector4f::Self *a3, float *a4, unsigned int a5, char a6);
-  void displayAxisAngleWidget(hkDrawUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, float a6, float a7, float a8, int a9, unsigned int a10, int a11);
-  int debugDisplayGeometry(uint32_t *a1, int a2);
-  int displayOrientedRectangle();
-  int displayMinMaxRectangleWidget(hkDrawUtil::Self *self, __m128 *a2, __m128 *a3, uint32_t a4_lo, uint32_t a4_hi, unsigned int a5, unsigned int a6, const hkStringPtr::Self *a7, unsigned int a8, int a9);
-} // namespace hkDrawUtil
 namespace hkFindUniquePositionsUtil {
   hkArrayUtil::Self * reset(hkFindUniquePositionsUtil::Self *self, int a2);
   int addPosition(hkFindUniquePositionsUtil::Self *self, const hkVector4f::Self *a2);
@@ -1289,21 +1238,6 @@ namespace hkFreeList {
 namespace hkGizmoAttribute {
   void * staticClass();
 } // namespace hkGizmoAttribute
-namespace hkIndexedTransformSet {
-  void Destroy(hkIndexedTransformSet::Self *self);
-  void Destroy_ea1ab10d0(hkIndexedTransformSet::Self *self);
-  uint32_t * Construct(uint32_t *a1);
-  void Construct(hkIndexedTransformSet::Self *self, const hkIndexedTransformSetCinfo::Self *a2);
-  void setMatrices(hkIndexedTransformSet::Self *self, int a2, const hkMatrix4f::Self *a3, int a4);
-  __m128i * calculateMatrices(uint32_t *a1, int *a2);
-  unsigned int calculateMatrices(uint32_t *a1, float *a2, int *a3);
-  hkMatrix4f::Self * calculateMatrix(hkIndexedTransformSet::Self *self, int a2, __m128 *a3);
-  hkMatrix4f::Self * calculateMatrix(hkIndexedTransformSet::Self *self, __m128 *a2, int a3, hkMatrix4f::Self *a4);
-  void getMatrices(hkIndexedTransformSet::Self *self, int a2, hkMatrix4f::Self *a3, int a4);
-  void getInverseMatrices(hkIndexedTransformSet::Self *self, int a2, hkMatrix4f::Self *a3, int a4);
-  __m128i * setInverseMatrices(hkIndexedTransformSet::Self *self, int a2, const hkMatrix4f::Self *a3, int a4);
-  void * staticClass();
-} // namespace hkIndexedTransformSet
 namespace hkIndexedTransformSetCinfo {
   void Construct(hkIndexedTransformSetCinfo::Self *self);
 } // namespace hkIndexedTransformSetCinfo
@@ -1689,31 +1623,6 @@ namespace hkMemoryInitUtil {
   hkMemoryInitUtil::Self * quit(hkMemoryInitUtil::Self *self);
   void refreshDebugSymbols();
 } // namespace hkMemoryInitUtil
-namespace hkMemoryMeshBody {
-  extern uintptr_t Members;
-  void * staticClass();
-  int getMeshShape(hkMemoryMeshBody::Self *self);
-  hkMemoryMeshBody::Self * setPickingData(hkMemoryMeshBody::Self *self, int a2, void *a3);
-  int getVertexBuffer(hkMemoryMeshBody::Self *self, int a2);
-  int getNumIndexedTransforms(hkMemoryMeshBody::Self *self);
-  int getIndexTransformsOrder(hkMemoryMeshBody::Self *self);
-  int getIndexTransformNames(hkMemoryMeshBody::Self *self);
-  int getIndexMappings(hkMemoryMeshBody::Self *self);
-  int getNumIndexMappings(hkMemoryMeshBody::Self *self);
-  void completeUpdate();
-  void completeUpdate_ea1aafee0();
-  unsigned int getName(hkMemoryMeshBody::Self *self);
-  int setIndexedTransforms(hkIndexedTransformSet::Self **self, int a2, const hkMatrix4f::Self *a3, int a4);
-  int getIndexedTransforms(hkIndexedTransformSet::Self **self, int a2, hkMatrix4f::Self *a3, int a4);
-  int getIndexedInverseTransforms(hkIndexedTransformSet::Self **self, int a2, hkMatrix4f::Self *a3, int a4);
-  hkStringPtr::Self * setName(hkMemoryMeshBody::Self *self, hkString::Self *a2);
-  hkMatrix4f::Self * getTransform(hkMemoryMeshBody::Self *self, hkMatrix4f::Self *a2);
-  hkMemoryMeshBody::Self * setTransform(hkMemoryMeshBody::Self *self, const hkMatrix4f::Self *a2);
-  void Destroy(hkMemoryMeshBody::Self *self);
-  void Destroy_ea1ab02b0(hkMemoryMeshBody::Self *self);
-  uint32_t * Construct(uint32_t *a1, int a2, int *a3, uint32_t *a4, const hkIndexedTransformSetCinfo::Self *a5);
-  void Construct(uint32_t *a1, int a2);
-} // namespace hkMemoryMeshBody
 namespace hkMemoryRouter {
   uint32_t * replaceInstance(hkMemoryRouter::Self *self);
   void Construct(hkMemoryRouter::Self *self);
@@ -1751,18 +1660,6 @@ namespace hkMemoryTrack {
   char * read(hkMemoryTrack::Self *self, hkString::Self *a2, signed int a3);
   int unloadReadSectors(hkMemoryTrack::Self *self);
 } // namespace hkMemoryTrack
-namespace hkMeshBody {
-  int getIndexTransformsOrder();
-  int getIndexTransformNames();
-  int getIndexMappings();
-  int getNumIndexMappings();
-  hkMeshBody::Self * setPickingData(hkMeshBody::Self *self, int a2, void *a3);
-  int getName();
-  void setName();
-  void Destroy(hkMeshBody::Self *self);
-  void Destroy_ea1ab0010(hkMeshBody::Self *self);
-  void * staticClass();
-} // namespace hkMeshBody
 namespace hkMeshBoneIndexMapping {
   void * staticClass();
 } // namespace hkMeshBoneIndexMapping
@@ -1775,13 +1672,6 @@ namespace hkMeshSection {
 namespace hkMeshSectionCinfo {
   void * staticClass();
 } // namespace hkMeshSectionCinfo
-namespace hkMeshShape {
-  int getName();
-  void setName();
-  void Destroy(hkMeshShape::Self *self);
-  void Destroy_ea186fdf0(hkMeshShape::Self *self);
-  void * staticClass();
-} // namespace hkMeshShape
 namespace hkMeshVertexBuffer {
   namespace LockedVertices {
     int findBufferIndex(int a1, char a2, int a3);
@@ -2151,12 +2041,6 @@ namespace hkRelocationInfo {
   int applyLocalAndGlobal(hkRelocationInfo::Self *self, char *a2);
   uint32_t * addImport(hkRelocationInfo::Self *self, int a2, hkString::Self *a3);
 } // namespace hkRelocationInfo
-namespace hkReplayStreamReader {
-  hkReplayStreamReader::Self * isOk(hkReplayStreamReader::Self *self, int a2);
-  size_t read(hkReplayStreamReader::Self *self, hkString::Self *a2, size_t a3);
-  void Destroy(hkReplayStreamReader::Self *self);
-  void Destroy_ea18eb7e0(hkReplayStreamReader::Self *self);
-} // namespace hkReplayStreamReader
 namespace hkRotationd {
   hkRotationd::Self * set(hkRotationd::Self *self, const hkQuaterniond::Self *a2);
   hkRotationd::Self * setAxisAngle(hkRotationd::Self *a1, int a2, int64_t a3);
@@ -2532,15 +2416,6 @@ namespace hkUuid {
   __m128i * setCombination(__m128i *self, __m128i *a2, const char *a3);
   int toString(__m128i *self, hkStringBuf::Self *a2);
 } // namespace hkUuid
-namespace hkVdbCommandWriter {
-  hkVdbCommandWriter::Self * isOk(hkVdbCommandWriter::Self *self, int a2);
-  void Construct(hkVdbCommandWriter::Self *self, hkStreamWriter::Self *a2, uint8_t a3, unsigned int a4);
-  int writeCommand(int a1, char a2);
-  hkVdbCommandWriter::Self * flush(hkVdbCommandWriter::Self *self);
-  void Destroy(hkVdbCommandWriter::Self *self);
-  void Destroy_ea1a91410(hkVdbCommandWriter::Self *self);
-  int write(hkVdbCommandWriter::Self *self, char *a2, int a3);
-} // namespace hkVdbCommandWriter
 namespace hkVector4UtilImpl_float_id_0c2ad1 {
   int packQuaternionIntoInt32(hkVector4UtilImpl<float> *self);
   float * toRange(float *a1, float *a2, float *a3, float *a4, float *a5, float *a6);
@@ -2953,9 +2828,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 namespace hkDeepCopier {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDeepCopier::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline hkDeepCopier::Self * freeDeepCopy(A1 a1, A2 a2) { return hkDeepCopier::freeDeepCopy(g4_arg_cast<hkDeepCopier::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
 }
-namespace hkDrawUtil {
-  template <typename... Args> inline int displayLocalFrame(Args...) { return 0; }
-}
 namespace hkFreeList {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkFreeList::Self *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkFreeList::Construct(g4_arg_cast<hkFreeList::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkFreeList::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int addToSnapshot(A1 a1, A2 a2, A3 a3, A4 a4) { return hkFreeList::addToSnapshot(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
@@ -3160,9 +3032,6 @@ namespace hkFloatParseUtil {
 }
 namespace hkFreeList {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkFreeList::Self *>::value && g4_can_pass<A2, void (*)(void *, unsigned int, bool, int, void *)>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, void *>::value)), int>::type = 0> inline uint32_t * walkMemory(A1 a1, A2 a2, A3 a3, A4 a4) { return hkFreeList::walkMemory(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<void (*)(void *, unsigned int, bool, int, void *)>(a2), g4_arg_cast<int>(a3), g4_arg_cast<void *>(a4)); }
-}
-namespace hkIndexedTransformSet {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1) { return hkIndexedTransformSet::Construct(g4_arg_cast<uint32_t *>(a1)); }
 }
 namespace hkIntSpaceUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkIntSpaceUtil::Self *>::value && g4_can_pass<A2, const hkAabb16::Self *>::value && g4_can_pass<A3, hkAabb::Self *>::value)), int>::type = 0> inline int restoreAabb(A1 a1, A2 a2, A3 a3) { return hkIntSpaceUtil::restoreAabb(g4_arg_cast<hkIntSpaceUtil::Self *>(a1), g4_arg_cast<const hkAabb16::Self *>(a2), g4_arg_cast<hkAabb::Self *>(a3)); }
