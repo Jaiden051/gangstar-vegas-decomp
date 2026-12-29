@@ -13252,11 +13252,7 @@ int boost::detail::sp_counted_impl_p<boost::random::lagged_fibonacci_01_engine<d
 // Symbol:    _ZN5boost6detail17sp_counted_impl_pINS_6random26lagged_fibonacci_01_engineIdLi48ELj44497ELj21034EEEE19get_untyped_deleterEv
 // Demangled: boost::detail::sp_counted_impl_p<boost::random::lagged_fibonacci_01_engine<double,48,44497u,21034u>>::get_untyped_deleter(void)
 // ============================================================================
-// [pre-B42] template <>
-int boost::detail::sp_counted_impl_p<boost::random::lagged_fibonacci_01_engine<double,48,44497u,21034u>>::get_untyped_deleter()
-{
-  return 0;
-}
+// [Wave 33A] sp_counted_impl_p<lagged_fibonacci_01_engine<...>>::get_untyped_deleter() emitted in BoostSpCountedTypes.cpp.
 
 
 // ============================================================================

@@ -100,22 +100,7 @@ void sub_125F4B0(int *a1);
 int sub_12819D0(int *a1, uint16_t a2, uint16_t a3, uint16_t a4);
 void __noreturn sub_1283F30(int *a1, char *a2);
 
-namespace boost {
-  namespace asio {
-    namespace detail {
-      namespace posix_thread {
-        struct func_base {
-          static void Destroy(func_base *self);
-          static void Destroy_ea1263270(func_base *self);
-        };
-        template <typename T> struct func {
-          static void Destroy(func *self);
-          static void Destroy_ea12631e0(func *self);
-        };
-      }
-    }
-  }
-}
+// [Wave 33B] boost::asio::detail::posix_thread is now defined in boost/BoostCoreAndAsioTypes.h.
 
 // ----------------------------------------------------------------------------
 // Function: boost::throw_exception  (binary VA: 0xcd70b0)
@@ -8684,7 +8669,7 @@ void boost::system::error_code::unspecified_bool_true()
 // Function: boost::asio::error::detail::ssl_category::name  (binary VA: 0x122c330)
 // Original: boost::asio::error::detail::ssl_category::name
 // ----------------------------------------------------------------------------
-const char * boost::asio::error::detail::ssl_category::name()
+const char * boost::asio::error::detail::ssl_category::legacy_name()
 {
   return "asio.ssl";
 }
@@ -11761,10 +11746,7 @@ int boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind
 // Symbol:    _ZN5boost6detail17sp_counted_impl_pINS0_11thread_dataINS_3_bi6bind_tIjNS_4_mfi3mf0IjNS_4asio10io_serviceEEENS3_5list1INS3_5valueIPS8_EEEEEEEEE19get_untyped_deleterEv
 // Demangled: boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<unsigned int,boost::_mfi::mf0<unsigned int,boost::asio::io_service>,boost::_bi::list1<boost::_bi::value<boost::asio::io_service*>>>>>::get_untyped_deleter(void)
 // ============================================================================
-int boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<unsigned int,boost::_mfi::mf0<unsigned int,boost::asio::io_service>,boost::_bi::list1<boost::_bi::value<boost::asio::io_service*>>>>>::get_untyped_deleter()
-{
-  return 0;
-}
+// [Wave 33A] sp_counted_impl_p<thread_data<...value<io_service*>>>::get_untyped_deleter() emitted in BoostSpCountedTypes.cpp.
 
 
 // ============================================================================
@@ -15539,12 +15521,7 @@ void boost::function0<void>::dummy::nonnull()
 // Symbol:    _ZN5boost4asio6detail12posix_thread9func_baseD2Ev
 // Demangled: boost::asio::detail::posix_thread::func_base::~func_base()
 // ============================================================================
-// Alternative name is '_ZN5boost4asio6detail12posix_thread9func_baseD1Ev'
-void boost::asio::detail::posix_thread::func_base::Destroy(
-        boost::asio::detail::posix_thread::func_base *self)
-{
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2092878);
-}
+// [Wave 33B] posix_thread::func_base::~func_base() D1/D2 emitted in BoostCoreAndAsioTypes.cpp.
 
 
 // ============================================================================
@@ -15745,10 +15722,7 @@ int boost::detail::sp_counted_impl_p<std::vector<boost::asio::ip::basic_resolver
 // Symbol:    _ZN5boost6detail17sp_counted_impl_pISt6vectorINS_4asio2ip20basic_resolver_entryINS4_3tcpEEESaIS7_EEE19get_untyped_deleterEv
 // Demangled: boost::detail::sp_counted_impl_p<std::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp>,std::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp>>>>::get_untyped_deleter(void)
 // ============================================================================
-int boost::detail::sp_counted_impl_p<std::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp>>>::get_untyped_deleter()
-{
-  return 0;
-}
+// [Wave 33A] sp_counted_impl_p<vector<basic_resolver_entry<tcp>>>::get_untyped_deleter() emitted in BoostSpCountedTypes.cpp.
 
 
 // ============================================================================
@@ -15816,10 +15790,7 @@ char *boost::detail::sp_counted_impl_pd<chatv2::Connectivity::SimpleSocket::Self
 // Symbol:    _ZN5boost6detail18sp_counted_impl_pdIPvNS_4asio6detail10socket_ops12noop_deleterEE7disposeEv
 // Demangled: boost::detail::sp_counted_impl_pd<void *,boost::asio::detail::socket_ops::noop_deleter>::dispose(void)
 // ============================================================================
-void boost::detail::sp_counted_impl_pd<void *,boost::asio::detail::socket_ops::noop_deleter>::dispose()
-{
-  ;
-}
+// [Wave 33A] sp_counted_impl_pd<void*, noop_deleter>::dispose() emitted in BoostSpCountedTypes.cpp.
 
 
 // ============================================================================
@@ -15921,12 +15892,7 @@ void boost::detail::sp_counted_impl_p<std::vector<boost::asio::ip::basic_resolve
 // Symbol:    _ZN5boost4asio6detail12posix_thread9func_baseD0Ev
 // Demangled: boost::asio::detail::posix_thread::func_base::~func_base()
 // ============================================================================
-void boost::asio::detail::posix_thread::func_base::Destroy_ea1263270(
-        boost::asio::detail::posix_thread::func_base *self)
-{
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2092878);
-  operator delete(self);
-}
+// [Wave 33B] posix_thread::func_base::~func_base() D0 emitted in BoostCoreAndAsioTypes.cpp.
 
 
 // ============================================================================
