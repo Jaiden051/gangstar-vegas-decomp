@@ -280,20 +280,7 @@ void g4r_61b7f0(void);
 }
 extern "C" int g4_noop_ret0();
 
-namespace glitch { namespace scene {
-namespace CRangedBasedLODSelector {
-  void Construct(
-    glitch::scene::CRangedBasedLODSelector::Self *self,
-    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
-    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3);
-}
-namespace CProjectionBasedLODSelector {
-  void Construct(
-    glitch::scene::CProjectionBasedLODSelector::Self *self,
-    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
-    const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3);
-}
-} }
+// [W26-S8] CRangedBasedLODSelector/CProjectionBasedLODSelector::Construct declared in GlitchSceneTypes.h
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7380  (binary VA: 0x5a7380)

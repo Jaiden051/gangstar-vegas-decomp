@@ -1885,8 +1885,7 @@ int g4_std::copy_backward_scene_SMaterialInfo_scen_38caee(int a1, int a2, int a3
 // ----------------------------------------------------------------------------
 // Function: glitch::scene::CRangedBasedLODSelector::computeSQ  (binary VA: 0xec5ca0)
 // ----------------------------------------------------------------------------
-namespace glitch { namespace scene { namespace CRangedBasedLODSelector {
-void computeSQ(glitch::scene::CRangedBasedLODSelector::Self *self)
+void glitch::scene::CRangedBasedLODSelector::computeSQ(glitch::scene::CRangedBasedLODSelector::Self *self)
 {
   reinterpret_cast<void (*)(uint32_t)>(&g4r_ec5ca0)((uint32_t)(uintptr_t)self);
 }
@@ -1894,7 +1893,7 @@ void computeSQ(glitch::scene::CRangedBasedLODSelector::Self *self)
 // ----------------------------------------------------------------------------
 // Function: glitch::scene::CRangedBasedLODSelector::Construct (4-arg, binary VA: 0xec5db0)
 // ----------------------------------------------------------------------------
-void Construct(glitch::scene::CRangedBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4)
+void glitch::scene::CRangedBasedLODSelector::Construct(glitch::scene::CRangedBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4)
 {
   uint8_t *base = reinterpret_cast<uint8_t *>(self);
   using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
@@ -1914,7 +1913,7 @@ void Construct(glitch::scene::CRangedBasedLODSelector::Self *self, const float *
 // ----------------------------------------------------------------------------
 // Function: glitch::scene::CRangedBasedLODSelector::Construct (3-arg, binary VA: 0xec6070)
 // ----------------------------------------------------------------------------
-void Construct(
+void glitch::scene::CRangedBasedLODSelector::Construct(
   glitch::scene::CRangedBasedLODSelector::Self *self,
   const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
   const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3)
@@ -1946,13 +1945,11 @@ void Construct(
   if ( byte_20BAD40 != 0 )
     computeSQ(self);
 }
-} } }
 
-namespace glitch { namespace scene { namespace CProjectionBasedLODSelector {
 // ----------------------------------------------------------------------------
 // Function: glitch::scene::CProjectionBasedLODSelector::Construct (4-arg, binary VA: 0xec5ec0)
 // ----------------------------------------------------------------------------
-void Construct(glitch::scene::CProjectionBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4)
+void glitch::scene::CProjectionBasedLODSelector::Construct(glitch::scene::CProjectionBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4)
 {
   uint8_t *base = reinterpret_cast<uint8_t *>(self);
   using FloatVec = std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>>;
@@ -1970,7 +1967,7 @@ void Construct(glitch::scene::CProjectionBasedLODSelector::Self *self, const flo
 // ----------------------------------------------------------------------------
 // Function: glitch::scene::CProjectionBasedLODSelector::Construct (3-arg, binary VA: 0xec5f80)
 // ----------------------------------------------------------------------------
-void Construct(
+void glitch::scene::CProjectionBasedLODSelector::Construct(
   glitch::scene::CProjectionBasedLODSelector::Self *self,
   const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a2,
   const std::vector<float, glitch::core::SAllocator<float, (glitch::memory::E_MEMORY_HINT)0>> *a3)
@@ -1995,7 +1992,6 @@ void Construct(
   g4_std::vector_float_SAllocator_float_m_63bc30::opAssign((FloatVec *)(base + 0x0c), a2);
   g4_std::vector_float_SAllocator_float_m_63bc30::opAssign((FloatVec *)(base + 0x18), a3);
 }
-} } }
 
 // ----------------------------------------------------------------------------
 // Function: glitch::scene::CRangedBasedLODSelector::setName  (binary VA: 0xf143a0)
@@ -5169,7 +5165,7 @@ int glitch::scene::ISceneNode::getUserPropertyStr()
 // write access to const memory has been detected, the output may be wrong!
 int glitch::scene::ISceneNode::setSceneManager(
         glitch::scene::ISceneNode::Self *self,
-        glitch::scene::CSceneManager::Self *a2)
+        void *a2)
 {
   int v2;
   int result;
@@ -5219,7 +5215,7 @@ LABEL_9:
           i != *((int **)a2 + 9);
           result = (*(int (**)(int, glitch::scene::CSceneManager::Self *, glitch::scene::ISceneNode::Self *))(*(uint32_t *)v6 + 36))(
                      v6,
-                     a2,
+                     reinterpret_cast<glitch::scene::CSceneManager::Self *>(a2),
                      self) )
     {
       v6 = *i++;
@@ -24119,7 +24115,7 @@ if (v25 != nullptr && __sync_fetch_and_add((volatile int32_t *)v25, 0xFFFFFFFF) 
 // Symbol:    _ZN6glitch5scene16ICameraSceneNodeC1EiRKNS_4core8vector3dIfEES6_S6_
 // Demangled: glitch::scene::ICameraSceneNode::ICameraSceneNode(int,glitch::core::vector3d<float> const&,glitch::core::vector3d<float> const&,glitch::core::vector3d<float> const&)
 // ============================================================================
-void (**glitch::scene::ICameraSceneNode::ICameraSceneNode(
+void (**glitch::scene::ICameraSceneNode::ConstructLegacy(
         glitch::IObject::Self *a1,
         int a2,
         float *a3,
@@ -24211,7 +24207,7 @@ g4_m128_lane<float>(v8, 0) = (float)((float)((float)(g4_m128_lane<float>(v8, 0) 
 // Symbol:    _ZN6glitch5scene16ICameraSceneNodeC2EiRKNS_4core8vector3dIfEES6_S6_
 // Demangled: glitch::scene::ICameraSceneNode::ICameraSceneNode(int,glitch::core::vector3d<float> const&,glitch::core::vector3d<float> const&,glitch::core::vector3d<float> const&)
 // ============================================================================
-void (**glitch::scene::ICameraSceneNode::ICameraSceneNode(
+void (**glitch::scene::ICameraSceneNode::ConstructLegacy(
         glitch::IObject::Self *a1,
         int *a2,
         int a3,
@@ -24342,7 +24338,7 @@ int glitch::scene::CCameraSceneNode::Construct(glitch::IObject::Self *a1, int a2
   *((uint32_t *)a1 + 211) = 0;
   v24[1] = 0.0;
   v24[2] = 0.0;
-  glitch::scene::ICameraSceneNode::ICameraSceneNode(a1, (int *)((uint32_t)(uintptr_t)&off_20866C4), a2, a3, v24, v25);
+  glitch::scene::ICameraSceneNode::ConstructLegacy(a1, (int *)((uint32_t)(uintptr_t)&off_20866C4), a2, a3, v24, v25);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2086710);
   *((uint32_t *)a1 + 209) = (uint32_t)(uintptr_t)(&off_20868C4);
   *((uint32_t *)a1 + 210) = ((uint32_t)(uintptr_t)&off_20868E4);
@@ -24613,7 +24609,7 @@ int glitch::scene::CCameraSceneNode::Construct(glitch::IObject::Self *a1, int *a
   v27[1] = 1.0;
   v27[2] = 1.0;
   memset(v26, 0, sizeof(v26));
-  glitch::scene::ICameraSceneNode::ICameraSceneNode(a1, a2 + 1, a3, a4, (float *)v26, v27);
+  glitch::scene::ICameraSceneNode::ConstructLegacy(a1, a2 + 1, a3, a4, (float *)v26, v27);
   v6 = *a2;
   *(uint32_t *)a1 = *a2;
   *(uint32_t *)((char *)a1 + *(uint32_t *)(v6 - 12)) = a2[7];
@@ -25912,9 +25908,7 @@ void glitch::scene::CSceneManagerRootNode::DestroyDeleting(glitch::scene::CScene
   opDelete(self);
 }
 
-namespace glitch { namespace scene { namespace CTerrainSceneNode {
-  volatile int32_t *Construct(int a1, int *a2, int a3, unsigned int a4, int a5, int a6, float *a7, uint32_t *a8, int a9);
-} } }
+// [W26-S8] CTerrainSceneNode::Construct declared in GlitchSceneTypes.h
 
 // ============================================================================
 // Address:   0xf56a60 (size: 2130 bytes)

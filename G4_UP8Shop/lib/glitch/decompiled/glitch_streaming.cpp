@@ -2614,7 +2614,7 @@ uint8_t ** glitch::streaming::CSegmentStreamingModule::removeObjects(int a1, int
 // Demangled: glitch::streaming::CStaticBatchStreamingModule::CStaticBatchStreamingModule(short)
 // ============================================================================
 // Alternative name is '_ZN6glitch9streaming27CStaticBatchStreamingModuleC2Es'
-void (**glitch::streaming::CStaticBatchStreamingModule::CStaticBatchStreamingModule(
+void (**glitch::streaming::CStaticBatchStreamingModule::ConstructLegacy(
         glitch::streaming::CStaticBatchStreamingModule::Self *self,
         int16_t a2))(glitch::streaming::CStaticBatchStreamingModule::Self * self)
 {

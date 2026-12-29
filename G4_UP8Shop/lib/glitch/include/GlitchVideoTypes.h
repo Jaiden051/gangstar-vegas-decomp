@@ -19,13 +19,20 @@ namespace glitch { namespace IDevice { struct Self; } }
 #else
 namespace glitch { namespace io { namespace IAttributes { struct Self; } namespace IWriteFile { struct Self; } } }
 #endif
+#if __has_include("GlitchSceneTypes.h")
+#define G4_GLITCH_SCENE_PART0_ONLY 1
+#include "GlitchSceneTypes.h"
+#undef G4_GLITCH_SCENE_PART0_ONLY
+#endif
 namespace glitch {
 namespace core { struct Self; namespace detail { namespace SSharedStringHeapEntry { namespace SData { struct Self; } } } }
 namespace scene {
+#if !__has_include("GlitchSceneTypes.h")
   namespace CAppendMeshBuffer { struct Self; }
   namespace IEndOfBatchCallback { struct Self; }
   namespace ISegmentCompileCallback { struct Self; }
   namespace IStartOfBatchCallback { struct Self; }
+#endif
   namespace SDrawInfo { struct Self; }
 }
 namespace video {

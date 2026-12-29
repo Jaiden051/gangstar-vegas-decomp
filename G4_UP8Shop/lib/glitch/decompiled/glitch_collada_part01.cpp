@@ -69,14 +69,7 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   uint32_t * constructGeometry(uint32_t *a1, int a2, int a3, int a4);
   glitch::collada::CColladaDatabase::Self *constructGeometry(glitch::collada::CColladaDatabase::Self *self, glitch::video::IVideoDriver::Self *a2, const char *a3, char *a4);
 } } }
-namespace glitch { namespace scene {
-namespace CRangedBasedLODSelector {
-  void Construct(glitch::scene::CRangedBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4);
-}
-namespace CProjectionBasedLODSelector {
-  void Construct(glitch::scene::CProjectionBasedLODSelector::Self *self, const float *a2, const float *a3, unsigned int a4);
-}
-} }
+// [W26-S8] CRangedBasedLODSelector/CProjectionBasedLODSelector::Construct declared in GlitchSceneTypes.h
 
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::CParametricController1DBase::getClipWeights  (binary VA: 0xcfb380)

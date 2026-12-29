@@ -14,10 +14,12 @@ namespace glitch {
 namespace collada {
 namespace CMeshSceneNode { struct Self; }
 } // namespace collada
+#if !__has_include("GlitchSceneTypes.h")
 namespace scene {
 namespace CSceneManager { struct Self; }
 namespace ISceneNode { struct Self; }
 } // namespace scene
+#endif
 } // namespace glitch
 
 // Minimal ODR-clean Boost bind/mf1 definitions matching DecompForwardDecls.h:428-441.

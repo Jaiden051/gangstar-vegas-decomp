@@ -20510,7 +20510,7 @@ volatile int32_t *glitch::collada::CTimelineControllerClone::ConstructLegacy(
   volatile int32_t *result;
   bool v5;
 
-  glitch::scene::ITimelineController::ITimelineController(a1);
+  glitch::scene::ITimelineController::ConstructLegacy(a1);
   v3 = *a2;
   *(uint32_t *)a1 = *a2;
   *(uint32_t *)((char *)a1 + *(uint32_t *)(v3 - 12)) = a2[5];
@@ -20536,7 +20536,7 @@ volatile int32_t *glitch::collada::CTimelineControllerClone::ConstructLegacy(
 
   *((uint32_t *)a1 + 7) = (uint32_t)(uintptr_t)(&off_20483C0);
   *((uint32_t *)a1 + 8) = 0;
-  glitch::scene::ITimelineController::ITimelineController(a1);
+  glitch::scene::ITimelineController::ConstructLegacy(a1);
   *((uint32_t *)a1 + 7) = ((uint32_t)(uintptr_t)&off_20717A0);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_207172C);
   result = *a2;

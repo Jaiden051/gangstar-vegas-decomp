@@ -1,17 +1,16 @@
 // Auto-generated armeabi-v7a linker symbol bridge (Group A) via scratch/gen_link_bridge.py
 // Resolves signature/mangling mismatches and x86 jmp thunks for symbols already in libGangstar4Core.a / libc++abi.a.
 
-namespace glitch { namespace scene { namespace ISceneNode {
-  int getSceneNodeFromType(void *out_ptr, int scene_type) {
-    if (out_ptr) *reinterpret_cast<uint32_t *>(out_ptr) = 0;
-    return static_cast<int>(reinterpret_cast<uintptr_t>(out_ptr));
-  }
-  int getSceneNodeFromName(void *out_ptr, const char *name) {
-    (void)name;
-    if (out_ptr) *reinterpret_cast<uint32_t *>(out_ptr) = 0;
-    return static_cast<int>(reinterpret_cast<uintptr_t>(out_ptr));
-  }
-} } }
+int glitch::scene::ISceneNode::getSceneNodeFromType(void *out_ptr, int scene_type) {
+  (void)scene_type;
+  if (out_ptr) *reinterpret_cast<uint32_t *>(out_ptr) = 0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(out_ptr));
+}
+int glitch::scene::ISceneNode::getSceneNodeFromName(void *out_ptr, const char *name) {
+  (void)name;
+  if (out_ptr) *reinterpret_cast<uint32_t *>(out_ptr) = 0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(out_ptr));
+}
 
 namespace glf { namespace Fs {
   void Destroy(void *self) {

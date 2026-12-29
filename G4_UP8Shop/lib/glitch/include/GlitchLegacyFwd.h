@@ -13,20 +13,8 @@ namespace glitch { namespace core { namespace detail { namespace SSharedStringHe
 namespace glitch { namespace core { namespace quaternion { struct Self; } } }
 // [Wave 26 W26-S4] glitch::io::IAttributes recovered in GlitchIoTypes.h
 // [Wave 26 W26-S4] glitch::io::IWriteFile recovered in GlitchIoTypes.h
-namespace glitch { namespace scene { namespace CAppendMeshBuffer { struct Self; } } }
-namespace glitch { namespace scene { namespace CCameraSceneNode { struct Self; } } }
-namespace glitch { namespace scene { namespace CLightSceneNode { struct Self; } } }
-namespace glitch { namespace scene { struct CMeshBuffer; } }
 namespace glitch { namespace scene { namespace CPVSDatabaseManager { struct Self; } } }
-namespace glitch { namespace scene { namespace CSceneManager { struct Self; } } }
-namespace glitch { namespace scene { namespace IEndOfBatchCallback { struct Self; } } }
-namespace glitch { namespace scene { namespace ISceneNode { struct Self; } } }
-namespace glitch { namespace scene { namespace ISceneNodeAnimator { struct Self; } } }
-namespace glitch { namespace scene { namespace ISegmentCompileCallback { struct Self; } } }
-namespace glitch { namespace scene { namespace IStartOfBatchCallback { struct Self; } } }
-namespace glitch { namespace scene { namespace ITimelineController { struct Self; } } }
 namespace glitch { namespace scene { namespace SDrawInfo { struct Self; } } }
-namespace glitch { namespace streaming { namespace CModifierStreamingModule { struct SObject; } } }
 namespace glitch { namespace video { namespace CLight { struct Self; } } }
 namespace glitch { namespace video { namespace CMaterial { struct Self; } } }
 namespace glitch { namespace video { namespace CMaterialRenderer { struct Self; } } }
@@ -44,9 +32,16 @@ namespace glitch { namespace video { namespace SVertexStream { struct Self; } } 
 namespace glitch { namespace video { struct Self; } }
 namespace glitch { namespace video { namespace detail { namespace globalmaterialparametermanager { namespace SPropeties { struct Self; } } } } }
 
+#define G4_GLITCH_SCENE_PART0_ONLY 1
+#include "GlitchSceneTypes.h"
+#undef G4_GLITCH_SCENE_PART0_ONLY
 #include "GlitchCoreTypes.h"
 #include "GlitchIoTypes.h"
 #include "GlitchVideoTypes.h"
 #include "GlitchColladaPsTypes.h"
+#define G4_GLITCH_SCENE_FWD_ONLY 1
+#include "GlitchSceneTypes.h"
+#undef G4_GLITCH_SCENE_FWD_ONLY
 #include "Game/Rendering/GlitchSceneInterfaces.h"
 #include "GlitchColladaFactoryDecl.h"
+#include "GlitchStreamingTypes.h"

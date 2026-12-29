@@ -10132,7 +10132,7 @@ glitch::collada::CTimelineController::Self *glitch::collada::CTimelineController
 {
   int v2;
 
-  glitch::scene::ITimelineController::ITimelineController(self);
+  glitch::scene::ITimelineController::ConstructLegacy(self);
   v2 = *a2;
   *(uint32_t *)self = *a2;
   *(uint32_t *)((char *)self + *(uint32_t *)(v2 - 12)) = a2[5];
@@ -10161,7 +10161,7 @@ glitch::collada::CTimelineController::Self *glitch::collada::CTimelineController
 {
   *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(&off_20483C0);
   *((uint32_t *)self + 17) = 0;
-  glitch::scene::ITimelineController::ITimelineController(self);
+  glitch::scene::ITimelineController::ConstructLegacy(self);
   *((uint8_t *)self + 25) = 1;
   *((uint8_t *)self + 26) = 0;
   *((uint32_t *)self + 9) = 1065353216;

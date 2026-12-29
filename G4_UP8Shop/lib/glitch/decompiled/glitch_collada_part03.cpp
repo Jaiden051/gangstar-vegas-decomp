@@ -11583,8 +11583,7 @@ void (**glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(
 // Function: glitch::scene::ISceneNodeAnimator::setTimelineCtrl  (binary VA: 0xea5c20)
 // Original: glitch::scene::ISceneNodeAnimator::setTimelineCtrl
 // ----------------------------------------------------------------------------
-namespace glitch { namespace scene { namespace ISceneNodeAnimator {
-int setTimelineCtrl(uint32_t *a1, uint32_t **a2)
+int glitch::scene::ISceneNodeAnimator::setTimelineCtrl(uint32_t *a1, uint32_t **a2)
 {
   uint32_t *esi = *a2;
   if ( esi != nullptr )
@@ -11595,7 +11594,6 @@ int setTimelineCtrl(uint32_t *a1, uint32_t **a2)
     sub_5459C0((volatile int32_t *)((char *)old + *(int32_t *)(*old - 12)));
   return 0;
 }
-} } }
 
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::CSceneNodeAnimatorSynchronizedBlender::Construct  (binary VA: 0xd619e0)
