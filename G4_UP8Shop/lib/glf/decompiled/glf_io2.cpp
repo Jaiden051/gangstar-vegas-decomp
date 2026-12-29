@@ -70,7 +70,7 @@ int glf::io2::Device::ReadASync(glf::io2::Device::Self *self, void *a2, int64_t 
          a2,
          a3,
          HIDWORD(a3));
-  ((void (*)(glf::io2::Device::Self *, uint32_t, uint32_t, uint32_t, void *))a4)(self, v5, HIDWORD(v5), 0, a5);
+  a4(self, v5, 0, a5);
   return 0;
 }
 
@@ -87,7 +87,7 @@ int glf::io2::Device::WriteASync(glf::io2::Device::Self *self, const void *a2, i
          a2,
          a3,
          HIDWORD(a3));
-  ((void (*)(glf::io2::Device::Self *, uint32_t, uint32_t, uint32_t, void *))a4)(self, v5, HIDWORD(v5), 0, a5);
+  a4(self, v5, 0, a5);
   return 0;
 }
 
@@ -97,7 +97,7 @@ int glf::io2::Device::WriteASync(glf::io2::Device::Self *self, const void *a2, i
 // ----------------------------------------------------------------------------
 int glf::io2::Device::ReadASyncWithOffset(glf::io2::Device::Self *self, void *a2, int64_t a3, int64_t a4, void (*a5)(glf::io2::Device::Self *, int64_t, int, void *), void *a6)
 {
-  return G4_VCALL<int>(self, 48, a2, a3, HIDWORD(a3), a5, a6);
+  return G4_VCALL<int>(self, 48, a2, a3, a5, a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -106,7 +106,7 @@ int glf::io2::Device::ReadASyncWithOffset(glf::io2::Device::Self *self, void *a2
 // ----------------------------------------------------------------------------
 int glf::io2::Device::WriteASyncWithOffset(glf::io2::Device::Self *self, const void *a2, int64_t a3, int64_t a4, void (*a5)(glf::io2::Device::Self *, int64_t, int, void *), void *a6)
 {
-  return G4_VCALL<int>(self, 52, a2, a3, HIDWORD(a3), a5, a6);
+  return G4_VCALL<int>(self, 52, a2, a3, a5, a6);
 }
 
 // ----------------------------------------------------------------------------

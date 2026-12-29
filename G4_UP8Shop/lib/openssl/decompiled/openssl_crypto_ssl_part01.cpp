@@ -3174,14 +3174,14 @@ int ssl3_renegotiate_check(int a1)
 // Function: ssl3_read  (binary VA: 0x12eb850)
 // Original: ssl3_read
 // ----------------------------------------------------------------------------
-int ssl3_read(int a1, int a2, uint32_t *a3, int a4, int a5)
+int ssl3_read(uint32_t *a3, int a4, int a5)
 {
   int v5;
   int result;
   int v7;
   int v8;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   v5 = a3[22];
   if ( *(uint32_t *)(v5 + 404) != 0 )
   {
@@ -3209,14 +3209,14 @@ int ssl3_read(int a1, int a2, uint32_t *a3, int a4, int a5)
 // Function: ssl3_write  (binary VA: 0x12eb930)
 // Original: ssl3_write
 // ----------------------------------------------------------------------------
-int ssl3_write(int a1, int a2, uint32_t *a3, int a4, int a5)
+int ssl3_write(uint32_t *a3, int a4, int a5)
 {
   int v5;
   int v6;
   int result;
   int v8;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   v5 = a3[22];
   if ( *(uint32_t *)(v5 + 404) != 0 )
   {
@@ -3254,14 +3254,14 @@ int ssl3_write(int a1, int a2, uint32_t *a3, int a4, int a5)
 // Function: ssl3_peek  (binary VA: 0x12eba40)
 // Original: ssl3_peek
 // ----------------------------------------------------------------------------
-int ssl3_peek(int a1, int a2, uint32_t *a3, int a4, int a5)
+int ssl3_peek(uint32_t *a3, int a4, int a5)
 {
   int v5;
   int result;
   int v7;
   int v8;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   v5 = a3[22];
   if ( *(uint32_t *)(v5 + 404) != 0 )
   {

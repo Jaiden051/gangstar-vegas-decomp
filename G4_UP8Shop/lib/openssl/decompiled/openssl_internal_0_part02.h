@@ -232,9 +232,9 @@
 // [0x1993470] (196 bytes) sub_1993470
 // int sub_1993470(uint32_t *a1, int a2, int a3, int *a4);
 // [0x1993640] (158 bytes) sub_1993640
-// ssize_t sub_1993640(int a1, int a2, int a3, void *buf, size_t nbytes);
+// ssize_t sub_1993640(int a3, void *buf, size_t nbytes);
 // [0x19936e0] (142 bytes) sub_19936E0
-// ssize_t sub_19936E0(int a1, int a2, int a3, void *buf, size_t n);
+// ssize_t sub_19936E0(int a3, void *buf, size_t n);
 // [0x1993770] (68 bytes) sub_1993770
 // ssize_t sub_1993770(int a1, char *s);
 // [0x1993cd0] (446 bytes) sub_1993CD0

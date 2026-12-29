@@ -2092,7 +2092,7 @@ extern char g4sym_1991460[] __asm__("_Z20BIO_get_retry_reasoni");
 extern char g4sym_1992640[] __asm__("_Z11sub_1992640i");
 extern char g4sym_1992bc0[] __asm__("_Z10BIO_s_filev");
 extern char g4sym_19935c0[] __asm__("_Z24BIO_sock_non_fatal_errori");
-extern char g4sym_19936e0[] __asm__("_Z11sub_19936E0iiiPvj");
+extern char g4sym_19936e0[] __asm__("_Z11sub_19936E0iPvj");
 extern char g4sym_1993840[] __asm__("_Z10BN_CTX_newv");
 extern char g4sym_1993990[] __asm__("_Z12BN_CTX_starti");
 extern char g4sym_1993ae0[] __asm__("_Z10BN_CTX_endPj");
@@ -9452,7 +9452,7 @@ extern char g4rx_1985150[] __asm__("g4r_1985150");
 #define G4C_1992640 ((char (*)(int32_t))((void *)g4sym_1992640))
 #define G4C_1992bc0 ((void * (*)(void))((void *)g4sym_1992bc0))
 #define G4C_19935c0 ((int32_t (*)(int32_t))((void *)g4sym_19935c0))
-#define G4C_19936e0 ((int32_t (*)(int32_t, int32_t, int32_t, void *, uint32_t))((void *)g4sym_19936e0))
+#define G4C_19936e0 ((int32_t (*)(int32_t, void *, uint32_t))((void *)g4sym_19936e0))
 #define G4C_1993840 ((uint32_t * (*)(void))((void *)g4sym_1993840))
 extern char g4rx_1993900[] __asm__("g4r_1993900");
 #define G4C_1993900 ((int32_t (*)())((void *)g4rx_1993900))
@@ -616403,7 +616403,7 @@ int32_t g4r_1993770(int32_t g4p_a1, char * g4p_s)
   a1 = g4p_a1;
   s = g4p_s;
   v5 = G4C_4bc75c(s);
-  return G4C_19936e0(v3, v2, a1, s, v5);
+  return G4C_19936e0(a1, s, v5);
 }
 #undef a1
 #undef s

@@ -2772,7 +2772,7 @@ extern "C" {
   void g4_relfn_11997(void) __asm__("_ZN21hkpShapeDisplayViewer7isShapeEPNS_4SelfEPN9hkpEntity4SelfE");
   void g4_relfn_11998(void) __asm__("_ZN21hkpSimpleShapePhantom15getPenetrationsEPjiPi");
   void g4_relfn_11999(void) __asm__("_ZN21hkpSimpleShapePhantom16getClosestPointsEPjiPi");
-  void g4_relfn_12(void) __asm__("_Z10ssl23_peekiiiii");
+  void g4_relfn_12(void) __asm__("_Z10ssl23_peekiii");
   void g4_relfn_120(void) __asm__("_Z10sub_541860v");
   void g4_relfn_1200(void) __asm__("_Z10sub_6755A0Pv");
   void g4_relfn_12000(void) __asm__("_ZN21hkpSimpleShapePhantom17Destroy_ea1772920EPNS_4SelfE");
@@ -3888,7 +3888,7 @@ extern "C" {
   void g4_relfn_12997(void) __asm__("_ZN27hkUuidPseudoRandomGenerator17Destroy_ea15622b0EPNS_4SelfE");
   void g4_relfn_12998(void) __asm__("_ZN27hkUuidPseudoRandomGenerator7DestroyEPNS_4SelfE");
   void g4_relfn_12999(void) __asm__("_ZN27hkpActiveContactPointViewer10getIslandsEPNS_4SelfEPN8hkpWorld4SelfE");
-  void g4_relfn_13(void) __asm__("_Z10ssl23_readiiiii");
+  void g4_relfn_13(void) __asm__("_Z10ssl23_readiii");
   void g4_relfn_130(void) __asm__("_Z10sub_541960Pjii");
   void g4_relfn_1300(void) __asm__("_Z10sub_6827C0Pj");
   void g4_relfn_13000(void) __asm__("_ZN27hkpActiveContactPointViewer13getProcessTagEv");
@@ -8470,7 +8470,7 @@ extern "C" {
   void g4_relfn_16997(void) __asm__("_ZN6glitch7collada15animation_track41CVirtualEx_collada_animation_track_0709e316getKeyBasedValueEPNS1_10CVirtualExINS1_13CApplyValueExIfNS1_6CMixinIfLy1ENS1_17SMaterialSetParamINS1_15SAnimationTypesIffEEEELxn1EfEEEEEEPKNS0_18SAnimationAccessorEiPj");
   void g4_relfn_16998(void) __asm__("_ZN6glitch7collada15animation_track41CVirtualEx_collada_animation_track_0709e317applyBlendedValueEPNS1_10CVirtualExINS1_13CApplyValueExIfNS1_6CMixinIfLy1ENS1_17SMaterialSetParamINS1_15SAnimationTypesIffEEEELxn1EfEEEEEEPNS1_8CBlenderIfLy1ENS1_18SUseDefaultBlenderEEEPfPKfPvPNS1_15CApplicatorInfo4SelfE");
   void g4_relfn_16999(void) __asm__("_ZN6glitch7collada15animation_track41CVirtualEx_collada_animation_track_0709e318applyKeyBasedValueEPNS1_10CVirtualExINS1_13CApplyValueExIfNS1_6CMixinIfLy1ENS1_17SMaterialSetParamINS1_15SAnimationTypesIffEEEELxn1EfEEEEEEPKNS0_18SAnimationAccessorEiPvPNS1_15CApplicatorInfo4SelfE");
-  void g4_relfn_17(void) __asm__("_Z10ssl3_writeiiPjii");
+  void g4_relfn_17(void) __asm__("_Z10ssl3_writePjii");
   void g4_relfn_170(void) __asm__("_Z10sub_542140PN6glitch7collada15CColladaFactory4SelfE");
   void g4_relfn_1700(void) __asm__("_Z10sub_6B10D0v");
   void g4_relfn_17000(void) __asm__("_ZN6glitch7collada15animation_track41CVirtualEx_collada_animation_track_0709e37DestroyEPNS1_10CVirtualExINS1_13CApplyValueExIfNS1_6CMixinIfLy1ENS1_17SMaterialSetParamINS1_15SAnimationTypesIffEEEELxn1EfEEEEEE");
@@ -18332,7 +18332,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_765(void) __asm__("_Z10sub_5E9D60Pc");
   void g4_relfn_7650(void) __asm__("_Z11mpc_canseekv");
   void g4_relfn_7651(void) __asm__("_Z11mpc_getsizei");
-  void g4_relfn_7652(void) __asm__("_Z11ssl23_writeiiiii");
+  void g4_relfn_7652(void) __asm__("_Z11ssl23_writeiii");
   void g4_relfn_7653(void) __asm__("_Z11ssl2_acceptPi");
   void g4_relfn_7654(void) __asm__("_Z11sub_1008650v");
   void g4_relfn_7655(void) __asm__("_Z11sub_100D600v");
@@ -19926,8 +19926,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9083(void) __asm__("_Z11sub_19933C0Pj");
   void g4_relfn_9084(void) __asm__("_Z11sub_19933F0Pj");
   void g4_relfn_9085(void) __asm__("_Z11sub_1993470PjiiPi");
-  void g4_relfn_9086(void) __asm__("_Z11sub_1993640iiiPvj");
-  void g4_relfn_9087(void) __asm__("_Z11sub_19936E0iiiPvj");
+  void g4_relfn_9086(void) __asm__("_Z11sub_1993640iPvj");
+  void g4_relfn_9087(void) __asm__("_Z11sub_19936E0iPvj");
   void g4_relfn_9088(void) __asm__("_Z11sub_1993770iPc");
   void g4_relfn_9089(void) __asm__("_Z11sub_1995370iii");
   void g4_relfn_909(void) __asm__("_Z10sub_61ECD0Pj");
@@ -20836,8 +20836,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9902(void) __asm__("_Z9ssl2_readjPvj");
   void g4_relfn_9903(void) __asm__("_Z9ssl3_ctrliiiPc");
   void g4_relfn_9904(void) __asm__("_Z9ssl3_freei");
-  void g4_relfn_9905(void) __asm__("_Z9ssl3_peekiiPjii");
-  void g4_relfn_9906(void) __asm__("_Z9ssl3_readiiPjii");
+  void g4_relfn_9905(void) __asm__("_Z9ssl3_peekPjii");
+  void g4_relfn_9906(void) __asm__("_Z9ssl3_readPjii");
   void g4_relfn_9907(void) __asm__("_Z9tls1_freei");
   void g4_relfn_9908(void) __asm__("_ZN10ActorTimer7DestroyEPN7grapher9ActorBase4SelfE");
   void g4_relfn_9909(void) __asm__("_ZN10glwebtools10UrlRequest17Destroy_ea13f2af0EPNS0_4SelfE");
@@ -53875,8 +53875,9 @@ __attribute__((visibility("default"))) JNIEXPORT jint JNICALL Java_com_gameloft_
   return static_cast<jint>(g4_cpp_Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_setConst(static_cast<int>(reinterpret_cast<intptr_t>(env)), static_cast<int>(reinterpret_cast<intptr_t>(clazz)), static_cast<int>(p0), static_cast<int>(p1)));
 }
 
-__attribute__((visibility("default"))) JNIEXPORT jint JNICALL Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_setLongConst(JNIEnv *env, jclass clazz, jint p0, jint p1, jint p2) {
-  return static_cast<jint>(g4_cpp_Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_setLongConst(static_cast<int>(reinterpret_cast<intptr_t>(env)), static_cast<int>(reinterpret_cast<intptr_t>(clazz)), static_cast<int>(p0), static_cast<int>(p1), static_cast<int>(p2)));
+__attribute__((visibility("default"))) JNIEXPORT jint JNICALL Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_setLongConst(JNIEnv *env, jclass clazz, jint p0, jlong p1) {
+  uint64_t u = static_cast<uint64_t>(p1);
+  return static_cast<jint>(g4_cpp_Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_setLongConst(static_cast<int>(reinterpret_cast<intptr_t>(env)), static_cast<int>(reinterpret_cast<intptr_t>(clazz)), static_cast<int>(p0), static_cast<int>(u & 0xffffffffu), static_cast<int>(u >> 32)));
 }
 
 __attribute__((visibility("default"))) JNIEXPORT jint JNICALL Java_com_gameloft_android_GAND_GloftGGSS_installer_GDRMPolicy_setTime(JNIEnv *env, jclass clazz, jlong p0) {

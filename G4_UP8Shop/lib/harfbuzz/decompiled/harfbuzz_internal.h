@@ -732,11 +732,11 @@
 // [0x1303de0] (39 bytes) ssl23_put_cipher_by_char
 // int ssl23_put_cipher_by_char(int a1, uint8_t *a2);
 // [0x1303e10] (181 bytes) ssl23_read
-// int ssl23_read(int a1, int a2, int a3, int a4, int a5);
+// int ssl23_read(int a3, int a4, int a5);
 // [0x1303ed0] (181 bytes) ssl23_peek
-// int ssl23_peek(int a1, int a2, int a3, int a4, int a5);
+// int ssl23_peek(int a3, int a4, int a5);
 // [0x1303f90] (181 bytes) ssl23_write
-// int ssl23_write(int a1, int a2, int a3, int a4, int a5);
+// int ssl23_write(int a3, int a4, int a5);
 // [0x1304050] (132 bytes) ssl23_write_bytes
 // int ssl23_write_bytes(uint32_t *a1);
 // [0x13040e0] (102 bytes) ssl23_read_bytes

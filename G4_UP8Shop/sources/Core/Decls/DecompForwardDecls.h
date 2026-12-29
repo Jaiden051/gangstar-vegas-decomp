@@ -71128,9 +71128,9 @@ int ssl3_get_req_cert_type(int *a1, uint8_t *a2);
 int ssl3_shutdown(uint32_t *a1);
 char ssl3_renegotiate(int a1);
 int ssl3_renegotiate_check(int a1);
-int ssl3_read(int a1, int a2, uint32_t *a3, int a4, int a5);
-int ssl3_write(int a1, int a2, uint32_t *a3, int a4, int a5);
-int ssl3_peek(int a1, int a2, uint32_t *a3, int a4, int a5);
+int ssl3_read(uint32_t *a3, int a4, int a5);
+int ssl3_write(uint32_t *a3, int a4, int a5);
+int ssl3_peek(uint32_t *a3, int a4, int a5);
 int ssl3_read_n(int a1, int a2, int a3, int a4);
 int ssl3_do_uncompress(int a1);
 int ssl3_do_compress(int a1);
@@ -73943,8 +73943,8 @@ size_t sub_19932A0(int a1, char *s);
 int sub_19933C0(uint32_t *a1);
 char sub_19933F0(uint32_t *a1);
 int sub_1993470(uint32_t *a1, int a2, int a3, int *a4);
-ssize_t sub_1993640(int a1, int a2, int a3, void *buf, size_t nbytes);
-ssize_t sub_19936E0(int a1, int a2, int a3, void *buf, size_t n);
+ssize_t sub_1993640(int a3, void *buf, size_t nbytes);
+ssize_t sub_19936E0(int a3, void *buf, size_t n);
 ssize_t sub_1993770(int a1, char *s);
 uint8_t * sub_1993CD0(int a1, int a2);
 int bn_expand2(int a1, int a2);
@@ -94566,7 +94566,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int CMS_stream(A1 a1, A2 a2) { return ::CMS_stream(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int CONF_add_string(A1 a1, A2 a2, A3 a3) { return ::CONF_add_string(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline int CRYPTO_THREADID_cmp(A1 a1, A2 a2) { return ::CRYPTO_THREADID_cmp(g4_arg_cast<void *>(a1), g4_arg_cast<void *>(a2)); }
-template <typename A1> inline uint32_t * CRYPTO_THREADID_current(A1 a1) { return ::CRYPTO_THREADID_current(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int CRYPTO_add_lock(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::CRYPTO_add_lock(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, void (*)(uint32_t *, uint32_t *, int)>::value)), int>::type = 0> inline int CRYPTO_cfb128_1_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::CRYPTO_cfb128_1_encrypt(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<void (*)(uint32_t *, uint32_t *, int)>(a8)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, void (*)(uint32_t *, uint32_t *, int)>::value)), int>::type = 0> inline int CRYPTO_cfb128_8_encrypt(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::CRYPTO_cfb128_8_encrypt(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<void (*)(uint32_t *, uint32_t *, int)>(a8)); }
@@ -94713,7 +94712,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int NCONF_get_number_e(A1 a1, A2 a2, A3 a3, A4 a4) { return ::NCONF_get_number_e(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int OBJ_find_sigid_algs(A1 a1, A2 a2, A3 a3) { return ::OBJ_find_sigid_algs(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int OBJ_find_sigid_by_algs(A1 a1, A2 a2, A3 a3) { return ::OBJ_find_sigid_by_algs(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-template <typename A1> inline int OPENSSL_DIR_end(A1 a1) { return ::OPENSSL_DIR_end(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<DIR ***>(0)); }
 template <typename A1, typename A2> inline int OPENSSL_DIR_read(A1 a1, A2 a2) { return ::OPENSSL_DIR_read(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<void **>(0), g4_arg_cast<char *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, char *>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline uint8_t * OPENSSL_asc2uni(A1 a1, A2 a2, A3 a3, A4 a4) { return ::OPENSSL_asc2uni(g4_arg_cast<char *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int *>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int OPENSSL_gmtime_adj(A1 a1, A2 a2, A3 a3) { return ::OPENSSL_gmtime_adj(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }

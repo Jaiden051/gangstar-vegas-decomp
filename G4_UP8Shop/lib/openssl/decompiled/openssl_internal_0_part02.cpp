@@ -5640,14 +5640,14 @@ int sub_1993470(uint32_t *a1, int a2, int a3, int *a4)
 // Function: sub_1993640  (binary VA: 0x1993640)
 // Original: sub_1993640
 // ----------------------------------------------------------------------------
-ssize_t sub_1993640(int a1, int a2, int a3, void *buf, size_t nbytes)
+ssize_t sub_1993640(int a3, void *buf, size_t nbytes)
 {
   ssize_t v5;
 
   v5 = 0;
   if ( buf != nullptr )
   {
-    *(uint32_t *)__errno(a1, a2) = 0;
+    *(uint32_t *)__errno() = 0;
     v5 = read(*(uint32_t *)(a3 + 28), buf, nbytes);
     BIO_clear_flags(a3, 15);
     if ( v5 <= 0 && BIO_sock_should_retry(v5) != 0 )
@@ -5660,11 +5660,11 @@ ssize_t sub_1993640(int a1, int a2, int a3, void *buf, size_t nbytes)
 // Function: sub_19936E0  (binary VA: 0x19936e0)
 // Original: sub_19936E0
 // ----------------------------------------------------------------------------
-ssize_t sub_19936E0(int a1, int a2, int a3, void *buf, size_t n)
+ssize_t sub_19936E0(int a3, void *buf, size_t n)
 {
   ssize_t v5;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   v5 = write(*(uint32_t *)(a3 + 28), buf, n);
   BIO_clear_flags(a3, 15);
   if ( v5 <= 0 && BIO_sock_should_retry(v5) != 0 )

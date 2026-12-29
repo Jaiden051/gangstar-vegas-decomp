@@ -96,11 +96,11 @@
 // [0x12eb7b0] (147 bytes) ssl3_renegotiate_check
 // int ssl3_renegotiate_check(int a1);
 // [0x12eb850] (220 bytes) ssl3_read
-// int ssl3_read(int a1, int a2, uint32_t *a3, int a4, int a5);
+// int ssl3_read(uint32_t *a3, int a4, int a5);
 // [0x12eb930] (270 bytes) ssl3_write
-// int ssl3_write(int a1, int a2, uint32_t *a3, int a4, int a5);
+// int ssl3_write(uint32_t *a3, int a4, int a5);
 // [0x12eba40] (220 bytes) ssl3_peek
-// int ssl3_peek(int a1, int a2, uint32_t *a3, int a4, int a5);
+// int ssl3_peek(uint32_t *a3, int a4, int a5);
 // [0x12ebb70] (901 bytes) ssl3_read_n
 // int ssl3_read_n(int a1, int a2, int a3, int a4);
 // [0x12ebf00] (111 bytes) ssl3_do_uncompress

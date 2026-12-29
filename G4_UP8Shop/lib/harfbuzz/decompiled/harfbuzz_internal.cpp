@@ -37836,11 +37836,11 @@ int ssl23_put_cipher_by_char(int a1, uint8_t *a2)
 // Symbol:    ssl23_read
 // Demangled: ssl23_read
 // ============================================================================
-int ssl23_read(int a1, int a2, int a3, int a4, int a5)
+int ssl23_read(int a3, int a4, int a5)
 {
   int result;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   if ( (SSL_state(a3) & 0x3000) == 0 || *(uint32_t *)(a3 + 28) != 0 )
   {
     ssl_undefined_function();
@@ -37871,11 +37871,11 @@ int ssl23_read(int a1, int a2, int a3, int a4, int a5)
 // Symbol:    ssl23_peek
 // Demangled: ssl23_peek
 // ============================================================================
-int ssl23_peek(int a1, int a2, int a3, int a4, int a5)
+int ssl23_peek(int a3, int a4, int a5)
 {
   int result;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   if ( (SSL_state(a3) & 0x3000) == 0 || *(uint32_t *)(a3 + 28) != 0 )
   {
     ssl_undefined_function();
@@ -37906,11 +37906,11 @@ int ssl23_peek(int a1, int a2, int a3, int a4, int a5)
 // Symbol:    ssl23_write
 // Demangled: ssl23_write
 // ============================================================================
-int ssl23_write(int a1, int a2, int a3, int a4, int a5)
+int ssl23_write(int a3, int a4, int a5)
 {
   int result;
 
-  *(uint32_t *)__errno(a1, a2) = 0;
+  *(uint32_t *)__errno() = 0;
   if ( (SSL_state(a3) & 0x3000) == 0 || *(uint32_t *)(a3 + 28) != 0 )
   {
     ssl_undefined_function();

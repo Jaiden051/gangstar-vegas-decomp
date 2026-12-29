@@ -4638,7 +4638,7 @@ g4_m128_raw(v5) = *(unsigned int *)a2;
       do
       {
         v11 = *(uint32_t *)(*(uint32_t *)(a1 + 80) + 4 * v10++);
-        result = G4_VCALL<int>(v11, 32, v12, a3, HIDWORD(a3));
+        result = G4_VCALL<int>(v11, 32, v12, a3);
       }
       while ( v10 < (int32_t)*(uint32_t *)(a1 + 84) );
     }
