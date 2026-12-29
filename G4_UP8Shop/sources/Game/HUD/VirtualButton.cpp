@@ -1,0 +1,75 @@
+#include "Core/Utils/DecompTypes.h"
+#include "Game/HUD/VirtualButton.h"
+
+namespace {
+
+void postVirtualButtonEvent(uint32_t eventAction, int32_t buttonType, int32_t durationMs, int32_t extraParam)
+{
+    uint32_t ev[8];
+    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B640)); // G4_PTR32
+    ev[1] = 13u;
+    ev[2] = eventAction;
+    ev[3] = static_cast<uint32_t>(buttonType);
+    ev[4] = static_cast<uint32_t>(durationMs);
+    ev[5] = static_cast<uint32_t>(extraParam);
+
+    if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0)
+    {
+        sub_A6BF60(&dword_20D54A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A732E0), &dword_20D54A0, &unk_20D1280);
+    }
+    int *eventMgr = (byte_20D54A8 == 0) ? reinterpret_cast<int *>(&dword_20D54A0) : nullptr;
+    sub_A736A0(eventMgr, ev);
+}
+
+} // namespace
+
+void VirtualButton::VerifyLayout()
+{
+    static_assert(sizeof(VirtualButton) == 0x74, "VirtualButton size mismatch");
+    static_assert(offsetof(VirtualButton, m_buttonType) == 0x68, "VirtualButton::m_buttonType offset mismatch");
+    static_assert(offsetof(VirtualButton, m_touchId) == 0x6c, "VirtualButton::m_touchId offset mismatch");
+    static_assert(offsetof(VirtualButton, m_extraParam) == 0x70, "VirtualButton::m_extraParam offset mismatch");
+}
+
+// Binary VA: 0x8014a0
+VirtualButton::VirtualButton(GraphicHUD *hud, const char *name, EvVButton::ButtonType::Type buttonType,
+                             bool hasAlpha, bool autoUnhighlight)
+    : HudElement(hud, name, true, nullptr, hasAlpha, autoUnhighlight)
+    , m_buttonType(buttonType)
+    , m_touchId(-1)
+    , m_extraParam(0)
+{
+}
+
+// Binary VA: 0x81a8b0 (D1) / 0x81a9a0 (D0)
+VirtualButton::~VirtualButton()
+{
+}
+
+// Binary VA: 0x7f7140
+void VirtualButton::update(int dt)
+{
+    if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
+    {
+        m_touchDurationMs += dt;
+        postVirtualButtonEvent(1u, static_cast<int32_t>(m_buttonType), m_touchDurationMs, 0);
+    }
+}
+
+// Binary VA: 0x7f7240
+void VirtualButton::OnProcessTouch(int /*touchId*/)
+{
+    if ((m_flags & FLAG_VISIBLE) != 0 && (m_flags & FLAG_USED) == 0)
+    {
+        m_touchDurationMs = 0;
+        postVirtualButtonEvent(0u, static_cast<int32_t>(m_buttonType), 0, m_extraParam);
+    }
+}
+
+// Binary VA: 0x7f6f00
+void VirtualButton::OnProcessTouchRelease(int /*touchId*/)
+{
+    postVirtualButtonEvent(2u, static_cast<int32_t>(m_buttonType), m_touchDurationMs, m_extraParam);
+}
