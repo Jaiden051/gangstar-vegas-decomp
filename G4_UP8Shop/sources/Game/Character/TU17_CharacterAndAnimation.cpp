@@ -1,8 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Camera/Camera.h"
+#include "Game/Camera/CameraManager.h"
 #include "TU17_CharacterAndAnimation.h"
 
 #include <cstring>
+#include <new>
 extern "C" void g4r_96c4e0(void);
 extern "C" void g4r_97ddc0(void);
 extern "C" void g4r_9ce6b0(void);
@@ -738,34 +740,31 @@ uint32_t * sub_964E80(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_964EC0  (binary VA: 0x964ec0)
-// Original: sub_964EC0
+// Original: DebugCamera::enter()
 // ----------------------------------------------------------------------------
 int sub_964EC0(int a1)
 {
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint8_t *)(a1 + 52) = 1;
+  reinterpret_cast<DebugCamera *>(static_cast<uintptr_t>(a1))->DebugCamera::enter();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_964EE0  (binary VA: 0x964ee0)
-// Original: sub_964EE0
+// Original: FPSCamera::resetZoom()
 // ----------------------------------------------------------------------------
 int sub_964EE0(int a1)
 {
-  *(float *)(a1 + 116) = (float)((float)(*(float *)(dword_20DA1B0 + 15260) - *(float *)(dword_20DA1B0 + 15264)) * 0.5)
-                       + *(float *)(dword_20DA1B0 + 15264);
+  reinterpret_cast<FPSCamera *>(static_cast<uintptr_t>(a1))->FPSCamera::resetZoom();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_964F20  (binary VA: 0x964f20)
-// Original: sub_964F20
+// Original: FPSCamera::resetAngles()
 // ----------------------------------------------------------------------------
 int sub_964F20(int a1)
 {
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
+  reinterpret_cast<FPSCamera *>(static_cast<uintptr_t>(a1))->FPSCamera::resetAngles();
   return a1;
 }
 
@@ -789,12 +788,11 @@ void nullsub_380()
 
 // ----------------------------------------------------------------------------
 // Function: sub_964F50  (binary VA: 0x964f50)
-// Original: sub_964F50
+// Original: TurretCamera::resetAngles()
 // ----------------------------------------------------------------------------
 int sub_964F50(int a1)
 {
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
+  reinterpret_cast<TurretCamera *>(static_cast<uintptr_t>(a1))->TurretCamera::resetAngles();
   return a1;
 }
 
@@ -1774,28 +1772,20 @@ int * sub_966120()
 
 // ----------------------------------------------------------------------------
 // Function: sub_9661B0  (binary VA: 0x9661b0)
-// Original: sub_9661B0
+// Original: FlyingCamera::enter()
 // ----------------------------------------------------------------------------
-void sub_9661B0(long double a1, int a2)
+void sub_9661B0(long double /*a1*/, int a2)
 {
-  if ( *(uint8_t *)(a2 + 52) == 0 && *(uint32_t *)(a2 + 12) != 0 )
-  {
-    sub_886660(a1, *(uint32_t *)(a2 + 12));
-    *(uint8_t *)(a2 + 52) = 1;
-  }
+  reinterpret_cast<FlyingCamera *>(static_cast<uintptr_t>(a2))->FlyingCamera::enter();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_966200  (binary VA: 0x966200)
-// Original: sub_966200
+// Original: VehicleCamera::enter()
 // ----------------------------------------------------------------------------
-void sub_966200(long double a1, int a2)
+void sub_966200(long double /*a1*/, int a2)
 {
-  if ( *(uint8_t *)(a2 + 52) == 0 && *(uint32_t *)(a2 + 12) != 0 )
-  {
-    sub_886660(a1, *(uint32_t *)(a2 + 12));
-    *(uint8_t *)(a2 + 52) = 1;
-  }
+  reinterpret_cast<VehicleCamera *>(static_cast<uintptr_t>(a2))->VehicleCamera::enter();
 }
 
 // ----------------------------------------------------------------------------
@@ -3285,44 +3275,11 @@ LABEL_12:
 
 // ----------------------------------------------------------------------------
 // Function: sub_967E20  (binary VA: 0x967e20)
-// Original: sub_967E20
+// Original: VehicleCamera::getCameraPreset() const
 // ----------------------------------------------------------------------------
 const char * sub_967E20(int a1)
 {
-  const char *v1;
-  int v2;
-  int *v3;
-
-  v1 = *(const char **)(a1 + 96);
-  if ( *((uint32_t *)v1 - 3) == 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 12);
-    v1 = "GenericCameraPreset";
-    if ( v2 != 0 )
-    {
-      v3 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v2 + 16))(*(uint32_t *)(a1 + 12));
-      if ( v3 != nullptr )
-      {
-        if ( v3 == (int *)(uintptr_t)(&dword_20D68D0) )
-        {
-          return *(const char **)(*(uint32_t *)(a1 + 12) + 1076);
-        }
-        else
-        {
-          while ( 1 )
-          {
-            v3 = (int *)v3[1];
-            if ( v3 == nullptr )
-              break;
-            if ( v3 == (int *)(uintptr_t)(&dword_20D68D0) )
-              return *(const char **)(*(uint32_t *)(a1 + 12) + 1076);
-          }
-          return "GenericCameraPreset";
-        }
-      }
-    }
-  }
-  return v1;
+  return reinterpret_cast<const VehicleCamera *>(static_cast<uintptr_t>(a1))->VehicleCamera::getCameraPreset();
 }
 
 // ----------------------------------------------------------------------------
@@ -4045,27 +4002,11 @@ int sub_969A10(int a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_969A80  (binary VA: 0x969a80)
-// Original: sub_969A80
+// Original: FlyingCamera::getCameraPreset() const
 // ----------------------------------------------------------------------------
 const char * sub_969A80(int a1)
 {
-  const char *v1;
-  int v2;
-  int v3;
-
-  v1 = *(const char **)(a1 + 96);
-  if ( *((uint32_t *)v1 - 3) == 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 12);
-    v1 = "GenericCameraPreset";
-    if ( v2 != 0 && *(uint32_t *)(*(uint32_t *)(v2 + 408) - 12) != 0 )
-    {
-      v3 = *(uint32_t *)(v2 + 404);
-      if ( v3 != 0 && G4_VCALL<uint8_t>(v3, 36) != 0 )
-        return *(const char **)(*(uint32_t *)(a1 + 12) + 1076);
-    }
-  }
-  return v1;
+  return reinterpret_cast<const FlyingCamera *>(static_cast<uintptr_t>(a1))->FlyingCamera::getCameraPreset();
 }
 
 // ----------------------------------------------------------------------------
@@ -6233,178 +6174,38 @@ void sub_96CC40(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_96CCF0  (binary VA: 0x96ccf0)
-// Original: sub_96CCF0
+// Original: FlyingCamera::getLookAt() const
 // ----------------------------------------------------------------------------
 float * sub_96CCF0(float *a1, int a2)
 {
-  int v2;
-  float v3; // xmm2_4
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  float v7[3];
-
-  v2 = *(uint32_t *)(a2 + 92);
-  if ( *(uint32_t *)v2 != 0 )
-  {
-    sub_5EBF20(v7, *(int **)v2);
-    v3 = v7[0];
-    v4 = v7[1];
-    v5 = v7[2];
-    *a1 = v7[0];
-    a1[1] = v4;
-    a1[2] = v5;
-    *a1 = v3 + *(float *)(v2 + 4);
-    a1[1] = v4 + *(float *)(v2 + 8);
-    a1[2] = v5 + *(float *)(v2 + 12);
-  }
-  else
-  {
-    *a1 = 0.0;
-    a1[1] = 0.0;
-    a1[2] = 0.0;
-  }
+  const G4Vec3f pos = reinterpret_cast<const FlyingCamera *>(static_cast<uintptr_t>(a2))->FlyingCamera::getLookAt();
+  a1[0] = pos.x;
+  a1[1] = pos.y;
+  a1[2] = pos.z;
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_96CD90  (binary VA: 0x96cd90)
-// Original: sub_96CD90
+// Original: VehicleCamera::getLookAt() const
 // ----------------------------------------------------------------------------
 float * sub_96CD90(float *a1, int a2)
 {
-  int v2;
-  float v3; // xmm2_4
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  float v7[3];
-
-  v2 = *(uint32_t *)(a2 + 92);
-  if ( *(uint32_t *)v2 != 0 )
-  {
-    sub_5EBF20(v7, *(int **)v2);
-    v3 = v7[0];
-    v4 = v7[1];
-    v5 = v7[2];
-    *a1 = v7[0];
-    a1[1] = v4;
-    a1[2] = v5;
-    *a1 = v3 + *(float *)(v2 + 4);
-    a1[1] = v4 + *(float *)(v2 + 8);
-    a1[2] = v5 + *(float *)(v2 + 12);
-  }
-  else
-  {
-    *a1 = 0.0;
-    a1[1] = 0.0;
-    a1[2] = 0.0;
-  }
+  const G4Vec3f pos = reinterpret_cast<const VehicleCamera *>(static_cast<uintptr_t>(a2))->VehicleCamera::getLookAt();
+  a1[0] = pos.x;
+  a1[1] = pos.y;
+  a1[2] = pos.z;
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_96CE30  (binary VA: 0x96ce30)
-// Original: sub_96CE30
+// Original: VehicleCamera::lookAt(LevelObject *)
 // ----------------------------------------------------------------------------
 void sub_96CE30(int a1, int *a2)
 {
-  int v2;
-  int *v3;
-  int *v4;
-  int v5;
-  float v6; // xmm0_4
-  int v7;
-  int v8;
-  float v9; // xmm0_4
-  float v10;
-  float v11; // xmm0_4
-  int v12;
-  glitch::scene::ISceneNode::Self *v13;
-  int v14;
-  float v15; // xmm0_4
-  typedef int *_g4_t_v16;
-  typedef int *_g4_t_v17;
-  typedef float _g4_t_v18[3];
-  typedef float _g4_t_v19[22];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v17)) > _g4_s1 ? (0u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v19)) > _g4_s3 ? (24u + sizeof(_g4_t_v19)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-
-  LODWORD(v19[18]) = (uint32_t)(uintptr_t)(&a1);
-  v2 = a1;
-  if ( a2 == nullptr )
-    return;
-  v16 = a2;
-  v3 = (int *)G4_VCALL<int>(a2, 16);
-  v4 = v16;
-  if ( v3 == nullptr )
-    goto LABEL_7;
-  if ( v3 != (int *)(uintptr_t)(&dword_20D68D0) )
-  {
-    while ( 1 )
-    {
-      v3 = (int *)v3[1];
-      if ( v3 == nullptr )
-        break;
-      if ( v3 == (int *)(uintptr_t)(&dword_20D68D0) )
-        goto LABEL_4;
-    }
-LABEL_7:
-    memset(v19, 0, 0x40u);
-    v10 = *(float *)(v2 + 72);
-    v11 = -*(float *)(v2 + 76);
-    v19[0] = 1.0;
-    v19[5] = 1.0;
-    v19[10] = 1.0;
-    v19[15] = 1.0;
-    v19[12] = v10;
-    v19[13] = v11;
-    goto LABEL_8;
-  }
-LABEL_4:
-  memset(v19, 0, 0x40u);
-  v5 = *v16;
-  v19[0] = 1.0;
-  v19[5] = 1.0;
-  v19[10] = 1.0;
-  v19[15] = 1.0;
-  v19[12] = (float)(*(int (**)(int *))(v5 + 696))(v16);
-  v6 = (float)-G4_VCALL<int>(v16, 704);
-  v7 = *v16;
-  v19[13] = v6;
-  v8 = (*(int (**)(int *))(v7 + 700))(v16);
-  v9 = -v19[13];
-  *(float *)(v2 + 72) = v19[12];
-  *(float *)(v2 + 76) = v9;
-  *(float *)(v2 + 80) = (float)v8;
-  v4 = v16;
-  v19[14] = (float)v8;
-LABEL_8:
-  v17 = v4;
-  glitch::scene::ISceneNode::setRelativeTransformation(
-    **(glitch::scene::ISceneNode::Self ***)(v2 + 92),
-    (const glitch::core::CMatrix4<float> *)v19);
-  v12 = G4_VCALL<int>(v17, 168);
-  G4_VCALL<void>(v12, 104, *(uint32_t *)(v2 + 92));
-  (*(void (**)(uint32_t, int))(***(uint32_t ***)(v2 + 92) + 76))(**(uint32_t **)(v2 + 92), 1);
-  v13 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(v17, 168);
-  glitch::scene::ISceneNode::updateAbsolutePosition(v13, true);
-  v14 = *(uint32_t *)(v2 + 92);
-  v15 = 0.0;
-  if ( *(uint32_t *)v14 != 0 )
-  {
-    sub_5EBF20(v18, *(int **)v14);
-    v15 = *(float *)(v14 + 12) + v18[2];
-  }
-  *(float *)(v2 + 116) = v15;
+  reinterpret_cast<VehicleCamera *>(static_cast<uintptr_t>(a1))->VehicleCamera::lookAt(
+      reinterpret_cast<LevelObject *>(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -11214,101 +11015,21 @@ g4_m128_lane<float>(v7, 0) = (float)((float)((float)(g4_m128_lane<float>(v7, 0) 
 
 // ----------------------------------------------------------------------------
 // Function: sub_975C00  (binary VA: 0x975c00)
-// Original: sub_975C00
+// Original: TurretCamera::update(float)
 // ----------------------------------------------------------------------------
 void sub_975C00(int a1)
 {
-  char v1;
-  int *v2;
-  int *v3;
-  int *v4;
-  char v5;
-  float v6; // xmm0_4
-  float v7; // xmm0_4
-  float v8; // xmm1_4
-  float v9;
-
-  if ( *(uint8_t *)(a1 + 52) != 0 && *(uint32_t *)(a1 + 12) != 0 )
-  {
-    v9 = *(float *)(dword_20DA1B0 + 15540);
-    if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-    {
-      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-    }
-    v1 = byte_20D49A8;
-    v2 = nullptr;
-    if ( byte_20D49A8 == 0 )
-      v2 = (int *)(&dword_20D49A0);
-    if ( v2[10] != 0 )
-    {
-      if ( byte_20D4980 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-        {
-          sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        }
-        v1 = byte_20D49A8;
-      }
-      v3 = nullptr;
-      if ( v1 == 0 )
-        v3 = (int *)(&dword_20D49A0);
-      if ( *(uint8_t *)(v3[10] + 152) != 0 )
-      {
-        if ( byte_20D4980 == 0 )
-        {
-          if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-          {
-            sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-            __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-          }
-          v1 = byte_20D49A8;
-        }
-        v4 = nullptr;
-        if ( v1 == 0 )
-          v4 = (int *)(&dword_20D49A0);
-        *(uint8_t *)(v4[10] + 152) = 0;
-        v5 = 0;
-        v6 = *(float *)(a1 + 4);
-        if ( v6 != 0.0 )
-        {
-          v5 = 1;
-          *(float *)(a1 + 100) = *(float *)(a1 + 100) - (float)(v6 * v9);
-        }
-        v7 = *(float *)(a1 + 8);
-        if ( v7 != 0.0 )
-        {
-          v8 = *(float *)(a1 + 104) - ((double)v7 * v9 + (double)v7 * v9);
-          *(float *)(a1 + 104) = v8;
-LABEL_18:
-          sub_9753C0((float *)a1);
-          return;
-        }
-        if ( v5 != 0 )
-          goto LABEL_18;
-      }
-    }
-  }
+  reinterpret_cast<TurretCamera *>(static_cast<uintptr_t>(a1))->TurretCamera::update(0.0f);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_975E50  (binary VA: 0x975e50)
-// Original: sub_975E50
+// Original: TurretCamera::enter()
 // ----------------------------------------------------------------------------
 int sub_975E50(float *a1)
 {
-  int result;
-
-  a1[25] = 0.0;
-  a1[26] = 0.0;
-  G4_VCALL<void>(a1, 56);
-  result = sub_9753C0(a1);
-  *((uint8_t *)a1 + 52) = 1;
-  return result;
+  reinterpret_cast<TurretCamera *>(a1)->TurretCamera::enter();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -24454,16 +24175,12 @@ void sub_990DB0(uint32_t *a1, int a2)
 // ============================================================================
 // Address:   0x992750 (size: 85 bytes)
 // Symbol:    sub_992750
-// Demangled: sub_992750
+// Demangled: CameraManager::~CameraManager() [D1]
 // ============================================================================
 int (**sub_992750(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20669D0);
-  g4_std::string::Destroy(a1 + 452);
-  sub_5EDFE0((uint32_t **)(a1 + 56));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<CameraManager *>(static_cast<uintptr_t>(a1))->CameraManager::~CameraManager();
+  return reinterpret_cast<int (**)(int)>(reinterpret_cast<uintptr_t>(&off_2048CA0));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_9927B0  (binary VA: 0x9927b0)
@@ -25259,15 +24976,11 @@ int sub_994620(int *a1, char a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_994780  (binary VA: 0x994780)
-// Original: sub_994780
+// Original: CameraManager::~CameraManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_994780(uint32_t **a1)
 {
-  *a1 = &off_20669D0;
-  g4_std::string::Destroy(a1 + 113);
-  sub_5EDFE0(a1 + 14);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
+  reinterpret_cast<CameraManager *>(a1)->CameraManager::~CameraManager();
   opDelete(a1);
 }
 
@@ -29629,85 +29342,13 @@ uint32_t * sub_9A59E0(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A5A80  (binary VA: 0x9a5a80)
-// Original: sub_9A5A80
+// Original: TurretCamera::init(LevelObject *, int, bool)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A5A80(float *a1, int a2)
 {
-  int v2;
-  int v3;
-  int *v4;
-  uint32_t *v5;
-  float *v6;
-  uint32_t *v7;
-  float *v8;
-  uint32_t *v9;
-  float *v10;
-  uint32_t *result;
-
-  v2 = 0;
-  if ( a2 != 0 )
-    v2 = a2 + 12;
-  sub_5F76C0((uint32_t *)a1 + 3, v2);
-  v3 = *((uint32_t *)a1 + 3);
-  if ( v3 != 0 )
-  {
-    v4 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v3 + 16))(*((uint32_t *)a1 + 3));
-    if ( v4 != nullptr )
-    {
-      if ( v4 == (int *)(uintptr_t)(&dword_20D6914) )
-        goto LABEL_10;
-      while ( 1 )
-      {
-        v4 = (int *)v4[1];
-        if ( v4 == nullptr )
-          break;
-        if ( v4 == (int *)(uintptr_t)(&dword_20D6914) )
-          goto LABEL_10;
-      }
-    }
-    v3 = 0;
-LABEL_10:
-    v5 = sub_87C580(v3);
-    v6 = (float *)G4_VCALL<int>(v5, 72);
-    a1[27] = *v6;
-    a1[28] = v6[1];
-    a1[29] = v6[2];
-    a1[30] = v6[3];
-    a1[31] = v6[4];
-    a1[32] = v6[5];
-    a1[33] = v6[6];
-    a1[34] = v6[7];
-    a1[35] = v6[8];
-    a1[36] = v6[9];
-    a1[37] = v6[10];
-    a1[38] = v6[11];
-    a1[39] = v6[12];
-    a1[40] = v6[13];
-    a1[41] = v6[14];
-    a1[42] = v6[15];
-    v7 = sub_87C6A0(v3);
-    v8 = (float *)G4_VCALL<int>(v7, 180);
-    a1[43] = *v8;
-    a1[44] = v8[1];
-    a1[45] = v8[2];
-    v9 = sub_87C6A0(v3);
-    v10 = (float *)G4_VCALL<int>(v9, 172);
-    a1[46] = *v10;
-    a1[47] = v10[1];
-    a1[48] = v10[2];
-    a1[49] = v10[3];
-    G4_VCALL<void>(a1, 56);
-    sub_9753C0(a1);
-  }
-  result = *((uint32_t **)a1 + 23);
-  *((uint8_t *)a1 + 52) = 0;
-  if ( result != nullptr )
-  {
-    result[1] = 0;
-    result[2] = 0;
-    result[3] = 0;
-  }
-  return result;
+  reinterpret_cast<TurretCamera *>(a1)->TurretCamera::init(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), 0, true);
+  return *reinterpret_cast<uint32_t **>(reinterpret_cast<uint8_t *>(a1) + 92);
 }
 
 // ----------------------------------------------------------------------------
@@ -29721,72 +29362,13 @@ float * sub_9A5C10(int *a1, uint32_t *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A5E40  (binary VA: 0x9a5e40)
-// Original: sub_9A5E40
+// Original: FPSCamera::init(LevelObject *, int, bool)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A5E40(int a1, int a2)
 {
-  int v2;
-  uint32_t *v3;
-  int *v4;
-  int v5;
-  int v6;
-  uint32_t *result;
-  int v8; // xmm0_4
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef float _g4_t_v11[3];
-  typedef uint32_t _g4_t_v12[6];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v12)) > _g4_s3 ? (40u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-
-  v2 = 0;
-  if ( a2 != 0 )
-    v2 = a2 + 12;
-  sub_5F76C0((uint32_t *)(a1 + 12), v2);
-  v3 = *(uint32_t **)(a1 + 12);
-  if ( v3 != nullptr )
-  {
-    v4 = (int *)sub_520290((int)(uintptr_t)(v3 + 136));
-    sub_5EBF20(v11, v4);
-    v5 = v3[574];
-    if ( v5 != 0 )
-    {
-      (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v5 + 52))(v12, (uint32_t)(uintptr_t)(v5));
-      v6 = v12[2];
-      v9 = v12[0];
-      v10 = v12[1];
-    }
-    else
-    {
-      v9 = v3[619];
-      v8 = v3[620];
-      v6 = v3[621];
-      v10 = v8;
-    }
-    G4_VCALL<void>(a1, 8, v11);
-    *(uint32_t *)(a1 + 36) = v6;
-    *(uint32_t *)(a1 + 28) = v9;
-    *(uint32_t *)(a1 + 32) = v10;
-  }
-  result = *(uint32_t **)(a1 + 92);
-  *(uint8_t *)(a1 + 52) = 0;
-  if ( result != nullptr )
-  {
-    result[1] = 0;
-    result[2] = 0;
-    result[3] = 0;
-  }
-  return result;
+  reinterpret_cast<FPSCamera *>(static_cast<uintptr_t>(a1))->FPSCamera::init(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), 0, true);
+  return *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1) + 92u);
 }
 
 // ----------------------------------------------------------------------------
@@ -30051,69 +29633,57 @@ void sub_9A67D0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6820  (binary VA: 0x9a6820)
-// Original: sub_9A6820
+// Original: VehicleCamera::~VehicleCamera() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A6820(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<VehicleCamera *>(a1)->VehicleCamera::~VehicleCamera();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6880  (binary VA: 0x9a6880)
-// Original: sub_9A6880
+// Original: VehicleCamera::~VehicleCamera() [D1]
 // ----------------------------------------------------------------------------
 void sub_9A6880(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<VehicleCamera *>(a1)->VehicleCamera::~VehicleCamera();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A68D0  (binary VA: 0x9a68d0)
-// Original: sub_9A68D0
+// Original: TurretCamera::~TurretCamera() [D1]
 // ----------------------------------------------------------------------------
 void sub_9A68D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<TurretCamera *>(a1)->TurretCamera::~TurretCamera();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6920  (binary VA: 0x9a6920)
-// Original: sub_9A6920
+// Original: FPSCamera::~FPSCamera() [D1]
 // ----------------------------------------------------------------------------
 void sub_9A6920(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<FPSCamera *>(a1)->FPSCamera::~FPSCamera();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6970  (binary VA: 0x9a6970)
-// Original: sub_9A6970
+// Original: FlyingCamera::~FlyingCamera() [D1]
 // ----------------------------------------------------------------------------
 void sub_9A6970(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<FlyingCamera *>(a1)->FlyingCamera::~FlyingCamera();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A69C0  (binary VA: 0x9a69c0)
-// Original: sub_9A69C0
+// Original: DebugCamera::~DebugCamera() [D1]
 // ----------------------------------------------------------------------------
 void sub_9A69C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<DebugCamera *>(a1)->DebugCamera::~DebugCamera();
 }
 
 // ----------------------------------------------------------------------------
@@ -30161,49 +29731,41 @@ void sub_9A6AA0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6B00  (binary VA: 0x9a6b00)
-// Original: sub_9A6B00
+// Original: DebugCamera::~DebugCamera() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A6B00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<DebugCamera *>(a1)->DebugCamera::~DebugCamera();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6B60  (binary VA: 0x9a6b60)
-// Original: sub_9A6B60
+// Original: FlyingCamera::~FlyingCamera() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A6B60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<FlyingCamera *>(a1)->FlyingCamera::~FlyingCamera();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6BC0  (binary VA: 0x9a6bc0)
-// Original: sub_9A6BC0
+// Original: FPSCamera::~FPSCamera() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A6BC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<FPSCamera *>(a1)->FPSCamera::~FPSCamera();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6C20  (binary VA: 0x9a6c20)
-// Original: sub_9A6C20
+// Original: TurretCamera::~TurretCamera() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A6C20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<TurretCamera *>(a1)->TurretCamera::~TurretCamera();
   opDelete(a1);
 }
 
@@ -30359,58 +29921,10 @@ uint32_t * sub_9A6F30(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A71E0(int a1, int a2, int a3)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 92) = a3;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066C68);
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint8_t *)(a1 + 204) = 0;
-  *(uint8_t *)(a1 + 205) = 0;
-  *(uint32_t *)(a1 + 208) = 2000;
-  return sub_9A5F80((int *)a1, a2);
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) FlyingCamera(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)),
+      reinterpret_cast<Camera::LookAt *>(static_cast<uintptr_t>(a3)));
+  return *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1) + 92u);
 }
 
 
@@ -30465,112 +29979,12 @@ int (**sub_9A7330(int a1))(int)
 }
 // ----------------------------------------------------------------------------
 // Function: sub_9A7440  (binary VA: 0x9a7440)
-// Original: sub_9A7440
+// Original: FPSCamera::FPSCamera()
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A7440(int a1)
 {
-  uint32_t *v1;
-  int *v2;
-  int v3;
-  int v4;
-  uint32_t *result;
-  int v6; // xmm0_4
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef float _g4_t_v9[3];
-  typedef uint32_t _g4_t_v10[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v10)) > _g4_s3 ? (40u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066CE8);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint8_t *)(a1 + 180) = 1;
-  *(float *)(a1 + 116) = (float)((float)(*(float *)(dword_20DA1B0 + 15260) - *(float *)(dword_20DA1B0 + 15264)) * 0.5)
-                       + *(float *)(dword_20DA1B0 + 15264);
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  v1 = *(uint32_t **)(a1 + 12);
-  if ( v1 != nullptr )
-  {
-    v2 = (int *)sub_520290((int)(uintptr_t)(v1 + 136));
-    sub_5EBF20(v9, v2);
-    v3 = v1[574];
-    if ( v3 != 0 )
-    {
-      (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v3 + 52))(v10, (uint32_t)(uintptr_t)(v3));
-      v4 = v10[2];
-      v7 = v10[0];
-      v8 = v10[1];
-    }
-    else
-    {
-      v7 = v1[619];
-      v6 = v1[620];
-      v4 = v1[621];
-      v8 = v6;
-    }
-    G4_VCALL<void>(a1, 8, v9);
-    *(uint32_t *)(a1 + 36) = v4;
-    *(uint32_t *)(a1 + 28) = v7;
-    *(uint32_t *)(a1 + 32) = v8;
-  }
-  result = *(uint32_t **)(a1 + 92);
-  *(uint8_t *)(a1 + 52) = 0;
-  if ( result != nullptr )
-  {
-    result[1] = 0;
-    result[2] = 0;
-    result[3] = 0;
-  }
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  return result;
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) FPSCamera();
+  return *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1) + 92u);
 }
 
 // ----------------------------------------------------------------------------
@@ -31157,141 +30571,12 @@ void sub_9A8B80(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A9040  (binary VA: 0x9a9040)
-// Original: sub_9A9040
+// Original: TurretCamera::TurretCamera()
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A9040(int a1)
 {
-  uint16_t *v1;
-  unsigned int v2;
-  uint16_t *v3;
-  int v4;
-  int *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  v1 = (uint16_t *)(a1 + 108);
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066F68);
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  v2 = 64;
-  if ( ((a1 + 108) & 1) != 0 )
-  {
-    *(uint8_t *)(a1 + 108) = 0;
-    v1 = (uint16_t *)(a1 + 109);
-    LOBYTE(v2) = 63;
-  }
-  if ( ((uint8_t)(uintptr_t)(v1) & 2) != 0 )
-  {
-    *v1 = 0;
-    v2 -= 2;
-    ++v1;
-  }
-  memset(v1, 0, 4 * (v2 >> 2));
-  v3 = &v1[2 * (v2 >> 2)];
-  if ( (v2 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v2 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  *(uint32_t *)(a1 + 108) = 1065353216;
-  *(uint32_t *)(a1 + 128) = 1065353216;
-  *(uint32_t *)(a1 + 148) = 1065353216;
-  *(uint32_t *)(a1 + 168) = 1065353216;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 1065353216;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  v4 = *(uint32_t *)(a1 + 12);
-  if ( v4 != 0 )
-  {
-    v5 = (int *)(*(int (**)(uint32_t))(*(uint32_t *)v4 + 16))(*(uint32_t *)(a1 + 12));
-    if ( v5 != nullptr )
-    {
-      if ( v5 == (int *)(uintptr_t)(&dword_20D6914) )
-        goto LABEL_16;
-      while ( 1 )
-      {
-        v5 = (int *)v5[1];
-        if ( v5 == nullptr )
-          break;
-        if ( v5 == (int *)(uintptr_t)(&dword_20D6914) )
-          goto LABEL_16;
-      }
-    }
-    v4 = 0;
-LABEL_16:
-    v6 = sub_87C580(v4);
-    v7 = (uint32_t *)G4_VCALL<int>(v6, 72);
-    *(uint32_t *)(a1 + 108) = *v7;
-    *(uint32_t *)(a1 + 112) = v7[1];
-    *(uint32_t *)(a1 + 116) = v7[2];
-    *(uint32_t *)(a1 + 120) = v7[3];
-    *(uint32_t *)(a1 + 124) = v7[4];
-    *(uint32_t *)(a1 + 128) = v7[5];
-    *(uint32_t *)(a1 + 132) = v7[6];
-    *(uint32_t *)(a1 + 136) = v7[7];
-    *(uint32_t *)(a1 + 140) = v7[8];
-    *(uint32_t *)(a1 + 144) = v7[9];
-    *(uint32_t *)(a1 + 148) = v7[10];
-    *(uint32_t *)(a1 + 152) = v7[11];
-    *(uint32_t *)(a1 + 156) = v7[12];
-    *(uint32_t *)(a1 + 160) = v7[13];
-    *(uint32_t *)(a1 + 164) = v7[14];
-    *(uint32_t *)(a1 + 168) = v7[15];
-    v8 = sub_87C6A0(v4);
-    v9 = (uint32_t *)G4_VCALL<int>(v8, 180);
-    *(uint32_t *)(a1 + 172) = *v9;
-    *(uint32_t *)(a1 + 176) = v9[1];
-    *(uint32_t *)(a1 + 180) = v9[2];
-    v10 = sub_87C6A0(v4);
-    v11 = (uint32_t *)G4_VCALL<int>(v10, 172);
-    *(uint32_t *)(a1 + 184) = *v11;
-    *(uint32_t *)(a1 + 188) = v11[1];
-    *(uint32_t *)(a1 + 192) = v11[2];
-    *(uint32_t *)(a1 + 196) = v11[3];
-    G4_VCALL<void>(a1, 56);
-    sub_9753C0((float *)a1);
-  }
-  result = *(uint32_t **)(a1 + 92);
-  *(uint8_t *)(a1 + 52) = 0;
-  if ( result != nullptr )
-  {
-    result[1] = 0;
-    result[2] = 0;
-    result[3] = 0;
-  }
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  return result;
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TurretCamera();
+  return *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1) + 92u);
 }
 
 // ----------------------------------------------------------------------------
@@ -39073,70 +38358,14 @@ g4_m128_lane<float>(v44, 0) =g4_m128_lane<float>(v44, 0) - fmaxf(v43, 0.0);
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C0F90  (binary VA: 0x9c0f90)
-// Original: sub_9C0F90
+// Original: VehicleCamera::VehicleCamera(LevelObject *, Camera::LookAt *)
 // ----------------------------------------------------------------------------
 int sub_9C0F90(int a1, int a2, int a3)
 {
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v6)) > _g4_s2 ? (8u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v7)) > _g4_s3 ? (12u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 92) = a3;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066FE8);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint8_t *)(a1 + 136) = 0;
-  *(uint8_t *)(a1 + 137) = 0;
-  *(uint32_t *)(a1 + 140) = 2000;
-  v4 = 1048576000;
-  v6 = 1048576000;
-  v5 = 1036831949;
-  v7[0] = 1065353216;
-  sub_6637F0((uint32_t *)(a1 + 144), &v4, &v5, &v6, v7);
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 184) = 1053609165;
-  *(uint32_t *)(a1 + 180) = 1053609165;
-  *(uint32_t *)(a1 + 176) = 1053609165;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint8_t *)(a1 + 196) = 0;
-  return sub_9C0920((int *)a1, a2, 0, 1);
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) VehicleCamera(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)),
+      reinterpret_cast<Camera::LookAt *>(static_cast<uintptr_t>(a3)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41734,111 +40963,43 @@ int sub_9C85A0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C8620  (binary VA: 0x9c8620)
-// Original: sub_9C8620
+// Original: TurretCamera::zoom(float)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9C8620(int a1, int a2)
 {
-  uint32_t *result;
-
-  result = (uint32_t *)(sub_5F2A60());
-  if ( result[5] != result[12] )
-  {
-    result[95] = a2;
-    result[97] = a2;
-    result[96] = a2;
-    result[99] = 0;
-    result[100] = 0;
-    result[102] = 1167867904;
-    *((uint8_t *)result + 404) = 1;
-    result[98] = 1065353216;
-    result[103] = 0;
-    result[104] = 1065353216;
-  }
-  return result;
+  float f = 0.0f;
+  std::memcpy(&f, &a2, sizeof(f));
+  reinterpret_cast<TurretCamera *>(static_cast<uintptr_t>(a1))->TurretCamera::zoom(f);
+  return reinterpret_cast<uint32_t *>(CameraManager::GetInstance());
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C86A0  (binary VA: 0x9c86a0)
-// Original: sub_9C86A0
+// Original: TurretCamera::resetZoom()
 // ----------------------------------------------------------------------------
 uint32_t * sub_9C86A0()
 {
-  int v0;
-  uint32_t *result;
-
-  v0 = *(uint32_t *)(dword_20DA1B0 + 15528);
-  result = (uint32_t *)(sub_5F2A60());
-  if ( result[5] != result[12] )
-  {
-    result[95] = v0;
-    result[97] = v0;
-    result[96] = v0;
-    result[99] = 0;
-    result[100] = 0;
-    result[102] = 1167867904;
-    *((uint8_t *)result + 404) = 1;
-    result[98] = 1065353216;
-    result[103] = 0;
-    result[104] = 1065353216;
-  }
-  return result;
+  TurretCamera::ResetZoomStatic();
+  return reinterpret_cast<uint32_t *>(CameraManager::GetInstance());
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C8740  (binary VA: 0x9c8740)
-// Original: sub_9C8740
+// Original: TurretCamera::exit()
 // ----------------------------------------------------------------------------
 int sub_9C8740(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)(sub_5F2A60());
-  if ( v1[5] != v1[12] )
-  {
-    v1[95] = 1112014848;
-    v1[97] = 1112014848;
-    v1[96] = 1112014848;
-    v1[99] = 0;
-    v1[100] = 0;
-    v1[102] = 1167867904;
-    *((uint8_t *)v1 + 404) = 1;
-    v1[98] = 1065353216;
-    v1[103] = 0;
-    v1[104] = 1065353216;
-  }
-  *(uint8_t *)(a1 + 52) = 0;
+  reinterpret_cast<TurretCamera *>(static_cast<uintptr_t>(a1))->TurretCamera::exit();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C87D0  (binary VA: 0x9c87d0)
-// Original: sub_9C87D0
+// Original: FPSCamera::onShoot()
 // ----------------------------------------------------------------------------
 int sub_9C87D0(int a1)
 {
-  float v1; // xmm0_4
-  float v3; // xmm0_4
-
-  v1 = *((float *)sub_5F2A60() + 97);
-  v3 = (float)(v1 / *(float *)(dword_20DA1B0 + 15264)) * *(float *)(dword_20DA1B0 + 15288);
-  *(uint32_t *)(a1 + 184) = *(uint32_t *)(dword_20DA1B0 + 15280);
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(float *)(a1 + 132) = v3;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(float *)(a1 + 156) = v3;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 1;
-  *(uint8_t *)(a1 + 180) = 1;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 1065353216;
+  reinterpret_cast<FPSCamera *>(static_cast<uintptr_t>(a1))->FPSCamera::onShoot();
   return 0;
 }
 
@@ -42162,32 +41323,12 @@ LABEL_38:
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C9180  (binary VA: 0x9c9180)
-// Original: sub_9C9180
+// Original: FPSCamera::zoom(float)
 // ----------------------------------------------------------------------------
 float * sub_9C9180(int a1, float a2)
 {
-  float *result;
-
-  result = (float *)dword_20DA1B0;
-  if ( a2 >= *(float *)(dword_20DA1B0 + 15260) && a2 <= *(float *)(dword_20DA1B0 + 15264) )
-  {
-    *(float *)(a1 + 116) = a2;
-    result = (float *)sub_5F2A60();
-    if ( *((uint32_t *)result + 5) != *((uint32_t *)result + 12) )
-    {
-      result[95] = a2;
-      result[99] = 0.0;
-      result[97] = a2;
-      result[100] = 0.0;
-      result[96] = a2;
-      result[102] = 5000.0;
-      *((uint8_t *)result + 404) = 1;
-      result[98] = 1.0;
-      result[103] = 0.0;
-      result[104] = 1.0;
-    }
-  }
-  return result;
+  reinterpret_cast<FPSCamera *>(static_cast<uintptr_t>(a1))->FPSCamera::zoom(a2);
+  return reinterpret_cast<float *>(CameraManager::GetInstance());
 }
 
 // ----------------------------------------------------------------------------
@@ -42305,63 +41446,23 @@ int sub_9C9600(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C9720  (binary VA: 0x9c9720)
-// Original: sub_9C9720
+// Original: DebugCamera::zoom(float)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9C9720(int a1, int a2)
 {
-  uint32_t *result;
-
-  result = (uint32_t *)(sub_5F2A60());
-  if ( result[5] != result[12] )
-  {
-    result[95] = a2;
-    result[97] = a2;
-    result[96] = a2;
-    result[99] = 0;
-    result[100] = 0;
-    result[102] = 1167867904;
-    *((uint8_t *)result + 404) = 1;
-    result[98] = 1065353216;
-    result[103] = 0;
-    result[104] = 1065353216;
-  }
-  return result;
+  float f = 0.0f;
+  std::memcpy(&f, &a2, sizeof(f));
+  reinterpret_cast<DebugCamera *>(static_cast<uintptr_t>(a1))->DebugCamera::zoom(f);
+  return reinterpret_cast<uint32_t *>(CameraManager::GetInstance());
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C97A0  (binary VA: 0x9c97a0)
-// Original: sub_9C97A0
+// Original: DebugCamera::exit()
 // ----------------------------------------------------------------------------
 int sub_9C97A0(int a1)
 {
-  int *v1;
-  uint32_t *v2;
-
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v1 = (int *)(&dword_20D49A0);
-  sub_82D430((int)(uintptr_t)(v1), 0);
-  v2 = (uint32_t *)(sub_5F2A60());
-  if ( v2[5] != v2[12] )
-  {
-    v2[95] = 1112014848;
-    v2[97] = 1112014848;
-    v2[96] = 1112014848;
-    v2[99] = 0;
-    v2[100] = 0;
-    v2[102] = 1167867904;
-    *((uint8_t *)v2 + 404) = 1;
-    v2[98] = 1065353216;
-    v2[103] = 0;
-    v2[104] = 1065353216;
-  }
-  *(uint8_t *)(a1 + 52) = 0;
+  reinterpret_cast<DebugCamera *>(static_cast<uintptr_t>(a1))->DebugCamera::exit();
   return a1;
 }
 
@@ -42376,51 +41477,12 @@ uint32_t * sub_9C98D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9C9BA0  (binary VA: 0x9c9ba0)
-// Original: sub_9C9BA0
+// Original: DebugCamera::update(float)
 // ----------------------------------------------------------------------------
 float * sub_9C9BA0(float *a1)
 {
-  float v1; // xmm2_4
-  float v2; // xmm1_4
-  float v3; // xmm0_4
-  float *result;
-  float v5; // xmm3_4
-  float v6; // xmm1_4
-  float v7; // xmm0_4
-  typedef double _g4_t_x;
-  typedef double _g4_t_v9;
-  typedef double _g4_t_v10;
-  typedef uint8_t _g4_t_v11[128];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (0u + sizeof(_g4_t_x)) > _g4_s0 ? (0u + sizeof(_g4_t_x)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v9)) > _g4_s1 ? (0u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v10)) > _g4_s2 ? (48u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v11)) > _g4_s3 ? (64u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_x &x = *reinterpret_cast<_g4_t_x *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 64u);
-
-  sub_9C98D0((int)(uintptr_t)(a1));
-  memset(v11, 0, sizeof(v11));
-  x = a1[32];
-  v1 = cos(x);
-  v10 = sin(x);
-  v9 = a1[33];
-  v2 = cos(v9);
-  v3 = sin(v9);
-  *(float *)&v9 = v3 * v1;
-  result = (float *)G4_VCALL<int>(a1, 12);
-  v5 = v10;
-  v6 = (float)(v2 * v1) + *result;
-  v7 = result[2] - v5;
-  a1[8] = result[1] + *(float *)&v9;
-  a1[7] = v6;
-  a1[9] = v7;
-  return result;
+  reinterpret_cast<DebugCamera *>(a1)->DebugCamera::update(0.0f);
+  return reinterpret_cast<float *>(const_cast<G4Vec3f *>(&reinterpret_cast<const Camera *>(a1)->getPosition()));
 }
 
 // ----------------------------------------------------------------------------
@@ -53209,11 +52271,11 @@ int sub_A03C50(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03C70  (binary VA: 0xa03c70)
-// Original: sub_A03C70
+// Original: DebugCamera::hasCollisions() const
 // ----------------------------------------------------------------------------
 int sub_A03C70()
 {
-  return 0;
+  return DebugCamera::HasCollisionsDefault() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------

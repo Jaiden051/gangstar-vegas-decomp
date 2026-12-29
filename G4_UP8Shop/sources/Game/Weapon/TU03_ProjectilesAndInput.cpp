@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
+#include "Game/Camera/CameraManager.h"
 #include "Game/Entity/GameObjectList.h"
 
 #include <new>
@@ -37477,22 +37478,11 @@ LABEL_16:
 
 // ----------------------------------------------------------------------------
 // Function: sub_5F2A60  (binary VA: 0x5f2a60)
-// Original: sub_5F2A60
+// Original: CameraManager::GetInstance()
 // ----------------------------------------------------------------------------
 void * sub_5F2A60()
 {
-  void *result;
-
-  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-  {
-    sub_9C9CC0(&unk_20D4E60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D4E64 == 0 )
-    return &unk_20D4E60;
-  return result;
+  return CameraManager::GetInstance();
 }
 
 // ----------------------------------------------------------------------------
