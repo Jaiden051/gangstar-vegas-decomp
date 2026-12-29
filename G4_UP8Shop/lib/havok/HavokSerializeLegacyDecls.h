@@ -98,157 +98,23 @@ namespace hkStructureLayout {
 namespace hkVariantDataUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVariantDataUtil
-namespace hkxAnimatedFloat {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxAnimatedFloat
-namespace hkxAnimatedMatrix {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxAnimatedMatrix
-namespace hkxAnimatedQuaternion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxAnimatedQuaternion
-namespace hkxAnimatedVector {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxAnimatedVector
 namespace hkxAttribute {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkxAttribute
 namespace hkxAttributeGroup {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkxAttributeGroup
-namespace hkxAttributeHolder {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxAttributeHolder
-namespace hkxBlob {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxBlob
 namespace hkxBlobMeshShape {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkxBlobMeshShape
-namespace hkxCamera {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxCamera
-namespace hkxEdgeSelectionChannel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxEdgeSelectionChannel
-namespace hkxEnum {
-  struct Self { uint8_t opaque[256]; };
-  namespace Item {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Item
-} // namespace hkxEnum
-namespace hkxEnvironment {
-  struct Self { uint8_t opaque[256]; };
-  namespace Variable {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Variable
-} // namespace hkxEnvironment
-namespace hkxIndexBuffer {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxIndexBuffer
-namespace hkxLight {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxLight
-namespace hkxMaterial {
-  struct Self { uint8_t opaque[256]; };
-  namespace Property {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Property
-  namespace TextureStage {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace TextureStage
-} // namespace hkxMaterial
-namespace hkxMaterialEffect {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxMaterialEffect
-namespace hkxMaterialShader {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxMaterialShader
-namespace hkxMaterialShaderSet {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxMaterialShaderSet
-namespace hkxMesh {
-  struct Self { uint8_t opaque[256]; };
-  namespace UserChannelInfo {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace UserChannelInfo
-} // namespace hkxMesh
-namespace hkxMeshSection {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxMeshSection
-namespace hkxNode {
-  struct Self { uint8_t opaque[256]; };
-  namespace AnnotationData {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace AnnotationData
-} // namespace hkxNode
-namespace hkxNodeSelectionSet {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxNodeSelectionSet
-namespace hkxScene {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxScene
-namespace hkxSkinBinding {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxSkinBinding
-namespace hkxSparselyAnimatedBool {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxSparselyAnimatedBool
-namespace hkxSparselyAnimatedEnum {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxSparselyAnimatedEnum
-namespace hkxSparselyAnimatedInt {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxSparselyAnimatedInt
-namespace hkxSparselyAnimatedString {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxSparselyAnimatedString
-namespace hkxSpline {
-  struct Self { uint8_t opaque[256]; };
-  namespace ControlPoint {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ControlPoint
-} // namespace hkxSpline
-namespace hkxTextureFile {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxTextureFile
-namespace hkxTextureInplace {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxTextureInplace
-namespace hkxTriangleSelectionChannel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxTriangleSelectionChannel
-namespace hkxVertexAnimation {
-  struct Self { uint8_t opaque[256]; };
-  namespace UsageMap {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace UsageMap
-} // namespace hkxVertexAnimation
-namespace hkxVertexBuffer {
-  struct Self { uint8_t opaque[256]; };
-  namespace VertexData {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace VertexData
-} // namespace hkxVertexBuffer
 namespace hkxVertexDescription {
   struct Self { uint8_t opaque[256]; };
   namespace ElementDecl {
     struct Self { uint8_t opaque[256]; };
   } // namespace ElementDecl
 } // namespace hkxVertexDescription
-namespace hkxVertexFloatDataChannel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxVertexFloatDataChannel
-namespace hkxVertexIntDataChannel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxVertexIntDataChannel
-namespace hkxVertexSelectionChannel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxVertexSelectionChannel
-namespace hkxVertexVectorDataChannel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxVertexVectorDataChannel
 #include "havok/HavokSerializeTypes.h"
+#include "havok/HavokSceneDataTypes.h"
 namespace BasicArrayImplementation_char_id_1c265f {
   void Destroy(BasicArrayImplementation<char *> *self);
   int getType(BasicArrayImplementation<char *> *self);
@@ -655,27 +521,6 @@ namespace hkVariantDataUtil {
   hkVariantDataUtil::Self * getVariantWithMostDerivedClass(hkVariantDataUtil::Self *self, const hkClass::Self *a2, hkVariantDataUtil::Self *a3, const hkVtableClassRegistry::Self *a4, const hkClassNameRegistry::Self *a5);
   hkVariantDataUtil::Self * getObject(hkVariantDataUtil::Self *a1, int a2, hkClass::Self *a3, hkVtableClassRegistry::Self *a4, hkClassNameRegistry::Self *a5, hkVariantDataUtil::Self *a6);
 } // namespace hkVariantDataUtil
-namespace hkxAnimatedFloat {
-  void * getClassType();
-  void Destroy(hkxAnimatedFloat::Self *self);
-  void Destroy_ea1877db0(hkxAnimatedFloat::Self *self);
-  void * staticClass();
-} // namespace hkxAnimatedFloat
-namespace hkxAnimatedMatrix {
-  void Destroy(hkxAnimatedMatrix::Self *self);
-  void Destroy_ea1873730(hkxAnimatedMatrix::Self *self);
-  void * staticClass();
-} // namespace hkxAnimatedMatrix
-namespace hkxAnimatedQuaternion {
-  void Destroy(hkxAnimatedQuaternion::Self *self);
-  void Destroy_ea1872d80(hkxAnimatedQuaternion::Self *self);
-  void * staticClass();
-} // namespace hkxAnimatedQuaternion
-namespace hkxAnimatedVector {
-  void Destroy(hkxAnimatedVector::Self *self);
-  void Destroy_ea18709e0(hkxAnimatedVector::Self *self);
-  void * staticClass();
-} // namespace hkxAnimatedVector
 namespace hkxAttribute {
   void * staticClass();
   void Construct(hkxAttribute::Self *self);
@@ -705,20 +550,6 @@ namespace hkxAttributeGroup {
   hkxAttributeGroup::Self * getQuaternionValue(hkxAttributeGroup::Self *self, hkxAttributeGroup::Self *a2, char *a3, hkQuaternionf::Self *a4, uint32_t *a5);
   hkxAttributeGroup::Self * getMatrixValue(hkxAttributeGroup::Self *self, hkxAttributeGroup::Self *a2, char *a3, hkMatrix4f::Self *a4, hkMatrix4f::Self *a5);
 } // namespace hkxAttributeGroup
-namespace hkxAttributeHolder {
-  void Destroy(hkxAttributeHolder::Self *self);
-  void Destroy_ea1873e50(hkxAttributeHolder::Self *self);
-  void Construct(hkxAttributeHolder::Self *self, const hkxAttributeHolder::Self *a2);
-  uint32_t * findAttributeGroupByName(hkxAttributeHolder::Self *self, char *a2);
-  hkxAttributeHolder::Self * findAttributeVariantByName(hkxAttributeHolder::Self *self, const char *a2, int a3);
-  int findAttributeObjectByName(hkxAttributeHolder::Self *self, const char *a2, const hkClass::Self *a3);
-  void * staticClass();
-} // namespace hkxAttributeHolder
-namespace hkxBlob {
-  void Destroy(hkxBlob::Self *self);
-  void Destroy_ea1870010(hkxBlob::Self *self);
-  void * staticClass();
-} // namespace hkxBlob
 namespace hkxBlobMeshShape {
   int getNumSections();
   void lockSection();
@@ -730,222 +561,6 @@ namespace hkxBlobMeshShape {
   void Destroy_ea186ff80(hkxBlobMeshShape::Self *self);
   void * staticClass();
 } // namespace hkxBlobMeshShape
-namespace hkxCamera {
-  void Destroy(hkxCamera::Self *self);
-  void Destroy_ea18762d0(hkxCamera::Self *self);
-  void * staticClass();
-} // namespace hkxCamera
-namespace hkxEdgeSelectionChannel {
-  void Destroy(hkxEdgeSelectionChannel::Self *self);
-  void Destroy_ea18734e0(hkxEdgeSelectionChannel::Self *self);
-  void * staticClass();
-} // namespace hkxEdgeSelectionChannel
-namespace hkxEnum {
-  namespace Item {
-    void * staticClass();
-  } // namespace Item
-  void Destroy(hkxEnum::Self *self);
-  void Destroy_ea18747e0(hkxEnum::Self *self);
-  void * staticClass();
-  hkxEnum::Self * getNameOfValue(hkxEnum::Self *self, int a2, const char **a3, unsigned int *a4);
-  hkxEnum::Self * getValueOfName(hkxEnum::Self *self, const char *a2, hkString::Self *a3, uint32_t *a4);
-} // namespace hkxEnum
-namespace hkxEnvironment {
-  namespace Variable {
-    void * staticClass();
-  } // namespace Variable
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkxEnvironment::Self *self);
-  void Destroy_ea187d9c0(hkxEnvironment::Self *self);
-  void Construct(hkxEnvironment::Self *self);
-  uint32_t * Construct(uint32_t *a1);
-  void clear(hkxEnvironment::Self *self);
-  int findVariableByName(hkxEnvironment::Self *self, char *a2);
-  unsigned int getVariableValue(hkxEnvironment::Self *self, char *a2);
-  hkxEnvironment::Self * setVariable(hkxEnvironment::Self *self, hkxEnvironment::Self *a2, char *a3, hkString::Self *a4);
-  int getNumVariables(hkxEnvironment::Self *self);
-  unsigned int getVariableName(hkxEnvironment::Self *self, int a2);
-  unsigned int getVariableValue(hkxEnvironment::Self *self, int a2);
-  int convertToString(hkxEnvironment::Self *self, hkStringBuf::Self *a2);
-  hkxEnvironment::Self * interpretString(hkxEnvironment::Self *self, char *a2, hkString::Self *a3);
-} // namespace hkxEnvironment
-namespace hkxIndexBuffer {
-  void Destroy(hkxIndexBuffer::Self *self);
-  void Destroy_ea1872ab0(hkxIndexBuffer::Self *self);
-  void * staticClass();
-  int getNumTriangles(hkxIndexBuffer::Self *self);
-  int getTriangleIndices(hkxIndexBuffer::Self *self, unsigned int a2, unsigned int *a3, unsigned int *a4, unsigned int *a5);
-} // namespace hkxIndexBuffer
-namespace hkxLight {
-  void Destroy(hkxLight::Self *self);
-  void Destroy_ea18793b0(hkxLight::Self *self);
-  void * staticClass();
-} // namespace hkxLight
-namespace hkxMaterial {
-  namespace Property {
-    void * staticClass();
-  } // namespace Property
-  namespace TextureStage {
-    void * staticClass();
-  } // namespace TextureStage
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkxMaterial::Self *self);
-  void Destroy_ea1870fd0(hkxMaterial::Self *self);
-  int * sortTextureStageOrder(hkxMaterial::Self *self);
-  int getProperty(hkxMaterial::Self *self, int a2);
-  hkxMaterial::Self * hasProperty(hkxMaterial::Self *self, int a2, int a3);
-  hkxMaterial::Self * addProperty(hkxMaterial::Self *self, int a2, int a3);
-  int equals(hkxMaterial::Self *self, const hkxMaterial::Self *a2);
-} // namespace hkxMaterial
-namespace hkxMaterialEffect {
-  void Destroy(hkxMaterialEffect::Self *self);
-  void Destroy_ea1874bf0(hkxMaterialEffect::Self *self);
-  void * staticClass();
-} // namespace hkxMaterialEffect
-namespace hkxMaterialShader {
-  void Destroy(hkxMaterialShader::Self *self);
-  void Destroy_ea1876550(hkxMaterialShader::Self *self);
-  void Construct(uint32_t *a1);
-  void * staticClass();
-} // namespace hkxMaterialShader
-namespace hkxMaterialShaderSet {
-  void * staticClass();
-  void Destroy(hkxMaterialShaderSet::Self *self);
-  void Destroy_ea1877430(hkxMaterialShaderSet::Self *self);
-  void Construct(hkxMaterialShaderSet::Self *self);
-  uint32_t * Construct(uint32_t *a1);
-} // namespace hkxMaterialShaderSet
-namespace hkxMesh {
-  namespace UserChannelInfo {
-    void Destroy(hkxMesh::UserChannelInfo::Self *self);
-    void Destroy_ea18739b0(hkxMesh::UserChannelInfo::Self *self);
-    void * staticClass();
-  } // namespace UserChannelInfo
-  void * staticClass();
-  void Destroy(hkxMesh::Self *self);
-  void Destroy_ea1878420(hkxMesh::Self *self);
-  uint32_t * Construct(uint32_t *a1);
-  int collectVertexPositions(hkxMesh::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
-  int appendGeometry(int a1, uint32_t *a2, hkMemoryAllocator::Self *a3);
-  signed int removeUserChannel(hkxMesh::Self *self, int a2);
-} // namespace hkxMesh
-namespace hkxMeshSection {
-  void Destroy(hkxMeshSection::Self *self);
-  void Destroy_ea187c460(hkxMeshSection::Self *self);
-  void * staticClass();
-  void Construct(hkxMeshSection::Self *self, const hkxMeshSection::Self *a2);
-  int getNumTriangles(hkxMeshSection::Self *self);
-  void getTriangleIndices(hkxMeshSection::Self *self, unsigned int a2, unsigned int *a3, unsigned int *a4, unsigned int *a5);
-  hkxVertexBuffer::Self * collectVertexPositions(hkxMeshSection::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
-  int appendGeometry(hkxMeshSection::Self *self, hkGeometry::Self *a2, int a3);
-} // namespace hkxMeshSection
-namespace hkxNode {
-  namespace AnnotationData {
-    void * staticClass();
-  } // namespace AnnotationData
-  void * staticClass();
-  void Destroy(hkxNode::Self *self);
-  void Destroy_ea1878e20(hkxNode::Self *self);
-  int findChildByName(hkxNode::Self *self, char *a2);
-  hkxNode::Self * findDescendantByName(hkxNode::Self *self, char *a2);
-  int * getPathToNode(int *a1, int a2, int a3, hkMemoryAllocator::Self *a4);
-  hkxNode::Self * findVariantByObject(hkxNode::Self *self, const hkReferencedObject::Self *a2, int a3);
-  int replaceAllObjects(hkxNode::Self *self, const hkReferencedObject::Self *a2, const hkReferencedObject::Self *a3);
-  int getNumDescendants(hkxNode::Self *self);
-} // namespace hkxNode
-namespace hkxNodeSelectionSet {
-  void Destroy(hkxNodeSelectionSet::Self *self);
-  void Destroy_ea1876f90(hkxNodeSelectionSet::Self *self);
-  void * staticClass();
-} // namespace hkxNodeSelectionSet
-namespace hkxScene {
-  void * staticClass();
-  void Destroy(hkxScene::Self *self);
-  void Destroy_ea187b5f0(hkxScene::Self *self);
-  void Construct(hkxScene::Self *self);
-  hkxNode::Self * findNodeByName(hkxScene::Self *self, char *a2);
-  int * getFullPathToNode(int *a1, int a2, int a3, hkMemoryAllocator::Self *a4);
-  hkxScene::Self * getWorldFromNodeTransform(hkxScene::Self *self, const hkxNode::Self *a2, hkMatrix4f::Self *a3, int32_t *a4, int a5);
-} // namespace hkxScene
-namespace hkxSkinBinding {
-  void Destroy(hkxSkinBinding::Self *self);
-  void Destroy_ea1876920(hkxSkinBinding::Self *self);
-  void * staticClass();
-} // namespace hkxSkinBinding
-namespace hkxSparselyAnimatedBool {
-  void Destroy(hkxSparselyAnimatedBool::Self *self);
-  void Destroy_ea187d580(hkxSparselyAnimatedBool::Self *self);
-  void * staticClass();
-} // namespace hkxSparselyAnimatedBool
-namespace hkxSparselyAnimatedEnum {
-  void Destroy(hkxSparselyAnimatedEnum::Self *self);
-  void Destroy_ea18746a0(hkxSparselyAnimatedEnum::Self *self);
-  void * staticClass();
-} // namespace hkxSparselyAnimatedEnum
-namespace hkxSparselyAnimatedInt {
-  void Destroy(hkxSparselyAnimatedInt::Self *self);
-  void Destroy_ea1872fd0(hkxSparselyAnimatedInt::Self *self);
-  void * staticClass();
-} // namespace hkxSparselyAnimatedInt
-namespace hkxSparselyAnimatedString {
-  void Destroy(hkxSparselyAnimatedString::Self *self);
-  void Destroy_ea1871ca0(hkxSparselyAnimatedString::Self *self);
-  void * staticClass();
-} // namespace hkxSparselyAnimatedString
-namespace hkxSpline {
-  namespace ControlPoint {
-    void * staticClass();
-  } // namespace ControlPoint
-  void Destroy(hkxSpline::Self *self);
-  void Destroy_ea18702e0(hkxSpline::Self *self);
-  void * staticClass();
-} // namespace hkxSpline
-namespace hkxTextureFile {
-  void * getClassType();
-  void Destroy(hkxTextureFile::Self *self);
-  void Destroy_ea1871fb0(hkxTextureFile::Self *self);
-  void Construct(uint32_t *a1);
-  void * staticClass();
-} // namespace hkxTextureFile
-namespace hkxTextureInplace {
-  void Destroy(hkxTextureInplace::Self *self);
-  void Destroy_ea1876c70(hkxTextureInplace::Self *self);
-  void * staticClass();
-} // namespace hkxTextureInplace
-namespace hkxTriangleSelectionChannel {
-  void Destroy(hkxTriangleSelectionChannel::Self *self);
-  void Destroy_ea1870c40(hkxTriangleSelectionChannel::Self *self);
-  void * staticClass();
-} // namespace hkxTriangleSelectionChannel
-namespace hkxVertexAnimation {
-  namespace UsageMap {
-    void * staticClass();
-  } // namespace UsageMap
-  void Destroy(hkxVertexAnimation::Self *self);
-  void Destroy_ea187a830(hkxVertexAnimation::Self *self);
-  void * staticClass();
-} // namespace hkxVertexAnimation
-namespace hkxVertexBuffer {
-  namespace VertexData {
-    void * staticClass();
-    hkxVertexBuffer::VertexData::Self * clear(hkxVertexBuffer::VertexData::Self *self);
-    hkArrayUtil::Self * setSize(hkxVertexBuffer::VertexData::Self *self, int a2);
-    int expandBy(hkxVertexBuffer::VertexData::Self *self, int a2);
-  } // namespace VertexData
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkxVertexBuffer::Self *self);
-  void Destroy_ea18750d0(hkxVertexBuffer::Self *self);
-  int Construct(uint32_t *a1, int a2);
-  hkArrayUtil::Self * setNumVertices(hkxVertexBuffer::Self *self, int a2, const hkxVertexDescription::Self *a3);
-  int expandNumVertices(hkxVertexBuffer::Self *self, int a2);
-  int getVertexDataPtr(hkxVertexBuffer::Self *self, const hkxVertexDescription::ElementDecl::Self *a2);
-  int getVertexDataPtr_ea1875cc0(hkxVertexBuffer::Self *self, const hkxVertexDescription::ElementDecl::Self *a2);
-  int copyVertex(size_t *self, const hkxVertexBuffer::Self *a2, int a3, int a4);
-  int copy(hkString::Self **self, const hkxVertexBuffer::Self *a2, bool a3);
-} // namespace hkxVertexBuffer
 namespace hkxVertexDescription {
   namespace ElementDecl {
     void * staticClass();
@@ -954,35 +569,9 @@ namespace hkxVertexDescription {
   int opEq(hkxVertexDescription::Self *self, const hkxVertexDescription::Self *a2);
   void * staticClass();
 } // namespace hkxVertexDescription
-namespace hkxVertexFloatDataChannel {
-  void Destroy(hkxVertexFloatDataChannel::Self *self);
-  void Destroy_ea1872290(hkxVertexFloatDataChannel::Self *self);
-  void * staticClass();
-} // namespace hkxVertexFloatDataChannel
-namespace hkxVertexIntDataChannel {
-  void Destroy(hkxVertexIntDataChannel::Self *self);
-  void Destroy_ea1872860(hkxVertexIntDataChannel::Self *self);
-  void * staticClass();
-} // namespace hkxVertexIntDataChannel
-namespace hkxVertexSelectionChannel {
-  void Destroy(hkxVertexSelectionChannel::Self *self);
-  void Destroy_ea1878010(hkxVertexSelectionChannel::Self *self);
-  void * staticClass();
-} // namespace hkxVertexSelectionChannel
-namespace hkxVertexVectorDataChannel {
-  void Destroy(hkxVertexVectorDataChannel::Self *self);
-  void Destroy_ea1871a20(hkxVertexVectorDataChannel::Self *self);
-  void * staticClass();
-} // namespace hkxVertexVectorDataChannel
 void getImportsExportsInPlace(hkPackfileHeader::Self *a1, int a2, int a3);
 int sub_18ADFE0(hkDataWorldDict::Self *a1, hkTypeManager::Type::Self *a2);
 hkVersionPatchManager::Self * sub_18B7CC0();
-namespace hkxMeshSection {
-  template <typename A1> inline hkxVertexBuffer::Self * collectVertexPositions(A1 a1) { return hkxMeshSection::collectVertexPositions(g4_arg_cast<hkxMeshSection::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
-}
-namespace hkxEnvironment {
-  template <typename A1, typename A2, typename A3> inline hkxEnvironment::Self * setVariable(A1 a1, A2 a2, A3 a3) { return hkxEnvironment::setVariable(g4_arg_cast<hkxEnvironment::Self *>(a1), g4_arg_cast<hkxEnvironment::Self *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<hkString::Self *>(0)); }
-}
 namespace hkRootLevelContainer {
   template <typename A1> inline void * staticClass(A1) { return hkRootLevelContainer::staticClass(); }
 }
@@ -1012,20 +601,11 @@ namespace hkMapBase_hkDataObject_Handle_hkDa_0cdd4c {
 namespace hkSerializeUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkDataWorld::Self *>::value && g4_can_pass<A2, hkStringPtr::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, int>::value) || (g4_can_pass<A1, char *>::value && g4_can_pass<A2, hkStringPtr::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int load(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkSerializeUtil::load(g4_arg_cast<hkDataWorld::Self *>(a1), g4_arg_cast<hkStringPtr::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<int>(a5)); }
 }
-namespace hkxVertexBuffer {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxVertexBuffer::Self *>::value && g4_can_pass<A2, const hkxVertexDescription::ElementDecl::Self *>::value)), int>::type = 0> inline int getVertexDataPtr(A1 a1, A2 a2) { return hkxVertexBuffer::getVertexDataPtr(g4_arg_cast<hkxVertexBuffer::Self *>(a1), g4_arg_cast<const hkxVertexDescription::ElementDecl::Self *>(a2)); }
-}
 namespace hkSerializeUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, char *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline void detectFormat(A1 a1, A2 a2, A3 a3) { hkSerializeUtil::detectFormat(g4_arg_cast<char *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 }
-namespace hkxMaterial {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxMaterial::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int getProperty(A1 a1, A2 a2) { return hkxMaterial::getProperty(g4_arg_cast<hkxMaterial::Self *>(a1), g4_arg_cast<int>(a2)); }
-}
 namespace hkStructureLayout {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int computeMemberOffsetsInplace(A1 a1, A2 a2, A3 a3, A4 a4) { return hkStructureLayout::computeMemberOffsetsInplace(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a3), g4_arg_cast<int>(a4)); }
-}
-namespace hkxMeshSection {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxMeshSection::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkxVertexBuffer::Self * collectVertexPositions(A1 a1, A2 a2) { return hkxMeshSection::collectVertexPositions(g4_arg_cast<hkxMeshSection::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
 }
 inline int sub_18ADFE0() { return ::sub_18ADFE0(g4_arg_cast<hkDataWorldDict::Self *>(0), g4_arg_cast<hkTypeManager::Type::Self *>(0)); }
 namespace hkDataObjectUtil {
@@ -1119,19 +699,6 @@ namespace hkxAttributeGroup {
   template <typename A1> inline int findIntAttributeByName(A1 a1) { return hkxAttributeGroup::findIntAttributeByName(g4_arg_cast<hkxAttributeGroup::Self *>(a1), g4_arg_cast<char *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxAttributeGroup::Self *>::value && g4_can_pass<A2, const hkxAttributeGroup::Self *>::value)), int>::type = 0> inline hkxAttributeGroup::Self * opAssign(A1 a1, A2 a2) { return hkxAttributeGroup::opAssign(g4_arg_cast<hkxAttributeGroup::Self *>(a1), g4_arg_cast<const hkxAttributeGroup::Self *>(a2)); }
 }
-namespace hkxAttributeHolder {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkxAttributeHolder::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkxAttributeHolder::Destroy(g4_arg_cast<hkxAttributeHolder::Self *>(a1)); }
-}
-namespace hkxEnum {
-  template <typename A1, typename A2, typename A3> inline hkxEnum::Self * getNameOfValue(A1 a1, A2 a2, A3 a3) { return hkxEnum::getNameOfValue(g4_arg_cast<hkxEnum::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<unsigned int *>(0)); }
-}
-namespace hkxNode {
-  template <typename A1> inline int * getPathToNode(A1 a1) { return hkxNode::getPathToNode(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
-}
-namespace hkxVertexBuffer { namespace VertexData {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkxVertexBuffer::VertexData::Self *>::value)), int>::type = 0> inline hkxVertexBuffer::VertexData::Self * clear(A1 a1) { return hkxVertexBuffer::VertexData::clear(g4_arg_cast<hkxVertexBuffer::VertexData::Self *>(a1)); }
-  template <typename A1> inline int expandBy(A1 a1) { return hkxVertexBuffer::VertexData::expandBy(g4_arg_cast<hkxVertexBuffer::VertexData::Self *>(a1), g4_arg_cast<int>(0)); }
-} }
 namespace hkxVertexDescription {
   template <typename A1, typename A2> inline void Construct(A1, A2) { hkxVertexDescription::Construct(); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxVertexDescription::Self *>::value && g4_can_pass<A2, const hkxVertexDescription::Self *>::value)), int>::type = 0> inline int opEq(A1 a1, A2 a2) { return hkxVertexDescription::opEq(g4_arg_cast<hkxVertexDescription::Self *>(a1), g4_arg_cast<const hkxVertexDescription::Self *>(a2)); }
