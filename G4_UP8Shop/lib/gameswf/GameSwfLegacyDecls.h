@@ -193,9 +193,7 @@ namespace gameswf {
   namespace RenderCache {
     struct Self { uint8_t opaque[256]; };
   } // namespace RenderCache
-  namespace SceneNode {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace SceneNode
+  /* [W28A] converted gameswf::SceneNode */
   namespace Stream {
     struct Self { uint8_t opaque[256]; };
   } // namespace Stream
@@ -487,6 +485,7 @@ namespace gameswf {
 #include "gameswf/GameSwfCoreTypes.h"
 #include "gameswf/GameSwfASTypes.h"
 #include "gameswf/GameSwfCharacterTypes.h"
+#include "gameswf/GameSwfSceneNodeTypes.h"
 
 namespace g4_std {
   namespace vector_pair_string_gameswf_ASVa_e7213d {
@@ -1079,22 +1078,7 @@ namespace gameswf {
     int record(gameswf::Self **a1, int a2, void *src, void *a4, int a5, int a6, char *a7, int a8);
     int record(int a1, int a2, void *src, int a4, int a5, char *a6, int a7);
   } // namespace RenderCache
-  namespace SceneNode {
-    int getCullingData(gameswf::SceneNode::Self *self, glitch::scene::ICullingDataConsumer *a2);
-    void vthunk_Destroy(gameswf::SceneNode::Self *self);
-    void Destroy(gameswf::SceneNode::Self *self);
-    void Destroy(gameswf::SceneNode::Self *self, uint32_t *a2);
-    unsigned int * collectUVs(int a1, uint32_t *a2, glitch::video::SVertexStream::Self *a3, signed int a4);
-    int initCorners(gameswf::SceneNode::Self *self);
-    void buildDlist(gameswf::SceneNode::Self *self, gameswf::Character::Self *a2);
-    int onRegisterSceneNodeInternal(gameswf::SceneNode::Self *self);
-    int getCollisionUV(int a1, float *a2, float *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, float a36, float a37, float a38, int a39, int a40, float a41, float a42, float a43, float a44, float a45, float a46, int a47, float a48, float a49, float a50, int a51, float a52, float a53, float a54, int a55, float a56, float a57, float a58, int a59, float a60, float a61, float a62, int a63, float a64);
-    float * getLocalMouse(gameswf::SceneNode::Self *self, gameswf::Character::Self *a2, float *a3, float *a4);
-    int * getWorldMouse(gameswf::SceneNode::Self *self, int *a2, int *a3);
-    void render();
-    char * getBoundingBox(gameswf::SceneNode::Self *self);
-    gameswf::SceneNode::Self * clone(gameswf::SceneNode::Self *self);
-  } // namespace SceneNode
+  /* [W28A] converted gameswf::SceneNode */
   namespace Stream {
     gameswf::Stream::Self * Construct(gameswf::Stream::Self *self, gameswf::File::Self *a2, bool a3);
     void Destroy(gameswf::Stream::Self *self);
@@ -2674,9 +2658,7 @@ namespace gameswf { namespace PermanentStringCache {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { gameswf::PermanentStringCache::Destroy(g4_arg_cast<gameswf::Self **>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, const gameswf::String::Self *>::value)), int>::type = 0> inline char * get(A1 a1, A2 a2) { return gameswf::PermanentStringCache::get(g4_arg_cast<int **>(a1), g4_arg_cast<const gameswf::String::Self *>(a2)); }
 } }
-namespace gameswf { namespace SceneNode {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gameswf::SceneNode::Self *>::value && g4_can_pass<A2, gameswf::Character::Self *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> inline float * getLocalMouse(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::SceneNode::getLocalMouse(g4_arg_cast<gameswf::SceneNode::Self *>(a1), g4_arg_cast<gameswf::Character::Self *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4)); }
-} }
+/* [W28A] converted gameswf::SceneNode */
 namespace gameswf { namespace StandardArraySorter {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, gameswf::ASValue::Self *>::value && g4_can_pass<A3, gameswf::ASValue::Self *>::value)), int>::type = 0> inline char opCall(A1 a1, A2 a2, A3 a3) { return gameswf::StandardArraySorter::opCall(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<gameswf::ASValue::Self *>(a2), g4_arg_cast<gameswf::ASValue::Self *>(a3)); }
 } }
@@ -2864,10 +2846,7 @@ namespace gameswf { namespace File {
   int (*Construct(int *a1, int a2, int a3, int a4))(gameswf::Self *a1);
   int (*close(gameswf::File::Self *self))(uint32_t);
 } }
-namespace gameswf { namespace SceneNode {
-} namespace SceneNodeParameters { struct Self; } namespace SceneNode { // fwd for real Construct decls
-  void Construct( gameswf::SceneNode::Self *self, gameswf::Player::Self *a2, glitch::scene::ISceneNode::Self *a3, const gameswf::SceneNodeParameters::Self *a4); void Construct( gameswf::SceneNode::Self *self, int *vtt, gameswf::Player::Self *a3, glitch::scene::ISceneNode::Self *a4, const gameswf::SceneNodeParameters::Self *a5); // was a catch-all stub returning 0; real definition exists
-} }
+namespace gameswf { namespace SceneNodeParameters { struct Self; } }
 namespace gameswf { namespace Stream {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Stream::Self *>::value)), int>::type = 0> inline bool readBool(A1 a1) { return gameswf::Stream::readBool(g4_arg_cast<gameswf::Stream::Self *>(a1)); }
 } }
@@ -2902,9 +2881,7 @@ namespace gameswf { namespace DisplayList {
   int clearAddedByPlayList(gameswf::DisplayList::Self *self); template <typename... A> inline int clearAddedByPlayList(A&&... a) { return g4_adapt_call(static_cast<int (*)(gameswf::DisplayList::Self *)>(&clearAddedByPlayList), a...); } // was a catch-all stub returning 0; real definition exists
   int clearUnaffected(gameswf::DisplayList::Self *self, gameswf::array<int> *a2); template <typename... A> inline int clearUnaffected(A&&... a) { return g4_adapt_call(static_cast<int (*)(gameswf::DisplayList::Self *, gameswf::array<int> *)>(&clearUnaffected), a...); } // was a catch-all stub returning 0; real definition exists
 } }
-namespace gameswf { namespace SceneNode {
-  gameswf::Player::Self * updateInverseTransform(gameswf::SceneNode::Self *self); template <typename... A> inline gameswf::Player::Self * updateInverseTransform(A&&... a) { return g4_adapt_call(static_cast<gameswf::Player::Self * (*)(gameswf::SceneNode::Self *)>(&updateInverseTransform), a...); } // was a catch-all stub returning 0; real definition exists
-} }
+/* [W28A] converted gameswf::SceneNode */
 namespace gameswf { namespace Stream {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Stream::Self *>::value)), int>::type = 0> inline long double readFloat(A1 a1) { return gameswf::Stream::readFloat(g4_arg_cast<gameswf::Stream::Self *>(a1)); }
 } }

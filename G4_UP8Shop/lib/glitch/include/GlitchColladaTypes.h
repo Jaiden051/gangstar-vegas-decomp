@@ -42,11 +42,14 @@ template <> struct G4ColladaParamStorage<glitch::core::quaternion::Self> { using
 namespace glitch {
 namespace collada {
 
+#ifndef G4_COLLADA_IOBJECT_DEFINED
+#define G4_COLLADA_IOBJECT_DEFINED
 // Non-polymorphic Collada base: sizeof=24, dsize=24 (4 B id + 20 B embedded CColladaDatabase).
 struct IObject {
     uint32_t m_id;
     uint32_t m_database[5];
 };
+#endif
 
 // Non-polymorphic helper base for CAnimationTrackHandlers: sizeof=40, dsize=40.
 struct CAnimationTrackHandlersCookie {

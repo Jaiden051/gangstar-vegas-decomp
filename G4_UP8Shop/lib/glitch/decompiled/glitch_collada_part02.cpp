@@ -13826,13 +13826,14 @@ int glitch::collada::CMeshSceneNode::getBoundingBox(glitch::collada::CMeshSceneN
 // Symbol:    _ZNK6glitch7collada14CMeshSceneNode11getMaterialEj
 // Demangled: glitch::collada::CMeshSceneNode::getMaterial(unsigned int)const
 // ============================================================================
-namespace glitch { namespace collada { namespace CMeshSceneNode {
-Self *getMaterial(Self *self, unsigned int a2, unsigned int a3)
+glitch::collada::CMeshSceneNode::Self *glitch::collada::CMeshSceneNode::getMaterial(
+        glitch::collada::CMeshSceneNode::Self *self,
+        unsigned int a2,
+        unsigned int a3)
 {
   (*(void (**)(Self *, int, int))(**(uint32_t **)(a2 + 264) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 264)), (int)(uintptr_t)(a3));
   return self;
 }
-}}}
 
 glitch::collada::CMeshSceneNode::Self *glitch::collada::CMeshSceneNode::getMaterial(
         glitch::collada::CMeshSceneNode::Self *self,
@@ -15672,7 +15673,7 @@ int glitch::collada::CSceneNodeAnimatorSet::setAnimationClip(
 // Symbol:    _ZNK6glitch7collada15CForceSceneNode14getBoundingBoxEv
 // Demangled: glitch::collada::CForceSceneNode::getBoundingBox(void)const
 // ============================================================================
-int *glitch::collada::CForceSceneNode::getBoundingBox()
+int *glitch::collada::CForceSceneNode::getBoundingBoxLegacy()
 {
   if ( byte_20E0480 == 0 && _cxa_guard_acquire((__guard *)&byte_20E0480) != 0 )
   {
@@ -23286,7 +23287,7 @@ void glitch::collada::CCameraFreeSceneNode::Destroy(
 // Symbol:    _ZN6glitch7collada17CCoronasSceneNodeC2EPNS_5video12IVideoDriverEiRKNS_4core8vector3dIfEEN5boost13intrusive_ptrINS2_9CMaterialEEERKNS5_11dimension2dIfEENS2_6SColorE
 // Demangled: glitch::collada::CCoronasSceneNode::CCoronasSceneNode(glitch::video::IVideoDriver *,int,glitch::core::vector3d<float> const&,boost::intrusive_ptr<glitch::video::CMaterial>,glitch::core::dimension2d<float> const&,glitch::video::SColor)
 // ============================================================================
-volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
+volatile int32_t *glitch::collada::CCoronasSceneNode::ConstructLegacy(
         glitch::IObject::Self *a1,
         int *a2,
         int *a3,
@@ -23305,7 +23306,7 @@ volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
 // Symbol:    _ZN6glitch7collada17CCoronasSceneNodeC1EPNS_5video12IVideoDriverEiRKNS_4core8vector3dIfEEN5boost13intrusive_ptrINS2_9CMaterialEEERKNS5_11dimension2dIfEENS2_6SColorE
 // Demangled: glitch::collada::CCoronasSceneNode::CCoronasSceneNode(glitch::video::IVideoDriver *,int,glitch::core::vector3d<float> const&,boost::intrusive_ptr<glitch::video::CMaterial>,glitch::core::dimension2d<float> const&,glitch::video::SColor)
 // ============================================================================
-volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
+volatile int32_t *glitch::collada::CCoronasSceneNode::ConstructLegacy(
         int a1,
         int *a2,
         int a3,
@@ -23324,7 +23325,7 @@ volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
 // Demangled: glitch::collada::CCoronasSceneNode::CCoronasSceneNode(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SCoronas &,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)
 // ============================================================================
 // bad sp value at call has been detected, the output may be wrong!
-volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
+volatile int32_t *glitch::collada::CCoronasSceneNode::ConstructLegacy(
         glitch::IObject::Self *a1,
         volatile int32_t *a2,
         int a3,
@@ -23342,7 +23343,7 @@ volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
 // Demangled: glitch::collada::CCoronasSceneNode::CCoronasSceneNode(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SCoronas &,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)
 // ============================================================================
 // bad sp value at call has been detected, the output may be wrong!
-volatile int32_t *glitch::collada::CCoronasSceneNode::CCoronasSceneNode(
+volatile int32_t *glitch::collada::CCoronasSceneNode::ConstructLegacy(
         int a1,
         int a2,
         int *a3,
@@ -23684,7 +23685,7 @@ int glitch::collada::CCoronasSceneNode::onRegisterSceneNodeInternal(
 // Symbol:    _ZN6glitch7collada15CLightSceneNodeC2ERKNS0_16CColladaDatabaseERNS0_6SLightE
 // Demangled: glitch::collada::CLightSceneNode::CLightSceneNode(glitch::collada::CColladaDatabase const&,glitch::collada::SLight &)
 // ============================================================================
-float *glitch::collada::CLightSceneNode::CLightSceneNode(float **a1, float **a2, uint32_t *a3, int a4)
+float *glitch::collada::CLightSceneNode::ConstructLegacy(float **a1, float **a2, uint32_t *a3, int a4)
 {
   uint32_t *v4;
   int v5;
@@ -23946,7 +23947,7 @@ float *glitch::collada::CLightSceneNode::CLightSceneNode(float **a1, float **a2,
 // Symbol:    _ZN6glitch7collada15CLightSceneNodeC1ERKNS0_16CColladaDatabaseERNS0_6SLightE
 // Demangled: glitch::collada::CLightSceneNode::CLightSceneNode(glitch::collada::CColladaDatabase const&,glitch::collada::SLight &)
 // ============================================================================
-int glitch::collada::CLightSceneNode::CLightSceneNode(glitch::scene::CLightSceneNode::Self *a1, int *a2, int a3)
+int glitch::collada::CLightSceneNode::ConstructLegacy(glitch::scene::CLightSceneNode::Self *a1, int *a2, int a3)
 {
   int v3;
   bool v4;

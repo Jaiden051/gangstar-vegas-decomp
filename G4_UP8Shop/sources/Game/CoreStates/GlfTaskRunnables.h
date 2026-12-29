@@ -11,9 +11,11 @@
 #include "GlitchLegacyFwd.h"
 
 namespace glitch {
+#if !__has_include("GlitchColladaSceneNodeTypes.h")
 namespace collada {
 namespace CMeshSceneNode { struct Self; }
 } // namespace collada
+#endif
 #if !__has_include("GlitchSceneTypes.h")
 namespace scene {
 namespace CSceneManager { struct Self; }

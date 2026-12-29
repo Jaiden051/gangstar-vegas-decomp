@@ -515,8 +515,9 @@ int glitch::collada::CRootSceneNode::addCamera(
 // ============================================================================
 int glitch::collada::CRootSceneNode::addMorphingMesh(
         glitch::collada::CRootSceneNode::Self *self,
-        glitch::collada::CMorphingMesh::Self *a2)
+        void *g4p_a2)
 {
+  auto *a2 = (glitch::collada::CMorphingMesh::Self *)g4p_a2;
   int v2;
 
   v2 = sub_4EBDC0(0xCu);
@@ -533,8 +534,9 @@ int glitch::collada::CRootSceneNode::addMorphingMesh(
 // ============================================================================
 int glitch::collada::CRootSceneNode::attachSkin(
         glitch::collada::CRootSceneNode::Self *self,
-        glitch::collada::CSkinnedMesh::Self *a2)
+        void *g4p_a2)
 {
+  auto *a2 = (glitch::collada::CSkinnedMesh::Self *)g4p_a2;
   int v2;
 
   if ( *((uint8_t *)self + 388) != 0 )
@@ -571,8 +573,9 @@ int glitch::collada::CRootSceneNode::addLight(
 // ============================================================================
 int glitch::collada::CRootSceneNode::addParticleSystem(
         glitch::collada::CRootSceneNode::Self *self,
-        glitch::collada::CParticleSystemEmitterSceneNode::Self *a2)
+        void *g4p_a2)
 {
+  auto *a2 = (glitch::collada::CParticleSystemEmitterSceneNode::Self *)g4p_a2;
   int v2;
 
   v2 = sub_4EBDC0(0xCu);
@@ -587,10 +590,11 @@ int glitch::collada::CRootSceneNode::addParticleSystem(
 // Symbol:    _ZN6glitch7collada14CRootSceneNode20removeParticleSystemEPNS0_31CParticleSystemEmitterSceneNodeE
 // Demangled: glitch::collada::CRootSceneNode::removeParticleSystem(glitch::collada::CParticleSystemEmitterSceneNode *)
 // ============================================================================
-glitch::collada::CParticleSystemEmitterSceneNode::Self **glitch::collada::CRootSceneNode::removeParticleSystem(
+void **glitch::collada::CRootSceneNode::removeParticleSystem(
         glitch::collada::CRootSceneNode::Self *self,
-        glitch::collada::CParticleSystemEmitterSceneNode::Self *a2)
+        void *g4p_a2)
 {
+  auto *a2 = (glitch::collada::CParticleSystemEmitterSceneNode::Self *)g4p_a2;
   glitch::collada::CParticleSystemEmitterSceneNode::Self *v2;
   glitch::collada::CParticleSystemEmitterSceneNode::Self **result;
   glitch::collada::CParticleSystemEmitterSceneNode::Self *i;
@@ -604,7 +608,7 @@ glitch::collada::CParticleSystemEmitterSceneNode::Self **glitch::collada::CRootS
     {
       result = (glitch::collada::CParticleSystemEmitterSceneNode::Self **)*result;
       if ( v2 == (glitch::collada::CParticleSystemEmitterSceneNode::Self *)result )
-        return (glitch::collada::CParticleSystemEmitterSceneNode::Self **)((::CParticleSystemEmitterSceneNode **)(result));
+        return (void **)result;
     }
     for ( i = *result; v2 != i; i = *(glitch::collada::CParticleSystemEmitterSceneNode::Self **)i )
     {
@@ -616,7 +620,7 @@ glitch::collada::CParticleSystemEmitterSceneNode::Self **glitch::collada::CRootS
       }
     }
   }
-  return result;
+  return (void **)result;
 }
 
 
@@ -1317,10 +1321,11 @@ uint32_t *glitch::collada::CRootSceneNode::getCamera(glitch::collada::CRootScene
 // Symbol:    _ZN6glitch7collada14CRootSceneNode18removeMorphingMeshEPNS0_13CMorphingMeshE
 // Demangled: glitch::collada::CRootSceneNode::removeMorphingMesh(glitch::collada::CMorphingMesh *)
 // ============================================================================
-glitch::collada::CMorphingMesh::Self **glitch::collada::CRootSceneNode::removeMorphingMesh(
+void **glitch::collada::CRootSceneNode::removeMorphingMesh(
         glitch::collada::CRootSceneNode::Self *self,
-        glitch::collada::CMorphingMesh::Self *a2)
+        void *g4p_a2)
 {
+  auto *a2 = (glitch::collada::CMorphingMesh::Self *)g4p_a2;
   glitch::collada::CMorphingMesh::Self **v2;
   glitch::collada::CMorphingMesh::Self **result;
 
@@ -1332,12 +1337,12 @@ glitch::collada::CMorphingMesh::Self **glitch::collada::CRootSceneNode::removeMo
     {
       v2 = (glitch::collada::CMorphingMesh::Self **)*v2;
       if ( result == v2 )
-        return result;
+        return (void **)result;
     }
     sub_1901940(v2);
-    return (glitch::collada::CMorphingMesh::Self **)gll_operator_delete_arr((int)(uintptr_t)(v2));
+    return (void **)gll_operator_delete_arr((int)(uintptr_t)(v2));
   }
-  return result;
+  return (void **)result;
 }
 
 
@@ -2416,7 +2421,7 @@ void (**glitch::collada::CModularSkinnedMeshSceneNode::Construct(
 // Symbol:    _ZN6glitch7collada28CModularSkinnedMeshSceneNodeC2ERKN5boost13intrusive_ptrINS0_5IMeshEEEPNS0_5SNodeEiRKNS_4core8vector3dIfEERKNSA_10quaternionESE_
 // Demangled: glitch::collada::CModularSkinnedMeshSceneNode::CModularSkinnedMeshSceneNode(boost::intrusive_ptr<glitch::collada::IMesh> const&,glitch::collada::SNode *,int,glitch::core::vector3d<float> const&,glitch::core::quaternion const&,glitch::core::vector3d<float> const&)
 // ============================================================================
-int glitch::collada::CModularSkinnedMeshSceneNode::CModularSkinnedMeshSceneNode(
+int glitch::collada::CModularSkinnedMeshSceneNode::ConstructLegacy(
         glitch::IObject::Self *a1,
         int *a2,
         int *a3,

@@ -22345,7 +22345,6 @@ static void g4_gameswf_scenenode_init_body(
   g4_glitch_tex_release(newTex);
 }
 
-namespace gameswf { namespace SceneNode { void Construct( gameswf::SceneNode::Self *self, gameswf::Player::Self *a2, glitch::scene::ISceneNode::Self *a3, const gameswf::SceneNodeParameters::Self *a4); } }
 void gameswf::SceneNode::Construct(
     gameswf::SceneNode::Self *self,
     gameswf::Player::Self *a2,
@@ -22366,7 +22365,6 @@ void gameswf::SceneNode::Construct(
   g4_gameswf_scenenode_init_body(self, a2, a3, a4);
 }
 
-namespace gameswf { namespace SceneNode { void Construct( gameswf::SceneNode::Self *self, int *vtt, gameswf::Player::Self *a3, glitch::scene::ISceneNode::Self *a4, const gameswf::SceneNodeParameters::Self *a5); } }
 void gameswf::SceneNode::Construct(
     gameswf::SceneNode::Self *self,
     int *vtt,
@@ -22386,7 +22384,6 @@ void gameswf::SceneNode::Construct(
   g4_gameswf_scenenode_init_body(self, a3, a4, a5);
 }
 
-namespace gameswf { namespace SceneNode { gameswf::Player::Self * updateInverseTransform(gameswf::SceneNode::Self *self); } }
 gameswf::Player::Self * gameswf::SceneNode::updateInverseTransform(gameswf::SceneNode::Self *self)
 {
   int root = gameswf::Player::getRoot(*((gameswf::Player::Self **)self + 130));

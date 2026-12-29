@@ -2774,7 +2774,7 @@ glitch::scene::CLightSceneNode::Self ** glitch::collada::CColladaFactory::create
   glitch::scene::CLightSceneNode::Self *v4;
 
   v4 = (glitch::scene::CLightSceneNode::Self *)opNew(0x154u);
-  glitch::collada::CLightSceneNode::CLightSceneNode(v4, a3, a4);
+  glitch::collada::CLightSceneNode::ConstructLegacy(v4, a3, a4);
   *a1 = v4;
   if ( v4 != nullptr )
     sub_8B1B00((volatile int32_t *)((char *)v4 + *(uint32_t *)(*(uint32_t *)v4 - 16) + 4));
