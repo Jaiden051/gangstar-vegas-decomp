@@ -293,7 +293,7 @@ IDrawCompilationPass::~IDrawCompilationPass()
 }
 
 // Binary VA: 0xef8930
-void IDrawCompilationPass::postProcess()
+void IDrawCompilationPass::postProcess(void *, void *, void *)
 {
 }
 
@@ -334,12 +334,12 @@ SSceneGraphCullingTraversalTraits_SProcess_SceneGraph::~SSceneGraphCullingTraver
 }
 
 // Binary VA: 0xeff310
-bool SSceneGraphCullingTraversalTraits_SProcess_SceneGraph::consume(void *node, const void *ctx)
+void SSceneGraphCullingTraversalTraits_SProcess_SceneGraph::consume(void *node, const void *ctx)
 {
-    return g4r_eff310(
+    g4r_eff310(
         static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         static_cast<int32_t *>(node),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))) != 0; // G4_PTR32
+        static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
 }
 
 // Binary VA: 0xefa960 (D1) / 0xefae90 (D0)
@@ -348,12 +348,12 @@ SSceneGraphCullingTraversalTraits_SProcess_Flatten::~SSceneGraphCullingTraversal
 }
 
 // Binary VA: 0xeff790
-bool SSceneGraphCullingTraversalTraits_SProcess_Flatten::consume(void *node, const void *ctx)
+void SSceneGraphCullingTraversalTraits_SProcess_Flatten::consume(void *node, const void *ctx)
 {
-    return g4r_eff790(
+    g4r_eff790(
         static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         static_cast<int32_t *>(node),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))) != 0; // G4_PTR32
+        static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
 }
 
 // Binary VA: 0xf765d0 (D1) / 0xf769b0 (D0)
@@ -369,12 +369,12 @@ SPartCuller::~SPartCuller()
 }
 
 // Binary VA: 0xea34b0
-bool SPartCuller::consume(void *node, const void *ctx)
+void SPartCuller::consume(void *node, const void *ctx)
 {
-    return g4r_ea34b0(
+    g4r_ea34b0(
         static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         static_cast<uint32_t **>(node),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))) != 0; // G4_PTR32
+        static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
 }
 
 } // namespace detail

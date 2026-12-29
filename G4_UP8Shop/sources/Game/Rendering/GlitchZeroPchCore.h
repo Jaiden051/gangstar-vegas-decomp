@@ -185,8 +185,8 @@ public:
     IStreamingEmitter() = default;
     virtual ~IStreamingEmitter();                                         // [0..1] D1 (0xcef160), D0 (0xcef330)
     virtual void getAdditionalFiles(void *outFiles) = 0;                  // [2]
-    virtual void emit(void *ctx, uint32_t id) = 0;                        // [3]
-    virtual void emitAll(void *ctx) = 0;                                  // [4]
+    virtual void emit(void *receiver, const void *data, void *stringPool, void *outDeps) = 0; // [3]
+    virtual void emitAll(void *receiver, void *stringPool, void *outDeps) = 0;                // [4]
     virtual glitch::core::aabbox3d<float> getGlobalBoundingBox() const = 0; // [5]  sret 24 B
     virtual void addCompressor(void *codec) = 0;                          // [6]
 };
@@ -280,8 +280,8 @@ class IDrawCompilationPass {
 public:
     IDrawCompilationPass() = default;
     virtual ~IDrawCompilationPass();      // [0..1] D1 (0xef8910), D0 (0xefb0e0)
-    virtual void process(void *ctx) = 0;  // [2]
-    virtual void postProcess();           // [3]    0xef8930 (nop)
+    virtual void process(void *sceneMgr, void *drawInfos, void *renderTree) = 0; // [2]
+    virtual void postProcess(void *sceneMgr, void *drawInfos, void *renderTree); // [3]    0xef8930 (nop)
     virtual void freeData();              // [4]    0xef8940 (nop)
 };
 
@@ -289,8 +289,8 @@ public:
 struct ILODSelector : public glitch::IReferenceCounted {
     ILODSelector() = default;
     ~ILODSelector() override;                                              // [0..1] D1 (0xef8a00), D0 (0xefb010)
-    virtual uint32_t selectLOD(const void *node, const void *ctx) = 0;     // [3]
-    virtual uint32_t selectLODOptimized(const void *a, const void *b) = 0; // [4]
+    virtual uint32_t selectLOD(const void *camera, const glitch::core::aabbox3d<float> &bbox, uint32_t maxLod, float factor) const = 0; // [3]
+    virtual uint32_t selectLODOptimized(const void *camera, const glitch::core::vector3d<float> &camPos, const glitch::core::aabbox3d<float> &bbox, uint32_t maxLod, float factor) const = 0; // [4]
     virtual uint32_t getLODCount() const = 0;                              // [5]
     virtual uint32_t getType() const = 0;                                  // [6]
     virtual void serialize_deprecated(void *s) const = 0;                  // [7]
@@ -307,10 +307,10 @@ public:
     ISceneCollisionManager() = default;
     ~ISceneCollisionManager() override;                                                                        // [0..1] D1 (0xef87e0), D0 (0xefb1a0)
     virtual bool getCollisionPoint(const G4GlitchLine3f &ray, void *selector, void *outPt, void *outTri) = 0;  // [3]
-    virtual glitch::core::vector3d<float> getCollisionResultPosition(void *selector, const void *ellipsoid, const void *vel, void *outTri, bool &outFalling, float slidingSpeed, const void *gravity) = 0; // [4] sret 12 B
+    virtual glitch::core::vector3d<float> getCollisionResultPosition(const void *selector, const glitch::core::vector3d<float> &ellipsoidPos, const glitch::core::vector3d<float> &ellipsoidRadius, const glitch::core::vector3d<float> &vel, void *outTri, bool &outFalling, float slidingSpeed, const glitch::core::vector3d<float> &gravity) = 0; // [4] sret 12 B
     virtual G4GlitchLine3f getRayFromScreenCoordinates(const G4GlitchVec2i &pos, void *camera) = 0;            // [5] sret 24 B
     virtual G4GlitchVec2i getScreenCoordinatesFrom3DPosition(const glitch::core::vector3d<float> &pos, void *camera) = 0; // [6] sret 8 B
-    virtual G4GlitchIntrusivePtrSret getSceneNodeFromScreenCoordinatesBB(const G4GlitchVec2i &pos, int32_t idBitMask, bool noDebug, void *root) = 0; // [7] sret 4 B non-trivial
+    virtual G4GlitchIntrusivePtrSret getSceneNodeFromScreenCoordinatesBB(const G4GlitchVec2i &pos, int32_t idBitMask, bool noDebug) = 0; // [7] sret 4 B non-trivial
     virtual G4GlitchIntrusivePtrSret getSceneNodeFromRayBB(G4GlitchLine3f ray, int32_t idBitMask, bool noDebug, void *root) = 0; // [8] sret 4 B + line3d invisiref
     virtual G4GlitchIntrusivePtrSret getSceneNodeFromCameraBB(void *camera, int32_t idBitMask, bool noDebug) = 0; // [9] sret 4 B non-trivial
 };
@@ -319,7 +319,7 @@ public:
 struct ICullingDataConsumer {
     ICullingDataConsumer() = default;
     virtual ~ICullingDataConsumer();                                 // [0..1] D1 (0xef8220), D0 (0xefb1d0)
-    virtual bool consume(void *node, const void *ctx) = 0;           // [2]
+    virtual void consume(void *node, const void *ctx) = 0;           // [2]
 };
 
 // Vtable 0x20829f8 (20 B _ZTV, 3 slots, sizeof == 8, align == 4).
@@ -327,7 +327,7 @@ class SSceneGraphCullingTraversalTraits_SProcess_SceneGraph : public ICullingDat
 public:
     SSceneGraphCullingTraversalTraits_SProcess_SceneGraph() = default;
     ~SSceneGraphCullingTraversalTraits_SProcess_SceneGraph() override; // [0..1] D1 (0xefa7e0), D0 (0xefaf20)
-    bool consume(void *node, const void *ctx) override;                // [2]    0xeff310
+    void consume(void *node, const void *ctx) override;                // [2]    0xeff310
 
     void *m_ctx; // +0x04
 };
@@ -337,7 +337,7 @@ class SSceneGraphCullingTraversalTraits_SProcess_Flatten : public ICullingDataCo
 public:
     SSceneGraphCullingTraversalTraits_SProcess_Flatten() = default;
     ~SSceneGraphCullingTraversalTraits_SProcess_Flatten() override;   // [0..1] D1 (0xefa960), D0 (0xefae90)
-    bool consume(void *node, const void *ctx) override;                // [2]    0xeff790
+    void consume(void *node, const void *ctx) override;                // [2]    0xeff790
 
     void *m_ctx; // +0x04
 };
@@ -359,7 +359,7 @@ class SPartCuller : public ICullingDataConsumer {
 public:
     SPartCuller() = default;
     ~SPartCuller() override;                               // [0..1] D1 (0xe9d9a0), D0 (0xe9ecf0)
-    bool consume(void *node, const void *ctx) override;    // [2]    0xea34b0
+    void consume(void *node, const void *ctx) override;    // [2]    0xea34b0
 
     void     *m_ctx;       // +0x04
     bool      m_allCulled; // +0x08 (+3 pad)
