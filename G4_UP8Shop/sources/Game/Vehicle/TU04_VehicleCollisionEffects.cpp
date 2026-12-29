@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
 #include "Game/Combat/WorldCombatEntities.h"
+#include "Game/CoreStates/GameStates.h"
 #include "Game/CoreStates/StateBase.h"
 
 #include <new>
@@ -286,11 +287,11 @@ void nullsub_80()
 
 // ----------------------------------------------------------------------------
 // Function: sub_61EBD0  (binary VA: 0x61ebd0)
-// Original: sub_61EBD0
+// Original: GSBustedMenu::~GSBustedMenu() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_61EBD0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSBustedMenu *>(a1)->GSBustedMenu::~GSBustedMenu();
   return a1;
 }
 
@@ -350,11 +351,11 @@ void nullsub_86()
 
 // ----------------------------------------------------------------------------
 // Function: sub_61EC50  (binary VA: 0x61ec50)
-// Original: sub_61EC50
+// Original: GSSideMissionMenu::~GSSideMissionMenu() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_61EC50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSSideMissionMenu *>(a1)->GSSideMissionMenu::~GSSideMissionMenu();
   return a1;
 }
 
@@ -387,11 +388,11 @@ void nullsub_89()
 
 // ----------------------------------------------------------------------------
 // Function: sub_61ECA0  (binary VA: 0x61eca0)
-// Original: sub_61ECA0
+// Original: GSSpaceCheckAtStartup::~GSSpaceCheckAtStartup() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_61ECA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSSpaceCheckAtStartup *>(a1)->GSSpaceCheckAtStartup::~GSSpaceCheckAtStartup();
   return a1;
 }
 
@@ -681,32 +682,35 @@ int sub_61F080(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_61F0C0  (binary VA: 0x61f0c0)
-// Original: sub_61F0C0
+// Original: GSSpaceCheckAtStartup::~GSSpaceCheckAtStartup() [D0]
 // ----------------------------------------------------------------------------
 void sub_61F0C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GSSpaceCheckAtStartup *>(a1);
+  self->GSSpaceCheckAtStartup::~GSSpaceCheckAtStartup();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_61F0F0  (binary VA: 0x61f0f0)
-// Original: sub_61F0F0
+// Original: GSSideMissionMenu::~GSSideMissionMenu() [D0]
 // ----------------------------------------------------------------------------
 void sub_61F0F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GSSideMissionMenu *>(a1);
+  self->GSSideMissionMenu::~GSSideMissionMenu();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_61F120  (binary VA: 0x61f120)
-// Original: sub_61F120
+// Original: GSBustedMenu::~GSBustedMenu() [D0]
 // ----------------------------------------------------------------------------
 void sub_61F120(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GSBustedMenu *>(a1);
+  self->GSBustedMenu::~GSBustedMenu();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2460,29 +2464,13 @@ int sub_621340(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_621350  (binary VA: 0x621350)
-// Original: sub_621350
+// Original: GS3DStuff::~GS3DStuff() [D0]
 // ----------------------------------------------------------------------------
 void sub_621350(uint32_t *a1)
 {
-  bool v1;
-  int *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B3C8);
-  v1 = byte_20D5480 == 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_204B408);
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v2 = (int *)(&dword_20D54A0);
-  sub_A6C300(v2, 4, a1 + 1);
-  a1[1] = (uint32_t)(uintptr_t)(&off_204BDE8);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GS3DStuff *>(a1);
+  self->GS3DStuff::~GS3DStuff();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2499,28 +2487,11 @@ int sub_621440(int a1)
 // ============================================================================
 // Address:   0x621450 (size: 225 bytes)
 // Symbol:    sub_621450
-// Demangled: sub_621450
+// Demangled: GS3DStuff::~GS3DStuff() [D1]
 // ============================================================================
 int (**sub_621450(uint32_t *a1))(int)
 {
-  bool v1;
-  int *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B3C8);
-  v1 = byte_20D5480 == 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_204B408);
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v2 = (int *)(&dword_20D54A0);
-  sub_A6C300(v2, 4, a1 + 1);
-  a1[1] = (uint32_t)(uintptr_t)(&off_204BDE8);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GS3DStuff *>(a1)->GS3DStuff::~GS3DStuff();
   return (int (**)(int))(uintptr_t)(&off_204BDA8);
 }
 // ----------------------------------------------------------------------------
@@ -7890,11 +7861,12 @@ unsigned int sub_62E5F0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_62E870  (binary VA: 0x62e870)
-// Original: sub_62E870
+// Original: GS3DStuff::GS3DStuff()
 // ----------------------------------------------------------------------------
 int sub_62E870(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_62e870)((uint32_t)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GS3DStuff();
+  return static_cast<int>(dword_20D5968);
 }
 
 // ----------------------------------------------------------------------------
@@ -9031,66 +9003,60 @@ bool sub_630AE0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_630B10  (binary VA: 0x630b10)
-// Original: sub_630B10
+// Original: GSBustedMenu::GSBustedMenu()
 // ----------------------------------------------------------------------------
 uint32_t * sub_630B10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B4A8);
+  new (a1) GSBustedMenu();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_630B30  (binary VA: 0x630b30)
-// Original: sub_630B30
+// Original: GSFailure::SkipMission()
 // ----------------------------------------------------------------------------
 int sub_630B30(int a1)
 {
-  *(uint8_t *)(a1 + 21) = 1;
+  reinterpret_cast<GSFailure *>(static_cast<uintptr_t>(a1))->SkipMission();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_630B40  (binary VA: 0x630b40)
-// Original: sub_630B40
+// Original: GSMissionIntro::setTitle(int32_t)
 // ----------------------------------------------------------------------------
 int sub_630B40(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 8) = a2;
+  reinterpret_cast<GSMissionIntro *>(static_cast<uintptr_t>(a1))->setTitle(a2);
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_630B50  (binary VA: 0x630b50)
-// Original: sub_630B50
+// Original: GSMissionIntro::getTitle() const
 // ----------------------------------------------------------------------------
 int sub_630B50(int a1)
 {
-  return *(uint32_t *)(a1 + 8);
+  return reinterpret_cast<const GSMissionIntro *>(static_cast<uintptr_t>(a1))->getTitle();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_630B60  (binary VA: 0x630b60)
-// Original: sub_630B60
+// Original: GSSideMissionMenu::GSSideMissionMenu()
 // ----------------------------------------------------------------------------
 uint32_t * sub_630B60(uint32_t *a1)
 {
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204B588);
-  a1[2] = 0;
+  new (a1) GSSideMissionMenu();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_630B90  (binary VA: 0x630b90)
-// Original: sub_630B90
+// Original: GSSpaceCheckAtStartup::GSSpaceCheckAtStartup()
 // ----------------------------------------------------------------------------
 char * sub_630B90(int a1)
 {
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B5C8);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 12) = 0;
-  byte_20D186E = 1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GSSpaceCheckAtStartup();
   return (char *)(&byte_20D186E);
 }
 
@@ -12995,11 +12961,12 @@ int sub_637BF0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_637C40  (binary VA: 0x637c40)
-// Original: sub_637C40
+// Original: GSFailure::GSFailure()
 // ----------------------------------------------------------------------------
 char * sub_637C40(int a1)
 {
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_637c40)((uint32_t)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GSFailure();
+  return reinterpret_cast<char *>(&byte_20D1866);
 }
 
 
@@ -13007,29 +12974,21 @@ char * sub_637C40(int a1)
 // ============================================================================
 // Address:   0x637cf0 (size: 95 bytes)
 // Symbol:    sub_637CF0
-// Demangled: sub_637CF0
+// Demangled: GSBlockingReviewPopup::~GSBlockingReviewPopup() [D1]
 // ============================================================================
 int (**sub_637CF0(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B468);
-  v1 = sub_5F28E0();
-  sub_AB0860((int)(uintptr_t)(v1), 8, "sfx", 0.0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSBlockingReviewPopup *>(a1)->GSBlockingReviewPopup::~GSBlockingReviewPopup();
   return (int (**)(int))(uintptr_t)(&off_204BDA8);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_637D50  (binary VA: 0x637d50)
-// Original: sub_637D50
+// Original: GSBlockingReviewPopup::GSBlockingReviewPopup()
 // ----------------------------------------------------------------------------
 bool sub_637D50(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B468);
-  v1 = sub_5F28E0();
-  return sub_AB0860((int)(uintptr_t)(v1), 4, "sfx", 0.0);
+  new (a1) GSBlockingReviewPopup();
+  return true;
 }
 
 
@@ -13037,29 +12996,21 @@ bool sub_637D50(uint32_t *a1)
 // ============================================================================
 // Address:   0x637da0 (size: 95 bytes)
 // Symbol:    sub_637DA0
-// Demangled: sub_637DA0
+// Demangled: GSBlockingTutorial::~GSBlockingTutorial() [D1]
 // ============================================================================
 int (**sub_637DA0(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B428);
-  v1 = sub_5F28E0();
-  sub_AB0860((int)(uintptr_t)(v1), 8, "sfx", 0.0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSBlockingTutorial *>(a1)->GSBlockingTutorial::~GSBlockingTutorial();
   return (int (**)(int))(uintptr_t)(&off_204BDA8);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_637E00  (binary VA: 0x637e00)
-// Original: sub_637E00
+// Original: GSBlockingTutorial::GSBlockingTutorial()
 // ----------------------------------------------------------------------------
 bool sub_637E00(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B428);
-  v1 = sub_5F28E0();
-  return sub_AB0860((int)(uintptr_t)(v1), 4, "sfx", 0.0);
+  new (a1) GSBlockingTutorial();
+  return true;
 }
 
 // ----------------------------------------------------------------------------
@@ -13303,41 +13254,11 @@ void sub_6383B0(int a1, int a2)
 // ============================================================================
 // Address:   0x638480 (size: 293 bytes)
 // Symbol:    sub_638480
-// Demangled: sub_638480
+// Demangled: GSFailure::~GSFailure() [D1]
 // ============================================================================
 int (**sub_638480(uint32_t *a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  void *v6;
-  int *v7;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B4E8);
-  a1[1] = (uint32_t)(uintptr_t)(&off_204B528);
-  v2 = sub_8F0680(v1);
-  if ( G4_VCALL<int>(v2, 456) != 0 )
-  {
-    v4 = sub_8F0680(v3);
-    v5 = G4_VCALL<int>(v4, 456);
-    G4_VCALL<void>(v5, 416);
-  }
-  if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
-  {
-    sub_793360(&unk_20D2B98);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2B90);
-    __cxa_atexit((void (*)(void *))sub_77D630, &unk_20D2B98, &unk_20D1280);
-  }
-  v6 = nullptr;
-  if ( byte_20D2B9C == 0 )
-    v6 = &unk_20D2B98;
-  sub_793820(v6, 0);
-  v7 = sub_5F28E0();
-  sub_AB0860((int)(uintptr_t)(v7), 8, "sfx", 0.0);
-  byte_20D1866 = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSFailure *>(a1)->GSFailure::~GSFailure();
   return (int (**)(int))(uintptr_t)(&off_204BDA8);
 }
 // ----------------------------------------------------------------------------
@@ -13351,32 +13272,24 @@ int sub_6385B0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6388E0  (binary VA: 0x6388e0)
-// Original: sub_6388E0
+// Original: GSBlockingTutorial::~GSBlockingTutorial() [D0]
 // ----------------------------------------------------------------------------
 void sub_6388E0(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B428);
-  v1 = sub_5F28E0();
-  sub_AB0860((int)(uintptr_t)(v1), 8, "sfx", 0.0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GSBlockingTutorial *>(a1);
+  self->GSBlockingTutorial::~GSBlockingTutorial();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_638950  (binary VA: 0x638950)
-// Original: sub_638950
+// Original: GSBlockingReviewPopup::~GSBlockingReviewPopup() [D0]
 // ----------------------------------------------------------------------------
 void sub_638950(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B468);
-  v1 = sub_5F28E0();
-  sub_AB0860((int)(uintptr_t)(v1), 8, "sfx", 0.0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GSBlockingReviewPopup *>(a1);
+  self->GSBlockingReviewPopup::~GSBlockingReviewPopup();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13390,11 +13303,13 @@ int sub_6389C0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_638C50  (binary VA: 0x638c50)
-// Original: sub_638C50
+// Original: GSFailure::~GSFailure() [D0]
 // ----------------------------------------------------------------------------
 void sub_638C50(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_638c50)((uint32_t)(uintptr_t)a1);
+  auto *self = reinterpret_cast<GSFailure *>(a1);
+  self->GSFailure::~GSFailure();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13689,21 +13604,11 @@ int sub_63BD40(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_63BDC0  (binary VA: 0x63bdc0)
-// Original: sub_63BDC0
+// Original: GSMissionIntro::GSMissionIntro()
 // ----------------------------------------------------------------------------
 char * sub_63BDC0(uint32_t *a1)
 {
-  int *v1;
-  int *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B548);
-  a1[1] = 0;
-  sub_5BCA80(dword_20D42C0);
-  v1 = sub_5EE750();
-  sub_82D060(v1, 0);
-  v2 = sub_5EE750();
-  sub_82A420(v2, 1, 0);
-  byte_20D186B = 1;
+  new (a1) GSMissionIntro();
   return (char *)(&byte_20D186B);
 }
 
@@ -13768,34 +13673,11 @@ int sub_63BF30()
 // ============================================================================
 // Address:   0x63bf70 (size: 266 bytes)
 // Symbol:    sub_63BF70
-// Demangled: sub_63BF70
+// Demangled: GSMissionIntro::~GSMissionIntro() [D1]
 // ============================================================================
 int (**sub_63BF70(uint32_t *a1))(int)
 {
-  int *v1;
-  int v2;
-  int *v4;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B548);
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  if ( (uint8_t)sub_9767E0(v1) == 0 )
-  {
-    v4 = sub_5EE750();
-    sub_82D430(v4, 0);
-  }
-  v2 = dword_20DDDC0;
-  *(uint8_t *)(dword_20DDDC0 + 889) = 0;
-  sub_B9D390(v2, 1);
-  byte_20D186B = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
+  reinterpret_cast<GSMissionIntro *>(a1)->GSMissionIntro::~GSMissionIntro();
   return (int (**)(int))(uintptr_t)(&off_204BDA8);
 }
 // ----------------------------------------------------------------------------
@@ -13944,35 +13826,13 @@ int sub_63CAC0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_63CD50  (binary VA: 0x63cd50)
-// Original: sub_63CD50
+// Original: GSMissionIntro::~GSMissionIntro() [D0]
 // ----------------------------------------------------------------------------
 void sub_63CD50(uint32_t *a1)
 {
-  int *v1;
-  int v2;
-  int *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B548);
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  if ( (uint8_t)sub_9767E0(v1) == 0 )
-  {
-    v3 = sub_5EE750();
-    sub_82D430(v3, 0);
-  }
-  v2 = dword_20DDDC0;
-  *(uint8_t *)(dword_20DDDC0 + 889) = 0;
-  sub_B9D390(v2, 1);
-  byte_20D186B = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDA8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GSMissionIntro *>(a1);
+  self->GSMissionIntro::~GSMissionIntro();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -18695,30 +18555,30 @@ int sub_6530C0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6530D0  (binary VA: 0x6530d0)
-// Original: sub_6530D0
+// Original: IEventListener::~IEventListener() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_6530D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  reinterpret_cast<IEventListener *>(a1)->IEventListener::~IEventListener();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6530F0  (binary VA: 0x6530f0)
-// Original: sub_6530F0
+// Original: GS3DStuff::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_6530F0()
 {
-  return (int *)(&dword_20D5770);
+  return reinterpret_cast<int *>(const_cast<void *>(GS3DStuff::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_653110  (binary VA: 0x653110)
-// Original: sub_653110
+// Original: GS3DStuff::isDrawable()
 // ----------------------------------------------------------------------------
 int sub_653110(int a1)
 {
-  return *(uint8_t *)(a1 + 13);
+  return reinterpret_cast<GS3DStuff *>(static_cast<uintptr_t>(a1))->GS3DStuff::isDrawable() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18732,20 +18592,20 @@ int sub_653120_ea653120()
 
 // ----------------------------------------------------------------------------
 // Function: sub_653130  (binary VA: 0x653130)
-// Original: sub_653130
+// Original: GSFailure::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_653130()
 {
-  return (int *)(&dword_20D56FC);
+  return reinterpret_cast<int *>(const_cast<void *>(GSFailure::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_653150  (binary VA: 0x653150)
-// Original: sub_653150
+// Original: GSBustedMenu::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_653150()
 {
-  return (int *)(&dword_20D5708);
+  return reinterpret_cast<int *>(const_cast<void *>(GSBustedMenu::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -18843,47 +18703,47 @@ int sub_653250(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_653260  (binary VA: 0x653260)
-// Original: sub_653260
+// Original: GSBlockingTutorial::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_653260()
 {
-  return (int *)(&dword_20D5720);
+  return reinterpret_cast<int *>(const_cast<void *>(GSBlockingTutorial::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_653280  (binary VA: 0x653280)
-// Original: sub_653280
+// Original: GSBlockingReviewPopup::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_653280()
 {
-  return (int *)(&dword_20D5714);
+  return reinterpret_cast<int *>(const_cast<void *>(GSBlockingReviewPopup::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6532A0  (binary VA: 0x6532a0)
-// Original: sub_6532A0
+// Original: GSMissionIntro::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_6532A0()
 {
-  return (int *)(&dword_20D56F0);
+  return reinterpret_cast<int *>(const_cast<void *>(GSMissionIntro::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6532C0  (binary VA: 0x6532c0)
-// Original: sub_6532C0
+// Original: GSSideMissionMenu::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_6532C0()
 {
-  return (int *)(&dword_20D56E4);
+  return reinterpret_cast<int *>(const_cast<void *>(GSSideMissionMenu::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6532E0  (binary VA: 0x6532e0)
-// Original: sub_6532E0
+// Original: GSSpaceCheckAtStartup::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_6532E0()
 {
-  return (int *)(&dword_20D56D8);
+  return reinterpret_cast<int *>(const_cast<void *>(GSSpaceCheckAtStartup::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -19099,12 +18959,13 @@ void sub_653570(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6535A0  (binary VA: 0x6535a0)
-// Original: sub_6535A0
+// Original: IEventListener::~IEventListener() [D0]
 // ----------------------------------------------------------------------------
 void sub_6535A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
-  opDelete(a1);
+  auto *self = reinterpret_cast<IEventListener *>(a1);
+  self->IEventListener::~IEventListener();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

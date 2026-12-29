@@ -20822,6 +20822,8 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9888(void) __asm__("_Z8tls1_encii");
   void g4_relfn_9889(void) __asm__("_Z8tls1_macPiii");
   void g4_relfn_989(void) __asm__("_Z10sub_6388E0Pj");
+  void g4_relfn_gsspacecheck_ctor(void) __asm__("_ZN21GSSpaceCheckAtStartup4ctorEPK12StateMachine");
+  void g4_relfn_gs3dstuff_dtor(void) __asm__("_ZN9GS3DStuff4dtorEPK12StateMachine");
   void g4_relfn_9890(void) __asm__("_Z8tls1_newi");
   void g4_relfn_9891(void) __asm__("_Z9BIO_vfreePj");
   void g4_relfn_9892(void) __asm__("_Z9Curl_httpPiPh");
@@ -31488,11 +31490,13 @@ static const G4FnMapEntry kFnMap[] = {
   { 0x637ef0u, reinterpret_cast<const void *>(&g4_relfn_986) },
   { 0x6383b0u, reinterpret_cast<const void *>(&g4_relfn_987) },
   { 0x638480u, reinterpret_cast<const void *>(&g4_relfn_988) },
+  { 0x6388d0u, reinterpret_cast<const void *>(&g4_relfn_gsspacecheck_ctor) },
   { 0x6388e0u, reinterpret_cast<const void *>(&g4_relfn_989) },
   { 0x638950u, reinterpret_cast<const void *>(&g4_relfn_990) },
   { 0x638c50u, reinterpret_cast<const void *>(&g4_relfn_991) },
   { 0x638f40u, reinterpret_cast<const void *>(&g4_relfn_992) },
   { 0x639620u, reinterpret_cast<const void *>(&g4_relfn_993) },
+  { 0x63acd0u, reinterpret_cast<const void *>(&g4_relfn_gs3dstuff_dtor) },
   { 0x63bcf0u, reinterpret_cast<const void *>(&g4_relfn_994) },
   { 0x63bd40u, reinterpret_cast<const void *>(&g4_relfn_995) },
   { 0x63be40u, reinterpret_cast<const void *>(&g4_relfn_996) },
