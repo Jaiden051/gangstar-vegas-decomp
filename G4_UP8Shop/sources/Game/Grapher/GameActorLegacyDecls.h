@@ -5,6 +5,7 @@
 #include "Game/Grapher/GameCharacterCombatActors.h"
 #include "Game/Grapher/GameVehicleAndNavActors.h"
 #include "Game/Grapher/GameConditionAndEventActors.h"
+#include "Game/Grapher/GameHudMenuMissionActors.h"
 namespace ActorAddFloat {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorAddFloat
@@ -89,63 +90,6 @@ namespace ActorGameCinematicStart {
 namespace ActorGameCinematicStop {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameCinematicStop
-namespace ActorGameHUD {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUD
-namespace ActorGameHUDControls {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDControls
-namespace ActorGameHUDFollowerStatus {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDFollowerStatus
-namespace ActorGameHUDGenericText {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDGenericText
-namespace ActorGameHUDHighlight {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDHighlight
-namespace ActorGameHUDRaceLockControls {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDRaceLockControls
-namespace ActorGameHUDSetInteractionButton {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDSetInteractionButton
-namespace ActorGameHUDSetText {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDSetText
-namespace ActorGameHUDSetVarText {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDSetVarText
-namespace ActorGameHUDTutorial {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHUDTutorial
-namespace ActorGameHudSetObjective {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHudSetObjective
-namespace ActorGameHudSetWarning {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameHudSetWarning
-namespace ActorGameItemShop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameItemShop
-namespace ActorGameMenu {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMenu
-namespace ActorGameMenuVideo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMenuVideo
-namespace ActorGameMissionIsCompleted {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionIsCompleted
-namespace ActorGameMissionStart {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionStart
-namespace ActorGameMissionStop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionStop
-namespace ActorGameMissionUnload {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameMissionUnload
 namespace ActorGameObjectApplyDamage {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameObjectApplyDamage
@@ -248,9 +192,6 @@ namespace ActorGamePlayerSetThrowable {
 namespace ActorGamePlayerTeleportToEstate {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameSkillsMenu {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSkillsMenu
 namespace ActorGameSoundAmbience {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameSoundAmbience
@@ -263,12 +204,6 @@ namespace ActorGameSoundMusic {
 namespace ActorGameSoundOneLiners {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameSoundOneLiners
-namespace ActorGameStartModule {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameStartModule
-namespace ActorGameTimer {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameTimer
 namespace ActorGameWorldChangeLocation {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameWorldChangeLocation
@@ -411,44 +346,6 @@ namespace ActorGameCinematicStart {
 } // namespace ActorGameCinematicStart
 namespace ActorGameCinematicStop {
 } // namespace ActorGameCinematicStop
-namespace ActorGameHUD {
-} // namespace ActorGameHUD
-namespace ActorGameHUDControls {
-} // namespace ActorGameHUDControls
-namespace ActorGameHUDFollowerStatus {
-} // namespace ActorGameHUDFollowerStatus
-namespace ActorGameHUDGenericText {
-} // namespace ActorGameHUDGenericText
-namespace ActorGameHUDHighlight {
-} // namespace ActorGameHUDHighlight
-namespace ActorGameHUDRaceLockControls {
-} // namespace ActorGameHUDRaceLockControls
-namespace ActorGameHUDSetInteractionButton {
-} // namespace ActorGameHUDSetInteractionButton
-namespace ActorGameHUDSetText {
-} // namespace ActorGameHUDSetText
-namespace ActorGameHUDSetVarText {
-} // namespace ActorGameHUDSetVarText
-namespace ActorGameHUDTutorial {
-} // namespace ActorGameHUDTutorial
-namespace ActorGameHudSetObjective {
-} // namespace ActorGameHudSetObjective
-namespace ActorGameHudSetWarning {
-} // namespace ActorGameHudSetWarning
-namespace ActorGameItemShop {
-} // namespace ActorGameItemShop
-namespace ActorGameMenu {
-} // namespace ActorGameMenu
-namespace ActorGameMenuVideo {
-} // namespace ActorGameMenuVideo
-namespace ActorGameMissionIsCompleted {
-} // namespace ActorGameMissionIsCompleted
-namespace ActorGameMissionStart {
-} // namespace ActorGameMissionStart
-namespace ActorGameMissionStop {
-} // namespace ActorGameMissionStop
-namespace ActorGameMissionUnload {
-} // namespace ActorGameMissionUnload
 namespace ActorGameObjectApplyDamage {
 } // namespace ActorGameObjectApplyDamage
 namespace ActorGameObjectAttach {
@@ -553,9 +450,6 @@ namespace ActorGamePlayerSetThrowable {
 namespace ActorGamePlayerTeleportToEstate {
   grapher::ActorBase::Self * CreateInstance_eabceca0(unsigned int a1, int a2, int a3);
 } // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameSkillsMenu {
-  grapher::ActorBase::Self * CreateInstance_eabce7f0(unsigned int a1, int a2, int a3);
-} // namespace ActorGameSkillsMenu
 namespace ActorGameSoundAmbience {
   int Destroy_ea81ec70(grapher::ActorBase::Self *a1);
   int CreateInstance_eabcd800(int a1, int a2, int a3);
@@ -572,15 +466,6 @@ namespace ActorGameSoundOneLiners {
   int Destroy_ea81ec40(grapher::ActorBase::Self *a1);
   int CreateInstance_eabcd8f0(int a1, int a2, int a3);
 } // namespace ActorGameSoundOneLiners
-namespace ActorGameStartModule {
-  int CreateInstance_eabcb910(int a1, int a2, int a3);
-  void Destroy_eac2b140(grapher::ActorBase::Self *a1);
-} // namespace ActorGameStartModule
-namespace ActorGameTimer {
-  int CreateInstance_eabcb280(int a1, int a2, int a3);
-  void Destroy_eac3f200(grapher::ActorBase::Self *a1);
-  int Construct_eac4feb0(int a1, unsigned int a2);
-} // namespace ActorGameTimer
 namespace ActorGameWorldChangeLocation {
   int Destroy_ea81ea60(grapher::ActorBase::Self *a1);
   int CreateInstance_eabce250(int a1, int a2, int a3);
@@ -789,99 +674,6 @@ namespace ActorGameCinematicStop {
   int CreateInstance(int a1, int a2, int a3);
   int Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameCinematicStop
-namespace ActorGameHUD {
-  int (**ActorGameHUD(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUD
-namespace ActorGameHUDControls {
-  int (**ActorGameHUDControls(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDControls
-namespace ActorGameHUDFollowerStatus {
-  int (**ActorGameHUDFollowerStatus(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDFollowerStatus
-namespace ActorGameHUDGenericText {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(uint8_t *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDGenericText
-namespace ActorGameHUDHighlight {
-  int (**ActorGameHUDHighlight(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDHighlight
-namespace ActorGameHUDRaceLockControls {
-  int (**ActorGameHUDRaceLockControls(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDRaceLockControls
-namespace ActorGameHUDSetInteractionButton {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameHUDSetInteractionButton
-namespace ActorGameHUDSetText {
-  int (**ActorGameHUDSetText(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDSetText
-namespace ActorGameHUDSetVarText {
-  int (**ActorGameHUDSetVarText(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDSetVarText
-namespace ActorGameHUDTutorial {
-  int (**ActorGameHUDTutorial(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHUDTutorial
-namespace ActorGameHudSetObjective {
-  int CreateInstance(int a1, int a2, int a3);
-  void * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHudSetObjective
-namespace ActorGameHudSetWarning {
-  int (**ActorGameHudSetWarning(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameHudSetWarning
-namespace ActorGameItemShop {
-  int (**ActorGameItemShop(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameItemShop
-namespace ActorGameMenu {
-  grapher::ActorBase::Self * CreateInstance(int a1, int a2, int a3);
-} // namespace ActorGameMenu
-namespace ActorGameMenuVideo {
-  int (**ActorGameMenuVideo(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMenuVideo
-namespace ActorGameMissionIsCompleted {
-  int (**ActorGameMissionIsCompleted(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionIsCompleted
-namespace ActorGameMissionStart {
-  int (**ActorGameMissionStart(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionStart
-namespace ActorGameMissionStop {
-  int (**ActorGameMissionStop(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionStop
-namespace ActorGameMissionUnload {
-  int (**ActorGameMissionUnload(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameMissionUnload
 namespace ActorGameObjectApplyDamage {
   int (**ActorGameObjectApplyDamage(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1043,9 +835,6 @@ namespace ActorGamePlayerSetThrowable {
 namespace ActorGamePlayerTeleportToEstate {
   grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
 } // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameSkillsMenu {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-} // namespace ActorGameSkillsMenu
 namespace ActorGameSoundAmbience {
   int (**ActorGameSoundAmbience(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1066,16 +855,6 @@ namespace ActorGameSoundOneLiners {
   int CreateInstance(int a1, int a2, int a3);
   int Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameSoundOneLiners
-namespace ActorGameStartModule {
-  int (**ActorGameStartModule(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameStartModule
-namespace ActorGameTimer {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameTimer
 namespace ActorGameWorldChangeLocation {
   int (**ActorGameWorldChangeLocation(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1216,84 +995,6 @@ namespace ActorGameCinematicStart {
 namespace ActorGameCinematicStop {
   int Destroy_ea8389b0(grapher::ActorBase::Self *a1);
   int CreateInstance_eabc9570(int a1, int a2, int a3);
-}
-namespace ActorGameHUD {
-  int CreateInstance_eabca740(int a1, int a2, int a3);
-  void Destroy_eac3f410(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDControls {
-  int CreateInstance_eabcaa10(int a1, int a2, int a3);
-  void Destroy_eac3f380(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDFollowerStatus {
-  int CreateInstance_eabca830(int a1, int a2, int a3);
-  void Destroy_eac3f3e0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDGenericText {
-  int CreateInstance_eabcab00(int a1, int a2, int a3);
-  void Destroy_eac3f350(grapher::ActorBase::Self *a1);
-  int Construct_eac4fa00(uint8_t *a1, unsigned int a2);
-}
-namespace ActorGameHUDHighlight {
-  int CreateInstance_eabcabf0(int a1, int a2, int a3);
-  void Destroy_eac3f320(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDRaceLockControls {
-  int CreateInstance_eabca920(int a1, int a2, int a3);
-  void Destroy_eac3f3b0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDSetInteractionButton {
-  int CreateInstance_eabcace0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac4fcb0(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameHUDSetText {
-  int CreateInstance_eabcadd0(int a1, int a2, int a3);
-  void Destroy_eac3f2c0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDSetVarText {
-  int CreateInstance_eabcb0a0(int a1, int a2, int a3);
-  void Destroy_eac3f260(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHUDTutorial {
-  int CreateInstance_eabcb190(int a1, int a2, int a3);
-  void Destroy_eac3f230(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameHudSetObjective {
-  int CreateInstance_eabcaec0(int a1, int a2, int a3);
-  void Destroy_eac3f620(grapher::ActorBase::Self *a1);
-  void * Construct_eac4fb40(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameHudSetWarning {
-  int CreateInstance_eabcafb0(int a1, int a2, int a3);
-  void Destroy_eac3f290(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameItemShop {
-  int CreateInstance_eabcb370(int a1, int a2, int a3);
-  void Destroy_eac3f1d0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMenu {
-  grapher::ActorBase::Self * CreateInstance_eabce8e0(int a1, int a2, int a3);
-}
-namespace ActorGameMenuVideo {
-  int CreateInstance_eabcb460(int a1, int a2, int a3);
-  void Destroy_eac2b230(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionIsCompleted {
-  int CreateInstance_eabcb820(int a1, int a2, int a3);
-  void Destroy_eac2b170(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionStart {
-  int CreateInstance_eabcb550(int a1, int a2, int a3);
-  void Destroy_eac2b200(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionStop {
-  int CreateInstance_eabcb640(int a1, int a2, int a3);
-  void Destroy_eac2b1d0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameMissionUnload {
-  int CreateInstance_eabcb730(int a1, int a2, int a3);
-  void Destroy_eac2b1a0(grapher::ActorBase::Self *a1);
 }
 namespace ActorGameObjectApplyDamage {
   int CreateInstance_eabcba00(int a1, int a2, int a3);
@@ -1439,50 +1140,8 @@ namespace ActorGameCinematicStart {
 namespace ActorGameCinematicStop {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicStop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicStop::ActorGameCinematicStop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameHUD {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUD(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUD::ActorGameHUD(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDControls {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDControls(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDControls::ActorGameHUDControls(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDFollowerStatus {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDFollowerStatus(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDFollowerStatus::ActorGameHUDFollowerStatus(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDHighlight {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDHighlight(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDHighlight::ActorGameHUDHighlight(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDRaceLockControls {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDRaceLockControls(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDRaceLockControls::ActorGameHUDRaceLockControls(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDSetText {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDSetText(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDSetText::ActorGameHUDSetText(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDTutorial {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDTutorial(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDTutorial::ActorGameHUDTutorial(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHUDSetVarText {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUDSetVarText(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUDSetVarText::ActorGameHUDSetVarText(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameItemShop {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameItemShop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameItemShop::ActorGameItemShop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionIsCompleted {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionIsCompleted(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionIsCompleted::ActorGameMissionIsCompleted(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionStop {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionStop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionStop::ActorGameMissionStop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMenuVideo {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMenuVideo(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMenuVideo::ActorGameMenuVideo(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionUnload {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionUnload(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionUnload::ActorGameMissionUnload(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGameObjectApplyDamage {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectApplyDamage(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectApplyDamage::ActorGameObjectApplyDamage(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameMissionStart {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameMissionStart(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameMissionStart::ActorGameMissionStart(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace ActorGameObjectAttach {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameObjectAttach(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameObjectAttach::ActorGameObjectAttach(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
@@ -1568,9 +1227,6 @@ namespace ActorGameSoundMusic {
 namespace ActorGameSoundOneLiners {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundOneLiners(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundOneLiners::ActorGameSoundOneLiners(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameStartModule {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStartModule(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStartModule::ActorGameStartModule(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGameWorldCoverEligible {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldCoverEligible(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldCoverEligible::ActorGameWorldCoverEligible(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
@@ -1628,63 +1284,6 @@ namespace ActorGameCinematicStart {
 }
 namespace ActorGameCinematicStop {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicStop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUD {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUD::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDControls {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDControls::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDFollowerStatus {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDFollowerStatus::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDGenericText {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameHUDGenericText::Construct(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDGenericText::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDHighlight {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDHighlight::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDRaceLockControls {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDRaceLockControls::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDSetInteractionButton {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameHUDSetInteractionButton::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDSetInteractionButton::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDSetText {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDSetText::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDSetVarText {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDSetVarText::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHUDTutorial {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUDTutorial::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHudSetObjective {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline void * Construct(A1 a1, A2 a2) { return ActorGameHudSetObjective::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHudSetObjective::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameHudSetWarning {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHudSetWarning::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameItemShop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameItemShop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMenuVideo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMenuVideo::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionIsCompleted {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionIsCompleted::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionStart {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionStart::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionStop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionStop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameMissionUnload {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameMissionUnload::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
 namespace ActorGameObjectApplyDamage {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameObjectApplyDamage::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
@@ -1789,13 +1388,6 @@ namespace ActorGameSoundMusic {
 namespace ActorGameSoundOneLiners {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSoundOneLiners::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
-namespace ActorGameStartModule {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameStartModule::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameTimer {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameTimer::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameTimer::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace ActorGameWorldChangeLocation {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameWorldChangeLocation::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
@@ -1823,9 +1415,6 @@ namespace ActorSwitchRandom {
 namespace ActorGameCinematicPlay {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameCinematicPlay::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace ActorGameHudSetWarning {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetWarning::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace ActorGameObjectMoveTo {
   template <typename A1, typename A2> inline int CreateInstance_eabcc450(A1 a1, A2 a2) { return ActorGameObjectMoveTo::CreateInstance_eabcc450(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }
 }
@@ -1840,9 +1429,6 @@ namespace ActorGameObjectList {
 }
 namespace ActorGameObjectMoveTo {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct_eac387d0(A1 a1, A2 a2) { return ActorGameObjectMoveTo::Construct_eac387d0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameHudSetObjective {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetObjective::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace ActorGameCinematicFadeOut {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameCinematicFadeOut::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }

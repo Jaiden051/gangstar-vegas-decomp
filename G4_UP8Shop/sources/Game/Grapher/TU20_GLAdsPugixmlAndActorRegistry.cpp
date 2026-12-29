@@ -44078,7 +44078,7 @@ int ActorGameHUD::CreateInstance_eabca740(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUD::ActorGameHUD(v3, -1);
+    ActorGameHUD::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44091,7 +44091,7 @@ int ActorGameHUD::CreateInstance_eabca740(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUD::ActorGameHUD(v3, a1);
+    ActorGameHUD::Construct(v3, a1);
   }
   return v3;
 }
@@ -44108,7 +44108,7 @@ int ActorGameHUDFollowerStatus::CreateInstance_eabca830(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDFollowerStatus::ActorGameHUDFollowerStatus(v3, -1);
+    ActorGameHUDFollowerStatus::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44121,7 +44121,7 @@ int ActorGameHUDFollowerStatus::CreateInstance_eabca830(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDFollowerStatus::ActorGameHUDFollowerStatus(v3, a1);
+    ActorGameHUDFollowerStatus::Construct(v3, a1);
   }
   return v3;
 }
@@ -44138,7 +44138,7 @@ int ActorGameHUDRaceLockControls::CreateInstance_eabca920(int a1, int a2, int a3
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDRaceLockControls::ActorGameHUDRaceLockControls(v3, -1);
+    ActorGameHUDRaceLockControls::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44151,7 +44151,7 @@ int ActorGameHUDRaceLockControls::CreateInstance_eabca920(int a1, int a2, int a3
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDRaceLockControls::ActorGameHUDRaceLockControls(v3, a1);
+    ActorGameHUDRaceLockControls::Construct(v3, a1);
   }
   return v3;
 }
@@ -44168,7 +44168,7 @@ int ActorGameHUDControls::CreateInstance_eabcaa10(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDControls::ActorGameHUDControls(v3, -1);
+    ActorGameHUDControls::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44181,7 +44181,7 @@ int ActorGameHUDControls::CreateInstance_eabcaa10(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDControls::ActorGameHUDControls(v3, a1);
+    ActorGameHUDControls::Construct(v3, a1);
   }
   return v3;
 }
@@ -44207,7 +44207,7 @@ int ActorGameHUDHighlight::CreateInstance_eabcabf0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDHighlight::ActorGameHUDHighlight(v3, -1);
+    ActorGameHUDHighlight::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44220,7 +44220,7 @@ int ActorGameHUDHighlight::CreateInstance_eabcabf0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDHighlight::ActorGameHUDHighlight(v3, a1);
+    ActorGameHUDHighlight::Construct(v3, a1);
   }
   return v3;
 }
@@ -44246,7 +44246,7 @@ int ActorGameHUDSetText::CreateInstance_eabcadd0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDSetText::ActorGameHUDSetText(v3, -1);
+    ActorGameHUDSetText::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44259,7 +44259,7 @@ int ActorGameHUDSetText::CreateInstance_eabcadd0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDSetText::ActorGameHUDSetText(v3, a1);
+    ActorGameHUDSetText::Construct(v3, a1);
   }
   return v3;
 }
@@ -44285,7 +44285,7 @@ int ActorGameHudSetWarning::CreateInstance_eabcafb0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x40u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHudSetWarning::ActorGameHudSetWarning(v3, -1);
+    ActorGameHudSetWarning::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44298,7 +44298,7 @@ int ActorGameHudSetWarning::CreateInstance_eabcafb0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x40u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHudSetWarning::ActorGameHudSetWarning(v3, a1);
+    ActorGameHudSetWarning::Construct(v3, a1);
   }
   return v3;
 }
@@ -44315,7 +44315,7 @@ int ActorGameHUDSetVarText::CreateInstance_eabcb0a0(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDSetVarText::ActorGameHUDSetVarText(v3, -1);
+    ActorGameHUDSetVarText::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44328,7 +44328,7 @@ int ActorGameHUDSetVarText::CreateInstance_eabcb0a0(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDSetVarText::ActorGameHUDSetVarText(v3, a1);
+    ActorGameHUDSetVarText::Construct(v3, a1);
   }
   return v3;
 }
@@ -44345,7 +44345,7 @@ int ActorGameHUDTutorial::CreateInstance_eabcb190(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameHUDTutorial::ActorGameHUDTutorial(v3, -1);
+    ActorGameHUDTutorial::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44358,7 +44358,7 @@ int ActorGameHUDTutorial::CreateInstance_eabcb190(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameHUDTutorial::ActorGameHUDTutorial(v3, a1);
+    ActorGameHUDTutorial::Construct(v3, a1);
   }
   return v3;
 }
@@ -44405,7 +44405,7 @@ int ActorGameItemShop::CreateInstance_eabcb370(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameItemShop::ActorGameItemShop(v3, -1);
+    ActorGameItemShop::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44418,7 +44418,7 @@ int ActorGameItemShop::CreateInstance_eabcb370(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameItemShop::ActorGameItemShop(v3, a1);
+    ActorGameItemShop::Construct(v3, a1);
   }
   return v3;
 }
@@ -44435,7 +44435,7 @@ int ActorGameMenuVideo::CreateInstance_eabcb460(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameMenuVideo::ActorGameMenuVideo(v3, -1);
+    ActorGameMenuVideo::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44448,7 +44448,7 @@ int ActorGameMenuVideo::CreateInstance_eabcb460(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameMenuVideo::ActorGameMenuVideo(v3, a1);
+    ActorGameMenuVideo::Construct(v3, a1);
   }
   return v3;
 }
@@ -44465,7 +44465,7 @@ int ActorGameMissionStart::CreateInstance_eabcb550(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameMissionStart::ActorGameMissionStart(v3, -1);
+    ActorGameMissionStart::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44478,7 +44478,7 @@ int ActorGameMissionStart::CreateInstance_eabcb550(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameMissionStart::ActorGameMissionStart(v3, a1);
+    ActorGameMissionStart::Construct(v3, a1);
   }
   return v3;
 }
@@ -44495,7 +44495,7 @@ int ActorGameMissionStop::CreateInstance_eabcb640(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameMissionStop::ActorGameMissionStop(v3, -1);
+    ActorGameMissionStop::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44508,7 +44508,7 @@ int ActorGameMissionStop::CreateInstance_eabcb640(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameMissionStop::ActorGameMissionStop(v3, a1);
+    ActorGameMissionStop::Construct(v3, a1);
   }
   return v3;
 }
@@ -44525,7 +44525,7 @@ int ActorGameMissionUnload::CreateInstance_eabcb730(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameMissionUnload::ActorGameMissionUnload(v3, -1);
+    ActorGameMissionUnload::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44538,7 +44538,7 @@ int ActorGameMissionUnload::CreateInstance_eabcb730(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameMissionUnload::ActorGameMissionUnload(v3, a1);
+    ActorGameMissionUnload::Construct(v3, a1);
   }
   return v3;
 }
@@ -44555,7 +44555,7 @@ int ActorGameMissionIsCompleted::CreateInstance_eabcb820(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameMissionIsCompleted::ActorGameMissionIsCompleted(v3, -1);
+    ActorGameMissionIsCompleted::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44568,7 +44568,7 @@ int ActorGameMissionIsCompleted::CreateInstance_eabcb820(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameMissionIsCompleted::ActorGameMissionIsCompleted(v3, a1);
+    ActorGameMissionIsCompleted::Construct(v3, a1);
   }
   return v3;
 }
@@ -44585,7 +44585,7 @@ int ActorGameStartModule::CreateInstance_eabcb910(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameStartModule::ActorGameStartModule(v3, -1);
+    ActorGameStartModule::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -44598,7 +44598,7 @@ int ActorGameStartModule::CreateInstance_eabcb910(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameStartModule::ActorGameStartModule(v3, a1);
+    ActorGameStartModule::Construct(v3, a1);
   }
   return v3;
 }

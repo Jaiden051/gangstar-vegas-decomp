@@ -261,8 +261,7 @@ void ActorGameHUDFollowerStatus::Destroy_eac3f3e0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void ActorGameHUD::Destroy_eac3f410(grapher::ActorBase::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C828);
-  ActorGameBase::Destroy(a1);
+  reinterpret_cast<ActorGameHUD *>(a1)->ActorGameHUD::~ActorGameHUD();
 }
 
 // ----------------------------------------------------------------------------

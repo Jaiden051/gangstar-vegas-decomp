@@ -16,7 +16,7 @@ int ActorGameMenuVideo::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameMenuVideo::ActorGameMenuVideo(v3, -1);
+    ActorGameMenuVideo::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -29,7 +29,7 @@ int ActorGameMenuVideo::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameMenuVideo::ActorGameMenuVideo(v3, a1);
+    ActorGameMenuVideo::Construct(v3, a1);
   }
   return v3;
 }
@@ -37,7 +37,7 @@ int ActorGameMenuVideo::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0xc380d0):
-int (**ActorGameMenuVideo::ActorGameMenuVideo(grapher::ActorBase::Self *a1, unsigned int a2))(int)
+int (**ActorGameMenuVideo::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
   ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BAC8);
