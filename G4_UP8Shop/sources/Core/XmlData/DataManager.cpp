@@ -2907,7 +2907,7 @@ void sub_AAA860(int a1, char *a2, char *needle, int a4)
   {
     v7 = strlen(a2);
     g4_std_compat::string_assign((int)(uintptr_t)(&dword_20DCC24), a2, v7);
-    xmldata::DataManager::LogError("Can't open '%s' for writing.\n", (char)(uintptr_t)(a2));
+    xmldata::DataManager::LogError("Can't open '%s' for writing.\n", a2);
   }
   v9[0] = ((uint32_t)(uintptr_t)&off_2048D28);
   glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)v9);

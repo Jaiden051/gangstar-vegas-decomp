@@ -4155,7 +4155,7 @@ int i2d_CMS_bio_stream(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int PEM_write_bio_CMS_stream(int a1, int a2, int a3, int a4)
 {
-  return PEM_write_bio_ASN1_stream(a1, a2, a3, a4, &off_1B8A460, (int)(uintptr_t)&CMS_ContentInfo_it);
+  return (int)reinterpret_cast<int32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a46da0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)&off_1B8A460, (uint32_t)(uintptr_t)&CMS_ContentInfo_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -5968,7 +5968,9 @@ int i2d_ASN1_bio_stream(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
 // ----------------------------------------------------------------------------
 int PEM_write_bio_ASN1_stream(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5, int16_t a6, const char *a7, int a8)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a46da0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8);
+  (void)a1;
+  (void)a2;
+  return (int)reinterpret_cast<int32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a46da0)((uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(int32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8);
 }
 
 // ----------------------------------------------------------------------------

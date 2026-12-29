@@ -760,10 +760,10 @@ int glwebtools::UrlRequestCore::SetupHandler(glwebtools::UrlRequestCore::Self *s
         curl_easy_setopt(a2, 44, 1);
         break;
       case 4:
-        curl_easy_setopt(a2, 10036, (uint8_t)(uintptr_t)&aDelete_0 /* "DELETE" */[-34316276] + (uint8_t)(uintptr_t)(dword_20B9FF4));
+        curl_easy_setopt(a2, 10036, aDelete_0);
         break;
       case 5:
-        curl_easy_setopt(a2, 10036, (uint8_t)(uintptr_t)&aPut_1 /* "PUT" */[-34316276] + (uint8_t)(uintptr_t)(dword_20B9FF4));
+        curl_easy_setopt(a2, 10036, aPut_1);
 LABEL_18:
         curl_easy_setopt(a2, 60, *(uint32_t *)(*((uint32_t *)self + 4) - 12));
         curl_easy_setopt(a2, 10015, *((uint32_t *)self + 4));

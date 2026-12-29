@@ -2616,7 +2616,7 @@ extern char g4rx_12878a0[] __asm__("g4r_12878a0");
 extern char g4rx_1287e40[] __asm__("g4r_1287e40");
 #define G4C_1287e40 ((int32_t (*)())((void *)g4rx_1287e40))
 extern char g4rx_1288130[] __asm__("g4r_1288130");
-#define G4C_1288130 ((uint32_t (*)(char, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_1288130))
+#define G4C_1288130 ((uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_1288130))
 extern char g4rx_1288e20[] __asm__("g4r_1288e20");
 #define G4C_1288e20 ((int32_t (*)())((void *)g4rx_1288e20))
 extern char g4rx_12891b0[] __asm__("g4r_12891b0");
@@ -2958,7 +2958,7 @@ extern char g4rx_161fda0[] __asm__("g4r_161fda0");
 extern char g4rx_161fe90[] __asm__("g4r_161fe90");
 #define G4C_161fe90 ((uint32_t (*)(int32_t *, int32_t *, int32_t *))((void *)g4rx_161fe90))
 extern char g4rx_1620750[] __asm__("g4r_1620750");
-#define G4C_1620750 ((uint32_t (*)(char, int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_1620750))
+#define G4C_1620750 ((uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_1620750))
 extern char g4rx_16235c0[] __asm__("g4r_16235c0");
 #define G4C_16235c0 ((int32_t (*)(uint32_t *))((void *)g4rx_16235c0))
 extern char g4rx_1623dd0[] __asm__("g4r_1623dd0");
@@ -3237,7 +3237,7 @@ extern char g4rx_17b9200[] __asm__("g4r_17b9200");
 extern char g4rx_17c4a60[] __asm__("g4r_17c4a60");
 #define G4C_17c4a60 ((uint32_t (*)(int32_t *, int32_t *, int32_t, int32_t *))((void *)g4rx_17c4a60))
 extern char g4rx_17c6160[] __asm__("g4r_17c6160");
-#define G4C_17c6160 ((uint32_t (*)(char, uint32_t, uint32_t, uint32_t))((void *)g4rx_17c6160))
+#define G4C_17c6160 ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t))((void *)g4rx_17c6160))
 #define G4C_17c7510 ((int32_t * (*)(int32_t, int32_t, char, int32_t *))((void *)g4rx_17c7510))
 extern char g4rx_17cccb0[] __asm__("g4r_17cccb0");
 #define G4C_17cccb0 ((int32_t * (*)(int32_t, int32_t, float *, int32_t *))((void *)g4rx_17cccb0))
@@ -4964,7 +4964,7 @@ extern char g4rx_ed2bb0[] __asm__("g4r_ed2bb0");
 extern char g4rx_ed3e10[] __asm__("g4r_ed3e10");
 #define G4C_ed3e10 ((int32_t (*)())((void *)g4rx_ed3e10))
 extern char g4rx_ed45c0[] __asm__("g4r_ed45c0");
-#define G4C_ed45c0 ((uint32_t (*)(char, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_ed45c0))
+#define G4C_ed45c0 ((uint32_t (*)(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t))((void *)g4rx_ed45c0))
 extern char g4rx_ed9880[] __asm__("g4r_ed9880");
 #define G4C_ed9880 ((uint32_t (*)(int32_t *, int32_t *))((void *)g4rx_ed9880))
 extern char g4rx_ee1450[] __asm__("g4r_ee1450");
@@ -22942,7 +22942,7 @@ __typeof__(int32_t (*)(int32_t, int32_t, int32_t)) g4r_1288850(int32_t g4p_a1, u
   if ( a1 != 0 )
   {
     G4C_1288130(
-      (char)v7,
+      (int32_t)(uintptr_t)v7,
       v10,
       v11,
       v12,
@@ -23026,7 +23026,7 @@ __typeof__(int32_t (*)(uint32_t *, uint32_t *, int32_t)) g4r_12889a0(int32_t g4p
   if ( a1 != 0 )
   {
     G4C_1288130(
-      (char)v6,
+      (int32_t)(uintptr_t)v6,
       g4x0,
       g4x1,
       -1,
@@ -23132,7 +23132,7 @@ __typeof__(int32_t (*)(int32_t, int32_t, int32_t)) g4r_1288ae0(int32_t g4p_a1, u
     if ( v19 != 0 || v21 == 0 || v6 == v13 )
     {
       G4C_1288130(
-        (char)v16,
+        (int32_t)(uintptr_t)v16,
         v19,
         v20,
         v6,
@@ -76446,7 +76446,7 @@ uint32_t * g4r_ed4b00(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, uint
   else
   {
     G4C_ed45c0(
-      (char)a1,
+      (int32_t)(uintptr_t)a1,
       a2,
       (__int32)a3,
       (__int32)a4,
@@ -159954,7 +159954,7 @@ int32_t g4r_181eaf0(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_
   v15 = 0;
   v16 = 0x80000000;
   G4C_17c6160(
-    (char)a2,
+    (uint32_t)(uintptr_t)a2,
     v10,
     0,
     0);

@@ -373315,6 +373315,7 @@ const void *g4_recovered_fn_target_slots(uint32_t va)
     case 0x17aeb70u: return (const void *)&g4r_17aeb70;
     case 0x17a6a70u: return (const void *)&g4r_17a6a70;
     case 0x17b7e70u: return (const void *)&g4r_17b7e70;
+    case 0x68bbd0u: return (const void *)&g4r_68bbd0;
     default: return 0;
   }
 }

@@ -33,7 +33,8 @@ KEEP = {
 # Global functions (reached by symbol or through a pointer, so plain cdecl) whose definition starts
 # with registers Hex-Rays mistook for parameters: va -> (parameters in the definition, how many to drop).
 PHANTOM = {0x1559020: (5, 1), 0x136E560: (4, 2), 0x1A2F570: (4, 2), 0x1A4B670: (6, 2), 0x135C030: (2, 1),
-           0xD312D0: (6, 4), 0x136E360: (3, 2), 0x1715310: (3, 1), 0x1727440: (3, 1)}
+           0xD312D0: (6, 4), 0x136E360: (3, 2), 0x1715310: (3, 1), 0x1727440: (3, 1),
+           0x1A32430: (6, 2), 0x1A46DA0: (8, 2)}
 CTYPE = {"W": "uint32_t", "D": "uint64_t"}
 
 

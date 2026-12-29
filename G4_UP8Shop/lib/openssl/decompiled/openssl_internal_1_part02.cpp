@@ -4578,7 +4578,9 @@ bool sub_1A323C0(int a1, int a2, int a3, int *a4, uint32_t *a5, int a6)
 // ----------------------------------------------------------------------------
 int sub_1A32430(int a1, int a2, int a3, int a4, uint32_t *a5, int a6)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a32430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
+  (void)a1;
+  (void)a2;
+  return (int)reinterpret_cast<int32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a32430)((uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
