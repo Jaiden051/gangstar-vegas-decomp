@@ -570,11 +570,11 @@ sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveReq
 
   CurrentActiveRequestState = sociallib::ClientSNSInterface::getCurrentActiveRequestState(a2);
   if ( CurrentActiveRequestState != 0 )
-    sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+    sociallib::CDynamicMemoryStream::Construct(
       self,
       (const sociallib::CDynamicMemoryStream::Self *)(CurrentActiveRequestState + 180));
   else
-    sociallib::CDynamicMemoryStream::CDynamicMemoryStream(self, nullptr, 0);
+    sociallib::CDynamicMemoryStream::Construct(self, nullptr, 0);
   return self;
 }
 
@@ -5732,7 +5732,7 @@ LABEL_25:
         goto LABEL_30;
       case 3:
         v24 = (sociallib::LdapWrapper::Self *)opNew(8u);
-        sociallib::LdapWrapper::LdapWrapper(v24);
+        sociallib::LdapWrapper::Construct(v24);
         v11 = (sociallib::SNSWrapperBase::Self *)(v24);
         v15 = *((int **)self + 3);
         v10 = (int *)((char *)self + 8);

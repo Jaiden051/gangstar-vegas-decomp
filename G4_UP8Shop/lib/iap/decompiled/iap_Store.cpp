@@ -1215,7 +1215,7 @@ int iap::Store::GetStoreRefreshResult(int a1, int a2)
   {
     g4_std::string::Rep::M_destroy(v2);
   }
-  iap::Result::Result((iap::Result::Self *)v14);
+  iap::Result::Construct((iap::Result::Self *)v14);
   IsValid = glwebtools::JsonReader::IsValid((glwebtools::JsonReader::Self *)v13);
   v4 = -2147483645;
   if ( IsValid != 0 )
@@ -1300,7 +1300,7 @@ int iap::Store::GetStoreDataJsonString(int a1, int a2)
   {
     g4_std::string::Rep::M_destroy(v2);
   }
-  iap::Result::Result((iap::Result::Self *)v20);
+  iap::Result::Construct((iap::Result::Self *)v20);
   IsValid = glwebtools::JsonReader::IsValid((glwebtools::JsonReader::Self *)v19);
   v4 = -2147483645;
   if ( IsValid != 0 )
@@ -1403,7 +1403,7 @@ int iap::Store::GetStoreRestoringResult(int a1, int a2)
   {
     g4_std::string::Rep::M_destroy(v2);
   }
-  iap::Result::Result((iap::Result::Self *)v14);
+  iap::Result::Construct((iap::Result::Self *)v14);
   IsValid = glwebtools::JsonReader::IsValid((glwebtools::JsonReader::Self *)v13);
   v4 = -2147483645;
   if ( IsValid != 0 )

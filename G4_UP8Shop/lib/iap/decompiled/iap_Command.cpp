@@ -245,7 +245,7 @@ int iap::Command::PushEvent(iap::Command::Self *self, char *s, char *a3)
   size_t v5;
   iap::EventData::Self *v7[4];
 
-  v3 = iap::EventData::Construct((iap::EventData::Self *)"command_result");
+  v3 = (iap::EventRequestResultData::Self *)iap::EventData::Construct((iap::EventData::Self *)"command_result");
   *((uint32_t *)v3 + 1) = *(uint32_t *)self;
   g4_std::string::assign_str((char *)v3 + 8, (char *)self + 52);
   v4 = strlen(s);
@@ -333,7 +333,7 @@ int iap::Command::ProcessEvent(iap::Command::Self *self, const iap::Event::Self 
       {
         if ( *(uint32_t *)(Data + 8) == *(uint32_t *)self )
         {
-          iap::Result::Result((iap::Result::Self *)v8);
+          iap::Result::Construct((iap::Result::Self *)v8);
           glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v7, v3 + 12);
           v5 = -2147483645;
           if ( (uint8_t)glwebtools::JsonReader::IsValid((glwebtools::JsonReader::Self *)v7) != 0 )

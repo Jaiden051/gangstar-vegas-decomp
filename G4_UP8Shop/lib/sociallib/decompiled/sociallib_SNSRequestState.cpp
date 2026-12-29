@@ -172,7 +172,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::Construct(sociall
   v5 = *((uint32_t *)a2 + 8);
   *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
   *((uint32_t *)self + 8) = v5;
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+  sociallib::CDynamicMemoryStream::Construct(
     (sociallib::SNSRequestState::Self *)((char *)self + 36),
     (const sociallib::SNSRequestState::Self *)((char *)a2 + 36));
   *((uint8_t *)self + 56) = *((uint8_t *)a2 + 56);
@@ -381,7 +381,7 @@ LABEL_41:
   g4_std::vector_sociallib_SNSLikeData_4d2cfa::Construct(
     (sociallib::SNSRequestState::Self *)((char *)v4 + 168),
     (const sociallib::SNSRequestState::Self *)((char *)v3 + 168));
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+  sociallib::CDynamicMemoryStream::Construct(
     (sociallib::SNSRequestState::Self *)((char *)v4 + 180),
     (const sociallib::SNSRequestState::Self *)((char *)v3 + 180));
   *((uint32_t *)v4 + 50) = *((uint32_t *)v3 + 50);
@@ -409,7 +409,7 @@ int sociallib::SNSRequestState::Construct(int a1, int a2, int a3, int a4, int a5
   *(uint8_t *)(a1 + 20) = 0;
   *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint32_t *)(a1 + 28) = a3;
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream((sociallib::CDynamicMemoryStream::Self *)(a1 + 36), nullptr, 0);
+  sociallib::CDynamicMemoryStream::Construct((sociallib::CDynamicMemoryStream::Self *)(a1 + 36), nullptr, 0);
   *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint32_t *)(a1 + 64) = 0;
   *(uint32_t *)(a1 + 68) = 0;
@@ -438,7 +438,7 @@ int sociallib::SNSRequestState::Construct(int a1, int a2, int a3, int a4, int a5
   *(uint32_t *)(a1 + 92) = a1 + 80;
   *(uint32_t *)(a1 + 112) = a1 + 104;
   *(uint32_t *)(a1 + 116) = a1 + 104;
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream((sociallib::CDynamicMemoryStream::Self *)(a1 + 180), nullptr, 0);
+  sociallib::CDynamicMemoryStream::Construct((sociallib::CDynamicMemoryStream::Self *)(a1 + 180), nullptr, 0);
   *(uint8_t *)(a1 + 204) = 0;
   *(uint8_t *)(a1 + 205) = 0;
   *(uint32_t *)(a1 + 208) = 0;

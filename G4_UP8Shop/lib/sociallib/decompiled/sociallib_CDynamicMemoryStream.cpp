@@ -30,7 +30,7 @@ void sociallib::CDynamicMemoryStream::Destroy_ea14271a0(sociallib::CDynamicMemor
 // Demangled: sociallib::CDynamicMemoryStream::CDynamicMemoryStream(unsigned char const*,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN9sociallib20CDynamicMemoryStreamC2EPKhj'
-void (**sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+void (**sociallib::CDynamicMemoryStream::Construct(
         sociallib::CDynamicMemoryStream::Self *self,
         uint8_t *a2,
         size_t a3))(sociallib::CDynamicMemoryStream::Self * self)
@@ -47,7 +47,7 @@ void (**sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
 // Demangled: sociallib::CDynamicMemoryStream::CDynamicMemoryStream(sociallib::CDynamicMemoryStream const&)
 // ============================================================================
 // Alternative name is '_ZN9sociallib20CDynamicMemoryStreamC2ERKS0_'
-void (**sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+void (**sociallib::CDynamicMemoryStream::Construct(
         sociallib::CDynamicMemoryStream::Self *self,
         const sociallib::CDynamicMemoryStream::Self *a2))(sociallib::CDynamicMemoryStream::Self * self)
 {

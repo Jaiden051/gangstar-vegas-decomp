@@ -2789,7 +2789,7 @@ void chatv2::Core::ArionChannel::Construct(int a1, int a2, int a3, int a4)
   g4_std::string::append((int)(uintptr_t)(v15), " ", 1u);
   g4_std::string::construct_copy(&v17, v15);
   g4_std::string::append_str(&v17, &chatv2::Core::CMD_CLIENT);
-  chatv2::Connectivity::HTTPSClient::HTTPSClient((uint32_t *)a1, (int)(uintptr_t)(&v17), a2, a3, 0);
+  chatv2::Connectivity::HTTPSClient::Construct((uint32_t *)a1, (int)(uintptr_t)(&v17), a2, a3, 0);
   v4 = (void *)(v17 - 12);
   if ( (uint32_t *)(v17 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v17 - 4), 0xFFFFFFFF) <= 0 )

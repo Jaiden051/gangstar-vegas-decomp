@@ -3099,7 +3099,7 @@ void (**g4_pair_SNSUserData_ctor(
     *((uint32_t *)self + 6) = *((uint32_t *)a2 + 6);
   }
   *((uint8_t *)self + 28) = *((uint8_t *)a2 + 28);
-  return (void (**)(sociallib::CDynamicMemoryStream::Self *))(uintptr_t)(sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+  return (void (**)(sociallib::CDynamicMemoryStream::Self *))(uintptr_t)(sociallib::CDynamicMemoryStream::Construct(
            (std::pair<std::string const, sociallib::SNSUserData::Self> *)((char *)self + 32),
            (const std::pair<std::string, sociallib::SNSUserData::Self> *)((char *)a2 + 32)));
 }

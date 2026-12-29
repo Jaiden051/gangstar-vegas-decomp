@@ -2516,7 +2516,7 @@ void chatv2::Connectivity::HTTPSClient::Destroy_ea125d770(chatv2::Connectivity::
 // Demangled: chatv2::Connectivity::HTTPSClient::HTTPSClient(std::string const&,boost::asio::io_service &,boost::asio::ssl::context &,bool)
 // ============================================================================
 // Alternative name is '_ZN6chatv212Connectivity11HTTPSClientC2ERKSsRN5boost4asio10io_serviceERNS5_3ssl7contextEb'
-int (**chatv2::Connectivity::HTTPSClient::HTTPSClient(
+int (**chatv2::Connectivity::HTTPSClient::Construct(
         uint32_t *a1,
         int a2,
         int a3,
@@ -5774,7 +5774,7 @@ void chatv2::Connectivity::SSLSocket::Destroy_ea12858a0(int a1, int a2, void **s
 // Function: chatv2::Connectivity::HTTPClient::Construct  (binary VA: 0x1274b00)
 // Original: chatv2::Connectivity::HTTPClient::HTTPClient(std::string const&, boost::asio::io_service &, boost::asio::ssl::context &, bool)
 // ----------------------------------------------------------------------------
-namespace chatv2 { namespace Connectivity { namespace HTTPClient { int Construct(uint32_t *a1, int a2, int a3, int a4, uint8_t a5); } } }
+// (declared as static member on class chatv2::Connectivity::HTTPClient)
 int chatv2::Connectivity::HTTPClient::Construct(uint32_t *a1, int a2, int a3, int a4, uint8_t a5)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1274b00)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
@@ -5784,7 +5784,7 @@ int chatv2::Connectivity::HTTPClient::Construct(uint32_t *a1, int a2, int a3, in
 // Function: chatv2::Connectivity::HTTPClient::Construct  (binary VA: 0x1274b80)
 // Original: chatv2::Connectivity::HTTPClient::HTTPClient(std::string const&, boost::asio::io_service &, bool)
 // ----------------------------------------------------------------------------
-namespace chatv2 { namespace Connectivity { namespace HTTPClient { int Construct(int a1, uint32_t *a2, int a3, uint8_t a4); } } }
+// (declared as static member on class chatv2::Connectivity::HTTPClient)
 int chatv2::Connectivity::HTTPClient::Construct(int a1, uint32_t *a2, int a3, uint8_t a4)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1274b80)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);

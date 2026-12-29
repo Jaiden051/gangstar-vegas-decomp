@@ -389,7 +389,7 @@ int chatv2::Responses::InviteUserResponse::Execute(chatv2::Responses::InviteUser
 // Demangled: chatv2::Responses::InviteUserResponse::InviteUserResponse(::ArionExecutor *,std::string const&,chatv2::Core::ChannelType)
 // ============================================================================
 // Alternative name is '_ZN6chatv29Responses18InviteUserResponseC2EPNS_4Core13ArionExecutorERKSsNS2_11ChannelTypeE'
-int chatv2::Responses::InviteUserResponse::InviteUserResponse(uint32_t *a1, int a2, int a3, int a4)
+int chatv2::Responses::InviteUserResponse::Construct(uint32_t *a1, int a2, int a3, int a4)
 {
   void *v4;
   uint16_t v6[3];
@@ -2591,7 +2591,7 @@ int chatv2::Responses::SubscribeArionResponse::Execute(chatv2::Responses::Subscr
 // Demangled: chatv2::Responses::SubscribeArionResponse::SubscribeArionResponse(::ArionExecutor *,std::string const&,std::string const&,chatv2::Core::ChannelType)
 // ============================================================================
 // Alternative name is '_ZN6chatv29Responses22SubscribeArionResponseC2EPNS_4Core13ArionExecutorERKSsS6_NS2_11ChannelTypeE'
-int chatv2::Responses::SubscribeArionResponse::SubscribeArionResponse(
+int chatv2::Responses::SubscribeArionResponse::Construct(
         uint32_t *a1,
         int a2,
         int a3,

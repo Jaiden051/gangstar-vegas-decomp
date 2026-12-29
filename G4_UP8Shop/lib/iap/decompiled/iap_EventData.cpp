@@ -16,7 +16,7 @@ int iap::EventData::Destruct(iap::EventData::Self *self)
 // Function: iap::EventData::Construct  (binary VA: 0x15149b0)
 // Original: iap::EventData::Construct
 // ----------------------------------------------------------------------------
-iap::EventRequestResultData::Self * iap::EventData::Construct(iap::EventData::Self *self)
+iap::EventData::Self * iap::EventData::Construct(iap::EventData::Self *self)
 {
   iap::EventRequestResultData::Self *v1;
 
@@ -41,7 +41,7 @@ iap::EventRequestResultData::Self * iap::EventData::Construct(iap::EventData::Se
       iap::EventCommandResultData::Construct(v1);
     }
   }
-  return v1;
+  return (iap::EventData::Self *)v1;
 }
 
 // ----------------------------------------------------------------------------

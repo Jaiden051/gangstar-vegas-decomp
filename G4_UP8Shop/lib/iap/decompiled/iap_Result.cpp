@@ -202,7 +202,7 @@ glwebtools::Self * iap::Result::write(iap::Result::Self *self, glwebtools::JsonW
 // Demangled: iap::Result::Result(void)
 // ============================================================================
 // Alternative name is '_ZN3iap6ResultC2Ev'
-struct iap::Result::Self *iap::Result::Result(iap::Result::Self *self)
+struct iap::Result::Self *iap::Result::Construct(iap::Result::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20962B8);
   *((uint32_t *)self + 1) = 0x80000000;

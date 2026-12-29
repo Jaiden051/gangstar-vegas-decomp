@@ -1536,7 +1536,7 @@ sociallib::CDynamicMemoryStream::Self * sociallib::urlToImageByteBuffer(socialli
   {
     v8 = 0;
   }
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream((sociallib::CDynamicMemoryStream::Self *)v11, nullptr, 0);
+  sociallib::CDynamicMemoryStream::Construct((sociallib::CDynamicMemoryStream::Self *)v11, nullptr, 0);
   if ( v10 != 0 )
   {
     v5 = G4_VCALL<int>(v10, 668, *a2);
@@ -1557,7 +1557,7 @@ sociallib::CDynamicMemoryStream::Self * sociallib::urlToImageByteBuffer(socialli
           G4_VCALL<void>(v10, 92, v7);
           sociallib::CMemoryStream::writeBytes((sociallib::CMemoryStream::Self *)v11, ptr, v6);
           free(ptr);
-          sociallib::CDynamicMemoryStream::CDynamicMemoryStream(a1, (const sociallib::CDynamicMemoryStream::Self *)v11);
+          sociallib::CDynamicMemoryStream::Construct(a1, (const sociallib::CDynamicMemoryStream::Self *)v11);
           goto LABEL_8;
         }
         G4_VCALL<void>(v10, 88, v2);
@@ -1569,17 +1569,17 @@ sociallib::CDynamicMemoryStream::Self * sociallib::urlToImageByteBuffer(socialli
     else if ( v7 == 0 )
     {
 LABEL_14:
-      sociallib::CDynamicMemoryStream::CDynamicMemoryStream(a1, nullptr, 0);
+      sociallib::CDynamicMemoryStream::Construct(a1, nullptr, 0);
       goto LABEL_8;
     }
     G4_VCALL<void>(v10, 92, v7);
     goto LABEL_14;
   }
 LABEL_16:
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream((sociallib::CDynamicMemoryStream::Self *)v12, nullptr, 0);
+  sociallib::CDynamicMemoryStream::Construct((sociallib::CDynamicMemoryStream::Self *)v12, nullptr, 0);
   sociallib::CMemoryStream::opAssign((sociallib::CMemoryStream::Self *)v11, (const sociallib::CMemoryStream::Self *)v12);
   sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)v12);
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream(a1, (const sociallib::CDynamicMemoryStream::Self *)v11);
+  sociallib::CDynamicMemoryStream::Construct(a1, (const sociallib::CDynamicMemoryStream::Self *)v11);
 LABEL_8:
   sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)v11);
   if ( v8 != 0 )

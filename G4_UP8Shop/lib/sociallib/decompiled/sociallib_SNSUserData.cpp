@@ -51,7 +51,7 @@ void (**sociallib::SNSUserData::Construct(
     *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
   }
   *((uint8_t *)self + 24) = *((uint8_t *)a2 + 24);
-  return (void (**)(sociallib::CDynamicMemoryStream::Self *))(uintptr_t)(sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+  return (void (**)(sociallib::CDynamicMemoryStream::Self *))(uintptr_t)(sociallib::CDynamicMemoryStream::Construct(
            (sociallib::SNSUserData::Self *)((char *)self + 28),
            (const sociallib::SNSUserData::Self *)((char *)a2 + 28)));
 }
@@ -73,7 +73,7 @@ void (**sociallib::SNSUserData::Construct(
   *((uint32_t *)self + 5) = 0;
   *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 4);
   *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 4);
-  result = sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+  result = sociallib::CDynamicMemoryStream::Construct(
              (sociallib::SNSUserData::Self *)((char *)self + 28),
              nullptr,
              0);
@@ -502,7 +502,7 @@ sociallib::SNSUserData::Self * sociallib::SNSUserData::Construct(sociallib::SNSU
   *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 4);
   *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 4);
   v7 = (char *)self + 4;
-  sociallib::CDynamicMemoryStream::CDynamicMemoryStream((sociallib::SNSUserData::Self *)((char *)self + 28), nullptr, 0);
+  sociallib::CDynamicMemoryStream::Construct((sociallib::SNSUserData::Self *)((char *)self + 28), nullptr, 0);
   if ( a2 != (const std::map<std::string, std::string> *)(uintptr_t)(self) )
   {
     std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(

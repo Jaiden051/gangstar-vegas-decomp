@@ -7558,7 +7558,7 @@ int g4_std::Rb_tree_string_pair_string_const_586eb0::M_copy(int a1, int a2, int 
       *(uint32_t *)(v15 + 40) = *(uint32_t *)(a2 + 40);
     }
     *(uint8_t *)(v15 + 44) = *(uint8_t *)(a2 + 44);
-    sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+    sociallib::CDynamicMemoryStream::Construct(
       (sociallib::CDynamicMemoryStream::Self *)(v15 + 48),
       (const sociallib::CDynamicMemoryStream::Self *)(a2 + 48));
   }
@@ -7604,7 +7604,7 @@ int g4_std::Rb_tree_string_pair_string_const_586eb0::M_copy(int a1, int a2, int 
           *(uint32_t *)(v8 + 40) = v6[10];
         }
         *(uint8_t *)(v8 + 44) = *((uint8_t *)v6 + 44);
-        sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+        sociallib::CDynamicMemoryStream::Construct(
           (sociallib::CDynamicMemoryStream::Self *)(v8 + 48),
           (const sociallib::CDynamicMemoryStream::Self *)(v6 + 12));
       }
@@ -11184,7 +11184,7 @@ int * g4_std::Rb_tree_string_pair_string_const_586eb0::M_insert(int *a1, int a2,
       *(uint32_t *)(v5 + 40) = *(uint32_t *)(a5 + 24);
     }
     *(uint8_t *)(v5 + 44) = *(uint8_t *)(a5 + 28);
-    sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+    sociallib::CDynamicMemoryStream::Construct(
       (sociallib::CDynamicMemoryStream::Self *)(v5 + 48),
       (const sociallib::CDynamicMemoryStream::Self *)(a5 + 32));
   }

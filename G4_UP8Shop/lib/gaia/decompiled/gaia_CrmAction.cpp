@@ -1009,7 +1009,7 @@ void gaia::CrmAction::Destroy_ea14e1d90(gaia::CrmAction::Self *self)
 // Function: gaia::CrmAction::Construct  (binary VA: 0x14e1fe0)
 // Original: gaia::CrmAction::CrmAction
 // ----------------------------------------------------------------------------
-gaia::CrmAction::Self * gaia::CrmAction::Construct(gaia::CrmAction::Self *self, gaia::CrmManager::Self *a2)
+gaia::CrmAction::Self * gaia::CrmAction::Construct(gaia::CrmAction::Self *self, gaia::CrmManager *a2)
 {
   gaia::CrmAction::Self *v2;
   int v3;

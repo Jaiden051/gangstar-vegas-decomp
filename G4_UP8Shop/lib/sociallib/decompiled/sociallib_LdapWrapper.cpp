@@ -117,7 +117,7 @@ sociallib::SNSRequestState::Self * sociallib::LdapWrapper::init(sociallib::LdapW
 // Demangled: sociallib::LdapWrapper::LdapWrapper(void)
 // ============================================================================
 // Alternative name is '_ZN9sociallib11LdapWrapperC2Ev'
-void (**sociallib::LdapWrapper::LdapWrapper(
+void (**sociallib::LdapWrapper::Construct(
         sociallib::LdapWrapper::Self *self))(sociallib::LdapWrapper::Self * self)
 {
   sociallib::SNSWrapperBase::Construct(self);
@@ -1797,7 +1797,7 @@ LABEL_85:
         v166 = v157;
       }
       v167 = v158;
-      sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+      sociallib::CDynamicMemoryStream::Construct(
         (sociallib::CDynamicMemoryStream::Self *)v168,
         (const sociallib::CDynamicMemoryStream::Self *)v159);
       g4_std::string::construct_copy(&v169, &v160);
@@ -1822,7 +1822,7 @@ LABEL_85:
         v175 = v166;
       }
       v176 = v167;
-      sociallib::CDynamicMemoryStream::CDynamicMemoryStream(
+      sociallib::CDynamicMemoryStream::Construct(
         (sociallib::CDynamicMemoryStream::Self *)v177,
         (const sociallib::CDynamicMemoryStream::Self *)v168);
       if ( a2[27] != nullptr )

@@ -75,7 +75,7 @@ iap::EventRequestResultData::Self * iap::EventRequestResultData::Clone(iap::Even
 {
   iap::EventRequestResultData::Self *v1;
 
-  v1 = iap::EventData::Construct((iap::EventData::Self *)"result");
+  v1 = (iap::EventRequestResultData::Self *)iap::EventData::Construct((iap::EventData::Self *)"result");
   *((uint32_t *)v1 + 1) = *((uint32_t *)self + 1);
   *((uint32_t *)v1 + 2) = *((uint32_t *)self + 2);
   g4_std::string::assign_str((char *)v1 + 12, (char *)self + 12);

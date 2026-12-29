@@ -650,7 +650,7 @@ void iap::AndroidBilling::Update(glwebtools::GlWebToolsCore::Self **self)
         (*(void (**)(uint32_t))(**((uint32_t **)v1 + 2) + 28))(*((uint32_t *)v1 + 2));
         if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)v1 + 2) + 20))(*((uint32_t *)v1 + 2)) == 0 )
           break;
-        v2 = iap::EventData::Construct((iap::EventData::Self *)"result");
+        v2 = (iap::EventRequestResultData::Self *)iap::EventData::Construct((iap::EventData::Self *)"result");
         *((uint32_t *)v2 + 1) = (*(int (**)(uint32_t))(**((uint32_t **)v1 + 2) + 8))(*((uint32_t *)v1 + 2));
         *((uint32_t *)v2 + 2) = (*(int (**)(uint32_t))(**((uint32_t **)v1 + 2) + 12))(*((uint32_t *)v1 + 2));
         g4_std::string::assign_str((char *)v2 + 20, self + 1);
@@ -1671,7 +1671,7 @@ glwebtools::Self * iap::AndroidBilling::RequestConfirmProductV1::Update(iap::And
 iap::AndroidBilling::ResultABilling::Self *iap::AndroidBilling::ResultABilling::Construct(
         iap::AndroidBilling::ResultABilling::Self *self)
 {
-  iap::Result::Result((iap::Result::Self *)self);
+  iap::Result::Construct((iap::Result::Self *)self);
   *((uint8_t *)self + 46) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2096598);
   *((uint8_t *)self + 54) = 0;
@@ -1707,7 +1707,7 @@ iap::AndroidBilling::RequestAndroidBillingBase::Self *iap::AndroidBilling::Reque
 // Demangled: iap::AndroidBilling::RequestReprocessTransaction::RequestReprocessTransaction(unsigned int,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN3iap14AndroidBilling27RequestReprocessTransactionC1Ejj'
-void (**iap::AndroidBilling::RequestReprocessTransaction::RequestReprocessTransaction(
+void (**iap::AndroidBilling::RequestReprocessTransaction::Construct(
         iap::AndroidBilling::RequestReprocessTransaction::Self *self,
         unsigned int a2,
         unsigned int a3))(iap::AndroidBilling::RequestReprocessTransaction::Self * self)
@@ -1725,7 +1725,7 @@ void (**iap::AndroidBilling::RequestReprocessTransaction::RequestReprocessTransa
 // Demangled: iap::AndroidBilling::RequestBuyProduct::RequestBuyProduct(unsigned int,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN3iap14AndroidBilling17RequestBuyProductC1Ejj'
-void (**iap::AndroidBilling::RequestBuyProduct::RequestBuyProduct(
+void (**iap::AndroidBilling::RequestBuyProduct::Construct(
         iap::AndroidBilling::RequestBuyProduct::Self *self,
         unsigned int a2,
         unsigned int a3))(iap::AndroidBilling::RequestBuyProduct::Self * self)
@@ -1743,7 +1743,7 @@ void (**iap::AndroidBilling::RequestBuyProduct::RequestBuyProduct(
 // Demangled: iap::AndroidBilling::RequestFinishTransaction::RequestFinishTransaction(unsigned int,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN3iap14AndroidBilling24RequestFinishTransactionC1Ejj'
-void (**iap::AndroidBilling::RequestFinishTransaction::RequestFinishTransaction(
+void (**iap::AndroidBilling::RequestFinishTransaction::Construct(
         iap::AndroidBilling::RequestFinishTransaction::Self *self,
         unsigned int a2,
         unsigned int a3))(iap::AndroidBilling::RequestFinishTransaction::Self * self)
@@ -1761,7 +1761,7 @@ void (**iap::AndroidBilling::RequestFinishTransaction::RequestFinishTransaction(
 // Demangled: iap::AndroidBilling::RequestRestorePurchase::RequestRestorePurchase(unsigned int,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN3iap14AndroidBilling22RequestRestorePurchaseC1Ejj'
-void (**iap::AndroidBilling::RequestRestorePurchase::RequestRestorePurchase(
+void (**iap::AndroidBilling::RequestRestorePurchase::Construct(
         iap::AndroidBilling::RequestRestorePurchase::Self *self,
         unsigned int a2,
         unsigned int a3))(iap::AndroidBilling::RequestRestorePurchase::Self * self)
@@ -1780,7 +1780,7 @@ void (**iap::AndroidBilling::RequestRestorePurchase::RequestRestorePurchase(
 // Demangled: iap::AndroidBilling::RequestConfirmProductV1::RequestConfirmProductV1(unsigned int,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN3iap14AndroidBilling23RequestConfirmProductV1C1Ejj'
-void (**iap::AndroidBilling::RequestConfirmProductV1::RequestConfirmProductV1(
+void (**iap::AndroidBilling::RequestConfirmProductV1::Construct(
         iap::AndroidBilling::RequestConfirmProductV1::Self *self,
         unsigned int a2,
         unsigned int a3))(iap::AndroidBilling::RequestConfirmProductV1::Self * self)
@@ -1875,7 +1875,7 @@ void iap::AndroidBilling::RequestGetTransaction::Construct(iap::AndroidBilling::
 // Demangled: iap::AndroidBilling::RequestLimitsValidation::RequestLimitsValidation(unsigned int,unsigned int)
 // ============================================================================
 // Alternative name is '_ZN3iap14AndroidBilling23RequestLimitsValidationC1Ejj'
-void (**iap::AndroidBilling::RequestLimitsValidation::RequestLimitsValidation(
+void (**iap::AndroidBilling::RequestLimitsValidation::Construct(
         iap::AndroidBilling::RequestLimitsValidation::Self *self,
         unsigned int a2,
         unsigned int a3))(iap::AndroidBilling::RequestLimitsValidation::Self * self)
@@ -1923,7 +1923,7 @@ int iap::AndroidBilling::RunRequest(iap::AndroidBilling::Self *self, const char 
     *((uint32_t *)self + 18) = v10 + 1;
     v19 = v10;
     v8 = sub_4EBE70(0x5Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    iap::AndroidBilling::RequestConfirmProductV1::RequestConfirmProductV1(
+    iap::AndroidBilling::RequestConfirmProductV1::Construct(
       (iap::AndroidBilling::RequestConfirmProductV1::Self *)v8,
       v19,
       a4);
@@ -1936,7 +1936,7 @@ int iap::AndroidBilling::RunRequest(iap::AndroidBilling::Self *self, const char 
     *((uint32_t *)self + 18) = v13 + 1;
     v20 = v13;
     v8 = sub_4EBE70(0x60u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    iap::AndroidBilling::RequestRestorePurchase::RequestRestorePurchase(
+    iap::AndroidBilling::RequestRestorePurchase::Construct(
       (iap::AndroidBilling::RequestRestorePurchase::Self *)v8,
       v20,
       a4);
@@ -1962,7 +1962,7 @@ int iap::AndroidBilling::RunRequest(iap::AndroidBilling::Self *self, const char 
     *((uint32_t *)self + 18) = v16 + 1;
     v23 = v16;
     v8 = sub_4EBE70(0x5Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    iap::AndroidBilling::RequestFinishTransaction::RequestFinishTransaction(
+    iap::AndroidBilling::RequestFinishTransaction::Construct(
       (iap::AndroidBilling::RequestFinishTransaction::Self *)v8,
       v23,
       a4);
@@ -1975,7 +1975,7 @@ int iap::AndroidBilling::RunRequest(iap::AndroidBilling::Self *self, const char 
     *((uint32_t *)self + 18) = v14 + 1;
     v21 = v14;
     v8 = sub_4EBE70(0x5Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    iap::AndroidBilling::RequestBuyProduct::RequestBuyProduct((iap::AndroidBilling::RequestBuyProduct::Self *)v8, v21, a4);
+    iap::AndroidBilling::RequestBuyProduct::Construct((iap::AndroidBilling::RequestBuyProduct::Self *)v8, v21, a4);
     if ( v8 == 0 )
       return -2147483643;
   }
@@ -1985,7 +1985,7 @@ int iap::AndroidBilling::RunRequest(iap::AndroidBilling::Self *self, const char 
     *((uint32_t *)self + 18) = v17 + 1;
     v24 = v17;
     v8 = sub_4EBE70(0x5Cu, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    iap::AndroidBilling::RequestReprocessTransaction::RequestReprocessTransaction(
+    iap::AndroidBilling::RequestReprocessTransaction::Construct(
       (iap::AndroidBilling::RequestReprocessTransaction::Self *)v8,
       v24,
       a4);
@@ -2001,7 +2001,7 @@ int iap::AndroidBilling::RunRequest(iap::AndroidBilling::Self *self, const char 
     *((uint32_t *)self + 18) = v7 + 1;
     v18 = v7;
     v8 = sub_4EBE70(0x60u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-    iap::AndroidBilling::RequestLimitsValidation::RequestLimitsValidation(
+    iap::AndroidBilling::RequestLimitsValidation::Construct(
       (iap::AndroidBilling::RequestLimitsValidation::Self *)v8,
       v18,
       a4);
