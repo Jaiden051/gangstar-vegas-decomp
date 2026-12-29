@@ -3607,9 +3607,9 @@ int glf::GetConsoleColor()
 // Function: glf::Print  (binary VA: 0xc870d0)
 // Original: glf::Print
 // ----------------------------------------------------------------------------
-int glf::Print()
+int glf::Print(const char *a1)
 {
-  return ((G4_PlatformLog(4, "GLF", "%s", "")), (int)0);
+  return ((G4_PlatformLog(4, "GLF", "%s", a1 ? a1 : "")), (int)0);
 }
 
 // ----------------------------------------------------------------------------
@@ -3669,7 +3669,7 @@ int glf::MyPrint(glf::Self *self)
     Instance = (pthread_mutex_t **)glf::FileLogger::GetInstance();
     glf::FileLogger::Write(Instance, (char *)self);
   }
-  return glf::Print();
+  return glf::Print((const char *)self);
 }
 
 // ----------------------------------------------------------------------------

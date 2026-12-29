@@ -96,18 +96,20 @@ uint32_t * glitch::os::Printer::logf(int a1, int a2, ...)
 // Function: glitch::os::Printer::logf  (binary VA: 0xd23010)
 // Original: glitch::os::Printer::logf
 // ----------------------------------------------------------------------------
-uint32_t * glitch::os::Printer::logf(glitch::os::Printer::Self *self, const char *a2, ...)
+uint32_t * glitch::os::Printer::logf(const char *fmt, ...)
 {
   uint32_t *result;
+  va_list va;
 
+  va_start(va, fmt);
   result = (uint32_t *)(uintptr_t)(glitch::os::Printer::Logger);
   if ( glitch::os::Printer::Logger != 0 )
-    return (uint32_t *)(*(int (**)(uint32_t *, int, glitch::os::Printer::Self *, const char **))(*(uintptr_t *)(glitch::os::Printer::Logger)
-                                                                                             + 36))(
+    result = (uint32_t *)(*(int (**)(uint32_t *, int, const char *, char *))(*(uintptr_t *)(glitch::os::Printer::Logger) + 36))(
                        (uint32_t *)(uintptr_t)(glitch::os::Printer::Logger),
                        1,
-                       self,
-                       &a2);
+                       fmt,
+                       g4_va_cast<char *>(va));
+  va_end(va);
   return result;
 }
 

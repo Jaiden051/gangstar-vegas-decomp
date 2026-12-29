@@ -12666,10 +12666,10 @@ LABEL_3:
     }
     else if ( (uint16_t)a3 == 255 )
     {
-      return glitch::os::Printer::logf((glitch::os::Printer::Self *)"set wrap mode %s failed", "unknown");
+      return glitch::os::Printer::logf("set wrap mode %s failed", "unknown");
     }
     v5 = glitch::video::getStringsInternal_eae32ab0()[a3];
-    return glitch::os::Printer::logf((glitch::os::Printer::Self *)"set wrap mode %s failed", v5);
+    return glitch::os::Printer::logf("set wrap mode %s failed", v5);
   }
   return result;
 }

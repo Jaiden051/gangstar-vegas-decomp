@@ -25407,7 +25407,7 @@ namespace glf {
   int GetCalendar(int *a1);
   void SetConsoleColor();
   int GetConsoleColor();
-  int Print();
+  int Print(const char *a1);
   void ClearColorStack();
   int GetColor(glf::Self *self, size_t a2);
   bool MyMoveFile(glf::Self *self, char *name);
@@ -29412,7 +29412,7 @@ namespace glitch {
       uint32_t * log(int a1, int a2, int a3);
       uint32_t * log_ead1f7d0(int a1, int a2);
       uint32_t * logf(int a1, int a2, ...);
-      uint32_t * logf(glitch::os::Printer::Self *self, const char *a2, ...);
+      uint32_t * logf(const char *fmt, ...);
       uint32_t * vlogf(int a1, int a2, int a3);
       uint32_t * vlogf(glitch::os::Printer::Self *self, const char *a2);
       uint32_t * setLogLevel(int a1);
@@ -101088,8 +101088,8 @@ inline int BIO_snprintf(A1 a1, A2 a2, A3 a3, Rest... rest) { return ::BIO_snprin
 template <typename A1, typename A2, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value)), int>::type = 0>
 inline int sub_9E17E0(A1 a1, A2 a2, Rest... rest) { return ::sub_9E17E0(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2), rest...); }
 namespace glitch { namespace os { namespace Printer {
-  template <typename A1, typename A2, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, glitch::os::Printer::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0>
-  inline uint32_t *logf(A1 a1, A2 a2, Rest... rest) { return glitch::os::Printer::logf(g4_arg_cast<glitch::os::Printer::Self *>(a1), g4_arg_cast<const char *>(a2), rest...); }
+  template <typename A1, typename A2, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value) || g4_can_pass<A1, const char *>::value), int>::type = 0>
+  inline uint32_t *logf(A1 a1, A2 a2, Rest... rest) { return glitch::os::Printer::logf(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), rest...); }
 } } }
 namespace hkOstream {
   inline hkOstream::Self * opShl(int a1, int a2) { return hkOstream::opShl(reinterpret_cast<hkOstream::Self *>(uintptr_t(a1)), a2); }

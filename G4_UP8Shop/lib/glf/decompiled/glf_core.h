@@ -300,7 +300,7 @@
 // [0xc870c0] (9 bytes) glf::GetConsoleColor(void)
 // int glf::GetConsoleColor();
 // [0xc870d0] (62 bytes) glf::Print(char const*)
-// int glf::Print();
+// int glf::Print(const char *a1);
 // [0xc873a0] (9 bytes) glf::ClearColorStack(void)
 // void glf::ClearColorStack();
 // [0xc873b0] (107 bytes) glf::GetColor(char const*,unsigned int)

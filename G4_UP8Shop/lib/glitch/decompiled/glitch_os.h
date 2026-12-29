@@ -20,7 +20,7 @@
 // [0xd1f810] (66 bytes) glitch::os::Printer::logf(glitch::E_LOG_LEVEL,char const*,...)
 // uint32_t *glitch::os::Printer::logf(int a1, int a2, ...);
 // [0xd23010] (66 bytes) glitch::os::Printer::logf(char const*,...)
-// uint32_t *glitch::os::Printer::logf(glitch::os::Printer *this, const char *a2, ...);
+// uint32_t *glitch::os::Printer::logf(const char *fmt, ...);
 // [0xd23060] (66 bytes) glitch::os::Printer::vlogf(glitch::E_LOG_LEVEL,char const*,char *)
 // uint32_t *glitch::os::Printer::vlogf(int a1, int a2, int a3);
 // [0xd230b0] (66 bytes) glitch::os::Printer::vlogf(char const*,char *)
