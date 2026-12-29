@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/CoreAppBridges.h"
 #include "Game/HUD/HudElement.h"
 #include "Game/HUD/VirtualButton.h"
 #include "Game/HUD/Gauge.h"
@@ -410,7 +411,7 @@ int sub_7F3F70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7F3FE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B428);
+  reinterpret_cast<GraphicHUD *>(a1)->GraphicHUD::~GraphicHUD();
   return a1;
 }
 
@@ -551,7 +552,7 @@ int sub_7F4170(int a1)
 // ----------------------------------------------------------------------------
 void sub_7F4190(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B428);
+  reinterpret_cast<GraphicHUD *>(a1)->GraphicHUD::~GraphicHUD();
   opDelete(a1);
 }
 
@@ -6217,8 +6218,7 @@ void sub_801A50(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_801BA0(uint32_t *a1, int a2)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B428);
-  a1[1] = a2;
+  new (a1) GraphicHUD(reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(a2)));
   return a1;
 }
 
@@ -12073,87 +12073,7 @@ void sub_80E520(void *a1)
 // ----------------------------------------------------------------------------
 void sub_80E610(uint32_t *a1)
 {
-  gameswf::CharacterHandle::Self *v1;
-  gameswf::CharacterHandle::Self *v2;
-  gameswf::CharacterHandle::Self *v3;
-  gameswf::CharacterHandle::Self *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  gameswf::CharacterHandle::Self *v9;
-  gameswf::CharacterHandle::Self *v10;
-  gameswf::CharacterHandle::Self *v11;
-  gameswf::CharacterHandle::Self *v12;
-  gameswf::CharacterHandle::Self *v13;
-  gameswf::CharacterHandle::Self *v14;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B208);
-  v1 = (gameswf::CharacterHandle::Self *)a1[2];
-  v13 = (gameswf::CharacterHandle::Self *)a1[1];
-  if ( v13 != v1 )
-  {
-    v2 = (gameswf::CharacterHandle::Self *)a1[1];
-    do
-    {
-      sub_5F76C0((uint32_t *)v2 + 10, 0);
-      v9 = v2;
-      v2 = (gameswf::CharacterHandle::Self *)((char *)v2 + 52);
-      gameswf::CharacterHandle::Destroy(v9);
-    }
-    while ( v1 != v2 );
-  }
-  v3 = (gameswf::CharacterHandle::Self *)a1[15];
-  a1[2] = (uint32_t)(uintptr_t)(v13);
-  v14 = (gameswf::CharacterHandle::Self *)a1[14];
-  if ( v14 != v3 )
-  {
-    v4 = (gameswf::CharacterHandle::Self *)a1[14];
-    do
-    {
-      sub_5F76C0((uint32_t *)v4 + 10, 0);
-      v10 = v4;
-      v4 = (gameswf::CharacterHandle::Self *)((char *)v4 + 52);
-      gameswf::CharacterHandle::Destroy(v10);
-    }
-    while ( v3 != v4 );
-  }
-  a1[15] = (uint32_t)(uintptr_t)(v14);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 28));
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 17));
-  v5 = a1[15];
-  v6 = a1[14];
-  if ( v5 != v6 )
-  {
-    do
-    {
-      sub_5F76C0((uint32_t *)(v6 + 40), 0);
-      v11 = (gameswf::CharacterHandle::Self *)v6;
-      v6 += 52;
-      gameswf::CharacterHandle::Destroy(v11);
-    }
-    while ( v5 != v6 );
-    v6 = a1[14];
-  }
-  if ( v6 != 0 )
-    sub_4EB870(v6);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a1 + 4));
-  v7 = a1[2];
-  v8 = a1[1];
-  if ( v7 != v8 )
-  {
-    do
-    {
-      sub_5F76C0((uint32_t *)(v8 + 40), 0);
-      v12 = (gameswf::CharacterHandle::Self *)v8;
-      v8 += 52;
-      gameswf::CharacterHandle::Destroy(v12);
-    }
-    while ( v7 != v8 );
-    v8 = a1[1];
-  }
-  if ( v8 != 0 )
-    sub_4EB870(v8);
+  reinterpret_cast<SwfMinimapHud *>(a1)->SwfMinimapHud::~SwfMinimapHud();
 }
 
 // ----------------------------------------------------------------------------
@@ -12162,7 +12082,7 @@ void sub_80E610(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80E760(uint32_t *a1)
 {
-  sub_80E610(a1);
+  reinterpret_cast<SwfMinimapHud *>(a1)->SwfMinimapHud::~SwfMinimapHud();
   opDelete(a1);
 }
 
@@ -16030,7 +15950,7 @@ uint32_t * sub_8187E0(uint32_t *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 uint32_t * sub_818810(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205B6A8);
+  reinterpret_cast<IGraphicHUD *>(a1)->~IGraphicHUD();
   return a1;
 }
 
@@ -16301,7 +16221,7 @@ void sub_818AD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_818B00(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205B6A8);
+  reinterpret_cast<IGraphicHUD *>(a1)->~IGraphicHUD();
   opDelete(a1);
 }
 

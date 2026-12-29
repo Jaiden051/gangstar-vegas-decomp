@@ -4,6 +4,7 @@
 #include "Game/Camera/CameraManager.h"
 #include "Game/Character/NPC.h"
 #include "Game/Character/Player.h"
+#include "Game/CoreStates/CoreAppBridges.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
@@ -26870,7 +26871,7 @@ uint32_t * sub_5E6030(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6050(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A738);
+  reinterpret_cast<glitch::scene::IOnBatchEventCallback *>(a1)->~IOnBatchEventCallback();
   return a1;
 }
 
@@ -27911,7 +27912,7 @@ int sub_5E6A90(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6AB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A6F0);
+  reinterpret_cast<glitch::scene::ILodChangeCallback *>(a1)->~ILodChangeCallback();
   return a1;
 }
 
@@ -27932,7 +27933,7 @@ int sub_5E6AD0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6AF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A738);
+  reinterpret_cast<OnBatchEventCallback *>(a1)->OnBatchEventCallback::~OnBatchEventCallback();
   return a1;
 }
 
@@ -28880,7 +28881,7 @@ void sub_5E74E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7510(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A738);
+  reinterpret_cast<OnBatchEventCallback *>(a1)->OnBatchEventCallback::~OnBatchEventCallback();
   opDelete(a1);
 }
 
@@ -28890,7 +28891,7 @@ void sub_5E7510(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7540(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A6F0);
+  reinterpret_cast<glitch::scene::ILodChangeCallback *>(a1)->~ILodChangeCallback();
   opDelete(a1);
 }
 
@@ -28970,7 +28971,7 @@ void sub_5E7690(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E76C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A738);
+  reinterpret_cast<glitch::scene::IOnBatchEventCallback *>(a1)->~IOnBatchEventCallback();
   opDelete(a1);
 }
 
@@ -30263,53 +30264,8 @@ bool sub_5E9610(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_5E9680(int a1)
 {
-  typedef uint32_t _g4_t_v3[2];
-  typedef uint32_t *_g4_t_v4;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint32_t *_g4_t_v7;
-  typedef uint32_t *_g4_t_v8;
-  typedef uint32_t _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v6)) > _g4_s3 ? (16u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v7)) > _g4_s4 ? (20u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v8)) > _g4_s5 ? (24u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v9)) > _g4_s6 ? (28u + sizeof(_g4_t_v9)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-
-  v3[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(a1, "graphicalMap", a1 + 428, (int)(uintptr_t)(v3));
-  g4_std::string::Destroy(v3);
-  v4 = &dword_213B814;
-  sub_5A9A00(a1, "physicalMap", a1 + 432, (int)(uintptr_t)(&v4));
-  g4_std::string::Destroy(&v4);
-  v5 = &dword_213B814;
-  sub_5A9A00(a1, "dlcId", a1 + 436, (int)(uintptr_t)(&v5));
-  g4_std::string::Destroy(&v5);
-  v6 = &dword_213B814;
-  sub_5A9A00(a1, "physicsFile", a1 + 420, (int)(uintptr_t)(&v6));
-  g4_std::string::Destroy(&v6);
-  v7 = &dword_213B814;
-  sub_5A9A00(a1, "leveldesign", a1 + 424, (int)(uintptr_t)(&v7));
-  g4_std::string::Destroy(&v7);
-  v8 = &dword_213B814;
-  sub_5A9A00(a1, "roadMap", a1 + 440, (int)(uintptr_t)(&v8));
-  g4_std::string::Destroy(&v8);
-  v9[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(a1, "roadMapInfo", a1 + 444, (int)(uintptr_t)(v9));
-  return ((g4_std::string::Destroy(v9)), (int)0);
+  reinterpret_cast<WorldPart *>(static_cast<uintptr_t>(a1))->WorldPart::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -42735,134 +42691,7 @@ int sub_5FB1C0(int a1)
 // ============================================================================
 void ( **sub_5FB1D0(int a1))()
 {
-  void *v1;
-  void **v2;
-  unsigned int v3;
-  void *v4;
-  void *v5;
-  void **v6;
-  unsigned int v7;
-  void *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  glitch::collada::CColladaFactory::Self *v16;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A708);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_204A724);
-  sub_5FB060(a1);
-  g4_std::string::Destroy(a1 + 444);
-  g4_std::string::Destroy(a1 + 440);
-  g4_std::string::Destroy(a1 + 436);
-  g4_std::string::Destroy(a1 + 432);
-  g4_std::string::Destroy(a1 + 428);
-  g4_std::string::Destroy(a1 + 424);
-  g4_std::string::Destroy(a1 + 420);
-  g4_std::Rb_tree_unsigned_int_pair_unsign_4f95e8::M_erase(
-    a1 + 396,
-    *(uint32_t **)(a1 + 404));
-  v1 = *(void **)(a1 + 308);
-  if ( v1 != nullptr )
-  {
-    v2 = *(void ***)(a1 + 328);
-    v3 = *(uint32_t *)(a1 + 344) + 4;
-    if ( v3 > (unsigned int)(uintptr_t)(v2) )
-    {
-      do
-      {
-        v4 = *v2++;
-        opDelete(v4);
-      }
-      while ( v3 > (unsigned int)(uintptr_t)(v2) );
-      v1 = *(void **)(a1 + 308);
-    }
-    opDelete(v1);
-  }
-  v5 = *(void **)(a1 + 268);
-  if ( v5 != nullptr )
-  {
-    v6 = *(void ***)(a1 + 288);
-    v7 = *(uint32_t *)(a1 + 304) + 4;
-    if ( v7 > (unsigned int)(uintptr_t)(v6) )
-    {
-      do
-      {
-        v8 = *v6++;
-        opDelete(v8);
-      }
-      while ( v7 > (unsigned int)(uintptr_t)(v6) );
-      v5 = *(void **)(a1 + 268);
-    }
-    opDelete(v5);
-  }
-  g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase(
-    a1 + 244,
-    *(uint32_t **)(a1 + 252));
-  g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-    a1 + 220,
-    *(uint32_t **)(a1 + 228));
-  g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-    a1 + 196,
-    *(uint32_t **)(a1 + 204));
-  g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-    a1 + 172,
-    *(uint32_t **)(a1 + 180));
-  g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-    a1 + 148,
-    *(uint32_t **)(a1 + 156));
-  g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-    a1 + 124,
-    *(uint32_t **)(a1 + 132));
-  g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-    a1 + 100,
-    *(uint32_t **)(a1 + 108));
-  g4_std::string::Destroy(a1 + 96);
-  v9 = *(uint32_t *)(a1 + 64);
-  v10 = *(uint32_t *)(a1 + 60);
-  *(uint32_t *)(a1 + 84) = (uint32_t)(uintptr_t)(&off_204A738);
-  *(uint32_t *)(a1 + 72) = (uint32_t)(uintptr_t)(&off_204A738);
-  if ( v9 != v10 )
-  {
-    do
-    {
-      v16 = (glitch::collada::CColladaFactory::Self *)v10;
-      v10 += 4;
-      sub_5EDFE0((uint32_t **)v16);
-    }
-    while ( v9 != v10 );
-    v10 = *(uint32_t *)(a1 + 60);
-  }
-  if ( v10 != 0 )
-    gll_operator_delete_arr(v10);
-  *(uint32_t *)(a1 + 56) = ((uint32_t)(uintptr_t)&off_20490A8);
-  glitch::collada::CColladaFactory::Destroy((glitch::collada::CColladaFactory::Self *)(a1 + 56));
-  v11 = *(uint32_t **)(a1 + 52);
-  if ( v11 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 16)));
-  v12 = *(uint32_t *)(a1 + 48);
-  if ( v12 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v12 + 4))(*(uint32_t *)(a1 + 48));
-  v13 = *(uint32_t *)(a1 + 44);
-  if ( v13 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v13 + 4))(*(uint32_t *)(a1 + 44));
-  if ( *(uint32_t *)(a1 + 40) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 40));
-  if ( *(uint32_t *)(a1 + 36) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 32) != 0 )
-    glitch::scene::CPVSDatabase::drop(*(glitch::scene::CPVSDatabase **)(a1 + 32));
-  v14 = *(uint32_t **)(a1 + 28);
-  if ( v14 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v14 + *(uint32_t *)(*v14 - 16)));
-  if ( *(uint32_t *)(a1 + 24) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 24));
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 20));
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_204A6F0);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<WorldPart *>(static_cast<uintptr_t>(a1))->WorldPart::~WorldPart();
   return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -42880,7 +42709,7 @@ int sub_5FB4A0(int a1)
 // ----------------------------------------------------------------------------
 void sub_5FB4B0(void *a1)
 {
-  sub_5FB1D0((int)(uintptr_t)(a1));
+  reinterpret_cast<WorldPart *>(a1)->WorldPart::~WorldPart();
   opDelete(a1);
 }
 

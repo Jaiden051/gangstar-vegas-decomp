@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/CoreAppBridges.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/TweakerSystem.h"
@@ -34745,7 +34746,7 @@ uint32_t * sub_7B7560(int a1)
 // ----------------------------------------------------------------------------
 void sub_7B7870(void *a1)
 {
-  sub_7B76E0(a1);
+  reinterpret_cast<VFX *>(a1)->VFX::~VFX();
   opDelete(a1);
 }
 
