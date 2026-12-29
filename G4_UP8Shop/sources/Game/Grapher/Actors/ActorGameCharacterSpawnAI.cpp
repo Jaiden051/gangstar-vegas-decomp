@@ -42,7 +42,7 @@ int ActorGameCharacterSpawnAI::Construct(grapher::ActorBase::Self *a1, unsigned 
 {
   int v3;
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *((uint32_t *)a1 + 15) = -1;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205C648);
   *((uint32_t *)a1 + 16) = 0;

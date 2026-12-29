@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorGamePlayerRemoveItem::CreateInstance(unsigned in
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(v3, 0xFFFFFFFF);
+    ActorGameBase::Construct(v3, 0xFFFFFFFF);
     *(uint32_t *)v3 = (uint32_t)(uintptr_t)(&off_205B968);
     sub_824410(v3);
     g4_std::string::construct_copy(v5, a2);
@@ -25,7 +25,7 @@ grapher::ActorBase::Self * ActorGamePlayerRemoveItem::CreateInstance(unsigned in
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(v3, a1);
+    ActorGameBase::Construct(v3, a1);
     *(uint32_t *)v3 = (uint32_t)(uintptr_t)(&off_205B968);
   }
   return v3;
@@ -34,7 +34,7 @@ grapher::ActorBase::Self * ActorGamePlayerRemoveItem::CreateInstance(unsigned in
 
 
 // Constructor (0x854ae0):
-int (**ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
+int (**ActorGameBase::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
 {
   grapher::ActorBase::Construct(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205D6A8);

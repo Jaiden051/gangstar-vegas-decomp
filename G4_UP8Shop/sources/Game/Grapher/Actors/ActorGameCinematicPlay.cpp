@@ -40,7 +40,7 @@ int ActorGameCinematicPlay::CreateInstance(int a1, int a2, int a3)
 // Constructor (0x845520):
 int (**ActorGameCinematicPlay::ActorGameCinematicPlay(int a1, unsigned int a2))(int)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint8_t *)(a1 + 52) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205CB48);
   *(uint8_t *)(a1 + 53) = 0;

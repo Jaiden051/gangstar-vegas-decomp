@@ -331,8 +331,7 @@ void ActorGameObjectAttach::Destroy_eac2b0e0(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void ActorGameObjectApplyDamage::Destroy_eac2b110(grapher::ActorBase::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BC48);
-  ActorGameBase::Destroy(a1);
+  reinterpret_cast<ActorGameObjectApplyDamage *>(a1)->ActorGameObjectApplyDamage::~ActorGameObjectApplyDamage();
 }
 
 // ----------------------------------------------------------------------------
@@ -6179,7 +6178,7 @@ uint32_t * ActorGameObjectConvertToAsset::Construct_eac382e0(grapher::ActorBase:
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
   _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BCC8);
   v2 = (uint32_t *)((char *)a1 + 52);
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
@@ -6306,7 +6305,7 @@ void sub_C38550(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * ActorGameObjectList::Construct_eac38720(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BF48);
   *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)((char *)a1 + 52);
   *((uint32_t *)a1 + 14) = (uint32_t)(uintptr_t)((char *)a1 + 52);
@@ -6339,7 +6338,7 @@ int sub_C38770(int a1)
 // ----------------------------------------------------------------------------
 int ActorGameObjectMoveTo::Construct_eac387d0(int a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BF88);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)(a1 + 56) = 0;
@@ -6400,7 +6399,7 @@ int ActorGameObjectReplacement::Construct_eac38870(grapher::ActorBase::Self *a1,
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BFC8);
   v12 = *((uint32_t *)a1 + 13);
   v2 = (uint32_t *)((char *)a1 + 52);

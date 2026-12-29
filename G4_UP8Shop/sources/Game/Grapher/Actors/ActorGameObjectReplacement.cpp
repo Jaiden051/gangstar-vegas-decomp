@@ -52,7 +52,7 @@ int ActorGameObjectReplacement::Construct(grapher::ActorBase::Self *a1, unsigned
   uint32_t *v13;
   uint32_t v14[9];
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BFC8);
   v12 = *((uint32_t *)a1 + 13);
   v2 = (uint32_t *)((char *)a1 + 52);

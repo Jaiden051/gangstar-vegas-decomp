@@ -40,7 +40,7 @@ int ActorGameCinematicPlayFX::CreateInstance(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int ActorGameCinematicPlayFX::Construct(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205CB88);
   return sub_84BB20((char *)a1 + 52, *((uint32_t *)a1 + 13));
 }

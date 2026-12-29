@@ -38,7 +38,7 @@ int ActorGameMissionStop::CreateInstance(int a1, int a2, int a3)
 // Constructor (0xc38160):
 int (**ActorGameMissionStop::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BB48);
   return (int (**)(int))(uintptr_t)(&off_206BB48);
 }

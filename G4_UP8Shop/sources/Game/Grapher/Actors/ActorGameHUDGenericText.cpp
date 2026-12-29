@@ -44,7 +44,7 @@ int ActorGameHUDGenericText::Construct(uint8_t *a1, unsigned int a2)
   int result;
   uint16_t *v5;
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   v2 = (uint16_t *)(a1 + 52);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C928);
   v3 = 256;

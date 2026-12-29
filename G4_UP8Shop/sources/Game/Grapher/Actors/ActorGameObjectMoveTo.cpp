@@ -40,7 +40,7 @@ int ActorGameObjectMoveTo::CreateInstance(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int ActorGameObjectMoveTo::Construct(int a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BF88);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)(a1 + 56) = 0;

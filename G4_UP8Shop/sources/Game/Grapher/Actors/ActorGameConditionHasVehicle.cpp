@@ -39,7 +39,7 @@ int ActorGameConditionHasVehicle::CreateInstance(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int ActorGameConditionHasVehicle::Construct(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *((uint32_t *)a1 + 13) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C388);
   return sub_84BB20((char *)a1 + 52, 0);

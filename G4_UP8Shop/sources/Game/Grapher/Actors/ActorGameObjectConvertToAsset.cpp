@@ -51,7 +51,7 @@ uint32_t * ActorGameObjectConvertToAsset::Construct(grapher::ActorBase::Self *a1
   uint32_t *v11;
   uint32_t v12[9];
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206BCC8);
   v2 = (uint32_t *)((char *)a1 + 52);
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )

@@ -38,7 +38,7 @@ int ActorGameConditionInRange::CreateInstance(int a1, int a2, int a3)
 // Constructor (0xc50b50):
 int (**ActorGameConditionInRange::Construct(int a1, unsigned int a2))(int)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C3C8);
   *(uint32_t *)(a1 + 56) = 0;

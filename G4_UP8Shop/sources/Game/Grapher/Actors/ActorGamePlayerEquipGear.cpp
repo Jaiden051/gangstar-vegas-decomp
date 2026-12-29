@@ -15,7 +15,7 @@ int ActorGamePlayerEquipGear::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGamePlayerEquipGear::ActorGamePlayerEquipGear(v3, -1);
+    ActorGamePlayerEquipGear::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ int ActorGamePlayerEquipGear::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGamePlayerEquipGear::ActorGamePlayerEquipGear(v3, a1);
+    ActorGamePlayerEquipGear::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,9 +36,9 @@ int ActorGamePlayerEquipGear::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0x829850):
-int (**ActorGamePlayerEquipGear::ActorGamePlayerEquipGear(grapher::ActorBase::Self *a1, unsigned int a2))(int)
+int (**ActorGamePlayerEquipGear::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B8A8);
   return (int (**)(int))(uintptr_t)(&off_205B8A8);
 }

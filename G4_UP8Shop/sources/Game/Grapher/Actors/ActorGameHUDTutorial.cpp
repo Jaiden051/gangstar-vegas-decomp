@@ -38,7 +38,7 @@ int ActorGameHUDTutorial::CreateInstance(int a1, int a2, int a3)
 // Constructor (0xc4fc30):
 int (**ActorGameHUDTutorial::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206CB08);
   return (int (**)(int))(uintptr_t)(&off_206CB08);
 }

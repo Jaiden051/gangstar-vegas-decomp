@@ -7611,7 +7611,7 @@ int sub_C4EB90(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * ActorGameConditionIsAlive::Construct_eac4ebf0(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *((uint32_t *)a1 + 14) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C408);
   *((uint32_t *)a1 + 15) = 0;
@@ -7788,7 +7788,7 @@ int sub_C4F3E0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self
 // ----------------------------------------------------------------------------
 uint32_t * ActorGameConditionWithin::Construct_eac4f480(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *((uint32_t *)a1 + 18) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C588);
   *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)((char *)a1 + 52);
@@ -7813,7 +7813,7 @@ int sub_C4F4E0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2, in
 // ----------------------------------------------------------------------------
 uint32_t * ActorGameEventLockLootDrop::Construct_eac4f580(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C5C8);
   *((uint32_t *)a1 + 13) = ((uint32_t)(uintptr_t)&off_206C600);
   *((uint32_t *)a1 + 14) = (uint32_t)(uintptr_t)((char *)a1 + 56);
@@ -7865,7 +7865,7 @@ int ActorGameHUDGenericText::Construct_eac4fa00(uint8_t *a1, unsigned int a2)
   int result;
   uint16_t *v5;
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   v2 = (uint16_t *)(a1 + 52);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C928);
   v3 = 256;
@@ -7907,7 +7907,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 void * ActorGameHudSetObjective::Construct_eac4fb40(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206CA48);
   *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(&dword_213B814);
   return &dword_213B814;
@@ -7931,7 +7931,7 @@ void * ActorGameHudSetObjective::Construct_eac4fb40(grapher::ActorBase::Self *a1
 // ----------------------------------------------------------------------------
 int ActorGameHUDSetInteractionButton::Construct_eac4fcb0(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C9A8);
   *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(&off_206C9E0);
   *((uint32_t *)a1 + 14) = 0;
@@ -7944,7 +7944,7 @@ int ActorGameHUDSetInteractionButton::Construct_eac4fcb0(grapher::ActorBase::Sel
 // ----------------------------------------------------------------------------
 int ActorGameEventsHudOnTouch::Construct_eac4fd10(int a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C6E8);
   *(uint8_t *)(a1 + 56) = 0;
@@ -7957,7 +7957,7 @@ int ActorGameEventsHudOnTouch::Construct_eac4fd10(int a1, unsigned int a2)
 // ----------------------------------------------------------------------------
 int ActorGameEventOnPickUp::Construct_eac4fd70(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C688);
   *((uint32_t *)a1 + 13) = ((uint32_t)(uintptr_t)&off_206C6C0);
   *((uint32_t *)a1 + 16) = 0;
@@ -7972,7 +7972,7 @@ int ActorGameEventOnPickUp::Construct_eac4fd70(grapher::ActorBase::Self *a1, uns
 // ----------------------------------------------------------------------------
 int ActorGameEventOnKill::Construct_eac4fde0(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C628);
   *((uint32_t *)a1 + 13) = ((uint32_t)(uintptr_t)&off_206C660);
   *((uint32_t *)a1 + 16) = 0;
@@ -7987,7 +7987,7 @@ int ActorGameEventOnKill::Construct_eac4fde0(grapher::ActorBase::Self *a1, unsig
 // ----------------------------------------------------------------------------
 int ActorGameConditionHasVehicle::Construct_eac4fe50(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *((uint32_t *)a1 + 13) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C388);
   return sub_84BB20((char *)a1 + 52, 0);
@@ -7999,7 +7999,7 @@ int ActorGameConditionHasVehicle::Construct_eac4fe50(grapher::ActorBase::Self *a
 // ----------------------------------------------------------------------------
 int ActorGameTimer::Construct_eac4feb0(int a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206CB48);
   *(uint32_t *)(a1 + 56) = 0;
@@ -8377,7 +8377,7 @@ int ActorGameConditionAnimEnded::Construct_eac50c10(int a1, unsigned int a2)
   _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
   _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
 
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
+  ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C348);
   v2 = byte_20D6700 == 0;
   *(uint32_t *)(a1 + 52) = 0;

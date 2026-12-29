@@ -39,7 +39,7 @@ int ActorGameConditionIsAttacked::CreateInstance(int a1, int a2, int a3)
 // Constructor (0xc4eff0):
 int (**ActorGameConditionIsAttacked::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *((uint8_t *)a1 + 52) = 0;
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C448);
   return (int (**)(int))(uintptr_t)(&off_206C448);

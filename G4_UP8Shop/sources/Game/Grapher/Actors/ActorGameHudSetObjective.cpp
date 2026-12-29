@@ -39,7 +39,7 @@ int ActorGameHudSetObjective::CreateInstance(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void * ActorGameHudSetObjective::Construct(grapher::ActorBase::Self *a1, unsigned int a2)
 {
-  ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
+  ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206CA48);
   *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(&unk_213B814);
   return &unk_213B814;
