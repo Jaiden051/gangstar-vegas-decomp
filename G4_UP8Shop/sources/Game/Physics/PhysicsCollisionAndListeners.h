@@ -15,6 +15,7 @@
 #include "Game/HUD/HudElement.h"
 #include "Game/Persistence/Persistence.h"
 #include "Game/Physics/PhysicsInterfaces.h"
+#include "havok/HavokPhysicsListeners.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -262,36 +263,7 @@ public:
 // 3. Havok Listener Interfaces & Zero-PCH Concrete Listeners (5 classes)
 // ============================================================================
 
-// Havok contact listener interface (original: hkpContactListener / TU06,
-// vtable off_2054FC8 [8 slots: dtor at [3..4]], sizeof == 0x04, dsize == 0x04, align == 4).
-class hkpContactListener {
-public:
-    hkpContactListener() = default;
-    virtual void contactPointCallback(const hkpContactPointEvent &e);       // [0]    +0x00 (0x6b0e70, nop)
-    virtual void collisionAddedCallback(const hkpCollisionEvent &e);        // [1]    +0x04 (0x6b0e80, nop)
-    virtual void collisionRemovedCallback(const hkpCollisionEvent &e);      // [2]    +0x08 (0x6b0e90, nop)
-    virtual ~hkpContactListener();                                          // [3..4] D1 (0x6b0ea0), D0 (0x6b1b30)
-    virtual void contactPointAddedCallback(hkpContactPointAddedEvent &e);   // [5]    +0x14 (0x6b0ec0, nop)
-    virtual void contactPointRemovedCallback(hkpContactPointRemovedEvent &e); // [6]  +0x18 (0x6b0ed0, nop)
-    virtual void contactProcessCallback(hkpContactProcessEvent &e);         // [7]    +0x1c (0x6b0ee0, nop)
-
-    static void VerifyLayout();
-};
-
-// Havok entity lifecycle listener interface (original: hkpEntityListener / TU06,
-// vtable off_2054DE8 [7 slots: dtor at [0..1]], sizeof == 0x04, dsize == 0x04, align == 4).
-class hkpEntityListener {
-public:
-    hkpEntityListener() = default;
-    virtual ~hkpEntityListener();                                           // [0..1] D1 (0x6b0c80), D0 (0x6b1c50)
-    virtual void entityAddedCallback(void *entity);                         // [2]    +0x08 (0x6b0ca0, nop)
-    virtual void entityRemovedCallback(void *entity);                       // [3]    +0x0c (0x6b0cb0, nop)
-    virtual void entityShapeSetCallback(void *entity);                      // [4]    +0x10 (0x6b0cc0)
-    virtual void entitySetMotionTypeCallback(void *entity);                 // [5]    +0x14 (0x6b0d00, nop)
-    virtual void entityDeletedCallback(void *entity);                       // [6]    +0x18 (0x6b0d10, nop)
-
-    static void VerifyLayout();
-};
+// hkpContactListener & hkpEntityListener factored into havok/HavokPhysicsListeners.h
 
 // World-wide contact listener (original: PhysicsContactListener / TU06,
 // vtable off_2055008 [8 slots], C++ base: hkpContactListener,

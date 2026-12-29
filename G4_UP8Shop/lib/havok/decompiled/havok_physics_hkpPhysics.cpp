@@ -147,7 +147,7 @@ int hkpPhysicsSystem::addRigidBody(hkpPhysicsSystem::Self *self, hkpRigidBody::S
 // Function: hkpPhysicsSystem::addPhantom  (binary VA: 0x1764d60)
 // Original: hkpPhysicsSystem::addPhantom
 // ----------------------------------------------------------------------------
-int hkpPhysicsSystem::addPhantom(hkpPhysicsSystem::Self *self, hkpPhantom::Self *a2)
+int hkpPhysicsSystem::addPhantom(hkpPhysicsSystem::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1764d60)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

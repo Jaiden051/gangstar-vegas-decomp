@@ -1756,7 +1756,6 @@ uintptr_t hkpBinaryAction::_referenceBodies = 0;
 // [relocated -> GlobalSymbols @ 0x209ece0 (_ZN25hkpBreakableMultiMaterial7MembersE)] uintptr_t hkpBreakableMultiMaterial::Members = 0;
 // [relocated -> GlobalSymbols @ 0x209fa80 (_ZN17hkpBreakableShape7MembersE)] uintptr_t hkpBreakableShape::Members = 0;
 extern "C" uint32_t *g4r_172c720(uint32_t *);
-uintptr_t hkpBroadPhaseBorder::postSimulationCallback = reinterpret_cast<uintptr_t>(&g4r_172c720);
 // [relocated -> GlobalSymbols @ 0x2136e10 (_ZN19hkpBroadphaseViewer5m_tagE)] uintptr_t hkpBroadphaseViewer::m_tag = 0;
 // [relocated -> GlobalSymbols @ 0x20c8880 (_ZN24hkpBvCompressedMeshShape7MembersE)] uintptr_t hkpBvCompressedMeshShape::Members = 0;
 // [relocated -> GlobalSymbols @ 0x212a2e0 (_ZN24hkpBvCompressedMeshShape18g_vertexBufferPoolE)] uintptr_t hkpBvCompressedMeshShape::g_vertexBufferPool = 0;

@@ -155,7 +155,7 @@ void hkpBoxShape::Construct(hkpBoxShape::Self *self, const hkVector4f::Self *a2,
 // Alternative name is '_ZN11hkpBoxShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpBoxShape::Construct(int a1, int a2))(hkpBoxShape::Self * self)
 {
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 3;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B328);
   return (void (**)(hkpBoxShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209B328));

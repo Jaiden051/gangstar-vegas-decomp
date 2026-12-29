@@ -312,7 +312,7 @@ int hkpPhantom::updateBroadPhase(hkpPhantom::Self *self, const hkAabb::Self *a2)
 // Function: hkpPhantom::addPhantomListener  (binary VA: 0x172ef30)
 // Original: hkpPhantom::addPhantomListener
 // ----------------------------------------------------------------------------
-int hkpPhantom::addPhantomListener(hkpPhantom::Self *self, hkpPhantomListener::Self *a2)
+int hkpPhantom::addPhantomListener(hkpPhantom::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172ef30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -321,7 +321,7 @@ int hkpPhantom::addPhantomListener(hkpPhantom::Self *self, hkpPhantomListener::S
 // Function: hkpPhantom::removePhantomListener  (binary VA: 0x172efa0)
 // Original: hkpPhantom::removePhantomListener
 // ----------------------------------------------------------------------------
-int hkpPhantom::removePhantomListener(hkpPhantom::Self *self, hkpPhantomListener::Self *a2)
+int hkpPhantom::removePhantomListener(hkpPhantom::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_172efa0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

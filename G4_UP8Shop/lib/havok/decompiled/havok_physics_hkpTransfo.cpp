@@ -318,7 +318,7 @@ int hkpTransformShape::castRayWithCollector(int a1, int a2, int a3, int a4)
 // Alternative name is '_ZN17hkpTransformShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpTransformShape::Construct(int a1, int a2))(hkpSingleShapeContainer::Self * self)
 {
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 14;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B4C8);
   *(uint32_t *)(a1 + 16) = ((uint32_t)(uintptr_t)&off_20994E8);

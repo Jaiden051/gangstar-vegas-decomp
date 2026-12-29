@@ -1109,7 +1109,7 @@ void (**hkpShapeCollection::Construct(int a1, int a2))(hkpShapeCollection::Self 
 {
   void (**result)(hkpShapeCollection::Self *);
 
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   result = (void (**)(hkpShapeCollection::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209BA08));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B9A8);
   *(uint32_t *)(a1 + 16) = ((uint32_t)(uintptr_t)&off_209BA08);

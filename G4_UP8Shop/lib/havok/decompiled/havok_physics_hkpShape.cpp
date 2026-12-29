@@ -80,11 +80,11 @@ uint32_t * hkpShape::castRayBundle(uint32_t *a1, uint32_t *a2, int *a3, int a4, 
 // Demangled: hkpShape::hkpShape(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN8hkpShapeC1E24hkFinishLoadedObjectFlag'
-void (**hkpShape::hkpShape(int a1, int a2))(hkpShape::Self * self)
+void (**hkpShape::ConstructLegacy(int a1, int a2))(hkpShape::Self * self)
 {
   void (**result)(hkpShape::Self *);
 
-  hkpShapeBase::hkpShapeBase(a1, a2);
+  hkpShapeBase::ConstructLegacy(a1, a2);
   result = (void (**)(hkpShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20996A8));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20996A8);
   if ( a2 != 0 )

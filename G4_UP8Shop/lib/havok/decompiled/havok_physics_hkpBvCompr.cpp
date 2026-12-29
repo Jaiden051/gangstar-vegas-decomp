@@ -361,13 +361,13 @@ void hkpBvCompressedMeshShape::Destroy_ea17e3390(hkpBvCompressedMeshShape::Self 
 // Demangled: hkpBvCompressedMeshShape::hkpBvCompressedMeshShape(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN24hkpBvCompressedMeshShapeC2E24hkFinishLoadedObjectFlag'
-void (**hkpBvCompressedMeshShape::hkpBvCompressedMeshShape(
+void (**hkpBvCompressedMeshShape::ConstructLegacy(
         int a1,
         int a2))(hkpBvCompressedMeshShape::Self * self)
 {
   void (**result)(hkpBvCompressedMeshShape::Self *);
 
-  hkpBvTreeShape::hkpBvTreeShape(a1, a2);
+  hkpBvTreeShape::ConstructLegacy(a1, a2);
   result = (void (**)(hkpBvCompressedMeshShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A0F3C));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A0EC8);
   *(uint32_t *)(a1 + 20) = ((uint32_t)(uintptr_t)&off_20A0F3C);

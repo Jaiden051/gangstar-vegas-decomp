@@ -5357,7 +5357,7 @@ int sub_1692B20(int (***a1)(uint32_t))
 // ============================================================================
 int sub_1692B40(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpTriangleShape::hkpTriangleShape(a1, a2));
+  return (int)(uintptr_t)(hkpTriangleShape::ConstructLegacy(a1, a2));
 }
 
 
@@ -5392,7 +5392,7 @@ uint32_t *sub_1692B90()
     nullptr,
     0,
     0);
-  hkpTriangleShape::hkpTriangleShape(&v1, 0);
+  hkpTriangleShape::ConstructLegacy(&v1, 0);
   hkpTriangleShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpTriangleShape");
   hkpTriangleShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1692B40));
   hkpTriangleShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1692B20));
@@ -5424,7 +5424,7 @@ void (**sub_1692CA0(int a1, int a2))(hkpSingleShapeContainer::Self *__hidden sel
   void (**result)(hkpSingleShapeContainer::Self *__hidden);
   uint32_t *v3;
 
-  hkpBvTreeShape::hkpBvTreeShape(a1, a2);
+  hkpBvTreeShape::ConstructLegacy(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B0E8);
   if ( a2 != 0 )
   {
@@ -5500,7 +5500,7 @@ uint32_t *sub_1692D90()
     nullptr,
     0,
     0);
-  hkpBvTreeShape::hkpBvTreeShape(&v1, 0);
+  hkpBvTreeShape::ConstructLegacy(&v1, 0);
   hkpMoppBvTreeShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpMoppBvTreeShape");
   hkpMoppBvTreeShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((void (** (*)(int, int a2))(hkpSingleShapeContainer::Self *__hidden))sub_1692CA0));
   hkpMoppBvTreeShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1692C80));
@@ -5781,7 +5781,7 @@ int sub_16936B0(int (***a1)(uint32_t))
 // ============================================================================
 int (**sub_16936D0(int a1, int a2))(int)
 {
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 29;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20552A8);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20552A8));
@@ -5818,7 +5818,7 @@ uint32_t *sub_1693730()
     nullptr,
     0,
     0);
-  hkpShape::hkpShape(&v1, 0);
+  hkpShape::ConstructLegacy(&v1, 0);
   hkpSphereRepShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpSphereRepShape");
   hkpSphereRepShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (** (*)(int, int a2))(int))sub_16936D0));
   hkpSphereRepShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16936B0));
@@ -6177,7 +6177,7 @@ int sub_1696EA0(int (***a1)(uint32_t))
 // ============================================================================
 int sub_1696EC0(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpShape::hkpShape(a1, a2));
+  return (int)(uintptr_t)(hkpShape::ConstructLegacy(a1, a2));
 }
 
 
@@ -6211,7 +6211,7 @@ uint32_t *sub_1696F10()
     nullptr,
     0,
     1u);
-  hkpShape::hkpShape(&v1, 0);
+  hkpShape::ConstructLegacy(&v1, 0);
   hkpShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpShape");
   hkpShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1696EC0));
   hkpShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1696EA0));
@@ -7844,7 +7844,7 @@ int sub_16A3850(int (***a1)(uint32_t))
 // ============================================================================
 int sub_16A3870(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpConvexTranslateShape::hkpConvexTranslateShape(a1, a2));
+  return (int)(uintptr_t)(hkpConvexTranslateShape::ConstructLegacy(a1, a2));
 }
 
 
@@ -7878,7 +7878,7 @@ uint32_t *sub_16A38C0()
     nullptr,
     0,
     0);
-  hkpConvexTranslateShape::hkpConvexTranslateShape(&v1, 0);
+  hkpConvexTranslateShape::ConstructLegacy(&v1, 0);
   hkpConvexTranslateShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpConvexTranslateShape");
   hkpConvexTranslateShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16A3870));
   hkpConvexTranslateShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16A3850));
@@ -9530,7 +9530,7 @@ int sub_16BFF90(int (***a1)(uint32_t))
 // ============================================================================
 void (**sub_16BFFB0(int a1, int a2))(hkpShapeBase::Self * self)
 {
-  return hkpShapeBase::hkpShapeBase(a1, a2);
+  return hkpShapeBase::ConstructLegacy(a1, a2);
 }
 
 
@@ -9564,7 +9564,7 @@ uint32_t *sub_16C0000()
     nullptr,
     0,
     0);
-  hkpShapeBase::hkpShapeBase((int)(uintptr_t)(&v1), 0);
+  hkpShapeBase::ConstructLegacy((int)(uintptr_t)(&v1), 0);
   hkpShapeBaseTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpShapeBase");
   hkpShapeBaseTypeInfo[2] = (uint32_t)(uintptr_t)(((void (** (*)(int, int a2))(hkpShapeBase::Self *))sub_16BFFB0));
   hkpShapeBaseTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16BFF90));

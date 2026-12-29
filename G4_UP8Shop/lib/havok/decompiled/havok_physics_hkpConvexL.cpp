@@ -337,7 +337,7 @@ void hkpConvexListShape::Destroy_ea16c9e80(hkpConvexListShape::Self *self)
 // Alternative name is '_ZN18hkpConvexListShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpConvexListShape::Construct(int a1, int a2))(hkpConvexListShape::Self * self)
 {
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   *(uint32_t *)(a1 + 20) = ((uint32_t)(uintptr_t)&off_209AC18);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209ABA8);
   *(uint8_t *)(a1 + 8) = 26;

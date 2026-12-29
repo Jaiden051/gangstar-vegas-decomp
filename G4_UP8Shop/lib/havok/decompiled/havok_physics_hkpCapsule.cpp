@@ -178,7 +178,7 @@ void hkpCapsuleShape::Construct(hkpCapsuleShape::Self *self, const hkVector4f::S
 // Alternative name is '_ZN15hkpCapsuleShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpCapsuleShape::Construct(int a1, int a2))(hkpCapsuleShape::Self * self)
 {
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 4;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2099628);
   return (void (**)(hkpCapsuleShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2099628));

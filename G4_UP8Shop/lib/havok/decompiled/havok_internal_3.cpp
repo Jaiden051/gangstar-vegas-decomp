@@ -7,6 +7,7 @@
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_16c9180(void);
 extern "C" void g4r_16c91d0(void);
+extern "C" void g4r_172c720(void);
 extern "C" void g4r_172ca10(void);
 extern "C" void g4r_172d650(void);
 extern "C" void g4r_172d6b0(void);
@@ -150,7 +151,7 @@ uint32_t * sub_16C9250()
 // ----------------------------------------------------------------------------
 hkpBroadPhaseBorder::Self * hkpBroadPhaseBorder::thunk_postSimulationCallback(hkpBroadPhaseBorder::Self *self)
 {
-  return (hkpBroadPhaseBorder::Self *)(uintptr_t)(G4_MEM_CALL((uintptr_t)(hkpBroadPhaseBorder::postSimulationCallback), (hkpBroadPhaseBorder::Self *)((char *)self - 16)));
+  return (hkpBroadPhaseBorder::Self *)(uintptr_t)(G4_MEM_CALL((uintptr_t)(&g4r_172c720), (hkpBroadPhaseBorder::Self *)((char *)self - 16)));
 }
 
 // ----------------------------------------------------------------------------

@@ -123,7 +123,7 @@ void hkpShapeBase::Destroy_ea16bbdc0(hkpShapeBase::Self *self)
 // Demangled: hkpShapeBase::hkpShapeBase(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN12hkpShapeBaseC1E24hkFinishLoadedObjectFlag'
-void (**hkpShapeBase::hkpShapeBase(int a1, int a2))(hkpShapeBase::Self * self)
+void (**hkpShapeBase::ConstructLegacy(int a1, int a2))(hkpShapeBase::Self * self)
 {
   void (**result)(hkpShapeBase::Self *);
 

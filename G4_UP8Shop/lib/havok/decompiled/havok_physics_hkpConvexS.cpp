@@ -97,9 +97,9 @@ void hkpConvexShape::Destroy_ea169fef0(hkpConvexShape::Self *self)
 // Demangled: hkpConvexShape::hkpConvexShape(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN14hkpConvexShapeC1E24hkFinishLoadedObjectFlag'
-void (**hkpConvexShape::hkpConvexShape(int a1, int a2))(hkpConvexShape::Self * self)
+void (**hkpConvexShape::ConstructLegacy(int a1, int a2))(hkpConvexShape::Self * self)
 {
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 23;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2099DE8);
   return (void (**)(hkpConvexShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2099DE8));

@@ -298,7 +298,7 @@ void hkpMultiSphereShape::Construct(hkpMultiSphereShape::Self *self, const hkVec
 // Alternative name is '_ZN19hkpMultiSphereShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpMultiSphereShape::Construct(int a1, int a2))(hkpMultiSphereShape::Self * self)
 {
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 25;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209A7E8);
   return (void (**)(hkpMultiSphereShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209A7E8));

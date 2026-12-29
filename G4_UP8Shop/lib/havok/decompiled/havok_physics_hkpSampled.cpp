@@ -263,7 +263,7 @@ void (**hkpSampledHeightFieldShape::Construct(
 {
   void (**result)(hkpSampledHeightFieldShape::Self *);
 
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   result = (void (**)(hkpSampledHeightFieldShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20B1C28));
   *(uint8_t *)(a1 + 8) = 28;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20B1C28);

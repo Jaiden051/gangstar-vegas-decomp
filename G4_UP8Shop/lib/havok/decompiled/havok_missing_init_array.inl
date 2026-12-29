@@ -8,15 +8,6 @@ extern uint8_t g4_rwdata_image[1125064];
 
 static void g4_hk_nop_callback(void *) {}
 
-namespace hkpBvCompressedMeshShape {
-  void (**hkpBvCompressedMeshShape(int a1, int a2))(Self *);
-}
-namespace hkpExtendedMeshShapeBreakableMaterial {
-  void (**Construct(uint32_t *a1))(Self *);
-}
-namespace hkpListShapeBreakableMaterial {
-  void (**Construct(uint32_t *a1))(Self *);
-}
 
 // Existing external sub_* forward declarations:
 void sub_6B1E30(hkMemoryAllocator::Self *a1);
@@ -6288,7 +6279,7 @@ static int g4_hk_fn_178DC20(int (***a1)(uint32_t))
 // 0x178dc40
 static int g4_hk_fn_178DC40(int a1, int a2)
 {
-  return (int)(uintptr_t)(hkpBvCompressedMeshShape::hkpBvCompressedMeshShape(a1, a2));
+  return (int)(uintptr_t)(hkpBvCompressedMeshShape::ConstructLegacy(a1, a2));
 }
 
 // 0x178dc90
@@ -6313,7 +6304,7 @@ static uint32_t *g4_hk_fn_178DC90()
     nullptr,
     0,
     2u);
-  hkpBvCompressedMeshShape::hkpBvCompressedMeshShape(&v1, 0);
+  hkpBvCompressedMeshShape::ConstructLegacy(&v1, 0);
   (&hkpBvCompressedMeshShapeTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpBvCompressedMeshShape"));
   (&hkpBvCompressedMeshShapeTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_178DC40));
   (&hkpBvCompressedMeshShapeTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_178DC20));

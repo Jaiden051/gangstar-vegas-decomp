@@ -149,7 +149,7 @@ void (**hkpCylinderShape::Construct(int a1, int a2))(hkpCylinderShape::Self * se
   int v10;
   int v11;
 
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   result = (void (**)(hkpCylinderShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2099428));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2099428);
   if ( a2 != 0 )

@@ -107,7 +107,7 @@ void hkpBvShape::Construct(hkpBvShape::Self *self, const hkpShape::Self *a2, con
 // Alternative name is '_ZN10hkpBvShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpBvShape::Construct(int a1, int a2))(hkpSingleShapeContainer::Self * self)
 {
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 30;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209BBA8);
   *(uint32_t *)(a1 + 20) = ((uint32_t)(uintptr_t)&off_20994E8);

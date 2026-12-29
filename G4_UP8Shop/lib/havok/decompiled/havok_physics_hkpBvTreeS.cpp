@@ -67,11 +67,11 @@ hkLifoAllocator::Self * hkpBvTreeShape::castAabbImpl(hkpBvTreeShape::Self *self,
 // Demangled: hkpBvTreeShape::hkpBvTreeShape(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN14hkpBvTreeShapeC1E24hkFinishLoadedObjectFlag'
-void (**hkpBvTreeShape::hkpBvTreeShape(int a1, int a2))(hkpBvTreeShape::Self * self)
+void (**hkpBvTreeShape::ConstructLegacy(int a1, int a2))(hkpBvTreeShape::Self * self)
 {
   void (**result)(hkpBvTreeShape::Self *);
 
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   result = (void (**)(hkpBvTreeShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2099248));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2099248);
   if ( a2 != 0 )

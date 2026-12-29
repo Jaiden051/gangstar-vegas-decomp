@@ -239,9 +239,9 @@ int hkpTriangleShape::weldContactPoint(hkpTriangleShape::Self *self, uint16_t *a
 // Demangled: hkpTriangleShape::hkpTriangleShape(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN16hkpTriangleShapeC2E24hkFinishLoadedObjectFlag'
-void (**hkpTriangleShape::hkpTriangleShape(int a1, int a2))(hkpTriangleShape::Self * self)
+void (**hkpTriangleShape::ConstructLegacy(int a1, int a2))(hkpTriangleShape::Self * self)
 {
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 2;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209A8C8);
   return (void (**)(hkpTriangleShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209A8C8));

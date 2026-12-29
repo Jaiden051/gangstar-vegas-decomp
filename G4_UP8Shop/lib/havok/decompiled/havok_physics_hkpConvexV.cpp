@@ -284,7 +284,7 @@ void (**hkpConvexVerticesShape::Construct(
 {
   void (**result)(hkpConvexVerticesShape::Self *);
 
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   result = (void (**)(hkpConvexVerticesShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209B068));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B068);
   if ( a2 != 0 )

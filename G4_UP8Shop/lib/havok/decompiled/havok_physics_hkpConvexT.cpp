@@ -279,11 +279,11 @@ void hkpConvexTranslateShape::Destroy_ea16c8230(hkpConvexTranslateShape::Self *s
 // Demangled: hkpConvexTranslateShape::hkpConvexTranslateShape(hkFinishLoadedObjectFlag)
 // ============================================================================
 // Alternative name is '_ZN23hkpConvexTranslateShapeC2E24hkFinishLoadedObjectFlag'
-void (**hkpConvexTranslateShape::hkpConvexTranslateShape(
+void (**hkpConvexTranslateShape::ConstructLegacy(
         int a1,
         int a2))(hkpConvexTranslateShape::Self * self)
 {
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 10;
   *(uint32_t *)(a1 + 20) = ((uint32_t)(uintptr_t)&off_20994E8);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209A948);
@@ -427,7 +427,7 @@ void (**hkpConvexTransformShape::Construct(
         int a1,
         int a2))(hkpConvexTransformShape::Self * self)
 {
-  hkpConvexShape::hkpConvexShape(a1, a2);
+  hkpConvexShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 11;
   *(uint32_t *)(a1 + 20) = ((uint32_t)(uintptr_t)&off_20994E8);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B2A8);

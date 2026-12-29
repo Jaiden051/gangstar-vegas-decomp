@@ -82,7 +82,7 @@ void hkpMultiRayShape::Destroy_ea16d6a00(hkpMultiRayShape::Self *self)
 // Alternative name is '_ZN16hkpMultiRayShapeC2E24hkFinishLoadedObjectFlag'
 void (**hkpMultiRayShape::Construct(int a1, int a2))(hkpMultiRayShape::Self * self)
 {
-  hkpShape::hkpShape(a1, a2);
+  hkpShape::ConstructLegacy(a1, a2);
   *(uint8_t *)(a1 + 8) = 33;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209B1E8);
   return (void (**)(hkpMultiRayShape::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_209B1E8));
