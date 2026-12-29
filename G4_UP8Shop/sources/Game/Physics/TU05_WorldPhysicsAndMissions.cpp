@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Gameplay/SideMissions.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
+#include "Game/Physics/PhysicsVehicleBody.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
@@ -907,9 +908,8 @@ int sub_658480(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_658490(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204D5EC);
-  a1[1] = (uint32_t)(uintptr_t)(&off_204D760);
-  return ((sub_6AC370(a1 + 1)), (int)0);
+  reinterpret_cast<PhysicsVehicleBody *>(a1)->PhysicsVehicleBody::~PhysicsVehicleBody();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -927,19 +927,8 @@ int sub_6584D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6584E0(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204DB4C);
-  a1[36] = (uint32_t)(uintptr_t)(&off_204DCDC);
-  v1 = a1[15];
-  if ( v1 != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[15]);
-    a1[15] = 0;
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_204D88C);
-  a1[36] = (uint32_t)(uintptr_t)(&off_204DA00);
-  return ((sub_6AC370(a1 + 36)), (int)0);
+  reinterpret_cast<PhysicsVTOLBody *>(a1)->PhysicsVTOLBody::~PhysicsVTOLBody();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1229,9 +1218,7 @@ int sub_658AD0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_658AE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204D5EC);
-  a1[1] = (uint32_t)(uintptr_t)(&off_204D760);
-  sub_6AC370(a1 + 1);
+  reinterpret_cast<PhysicsVehicleBody *>(a1)->PhysicsVehicleBody::~PhysicsVehicleBody();
   opDelete(a1);
 }
 
@@ -1275,22 +1262,8 @@ int sub_658BD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_658BE0(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204C7CC);
-  a1[24] = (uint32_t)(uintptr_t)(&off_204C960);
-  v1 = a1[14];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[14]);
-  v2 = (void *)a1[17];
-  a1[14] = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204C50C);
-  a1[17] = 0;
-  a1[24] = (uint32_t)(uintptr_t)(&off_204C680);
-  return ((sub_6AC370(a1 + 24)), (int)0);
+  reinterpret_cast<PhysicsHelicopterBody *>(a1)->PhysicsHelicopterBody::~PhysicsHelicopterBody();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1308,22 +1281,8 @@ int sub_658C60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_658C70(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204CD4C);
-  a1[25] = (uint32_t)(uintptr_t)(&off_204CEE0);
-  v1 = a1[14];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[14]);
-  v2 = (void *)a1[17];
-  a1[14] = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204CA8C);
-  a1[17] = 0;
-  a1[25] = (uint32_t)(uintptr_t)(&off_204CC00);
-  return ((sub_6AC370(a1 + 25)), (int)0);
+  reinterpret_cast<PhysicsJetpackBody *>(a1)->PhysicsJetpackBody::~PhysicsJetpackBody();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1341,27 +1300,8 @@ int sub_658CF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_658D00(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-  void *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204D2EC);
-  a1[36] = (uint32_t)(uintptr_t)(&off_204D470);
-  v1 = a1[14];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[14]);
-  v2 = (void *)a1[20];
-  a1[14] = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = (void *)a1[21];
-  a1[20] = 0;
-  if ( v3 != nullptr )
-    opDelete(v3);
-  *a1 = (uint32_t)(uintptr_t)(&off_204D02C);
-  a1[21] = 0;
-  a1[36] = (uint32_t)(uintptr_t)(&off_204D1A0);
-  return ((sub_6AC370(a1 + 36)), (int)0);
+  reinterpret_cast<PhysicsMotoBody *>(a1)->PhysicsMotoBody::~PhysicsMotoBody();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1866,19 +1806,7 @@ int sub_659590(char *a1)
 // ----------------------------------------------------------------------------
 void sub_6595A0(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204DB4C);
-  a1[36] = (uint32_t)(uintptr_t)(&off_204DCDC);
-  v1 = a1[15];
-  if ( v1 != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[15]);
-    a1[15] = 0;
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_204D88C);
-  a1[36] = (uint32_t)(uintptr_t)(&off_204DA00);
-  sub_6AC370(a1 + 36);
+  reinterpret_cast<PhysicsVTOLBody *>(a1)->PhysicsVTOLBody::~PhysicsVTOLBody();
   opDelete(a1);
 }
 
@@ -1935,22 +1863,7 @@ int sub_659A00(char *a1)
 // ----------------------------------------------------------------------------
 void sub_659A10(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204C7CC);
-  a1[24] = (uint32_t)(uintptr_t)(&off_204C960);
-  v1 = a1[14];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[14]);
-  v2 = (void *)a1[17];
-  a1[14] = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204C50C);
-  a1[17] = 0;
-  a1[24] = (uint32_t)(uintptr_t)(&off_204C680);
-  sub_6AC370(a1 + 24);
+  reinterpret_cast<PhysicsHelicopterBody *>(a1)->PhysicsHelicopterBody::~PhysicsHelicopterBody();
   opDelete(a1);
 }
 
@@ -1969,22 +1882,7 @@ int sub_659A90(char *a1)
 // ----------------------------------------------------------------------------
 void sub_659AA0(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204CD4C);
-  a1[25] = (uint32_t)(uintptr_t)(&off_204CEE0);
-  v1 = a1[14];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[14]);
-  v2 = (void *)a1[17];
-  a1[14] = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204CA8C);
-  a1[17] = 0;
-  a1[25] = (uint32_t)(uintptr_t)(&off_204CC00);
-  sub_6AC370(a1 + 25);
+  reinterpret_cast<PhysicsJetpackBody *>(a1)->PhysicsJetpackBody::~PhysicsJetpackBody();
   opDelete(a1);
 }
 
@@ -2046,27 +1944,7 @@ int sub_659BE0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_659BF0(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-  void *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204D2EC);
-  a1[36] = (uint32_t)(uintptr_t)(&off_204D470);
-  v1 = a1[14];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[14]);
-  v2 = (void *)a1[20];
-  a1[14] = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = (void *)a1[21];
-  a1[20] = 0;
-  if ( v3 != nullptr )
-    opDelete(v3);
-  *a1 = (uint32_t)(uintptr_t)(&off_204D02C);
-  a1[21] = 0;
-  a1[36] = (uint32_t)(uintptr_t)(&off_204D1A0);
-  sub_6AC370(a1 + 36);
+  reinterpret_cast<PhysicsMotoBody *>(a1)->PhysicsMotoBody::~PhysicsMotoBody();
   opDelete(a1);
 }
 

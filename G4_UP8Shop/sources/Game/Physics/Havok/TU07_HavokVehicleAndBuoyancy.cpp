@@ -2,6 +2,7 @@
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsStates.h"
+#include "Game/Physics/PhysicsVehicleBody.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
 
 #include <new>
@@ -1039,18 +1040,7 @@ int sub_6BAE30(int a1)
 // ----------------------------------------------------------------------------
 void sub_6BAE40(int *a1)
 {
-  int v1;
-
-  *a1 = (int)((uint32_t)(uintptr_t)&off_20582CC);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_2058354);
-  v1 = a1[2];
-  a1[5] = (int)((uint32_t)(uintptr_t)&off_2058548);
-  if ( v1 != 0 )
-    G4_VCALL<void>(v1, 4);
-  a1[2] = 0;
-  sub_690AE0(a1 + 1, (int *)off_2058294);
-  sub_6A0AF0(a1, (int *)&off_2058294[-4]);
-  sub_6AC370((int)(uintptr_t)(a1 + 5));
+  reinterpret_cast<PhysicsHavokCarBody *>(a1)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -1706,24 +1696,9 @@ int sub_6BBEE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6BBEF0(int *a1)
 {
-  int v1;
-  int address;
-
-  *a1 = (int)((uint32_t)(uintptr_t)&off_20582CC);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_2058354);
-  v1 = a1[2];
-  a1[5] = (int)((uint32_t)(uintptr_t)&off_2058548);
-  if ( v1 != 0 )
-    G4_VCALL<void>(v1, 4);
-  a1[2] = 0;
-  sub_690AE0(a1 + 1, (int *)off_2058294);
-  sub_6A0AF0(a1, (int *)&off_2058294[-4]);
-  sub_6AC370((int)(uintptr_t)(a1 + 5));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, int *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           100);
+  reinterpret_cast<PhysicsHavokCarBody *>(a1)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
+  PhysicsHavokCarBody::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2380,39 +2355,7 @@ int sub_6BD290(int a1)
 // ----------------------------------------------------------------------------
 void sub_6BD2A0(int *a1)
 {
-  int v1;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-
-  *a1 = (int)((uint32_t)(uintptr_t)&off_20561CC);
-  a1[31] = (int)((uint32_t)(uintptr_t)&off_2056258);
-  v1 = a1[32];
-  a1[33] = (int)((uint32_t)(uintptr_t)&off_205644C);
-  if ( v1 != 0 )
-  {
-    G4_VCALL<void>(v1, 56);
-    G4_VCALL<void>(a1[32], 48);
-    v2 = a1[32];
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(v2, 16);
-    }
-    a1[32] = 0;
-  }
-  sub_690AE0(a1 + 31, (int *)off_2056194);
-  sub_69F150(a1, (int *)&off_2056194[-4]);
-  sub_6AC370((int)(uintptr_t)(a1 + 33));
+  reinterpret_cast<PhysicsHavokAirplaneBody *>(a1)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -2439,45 +2382,9 @@ int sub_6BD390(int a1)
 // ----------------------------------------------------------------------------
 int sub_6BD3A0(int *a1)
 {
-  int v1;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-  int address;
-
-  *a1 = (int)((uint32_t)(uintptr_t)&off_20561CC);
-  a1[31] = (int)((uint32_t)(uintptr_t)&off_2056258);
-  v1 = a1[32];
-  a1[33] = (int)((uint32_t)(uintptr_t)&off_205644C);
-  if ( v1 != 0 )
-  {
-    G4_VCALL<void>(v1, 56);
-    G4_VCALL<void>(a1[32], 48);
-    v2 = a1[32];
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(v2, 16);
-    }
-    a1[32] = 0;
-  }
-  sub_690AE0(a1 + 31, (int *)off_2056194);
-  sub_69F150(a1, (int *)&off_2056194[-4]);
-  sub_6AC370((int)(uintptr_t)(a1 + 33));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, int *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           212);
+  reinterpret_cast<PhysicsHavokAirplaneBody *>(a1)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
+  PhysicsHavokAirplaneBody::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2504,39 +2411,7 @@ int sub_6BD4C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_6BD4D0(int *a1)
 {
-  int v1;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-
-  *a1 = (int)((uint32_t)(uintptr_t)&off_2056E2C);
-  a1[20] = (int)((uint32_t)(uintptr_t)&off_2056EB0);
-  v1 = a1[21];
-  a1[22] = (int)((uint32_t)(uintptr_t)&off_20570A4);
-  if ( v1 != 0 )
-  {
-    G4_VCALL<void>(v1, 56);
-    G4_VCALL<void>(a1[21], 48);
-    v2 = a1[21];
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(v2, 16);
-    }
-    a1[21] = 0;
-  }
-  sub_690AE0(a1 + 20, (int *)off_2056DF4);
-  sub_69F860(a1, (int *)&off_2056DF4[-4]);
-  sub_6AC370((int)(uintptr_t)(a1 + 22));
+  reinterpret_cast<PhysicsHavokBoatBody *>(a1)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
 }
 
 // ----------------------------------------------------------------------------
@@ -2563,45 +2438,9 @@ int sub_6BD5B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6BD5C0(int *a1)
 {
-  int v1;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-  int address;
-
-  *a1 = (int)((uint32_t)(uintptr_t)&off_2056E2C);
-  a1[20] = (int)((uint32_t)(uintptr_t)&off_2056EB0);
-  v1 = a1[21];
-  a1[22] = (int)((uint32_t)(uintptr_t)&off_20570A4);
-  if ( v1 != 0 )
-  {
-    G4_VCALL<void>(v1, 56);
-    G4_VCALL<void>(a1[21], 48);
-    v2 = a1[21];
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-      }
-      while ( v3 != __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5) );
-      if ( (uint16_t)v5 == 0 )
-        G4_VCALL<void>(v2, 16);
-    }
-    a1[21] = 0;
-  }
-  sub_690AE0(a1 + 20, (int *)off_2056DF4);
-  sub_69F860(a1, (int *)&off_2056DF4[-4]);
-  sub_6AC370((int)(uintptr_t)(a1 + 22));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, int *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           168);
+  reinterpret_cast<PhysicsHavokBoatBody *>(a1)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
+  PhysicsHavokBoatBody::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6305,13 +6144,7 @@ int sub_6CADE0(int *a1, int *a2, int a3)
 // ============================================================================
 int (**sub_6CAE70(uint32_t *a1, int *a2))(int)
 {
-  sub_69FA90((int)(uintptr_t)(a1 + 33), a2);
-  sub_69EBD0((int)(uintptr_t)(a1), (int *)((uint32_t)(uintptr_t)&off_2056184), (int)(uintptr_t)(a2));
-  sub_690A00(a1 + 31, (int *)off_2056194);
-  *a1 = ((uint32_t)(uintptr_t)&off_20561CC);
-  a1[33] = ((uint32_t)(uintptr_t)&off_205644C);
-  a1[31] = ((uint32_t)(uintptr_t)&off_2056258);
-  a1[32] = 0;
+  new (a1) PhysicsHavokAirplaneBody(a2);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2056258));
 }
 // ----------------------------------------------------------------------------
@@ -6385,13 +6218,7 @@ int sub_6CAFE0(int *a1, int *a2, int a3)
 // ============================================================================
 int (**sub_6CB070(uint32_t *a1, int *a2))(int)
 {
-  sub_69FA90((int)(uintptr_t)(a1 + 22), a2);
-  sub_69F320((int)(uintptr_t)(a1), (int *)((uint32_t)(uintptr_t)&off_2056DE4), (int)(uintptr_t)(a2));
-  sub_690A00(a1 + 20, (int *)off_2056DF4);
-  *a1 = ((uint32_t)(uintptr_t)&off_2056E2C);
-  a1[22] = ((uint32_t)(uintptr_t)&off_20570A4);
-  a1[20] = ((uint32_t)(uintptr_t)&off_2056EB0);
-  a1[21] = 0;
+  new (a1) PhysicsHavokBoatBody(a2);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2056EB0));
 }
 // ----------------------------------------------------------------------------
@@ -6860,15 +6687,7 @@ int sub_6CB9B0(int *a1, int *a2)
 // ============================================================================
 int (**sub_6CBA50(int *a1, int *a2))(int)
 {
-  sub_69FA90((int)(uintptr_t)(a1 + 5), a2);
-  sub_6A09A0(a1, (int *)((uint32_t)(uintptr_t)&off_2058284), (int)(uintptr_t)a2);
-  sub_690A00(a1 + 1, (int *)off_2058294);
-  *a1 = (int)((uint32_t)(uintptr_t)&off_20582CC);
-  a1[5] = (int)((uint32_t)(uintptr_t)&off_2058548);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_2058354);
-  a1[2] = 0;
-  a1[3] = 1056964608;
-  a1[4] = 1065353216;
+  new (a1) PhysicsHavokCarBody(a2);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2058354));
 }
 // ----------------------------------------------------------------------------
