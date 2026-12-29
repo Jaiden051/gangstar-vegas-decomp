@@ -10,6 +10,7 @@
 #include "Game/HUD/HudButtons.h"
 #include "Game/HUD/HudTouchControls.h"
 #include "Game/Online/GameplaySingletonManagers.h"
+#include "Game/Rendering/VFXAndRenderEffects.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU11_SwfHudAndMinimap.h"
 
@@ -16061,10 +16062,9 @@ int sub_818920(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_818940(uint32_t *a1, int a2, uint32_t *a3)
 {
-  a1[1] = *a3;
-  a1[2] = a3[1];
-  a1[3] = a3[2];
-  a1[4] = a3[3];
+  (void)a2;
+  reinterpret_cast<ConstValue<G4CurveVec4> *>(a1)->ConstValue<G4CurveVec4>::Set(
+      0.0f, *reinterpret_cast<const G4CurveVec4 *>(a3));
   return a1;
 }
 
@@ -16074,13 +16074,8 @@ uint32_t * sub_818940(uint32_t *a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_818960(uint32_t *a1, uint32_t *a2)
 {
-  int v3;
-
-  *a1 = a2[1];
-  a1[1] = a2[2];
-  v3 = a2[4];
-  a1[2] = a2[3];
-  a1[3] = v3;
+  *reinterpret_cast<G4CurveVec4 *>(a1) =
+      reinterpret_cast<const ConstValue<G4CurveVec4> *>(a2)->ConstValue<G4CurveVec4>::Get(0.0f);
   return a1;
 }
 
@@ -16099,9 +16094,9 @@ void nullsub_286()
 // ----------------------------------------------------------------------------
 uint32_t * sub_8189A0(uint32_t *a1, int a2, uint32_t *a3)
 {
-  a1[1] = *a3;
-  a1[2] = a3[1];
-  a1[3] = a3[2];
+  (void)a2;
+  reinterpret_cast<ConstValue<G4Vec3f> *>(a1)->ConstValue<G4Vec3f>::Set(
+      0.0f, *reinterpret_cast<const G4Vec3f *>(a3));
   return a1;
 }
 
@@ -16111,9 +16106,8 @@ uint32_t * sub_8189A0(uint32_t *a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8189C0(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[1];
-  a1[1] = a2[2];
-  a1[2] = a2[3];
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const ConstValue<G4Vec3f> *>(a2)->ConstValue<G4Vec3f>::Get(0.0f);
   return a1;
 }
 
@@ -16132,8 +16126,9 @@ void nullsub_287()
 // ----------------------------------------------------------------------------
 int sub_8189F0(int a1, int a2, uint32_t *a3)
 {
-  *(uint32_t *)(a1 + 4) = *a3;
-  *(uint32_t *)(a1 + 8) = a3[1];
+  (void)a2;
+  reinterpret_cast<ConstValue<G4CurveVec2> *>(static_cast<uintptr_t>(a1))->ConstValue<G4CurveVec2>::Set(
+      0.0f, *reinterpret_cast<const G4CurveVec2 *>(a3));
   return a1;
 }
 
@@ -16143,8 +16138,8 @@ int sub_8189F0(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_818A10(uint32_t *a1, int a2)
 {
-  *a1 = *(uint32_t *)(a2 + 4);
-  a1[1] = *(uint32_t *)(a2 + 8);
+  *reinterpret_cast<G4CurveVec2 *>(a1) =
+      reinterpret_cast<const ConstValue<G4CurveVec2> *>(static_cast<uintptr_t>(a2))->ConstValue<G4CurveVec2>::Get(0.0f);
   return a1;
 }
 
@@ -16163,7 +16158,9 @@ void nullsub_288()
 // ----------------------------------------------------------------------------
 int sub_818A40(int a1, int a2, uint32_t *a3)
 {
-  *(uint32_t *)(a1 + 4) = *a3;
+  (void)a2;
+  reinterpret_cast<ConstValue<float> *>(static_cast<uintptr_t>(a1))->ConstValue<float>::Set(
+      0.0f, *reinterpret_cast<const float *>(a3));
   return a1;
 }
 
@@ -16173,7 +16170,7 @@ int sub_818A40(int a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 long double sub_818A50(int a1)
 {
-  return *(float *)(a1 + 4);
+  return reinterpret_cast<const ConstValue<float> *>(static_cast<uintptr_t>(a1))->ConstValue<float>::Get(0.0f);
 }
 
 // ----------------------------------------------------------------------------
@@ -16285,65 +16282,9 @@ void g4_std::vector_aabbox3d_float_GameAlloc_fbdedc::Destroy(std::vector<glitch:
 // ----------------------------------------------------------------------------
 int sub_818C20(int a1, int a2, float a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  __m128 v6;
-  __m128 v7;
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  __m128 v11;
-  __m128 v13;
-  __m128 v14;
-  v3 = *(uint32_t *)(a2 + 12);
-  v4 = a2 + 8;
-  while ( v3 != 0 )
-  {
-    while ( (float)(a3 + 0.000001f) < *(float *)(v3 + 16) )
-    {
-      v4 = v3;
-      v3 = *(uint32_t *)(v3 + 8);
-      if ( v3 == 0 )
-        goto LABEL_5;
-    }
-    v3 = *(uint32_t *)(v3 + 12);
-  }
-LABEL_5:
-  v5 = sub_1904940(v4);
-  if ( a2 + 8 == v5 )
-  {
-    *(uint32_t *)a1 = *(uint32_t *)(v4 + 20);
-    *(uint32_t *)(a1 + 4) = *(uint32_t *)(v4 + 24);
-    *(uint32_t *)(a1 + 8) = *(uint32_t *)(v4 + 28);
-    *(uint32_t *)(a1 + 12) = *(uint32_t *)(v4 + 32);
-    return a1;
-  }
-  else if ( a2 + 8 == v4
-         || (g4_m128_raw(v6) = *(unsigned int *)(v5 + 16),
-g4_m128_raw(v7) = *(unsigned int *)(v4 + 16),
-g4_m128_lane<float>(v6, 0) ==g4_m128_lane<float>(v7, 0)) )
-  {
-    *(uint32_t *)a1 = *(uint32_t *)(v5 + 20);
-    *(uint32_t *)(a1 + 4) = *(uint32_t *)(v5 + 24);
-    *(uint32_t *)(a1 + 8) = *(uint32_t *)(v5 + 28);
-    *(uint32_t *)(a1 + 12) = *(uint32_t *)(v5 + 32);
-    return a1;
-  }
-  else
-  {
-    v8 = _mm_shuffle_ps(v6, v6, 0);
-    v9 = _mm_sub_ps(_mm_shuffle_ps(g4_m128_from<__m128>(LODWORD(a3)), g4_m128_from<__m128>(LODWORD(a3)), 0), v8);
-    v10 = _mm_sub_ps(_mm_shuffle_ps(v7, v7, 0), v8);
-    v11 = _mm_loadh_ps((const double *)(v5 + 28));
-    v13 = _mm_div_ps(v9, v10);
-    v14 = _mm_add_ps(
-            _mm_mul_ps(_mm_sub_ps(G4_BITCAST<__m128>(xmmword_1C7C2E0), v13), v11),
-            _mm_mul_ps(_mm_loadh_ps((const double *)(v4 + 28)), v13));
-    _mm_storel_ps((double *)a1, v14);
-    _mm_storeh_ps((double *)(a1 + 8), v14);
-    return a1;
-  }
+  *reinterpret_cast<G4CurveVec4 *>(static_cast<uintptr_t>(a1)) =
+      reinterpret_cast<const CurveValue<G4CurveVec4> *>(static_cast<uintptr_t>(a2))->CurveValue<G4CurveVec4>::Get(a3);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -16352,66 +16293,9 @@ g4_m128_lane<float>(v6, 0) ==g4_m128_lane<float>(v7, 0)) )
 // ----------------------------------------------------------------------------
 float * sub_818D50(float *a1, int a2, float a3)
 {
-  float *v3;
-  int v4;
-  float *v5;
-  float *v6;
-  float v7; // xmm1_4
-  float v8; // xmm2_4
-  float v9; // xmm0_4
-  float v10; // xmm1_4
-  float v11; // xmm5_4
-  float v12; // xmm4_4
-  float v13; // xmm0_4
-  float v14; // xmm3_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-
-  v3 = (float *)(a2 + 8);
-  v4 = *(uint32_t *)(a2 + 12);
-  v5 = (float *)(a2 + 8);
-  while ( v4 != 0 )
-  {
-    while ( (float)(a3 + 0.000001f) < *(float *)(v4 + 16) )
-    {
-      v5 = (float *)v4;
-      v4 = *(uint32_t *)(v4 + 8);
-      if ( v4 == 0 )
-        goto LABEL_5;
-    }
-    v4 = *(uint32_t *)(v4 + 12);
-  }
-LABEL_5:
-  v6 = (float *)sub_1904940(v5);
-  if ( v3 == v6 )
-  {
-    *a1 = v5[5];
-    a1[1] = v5[6];
-    a1[2] = v5[7];
-    return a1;
-  }
-  else if ( v3 == v5 || (v7 = v6[4], v8 = v5[4], v7 == v8) )
-  {
-    *a1 = v6[5];
-    a1[1] = v6[6];
-    a1[2] = v6[7];
-    return a1;
-  }
-  else
-  {
-    v9 = (float)(a3 - v7) / (float)(v8 - v7);
-    v10 = 1.0 - v9;
-    v11 = v5[6] * v9;
-    v12 = v5[7] * v9;
-    v13 = v9 * v5[5];
-    v14 = v6[6] * v10;
-    v15 = v6[7] * v10;
-    v16 = v10 * v6[5];
-    a1[1] = v14 + v11;
-    a1[2] = v15 + v12;
-    *a1 = v16 + v13;
-    return a1;
-  }
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const CurveValue<G4Vec3f> *>(static_cast<uintptr_t>(a2))->CurveValue<G4Vec3f>::Get(a3);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -16420,59 +16304,9 @@ LABEL_5:
 // ----------------------------------------------------------------------------
 float * sub_818E90(float *a1, int a2, float a3)
 {
-  float *v3;
-  int v4;
-  float *v5;
-  float *v6;
-  float v7; // xmm1_4
-  float v8; // xmm2_4
-  float v9; // xmm0_4
-  float v10; // xmm1_4
-  float v11; // xmm3_4
-  float v12; // xmm0_4
-  float v13; // xmm2_4
-  float v14; // xmm1_4
-
-  v3 = (float *)(a2 + 8);
-  v4 = *(uint32_t *)(a2 + 12);
-  v5 = (float *)(a2 + 8);
-  while ( v4 != 0 )
-  {
-    while ( (float)(a3 + 0.000001f) < *(float *)(v4 + 16) )
-    {
-      v5 = (float *)v4;
-      v4 = *(uint32_t *)(v4 + 8);
-      if ( v4 == 0 )
-        goto LABEL_5;
-    }
-    v4 = *(uint32_t *)(v4 + 12);
-  }
-LABEL_5:
-  v6 = (float *)sub_1904940(v5);
-  if ( v3 == v6 )
-  {
-    *a1 = v5[5];
-    a1[1] = v5[6];
-    return a1;
-  }
-  else if ( v3 == v5 || (v7 = v6[4], v8 = v5[4], v7 == v8) )
-  {
-    *a1 = v6[5];
-    a1[1] = v6[6];
-    return a1;
-  }
-  else
-  {
-    v9 = (float)(a3 - v7) / (float)(v8 - v7);
-    v10 = 1.0 - v9;
-    v11 = v5[6] * v9;
-    v12 = v9 * v5[5];
-    v13 = v6[6] * v10;
-    v14 = v10 * v6[5];
-    a1[1] = v13 + v11;
-    *a1 = v14 + v12;
-    return a1;
-  }
+  *reinterpret_cast<G4CurveVec2 *>(a1) =
+      reinterpret_cast<const CurveValue<G4CurveVec2> *>(static_cast<uintptr_t>(a2))->CurveValue<G4CurveVec2>::Get(a3);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -16481,45 +16315,7 @@ LABEL_5:
 // ----------------------------------------------------------------------------
 long double sub_818FA0(int a1, float a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  float v6; // xmm0_4
-  float v7; // xmm1_4
-
-  v2 = a1 + 8;
-  v3 = *(uint32_t *)(a1 + 12);
-  v4 = a1 + 8;
-  while ( v3 != 0 )
-  {
-    while ( (float)(a2 + 0.000001f) < *(float *)(v3 + 16) )
-    {
-      v4 = v3;
-      v3 = *(uint32_t *)(v3 + 8);
-      if ( v3 == 0 )
-        goto LABEL_5;
-    }
-    v3 = *(uint32_t *)(v3 + 12);
-  }
-LABEL_5:
-  v5 = sub_1904940(v4);
-  if ( v2 == v5 )
-  {
-    return *(float *)(v4 + 20);
-  }
-  else
-  {
-    if ( v2 == v4 )
-      return *(float *)(v5 + 20);
-    v6 = *(float *)(v5 + 16);
-    v7 = *(float *)(v4 + 16);
-    if ( v6 == v7 )
-      return *(float *)(v5 + 20);
-    else
-      return (float)((float)(*(float *)(v4 + 20) * (float)((float)(a2 - v6) / (float)(v7 - v6)))
-                   + (float)((float)(1.0 - (float)((float)(a2 - v6) / (float)(v7 - v6))) * *(float *)(v5 + 20)));
-  }
+  return reinterpret_cast<const CurveValue<float> *>(static_cast<uintptr_t>(a1))->CurveValue<float>::Get(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -16528,150 +16324,9 @@ LABEL_5:
 // ----------------------------------------------------------------------------
 int sub_819060(uint32_t *a1, float a2, uint32_t *a3)
 {
-  int v3;
-  uint32_t *v4;
-  int result;
-  bool v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  float v11; // xmm1_4
-  int v12;
-  int v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef uint32_t _g4_t_v20[3];
-  typedef int _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v15)) > _g4_s1 ? (40u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v16)) > _g4_s2 ? (40u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v17)) > _g4_s3 ? (40u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v18)) > _g4_s4 ? (44u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v19)) > _g4_s5 ? (44u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v20)) > _g4_s6 ? (48u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v21)) > _g4_s7 ? (60u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v22)) > _g4_s8 ? (64u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v23)) > _g4_s9 ? (68u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v24)) > _g4_s10 ? (72u + sizeof(_g4_t_v24)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 68u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 72u);
-
-  v3 = a1[3];
-  v4 = a1 + 2;
-  if ( v3 == 0 )
-    goto LABEL_15;
-  result = (int)(uintptr_t)(a1 + 2);
-  do
-  {
-    while ( a2 <= *(float *)(v3 + 16) )
-    {
-      result = v3;
-      v3 = *(uint32_t *)(v3 + 8);
-      if ( v3 == 0 )
-        goto LABEL_6;
-    }
-    v3 = *(uint32_t *)(v3 + 12);
-  }
-  while ( v3 != 0 );
-LABEL_6:
-  v14 = result;
-  if ( v4 == (uint32_t *)result )
-  {
-LABEL_15:
-    v9 = a1[6];
-    v23 = 0;
-    v24 = 0;
-    v22 = a2;
-    if ( v9 != 0 && (v10 = a1[5], v11 = *(float *)(v10 + 16), a2 > v11) )
-    {
-      v19 = 1;
-      if ( v4 != (uint32_t *)v10 )
-        v19 = v11 > a2;
-      v16 = a1[5];
-      v12 = opNew(0x1Cu);
-      v13 = v16;
-      if ( v12 != -16 )
-      {
-        *(float *)(v12 + 16) = v22;
-        *(uint32_t *)(v12 + 20) = v23;
-        *(uint32_t *)(v12 + 24) = v24;
-      }
-      v17 = v12;
-      sub_1904970(v19, v12, v13, a1 + 2);
-      ++a1[6];
-      result = v17;
-    }
-    else
-    {
-      sub_7F83D0((int)(uintptr_t)(v20), a1 + 1, &v22);
-      result = v20[0];
-    }
-  }
-  else if ( a2 < *(float *)(result + 16) )
-  {
-    v6 = a1[4] == result;
-    v22 = a2;
-    v23 = 0;
-    v24 = 0;
-    v18 = a1 + 1;
-    if ( v6 )
-    {
-      sub_7F5560(&v21, (int)(uintptr_t)(v18), result, result, (int)(uintptr_t)(&v22));
-      result = v21;
-    }
-    else
-    {
-      v7 = sub_1904940(result);
-      if ( a2 <= *(float *)(v7 + 16) )
-      {
-        sub_7F83D0((int)(uintptr_t)(v20), v18, &v22);
-        result = v20[0];
-      }
-      else if ( *(uint32_t *)(v7 + 12) != 0 )
-      {
-        v8 = opNew(0x1Cu);
-        if ( v8 != -16 )
-        {
-          *(float *)(v8 + 16) = v22;
-          *(uint32_t *)(v8 + 20) = v23;
-          *(uint32_t *)(v8 + 24) = v24;
-        }
-        v15 = v8;
-        sub_1904970(1, v8, v14, a1 + 2);
-        ++a1[6];
-        result = v15;
-      }
-      else
-      {
-        sub_7F5560(&v21, (int)(uintptr_t)(v18), 0, v7, (int)(uintptr_t)(&v22));
-        result = v21;
-      }
-    }
-  }
-  *(uint32_t *)(result + 20) = *a3;
-  *(uint32_t *)(result + 24) = a3[1];
-  return result;
+  reinterpret_cast<CurveValue<G4CurveVec2> *>(a1)->CurveValue<G4CurveVec2>::Set(
+      a2, *reinterpret_cast<const G4CurveVec2 *>(a3));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -16680,127 +16335,9 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int sub_8192D0(uint32_t *a1, float a2, int *a3)
 {
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int result;
-  int v10;
-  int v11;
-  float v12; // xmm1_4
-  char v13; // si
-  int v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint32_t _g4_t_v17[3];
-  typedef int _g4_t_v18;
-  typedef float _g4_t_v19;
-  typedef int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v18)) > _g4_s3 ? (28u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v20)) > _g4_s5 ? (36u + sizeof(_g4_t_v20)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-
-  v3 = a1 + 2;
-  v4 = a1[3];
-  if ( v4 == 0 )
-    goto LABEL_15;
-  v5 = (int)(uintptr_t)(a1 + 2);
-  do
-  {
-    while ( a2 <= *(float *)(v4 + 16) )
-    {
-      v5 = v4;
-      v4 = *(uint32_t *)(v4 + 8);
-      if ( v4 == 0 )
-        goto LABEL_6;
-    }
-    v4 = *(uint32_t *)(v4 + 12);
-  }
-  while ( v4 != 0 );
-LABEL_6:
-  v6 = v5;
-  if ( v3 == (uint32_t *)v5 )
-  {
-LABEL_15:
-    v10 = a1[6];
-    v20 = 0;
-    v19 = a2;
-    if ( v10 != 0 && (v11 = a1[5], v12 = *(float *)(v11 + 16), v16 = v11, a2 > v12) )
-    {
-      v13 = 1;
-      if ( v3 != (uint32_t *)v11 )
-        v13 = v12 > a2;
-      v5 = opNew(0x18u);
-      if ( v5 != -16 )
-      {
-        v14 = v20;
-        *(float *)(v5 + 16) = v19;
-        *(uint32_t *)(v5 + 20) = v14;
-      }
-      sub_1904970(v13, v5, v16, a1 + 2);
-      ++a1[6];
-    }
-    else
-    {
-      sub_7F8290((int)(uintptr_t)(v17), a1 + 1, &v19);
-      v5 = v17[0];
-    }
-  }
-  else if ( a2 < *(float *)(v5 + 16) )
-  {
-    v20 = 0;
-    v15 = a1 + 1;
-    v19 = a2;
-    if ( a1[4] == v5 )
-    {
-      sub_7F5630(&v18, (int)(uintptr_t)(v15), v5, v5, (int)(uintptr_t)(&v19));
-      v5 = v18;
-    }
-    else
-    {
-      v7 = sub_1904940(v5);
-      if ( a2 <= *(float *)(v7 + 16) )
-      {
-        sub_7F8290((int)(uintptr_t)(v17), v15, &v19);
-        v5 = v17[0];
-      }
-      else if ( *(uint32_t *)(v7 + 12) != 0 )
-      {
-        v5 = opNew(0x18u);
-        if ( v5 != -16 )
-        {
-          v8 = v20;
-          *(float *)(v5 + 16) = v19;
-          *(uint32_t *)(v5 + 20) = v8;
-        }
-        sub_1904970(1, v5, v6, a1 + 2);
-        ++a1[6];
-      }
-      else
-      {
-        sub_7F5630(&v18, (int)(uintptr_t)(v15), 0, v7, (int)(uintptr_t)(&v19));
-        v5 = v18;
-      }
-    }
-  }
-  result = *a3;
-  *(uint32_t *)(v5 + 20) = *a3;
-  return result;
+  reinterpret_cast<CurveValue<float> *>(a1)->CurveValue<float>::Set(
+      a2, *reinterpret_cast<const float *>(a3));
+  return *a3;
 }
 
 // ----------------------------------------------------------------------------
@@ -16809,158 +16346,9 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int sub_819500(uint32_t *a1, float a2, uint32_t *a3)
 {
-  int v3;
-  uint32_t *v4;
-  int result;
-  bool v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  float v11; // xmm1_4
-  int v12;
-  int v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef uint32_t _g4_t_v20[3];
-  typedef int _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v15)) > _g4_s1 ? (40u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v16)) > _g4_s2 ? (40u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v17)) > _g4_s3 ? (40u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v18)) > _g4_s4 ? (44u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v19)) > _g4_s5 ? (44u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v20)) > _g4_s6 ? (48u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v21)) > _g4_s7 ? (60u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v22)) > _g4_s8 ? (64u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v23)) > _g4_s9 ? (68u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v24)) > _g4_s10 ? (72u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v25)) > _g4_s11 ? (76u + sizeof(_g4_t_v25)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 68u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 72u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 76u);
-
-  v3 = a1[3];
-  v4 = a1 + 2;
-  if ( v3 == 0 )
-    goto LABEL_15;
-  result = (int)(uintptr_t)(a1 + 2);
-  do
-  {
-    while ( a2 <= *(float *)(v3 + 16) )
-    {
-      result = v3;
-      v3 = *(uint32_t *)(v3 + 8);
-      if ( v3 == 0 )
-        goto LABEL_6;
-    }
-    v3 = *(uint32_t *)(v3 + 12);
-  }
-  while ( v3 != 0 );
-LABEL_6:
-  v14 = result;
-  if ( v4 == (uint32_t *)result )
-  {
-LABEL_15:
-    v9 = a1[6];
-    v23 = 0;
-    v24 = 0;
-    v22 = a2;
-    v25 = 0;
-    if ( v9 != 0 && (v10 = a1[5], v11 = *(float *)(v10 + 16), a2 > v11) )
-    {
-      v19 = 1;
-      if ( v4 != (uint32_t *)v10 )
-        v19 = v11 > a2;
-      v16 = a1[5];
-      v12 = opNew(0x20u);
-      v13 = v16;
-      if ( v12 != -16 )
-      {
-        *(float *)(v12 + 16) = v22;
-        *(uint32_t *)(v12 + 20) = v23;
-        *(uint32_t *)(v12 + 24) = v24;
-        *(uint32_t *)(v12 + 28) = v25;
-      }
-      v17 = v12;
-      sub_1904970(v19, v12, v13, a1 + 2);
-      ++a1[6];
-      result = v17;
-    }
-    else
-    {
-      sub_7F86C0((int)(uintptr_t)(v20), a1 + 1, &v22);
-      result = v20[0];
-    }
-  }
-  else if ( a2 < *(float *)(result + 16) )
-  {
-    v6 = a1[4] == result;
-    v22 = a2;
-    v23 = 0;
-    v24 = 0;
-    v25 = 0;
-    v18 = a1 + 1;
-    if ( v6 )
-    {
-      sub_7F5480(&v21, (int)(uintptr_t)(v18), result, result, (int)(uintptr_t)(&v22));
-      result = v21;
-    }
-    else
-    {
-      v7 = sub_1904940(result);
-      if ( a2 <= *(float *)(v7 + 16) )
-      {
-        sub_7F86C0((int)(uintptr_t)(v20), v18, &v22);
-        result = v20[0];
-      }
-      else if ( *(uint32_t *)(v7 + 12) != 0 )
-      {
-        v8 = opNew(0x20u);
-        if ( v8 != -16 )
-        {
-          *(float *)(v8 + 16) = v22;
-          *(uint32_t *)(v8 + 20) = v23;
-          *(uint32_t *)(v8 + 24) = v24;
-          *(uint32_t *)(v8 + 28) = v25;
-        }
-        v15 = v8;
-        sub_1904970(1, v8, v14, a1 + 2);
-        ++a1[6];
-        result = v15;
-      }
-      else
-      {
-        sub_7F5480(&v21, (int)(uintptr_t)(v18), 0, v7, (int)(uintptr_t)(&v22));
-        result = v21;
-      }
-    }
-  }
-  *(uint32_t *)(result + 20) = *a3;
-  *(uint32_t *)(result + 24) = a3[1];
-  *(uint32_t *)(result + 28) = a3[2];
-  return result;
+  reinterpret_cast<CurveValue<G4Vec3f> *>(a1)->CurveValue<G4Vec3f>::Set(
+      a2, *reinterpret_cast<const G4Vec3f *>(a3));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -21059,13 +20447,7 @@ void g4_std::Rb_tree_float_pair_float_const_f_157d15::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_81DA70(int a1)
 {
-  g4_std::Rb_tree_float_pair_float_const_f_157d15::M_erase(
-    a1 + 4,
-    *(uint32_t **)(a1 + 12));
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = a1 + 8;
-  *(uint32_t *)(a1 + 20) = a1 + 8;
-  *(uint32_t *)(a1 + 24) = 0;
+  reinterpret_cast<CurveValue<float> *>(static_cast<uintptr_t>(a1))->CurveValue<float>::Clear();
   return a1 + 8;
 }
 
@@ -21232,13 +20614,7 @@ void g4_std::Rb_tree_float_pair_float_const_v_84037a::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_81DC80(int a1)
 {
-  g4_std::Rb_tree_float_pair_float_const_v_84037a::M_erase(
-    a1 + 4,
-    *(uint32_t **)(a1 + 12));
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = a1 + 8;
-  *(uint32_t *)(a1 + 20) = a1 + 8;
-  *(uint32_t *)(a1 + 24) = 0;
+  reinterpret_cast<CurveValue<G4CurveVec2> *>(static_cast<uintptr_t>(a1))->CurveValue<G4CurveVec2>::Clear();
   return a1 + 8;
 }
 
@@ -21405,13 +20781,7 @@ void g4_std::Rb_tree_float_pair_float_const_v_d93c64::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_81DE90(int a1)
 {
-  g4_std::Rb_tree_float_pair_float_const_v_d93c64::M_erase(
-    a1 + 4,
-    *(uint32_t **)(a1 + 12));
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = a1 + 8;
-  *(uint32_t *)(a1 + 20) = a1 + 8;
-  *(uint32_t *)(a1 + 24) = 0;
+  reinterpret_cast<CurveValue<G4Vec3f> *>(static_cast<uintptr_t>(a1))->CurveValue<G4Vec3f>::Clear();
   return a1 + 8;
 }
 
@@ -21578,13 +20948,7 @@ void g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 int sub_81E0A0(int a1)
 {
-  g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_erase(
-    a1 + 4,
-    *(uint32_t **)(a1 + 12));
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = a1 + 8;
-  *(uint32_t *)(a1 + 20) = a1 + 8;
-  *(uint32_t *)(a1 + 24) = 0;
+  reinterpret_cast<CurveValue<G4CurveVec4> *>(static_cast<uintptr_t>(a1))->CurveValue<G4CurveVec4>::Clear();
   return a1 + 8;
 }
 
@@ -21874,55 +21238,9 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 int sub_81E5A0(int a1, float a2, uint32_t *a3)
 {
-  int v3;
-  int v4;
-  int result;
-  typedef int _g4_t_v6[4];
-  typedef uint32_t _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-
-  v3 = *(uint32_t *)(a1 + 12);
-  v4 = a1 + 8;
-  if ( v3 == 0 )
-    goto LABEL_8;
-  do
-  {
-    while ( a2 <= *(float *)(v3 + 16) )
-    {
-      v4 = v3;
-      v3 = *(uint32_t *)(v3 + 8);
-      if ( v3 == 0 )
-        goto LABEL_6;
-    }
-    v3 = *(uint32_t *)(v3 + 12);
-  }
-  while ( v3 != 0 );
-LABEL_6:
-  if ( a1 + 8 == v4 || a2 < *(float *)(v4 + 16) )
-  {
-LABEL_8:
-    *(float *)v7 = a2;
-    memset(&v7[1], 0, 16);
-    g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_insert_unique(
-      v6,
-      (uint32_t *)(a1 + 4),
-      v4,
-      (int)(uintptr_t)(v7));
-    v4 = v6[0];
-  }
-  *(uint32_t *)(v4 + 20) = *a3;
-  *(uint32_t *)(v4 + 24) = a3[1];
-  *(uint32_t *)(v4 + 28) = a3[2];
-  result = a3[3];
-  *(uint32_t *)(v4 + 32) = result;
-  return result;
+  reinterpret_cast<CurveValue<G4CurveVec4> *>(static_cast<uintptr_t>(a1))->CurveValue<G4CurveVec4>::Set(
+      a2, *reinterpret_cast<const G4CurveVec4 *>(a3));
+  return static_cast<int>(a3[3]);
 }
 
 

@@ -4,6 +4,7 @@
 #include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
+#include "Game/Rendering/VFXAndRenderEffects.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
@@ -4077,42 +4078,8 @@ LABEL_63:
 // ----------------------------------------------------------------------------
 uint32_t * sub_65D9F0(int a1)
 {
-  uint32_t *result;
-  volatile int32_t *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204DEE8);
-  if ( *(uint32_t *)(a1 + 28) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 28));
-  result = *(uint32_t **)(a1 + 24);
-  if ( result != nullptr )
-    result = (uint32_t *)sub_5459C0((uint32_t *)((char *)result + *(uint32_t *)(*result - 16)));
-  v2 = *(volatile int32_t **)(a1 + 16);
-  if ( v2 != nullptr )
-  {
-    result = (uint32_t *)__sync_fetch_and_add(v2, 0xFFFFFFFF);
-    if ( result == (uint32_t *)(uintptr_t)((int *)((char *)&dword_0 + 1)) )
-    {
-      glitch::video::CMaterialRenderer::Destroy((glitch::video::CMaterialRenderer::Self *)v2);
-      result = (uint32_t *)gll_operator_delete_arr((int)(uintptr_t)(v2));
-    }
-  }
-  v3 = *(glitch::video::CMaterial::Self **)(a1 + 12);
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    result = (uint32_t *)__sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF);
-    if ( result == (uint32_t *)(uintptr_t)((int *)((char *)&dword_0 + 1)) )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      return (uint32_t *)gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
-  return result;
+  reinterpret_cast<ScreenEffects *>(static_cast<uintptr_t>(a1))->ScreenEffects::~ScreenEffects();
+  return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -4121,42 +4088,8 @@ uint32_t * sub_65D9F0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_65DAC0(int a1)
 {
-  uint32_t *result;
-  volatile int32_t *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204DED8);
-  if ( *(uint32_t *)(a1 + 52) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 52));
-  result = *(uint32_t **)(a1 + 48);
-  if ( result != nullptr )
-    result = (uint32_t *)sub_5459C0((uint32_t *)((char *)result + *(uint32_t *)(*result - 16)));
-  v2 = *(volatile int32_t **)(a1 + 40);
-  if ( v2 != nullptr )
-  {
-    result = (uint32_t *)__sync_fetch_and_add(v2, 0xFFFFFFFF);
-    if ( result == (uint32_t *)(uintptr_t)((int *)((char *)&dword_0 + 1)) )
-    {
-      glitch::video::CMaterialRenderer::Destroy((glitch::video::CMaterialRenderer::Self *)v2);
-      result = (uint32_t *)gll_operator_delete_arr((int)(uintptr_t)(v2));
-    }
-  }
-  v3 = *(glitch::video::CMaterial::Self **)(a1 + 36);
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    result = (uint32_t *)__sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF);
-    if ( result == (uint32_t *)(uintptr_t)((int *)((char *)&dword_0 + 1)) )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      return (uint32_t *)gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
-  return result;
+  reinterpret_cast<PostEffects *>(static_cast<uintptr_t>(a1))->PostEffects::~PostEffects();
+  return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -4165,36 +4098,7 @@ uint32_t * sub_65DAC0(int a1)
 // ----------------------------------------------------------------------------
 void sub_65DB90(volatile int32_t **a1)
 {
-  volatile int32_t *v1;
-  glitch::video::CMaterialRenderer::Self *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  *a1 = (volatile int32_t *)&off_204DEE8;
-  if ( a1[7] != nullptr )
-    sub_5459C0(a1[7]);
-  v1 = a1[6];
-  if ( v1 != nullptr )
-    sub_5459C0((volatile int32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = (glitch::video::CMaterialRenderer::Self *)a1[4];
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterialRenderer::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  v3 = (glitch::video::CMaterial::Self *)a1[3];
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    if ( __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
+  reinterpret_cast<ScreenEffects *>(a1)->ScreenEffects::~ScreenEffects();
   opDelete(a1);
 }
 
@@ -4204,36 +4108,7 @@ void sub_65DB90(volatile int32_t **a1)
 // ----------------------------------------------------------------------------
 void sub_65DC70(volatile int32_t **a1)
 {
-  volatile int32_t *v1;
-  glitch::video::CMaterialRenderer::Self *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  *a1 = (volatile int32_t *)&off_204DED8;
-  if ( a1[13] != nullptr )
-    sub_5459C0(a1[13]);
-  v1 = a1[12];
-  if ( v1 != nullptr )
-    sub_5459C0((volatile int32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = (glitch::video::CMaterialRenderer::Self *)a1[10];
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterialRenderer::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  v3 = (glitch::video::CMaterial::Self *)a1[9];
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    if ( __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
+  reinterpret_cast<PostEffects *>(a1)->PostEffects::~PostEffects();
   opDelete(a1);
 }
 
@@ -9612,12 +9487,7 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 uint32_t * sub_665FF0(uint32_t *a1, int a2)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204DED8);
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = a2;
-  a1[12] = 0;
-  a1[13] = 0;
+  new (a1) PostEffects(reinterpret_cast<void *>(static_cast<uintptr_t>(a2)));
   return a1;
 }
 
@@ -10171,12 +10041,7 @@ char * sub_6674A0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_667A40(uint32_t *a1, int a2)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204DEE8);
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = a2;
-  a1[6] = 0;
-  a1[7] = 0;
+  new (a1) ScreenEffects(reinterpret_cast<void *>(static_cast<uintptr_t>(a2)));
   return a1;
 }
 

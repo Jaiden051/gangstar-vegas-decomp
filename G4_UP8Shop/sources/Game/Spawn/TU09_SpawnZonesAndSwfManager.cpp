@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
+#include "Game/Character/CharacterAnimAndSpawnTasks.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Entity/GameObjectInterface.h"
 #include "Game/Entity/BaseObject.h"
@@ -35359,29 +35360,7 @@ void sub_766860(int *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_766900(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059790);
-  *(uint32_t *)(a1 + 4) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 4), 0);
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint8_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 64) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 68) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SpawnTaskImpl();
   return 0;
 }
 
@@ -35400,39 +35379,7 @@ int sub_7669B0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_766C60(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2059790);
-  v1 = a1[30];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 30), v1 + 16);
-  v2 = a1[29];
-  a1[30] = 0;
-  if ( v2 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 29), v2 + 16);
-  v3 = (uint32_t *)a1[27];
-  v4 = (uint32_t *)a1[26];
-  a1[29] = 0;
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v5 = v4++;
-      sub_5F76C0(v5, 0);
-    }
-    while ( v3 != v4 );
-    v4 = (uint32_t *)a1[26];
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  g4_std::string::Destroy(a1 + 17);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 8);
-  sub_5F76C0(a1 + 1, 0);
+  reinterpret_cast<SpawnTaskImpl *>(a1)->SpawnTaskImpl::~SpawnTaskImpl();
 }
 
 // ----------------------------------------------------------------------------

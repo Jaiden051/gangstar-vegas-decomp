@@ -4,6 +4,7 @@
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
+#include "Game/Rendering/VFXAndRenderEffects.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
@@ -31711,31 +31712,7 @@ uint32_t * sub_8A68A0(int a1, int a2, int a3)
 // ============================================================================
 int (**sub_8A8030(int a1))(int)
 {
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v1;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v2;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v4;
-
-  v1 = *(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> **)(a1 + 36);
-  v2 = *(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> **)(a1 + 32);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2061988);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)((char *)v2 + 4);
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> **)(a1 + 32);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AssetFileCache *>(static_cast<uintptr_t>(a1))->AssetFileCache::~AssetFileCache();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -31976,77 +31953,7 @@ void sub_8A8380(int a1, std::vector<GLFUtils::FileListEntry> *a2, uint8_t a3)
 // ----------------------------------------------------------------------------
 void sub_8A83E0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2061988);
-  *(uint32_t *)(a1 + 20) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 12;
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  if ( (*(uint32_t *)unk_1CA3DC4) == 0 )
-  {
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/", 1u);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/", 1u);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/textures/", 1u);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/city/textures/", 1u);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/textures/", 1u);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/city/textures/", 1u);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/menus/", 1u);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/menus/", 1u);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/textures/osx/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/textures/osx/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/city/textures/osx", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/city/textures/osx/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/textures/pc/", 0);
-    sub_8756B0(
-      (uint32_t *)a1,
-      (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/textures/pc/menus/low_res/",
-      0);
-    sub_8756B0(
-      (uint32_t *)a1,
-      (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/textures/pc/menus/high_res/",
-      0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/city/textures/pc", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/textures/pc/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/textures/pc/menus/low_res/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/textures/pc/menus/high_res/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/city/textures/pc", 0);
-    if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 204) != 0 )
-    {
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/menus/high_res/", 0);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/menus/high_res/", 0);
-    }
-    else
-    {
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/menus/low_res/", 0);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/menus/low_res/", 0);
-    }
-    if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 204) == 0 )
-    {
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"gamedata/menus/img/", 1u);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"gamedata/menus/swf/", 1u);
-    }
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"gamedata/menus/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"gamedata/menus/fonts/", 0);
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"gamedata/menus/video/", 0);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/animations/female/", 0);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/animations/male/", 0);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/animations/female/", 0);
-    sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/animations/male/", 0);
-    if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 288) == 0 )
-    {
-      sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/city/batched/lowmem/", 0);
-      sub_8A80B0(a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/city/batched/lowmem/", 0);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/city/batched/", 0);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/city/batched/", 0);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"sync_data/build_data/city/", 0);
-      sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"raw_data/city/", 0);
-    }
-    sub_8756B0((uint32_t *)a1, (std::vector<GLFUtils::FileListEntry> *)"city_backup", 0);
-  }
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AssetFileCache();
 }
 
 // ----------------------------------------------------------------------------
@@ -32055,34 +31962,7 @@ void sub_8A83E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_8A8800(void *a1)
 {
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v1;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v2;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v3;
-
-  v1 = *((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> **)a1
-       + 9);
-  v2 = *((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> **)a1
-       + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2061988);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)((char *)v2 + 4);
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = *((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> **)a1
-         + 8);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_erase(
-    (int)(uintptr_t)(a1) + 8,
-    *((void **)a1 + 4));
-  *((uint8_t *)a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AssetFileCache *>(a1)->AssetFileCache::~AssetFileCache();
   opDelete(a1);
 }
 

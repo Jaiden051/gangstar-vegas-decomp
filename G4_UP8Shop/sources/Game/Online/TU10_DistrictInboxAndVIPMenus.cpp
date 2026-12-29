@@ -11,6 +11,7 @@
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
+#include "Game/Rendering/VFXAndRenderEffects.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
 #include <new>
@@ -995,7 +996,8 @@ int sub_77B2C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_77B2D0(int a1)
 {
-  return sub_ACF370((uint32_t *)(a1 + 192), a1 + 8, (int)(uintptr_t)(sub_7B3E00), "raw_data/vfx/bdae", "Raw VFX", "Spawn", ".bdae");
+  reinterpret_cast<VFXManager *>(static_cast<uintptr_t>(a1))->VFXManager::Refresh();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20737,21 +20739,8 @@ int sub_79C080()
 // ----------------------------------------------------------------------------
 int sub_79C0C0(uint32_t *a1)
 {
-  int v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205A2C0);
-  v1 = a1[1];
-  a1[1] = 0;
-  v3 = v1;
-  sub_5ED480(&v3);
-  return sub_5ED480(a1 + 1);
+  reinterpret_cast<MapTileTextureLoader *>(a1)->MapTileTextureLoader::~MapTileTextureLoader();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20775,21 +20764,7 @@ int sub_79C120(int a1)
 // ----------------------------------------------------------------------------
 void sub_79C150(int *a1)
 {
-  int v1;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
-
-  *a1 = (int)(uintptr_t)(&off_205A2C0);
-  v1 = a1[1];
-  a1[1] = 0;
-  v2 = v1;
-  sub_5ED480(&v2);
-  sub_5ED480(a1 + 1);
+  reinterpret_cast<MapTileTextureLoader *>(a1)->MapTileTextureLoader::~MapTileTextureLoader();
   opDelete(a1);
 }
 
@@ -20799,7 +20774,8 @@ void sub_79C150(int *a1)
 // ----------------------------------------------------------------------------
 int sub_79C1B0(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_79c1b0)((uint32_t)a1, (uint32_t)a2);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) MapTileTextureLoader(a2);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -33782,7 +33758,9 @@ int sub_7B32E0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7B3590(void *self, uint32_t *a2)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7b3590)((uint32_t)(uintptr_t)self);
+  void *target = (a2 != nullptr) ? static_cast<void *>(a2) : self;
+  new (target) VFXManager();
+  return static_cast<uint32_t *>(target);
 }
 
 // ----------------------------------------------------------------------------
@@ -34898,44 +34876,7 @@ int sub_7B7CF0(int a1)
 // ============================================================================
 int (**sub_7B7D00(int a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A288);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_205A29C);
-  g4_std::string::Destroy(a1 + 360);
-  g4_std::string::Destroy(a1 + 352);
-  g4_std::string::Destroy(a1 + 340);
-  g4_std::string::Destroy(a1 + 328);
-  g4_std::string::Destroy(a1 + 316);
-  g4_std::string::Destroy(a1 + 304);
-  g4_std::string::Destroy(a1 + 292);
-  g4_std::string::Destroy(a1 + 272);
-  g4_std::string::Destroy(a1 + 260);
-  sub_AA6B40(a1 + 224);
-  sub_AA6B40(a1 + 192);
-  sub_AA6B40(a1 + 160);
-  v1 = *(uint32_t **)(a1 + 152);
-  if ( (uint32_t *)(a1 + 152) != v1 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      opDelete(v1);
-      if ( (uint32_t *)(a1 + 152) == v2 )
-        break;
-      v1 = v2;
-    }
-  }
-  g4_std::Rb_tree_int_pair_int_const_VFXMa_882160::M_erase(
-    a1 + 124,
-    *(void **)(a1 + 132));
-  sub_5EDFE0((uint32_t **)(a1 + 120));
-  sub_5EDFE0((uint32_t **)(a1 + 116));
-  sub_5EDFE0((uint32_t **)(a1 + 112));
-  sub_A98FB0((glf::debugger::Tweakable::Self *)(a1 + 8));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<VFXManager *>(static_cast<uintptr_t>(a1))->VFXManager::~VFXManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -34953,44 +34894,7 @@ int sub_7B7E50(int a1)
 // ----------------------------------------------------------------------------
 void sub_7B7E60(char *a1)
 {
-  void **v1;
-  void **v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A288);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_205A29C);
-  g4_std::string::Destroy(a1 + 360);
-  g4_std::string::Destroy(a1 + 352);
-  g4_std::string::Destroy(a1 + 340);
-  g4_std::string::Destroy(a1 + 328);
-  g4_std::string::Destroy(a1 + 316);
-  g4_std::string::Destroy(a1 + 304);
-  g4_std::string::Destroy(a1 + 292);
-  g4_std::string::Destroy(a1 + 272);
-  g4_std::string::Destroy(a1 + 260);
-  sub_AA6B40((int)(uintptr_t)(a1 + 224));
-  sub_AA6B40((int)(uintptr_t)(a1 + 192));
-  sub_AA6B40((int)(uintptr_t)(a1 + 160));
-  v1 = *((void ***)a1 + 38);
-  if ( v1 != (void **)(a1 + 152) )
-  {
-    while ( 1 )
-    {
-      v2 = (void **)*v1;
-      opDelete(v1);
-      if ( v2 == (void **)(a1 + 152) )
-        break;
-      v1 = v2;
-    }
-  }
-  g4_std::Rb_tree_int_pair_int_const_VFXMa_882160::M_erase(
-    (int)(uintptr_t)(a1 + 124),
-    *((void **)a1 + 33));
-  sub_5EDFE0((uint32_t **)a1 + 30);
-  sub_5EDFE0((uint32_t **)a1 + 29);
-  sub_5EDFE0((uint32_t **)a1 + 28);
-  sub_A98FB0((glf::debugger::Tweakable::Self *)(a1 + 8));
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<VFXManager *>(a1)->VFXManager::~VFXManager();
   opDelete(a1);
 }
 

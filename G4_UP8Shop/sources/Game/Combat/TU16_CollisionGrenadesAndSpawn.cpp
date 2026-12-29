@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Character/CharacterAnimAndSpawnTasks.h"
 #include "Game/Character/NPC.h"
 #include "Game/Character/Player.h"
 #include "Game/Combat/WorldCombatEntities.h"
@@ -8131,22 +8132,8 @@ int sub_8E8710()
 // ----------------------------------------------------------------------------
 int sub_8E8770(uint32_t *a1)
 {
-  uint32_t *v1;
-  int result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2064DF0);
-  v1 = a1 + 17;
-  do
-  {
-    if ( *(v1 - 3) != 0 )
-      gll_operator_delete_arr(*(v1 - 3));
-    v1 -= 3;
-  }
-  while ( a1 + 2 != v1 );
-  result = a1[1];
-  if ( result != 0 )
-    return sub_5459C0((volatile int32_t *)a1[1]);
-  return result;
+  reinterpret_cast<CharacterAnimSet *>(a1)->CharacterAnimSet::~CharacterAnimSet();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8181,19 +8168,7 @@ void sub_8E87E0()
 // ----------------------------------------------------------------------------
 void sub_8E8850(volatile int32_t **a1)
 {
-  volatile int32_t **v1;
-
-  *a1 = (volatile int32_t *)&off_2064DF0;
-  v1 = a1 + 17;
-  do
-  {
-    if ( *(v1 - 3) != nullptr )
-      gll_operator_delete_arr((int)(uintptr_t)(*(v1 - 3)));
-    v1 -= 3;
-  }
-  while ( a1 + 2 != v1 );
-  if ( a1[1] != nullptr )
-    sub_5459C0(a1[1]);
+  reinterpret_cast<CharacterAnimSet *>(a1)->CharacterAnimSet::~CharacterAnimSet();
   opDelete(a1);
 }
 
@@ -16705,15 +16680,7 @@ void sub_8F6DB0()
 // ----------------------------------------------------------------------------
 int sub_8F6F50(int a1)
 {
-  *(__m128i *)(a1 + 8) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 24) = g4_m128_from<__m128i>(0LL);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064DF0);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(__m128i *)(a1 + 40) = g4_m128_from<__m128i>(0LL);
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = -1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CharacterAnimSet();
   return a1;
 }
 
@@ -16723,28 +16690,8 @@ int sub_8F6F50(int a1)
 // ----------------------------------------------------------------------------
 int sub_8F6FB0(int a1, int a2)
 {
-  int result;
-  int v3;
-  volatile int32_t *v4;
-
-  result = a1;
-  *(__m128i *)(a1 + 8) = g4_m128_from<__m128i>(0LL);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064DF0);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(__m128i *)(a1 + 24) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 40) = g4_m128_from<__m128i>(0LL);
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = a2;
-  v3 = (&dword_20D7000)[a2];
-  if ( v3 != 0 )
-    __sync_add_and_fetch((volatile int32_t *)(v3 + 4), 1u);
-  v4 = *(volatile int32_t **)(a1 + 4);
-  *(uint32_t *)(a1 + 4) = v3;
-  if ( v4 != nullptr )
-    return sub_5459C0(v4);
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CharacterAnimSet(a2);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

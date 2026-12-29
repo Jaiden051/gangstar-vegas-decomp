@@ -3,6 +3,7 @@
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
 #include "Game/Character/Character.h"
+#include "Game/Character/CharacterAnimAndSpawnTasks.h"
 #include "Game/Character/CinematicAndFadeManagers.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/CoreStates/ControlHandlers.h"
@@ -5436,26 +5437,8 @@ uint32_t * sub_96C170(uint32_t **a1)
 // ----------------------------------------------------------------------------
 int sub_96C190(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  uint32_t *v3;
-  int result;
-
-  v1 = (char *)(a1 + 28);
-  v2 = (char *)(a1 + 28);
-  *a1 = (uint32_t)(uintptr_t)(&off_2067210);
-  v3 = a1 + 27;
-  do
-  {
-    if ( *(uint32_t *)((char *)v3  + ((uintptr_t)(v2) - (uintptr_t)(v1))) != 0 )
-      sub_5459C0(*(volatile int32_t **)((char *)v3  + ((uintptr_t)(v2) - (uintptr_t)(v1))));
-    v2 -= 4;
-  }
-  while ( a1 + 26 != (uint32_t *)v2 );
-  result = a1[25];
-  if ( result != 0 )
-    return sub_5459C0((volatile int32_t *)a1[25]);
-  return result;
+  reinterpret_cast<CharacterAnimBlender *>(a1)->CharacterAnimBlender::~CharacterAnimBlender();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5661,23 +5644,7 @@ int sub_96C8E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_96C9B0(volatile int32_t **a1)
 {
-  char *v1;
-  volatile int32_t **v2;
-  char *v3;
-
-  v1 = (char *)(a1 + 28);
-  v2 = a1 + 28;
-  *a1 = (volatile int32_t *)&off_2067210;
-  v3 = (char *)(a1 + 27);
-  do
-  {
-    if ( *(uint32_t *)&v3[(char *)v2 - v1] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v3[(char *)v2 - v1]);
-    --v2;
-  }
-  while ( a1 + 26 != v2 );
-  if ( a1[25] != nullptr )
-    sub_5459C0(a1[25]);
+  reinterpret_cast<CharacterAnimBlender *>(a1)->CharacterAnimBlender::~CharacterAnimBlender();
   opDelete(a1);
 }
 
@@ -13633,28 +13600,8 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 int sub_97B570(uint32_t *a1)
 {
-  int result;
-
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2067210);
-  a1[2] = 1;
-  a1[3] = 0;
-  a1[4] = 1;
-  a1[5] = 0;
-  a1[6] = 1;
-  a1[25] = 0;
-  a1[26] = 0;
-  a1[27] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = 0;
-  for ( result = 0; result != 11; ++result )
-    a1[result + 14] = 0;
-  return result;
+  new (a1) CharacterAnimBlender();
+  return 11;
 }
 
 // ----------------------------------------------------------------------------
@@ -14754,150 +14701,39 @@ uint32_t * sub_97E130()
   {
     dword_20D7604 = dword_20D7600 + 96;
   }
-  v1 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v1 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v1[1] = (uint32_t)(uintptr_t)(sub_A03A60);
-  v2 = (uint32_t *)dword_20D7600;
-  v1[2] = 0;
-  *v2 = (uint32_t)(uintptr_t)(v1);
-  v3 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v3 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v3[1] = (uint32_t)(uintptr_t)(sub_A03910);
-  v4 = dword_20D7600;
-  v3[2] = 0;
-  *(uint32_t *)(v4 + 4) = (uint32_t)(uintptr_t)(v3);
-  v5 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v5 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v5[1] = (uint32_t)(uintptr_t)(sub_96D5A0);
-  v6 = dword_20D7600;
-  v5[2] = 0;
-  *(uint32_t *)(v6 + 8) = (uint32_t)(uintptr_t)(v5);
-  v7 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v7 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v7[1] = (uint32_t)(uintptr_t)(sub_A03850);
-  v8 = dword_20D7600;
-  v7[2] = 0;
-  *(uint32_t *)(v8 + 12) = (uint32_t)(uintptr_t)(v7);
-  v9 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v9 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v9[1] = (uint32_t)(uintptr_t)(sub_A03870);
-  v10 = dword_20D7600;
-  v9[2] = 0;
-  *(uint32_t *)(v10 + 16) = (uint32_t)(uintptr_t)(v9);
-  v11 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v11 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v11[1] = (uint32_t)(uintptr_t)(sub_A03970);
-  v12 = dword_20D7600;
-  v11[2] = 0;
-  *(uint32_t *)(v12 + 20) = (uint32_t)(uintptr_t)(v11);
-  v13 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v13 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v13[1] = (uint32_t)(uintptr_t)(sub_A03990);
-  v14 = dword_20D7600;
-  v13[2] = 0;
-  *(uint32_t *)(v14 + 24) = (uint32_t)(uintptr_t)(v13);
-  v15 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v15 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v15[1] = (uint32_t)(uintptr_t)(sub_A03A40);
-  v16 = dword_20D7600;
-  v15[2] = 0;
-  *(uint32_t *)(v16 + 28) = (uint32_t)(uintptr_t)(v15);
-  v17 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v17 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v17[1] = (uint32_t)(uintptr_t)(sub_A03AC0);
-  v18 = dword_20D7600;
-  v17[2] = 0;
-  *(uint32_t *)(v18 + 32) = (uint32_t)(uintptr_t)(v17);
-  v19 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v19 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v19[1] = (uint32_t)(uintptr_t)(((void (*)(uint32_t *, char))sub_9B7760));
-  v20 = dword_20D7600;
-  v19[2] = 0;
-  *(uint32_t *)(v20 + 36) = (uint32_t)(uintptr_t)(v19);
-  v21 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v21 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v21[1] = (uint32_t)(uintptr_t)(sub_A03930);
-  v22 = dword_20D7600;
-  v21[2] = 0;
-  *(uint32_t *)(v22 + 40) = (uint32_t)(uintptr_t)(v21);
-  v23 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v23 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v23[1] = (uint32_t)(uintptr_t)(sub_965610);
-  v24 = dword_20D7600;
-  v23[2] = 0;
-  *(uint32_t *)(v24 + 44) = (uint32_t)(uintptr_t)(v23);
-  v25 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v25 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v25[1] = (uint32_t)(uintptr_t)(sub_A038D0);
-  v26 = dword_20D7600;
-  v25[2] = 0;
-  *(uint32_t *)(v26 + 48) = (uint32_t)(uintptr_t)(v25);
-  v27 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v27 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v27[1] = (uint32_t)(uintptr_t)(sub_A038F0);
-  v28 = dword_20D7600;
-  v27[2] = 0;
-  *(uint32_t *)(v28 + 52) = (uint32_t)(uintptr_t)(v27);
-  v29 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v29 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v29[1] = (uint32_t)(uintptr_t)(sub_9655C0);
-  v30 = dword_20D7600;
-  v29[2] = 0;
-  *(uint32_t *)(v30 + 56) = (uint32_t)(uintptr_t)(v29);
-  v31 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v31 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v31[1] = (uint32_t)(uintptr_t)(sub_A03810);
-  v32 = dword_20D7600;
-  v31[2] = 0;
-  *(uint32_t *)(v32 + 60) = (uint32_t)(uintptr_t)(v31);
-  v33 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v33 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v33[1] = (uint32_t)(uintptr_t)(sub_A03830);
-  v34 = dword_20D7600;
-  v33[2] = 0;
-  *(uint32_t *)(v34 + 64) = (uint32_t)(uintptr_t)(v33);
-  v35 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v35 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v35[1] = (uint32_t)(uintptr_t)(sub_A039C0);
-  v36 = dword_20D7600;
-  v35[2] = 0;
-  *(uint32_t *)(v36 + 68) = (uint32_t)(uintptr_t)(v35);
-  v37 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v37 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v37[1] = (uint32_t)(uintptr_t)(sub_A039E0);
-  v38 = dword_20D7600;
-  v37[2] = 0;
-  *(uint32_t *)(v38 + 72) = (uint32_t)(uintptr_t)(v37);
-  v39 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v39 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v39[1] = (uint32_t)(uintptr_t)(sub_A03A00);
-  v40 = dword_20D7600;
-  v39[2] = 0;
-  *(uint32_t *)(v40 + 76) = (uint32_t)(uintptr_t)(v39);
-  v41 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v41 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v41[1] = (uint32_t)(uintptr_t)(sub_A03A20);
-  v42 = dword_20D7600;
-  v41[2] = 0;
-  *(uint32_t *)(v42 + 80) = (uint32_t)(uintptr_t)(v41);
-  v43 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v43 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v43[1] = (uint32_t)(uintptr_t)(sub_A03890);
-  v44 = dword_20D7600;
-  v43[2] = 0;
-  *(uint32_t *)(v44 + 84) = (uint32_t)(uintptr_t)(v43);
-  v45 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *v45 = (uint32_t)(uintptr_t)(&off_2067A98);
-  v45[1] = (uint32_t)(uintptr_t)(sub_A038B0);
-  v46 = dword_20D7600;
-  v45[2] = 0;
-  *(uint32_t *)(v46 + 88) = (uint32_t)(uintptr_t)(v45);
-  result = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  *result = (uint32_t)(uintptr_t)(&off_2067A98);
-  result[1] = (uint32_t)(uintptr_t)(sub_A03950);
-  v48 = dword_20D7600;
-  result[2] = 0;
-  *(uint32_t *)(v48 + 92) = (uint32_t)(uintptr_t)(result);
+  void *const kSetBoolFns[24] = {
+    reinterpret_cast<void *>(sub_A03A60),
+    reinterpret_cast<void *>(sub_A03910),
+    reinterpret_cast<void *>(sub_96D5A0),
+    reinterpret_cast<void *>(sub_A03850),
+    reinterpret_cast<void *>(sub_A03870),
+    reinterpret_cast<void *>(sub_A03970),
+    reinterpret_cast<void *>(sub_A03990),
+    reinterpret_cast<void *>(sub_A03A40),
+    reinterpret_cast<void *>(sub_A03AC0),
+    reinterpret_cast<void *>(static_cast<void (*)(uint32_t *, char)>(sub_9B7760)),
+    reinterpret_cast<void *>(sub_A03930),
+    reinterpret_cast<void *>(sub_965610),
+    reinterpret_cast<void *>(sub_A038D0),
+    reinterpret_cast<void *>(sub_A038F0),
+    reinterpret_cast<void *>(sub_9655C0),
+    reinterpret_cast<void *>(sub_A03810),
+    reinterpret_cast<void *>(sub_A03830),
+    reinterpret_cast<void *>(sub_A039C0),
+    reinterpret_cast<void *>(sub_A039E0),
+    reinterpret_cast<void *>(sub_A03A00),
+    reinterpret_cast<void *>(sub_A03A20),
+    reinterpret_cast<void *>(sub_A03890),
+    reinterpret_cast<void *>(sub_A038B0),
+    reinterpret_cast<void *>(sub_A03950),
+  };
+  result = nullptr;
+  for ( int idx = 0; idx < 24; ++idx )
+  {
+    result = (uint32_t *)sub_4EBBF0(sizeof(InteractionFunctorCharacterSetBool), 1);
+    new (result) InteractionFunctorCharacterSetBool(kSetBoolFns[idx], 0);
+    reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dword_20D7600))[idx] = (uint32_t)(uintptr_t)(result);
+  }
   return result;
 }
 
@@ -33028,25 +32864,7 @@ LABEL_9:
   *(uint8_t *)(a1 + 2940) = 0;
   memset((void *)(a1 + 2944), 0, 0xB8u);
   sub_8F6F50(a1 + 2944);
-  *(uint32_t *)(a1 + 3016) = (uint32_t)(uintptr_t)(&off_2067210);
-  *(uint32_t *)(a1 + 3020) = 0;
-  *(uint32_t *)(a1 + 3024) = 1;
-  *(uint32_t *)(a1 + 3028) = 0;
-  *(uint32_t *)(a1 + 3032) = 1;
-  *(uint32_t *)(a1 + 3036) = 0;
-  *(uint32_t *)(a1 + 3040) = 1;
-  *(uint32_t *)(a1 + 3116) = 0;
-  *(uint32_t *)(a1 + 3120) = 0;
-  *(uint32_t *)(a1 + 3124) = 0;
-  *(uint32_t *)(a1 + 3044) = 0;
-  *(uint32_t *)(a1 + 3048) = 0;
-  *(uint32_t *)(a1 + 3052) = 0;
-  *(uint32_t *)(a1 + 3056) = 0;
-  *(uint32_t *)(a1 + 3060) = 0;
-  *(uint32_t *)(a1 + 3064) = 0;
-  *(uint32_t *)(a1 + 3068) = 0;
-  for ( i = 0; i != 11; ++i )
-    *(uint32_t *)(a1 + 3016 + 4 * i + 56) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1 + 3016))) CharacterAnimBlender();
   *(uint32_t *)(a1 + 3144) = 0;
   *(uint32_t *)(a1 + 3148) = 0;
   *(uint32_t *)(a1 + 3152) = 0;
@@ -34002,21 +33820,7 @@ void g4_Character_DestroyOwnFields(Character *self)
   }
   if ( v22 != nullptr )
     sub_4EB870((int)(uintptr_t)(v22));
-  v26 = (volatile int32_t **)(v1 + 3128);
-  *(uint32_t *)(v1 + 3016) = (uint32_t)(uintptr_t)(&off_2067210);
-  v27 = (volatile int32_t **)(v1 + 3120);
-  while ( v26 != v27 )
-  {
-    while ( *--v26 != nullptr )
-    {
-      sub_5459C0(*v26);
-      if ( v26 == v27 )
-        goto LABEL_66;
-    }
-  }
-LABEL_66:
-  if ( *(uint32_t *)(v1 + 3116) != 0 )
-    sub_5459C0(*(volatile int32_t **)(v1 + 3116));
+  reinterpret_cast<CharacterAnimBlender *>(static_cast<uintptr_t>(v1 + 3016))->CharacterAnimBlender::~CharacterAnimBlender();
   sub_8E8770((uint32_t *)(v1 + 2944));
   g4_std::string::Destroy(v1 + 2876);
   sub_5F76C0((uint32_t *)(v1 + 2848), 0);
@@ -50761,7 +50565,7 @@ int * sub_A03750()
 // ----------------------------------------------------------------------------
 uint32_t * sub_A03770(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2067A80);
+  reinterpret_cast<InteractionFunctor *>(a1)->InteractionFunctor::~InteractionFunctor();
   return a1;
 }
 
@@ -50780,7 +50584,7 @@ void nullsub_407()
 // ----------------------------------------------------------------------------
 uint32_t * sub_A037A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2067A80);
+  reinterpret_cast<InteractionFunctorCharacterSetBool *>(a1)->InteractionFunctorCharacterSetBool::~InteractionFunctorCharacterSetBool();
   return a1;
 }
 
@@ -50790,17 +50594,8 @@ uint32_t * sub_A037A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A037C0(int a1, int a2, uint8_t a3)
 {
-  char *v3;
-  uint32_t *v4;
-
-  if ( a2 != 0 )
-  {
-    v3 = *(char **)(a1 + 4);
-    v4 = (uint32_t *)(*(uint32_t *)(a1 + 8) + a2);
-    if ( G4_PMF_IS_VIRTUAL(v3) )
-      v3 = *(char **)&v3[*v4 - 1];
-    ((void (*)(uint32_t *, uint32_t))v3)(v4, a3);
-  }
+  reinterpret_cast<InteractionFunctorCharacterSetBool *>(static_cast<uintptr_t>(a1))->InteractionFunctorCharacterSetBool::operator()(
+      reinterpret_cast<Character *>(static_cast<uintptr_t>(a2)), a3 != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -51366,7 +51161,7 @@ void sub_A03D90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A03DC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2067A80);
+  reinterpret_cast<InteractionFunctorCharacterSetBool *>(a1)->InteractionFunctorCharacterSetBool::~InteractionFunctorCharacterSetBool();
   opDelete(a1);
 }
 
@@ -51376,7 +51171,7 @@ void sub_A03DC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A03DF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2067A80);
+  reinterpret_cast<InteractionFunctor *>(a1)->InteractionFunctor::~InteractionFunctor();
   opDelete(a1);
 }
 
