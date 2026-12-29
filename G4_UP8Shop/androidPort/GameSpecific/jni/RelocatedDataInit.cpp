@@ -53118,6 +53118,7 @@ extern "C" const void *g4_recovered_fn_target_slots(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_havok(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_gameplay(uint32_t va);
 extern "C" const void *g4_recovered_fn_target_mislabelled(uint32_t va);
+extern "C" const void *g4_recovered_fn_target_ssl(uint32_t va);
 extern "C" const void *g4_recovered_thunk_target(uint32_t va);
 
 static const void *lookup_fn_target(uint32_t orig_va) {
@@ -53141,6 +53142,7 @@ static const void *lookup_fn_target(uint32_t orig_va) {
   if (const void *r = g4_recovered_fn_target_havok(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_gameplay(orig_va)) return r;
   if (const void *r = g4_recovered_fn_target_mislabelled(orig_va)) return r;
+  if (const void *r = g4_recovered_fn_target_ssl(orig_va)) return r;
   // this-adjusting thunks: the lift missed most of them, and in others it
   // dropped the struct-return pointer and adjusted that instead of this.
   if (const void *r = g4_recovered_thunk_target(orig_va)) return r;
