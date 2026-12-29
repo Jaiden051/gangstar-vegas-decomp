@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Online/DialogAndGPSManagers.h"
 #include "Game/Online/FactionManager.h"
+#include "Game/Online/ItemManager.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
 #include <new>
@@ -11771,76 +11772,7 @@ void ***** sub_789CD0(int a1)
 // ============================================================================
 int (**sub_789DF0(int a1))(int)
 {
-  void ****v1;
-  void ***v2;
-  void **v3;
-  void **v4;
-  void ***v6;
-  void ****v7;
-  void *****v8;
-  void ****v9;
-  void *****v10;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A240);
-  sub_789CD0(a1);
-  v10 = *(void ******)(a1 + 12);
-  v8 = *(void ******)(a1 + 8);
-  if ( v10 != v8 )
-  {
-    do
-    {
-      v1 = *v8;
-      v9 = v8[1];
-      v7 = *v8;
-      if ( v9 != *v8 )
-      {
-        do
-        {
-          v2 = *v1;
-          v6 = v7[1];
-          if ( v6 != *v1 )
-          {
-            do
-            {
-              v3 = v2[1];
-              v4 = *v2;
-              if ( v3 != *v2 )
-              {
-                do
-                {
-                  if ( *v4 != nullptr )
-                    opDelete(*v4);
-                  v4 += 3;
-                }
-                while ( v3 != v4 );
-                v4 = *v2;
-              }
-              if ( v4 != nullptr )
-                opDelete(v4);
-              v2 += 3;
-            }
-            while ( v6 != v2 );
-            v2 = *v7;
-          }
-          if ( v2 != nullptr )
-            opDelete(v2);
-          v7 += 3;
-          v1 = v7;
-        }
-        while ( v9 != v7 );
-        v7 = *v8;
-      }
-      if ( v7 != nullptr )
-        opDelete(v7);
-      v8 += 3;
-    }
-    while ( v10 != v8 );
-    v8 = *(void ******)(a1 + 8);
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<ItemManager *>(static_cast<uintptr_t>(a1))->ItemManager::~ItemManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -11849,7 +11781,7 @@ int (**sub_789DF0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_789F30(void *a1)
 {
-  sub_789DF0((int)(uintptr_t)(a1));
+  static_cast<ItemManager *>(a1)->ItemManager::~ItemManager();
   opDelete(a1);
 }
 
@@ -49916,7 +49848,7 @@ void sub_7D1260(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7D1280(uint32_t *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7d1280)((uint32_t)(uintptr_t)a1);
+  new (reinterpret_cast<void *>(a1)) ItemManager();
 }
 
 // ----------------------------------------------------------------------------

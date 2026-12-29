@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/EventSystem.h"
+#include "Game/Online/ItemManager.h"
 #include "Game/Spawn/Pickupable.h"
 #include "Game/Spawn/SpawnManagers.h"
 
@@ -58,28 +60,6 @@ inline void AddStringProperty(XmlMap *obj, const char *propName, uint32_t offset
 
     g4_std::string::Destroy(&defaultCopy);
     g4_std::string::Destroy(&emptySrc);
-}
-
-inline int *GetEventManagerSingleton()
-{
-    if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0)
-    {
-        sub_A6BF60(&dword_20D54A0);
-        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A732E0), &dword_20D54A0, &unk_20D1280);
-    }
-    return (byte_20D54A8 == 0) ? reinterpret_cast<int *>(&dword_20D54A0) : nullptr;
-}
-
-inline int *GetItemRewardManagerSingleton()
-{
-    if (byte_20D2430 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2430)) != 0)
-    {
-        sub_7D1280(&dword_20D2438);
-        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2430));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_789DF0), &dword_20D2438, &unk_20D1280);
-    }
-    return (byte_20D243C == 0) ? reinterpret_cast<int *>(&dword_20D2438) : nullptr;
 }
 
 } // namespace
@@ -332,15 +312,12 @@ int32_t ItemDrop::GetPickedUpVFXID() const
 // Binary VA: 0x765990
 void ItemDrop::OnCollect()
 {
-    uint32_t ev[6];
-    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059F70)); // G4_PTR32
-    ev[1] = 27u;
-    ev[2] = static_cast<uint32_t>(m_shopItemOid);
-    sub_A736A0(GetEventManagerSingleton(), ev);
+    EvItemObjectPicked ev(m_shopItemOid);
+    EventManager::GetInstance()->raise(&ev);
 
     sub_7E0DC0(
-        GetItemRewardManagerSingleton(),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        static_cast<int>(reinterpret_cast<uintptr_t>(ItemManager::GetInstance())), // G4_PTR32
+        reinterpret_cast<uint32_t *>(this));
 
     const uint32_t itemExtra = *reinterpret_cast<const uint32_t *>(
         static_cast<uintptr_t>(dword_20D7E90) + 276u * static_cast<uint32_t>(m_shopItemOid) + 164u);

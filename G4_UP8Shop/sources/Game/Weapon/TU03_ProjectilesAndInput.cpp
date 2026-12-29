@@ -2,9 +2,11 @@
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Audio/SoundEmitter.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
 #include "Game/Entity/LevelObject.h"
+#include "Game/Entity/Path.h"
 #include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/ProjectileManager.h"
 #include "Game/Weapon/Weapon.h"
@@ -27836,7 +27838,7 @@ int sub_5E6880()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6890(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  reinterpret_cast<IEvent *>(a1)->IEvent::~IEvent();
   return a1;
 }
 
@@ -27846,7 +27848,7 @@ uint32_t * sub_5E6890(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E68B0(int a1)
 {
-  return *(uint32_t *)(a1 + 4);
+  return reinterpret_cast<const IEvent *>(static_cast<uintptr_t>(a1))->IEvent::getEventID();
 }
 
 // ----------------------------------------------------------------------------
@@ -29038,7 +29040,7 @@ void sub_5E7540(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7570(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  reinterpret_cast<IEvent *>(a1)->IEvent::~IEvent();
   opDelete(a1);
 }
 
@@ -34427,7 +34429,7 @@ int sub_5EF690(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x230u, 1);
-  sub_8EFC30(v4, "Path");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Path("Path");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {

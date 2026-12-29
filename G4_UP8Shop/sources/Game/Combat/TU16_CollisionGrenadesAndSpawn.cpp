@@ -2,6 +2,7 @@
 #include "TU16_CollisionGrenadesAndSpawn.h"
 #include "Game/Combat/WorldCombatEntities.h"
 #include "Game/Entity/GameObject.h"
+#include "Game/Entity/Path.h"
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Spawn/SpawnManagers.h"
 #include "Game/Weapon/Inventory.h"
@@ -3365,27 +3366,8 @@ int sub_8DF1A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DF1B0(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-
-  v1 = a1[135];
-  *a1 = ((uint32_t)(uintptr_t)&off_20647A8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_206491C);
-  v2 = (void *)a1[132];
-  a1[133] = (uint32_t)(uintptr_t)(v2);
-  a1[136] = v1;
-  if ( v1 != 0 )
-  {
-    sub_4EB870(v1);
-    v2 = (void *)a1[132];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  if ( a1[129] != 0 )
-    sub_4EB870(a1[129]);
-  *a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064DDC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<Path *>(a1)->Path::~Path();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3921,27 +3903,7 @@ int sub_8E00B0(int a1)
 // ----------------------------------------------------------------------------
 void sub_8E00C0(uint32_t *a1)
 {
-  int v1;
-  void *v2;
-
-  v1 = a1[135];
-  *a1 = ((uint32_t)(uintptr_t)&off_20647A8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_206491C);
-  v2 = (void *)a1[132];
-  a1[133] = (uint32_t)(uintptr_t)(v2);
-  a1[136] = v1;
-  if ( v1 != 0 )
-  {
-    sub_4EB870(v1);
-    v2 = (void *)a1[132];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  if ( a1[129] != 0 )
-    sub_4EB870(a1[129]);
-  *a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064DDC);
-  sub_C1ACB0(a1);
+  reinterpret_cast<Path *>(a1)->Path::~Path();
   opDelete(a1);
 }
 
@@ -12884,34 +12846,7 @@ int sub_8EFC10(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8EFC30(int a1, int a2)
 {
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20647A8);
-  *(uint32_t *)(a1 + 460) = 0;
-  *(uint32_t *)(a1 + 464) = 0;
-  *(uint32_t *)(a1 + 468) = 0;
-  *(uint32_t *)(a1 + 472) = 0;
-  *(uint32_t *)(a1 + 476) = 0;
-  *(uint32_t *)(a1 + 480) = 0;
-  *(uint32_t *)(a1 + 484) = 1065353216;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_206491C);
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint32_t *)(a1 + 492) = 0;
-  *(uint32_t *)(a1 + 496) = 0;
-  *(uint32_t *)(a1 + 500) = 0;
-  *(uint32_t *)(a1 + 504) = 0;
-  *(uint32_t *)(a1 + 508) = 0;
-  *(uint32_t *)(a1 + 512) = 1065353216;
-  *(uint32_t *)(a1 + 516) = 0;
-  *(uint32_t *)(a1 + 520) = 0;
-  *(uint32_t *)(a1 + 524) = 0;
-  *(uint32_t *)(a1 + 528) = 0;
-  *(uint32_t *)(a1 + 532) = 0;
-  *(uint32_t *)(a1 + 536) = 0;
-  *(uint32_t *)(a1 + 540) = 0;
-  *(uint32_t *)(a1 + 544) = 0;
-  *(uint32_t *)(a1 + 548) = 0;
-  *(uint8_t *)(a1 + 552) = 1;
-  *(uint32_t *)(a1 + 556) = -1082130432;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Path(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return 0;
 }
 
@@ -49267,7 +49202,7 @@ int * sub_95E950()
 // ----------------------------------------------------------------------------
 int * sub_95E970()
 {
-  return (int *)(&dword_20D70A4);
+  return const_cast<int *>(static_cast<const int *>(Path::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -49276,7 +49211,7 @@ int * sub_95E970()
 // ----------------------------------------------------------------------------
 long double sub_95E990(int a1)
 {
-  return *(float *)(a1 + 556);
+  return reinterpret_cast<const Path *>(static_cast<uintptr_t>(a1))->Path::getSpeed();
 }
 
 // ----------------------------------------------------------------------------

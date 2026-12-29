@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
+#include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/XmlMap.h"
 
 #include <new>
@@ -43223,19 +43224,7 @@ void nullsub_423()
 // ----------------------------------------------------------------------------
 int sub_A6BF60(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068CC8);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_2068CDC);
-  *(uint8_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = a1 + 16;
-  *(uint32_t *)(a1 + 28) = a1 + 16;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = a1 + 36;
-  *(uint32_t *)(a1 + 40) = a1 + 36;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 44) = a1 + 44;
-  *(uint32_t *)(a1 + 48) = a1 + 44;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) EventManager();
   return a1;
 }
 
@@ -46923,61 +46912,7 @@ int sub_A732D0(int a1)
 // ============================================================================
 int (**sub_A732E0(int a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068CC8);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_2068CDC);
-  v1 = (uint32_t *)(a1 + 36);
-  v2 = *(uint32_t **)(a1 + 36);
-  if ( v2 != (uint32_t *)(a1 + 36) )
-  {
-    while ( 1 )
-    {
-      v3 = (uint32_t *)*v2;
-      sub_4EB870((int)(uintptr_t)(v2));
-      if ( v3 == v1 )
-        break;
-      v2 = v3;
-    }
-  }
-  v4 = *(uint32_t **)(a1 + 44);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(v1);
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(v1);
-  if ( v4 != (uint32_t *)(a1 + 44) )
-  {
-    while ( 1 )
-    {
-      v5 = (uint32_t *)*v4;
-      sub_4EB870((int)(uintptr_t)(v4));
-      if ( v5 == (uint32_t *)(a1 + 44) )
-        break;
-      v4 = v5;
-    }
-    v6 = *(uint32_t **)(a1 + 36);
-    if ( v6 != v1 )
-    {
-      while ( 1 )
-      {
-        v7 = (uint32_t *)*v6;
-        sub_4EB870((int)(uintptr_t)(v6));
-        if ( v7 == v1 )
-          break;
-        v6 = v7;
-      }
-    }
-  }
-  g4_std::Rb_tree_int_pair_int_const_list_7a39a3::M_erase(
-    a1 + 12,
-    *(void **)(a1 + 20));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<EventManager *>(static_cast<uintptr_t>(a1))->EventManager::~EventManager();
   return (int (**)(int))(uintptr_t)(&off_2048D88);
 }
 // ----------------------------------------------------------------------------
@@ -47173,61 +47108,7 @@ int sub_A735C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_A735D0(char *a1)
 {
-  char *v1;
-  char **v2;
-  char *v3;
-  char **v4;
-  char *v5;
-  char **v6;
-  char *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068CC8);
-  *((uint32_t *)a1 + 1) = ((uint32_t)(uintptr_t)&off_2068CDC);
-  v1 = a1 + 36;
-  v2 = *((char ***)a1 + 9);
-  if ( v2 != (char **)(a1 + 36) )
-  {
-    while ( 1 )
-    {
-      v3 = *v2;
-      sub_4EB870((int)(uintptr_t)(v2));
-      if ( v3 == v1 )
-        break;
-      v2 = (char **)v3;
-    }
-  }
-  v4 = *((char ***)a1 + 11);
-  *((uint32_t *)a1 + 9) = (uint32_t)(uintptr_t)(v1);
-  *((uint32_t *)a1 + 10) = (uint32_t)(uintptr_t)(v1);
-  if ( v4 != (char **)(a1 + 44) )
-  {
-    while ( 1 )
-    {
-      v5 = *v4;
-      sub_4EB870((int)(uintptr_t)(v4));
-      if ( v5 == a1 + 44 )
-        break;
-      v4 = (char **)v5;
-    }
-    v6 = *((char ***)a1 + 9);
-    if ( v6 != (char **)v1 )
-    {
-      while ( 1 )
-      {
-        v7 = *v6;
-        sub_4EB870((int)(uintptr_t)(v6));
-        if ( v7 == v1 )
-          break;
-        v6 = (char **)v7;
-      }
-    }
-  }
-  g4_std::Rb_tree_int_pair_int_const_list_7a39a3::M_erase(
-    (int)(uintptr_t)(a1 + 12),
-    *((void **)a1 + 5));
-  a1[8] = 1;
-  *((uint32_t *)a1 + 1) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<EventManager *>(a1)->EventManager::~EventManager();
   opDelete(a1);
 }
 
