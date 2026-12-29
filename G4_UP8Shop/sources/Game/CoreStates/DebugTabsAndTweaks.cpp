@@ -46,76 +46,7 @@ static_assert(sizeof(StrUintPair8) == 8, "StrUintPair8 size mismatch");
 
 } // namespace
 
-// ============================================================================
-// 1. GlfTweakableBase
-// ============================================================================
-
-GlfTweakableBase::GlfTweakableBase() {
-    m_rootGroupName.data = g4_empty_cow_str();
-    m_rootValues.m_keyComparePad = 0;
-    m_rootValues.m_headerColor = 0;
-    m_rootValues.m_parent = nullptr;
-    m_rootValues.m_left = &m_rootValues.m_headerColor;
-    m_rootValues.m_right = &m_rootValues.m_headerColor;
-    m_rootValues.m_nodeCount = 0;
-    zeroVector(m_rootValueOrder);
-    zeroVector(m_rootSubGroups);
-    m_rootParentGroup = nullptr;
-    m_currentGroup = &m_rootGroupName;
-    m_instanceName.data = g4_empty_cow_str();
-    zeroVector(m_listeners);
-    m_field50 = 0;
-    m_isPersistent = false;
-}
-
-GlfTweakableBase::~GlfTweakableBase() {
-    if (m_listeners.m_start != nullptr) {
-        opDelete(m_listeners.m_start);
-    }
-    g4_std::string::Destroy(&m_instanceName);
-    sub_7E9150(g4_ptr32(&m_rootGroupName));
-    if (m_rootSubGroups.m_start != nullptr) {
-        opDelete(m_rootSubGroups.m_start);
-    }
-    G4CowStringSlot *it = static_cast<G4CowStringSlot *>(m_rootValueOrder.m_start);
-    G4CowStringSlot *end = static_cast<G4CowStringSlot *>(m_rootValueOrder.m_finish);
-    for (; it != end; ++it) {
-        g4_std::string::Destroy(it);
-    }
-    if (m_rootValueOrder.m_start != nullptr) {
-        opDelete(m_rootValueOrder.m_start);
-    }
-    g4_std::Rb_tree_string_pair_string_const_ed633f::M_erase(
-        g4_ptr32(&m_rootValues),
-        reinterpret_cast<uint32_t *>(m_rootValues.m_parent));
-    g4_std::string::Destroy(&m_rootGroupName);
-}
-
-const char *GlfTweakableBase::GetInstanceName() const {
-    return m_instanceName.data;
-}
-
-void GlfTweakableBase::WriteValues(void * /*outStr*/) {
-}
-
-void GlfTweakableBase::OnSetValue(const void * /*nameStr*/) {
-}
-
-void GlfTweakableBase::VerifyLayout() {
-    static_assert(sizeof(GlfTweakableBase) == 88, "GlfTweakableBase size mismatch");
-    static_assert(alignof(GlfTweakableBase) == 4, "GlfTweakableBase align mismatch");
-    static_assert(offsetof(TailProbe<GlfTweakableBase>, tailByte) == 85, "GlfTweakableBase dsize must be 85");
-    static_assert(offsetof(GlfTweakableBase, m_rootGroupName) == 0x04, "m_rootGroupName offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_rootValues) == 0x08, "m_rootValues offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_rootValueOrder) == 0x20, "m_rootValueOrder offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_rootSubGroups) == 0x2c, "m_rootSubGroups offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_rootParentGroup) == 0x38, "m_rootParentGroup offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_currentGroup) == 0x3c, "m_currentGroup offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_instanceName) == 0x40, "m_instanceName offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_listeners) == 0x44, "m_listeners offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_field50) == 0x50, "m_field50 offset mismatch");
-    static_assert(offsetof(GlfTweakableBase, m_isPersistent) == 0x54, "m_isPersistent offset mismatch");
-}
+// 1. GlfTweakableBase (= glf::debugger::Tweakable) is defined in G4_UP8Shop/lib/glf/src/GlfTypes.cpp.
 
 // ============================================================================
 // 2. glitch::debugger::CTweakable

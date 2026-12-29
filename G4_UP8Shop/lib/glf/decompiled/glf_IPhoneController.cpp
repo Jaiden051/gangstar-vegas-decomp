@@ -6,7 +6,7 @@
 // Function: glf::IPhoneController::GetRtti  (binary VA: 0xcb5c50)
 // Original: glf::IPhoneController::GetRtti
 // ----------------------------------------------------------------------------
-uint32_t * glf::IPhoneController::GetRtti()
+void * glf::IPhoneController::GetRtti()
 {
   return (uint32_t *)(uintptr_t)(glf::IPhoneController::sRtti);
 }

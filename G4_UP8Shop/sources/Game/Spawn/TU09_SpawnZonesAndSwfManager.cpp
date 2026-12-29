@@ -36839,7 +36839,7 @@ unsigned int sub_76C3C0(int a1)
     do
     {
       v14 = (glf::Thread::Self *)opNew(0x28u);
-      glf::TaskThreadImpl::TaskThreadImpl(v14);
+      glf::TaskThreadImpl::ConstructLegacy(v14);
       *(uint32_t *)v14 = ((uint32_t)(uintptr_t)&off_2059F98);
       *((uint8_t *)v14 + 36) = 0;
       glf::Thread::SetCoreAffinity(v14, -1);

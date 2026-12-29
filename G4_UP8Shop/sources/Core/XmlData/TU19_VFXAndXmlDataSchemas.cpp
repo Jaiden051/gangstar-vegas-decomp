@@ -3553,7 +3553,7 @@ int sub_A998F0(int a1)
     dword_20DCBA4 = (int)(uintptr_t)(&dword_20DCB98);
     dword_20DCBAC = (int)(uintptr_t)(&dword_20DCB98);
     byte_20DCBB0 = 0;
-    glf::Thread::Thread((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
+    glf::Thread::ConstructLegacy((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
     dword_20DCBB4[0] = (int)((uint32_t)(uintptr_t)&off_2068D80);
     glf::Mutex::Construct(&unk_20DCBD0, 0);
     dword_20DCBD4 = 0;
@@ -7248,7 +7248,7 @@ int *g4_DataManager_InitDep()
     dword_20DCBA4 = (int)(uintptr_t)(&dword_20DCB98);
     dword_20DCBAC = (int)(uintptr_t)(&dword_20DCB98);
     byte_20DCBB0 = 0;
-    glf::Thread::Thread((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
+    glf::Thread::ConstructLegacy((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
     dword_20DCBB4[0] = (int)((uint32_t)(uintptr_t)&off_2068D80);
     glf::Mutex::Construct(&unk_20DCBD0, 0);
     dword_20DCBD4 = 0;
@@ -10126,7 +10126,7 @@ void sub_AAFDE0(int a1, char a2)
       dword_20DCBA4 = (int)(uintptr_t)(&dword_20DCB98);
       dword_20DCBAC = (int)(uintptr_t)(&dword_20DCB98);
       byte_20DCBB0 = 0;
-      glf::Thread::Thread((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
+      glf::Thread::ConstructLegacy((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
       dword_20DCBB4[0] = (int)((uint32_t)(uintptr_t)&off_2068D80);
       glf::Mutex::Construct(&unk_20DCBD0, 0);
       dword_20DCBD4 = 0;
@@ -10504,7 +10504,7 @@ int sub_AB04F0(int a1)
   *(uint32_t *)(a1 + 40) = 0;
   v1 = glf::SR_ThreadSizeFix == 0;
   *(uint8_t *)(a1 + 48) = 0;
-  glf::Thread::Thread((glf::Thread::Self *)(a1 + 52), v1 ? 4096 : 0x10000);
+  glf::Thread::ConstructLegacy((glf::Thread::Self *)(a1 + 52), v1 ? 4096 : 0x10000);
   *(uint32_t *)(a1 + 52) = ((uint32_t)(uintptr_t)&off_2068D80);
   result = (int)(uintptr_t)(glf::Mutex::Construct(a1 + 80, 0));
   *(uint32_t *)(a1 + 84) = 0;
@@ -40600,7 +40600,7 @@ int * xmldata::DataManager::GetInstance()
     dword_20DCBA4 = (int)(uintptr_t)(&dword_20DCB98);
     dword_20DCBAC = (int)(uintptr_t)(&dword_20DCB98);
     byte_20DCBB0 = 0;
-    glf::Thread::Thread((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
+    glf::Thread::ConstructLegacy((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
     dword_20DCBB4[0] = (int)((uint32_t)(uintptr_t)&off_2068D80);
     glf::Mutex::Construct(&unk_20DCBD0, 0);
     dword_20DCBD4 = 0;
@@ -40654,7 +40654,7 @@ int * xmldata::DataManager::GetInstance()
       dword_20DCB9C = 0;
       dword_20DCBA8 = 0;
       byte_20DCBB0 = 0;
-      glf::Thread::Thread((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
+      glf::Thread::ConstructLegacy((glf::Thread::Self *)dword_20DCBB4, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
       dword_20DCBB4[0] = (int)((uint32_t)(uintptr_t)&off_2068D80);
       glf::Mutex::Construct(&unk_20DCBD0, 0);
       dword_20DCBD4 = 0;

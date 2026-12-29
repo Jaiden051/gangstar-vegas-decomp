@@ -12,10 +12,10 @@
 // ============================================================================
 // Address:   0xc91180 (size: 48 bytes)
 // Symbol:    _ZN3glf9LogStreamC2Ev
-// Demangled: glf::LogStream::LogStream(void)
+// Demangled: glf::LogStream::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN3glf9LogStreamC1Ev'
-struct glf::LogStream::Self *glf::LogStream::LogStream(glf::LogStream::Self *self)
+struct glf::LogStream::Self *glf::LogStream::ConstructLegacy(glf::LogStream::Self *self)
 {
   *((uint32_t *)self + 1) = 0;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206DC28);

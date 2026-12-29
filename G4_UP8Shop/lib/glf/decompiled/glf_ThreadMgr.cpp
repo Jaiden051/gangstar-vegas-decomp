@@ -210,7 +210,7 @@ glf::ThreadMgr::Self * glf::ThreadMgr::Construct(glf::ThreadMgr::Self *self)
   *((uint32_t *)self + 1) = 0;
   *((uint32_t *)self + 2) = 0;
   glf::SpinLock::Construct((glf::ThreadMgr::Self *)((char *)self + 12));
-  glf::Thread::Thread((glf::Thread::Self *)((char *)self + 24));
+  glf::Thread::ConstructLegacy((glf::Thread::Self *)((char *)self + 24));
   glf::SpinLock::Construct((glf::ThreadMgr::Self *)((char *)self + 316));
   *((uint32_t *)self + 4) = 0;
   *((uint32_t *)self + 5) = 0;
@@ -406,7 +406,7 @@ glf::Thread::Self * glf::ThreadMgr::AddMirrorThreads(glf::ThreadMgr::Self *self,
 // Function: glf::ThreadMgr::GetCurrent  (binary VA: 0xc81d30)
 // Original: glf::ThreadMgr::GetCurrent
 // ----------------------------------------------------------------------------
-namespace glf { namespace Thread { char ConstructMirror(glf::Thread::Self *self); } }
+// ConstructMirror declared in glf::Thread (GlfTypes.h)
 
 glf::Thread::Self * glf::ThreadMgr::GetCurrent(glf::ThreadMgr::Self *self)
 {
@@ -427,53 +427,12 @@ glf::Thread::Self * glf::ThreadMgr::GetCurrent(glf::ThreadMgr::Self *self)
 // Step 3A: glf::Thread, glf::Thread::Impl, glf::Fs, and fs2 sort helper
 // ============================================================================
 
-namespace glf {
-namespace Thread {
-namespace Impl {
-  struct Self { uint8_t opaque[40]; };
-  int GetCoreAffinity(Self *self);
-  int SetCoreAffinity(Self *self, int a2);
-  void Destroy(Self *self);
-  void Destroy_eac82400(Self *self);
-  int SetPriority(Self *self, int a2);
-  void *RunThread(void *arg);
-}
-}
-}
+// glf::Thread::Impl members declared in GlfTypes.h
 
 // RW data image (see GlobalSymbols.cpp / tools/extract_data_blobs.py)
 extern uint8_t g4_rwdata_image[1125064];
 
-// Declarations for the glf::Thread out-of-line definitions below
-// (signatures as recovered from x86 libGangstar4.so).
-namespace glf { namespace Thread {
-  void Run(glf::Thread::Self *self);
-  bool IsMinStackSizeSet();
-  uint32_t *SetMinStackSize(int a1);
-  char Init(glf::Thread::Self *self);
-  char Thread(glf::Thread::Self *self, unsigned int a2);
-  char ConstructMirror(glf::Thread::Self *a1);
-  char Thread(glf::Thread::Self *self);
-  int GetPriority(glf::Thread::Self *self);
-  int SetPriority(glf::Thread::Self *self, int a2);
-  int GetStatus(glf::Thread::Self *self);
-  int IsMain(glf::Thread::Self *self);
-  pthread_t Join(pthread_t *self);
-  void Destroy(pthread_t *self);
-  void Destroy_eac814e0(pthread_t *self);
-  uint32_t *OnStart();
-  int OnExit();
-  uint32_t *MyRun(glf::Thread::Self *self);
-  int Start(glf::Thread::Self *self, glf::Runnable::Self *a2, int a3);
-  int Start(glf::Thread::Self *self, int a2);
-  int AddStartExitHandlers(void (*a1)(void *), void (*a2)(void *), void *a3);
-  int RemoveStartExitHandlers(int a1);
-  int GetPriorityNorm();
-  int SetCoreAffinity(glf::Thread::Self *self, int a2);
-  int GetCoreAffinity(glf::Thread::Self *self);
-  int SetName(int a1, const void *a2);
-  glf::Thread::Self *GetCurrent();
-} }
+// glf::Thread members declared in GlfTypes.h
 
 // Declarations for the glf::Fs / sort-helper definitions at the end of this TU.
 namespace glf { namespace Fs {
@@ -520,7 +479,7 @@ char glf::Thread::Init(glf::Thread::Self *self)
   return 0;
 }
 
-char glf::Thread::Thread(glf::Thread::Self *self, unsigned int a2)
+char glf::Thread::ConstructLegacy(glf::Thread::Self *self, unsigned int a2)
 {
   uint32_t *v2;
 
@@ -575,7 +534,7 @@ char glf::Thread::ConstructMirror(glf::Thread::Self *a1)
   return glf::Thread::Init(a1);
 }
 
-char glf::Thread::Thread(glf::Thread::Self *self)
+char glf::Thread::ConstructLegacy(glf::Thread::Self *self)
 {
   uint32_t *v1;
 

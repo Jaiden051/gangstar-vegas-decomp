@@ -37,10 +37,10 @@ bool glf::IOStream::IsEof(glf::IOStream::Self *self)
 // ============================================================================
 // Address:   0xcbf1b0 (size: 20 bytes)
 // Symbol:    _ZN3glf8IOStream12FilePositionC2Ev
-// Demangled: glf::IOStream::FilePosition::FilePosition(void)
+// Demangled: glf::IOStream::FilePosition::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN3glf8IOStream12FilePositionC1Ev'
-struct glf::IOStream::FilePosition::Self *glf::IOStream::FilePosition::FilePosition(
+struct glf::IOStream::FilePosition::Self *glf::IOStream::FilePosition::ConstructLegacy(
         glf::IOStream::FilePosition::Self *self)
 {
   *(uint32_t *)self = 0;
@@ -55,7 +55,7 @@ glf::IOStream::Self * glf::IOStream::Construct(glf::IOStream::Self *self)
 {
   glf::Stream::Construct(self);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206E488);
-  return (glf::IOStream::Self *)(glf::IOStream::FilePosition::FilePosition((glf::IOStream::FilePosition::Self *)((glf::IOStream::Self *)((char *)self + 24))));
+  return (glf::IOStream::Self *)(glf::IOStream::FilePosition::ConstructLegacy((glf::IOStream::FilePosition::Self *)((glf::IOStream::Self *)((char *)self + 24))));
 }
 
 // ----------------------------------------------------------------------------

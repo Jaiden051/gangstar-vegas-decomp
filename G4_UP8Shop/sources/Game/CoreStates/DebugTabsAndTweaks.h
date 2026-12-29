@@ -16,31 +16,9 @@
 //     `SpawnManagerTweaks` dsize == 97).
 // ============================================================================
 
-// 1. GlfTweakableBase (zero-PCH shadow of glf::debugger::Tweakable, off_206DC60 [5 slots])
-// CRITICAL TAIL PAD: sizeof == 88 (0x58), dsize == 85 (0x55), align == 4.
-// NO explicit trailing pad — ::Tweakable packs bool m_flag55 at +0x55!
-class GlfTweakableBase {
-public:
-    GlfTweakableBase();                            // C1: 0xc95fd0
-    virtual ~GlfTweakableBase();                   // [0..1] D1: 0xc96cf0, D0: 0xc96e10
-    virtual const char *GetInstanceName() const;   // [2]    0xc95fa0
-    virtual void WriteValues(void *outStr);        // [3]    0xc95fb0 (NOP)
-    virtual void OnSetValue(const void *nameStr);  // [4]    0xc95fc0 (NOP)
-
-    static void VerifyLayout();
-
-    // Embedded root SGroup (+0x04..+0x3b, 56 B):
-    G4CowStringSlot m_rootGroupName;   // +0x04
-    G4RbTreeRaw     m_rootValues;      // +0x08..+0x1f (24 B)
-    G4VectorRaw     m_rootValueOrder;  // +0x20..+0x2b (12 B, std::vector<std::string>)
-    G4VectorRaw     m_rootSubGroups;   // +0x2c..+0x37 (12 B)
-    void           *m_rootParentGroup; // +0x38
-    void           *m_currentGroup;    // +0x3c (init -> &m_rootGroupName)
-    G4CowStringSlot m_instanceName;    // +0x40
-    G4VectorRaw     m_listeners;       // +0x44..+0x4f (12 B)
-    uint32_t        m_field50;         // +0x50
-    bool            m_isPersistent;    // +0x54 (dsize == 85, NO trailing pad!)
-};
+// 1. Unified with Wave 25B glf::debugger::Tweakable (off_206DC60 [5 slots], sizeof=88, dsize=85, align=4).
+#include "GlfTypes.h"
+using GlfTweakableBase = glf::debugger::Tweakable;
 
 namespace glitch {
 namespace debugger {

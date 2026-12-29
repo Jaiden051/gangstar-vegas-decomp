@@ -831,7 +831,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Absolute(glf::fs2::FileSystem
 // Function: glf::fs2::FileSystem::ResolveFromIndex  (binary VA: 0xc98c10)
 // Original: glf::fs2::FileSystem::ResolveFromIndex
 // ----------------------------------------------------------------------------
-int glf::fs2::FileSystem::ResolveFromIndex(int a1, glf::fs2::Path::Self *a2, glf::fs2::IndexData::Self **a3)
+int glf::fs2::FileSystem::ResolveFromIndex(int a1, glf::fs2::Path::Self *a2, glf::fs2::IndexData **a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c98c10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
@@ -1214,7 +1214,7 @@ char * glf::fs2::FileSystem::GetMounts(glf::fs2::FileSystem::Self *self)
 // Function: glf::fs2::FileSystem::Recurse  (binary VA: 0xc995a0)
 // Original: glf::fs2::FileSystem::Recurse
 // ----------------------------------------------------------------------------
-unsigned int glf::fs2::FileSystem::Recurse(glf::fs2::FileSystem::Self *self, glf::fs2::IndexData::Self *a2, int a3, const glf::fs2::PathInfo::Self *a4, char a5)
+unsigned int glf::fs2::FileSystem::Recurse(glf::fs2::FileSystem::Self *self, glf::fs2::IndexData *a2, int a3, const glf::fs2::PathInfo::Self *a4, char a5)
 {
   int v5;
   int v6;
@@ -2220,7 +2220,7 @@ glf::Self ** glf::fs2::FileSystem::OpenDir(glf::Self **a1, pthread_mutex_t **a2,
 // Function: glf::fs2::FileSystem::Walk  (binary VA: 0xc9ade0)
 // Original: glf::fs2::FileSystem::Walk
 // ----------------------------------------------------------------------------
-unsigned int glf::fs2::FileSystem::Walk(pthread_mutex_t **self, const glf::fs2::Path::Self *a2, glf::fs2::IndexData::Self *a3, int a4, uint16_t a5, const glf::fs2::Path::Self *a6, bool a7)
+unsigned int glf::fs2::FileSystem::Walk(pthread_mutex_t **self, const glf::fs2::Path::Self *a2, glf::fs2::IndexData *a3, int a4, uint16_t a5, const glf::fs2::Path::Self *a6, bool a7)
 {
   uint16_t v7; // si
   glf::Self *v8;
@@ -2289,7 +2289,7 @@ unsigned int glf::fs2::FileSystem::Walk(pthread_mutex_t **self, const glf::fs2::
   v37[4] = (uint32_t)(uintptr_t)(&self);
   v29 = (glf::fs2::FileSystem::Self *)self;
   v28 = (glf::fs2::Path::Self *)(a2);
-  v33 = a3;
+  v33 = reinterpret_cast<glf::fs2::IndexData::Self *>(a3);
   v30 = a4;
   v7 = a5;
   v27 = (glf::fs2::Path::Self *)(a6);
@@ -3151,7 +3151,7 @@ volatile int32_t ** glf::fs2::FileSystem::Combine(volatile int32_t **a1, glf::Re
 // Function: glf::fs2::FileSystem::CreateIndex  (binary VA: 0xc9e950)
 // Original: glf::fs2::FileSystem::CreateIndex
 // ----------------------------------------------------------------------------
-glf::fs2::FileSystem::Self * glf::fs2::FileSystem::CreateIndex(glf::fs2::FileSystem::Self *self, const std::list<glf::fs2::MountPoint::Self, glf::allocator<glf::fs2::MountPoint::Self>> *a2, uint32_t *a3, glf::fs2::IndexData::Self *a4)
+glf::fs2::FileSystem::Self * glf::fs2::FileSystem::CreateIndex(glf::fs2::FileSystem::Self *self, const std::list<glf::fs2::MountPoint::Self, glf::allocator<glf::fs2::MountPoint::Self>> *a2, uint32_t *a3, glf::fs2::IndexData *a4)
 {
   return (glf::fs2::FileSystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c9e950)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
@@ -3196,7 +3196,7 @@ uint32_t * glf::fs2::ResolveTokens(glf::fs2::Self *self, const std::vector<glf::
 // Function: glf::fs2::FileSystem::ResolveMount2  (binary VA: 0xc9f690)
 // Original: glf::fs2::FileSystem::ResolveMount2
 // ----------------------------------------------------------------------------
-glf::fs2::FileSystem::Self * glf::fs2::FileSystem::ResolveMount2(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2, const glf::fs2::IndexData::Self *a3, glf::fs2::Path::Self *a4, glf::fs2::Path::Self *a5)
+glf::fs2::FileSystem::Self * glf::fs2::FileSystem::ResolveMount2(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2, const glf::fs2::IndexData *a3, glf::fs2::Path::Self *a4, glf::fs2::Path::Self *a5)
 {
   return (glf::fs2::FileSystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c9f690)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }
@@ -3367,7 +3367,7 @@ int glf::fs2::FileSystem::Mount(int a1, glf::fs2::Path::Self *a2, int *a3, glf::
 // Function: glf::fs2::FileSystem::Index  (binary VA: 0xca0810)
 // Original: glf::fs2::FileSystem::Index
 // ----------------------------------------------------------------------------
-glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, uint32_t *a3, glf::fs2::IndexData::Self *a4)
+glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Index(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, uint32_t *a3, glf::fs2::IndexData *a4)
 {
   return (glf::fs2::FileSystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ca0810)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
@@ -3376,7 +3376,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Index(glf::fs2::FileSystem::S
 // Function: glf::fs2::FileSystem::IndexAll  (binary VA: 0xca08d0)
 // Original: glf::fs2::FileSystem::IndexAll
 // ----------------------------------------------------------------------------
-glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IndexAll(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, glf::fs2::IndexData::Self *a3)
+glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IndexAll(glf::fs2::FileSystem::Self *self, pthread_mutex_t **a2, glf::fs2::IndexData *a3)
 {
   glf::TlsNode::Self **v3;
   int v4;
@@ -3453,7 +3453,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IndexAll(glf::fs2::FileSystem
   v34[5] = (uint32_t)(uintptr_t)(&self);
   v24 = (glf::fs2::FileSystem::Self *)a2;
   v22 = self;
-  v21 = a3;
+  v21 = reinterpret_cast<glf::fs2::IndexData::Self *>(a3);
   v23 = a2 + 30;
   glf::Mutex::Lock(a2 + 30);
   v30[0] = (glf::Self *)v30;
@@ -3749,10 +3749,10 @@ glf::fs2::Self * glf::fs2::InitStartingWorkingDirectory(glf::fs2::Self *self, co
 // ============================================================================
 // Address:   0xca3260 (size: 67 bytes)
 // Symbol:    _ZN3glf3fs215FileSystemPosixC2ERKNS0_4PathE
-// Demangled: glf::fs2::FileSystemPosix::FileSystemPosix(glf::fs2::Path const&)
+// Demangled: glf::fs2::FileSystemPosix::ConstructLegacy(glf::fs2::Path const&)
 // ============================================================================
 // Alternative name is '_ZN3glf3fs215FileSystemPosixC1ERKNS0_4PathE'
-void (**glf::fs2::FileSystemPosix::FileSystemPosix(
+void (**glf::fs2::FileSystemPosix::ConstructLegacy(
         glf::fs2::FileSystemPosix::Self *self,
         const glf::fs2::Path::Self *a2))(glf::fs2::FileSystemPosix::Self * self)
 {
@@ -3769,7 +3769,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::NewNative(glf::fs2::FileSyste
   volatile int32_t *v2;
 
   v2 = (volatile int32_t *)glf::MemObject::opNew(0xC0u);
-  glf::fs2::FileSystemPosix::FileSystemPosix((glf::fs2::FileSystemPosix::Self *)v2, a2);
+  glf::fs2::FileSystemPosix::ConstructLegacy((glf::fs2::FileSystemPosix::Self *)v2, a2);
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v2);
   if ( v2 != nullptr )
     __sync_add_and_fetch(v2 + 1, 1u);
@@ -3795,7 +3795,7 @@ void glf::fs2::NativeInit(glf::fs2::Self *self)
   }
   glf::fs2::InitStartingWorkingDirectory((glf::fs2::Self *)v5, (const glf::fs2::Path::Self *)(self));
   v1 = (volatile int32_t *)glf::MemObject::opNew(0xC0u);
-  glf::fs2::FileSystemPosix::FileSystemPosix((glf::fs2::FileSystemPosix::Self *)v1, (const glf::fs2::Path::Self *)v5);
+  glf::fs2::FileSystemPosix::ConstructLegacy((glf::fs2::FileSystemPosix::Self *)v1, (const glf::fs2::Path::Self *)v5);
   NativeFs = glf::fs2::GetNativeFs();
   if ( v1 != nullptr )
     __sync_add_and_fetch(v1 + 1, 1u);

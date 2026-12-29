@@ -101,7 +101,7 @@ int glf::InputDevice::GetInputManager(glf::InputDevice::Self *self)
 // Function: glf::InputDevice::SetInputManager  (binary VA: 0xcb35e0)
 // Original: glf::InputDevice::SetInputManager
 // ----------------------------------------------------------------------------
-glf::InputDevice::Self * glf::InputDevice::SetInputManager(glf::InputDevice::Self *self, glf::InputManager::Self *a2)
+glf::InputDevice::Self * glf::InputDevice::SetInputManager(glf::InputDevice::Self *self, glf::InputManager *a2)
 {
   *((uint32_t *)self + 19) = (uint32_t)(uintptr_t)(a2);
   return self;

@@ -27758,7 +27758,7 @@ int sub_A48060(int a1, int a2)
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "update_messages_GS4.json", (int)(uintptr_t)(&v13));
     v8 = sub_4EBBF0(0x3Cu, 1);
-    glf::Thread::Thread((glf::Thread::Self *)v8, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
+    glf::Thread::ConstructLegacy((glf::Thread::Self *)v8, glf::SR_ThreadSizeFix == 0 ? 4096 : 0x10000);
     *(uint32_t *)(v8 + 28) = 0;
     *(uint32_t *)v8 = ((uint32_t)(uintptr_t)&off_2067BF8);
     g4_std::string::construct_copy(v8 + 32, v15);

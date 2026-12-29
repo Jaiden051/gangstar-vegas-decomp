@@ -27,13 +27,13 @@ void glf::TaskThreadImpl::Destroy_eacc5e20(pthread_t *self)
 // ============================================================================
 // Address:   0xcc5e60 (size: 78 bytes)
 // Symbol:    _ZN3glf14TaskThreadImplC2Ev
-// Demangled: glf::TaskThreadImpl::TaskThreadImpl(void)
+// Demangled: glf::TaskThreadImpl::ConstructLegacy(void)
 // ============================================================================
 // Alternative name is '_ZN3glf14TaskThreadImplC1Ev'
-void (**glf::TaskThreadImpl::TaskThreadImpl(
+void (**glf::TaskThreadImpl::ConstructLegacy(
         glf::TaskThreadImpl::Self *self))(glf::TaskThreadImpl::Self * self)
 {
-  glf::Thread::Thread(self, 0x10000u);
+  glf::Thread::ConstructLegacy(self, 0x10000u);
   *((uint8_t *)self + 28) = 1;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206E6C8);
   *((uint32_t *)self + 8) = 0;

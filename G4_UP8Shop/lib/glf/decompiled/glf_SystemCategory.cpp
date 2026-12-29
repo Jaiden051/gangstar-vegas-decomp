@@ -6,9 +6,9 @@
 // Function: glf::SystemCategory::GetName  (binary VA: 0xccb390)
 // Original: glf::SystemCategory::GetName
 // ----------------------------------------------------------------------------
-void * glf::SystemCategory::GetName()
+const char * glf::SystemCategory::GetName()
 {
-  return &unk_1B15112;
+  return reinterpret_cast<const char *>(&unk_1B15112);
 }
 
 // ----------------------------------------------------------------------------

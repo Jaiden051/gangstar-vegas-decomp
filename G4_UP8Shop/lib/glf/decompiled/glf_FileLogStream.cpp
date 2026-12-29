@@ -58,7 +58,7 @@ FILE * glf::FileLogStream::Construct(const char **self, char *a2)
   FILE *result;
   int v3[3];
 
-  glf::LogStream::LogStream((glf::LogStream::Self *)self);
+  glf::LogStream::ConstructLegacy((glf::LogStream::Self *)self);
   *self = (const char *)((uint32_t)(uintptr_t)&off_206DBC8);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self + 4), a2, (int)(uintptr_t)(v3));
   result = fopen(*(self + 4), "w");

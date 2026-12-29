@@ -230,42 +230,9 @@ struct SShaderManagerCreateShaderTask {
 // glf:: non-polymorphic bases & glf::task_detail::Runnable / TRunnable<F>
 // ============================================================================
 
+#include "GlfBaseTraits.h"
+
 namespace glf {
-
-class NonCopyable {
-protected:
-    NonCopyable() = default;
-    ~NonCopyable() = default;
-    NonCopyable(const NonCopyable &) = delete;
-    NonCopyable &operator=(const NonCopyable &) = delete;
-};
-
-struct ios {
-    enum seek {
-        seek_beg = 0,
-        seek_cur = 1,
-        seek_end = 2,
-    };
-};
-
-template <typename Tag>
-struct TaskHandlerConsumeSingle {
-};
-
-template <typename Tag>
-struct TaskHandlerConsumeDrain : public TaskHandlerConsumeSingle<Tag> {
-};
-
-// Align-4 safe 64-bit microsecond time slice (matches x86 alignof == 4 on ARM32).
-template <typename Tag>
-struct TaskHandlerConsumeTimeSlice : public TaskHandlerConsumeSingle<Tag> {
-    uint32_t m_timeSliceUsLo; // +0x00
-    uint32_t m_timeSliceUsHi; // +0x04
-};
-
-template <typename Tag>
-struct TaskHandlerConsumePolicy : public TaskHandlerConsumeTimeSlice<Tag> {
-};
 
 namespace task_detail {
 
