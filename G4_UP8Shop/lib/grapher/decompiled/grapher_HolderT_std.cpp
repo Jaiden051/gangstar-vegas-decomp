@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_HolderT_std.h"
 
 // ----------------------------------------------------------------------------
@@ -7,10 +8,8 @@
 // ----------------------------------------------------------------------------
 int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, const int *a2)
 {
-  char s[44];
-
-  sprintf(s, "%d", *a2);
-  return (int)(uintptr_t)(g4_std_compat::string_assign((int)(uintptr_t)(self) + 4, s, strlen(s)));
+  self->HolderT<std::string>::From(*a2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_value));
 }
 
 // ----------------------------------------------------------------------------
@@ -19,10 +18,8 @@ int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, co
 // ----------------------------------------------------------------------------
 int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, const float *a2)
 {
-  char s[76];
-
-  sprintf(s, "%f", *a2);
-  return (int)(uintptr_t)(g4_std_compat::string_assign((int)(uintptr_t)(self) + 4, s, strlen(s)));
+  self->HolderT<std::string>::From(*a2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_value));
 }
 
 // ----------------------------------------------------------------------------
@@ -31,10 +28,10 @@ int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, co
 // ----------------------------------------------------------------------------
 int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, const double *a2)
 {
-  char s[76];
-
-  sprintf(s, "%f", *a2);
-  return (int)(uintptr_t)(g4_std_compat::string_assign((int)(uintptr_t)(self) + 4, s, strlen(s)));
+  double v;
+  std::memcpy(&v, a2, sizeof(v));
+  self->HolderT<std::string>::From(v);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_value));
 }
 
 // ----------------------------------------------------------------------------
@@ -43,12 +40,8 @@ int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, co
 // ----------------------------------------------------------------------------
 int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, const bool *a2)
 {
-  int16_t *v2;
-
-  v2 = (int16_t *)"1";
-  if ( !*a2 )
-    v2 = (int16_t *)(&a0[2]);
-  return (int)(uintptr_t)(g4_std_compat::string_assign((int)(uintptr_t)(self) + 4, v2, 1u));
+  self->HolderT<std::string>::From(*a2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_value));
 }
 
 // ----------------------------------------------------------------------------
@@ -57,7 +50,9 @@ int grapher::HolderT_string_e830be::From(grapher::HolderT<std::string> *self, co
 // ----------------------------------------------------------------------------
 int grapher::HolderT_string_e830be::From(int a1, int a2)
 {
-  return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 4, a2));
+  auto *self = reinterpret_cast<grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1));
+  self->HolderT<std::string>::From(*reinterpret_cast<const G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_value));
 }
 
 

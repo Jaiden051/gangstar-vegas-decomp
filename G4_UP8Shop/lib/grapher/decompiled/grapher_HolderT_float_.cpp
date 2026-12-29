@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_HolderT_float_.h"
 
 // ----------------------------------------------------------------------------
@@ -7,7 +8,7 @@
 // ----------------------------------------------------------------------------
 grapher::HolderT<float> * grapher::HolderT_float_id_458ea9::From(grapher::HolderT<float> *self, const int *a2)
 {
-  *((float *)self + 1) = (float)*a2;
+  self->HolderT<float>::From(*a2);
   return self;
 }
 
@@ -17,7 +18,7 @@ grapher::HolderT<float> * grapher::HolderT_float_id_458ea9::From(grapher::Holder
 // ----------------------------------------------------------------------------
 grapher::HolderT<float> * grapher::HolderT_float_id_458ea9::From(grapher::HolderT<float> *self, const float *a2)
 {
-  *((float *)self + 1) = *a2;
+  self->HolderT<float>::From(*a2);
   return self;
 }
 
@@ -27,10 +28,9 @@ grapher::HolderT<float> * grapher::HolderT_float_id_458ea9::From(grapher::Holder
 // ----------------------------------------------------------------------------
 grapher::HolderT<float> * grapher::HolderT_float_id_458ea9::From(grapher::HolderT<float> *self, const double *a2)
 {
-  float v3; // xmm0_4
-
-  v3 = *a2;
-  *((float *)self + 1) = v3;
+  double v;
+  std::memcpy(&v, a2, sizeof(v));
+  self->HolderT<float>::From(v);
   return self;
 }
 
@@ -40,13 +40,8 @@ grapher::HolderT<float> * grapher::HolderT_float_id_458ea9::From(grapher::Holder
 // ----------------------------------------------------------------------------
 int grapher::HolderT_float_id_458ea9::From(grapher::HolderT<float> *self, const bool *a2)
 {
-  int result;
-
-  result = 0;
-  if ( *a2 )
-    result = 1065353216;
-  *((uint32_t *)self + 1) = result;
-  return result;
+  self->HolderT<float>::From(*a2);
+  return *a2 ? 1065353216 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -55,12 +50,8 @@ int grapher::HolderT_float_id_458ea9::From(grapher::HolderT<float> *self, const 
 // ----------------------------------------------------------------------------
 int grapher::HolderT_float_id_458ea9::From(int a1, const char **a2)
 {
-  long double v2; // fst7
-  float v4; // xmm0_4
-
-  v2 = strtod(*a2, nullptr);
-  v4 = v2;
-  *(float *)(a1 + 4) = v4;
+  reinterpret_cast<grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::From(
+      *reinterpret_cast<const G4CowStringSlot *>(a2));
   return a1;
 }
 

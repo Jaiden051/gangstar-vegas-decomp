@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "Game/Grapher/Actors/ActorGameConditionAnimEnded.h"
 
 // ----------------------------------------------------------------------------
@@ -182,14 +183,7 @@ LABEL_35:
 // Vtable Slot [+00] (0xc5a610, 88 bytes) - sub_C5A610:
 int (**sub_C5A610(uint32_t *a1))(int)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206CC00);
-  v1 = a1[1];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 1), v1 + 16);
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<G4Handle<Character>> *>(a1)->TCVar<G4Handle<Character>>::~TCVar();
   return (int (**)(int))(uintptr_t)(&off_205CD00);
 }
 // ----------------------------------------------------------------------------
@@ -198,14 +192,7 @@ int (**sub_C5A610(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_C5A670(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206CC00);
-  v1 = a1[1];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 1), v1 + 16);
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<G4Handle<Character>> *>(a1)->TCVar<G4Handle<Character>>::~TCVar();
   opDelete(a1);
 }
 

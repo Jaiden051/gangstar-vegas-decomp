@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "Game/Grapher/Actors/ActorTimer.h"
 
 // ----------------------------------------------------------------------------
@@ -137,7 +138,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 uint32_t * sub_85A430(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<unsigned int> *>(a1)->TCVar<unsigned int>::~TCVar();
   return a1;
 }
 
@@ -147,7 +148,7 @@ uint32_t * sub_85A430(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_85A450(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<unsigned int> *>(a1)->TCVar<unsigned int>::~TCVar();
   opDelete(a1);
 }
 

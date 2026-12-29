@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_HolderT_double_.h"
 
 // ----------------------------------------------------------------------------
@@ -7,7 +8,7 @@
 // ----------------------------------------------------------------------------
 grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::HolderT<double> *self, const int *a2)
 {
-  *(double *)((char *)self + 4) = (double)*a2;
+  self->HolderT<double>::From(*a2);
   return self;
 }
 
@@ -17,7 +18,7 @@ grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::Hold
 // ----------------------------------------------------------------------------
 grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::HolderT<double> *self, const float *a2)
 {
-  *(double *)((char *)self + 4) = *a2;
+  self->HolderT<double>::From(*a2);
   return self;
 }
 
@@ -27,7 +28,9 @@ grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::Hold
 // ----------------------------------------------------------------------------
 grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::HolderT<double> *self, const double *a2)
 {
-  *(double *)((char *)self + 4) = *a2;
+  double v;
+  std::memcpy(&v, a2, sizeof(v));
+  self->HolderT<double>::From(v);
   return self;
 }
 
@@ -37,12 +40,7 @@ grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::Hold
 // ----------------------------------------------------------------------------
 grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::HolderT<double> *self, const bool *a2)
 {
-  int64_t v2; // xmm0_8
-
-  v2 = 0;
-  if ( *a2 )
-    v2 = 0x3FF0000000000000LL;
-  *(uint64_t *)((char *)self + 4) = v2;
+  self->HolderT<double>::From(*a2);
   return self;
 }
 
@@ -52,10 +50,8 @@ grapher::HolderT<double> * grapher::HolderT_double_id_90764b::From(grapher::Hold
 // ----------------------------------------------------------------------------
 int grapher::HolderT_double_id_90764b::From(int a1, const char **a2)
 {
-  long double v2; // fst7
-
-  v2 = strtod(*a2, nullptr);
-  *(double *)(a1 + 4) = v2;
+  reinterpret_cast<grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::From(
+      *reinterpret_cast<const G4CowStringSlot *>(a2));
   return a1;
 }
 

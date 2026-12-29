@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "TU40_GrapherActorsBatch4_VehicleZone.h"
 
 
@@ -9883,7 +9884,7 @@ void * sub_C59D60(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::S
 // ----------------------------------------------------------------------------
 uint32_t * sub_C5A1B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<bool> *>(a1)->TCVar<bool>::~TCVar();
   return a1;
 }
 
@@ -9893,7 +9894,7 @@ uint32_t * sub_C5A1B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C5A1D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<bool> *>(a1)->TCVar<bool>::~TCVar();
   opDelete(a1);
 }
 
@@ -10178,14 +10179,7 @@ int (**sub_C5A610(uint32_t *a1))(int);
 // ----------------------------------------------------------------------------
 void sub_C5A670_eac5a670(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206CC00);
-  v1 = a1[1];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 1), v1 + 16);
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<G4Handle<Character>> *>(a1)->TCVar<G4Handle<Character>>::~TCVar();
   opDelete(a1);
 }
 

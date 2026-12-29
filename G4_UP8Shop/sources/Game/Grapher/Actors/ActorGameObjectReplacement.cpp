@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "Game/Grapher/Actors/ActorGameObjectReplacement.h"
 
 // ----------------------------------------------------------------------------
@@ -135,7 +136,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 uint32_t * sub_84B640_ov2(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<int> *>(a1)->TCVar<int>::~TCVar();
   return a1;
 }
 
@@ -145,7 +146,7 @@ uint32_t * sub_84B640_ov2(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_84B660_ov2(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<int> *>(a1)->TCVar<int>::~TCVar();
   opDelete(a1);
 }
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "Game/HUD/DrivingArrow.h"
 #include "Game/HUD/EndCallButton.h"
 #include "Game/HUD/AnalogStick.h"
@@ -8724,7 +8725,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 uint32_t * sub_835D90(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::Holder *>(a1)->Holder::~Holder();
   return a1;
 }
 
@@ -8833,9 +8834,7 @@ uint32_t * sub_835E80(uint32_t *a1)
 // ============================================================================
 void ( **sub_835EA0(uint32_t *a1))()
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C408);
-  g4_std::string::Destroy(a1 + 1);
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<std::string> *>(a1)->HolderT<std::string>::~HolderT();
   return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_205C3C8));
 }
 // ----------------------------------------------------------------------------
@@ -8844,7 +8843,7 @@ void ( **sub_835EA0(uint32_t *a1))()
 // ----------------------------------------------------------------------------
 uint32_t * sub_835EF0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<int> *>(a1)->HolderT<int>::~HolderT();
   return a1;
 }
 
@@ -8854,7 +8853,7 @@ uint32_t * sub_835EF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_835F10(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<float> *>(a1)->HolderT<float>::~HolderT();
   return a1;
 }
 
@@ -8864,7 +8863,7 @@ uint32_t * sub_835F10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_835F30(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<double> *>(a1)->HolderT<double>::~HolderT();
   return a1;
 }
 
@@ -8874,7 +8873,7 @@ uint32_t * sub_835F30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_835F50(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<bool> *>(a1)->HolderT<bool>::~HolderT();
   return a1;
 }
 
@@ -8884,7 +8883,7 @@ uint32_t * sub_835F50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_835F70(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<bool> *>(a1)->HolderT<bool>::~HolderT();
   opDelete(a1);
 }
 
@@ -8894,7 +8893,7 @@ void sub_835F70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_835FA0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<double> *>(a1)->HolderT<double>::~HolderT();
   opDelete(a1);
 }
 
@@ -8904,7 +8903,7 @@ void sub_835FA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_835FD0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<float> *>(a1)->HolderT<float>::~HolderT();
   opDelete(a1);
 }
 
@@ -8914,7 +8913,7 @@ void sub_835FD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_836000(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<int> *>(a1)->HolderT<int>::~HolderT();
   opDelete(a1);
 }
 
@@ -8964,7 +8963,7 @@ void sub_8360C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8360F0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::Holder *>(a1)->Holder::~Holder();
   opDelete(a1);
 }
 
@@ -9019,12 +9018,8 @@ int (**sub_8361B0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 grapher::HolderT<float> * sub_836230(int a1)
 {
-  grapher::HolderT<float> *v1;
-
-  v1 = (grapher::HolderT<float> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 55);
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From(v1, (const float *)(a1 + 4));
-  return v1;
+  return static_cast<grapher::HolderT<float> *>(
+      reinterpret_cast<const grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -9033,11 +9028,9 @@ grapher::HolderT<float> * sub_836230(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8362A0(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From((grapher::HolderT<float> *)v3, (const float *)(a1 + 4));
-  *a2 = v3[1];
+  float out = 0.0f;
+  reinterpret_cast<const grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9047,11 +9040,9 @@ uint32_t * sub_8362A0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8362F0(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From((grapher::HolderT<float> *)v3, (const int *)(a1 + 4));
-  *a2 = v3[1];
+  float out = 0.0f;
+  reinterpret_cast<const grapher::HolderT<int> *>(static_cast<uintptr_t>(a1))->HolderT<int>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9061,11 +9052,9 @@ uint32_t * sub_8362F0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_836340(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From((grapher::HolderT<float> *)v3, (const double *)(a1 + 4));
-  *a2 = v3[1];
+  float out = 0.0f;
+  reinterpret_cast<const grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9075,11 +9064,9 @@ uint32_t * sub_836340(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_836390(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From((grapher::HolderT<float> *)v3, (const bool *)(a1 + 4));
-  *a2 = v3[1];
+  float out = 0.0f;
+  reinterpret_cast<const grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9089,11 +9076,9 @@ uint32_t * sub_836390(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8363E0(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From((int)(uintptr_t)v3, (const char **)(uintptr_t)(a1 + 4));
-  *a2 = v3[1];
+  float out = 0.0f;
+  reinterpret_cast<const grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1))->HolderT<std::string>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9103,13 +9088,8 @@ uint32_t * sub_8363E0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_836430(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 55);
-  *v1 = (uint32_t)(uintptr_t)(&off_205C408);
-  v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-  grapher::HolderT_string_e830be::From(v1, a1 + 4);
-  return v1;
+  return reinterpret_cast<uint32_t *>(
+      reinterpret_cast<const grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1))->HolderT<std::string>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -9118,20 +9098,9 @@ uint32_t * sub_836430(int a1)
 // ----------------------------------------------------------------------------
 uint8_t * sub_8364A0(int a1, uint8_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef char _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From((grapher::HolderT<bool> *)&v3, (const float *)(a1 + 4));
-  *a2 = v4;
+  bool out = false;
+  reinterpret_cast<const grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::To(out);
+  *a2 = out ? 1u : 0u;
   return a2;
 }
 
@@ -9141,20 +9110,9 @@ uint8_t * sub_8364A0(int a1, uint8_t *a2)
 // ----------------------------------------------------------------------------
 uint8_t * sub_8364F0(int a1, uint8_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef char _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From((grapher::HolderT<bool> *)&v3, (const int *)(a1 + 4));
-  *a2 = v4;
+  bool out = false;
+  reinterpret_cast<const grapher::HolderT<int> *>(static_cast<uintptr_t>(a1))->HolderT<int>::To(out);
+  *a2 = out ? 1u : 0u;
   return a2;
 }
 
@@ -9164,20 +9122,9 @@ uint8_t * sub_8364F0(int a1, uint8_t *a2)
 // ----------------------------------------------------------------------------
 uint8_t * sub_836540(int a1, uint8_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef char _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From((grapher::HolderT<bool> *)&v3, (const double *)(a1 + 4));
-  *a2 = v4;
+  bool out = false;
+  reinterpret_cast<const grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::To(out);
+  *a2 = out ? 1u : 0u;
   return a2;
 }
 
@@ -9187,12 +9134,8 @@ uint8_t * sub_836540(int a1, uint8_t *a2)
 // ----------------------------------------------------------------------------
 grapher::HolderT<bool> * sub_836590(int a1)
 {
-  grapher::HolderT<bool> *v1;
-
-  v1 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 55);
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From(v1, (const bool *)(a1 + 4));
-  return v1;
+  return static_cast<grapher::HolderT<bool> *>(
+      reinterpret_cast<const grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -9201,20 +9144,9 @@ grapher::HolderT<bool> * sub_836590(int a1)
 // ----------------------------------------------------------------------------
 uint8_t * sub_836600(int a1, uint8_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef char _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From((grapher::HolderT<bool> *)&v3, (const bool *)(a1 + 4));
-  *a2 = v4;
+  bool out = false;
+  reinterpret_cast<const grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::To(out);
+  *a2 = out ? 1u : 0u;
   return a2;
 }
 
@@ -9224,20 +9156,9 @@ uint8_t * sub_836600(int a1, uint8_t *a2)
 // ----------------------------------------------------------------------------
 uint8_t * sub_836650(int a1, uint8_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef char _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C448);
-  grapher::HolderT_bool_id_87484c::From((int)(uintptr_t)&v3, (uint32_t *)(uintptr_t)(a1 + 4));
-  *a2 = v4;
+  bool out = false;
+  reinterpret_cast<const grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1))->HolderT<std::string>::To(out);
+  *a2 = out ? 1u : 0u;
   return a2;
 }
 
@@ -9247,20 +9168,9 @@ uint8_t * sub_836650(int a1, uint8_t *a2)
 // ----------------------------------------------------------------------------
 uint64_t * sub_8366A0(int a1, uint64_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef int64_t _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From((grapher::HolderT<double> *)&v3, (const float *)(a1 + 4));
-  *a2 = v4;
+  double out = 0.0;
+  reinterpret_cast<const grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9270,20 +9180,9 @@ uint64_t * sub_8366A0(int a1, uint64_t *a2)
 // ----------------------------------------------------------------------------
 uint64_t * sub_8366F0(int a1, uint64_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef int64_t _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From((grapher::HolderT<double> *)&v3, (const int *)(a1 + 4));
-  *a2 = v4;
+  double out = 0.0;
+  reinterpret_cast<const grapher::HolderT<int> *>(static_cast<uintptr_t>(a1))->HolderT<int>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9293,12 +9192,8 @@ uint64_t * sub_8366F0(int a1, uint64_t *a2)
 // ----------------------------------------------------------------------------
 grapher::HolderT<double> * sub_836740(int a1)
 {
-  grapher::HolderT<double> *v1;
-
-  v1 = (grapher::HolderT<double> *)gll_operator_new(0xCu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 55);
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From(v1, (const double *)(a1 + 4));
-  return v1;
+  return static_cast<grapher::HolderT<double> *>(
+      reinterpret_cast<const grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -9307,20 +9202,9 @@ grapher::HolderT<double> * sub_836740(int a1)
 // ----------------------------------------------------------------------------
 uint64_t * sub_8367B0(int a1, uint64_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef int64_t _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From((grapher::HolderT<double> *)&v3, (const double *)(a1 + 4));
-  *a2 = v4;
+  double out = 0.0;
+  reinterpret_cast<const grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9330,20 +9214,9 @@ uint64_t * sub_8367B0(int a1, uint64_t *a2)
 // ----------------------------------------------------------------------------
 uint64_t * sub_836800(int a1, uint64_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef int64_t _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From((grapher::HolderT<double> *)&v3, (const bool *)(a1 + 4));
-  *a2 = v4;
+  double out = 0.0;
+  reinterpret_cast<const grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9353,20 +9226,9 @@ uint64_t * sub_836800(int a1, uint64_t *a2)
 // ----------------------------------------------------------------------------
 uint64_t * sub_836850(int a1, uint64_t *a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef int64_t _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From((int)(uintptr_t)&v3, (const char **)(uintptr_t)(a1 + 4));
-  *a2 = v4;
+  double out = 0.0;
+  reinterpret_cast<const grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1))->HolderT<std::string>::To(out);
+  std::memcpy(a2, &out, sizeof(out));
   return a2;
 }
 
@@ -9376,11 +9238,9 @@ uint64_t * sub_836850(int a1, uint64_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8368A0(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From((grapher::HolderT<int> *)v3, (const float *)(a1 + 4));
-  *a2 = v3[1];
+  int out = 0;
+  reinterpret_cast<const grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::To(out);
+  *a2 = static_cast<uint32_t>(out);
   return a2;
 }
 
@@ -9390,12 +9250,8 @@ uint32_t * sub_8368A0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 grapher::HolderT<int> * sub_8368F0(int a1)
 {
-  grapher::HolderT<int> *v1;
-
-  v1 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 55);
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From(v1, (const int *)(a1 + 4));
-  return v1;
+  return static_cast<grapher::HolderT<int> *>(
+      reinterpret_cast<const grapher::HolderT<int> *>(static_cast<uintptr_t>(a1))->HolderT<int>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -9404,11 +9260,9 @@ grapher::HolderT<int> * sub_8368F0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_836960(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From((grapher::HolderT<int> *)v3, (const int *)(a1 + 4));
-  *a2 = v3[1];
+  int out = 0;
+  reinterpret_cast<const grapher::HolderT<int> *>(static_cast<uintptr_t>(a1))->HolderT<int>::To(out);
+  *a2 = static_cast<uint32_t>(out);
   return a2;
 }
 
@@ -9418,11 +9272,9 @@ uint32_t * sub_836960(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8369B0(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From((grapher::HolderT<int> *)v3, (const double *)(a1 + 4));
-  *a2 = v3[1];
+  int out = 0;
+  reinterpret_cast<const grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::To(out);
+  *a2 = static_cast<uint32_t>(out);
   return a2;
 }
 
@@ -9432,11 +9284,9 @@ uint32_t * sub_8369B0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_836A00(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From((grapher::HolderT<int> *)v3, (const bool *)(a1 + 4));
-  *a2 = v3[1];
+  int out = 0;
+  reinterpret_cast<const grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::To(out);
+  *a2 = static_cast<uint32_t>(out);
   return a2;
 }
 
@@ -9446,11 +9296,9 @@ uint32_t * sub_836A00(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_836A50(int a1, uint32_t *a2)
 {
-  uint32_t v3[5];
-
-  v3[0] = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From((int)(uintptr_t)v3, (const char **)(uintptr_t)(a1 + 4));
-  *a2 = v3[1];
+  int out = 0;
+  reinterpret_cast<const grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1))->HolderT<std::string>::To(out);
+  *a2 = static_cast<uint32_t>(out);
   return a2;
 }
 
@@ -9491,9 +9339,7 @@ void sub_836B20(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_836B60(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205C408);
-  g4_std::string::Destroy(a1 + 4);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205C3C8);
+  reinterpret_cast<grapher::HolderT<std::string> *>(a1)->HolderT<std::string>::~HolderT();
   opDelete(a1);
 }
 
@@ -9503,23 +9349,9 @@ void sub_836B60(char *a1)
 // ----------------------------------------------------------------------------
 int sub_836BB0(int a1, int a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef uint32_t _g4_t_v4[3];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-
-  v4[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  grapher::HolderT_string_e830be::From(&v3, a1 + 4);
-  g4_std::string::assign_str(a2, v4);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+  reinterpret_cast<const grapher::HolderT<std::string> *>(static_cast<uintptr_t>(a1))->HolderT<std::string>::To(
+      *reinterpret_cast<G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9528,23 +9360,9 @@ int sub_836BB0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_836C30(int a1, int a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef uint32_t _g4_t_v4[3];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-
-  v4[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  grapher::HolderT_string_e830be::From((grapher::HolderT<std::string> *)&v3, (const int *)(a1 + 4));
-  g4_std::string::assign_str(a2, v4);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+  reinterpret_cast<const grapher::HolderT<int> *>(static_cast<uintptr_t>(a1))->HolderT<int>::To(
+      *reinterpret_cast<G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9553,23 +9371,9 @@ int sub_836C30(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_836CB0(int a1, int a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef uint32_t _g4_t_v4[3];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-
-  v4[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  grapher::HolderT_string_e830be::From((grapher::HolderT<std::string> *)&v3, (const bool *)(a1 + 4));
-  g4_std::string::assign_str(a2, v4);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+  reinterpret_cast<const grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::To(
+      *reinterpret_cast<G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9578,23 +9382,9 @@ int sub_836CB0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_836D30(int a1, int a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef uint32_t _g4_t_v4[3];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-
-  v4[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  grapher::HolderT_string_e830be::From((grapher::HolderT<std::string> *)&v3, (const double *)(a1 + 4));
-  g4_std::string::assign_str(a2, v4);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+  reinterpret_cast<const grapher::HolderT<double> *>(static_cast<uintptr_t>(a1))->HolderT<double>::To(
+      *reinterpret_cast<G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9603,23 +9393,9 @@ int sub_836D30(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_836DB0(int a1, int a2)
 {
-  typedef int (**_g4_t_v3)(int, int);
-  typedef uint32_t _g4_t_v4[3];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-
-  v4[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  grapher::HolderT_string_e830be::From((grapher::HolderT<std::string> *)&v3, (const float *)(a1 + 4));
-  g4_std::string::assign_str(a2, v4);
-  v3 = (int (**)(int, int))(uintptr_t)(&off_205C408);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+  reinterpret_cast<const grapher::HolderT<float> *>(static_cast<uintptr_t>(a1))->HolderT<float>::To(
+      *reinterpret_cast<G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

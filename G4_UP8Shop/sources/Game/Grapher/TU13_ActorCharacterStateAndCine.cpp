@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "TU13_ActorCharacterStateAndCine.h"
 extern "C" void g4r_838fd0(void);
 extern "C" void g4r_839f50(void);
@@ -7040,7 +7041,7 @@ int sub_84B2E0_ea84b2e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 uint32_t * sub_84B620(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::ICVar *>(a1)->grapher::ActorContext::ICVar::~ICVar();
   return a1;
 }
 
@@ -7050,7 +7051,7 @@ uint32_t * sub_84B620(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_84B640_ea84b640(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<int> *>(a1)->TCVar<int>::~TCVar();
   return a1;
 }
 
@@ -7060,7 +7061,7 @@ uint32_t * sub_84B640_ea84b640(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_84B660_ea84b660(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<int> *>(a1)->TCVar<int>::~TCVar();
   opDelete(a1);
 }
 
@@ -7070,7 +7071,7 @@ void sub_84B660_ea84b660(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_84B690(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::ICVar *>(a1)->grapher::ActorContext::ICVar::~ICVar();
   opDelete(a1);
 }
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "TU14_GrapherActorsBatch2.h"
 extern "C" void g4r_84dd50(void);
 extern "C" void g4r_85a6e0(void);
@@ -5094,7 +5095,7 @@ int sub_85A410(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_85A430_ea85a430(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<unsigned int> *>(a1)->TCVar<unsigned int>::~TCVar();
   return a1;
 }
 
@@ -5104,7 +5105,7 @@ uint32_t * sub_85A430_ea85a430(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_85A450_ea85a450(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205CD00);
+  reinterpret_cast<grapher::ActorContext::TCVar<unsigned int> *>(a1)->TCVar<unsigned int>::~TCVar();
   opDelete(a1);
 }
 
@@ -5318,20 +5319,9 @@ int sub_85A790(int a1)
 // ----------------------------------------------------------------------------
 int sub_85A830(int a1, int a2)
 {
-  uint8_t (*v2)(int);
-  int v3;
-  int v4;
-
-  v2 = *(uint8_t (**)(int))(a1 + 4);
-  if ( v2 != nullptr && v2(a2) != 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 8);
-    v4 = opNew(0xCu);
-    if ( v4 != -8 )
-      *(uint32_t *)(v4 + 8) = a2;
-    sub_1901920(v4, v3);
-  }
-  return 1;
+  return reinterpret_cast<ActorGameBase::GetObjectsFunctor *>(static_cast<uintptr_t>(a1))
+             ->ActorGameBase::GetObjectsFunctor::operator()(
+                 reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), nullptr) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5414,7 +5404,9 @@ int (**sub_85A8D0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_85AA00(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_85aa00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  return reinterpret_cast<ActorGameBase::GetObjectsFactionFunctor *>(a1)
+             ->ActorGameBase::GetObjectsFactionFunctor::operator()(
+                 reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), nullptr) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------

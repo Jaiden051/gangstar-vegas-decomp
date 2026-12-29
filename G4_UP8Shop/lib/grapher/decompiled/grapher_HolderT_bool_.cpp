@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_HolderT_bool_.h"
 
 // ----------------------------------------------------------------------------
@@ -7,7 +8,7 @@
 // ----------------------------------------------------------------------------
 grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<bool> *self, const int *a2)
 {
-  *((uint8_t *)self + 4) = *a2 != 0;
+  self->HolderT<bool>::From(*a2);
   return self;
 }
 
@@ -17,7 +18,7 @@ grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<
 // ----------------------------------------------------------------------------
 grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<bool> *self, const float *a2)
 {
-  *((uint8_t *)self + 4) = *a2 != 0.0;
+  self->HolderT<bool>::From(*a2);
   return self;
 }
 
@@ -27,7 +28,9 @@ grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<
 // ----------------------------------------------------------------------------
 grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<bool> *self, const double *a2)
 {
-  *((uint8_t *)self + 4) = *a2 != 0.0;
+  double v;
+  std::memcpy(&v, a2, sizeof(v));
+  self->HolderT<bool>::From(v);
   return self;
 }
 
@@ -37,7 +40,7 @@ grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<
 // ----------------------------------------------------------------------------
 grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<bool> *self, const bool *a2)
 {
-  *((uint8_t *)self + 4) = *a2;
+  self->HolderT<bool>::From(*a2);
   return self;
 }
 
@@ -47,12 +50,8 @@ grapher::HolderT<bool> * grapher::HolderT_bool_id_87484c::From(grapher::HolderT<
 // ----------------------------------------------------------------------------
 int grapher::HolderT_bool_id_87484c::From(int a1, uint32_t *a2)
 {
-  bool v2; // di
-
-  v2 = false;
-  if ( *(uint32_t *)(*a2 - 12) != 0 && g4_std::string::compare((int)(uintptr_t)(a2), (char *)&a0[2]) != 0 )
-    v2 = g4_std::string::compare((int)(uintptr_t)(a2), "false") != 0;
-  *(uint8_t *)(a1 + 4) = v2;
+  reinterpret_cast<grapher::HolderT<bool> *>(static_cast<uintptr_t>(a1))->HolderT<bool>::From(
+      *reinterpret_cast<const G4CowStringSlot *>(a2));
   return a1;
 }
 
