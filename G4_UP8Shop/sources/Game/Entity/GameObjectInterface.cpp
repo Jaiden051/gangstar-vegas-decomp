@@ -22,11 +22,10 @@ void GameObjectInterface::VerifyLayout()
 
 void Transformation::VerifyLayout()
 {
-    static_assert(sizeof(Transformation) == 0x5c, "Transformation size mismatch");
+    static_assert(sizeof(Transformation) == 0x58, "Transformation size mismatch");
     static_assert(alignof(Transformation) == 4, "Transformation align mismatch");
     static_assert(offsetof(Transformation, m_position) == 0x3c, "Transformation::m_position offset mismatch");
     static_assert(offsetof(Transformation, m_rotation) == 0x48, "Transformation::m_rotation offset mismatch");
-    static_assert(offsetof(Transformation, m_name) == 0x58, "Transformation::m_name offset mismatch");
 }
 
 // ============================================================================
@@ -133,22 +132,19 @@ int32_t GameObjectInterface::GetScriptLOD() const
 // Transformation
 // ============================================================================
 
-// Binary VA: 0x7361d0
 Transformation::Transformation(const char *className)
     : GameObjectInterface(className)
     , m_position{ 0.0f, 0.0f, 0.0f }
     , m_rotation{ 0.0f, 0.0f, 0.0f, 0.0f }
-    , m_name{ reinterpret_cast<char *>(&dword_213B814) }
 {
 }
 
-// Binary VA: 0x71d850
+// Binary VA: 0x716cc0
 void Transformation::DeclareProperties()
 {
     const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
     char allocTag0 = 0;
     char allocTag1 = 0;
-    char allocTag2 = 0;
 
     // Property 1: "position" (Vector3f at offset 60)
     uint32_t *posDesc = reinterpret_cast<uint32_t *>(opNew(0x18u));
@@ -180,31 +176,6 @@ void Transformation::DeclareProperties()
     rotDesc[6] = 0x3F800000u; // 1.0f
     rotDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059F48)); // G4_PTR32
     sub_A7A910(selfAddr, const_cast<char *>("rotation"), rotDesc);
-
-    // Property 3: "name" (std::string at offset 88)
-    G4CowStringSlot emptySrc = { reinterpret_cast<char *>(&dword_213B814) };
-    G4CowStringSlot defaultCopy = { nullptr };
-    G4CowStringSlot tmpCopy = { nullptr };
-    g4_std::string::construct_copy(&defaultCopy, &emptySrc);
-
-    uint32_t *nameDesc = reinterpret_cast<uint32_t *>(opNew(0x14u));
-    g4_std::string::construct_copy(&tmpCopy, &defaultCopy);
-    nameDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
-    const char *nameLabel = m_alwaysNeedSymbols ? "name" : "NonEmptyString";
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(nameDesc + 2)), // G4_PTR32
-        const_cast<char *>(nameLabel),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag2))); // G4_PTR32
-    nameDesc[1] = static_cast<uint32_t>(offsetof(Transformation, m_name));
-    nameDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488)); // G4_PTR32
-    g4_std::string::construct_copy(nameDesc + 3, &tmpCopy);
-    g4_std::string::Destroy(&tmpCopy);
-    nameDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8)); // G4_PTR32
-    g4_std::string::construct_copy(nameDesc + 4, &defaultCopy);
-    sub_A7A910(selfAddr, const_cast<char *>("name"), nameDesc);
-
-    g4_std::string::Destroy(&defaultCopy);
-    g4_std::string::Destroy(&emptySrc);
 }
 
 // Binary VA: 0x714b70
@@ -212,16 +183,13 @@ void Transformation::PostLoadProperties()
 {
 }
 
-// Binary VA: 0x71c560 (D1) / 0x71c6e0 (D0), thunks -12: 0x71c550 / 0x71c6d0
-Transformation::~Transformation()
-{
-    g4_std::string::Destroy(&m_name);
-}
+// Binary VA: 0x71c370 (D1) / 0x7184b0 (D0), thunks -12: 0x71c360 / 0x7184a0
+Transformation::~Transformation() = default;
 
-// Binary VA: 0x7741c0
+// Binary VA: 0x774150
 const void *Transformation::GetRttiStatic()
 {
-    return &dword_20D61B8;
+    return &dword_20D61F4;
 }
 
 const void *Transformation::GetRtti() const
@@ -237,12 +205,6 @@ void Transformation::Update(int32_t /*dt*/)
 // Binary VA: 0x774180
 void Transformation::DBG_Draw()
 {
-}
-
-// Binary VA: 0x7741e0
-const char *Transformation::GetName() const
-{
-    return m_name.data;
 }
 
 // Binary VA: 0x774190

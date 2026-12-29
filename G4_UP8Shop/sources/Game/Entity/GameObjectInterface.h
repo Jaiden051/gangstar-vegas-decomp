@@ -77,18 +77,19 @@ public:
 };
 
 // Concrete spatial transform entity (original: Transformation.cpp / TU09,
-// vtables off_2059728 [+0, 15 slots] / off_205976C [+12, 2 slots], sizeof == 0x5c).
+// vtables off_20594E8 [+0, 15 slots] / off_205952C [+12, 2 slots],
+// RTTI dword_20D61F4 [parent: GameObjectInterface dword_20D61E8], sizeof == 0x58).
 class Transformation : public GameObjectInterface {
 public:
-    explicit Transformation(const char *className);      // 0x7361d0
+    explicit Transformation(const char *className);
 
-    void DeclareProperties() override;                   // +0x00 (0x71d850)
-    void PostLoadProperties() override;                  // +0x04 (0x714b70)
-    ~Transformation() override;                          // +0x08 D1 (0x71c560), +0x0c D0 (0x71c6e0), thunks -12 (0x71c550/0x71c6d0)
-    const void *GetRtti() const override;                // +0x10 (0x7741c0)
-    void Update(int32_t dt) override;                    // +0x18 (0x774170)
-    void DBG_Draw() override;                            // +0x1c (0x774180)
-    const char *GetName() const override;                // +0x2c (0x7741e0)
+    void DeclareProperties() override;                   // +0x00 (0x716cc0: position, rotation)
+    void PostLoadProperties() override;                  // +0x04 (0x714b70, nop)
+    ~Transformation() override;                          // +0x08 D1 (0x71c370), +0x0c D0 (0x7184b0), thunks -12 (0x71c360/0x7184a0)
+    const void *GetRtti() const override;                // +0x10 (0x774150 -> &dword_20D61F4)
+    void Update(int32_t dt) override;                    // +0x18 (0x774170, nop)
+    void DBG_Draw() override;                            // +0x1c (0x774180, nop)
+    // +0x2c inherits GameObjectInterface::GetName() const (0x5e6150)
     G4Vec3f GetPosition() const override;                // +0x34 (0x774190, sret)
     const G4Quatf &GetRotation() const override;         // +0x38 (0x7741b0)
 
@@ -97,7 +98,6 @@ public:
     static const void *GetRttiStatic();
     static void VerifyLayout();
 
-    G4Vec3f         m_position;                          // +0x3c..+0x47
-    G4Quatf         m_rotation;                          // +0x48..+0x57
-    G4CowStringSlot m_name;                              // +0x58..+0x5b (v1.8.2f)
+    G4Vec3f m_position;                                  // +0x3c..+0x47
+    G4Quatf m_rotation;                                  // +0x48..+0x57
 };
