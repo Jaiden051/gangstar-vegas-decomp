@@ -9,6 +9,7 @@
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchIoLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
+#include "Game/Rendering/Wave30SceneAndStreaming.h"
 #include "GlitchStreamingLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "VoxLegacyDecls.h"
@@ -14964,16 +14965,7 @@ int sub_874980(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_874990(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205FE70);
-  *((uint32_t *)a1 + 72) = (uint32_t)(uintptr_t)(&off_205FFA4);
-  *((uint32_t *)a1 + 73) = ((uint32_t)(uintptr_t)&off_205FFC4);
-  g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((glitch::scene::ISceneNode::Self *)((char *)a1 + 284));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205FCB0);
-  *((uint32_t *)a1 + 73) = ((uint32_t)(uintptr_t)&off_205FE04);
-  *((uint32_t *)a1 + 72) = (uint32_t)(uintptr_t)(&off_205FDE4);
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 72) = ((uint32_t)(uintptr_t)&off_205FAEC);
-  *((uint32_t *)a1 + 73) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CGameNamedEmptySceneNode *>(a1)->CGameNamedEmptySceneNode::~CGameNamedEmptySceneNode();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -15983,7 +15975,8 @@ int sub_875D90(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_875DA0(glitch::scene::ISceneNode::Self *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_875da0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameNamedEmptySceneNode *>(a1)->CGameNamedEmptySceneNode::~CGameNamedEmptySceneNode();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -19425,127 +19418,7 @@ int sub_87D3D0(glitch::scene::CSceneManager::Self *a1)
 // ============================================================================
 int (**sub_87D3E0(glitch::scene::CSceneManager::Self *a1))(int)
 {
-  glitch::video::CMaterialRenderer::Self *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  bool v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  glitch::scene::CSceneManager::Self *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-
-  v1 = *((glitch::video::CMaterialRenderer::Self **)a1 + 135);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205F030);
-  *((uint32_t *)a1 + 136) = ((uint32_t)(uintptr_t)&off_205F0BC);
-  *((uint32_t *)a1 + 137) = ((uint32_t)(uintptr_t)&off_205F0DC);
-  if ( v1 != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterialRenderer::Destroy(v1);
-    gll_operator_delete_arr((int)(uintptr_t)(v1));
-  }
-  sub_5ED4F0((glitch::video::CMaterial::Self **)a1 + 134);
-  v2 = *((uint32_t **)a1 + 132);
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  v3 = *((uint32_t **)a1 + 131);
-  if ( v3 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v3 + *(uint32_t *)(*v3 - 16)));
-  v4 = *((uint32_t **)a1 + 130);
-  if ( v4 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 16)));
-  v5 = *((uint32_t **)a1 + 129);
-  if ( v5 != nullptr )
-  {
-    v6 = v5[1]-- == 1;
-    if ( v6 )
-    {
-      G4_VCALL<void>(v5, 8);
-      v6 = v5[2]-- == 1;
-      if ( v6 )
-        G4_VCALL<void>(v5, 12);
-    }
-  }
-  v7 = *((uint32_t **)a1 + 127);
-  if ( v7 != nullptr )
-  {
-    v6 = v7[1]-- == 1;
-    if ( v6 )
-    {
-      G4_VCALL<void>(v7, 8);
-      v6 = v7[2]-- == 1;
-      if ( v6 )
-        G4_VCALL<void>(v7, 12);
-    }
-  }
-  v8 = *((uint32_t **)a1 + 125);
-  if ( v8 != nullptr )
-  {
-    v6 = v8[1]-- == 1;
-    if ( v6 )
-    {
-      G4_VCALL<void>(v8, 8);
-      v6 = v8[2]-- == 1;
-      if ( v6 )
-        G4_VCALL<void>(v8, 12);
-    }
-  }
-  v9 = *((uint32_t **)a1 + 123);
-  if ( v9 != nullptr )
-  {
-    v6 = v9[1]-- == 1;
-    if ( v6 )
-    {
-      G4_VCALL<void>(v9, 8);
-      v6 = v9[2]-- == 1;
-      if ( v6 )
-        G4_VCALL<void>(v9, 12);
-    }
-  }
-  v10 = *((uint32_t **)a1 + 121);
-  if ( v10 != nullptr )
-  {
-    v6 = v10[1]-- == 1;
-    if ( v6 )
-    {
-      G4_VCALL<void>(v10, 8);
-      v6 = v10[2]-- == 1;
-      if ( v6 )
-        G4_VCALL<void>(v10, 12);
-    }
-  }
-  if ( *((uint32_t *)a1 + 117) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 117));
-  v11 = (glitch::scene::CSceneManager::Self *)((char *)a1 + 468);
-  do
-  {
-    if ( *((uint32_t *)v11 - 3) != 0 )
-      gll_operator_delete_arr(*((uint32_t *)v11 - 3));
-    v11 = (glitch::scene::CSceneManager::Self *)((char *)v11 - 12);
-  }
-  while ( (glitch::scene::CSceneManager::Self *)((char *)a1 + 408) != v11 );
-  if ( *((uint32_t *)a1 + 99) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 99));
-  if ( *((uint32_t *)a1 + 96) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 96));
-  if ( *((uint32_t *)a1 + 93) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 93));
-  if ( *((uint32_t *)a1 + 90) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 90));
-  v12 = *((uint32_t **)a1 + 89);
-  if ( v12 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v12 + *(uint32_t *)(*v12 - 16)));
-  sub_5EDFE0((uint32_t **)a1 + 88);
-  v13 = *((uint32_t **)a1 + 87);
-  if ( v13 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v13 + *(uint32_t *)(*v13 - 16)));
-  glitch::scene::CSceneManager::Destroy(a1);
-  *((uint32_t *)a1 + 136) = ((uint32_t)(uintptr_t)&off_205EEEC);
-  *((uint32_t *)a1 + 137) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CGameSceneManagerMain *>(a1)->CGameSceneManagerMain::~CGameSceneManagerMain();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -19572,8 +19445,8 @@ int sub_87D6F0(glitch::scene::CSceneManager::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_87D700(glitch::scene::CSceneManager::Self *a1)
 {
-  sub_87D3E0(a1);
-  opDelete(a1);
+  reinterpret_cast<CGameSceneManagerMain *>(a1)->CGameSceneManagerMain::~CGameSceneManagerMain();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -19780,161 +19653,7 @@ int sub_87FE20(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_87FE30(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  uint32_t *v1;
-  int *v2;
-  int *v3;
-  int *v4;
-  int *v5;
-  int *v6;
-  int *v7;
-  int *v8;
-  int *v9;
-  int v10;
-  uint32_t *v11;
-  int v12;
-  uint32_t *v13;
-  glitch::video::CMaterial::Self *v14;
-  glitch::video::CMaterial::Self *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  typedef uint32_t *_g4_t_v19;
-  typedef glitch::video::CMaterial::Self *_g4_t_v20;
-  typedef glitch::video::CMaterial::Self *_g4_t_v21;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061810);
-  *((uint32_t *)a1 + 110) = (uint32_t)(uintptr_t)(&off_2061954);
-  *((uint32_t *)a1 + 111) = ((uint32_t)(uintptr_t)&off_2061974);
-  glitch::scene::ISceneNode::removeChild(a1, (char *)a1 + 392);
-  sub_866F00(&v19, nullptr);
-  v1 = *((uint32_t **)a1 + 98);
-  *((uint32_t *)a1 + 98) = (uint32_t)(uintptr_t)(v19);
-  v19 = v1;
-  sub_5EDFE0(&v19);
-  v2 = *((int **)a1 + 67);
-  if ( v2 != nullptr )
-  {
-    if ( *v2 != 0 )
-      sub_4EB870(*v2);
-    opDelete(v2);
-  }
-  v3 = *((int **)a1 + 68);
-  *((uint32_t *)a1 + 67) = 0;
-  if ( v3 != nullptr )
-  {
-    if ( *v3 != 0 )
-      sub_4EB870(*v3);
-    opDelete(v3);
-  }
-  v4 = *((int **)a1 + 69);
-  *((uint32_t *)a1 + 68) = 0;
-  if ( v4 != nullptr )
-  {
-    if ( *v4 != 0 )
-      sub_4EB870(*v4);
-    opDelete(v4);
-  }
-  v5 = *((int **)a1 + 70);
-  *((uint32_t *)a1 + 69) = 0;
-  if ( v5 != nullptr )
-  {
-    if ( *v5 != 0 )
-      sub_4EB870(*v5);
-    opDelete(v5);
-  }
-  v6 = *((int **)a1 + 71);
-  *((uint32_t *)a1 + 70) = 0;
-  if ( v6 != nullptr )
-  {
-    if ( *v6 != 0 )
-      sub_4EB870(*v6);
-    opDelete(v6);
-  }
-  v7 = *((int **)a1 + 72);
-  *((uint32_t *)a1 + 71) = 0;
-  if ( v7 != nullptr )
-  {
-    if ( *v7 != 0 )
-      sub_4EB870(*v7);
-    opDelete(v7);
-  }
-  v8 = *((int **)a1 + 73);
-  *((uint32_t *)a1 + 72) = 0;
-  if ( v8 != nullptr )
-  {
-    if ( *v8 != 0 )
-      sub_4EB870(*v8);
-    opDelete(v8);
-  }
-  v9 = *((int **)a1 + 74);
-  *((uint32_t *)a1 + 73) = 0;
-  if ( v9 != nullptr )
-  {
-    if ( *v9 != 0 )
-      sub_4EB870(*v9);
-    opDelete(v9);
-  }
-  v10 = *((uint32_t *)a1 + 65);
-  *((uint32_t *)a1 + 74) = 0;
-  if ( v10 != 0 )
-  {
-    G4_VCALL<void>(v10 + 4, 132);
-    v11 = *((uint32_t **)a1 + 65);
-    *((uint32_t *)a1 + 65) = 0;
-    if ( v11 != nullptr )
-      sub_5459C0((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 16)));
-  }
-  v12 = *((uint32_t *)a1 + 66);
-  if ( v12 != 0 )
-  {
-    G4_VCALL<void>(v12 + 4, 132);
-    v13 = *((uint32_t **)a1 + 66);
-    *((uint32_t *)a1 + 66) = 0;
-    if ( v13 != nullptr )
-      sub_5459C0((uint32_t *)((char *)v13 + *(uint32_t *)(*v13 - 16)));
-  }
-  *((uint32_t *)a1 + 92) = *((uint32_t *)a1 + 91);
-  *((uint32_t *)a1 + 106) = *((uint32_t *)a1 + 105);
-  v14 = *((glitch::video::CMaterial::Self **)a1 + 84);
-  *((uint32_t *)a1 + 84) = 0;
-  v20 = v14;
-  sub_5ED4F0(&v20);
-  v15 = *((glitch::video::CMaterial::Self **)a1 + 85);
-  *((uint32_t *)a1 + 85) = 0;
-  v21 = v15;
-  sub_5ED4F0(&v21);
-  if ( *((uint32_t *)a1 + 105) != 0 )
-    opDelete(*((void **)a1 + 105));
-  g4_std::string::Destroy((char *)a1 + 412);
-  sub_5EDFE0((uint32_t **)a1 + 98);
-  if ( *((uint32_t *)a1 + 94) != 0 )
-    opDelete(*((void **)a1 + 94));
-  if ( *((uint32_t *)a1 + 91) != 0 )
-    opDelete(*((void **)a1 + 91));
-  if ( *((uint32_t *)a1 + 88) != 0 )
-    opDelete(*((void **)a1 + 88));
-  sub_5ED4F0((glitch::video::CMaterial::Self **)a1 + 85);
-  sub_5ED4F0((glitch::video::CMaterial::Self **)a1 + 84);
-  if ( *((uint32_t *)a1 + 75) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 75));
-  v16 = *((uint32_t **)a1 + 66);
-  if ( v16 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v16 + *(uint32_t *)(*v16 - 16)));
-  v17 = *((uint32_t **)a1 + 65);
-  if ( v17 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v17 + *(uint32_t *)(*v17 - 16)));
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 110) = ((uint32_t)(uintptr_t)&off_206162C);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CSkySceneNode *>(a1)->CSkySceneNode::~CSkySceneNode();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -19961,8 +19680,8 @@ int sub_8801D0(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8801E0(glitch::scene::ISceneNode::Self *a1)
 {
-  sub_87FE30(a1);
-  opDelete(a1);
+  reinterpret_cast<CSkySceneNode *>(a1)->CSkySceneNode::~CSkySceneNode();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -34829,7 +34548,8 @@ uint32_t * sub_8AD5E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8AD600(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  using _G4T = glitch::scene::CSceneGraphTraversalBasedCuller<glitch::scene::SSceneGraphCuller, glitch::scene::SCameraContext>;
+  reinterpret_cast<_G4T *>(a1)->_G4T::~_G4T();
   return a1;
 }
 
@@ -35011,7 +34731,7 @@ int sub_8AD7C0(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8AD7E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::scene::ISegmentedMeshV2 *>(a1)->glitch::scene::ISegmentedMeshV2::~ISegmentedMeshV2();
   return a1;
 }
 
@@ -36209,7 +35929,7 @@ void nullsub_341()
 // ----------------------------------------------------------------------------
 uint32_t * sub_8AE660(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingRegistererItem *>(a1)->CStreamingRegistererItem::~CStreamingRegistererItem();
   return a1;
 }
 
@@ -36511,8 +36231,8 @@ void sub_8AEB50(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AEB80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<glitch::scene::ISegmentedMeshV2 *>(a1)->glitch::scene::ISegmentedMeshV2::~ISegmentedMeshV2();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -36531,8 +36251,9 @@ void sub_8AEBB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AEBE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  using _G4T = glitch::scene::CSceneGraphTraversalBasedCuller<glitch::scene::SSceneGraphCuller, glitch::scene::SCameraContext>;
+  reinterpret_cast<_G4T *>(a1)->_G4T::~_G4T();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -37502,18 +37223,8 @@ void sub_8AFD30(glf::debugger::Tweakable::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFD90(uint32_t *a1)
 {
-  int *v1;
-
-  v1 = (int *)a1[2];
-  *a1 = ((uint32_t)(uintptr_t)&off_2080388);
-  if ( v1 != nullptr )
-  {
-    if ( *v1 != 0 )
-      gll_operator_delete_arr(*v1);
-    opDelete(v1);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<CustomTexturePolicy *>(a1)->CustomTexturePolicy::~CustomTexturePolicy();
+  opDelete((void *)a1);
 }
 
 
@@ -37525,17 +37236,7 @@ void sub_8AFD90(uint32_t *a1)
 // ============================================================================
 int (**sub_8AFE00(uint32_t *a1))(int)
 {
-  int *v1;
-
-  v1 = (int *)a1[2];
-  *a1 = ((uint32_t)(uintptr_t)&off_2080388);
-  if ( v1 != nullptr )
-  {
-    if ( *v1 != 0 )
-      gll_operator_delete_arr(*v1);
-    opDelete(v1);
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CustomTexturePolicy *>(a1)->CustomTexturePolicy::~CustomTexturePolicy();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -37704,23 +37405,9 @@ void sub_8B0150(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8B0210(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  if ( byte_20D6CFC == 0 )
-  {
-    byte_20D6CFC = 1;
-    glf::SpinLock::Construct((glf::SpinLock::Self *)&unk_20D6D00);
-    dword_20D6D04 = 0;
-    dword_20D6D08 = 0;
-    dword_20D6D0C = 0;
-    dword_20D6D10 = 16;
-    dword_20D6D14 = 32;
-    dword_20D6D18 = 32;
-    dword_20D6D1C = 0;
-  }
-  glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
-  *a1 = dword_20D6D04;
-  dword_20D6D04 = (int)(uintptr_t)(a1);
-  return (int)(uintptr_t)(glf::SpinLock::Unlock((glf::SpinLock::Self *)&unk_20D6D00));
+  reinterpret_cast<CStreamingRegistererItem *>(a1)->CStreamingRegistererItem::~CStreamingRegistererItem();
+  CStreamingRegistererItem::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -39128,31 +38815,7 @@ int sub_8B2430(glitch::scene::CSceneManager::Self *a1)
 // ============================================================================
 int (**sub_8B2440(glitch::scene::CSceneManager::Self *a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  bool v3;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205F290);
-  *((uint32_t *)a1 + 87) = ((uint32_t)(uintptr_t)&off_205F33C);
-  v1 = *((uint32_t **)a1 + 85);
-  *((uint32_t *)a1 + 86) = ((uint32_t)(uintptr_t)&off_205F31C);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = *((uint32_t **)a1 + 84);
-  if ( v2 != nullptr )
-  {
-    v3 = v2[1]-- == 1;
-    if ( v3 )
-    {
-      G4_VCALL<void>(v2, 8);
-      v3 = v2[2]-- == 1;
-      if ( v3 )
-        G4_VCALL<void>(v2, 12);
-    }
-  }
-  glitch::scene::CSceneManager::Destroy(a1);
-  *((uint32_t *)a1 + 86) = ((uint32_t)(uintptr_t)&off_205F14C);
-  *((uint32_t *)a1 + 87) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CGameSceneManagerMini *>(a1)->CGameSceneManagerMini::~CGameSceneManagerMini();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -39179,7 +38842,8 @@ int sub_8B2520(glitch::scene::CSceneManager::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8B2530(glitch::scene::CSceneManager::Self *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_8b2530)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameSceneManagerMini *>(a1)->CGameSceneManagerMini::~CGameSceneManagerMini();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39188,21 +38852,8 @@ void sub_8B2530(glitch::scene::CSceneManager::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8B2600(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205EC48);
-  if ( *((uint32_t *)a1 + 22) != 0 )
-    opDelete(*((void **)a1 + 22));
-  if ( *((uint32_t *)a1 + 19) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 19));
-  if ( *((uint32_t *)a1 + 17) != 0 )
-    opDeleteArray(*((void **)a1 + 17));
-  if ( *((uint32_t *)a1 + 14) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 14));
-  if ( *((uint32_t *)a1 + 11) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 11));
-  if ( *((uint32_t *)a1 + 5) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 5));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<CCustomSceneCuller *>(a1)->CCustomSceneCuller::~CCustomSceneCuller();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39230,22 +38881,8 @@ uint32_t * sub_8B2690(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8B2700(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2062328);
-  v1 = (uint32_t *)a1[6];
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  *a1 = (uint32_t)(uintptr_t)(&off_2062268);
-  v2 = (uint32_t *)a1[2];
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  result = (uint32_t *)a1[1];
-  if ( result != nullptr )
-    return (uint32_t *)sub_5459C0((uint32_t *)((char *)result + *(uint32_t *)(*result - 12)));
-  return result;
+  reinterpret_cast<CGameStreamingFactory *>(a1)->CGameStreamingFactory::~CGameStreamingFactory();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -39254,17 +38891,8 @@ uint32_t * sub_8B2700(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8B2770(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2062268);
-  v1 = (uint32_t *)a1[2];
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = (uint32_t *)a1[1];
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 12)));
-  opDelete(a1);
+  reinterpret_cast<CGameStreamingFactoryBase *>(a1)->CGameStreamingFactoryBase::~CGameStreamingFactoryBase();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39273,17 +38901,9 @@ void sub_8B2770(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8B27D0(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2062268);
-  v1 = (uint32_t *)a1[2];
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = (uint32_t *)a1[1];
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 12)));
-  opDelete(a1);
+  using _G4T = glitch::streaming::CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>;
+  reinterpret_cast<_G4T *>(a1)->_G4T::~_G4T();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39292,17 +38912,8 @@ void sub_8B27D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8B2830(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2062268);
-  v1 = (uint32_t *)a1[2];
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  result = (uint32_t *)a1[1];
-  if ( result != nullptr )
-    return (uint32_t *)sub_5459C0((uint32_t *)((char *)result + *(uint32_t *)(*result - 12)));
-  return result;
+  reinterpret_cast<CGameStreamingFactoryBase *>(a1)->CGameStreamingFactoryBase::~CGameStreamingFactoryBase();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -39311,22 +38922,8 @@ uint32_t * sub_8B2830(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8B28A0(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2062328);
-  v1 = (uint32_t *)a1[6];
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  *a1 = (uint32_t)(uintptr_t)(&off_2062268);
-  v2 = (uint32_t *)a1[2];
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  v3 = (uint32_t *)a1[1];
-  if ( v3 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v3 + *(uint32_t *)(*v3 - 12)));
-  opDelete(a1);
+  reinterpret_cast<CGameStreamingFactory *>(a1)->CGameStreamingFactory::~CGameStreamingFactory();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39389,30 +38986,7 @@ int sub_8B2990(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_8B29A0(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  void *v1;
-  glitch::video::CVertexStreams::Self *v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2062650);
-  *((uint32_t *)a1 + 85) = ((uint32_t)(uintptr_t)&off_20627A4);
-  v1 = *((void **)a1 + 83);
-  *((uint32_t *)a1 + 84) = (uint32_t)(uintptr_t)(&off_2062784);
-  if ( v1 != nullptr )
-    opDeleteArray(v1);
-  if ( *((uint32_t *)a1 + 75) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 75));
-  if ( *((uint32_t *)a1 + 74) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 74));
-  if ( *((uint32_t *)a1 + 68) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 68));
-  v2 = *((glitch::video::CVertexStreams::Self **)a1 + 67);
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 84) = ((uint32_t)(uintptr_t)&off_20625EC);
-  *((uint32_t *)a1 + 85) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingGridSceneNode *>(a1)->CStreamingGridSceneNode::~CStreamingGridSceneNode();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -39442,70 +39016,7 @@ int sub_8B2AB0(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_8B2AC0(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  volatile int32_t *v1;
-  glitch::scene::CPVSDatabase *v2;
-  glitch::scene::ISceneNode::Self *v3;
-  glitch::scene::ISceneNode::Self *v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  char *v9;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20629D0);
-  *((uint32_t *)a1 + 94) = ((uint32_t)(uintptr_t)&off_2062B30);
-  v1 = *((volatile int32_t **)a1 + 91);
-  *((uint32_t *)a1 + 93) = ((uint32_t)(uintptr_t)&off_2062B10);
-  *((uint32_t *)a1 + 91) = 0;
-  if ( v1 != nullptr )
-    sub_5459C0(v1);
-  v2 = *((glitch::scene::CPVSDatabase **)a1 + 90);
-  *((uint32_t *)a1 + 90) = 0;
-  if ( v2 != nullptr )
-    glitch::scene::CPVSDatabase::drop(v2);
-  if ( *((uint32_t *)a1 + 91) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 91));
-  if ( *((uint32_t *)a1 + 90) != 0 )
-    glitch::scene::CPVSDatabase::drop(*((glitch::scene::CPVSDatabase **)a1 + 90));
-  if ( *((uint32_t *)a1 + 83) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 83));
-  if ( *((uint32_t *)a1 + 79) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 79));
-  v3 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 292);
-  v4 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 292);
-  v9 = (char *)a1 + 288;
-  do
-  {
-    if ( *(uint32_t *)&v9[((char *)v4 - (char *)v3)] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v9[((char *)v4 - (char *)v3)]);
-    v4 = (glitch::scene::ISceneNode::Self *)((char *)v4 - 4);
-  }
-  while ( (glitch::scene::ISceneNode::Self *)((char *)a1 + 284) != v4 );
-  v5 = *((uint32_t **)a1 + 69);
-  if ( v5 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 12)));
-  if ( *((uint32_t *)a1 + 68) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 68));
-  v6 = *((uint32_t *)a1 + 66);
-  v7 = *((uint32_t *)a1 + 65);
-  if ( v6 != v7 )
-  {
-    do
-    {
-      if ( *(uint32_t *)(v7 + 24) != 0 )
-        gll_operator_delete_arr(*(uint32_t *)(v7 + 24));
-      v7 += 36;
-    }
-    while ( v6 != v7 );
-    v7 = *((uint32_t *)a1 + 65);
-  }
-  if ( v7 != 0 )
-    gll_operator_delete_arr(v7);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2062B50);
-  *((uint32_t *)a1 + 94) = ((uint32_t)(uintptr_t)&off_2062CAC);
-  *((uint32_t *)a1 + 93) = (uint32_t)(uintptr_t)(&off_2062C8C);
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 93) = ((uint32_t)(uintptr_t)&off_206294C);
-  *((uint32_t *)a1 + 94) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingBatchMeshSceneNodeA *>(a1)->CStreamingBatchMeshSceneNodeA::~CStreamingBatchMeshSceneNodeA();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -39532,8 +39043,8 @@ int sub_8B2C90(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8B2CA0(glitch::scene::ISceneNode::Self *a1)
 {
-  sub_8B2AC0(a1);
-  opDelete(a1);
+  reinterpret_cast<CStreamingBatchMeshSceneNodeA *>(a1)->CStreamingBatchMeshSceneNodeA::~CStreamingBatchMeshSceneNodeA();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39563,85 +39074,7 @@ int sub_8B2CF0(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_8B2D00(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  volatile int32_t *v1;
-  glitch::scene::CPVSDatabase *v2;
-  glitch::scene::ISceneNode::Self *v3;
-  glitch::scene::ISceneNode::Self *v4;
-  uint32_t *v5;
-  int v6;
-  int *v7;
-  int v8;
-  int i;
-  char *v11;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2063010);
-  *((uint32_t *)a1 + 97) = ((uint32_t)(uintptr_t)&off_2063170);
-  v1 = *((volatile int32_t **)a1 + 94);
-  *((uint32_t *)a1 + 96) = ((uint32_t)(uintptr_t)&off_2063150);
-  *((uint32_t *)a1 + 94) = 0;
-  if ( v1 != nullptr )
-    sub_5459C0(v1);
-  v2 = *((glitch::scene::CPVSDatabase **)a1 + 93);
-  *((uint32_t *)a1 + 93) = 0;
-  if ( v2 != nullptr )
-    glitch::scene::CPVSDatabase::drop(v2);
-  if ( *((uint32_t *)a1 + 94) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 94));
-  if ( *((uint32_t *)a1 + 93) != 0 )
-    glitch::scene::CPVSDatabase::drop(*((glitch::scene::CPVSDatabase **)a1 + 93));
-  if ( *((uint32_t *)a1 + 86) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 86));
-  if ( *((uint32_t *)a1 + 82) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 82));
-  v3 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 304);
-  v4 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 304);
-  v11 = (char *)a1 + 300;
-  do
-  {
-    if ( *(uint32_t *)&v11[((char *)v4 - (char *)v3)] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v11[((char *)v4 - (char *)v3)]);
-    v4 = (glitch::scene::ISceneNode::Self *)((char *)v4 - 4);
-  }
-  while ( (glitch::scene::ISceneNode::Self *)((char *)a1 + 296) != v4 );
-  v5 = *((uint32_t **)a1 + 72);
-  if ( v5 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 12)));
-  v6 = *((uint32_t *)a1 + 71);
-  if ( v6 != 0 )
-  {
-    if ( *((uint32_t *)a1 + 68) != 0 )
-    {
-      v7 = (int *)(v6 + 4 * *((uint32_t *)a1 + 67));
-      v8 = *v7;
-      if ( *v7 != 0 )
-        goto LABEL_23;
-      for ( i = 0; ; i = v8 - 40 )
-      {
-        *v7 = *(uint32_t *)(i + 40);
-        if ( *(uint32_t *)(i + 28) != 0 )
-          gll_operator_delete_arr(*(uint32_t *)(i + 28));
-        gll_operator_delete_arr(i);
-        --*((uint32_t *)a1 + 68);
-        v8 = *v7;
-        if ( *v7 == 0 )
-          break;
-LABEL_23:
-        ;
-      }
-      v6 = *((uint32_t *)a1 + 71);
-    }
-    gll_operator_delete_arr(v6);
-    *((uint32_t *)a1 + 71) = 0;
-    *((uint32_t *)a1 + 70) = 0;
-  }
-  if ( *((uint32_t *)a1 + 65) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 65));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2063190);
-  *((uint32_t *)a1 + 97) = ((uint32_t)(uintptr_t)&off_20632EC);
-  *((uint32_t *)a1 + 96) = (uint32_t)(uintptr_t)(&off_20632CC);
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 96) = ((uint32_t)(uintptr_t)&off_2062F8C);
-  *((uint32_t *)a1 + 97) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingBatchMeshSceneNodeB *>(a1)->CStreamingBatchMeshSceneNodeB::~CStreamingBatchMeshSceneNodeB();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -39668,8 +39101,8 @@ int sub_8B2F00(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8B2F10(glitch::scene::ISceneNode::Self *a1)
 {
-  sub_8B2D00(a1);
-  opDelete(a1);
+  reinterpret_cast<CStreamingBatchMeshSceneNodeB *>(a1)->CStreamingBatchMeshSceneNodeB::~CStreamingBatchMeshSceneNodeB();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39705,7 +39138,8 @@ int sub_8B3180(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8B3190(glitch::scene::ISceneNode::Self *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_8b3190)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CStreamingGridSceneNode *>(a1)->CStreamingGridSceneNode::~CStreamingGridSceneNode();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39732,38 +39166,8 @@ int sub_8B3290(int a1)
 // ----------------------------------------------------------------------------
 void sub_8B32A0(glitch::collada::ISceneNodeAnimator::Self *a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061D4C);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_2061E00);
-  *((uint32_t *)a1 + 1) = ((uint32_t)(uintptr_t)&off_2078EB8);
-  if ( *((uint32_t *)a1 + 25) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 25));
-  if ( *((uint32_t *)a1 + 21) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 21));
-  v1 = *((uint32_t ***)a1 + 17);
-  v2 = *((uint32_t ***)a1 + 16);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( *v2 != nullptr )
-        sub_5459C0((uint32_t *)((char *)*v2 + *(uint32_t *)(**v2 - 12)));
-      ++v2;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t ***)a1 + 16);
-  }
-  if ( v2 != nullptr )
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  if ( *((uint32_t *)a1 + 13) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 13));
-  if ( *((uint32_t *)a1 + 10) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 10));
-  glitch::collada::ISceneNodeAnimator::Destroy(a1, (int *)(uintptr_t)((char *)&off_2061C24 + 4));
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<CGameSynchronizedBlenderAnimator *>(a1)->CGameSynchronizedBlenderAnimator::~CGameSynchronizedBlenderAnimator();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39820,7 +39224,8 @@ int sub_8B3490(int a1)
 // ============================================================================
 int (**sub_8B34A0(glitch::collada::ISceneNodeAnimator::Self *a1))(int)
 {
-  return (int (**)(int))(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8b34a0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameSynchronizedBlenderAnimator *>(a1)->CGameSynchronizedBlenderAnimator::~CGameSynchronizedBlenderAnimator();
+  return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8B3570  (binary VA: 0x8b3570)
@@ -41161,48 +40566,8 @@ int (**sub_8B5180(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8B5330(void *a1)
 {
-  char *v1;
-  char *v2;
-  int v3;
-  int i;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206EB68);
-  v1 = *((char **)a1 + 42);
-  if ( v1 != nullptr )
-  {
-    if ( *((uint32_t *)a1 + 39) != 0 )
-    {
-      v2 = &v1[4 * *((uint32_t *)a1 + 38)];
-      v3 = *(uint32_t *)v2;
-      if ( *(uint32_t *)v2 != 0 )
-        goto LABEL_13;
-      for ( i = 0; ; i = v3 - 8 )
-      {
-        *(uint32_t *)v2 = *(uint32_t *)(i + 8);
-        if ( *(uint32_t *)(i + 4) != 0 )
-          sub_5459C0(*(volatile int32_t **)(i + 4));
-        opDelete((void *)i);
-        --*((uint32_t *)a1 + 39);
-        v3 = *(uint32_t *)v2;
-        if ( *(uint32_t *)v2 == 0 )
-          break;
-LABEL_13:
-        ;
-      }
-      v1 = *((char **)a1 + 42);
-    }
-    opDelete(v1);
-    *((uint32_t *)a1 + 42) = 0;
-    *((uint32_t *)a1 + 41) = 0;
-  }
-  if ( *((uint32_t *)a1 + 36) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 36));
-  if ( *((uint32_t *)a1 + 35) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 35));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDeleteArray(*((void **)a1 + 34));
-  sub_8B5180((int)(uintptr_t)(a1));
-  opDelete(a1);
+  reinterpret_cast<CGridStreamingManagerSimple *>(a1)->CGridStreamingManagerSimple::~CGridStreamingManagerSimple();
+  opDelete((void *)a1);
 }
 
 
@@ -41214,47 +40579,8 @@ LABEL_13:
 // ============================================================================
 int (**sub_8B5430(int a1))(int)
 {
-  char *v1;
-  char *v3;
-  int v4;
-  int i;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206EB68);
-  v1 = *(char **)(a1 + 168);
-  if ( v1 != nullptr )
-  {
-    if ( *(uint32_t *)(a1 + 156) != 0 )
-    {
-      v3 = &v1[4 * *(uint32_t *)(a1 + 152)];
-      v4 = *(uint32_t *)v3;
-      if ( *(uint32_t *)v3 != 0 )
-        goto LABEL_13;
-      for ( i = 0; ; i = v4 - 8 )
-      {
-        *(uint32_t *)v3 = *(uint32_t *)(i + 8);
-        if ( *(uint32_t *)(i + 4) != 0 )
-          sub_5459C0(*(volatile int32_t **)(i + 4));
-        opDelete((void *)i);
-        --*(uint32_t *)(a1 + 156);
-        v4 = *(uint32_t *)v3;
-        if ( *(uint32_t *)v3 == 0 )
-          break;
-LABEL_13:
-        ;
-      }
-      v1 = *(char **)(a1 + 168);
-    }
-    opDelete(v1);
-    *(uint32_t *)(a1 + 168) = 0;
-    *(uint32_t *)(a1 + 164) = 0;
-  }
-  if ( *(uint32_t *)(a1 + 144) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 144));
-  if ( *(uint32_t *)(a1 + 140) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 140));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDeleteArray(*(void **)(a1 + 136));
-  return sub_8B5180(a1);
+  reinterpret_cast<CGridStreamingManagerSimple *>(a1)->CGridStreamingManagerSimple::~CGridStreamingManagerSimple();
+  return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 
 
@@ -41265,54 +40591,8 @@ LABEL_13:
 // ============================================================================
 int (**sub_8B5530(int a1))(int)
 {
-  char *v1;
-  char *v3;
-  int v4;
-  int i;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2062448);
-  if ( *(uint32_t *)(a1 + 232) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 232));
-  if ( *(uint32_t *)(a1 + 224) != 0 )
-    opDeleteArray(*(void **)(a1 + 224));
-  if ( *(uint32_t *)(a1 + 208) != 0 )
-    opDelete(*(void **)(a1 + 208));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206EB68);
-  v1 = *(char **)(a1 + 168);
-  if ( v1 != nullptr )
-  {
-    if ( *(uint32_t *)(a1 + 156) != 0 )
-    {
-      v3 = &v1[4 * *(uint32_t *)(a1 + 152)];
-      v4 = *(uint32_t *)v3;
-      if ( *(uint32_t *)v3 != 0 )
-        goto LABEL_19;
-      for ( i = 0; ; i = v4 - 8 )
-      {
-        *(uint32_t *)v3 = *(uint32_t *)(i + 8);
-        if ( *(uint32_t *)(i + 4) != 0 )
-          sub_5459C0(*(volatile int32_t **)(i + 4));
-        opDelete((void *)i);
-        --*(uint32_t *)(a1 + 156);
-        v4 = *(uint32_t *)v3;
-        if ( *(uint32_t *)v3 == 0 )
-          break;
-LABEL_19:
-        ;
-      }
-      v1 = *(char **)(a1 + 168);
-    }
-    opDelete(v1);
-    *(uint32_t *)(a1 + 168) = 0;
-    *(uint32_t *)(a1 + 164) = 0;
-  }
-  if ( *(uint32_t *)(a1 + 144) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 144));
-  if ( *(uint32_t *)(a1 + 140) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 140));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDeleteArray(*(void **)(a1 + 136));
-  return sub_8B5180(a1);
+  reinterpret_cast<CCustomGridStreamingManager *>(a1)->CCustomGridStreamingManager::~CCustomGridStreamingManager();
+  return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8B5660  (binary VA: 0x8b5660)
@@ -41320,55 +40600,8 @@ LABEL_19:
 // ----------------------------------------------------------------------------
 void sub_8B5660(void *a1)
 {
-  char *v1;
-  char *v2;
-  int v3;
-  int i;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2062448);
-  if ( *((uint32_t *)a1 + 58) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 58));
-  if ( *((uint32_t *)a1 + 56) != 0 )
-    opDeleteArray(*((void **)a1 + 56));
-  if ( *((uint32_t *)a1 + 52) != 0 )
-    opDelete(*((void **)a1 + 52));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206EB68);
-  v1 = *((char **)a1 + 42);
-  if ( v1 != nullptr )
-  {
-    if ( *((uint32_t *)a1 + 39) != 0 )
-    {
-      v2 = &v1[4 * *((uint32_t *)a1 + 38)];
-      v3 = *(uint32_t *)v2;
-      if ( *(uint32_t *)v2 != 0 )
-        goto LABEL_19;
-      for ( i = 0; ; i = v3 - 8 )
-      {
-        *(uint32_t *)v2 = *(uint32_t *)(i + 8);
-        if ( *(uint32_t *)(i + 4) != 0 )
-          sub_5459C0(*(volatile int32_t **)(i + 4));
-        opDelete((void *)i);
-        --*((uint32_t *)a1 + 39);
-        v3 = *(uint32_t *)v2;
-        if ( *(uint32_t *)v2 == 0 )
-          break;
-LABEL_19:
-        ;
-      }
-      v1 = *((char **)a1 + 42);
-    }
-    opDelete(v1);
-    *((uint32_t *)a1 + 42) = 0;
-    *((uint32_t *)a1 + 41) = 0;
-  }
-  if ( *((uint32_t *)a1 + 36) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 36));
-  if ( *((uint32_t *)a1 + 35) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 35));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDeleteArray(*((void **)a1 + 34));
-  sub_8B5180((int)(uintptr_t)(a1));
-  opDelete(a1);
+  reinterpret_cast<CCustomGridStreamingManager *>(a1)->CCustomGridStreamingManager::~CCustomGridStreamingManager();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -41740,7 +40973,8 @@ int sub_8B6B40(int a1)
 // ----------------------------------------------------------------------------
 void sub_8B6B50(char *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_8b6b50)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameBillboardSceneNodeSubB *>(a1)->CGameBillboardSceneNodeSubB::~CGameBillboardSceneNodeSubB();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -41802,35 +41036,7 @@ int sub_8B6D10(int a1)
 // ============================================================================
 int (**sub_8B6D20(int a1))(int)
 {
-  volatile int32_t *v1;
-  glitch::video::CVertexStreams::Self *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20638B0);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_206390C);
-  *(uint32_t *)(a1 + 508) = (uint32_t)(uintptr_t)(&off_2063A60);
-  v1 = *(volatile int32_t **)(a1 + 460);
-  *(uint32_t *)(a1 + 504) = ((uint32_t)(uintptr_t)&off_2063A40);
-  if ( v1 != nullptr )
-    sub_5459C0(v1);
-  v2 = *(glitch::video::CVertexStreams::Self **)(a1 + 448);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2063A90);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_2063AEC);
-  *(uint32_t *)(a1 + 504) = ((uint32_t)(uintptr_t)&off_2063C20);
-  *(uint32_t *)(a1 + 508) = (uint32_t)(uintptr_t)(&off_2063C40);
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  sub_5ED4F0((glitch::video::CMaterial::Self **)(a1 + 296));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2063C70);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_2063CA0);
-  *(uint32_t *)(a1 + 508) = (uint32_t)(uintptr_t)(&off_2063DF4);
-  *(uint32_t *)(a1 + 504) = (uint32_t)(uintptr_t)(&off_2063DD4);
-  glitch::scene::ISceneNode::Destroy((glitch::scene::ISceneNode::Self *)(a1 + 4));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205DD08);
-  *(uint32_t *)(a1 + 504) = ((uint32_t)(uintptr_t)&off_206362C);
-  *(uint32_t *)(a1 + 508) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CGameBillboardSceneNodeSubB *>(a1)->CGameBillboardSceneNodeSubB::~CGameBillboardSceneNodeSubB();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -47648,8 +46854,8 @@ int (**sub_8C09B0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8C0B00(uint32_t *a1)
 {
-  sub_8C09B0(a1);
-  opDelete(a1);
+  reinterpret_cast<CSegmentedMeshV2Impl *>(a1)->CSegmentedMeshV2Impl::~CSegmentedMeshV2Impl();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -48631,8 +47837,8 @@ int (**sub_8C1A60(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8C1C50(void *a1)
 {
-  sub_8C1A60((int)(uintptr_t)(a1));
-  opDelete(a1);
+  reinterpret_cast<CBatchStreamingSegmentedMesh *>(a1)->CBatchStreamingSegmentedMesh::~CBatchStreamingSegmentedMesh();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -48885,49 +48091,9 @@ int sub_8C23B0(int a1)
 // ----------------------------------------------------------------------------
 void sub_8C23C0(void *a1)
 {
-  void *v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2062568);
-  *((uint32_t *)a1 + 6) = ((uint32_t)(uintptr_t)&off_20625D0);
-  v1 = *((void **)a1 + 29);
-  *((uint32_t *)a1 + 5) = ((uint32_t)(uintptr_t)&off_20625BC);
-  if ( v1 != nullptr )
-    opDeleteArray(v1);
-  if ( *((uint32_t *)a1 + 28) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 28));
-  if ( *((uint32_t *)a1 + 24) != 0 )
-    opDelete(*((void **)a1 + 24));
-  if ( *((uint32_t *)a1 + 20) != 0 )
-    opDelete(*((void **)a1 + 20));
-  v2 = *((uint32_t *)a1 + 19);
-  if ( v2 != 0 )
-  {
-    v3 = v2 + 24 * *(uint32_t *)(v2 - 4);
-    if ( v2 != v3 )
-    {
-      do
-      {
-        v4 = v3 - 24;
-        g4_std::Rb_tree_unsigned_int_pair_unsign_225897::M_erase(
-          v3 - 24,
-          *(uint32_t **)(v3 - 16));
-        v3 = v4;
-      }
-      while ( v2 != v4 );
-    }
-    opDeleteArray((void *)(v2 - 4));
-  }
-  if ( *((uint32_t *)a1 + 18) != 0 )
-    opDeleteArray(*((void **)a1 + 18));
-  if ( *((uint32_t *)a1 + 17) != 0 )
-    opDeleteArray(*((void **)a1 + 17));
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(&off_2062548);
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(&off_2062530);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  using _G4T = glitch::streaming::CGridStreamingCuller<CustomNoStreamingFactoryConfig>;
+  reinterpret_cast<_G4T *>(a1)->_G4T::~_G4T();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------

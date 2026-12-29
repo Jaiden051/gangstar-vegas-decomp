@@ -5,6 +5,7 @@
 #include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
+#include "Game/Rendering/Wave30SceneAndStreaming.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "TinyXmlLegacyDecls.h"
 #include "VoxLegacyDecls.h"
@@ -27770,7 +27771,7 @@ int sub_5E6D30(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6D40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::scene::ISegmentedMesh *>(a1)->glitch::scene::ISegmentedMesh::~ISegmentedMesh();
   return a1;
 }
 
@@ -28735,8 +28736,8 @@ void sub_5E7930(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7960(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<glitch::scene::ISegmentedMesh *>(a1)->glitch::scene::ISegmentedMesh::~ISegmentedMesh();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -31150,85 +31151,7 @@ int sub_5EBBB0(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_5EBBC0(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  volatile int32_t *v1;
-  glitch::scene::CPVSDatabase *v2;
-  glitch::scene::ISceneNode::Self *v3;
-  glitch::scene::ISceneNode::Self *v4;
-  uint32_t *v5;
-  int v6;
-  int *v7;
-  int v8;
-  int i;
-  char *v11;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204AC50);
-  *((uint32_t *)a1 + 97) = ((uint32_t)(uintptr_t)&off_204ADB0);
-  v1 = *((volatile int32_t **)a1 + 94);
-  *((uint32_t *)a1 + 96) = ((uint32_t)(uintptr_t)&off_204AD90);
-  *((uint32_t *)a1 + 94) = 0;
-  if ( v1 != nullptr )
-    sub_5459C0(v1);
-  v2 = *((glitch::scene::CPVSDatabase **)a1 + 93);
-  *((uint32_t *)a1 + 93) = 0;
-  if ( v2 != nullptr )
-    glitch::scene::CPVSDatabase::drop(v2);
-  if ( *((uint32_t *)a1 + 94) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 94));
-  if ( *((uint32_t *)a1 + 93) != 0 )
-    glitch::scene::CPVSDatabase::drop(*((glitch::scene::CPVSDatabase **)a1 + 93));
-  if ( *((uint32_t *)a1 + 86) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 86));
-  if ( *((uint32_t *)a1 + 82) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 82));
-  v3 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 304);
-  v4 = (glitch::scene::ISceneNode::Self *)((char *)a1 + 304);
-  v11 = (char *)a1 + 300;
-  do
-  {
-    if ( *(uint32_t *)&v11[((char *)v4 - (char *)v3)] != 0 )
-      sub_5459C0(*(volatile int32_t **)&v11[((char *)v4 - (char *)v3)]);
-    v4 = (glitch::scene::ISceneNode::Self *)((char *)v4 - 4);
-  }
-  while ( (glitch::scene::ISceneNode::Self *)((char *)a1 + 296) != v4 );
-  v5 = *((uint32_t **)a1 + 72);
-  if ( v5 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 12)));
-  v6 = *((uint32_t *)a1 + 71);
-  if ( v6 != 0 )
-  {
-    if ( *((uint32_t *)a1 + 68) != 0 )
-    {
-      v7 = (int *)(v6 + 4 * *((uint32_t *)a1 + 67));
-      v8 = *v7;
-      if ( *v7 != 0 )
-        goto LABEL_23;
-      for ( i = 0; ; i = v8 - 40 )
-      {
-        *v7 = *(uint32_t *)(i + 40);
-        if ( *(uint32_t *)(i + 28) != 0 )
-          gll_operator_delete_arr(*(uint32_t *)(i + 28));
-        gll_operator_delete_arr(i);
-        --*((uint32_t *)a1 + 68);
-        v8 = *v7;
-        if ( *v7 == 0 )
-          break;
-LABEL_23:
-        ;
-      }
-      v6 = *((uint32_t *)a1 + 71);
-    }
-    gll_operator_delete_arr(v6);
-    *((uint32_t *)a1 + 71) = 0;
-    *((uint32_t *)a1 + 70) = 0;
-  }
-  if ( *((uint32_t *)a1 + 65) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 65));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204ADD0);
-  *((uint32_t *)a1 + 97) = ((uint32_t)(uintptr_t)&off_204AF2C);
-  *((uint32_t *)a1 + 96) = (uint32_t)(uintptr_t)(&off_204AF0C);
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 96) = ((uint32_t)(uintptr_t)&off_204ABCC);
-  *((uint32_t *)a1 + 97) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CHiResBatchMeshSceneNode *>(a1)->CHiResBatchMeshSceneNode::~CHiResBatchMeshSceneNode();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -31255,8 +31178,8 @@ int sub_5EBDC0(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5EBDD0(glitch::scene::ISceneNode::Self *a1)
 {
-  sub_5EBBC0(a1);
-  opDelete(a1);
+  reinterpret_cast<CHiResBatchMeshSceneNode *>(a1)->CHiResBatchMeshSceneNode::~CHiResBatchMeshSceneNode();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -52256,8 +52179,8 @@ int sub_610AE0(int a1)
 // ----------------------------------------------------------------------------
 void sub_610AF0(void *a1)
 {
-  sub_610240((int)(uintptr_t)(a1));
-  opDelete(a1);
+  reinterpret_cast<CHiResStreamingMesh *>(a1)->CHiResStreamingMesh::~CHiResStreamingMesh();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------

@@ -6,6 +6,7 @@
 #include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
+#include "Game/Rendering/Wave30SceneAndStreaming.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "VoxLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
@@ -5478,41 +5479,7 @@ int sub_96C230(glitch::scene::ISceneNode::Self *a1)
 // ============================================================================
 int (**sub_96C240(glitch::scene::ISceneNode::Self *a1))(int)
 {
-  volatile int32_t *v1;
-  glitch::video::CVertexStreams::Self *v2;
-  glitch::video::CMaterial::Self *v3;
-  bool v4;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2067410);
-  *((uint32_t *)a1 + 73) = ((uint32_t)(uintptr_t)&off_206756C);
-  v1 = *((volatile int32_t **)a1 + 71);
-  *((uint32_t *)a1 + 72) = (uint32_t)(uintptr_t)(&off_206754C);
-  if ( v1 != nullptr )
-    sub_5459C0(v1);
-  v2 = *((glitch::video::CVertexStreams::Self **)a1 + 70);
-  if ( v2 != nullptr && __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v2);
-    gll_operator_delete_arr((int)(uintptr_t)(v2));
-  }
-  v3 = *((glitch::video::CMaterial::Self **)a1 + 69);
-  if ( v3 != nullptr )
-  {
-    v4 = *(uint32_t *)v3 == 2;
-    _mm_mfence();
-    if ( v4 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v3);
-    if ( __sync_fetch_and_add((volatile int32_t *)v3, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v3);
-      gll_operator_delete_arr((int)(uintptr_t)(v3));
-    }
-  }
-  if ( *((uint32_t *)a1 + 65) != 0 )
-    opDelete(*((void **)a1 + 65));
-  glitch::scene::ISceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 72) = ((uint32_t)(uintptr_t)&off_206722C);
-  *((uint32_t *)a1 + 73) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CGameCustomSceneNodeTU17 *>(a1)->CGameCustomSceneNodeTU17::~CGameCustomSceneNodeTU17();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -5608,7 +5575,8 @@ int sub_96C4D0(glitch::scene::ISceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_96C4E0(glitch::scene::ISceneNode::Self *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_96c4e0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameCustomSceneNodeTU17 *>(a1)->CGameCustomSceneNodeTU17::~CGameCustomSceneNodeTU17();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -51277,9 +51245,8 @@ int sub_A03F70(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_A03FA0(glitch::collada::CAnimationFilterBase::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2067930);
-  gll_operator_delete_arr(*((uint32_t *)a1 + 2));
-  glitch::collada::CAnimationFilterBase::Destroy(a1);
+  using _G4T = glitch::collada::detail::CAnimationFilter<glitch::core::SAllocator<unsigned int, 0>>;
+  reinterpret_cast<_G4T *>(a1)->_G4T::~_G4T();
 }
 
 // ----------------------------------------------------------------------------
@@ -51326,10 +51293,9 @@ void sub_A04090(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_A040D0(glitch::collada::CAnimationFilterBase::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2067930);
-  gll_operator_delete_arr(*((uint32_t *)a1 + 2));
-  glitch::collada::CAnimationFilterBase::Destroy(a1);
-  opDelete(a1);
+  using _G4T = glitch::collada::detail::CAnimationFilter<glitch::core::SAllocator<unsigned int, 0>>;
+  reinterpret_cast<_G4T *>(a1)->_G4T::~_G4T();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------

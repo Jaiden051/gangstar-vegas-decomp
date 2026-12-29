@@ -66,7 +66,7 @@ public:
     virtual void remove(const void *begin, const void *end, const void *reg) = 0;       // [6]
     virtual void setEnable(const void *begin, const void *end, bool enable) = 0;        // [7]
     virtual void setStringTable(void *table, uint32_t count) = 0;                       // [8]
-    virtual void slot09_pure() = 0;                                                     // [9]
+    virtual void slot09_pure(const void *cfg) = 0;                                      // [9]
     virtual void setStreamingPackage(void *pkg) = 0;                                    // [10]
     virtual void extractGeometricInformation(const void *b, const void *e, void *o) = 0;// [11]
     virtual void extractGeometricInfos(void *outInfos) = 0;                             // [12]

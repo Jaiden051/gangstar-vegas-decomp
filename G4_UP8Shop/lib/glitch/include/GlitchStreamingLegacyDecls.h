@@ -137,7 +137,7 @@ namespace glitch {
     } // namespace SResourceWeakPtr
     extern uintptr_t BATCH_DATA_FILENAME;
     extern uintptr_t BATCH_FILE_SUFFIX;
-    extern uintptr_t CGridStreamingCuller;
+    // [Wave 30B-3] CGridStreamingCuller recovered in Wave30SceneAndStreaming.h
     extern uintptr_t GlobalCommandUid;
     extern uintptr_t MATERIAL_FILENAME;
     extern uintptr_t PVS_DATA_FILENAME;

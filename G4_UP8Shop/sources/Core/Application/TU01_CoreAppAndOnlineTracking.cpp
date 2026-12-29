@@ -3,6 +3,7 @@
 #include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
+#include "Game/Rendering/Wave30SceneAndStreaming.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "boost/BoostAsioCoreLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
@@ -414,14 +415,7 @@ int sub_4EE9B0(int a1)
 // ----------------------------------------------------------------------------
 void sub_4EE9C0(glitch::core::IStatic3DTree::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048948);
-  *((uint32_t *)a1 + 13) = ((uint32_t)(uintptr_t)&off_2048968);
-  if ( *((uint32_t *)a1 + 18) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 18));
-  if ( *((uint32_t *)a1 + 15) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 15));
-  *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(&off_20483C0);
-  glitch::core::IStatic3DTree::Destroy(a1);
+  reinterpret_cast<CGameStatic3DTree *>(a1)->CGameStatic3DTree::~CGameStatic3DTree();
 }
 
 // ----------------------------------------------------------------------------
@@ -1253,15 +1247,8 @@ int sub_4EFE70(int a1)
 // ----------------------------------------------------------------------------
 void sub_4EFE80(glitch::core::IStatic3DTree::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048948);
-  *((uint32_t *)a1 + 13) = ((uint32_t)(uintptr_t)&off_2048968);
-  if ( *((uint32_t *)a1 + 18) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 18));
-  if ( *((uint32_t *)a1 + 15) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 15));
-  *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(&off_20483C0);
-  glitch::core::IStatic3DTree::Destroy(a1);
-  opDelete(a1);
+  reinterpret_cast<CGameStatic3DTree *>(a1)->CGameStatic3DTree::~CGameStatic3DTree();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -38062,8 +38049,7 @@ int sub_542360(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_542450(glitch::collada::CMorphingMesh::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048DE8);
-  glitch::collada::CMorphingMesh::Destroy(a1);
+  reinterpret_cast<CCarMorphingMesh *>(a1)->CCarMorphingMesh::~CCarMorphingMesh();
 }
 
 // ----------------------------------------------------------------------------
@@ -38189,9 +38175,8 @@ void sub_5426A0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5426E0(glitch::collada::CMorphingMesh::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2048DE8);
-  glitch::collada::CMorphingMesh::Destroy(a1);
-  opDelete(a1);
+  reinterpret_cast<CCarMorphingMesh *>(a1)->CCarMorphingMesh::~CCarMorphingMesh();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
