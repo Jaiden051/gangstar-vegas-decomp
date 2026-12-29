@@ -10054,7 +10054,7 @@ glitch::video::CTextureMemoryPoolManager::Self *glitch::video::CTextureMemoryPoo
 // Demangled: glitch::video::CDefaultTexturePolicySelector::CDefaultTexturePolicySelector(unsigned int,glitch::video::CTextureManager *)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video29CDefaultTexturePolicySelectorC1EjPNS0_15CTextureManagerE'
-void (**glitch::video::CDefaultTexturePolicySelector::CDefaultTexturePolicySelector(
+void (**glitch::video::CDefaultTexturePolicySelector::Construct(
         glitch::video::CDefaultTexturePolicySelector::Self *self,
         unsigned int a2,
         glitch::video::CTextureManager::Self *a3))(glitch::video::CDefaultTexturePolicySelector::Self * self)
@@ -10084,7 +10084,7 @@ void (**glitch::video::CDefaultTexturePolicySelector::CDefaultTexturePolicySelec
 // Demangled: glitch::video::CDefaultTexturePolicySelector::CDefaultTexturePolicySelector(glitch::video::CTextureManager *)
 // ============================================================================
 // Alternative name is '_ZN6glitch5video29CDefaultTexturePolicySelectorC1EPNS0_15CTextureManagerE'
-void (**glitch::video::CDefaultTexturePolicySelector::CDefaultTexturePolicySelector(
+void (**glitch::video::CDefaultTexturePolicySelector::Construct(
         glitch::video::CDefaultTexturePolicySelector::Self *self,
         glitch::video::CTextureManager::Self *a2))(glitch::video::CDefaultTexturePolicySelector::Self * self)
 {
@@ -19201,7 +19201,7 @@ glitch::video::CTextureManager::Self * glitch::video::CTextureManager::Construct
   *((uint32_t *)self + 38) = 0;
   glf::Mutex::Construct((pthread_mutex_t **)self + 39, 1);
   v10 = (volatile int32_t *)opNew(0xCu);
-  glitch::video::CDefaultTexturePolicySelector::CDefaultTexturePolicySelector(
+  glitch::video::CDefaultTexturePolicySelector::Construct(
     (glitch::video::CDefaultTexturePolicySelector::Self *)v10,
     0x4000000u,
     self);

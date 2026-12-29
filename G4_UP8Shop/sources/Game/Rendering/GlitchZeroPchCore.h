@@ -399,7 +399,7 @@ class ITextureOutputDataPolicy {
 public:
     ITextureOutputDataPolicy() : m_texture(nullptr) {}
     virtual ~ITextureOutputDataPolicy(); // [0..1] D1 (0xe334f0), D0 (0xe33970)
-    virtual void *lockBuffer() = 0;      // [2]
+    virtual void *lockBuffer(int32_t face, uint8_t mip) = 0; // [2] (x86 0xe33760/0xe33770)
 
     void *m_texture; // +0x04
 };

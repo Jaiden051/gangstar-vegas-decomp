@@ -50,6 +50,10 @@ void g4_s7_cbuffer_unmap(void *) __asm__("_ZN6glitch5video15CCommonGLDriverINS0_
 void g4_s7_ctexture_unbind(void *, uint32_t, uint32_t) __asm__("_ZN6glitch5video15CCommonGLDriverINS0_21CProgrammableGLDriverINS0_30CProgrammableShaderHandlerBaseINS0_18CGLSLShaderHandler4SelfEEEEENS0_6detail33CProgrammableGLFunctionPointerSetEE8CTexture10unbindImplEPSB_");
 void g4_s7_ctexturebase_unmap(void *) __asm__("_ZN6glitch5video19CCommonGLDriverBase12CTextureBase9unmapImplEv");
 void g4_s7_cvertexstreams_destroy(void *) __asm__("_ZN6glitch5video14CVertexStreams7DestroyEPNS1_4SelfE");
+int g4_s7_dcec10(void *) __asm__("_ZN6glitch5video19CCommonGLDriverBase11CBufferBase16CSubDataImplTask3RunEPNS3_4SelfE");
+int g4_s7_dcece0(void *) __asm__("_ZN6glitch5video15CCommonGLDriverINS0_21CProgrammableGLDriverINS0_30CProgrammableShaderHandlerBaseINS0_18CGLSLShaderHandler4SelfEEEEENS0_6detail33CProgrammableGLFunctionPointerSetEE7CBuffer17CDeleteBufferTask3RunEPSC_");
+int g4_s7_dd9ff0(void *) __asm__("_ZN6glitch5video15CCommonGLDriverINS0_21CProgrammableGLDriverINS0_30CProgrammableShaderHandlerBaseINS0_18CGLSLShaderHandler4SelfEEEEENS0_6detail33CProgrammableGLFunctionPointerSetEE13CRenderTarget22CDeleteFramebufferTask3RunEPSC_");
+int g4_s7_dda110(void *) __asm__("_ZN6glitch5video15CCommonGLDriverINS0_21CProgrammableGLDriverINS0_30CProgrammableShaderHandlerBaseINS0_18CGLSLShaderHandler4SelfEEEEENS0_6detail33CProgrammableGLFunctionPointerSetEE24CDeleteRenderbuffersTask3RunEPSB_");
 void g4_s7_d89f90(void) __asm__("_ZN6glitch5video14IDriverBinding8onDeleteEv");
 void g4_s7_d89fc0(uint32_t, void *, uint32_t) __asm__("_ZN6glitch5video12IVideoDriver9draw3DBoxEiPii");
 uint32_t g4_s7_d8a1c0(void) __asm__("_ZN6glitch5video12IVideoDriver16checkDriverResetEv");
@@ -1631,6 +1635,41 @@ bool COpenGLES2Driver::initDriverWithGlf(const G4GlfPlatformInfo & info) {
     return (g4_s7_d8a4c0(reinterpret_cast<void *>(static_cast<void *>(this)), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(&(info)))))) != 0;
 }
 
+// [W26-S7B Tasks] 4 glf::Task subclasses (x86 D0 -> glf::Task::opDelete; derived-only cleanup)
+CCommonGLDriverBase::CBufferBase::CSubDataImplTask::~CSubDataImplTask() {
+    if (m_buffer != nullptr) {
+        ::sub_5459C0(reinterpret_cast<volatile int32_t *>(m_buffer));
+    }
+}
+
+int CCommonGLDriverBase::CBufferBase::CSubDataImplTask::Run() {
+    return g4_s7_dcec10(static_cast<void *>(this));
+}
+
+template <typename DerivedT, typename FnPtrSetT>
+CCommonGLDriver<DerivedT, FnPtrSetT>::CRenderTarget::CDeleteFramebufferTask::~CDeleteFramebufferTask() = default;
+
+template <typename DerivedT, typename FnPtrSetT>
+int CCommonGLDriver<DerivedT, FnPtrSetT>::CRenderTarget::CDeleteFramebufferTask::Run() {
+    return g4_s7_dd9ff0(static_cast<void *>(this));
+}
+
+template <typename DerivedT, typename FnPtrSetT>
+CCommonGLDriver<DerivedT, FnPtrSetT>::CDeleteRenderbuffersTask::~CDeleteRenderbuffersTask() = default;
+
+template <typename DerivedT, typename FnPtrSetT>
+int CCommonGLDriver<DerivedT, FnPtrSetT>::CDeleteRenderbuffersTask::Run() {
+    return g4_s7_dda110(static_cast<void *>(this));
+}
+
+template <typename DerivedT, typename FnPtrSetT>
+CCommonGLDriver<DerivedT, FnPtrSetT>::CBuffer::CDeleteBufferTask::~CDeleteBufferTask() = default;
+
+template <typename DerivedT, typename FnPtrSetT>
+int CCommonGLDriver<DerivedT, FnPtrSetT>::CBuffer::CDeleteBufferTask::Run() {
+    return g4_s7_dcece0(static_cast<void *>(this));
+}
+
 template class CCommonGLDriver<G4GLES2ProgDrv, detail::CProgrammableGLFunctionPointerSet>;
 template class CProgrammableGLDriver<CProgrammableShaderHandlerBase<CGLSLShaderHandler>>;
 
@@ -1698,6 +1737,10 @@ static void VerifyGlitchVideoS7BCLayouts() {
     static_assert(offsetof(IVideoDriver, m_fpsCounters) == 0x70, "IVideoDriver::m_fpsCounters[0]");
     static_assert(sizeof(CGLSLShaderHandler) == 8 && sizeof(CGLSLShaderHandler::Self) == 8, "CGLSLShaderHandler");
     static_assert(sizeof(CProgrammableShaderHandlerBase<CGLSLShaderHandler>) == 1688 && sizeof(CProgrammableShaderHandlerBase<CGLSLShaderHandler::Self>) == 1688, "ShaderHandlerBase");
+    static_assert(sizeof(CCommonGLDriverBase::CBufferBase::CSubDataImplTask) == 56 && alignof(CCommonGLDriverBase::CBufferBase::CSubDataImplTask) == 4 && offsetof(TailProbe<CCommonGLDriverBase::CBufferBase::CSubDataImplTask>, m_tailByte) == 56, "CSubDataImplTask");
+    static_assert(sizeof(G4GLES2CommonDrv::CRenderTarget::CDeleteFramebufferTask) == 44 && alignof(G4GLES2CommonDrv::CRenderTarget::CDeleteFramebufferTask) == 4 && offsetof(TailProbe<G4GLES2CommonDrv::CRenderTarget::CDeleteFramebufferTask>, m_tailByte) == 44, "CDeleteFramebufferTask");
+    static_assert(sizeof(G4GLES2CommonDrv::CDeleteRenderbuffersTask) == 68 && alignof(G4GLES2CommonDrv::CDeleteRenderbuffersTask) == 4 && offsetof(TailProbe<G4GLES2CommonDrv::CDeleteRenderbuffersTask>, m_tailByte) == 68, "CDeleteRenderbuffersTask");
+    static_assert(sizeof(G4GLES2CommonDrv::CBuffer::CDeleteBufferTask) == 60 && alignof(G4GLES2CommonDrv::CBuffer::CDeleteBufferTask) == 4 && offsetof(TailProbe<G4GLES2CommonDrv::CBuffer::CDeleteBufferTask>, m_tailByte) == 58, "CDeleteBufferTask");
     (void)&VerifyGlitchVideoS7BCLayouts;
 }
 

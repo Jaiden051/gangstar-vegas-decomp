@@ -38,6 +38,7 @@ namespace glitch { namespace video { namespace detail { namespace globalmaterial
 #include "GlitchCoreTypes.h"
 #include "GlitchIoTypes.h"
 #include "GlitchVideoTypes.h"
+#include "GlitchVideoTasksTypes.h"
 #include "GlitchColladaPsTypes.h"
 #define G4_GLITCH_SCENE_FWD_ONLY 1
 #include "GlitchSceneTypes.h"

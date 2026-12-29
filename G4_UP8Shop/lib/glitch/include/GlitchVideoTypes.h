@@ -1555,9 +1555,19 @@ public:
     class CBufferBase : public IBuffer {
     public:
         struct Self { uint8_t opaque[256]; };
-        // [DEFERRED to Wave 25B GLF] CSubDataImplTask : glf::Task (0x207c4c8, sizeof 56)
-        struct CSubDataImplTask {
+        // [W26-S7B Task] CSubDataImplTask : glf::Task (0x207c4c8, 20 B _ZTV, sizeof == 56, dsize == 56)
+        struct CSubDataImplTask : public ::glf::Task {
             struct Self { uint8_t opaque[256]; };
+            CSubDataImplTask() = default;
+            ~CSubDataImplTask() override;
+            int Run() override;
+
+            CBufferBase *m_buffer; // +0x24
+            uint32_t     m_offset; // +0x28
+            uint32_t     m_size;   // +0x2c
+            void        *m_data;   // +0x30
+            uint32_t     m_flags;  // +0x34
+
             template <typename... A> static inline Self *Construct(A...) { return nullptr; }
             template <typename... A> static inline void Destroy(A...) {}
             static int Run( Self *self);
@@ -1778,10 +1788,16 @@ public:
         void v_unbind() override;
         virtual void v_compileAttachment(int32_t a, int32_t b, const IMultipleRenderTarget::SAttachment & att, uint32_t c);
 
-        // [DEFERRED to Wave 25B GLF] CDeleteFramebufferTask : glf::Task (0x207c2f0, sizeof 44)
-        struct CDeleteFramebufferTask {
-            uint8_t opaque[32];
+        // [W26-S7B Task] CDeleteFramebufferTask : glf::Task (0x207c2f0, 20 B _ZTV, sizeof == 44, dsize == 44)
+        struct CDeleteFramebufferTask : public ::glf::Task {
             typedef CDeleteFramebufferTask Self;
+            CDeleteFramebufferTask() = default;
+            ~CDeleteFramebufferTask() override;
+            int Run() override;
+
+            void    *m_driver; // +0x24
+            uint32_t m_fboId;  // +0x28
+
             static int Run(Self *self);
             static void Destroy(Self *self);
             static void Destroy_eadcfd40(Self *self);
@@ -1803,10 +1819,17 @@ public:
         static void Destroy(Self *self);
     };
 
-    // [DEFERRED to Wave 25B GLF] CDeleteRenderbuffersTask : glf::Task (0x207c360, sizeof 68)
-    struct CDeleteRenderbuffersTask {
-        uint8_t opaque[32];
+    // [W26-S7B Task] CDeleteRenderbuffersTask : glf::Task (0x207c360, 20 B _ZTV, sizeof == 68, dsize == 68)
+    struct CDeleteRenderbuffersTask : public ::glf::Task {
         typedef CDeleteRenderbuffersTask Self;
+        CDeleteRenderbuffersTask() = default;
+        ~CDeleteRenderbuffersTask() override;
+        int Run() override;
+
+        void    *m_driver;    // +0x24
+        uint32_t m_count;     // +0x28
+        uint32_t m_rboIds[6]; // +0x2c..+0x43
+
         static int Run(Self *self);
         static void Destroy(Self *self);
         static void Destroy_eadcfd90(Self *self);
@@ -1850,10 +1873,19 @@ public:
         void v_subDataImpl(uint32_t a, uint32_t b, const void * c, uint32_t d, uint32_t e) const override;
         void v_updateRangesImpl(const void * ranges, uint32_t a, uint32_t b) override;
 
-        // [DEFERRED to Wave 25B GLF] CDeleteBufferTask : glf::Task (0x207c488, sizeof 60, dsize 58)
-        struct CDeleteBufferTask {
-            uint8_t opaque[32];
+        // [W26-S7B Task] CDeleteBufferTask : glf::Task (0x207c488, 20 B _ZTV, sizeof == 60, dsize == 58 TAILPAD)
+        struct CDeleteBufferTask : public ::glf::Task {
             typedef CDeleteBufferTask Self;
+            CDeleteBufferTask() = default;
+            ~CDeleteBufferTask() override;
+            int Run() override;
+
+            void    *m_driver;      // +0x24
+            uint32_t m_targetIndex; // +0x28
+            uint32_t m_glBufIds[3]; // +0x2c..+0x37
+            uint8_t  m_bufCount;    // +0x38
+            uint8_t  m_curBufIdx;   // +0x39 (dsize == 58, sizeof == 60)
+
             static int Run(Self *self);
             static void Destroy(Self *self);
             static void Destroy_eadcfcf0(Self *self);
