@@ -1,5 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/HUD/DrivingArrow.h"
+#include "Game/HUD/EndCallButton.h"
+#include "Game/HUD/AnalogStick.h"
+#include "Game/HUD/CHudManager.h"
 #include "TU12_GrapherActorsBatch1.h"
+
+#include <cstring>
+#include <new>
 extern "C" void g4r_81ef80(void);
 extern "C" void g4r_81eff0(void);
 extern "C" void g4r_81f080(void);
@@ -163,11 +170,12 @@ int sub_81E660()
 
 // ----------------------------------------------------------------------------
 // Function: sub_81E920  (binary VA: 0x81e920)
-// Original: sub_81E920
+// Original: AnalogStick::GetTargetName() const
 // ----------------------------------------------------------------------------
 int sub_81E920(int a1)
 {
-  return *(uint32_t *)(a1 + 128);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::GetTargetName())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -508,13 +516,12 @@ int (**sub_81EEF0(uint32_t *a1))(int)
 // ============================================================================
 // Address:   0x81ef20 (size: 48 bytes)
 // Symbol:    sub_81EF20
-// Demangled: sub_81EF20
+// Demangled: EndCallButton::~EndCallButton() [D1]
 // ============================================================================
 int (**sub_81EF20(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C1C8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C234);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<EndCallButton *>(a1)->EndCallButton::~EndCallButton();
+  return nullptr;
 }
 
 
@@ -665,48 +672,43 @@ int sub_81F550(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_81F5C0  (binary VA: 0x81f5c0)
-// Original: sub_81F5C0
+// Original: AnalogStick::OnHide()
 // ----------------------------------------------------------------------------
 int sub_81F5C0(int a1)
 {
-  return sub_801D10(*(uint32_t *)(a1 + 12), (int)(uintptr_t)("hide"), 0, a1 + 24, 0);
+  reinterpret_cast<AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::OnHide();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_81F610  (binary VA: 0x81f610)
-// Original: sub_81F610
+// Original: AnalogStick::OnShow()
 // ----------------------------------------------------------------------------
 int sub_81F610(int a1)
 {
-  return sub_801D10(*(uint32_t *)(a1 + 12), (int)(uintptr_t)("show"), 1u, a1 + 24, 0);
+  reinterpret_cast<AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::OnShow();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_81F660  (binary VA: 0x81f660)
-// Original: sub_81F660
+// Original: AnalogStick::OnGetCurrentPosition(int, int) const
 // ----------------------------------------------------------------------------
 int * sub_81F660(int *a1, int *a2, int a3, int a4)
 {
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_81f660)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+  G4Vector2i pos = reinterpret_cast<const AnalogStick *>(a2)->AnalogStick::OnGetCurrentPosition(a3, a4);
+  std::memcpy(a1, &pos, sizeof(pos));
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_81F900  (binary VA: 0x81f900)
-// Original: sub_81F900
+// Original: AnalogStick::ResetPosition()
 // ----------------------------------------------------------------------------
 int sub_81F900(uint32_t *a1)
 {
-  int result;
-  int v2;
-
-  result = (int)(uintptr_t)(a1);
-  v2 = a1[3];
-  a1[2] &= ~2u;
-  a1[27] = 0;
-  a1[29] = 0;
-  if ( v2 != 0 )
-    return sub_801E70(v2, 0, 0, (int)(uintptr_t)(a1 + 6), a1[32]);
-  return result;
+  reinterpret_cast<AnalogStick *>(a1)->AnalogStick::ResetPosition();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -766,11 +768,12 @@ int sub_81FC80(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_81FDE0  (binary VA: 0x81fde0)
-// Original: sub_81FDE0
+// Original: AnalogStick::OnProcessTouch(int)
 // ----------------------------------------------------------------------------
 int16_t sub_81FDE0(int a1, int a2)
 {
-  return (int16_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_81fde0)((uint32_t)a1, (uint32_t)a2);
+  reinterpret_cast<AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::OnProcessTouch(a2);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1285,13 +1288,11 @@ void sub_820AF0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_820B40  (binary VA: 0x820b40)
-// Original: sub_820B40
+// Original: EndCallButton::~EndCallButton() [D0]
 // ----------------------------------------------------------------------------
 void sub_820B40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C1C8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C234);
-  sub_80D840(a1);
+  reinterpret_cast<EndCallButton *>(a1)->EndCallButton::~EndCallButton();
   opDelete(a1);
 }
 
@@ -1412,41 +1413,11 @@ LABEL_4:
 
 // ----------------------------------------------------------------------------
 // Function: sub_820E90  (binary VA: 0x820e90)
-// Original: sub_820E90
+// Original: AnalogStick::OnProcessTouchRelease(int)
 // ----------------------------------------------------------------------------
 void sub_820E90(int a1)
 {
-  int v1;
-  int v2;
-  int *v3;
-  int v4;
-  uint32_t v5[4];
-
-  if ( (*(uint8_t *)(a1 + 8) & 1) != 0 )
-  {
-    v1 = *(uint32_t *)(a1 + 116);
-    v2 = *(uint32_t *)(a1 + 108);
-    v5[1] = 8;
-    v5[0] = (uint32_t)(uintptr_t)(&off_205C558);
-    v5[2] = v2;
-    v5[3] = v1;
-    if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-    {
-      sub_A6BF60(&dword_20D54A0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-      __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D54A8 == 0 )
-      v3 = (int *)(&dword_20D54A0);
-    sub_A736A0(v3, v5);
-    v5[0] = (uint32_t)(uintptr_t)(&off_204B178);
-    v4 = *(uint32_t *)(a1 + 12);
-    if ( v4 != 0 )
-      sub_801E70(v4, 0, 0, a1 + 24, *(uint32_t *)(a1 + 128));
-  }
-  *(uint16_t *)(a1 + 140) = 0;
-  *(uint16_t *)(a1 + 142) = 0;
+  reinterpret_cast<AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::OnProcessTouchRelease(0);
 }
 
 // ----------------------------------------------------------------------------
@@ -1685,228 +1656,32 @@ int sub_821560(int a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_8219C0  (binary VA: 0x821740)
-// Original: sub_8219C0
+// Function: sub_8219C0  (binary VA: 0x8219c0)
+// Original: DrivingArrow::update(int)
 // ----------------------------------------------------------------------------
 int sub_8219C0(int a1)
 {
-  int result;
-  int v2;
-  char v3;
-  int *v4;
-  uint32_t v5[4];
-
-  result = *(uint32_t *)(a1 + 8) & 3;
-  if ( result == 3 )
-  {
-    v2 = *(uint32_t *)(a1 + 104);
-    v3 = *(uint8_t *)(a1 + 101);
-    v5[1] = 14;
-    v5[0] = (uint32_t)(uintptr_t)(&off_205C5A0);
-    LOBYTE(v5[2]) = v3;
-    v5[3] = v2;
-    if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-    {
-      sub_A6BF60(&dword_20D54A0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-      __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D54A8 == 0 )
-      v4 = (int *)(&dword_20D54A0);
-    return sub_A736A0(v4, v5);
-  }
-  return result;
+  reinterpret_cast<DrivingArrow *>(static_cast<uintptr_t>(a1))->DrivingArrow::update(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_821AB0  (binary VA: 0x821ab0)
-// Original: sub_821AB0
+// Original: DrivingArrow::OnProcessTouchRelease(int)
 // ----------------------------------------------------------------------------
 int sub_821AB0(int a1)
 {
-  int result;
-  int v2;
-  char v3;
-  int *v4;
-  uint32_t v5[4];
-
-  result = *(uint32_t *)(a1 + 8) & 3;
-  if ( result == 3 )
-  {
-    v2 = *(uint32_t *)(a1 + 104);
-    v3 = *(uint8_t *)(a1 + 101);
-    v5[1] = 15;
-    v5[0] = (uint32_t)(uintptr_t)(&off_205C588);
-    LOBYTE(v5[2]) = v3;
-    v5[3] = v2;
-    if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-    {
-      sub_A6BF60(&dword_20D54A0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-      __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D54A8 == 0 )
-      v4 = (int *)(&dword_20D54A0);
-    return sub_A736A0(v4, v5);
-  }
-  return result;
+  reinterpret_cast<DrivingArrow *>(static_cast<uintptr_t>(a1))->DrivingArrow::OnProcessTouchRelease(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_821BA0  (binary VA: 0x821ba0)
-// Original: sub_821BA0
+// Original: AnalogStick::update(int)
 // ----------------------------------------------------------------------------
 void sub_821BA0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  int v6;
-  int *v7;
-  int v8;
-  int v9;
-  float v10; // xmm0_4
-  double v11; // xmm1_8
-  double v12; // xmm0_8
-  float v13; // xmm3_4
-  float v14; // xmm2_4
-  float v15; // xmm0_4
-  float v16; // xmm0_4
-  float v17; // xmm1_4
-  float v18; // xmm3_4
-  typedef int _g4_t_v19;
-  typedef bool _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint32_t _g4_t_v22[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v19)) > _g4_s0 ? (0u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v20)) > _g4_s1 ? (4u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v21)) > _g4_s2 ? (8u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v22)) > _g4_s3 ? (16u + sizeof(_g4_t_v22)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-
-  if ( (*(uint8_t *)(a1 + 8) & 1) != 0 )
-  {
-    v1 = *(int16_t *)(a1 + 140);
-    v2 = -*(int16_t *)(a1 + 142);
-    v20 = v2 >= 0 && *(uint16_t *)(a1 + 142) != 0;
-    *(uint8_t *)(a1 + 112) = v1 > 0;
-    *(uint8_t *)(a1 + 113) = v20;
-    if ( (v1 | v2) != 0 )
-    {
-      if ( v2 != 0 || v1 == 0 )
-      {
-        if ( v2 == 0 || v1 != 0 )
-        {
-          v11 = (float)v2;
-          v12 = (float)v1;
-          v13 = (float)*(int *)(a1 + 104);
-          v14 = sqrt(v12 * v12 + v11 * v11);
-          if ( v14 > v13 )
-          {
-            v18 = v13 / v14;
-            *(uint32_t *)(a1 + 116) = 1065353216;
-            v2 = (int)(float)((float)v2 * v18);
-            v1 = (int)(float)(v18 * (float)v1);
-            v11 = (float)v2;
-            v12 = (float)v1;
-          }
-          else
-          {
-            *(float *)(a1 + 116) = v14 / v13;
-          }
-          v19 = v2;
-          v15 = atan2(v12, v11);
-          v5 = -v15;
-          *(float *)(a1 + 108) = v5;
-          v21 = -v19;
-        }
-        else
-        {
-          v9 = *(uint32_t *)(a1 + 104);
-          if ( (int)__builtin_abs(v2) > v9 )
-          {
-            v17 = -1.0;
-            if ( v20 )
-              v17 = 1.0;
-            *(uint32_t *)(a1 + 116) = 1065353216;
-            v2 = (int)(float)((float)v9 * v17);
-          }
-          else
-          {
-            v10 = (float)v2 / (float)v9;
-            if ( v10 <= 0.0 )
-              v10 = (float)-(float)v2 / (float)v9;
-            *(float *)(a1 + 116) = v10;
-          }
-          v5 = 3.1415927f;
-          if ( v2 > 0 )
-            v5 = 0.0;
-          v1 = 0;
-          *(float *)(a1 + 108) = v5;
-          v21 = -v2;
-        }
-      }
-      else
-      {
-        v3 = *(uint32_t *)(a1 + 104);
-        if ( (int)__builtin_abs(v1) <= v3 )
-        {
-          v16 = (float)v1 / (float)v3;
-          if ( v16 <= 0.0 )
-            v16 = (float)-(float)v1 / (float)v3;
-          *(float *)(a1 + 116) = v16;
-        }
-        else
-        {
-          v4 = -1.0;
-          if ( v1 > 0 )
-            v4 = 1.0;
-          *(uint32_t *)(a1 + 116) = 1065353216;
-          v1 = (int)(float)((float)v3 * v4);
-        }
-        v5 = 1.5707964f;
-        if ( v1 > 0 )
-          v5 = -1.5707964f;
-        *(float *)(a1 + 108) = v5;
-        v21 = 0;
-      }
-      if ( v5 <= 0.17453292f && v5 >= -0.17453292f )
-      {
-        *(uint32_t *)(a1 + 108) = 0;
-        v5 = 0.0;
-      }
-      v6 = *(uint32_t *)(a1 + 116);
-      v22[1] = 7;
-      v22[0] = (uint32_t)(uintptr_t)(&off_205C570);
-      v22[3] = v6;
-      *(float *)&v22[2] = v5;
-      if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-      {
-        sub_A6BF60(&dword_20D54A0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-        __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-      }
-      v7 = nullptr;
-      if ( byte_20D54A8 == 0 )
-        v7 = (int *)(&dword_20D54A0);
-      sub_A736A0(v7, v22);
-      v22[0] = (uint32_t)(uintptr_t)(&off_204B178);
-      v8 = *(uint32_t *)(a1 + 12);
-      if ( v8 != 0 )
-        sub_801E70(v8, COERCE_INT((float)v1), COERCE_INT((float)v21), a1 + 24, *(uint32_t *)(a1 + 128));
-    }
-  }
+  reinterpret_cast<AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::update(0);
 }
 
 // ----------------------------------------------------------------------------
@@ -2142,49 +1917,12 @@ void sub_8221D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8223C0  (binary VA: 0x8223c0)
-// Original: sub_8223C0
+// Original: EndCallButton::update(int)
 // ----------------------------------------------------------------------------
 unsigned int sub_8223C0(int *a1)
 {
-  char v1;
-  int *v2;
-  int v3;
-  char v5; // bp
-  int *v6;
-  bool v7;
-
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v1 = byte_20D3C44;
-  v2 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v2 = (int *)(&dword_20D3C40);
-  v3 = *(uint32_t *)(v2[13] + 36);
-  if ( v3 < 0 || v3 >= (unsigned int)dword_20D9980 )
-    return sub_7FCBE0(a1);
-  v5 = *(uint8_t *)(dword_20D9970 + 164 * v3 + 144);
-  if ( byte_20D3C30 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-    {
-      sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-      __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-    }
-    v1 = byte_20D3C44;
-  }
-  v6 = nullptr;
-  if ( v1 == 0 )
-    v6 = (int *)(&dword_20D3C40);
-  v7 = sub_631070((int)(uintptr_t)(v6));
-  if ( v5 != 0 && v7 )
-    return sub_7FCC60(a1);
-  else
-    return sub_7FCBE0(a1);
+  reinterpret_cast<EndCallButton *>(a1)->EndCallButton::update(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2342,51 +2080,12 @@ int sub_8229E0_ea8229e0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 
 // ----------------------------------------------------------------------------
 // Function: sub_822AC0  (binary VA: 0x822ac0)
-// Original: sub_822AC0
+// Original: EndCallButton::OnProcessTouchRelease(int)
 // ----------------------------------------------------------------------------
 int sub_822AC0(int *a1)
 {
-  int *v1;
-  bool v2; // si
-  int *v3;
-  int *v5;
-  uint8_t v6[44];
-
-  if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-  {
-    sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-    __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D3C44 == 0 )
-    v1 = (int *)(&dword_20D3C40);
-  v2 = sub_631070((int)(uintptr_t)(v1));
-  if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-  {
-    sub_ADB4E0(&dword_20D4AC0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-    __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4AC4 == 0 )
-    v3 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v6, (int)(uintptr_t)(v3), (glf::Self *)"sfx_cell_hangup", 1028443341);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v6);
-  if ( v2 )
-  {
-    if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-    {
-      sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-      __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-    }
-    v5 = nullptr;
-    if ( byte_20D3C44 == 0 )
-      v5 = (int *)(&dword_20D3C40);
-    sub_631310((int)(uintptr_t)(v5), 0, 0);
-  }
-  return sub_7FCBE0(a1);
+  reinterpret_cast<EndCallButton *>(a1)->EndCallButton::OnProcessTouchRelease(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6076,31 +5775,31 @@ int sub_82AA40(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_82AAB0  (binary VA: 0x82aab0)
-// Original: sub_82AAB0
+// Original: CHudManager::lock()
 // ----------------------------------------------------------------------------
 int sub_82AAB0(int a1)
 {
-  *(uint8_t *)(a1 + 70) = 1;
+  reinterpret_cast<CHudManager *>(static_cast<uintptr_t>(a1))->CHudManager::lock();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_82AAC0  (binary VA: 0x82aac0)
-// Original: sub_82AAC0
+// Original: CHudManager::unlock()
 // ----------------------------------------------------------------------------
 int sub_82AAC0(int a1)
 {
-  *(uint8_t *)(a1 + 70) = 0;
+  reinterpret_cast<CHudManager *>(static_cast<uintptr_t>(a1))->CHudManager::unlock();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_82AAD0  (binary VA: 0x82aad0)
-// Original: sub_82AAD0
+// Original: CHudManager::isLocked() const
 // ----------------------------------------------------------------------------
 int sub_82AAD0(int a1)
 {
-  return *(uint8_t *)(a1 + 70);
+  return reinterpret_cast<const CHudManager *>(static_cast<uintptr_t>(a1))->CHudManager::isLocked() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6718,36 +6417,15 @@ void nullsub_293()
 
 // ----------------------------------------------------------------------------
 // Function: sub_82BBE0  (binary VA: 0x82bbe0)
-// Original: sub_82BBE0
+// Original: AnalogStick::AnalogStick(GraphicHUD*, const char*, const char*)
 // ----------------------------------------------------------------------------
 int sub_82BBE0(int a1, int a2, char *a3, char *a4)
 {
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  sub_7FC920(a1, a2, a3, 0, (int)(uintptr_t)(a4), 1, 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205BF28);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205BF94);
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint8_t *)(a1 + 112) = 0;
-  *(uint8_t *)(a1 + 113) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  g4_std::string::construct_from_cstr(a1 + 124, a4, (int)(uintptr_t)(&v5));
-  g4_std::string::construct_from_cstr(a1 + 128, "Stick_mc", (int)(uintptr_t)(&v5) + 1);
-  g4_std::string::construct_from_cstr(a1 + 132, "Stick_mc.hl", (int)(uintptr_t)(&v5) + 2);
-  g4_std::string::construct_from_cstr(a1 + 136, "Stick_mc.stick", (int)(uintptr_t)(&v5) + 3);
-  *(uint16_t *)(a1 + 140) = 0;
-  *(uint16_t *)(a1 + 142) = 0;
-  *(uint16_t *)(a1 + 144) = 0;
-  *(uint16_t *)(a1 + 146) = 0;
-  return sub_801C50(*(uint32_t *)(a1 + 12), a1 + 24, 0, 0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AnalogStick(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      a4);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6911,16 +6589,15 @@ uint32_t * sub_82C5E0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_82C650  (binary VA: 0x82c650)
-// Original: sub_82C650
+// Original: DrivingArrow::DrivingArrow(GraphicHUD*, const char*, int)
 // ----------------------------------------------------------------------------
 int sub_82C650(int a1, int a2, char *a3, int a4)
 {
-  sub_7FC920(a1, a2, a3, 1, nullptr, 1, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205C148);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205C1B4);
-  *(uint8_t *)(a1 + 101) = a4 != 0;
-  *(uint32_t *)(a1 + 104) = *(uint32_t *)"fff?";
-  return *(uint32_t *)"fff?";
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DrivingArrow(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      a4);
+  return 0x3F666666;
 }
 
 
@@ -6928,14 +6605,14 @@ int sub_82C650(int a1, int a2, char *a3, int a4)
 // ============================================================================
 // Address:   0x82c6e0 (size: 110 bytes)
 // Symbol:    sub_82C6E0
-// Demangled: sub_82C6E0
+// Demangled: EndCallButton::EndCallButton(GraphicHUD*, const char*)
 // ============================================================================
 int (**sub_82C6E0(uint32_t *a1, int a2, char *a3))(int)
 {
-  sub_7FC920((int)(uintptr_t)(a1), a2, a3, 1, nullptr, 1, (uint8_t *)&dword_0 + 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205C1C8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C234);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C234));
+  new (a1) EndCallButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_82C750  (binary VA: 0x82c750)
@@ -7600,130 +7277,20 @@ void sub_82DA30(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_82DAB0  (binary VA: 0x82dab0)
-// Original: sub_82DAB0
+// Original: CHudManager::CHudManager()
 // ----------------------------------------------------------------------------
 void sub_82DAB0(int a1)
 {
-  int v1;
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205BEE8);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205BEFC);
-  *(uint8_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 28) = a1 + 20;
-  *(uint32_t *)(a1 + 32) = a1 + 20;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 44), 0);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint8_t *)(a1 + 68) = 0;
-  *(uint8_t *)(a1 + 69) = 0;
-  *(uint8_t *)(a1 + 70) = 0;
-  *(uint8_t *)(a1 + 71) = 0;
-  *(uint8_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 73) = 0;
-  *(uint8_t *)(a1 + 74) = 0;
-  *(uint8_t *)(a1 + 75) = 0;
-  v1 = sub_4EBC30(0xB8u, 1);
-  *(uint32_t *)(a1 + 12) = v1;
-  v2 = (uint16_t *)v1;
-  v3 = 184;
-  if ( (v1 & 1) != 0 )
-  {
-    v2 = (uint16_t *)(v1 + 1);
-    *(uint8_t *)v1 = 0;
-    LOBYTE(v3) = -73;
-    if ( ((v1 + 1) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (v1 & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  sub_5F76C0((uint32_t *)(a1 + 44), 0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CHudManager();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_82DC00  (binary VA: 0x82dc00)
-// Original: sub_82DC00
+// Original: CHudManager::CHudManager() [constprop singleton]
 // ----------------------------------------------------------------------------
 void sub_82DC00()
 {
-  int v0;
-  uint16_t *v1;
-  unsigned int v2;
-  uint16_t *v3;
-
-  dword_20D49A0 = (int)(uintptr_t)(&off_205BEE8);
-  dword_20D49A4 = (int)((uint32_t)(uintptr_t)&off_205BEFC);
-  dword_20D49BC = (int)(uintptr_t)(&dword_20D49B4);
-  dword_20D49C0 = (int)(uintptr_t)(&dword_20D49B4);
-  byte_20D49A8 = 0;
-  dword_20D49B4 = 0;
-  dword_20D49B8 = 0;
-  dword_20D49C4 = 0;
-  dword_20D49C8 = 0;
-  dword_20D49CC = 0;
-  sub_5F76C0(&dword_20D49CC, 0);
-  dword_20D49D0 = 0;
-  dword_20D49D4 = 0;
-  dword_20D49D8 = 0;
-  dword_20D49DC = 0;
-  dword_20D49E0 = 0;
-  byte_20D49E4 = 0;
-  byte_20D49E5 = 0;
-  byte_20D49E6 = 0;
-  byte_20D49E7 = 0;
-  byte_20D49E8 = 0;
-  byte_20D49E9 = 0;
-  byte_20D49EA = 0;
-  byte_20D49EB = 0;
-  v0 = sub_4EBC30(0xB8u, 1);
-  dword_20D49AC = v0;
-  v1 = (uint16_t *)v0;
-  v2 = 184;
-  if ( (v0 & 1) != 0 )
-  {
-    v1 = (uint16_t *)(v0 + 1);
-    *(uint8_t *)v0 = 0;
-    LOBYTE(v2) = -73;
-    if ( ((v0 + 1) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (v0 & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v1 = 0;
-  v2 -= 2;
-  ++v1;
-LABEL_3:
-  memset(v1, 0, 4 * (v2 >> 2));
-  v3 = &v1[2 * (v2 >> 2)];
-  if ( (v2 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v2 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  sub_5F76C0(&dword_20D49CC, 0);
+  new (&dword_20D49A0) CHudManager();
 }
 
 // ----------------------------------------------------------------------------
@@ -7903,11 +7470,11 @@ int sub_82E600(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_82E9F0  (binary VA: 0x82e9f0)
-// Original: sub_82E9F0
+// Original: CHudManager::update(int)
 // ----------------------------------------------------------------------------
 void sub_82E9F0(int a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_82e9f0)((uint32_t)a1);
+  reinterpret_cast<CHudManager *>(static_cast<uintptr_t>(a1))->CHudManager::update(0);
 }
 
 // ----------------------------------------------------------------------------
@@ -9009,11 +8576,12 @@ int sub_8353C0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_835480  (binary VA: 0x835480)
-// Original: sub_835480
+// Original: non-virtual thunk to CHudManager::~CHudManager() [D1]
 // ----------------------------------------------------------------------------
 int sub_835480(int a1)
 {
-  return sub_835490(a1 - 4);
+  reinterpret_cast<CHudManager *>(static_cast<uintptr_t>(a1) - 4u)->CHudManager::~CHudManager();
+  return 0;
 }
 
 
@@ -9021,58 +8589,32 @@ int sub_835480(int a1)
 // ============================================================================
 // Address:   0x835490 (size: 119 bytes)
 // Symbol:    sub_835490
-// Demangled: sub_835490
+// Demangled: CHudManager::~CHudManager() [D1]
 // ============================================================================
 int (**sub_835490(int a1))(int)
 {
-  uint32_t *v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205BEE8);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205BEFC);
-  v1 = (uint32_t *)(a1 + 48);
-  do
-    sub_5F76C0(--v1, 0);
-  while ( (uint32_t *)(a1 + 44) != v1 );
-  g4_std::Rb_tree_unsigned_int_pair_unsign_f731e4::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
-  return (int (**)(int))(uintptr_t)(&off_2048D88);
+  reinterpret_cast<CHudManager *>(static_cast<uintptr_t>(a1))->CHudManager::~CHudManager();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_835510  (binary VA: 0x835510)
-// Original: sub_835510
+// Original: non-virtual thunk to CHudManager::~CHudManager() [D0]
 // ----------------------------------------------------------------------------
 int sub_835510(int a1)
 {
-  return ((sub_835520((void *)(a1 - 4))), (int)0);
+  auto *self = reinterpret_cast<CHudManager *>(static_cast<uintptr_t>(a1) - 4u);
+  self->CHudManager::~CHudManager();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_835520  (binary VA: 0x835520)
-// Original: sub_835520
+// Original: CHudManager::~CHudManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_835520(char *a1)
 {
-  char *v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205BEE8);
-  *((uint32_t *)a1 + 1) = ((uint32_t)(uintptr_t)&off_205BEFC);
-  v1 = a1 + 48;
-  do
-  {
-    v1 -= 4;
-    sub_5F76C0(v1, 0);
-  }
-  while ( a1 + 44 != v1 );
-  g4_std::Rb_tree_unsigned_int_pair_unsign_f731e4::M_erase(
-    (int)(uintptr_t)(a1 + 16),
-    *((void **)a1 + 6));
-  a1[8] = 1;
-  *((uint32_t *)a1 + 1) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<CHudManager *>(a1)->CHudManager::~CHudManager();
   opDelete(a1);
 }
 
@@ -9822,30 +9364,24 @@ int sub_836150(grapher::ActorBase::Self *a1)
 // ============================================================================
 // Address:   0x836180 (size: 48 bytes)
 // Symbol:    sub_836180
-// Demangled: sub_836180
+// Demangled: DrivingArrow::~DrivingArrow() [D1]
 // ============================================================================
 int (**sub_836180(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C148);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C1B4);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<DrivingArrow *>(a1)->DrivingArrow::~DrivingArrow();
+  return nullptr;
 }
 
 
 // ============================================================================
 // Address:   0x8361b0 (size: 115 bytes)
 // Symbol:    sub_8361B0
-// Demangled: sub_8361B0
+// Demangled: AnalogStick::~AnalogStick() [D1]
 // ============================================================================
 int (**sub_8361B0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205BF28);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205BF94);
-  g4_std::string::Destroy(a1 + 34);
-  g4_std::string::Destroy(a1 + 33);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 31);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<AnalogStick *>(a1)->AnalogStick::~AnalogStick();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_836230  (binary VA: 0x836230)
@@ -10300,13 +9836,11 @@ void g4_std::vector_HudElement_GameAllocator_696322::Destroy(std::vector<HudElem
 
 // ----------------------------------------------------------------------------
 // Function: sub_836AD0  (binary VA: 0x836ad0)
-// Original: sub_836AD0
+// Original: DrivingArrow::~DrivingArrow() [D0]
 // ----------------------------------------------------------------------------
 void sub_836AD0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205C148);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205C1B4);
-  sub_80D840(a1);
+  reinterpret_cast<DrivingArrow *>(a1)->DrivingArrow::~DrivingArrow();
   opDelete(a1);
 }
 
@@ -10460,17 +9994,11 @@ int sub_836DB0(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_836E30  (binary VA: 0x836e30)
-// Original: sub_836E30
+// Original: AnalogStick::~AnalogStick() [D0]
 // ----------------------------------------------------------------------------
 void sub_836E30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205BF28);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205BF94);
-  g4_std::string::Destroy(a1 + 34);
-  g4_std::string::Destroy(a1 + 33);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 31);
-  sub_80D840(a1);
+  reinterpret_cast<AnalogStick *>(a1)->AnalogStick::~AnalogStick();
   opDelete(a1);
 }
 

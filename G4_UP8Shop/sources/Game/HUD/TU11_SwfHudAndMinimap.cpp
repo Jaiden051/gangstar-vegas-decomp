@@ -2,6 +2,8 @@
 #include "Game/HUD/HudElement.h"
 #include "Game/HUD/VirtualButton.h"
 #include "Game/HUD/Gauge.h"
+#include "Game/HUD/HudGauges.h"
+#include "Game/HUD/MiniMap.h"
 #include "TU11_SwfHudAndMinimap.h"
 
 #include <cstring>
@@ -320,48 +322,12 @@ int sub_7F3BF0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F3C40  (binary VA: 0x7f3c40)
-// Original: sub_7F3C40
+// Original: MiniMap::Poke()
 // ----------------------------------------------------------------------------
 int sub_7F3C40(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  float v9; // xmm0_4
-  int result;
-
-  v1 = -1;
-  v2 = *(uint32_t *)(a1 + 12);
-  v3 = *(uint32_t *)(a1 + 164);
-  v4 = *(uint32_t *)(v2 + 4);
-  if ( v4 != 0 )
-  {
-    v1 = G4_VCALL<int>(v4, 76, "width", a1 + 24, *(uint32_t *)(a1 + 164), 0);
-    v2 = *(uint32_t *)(a1 + 12);
-    v3 = *(uint32_t *)(a1 + 164);
-  }
-  *(uint32_t *)(a1 + 176) = v1;
-  v5 = *(uint32_t *)(v2 + 4);
-  v6 = -1;
-  if ( v5 != 0 )
-    v6 = G4_VCALL<int>(v5, 76, "height", a1 + 24, v3, 0);
-  v7 = *(uint32_t *)(a1 + 120);
-  v8 = *(uint32_t *)(a1 + 176);
-  *(uint32_t *)(a1 + 180) = v6;
-  v9 = 0.0;
-  *(uint32_t *)(v7 + 28) = v8;
-  *(uint32_t *)(v7 + 32) = v6;
-  result = *(uint32_t *)(a1 + 176);
-  if ( result != 0 )
-    v9 = (float)(*(float *)(*(uint32_t *)(a1 + 120) + 16) - *(float *)(*(uint32_t *)(a1 + 120) + 8))
-       * (float)(*(float *)(a1 + 128) / (float)result);
-  *(float *)(a1 + 132) = v9;
-  return result;
+  reinterpret_cast<MiniMap *>(static_cast<uintptr_t>(a1))->MiniMap::Poke();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -910,12 +876,11 @@ int sub_7F4950(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F4A50  (binary VA: 0x7f4a50)
-// Original: sub_7F4A50
+// Original: MiniMap::OnAttachObject(int)
 // ----------------------------------------------------------------------------
 void sub_7F4A50(uint32_t *a1, int a2)
 {
-  if ( a1[46] != 0 )
-    sub_7B82C0(a1[29], *(uint32_t *)(a1[16] + 8 * a2));
+  reinterpret_cast<MiniMap *>(a1)->MiniMap::OnAttachObject(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1356,43 +1321,12 @@ int * sub_7F57D0(int *a1, int a2, int a3, int a4, int a5)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F58B0  (binary VA: 0x7f58b0)
-// Original: sub_7F58B0
+// Original: MiniMap::CurrentModeChanged(uint32_t)
 // ----------------------------------------------------------------------------
 char sub_7F58B0(int a1, char a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  float v5; // xmm0_4
-
-  v2 = 1;
-  if ( (a2 & 1) != 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 120);
-    LOBYTE(v2) = 2;
-    if ( v3 != 0 )
-      v2 = *(uint8_t *)(v3 + 24) != 0 ? 2 : 0;
-  }
-  v4 = *(uint32_t *)(a1 + 228);
-  if ( v4 < v2 )
-  {
-    *(uint32_t *)(a1 + 204) = -1082130432;
-  }
-  else if ( v4 <= v2 )
-  {
-    if ( v4 == v2 )
-      return v2;
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 204) = 1065353216;
-  }
-  *(uint8_t *)(a1 + 188) = 1;
-  v5 = *(float *)(a1 + 4 * v2 + 216) - *(float *)(a1 + 4 * v4 + 216);
-  *(uint32_t *)(a1 + 228) = v2;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(float *)(a1 + 196) = fabs(v5);
-  return v2;
+  reinterpret_cast<MiniMap *>(static_cast<uintptr_t>(a1))->MiniMap::CurrentModeChanged(static_cast<uint8_t>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1993,11 +1927,12 @@ int sub_7F6520(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F6710  (binary VA: 0x7f6710)
-// Original: sub_7F6710
+// Original: RespectBar::Poke()
 // ----------------------------------------------------------------------------
 int sub_7F6710(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f6710)((uint32_t)a1);
+  reinterpret_cast<RespectBar *>(static_cast<uintptr_t>(a1))->RespectBar::Poke();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2258,11 +2193,12 @@ int sub_7F7520(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F7620  (binary VA: 0x7f7620)
-// Original: sub_7F7620
+// Original: HealthBar::Poke()
 // ----------------------------------------------------------------------------
 int sub_7F7620(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f7620)((uint32_t)a1);
+  reinterpret_cast<HealthBar *>(static_cast<uintptr_t>(a1))->HealthBar::Poke();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2434,60 +2370,20 @@ int (**sub_7F8030(int a1))(int)
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7F8190  (binary VA: 0x7f8190)
-// Original: sub_7F8190
+// Original: ArmorBar::update(int)
 // ----------------------------------------------------------------------------
 void sub_7F8190(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-
-  if ( *(uint8_t *)(a1 + 112) != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 104) + a2;
-    *(uint32_t *)(a1 + 104) = v2;
-    if ( v2 > 3999 )
-    {
-      v3 = *(uint32_t *)(a1 + 108);
-      if ( (*(uint8_t *)(a1 + 8) & 4) != 0 )
-      {
-        v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-        if ( v4 != 0 )
-          G4_VCALL<void>(v4, 48, a1 + 24, v3, 0);
-        *(uint32_t *)(a1 + 20) = v3;
-      }
-      *(uint8_t *)(a1 + 112) = 0;
-    }
-  }
+  reinterpret_cast<ArmorBar *>(static_cast<uintptr_t>(a1))->ArmorBar::update(a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F8210  (binary VA: 0x7f8210)
-// Original: sub_7F8210
+// Original: RespectBar::update(int)
 // ----------------------------------------------------------------------------
 void sub_7F8210(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-
-  if ( *(uint8_t *)(a1 + 112) != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 104) + a2;
-    *(uint32_t *)(a1 + 104) = v2;
-    if ( v2 > 3999 )
-    {
-      v3 = *(uint32_t *)(a1 + 108);
-      if ( (*(uint8_t *)(a1 + 8) & 4) != 0 )
-      {
-        v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-        if ( v4 != 0 )
-          G4_VCALL<void>(v4, 48, a1 + 24, v3, 0);
-        *(uint32_t *)(a1 + 20) = v3;
-      }
-      *(uint8_t *)(a1 + 112) = 0;
-    }
-  }
+  reinterpret_cast<RespectBar *>(static_cast<uintptr_t>(a1))->RespectBar::update(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2842,11 +2738,12 @@ LABEL_9:
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F8810  (binary VA: 0x7f8810)
-// Original: sub_7F8810
+// Original: ArmorBar::OnShow()
 // ----------------------------------------------------------------------------
 int sub_7F8810(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f8810)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<ArmorBar *>(a1)->ArmorBar::OnShow();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3571,31 +3468,11 @@ LABEL_8:
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F96B0  (binary VA: 0x7f96b0)
-// Original: sub_7F96B0
+// Original: HealthBar::update(int)
 // ----------------------------------------------------------------------------
 void sub_7F96B0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-
-  if ( *(uint8_t *)(a1 + 113) == 0 && *(uint8_t *)(a1 + 112) != 0 )
-  {
-    v2 = *(uint32_t *)(a1 + 104) + a2;
-    *(uint32_t *)(a1 + 104) = v2;
-    if ( v2 > 3999 )
-    {
-      v3 = *(uint32_t *)(a1 + 108);
-      if ( (*(uint8_t *)(a1 + 8) & 4) != 0 )
-      {
-        v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-        if ( v4 != 0 )
-          G4_VCALL<void>(v4, 48, a1 + 24, v3, 0);
-        *(uint32_t *)(a1 + 20) = v3;
-      }
-      *(uint8_t *)(a1 + 112) = 0;
-    }
-  }
+  reinterpret_cast<HealthBar *>(static_cast<uintptr_t>(a1))->HealthBar::update(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5299,52 +5176,42 @@ int sub_7FC730(int a1, int a2)
 // ============================================================================
 // Address:   0x7fc7a0 (size: 118 bytes)
 // Symbol:    sub_7FC7A0
-// Demangled: sub_7FC7A0
+// Demangled: HealthBar::HealthBar(GraphicHUD*, const char*)
 // ============================================================================
 int (**sub_7FC7A0(int a1, int a2, char *a3))(int)
 {
-  sub_7F60A0(a1, a2, a3, 0, 1, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A888);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint8_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205A8F4);
-  *(uint8_t *)(a1 + 113) = 0;
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205A8F4));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HealthBar(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
 }
 
 
 // ============================================================================
 // Address:   0x7fc820 (size: 114 bytes)
 // Symbol:    sub_7FC820
-// Demangled: sub_7FC820
+// Demangled: ArmorBar::ArmorBar(GraphicHUD*, const char*)
 // ============================================================================
 int (**sub_7FC820(int a1, int a2, char *a3))(int)
 {
-  sub_7F60A0(a1, a2, a3, 0, 1, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A908);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint8_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205A974);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205A974));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ArmorBar(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
 }
 
 
 // ============================================================================
 // Address:   0x7fc8a0 (size: 114 bytes)
 // Symbol:    sub_7FC8A0
-// Demangled: sub_7FC8A0
+// Demangled: RespectBar::RespectBar(GraphicHUD*, const char*)
 // ============================================================================
 int (**sub_7FC8A0(int a1, int a2, char *a3))(int)
 {
-  sub_7F60A0(a1, a2, a3, 0, 1, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A988);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint8_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205A9F4);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205A9F4));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) RespectBar(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7FC920  (binary VA: 0x7fc920)
@@ -5444,11 +5311,12 @@ uint32_t * sub_7FCF70(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7FCF90  (binary VA: 0x7fcf90)
-// Original: sub_7FCF90
+// Original: ArmorBar::Poke()
 // ----------------------------------------------------------------------------
 int sub_7FCF90(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fcf90)((uint32_t)a1);
+  reinterpret_cast<ArmorBar *>(static_cast<uintptr_t>(a1))->ArmorBar::Poke();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -13073,13 +12941,11 @@ void sub_80DAC0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_80DB10  (binary VA: 0x80db10)
-// Original: sub_80DB10
+// Original: HealthBar::~HealthBar() [D0]
 // ----------------------------------------------------------------------------
 void sub_80DB10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A808);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205A874);
-  sub_80D840(a1);
+  reinterpret_cast<HealthBar *>(a1)->HealthBar::~HealthBar();
   opDelete(a1);
 }
 
@@ -13198,61 +13064,54 @@ void sub_80DD60(uint32_t *a1)
 // ============================================================================
 // Address:   0x80ddb0 (size: 34 bytes)
 // Symbol:    sub_80DDB0
-// Demangled: sub_80DDB0
+// Demangled: RespectBar::~RespectBar() [D1]
 // ============================================================================
 int (**sub_80DDB0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A808);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205A874);
-  return sub_80D840(a1);
+  reinterpret_cast<RespectBar *>(a1)->RespectBar::~RespectBar();
+  return nullptr;
 }
 
 
 // ============================================================================
 // Address:   0x80dde0 (size: 34 bytes)
 // Symbol:    sub_80DDE0
-// Demangled: sub_80DDE0
+// Demangled: ArmorBar::~ArmorBar() [D1]
 // ============================================================================
 int (**sub_80DDE0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A808);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205A874);
-  return sub_80D840(a1);
+  reinterpret_cast<ArmorBar *>(a1)->ArmorBar::~ArmorBar();
+  return nullptr;
 }
 
 
 // ============================================================================
 // Address:   0x80de10 (size: 34 bytes)
 // Symbol:    sub_80DE10
-// Demangled: sub_80DE10
+// Demangled: HealthBar::~HealthBar() [D1]
 // ============================================================================
 int (**sub_80DE10(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A808);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205A874);
-  return sub_80D840(a1);
+  reinterpret_cast<HealthBar *>(a1)->HealthBar::~HealthBar();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_80DE40  (binary VA: 0x80de40)
-// Original: sub_80DE40
+// Original: RespectBar::~RespectBar() [D0]
 // ----------------------------------------------------------------------------
 void sub_80DE40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A808);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205A874);
-  sub_80D840(a1);
+  reinterpret_cast<RespectBar *>(a1)->RespectBar::~RespectBar();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_80DE90  (binary VA: 0x80de90)
-// Original: sub_80DE90
+// Original: ArmorBar::~ArmorBar() [D0]
 // ----------------------------------------------------------------------------
 void sub_80DE90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A808);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205A874);
-  sub_80D840(a1);
+  reinterpret_cast<ArmorBar *>(a1)->ArmorBar::~ArmorBar();
   opDelete(a1);
 }
 
@@ -13351,22 +13210,12 @@ int (**sub_80E050(uint32_t *a1))(int)
 // ============================================================================
 // Address:   0x80e080 (size: 161 bytes)
 // Symbol:    sub_80E080
-// Demangled: sub_80E080
+// Demangled: MiniMap::~MiniMap() [D1]
 // ============================================================================
 int (**sub_80E080(int *a1))(int)
 {
-  *a1 = (int)(uintptr_t)(&off_205AB88);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_205ABF4);
-  sub_80D6E0(a1);
-  g4_std::string::Destroy(a1 + 43);
-  g4_std::string::Destroy(a1 + 42);
-  g4_std::string::Destroy(a1 + 41);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 39);
-  sub_5F76C0(a1 + 31, 0);
-  *a1 = (int)(uintptr_t)(&off_205B2A8);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_205B314);
-  return (int (**)(int))(uintptr_t)(sub_80D840(a1));
+  reinterpret_cast<MiniMap *>(a1)->MiniMap::~MiniMap();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_80E130  (binary VA: 0x80e130)
@@ -13490,22 +13339,11 @@ void sub_80E360(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_80E3E0  (binary VA: 0x80e3e0)
-// Original: sub_80E3E0
+// Original: MiniMap::~MiniMap() [D0]
 // ----------------------------------------------------------------------------
 void sub_80E3E0(int *a1)
 {
-  *a1 = (int)(uintptr_t)(&off_205AB88);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_205ABF4);
-  sub_80D6E0(a1);
-  g4_std::string::Destroy(a1 + 43);
-  g4_std::string::Destroy(a1 + 42);
-  g4_std::string::Destroy(a1 + 41);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 39);
-  sub_5F76C0(a1 + 31, 0);
-  *a1 = (int)(uintptr_t)(&off_205B2A8);
-  a1[1] = (int)((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
+  reinterpret_cast<MiniMap *>(a1)->MiniMap::~MiniMap();
   opDelete(a1);
 }
 
@@ -13698,46 +13536,11 @@ void sub_80E760(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_80E7A0  (binary VA: 0x80e7a0)
-// Original: sub_80E7A0
+// Original: MiniMap::OnDetachObject(int)
 // ----------------------------------------------------------------------------
 void sub_80E7A0(uint32_t *a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  char v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  bool v8;
-  int v9;
-  int v10;
-
-  v2 = a1[46];
-  if ( v2 != 0 )
-  {
-    v3 = *(uint32_t *)(a1[16] + 8 * a2);
-    v4 = 0;
-    if ( v3 != 0 )
-    {
-      v5 = sub_C163D0(*(uint32_t *)(a1[16] + 8 * a2));
-      v6 = (uint32_t *)(v2 + 4);
-      v7 = (uint32_t *)(v2 + 56);
-      v8 = (v5 & 0x10) == 0;
-      v9 = *(uint32_t *)(v3 + 148);
-      if ( v8 )
-        v6 = v7;
-      if ( v9 >= 0 && v9 < (unsigned int)(-991146299 * (((int32_t)(v6[1] - *v6)) >> 2)) )
-      {
-        v10 = *v6 + 52 * v9;
-        gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v10, false);
-        *(uint8_t *)(v10 + 36) = 1;
-        sub_5F76C0((uint32_t *)(v10 + 40), 0);
-        sub_C167D0(v3, -1);
-      }
-      v4 = *(uint32_t *)(a1[16] + 8 * a2);
-    }
-    sub_7ACB50(a1[29], v4);
-  }
+  reinterpret_cast<MiniMap *>(a1)->MiniMap::OnDetachObject(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -15027,11 +14830,12 @@ LABEL_32:
 
 // ----------------------------------------------------------------------------
 // Function: sub_8113F0  (binary VA: 0x8113f0)
-// Original: sub_8113F0
+// Original: MiniMap::update(int)
 // ----------------------------------------------------------------------------
 int sub_8113F0(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8113f0)((uint32_t)a1, (uint32_t)a2);
+  reinterpret_cast<MiniMap *>(static_cast<uintptr_t>(a1))->MiniMap::update(a2);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -15045,116 +14849,15 @@ void sub_812060(gameswf::Self *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_812E70  (binary VA: 0x812e70)
-// Original: sub_812E70
+// Original: MiniMap::MiniMap(GraphicHUD*, const char*, const char*)
 // ----------------------------------------------------------------------------
 int sub_812E70(int a1, int a2, char *a3, char *a4)
 {
-  int v4;
-  gameswf::Self *v5;
-  uint32_t *v6;
-  float v7; // xmm0_4
-  int v8;
-  int v9;
-  int v10;
-  float v11; // xmm0_4
-  bool v12;
-  uint32_t *v13;
-  int result;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (11u + sizeof(_g4_t_v15)) > _g4_s0 ? (11u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 11u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-
-  sub_7F60A0(a1, a2, a3, 1, 0, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AB88);
-  *(uint32_t *)(a1 + 104) = 7;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205ABF4);
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 124), 0);
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 1065353216;
-  *(uint32_t *)(a1 + 152) = 0;
-  g4_std::string::construct_from_cstr(a1 + 156, "Angle_mc", (int)(uintptr_t)(&v15));
-  g4_std::string::construct_from_cstr(a1 + 160, "Angle_mc.Position_mc", (int)(uintptr_t)(&v16));
-  g4_std::string::construct_from_cstr(a1 + 164, a4, (int)(uintptr_t)(&v16) + 1);
-  g4_std::string::construct_from_cstr(a1 + 168, "North_mc", (int)(uintptr_t)(&v16) + 2);
-  g4_std::string::construct_from_cstr(a1 + 172, "player_mc", (int)(uintptr_t)(&v16) + 3);
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  v4 = *(uint32_t *)(a2 + 4);
-  v5 = (gameswf::Self *)sub_4EBBF0(0x94u, 1);
-  sub_812060(v5, v4);
-  *(uint32_t *)(a1 + 184) = (uint32_t)(uintptr_t)(v5);
-  *(uint8_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 189) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  v6 = (uint32_t *)dword_20D9230;
-  v7 = (float)*(int *)(dword_20D9230 + 92);
-  *(uint32_t *)(a1 + 216) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint32_t *)(a1 + 200) = (int)v7;
-  *(uint32_t *)(a1 + 204) = 1065353216;
-  *(uint32_t *)(a1 + 208) = 1065353216;
-  *(uint32_t *)(a1 + 212) = 1065353216;
-  *(uint32_t *)(a1 + 228) = -1;
-  *(uint32_t *)(a1 + 216) = v6[21];
-  *(uint32_t *)(a1 + 220) = v6[20];
-  *(uint32_t *)(a1 + 224) = v6[22];
-  v8 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-  if ( v8 != 0
-    && ((*(void (**)(uint32_t, const char *, uint32_t, int, uint32_t))(*(uint32_t *)v8 + 40))(
-          *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-          "mouseEnabled",
-          0,
-          a1 + 24,
-          0),
-        (v9 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4)) != 0)
-    && ((*(void (**)(uint32_t, const char *, uint32_t, int, uint32_t))(*(uint32_t *)v9 + 40))(
-          *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-          "mouseChildren",
-          0,
-          a1 + 24,
-          0),
-        (v10 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4)) != 0) )
-  {
-    v11 = (float)G4_VCALL<int>(v10, 76, "width", a1 + 24, "mc_diameter", 0)
-        * 0.5;
-  }
-  else
-  {
-    v11 = -0.5;
-  }
-  v12 = byte_20D2D50 == 0;
-  *(float *)(a1 + 128) = v11;
-  if ( v12 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-  {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-    __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-  }
-  v13 = nullptr;
-  byte_20D6621 = 1;
-  if ( byte_20D2D64 == 0 )
-    v13 = (uint32_t *)(&unk_20D2D60);
-  result = v13[27];
-  *(uint32_t *)(a1 + 116) = result;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) MiniMap(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      a4);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
