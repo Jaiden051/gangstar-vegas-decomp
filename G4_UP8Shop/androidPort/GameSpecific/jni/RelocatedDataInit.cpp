@@ -5160,7 +5160,7 @@ extern "C" {
   void g4_relfn_14125(void) __asm__("_ZN3iap14AndroidBilling16CreationSettings5ClearEPNS1_4SelfE");
   void g4_relfn_14126(void) __asm__("_ZN3iap14AndroidBilling16CreationSettings6UpdateEPNS1_4SelfEPKN10glwebtools15CustomAttribute4SelfE");
   void g4_relfn_14127(void) __asm__("_ZN3iap14AndroidBilling16CreationSettings7DestroyEPNS1_4SelfE");
-  void g4_relfn_14128(void) __asm__("_ZN3iap14AndroidBilling16RespondToRequestEiPNS0_4SelfEPKc");
+  uint32_t g4_relreal_14128(int, uintptr_t, uintptr_t) __asm__("_ZN3iap14AndroidBilling16RespondToRequestEiPNS0_4SelfEPKc");
   void g4_relfn_14129(void) __asm__("_ZN3iap14AndroidBilling17Destroy_ea1516a00EPPN10glwebtools14GlWebToolsCore4SelfE");
   void g4_relfn_1413(void) __asm__("_Z10sub_6849A0i");
   void g4_relfn_14130(void) __asm__("_ZN3iap14AndroidBilling17RequestBuyProduct11IsCancelledEv");
@@ -6439,7 +6439,7 @@ extern "C" {
   void g4_relfn_15265(void) __asm__("_ZN6chatv212Connectivity9SSLSocket12AsyncConnectEiiPj");
   void g4_relfn_15266(void) __asm__("_ZN6chatv212Connectivity9SSLSocket14AsyncReadUntilEiiiPKN5boost8functionIFvRKNS2_6system10error_code4SelfEjEEE");
   void g4_relfn_15267(void) __asm__("_ZN6chatv212Connectivity9SSLSocket16VerifyConnectionEiPj");
-  void g4_relfn_15268(void) __asm__("_ZN6chatv212Connectivity9SSLSocket17Destroy_ea12858a0EiiPPv");
+  void g4_relreal_15268(int, int, uintptr_t) __asm__("_ZN6chatv212Connectivity9SSLSocket17Destroy_ea12858a0EiiPPv");
   void g4_relfn_15269(void) __asm__("_ZN6chatv212Connectivity9SSLSocket17VerifyCertificateEiiPj");
   void g4_relfn_1527(void) __asm__("_Z10sub_68D770i");
   void g4_relfn_15270(void) __asm__("_ZN6chatv212Connectivity9SSLSocket5CloseEPNS1_4SelfE");
@@ -10928,7 +10928,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_19168(void) __asm__("_ZN7gameswf25button_character_instance7getRootEPNS0_4SelfE");
   void g4_relfn_19169(void) __asm__("_ZN7gameswf25button_character_instance7hitTestEPNS0_4SelfEff");
   void g4_relfn_1917(void) __asm__("_Z10sub_6BA880Pjiii");
-  void g4_relfn_19170(void) __asm__("_ZN7gameswf25button_character_instance7onEventEiPPNS_10RefCounted4SelfEPKNS_7EventId4SelfE");
+  uint32_t g4_relreal_19170(int, uintptr_t, uintptr_t) __asm__("_ZN7gameswf25button_character_instance7onEventEiPPNS_10RefCounted4SelfEPKNS_7EventId4SelfE");
   void g4_relfn_19171(void) __asm__("_ZN7gameswf25define_shape_morph_loaderEPNS_4SelfEPNS_6Stream4SelfEPNS_18MovieDefinitionSub4SelfE");
   void g4_relfn_19172(void) __asm__("_ZN7gameswf25sound_stream_block_loaderEPNS_4SelfEPNS_6Stream4SelfEPi");
   void g4_relfn_19173(void) __asm__("_ZN7gameswf26define_native_image_loaderEPPNS_4SelfEPNS_6Stream4SelfEPj");
@@ -21749,6 +21749,9 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
 }
 
 // ARM32 AAPCS thunks for relocated targets whose x86 Hex-Rays signature has leading fake value params
+static uint32_t g4_relfn_14128(uintptr_t a0, uintptr_t a1) { return g4_relreal_14128(0, a0, a1); }
+static void g4_relfn_15268(uintptr_t a0) { g4_relreal_15268(0, 0, a0); }
+static uint32_t g4_relfn_19170(uintptr_t a0, uintptr_t a1) { return g4_relreal_19170(0, a0, a1); }
 static uint64_t g4_relfn_1004(void) { return g4_relreal_1004(0.0L); }
 static uint64_t g4_relfn_1005(void) { return g4_relreal_1005(0.0L); }
 static uint64_t g4_relfn_1027(uintptr_t a0) { return g4_relreal_1027(0.0L, a0); }

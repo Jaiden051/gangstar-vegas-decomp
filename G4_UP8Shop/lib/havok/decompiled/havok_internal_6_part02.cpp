@@ -2920,9 +2920,9 @@ extern "C" {
     uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
     G4_VCALL<void>(inner, 60, (int)(*(uint32_t *)((char *)self + 16) + idx), s);
   }
-  float g4_hk_18a6680(void *self, int idx) {
+  double g4_hk_18a6680(void *self, int idx) {
     uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);
-    return G4_VCALL<float>(inner, 64, (int)(*(uint32_t *)((char *)self + 16) + idx));
+    return G4_VCALL<double>(inner, 64, (int)(*(uint32_t *)((char *)self + 16) + idx));
   }
   void g4_hk_18a66b0(void *self, int idx, float v) {
     uint32_t inner = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 16);

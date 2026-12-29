@@ -445,7 +445,7 @@ int gameswf::Root::getMovieHeight(gameswf::Root::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::Root::getMovieFPS(gameswf::Root::Self *self)
 {
-  return (*(int (**)(uint32_t))(**((uint32_t **)self + 3) + 56))(*((uint32_t *)self + 3));
+  return static_cast<int>(G4_VCALL<double>(*((uint32_t *)self + 3), 56));
 }
 
 // ----------------------------------------------------------------------------

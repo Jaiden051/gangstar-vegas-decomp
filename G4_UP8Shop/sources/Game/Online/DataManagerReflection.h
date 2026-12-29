@@ -224,7 +224,7 @@ class DataManager::Constant::Value : public TweakerRangeType, public TweakableXM
 public:
     Value();
     const char *GetTweakerRangeName() const override;   // [0] 0xaf4a50 [g4r]
-    virtual float TweakerGetValue() const;              // [2] 0xabf5b0 (float, NOT long double!)
+    virtual double TweakerGetValue() const;             // [2] 0xabf5b0 (double for ARM32 softfp x87 st(0) ABI)
     virtual void TweakerSetValue(float val);            // [3] 0xac18f0
     virtual void GenerateTweaker(Tweakable &tweakable); // [4] 0xac9830
     ~Value() override;                                  // [5..6] D1: 0xafa270, D0: 0xafb900
@@ -275,7 +275,7 @@ public:
     virtual uint32_t GetSize() const;                             // [15] 0xaf4b20
     virtual bool GetBool(uint32_t idx) const = 0;                 // [16] pure
     virtual int32_t GetInt(uint32_t idx) const = 0;               // [17] pure
-    virtual float GetFloat(uint32_t idx) const = 0;               // [18] pure (float, NOT long double!)
+    virtual double GetFloat(uint32_t idx) const = 0;              // [18] pure (double for ARM32 softfp x87 st(0) ABI)
     virtual void GetString(void *outStr, uint32_t idx) const = 0; // [19] pure
     virtual void SetBool(bool v, uint32_t idx) = 0;               // [20] pure
     virtual void SetInt(int32_t v, uint32_t idx) = 0;             // [21] pure
@@ -315,7 +315,7 @@ public:
     void CompileBin(void *stream) const override;                 // [13] 0xa951e0
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf4bb0
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf4bc0
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf4bd0 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf4bd0 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xafbbd0
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf4bf0
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf4c00
@@ -342,7 +342,7 @@ public:
     void CompileBin(void *stream) const override;                 // [13] 0xa95260
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf4c60
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf4c70
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf4c80 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf4c80 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xa9a2c0
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf4ca0
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf4cb0
@@ -367,7 +367,7 @@ public:
     void CompileBin(void *stream) const override;                 // [13] 0xa952c0
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf4cf0
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf4d00
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf4d10 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf4d10 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xa9a250
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf4d50
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf4d60
@@ -392,7 +392,7 @@ public:
     void CompileBin(void *stream) const override;                 // [13] 0xa95320
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf4da0
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf4db0
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf4dc0 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf4dc0 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xa9a1e0
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf4dd0
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf4df0
@@ -471,7 +471,7 @@ public:
     void CompileBin(void *stream) const override;                 // [13] 0xa95380
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf4f30
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xa95d20
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xa95cd0 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xa95cd0 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xaf6ba0
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xafba30
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xa9a170
@@ -499,7 +499,7 @@ public:
     void Refresh() override;                                      // [14] 0xaf4f60
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf4fb0
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf4fc0
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf4fd0 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf4fd0 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xa98800
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf4ff0 (NOP)
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf5000 (NOP)
@@ -525,7 +525,7 @@ public:
     void Refresh() override;                                      // [14] 0xaf5020
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf5070
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf5080
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf5090 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf5090 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xa98650
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf50b0 (NOP)
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf50c0 (NOP)
@@ -551,7 +551,7 @@ public:
     void Refresh() override;                                      // [14] 0xaf50e0
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf5130
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf5140
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf5150 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf5150 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xa98760
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf5170 (NOP)
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf5180 (NOP)
@@ -589,7 +589,7 @@ public:
     uint32_t GetSize() const override;                            // [15] 0xaf51d0
     bool GetBool(uint32_t idx) const override;                    // [16] 0xaf51e0
     int32_t GetInt(uint32_t idx) const override;                  // [17] 0xaf5210
-    float GetFloat(uint32_t idx) const override;                  // [18] 0xaf5240 (float)
+    double GetFloat(uint32_t idx) const override;                 // [18] 0xaf5240 (double)
     void GetString(void *outStr, uint32_t idx) const override;    // [19] 0xaf5270
     void SetBool(bool v, uint32_t idx) override;                  // [20] 0xaf52a0
     void SetInt(int32_t v, uint32_t idx) override;                // [21] 0xaf52d0
