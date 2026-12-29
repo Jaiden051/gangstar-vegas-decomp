@@ -1,9 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
 #include "Game/Entity/LevelObject.h"
+#include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/ProjectileManager.h"
+#include "Game/Weapon/Weapon.h"
 #include "Game/Weapon/WeaponryManager.h"
 
 #include <new>
@@ -494,7 +497,8 @@ void nullsub_33()
 // ----------------------------------------------------------------------------
 int sub_5A7C30(int a1, int a2)
 {
-  (*(void (**)(int, int))(**(uint32_t **)(a2 + 844) + 28))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 844)));
+  *reinterpret_cast<G4Vec3f *>(static_cast<uintptr_t>(a1)) =
+      reinterpret_cast<const Weapon *>(static_cast<uintptr_t>(a2))->Weapon::getWeaponShootStart();
   return a1;
 }
 
@@ -504,12 +508,8 @@ int sub_5A7C30(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_5A7C60(int a1)
 {
-  int result;
-
-  result = 0;
-  if ( *(int *)(a1 + 684) >= 0 )
-    return *(uint32_t *)(*(uint32_t *)(a1 + 844) + 40);
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a1))->Weapon::GetSecondaryNodePointer())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -1246,8 +1246,8 @@ int sub_5A8AB0(int a1, int *a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_5A8B80(int a1)
 {
-  sub_C15D00(a1);
-  return (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 844) + 16))(*(uint32_t *)(a1 + 844));
+  reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a1))->Weapon::dropSceneNode();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3359,16 +3359,8 @@ void sub_5AC060(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5AC0D0(int a1)
 {
-  int result;
-  int v2;
-
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    return G4_VCALL<int>(v2, 76, 0);
-  }
-  return result;
+  reinterpret_cast<Projectile *>(static_cast<uintptr_t>(a1))->Projectile::hide(false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3377,16 +3369,8 @@ int sub_5AC0D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5AC110(int a1)
 {
-  int result;
-  int v2;
-
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    return G4_VCALL<int>(v2, 76, 1);
-  }
-  return result;
+  reinterpret_cast<Projectile *>(static_cast<uintptr_t>(a1))->Projectile::show(false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20761,7 +20745,8 @@ int sub_5CE3E0(float *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_5CE4B0(int a1)
 {
-  return sub_5CE4C0(a1 - 12);
+  reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a1) - 12u)->Weapon::~Weapon();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20770,45 +20755,8 @@ int sub_5CE4B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5CE4C0(int a1)
 {
-  int v1;
-  void *v2;
-  int v3;
-  int v4;
-  int v5;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20498E8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049A74);
-  sub_C15D00(a1);
-  (*(void (**)(uint32_t))(**(uint32_t **)(a1 + 844) + 16))(*(uint32_t *)(a1 + 844));
-  v1 = *(uint32_t *)(a1 + 844);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 844));
-  v2 = *(void **)(a1 + 804);
-  *(uint32_t *)(a1 + 844) = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = *(uint32_t *)(a1 + 776);
-  *(uint32_t *)(a1 + 804) = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 4);
-  v4 = *(uint32_t *)(a1 + 868);
-  *(uint32_t *)(a1 + 776) = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 4);
-  *(uint32_t *)(a1 + 868) = 0;
-  g4_std::string::Destroy(a1 + 852);
-  g4_std::string::Destroy(a1 + 836);
-  g4_std::string::Destroy(a1 + 832);
-  g4_std::string::Destroy(a1 + 828);
-  g4_std::string::Destroy(a1 + 824);
-  g4_std::string::Destroy(a1 + 820);
-  g4_std::string::Destroy(a1 + 816);
-  g4_std::string::Destroy(a1 + 812);
-  v5 = *(uint32_t *)(a1 + 664);
-  if ( v5 != 0 )
-    sub_5459F0(a1 + 664, v5 + 16);
-  *(uint32_t *)(a1 + 664) = 0;
-  return sub_C1ACB0(a1);
+  reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a1))->Weapon::~Weapon();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20817,7 +20765,10 @@ int sub_5CE4C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5CE620(int a1)
 {
-  return ((sub_5CE630((void *)(a1 - 12))), (int)0);
+  auto *self = reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a1) - 12u);
+  self->Weapon::~Weapon();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20826,7 +20777,7 @@ int sub_5CE620(int a1)
 // ----------------------------------------------------------------------------
 void sub_5CE630(void *a1)
 {
-  sub_5CE4C0((int)(uintptr_t)(a1));
+  reinterpret_cast<Weapon *>(a1)->Weapon::~Weapon();
   opDelete(a1);
 }
 
@@ -20836,224 +20787,9 @@ void sub_5CE630(void *a1)
 // ----------------------------------------------------------------------------
 int * sub_5CE670(int a1, int a2)
 {
-  int v2;
-  int *v3;
-  int v4;
-  int v5;
-  int *v6;
-  int v7;
-  int v8;
-  int *v9;
-  int v10;
-  int v11;
-  int *result;
-  int v13;
-  int v14[7];
-
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20498E8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049A74);
-  *(uint32_t *)(a1 + 460) = 0;
-  *(uint32_t *)(a1 + 464) = 0;
-  *(uint32_t *)(a1 + 468) = 0;
-  *(uint32_t *)(a1 + 472) = 0;
-  *(uint32_t *)(a1 + 476) = 0;
-  *(uint32_t *)(a1 + 480) = 0;
-  *(uint32_t *)(a1 + 484) = 0;
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint32_t *)(a1 + 492) = -1;
-  *(uint32_t *)(a1 + 496) = 0;
-  *(uint32_t *)(a1 + 500) = 0;
-  sub_BDECE0(a1 + 504, 0);
-  sub_BDECE0(a1 + 512, 0);
-  *(uint32_t *)(a1 + 520) = 0;
-  sub_BDECE0(a1 + 524, 0);
-  *(uint32_t *)(a1 + 532) = 0;
-  *(uint32_t *)(a1 + 536) = 0;
-  sub_BDECE0(a1 + 540, 0);
-  *(uint32_t *)(a1 + 548) = 0;
-  *(uint32_t *)(a1 + 552) = 0;
-  *(uint32_t *)(a1 + 556) = 0;
-  *(uint32_t *)(a1 + 560) = 0;
-  *(uint32_t *)(a1 + 564) = 0;
-  *(uint32_t *)(a1 + 568) = 0;
-  *(uint32_t *)(a1 + 572) = 0;
-  *(uint32_t *)(a1 + 576) = 0;
-  *(uint32_t *)(a1 + 580) = 0;
-  *(uint32_t *)(a1 + 584) = 0;
-  *(uint32_t *)(a1 + 588) = 0;
-  *(uint32_t *)(a1 + 592) = -1;
-  *(uint32_t *)(a1 + 596) = 0;
-  *(uint32_t *)(a1 + 600) = 0;
-  *(uint32_t *)(a1 + 604) = 0;
-  *(uint32_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint32_t *)(a1 + 616) = 0;
-  *(uint32_t *)(a1 + 620) = 0;
-  *(uint32_t *)(a1 + 624) = 0;
-  *(uint32_t *)(a1 + 628) = 0;
-  *(uint32_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = 0;
-  *(uint32_t *)(a1 + 640) = 0;
-  *(uint32_t *)(a1 + 644) = 0;
-  *(uint32_t *)(a1 + 648) = 0;
-  *(uint32_t *)(a1 + 652) = 0;
-  *(uint32_t *)(a1 + 656) = 0;
-  *(uint32_t *)(a1 + 660) = 0;
-  *(uint32_t *)(a1 + 664) = 0;
-  *(uint8_t *)(a1 + 668) = 0;
-  *(uint32_t *)(a1 + 672) = -1;
-  *(uint32_t *)(a1 + 676) = 0;
-  *(uint32_t *)(a1 + 680) = 0;
-  v2 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint32_t *)(a1 + 688) = 0;
-  *(uint32_t *)(a1 + 692) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 704) = 0;
-  *(uint32_t *)(a1 + 708) = 0;
-  *(uint32_t *)(a1 + 712) = 0;
-  *(uint32_t *)(a1 + 716) = 0;
-  *(uint32_t *)(a1 + 720) = 0;
-  *(uint32_t *)(a1 + 724) = 0;
-  *(uint32_t *)(a1 + 728) = 0;
-  *(uint32_t *)(a1 + 732) = 0;
-  *(uint32_t *)(a1 + 736) = 0;
-  *(uint32_t *)(a1 + 740) = 0;
-  *(uint32_t *)(a1 + 744) = 0;
-  *(uint32_t *)(a1 + 748) = 0;
-  *(uint32_t *)(a1 + 752) = 0;
-  *(uint32_t *)(a1 + 756) = 0;
-  *(uint32_t *)(a1 + 760) = 0;
-  *(uint32_t *)(a1 + 764) = 0;
-  *(uint32_t *)(a1 + 768) = 0;
-  *(uint8_t *)(a1 + 772) = 1;
-  *(uint32_t *)(a1 + 776) = 0;
-  v3 = (int *)(*(int (**)(int))(v2 + 16))(a1);
-  v4 = 0;
-  if ( v3 != nullptr )
-  {
-    v4 = a1;
-    if ( v3 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v3 = (int *)v3[1];
-        if ( v3 == nullptr )
-        {
-          v4 = 0;
-          goto LABEL_7;
-        }
-      }
-      while ( v3 != (int *)(uintptr_t)(&dword_20DE814) );
-      v4 = a1;
-    }
-  }
-LABEL_7:
-  v5 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 780) = v4;
-  *(uint32_t *)(a1 + 784) = -1;
-  *(uint8_t *)(a1 + 788) = 0;
-  *(uint32_t *)(a1 + 792) = 1092616192;
-  *(uint32_t *)(a1 + 796) = -1;
-  *(uint32_t *)(a1 + 800) = -1;
-  *(uint32_t *)(a1 + 804) = 0;
-  v6 = (int *)(*(int (**)(int))(v5 + 16))(a1);
-  v7 = 0;
-  if ( v6 != nullptr )
-  {
-    v7 = a1;
-    if ( v6 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v6 = (int *)v6[1];
-        if ( v6 == nullptr )
-        {
-          v7 = 0;
-          goto LABEL_13;
-        }
-      }
-      while ( v6 != (int *)(uintptr_t)(&dword_20DE814) );
-      v7 = a1;
-    }
-  }
-LABEL_13:
-  *(uint32_t *)(a1 + 808) = v7;
-  *(uint32_t *)(a1 + 812) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 816) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 820) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 824) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 828) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_from_cstr(a1 + 832, "sfx_weapon_dry", (int)(uintptr_t)(v14));
-  v8 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 836) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 840) = 0;
-  *(uint32_t *)(a1 + 844) = 0;
-  v9 = (int *)(*(int (**)(int))(v8 + 16))(a1);
-  v10 = 0;
-  if ( v9 != nullptr )
-  {
-    v10 = a1;
-    if ( v9 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v9 = (int *)v9[1];
-        if ( v9 == nullptr )
-        {
-          v10 = 0;
-          goto LABEL_19;
-        }
-      }
-      while ( v9 != (int *)(uintptr_t)(&dword_20DE814) );
-      v10 = a1;
-    }
-  }
-LABEL_19:
-  *(uint32_t *)(a1 + 852) = (uint32_t)(uintptr_t)(&dword_213B814);
-  v11 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 848) = v10;
-  *(uint32_t *)(a1 + 864) = -1;
-  *(uint32_t *)(a1 + 868) = 0;
-  result = (int *)(*(int (**)(int))(v11 + 16))(a1);
-  v13 = 0;
-  if ( result != nullptr )
-  {
-    v13 = a1;
-    if ( result != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        result = (int *)result[1];
-        if ( result == nullptr )
-        {
-          v13 = 0;
-          goto LABEL_25;
-        }
-      }
-      while ( result != (int *)(uintptr_t)(&dword_20DE814) );
-      v13 = a1;
-    }
-  }
-LABEL_25:
-  *(uint32_t *)(a1 + 872) = v13;
-  *(uint32_t *)(a1 + 880) = 0;
-  *(uint32_t *)(a1 + 884) = 0;
-  *(uint32_t *)(a1 + 892) = 0;
-  *(uint32_t *)(a1 + 896) = 0;
-  *(uint32_t *)(a1 + 900) = -1;
-  *(uint8_t *)(a1 + 904) = 0;
-  *(uint8_t *)(a1 + 905) = 0;
-  *(uint8_t *)(a1 + 906) = 0;
-  *(uint8_t *)(a1 + 907) = -1;
-  *(uint8_t *)(a1 + 908) = 0;
-  *(uint8_t *)(a1 + 909) = 0;
-  *(uint8_t *)(a1 + 910) = 0;
-  *(uint8_t *)(a1 + 911) = -1;
-  *(uint32_t *)(a1 + 956) = 0;
-  return result;
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Weapon(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -21137,7 +20873,8 @@ int sub_5CEF10(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_5CF0A0(int a1)
 {
-  return sub_5CF0B0(a1 - 12);
+  reinterpret_cast<Projectile *>(static_cast<uintptr_t>(a1) - 12u)->Projectile::~Projectile();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -21146,84 +20883,8 @@ int sub_5CF0A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5CF0B0(int a1)
 {
-  bool v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  int v5;
-  void *v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  uint32_t *v12;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2049668);
-  v1 = byte_20D4A00 == 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049808);
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A00) != 0 )
-  {
-    sub_5BFE60((int)(uintptr_t)(&unk_20D4A20));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A00);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5C01A0), &unk_20D4A20, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D4A24 == 0 )
-    v2 = (uint32_t *)(&unk_20D4A20);
-  if ( *((uint8_t *)v2 + 32) == 0 )
-  {
-    v3 = (uint32_t *)v2[5];
-    v4 = (uint32_t *)v2[6];
-    while ( v3 != v4 )
-    {
-      if ( a1 == *v3 )
-      {
-        v12 = v3 + 1;
-        if ( v3 + 1 != v4 && v4 - v12 != 0 )
-        {
-          memmove(v3, v3 + 1, 4 * (v4 - v12));
-          v4 = (uint32_t *)v2[6];
-        }
-        v2[6] = (uint32_t)(uintptr_t)(--v4);
-      }
-      else
-      {
-        ++v3;
-      }
-    }
-  }
-  v5 = *(uint32_t *)(a1 + 644);
-  if ( v5 != 0 )
-  {
-    *(uint8_t *)(v5 + 228) = 1;
-    *(uint32_t *)(*(uint32_t *)(a1 + 644) + 92) = 1;
-    *(uint32_t *)(*(uint32_t *)(a1 + 644) + 92) = 1;
-    sub_7B02E0(*(uint32_t *)(a1 + 644));
-  }
-  if ( *(uint32_t *)(a1 + 592) != 0 )
-    opDelete(*(void **)(a1 + 592));
-  v6 = *(void **)(a1 + 596);
-  *(uint32_t *)(a1 + 592) = 0;
-  if ( v6 != nullptr )
-    opDelete(v6);
-  v7 = *(uint32_t *)(a1 + 644);
-  *(uint32_t *)(a1 + 596) = 0;
-  if ( v7 != 0 )
-    sub_5459F0(a1 + 644, v7 + 4);
-  v8 = *(uint32_t *)(a1 + 640);
-  *(uint32_t *)(a1 + 644) = 0;
-  if ( v8 != 0 )
-    sub_5459F0(a1 + 640, v8 + 16);
-  v9 = *(uint32_t *)(a1 + 636);
-  *(uint32_t *)(a1 + 640) = 0;
-  if ( v9 != 0 )
-    sub_5459F0(a1 + 636, v9 + 16);
-  v10 = *(uint32_t *)(a1 + 632);
-  *(uint32_t *)(a1 + 636) = 0;
-  if ( v10 != 0 )
-    sub_5459F0(a1 + 632, v10 + 16);
-  *(uint32_t *)(a1 + 632) = 0;
-  return sub_912F70(a1);
+  reinterpret_cast<Projectile *>(static_cast<uintptr_t>(a1))->Projectile::~Projectile();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -21232,7 +20893,10 @@ int sub_5CF0B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5CF2D0(int a1)
 {
-  return ((sub_5CF2E0((void *)(a1 - 12))), (int)0);
+  auto *self = reinterpret_cast<Projectile *>(static_cast<uintptr_t>(a1) - 12u);
+  self->Projectile::~Projectile();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -21241,7 +20905,7 @@ int sub_5CF2D0(int a1)
 // ----------------------------------------------------------------------------
 void sub_5CF2E0(void *a1)
 {
-  sub_5CF0B0((int)(uintptr_t)(a1));
+  reinterpret_cast<Projectile *>(a1)->Projectile::~Projectile();
   opDelete(a1);
 }
 
@@ -21251,31 +20915,9 @@ void sub_5CF2E0(void *a1)
 // ----------------------------------------------------------------------------
 int sub_5CF320(int a1, int a2)
 {
-  sub_8EBF50(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2049668);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2049808);
-  *(uint8_t *)(a1 + 560) = 0;
-  *(uint32_t *)(a1 + 564) = -1;
-  *(uint32_t *)(a1 + 568) = 0;
-  *(uint32_t *)(a1 + 572) = -1;
-  *(uint32_t *)(a1 + 576) = 0;
-  *(uint32_t *)(a1 + 580) = 0;
-  *(uint32_t *)(a1 + 584) = 0;
-  *(uint32_t *)(a1 + 588) = 4;
-  *(uint32_t *)(a1 + 592) = 0;
-  *(uint32_t *)(a1 + 596) = 0;
-  *(uint32_t *)(a1 + 600) = 0;
-  *(uint32_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint32_t *)(a1 + 616) = 0;
-  *(uint32_t *)(a1 + 620) = 0;
-  *(uint32_t *)(a1 + 624) = 0;
-  *(uint32_t *)(a1 + 628) = 0;
-  *(uint32_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = 0;
-  *(uint32_t *)(a1 + 640) = 0;
-  *(uint32_t *)(a1 + 644) = 0;
-  return sub_C10F90(a1, 32, 0);
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Projectile(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -28182,7 +27824,7 @@ int sub_5E65E0()
 // ----------------------------------------------------------------------------
 long double sub_5E6600(int a1)
 {
-  return (float)((float)((float)0 * 65536.0) + (float)*(uint8_t *)(a1 + 520));
+  return reinterpret_cast<const GameObject *>(static_cast<uintptr_t>(a1))->GameObject::isDestroyed();
 }
 
 // ----------------------------------------------------------------------------
@@ -28191,7 +27833,7 @@ long double sub_5E6600(int a1)
 // ----------------------------------------------------------------------------
 long double sub_5E6640(int a1)
 {
-  return (float)((float)((float)0 * 65536.0) + (float)*(uint8_t *)(a1 + 521));
+  return reinterpret_cast<const GameObject *>(static_cast<uintptr_t>(a1))->GameObject::isPersistent();
 }
 
 // ----------------------------------------------------------------------------
@@ -28200,7 +27842,7 @@ long double sub_5E6640(int a1)
 // ----------------------------------------------------------------------------
 int sub_5E6680(int a1)
 {
-  return *(uint32_t *)(a1 + 524);
+  return reinterpret_cast<const GameObject *>(static_cast<uintptr_t>(a1))->GameObject::getThreatFactor();
 }
 
 // ----------------------------------------------------------------------------
@@ -28209,7 +27851,7 @@ int sub_5E6680(int a1)
 // ----------------------------------------------------------------------------
 int sub_5E6690(int a1)
 {
-  *(uint32_t *)(a1 + 488) = 0;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::clearGOFlags();
   return a1;
 }
 
@@ -28219,7 +27861,7 @@ int sub_5E6690(int a1)
 // ----------------------------------------------------------------------------
 bool sub_5E66B0(int a1)
 {
-  return (*(uint8_t *)(a1 + 490) & 1) != 0;
+  return reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::isTaggedForKill();
 }
 
 // ----------------------------------------------------------------------------
@@ -28228,7 +27870,7 @@ bool sub_5E66B0(int a1)
 // ----------------------------------------------------------------------------
 bool sub_5E66D0(int a1)
 {
-  return (*(uint8_t *)(a1 + 176) & 4) != 0;
+  return reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::isTargetable();
 }
 
 // ----------------------------------------------------------------------------
@@ -28237,7 +27879,8 @@ bool sub_5E66D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5E66F0(int a1)
 {
-  return *(uint32_t *)(a1 + 468);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const GameObject *>(static_cast<uintptr_t>(a1))->GameObject::GetPhysicsBody())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -28246,7 +27889,7 @@ int sub_5E66F0(int a1)
 // ----------------------------------------------------------------------------
 int * sub_5E6700()
 {
-  return (int *)(&dword_20D4410);
+  return reinterpret_cast<int *>(const_cast<void *>(Projectile::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -28266,7 +27909,7 @@ int sub_5E6720(int a1)
 // ----------------------------------------------------------------------------
 int * sub_5E6740()
 {
-  return (int *)(&dword_20D4404);
+  return reinterpret_cast<int *>(const_cast<void *>(Weapon::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -28275,7 +27918,7 @@ int * sub_5E6740()
 // ----------------------------------------------------------------------------
 bool sub_5E6760(int a1)
 {
-  return *(uint32_t *)(*(uint32_t *)(a1 + 224) - 12) != 0;
+  return reinterpret_cast<const Weapon *>(static_cast<uintptr_t>(a1))->Weapon::hasMesh();
 }
 
 // ----------------------------------------------------------------------------

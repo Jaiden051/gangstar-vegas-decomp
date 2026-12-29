@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Entity/GameObject.h"
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Weapon/Inventory.h"
 
@@ -505,7 +506,8 @@ void nullsub_346()
 // ----------------------------------------------------------------------------
 int sub_8DB670(int a1)
 {
-  return *(uint32_t *)(a1 + 460);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::getSkinMesh())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -514,8 +516,8 @@ int sub_8DB670(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DB680(int a1, int a2)
 {
-  G4_VCALL<void>(a1, 380, 3, a2);
-  return 1;
+  return reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::use(
+      reinterpret_cast<Character *>(static_cast<uintptr_t>(a2))) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -524,25 +526,8 @@ int sub_8DB680(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DB6B0(int a1, uint8_t a2)
 {
-  int result;
-  int v3;
-
-  result = a2;
-  if ( *(uint8_t *)(a1 + 521) == 0 || a2 != 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 284);
-    *(uint32_t *)(a1 + 288) = *(uint32_t *)(a1 + 280);
-    result = *(uint32_t *)(a1 + 556);
-    *(uint32_t *)(a1 + 292) = v3;
-    *(uint8_t *)(a1 + 520) = 0;
-    if ( result != 0 )
-    {
-      G4_VCALL<void>(result, 80, 1065353216);
-      result = (*(int (**)(uint32_t, const char *))(**(uint32_t **)(a1 + 556) + 24))(*(uint32_t *)(a1 + 556), "idle");
-    }
-    *(uint32_t *)(a1 + 488) = 0;
-  }
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::repair(a2 != 0);
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
@@ -551,15 +536,9 @@ int sub_8DB6B0(int a1, uint8_t a2)
 // ----------------------------------------------------------------------------
 int sub_8DB750(int a1, int a2)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 556);
-  if ( result != 0 )
-  {
-    (*(void (**)(uint32_t, uint32_t))(*(uint32_t *)result + 72))(*(uint32_t *)(a1 + 556), 0);
-    return (*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 556) + 24))(*(uint32_t *)(a1 + 556), a2);
-  }
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::setAnimation(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -568,12 +547,8 @@ int sub_8DB750(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DB790(int a1)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 468);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 52, 0);
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::removeCollisions();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -582,12 +557,8 @@ int sub_8DB790(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DB7C0(int a1)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 468);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 52, 1);
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::resetCollisions();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1329,9 +1300,8 @@ int sub_8DC2B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DC2E0(int a1)
 {
-  sub_C12620(a1);
-  G4_VCALL<void>(a1, 392, 0);
-  return G4_VCALL<int>(a1, 68);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::OnDespawn();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1642,22 +1612,8 @@ long double sub_8DC960(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DCA20(int a1)
 {
-  char v1; // di
-  int v3;
-
-  v1 = sub_C170A0(a1);
-  sub_C1BBF0(a1);
-  if ( v1 == 0 )
-  {
-    G4_VCALL<void>(a1, 64);
-    if ( *(uint8_t *)(a1 + 522) != 0 )
-    {
-      v3 = *(uint32_t *)(a1 + 468);
-      if ( v3 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v3 + 56))(*(uint32_t *)(a1 + 468)) == 0 )
-        (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 468) + 52))(*(uint32_t *)(a1 + 468), 1);
-    }
-  }
-  return G4_VCALL<int>(a1, 392, 0);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::enable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1901,7 +1857,7 @@ int sub_8DD080(int a1)
 // ----------------------------------------------------------------------------
 bool sub_8DD160(int a1)
 {
-  return sub_BDEDA0(a1 + 288) == 0;
+  return reinterpret_cast<const GameObject *>(static_cast<uintptr_t>(a1))->GameObject::isDead();
 }
 
 // ----------------------------------------------------------------------------
@@ -1949,11 +1905,8 @@ int sub_8DD220(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD250(int a1)
 {
-  int result;
-
-  result = (int)(uintptr_t)(sub_C15D00(a1));
-  *(uint32_t *)(a1 + 556) = 0;
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::dropSceneNode();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2225,13 +2178,9 @@ char sub_8DD840(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DD8E0(int a1, int a2)
 {
-  int result;
-
-  sub_C115D0(a1, a2);
-  result = *(uint32_t *)(a1 + 468);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 144, a2, 0);
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::SetPosition(
+      *reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2240,8 +2189,8 @@ int sub_8DD8E0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DD950(int a1)
 {
-  sub_C166A0(a1);
-  return sub_C180F0(a1, 3);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2250,21 +2199,8 @@ int sub_8DD950(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD9A0(int *a1, char a2)
 {
-  int result;
-  int v3;
-
-  result = (int)(uintptr_t)(a1);
-  if ( a2 != 0 )
-  {
-    v3 = *a1;
-    a1[122] |= 0x10000u;
-    return (*(int (**)(int *, int, int))(v3 + 40))(a1, 4, 1);
-  }
-  else
-  {
-    a1[122] &= ~0x10000u;
-  }
-  return result;
+  reinterpret_cast<GameObject *>(a1)->GameObject::tagForKill(a2 != 0);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(a1)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -2306,13 +2242,8 @@ int sub_8DDA30(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DDA70(int a1)
 {
-  int v1;
-
-  v1 = *(uint32_t *)(a1 + 460);
-  if ( v1 != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)v1 + 64))(*(uint32_t *)(a1 + 460));
-  else
-    return sub_C11730(a1);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::getBoundingBox())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -2397,29 +2328,8 @@ int sub_8DDBF0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DDC70(int *a1)
 {
-  int result;
-
-  result = sub_C170A0(a1);
-  if ( (uint8_t)result != 0 )
-  {
-    if ( (*((uint8_t *)a1 + 490) & 1) != 0 )
-      G4_VCALL<void>(a1, 272, 0);
-    G4_VCALL<void>(a1, 76);
-    G4_VCALL<void>(a1, 392, 0);
-    sub_C1AA10(a1);
-    result = G4_VCALL<int>(a1, 68);
-    if ( *((uint8_t *)a1 + 522) != 0 )
-    {
-      result = a1[117];
-      if ( result != 0 )
-      {
-        result = (*(int (**)(int))(*(uint32_t *)result + 56))(a1[117]);
-        if ( (uint8_t)result != 0 )
-          return G4_VCALL<int>(a1[117], 52, 0);
-      }
-    }
-  }
-  return result;
+  reinterpret_cast<GameObject *>(a1)->GameObject::disable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2446,18 +2356,8 @@ int sub_8DDD30(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DDD90(int a1, uint8_t a2)
 {
-  int result;
-
-  if ( G4_VCALL<int>(a1, 168) == 0 )
-  {
-    G4_VCALL<void>(a1, 80, 1);
-    sub_C1BB90(a1);
-  }
-  sub_C15940(a1);
-  result = a2;
-  if ( a2 != 0 )
-    return G4_VCALL<int>(a1, 64, a2);
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::DoOnSpawn(a2 != 0);
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
@@ -3852,16 +3752,8 @@ void sub_8DF8A0(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_8DFA50(int a1)
 {
-  int v1;
-
-  if ( G4_VCALL<int>(a1, 168) != 0 )
-  {
-    v1 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v1, 76, 0);
-  }
-  G4_VCALL<void>(a1, 40, 2, 0);
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 40) + 12))(*(uint32_t *)(a1 + 40), a1);
-  return sub_5B4460(*(uint32_t *)(a1 + 64), a1, 1);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::hide(false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3870,56 +3762,18 @@ int sub_8DFA50(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DFAE0(int a1)
 {
-  int v1;
-
-  if ( G4_VCALL<int>(a1, 168) != 0 )
-  {
-    v1 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v1, 76, 1);
-  }
-  G4_VCALL<void>(a1, 40, 2, 1);
-  (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 40) + 12))(*(uint32_t *)(a1 + 40), a1);
-  return sub_5B4460(*(uint32_t *)(a1 + 64), a1, 0);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::show(false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_8DFB70  (binary VA: 0x8dfb70)
 // Original: sub_8DFB70
 // ----------------------------------------------------------------------------
-void sub_8DFB70(long double a1, int a2, int a3)
+void sub_8DFB70(long double /*a1*/, int a2, int a3)
 {
-  int v3;
-  int *v4;
-
-  if ( a3 != 4 )
-    return;
-  v3 = *(uint32_t *)(a2 + 556);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint32_t, uint32_t))(*(uint32_t *)v3 + 72))(*(uint32_t *)(a2 + 556), 0);
-    (*(void (**)(uint32_t, const char *))(**(uint32_t **)(a2 + 556) + 24))(*(uint32_t *)(a2 + 556), "explosion");
-  }
-  if ( (*(uint8_t *)(a2 + 490) & 1) != 0 )
-  {
-    G4_VCALL<void>(a2, 272, 0);
-    if ( byte_20D2430 != 0 )
-      goto LABEL_6;
-LABEL_9:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2430) != 0 )
-    {
-      sub_7D1280(&dword_20D2438);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2430);
-      __cxa_atexit((void (*)(void *))sub_789DF0, &dword_20D2438, &unk_20D1280);
-    }
-    goto LABEL_6;
-  }
-  if ( byte_20D2430 == 0 )
-    goto LABEL_9;
-LABEL_6:
-  v4 = nullptr;
-  if ( byte_20D243C == 0 )
-    v4 = (int *)(&dword_20D2438);
-  sub_7D5740(a1, (int)(uintptr_t)(v4), a2);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a2))->GameObject::OnEvent(
+      static_cast<GameObject::Event>(a3), nullptr);
 }
 
 // ----------------------------------------------------------------------------
@@ -5714,40 +5568,8 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int sub_8E2690(int *a1)
 {
-  int v1;
-  int result;
-  glitch::scene::ISceneNode::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-
-  if ( G4_VCALL<int>(a1, 168) != 0 && (a1[44] & 1) != 0 )
-    G4_VCALL<void>(a1, 64);
-  v1 = *a1;
-  a1[139] = 0;
-  result = (*(int (**)(int *))(v1 + 168))(a1);
-  if ( result != 0 )
-  {
-    v3 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-    result = (int)(uintptr_t)(glitch::scene::ISceneNode::getAnimators(v3));
-    if ( *(uint32_t *)result != result )
-    {
-      v4 = *(uint32_t *)(*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)result + 8) + 68))(*(uint32_t *)(*(uint32_t *)result + 8));
-      a1[139] = v4;
-      G4_VCALL<void>(v4, 80, 1065353216);
-      v5 = *(uint32_t *)a1[139];
-      if ( *((uint8_t *)a1 + 520) != 0 )
-        (*(void (**)(int, const char *))(v5 + 24))(a1[139], "destroyed");
-      else
-        (*(void (**)(int, const char *))(v5 + 24))(a1[139], "idle");
-      v6 = a1[139];
-      *(uint32_t *)(v6 + 8) = (uint32_t)(uintptr_t)(sub_8E0160);
-      *(uint32_t *)(v6 + 12) = (uint32_t)(uintptr_t)(a1);
-      result = G4_VCALL<int>(a1[139], 96, sub_9FE1A0, 0);
-    }
-  }
-  *((float *)a1 + 121) = *((float *)a1 + 121) * *((float *)a1 + 121);
-  return result;
+  reinterpret_cast<GameObject *>(a1)->GameObject::WarmUp();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8461,16 +8283,9 @@ int sub_8E84E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8E8620(int a1, float *a2)
 {
-  int result;
-  float v3[3];
-
-  sub_C12000(a1, a2);
-  memset(v3, 0, sizeof(v3));
-  sub_5EB270(a2, v3);
-  result = *(uint32_t *)(a1 + 468);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 152, a2);
-  return result;
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::SetRotation(
+      *reinterpret_cast<const G4Quatf *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -10878,27 +10693,8 @@ int sub_8EBED0(int a1, int a2, int a3, uint8_t *a4)
 // ----------------------------------------------------------------------------
 int sub_8EBF50(int a1, int a2)
 {
-  sub_C1A3E0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20641C8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2064368);
-  *(uint32_t *)(a1 + 460) = 0;
-  *(uint32_t *)(a1 + 472) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 468) = 0;
-  *(uint32_t *)(a1 + 476) = -1082130432;
-  *(uint32_t *)(a1 + 480) = -1082130432;
-  *(uint32_t *)(a1 + 484) = 0;
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint8_t *)(a1 + 520) = 0;
-  *(uint8_t *)(a1 + 521) = 0;
-  *(uint8_t *)(a1 + 522) = 1;
-  *(uint32_t *)(a1 + 528) = -1;
-  *(uint32_t *)(a1 + 532) = 0;
-  *(uint8_t *)(a1 + 536) = 0;
-  *(uint32_t *)(a1 + 540) = -1082130432;
-  *(uint32_t *)(a1 + 544) = -1082130432;
-  *(uint8_t *)(a1 + 548) = 1;
-  *(uint32_t *)(a1 + 552) = -1;
-  *(uint32_t *)(a1 + 556) = 0;
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GameObject(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return -1082130432;
 }
 
@@ -29928,7 +29724,10 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int sub_912E80(int a1)
 {
-  return ((sub_912E90((void *)(a1 - 12))), (int)0);
+  auto *self = reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1) - 12u);
+  self->GameObject::~GameObject();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29937,25 +29736,7 @@ int sub_912E80(int a1)
 // ----------------------------------------------------------------------------
 void sub_912E90(uint32_t *a1)
 {
-  int *v1;
-  int v2;
-  int v3;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_20641C8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064368);
-  v1 = sub_5F28E0();
-  sub_AB2FA0((int)(uintptr_t)(v1), 2, (vox::EmitterHandle::Self *)(a1 + 26), 0);
-  G4_VCALL<void>(a1, 360);
-  v2 = a1[117];
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(a1[117]);
-  v3 = dword_20D7070;
-  a1[117] = 0;
-  a1[122] = 0;
-  if ( v3 != 0 && a1 == *(uint32_t **)(v3 + 4996) )
-    *(uint32_t *)(v3 + 4996) = 0;
-  g4_std::string::Destroy(a1 + 118);
-  sub_C1ACB0(a1);
+  reinterpret_cast<GameObject *>(a1)->GameObject::~GameObject();
   opDelete(a1);
 }
 
@@ -29965,7 +29746,8 @@ void sub_912E90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_912F60(int a1)
 {
-  return sub_912F70(a1 - 12);
+  reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1) - 12u)->GameObject::~GameObject();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29974,25 +29756,8 @@ int sub_912F60(int a1)
 // ----------------------------------------------------------------------------
 int sub_912F70(uint32_t *a1)
 {
-  int *v1;
-  int v2;
-  int v3;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_20641C8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064368);
-  v1 = sub_5F28E0();
-  sub_AB2FA0((int)(uintptr_t)(v1), 2, (vox::EmitterHandle::Self *)(a1 + 26), 0);
-  G4_VCALL<void>(a1, 360);
-  v2 = a1[117];
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(a1[117]);
-  v3 = dword_20D7070;
-  a1[117] = 0;
-  a1[122] = 0;
-  if ( v3 != 0 && a1 == *(uint32_t **)(v3 + 4996) )
-    *(uint32_t *)(v3 + 4996) = 0;
-  g4_std::string::Destroy(a1 + 118);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<GameObject *>(a1)->GameObject::~GameObject();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -50209,7 +49974,7 @@ int * sub_95ECC0()
 // ----------------------------------------------------------------------------
 int * sub_95ECE0()
 {
-  return (int *)(&dword_20D70D4);
+  return reinterpret_cast<int *>(const_cast<void *>(GameObject::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
