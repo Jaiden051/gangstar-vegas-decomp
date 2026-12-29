@@ -2558,7 +2558,7 @@ grapher::ActorBase::Self * grapher::ActorBase::AddOutputPinConnection(grapher::A
   _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 108u);
 
   v4 = a2;
-  grapher::ActorInputEvent::ActorInputEvent((grapher::ActorInputEvent::Self *)v32, a3, a4);
+  grapher::ActorInputEvent::Construct((grapher::ActorInputEvent::Self *)v32, a3, a4);
   v5 = *((uint32_t **)self + 4);
   if ( v5 == nullptr )
     goto LABEL_33;

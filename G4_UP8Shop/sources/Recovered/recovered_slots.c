@@ -555,7 +555,7 @@ extern char g4sym_137cd50[] __asm__("_ZN6glotv313TCPConnection9GetSocketEPNS0_4S
 extern char g4sym_137d0a0[] __asm__("_ZN6glotv313TCPConnection6CreateEPNS0_4SelfEPN5boost4asio10io_serviceE");
 extern char g4sym_13b4390[] __asm__("_ZN7grapher9ActorBase6CancelEPNS0_4SelfEPNS_12ActorContext4SelfE");
 extern char g4sym_13b5dc0[] __asm__("_ZN7grapher9ActorBase11GetVariableEPNS0_4SelfEi");
-extern char g4sym_13b8960[] __asm__("_ZN7grapher15ActorInputEvent15ActorInputEventEPNS0_4SelfEPNS_9ActorBase4SelfEi");
+extern char g4sym_13b8960[] __asm__("_ZN7grapher15ActorInputEvent9ConstructEPNS0_4SelfEPNS_9ActorBase4SelfEi");
 extern char g4sym_13bfe30[] __asm__("_ZN7grapher12ActorContext9ConstructEPNS0_4SelfEPc");
 extern char g4sym_13c0950[] __asm__("_ZN7grapher12ActorContext5ResetEPNS0_4SelfE");
 extern char g4sym_13c0e00[] __asm__("_ZN7grapher12ActorContext7DestroyEPNS0_4SelfE");

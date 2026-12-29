@@ -688,7 +688,7 @@ extern char g4sym_13cfd10[] __asm__("_ZN7grapher23HolderT_float_id_458ea94FromEP
 extern char g4sym_13cfde0[] __asm__("_ZN7grapher24HolderT_double_id_90764b4FromEPNS_7HolderTIdEEPKd");
 extern char g4sym_13cfed0[] __asm__("_ZN7grapher22HolderT_bool_id_87484c4FromEPNS_7HolderTIbEEPKb");
 extern char g4sym_13d0160[] __asm__("_ZN7grapher21HolderT_string_e830be4FromEii");
-extern char g4sym_13d0990[] __asm__("_ZN7grapher14DebugConstants14DebugConstantsEPNS0_4SelfE");
+extern char g4sym_13d0990[] __asm__("_ZN7grapher14DebugConstants9ConstructEPNS0_4SelfE");
 extern char g4sym_13d0e00[] __asm__("_ZN7grapher14DebugConstants7DestroyEPPv");
 extern char g4sym_13d1b70[] __asm__("_ZN7grapher14DebugConstants11GetConstantEiPPKcS3_");
 extern char g4sym_13d3790[] __asm__("_ZN8GLFUtils11ToLowerCaseEPiii");

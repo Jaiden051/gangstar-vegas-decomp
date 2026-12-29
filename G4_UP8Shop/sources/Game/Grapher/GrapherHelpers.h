@@ -19,6 +19,7 @@
 
 #include "Game/Camera/Camera.h"
 #include "Game/Entity/GameObjectList.h"
+#include "Game/Grapher/GrapherCore.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -211,14 +212,12 @@ extern template struct HolderT<bool>;
 
 // ============================================================================
 // 3. grapher::ActorContext::ICVar & TCVar<T> (4 instantiations, TU13/14/40)
+//    Out-of-line nested definitions of `class grapher::ActorContext`.
 // ============================================================================
 
-namespace ActorContext {
-
-// Polymorphic context-scoped custom variable base (TU13, off_205CD00 [2 slots: D1/D0],
-// matches `DecompForwardDecls.h:1240, 33399 struct ICVar;`).
+// Polymorphic context-scoped custom variable base (TU13, off_205CD00 [2 slots: D1/D0]).
 // sizeof == 4, dsize == 4, align == 4.
-struct ICVar {
+struct ActorContext::ICVar {
     ICVar() = default;
     virtual ~ICVar(); // [0] D1: 0x84b620, [1] D0: 0x84b690
 
@@ -231,7 +230,7 @@ struct ICVar {
 //   - TCVar<bool>                (off_206CC10, D1: 0xc5a1b0, D0: 0xc5a1d0, sizeof=8, dsize=5 [TAIL PAD])
 //   - TCVar<G4Handle<Character>> (off_206CC00, D1: 0xc5a610, D0: 0xc5a670, sizeof=8, dsize=8, unlinks handle!)
 template <typename T>
-struct TCVar : public ICVar {
+struct ActorContext::TCVar : public ActorContext::ICVar {
     TCVar() : m_value() {}
     explicit TCVar(const T &val) : m_value(val) {}
     ~TCVar() override; // [0..1]
@@ -241,12 +240,11 @@ struct TCVar : public ICVar {
     T m_value; // +0x04
 };
 
-template <> TCVar<G4Handle<Character>>::~TCVar();
+template <> ActorContext::TCVar<G4Handle<Character>>::~TCVar();
 
-extern template struct TCVar<int>;
-extern template struct TCVar<unsigned int>;
-extern template struct TCVar<bool>;
-extern template struct TCVar<G4Handle<Character>>;
+extern template struct ActorContext::TCVar<int>;
+extern template struct ActorContext::TCVar<unsigned int>;
+extern template struct ActorContext::TCVar<bool>;
+extern template struct ActorContext::TCVar<G4Handle<Character>>;
 
-} // namespace ActorContext
 } // namespace grapher

@@ -344,7 +344,7 @@ extern char g4sym_137c5a0[] __asm__("_Z11sub_137C5A0PiS_PjS0_");
 extern char g4sym_13b4390[] __asm__("_ZN7grapher9ActorBase6CancelEPNS0_4SelfEPNS_12ActorContext4SelfE");
 extern char g4sym_13b5d50[] __asm__("_ZN7grapher9ActorBase11GetPropertyEPNS0_4SelfEi");
 extern char g4sym_13b5dc0[] __asm__("_ZN7grapher9ActorBase11GetVariableEPNS0_4SelfEi");
-extern char g4sym_13b8960[] __asm__("_ZN7grapher15ActorInputEvent15ActorInputEventEPNS0_4SelfEPNS_9ActorBase4SelfEi");
+extern char g4sym_13b8960[] __asm__("_ZN7grapher15ActorInputEvent9ConstructEPNS0_4SelfEPNS_9ActorBase4SelfEi");
 extern char g4sym_13b95b0[] __asm__("_ZN7grapher9ActorBase19FireEvent_ea13b95b0EPNS0_4SelfEPS2_PNS_12ActorContext4SelfE");
 extern char g4sym_13bfe30[] __asm__("_ZN7grapher12ActorContext9ConstructEPNS0_4SelfEPc");
 extern char g4sym_13c0560[] __asm__("_ZN7grapher12ActorContext8LoadAVarEPNS0_4SelfEPNS_13ActorVariable4SelfE");
@@ -357,7 +357,7 @@ extern char g4sym_13cad60[] __asm__("_ZN7grapher12ActorManager8GetActorEPNS0_4Se
 extern char g4sym_13cb990[] __asm__("_ZN7grapher12ActorManager7DestroyEPNS0_4SelfE");
 extern char g4sym_13cfc80[] __asm__("_ZN7grapher21HolderT_int_id_fe4c744FromEPNS_7HolderTIiEEPKi");
 extern char g4sym_13d0160[] __asm__("_ZN7grapher21HolderT_string_e830be4FromEii");
-extern char g4sym_13d0990[] __asm__("_ZN7grapher14DebugConstants14DebugConstantsEPNS0_4SelfE");
+extern char g4sym_13d0990[] __asm__("_ZN7grapher14DebugConstants9ConstructEPNS0_4SelfE");
 extern char g4sym_13d0e00[] __asm__("_ZN7grapher14DebugConstants7DestroyEPPv");
 extern char g4sym_13d1b70[] __asm__("_ZN7grapher14DebugConstants11GetConstantEiPPKcS3_");
 extern char g4sym_13d3790[] __asm__("_ZN8GLFUtils11ToLowerCaseEPiii");

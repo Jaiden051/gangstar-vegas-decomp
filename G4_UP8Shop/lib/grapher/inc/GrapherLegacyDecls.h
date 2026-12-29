@@ -1,6 +1,6 @@
 #pragma once
 // Wave 24B evicted Grapher Core & Operator decls (non-PCH).
-namespace grapher { namespace ActorContext { struct ICVar; } }
+#include "Game/Grapher/GrapherCore.h"
 namespace grapher {
   namespace ActorAdd {
     struct Self { uint8_t opaque[256]; };
@@ -11,12 +11,6 @@ namespace grapher {
   namespace ActorAddInt {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorAddInt
-  namespace ActorBase {
-    struct Self { uint8_t opaque[256]; };
-    namespace DebugInfos {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace DebugInfos
-  } // namespace ActorBase
   namespace ActorCancel {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorCancel
@@ -32,9 +26,6 @@ namespace grapher {
   namespace ActorCompareInt {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorCompareInt
-  namespace ActorContext {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorContext
   namespace ActorConvertor {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorConvertor
@@ -65,18 +56,9 @@ namespace grapher {
   namespace ActorEnd {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorEnd
-  namespace ActorFile {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorFile
   namespace ActorIncrement {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorIncrement
-  namespace ActorInputEvent {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorInputEvent
-  namespace ActorManager {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorManager
   namespace ActorMultiply {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorMultiply
@@ -89,9 +71,6 @@ namespace grapher {
   namespace ActorPrint {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorPrint
-  namespace ActorProperty {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorProperty
   namespace ActorRandomNumber {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorRandomNumber
@@ -143,21 +122,6 @@ namespace grapher {
   namespace ActorTrigger {
     struct Self { uint8_t opaque[256]; };
   } // namespace ActorTrigger
-  namespace ActorVariable {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ActorVariable
-  namespace DebugConstants {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace DebugConstants
-  namespace FileMonitor {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace FileMonitor
-  namespace GraphDebugController {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace GraphDebugController
-  namespace PinInfo {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace PinInfo
 } // namespace grapher
 namespace g4_std {
   namespace map_grapher_ActorContext_con_06ea92 {
@@ -187,72 +151,6 @@ namespace grapher {
     int Init(grapher::ActorAddInt::Self *self);
     void Event(grapher::ActorAddInt::Self *self, int a2, grapher::ActorContext::Self *a3);
   } // namespace ActorAddInt
-  namespace ActorBase {
-    namespace DebugInfos {
-      grapher::ActorBase::DebugInfos::Self * opAssign(grapher::ActorBase::DebugInfos::Self *self, const grapher::ActorBase::DebugInfos::Self *a2);
-    } // namespace DebugInfos
-    int Cancel(grapher::ActorBase::Self *self, grapher::ActorContext::Self *a2);
-    int Update(grapher::ActorBase::Self *self, int a2, grapher::ActorContext::Self *a3);
-    int SetNewFileId(grapher::ActorBase::Self *self);
-    grapher::ActorBase::Self * Construct(grapher::ActorBase::Self *self);
-    grapher::ActorProperty::Self ** Release(grapher::ActorBase::Self *self);
-    int SetPinInLogType(grapher::ActorBase::Self *self, int a2);
-    int SetPinOutLogType(grapher::ActorBase::Self *self, int a2);
-    int GetName(grapher::ActorBase::Self *self);
-    int GetTemplateName(grapher::ActorBase::Self *self);
-    int SetTemplateName(int a1, int a2);
-    template <typename A1, typename A2> inline int SetTemplateName(A1 a1, A2 a2) { return SetTemplateName((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    int SetDisplayName(int a1, int a2);
-    template <typename A1, typename A2> inline int SetDisplayName(A1 a1, A2 a2) { return SetDisplayName((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    void SetCategoryName(int a1, int a2);
-    template <typename A1, typename A2> inline void SetCategoryName(A1 a1, A2 a2) { SetCategoryName((int)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    grapher::ActorBase::Self * Construct(grapher::ActorBase::Self *self, unsigned int a2);
-    uint32_t * GetActorInputEventList(grapher::ActorBase::Self *self, int a2);
-    int GetPinIndex(int a1, void **a2, char a3);
-    int FindPinInfo(grapher::ActorBase::Self *self, int a2, bool a3);
-    int GetPropertyIndex(int a1, void **a2);
-    int GetNumProperties(grapher::ActorBase::Self *self);
-    int GetProperty(grapher::ActorBase::Self *self, int a2);
-    grapher::ActorProperty::Self * AddVariable(grapher::ActorBase::Self *self, int a2, grapher::ActorVariable::Self *a3);
-    int GetVariable(grapher::ActorBase::Self *self, int a2);
-    void ParseAttributes(grapher::ActorBase::Self *a1, int a2);
-    template <typename A1, typename A2> inline void ParseAttributes(A1 a1, A2 a2) { ParseAttributes((grapher::ActorBase::Self *)(uintptr_t)a1, (int)(uintptr_t)a2); }
-    grapher::ActorBase::Self * GetVariables(grapher::ActorBase::Self *self, grapher::ActorBase::Self *a2, int a3);
-    void GetVariables(grapher::ActorBase::Self *a1, int a2, int a3);
-    grapher::ActorBase::Self * GetPropertyName(grapher::ActorBase::Self *self, int a2, int a3);
-    grapher::ActorBase::Self * GenerateXMLTemplate(grapher::ActorBase::Self *self, uint32_t *a2);
-    int SerializeConnections(uint32_t *a1, int a2);
-    void ClearBreakpoints(grapher::ActorBase::Self *self);
-    int HasBreakpoint(grapher::ActorBase::Self *self);
-    int HasBreakpoint(grapher::ActorBase::Self *self, int a2);
-    void InitProperties(grapher::ActorBase::Self *self);
-    void UpdateDisplay();
-    int SetGraphName(int a1, int a2);
-    int * GetGraphName(grapher::ActorBase::Self *self);
-    int GetDebugName(grapher::ActorBase::Self *self);
-    int VerifyPin(grapher::ActorBase::Self *self, const grapher::PinInfo::Self *a2);
-    int VerifyPins(grapher::ActorBase::Self *a1, int a2);
-    int * Verify(grapher::ActorBase::Self *self);
-    grapher::ActorBase::Self * DBG_IncrementPinConnectionCount(grapher::ActorBase::Self *self, int a2, bool a3);
-    grapher::ActorBase::Self * GetRawValue(grapher::ActorBase::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3, grapher::ActorContext::Self *a4);
-    unsigned int DBG_Print(grapher::ActorBase::Self *a1, uint32_t *a2);
-    int * OnEvent(grapher::ActorBase::Self *self, int a2);
-    grapher::ActorBase::Self ** FireEvent(grapher::ActorBase::Self *self, grapher::ActorBase::Self **a2, grapher::ActorContext::Self *a3);
-    grapher::ActorBase::Self ** FireEvent_ea13b95b0(grapher::ActorBase::Self *self, grapher::ActorBase::Self **a2, grapher::ActorContext::Self *a3);
-    uint32_t * FlushStringTables(grapher::ActorBase::Self *self);
-    void Destroy(grapher::ActorBase::Self *self);
-    void Destroy_ea13b9a80(grapher::ActorBase::Self *self);
-    grapher::ActorBase::Self * AddOutputPinConnection(grapher::ActorBase::Self *self, int a2, grapher::ActorBase::Self *a3, int a4);
-    grapher::ActorBase::Self * opAssign(grapher::ActorBase::Self *self, const grapher::ActorBase::Self *a2);
-    unsigned int SetArraySize(grapher::ActorBase::Self *self, int a2, unsigned int a3);
-    unsigned int UnSerializeConnections(void **a1, int a2, grapher::ActorFile::Self *a3);
-    int HasBreakpoint_ea13ba1f0(grapher::ActorBase::Self *a1, int a2);
-    int SwapBreakpoint(int a1, int a2);
-    int AddPin(int a1, int a2, int a3, char a4, int a5);
-    template <typename A1, typename A2, typename A3, typename A5> inline int AddPin(A1 a1, A2 a2, A3 a3, char a4, A5 a5) { return AddPin((int)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, a4, (int)(uintptr_t)a5); }
-    void AddProperty(int a1, int a2, void **a3, grapher::ActorVariable::Self *a4, char a5, char a6, int a7, int a8);
-    long double GetFromVar_double_id_76447b(grapher::ActorBase::Self *self, grapher::ActorVariable::Self *a2, const grapher::ActorContext::Self *a3);
-  } // namespace ActorBase
   namespace ActorCancel {
     void Destroy(grapher::ActorCancel::Self *self);
     void Destroy_ea139f900(grapher::ActorCancel::Self *self);
@@ -281,23 +179,6 @@ namespace grapher {
     int Init(grapher::ActorCompareInt::Self *self);
     int Event(grapher::ActorContext::Self *a1, grapher::ActorCompareInt::Self *self, int a3, grapher::ActorContext::Self *a4);
   } // namespace ActorCompareInt
-  namespace ActorContext {
-    struct ICVar;
-    grapher::ActorContext::Self * Construct(grapher::ActorContext::Self *self, char *s);
-    int GetAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    void ResetAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    grapher::ActorVariable::Self * SetAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2, grapher::ActorVariable::Self *a3);
-    int RegisterAVar(grapher::ActorContext::Self *self);
-    int LoadAVar(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    int SaveAVar(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    void DelAValue(grapher::ActorContext::Self *self, grapher::ActorVariable::Self *a2);
-    void UnRegisterAVar(grapher::ActorContext::Self *self);
-    void DelCValue(grapher::ActorContext::Self *self, void *a2);
-    void Reset(grapher::ActorContext::Self *self);
-    void Release(grapher::ActorContext::Self *self);
-    void Destroy(grapher::ActorContext::Self *self);
-    void Destroy_ea13c11e0(grapher::ActorContext::Self *self);
-  } // namespace ActorContext
   namespace ActorConvertor {
     void Destroy(grapher::ActorConvertor::Self *self);
     void Destroy_ea13a3c60(grapher::ActorConvertor::Self *self);
@@ -356,47 +237,12 @@ namespace grapher {
     int Init(grapher::ActorEnd::Self *self);
     char * Event(grapher::ActorEnd::Self *self, int a2, grapher::ActorContext::Self *a3);
   } // namespace ActorEnd
-  namespace ActorFile {
-    int Construct(uint32_t *a1, int a2, int a3, int a4);
-    grapher::ActorBase::Self * FindActor(int a1, const void **a2);
-    uint32_t * FindVariable(grapher::ActorFile::Self *self, int a2);
-    grapher::ActorVariable::Self * FindVariable(int a1, const void **a2, uint8_t *a3);
-    grapher::ActorBase::Self * ConnectActorToActor(int a1, const void **a2, void **a3, const void **a4, void **a5);
-    grapher::ActorVariable::Self * ConnectActorToVariable(int a1, const void **a2, void **a3, const void **a4);
-    int HasStartScript(grapher::ActorFile::Self *self, unsigned int a2);
-    int Unload(grapher::ActorFile::Self *self, grapher::ActorContext::Self *a2);
-    int GetActor(grapher::ActorFile::Self *self, int a2);
-    void RemoveActorVariable(grapher::ActorFile::Self *self, unsigned int a2);
-    int Save(uint32_t *a1, const char **a2);
-    int Load(grapher::ActorFile::Self *self, bool a2);
-    int Reload(grapher::ActorFile::Self *self);
-    void SetAutoReload();
-  } // namespace ActorFile
   namespace ActorIncrement {
     void Destroy(grapher::ActorIncrement::Self *self);
     void Destroy_ea13a72b0(grapher::ActorIncrement::Self *self);
     int Init(grapher::ActorIncrement::Self *self);
     grapher::ActorContext::Self * Event(grapher::ActorIncrement::Self *self, int a2, grapher::ActorContext::Self *a3);
   } // namespace ActorIncrement
-  namespace ActorInputEvent {
-    int Event(grapher::ActorInputEvent::Self *self, grapher::ActorContext::Self *a2);
-  } // namespace ActorInputEvent
-  namespace ActorManager {
-    grapher::ActorManager::Self * Construct(grapher::ActorManager::Self *self);
-    int * FlushStringTables(grapher::ActorManager::Self *self);
-    void AddIntoUpdateList(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3);
-    void RemoveFromUpdateList(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3);
-    void RemoveFromUpdateList(grapher::ActorManager::Self *self, grapher::ActorContext::Self *a2);
-    int GetActorFile(int a1, int a2);
-    int GetActorFileFromUniqueId(grapher::ActorManager::Self *self, int a2);
-    int AddActorVariable(grapher::ActorManager::Self *self, grapher::ActorVariable::Self *a2);
-    uint32_t * GetVariable(grapher::ActorManager::Self *self, unsigned int a2);
-    void DeleteActorVariable(grapher::ActorManager::Self *self, unsigned int a2);
-    char * RegisterActorForManualEvent(uint32_t *a1, char **a2, char *a3, int a4);
-    bool IsActorRegisteredForManualEvent(int a1, char **a2, int a3, int a4);
-    void Cancel(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3, bool a4, int a5);
-    grapher::ActorFile::Self * AddFile(grapher::ActorFile::Self ***self, char *a2);
-  } // namespace ActorManager
   namespace ActorMultiply {
     void Destroy(grapher::ActorMultiply::Self *self);
     void Destroy_ea13ae700(grapher::ActorMultiply::Self *self);
@@ -419,18 +265,6 @@ namespace grapher {
     int Event(grapher::ActorPrint::Self *self, int a2, grapher::ActorContext::Self *a3);
     int Init(grapher::ActorPrint::Self *self);
   } // namespace ActorPrint
-  namespace ActorProperty {
-    uint8_t * Construct(int a1, char a2, char a3, int a4, int a5);
-    grapher::ActorProperty::Self * opAssign(grapher::ActorProperty::Self *self, const grapher::ActorProperty::Self *a2);
-    grapher::ActorProperty::Self * Construct(grapher::ActorProperty::Self *self, const grapher::ActorProperty::Self *a2);
-    uint8_t * Set(int a1, char a2, char a3, int a4, int a5);
-    void DeleteDefaultVariable(grapher::ActorProperty::Self *self);
-    void Destroy(void **self);
-    char * AddVariable(const void **self, grapher::ActorVariable::Self *a2);
-    int Serialize(int a1, int a2);
-    grapher::ActorVariable::Self * UnSerialize(const void **a1, int a2, grapher::ActorFile::Self *a3);
-    int SetActorName(int a1, int a2);
-  } // namespace ActorProperty
   namespace ActorRandomNumber {
     void Destroy(grapher::ActorRandomNumber::Self *self);
     void Destroy_ea13aeda0(grapher::ActorRandomNumber::Self *self);
@@ -529,60 +363,6 @@ namespace grapher {
     void Destroy_ea13b3fb0(grapher::ActorTrigger::Self *self);
     int Init(grapher::ActorTrigger::Self *self);
   } // namespace ActorTrigger
-  namespace ActorVariable {
-    int SetNewFileId(grapher::ActorVariable::Self *self);
-    grapher::ActorVariable::Self * opAssign(grapher::ActorVariable::Self *self, const grapher::ActorVariable::Self *a2);
-    grapher::ActorVariable::Self * Construct(grapher::ActorVariable::Self *self, const grapher::ActorVariable::Self *a2);
-    grapher::ActorVariable::Self * Construct(grapher::ActorVariable::Self *self);
-    void Destroy(grapher::ActorVariable::Self *self);
-    int UpdateDisplay(grapher::ActorVariable::Self *self);
-    int * ConvertType(int a1, int a2);
-    int Init(int *a1, int a2, int a3, uint32_t *a4);
-    int Construct(int *a1, int a2, int a3, uint32_t *a4);
-    int Construct(int *a1, int a2, int a3, double a4);
-    int Construct(int *a1, int a2, int a3, float a4);
-    int Construct(int *a1, int a2, unsigned int a3, int a4);
-    int ConvertType_ea13cdf10(int a1, int a2);
-    char * FromString(char *a1, int a2, const char **a3);
-    int ParseAttributes(int a1, int a2);
-    int Construct(grapher::Self *a1, int a2);
-    int Construct(grapher::Self *a1, int a2, int a3, int a4);
-    grapher::ActorVariable::Self * ToString(grapher::ActorVariable::Self *self, int a2);
-    int Serialize(uint32_t *a1, int a2);
-    int UnSerialize(int a1, int a2);
-    int * GetName(grapher::ActorVariable::Self *self);
-    int * GetAliasName(grapher::ActorVariable::Self *self);
-    int * GetTypeName(grapher::ActorVariable::Self *self);
-    int SetGraphName(int a1, int a2);
-    int SetActorName(int a1, int a2);
-  } // namespace ActorVariable
-  namespace DebugConstants {
-    bool HasConstant(int a1, const char **a2, const char **a3);
-    void Export(int a1, const char **a2);
-    void Destroy(void **self);
-    void Destroy_ea13d0e40(void **self);
-    void AddConstant(int a1, const char **a2, const char **a3, int a4);
-    int GetConstant(int a1, const char **a2, const char **a3);
-  } // namespace DebugConstants
-  namespace FileMonitor {
-    int FileChanged();
-  } // namespace FileMonitor
-  namespace GraphDebugController {
-    void Destroy(grapher::GraphDebugController::Self *self);
-    void Destroy_ea13d3310(grapher::GraphDebugController::Self *self);
-    grapher::GraphDebugController::Self * Construct(grapher::GraphDebugController::Self *self);
-    void Break();
-    grapher::GraphDebugController::Self * Continue(grapher::GraphDebugController::Self *self);
-    void OnBreak();
-  } // namespace GraphDebugController
-  namespace PinInfo {
-    int * GetName(grapher::PinInfo::Self *self);
-    grapher::PinInfo::Self * Construct(grapher::PinInfo::Self *self);
-    int Construct(uint32_t *a1, int a2, int a3, char a4, int a5);
-    grapher::PinInfo::Self * opAssign(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2);
-    grapher::PinInfo::Self * Construct(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2);
-  } // namespace PinInfo
-  struct ManualEventActor { typedef ManualEventActor Self; void *m_actor; uint32_t m_field04; int32_t m_pinIndex; };
 } // namespace grapher
 void sub_84D310(grapher::ActorBase::Self *a1);
 int sub_84CB30(grapher::ActorBase::Self *a1);
@@ -1895,54 +1675,6 @@ namespace grapher {
     void (**ActorTrigger(::grapher::ActorTrigger::Self *self, unsigned int a2))(::grapher::ActorTrigger::Self *);
   } // namespace ActorTrigger
 } // namespace grapher
-namespace grapher { namespace ActorInputEvent {
-  struct grapher::ActorInputEvent::Self *ActorInputEvent( grapher::ActorInputEvent::Self *self, grapher::ActorBase::Self *a2, int a3);
-} }
-namespace grapher { namespace ActorProperty {
-  struct grapher::ActorProperty::Self *Construct(grapher::ActorProperty::Self *self);
-} }
-namespace grapher { namespace DebugConstants {
-  struct grapher::DebugConstants::Self *DebugConstants(grapher::DebugConstants::Self *self);
-} }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline void AddProperty(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { AddProperty((int)(uintptr_t)a1, (int)(uintptr_t)a2, (void **)(uintptr_t)a3, (grapher::ActorVariable::Self *)(uintptr_t)a4, (char)(uintptr_t)a5, (char)(uintptr_t)a6, (int)(uintptr_t)a7, (int)(uintptr_t)a8); }
-  template <typename A1, typename A2, typename A3> inline grapher::ActorBase::Self ** FireEvent(A1 a1, A2 a2, A3 a3) { return FireEvent((grapher::ActorBase::Self *)(uintptr_t)a1, (grapher::ActorBase::Self **)(uintptr_t)a2, (grapher::ActorContext::Self *)(uintptr_t)a3); }
-  template <typename A1, typename A3> inline void GetVariables(A1 a1, int a2, A3 a3) { GetVariables((grapher::ActorBase::Self *)(uintptr_t)a1, a2, (int)(uintptr_t)a3); }
-  template <typename A1, typename std::enable_if<!std::is_convertible<A1, grapher::ActorBase::Self *>::value, int>::type = 0> inline grapher::ActorBase::Self * Construct(A1 a1, unsigned int a2) { return Construct((grapher::ActorBase::Self *)(uintptr_t)a1, a2); }
-  template <typename A1, typename std::enable_if<!std::is_convertible<A1, grapher::ActorBase::Self *>::value, int>::type = 0> inline grapher::ActorBase::Self * Construct(A1 a1) { return Construct((grapher::ActorBase::Self *)(uintptr_t)a1); }
-} }
-namespace grapher { namespace ActorVariable {
-  // ActorVariable(name, type, X) has float, Any (passed by invisible reference) and int overloads; pick by X's type.
-  template <typename A1, typename A2, typename A3, typename A4> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
-    if constexpr (std::is_floating_point<A4>::value) return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (float)a4);
-    else if constexpr (std::is_pointer<A4>::value) return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (int)(uintptr_t)a3, (uint32_t *)(uintptr_t)a4);
-    else return Construct((int *)(uintptr_t)a1, (int)(uintptr_t)a2, (unsigned int)(uintptr_t)a3, (int)a4);
-  }
-} }
-namespace grapher { namespace ActorManager {
-  void DeregisterActorForManualEvent(uint32_t *a1, char **a2);
-  void ManualCancel(grapher::ActorManager::Self *self, char *a2, grapher::ActorContext::Self *obj, bool a4, int a5);
-  unsigned int Update(grapher::ActorManager::Self *self, int a2);
-  void GenerateXMLTemplate(grapher::ActorManager::Self *self);
-  int GenerateBinaryFiles(int a1, const char **a2);
-  void UnloadAll(grapher::ActorManager::Self *self);
-  int ValidateWithTemplate(int a1, int *a2);
-  int Init(grapher::ActorManager::Self *self);
-  int NewActor(int a1, void **a2, int a3, int a4);
-  int LoadActorFiles(grapher::ActorManager::Self *self, std::vector<GLFUtils::FileListEntry> *a2, bool a3, char a4, char a5);
-  int FindActor(grapher::ActorManager::Self *self, unsigned int a2);
-  int GetActor(grapher::ActorManager::Self *self, unsigned int a2);
-  unsigned int DBG_Print(uint32_t *a1, uint32_t *a2);
-  int FlushDataTables(grapher::ActorManager::Self *self);
-  int ClearAll(grapher::ActorManager::Self *self);
-  void Terminate(grapher::ActorManager::Self *self);
-  uintptr_t GetInstance();
-  grapher::ActorFile::Self * Serialize(grapher::ActorManager::Self *self, char *a2, char *a3);
-  grapher::ActorFile::Self * Unload(grapher::ActorManager::Self *self, char *a2, grapher::ActorContext::Self *a3);
-} }
-namespace grapher { namespace ActorManager {
-  void Destroy(void *self);
-} }
 template <typename A1, typename A2, typename A3> inline grapher::ActorContext::Self * sub_837200(A1 a1, A2 a2, A3 a3) { return ::sub_837200(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
 template <typename A1> inline uint32_t * sub_837C70(A1 a1) { return ::sub_837C70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<grapher::ActorVariable::Self *>(0), g4_arg_cast<grapher::ActorContext::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1> inline void sub_856EF0(A1 a1) { ::sub_856EF0(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
@@ -1958,54 +1690,15 @@ namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
 namespace grapher { namespace ActorSequence {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, grapher::ActorSequence::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, grapher::ActorContext::Self *>::value), int>::type = 0> inline int Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorSequence::Event(g4_arg_cast<grapher::ActorSequence::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
 } }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int Serialize(A1 a1, A2 a2) { return grapher::ActorVariable::Serialize(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1> inline grapher::ActorVariable::Self * ToString(A1 a1) { return grapher::ActorVariable::ToString(g4_arg_cast<grapher::ActorVariable::Self *>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> inline int SetActorName(A1 a1, A2 a2) { return grapher::ActorVariable::SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3> inline grapher::ActorBase::Self * GetRawValue(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::GetRawValue(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
-} }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value && std::is_same<A4, int>::value), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorFile::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace grapher { namespace ActorManager {
-  grapher::ActorFile::Self * FireManualEvent(grapher::ActorManager::Self *self, char *a2, grapher::ActorContext::Self *obj);
-  template <typename A1, typename A2, typename A3,
-            typename std::enable_if<!(g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value), int>::type = 0>
-  inline grapher::ActorFile::Self * FireManualEvent(A1 a1, A2 a2, A3 a3) {
-    return grapher::ActorManager::FireManualEvent(
-      g4_arg_cast<grapher::ActorManager::Self *>(a1),
-      g4_arg_cast<char *>(a2),
-      g4_arg_cast<grapher::ActorContext::Self *>(a3));
-  }
-} }
 namespace grapher {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int Stricmp(A1 a1, A2 a2, A3, A4, A5, A6, A7) { return grapher::Stricmp(g4_arg_cast<grapher::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, bool>::value)), int>::type = 0> inline grapher::ActorBase::Self * DBG_IncrementPinConnectionCount(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::DBG_IncrementPinConnectionCount(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<bool>(a3)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorBase::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int GetDebugName(A1 a1) { return grapher::ActorBase::GetDebugName(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-} }
 namespace grapher { namespace ActorIncrement {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorIncrement::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline grapher::ActorContext::Self * Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorIncrement::Event(g4_arg_cast<grapher::ActorIncrement::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value)), int>::type = 0> inline grapher::ActorManager::Self * Construct(A1 a1) { return grapher::ActorManager::Construct(g4_arg_cast<grapher::ActorManager::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorManager::Destroy(g4_arg_cast<void *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value)), int>::type = 0> inline int * FlushStringTables(A1 a1) { return grapher::ActorManager::FlushStringTables(g4_arg_cast<grapher::ActorManager::Self *>(a1)); }
 } }
 namespace grapher { namespace ActorPrint {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorPrint::Destroy(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> inline void Destroy_ea13ae870(A1 a1) { grapher::ActorPrint::Destroy_ea13ae870(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorProperty {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorFile::Self *>::value)), int>::type = 0> inline grapher::ActorVariable::Self * UnSerialize(A1 a1, A2 a2, A3 a3) { return grapher::ActorProperty::UnSerialize(g4_arg_cast<const void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorFile::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline int * GetTypeName(A1 a1) { return grapher::ActorVariable::GetTypeName(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int SetNewFileId(A1 a1, A2, A3, A4, A5) { return grapher::ActorVariable::SetNewFileId(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
 } }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline uint32_t * sub_13C1580(A1 a1, A2 a2) { return ::sub_13C1580(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorVariable::Self *>::value && g4_can_pass<A4, grapher::ActorContext::Self *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline uint32_t * sub_837C70(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return ::sub_837C70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorVariable::Self *>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11)); }
@@ -2016,153 +1709,12 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::Actor
 namespace grapher {
   template <typename A1, typename A2> inline bool IsGrapherModeOn(A1 a1, A2) { return grapher::IsGrapherModeOn(g4_arg_cast<grapher::Self *>(a1)); }
 }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value && g4_can_pass<A3, const grapher::ActorContext::Self *>::value)), int>::type = 0> inline long double GetFromVar_double_id_76447b(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::GetFromVar_double_id_76447b(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<const grapher::ActorContext::Self *>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int GetVariable(A1 a1, A2 a2) { return grapher::ActorBase::GetVariable(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline unsigned int SetArraySize(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::SetArraySize(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3)); }
-} }
-namespace grapher { namespace ActorContext {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorContext::Self *>::value)), int>::type = 0> inline int RegisterAVar(A1 a1) { return grapher::ActorContext::RegisterAVar(g4_arg_cast<grapher::ActorContext::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorContext::Self *>::value)), int>::type = 0> inline void UnRegisterAVar(A1 a1) { grapher::ActorContext::UnRegisterAVar(g4_arg_cast<grapher::ActorContext::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline void Cancel(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { grapher::ActorManager::Cancel(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<int>(a5)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline void DeregisterActorForManualEvent(A1 a1, A2 a2) { grapher::ActorManager::DeregisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int GetActorFile(A1 a1, A2 a2) { return grapher::ActorManager::GetActorFile(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline bool IsActorRegisteredForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorManager::IsActorRegisteredForManualEvent(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline char * RegisterActorForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorManager::RegisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace grapher { namespace ActorProperty {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline char * AddVariable(A1 a1, A2 a2) { return grapher::ActorProperty::AddVariable(g4_arg_cast<const void **>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void Destroy(A1 a1) { grapher::ActorProperty::Destroy(g4_arg_cast<void **>(a1)); }
-} }
 namespace grapher { namespace ActorSequence {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorSequence::Self *>::value)), int>::type = 0> inline int Init(A1 a1) { return grapher::ActorSequence::Init(g4_arg_cast<grapher::ActorSequence::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return grapher::ActorVariable::Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4)); }
-} }
-namespace grapher { namespace DebugConstants {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value)), int>::type = 0> inline int GetConstant(A1 a1, A2 a2, A3 a3) { return grapher::DebugConstants::GetConstant(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline void RemoveFromUpdateList(A1 a1, A2 a2, A3 a3) { grapher::ActorManager::RemoveFromUpdateList(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorFile {
-  void LoadingFinish(grapher::ActorFile::Self *self);
-} }
-namespace grapher { namespace ActorProperty {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetActorName(A1 a1, A2 a2) { return grapher::ActorProperty::SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace grapher { namespace DebugConstants {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value)), int>::type = 0> inline bool HasConstant(A1 a1, A2 a2, A3 a3) { return grapher::DebugConstants::HasConstant(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }
-} }
-namespace grapher { namespace PinInfo {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::PinInfo::Self *>::value)), int>::type = 0> inline int * GetName(A1 a1) { return grapher::PinInfo::GetName(g4_arg_cast<grapher::PinInfo::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const void **>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline grapher::ActorVariable::Self * FindVariable(A1 a1, A2 a2, A3 a3) { return grapher::ActorFile::FindVariable(g4_arg_cast<int>(a1), g4_arg_cast<const void **>(a2), g4_arg_cast<uint8_t *>(a3)); }
-} }
-namespace grapher { namespace ActorInputEvent {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorInputEvent::Self *>::value && g4_can_pass<A2, grapher::ActorContext::Self *>::value)), int>::type = 0> inline int Event(A1 a1, A2 a2) { return grapher::ActorInputEvent::Event(g4_arg_cast<grapher::ActorInputEvent::Self *>(a1), g4_arg_cast<grapher::ActorContext::Self *>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  // [Step 2: grapher::ActorManager::QueueEvent wired at end of header]
-  // [Step 2: grapher::ActorManager::UnloadActor wired at end of header]
-  // [Step 2: grapher::ActorManager::Reload wired at end of header]
-} }
-namespace grapher { namespace GraphDebugController {
-  template <typename A1> inline void Break(A1) { grapher::GraphDebugController::Break(); }
-} }
-namespace grapher { namespace GraphDebugController {
-  template <typename A1, typename A2, typename A3, typename A4> inline void Break(A1, A2, A3, A4) { grapher::GraphDebugController::Break(); }
 } }
 namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
   template <typename A1, typename A2> inline std::map<void *,grapher::ActorContext::ICVar *> * find(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::find(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2), g4_arg_cast<unsigned int *>(0)); }
 } }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2> inline char * FromString(A1 a1, A2 a2) { return grapher::ActorVariable::FromString(nullptr, g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2)); }
-} }
 template <typename A1, typename A2, typename A3> inline int sub_837730(A1 a1, A2 a2, A3 a3) { return ::sub_837730(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2> inline int SetNewFileId(A1 a1, A2) { return grapher::ActorBase::SetNewFileId(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorVariable::Self *>::value)), int>::type = 0> inline int * GetName(A1 a1) { return grapher::ActorVariable::GetName(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
-  template <typename A1, typename A2> inline int SetNewFileId(A1 a1, A2) { return grapher::ActorVariable::SetNewFileId(g4_arg_cast<grapher::ActorVariable::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorBase {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetGraphName(A1 a1, A2 a2) { return grapher::ActorBase::SetGraphName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorFile::Self *>::value)), int>::type = 0> inline unsigned int UnSerializeConnections(A1 a1, A2 a2, A3 a3) { return grapher::ActorBase::UnSerializeConnections(g4_arg_cast<void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorFile::Self *>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int NewActor(A1 a1, A2 a2, A3 a3, A4 a4) { return grapher::ActorManager::NewActor(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace grapher { namespace ActorVariable {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int UnSerialize(A1 a1, A2 a2) { return grapher::ActorVariable::UnSerialize(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  // [Step 2: grapher::ActorManager::LoadFile wired at end of header]
-} }
-namespace grapher { namespace FileMonitor {
-  template <typename A1, typename A2> inline int FileChanged(A1, A2) { return grapher::FileMonitor::FileChanged(); }
-} }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int sub_81E9A0(A1 a1) { return ::sub_81E9A0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename A12, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value && g4_can_pass<A12, int>::value)), int>::type = 0> inline uint32_t * sub_B69FC0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11, A12 a12) { return ::sub_B69FC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11), g4_arg_cast<int>(a12)); }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const char **>::value)), int>::type = 0> inline int Save(A1 a1, A2 a2) { return grapher::ActorFile::Save(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const char **>(a2)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline grapher::ActorFile::Self * Serialize(A1 a1, A2 a2, A3 a3) { return grapher::ActorManager::Serialize(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> inline grapher::ActorFile::Self * Unload(A1 a1, A2 a2, A3 a3) { return grapher::ActorManager::Unload(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline int LoadActorFiles(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return grapher::ActorManager::LoadActorFiles(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5)); }
-} }
-namespace grapher { namespace ActorManager {
-  int LoadFile(grapher::ActorFile::Self ***self, char *a2, bool a3);
-  // [Step 2: grapher::ActorManager::LoadActorsFromFilesList wired at end of header]
-} }
-namespace grapher { namespace ActorManager {
-  grapher::ActorFile::Self *GetActorFileFromEventNameHash( Self *self, unsigned int a2);
-  grapher::ActorBase::Self **QueueEvent( Self *self, grapher::ActorBase::Self *a2, grapher::ActorBase::Self **a3, grapher::ActorContext::Self *a4);
-  void UnloadActor(Self *self, grapher::ActorBase::Self *a2);
-  grapher::ActorFile::Self *Unload( Self *self, char *a2, grapher::ActorContext::Self *a3);
-  int LoadActorsFromFilesList(grapher::ActorFile::Self ***self, char ***a2, bool a3, char *s);
-  uint32_t *FindVariable(Self *self, unsigned int a2);
-  grapher::ActorBase::Self *GetActor(int a1, const void **a2, const void **a3);
-  int *ClearBreakpoints(Self *self);
-  int *UpdateVariableDisplay(Self *self);
-  grapher::ActorFile::Self *Serialize(Self *self, char *a2, char *a3);
-  Self *CancelAll(Self *self);
-  int Reload(grapher::ActorFile::Self ***self);
-} }
-namespace grapher { namespace ActorManager {
-  void Destroy(Self *self);
-} }
-namespace grapher { namespace ActorManager { void DestroyDeleting(Self *self); } }
-namespace grapher { namespace ActorFile {
-  template <typename A1, typename A2> inline void LoadingFinish(A1 a1, A2) { grapher::ActorFile::LoadingFinish(g4_arg_cast<grapher::ActorFile::Self *>(a1)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorFile::Self ***>::value && g4_can_pass<A2, char ***>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline auto LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4) { return ::grapher::ActorManager::LoadActorsFromFilesList(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-  template <typename A1, typename A2, typename A3> inline auto LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3) { return ::grapher::ActorManager::LoadActorsFromFilesList(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::grapher::ActorManager::LoadActorsFromFilesList(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorFile::Self ***>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, bool>::value)), int>::type = 0> inline auto LoadFile(A1 a1, A2 a2, A3 a3) { return ::grapher::ActorManager::LoadFile(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
-  template <typename A1, typename A2> inline auto LoadFile(A1 a1, A2 a2) { return ::grapher::ActorManager::LoadFile(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(0)); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto LoadFile(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::grapher::ActorManager::LoadFile(g4_arg_cast<grapher::ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value && g4_can_pass<A3, grapher::ActorBase::Self **>::value && g4_can_pass<A4, grapher::ActorContext::Self *>::value)), int>::type = 0> inline auto QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return ::grapher::ActorManager::QueueEvent(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorBase::Self **>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4)); }
-  template <typename A1, typename A2, typename A3> inline auto QueueEvent(A1 a1, A2 a2, A3 a3) { return ::grapher::ActorManager::QueueEvent(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorBase::Self **>(a3), g4_arg_cast<grapher::ActorContext::Self *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::grapher::ActorManager::QueueEvent(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2), g4_arg_cast<grapher::ActorBase::Self **>(a3), g4_arg_cast<grapher::ActorContext::Self *>(a4)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorFile::Self ***>::value)), int>::type = 0> inline auto Reload(A1 a1) { return ::grapher::ActorManager::Reload(g4_arg_cast<grapher::ActorFile::Self ***>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto Reload(A1 a1, Extra1, ExtraRest...) { return ::grapher::ActorManager::Reload(g4_arg_cast<grapher::ActorFile::Self ***>(a1)); }
-} }
-namespace grapher { namespace ActorManager {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorManager::Self *>::value && g4_can_pass<A2, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int UnloadActor(A1 a1, A2 a2) { ::grapher::ActorManager::UnloadActor(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2)); return 0; }
-  template <typename A1> inline int UnloadActor(A1 a1) { ::grapher::ActorManager::UnloadActor(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(0)); return 0; }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline int UnloadActor(A1 a1, A2 a2, Extra1, ExtraRest...) { ::grapher::ActorManager::UnloadActor(g4_arg_cast<grapher::ActorManager::Self *>(a1), g4_arg_cast<grapher::ActorBase::Self *>(a2)); return 0; }
-} }

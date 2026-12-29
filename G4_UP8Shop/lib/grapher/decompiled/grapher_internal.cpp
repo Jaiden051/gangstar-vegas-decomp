@@ -210,7 +210,7 @@ LABEL_43:
   sub_193A6F0(v37, v35, 0, v31);
   if ( byte_20D6758 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6758) != 0 )
   {
-    grapher::DebugConstants::DebugConstants((grapher::DebugConstants::Self *)&unk_20D6760);
+    grapher::DebugConstants::Construct((grapher::DebugConstants::Self *)&unk_20D6760);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6758);
     __cxa_atexit((void (*)(void *))grapher::DebugConstants::Destroy, &unk_20D6760, &unk_20D1280);
   }

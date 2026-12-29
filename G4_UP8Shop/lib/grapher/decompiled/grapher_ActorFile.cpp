@@ -45,9 +45,9 @@ int grapher::ActorFile::Construct(uint32_t *a1, int a2, int a3, int a4)
 // Function: grapher::ActorFile::FindActor  (binary VA: 0x13c1a90)
 // Original: grapher::ActorFile::FindActor
 // ----------------------------------------------------------------------------
-grapher::ActorBase::Self * grapher::ActorFile::FindActor(int a1, const void **a2)
+grapher::ActorBase * grapher::ActorFile::FindActor(int a1, const void **a2)
 {
-  grapher::ActorBase::Self *result;
+  grapher::ActorBase *result;
   grapher::ActorBase::Self **v3;
   uint32_t *s1;
 
@@ -59,7 +59,7 @@ grapher::ActorBase::Self * grapher::ActorFile::FindActor(int a1, const void **a2
     {
       s1 = *(uint32_t **)grapher::ActorBase::GetName(*v3);
       if ( *(s1 - 3) == *((uint32_t *)*a2 - 3) && memcmp(s1, *a2, *(s1 - 3)) == 0 )
-        return *v3;
+        return reinterpret_cast<grapher::ActorBase *>(*v3);
       ++v3;
     }
     while ( *(grapher::ActorBase::Self ***)(a1 + 28) != v3 );
@@ -134,7 +134,7 @@ grapher::ActorVariable::Self * grapher::ActorFile::FindVariable(int a1, const vo
 // Function: grapher::ActorFile::ConnectActorToActor  (binary VA: 0x13c1c20)
 // Original: grapher::ActorFile::ConnectActorToActor
 // ----------------------------------------------------------------------------
-grapher::ActorBase::Self * grapher::ActorFile::ConnectActorToActor(int a1, const void **a2, void **a3, const void **a4, void **a5)
+grapher::ActorBase * grapher::ActorFile::ConnectActorToActor(int a1, const void **a2, void **a3, const void **a4, void **a5)
 {
   grapher::ActorBase::Self *Actor;
   grapher::ActorBase::Self *result;
@@ -142,16 +142,16 @@ grapher::ActorBase::Self * grapher::ActorFile::ConnectActorToActor(int a1, const
   int PinIndex;
   int v9;
 
-  Actor = grapher::ActorFile::FindActor(a1, a2);
-  result = grapher::ActorFile::FindActor(a1, a4);
+  Actor = reinterpret_cast<grapher::ActorBase::Self *>(grapher::ActorFile::FindActor(a1, a2));
+  result = reinterpret_cast<grapher::ActorBase::Self *>(grapher::ActorFile::FindActor(a1, a4));
   v7 = result;
   if ( result != nullptr && Actor != nullptr )
   {
     PinIndex = grapher::ActorBase::GetPinIndex((int)(uintptr_t)(Actor), a3, 0);
     v9 = grapher::ActorBase::GetPinIndex((int)(uintptr_t)(v7), a5, 1);
-    return grapher::ActorBase::AddOutputPinConnection(Actor, PinIndex, v7, v9);
+    return reinterpret_cast<grapher::ActorBase *>(grapher::ActorBase::AddOutputPinConnection(Actor, PinIndex, v7, v9));
   }
-  return result;
+  return reinterpret_cast<grapher::ActorBase *>(result);
 }
 
 // ----------------------------------------------------------------------------
@@ -172,7 +172,7 @@ grapher::ActorVariable::Self * grapher::ActorFile::ConnectActorToVariable(int a1
   alignas(16) uint8_t _g4_sf[_g4_s1];
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
 
-  Actor = grapher::ActorFile::FindActor(a1, a2);
+  Actor = reinterpret_cast<grapher::ActorBase::Self *>(grapher::ActorFile::FindActor(a1, a2));
   v8 = 0;
   result = grapher::ActorFile::FindVariable(a1, a4, &v8);
   v6 = result;

@@ -15,7 +15,7 @@
 // Demangled: grapher::DebugConstants::DebugConstants(void)
 // ============================================================================
 // Alternative name is '_ZN7grapher14DebugConstantsC2Ev'
-struct grapher::DebugConstants::Self *grapher::DebugConstants::DebugConstants(grapher::DebugConstants::Self *self)
+struct grapher::DebugConstants::Self *grapher::DebugConstants::Construct(grapher::DebugConstants::Self *self)
 {
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094C50);
   *((uint32_t *)self + 2) = 0;

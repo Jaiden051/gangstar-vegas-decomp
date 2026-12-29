@@ -482,33 +482,31 @@ template struct HolderT<bool>;
 // 3. grapher::ActorContext::ICVar & TCVar<T>
 // ============================================================================
 
-namespace ActorContext {
-
-void ICVar::VerifyLayout()
+void ActorContext::ICVar::VerifyLayout()
 {
-    static_assert(sizeof(ICVar) == 4, "ICVar size mismatch");
-    static_assert(alignof(ICVar) == 4, "ICVar align mismatch");
+    static_assert(sizeof(ActorContext::ICVar) == 4, "ICVar size mismatch");
+    static_assert(alignof(ActorContext::ICVar) == 4, "ICVar align mismatch");
 }
 
 // Binary VA: 0x84b620 (D1) / 0x84b690 (D0)
-ICVar::~ICVar() = default;
+ActorContext::ICVar::~ICVar() = default;
 
 template <typename T>
-TCVar<T>::~TCVar() = default;
+ActorContext::TCVar<T>::~TCVar() = default;
 
 template <typename T>
-void TCVar<T>::VerifyLayout()
+void ActorContext::TCVar<T>::VerifyLayout()
 {
-    static_assert(sizeof(TCVar<T>) == 8, "TCVar<T> size mismatch");
-    static_assert(alignof(TCVar<T>) == 4, "TCVar<T> align mismatch");
-    static_assert(offsetof(TCVar<T>, m_value) == 4, "TCVar<T>::m_value mismatch");
-    static_assert(offsetof(TailProbe<TCVar<bool>>, m_tailByte) == 5, "TCVar<bool> dsize must be 5");
+    static_assert(sizeof(ActorContext::TCVar<T>) == 8, "TCVar<T> size mismatch");
+    static_assert(alignof(ActorContext::TCVar<T>) == 4, "TCVar<T> align mismatch");
+    static_assert(offsetof(ActorContext::TCVar<T>, m_value) == 4, "TCVar<T>::m_value mismatch");
+    static_assert(offsetof(TailProbe<ActorContext::TCVar<bool>>, m_tailByte) == 5, "TCVar<bool> dsize must be 5");
 }
 
 // Binary VA: 0xc5a610 (D1) / 0xc5a670 (D0)
 // CRITICAL FIX: explicitly unlink non-null Character intrusive handle before nulling!
 template <>
-TCVar<G4Handle<Character>>::~TCVar()
+ActorContext::TCVar<G4Handle<Character>>::~TCVar()
 {
     if (m_value.ptr != nullptr)
     {
@@ -519,10 +517,9 @@ TCVar<G4Handle<Character>>::~TCVar()
     m_value.ptr = nullptr;
 }
 
-template struct TCVar<int>;
-template struct TCVar<unsigned int>;
-template struct TCVar<bool>;
-template struct TCVar<G4Handle<Character>>;
+template struct ActorContext::TCVar<int>;
+template struct ActorContext::TCVar<unsigned int>;
+template struct ActorContext::TCVar<bool>;
+template struct ActorContext::TCVar<G4Handle<Character>>;
 
-} // namespace ActorContext
 } // namespace grapher

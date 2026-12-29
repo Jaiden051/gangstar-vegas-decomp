@@ -15,7 +15,7 @@
 // Demangled: grapher::ActorInputEvent::ActorInputEvent(grapher::ActorBase *,int)
 // ============================================================================
 // Alternative name is '_ZN7grapher15ActorInputEventC2EPNS_9ActorBaseEi'
-struct grapher::ActorInputEvent::Self *grapher::ActorInputEvent::ActorInputEvent(
+struct grapher::ActorInputEvent::Self *grapher::ActorInputEvent::Construct(
         grapher::ActorInputEvent::Self *self,
         grapher::ActorBase::Self *a2,
         int a3)
