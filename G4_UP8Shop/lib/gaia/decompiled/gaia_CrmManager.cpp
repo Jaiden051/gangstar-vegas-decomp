@@ -1155,7 +1155,7 @@ int gaia::CrmManager::LogEventViaGLOT(int a1, Json::Value::Self *a2, char **a3)
   Json::Value::opAssign(v3, a2);
   Json::FastWriter::Construct((Json::FastWriter::Self *)&v20);
   Json::FastWriter::write((Json::FastWriter::Self *)v13, (const Json::Value::Self *)&v20, (Json::Value::Self *)v22);
-  boost::make_shared_ec64e5(&v16);
+  boost::make_shared_ec64e5((glotv3::Event::Self **)&v16, (char *)"CRM", (int)(uintptr_t)v13);
   v18 = v16;
   v19 = v17;
   if ( v17 != nullptr )

@@ -1682,7 +1682,7 @@ int gaia::Gaia_Janus::AddAlias(gaia::Gaia::Self *a1, int a2, int a3, char a4, in
       if ( result == 0 )
       {
         v9 = gaia::Gaia::GetInstance();
-        gaia::Gaia::GetJanusToken((int)(uintptr_t)(&v19), v9);
+        gaia::Gaia::GetJanusToken((int)(uintptr_t)(&v19), v9, a2);
         v10 = gaia::Gaia::GetInstance();
         result = gaia::Janus::AddAlias(*(uint32_t *)(v10 + 44), a3, &v19, nullptr);
         v11 = (void *)(v19 - 12);

@@ -5304,7 +5304,7 @@ int chatv2::Connectivity::SSLSocket::VerifyCertificate(int a1, int a2, uint32_t 
   current_cert = X509_STORE_CTX_get_current_cert(*a3);
   subject_name = X509_get_subject_name(current_cert);
   X509_NAME_oneline(subject_name, dest, 0x100u);
-  jcore::Format_std_string_char_39_char_99f235((char *)&v6 + 1);
+  jcore::Format_std_string_char_39_char_99f235((uint32_t *)((char *)&v6 + 1), (char *)" SSLSocket verifying certificate: {0}\n", (uint8_t *)dest);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), "ChatLib", (int)(uintptr_t)(&v6));
   chatv2::Utils::Log(
     3,

@@ -168,8 +168,9 @@ char * glwebtools::CustomAttributeList::opIndex(glwebtools::CustomAttribute::Sel
   g4_std::string::construct_copy(&v7, a2);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)v8, (char *)&unk_1B15112);
   g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::find(
-    (std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Self, std::_Identity<glwebtools::CustomAttribute::Self>, std::less<glwebtools::CustomAttribute::Self>, glwebtools::SAllocator<glwebtools::CustomAttribute::Self, (glwebtools::MemHint)4>> *)&v6,
-    a1);
+    (std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Self, std::_Identity<glwebtools::CustomAttribute::Self>, std::less<glwebtools::CustomAttribute::Self>, glwebtools::SAllocator<glwebtools::CustomAttribute::Self, (int)4>> *)&v6,
+    a1,
+    (glwebtools::CustomAttribute::Self *)&v7);
   v2 = v6;
   v3 = (void *)(v8[0] - 12);
   if ( (uint32_t *)(v8[0] - 12) != dword_213B808
@@ -211,8 +212,9 @@ std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Se
   g4_std::string::construct_copy(&v6, a3);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)&v7, (char *)&unk_1B15112);
   g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::find(
-    a1,
-    a2);
+    (std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Self, std::_Identity<glwebtools::CustomAttribute::Self>, std::less<glwebtools::CustomAttribute::Self>, glwebtools::SAllocator<glwebtools::CustomAttribute::Self, (int)4>> *)a1,
+    a2,
+    (glwebtools::CustomAttribute::Self *)&v6);
   v3 = (void *)(v7 - 12);
   if ( (uint32_t *)(v7 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
@@ -260,8 +262,9 @@ bool glwebtools::CustomAttributeList::count(glwebtools::CustomAttribute::Self *a
   g4_std::string::construct_copy(&v8, a2);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)&v9, (char *)&unk_1B15112);
   g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::find(
-    (std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Self, std::_Identity<glwebtools::CustomAttribute::Self>, std::less<glwebtools::CustomAttribute::Self>, glwebtools::SAllocator<glwebtools::CustomAttribute::Self, (glwebtools::MemHint)4>> *)&v7,
-    a1);
+    (std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Self, std::_Identity<glwebtools::CustomAttribute::Self>, std::less<glwebtools::CustomAttribute::Self>, glwebtools::SAllocator<glwebtools::CustomAttribute::Self, (int)4>> *)&v7,
+    a1,
+    (glwebtools::CustomAttribute::Self *)&v8);
   result = (glwebtools::CustomAttribute::Self *)((char *)a1 + 4) != v7;
   v3 = (void *)(v9 - 12);
   if ( (uint32_t *)(v9 - 12) != dword_213B808

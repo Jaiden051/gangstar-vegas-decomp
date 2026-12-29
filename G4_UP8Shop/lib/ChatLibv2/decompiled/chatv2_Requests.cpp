@@ -1153,7 +1153,7 @@ int chatv2::Requests::ArionRequestFactory::StartInviteClient(int a1, int a2)
   v9[3] = (int)(uintptr_t)(&a1);
   v2 = a2;
   v3 = a1;
-  jcore::Format_std_string_char_35_std_s_ed755c(v8);
+  jcore::Format_std_string_char_35_std_s_ed755c(v8, (char *)"Start invite client, address: {0}\n", (uint32_t *)(uintptr_t)v2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v9), "ChatLib", (int)(uintptr_t)(&v7));
   chatv2::Utils::Log(
     3u,
@@ -1219,7 +1219,7 @@ int chatv2::Requests::ArionRequestFactory::StartReportClient(chatv2::Requests::A
   v9[3] = (int)(uintptr_t)(&self);
   v5 = self;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "cmt.gameloft.com:443", (int)(uintptr_t)(&v6));
-  jcore::Format_std_string_char_35_std_s_ed755c(v7);
+  jcore::Format_std_string_char_35_std_s_ed755c(v7, (char *)"Start report client, address: {0}\n", (uint32_t *)&v8);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v9), "ChatLib", (int)(uintptr_t)(&v6) + 1);
   chatv2::Utils::Log(
     3,

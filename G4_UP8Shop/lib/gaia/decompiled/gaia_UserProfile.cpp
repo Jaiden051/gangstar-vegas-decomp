@@ -887,7 +887,7 @@ LABEL_29:
     Json::Value::opAssign(v19, (const Json::Value::Self *)v64);
     Json::FastWriter::Construct((Json::FastWriter::Self *)&v61);
     Json::FastWriter::write((Json::FastWriter::Self *)v50, (const Json::Value::Self *)&v61, (Json::Value::Self *)v67);
-    boost::make_shared_ec64e5(&v54);
+    boost::make_shared_ec64e5((glotv3::Event::Self **)&v54, (char *)"CRM", (int)(uintptr_t)v50);
     v56 = v54;
     v57 = v55;
     if ( v55 != nullptr )

@@ -1155,7 +1155,7 @@ int gaia::Gaia_Hestia::GetClusters(gaia::Gaia::Self *a1, int a2, int a3, char a4
           v26 = nullptr;
           v27 = 0;
           v9 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v28), v9);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v28), v9, a2);
           v10 = gaia::Gaia::GetInstance();
           Clusters = gaia::Hestia::GetClusters(*(uint32_t *)(v10 + 52), &v26, &v27, v28, nullptr);
           g4_std::string::Destroy(v28);

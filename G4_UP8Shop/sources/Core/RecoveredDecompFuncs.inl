@@ -6068,10 +6068,10 @@ void sub_C9DDD0(uint32_t *a1, const glf::fs2::Path::Self *a2, glf::fs2::Path::Se
   glf::fs2::FileSystem::FixPath((glf::fs2::FileSystem::Self *)((char *)v46 + 1), a2, (glf::fs2::Path::Self *)v50);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v50);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v49);
-  glf::fs2::Path::RemovePrefix((glf::fs2::Path::Self *)v48, (const glf::fs2::Path::Self *)((char *)v46 + 1));
+  glf::fs2::Path::RemovePrefix((glf::fs2::Path::Self *)v48, (const glf::fs2::Path::Self *)((char *)v46 + 1), (glf::fs2::Path::Self *)(uintptr_t)a1[1]);
   glf::fs2::Path::opAssign((glf::fs2::Path::Self *)((char *)v46 + 1), (const glf::fs2::Path::Self *)v48);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v48);
-  glf::fs2::Path::RemovePrefix((glf::fs2::Path::Self *)v47, a3);
+  glf::fs2::Path::RemovePrefix((glf::fs2::Path::Self *)v47, a3, (glf::fs2::Path::Self *)(uintptr_t)a1[1]);
   v6 = *(uint32_t **)(*a1 + 8);
   v7 = *a1 + 4;
   v36 = v7;

@@ -915,7 +915,7 @@ int gaia::Gaia_Hermes::ListRegisteredDevices(gaia::Gaia::Self *a1, int a2, int a
           v19 = nullptr;
           v20 = 0;
           v15 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v21), v15);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v21), v15, a2);
           v16 = gaia::Gaia::GetInstance();
           InitializationAndLoginStatus = gaia::Hermes::ListRegisteredDevices(
                                            *(gaia::BaseServiceManager::Self **)(v16 + 12),
@@ -1016,7 +1016,7 @@ int gaia::Gaia_Hermes::ShowSubscriptions(gaia::Gaia::Self *a1, int a2, int a3, c
         {
           v17 = nullptr;
           v13 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v19), v13);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v19), v13, a2);
           v14 = gaia::Gaia::GetInstance();
           InitializationAndLoginStatus = gaia::Hermes::ShowSubscriptions(
                                            *(gaia::BaseServiceManager::Self **)(v14 + 12),
@@ -1202,7 +1202,7 @@ int gaia::Gaia_Hermes::RetrieveMessages(gaia::Gaia::Self *a1, int a2, int a3, in
         {
           v21 = nullptr;
           v17 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v23), v17);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v23), v17, a2);
           v18 = gaia::Gaia::GetInstance();
           InitializationAndLoginStatus = gaia::Hermes::RetrieveMessages(
                                            *(gaia::BaseServiceManager::Self **)(v18 + 12),
@@ -1332,7 +1332,7 @@ int gaia::Gaia_Hermes::UnregisterDevices(gaia::Gaia::Self *a1, int a2, int a3, c
         if ( result == 0 )
         {
           v14 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(&v20), v14);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(&v20), v14, a2);
           v15 = gaia::Gaia::GetInstance();
           v17 = (Json::Value::Self *)gaia::Hermes::UnregisterDevices(
                                  *(gaia::BaseServiceManager::Self **)(v15 + 12),

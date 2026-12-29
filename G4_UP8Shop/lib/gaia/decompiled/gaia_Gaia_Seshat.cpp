@@ -1059,7 +1059,7 @@ int gaia::Gaia_Seshat::GetProfileVisibility(gaia::Gaia::Self *a1, int a2, int a3
         {
           v21 = nullptr;
           v13 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v23), v13);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v23), v13, a2);
           v14 = gaia::Gaia::GetInstance();
           InitializationAndLoginStatus = gaia::Seshat::GetProfileVisibility(
                                            *(gaia::BaseServiceManager::Self **)(v14 + 8),
@@ -1330,7 +1330,7 @@ int gaia::Gaia_Seshat::SetProfileVisibilitySelector(long double a1, gaia::Gaia::
           }
           Json::Value::asString((Json::Value::Self *)&v26, (int)(uintptr_t)(a4));
           v17 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v25), v17);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v25), v17, a3);
           v18 = gaia::Gaia::GetInstance();
           v21 = gaia::Seshat::SetProfileVisibilitySelector(
                   *(gaia::BaseServiceManager::Self **)(v18 + 8),
@@ -1574,7 +1574,7 @@ int gaia::Gaia_Seshat::SetProfileVisibility(long double a1, gaia::Gaia::Self *a2
             g4_std::string::assign_str(&v24, &v38);
           }
           v15 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v23), v15);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v23), v15, a3);
           v16 = gaia::Gaia::GetInstance();
           v19 = gaia::Seshat::SetProfileVisibility(*(gaia::BaseServiceManager::Self **)(v16 + 8), (int)(uintptr_t)(v23), (int)(uintptr_t)(&v24), 0);
           g4_std::string::Destroy(v23);
@@ -1686,7 +1686,7 @@ int gaia::Gaia_Seshat::DeleteProfile(gaia::Gaia::Self *a1, int a2, char a3, int 
         if ( result == 0 )
         {
           v12 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(&v18), v12);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(&v18), v12, a2);
           v13 = gaia::Gaia::GetInstance();
           v15 = gaia::Seshat::DeleteProfile(*(gaia::BaseServiceManager::Self **)(v13 + 8), (int)(uintptr_t)(&v18), 0);
           g4_std::string::Destroy(&v18);

@@ -9619,7 +9619,7 @@ int PEM_write_bio_PrivateKey(uint32_t *a1, int a2, uint32_t *a3, uint8_t *a4, in
 
   v7 = *(uint32_t *)(a2 + 12);
   if ( v7 == 0 || *(uint32_t *)(v7 + 40) != 0 )
-    return PEM_write_bio_PKCS8PrivateKey(a1, a2);
+    return PEM_write_bio_PKCS8PrivateKey(a1, a2, (int)(uintptr_t)a3, (char *)a4, a5, a6, a7);
   BIO_snprintf(v9, 80, "%s PRIVATE KEY", *(uint32_t *)(v7 + 12));
   return PEM_ASN1_write_bio((int (*)(int, char **))i2d_PrivateKey, v9, a1, a2, a3, a4, a5, a6, a7);
 }

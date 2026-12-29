@@ -2364,7 +2364,7 @@ int gaia::Gaia_Osiris::ListSentRequests(gaia::Gaia::Self *a1, int a2, int a3, in
         {
           v23 = nullptr;
           v19 = gaia::Gaia::GetInstance();
-          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v25), v19);
+          gaia::Gaia::GetJanusToken((int)(uintptr_t)(v25), v19, a2);
           v20 = gaia::Gaia::GetInstance();
           InitializationAndLoginStatus = gaia::Osiris::ListSentRequests(
                                            *(gaia::BaseServiceManager::Self **)(v20 + 24),
