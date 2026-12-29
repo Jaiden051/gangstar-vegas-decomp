@@ -364,6 +364,8 @@ def emit_func(f, prefix, types, enums, out, glob_macros):
                 if "g4rx_" in ptr:  # a recovered body takes narrow arguments as whole words
                     k = pr.index("(*)") + 3
                     pr = pr[:k] + re.sub(r"(?<=[(,])(\s*)(?:%s)(?=\s*[,)])" % "|".join(NARROW), r"\1int32_t", pr[k:])
+                elif "g4sym_" in ptr and h in SYMMAP:  # C++ port callee expects AAPCS signext/zeroext on narrow params
+                    pr = sync_sym_narrow_params(pr, SYMMAP[h].partition("|pad")[0])
                 if re.search(r"\(\*\)\((g4r_blob\d*|__m128\w*)\s*[,)]", pr):  # already passes the SSE param
                     ptr = ptr.replace("g4pad_", "g4sym_")
                 glob_macros.setdefault(cm, "#define %s ((%s)%s)" % (cm, pr, ptr))
@@ -663,6 +665,84 @@ def fix_float_helper_stores(bs, i32_vars, u32_vars, int_arr_vars=None):
         out.append(bs[pos:])
         bs = "".join(out)
     return bs
+
+
+_DEMANGLE_CACHE = {}
+_NARROW_CPP_TYPES = {"char", "signed char", "unsigned char", "short", "unsigned short", "bool"}
+
+
+def _demangle(name):
+    if name in _DEMANGLE_CACHE:
+        return _DEMANGLE_CACHE[name]
+    if not name.startswith("_Z"):
+        _DEMANGLE_CACHE[name] = ""
+        return ""
+    exe = os.path.join(os.environ.get("G4_LLVM_BIN", ""), "llvm-cxxfilt")
+    try:
+        out = subprocess.run([exe, name], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        out = ""
+    _DEMANGLE_CACHE[name] = out
+    return out
+
+
+def _split_top_level_args(s):
+    parts, cur, depth = [], [], 0
+    for ch in s:
+        if ch in "([<":
+            depth += 1
+            cur.append(ch)
+        elif ch in ")]>":
+            depth -= 1
+            cur.append(ch)
+        elif ch == "," and depth == 0:
+            parts.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    tail = "".join(cur).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def sync_sym_narrow_params(pr, sym):
+    """Ensure C++ port targets (g4sym_*) receive exact AAPCS narrow types
+    (char/signed char/unsigned char/short/unsigned short/bool) so Clang emits
+    signext/zeroext instead of passing an unextended int32_t."""
+    dem = _demangle(sym)
+    if not dem or not dem.endswith(")"):
+        return pr
+    # find matching '(' for the final ')'
+    depth, open_i = 0, -1
+    for i in range(len(dem) - 1, -1, -1):
+        if dem[i] == ")":
+            depth += 1
+        elif dem[i] == "(":
+            depth -= 1
+            if depth == 0:
+                open_i = i
+                break
+    if open_i < 0:
+        return pr
+    cpp_params = _split_top_level_args(dem[open_i + 1:-1])
+    if not cpp_params or cpp_params == ["void"]:
+        return pr
+    k = pr.find("(*)(")
+    if k < 0 or not pr.endswith(")"):
+        return pr
+    c_params = _split_top_level_args(pr[k + 4:-1])
+    if len(c_params) != len(cpp_params):
+        return pr
+    changed = False
+    for idx, (ct, cppt) in enumerate(zip(c_params, cpp_params)):
+        if cppt in _NARROW_CPP_TYPES and ct in ("int32_t", "uint32_t", "int", "unsigned int", "char", "signed char", "unsigned char", "int8_t", "uint8_t", "short", "unsigned short", "int16_t", "uint16_t", "bool"):
+            if ct != cppt:
+                c_params[idx] = cppt
+                changed = True
+    if not changed:
+        return pr
+    return pr[:k + 4] + ", ".join(c_params) + ")"
 
 
 def has_64bit_param(name):

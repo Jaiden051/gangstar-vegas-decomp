@@ -64025,7 +64025,7 @@ int * sub_7400C0(int a1);
 int sub_740160(gameswf::ASValue::Self **a1);
 int sub_740220(gameswf::ASValue::Self **a1);
 int sub_740260(gameswf::ASValue::Self **a1);
-int sub_7402A0(__m128d a1, gameswf::ASValue::Self **a2);
+int sub_7402A0(gameswf::ASValue::Self **a1);
 int sub_740340(int a1);
 int sub_740410(int a1);
 int sub_740530();

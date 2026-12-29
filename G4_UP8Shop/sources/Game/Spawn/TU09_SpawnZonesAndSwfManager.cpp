@@ -24886,22 +24886,12 @@ int sub_740260(gameswf::ASValue::Self **a1)
 // Function: sub_7402A0  (binary VA: 0x7402a0)
 // Original: sub_7402A0
 // ----------------------------------------------------------------------------
-int sub_7402A0(__m128d a1, gameswf::ASValue::Self **a2)
+int sub_7402A0(gameswf::ASValue::Self **a1)
 {
-  double v2; // xmm1_8
-  int64_t v3; // xmm0_8
-
-  g4_m128_lane_ref<double>(a1, 0) = (*((float *)sub_656420() + 11) - 0.3f) / (1.0 - 0.3f);
-  if ( g4_m128_lane_ref<double>(a1, 0) < 0.0 )
-  {
-    v3 = 0x3FE0000000000000LL;
-  }
-  else
-  {
-    v2 = g4_m128_lane<double>(_mm_cmple_sd(a1, *(__m128d *)&qword_1C7CF88), 0);
-    v3 = ~*(uint64_t *)&v2 & 0x3FE0000000000000LL | *(uint64_t *)&g4_m128_lane_ref<double>(a1, 0) & *(uint64_t *)&v2;
-  }
-  return gameswf::ASValue::setDouble(*a2, *(double *)&v3);
+  double v = ((double)*((float *)sub_656420() + 11) - (double)0.3f) / ((double)1.0f - (double)0.3f);
+  if ( !(v >= 0.0 && v <= 1.0) )
+    v = 0.5;
+  return gameswf::ASValue::setDouble(*a1, v);
 }
 
 // ----------------------------------------------------------------------------

@@ -60641,7 +60641,7 @@ std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> * g4_std::map_game
   char v11;
 
   v3 = *((uint32_t *)a2 + 2);
-  v4 = (const String *)((const char *)a2 + 1);
+  v4 = (const String *)((const char *)a2 + 4);
   if ( v3 != 0 )
   {
     v11 = *a3;
@@ -60686,7 +60686,7 @@ std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> * g4_std::map_game
       while ( v3 != 0 );
     }
 LABEL_9:
-    if ( (const String *)((const char *)a2 + 1) != v4 )
+    if ( (const String *)((const char *)a2 + 4) != v4 )
     {
       s2 = (char *)v4 + 17;
       if ( *((uint8_t *)v4 + 16) == 0xFF )
@@ -60696,7 +60696,7 @@ LABEL_9:
       else
         v7 = a3 + 1;
       if ( strcmp(v7, s2) < 0 )
-        v4 = (const String *)((const char *)a2 + 1);
+        v4 = (const String *)((const char *)a2 + 4);
     }
   }
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v4);

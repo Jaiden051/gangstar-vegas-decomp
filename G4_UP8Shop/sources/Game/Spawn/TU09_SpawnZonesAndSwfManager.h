@@ -1156,7 +1156,7 @@
 // [0x740260] (49 bytes) sub_740260
 // int sub_740260(gameswf::ASValue **a1);
 // [0x7402a0] (146 bytes) sub_7402A0
-// int sub_7402A0(__m128d a1, gameswf::ASValue **a2);
+// int sub_7402A0(gameswf::ASValue **a1);
 // [0x740340] (199 bytes) sub_740340
 // int sub_740340(int a1);
 // [0x740410] (278 bytes) sub_740410

@@ -12972,7 +12972,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_2825(void) __asm__("_Z10sub_7401A0i");
   void g4_relfn_2826(void) __asm__("_Z10sub_740220PPN7gameswf7ASValue4SelfE");
   void g4_relfn_2827(void) __asm__("_Z10sub_740260PPN7gameswf7ASValue4SelfE");
-  uint64_t g4_relreal_2828(g4_rel_m128, uintptr_t) __asm__("_Z10sub_7402A07__m128dPPN7gameswf7ASValue4SelfE");
+  void g4_relfn_2828(void) __asm__("_Z10sub_7402A0PPN7gameswf7ASValue4SelfE");
   void g4_relfn_2829(void) __asm__("_Z10sub_740340i");
   void g4_relfn_283(void) __asm__("_Z10sub_555100i");
   void g4_relfn_2830(void) __asm__("_Z10sub_740410i");
@@ -21800,7 +21800,6 @@ static uint64_t g4_relfn_2747(uintptr_t a0) { return g4_relreal_2747(0.0L, a0); 
 static uint64_t g4_relfn_2813(void) { return g4_relreal_2813(0.0L); }
 static uint64_t g4_relfn_2814(void) { return g4_relreal_2814(0.0L); }
 static uint64_t g4_relfn_2815(void) { return g4_relreal_2815(0.0L); }
-static uint64_t g4_relfn_2828(uintptr_t a0) { return g4_relreal_2828(g4_rel_m128{}, a0); }
 static uint64_t g4_relfn_2861(uintptr_t a0) { return g4_relreal_2861(0.0L, a0); }
 static uint64_t g4_relfn_2968(uintptr_t a0) { return g4_relreal_2968(0.0L, a0); }
 static uint64_t g4_relfn_2970(uintptr_t a0) { return g4_relreal_2970(0.0L, a0); }

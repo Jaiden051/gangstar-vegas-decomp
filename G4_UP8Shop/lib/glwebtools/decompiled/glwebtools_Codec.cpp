@@ -39,8 +39,8 @@ int glwebtools::Codec::EncodeBase64(int a1, unsigned int a2, uint32_t *a3, unsig
       v5 = *(uint8_t *)(a1 + v4);
       LOBYTE(v16[0]) = byte_1BDC7B4[v5 >> 2];
       v6 = *(uint8_t *)(a1 + v4 + 1);
-      BYTE1(v16[0]) = *((uint8_t *)&dword_20B9FF4[4 * (v5 & 3) - 1275408] + (v6 >> 4));
-      BYTE2(v16[0]) = *((uint8_t *)&dword_20B9FF4[(v6 & 0xF) - 1275408] + (*(uint8_t *)(a1 + v4 + 2) >> 6));
+      BYTE1(v16[0]) = byte_1BDC7B4[16 * (v5 & 3) + (v6 >> 4)];
+      BYTE2(v16[0]) = byte_1BDC7B4[4 * (v6 & 0xF) + (*(uint8_t *)(a1 + v4 + 2) >> 6)];
       v7 = *(uint8_t *)(a1 + v4 + 2) & 0x3F;
       v4 += 3;
       HIBYTE(v16[0]) = byte_1BDC7B4[v7];
