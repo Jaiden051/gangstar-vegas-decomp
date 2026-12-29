@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/OnlineManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include "TU02_StateBaseAndClanEvents.h"
@@ -369,7 +370,9 @@ void nullsub_25()
 // ----------------------------------------------------------------------------
 int sub_54EEE0(int a1)
 {
-  return sub_54EEF0(a1 - 8);
+  reinterpret_cast<online::OnlineServiceManager *>(static_cast<uintptr_t>(a1 - 8))
+      ->online::OnlineServiceManager::OnServerTimerExpired();
+  return a1 - 8;
 }
 
 // ----------------------------------------------------------------------------
@@ -378,7 +381,8 @@ int sub_54EEE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_54EEF0(int a1)
 {
-  *(uint8_t *)(a1 + 64) = 1;
+  reinterpret_cast<online::OnlineServiceManager *>(static_cast<uintptr_t>(a1))
+      ->online::OnlineServiceManager::OnServerTimerExpired();
   return a1;
 }
 
@@ -1628,41 +1632,8 @@ void sub_5509E0(char *a1)
 // ============================================================================
 int (**sub_550A70(int a1))(int)
 {
-  glwebtools::UrlConnection::Self *v1;
-  glwebtools::UrlConnection::Self *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20493E8);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_2049400);
-  if ( *(uint32_t *)(a1 + 216) != 0 )
-    opDeleteArray(*(void **)(a1 + 216));
-  v1 = *(glwebtools::UrlConnection::Self **)(a1 + 16);
-  *(uint32_t *)(a1 + 216) = 0;
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-  }
-  v2 = *(glwebtools::UrlConnection::Self **)(a1 + 20);
-  *(uint32_t *)(a1 + 16) = 0;
-  if ( v2 != nullptr )
-  {
-    sub_A70AD0(v2);
-    opDelete(v2);
-  }
-  *(uint32_t *)(a1 + 20) = 0;
-  g4_std::string::Destroy(a1 + 240);
-  g4_std::string::Destroy(a1 + 236);
-  g4_std::string::Destroy(a1 + 224);
-  g4_std::string::Destroy(a1 + 196);
-  sub_A3C1F0(a1 + 68);
-  g4_std::string::Destroy(a1 + 52);
-  g4_std::string::Destroy(a1 + 48);
-  g4_std::string::Destroy(a1 + 44);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<online::OnlineServiceManager *>(static_cast<uintptr_t>(a1))
+      ->online::OnlineServiceManager::~OnlineServiceManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 
@@ -2729,42 +2700,9 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void sub_551E20(char *a1)
 {
-  glwebtools::UrlConnection::Self *v1;
-  glwebtools::UrlConnection::Self *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20493E8);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_2049400);
-  if ( *((uint32_t *)a1 + 54) != 0 )
-    opDeleteArray(*((void **)a1 + 54));
-  v1 = *((glwebtools::UrlConnection::Self **)a1 + 4);
-  *((uint32_t *)a1 + 54) = 0;
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-  }
-  v2 = *((glwebtools::UrlConnection::Self **)a1 + 5);
-  *((uint32_t *)a1 + 4) = 0;
-  if ( v2 != nullptr )
-  {
-    sub_A70AD0(v2);
-    opDelete(v2);
-  }
-  *((uint32_t *)a1 + 5) = 0;
-  g4_std::string::Destroy(a1 + 240);
-  g4_std::string::Destroy(a1 + 236);
-  g4_std::string::Destroy(a1 + 224);
-  g4_std::string::Destroy(a1 + 196);
-  sub_A3C1F0(a1 + 68);
-  g4_std::string::Destroy(a1 + 52);
-  g4_std::string::Destroy(a1 + 48);
-  g4_std::string::Destroy(a1 + 44);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<online::OnlineServiceManager *>(a1);
+  self->online::OnlineServiceManager::~OnlineServiceManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -6911,70 +6849,8 @@ bool sub_557B10()
 // ----------------------------------------------------------------------------
 int sub_557B70(int a1)
 {
-  int result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20493E8);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_2049400);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint8_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 52) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint8_t *)(a1 + 57) = 0;
-  *(uint8_t *)(a1 + 58) = 0;
-  *(uint8_t *)(a1 + 59) = 1;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint8_t *)(a1 + 61) = 0;
-  *(uint8_t *)(a1 + 62) = 0;
-  *(uint8_t *)(a1 + 63) = 0;
-  *(uint8_t *)(a1 + 64) = 0;
-  *(uint8_t *)(a1 + 65) = 0;
-  sub_A77410(a1 + 68, 0, 0, "HestiaConfigExpiry");
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint8_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 189) = 0;
-  *(uint32_t *)(a1 + 196) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 192) = 19;
-  g4_std_compat::string_assign(a1 + 196, "en", 2u);
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 224) = (uint32_t)(uintptr_t)(&unk_213B814);
-  result = dword_20DDDC0;
-  *(uint8_t *)(a1 + 228) = 0;
-  *(uint8_t *)(a1 + 229) = 0;
-  *(uint32_t *)(a1 + 232) = 0;
-  *(uint32_t *)(a1 + 236) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 240) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint8_t *)(a1 + 248) = 0;
-  if ( result != 0 )
-  {
-    result = sub_B97EF0(result);
-    *(uint8_t *)(a1 + 58) = result;
-  }
-  return result;
+  auto *self = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) online::OnlineServiceManager();
+  return self->m_flags38[2] ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9250,57 +9126,7 @@ int sub_55B140(int a1)
 // ----------------------------------------------------------------------------
 int sub_55B1B0(int a1)
 {
-  int v2[3];
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049478);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 48) = a1 + 40;
-  *(uint32_t *)(a1 + 52) = a1 + 40;
-  *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(&off_2049410);
-  g4_std::string::construct_from_cstr(a1 + 68, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  g4_std::string::construct_from_cstr(a1 + 72, (char *)&unk_1B15112, (int)(uintptr_t)(v2) + 1);
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 100) = a1 + 100;
-  *(uint32_t *)(a1 + 104) = a1 + 100;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 140) = a1 + 132;
-  *(uint32_t *)(a1 + 144) = a1 + 132;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 164) = a1 + 156;
-  *(uint32_t *)(a1 + 168) = a1 + 156;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint8_t *)(a1 + 200) = 0;
-  *(uint8_t *)(a1 + 201) = 0;
-  *(uint8_t *)(a1 + 202) = 0;
-  *(uint8_t *)(a1 + 203) = 0;
-  *(uint32_t *)(a1 + 188) = a1 + 180;
-  *(uint32_t *)(a1 + 192) = a1 + 180;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanEventsManager();
   return a1 + 180;
 }
 
@@ -17635,11 +17461,16 @@ void sub_56A090(int a1, const char *a2, const char *a3, const char *a4, const ch
 // Function: sub_56AB30  (binary VA: 0x56ab30)
 // Original: sub_56AB30
 // ----------------------------------------------------------------------------
-void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const char *a5)
+void g4_InAppManager_InitOwnFields(
+    online::inapp::InAppManager *self,
+    const char *a2,
+    const char *a3,
+    const char *a4,
+    const char *a5)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   uint16_t *v5;
 
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20493C8);
   *(uint32_t *)(a1 + 4) = 0;
   *(uint32_t *)(a1 + 8) = -1;
   *(uint8_t *)(a1 + 12) = 0;
@@ -17687,6 +17518,11 @@ void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const ch
   *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v5);
   *v5 = 0;
   sub_56A090(a1, a2, a3, a4, a5);
+}
+
+void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const char *a5)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) online::inapp::InAppManager(a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -20966,18 +20802,8 @@ void sub_5751C0(void *a1)
 // ----------------------------------------------------------------------------
 void sub_575200(int a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20493C8);
-  *(uint32_t *)(a1 + 4) = 0;
-  g4_std::string::Destroy(a1 + 264);
-  g4_std::string::Destroy(a1 + 260);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 248));
-  g4_std::string::Destroy(a1 + 244);
-  sub_A3C1F0(a1 + 164);
-  g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    a1 + 132,
-    *(uint32_t **)(a1 + 140));
-  iap::PromotionLegacy::Destroy((iap::PromotionLegacy::Self *)(a1 + 60));
-  iap::StoreItemLegacyArray::Destroy((iap::StoreItemLegacyArray::Self *)(a1 + 40));
+  reinterpret_cast<online::inapp::InAppManager *>(static_cast<uintptr_t>(a1))
+      ->online::inapp::InAppManager::~InAppManager();
 }
 
 // ----------------------------------------------------------------------------
@@ -21732,19 +21558,9 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 void sub_5762A0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_20493C8);
-  a1[1] = 0;
-  g4_std::string::Destroy(a1 + 66);
-  g4_std::string::Destroy(a1 + 65);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 62));
-  g4_std::string::Destroy(a1 + 61);
-  sub_A3C1F0(a1 + 41);
-  g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    (int)(uintptr_t)(a1 + 33),
-    (uint32_t *)a1[35]);
-  iap::PromotionLegacy::Destroy((iap::PromotionLegacy::Self *)(a1 + 15));
-  iap::StoreItemLegacyArray::Destroy((iap::StoreItemLegacyArray::Self *)(a1 + 10));
-  opDelete(a1);
+  auto *self = reinterpret_cast<online::inapp::InAppManager *>(a1);
+  self->online::inapp::InAppManager::~InAppManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -22421,8 +22237,9 @@ int sub_578520(uint32_t *a1)
 // Symbol:    sub_5785F0
 // Demangled: sub_5785F0
 // ============================================================================
-int (**sub_5785F0(int a1))(int)
+void g4_ClanEventsManager_DestroyOwnFields(ClanEventsManager *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   char *v2;
   char *v3;
   uint32_t *v4;
@@ -22439,7 +22256,6 @@ int (**sub_5785F0(int a1))(int)
   void (***v16)(void *);
   char *v17;
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049478);
   sub_578390(a1);
   g4_std::Rb_tree_unsigned_int_pair_unsign_a51397::M_erase(
     a1 + 176,
@@ -22535,8 +22351,11 @@ int (**sub_5785F0(int a1))(int)
     opDelete(v10);
   if ( *(uint32_t *)(a1 + 12) != 0 )
     opDelete(*(void **)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+}
+
+int (**sub_5785F0(int a1))(int)
+{
+  reinterpret_cast<ClanEventsManager *>(static_cast<uintptr_t>(a1))->ClanEventsManager::~ClanEventsManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -22545,8 +22364,9 @@ int (**sub_5785F0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_5787B0(void *a1)
 {
-  sub_5785F0((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<ClanEventsManager *>(a1);
+  self->ClanEventsManager::~ClanEventsManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

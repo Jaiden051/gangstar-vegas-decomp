@@ -1,5 +1,6 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "Game/CoreStates/StateMachine.h"
+#include "Game/Online/OnlineManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 
@@ -30511,348 +30512,32 @@ LABEL_23:
 // ============================================================================
 // Address:   0x529ee0 (size: 1362 bytes)
 // Symbol:    sub_529EE0
-// Demangled: sub_529EE0
+// Demangled: online::socialNetwork::SocialNetworkManager::~SocialNetworkManager()
 // ============================================================================
 int (**sub_529EE0(int a1))(int)
 {
-  int v1;
-  glwebtools::UrlConnection::Self *v2;
-  sociallib::ClientSNSInterface::Self *v3;
-  int Instance;
-  int v5;
-  int v6;
-  int v7;
-  void *v8;
-  void **v9;
-  unsigned int v10;
-  void *v11;
-  gaia::BaseJSONServiceResponse::Self *v12;
-  gaia::BaseJSONServiceResponse::Self *v13;
-  void *v14;
-  void **v15;
-  unsigned int v16;
-  void *v17;
-  void *v18;
-  void **v19;
-  unsigned int v20;
-  void *v21;
-  char *v22;
-  char *v23;
-  char *v24;
-  char *v25;
-  char *v26;
-  char *v27;
-  char *v28;
-  char *v29;
-  char *v30;
-  char *v31;
-  char *v32;
-  char *v33;
-  char *v34;
-  char *v35;
-  char *v36;
-  gaia::Gaia::Self *v38;
-  gaia::BaseJSONServiceResponse::Self *v39;
-  size_t v40;
-  size_t v41;
-  size_t v42;
-  size_t v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-
-  v1 = a1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048440);
-  if ( *(uint32_t *)(a1 + 228) != 0 )
-  {
-    if ( sub_A47710(*(glwebtools::UrlConnection::Self **)(a1 + 228)) != 0 )
-    {
-      v2 = *(glwebtools::UrlConnection::Self **)(a1 + 228);
-      if ( v2 == nullptr )
-      {
-LABEL_5:
-        *(uint32_t *)(a1 + 228) = 0;
-        goto LABEL_6;
-      }
-    }
-    else
-    {
-      sub_A476E0(*(glwebtools::UrlConnection::Self **)(a1 + 228));
-      v2 = *(glwebtools::UrlConnection::Self **)(a1 + 228);
-      if ( v2 == nullptr )
-        goto LABEL_5;
-    }
-    sub_A70AD0(v2);
-    opDelete(v2);
-    goto LABEL_5;
-  }
-LABEL_6:
-  v3 = (sociallib::ClientSNSInterface::Self *)dword_20D2420;
-  if ( dword_20D2420 == 0 )
-  {
-    v3 = (sociallib::ClientSNSInterface::Self *)opNew(0x24u);
-    sociallib::ClientSNSInterface::Construct(v3);
-    dword_20D2420 = (int)(uintptr_t)(v3);
-  }
-  sociallib::ClientSNSInterface::cancelAllRequests(v3);
-  Instance = gaia::Gaia::GetInstance(v38);
-  v5 = a1 + 32;
-  gaia::Gaia_Seshat::CancelRequest(*(glwebtools::Mutex::Self **)(Instance + 568), 1);
-  sub_55D660(a1 + 412);
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 172));
-  v6 = *(uint32_t *)(a1 + 40);
-  if ( v6 != a1 + 32 )
-  {
-    do
-    {
-      v7 = *(uint32_t *)(v6 + 20);
-      if ( v7 != 0 )
-      {
-        v44 = v6;
-        G4_VCALL<void>(v7, 4);
-        v6 = v44;
-      }
-      *(uint32_t *)(v6 + 20) = 0;
-      v6 = sub_1904890(v6);
-    }
-    while ( v6 != v5 );
-  }
-  g4_std::Rb_tree_string_pair_string_const_21d5dc::M_erase(
-    a1 + 28,
-    *(void **)(a1 + 36));
-  *(uint32_t *)(a1 + 40) = v5;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 44) = v5;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 280) = 0;
-  glf::Mutex::Unlock((glf::Mutex::Self *)(a1 + 172));
-  g4_std::Rb_tree_string_pair_string_const_a53aac::M_erase(
-    a1 + 520,
-    *(void **)(a1 + 528));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 512));
-  g4_std::string::Destroy(a1 + 508);
-  g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    a1 + 484,
-    *(void **)(a1 + 492));
-  v8 = *(void **)(a1 + 444);
-  if ( v8 != nullptr )
-  {
-    v9 = *(void ***)(a1 + 464);
-    if ( *(uint32_t *)(a1 + 480) + 4 > (unsigned int)(uintptr_t)(v9) )
-    {
-      v10 = *(uint32_t *)(a1 + 480) + 4;
-      do
-      {
-        v11 = *v9++;
-        opDelete(v11);
-      }
-      while ( v10 > (unsigned int)(uintptr_t)(v9) );
-      v1 = a1;
-      v8 = *(void **)(a1 + 444);
-    }
-    opDelete(v8);
-  }
-  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-    a1 + 412,
-    *(void **)(v1 + 420));
-  g4_std::Rb_tree_online_socialNetwork_Use_648666::M_erase(
-    v1 + 376,
-    *(void **)(v1 + 384));
-  v12 = *(gaia::BaseJSONServiceResponse::Self **)(v1 + 360);
-  if ( *(gaia::BaseJSONServiceResponse::Self **)(v1 + 364) != v12 )
-  {
-    v45 = v1;
-    v13 = *(gaia::BaseJSONServiceResponse::Self **)(v1 + 364);
-    do
-    {
-      v39 = v12;
-      v12 = (gaia::BaseJSONServiceResponse::Self *)((char *)v12 + 20);
-      gaia::BaseJSONServiceResponse::Destroy(v39);
-    }
-    while ( v13 != v12 );
-    v1 = v45;
-    v12 = *(gaia::BaseJSONServiceResponse::Self **)(v45 + 360);
-  }
-  if ( v12 != nullptr )
-    opDelete(v12);
-  v14 = *(void **)(v1 + 320);
-  if ( v14 != nullptr )
-  {
-    v15 = *(void ***)(v1 + 340);
-    if ( *(uint32_t *)(v1 + 356) + 4 > (unsigned int)(uintptr_t)(v15) )
-    {
-      v46 = v1;
-      v16 = *(uint32_t *)(v1 + 356) + 4;
-      do
-      {
-        v17 = *v15++;
-        opDelete(v17);
-      }
-      while ( v16 > (unsigned int)(uintptr_t)(v15) );
-      v1 = v46;
-      v14 = *(void **)(v46 + 320);
-    }
-    opDelete(v14);
-  }
-  g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase(
-    v1 + 284,
-    *(void **)(v1 + 292));
-  g4_std::string::Destroy(v1 + 276);
-  g4_std::string::Destroy(v1 + 260);
-  g4_std::string::Destroy(v1 + 248);
-  g4_std::string::Destroy(v1 + 244);
-  g4_std::string::Destroy(v1 + 232);
-  g4_std::string::Destroy(v1 + 220);
-  g4_std::string::Destroy(v1 + 216);
-  g4_std::string::Destroy(v1 + 212);
-  g4_std::string::Destroy(v1 + 208);
-  g4_std::string::Destroy(v1 + 188);
-  g4_std::string::Destroy(v1 + 184);
-  g4_std::string::Destroy(v1 + 180);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(v1 + 176));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 172));
-  v18 = *(void **)(v1 + 112);
-  if ( v18 != nullptr )
-  {
-    v19 = *(void ***)(v1 + 132);
-    v20 = *(uint32_t *)(v1 + 148) + 4;
-    if ( v20 > (unsigned int)(uintptr_t)(v19) )
-    {
-      do
-      {
-        v21 = *v19++;
-        opDelete(v21);
-      }
-      while ( v20 > (unsigned int)(uintptr_t)(v19) );
-      v18 = *(void **)(v1 + 112);
-    }
-    opDelete(v18);
-  }
-  v22 = *(char **)(v1 + 104);
-  v23 = *(char **)(v1 + 100);
-  if ( v22 != v23 )
-  {
-    do
-    {
-      v24 = v23 + 4;
-      v23 += 8;
-      g4_std::string::Destroy(v24);
-    }
-    while ( v22 != v23 );
-    v23 = *(char **)(v1 + 100);
-  }
-  if ( v23 != nullptr )
-    opDelete(v23);
-  v25 = *(char **)(v1 + 92);
-  v26 = *(char **)(v1 + 88);
-  if ( v25 != v26 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v26 + 8);
-      g4_std::string::Destroy(v26 + 4);
-      v40 = (size_t)v26;
-      v26 += 16;
-      g4_std::string::Destroy(v40);
-    }
-    while ( v25 != v26 );
-    v26 = *(char **)(v1 + 88);
-  }
-  if ( v26 != nullptr )
-    opDelete(v26);
-  v27 = *(char **)(v1 + 80);
-  v28 = *(char **)(v1 + 76);
-  if ( v27 != v28 )
-  {
-    do
-    {
-      v41 = (size_t)v28;
-      v28 += 4;
-      g4_std::string::Destroy(v41);
-    }
-    while ( v27 != v28 );
-    v28 = *(char **)(v1 + 76);
-  }
-  if ( v28 != nullptr )
-    opDelete(v28);
-  v29 = *(char **)(v1 + 68);
-  v30 = *(char **)(v1 + 64);
-  if ( v29 != v30 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v30 + 16);
-      g4_std::string::Destroy(v30 + 8);
-      g4_std::string::Destroy(v30 + 4);
-      v42 = (size_t)v30;
-      v30 += 20;
-      g4_std::string::Destroy(v42);
-    }
-    while ( v29 != v30 );
-    v30 = *(char **)(v1 + 64);
-  }
-  if ( v30 != nullptr )
-    opDelete(v30);
-  v31 = *(char **)(v1 + 56);
-  v32 = *(char **)(v1 + 52);
-  if ( v31 != v32 )
-  {
-    do
-    {
-      v43 = (size_t)v32;
-      v32 += 4;
-      g4_std::string::Destroy(v43);
-    }
-    while ( v31 != v32 );
-    v32 = *(char **)(v1 + 52);
-  }
-  if ( v32 != nullptr )
-    opDelete(v32);
-  g4_std::Rb_tree_string_pair_string_const_21d5dc::M_erase(
-    a1 + 28,
-    *(void **)(v1 + 36));
-  v33 = *(char **)(v1 + 16);
-  if ( *(char **)(v1 + 20) != v33 )
-  {
-    v47 = v1;
-    v34 = *(char **)(v1 + 20);
-    do
-    {
-      v35 = v33 + 12;
-      g4_std::string::Destroy(v33 + 24);
-      v36 = v33 + 16;
-      v33 += 28;
-      g4_std::string::Destroy(v36);
-      g4_std::string::Destroy(v35);
-    }
-    while ( v34 != v33 );
-    v1 = v47;
-    v33 = *(char **)(v47 + 16);
-  }
-  if ( v33 != nullptr )
-    opDelete(v33);
-  g4_std::string::Destroy(v1 + 8);
-  *(uint8_t *)(v1 + 4) = 1;
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  auto *self = reinterpret_cast<online::socialNetwork::SocialNetworkManager *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  self->online::socialNetwork::SocialNetworkManager::~SocialNetworkManager();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_52A440  (binary VA: 0x52a440)
-// Original: sub_52A440
+// Original: online::socialNetwork::SocialNetworkManager::~SocialNetworkManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_52A440(void *a1)
 {
-  sub_529EE0((int)(uintptr_t)(a1));
+  auto *self = static_cast<online::socialNetwork::SocialNetworkManager *>(a1);
+  self->online::socialNetwork::SocialNetworkManager::~SocialNetworkManager();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_52A480  (binary VA: 0x52a480)
-// Original: sub_52A480
+// Function: g4_SocialNetworkManager_InitOwnFields (helper for 0x52a480)
 // ----------------------------------------------------------------------------
-int sub_52A480(int a1)
+void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkManager *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   int v2;
   int *v3;
@@ -30942,8 +30627,6 @@ int sub_52A480(int a1)
   _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 52u);
   _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 56u);
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048440);
-  *(uint8_t *)(a1 + 4) = 0;
   g4_std::string::construct_from_cstr(a1 + 8, "fbanswers_v2.save", (int)(uintptr_t)(&v35));
   *(uint8_t *)(a1 + 14) = 0;
   *(uint32_t *)(a1 + 40) = a1 + 32;
@@ -31233,7 +30916,18 @@ int sub_52A480(int a1)
   sub_501770((int *)a1);
   g4_std::string::Destroy(v45);
   g4_std::string::Destroy(&v43);
-  return ((g4_std::string::Destroy(&v42)), (int)0);
+  g4_std::string::Destroy(&v42);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_52A480  (binary VA: 0x52a480)
+// Original: online::socialNetwork::SocialNetworkManager::SocialNetworkManager()
+// ----------------------------------------------------------------------------
+int sub_52A480(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1))))
+      online::socialNetwork::SocialNetworkManager(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
