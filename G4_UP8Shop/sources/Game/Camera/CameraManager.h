@@ -48,6 +48,7 @@ public:
 
     void setImmediateFov(float fov);
     float getTargetFov() const;
+    Camera *getActiveCamera() const { return m_activeCamera; }
 
     static void VerifyLayout();
 

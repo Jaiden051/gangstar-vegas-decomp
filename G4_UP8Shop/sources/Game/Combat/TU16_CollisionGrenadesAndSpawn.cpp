@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Entity/RioTransformation.h"
 #include "Game/Weapon/Inventory.h"
 
 #include <new>
@@ -734,9 +735,8 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 uint32_t * sub_8DB9C0(uint32_t *a1, uint32_t *a2)
 {
-  a1[115] = *a2;
-  a1[116] = a2[1];
-  a1[117] = a2[2];
+  reinterpret_cast<RioTransformation *>(a1)->RioTransformation::SetPosition(
+      *reinterpret_cast<const G4Vec3f *>(a2));
   return a1;
 }
 
@@ -746,10 +746,8 @@ uint32_t * sub_8DB9C0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8DB9F0(uint32_t *a1, uint32_t *a2)
 {
-  a1[118] = *a2;
-  a1[119] = a2[1];
-  a1[120] = a2[2];
-  a1[121] = a2[3];
+  reinterpret_cast<RioTransformation *>(a1)->RioTransformation::SetRotation(
+      *reinterpret_cast<const G4Quatf *>(a2));
   return a1;
 }
 
@@ -759,9 +757,8 @@ uint32_t * sub_8DB9F0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8DBA20(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[115];
-  a1[1] = a2[116];
-  a1[2] = a2[117];
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const RioTransformation *>(a2)->RioTransformation::GetPosition();
   return a1;
 }
 
@@ -771,7 +768,8 @@ uint32_t * sub_8DBA20(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_8DBA50(int a1)
 {
-  return a1 + 472;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const RioTransformation *>(static_cast<uintptr_t>(a1))->RioTransformation::GetRotation())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -1912,7 +1910,8 @@ bool sub_8DD160(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD190(int a1)
 {
-  return sub_C166A0(a1);
+  reinterpret_cast<RioTransformation *>(static_cast<uintptr_t>(a1))->RioTransformation::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1930,7 +1929,8 @@ int sub_8DD1C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD1F0(int a1)
 {
-  return sub_C12D00(a1);
+  reinterpret_cast<RioTransformation *>(static_cast<uintptr_t>(a1))->RioTransformation::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1939,7 +1939,8 @@ int sub_8DD1F0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD220(int a1)
 {
-  return (int)(uintptr_t)(sub_C15D00(a1));
+  reinterpret_cast<RioTransformation *>(static_cast<uintptr_t>(a1))->RioTransformation::dropSceneNode();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1970,7 +1971,8 @@ glitch::scene::ISceneNode::Self * sub_8DD290(int a1, uint8_t a2)
 // ----------------------------------------------------------------------------
 int sub_8DD340(int a1)
 {
-  return sub_8DD350(a1 - 12);
+  reinterpret_cast<RioTransformation *>(static_cast<uintptr_t>(a1) - 12u)->RioTransformation::~RioTransformation();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1979,9 +1981,8 @@ int sub_8DD340(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD350(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064DDC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<RioTransformation *>(a1)->RioTransformation::~RioTransformation();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3436,7 +3437,10 @@ int sub_8DF0F0(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DF140(int a1)
 {
-  return ((sub_8DF150((void *)(a1 - 12))), (int)0);
+  auto *self = reinterpret_cast<RioTransformation *>(static_cast<uintptr_t>(a1) - 12u);
+  self->RioTransformation::~RioTransformation();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3445,9 +3449,7 @@ int sub_8DF140(int a1)
 // ----------------------------------------------------------------------------
 void sub_8DF150(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064DDC);
-  sub_C1ACB0(a1);
+  reinterpret_cast<RioTransformation *>(a1)->RioTransformation::~RioTransformation();
   opDelete(a1);
 }
 
@@ -6013,19 +6015,8 @@ void sub_8E31B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 float * sub_8E3210(float *a1, float *a2)
 {
-  float v3; // xmm2_4
-  float v4; // xmm3_4
-  float v5; // xmm4_4
-  float v6; // xmm1_4
-
-  v3 = a2[119];
-  v4 = -a2[120];
-  v5 = a2[118];
-  v6 = a2[121] + a2[121];
-  *a1 = (float)((float)((float)(v3 * v3) - (float)(a2[120] * v4)) + (float)((float)(v3 * v3) - (float)(a2[120] * v4)))
-      - 1.0;
-  a1[1] = (float)((float)-(float)(v5 * v3) - (float)(v5 * v3)) + (float)(v6 * v4);
-  a1[2] = (float)((float)(v5 + v5) * v4) + (float)(v6 * v3);
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const RioTransformation *>(a2)->RioTransformation::GetRight();
   return a1;
 }
 
@@ -6071,20 +6062,8 @@ int sub_8E3F30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 float * sub_8E4500(float *a1, float *a2)
 {
-  float v3; // xmm4_4
-  float v4; // xmm2_4
-  float v5; // xmm0_4
-  float v6; // xmm3_4
-  float v7; // xmm6_4
-
-  v3 = a2[119];
-  v4 = a2[121] + a2[121];
-  v5 = a2[120];
-  v6 = -a2[118];
-  v7 = a2[118] * v6;
-  *a1 = (float)((float)(v3 + v3) * v6) + (float)(v4 * v5);
-  a1[2] = (float)((float)-(float)(v5 * v3) - (float)(v5 * v3)) + (float)(v4 * v6);
-  a1[1] = (float)((float)((float)(v5 * v5) - v7) + (float)((float)(v5 * v5) - v7)) - 1.0;
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const RioTransformation *>(a2)->RioTransformation::GetFront();
   return a1;
 }
 
@@ -16428,16 +16407,7 @@ int sub_8F61D0(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_8F61F0(uint32_t *a1, int a2)
 {
-  sub_C1A3E0((int)(uintptr_t)(a1), a2);
-  *a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064DDC);
-  a1[115] = 0;
-  a1[116] = 0;
-  a1[117] = 0;
-  a1[118] = 0;
-  a1[119] = 0;
-  a1[120] = 0;
-  a1[121] = 1065353216;
+  ::new (a1) RioTransformation(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return 0;
 }
 
@@ -49840,7 +49810,7 @@ int sub_95E5F0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int * sub_95E950()
 {
-  return (int *)(&dword_20D705C);
+  return reinterpret_cast<int *>(const_cast<void *>(RioTransformation::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------

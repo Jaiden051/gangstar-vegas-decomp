@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/Camera/CinematicAndSceneCamera.h"
 
 // Recovered constructor body (sources/Recovered/recovered_gameplay.c)
 extern "C" int32_t g4r_9c9cc0(int32_t g4p_a1);
@@ -71,7 +72,7 @@ CameraManager *CameraManager::GetInstance()
 
 void CameraManager::setImmediateFov(float fov)
 {
-    if (m_activeCamera != reinterpret_cast<Camera *>(m_cinematicCamera))
+    if (m_activeCamera != static_cast<Camera *>(m_cinematicCamera))
     {
         m_fovTransition.m_current = fov;
         m_fovTransition.m_start = fov;

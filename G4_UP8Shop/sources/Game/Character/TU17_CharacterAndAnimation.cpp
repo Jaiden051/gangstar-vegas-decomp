@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Camera/Camera.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/Camera/CinematicAndSceneCamera.h"
 #include "TU17_CharacterAndAnimation.h"
 
 #include <cstring>
@@ -702,16 +703,8 @@ int sub_964E10(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_964E40(int a1)
 {
-  uint32_t *result;
-
-  result = *(uint32_t **)(a1 + 92);
-  if ( result != nullptr )
-  {
-    result[1] = 0;
-    result[2] = 0;
-    result[3] = 0;
-  }
-  return result;
+  reinterpret_cast<CinematicCamera *>(static_cast<uintptr_t>(a1))->CinematicCamera::init(nullptr, 0, false);
+  return *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1) + 92u);
 }
 
 // ----------------------------------------------------------------------------
@@ -729,12 +722,8 @@ int sub_964E70()
 // ----------------------------------------------------------------------------
 uint32_t * sub_964E80(uint32_t *a1, int a2)
 {
-  uint32_t *v2;
-
-  v2 = (uint32_t *)(*(int (**)(uint32_t))(**(uint32_t **)(a2 + 636) + 300))(*(uint32_t *)(a2 + 636));
-  *a1 = *v2;
-  a1[1] = v2[1];
-  a1[2] = v2[2];
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const CinematicCamera *>(static_cast<uintptr_t>(a2))->CinematicCamera::getLookAt();
   return a1;
 }
 
@@ -1465,7 +1454,8 @@ long double sub_9659F0(int a1, int a2, int a3, float a4)
 // ----------------------------------------------------------------------------
 int sub_965AE0(int a1)
 {
-  return sub_965AF0(a1 - 100);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1474,19 +1464,8 @@ int sub_965AE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_965AF0(uint32_t *a1)
 {
-  int result;
-  uint32_t v2[3];
-
-  sub_C166A0(a1 + 25);
-  (*(void (**)(uint32_t *, int))(a1[25] + 52))(v2, (int)(uintptr_t)(&a1[25]));
-  a1[4] = v2[0];
-  a1[5] = v2[1];
-  a1[6] = v2[2];
-  a1[7] = a1[147];
-  a1[8] = a1[148];
-  result = a1[149];
-  a1[9] = result;
-  return result;
+  reinterpret_cast<SceneCamera *>(a1)->SceneCamera::PostLoadProperties();
+  return static_cast<int>(a1[9]);
 }
 
 // ----------------------------------------------------------------------------
@@ -3754,7 +3733,8 @@ int sub_9693D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9694F0(int a1)
 {
-  return sub_969500(a1 - 100);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3763,161 +3743,8 @@ int sub_9694F0(int a1)
 // ----------------------------------------------------------------------------
 int sub_969500(int a1)
 {
-  int v1;
-  uint32_t *v2;
-  bool v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  char *v10;
-  typedef char *_g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef char *_g4_t_v14;
-  typedef char *_g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef uint32_t *_g4_t_v22;
-  typedef char *_g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v16)) > _g4_s4 ? (16u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v17)) > _g4_s5 ? (16u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v18)) > _g4_s6 ? (16u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v19)) > _g4_s7 ? (16u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v20)) > _g4_s8 ? (16u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v21)) > _g4_s9 ? (16u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v22)) > _g4_s10 ? (16u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (28u + sizeof(_g4_t_v23)) > _g4_s11 ? (28u + sizeof(_g4_t_v23)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v24)) > _g4_s12 ? (28u + sizeof(_g4_t_v24)) : _g4_s12,
-    _g4_s14 = (41u + sizeof(_g4_t_v25)) > _g4_s13 ? (41u + sizeof(_g4_t_v25)) : _g4_s13,
-    _g4_s15 = (44u + sizeof(_g4_t_v26)) > _g4_s14 ? (44u + sizeof(_g4_t_v26)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 41u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-
-  v1 = a1 + 100;
-  sub_C12D00(a1 + 100);
-  v2 = (uint32_t *)opNew(0x18u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v2 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v23 = "NonEmptyString";
-  else
-    v23 = "targetPosition";
-  v16 = v2;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v2 + 2), v23, (int)(uintptr_t)(&v25));
-  v16[1] = 488;
-  v16[3] = 0;
-  v16[4] = 0;
-  v16[5] = 0;
-  *v16 = (uint32_t)(uintptr_t)(&off_204B1E8);
-  sub_A7A910(v1, "targetPosition", v16);
-  v4 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v24 = "NonEmptyString";
-  else
-    v24 = "fov";
-  v17 = v4;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v24, (int)(uintptr_t)(&v25) + 1);
-  v17[1] = 524;
-  v17[3] = 0;
-  *v17 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v1, "fov", v17);
-  v5 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v12 = "NonEmptyString";
-  else
-    v12 = "minVerticalAngle";
-  v18 = v5;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5 + 2), v12, (int)(uintptr_t)(&v25) + 2);
-  v18[1] = 552;
-  v18[3] = 0;
-  *v18 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v1, "minVerticalAngle", v18);
-  v6 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v6 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v13 = "NonEmptyString";
-  else
-    v13 = "maxVerticalAngle";
-  v19 = v6;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6 + 2), v13, (int)(uintptr_t)(&v26));
-  v19[1] = 556;
-  v19[3] = 0;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v1, "maxVerticalAngle", v19);
-  v7 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v14 = "NonEmptyString";
-  else
-    v14 = "minHorizontalAngle";
-  v20 = v7;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v14, (int)(uintptr_t)(&v26) + 1);
-  v20[1] = 560;
-  v20[3] = 0;
-  *v20 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v1, "minHorizontalAngle", v20);
-  v8 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v8 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v15 = "NonEmptyString";
-  else
-    v15 = "maxHorinzontalAngle";
-  v21 = v8;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8 + 2), v15, (int)(uintptr_t)(&v26) + 2);
-  v21[1] = 564;
-  v21[3] = 0;
-  *v21 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v1, "maxHorinzontalAngle", v21);
-  v9 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 104) == 0;
-  *v9 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v10 = "NonEmptyString";
-  else
-    v10 = "hasCollision";
-  v22 = v9;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v10, (int)(uintptr_t)(&v26) + 3);
-  v22[1] = 604;
-  *((uint8_t *)v22 + 12) = 0;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A448);
-  return sub_A7A910(v1, "hasCollision", v22);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1))->SceneCamera::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6153,14 +5980,8 @@ LABEL_22:
 // ----------------------------------------------------------------------------
 int sub_96CBC0(int a1)
 {
-  float v2[4];
-
-  glitch::scene::ISceneNode::updateAbsolutePosition(*(glitch::scene::ISceneNode::Self **)(a1 + 636), false);
-  sub_5EBF20(v2, *(int **)(a1 + 636));
-  *(float *)(a1 + 624) = v2[0];
-  *(float *)(a1 + 628) = v2[1];
-  *(float *)(a1 + 632) = v2[2];
-  return a1 + 624;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const CinematicCamera *>(static_cast<uintptr_t>(a1))->CinematicCamera::getPosition())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -29692,7 +29513,8 @@ void sub_9A69C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_9A6A10(int a1)
 {
-  return ((sub_9A6A30(a1 - 112)), (int)0);
+  reinterpret_cast<CinematicCamera *>(static_cast<uintptr_t>(a1) - 112u)->CinematicCamera::~CinematicCamera();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29701,7 +29523,8 @@ int sub_9A6A10(int a1)
 // ----------------------------------------------------------------------------
 int sub_9A6A20(int a1)
 {
-  return ((sub_9A6A30(a1 - 100)), (int)0);
+  reinterpret_cast<CinematicCamera *>(static_cast<uintptr_t>(a1) - 100u)->CinematicCamera::~CinematicCamera();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29710,13 +29533,7 @@ int sub_9A6A20(int a1)
 // ----------------------------------------------------------------------------
 void sub_9A6A30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20669E8);
-  a1[25] = ((uint32_t)(uintptr_t)&off_2066A54);
-  a1[28] = ((uint32_t)(uintptr_t)&off_2066BC8);
-  sub_8DD350(a1 + 25);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<CinematicCamera *>(a1)->CinematicCamera::~CinematicCamera();
 }
 
 // ----------------------------------------------------------------------------
@@ -29775,7 +29592,10 @@ void sub_9A6C20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_9A6C80(int a1)
 {
-  return ((sub_9A6CA0((void *)(a1 - 112))), (int)0);
+  auto *self = reinterpret_cast<CinematicCamera *>(static_cast<uintptr_t>(a1) - 112u);
+  self->CinematicCamera::~CinematicCamera();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29784,7 +29604,10 @@ int sub_9A6C80(int a1)
 // ----------------------------------------------------------------------------
 int sub_9A6C90(int a1)
 {
-  return ((sub_9A6CA0((void *)(a1 - 100))), (int)0);
+  auto *self = reinterpret_cast<CinematicCamera *>(static_cast<uintptr_t>(a1) - 100u);
+  self->CinematicCamera::~CinematicCamera();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29793,13 +29616,7 @@ int sub_9A6C90(int a1)
 // ----------------------------------------------------------------------------
 void sub_9A6CA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20669E8);
-  a1[25] = ((uint32_t)(uintptr_t)&off_2066A54);
-  a1[28] = ((uint32_t)(uintptr_t)&off_2066BC8);
-  sub_8DD350(a1 + 25);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<CinematicCamera *>(a1)->CinematicCamera::~CinematicCamera();
   opDelete(a1);
 }
 
@@ -29827,92 +29644,9 @@ unsigned int sub_9A6DA0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A6F30(int a1, int a2)
 {
-  glitch::scene::CEmptySceneNode::Self **v2;
-  glitch::scene::CEmptySceneNode::Self *v3;
-  glitch::scene::CEmptySceneNode::Self *v4;
-  glitch::scene::CEmptySceneNode::Self *v5;
-  glitch::scene::CEmptySceneNode::Self *v6;
-  typedef glitch::scene::CEmptySceneNode::Self *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  sub_8F61F0((uint32_t *)(a1 + 100), a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066D68);
-  *(uint32_t *)(a1 + 100) = ((uint32_t)(uintptr_t)&off_2066DE4);
-  *(uint32_t *)(a1 + 112) = ((uint32_t)(uintptr_t)&off_2066F58);
-  *(uint32_t *)(a1 + 588) = 0;
-  *(uint32_t *)(a1 + 592) = 0;
-  *(uint32_t *)(a1 + 596) = 0;
-  *(uint32_t *)(a1 + 600) = 0;
-  *(uint32_t *)(a1 + 604) = 0;
-  *(uint32_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint32_t *)(a1 + 616) = 0;
-  *(uint32_t *)(a1 + 620) = 0;
-  *(uint32_t *)(a1 + 628) = 0;
-  *(uint32_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = 0;
-  *(uint8_t *)(a1 + 644) = 0;
-  *(uint8_t *)(a1 + 645) = 0;
-  *(uint32_t *)(a1 + 648) = 2000;
-  *(uint32_t *)(a1 + 668) = 0;
-  *(uint32_t *)(a1 + 672) = 0;
-  *(uint32_t *)(a1 + 676) = 0;
-  *(uint32_t *)(a1 + 688) = 0;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint32_t *)(a1 + 680) = 0;
-  *(uint32_t *)(a1 + 692) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint8_t *)(a1 + 704) = 0;
-  sub_9A5C10((int *)a1, nullptr);
-  v2 = (glitch::scene::CEmptySceneNode::Self **)sub_4EBBF0(0x10u, 1);
-  v3 = (glitch::scene::CEmptySceneNode::Self *)sub_4EBBF0(0x128u, 1);
-  glitch::scene::CEmptySceneNode::Construct(v3, 0);
-  *v2 = v3;
-  if ( v3 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v3 + *(uint32_t *)(*(uint32_t *)v3 - 16) + 4), 1u);
-  v2[1] = nullptr;
-  v2[2] = nullptr;
-  v2[3] = nullptr;
-  *(uint32_t *)(a1 + 92) = (uint32_t)(uintptr_t)(v2);
-  v4 = (glitch::scene::CEmptySceneNode::Self *)sub_4EBBF0(0x128u, 1);
-  glitch::scene::CEmptySceneNode::Construct(v4, 0);
-  v5 = nullptr;
-  v8 = v4;
-  if ( v4 != nullptr )
-  {
-    __sync_add_and_fetch((volatile int32_t *)((char *)v4 + *(uint32_t *)(*(uint32_t *)v4 - 16) + 4), 1u);
-    v5 = v8;
-  }
-  v6 = *(glitch::scene::CEmptySceneNode::Self **)(a1 + 676);
-  *(uint32_t *)(a1 + 676) = (uint32_t)(uintptr_t)(v5);
-  v8 = v6;
-  return sub_5EDFE0((uint32_t **)&v8);
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SceneCamera(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -29936,45 +29670,7 @@ uint32_t * sub_9A71E0(int a1, int a2, int a3)
 // ============================================================================
 int (**sub_9A7330(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  sub_8F61F0((uint32_t *)(a1 + 100), (int)(uintptr_t)("RioTransformation"));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20669E8);
-  *(uint32_t *)(a1 + 100) = ((uint32_t)(uintptr_t)&off_2066A54);
-  *(uint32_t *)(a1 + 112) = ((uint32_t)(uintptr_t)&off_2066BC8);
-  *(uint32_t *)(a1 + 588) = 0;
-  *(uint32_t *)(a1 + 592) = 0;
-  *(uint32_t *)(a1 + 596) = 0;
-  *(uint32_t *)(a1 + 600) = 0;
-  *(uint32_t *)(a1 + 604) = 0;
-  *(uint32_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint32_t *)(a1 + 616) = 0;
-  *(uint32_t *)(a1 + 620) = 0;
-  *(uint32_t *)(a1 + 624) = 0;
-  *(uint32_t *)(a1 + 628) = 0;
-  *(uint32_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = 0;
-  *(uint32_t *)(a1 + 640) = -1082130432;
+  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CinematicCamera();
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2066BC8));
 }
 // ----------------------------------------------------------------------------
@@ -41826,7 +41522,8 @@ void sub_9CE430(int a1)
 // ----------------------------------------------------------------------------
 int sub_9CE4E0(int a1)
 {
-  return ((sub_9CE500(a1 - 112)), (int)0);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 112u)->SceneCamera::~SceneCamera();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41835,7 +41532,8 @@ int sub_9CE4E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9CE4F0(int a1)
 {
-  return ((sub_9CE500(a1 - 100)), (int)0);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::~SceneCamera();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41844,29 +41542,7 @@ int sub_9CE4F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_9CE500(int a1)
 {
-  void *v1;
-  void *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066D68);
-  *(uint32_t *)(a1 + 100) = ((uint32_t)(uintptr_t)&off_2066DE4);
-  *(uint32_t *)(a1 + 112) = ((uint32_t)(uintptr_t)&off_2066F58);
-  if ( *((uint32_t *)sub_5F2A60() + 5) == a1 )
-  {
-    v2 = sub_5F2A60();
-    sub_9CE430((int)(uintptr_t)(v2));
-  }
-  v1 = *(void **)(a1 + 92);
-  if ( v1 != nullptr )
-  {
-    sub_5EDFE0(*(uint32_t ***)(a1 + 92));
-    opDelete(v1);
-  }
-  *(uint32_t *)(a1 + 92) = 0;
-  sub_5EDFE0((uint32_t **)(a1 + 676));
-  sub_8DD350((uint32_t *)(a1 + 100));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 96);
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1))->SceneCamera::~SceneCamera();
 }
 
 // ----------------------------------------------------------------------------
@@ -41875,7 +41551,10 @@ void sub_9CE500(int a1)
 // ----------------------------------------------------------------------------
 int sub_9CE5C0(int a1)
 {
-  return ((sub_9CE5E0((void *)(a1 - 112))), (int)0);
+  auto *self = reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 112u);
+  self->SceneCamera::~SceneCamera();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41884,7 +41563,10 @@ int sub_9CE5C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9CE5D0(int a1)
 {
-  return ((sub_9CE5E0((void *)(a1 - 100))), (int)0);
+  auto *self = reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 100u);
+  self->SceneCamera::~SceneCamera();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41893,29 +41575,7 @@ int sub_9CE5D0(int a1)
 // ----------------------------------------------------------------------------
 void sub_9CE5E0(uint32_t *a1)
 {
-  void *v1;
-  void *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2066D68);
-  a1[25] = ((uint32_t)(uintptr_t)&off_2066DE4);
-  a1[28] = ((uint32_t)(uintptr_t)&off_2066F58);
-  if ( *((uint32_t **)sub_5F2A60() + 5) == a1 )
-  {
-    v2 = sub_5F2A60();
-    sub_9CE430((int)(uintptr_t)(v2));
-  }
-  v1 = (void *)a1[23];
-  if ( v1 != nullptr )
-  {
-    sub_5EDFE0((uint32_t **)a1[23]);
-    opDelete(v1);
-  }
-  a1[23] = 0;
-  sub_5EDFE0((uint32_t **)a1 + 169);
-  sub_8DD350(a1 + 25);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<SceneCamera *>(a1)->SceneCamera::~SceneCamera();
   opDelete(a1);
 }
 
@@ -52210,7 +51870,8 @@ long double sub_A03BC0(int a1)
 // ----------------------------------------------------------------------------
 int sub_A03BE0(int a1)
 {
-  return (int)(uintptr_t)(sub_A03BF0(a1 - 100));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::GetRtti())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -52219,7 +51880,7 @@ int sub_A03BE0(int a1)
 // ----------------------------------------------------------------------------
 int * sub_A03BF0()
 {
-  return (int *)(&dword_20D7680);
+  return reinterpret_cast<int *>(const_cast<void *>(SceneCamera::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -52228,7 +51889,8 @@ int * sub_A03BF0()
 // ----------------------------------------------------------------------------
 int sub_A03C10(int a1)
 {
-  return sub_A03C20(a1 - 100);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::removeCollisions();
+  return a1 - 100;
 }
 
 // ----------------------------------------------------------------------------
@@ -52237,7 +51899,7 @@ int sub_A03C10(int a1)
 // ----------------------------------------------------------------------------
 int sub_A03C20(int a1)
 {
-  *(uint8_t *)(a1 + 704) = 0;
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1))->SceneCamera::removeCollisions();
   return a1;
 }
 
@@ -52247,7 +51909,8 @@ int sub_A03C20(int a1)
 // ----------------------------------------------------------------------------
 int sub_A03C30(int a1)
 {
-  return sub_A03C40(a1 - 100);
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::resetCollisions();
+  return a1 - 100;
 }
 
 // ----------------------------------------------------------------------------
@@ -52256,7 +51919,7 @@ int sub_A03C30(int a1)
 // ----------------------------------------------------------------------------
 int sub_A03C40(int a1)
 {
-  *(uint8_t *)(a1 + 704) = 1;
+  reinterpret_cast<SceneCamera *>(static_cast<uintptr_t>(a1))->SceneCamera::resetCollisions();
   return a1;
 }
 
@@ -52266,7 +51929,7 @@ int sub_A03C40(int a1)
 // ----------------------------------------------------------------------------
 int sub_A03C50(int a1)
 {
-  return *(uint8_t *)(a1 - 100 + 704);
+  return reinterpret_cast<const SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::hasCollisions() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -52284,7 +51947,8 @@ int sub_A03C70()
 // ----------------------------------------------------------------------------
 int sub_A03C80(int a1)
 {
-  return (int)(uintptr_t)(sub_A03C90(a1 - 100));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const CinematicCamera *>(static_cast<uintptr_t>(a1) - 100u)->CinematicCamera::GetRtti())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -52293,7 +51957,7 @@ int sub_A03C80(int a1)
 // ----------------------------------------------------------------------------
 int * sub_A03C90()
 {
-  return (int *)(&dword_20D768C);
+  return reinterpret_cast<int *>(const_cast<void *>(CinematicCamera::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
