@@ -81,7 +81,7 @@ void IFileStream::VerifyLayout()
     static_assert(alignof(IFileStream) == 4, "IFileStream align mismatch");
 }
 
-// Binary VA: 0x5e6030 (D1) / 0x5e76f0 (D0)
+// Binary VA: 0x5e61e0 (D1) / 0x5e7600 (D0)
 IFileStream::~IFileStream() = default;
 
 void IFileStreamGlf::VerifyLayout()

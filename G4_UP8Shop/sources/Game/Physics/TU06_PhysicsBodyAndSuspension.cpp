@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
@@ -20878,8 +20879,7 @@ void sub_6AC4C0(int *a1)
 // ----------------------------------------------------------------------------
 void sub_6AC520(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053088);
-  sub_6AC370(a1);
+  reinterpret_cast<PhysicsRigidBodyBase *>(static_cast<uintptr_t>(a1))->PhysicsRigidBodyBase::~PhysicsRigidBodyBase();
 }
 
 // ----------------------------------------------------------------------------
@@ -21087,8 +21087,7 @@ void sub_6ACA00(int a1)
 // ----------------------------------------------------------------------------
 void sub_6ACAF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2053088);
-  sub_6AC370((int)(uintptr_t)(a1));
+  reinterpret_cast<PhysicsRigidBodyBase *>(a1)->PhysicsRigidBodyBase::~PhysicsRigidBodyBase();
   opDelete(a1);
 }
 

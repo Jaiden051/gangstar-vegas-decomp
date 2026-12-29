@@ -26481,7 +26481,7 @@ uint32_t * sub_5E6010(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6030(uint32_t *a1)
 {
-  reinterpret_cast<IFileStream *>(a1)->IFileStream::~IFileStream();
+  *a1 = (uint32_t)(uintptr_t)(&off_204A028);
   return a1;
 }
 
@@ -26661,7 +26661,7 @@ uint32_t * sub_5E61C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E61E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B2A8);
+  reinterpret_cast<IFileStream *>(a1)->IFileStream::~IFileStream();
   return a1;
 }
 
@@ -28551,7 +28551,7 @@ void sub_5E75D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7600(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B2A8);
+  reinterpret_cast<IFileStream *>(a1)->IFileStream::~IFileStream();
   opDelete(a1);
 }
 
@@ -28601,7 +28601,7 @@ void sub_5E76C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E76F0(uint32_t *a1)
 {
-  reinterpret_cast<IFileStream *>(a1)->IFileStream::~IFileStream();
+  *a1 = (uint32_t)(uintptr_t)(&off_204A028);
   opDelete(a1);
 }
 

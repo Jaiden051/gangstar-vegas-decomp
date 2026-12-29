@@ -49,11 +49,11 @@ public:
     static void VerifyLayout();
 };
 
-// Abstract seekable file stream interface (TU03, off_204A028 [9 slots], sizeof == 0x04, align == 4).
+// Abstract seekable file stream interface (TU03, off_204B2E8 [9 slots], sizeof == 0x04, align == 4).
 class IFileStream : public IStreamBase {
 public:
     IFileStream() = default;
-    ~IFileStream() override;                                        // [0..1] D1: 0x5e6030, D0: 0x5e76f0
+    ~IFileStream() override;                                        // [0..1] D1: 0x5e61e0, D0: 0x5e7600
     virtual int32_t seek(uint32_t posLo, uint32_t posHi = 0) = 0;   // [7] +0x1c (pure; r1=posLo, r2=posHi)
     virtual int64_t tell() const = 0;                               // [8] +0x20 (pure)
 

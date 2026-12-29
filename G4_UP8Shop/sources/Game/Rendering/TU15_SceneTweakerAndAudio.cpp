@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
@@ -34888,7 +34889,7 @@ uint32_t * sub_8AD690(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8AD6B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2061A30);
+  reinterpret_cast<ILodEmitterAddCallback *>(a1)->ILodEmitterAddCallback::~ILodEmitterAddCallback();
   return a1;
 }
 
@@ -35080,7 +35081,7 @@ uint32_t * sub_8AD890(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8AD8B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<AudioSpawnThreadRunnable *>(a1)->AudioSpawnThreadRunnable::~AudioSpawnThreadRunnable();
   return a1;
 }
 
@@ -35090,7 +35091,7 @@ uint32_t * sub_8AD8B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8AD8D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2061A30);
+  reinterpret_cast<LodEmitterAddCallback *>(a1)->LodEmitterAddCallback::~LodEmitterAddCallback();
   return a1;
 }
 
@@ -36287,7 +36288,7 @@ void nullsub_345()
 // ----------------------------------------------------------------------------
 void sub_8AE750(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2061A30);
+  reinterpret_cast<LodEmitterAddCallback *>(a1)->LodEmitterAddCallback::~LodEmitterAddCallback();
   opDelete(a1);
 }
 
@@ -36297,7 +36298,7 @@ void sub_8AE750(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AE780(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204AB80);
+  reinterpret_cast<AudioSpawnThreadRunnable *>(a1)->AudioSpawnThreadRunnable::~AudioSpawnThreadRunnable();
   opDelete(a1);
 }
 
@@ -36357,7 +36358,7 @@ void sub_8AE870(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AE8A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2061A30);
+  reinterpret_cast<ILodEmitterAddCallback *>(a1)->ILodEmitterAddCallback::~ILodEmitterAddCallback();
   opDelete(a1);
 }
 

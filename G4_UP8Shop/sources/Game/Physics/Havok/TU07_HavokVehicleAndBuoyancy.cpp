@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
@@ -1051,8 +1052,7 @@ void sub_6BAE40(int *a1)
 // ----------------------------------------------------------------------------
 void sub_6BAED0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2057908);
-  sub_6AC520((int)(uintptr_t)(a1));
+  reinterpret_cast<PhysicsHavokRigidBodyBase *>(a1)->PhysicsHavokRigidBodyBase::~PhysicsHavokRigidBodyBase();
 }
 
 // ----------------------------------------------------------------------------
@@ -1565,8 +1565,7 @@ int sub_6BBB20(long double a1, uint32_t *a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_6BBC20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2057908);
-  sub_6AC520((int)(uintptr_t)(a1));
+  reinterpret_cast<PhysicsHavokRigidBodyBase *>(a1)->PhysicsHavokRigidBodyBase::~PhysicsHavokRigidBodyBase();
   opDelete(a1);
 }
 

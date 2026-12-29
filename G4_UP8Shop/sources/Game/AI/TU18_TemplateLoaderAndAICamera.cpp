@@ -2,6 +2,7 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Core/Utils/StreamBase.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/AI/TemplateData.h"
@@ -52519,7 +52520,7 @@ void nullsub_430()
 // ----------------------------------------------------------------------------
 uint32_t * sub_A86270(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2068E68);
+  reinterpret_cast<StreamCFile *>(a1)->StreamCFile::~StreamCFile();
   return a1;
 }
 
@@ -52701,7 +52702,7 @@ void sub_A86410(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A86440(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2068E68);
+  reinterpret_cast<StreamCFile *>(a1)->StreamCFile::~StreamCFile();
   opDelete(a1);
 }
 

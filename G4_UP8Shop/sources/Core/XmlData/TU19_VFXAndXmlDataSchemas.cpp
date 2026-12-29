@@ -5,6 +5,7 @@
 #include "Game/Audio/SoundManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
 #include "Game/CoreStates/TweakerSystem.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Game/Online/DataManagerReflection.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
@@ -40183,9 +40184,8 @@ int sub_AFC620(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AFC670(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<GrapherFileResource *>(a1)->GrapherFileResource::~GrapherFileResource();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40194,9 +40194,8 @@ int sub_AFC670(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AFC6C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<FileDatabaseResourceEntry *>(a1)->FileDatabaseResourceEntry::~FileDatabaseResourceEntry();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40215,9 +40214,7 @@ void sub_AFC710(char *a1)
 // ----------------------------------------------------------------------------
 void sub_AFC770(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<GrapherFileResource *>(a1)->GrapherFileResource::~GrapherFileResource();
   opDelete(a1);
 }
 
@@ -40227,9 +40224,7 @@ void sub_AFC770(char *a1)
 // ----------------------------------------------------------------------------
 void sub_AFC7D0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A068);
-  sub_AAFDE0((int)(uintptr_t)(a1), 0);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<FileDatabaseResourceEntry *>(a1)->FileDatabaseResourceEntry::~FileDatabaseResourceEntry();
   opDelete(a1);
 }
 
