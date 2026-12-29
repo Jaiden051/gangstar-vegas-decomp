@@ -1,4 +1,8 @@
 #include "../../../sources/Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "jsoncpp/JsonLegacyDecls.h"
 // ============================================================================
 // Gangstar Vegas (G4_UP8Shop) - Cross-Platform Module: PlatformMisc.cpp
 // Portable implementation + Full IDA Pro Hex-Rays Decompilation (443 funcs)

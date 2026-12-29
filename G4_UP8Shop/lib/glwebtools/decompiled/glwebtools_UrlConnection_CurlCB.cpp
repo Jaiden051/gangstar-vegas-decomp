@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
 #include "glwebtools_UrlConnection_CurlCB.h"
 
 

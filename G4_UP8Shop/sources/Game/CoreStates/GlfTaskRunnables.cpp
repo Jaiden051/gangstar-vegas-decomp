@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
 
 #include <cstddef>

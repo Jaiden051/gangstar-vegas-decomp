@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_ReadWriteSpinLock.h"
 extern "C" void g4r_c7fd70(void);
 extern "C" void g4r_c7fdc0(void);

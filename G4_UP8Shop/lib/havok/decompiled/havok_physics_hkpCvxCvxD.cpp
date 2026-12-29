@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokCoreLegacyDecls.h"
 #include "havok_physics_hkpCvxCvxD.h"
 
 // recovered bodies (sources/Recovered)

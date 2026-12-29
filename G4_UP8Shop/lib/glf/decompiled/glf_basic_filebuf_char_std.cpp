@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_basic_filebuf_char_std.h"
 
 // ----------------------------------------------------------------------------

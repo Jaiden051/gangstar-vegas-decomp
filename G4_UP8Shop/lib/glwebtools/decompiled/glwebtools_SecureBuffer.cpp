@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
 #include "glwebtools_SecureBuffer.h"
 extern "C" void g4r_13e7f90(void);
 

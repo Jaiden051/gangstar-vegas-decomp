@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch_internal_1.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
 extern "C" void g4r_d8ae10(void);

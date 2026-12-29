@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchIoLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch_io_part02.h"
 #include "Game/Rendering/GlitchXmlReaders.h"
 extern "C" void g4r_ef5730(void);

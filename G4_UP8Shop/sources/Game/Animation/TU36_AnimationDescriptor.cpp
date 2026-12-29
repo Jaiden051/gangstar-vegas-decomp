@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "TU36_AnimationDescriptor.h"
 #include "Game/IO/FileStream.h"
 

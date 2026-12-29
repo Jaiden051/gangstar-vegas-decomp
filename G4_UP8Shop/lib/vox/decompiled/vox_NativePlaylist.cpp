@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_NativePlaylist.h"
 extern "C" void g4r_ff33d0(void);
 extern "C" void g4r_ff39f0(void);

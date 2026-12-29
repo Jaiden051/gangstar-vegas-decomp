@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
 #include "chatv2_Responses.h"
 
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DecoderNativeCursor.h"
 extern "C" void g4r_fea290(void);
 extern "C" void g4r_fea310(void);

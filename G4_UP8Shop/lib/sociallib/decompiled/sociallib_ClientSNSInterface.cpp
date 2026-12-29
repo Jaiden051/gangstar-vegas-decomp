@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "sociallib/SocialLibLegacyDecls.h"
 #include "sociallib_ClientSNSInterface.h"
 extern "C" void g4r_14092b0(void);
 extern "C" void g4r_140b0b0(void);

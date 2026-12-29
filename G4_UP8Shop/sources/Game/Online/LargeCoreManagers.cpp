@@ -1,6 +1,8 @@
 #include "Game/Online/LargeCoreManagers.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "jsoncpp/JsonLegacyDecls.h"
 
 #include <cstring>
 #include <new>

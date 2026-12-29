@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "Game/Character/Player.h"
 
 #include <cstring>

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_MiniBus.h"
 extern "C" void g4r_fdb070(void);
 extern "C" void g4r_fdb260(void);

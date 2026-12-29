@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_core.h"
 #include <android/log.h>
 extern "C" void g4r_c6c5b0(void);

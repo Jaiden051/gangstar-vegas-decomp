@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_Logger.h"
 extern "C" void g4r_c92040(void);
 extern "C" void g4r_c92210(void);

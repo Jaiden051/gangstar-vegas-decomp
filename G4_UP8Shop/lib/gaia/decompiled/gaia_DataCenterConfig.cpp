@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_DataCenterConfig.h"
 
 // ----------------------------------------------------------------------------

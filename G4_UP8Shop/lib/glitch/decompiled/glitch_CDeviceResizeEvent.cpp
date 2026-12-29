@@ -1,4 +1,5 @@
 #include "glitch_CDeviceResizeEvent.h"
+#include "GlitchCoreLegacyDecls.h"
 
 // ============================================================================
 // G4_UP8Shop/lib/glitch/decompiled/glitch_CDeviceResizeEvent.cpp

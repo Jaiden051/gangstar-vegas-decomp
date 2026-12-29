@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "glitch_thread.h"
 extern "C" void g4r_cd0be0(void);
 

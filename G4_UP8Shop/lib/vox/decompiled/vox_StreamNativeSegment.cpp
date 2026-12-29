@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_StreamNativeSegment.h"
 extern "C" void g4r_103cfd0(void);
 

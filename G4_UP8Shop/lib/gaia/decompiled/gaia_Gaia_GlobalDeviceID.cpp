@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_Gaia_GlobalDeviceID.h"
 extern "C" void g4r_1442cd0(void);
 

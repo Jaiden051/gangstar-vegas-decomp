@@ -1,5 +1,7 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "TU33_MenuControllerPart13.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"
 

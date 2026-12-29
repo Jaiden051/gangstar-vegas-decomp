@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "GlitchLegacyFwd.h"
 
 namespace glitch {
 namespace collada {

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DecoderMPC8.h"
 extern "C" void g4r_fdf920(void);
 

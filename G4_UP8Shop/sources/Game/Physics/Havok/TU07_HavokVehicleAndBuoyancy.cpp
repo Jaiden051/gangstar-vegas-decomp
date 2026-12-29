@@ -1,6 +1,8 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokGamePhysicsLegacyDecls.h"
+#include "havok/HavokVdbLegacyDecls.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsContextAndStateInfo.h"

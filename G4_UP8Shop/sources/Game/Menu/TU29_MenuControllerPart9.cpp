@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "Game/Online/OnlineClanAndVip.h"
 #include "TU29_MenuControllerPart9.h"
 

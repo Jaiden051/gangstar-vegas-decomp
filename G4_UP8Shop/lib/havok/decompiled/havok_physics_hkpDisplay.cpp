@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokVdbLegacyDecls.h"
 #include "havok_physics_hkpDisplay.h"
 
 // ----------------------------------------------------------------------------

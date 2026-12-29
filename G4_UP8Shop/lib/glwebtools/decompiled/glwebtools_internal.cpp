@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "sociallib/SocialLibLegacyDecls.h"
 #include "glwebtools_internal.h"
 extern "C" void g4r_13e2c00(void);
 extern "C" void g4r_13e83c0(void);

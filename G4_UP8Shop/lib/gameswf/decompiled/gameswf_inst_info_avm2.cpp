@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_inst_info_avm2.h"
 
 // ----------------------------------------------------------------------------

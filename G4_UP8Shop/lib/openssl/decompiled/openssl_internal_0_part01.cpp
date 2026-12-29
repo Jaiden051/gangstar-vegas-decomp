@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "openssl_internal_0_part01.h"
 extern "C" void g4r_195dc8f(void);
 extern "C" void g4r_197c1d0(void);

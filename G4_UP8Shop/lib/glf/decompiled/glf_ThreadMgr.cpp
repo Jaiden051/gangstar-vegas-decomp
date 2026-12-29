@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_ThreadMgr.h"
 #include <unistd.h>
 #include <errno.h>

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_Gaia_Hermes.h"
 extern "C" void g4r_1445850(void);
 

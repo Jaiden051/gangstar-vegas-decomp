@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_MovieDefinitionSub.h"
 extern "C" void g4r_109da00(void);
 

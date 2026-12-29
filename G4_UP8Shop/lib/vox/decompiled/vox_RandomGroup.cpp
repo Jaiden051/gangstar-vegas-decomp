@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_RandomGroup.h"
 extern "C" void g4r_ff1580(void);
 extern "C" void g4r_ff1690(void);

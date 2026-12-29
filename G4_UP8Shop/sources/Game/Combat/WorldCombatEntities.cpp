@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "Game/Combat/WorldCombatEntities.h"
 
 #include <cfloat>

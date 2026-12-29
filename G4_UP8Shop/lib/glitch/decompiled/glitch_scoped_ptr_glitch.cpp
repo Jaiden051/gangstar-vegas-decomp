@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "glitch_scoped_ptr_glitch.h"
 
 // ----------------------------------------------------------------------------

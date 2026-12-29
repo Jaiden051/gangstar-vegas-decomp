@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_PlayerContext.h"
 extern "C" void g4r_10663c0(void);
 

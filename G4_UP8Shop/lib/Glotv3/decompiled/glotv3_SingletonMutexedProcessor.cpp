@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
 #include "glotv3_SingletonMutexedProcessor.h"
 extern "C" void g4r_1350440(void);
 extern "C" void g4r_1350b90(void);

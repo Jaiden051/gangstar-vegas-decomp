@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "glitch_res.h"
 
 // recovered bodies (sources/Recovered)

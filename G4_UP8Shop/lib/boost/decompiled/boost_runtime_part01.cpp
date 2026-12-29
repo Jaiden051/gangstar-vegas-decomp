@@ -1,4 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchStreamingLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
+#include "boost/BoostSpCountedLegacyDecls.h"
 #include "boost_runtime_part01.h"
 extern "C" void g4r_1278980(void);
 extern "C" void g4r_1278b20(void);

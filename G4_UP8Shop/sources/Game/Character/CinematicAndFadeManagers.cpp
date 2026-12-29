@@ -1,6 +1,8 @@
 #include "Game/Character/CinematicAndFadeManagers.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "VoxLegacyDecls.h"
 
 #include <cstring>
 #include <new>

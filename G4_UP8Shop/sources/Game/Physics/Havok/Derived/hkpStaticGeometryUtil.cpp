@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokGamePhysicsLegacyDecls.h"
 
 // ----------------------------------------------------------------------------
 // Function: hkpStaticGeometryUtil::createCompressedMeshShape  (binary VA: 0x6c6f30)

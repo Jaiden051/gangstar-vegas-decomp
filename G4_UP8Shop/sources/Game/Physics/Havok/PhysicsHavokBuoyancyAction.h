@@ -1,5 +1,6 @@
 #pragma once
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokGamePhysicsLegacyDecls.h"
 
 namespace PhysicsHavokBuoyancyAction
 {

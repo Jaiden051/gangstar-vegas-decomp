@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DecoderRaw.h"
 extern "C" void g4r_fdead0(void);
 

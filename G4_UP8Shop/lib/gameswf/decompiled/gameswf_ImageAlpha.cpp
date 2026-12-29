@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_ImageAlpha.h"
 extern "C" void g4r_1173cd0(void);
 extern "C" void g4r_1173da0(void);

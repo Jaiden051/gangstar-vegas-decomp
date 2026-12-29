@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_BaseServiceManager.h"
 extern "C" void g4r_14ab470(void);
 extern "C" void g4r_14c3750(void);

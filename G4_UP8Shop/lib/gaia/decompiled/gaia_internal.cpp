@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_internal.h"
 
 // recovered bodies (sources/Recovered)

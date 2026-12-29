@@ -1,6 +1,7 @@
 #include "Game/CoreStates/Wave30MiscAndFunctors.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
 
 extern "C" {
 int32_t  g4r_649b70(int32_t g4p_arg0, int32_t g4p_arg4);

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokPhysicsLegacyDecls.h"
 #include "havok_collide.h"
 extern "C" void g4r_1593700(void);
 extern "C" void g4r_15bbae0(void);

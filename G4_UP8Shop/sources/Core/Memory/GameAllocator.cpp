@@ -1,4 +1,7 @@
 #include "Core/Memory/GameAllocator.h"
+#include "gaia/GaiaLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "sociallib/SocialLibLegacyDecls.h"
 #include <cstdlib>
 extern "C" void g4r_5243e0(void);
 extern "C" void g4r_5249b0(void);

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "jsoncpp/JsonLegacyDecls.h"
 #include "jsoncpp_all.h"
 extern "C" void g4r_119b2c0(void);
 extern "C" void g4r_119ebc0(void);

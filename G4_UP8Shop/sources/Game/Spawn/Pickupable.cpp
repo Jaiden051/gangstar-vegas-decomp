@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Online/ItemManager.h"

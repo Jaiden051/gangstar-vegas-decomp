@@ -5,6 +5,7 @@
 
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
 // Referencing Function: 0x1274100 .. 0x127487c (1916 bytes)
 // Symbol:               _ZN6chatv212Connectivity10HTTPClient6DoReadEv
 // Demangled:            chatv2::Connectivity::HTTPClient::DoRead(void)

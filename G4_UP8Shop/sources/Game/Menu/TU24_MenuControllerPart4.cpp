@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "TU24_MenuControllerPart4.h"
 

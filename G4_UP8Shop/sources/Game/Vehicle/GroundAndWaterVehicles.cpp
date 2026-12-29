@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
 
 #include <cstddef>

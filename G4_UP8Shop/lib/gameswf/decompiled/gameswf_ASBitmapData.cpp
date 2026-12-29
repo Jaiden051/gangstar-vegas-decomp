@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_ASBitmapData.h"
 extern "C" void g4r_115e2c0(void);
 

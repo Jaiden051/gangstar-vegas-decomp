@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_CrmManager.h"
 extern "C" void g4r_14e8070(void);
 extern "C" void g4r_14da6a0(void);

@@ -1,4 +1,7 @@
 #include "GrapherLegacyDecls.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "savemanager/SaveManagerLegacyDecls.h"
 #include "Game/CoreStates/Wave24GameManagers.h"
 #include "TU19_VFXAndXmlDataSchemas.h"
 #include "Game/AI/TemplateManagers.h"

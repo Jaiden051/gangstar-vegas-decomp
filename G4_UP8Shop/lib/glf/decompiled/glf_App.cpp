@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_App.h"
 extern "C" void g4r_c6c7c0(void);
 extern "C" void g4r_c6d110(void);

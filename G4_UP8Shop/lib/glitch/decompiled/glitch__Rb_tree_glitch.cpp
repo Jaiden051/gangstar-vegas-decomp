@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "glitch__Rb_tree_glitch.h"
 extern "C" void g4r_e6f1a0(void);
 

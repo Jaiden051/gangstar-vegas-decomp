@@ -5,6 +5,7 @@
 
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQPresetBank::loadBank  (binary VA: 0xfc8c50)

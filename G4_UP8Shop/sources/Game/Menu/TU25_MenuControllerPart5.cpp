@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "Game/Camera/FollowCamera.h"
 #include "TU25_MenuControllerPart5.h"
 

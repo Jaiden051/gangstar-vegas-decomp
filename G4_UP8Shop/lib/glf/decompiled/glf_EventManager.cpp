@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_EventManager.h"
 
 extern "C" uintptr_t g4_compat_map_int_typeinfo_index(void *map_ptr, const int *key_ptr);

@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokGamePhysicsLegacyDecls.h"
+#include "havok/HavokSerializeLegacyDecls.h"
 #include "openssl_internal_2.h"
 extern "C" void g4r_1a501d0(void);
 extern "C" void g4r_1a51b00(void);

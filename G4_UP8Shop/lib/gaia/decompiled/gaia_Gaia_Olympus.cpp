@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_Gaia_Olympus.h"
 extern "C" void g4r_1447fa0(void);
 

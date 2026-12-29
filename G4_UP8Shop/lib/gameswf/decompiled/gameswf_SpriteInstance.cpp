@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_SpriteInstance.h"
 extern "C" void g4r_10e6640(void);
 extern "C" void g4r_10e3610(void);

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "sociallib/SocialLibLegacyDecls.h"
 #include "sociallib_SNSUserData.h"
 
 // recovered bodies (sources/Recovered)

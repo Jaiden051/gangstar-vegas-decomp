@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
+#include "havok/HavokVdbLegacyDecls.h"
 #include "cxx_stl_runtime_part01.h"
 extern "C" void g4r_1907dc0(void);
 extern "C" void g4r_1907e40(void);

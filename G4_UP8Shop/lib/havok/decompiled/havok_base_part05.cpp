@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokSerializeLegacyDecls.h"
 #include "havok_base_part05.h"
 
 extern "C" void g4r_18a08e0(void);

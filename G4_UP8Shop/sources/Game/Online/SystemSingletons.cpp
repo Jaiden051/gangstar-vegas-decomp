@@ -1,6 +1,7 @@
 #include "Game/Online/SystemSingletons.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
 
 #include <cstdio>
 #include <cstring>

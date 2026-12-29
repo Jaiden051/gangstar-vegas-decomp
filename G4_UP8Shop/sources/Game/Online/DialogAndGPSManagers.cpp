@@ -1,6 +1,7 @@
 #include "Game/Online/DialogAndGPSManagers.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 
 #include <cstring>
 #include <new>

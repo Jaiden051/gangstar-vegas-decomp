@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "image_codecs_internal.h"
 extern "C" void g4r_f819c0(void);
 

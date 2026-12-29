@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_AppEventReceiver.h"
 
 // recovered bodies (sources/Recovered)

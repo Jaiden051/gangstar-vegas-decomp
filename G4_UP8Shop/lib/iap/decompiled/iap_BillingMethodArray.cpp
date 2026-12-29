@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "iap/IapLegacyDecls.h"
 #include "iap_BillingMethodArray.h"
 
 // ----------------------------------------------------------------------------

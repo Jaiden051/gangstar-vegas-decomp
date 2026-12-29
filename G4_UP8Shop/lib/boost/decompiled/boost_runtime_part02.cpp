@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
+#include "boost/BoostSpCountedLegacyDecls.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "boost_runtime_part02.h"
 extern "C" void g4r_13476c0(void);
 extern "C" void g4r_134fa60(void);

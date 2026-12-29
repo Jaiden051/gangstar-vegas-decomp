@@ -1,4 +1,5 @@
 #include "Core/Utils/StreamBase.h"
+#include "GlfLegacyDecls.h"
 
 #include "Core/XmlData/texture_bias.xml.hpp"
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
 #include "glotv3_AsyncHTTPClient.h"
 extern "C" void g4r_136a650(void);
 extern "C" void g4r_1369850(void);

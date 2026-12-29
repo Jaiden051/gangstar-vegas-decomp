@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_VoxNativeSubDecoder.h"
 extern "C" void g4r_ff4dd0(void);
 extern "C" void g4r_ff5760(void);

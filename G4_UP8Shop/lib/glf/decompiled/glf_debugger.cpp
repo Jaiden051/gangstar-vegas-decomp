@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_debugger.h"
 extern "C" void g4r_c8fe50(void);
 

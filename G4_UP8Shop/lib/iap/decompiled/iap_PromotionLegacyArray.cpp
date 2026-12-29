@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "iap/IapLegacyDecls.h"
 #include "iap_PromotionLegacyArray.h"
 extern "C" void g4r_15074c0(void);
 

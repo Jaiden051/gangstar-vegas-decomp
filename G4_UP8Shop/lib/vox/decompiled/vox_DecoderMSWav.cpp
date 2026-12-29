@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DecoderMSWav.h"
 extern "C" void g4r_fe5990(void);
 

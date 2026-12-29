@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_ASModel3D.h"
 
 

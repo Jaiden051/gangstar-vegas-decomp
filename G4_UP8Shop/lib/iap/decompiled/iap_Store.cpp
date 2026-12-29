@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "iap/IapLegacyDecls.h"
 #include "iap_Store.h"
 extern "C" void g4r_14f89e0(void);
 extern "C" void g4r_14f8ca0(void);

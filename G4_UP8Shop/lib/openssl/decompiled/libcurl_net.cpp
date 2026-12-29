@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "libcurl_net.h"
 extern "C" void g4r_1a4adf0(void);
 extern "C" void g4r_1a4bae0(void);

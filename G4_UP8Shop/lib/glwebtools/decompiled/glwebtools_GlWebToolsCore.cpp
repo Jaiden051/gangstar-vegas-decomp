@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
 #include "glwebtools_GlWebToolsCore.h"
 extern "C" void g4r_13da880(void);
 extern "C" void g4r_13da8d0(void);

@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
 #include "chatv2_internal.h"
 extern "C" void g4r_122f6c0(void);
 extern "C" void g4r_1265660(void);

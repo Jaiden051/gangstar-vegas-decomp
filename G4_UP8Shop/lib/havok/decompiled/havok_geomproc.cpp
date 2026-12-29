@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokPhysicsLegacyDecls.h"
 #include "havok_geomproc.h"
 extern "C" void g4r_1672600(void);
 extern "C" void g4r_1660820(void);

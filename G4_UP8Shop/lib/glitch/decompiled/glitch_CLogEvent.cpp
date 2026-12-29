@@ -1,4 +1,6 @@
 #include "glitch_CLogEvent.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
 
 // ============================================================================
 // G4_UP8Shop/lib/glitch/decompiled/glitch_CLogEvent.cpp

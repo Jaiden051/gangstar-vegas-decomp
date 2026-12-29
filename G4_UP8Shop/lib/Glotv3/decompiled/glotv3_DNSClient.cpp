@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
 #include "glotv3_DNSClient.h"
 extern "C" void g4r_1339a20(void);
 

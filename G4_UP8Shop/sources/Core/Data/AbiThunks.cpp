@@ -2,6 +2,9 @@
 // On armv7 a 64-bit arg must start in an even register, so callers passing
 // two 32-bit args (x86 layout) mismatch. These take split 32-bit args.
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "havok/HavokVehicleLegacyDecls.h"
 #include <string.h>
 
 template<class T> static inline T g4abi_join(uint32_t lo, uint32_t hi)

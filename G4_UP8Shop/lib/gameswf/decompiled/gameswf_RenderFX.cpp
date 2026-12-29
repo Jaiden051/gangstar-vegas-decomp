@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_RenderFX.h"
 extern "C" void g4r_1115800(void);
 extern "C" void g4r_11198a0(void);

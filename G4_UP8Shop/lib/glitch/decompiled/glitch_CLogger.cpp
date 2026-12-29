@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "glitch_CLogger.h"
 
 // ----------------------------------------------------------------------------

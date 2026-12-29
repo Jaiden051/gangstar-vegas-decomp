@@ -1,5 +1,6 @@
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "Core/Data/GlobalSymbols.h"
 
 #include <cstddef>

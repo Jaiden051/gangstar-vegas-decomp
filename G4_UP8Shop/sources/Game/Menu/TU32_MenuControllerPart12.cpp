@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "VoxLegacyDecls.h"
 #include "TU32_MenuControllerPart12.h"
 #include "Game/Entity/LevelObject.h"
 

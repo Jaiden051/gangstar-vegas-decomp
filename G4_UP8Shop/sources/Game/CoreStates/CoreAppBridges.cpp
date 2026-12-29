@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/CoreStates/CoreAppBridges.h"
 
 #include <cstddef>

@@ -2,6 +2,8 @@
 #include "Game/Online/SmallSingletons.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "TinyXmlLegacyDecls.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
 
 #include <new>
 

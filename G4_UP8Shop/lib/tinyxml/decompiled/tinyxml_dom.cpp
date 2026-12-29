@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "TinyXmlLegacyDecls.h"
 #include "tinyxml_dom.h"
 
 // ----------------------------------------------------------------------------

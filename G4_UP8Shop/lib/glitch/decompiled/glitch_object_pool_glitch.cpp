@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchIoLegacyDecls.h"
+#include "GlitchStreamingLegacyDecls.h"
 #include "glitch_object_pool_glitch.h"
 
 // ----------------------------------------------------------------------------

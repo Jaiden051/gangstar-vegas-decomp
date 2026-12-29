@@ -1,4 +1,5 @@
 #include "gameswf_CustomArraySorter.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 
 // ============================================================================
 // G4_UP8Shop/lib/gameswf/decompiled/gameswf_CustomArraySorter.cpp

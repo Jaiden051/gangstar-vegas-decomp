@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "jsoncpp/JsonLegacyDecls.h"
 #include "freetype_internal.h"
 extern "C" void g4r_11950e0(void);
 extern "C" void g4r_1195230(void);

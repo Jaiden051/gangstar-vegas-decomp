@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Entity/BaseObject.h"
 #include <new>

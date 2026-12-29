@@ -1,5 +1,6 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/Grapher/GrapherHelpers.h"
 #include "TU40_GrapherActorsBatch4_VehicleZone.h"
 

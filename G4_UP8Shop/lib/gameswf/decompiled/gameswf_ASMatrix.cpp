@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_ASMatrix.h"
 extern "C" void g4r_1131fd0(void);
 

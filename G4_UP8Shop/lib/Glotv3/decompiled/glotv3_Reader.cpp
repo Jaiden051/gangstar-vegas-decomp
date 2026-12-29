@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
 #include "glotv3_Reader.h"
 uint32_t *g4_sub_1914A20(uint32_t *a1, int a2, int a3, int a4);
 

@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "chatv2_Core.h"
 extern "C" void g4r_12339c0(void);
 extern "C" void g4r_1233bb0(void);

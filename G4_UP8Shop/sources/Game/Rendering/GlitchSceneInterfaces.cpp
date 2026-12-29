@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "Game/Rendering/GlitchSceneInterfaces.h"
 
 #include <cstddef>

@@ -1,5 +1,7 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "Game/Grapher/GrapherHelpers.h"
 #include "TU14_GrapherActorsBatch2.h"
 extern "C" void g4r_84dd50(void);

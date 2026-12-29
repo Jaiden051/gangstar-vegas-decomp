@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "iap/IapLegacyDecls.h"
 #include "iap_iABAndroidItemV1.h"
 extern "C" void g4r_1529fe0(void);
 

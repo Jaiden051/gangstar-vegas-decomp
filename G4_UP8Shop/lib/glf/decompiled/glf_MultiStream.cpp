@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
 #include "glf_MultiStream.h"
 extern "C" void g4r_c921a0(void);
 

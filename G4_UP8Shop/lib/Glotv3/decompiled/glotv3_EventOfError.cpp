@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
+#include "boost/BoostSpCountedLegacyDecls.h"
 #include "glotv3_EventOfError.h"
 
 // ----------------------------------------------------------------------------

@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_runtime.h"
 extern "C" void g4r_109f730(void);
 extern "C" void g4r_1173950(void);

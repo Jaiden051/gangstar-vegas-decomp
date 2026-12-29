@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "tinyxml_internal.h"
 extern "C" void g4r_10494c0(void);
 extern "C" void g4r_104b770(void);

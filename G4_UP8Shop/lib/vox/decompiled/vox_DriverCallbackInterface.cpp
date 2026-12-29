@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DriverCallbackInterface.h"
 extern "C" void g4r_fff8b0(void);
 extern "C" void g4r_1003340(void);

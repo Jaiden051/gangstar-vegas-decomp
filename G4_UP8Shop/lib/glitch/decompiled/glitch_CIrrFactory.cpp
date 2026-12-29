@@ -1,4 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchIoLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "glitch_CIrrFactory.h"
 
 // ----------------------------------------------------------------------------

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokPhysicsLegacyDecls.h"
 #include "havok_physics_hkpUserCon.h"
 extern "C" void g4r_1856680(void);
 

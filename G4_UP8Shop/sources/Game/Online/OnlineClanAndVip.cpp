@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "jsoncpp/JsonLegacyDecls.h"
 #include "Game/Online/OnlineClanAndVip.h"
 
 #include <cstddef>

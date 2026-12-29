@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "boost/BoostSpCountedLegacyDecls.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "chatv2_ChatLib.h"
 
 extern "C" void g4r_122ae70(void);

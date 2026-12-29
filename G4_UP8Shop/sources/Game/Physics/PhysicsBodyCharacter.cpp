@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokPhysicsLegacyDecls.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsStates.h"
 

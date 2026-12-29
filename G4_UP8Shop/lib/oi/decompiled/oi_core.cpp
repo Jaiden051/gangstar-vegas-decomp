@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "glwebtools/GlWebToolsLegacyDecls.h"
+#include "oi/OiLegacyDecls.h"
 #include "oi_core.h"
 extern "C" void g4r_153eda0(void);
 

@@ -1,4 +1,12 @@
 #include "../../../sources/Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "havok/HavokVdbLegacyDecls.h"
+#include "sociallib/SocialLibLegacyDecls.h"
 extern "C" void g4r_1967340(void);
 extern "C" void g4r_c6e810(void);
 // ============================================================================

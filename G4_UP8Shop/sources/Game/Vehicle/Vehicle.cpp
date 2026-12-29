@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "VoxLegacyDecls.h"
 #include "Game/Vehicle/Vehicle.h"
 
 #include <cstring>

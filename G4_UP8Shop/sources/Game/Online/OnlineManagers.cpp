@@ -1,6 +1,7 @@
 #include "Game/Online/OnlineManagers.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "iap/IapLegacyDecls.h"
 
 #include <new>
 

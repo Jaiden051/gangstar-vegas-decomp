@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_NativeSubDecoderPCMState.h"
 
 // ----------------------------------------------------------------------------

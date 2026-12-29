@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch___introsort_loop_glitch.h"
 
 // ----------------------------------------------------------------------------

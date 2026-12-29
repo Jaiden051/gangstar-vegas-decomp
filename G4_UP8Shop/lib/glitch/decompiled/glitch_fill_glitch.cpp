@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
 #include "glitch_fill_glitch.h"
 
 // ----------------------------------------------------------------------------

@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_Character.h"
 
 // recovered bodies (sources/Recovered)

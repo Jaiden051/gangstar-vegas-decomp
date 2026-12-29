@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
+#include "boost/BoostSpCountedLegacyDecls.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "chatv2_Requests.h"
 
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DriverAndroid.h"
 extern "C" void g4r_1055c40(void);
 

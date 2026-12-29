@@ -1,4 +1,5 @@
 #include "Core/Utils/StreamBase.h"
+#include "GlfLegacyDecls.h"
 
 #include "Core/XmlData/character_sfx.xml.hpp"
 

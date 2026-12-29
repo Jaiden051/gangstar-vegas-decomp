@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "VoxLegacyDecls.h"
 #include "Game/Character/NPC.h"
 
 #include <cstring>

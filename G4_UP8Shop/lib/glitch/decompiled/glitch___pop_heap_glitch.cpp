@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch___pop_heap_glitch.h"
 
 // ----------------------------------------------------------------------------

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "boost/BoostSpCountedLegacyDecls.h"
 #include "glotv3_TCPConnection.h"
 extern "C" void g4r_137cd70(void);
 extern "C" void g4r_137d220(void);

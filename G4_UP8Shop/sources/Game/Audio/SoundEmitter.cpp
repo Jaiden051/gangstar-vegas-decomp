@@ -1,6 +1,7 @@
 #include "Game/Audio/SoundEmitter.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 
 #include <cfloat>
 #include <cmath>

@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "VoxLegacyDecls.h"
 #include "Game/Entity/LevelObject.h"
 
 extern "C" {

@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
+#include "savemanager/SaveManagerLegacyDecls.h"
 #include "savemanager_core.h"
 extern "C" void g4r_1383a20(void);
 extern "C" void g4r_1387e40(void);

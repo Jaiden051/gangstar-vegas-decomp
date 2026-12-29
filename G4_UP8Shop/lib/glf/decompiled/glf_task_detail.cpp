@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "glf_task_detail.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
 

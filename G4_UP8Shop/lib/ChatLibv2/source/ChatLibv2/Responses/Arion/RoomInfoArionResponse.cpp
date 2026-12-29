@@ -5,6 +5,7 @@
 
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
 extern "C" void g4r_1257250(void);
 
 // [Deduplicated EA block removed; canonical definition kept in dedicated module]

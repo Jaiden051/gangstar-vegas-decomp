@@ -1,5 +1,7 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/Grapher/GrapherHelpers.h"
 #include "Game/HUD/DrivingArrow.h"
 #include "Game/HUD/EndCallButton.h"

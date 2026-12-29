@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
 #include "glotv3_TrackingManager.h"
 extern "C" void g4r_13288c0(void);
 extern "C" void g4r_13244c0(void);

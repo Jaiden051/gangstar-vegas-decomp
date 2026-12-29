@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"#include "havok_internal_0.h"
+#include "havok/HavokGamePhysicsLegacyDecls.h"
+#include "havok/HavokVdbLegacyDecls.h"
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_1545850(void);

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_SequentialGroup.h"
 extern "C" void g4r_ff2fb0(void);
 

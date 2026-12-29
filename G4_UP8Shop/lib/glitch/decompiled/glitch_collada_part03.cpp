@@ -1,4 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchColladaPsLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch_collada_part03.h"
 extern "C" void g4r_d4f510(void);
 extern "C" void g4r_d4fc50(void);

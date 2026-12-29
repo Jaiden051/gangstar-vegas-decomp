@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "TU30_MenuControllerPart10.h"
 #include "Game/CoreStates/GSInGameMenu.h"
 

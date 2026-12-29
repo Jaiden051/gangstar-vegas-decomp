@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchStreamingLegacyDecls.h"
 #include "glf_internal.h"
 
 

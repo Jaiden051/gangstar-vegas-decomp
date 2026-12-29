@@ -1,6 +1,7 @@
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SystemSingletons.h"

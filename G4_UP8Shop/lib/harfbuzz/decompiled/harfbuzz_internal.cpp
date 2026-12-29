@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "ChatLibv2/ChatV2LegacyDecls.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
 #include "harfbuzz_internal.h"
 extern "C" void g4r_1310260(void);
 extern "C" void g4r_1310720(void);

@@ -1,6 +1,7 @@
 #pragma once
 // Wave 24A evicted Game Core Manager decls (non-PCH).
 #include "Game/CoreStates/Wave24GameManagers.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 
 namespace g4_std {
   namespace map_gameswf_String_MenuModel_05b907 {

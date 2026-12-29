@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "TinyXmlLegacyDecls.h"
+#include "VoxLegacyDecls.h"
 #include "vox_engine.h"
 
 

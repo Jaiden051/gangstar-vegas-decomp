@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_ASDate.h"
 extern "C" void g4r_1129f80(void);
 extern "C" void g4r_112a420(void);

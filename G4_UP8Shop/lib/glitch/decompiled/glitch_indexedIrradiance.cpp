@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "glitch_indexedIrradiance.h"
 extern "C" void g4r_d9fc00(void);
 

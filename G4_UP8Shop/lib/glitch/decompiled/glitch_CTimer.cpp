@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
 #include "glitch_CTimer.h"
 extern "C" void g4r_cef480(void);
 extern "C" void g4r_cef4a0(void);

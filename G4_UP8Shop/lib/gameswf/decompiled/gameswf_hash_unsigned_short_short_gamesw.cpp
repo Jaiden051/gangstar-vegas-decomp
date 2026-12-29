@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_hash_unsigned_short_short_gamesw.h"
 
 // ----------------------------------------------------------------------------

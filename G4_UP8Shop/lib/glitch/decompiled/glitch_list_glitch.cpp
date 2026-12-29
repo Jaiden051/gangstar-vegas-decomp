@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
 #include "glitch_list_glitch.h"
 extern "C" void g4r_d82930(void);
 

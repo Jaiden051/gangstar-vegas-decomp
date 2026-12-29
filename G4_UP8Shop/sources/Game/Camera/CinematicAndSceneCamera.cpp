@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"

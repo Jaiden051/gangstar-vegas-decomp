@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_StreamMemoryBuffer.h"
 extern "C" void g4r_103c230(void);
 extern "C" void g4r_103ca30(void);

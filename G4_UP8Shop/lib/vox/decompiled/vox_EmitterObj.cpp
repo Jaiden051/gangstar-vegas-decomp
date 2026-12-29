@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_EmitterObj.h"
 extern "C" void g4r_1031bb0(void);
 

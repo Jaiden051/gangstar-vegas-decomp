@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_ASNetStream.h"
 extern "C" void g4r_113a2b0(void);
 

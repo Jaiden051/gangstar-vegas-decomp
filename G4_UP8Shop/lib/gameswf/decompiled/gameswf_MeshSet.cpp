@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_MeshSet.h"
 extern "C" void g4r_10dbde0(void);
 

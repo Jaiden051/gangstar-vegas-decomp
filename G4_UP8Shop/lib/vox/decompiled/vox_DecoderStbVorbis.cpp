@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_DecoderStbVorbis.h"
 extern "C" void g4r_fe9390(void);
 

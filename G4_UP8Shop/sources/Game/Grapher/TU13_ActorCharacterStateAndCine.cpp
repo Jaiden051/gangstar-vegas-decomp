@@ -1,5 +1,8 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "Game/Grapher/GrapherHelpers.h"
 #include "TU13_ActorCharacterStateAndCine.h"
 extern "C" void g4r_838fd0(void);

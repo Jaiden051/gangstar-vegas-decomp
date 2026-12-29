@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "iap/IapLegacyDecls.h"
 #include "iap_android_billing.h"
 extern "C" void g4r_152d520(void);
 

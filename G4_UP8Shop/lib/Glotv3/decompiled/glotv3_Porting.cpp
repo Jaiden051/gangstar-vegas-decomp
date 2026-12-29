@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3LegacyDecls.h"
 #include "glotv3_Porting.h"
 extern "C" void g4r_131cc80(void);
 extern "C" void g4r_131cd20(void);

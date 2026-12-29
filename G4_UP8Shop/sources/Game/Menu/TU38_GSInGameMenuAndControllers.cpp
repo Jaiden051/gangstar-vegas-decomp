@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "TU38_GSInGameMenuAndControllers.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"
 

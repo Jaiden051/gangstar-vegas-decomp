@@ -1,5 +1,8 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/CoreStates/CoreAppBridges.h"
 #include "Game/HUD/HudElement.h"
 #include "Game/HUD/VirtualButton.h"

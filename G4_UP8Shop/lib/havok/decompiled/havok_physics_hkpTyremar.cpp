@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokVehicleLegacyDecls.h"
 #include "havok_physics_hkpTyremar.h"
 
 // recovered bodies (sources/Recovered)

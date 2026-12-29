@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch_internal_2.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
 #include "Game/Rendering/GlitchZeroPchCore.h"

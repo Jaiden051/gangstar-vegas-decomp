@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "TU23_MenuControllerPart3.h"
 extern "C" void g4r_be18b0(void);
 extern "C" void g4r_be29e0(void);

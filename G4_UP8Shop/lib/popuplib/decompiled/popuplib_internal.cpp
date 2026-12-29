@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "oi/OiLegacyDecls.h"
 #include "popuplib_internal.h"
 
 // ----------------------------------------------------------------------------

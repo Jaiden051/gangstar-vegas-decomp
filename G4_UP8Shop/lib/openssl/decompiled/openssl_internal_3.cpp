@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "boost/BoostAsioCoreLegacyDecls.h"
+#include "havok/HavokPhysicsLegacyDecls.h"
 #include "openssl_internal_3.h"
 extern "C" void g4r_1b10b10(void);
 extern "C" void g4r_1b10c00(void);

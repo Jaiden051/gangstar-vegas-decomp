@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchIoLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "glitch_internal_3.h"
 #include "Game/Rendering/GlitchZeroPchCore.h"
 #include <algorithm>

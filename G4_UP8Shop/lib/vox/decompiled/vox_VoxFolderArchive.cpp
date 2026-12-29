@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_VoxFolderArchive.h"
 extern "C" void g4r_100db10(void);
 

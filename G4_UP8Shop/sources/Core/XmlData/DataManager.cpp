@@ -1,4 +1,7 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "jsoncpp/JsonLegacyDecls.h"
 #include "Core/XmlData/DataManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
 #include "Game/CoreStates/TweakerSystem.h"

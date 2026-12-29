@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
+#include "iap/IapLegacyDecls.h"
 #include "iap_internal.h"
 extern "C" void g4r_14c9680(void);
 extern "C" void g4r_14db360(void);

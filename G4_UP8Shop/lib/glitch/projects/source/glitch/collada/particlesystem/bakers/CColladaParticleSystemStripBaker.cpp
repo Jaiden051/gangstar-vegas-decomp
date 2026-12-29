@@ -5,6 +5,7 @@
 
 // ============================================================================
 #include "Core/Utils/DecompTypes.h"
+#include "GlitchColladaPsLegacyDecls.h"
 
 // ----------------------------------------------------------------------------
 // Function: glitch::collada::ps::CParticleSystemStripBaker::bake  (binary VA: 0xd141f0)

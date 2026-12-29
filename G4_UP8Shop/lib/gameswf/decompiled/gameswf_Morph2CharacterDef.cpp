@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "gameswf_Morph2CharacterDef.h"
 
 // recovered bodies (sources/Recovered)

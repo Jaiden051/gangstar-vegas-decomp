@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "gaia/GaiaLegacyDecls.h"
 #include "gaia_IStorageWrapper.h"
 extern "C" void g4r_14e5e90(void);
 

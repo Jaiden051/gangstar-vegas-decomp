@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "havok/HavokVdbLegacyDecls.h"
 #include "havok_base_part06.h"
 extern "C" void g4r_18baa20(void);
 extern "C" void g4r_18b3ec0(void);

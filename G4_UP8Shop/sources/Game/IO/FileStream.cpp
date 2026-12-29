@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchIoLegacyDecls.h"
 #include "Game/IO/FileStream.h"
 
 #include <cstdio>

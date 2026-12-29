@@ -1174,13 +1174,6 @@ inline char *g4_strcpy_raw(T dst, const char *src) {
     volatile uintptr_t p = (uintptr_t)dst;
     return strcpy((char *)p, src);
 }
-namespace hkcdPlanarGeometryPrimitives {
-    template <unsigned long long N0> struct Collection {
-        uint8_t opaque[256];
-        static uintptr_t Members;
-    };
-    template <unsigned long long N0> uintptr_t Collection<N0>::Members = 0;
-}
 
 template <typename T>
 inline int atomSizeRoundUp(T x) { return (static_cast<int>(x) + 15) & ~15; }

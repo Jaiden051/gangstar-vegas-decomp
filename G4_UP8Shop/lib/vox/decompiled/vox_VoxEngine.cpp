@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_VoxEngine.h"
 extern "C" void g4r_fd3da0(void);
 extern "C" void g4r_fd4050(void);
