@@ -341,8 +341,7 @@ void ActorGameConditionLanded::Destroy_eac3f560(grapher::ActorBase::Self *a1)
 // ----------------------------------------------------------------------------
 void ActorGameConditionIsIdle::Destroy_eac3f590(grapher::ActorBase::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206C488);
-  ActorGameBase::Destroy(a1);
+  reinterpret_cast<ActorGameConditionIsIdle *>(a1)->ActorGameConditionIsIdle::~ActorGameConditionIsIdle();
 }
 
 // ----------------------------------------------------------------------------

@@ -4,6 +4,7 @@
 #include "Game/Grapher/ActorGameBase.h"
 #include "Game/Grapher/GameCharacterCombatActors.h"
 #include "Game/Grapher/GameVehicleAndNavActors.h"
+#include "Game/Grapher/GameConditionAndEventActors.h"
 namespace ActorAddFloat {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorAddFloat
@@ -88,57 +89,6 @@ namespace ActorGameCinematicStart {
 namespace ActorGameCinematicStop {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameCinematicStop
-namespace ActorGameConditionAnimEnded {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionAnimEnded
-namespace ActorGameConditionHasVehicle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionHasVehicle
-namespace ActorGameConditionInRange {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionInRange
-namespace ActorGameConditionIsAlive {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionIsAlive
-namespace ActorGameConditionIsAttacked {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionIsAttacked
-namespace ActorGameConditionIsIdle {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionIsIdle
-namespace ActorGameConditionLanded {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionLanded
-namespace ActorGameConditionStolen {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionStolen
-namespace ActorGameConditionWantedLevel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionWantedLevel
-namespace ActorGameConditionWithin {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameConditionWithin
-namespace ActorGameEventLockLootDrop {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventLockLootDrop
-namespace ActorGameEventOnKill {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventOnKill
-namespace ActorGameEventOnPickUp {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventOnPickUp
-namespace ActorGameEventsHudOnTouch {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameEventsHudOnTouch
-namespace ActorGameGangBattlesApplyProfile {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameGangBattlesApplyProfile
-namespace ActorGameGangBattlesResetMemberList {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameGangBattlesResetMemberList
-namespace ActorGameGangBattlesRetrieveMember {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameGangBattlesRetrieveMember
 namespace ActorGameHUD {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameHUD
@@ -298,15 +248,6 @@ namespace ActorGamePlayerSetThrowable {
 namespace ActorGamePlayerTeleportToEstate {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameScriptExec {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameScriptExec
-namespace ActorGameScriptLODFilter {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameScriptLODFilter
-namespace ActorGameSetActionZone {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameSetActionZone
 namespace ActorGameSkillsMenu {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameSkillsMenu
@@ -325,9 +266,6 @@ namespace ActorGameSoundOneLiners {
 namespace ActorGameStartModule {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameStartModule
-namespace ActorGameStatCounters {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameStatCounters
 namespace ActorGameTimer {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameTimer
@@ -473,40 +411,6 @@ namespace ActorGameCinematicStart {
 } // namespace ActorGameCinematicStart
 namespace ActorGameCinematicStop {
 } // namespace ActorGameCinematicStop
-namespace ActorGameConditionAnimEnded {
-} // namespace ActorGameConditionAnimEnded
-namespace ActorGameConditionHasVehicle {
-} // namespace ActorGameConditionHasVehicle
-namespace ActorGameConditionInRange {
-} // namespace ActorGameConditionInRange
-namespace ActorGameConditionIsAlive {
-} // namespace ActorGameConditionIsAlive
-namespace ActorGameConditionIsAttacked {
-} // namespace ActorGameConditionIsAttacked
-namespace ActorGameConditionIsIdle {
-} // namespace ActorGameConditionIsIdle
-namespace ActorGameConditionLanded {
-} // namespace ActorGameConditionLanded
-namespace ActorGameConditionStolen {
-} // namespace ActorGameConditionStolen
-namespace ActorGameConditionWantedLevel {
-} // namespace ActorGameConditionWantedLevel
-namespace ActorGameConditionWithin {
-} // namespace ActorGameConditionWithin
-namespace ActorGameEventLockLootDrop {
-} // namespace ActorGameEventLockLootDrop
-namespace ActorGameEventOnKill {
-} // namespace ActorGameEventOnKill
-namespace ActorGameEventOnPickUp {
-} // namespace ActorGameEventOnPickUp
-namespace ActorGameEventsHudOnTouch {
-} // namespace ActorGameEventsHudOnTouch
-namespace ActorGameGangBattlesApplyProfile {
-} // namespace ActorGameGangBattlesApplyProfile
-namespace ActorGameGangBattlesResetMemberList {
-} // namespace ActorGameGangBattlesResetMemberList
-namespace ActorGameGangBattlesRetrieveMember {
-} // namespace ActorGameGangBattlesRetrieveMember
 namespace ActorGameHUD {
 } // namespace ActorGameHUD
 namespace ActorGameHUDControls {
@@ -649,18 +553,6 @@ namespace ActorGamePlayerSetThrowable {
 namespace ActorGamePlayerTeleportToEstate {
   grapher::ActorBase::Self * CreateInstance_eabceca0(unsigned int a1, int a2, int a3);
 } // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameScriptExec {
-  int Destroy_ea81ecd0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcd620(int a1, int a2, int a3);
-} // namespace ActorGameScriptExec
-namespace ActorGameScriptLODFilter {
-  int CreateInstance_eabca380(int a1, int a2, int a3);
-  void Destroy_eac3f4d0(grapher::ActorBase::Self *a1);
-} // namespace ActorGameScriptLODFilter
-namespace ActorGameSetActionZone {
-  int Destroy_ea838b90(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabc8b20(int a1, int a2, int a3);
-} // namespace ActorGameSetActionZone
 namespace ActorGameSkillsMenu {
   grapher::ActorBase::Self * CreateInstance_eabce7f0(unsigned int a1, int a2, int a3);
 } // namespace ActorGameSkillsMenu
@@ -684,10 +576,6 @@ namespace ActorGameStartModule {
   int CreateInstance_eabcb910(int a1, int a2, int a3);
   void Destroy_eac2b140(grapher::ActorBase::Self *a1);
 } // namespace ActorGameStartModule
-namespace ActorGameStatCounters {
-  int Destroy_ea81ebe0(grapher::ActorBase::Self *a1);
-  int CreateInstance_eabcdad0(int a1, int a2, int a3);
-} // namespace ActorGameStatCounters
 namespace ActorGameTimer {
   int CreateInstance_eabcb280(int a1, int a2, int a3);
   void Destroy_eac3f200(grapher::ActorBase::Self *a1);
@@ -901,91 +789,6 @@ namespace ActorGameCinematicStop {
   int CreateInstance(int a1, int a2, int a3);
   int Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameCinematicStop
-namespace ActorGameConditionAnimEnded {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-} // namespace ActorGameConditionAnimEnded
-namespace ActorGameConditionHasVehicle {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionHasVehicle
-namespace ActorGameConditionInRange {
-  int (**ActorGameConditionInRange(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionInRange
-namespace ActorGameConditionIsAlive {
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(int a1);
-} // namespace ActorGameConditionIsAlive
-namespace ActorGameConditionIsAttacked {
-  int (**ActorGameConditionIsAttacked(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionIsAttacked
-namespace ActorGameConditionIsIdle {
-  int (**ActorGameConditionIsIdle(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionIsIdle
-namespace ActorGameConditionLanded {
-  int (**ActorGameConditionLanded(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionLanded
-namespace ActorGameConditionStolen {
-  int (**ActorGameConditionStolen(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionStolen
-namespace ActorGameConditionWantedLevel {
-  int (**ActorGameConditionWantedLevel(int a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameConditionWantedLevel
-namespace ActorGameConditionWithin {
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy(uint32_t *a1);
-} // namespace ActorGameConditionWithin
-namespace ActorGameEventLockLootDrop {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  uint32_t * Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameEventLockLootDrop
-namespace ActorGameEventOnKill {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameEventOnKill
-namespace ActorGameEventOnPickUp {
-  void Destroy(grapher::ActorBase::Self *a1);
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(grapher::ActorBase::Self *a1, unsigned int a2);
-} // namespace ActorGameEventOnPickUp
-namespace ActorGameEventsHudOnTouch {
-  int CreateInstance(int a1, int a2, int a3);
-  int Construct(int a1, unsigned int a2);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameEventsHudOnTouch
-namespace ActorGameGangBattlesApplyProfile {
-  int (**ActorGameGangBattlesApplyProfile(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameGangBattlesApplyProfile
-namespace ActorGameGangBattlesResetMemberList {
-  int (**ActorGameGangBattlesResetMemberList(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameGangBattlesResetMemberList
-namespace ActorGameGangBattlesRetrieveMember {
-  int (**ActorGameGangBattlesRetrieveMember(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameGangBattlesRetrieveMember
 namespace ActorGameHUD {
   int (**ActorGameHUD(grapher::ActorBase::Self *a1, unsigned int a2))(int);
   int CreateInstance(int a1, int a2, int a3);
@@ -1240,21 +1043,6 @@ namespace ActorGamePlayerSetThrowable {
 namespace ActorGamePlayerTeleportToEstate {
   grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
 } // namespace ActorGamePlayerTeleportToEstate
-namespace ActorGameScriptExec {
-  int (**ActorGameScriptExec(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameScriptExec
-namespace ActorGameScriptLODFilter {
-  int (**ActorGameScriptLODFilter(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameScriptLODFilter
-namespace ActorGameSetActionZone {
-  int (**ActorGameSetActionZone(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameSetActionZone
 namespace ActorGameSkillsMenu {
   grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
 } // namespace ActorGameSkillsMenu
@@ -1283,11 +1071,6 @@ namespace ActorGameStartModule {
   int CreateInstance(int a1, int a2, int a3);
   void Destroy(grapher::ActorBase::Self *a1);
 } // namespace ActorGameStartModule
-namespace ActorGameStatCounters {
-  int (**ActorGameStatCounters(grapher::ActorBase::Self *a1, unsigned int a2))(int);
-  int CreateInstance(int a1, int a2, int a3);
-  int Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameStatCounters
 namespace ActorGameTimer {
   int CreateInstance(int a1, int a2, int a3);
   int Construct(int a1, unsigned int a2);
@@ -1433,82 +1216,6 @@ namespace ActorGameCinematicStart {
 namespace ActorGameCinematicStop {
   int Destroy_ea8389b0(grapher::ActorBase::Self *a1);
   int CreateInstance_eabc9570(int a1, int a2, int a3);
-}
-namespace ActorGameConditionAnimEnded {
-  int CreateInstance_eabc9660(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac50c10(int a1, unsigned int a2);
-}
-namespace ActorGameConditionHasVehicle {
-  int CreateInstance_eabc9750(int a1, int a2, int a3);
-  void Destroy_eac3f5f0(grapher::ActorBase::Self *a1);
-  int Construct_eac4fe50(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameConditionInRange {
-  int CreateInstance_eabc9840(int a1, int a2, int a3);
-  void Destroy_eac50af0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionIsAlive {
-  int CreateInstance_eabc9930(int a1, int a2, int a3);
-  uint32_t * Construct_eac4ebf0(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy_eac57320(int a1);
-}
-namespace ActorGameConditionIsAttacked {
-  int CreateInstance_eabc9a20(int a1, int a2, int a3);
-  void Destroy_eac3f5c0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionIsIdle {
-  int CreateInstance_eabc9b10(int a1, int a2, int a3);
-  void Destroy_eac3f590(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionLanded {
-  int CreateInstance_eabc9c00(int a1, int a2, int a3);
-  void Destroy_eac3f560(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionStolen {
-  int CreateInstance_eabc9cf0(int a1, int a2, int a3);
-  void Destroy_eac50450(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionWantedLevel {
-  int CreateInstance_eabc9de0(int a1, int a2, int a3);
-  void Destroy_eac3f530(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameConditionWithin {
-  int CreateInstance_eabc9ed0(int a1, int a2, int a3);
-  uint32_t * Construct_eac4f480(grapher::ActorBase::Self *a1, unsigned int a2);
-  void Destroy_eac57430(uint32_t *a1);
-}
-namespace ActorGameEventLockLootDrop {
-  int CreateInstance_eabc9fc0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  uint32_t * Construct_eac4f580(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameEventOnKill {
-  int CreateInstance_eabca0b0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac4fde0(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameEventOnPickUp {
-  int CreateInstance_eabca1a0(int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-  int Construct_eac4fd70(grapher::ActorBase::Self *a1, unsigned int a2);
-}
-namespace ActorGameEventsHudOnTouch {
-  int CreateInstance_eabca290(int a1, int a2, int a3);
-  void Destroy_eac3f500(grapher::ActorBase::Self *a1);
-  int Construct_eac4fd10(int a1, unsigned int a2);
-}
-namespace ActorGameGangBattlesApplyProfile {
-  int CreateInstance_eabca470(int a1, int a2, int a3);
-  void Destroy_eac3f4a0(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameGangBattlesResetMemberList {
-  int CreateInstance_eabca560(int a1, int a2, int a3);
-  void Destroy_eac3f470(grapher::ActorBase::Self *a1);
-}
-namespace ActorGameGangBattlesRetrieveMember {
-  int CreateInstance_eabca650(int a1, int a2, int a3);
-  void Destroy_eac3f440(grapher::ActorBase::Self *a1);
 }
 namespace ActorGameHUD {
   int CreateInstance_eabca740(int a1, int a2, int a3);
@@ -1732,24 +1439,6 @@ namespace ActorGameCinematicStart {
 namespace ActorGameCinematicStop {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameCinematicStop(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCinematicStop::ActorGameCinematicStop(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameConditionIsIdle {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameConditionIsIdle(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsIdle::ActorGameConditionIsIdle(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameConditionIsAttacked {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameConditionIsAttacked(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsAttacked::ActorGameConditionIsAttacked(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameConditionLanded {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameConditionLanded(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionLanded::ActorGameConditionLanded(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameGangBattlesApplyProfile {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameGangBattlesApplyProfile(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesApplyProfile::ActorGameGangBattlesApplyProfile(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameGangBattlesResetMemberList {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameGangBattlesResetMemberList(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesResetMemberList::ActorGameGangBattlesResetMemberList(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameGangBattlesRetrieveMember {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameGangBattlesRetrieveMember(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesRetrieveMember::ActorGameGangBattlesRetrieveMember(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGameHUD {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameHUD(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameHUD::ActorGameHUD(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
@@ -1867,12 +1556,6 @@ namespace ActorGamePlayerGiveRespect {
 namespace ActorGamePlayerSetThrowable {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGamePlayerSetThrowable(A1 a1, A2 a2) -> int (**)( int ) { return ActorGamePlayerSetThrowable::ActorGamePlayerSetThrowable(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameScriptLODFilter {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameScriptLODFilter(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptLODFilter::ActorGameScriptLODFilter(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameSetActionZone {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSetActionZone(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSetActionZone::ActorGameSetActionZone(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
 namespace ActorGameSoundAmbience {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundAmbience(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundAmbience::ActorGameSoundAmbience(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
@@ -1884,12 +1567,6 @@ namespace ActorGameSoundMusic {
 }
 namespace ActorGameSoundOneLiners {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameSoundOneLiners(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSoundOneLiners::ActorGameSoundOneLiners(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameStatCounters {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStatCounters(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStatCounters::ActorGameStatCounters(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameScriptExec {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameScriptExec(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptExec::ActorGameScriptExec(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace ActorGameStartModule {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameStartModule(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStartModule::ActorGameStartModule(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
@@ -1918,23 +1595,8 @@ namespace ActorGameWorldTimeFormat {
 namespace ActorGameWorldTimeScale {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline auto ActorGameWorldTimeScale(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameWorldTimeScale::ActorGameWorldTimeScale(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameConditionStolen {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance_eabc9cf0(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance_eabc9cf0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy_eac3f530(A1 a1) { ActorGameConditionWantedLevel::Destroy_eac3f530(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace ActorTrigger {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline grapher::ActorTrigger::Self * CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorTrigger::CreateInstance(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameEventLockLootDrop {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventLockLootDrop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameEventOnKill {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventOnKill::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameEventOnPickUp {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventOnPickUp::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
 namespace ActorGameCinematicDialog {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicDialog::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
@@ -1966,61 +1628,6 @@ namespace ActorGameCinematicStart {
 }
 namespace ActorGameCinematicStop {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameCinematicStop::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionAnimEnded {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameConditionAnimEnded::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionAnimEnded::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionHasVehicle {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameConditionHasVehicle::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionHasVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionInRange {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionInRange::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionIsAlive {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameConditionIsAlive::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionIsAlive::Destroy(g4_arg_cast<int>(a1)); }
-}
-namespace ActorGameConditionIsAttacked {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionIsAttacked::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionIsIdle {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionIsIdle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionLanded {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionLanded::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionStolen {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionStolen::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionWantedLevel {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameConditionWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameConditionWithin {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameConditionWithin::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventLockLootDrop {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameEventLockLootDrop::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventOnKill {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameEventOnKill::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventOnPickUp {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameEventOnPickUp::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-}
-namespace ActorGameEventsHudOnTouch {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameEventsHudOnTouch::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameEventsHudOnTouch::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameGangBattlesApplyProfile {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameGangBattlesApplyProfile::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameGangBattlesResetMemberList {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameGangBattlesResetMemberList::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameGangBattlesRetrieveMember {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameGangBattlesRetrieveMember::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
 namespace ActorGameHUD {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameHUD::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
@@ -2170,15 +1777,6 @@ namespace ActorGamePlayerGiveRespect {
 namespace ActorGamePlayerSetThrowable {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGamePlayerSetThrowable::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
-namespace ActorGameScriptExec {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameScriptExec::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameScriptLODFilter {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameScriptLODFilter::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameSetActionZone {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSetActionZone::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
 namespace ActorGameSoundAmbience {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameSoundAmbience::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
@@ -2193,9 +1791,6 @@ namespace ActorGameSoundOneLiners {
 }
 namespace ActorGameStartModule {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { ActorGameStartModule::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-}
-namespace ActorGameStatCounters {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int Destroy(A1 a1) { return ActorGameStatCounters::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 }
 namespace ActorGameTimer {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return ActorGameTimer::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
@@ -2228,15 +1823,6 @@ namespace ActorSwitchRandom {
 namespace ActorGameCinematicPlay {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameCinematicPlay::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace ActorGameConditionInRange {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionInRange::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionStolen {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionWantedLevel {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionWantedLevel::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace ActorGameHudSetWarning {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetWarning::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
@@ -2255,20 +1841,11 @@ namespace ActorGameObjectList {
 namespace ActorGameObjectMoveTo {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int Construct_eac387d0(A1 a1, A2 a2) { return ActorGameObjectMoveTo::Construct_eac387d0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
-namespace ActorGameConditionIsAlive {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionIsAlive::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionHasVehicle {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionHasVehicle::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
 namespace ActorGameHudSetObjective {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetObjective::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace ActorGameCinematicFadeOut {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameCinematicFadeOut::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorGameConditionLanded {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionLanded::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace ActorGameObjectReplacement {
   template <typename A1, typename A2> inline int CreateInstance_eabcc540(A1 a1, A2 a2) { return ActorGameObjectReplacement::CreateInstance_eabcc540(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }

@@ -1805,7 +1805,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v345);
   if ( a2 != 0 )
   {
-    ActorGameSetActionZone::ActorGameSetActionZone(v468, -1);
+    ActorGameSetActionZone::Construct(v468, -1);
     ActorGameSetActionZone::Destroy(v468);
   }
   v104 = grapher::ActorManager::GetInstance();
@@ -1959,7 +1959,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v359);
   if ( a2 != 0 )
   {
-    ActorGameConditionInRange::ActorGameConditionInRange((int)(uintptr_t)(v468), -1);
+    ActorGameConditionInRange::Construct((int)(uintptr_t)(v468), -1);
     ActorGameConditionInRange::Destroy(v468);
   }
   v118 = grapher::ActorManager::GetInstance();
@@ -1981,7 +1981,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v361);
   if ( a2 != 0 )
   {
-    ActorGameConditionIsAttacked::ActorGameConditionIsAttacked(v468, -1);
+    ActorGameConditionIsAttacked::Construct(v468, -1);
     ActorGameConditionIsAttacked::Destroy(v468);
   }
   v120 = grapher::ActorManager::GetInstance();
@@ -1992,7 +1992,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v362);
   if ( a2 != 0 )
   {
-    ActorGameConditionIsIdle::ActorGameConditionIsIdle(v468, -1);
+    ActorGameConditionIsIdle::Construct(v468, -1);
     ActorGameConditionIsIdle::Destroy(v468);
   }
   v121 = grapher::ActorManager::GetInstance();
@@ -2003,7 +2003,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v363);
   if ( a2 != 0 )
   {
-    ActorGameConditionLanded::ActorGameConditionLanded(v468, -1);
+    ActorGameConditionLanded::Construct(v468, -1);
     ActorGameConditionLanded::Destroy(v468);
   }
   v122 = grapher::ActorManager::GetInstance();
@@ -2014,7 +2014,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v364);
   if ( a2 != 0 )
   {
-    ActorGameConditionStolen::ActorGameConditionStolen((int)(uintptr_t)(v468), -1);
+    ActorGameConditionStolen::Construct((int)(uintptr_t)(v468), -1);
     ActorGameConditionStolen::Destroy(v468);
   }
   v123 = grapher::ActorManager::GetInstance();
@@ -2025,7 +2025,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v365);
   if ( a2 != 0 )
   {
-    ActorGameConditionWantedLevel::ActorGameConditionWantedLevel((int)(uintptr_t)(v468), -1);
+    ActorGameConditionWantedLevel::Construct((int)(uintptr_t)(v468), -1);
     ActorGameConditionWantedLevel::Destroy(v468);
   }
   v124 = grapher::ActorManager::GetInstance();
@@ -2091,7 +2091,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v371);
   if ( a2 != 0 )
   {
-    ActorGameScriptLODFilter::ActorGameScriptLODFilter(v468, -1);
+    ActorGameScriptLODFilter::Construct(v468, -1);
     ActorGameScriptLODFilter::Destroy(v468);
   }
   v130 = grapher::ActorManager::GetInstance();
@@ -2102,7 +2102,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v372);
   if ( a2 != 0 )
   {
-    ActorGameGangBattlesApplyProfile::ActorGameGangBattlesApplyProfile(v468, -1);
+    ActorGameGangBattlesApplyProfile::Construct(v468, -1);
     ActorGameGangBattlesApplyProfile::Destroy(v468);
   }
   v131 = grapher::ActorManager::GetInstance();
@@ -2113,7 +2113,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v373);
   if ( a2 != 0 )
   {
-    ActorGameGangBattlesResetMemberList::ActorGameGangBattlesResetMemberList(v468, -1);
+    ActorGameGangBattlesResetMemberList::Construct(v468, -1);
     ActorGameGangBattlesResetMemberList::Destroy(v468);
   }
   v132 = grapher::ActorManager::GetInstance();
@@ -2124,7 +2124,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v374);
   if ( a2 != 0 )
   {
-    ActorGameGangBattlesRetrieveMember::ActorGameGangBattlesRetrieveMember(v468, -1);
+    ActorGameGangBattlesRetrieveMember::Construct(v468, -1);
     ActorGameGangBattlesRetrieveMember::Destroy(v468);
   }
   v133 = grapher::ActorManager::GetInstance();
@@ -2769,7 +2769,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v432);
   if ( a2 != 0 )
   {
-    ActorGameScriptExec::ActorGameScriptExec(v468, -1);
+    ActorGameScriptExec::Construct(v468, -1);
     ActorGameScriptExec::Destroy(v468);
   }
   v191 = grapher::ActorManager::GetInstance();
@@ -2824,7 +2824,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v437);
   if ( a2 != 0 )
   {
-    ActorGameStatCounters::ActorGameStatCounters(v468, -1);
+    ActorGameStatCounters::Construct(v468, -1);
     ActorGameStatCounters::Destroy(v468);
   }
   v196 = grapher::ActorManager::GetInstance();

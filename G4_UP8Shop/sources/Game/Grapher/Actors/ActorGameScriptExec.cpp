@@ -16,7 +16,7 @@ int ActorGameScriptExec::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameScriptExec::ActorGameScriptExec(v3, -1);
+    ActorGameScriptExec::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -29,7 +29,7 @@ int ActorGameScriptExec::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameScriptExec::ActorGameScriptExec(v3, a1);
+    ActorGameScriptExec::Construct(v3, a1);
   }
   return v3;
 }
@@ -37,7 +37,7 @@ int ActorGameScriptExec::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0x829990):
-int (**ActorGameScriptExec::ActorGameScriptExec(grapher::ActorBase::Self *a1, unsigned int a2))(int)
+int (**ActorGameScriptExec::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
   ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205BA28);

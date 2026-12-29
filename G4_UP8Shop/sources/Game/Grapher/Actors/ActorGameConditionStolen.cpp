@@ -15,7 +15,7 @@ int ActorGameConditionStolen::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameConditionStolen::ActorGameConditionStolen(v3, -1);
+    ActorGameConditionStolen::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ int ActorGameConditionStolen::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameConditionStolen::ActorGameConditionStolen(v3, a1);
+    ActorGameConditionStolen::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ int ActorGameConditionStolen::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0xc50400):
-int (**ActorGameConditionStolen::ActorGameConditionStolen(int a1, unsigned int a2))(int)
+int (**ActorGameConditionStolen::Construct(int a1, unsigned int a2))(int)
 {
   ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)(a1 + 52) = 0;

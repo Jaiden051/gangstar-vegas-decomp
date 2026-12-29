@@ -16,7 +16,7 @@ int ActorGameConditionWantedLevel::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x40u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameConditionWantedLevel::ActorGameConditionWantedLevel(v3, -1);
+    ActorGameConditionWantedLevel::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -29,7 +29,7 @@ int ActorGameConditionWantedLevel::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x40u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameConditionWantedLevel::ActorGameConditionWantedLevel(v3, a1);
+    ActorGameConditionWantedLevel::Construct(v3, a1);
   }
   return v3;
 }
@@ -37,7 +37,7 @@ int ActorGameConditionWantedLevel::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0xc4f0c0):
-int (**ActorGameConditionWantedLevel::ActorGameConditionWantedLevel(int a1, unsigned int a2))(int)
+int (**ActorGameConditionWantedLevel::Construct(int a1, unsigned int a2))(int)
 {
   ActorGamePlayerRemoveItem::ActorGamePlayerRemoveItem((grapher::ActorBase::Self *)a1, a2);
   *(uint32_t *)(a1 + 52) = -1;
