@@ -78,30 +78,22 @@ struct base_struct
 {
     static int GenerateHeader(uint32_t *a1, char *a2);
     static void GenerateCpp(uint32_t *a1, int a2);
-    bool m_isLoaded;
 
     base_struct() : m_isLoaded(false) {}
-    virtual ~base_struct() {}
 
-    virtual void Init()
-    {
-        m_isLoaded = false;
-    }
-
-    virtual void Load(StreamBase* /*stream*/)
-    {
-        m_isLoaded = true;
-    }
-
-    virtual void Unload()
-    {
-        m_isLoaded = false;
-    }
+    // Binary x86 layout: 3-slot vtable [Init, Load, Unload], NO virtual destructor!
+    // sizeof == 8, dsize == 5 (tail-pad reuse at +0x05), align == 4.
+    // Out-of-line bodies in XmlDataSchemas.cpp keep legacy *.xml.cpp `base_struct::*()` calls linking cleanly.
+    virtual void Init() = 0;                   // [0] +0x00
+    virtual void Load(StreamBase* stream) = 0; // [1] +0x04
+    virtual void Unload() = 0;                 // [2] +0x08
 
     bool IsLoaded() const
     {
         return m_isLoaded;
     }
+
+    bool m_isLoaded; // +0x04 (dsize == 5, NO trailing pad!)
 };
 
 } // namespace xmldata

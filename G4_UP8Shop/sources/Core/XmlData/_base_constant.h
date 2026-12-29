@@ -12,7 +12,6 @@ struct base_constant
 {
     static int GenerateCpp(uint32_t *a1, int a2);
     static int GenerateHeader(uint32_t *a1, int a2);
-    virtual ~base_constant() {}
 };
 
 } // namespace xmldata
