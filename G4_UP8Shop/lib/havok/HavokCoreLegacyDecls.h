@@ -17,7 +17,7 @@ template <unsigned long long N0> struct hkSimdInt;
 template <typename T0> struct hkArrayBase;
 template <typename T0, typename T1, typename T2, typename T3> struct hkMap;
 template <typename T0, typename T1> struct hkStringMap;
-template <typename T0, unsigned long long N1, typename T2> struct hkHandle;
+template <typename T0, T0 N1, typename T2> struct hkHandle;
 template <typename T0> struct hkLocalBuffer {
   uint8_t opaque[64];
   template <typename... A> static inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_1628260, a...); }
@@ -45,7 +45,7 @@ struct hkMultiMapIntegralOperations;
 struct hkStringMapOperations;
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
-namespace hkVector4f { struct Self; }
+struct hkVector4f;
 namespace hkIntSpaceUtil { struct Self; }
 namespace hkAabb { struct Self; }
 template <typename... T> struct hkSet { typedef hkSet Self; static uint8_t Members[64]; uint8_t opaque[32]; };
@@ -589,9 +589,34 @@ namespace hkVector4_AdvancedInterface {
 } // namespace hkVector4_AdvancedInterface
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
-namespace hkVector4f {
+struct alignas(16) hkVector4f {
+  float m_quad[4];
   struct Self { uint8_t opaque[256]; };
-} // namespace hkVector4f
+  static uintptr_t _setRotatedDir;
+  static hkVector4f::Self * setRotatedDir(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3);
+  static const hkMatrix3f::Self * setRotatedInverseDir(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3);
+  static const hkTransformf::Self * setTransformedPos(hkVector4f::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3);
+  static const hkTransformf::Self * setTransformedInversePos(hkVector4f::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3);
+  static const hkQsTransformf::Self * setTransformedPos(hkVector4f::Self *self, const hkQsTransformf::Self *a2, const hkVector4f::Self *a3);
+  static int setTransformedInversePos(hkVector4f::Self *self, const hkQsTransformf::Self *a2, const hkVector4f::Self *a3);
+  static const hkQTransformf::Self * setTransformedPos(hkVector4f::Self *self, const hkQTransformf::Self *a2, const hkVector4f::Self *a3);
+  static const hkQTransformf::Self * setTransformedInversePos(hkVector4f::Self *self, const hkQTransformf::Self *a2, const hkVector4f::Self *a3);
+  static hkVector4f::Self * setRotatedDir(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3);
+  static hkVector4f::Self * setRotatedInverseDir(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3);
+  static uint32_t * setSelect(uint32_t *a1, uint8_t *a2, uint32_t *a3, uint32_t *a4);
+  static int64_t setFlipSign(int64_t a1, int *a2);
+  static float * setInterpolate(float *a1, float *a2, float *a3, float *a4);
+  static hkVector4f::Self * setRotatedDir_ea179e680(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3);
+  static hkVector4f::Self * setRotatedDir_ea17a7290(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3);
+  static float * length_5f3d05(float *a1, float *a2);
+  static float * length_b851e1(float *a1, float *a2);
+  template <int N = 4, hkMathAccuracyMode M = (hkMathAccuracyMode)1, hkMathNegSqrtMode S = (hkMathNegSqrtMode)0, typename... A> static inline void normalize(A...) {}
+  template <int N0, int N1, int N2> static unsigned int normalizeIfNotZero(hkVector4f::Self *self);
+  template <typename A1, typename A2, typename A3> static inline const hkMatrix3f::Self * setRotatedInverseDir(A1 a1, A2 a2, A3 a3) { return setRotatedInverseDir((hkVector4f::Self *)(uintptr_t)a1, (const hkMatrix3f::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
+  template <typename A1, typename A2, typename A3> static inline const hkTransformf::Self * setTransformedPos(A1 a1, A2 a2, A3 a3) { return setTransformedPos((hkVector4f::Self *)(uintptr_t)a1, (const hkTransformf::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
+  template <typename A1, typename A2, typename A3> static inline const hkTransformf::Self * setTransformedInversePos(A1 a1, A2 a2, A3 a3) { return setTransformedInversePos((hkVector4f::Self *)(uintptr_t)a1, (const hkTransformf::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
+  template <typename A1, typename A2, typename A3> static inline hkVector4f::Self * setRotatedDir(A1 a1, A2 a2, A3 a3) { return setRotatedDir((hkVector4f::Self *)(uintptr_t)a1, (const hkMatrix3f::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
+};
 namespace hkVersionUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVersionUtil
@@ -2529,27 +2554,6 @@ namespace hkVector4_AdvancedInterface {
 } // namespace hkVector4_AdvancedInterface
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
-namespace hkVector4f {
-  extern uintptr_t _setRotatedDir;
-  // [batch23] removed extern uintptr_t length;
-  template <int N = 4, hkMathAccuracyMode M = (hkMathAccuracyMode)1, hkMathNegSqrtMode S = (hkMathNegSqrtMode)0, typename... A> inline void normalize(A...) {}
-  template <int N0, int N1, int N2> unsigned int normalizeIfNotZero(hkVector4f::Self *self);
-  hkVector4f::Self * setRotatedDir(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3);
-  const hkMatrix3f::Self * setRotatedInverseDir(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3);
-  const hkTransformf::Self * setTransformedPos(hkVector4f::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3);
-  const hkTransformf::Self * setTransformedInversePos(hkVector4f::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3);
-  const hkQsTransformf::Self * setTransformedPos(hkVector4f::Self *self, const hkQsTransformf::Self *a2, const hkVector4f::Self *a3);
-  int setTransformedInversePos(hkVector4f::Self *self, const hkQsTransformf::Self *a2, const hkVector4f::Self *a3);
-  const hkQTransformf::Self * setTransformedPos(hkVector4f::Self *self, const hkQTransformf::Self *a2, const hkVector4f::Self *a3);
-  const hkQTransformf::Self * setTransformedInversePos(hkVector4f::Self *self, const hkQTransformf::Self *a2, const hkVector4f::Self *a3);
-  hkVector4f::Self * setRotatedDir(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3);
-  hkVector4f::Self * setRotatedInverseDir(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3);
-  uint32_t * setSelect(uint32_t *a1, uint8_t *a2, uint32_t *a3, uint32_t *a4);
-  int64_t setFlipSign(int64_t a1, int *a2);
-  float * setInterpolate(float *a1, float *a2, float *a3, float *a4);
-  hkVector4f::Self * setRotatedDir_ea179e680(hkVector4f::Self *self, const hkMatrix3f::Self *a2, const hkVector4f::Self *a3);
-  hkVector4f::Self * setRotatedDir_ea17a7290(hkVector4f::Self *self, const hkQuaternionf::Self *a2, const hkVector4f::Self *a3);
-} // namespace hkVector4f
 namespace hkVersionUtil {
   const char * getCurrentVersion();
   char * renameMember(int a1, char *a2, int a3, char *a4);
@@ -2666,12 +2670,6 @@ int sub_1A963C0(int a1, int *a2, hkMemoryAllocator::Self *a3);
 hkMonitorStreamAnalyzer::Node::Self * sub_155ACB0(int a1, int a2, float a3, float a4, hkMemoryAllocator::Self *a5, int a6);
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
-namespace hkVector4f {
-  template <typename A1, typename A2, typename A3> inline const hkMatrix3f::Self * setRotatedInverseDir(A1 a1, A2 a2, A3 a3) { return setRotatedInverseDir((hkVector4f::Self *)(uintptr_t)a1, (const hkMatrix3f::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
-  template <typename A1, typename A2, typename A3> inline const hkTransformf::Self * setTransformedPos(A1 a1, A2 a2, A3 a3) { return setTransformedPos((hkVector4f::Self *)(uintptr_t)a1, (const hkTransformf::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
-  template <typename A1, typename A2, typename A3> inline const hkTransformf::Self * setTransformedInversePos(A1 a1, A2 a2, A3 a3) { return setTransformedInversePos((hkVector4f::Self *)(uintptr_t)a1, (const hkTransformf::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
-  template <typename A1, typename A2, typename A3> inline hkVector4f::Self * setRotatedDir(A1 a1, A2 a2, A3 a3) { return setRotatedDir((hkVector4f::Self *)(uintptr_t)a1, (const hkMatrix3f::Self *)(uintptr_t)a2, (const hkVector4f::Self *)(uintptr_t)a3); }
-}
   int getErrors(uint32_t *a1, hkMemoryAllocator::Self *a2);
 template <typename A1, typename A2, typename A3> inline hkClass::Self * sub_18D18E0(A1 a1, A2 a2, A3 a3) { return ::sub_18D18E0(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkClass::Self *>(a2), g4_arg_cast<hkClassMember::Self *>(a3), g4_arg_cast<const void **>(0), g4_arg_cast<int>(0)); }
 namespace hkStringPtr {
@@ -3305,10 +3303,6 @@ namespace hkAlgorithm {
 }
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
-namespace hkVector4f {
-  float * length_5f3d05(float *a1, float *a2);
-  float * length_b851e1(float *a1, float *a2);
-}
 enum hkMathNegSqrtMode : int {};
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, const hkVector4f::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, const hkVector4f::Self *>::value && g4_can_pass<A5, hkVector4f::Self *>::value && g4_can_pass<A6, hkVector4f::Self *>::value && g4_can_pass<A7, float *>::value)), int>::type = 0> inline const hkVector4f::Self * hkcdPointTriangleDistanceSquared(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return ::hkcdPointTriangleDistanceSquared(g4_arg_cast<const hkVector4f::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4), g4_arg_cast<hkVector4f::Self *>(a5), g4_arg_cast<hkVector4f::Self *>(a6), g4_arg_cast<float *>(a7)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value)), int>::type = 0> inline int hkpProcessFlyingColors(A1 a1) { return ::hkpProcessFlyingColors(g4_arg_cast<uint8_t *>(a1)); }

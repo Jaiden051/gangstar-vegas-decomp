@@ -2285,7 +2285,7 @@ hkcdVertexGeometry::VPolygonCollectionBase::Self * hkcdVertexGeometry::VPolygonC
 // Demangled: hkcdVertexGeometry::hkcdVertexGeometry(hkcdPlanarGeometryPlanesCollection *,hkcdPlanarEntityDebugger *)
 // ============================================================================
 // Alternative name is '_ZN18hkcdVertexGeometryC1EP34hkcdPlanarGeometryPlanesCollectionP24hkcdPlanarEntityDebugger'
-void (**hkcdVertexGeometry::hkcdVertexGeometry(
+void (**hkcdVertexGeometry::ConstructLegacy(
         uint32_t *a1,
         int a2,
         int a3))(hkcdVertexGeometry::VPolygonCollection::Self * self)

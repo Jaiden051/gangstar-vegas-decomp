@@ -260,9 +260,10 @@ namespace hkpBvCompressedMeshShapeGc {
 namespace hkpBvCompressedMeshShapeTree {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpBvCompressedMeshShapeTree
-namespace hkpBvCompressedMeshShapeTreeDataRun {
+struct hkpBvCompressedMeshShapeTreeDataRun {
   struct Self { uint8_t opaque[256]; };
-} // namespace hkpBvCompressedMeshShapeTreeDataRun
+  static void * staticClass();
+};
 namespace hkpCylinderShape { struct Self; }
 namespace hkpSingleShapeContainer { struct Self; }
 namespace hkpBvCompressedMeshShape_Internals {
@@ -2275,9 +2276,6 @@ namespace hkpBvCompressedMeshShapeGc {
 namespace hkpBvCompressedMeshShapeTree {
   void * staticClass();
 } // namespace hkpBvCompressedMeshShapeTree
-namespace hkpBvCompressedMeshShapeTreeDataRun {
-  void * staticClass();
-} // namespace hkpBvCompressedMeshShapeTreeDataRun
 namespace hkpCylinderShape { struct Self; }
 namespace hkpSingleShapeContainer { struct Self; }
 namespace hkpBvCompressedMeshShape_Internals {

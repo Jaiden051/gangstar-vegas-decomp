@@ -235,50 +235,8 @@ inline hkMemoryAllocator::Self *sub_1654CD0(A1 a1, A2 a2) {
   return ::sub_1654CD0(g4_arg_cast<hkMemoryAllocator::Self *>(a1), g4_arg_cast<uint32_t *>(a2));
 }
 
-namespace hkgpConvexHull {
-  Self *expandByPlanarMargin(Self *self, Self *a2, float a3);
-  inline Self *expandByPlanarMargin(Self *self, float a3) { return expandByPlanarMargin(self, nullptr, a3); }
-  int getNext(int a1, int a2);
-  inline int getNext(Self *self, int a2) { return getNext((int)(uintptr_t)self, a2); }
-  int getVertex(int a1, int a2, int a3);
-  inline int getVertex(Self *self, int a2, int a3) { return getVertex((int)(uintptr_t)self, a2, a3); }
-  float *getPlaneEquation(float *a1, Self *a2, int a3);
-  inline float *getPlaneEquation(float *a1) { return a1; }
-  inline float *getPlaneEquation(int *a1) { return (float *)a1; }
-  inline float *getPlaneEquation(uint32_t *a1) { return (float *)a1; }
-  int build(Self *self, const hkVector4f::Self *a2, int a3, const BuildConfig::Self *a4);
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, const BuildConfig::Self *>::value), int>::type = 0>
-  inline int build(A1 a1, A2 a2, A3 a3, A4 a4) { return build(g4_arg_cast<Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<const BuildConfig::Self *>(a4)); }
-  int buildFromPlanes(Self *self, const hkVector4f::Self *a2, int a3, const BuildConfig::Self *a4);
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, const BuildConfig::Self *>::value), int>::type = 0>
-  inline int buildFromPlanes(A1 a1, A2 a2, A3 a3, A4 a4) { return buildFromPlanes(g4_arg_cast<Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<const BuildConfig::Self *>(a4)); }
-  int buildPlanar(Self *a1, int a2, const hkVector4f::Self *a3, const BuildConfig::Self *a4);
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, const BuildConfig::Self *>::value), int>::type = 0>
-  inline int buildPlanar(A1 a1, A2 a2, A3 a3, A4 a4) { return buildPlanar(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const BuildConfig::Self *>(a4)); }
-}
 
-namespace hkgpIndexedMesh {
-  const hkgpIndexedMesh::Self *appendFromMesh(hkgpIndexedMesh::Self *self, const hkgpIndexedMesh::Self *a2);
-  uint32_t *appendTriangle(hkgpIndexedMesh::Self *self, const hkGeometry::Triangle::Self *a2, unsigned int a3);
-  uint32_t *appendFromGeometry(hkgpIndexedMesh::Self *self, const hkGeometry::Self *a2);
-  uint8_t *canFlipEdge(uint8_t *a1, int a2, int a3, int a4);
-  uint32_t *flipEdge(uint32_t *a1, int a2, uint32_t *a3, int a4);
-  uint32_t *splitEdge(uint32_t *a1, uint32_t *a2, uint32_t *a3, int a4);
-  uint32_t *removeTriangle(uint32_t *a1, uint32_t *a2, int a3);
-  int growStrip(int a1, unsigned int a2, unsigned int a3, hkMemoryAllocator::Self *a4, int a5);
-  int computeSets(hkgpIndexedMesh::Self *self, const ::EdgeBarrier *a2);
-  void getSetVertices(int a1, int a2, hkMemoryAllocator::Self *a3);
-  int getSetTriangles(int a1, int a2, hkMemoryAllocator::Self *a3);
-  int deleteSetTriangles(hkgpIndexedMesh::Self *self, int a2);
-  int generateStrips(int a1, int *a2, hkMemoryAllocator::Self *a3, hkMemoryAllocator::Self *a4, int *a5);
-  int collapseEdge(uint32_t *a1, unsigned int a2, int a3, uint32_t *a4, void (***a5)(hkgpIndexedMesh::IVertexRemoval::Self *__hidden self));
-}
 
-struct hkgpJobQueue {
-  uint8_t opaque[128];
-  struct IJob { uint8_t opaque[16]; };
-  template <typename T> struct Box { uint8_t opaque[64]; };
-};
 static void g4_hkgpJobQueue_ctor(hkgpJobQueue *self, int a2);
 static void g4_hkgpJobQueue_dtor(hkgpJobQueue *self);
 static int g4_hkgpJobQueue_waitForCompletion(hkgpJobQueue *self);
@@ -410,100 +368,6 @@ namespace hkgpMeshInternals {
   hkMemoryAllocator::Self *createRing(unsigned int a1, int a2);
 }
 
-namespace hkgpMesh {
-  float *getTwiceArea(float *a1, uint32_t *a2);
-  int isClosedManifold(hkgpMesh::Self *self);
-  hkgpMesh::Self *getBoundingBox(hkgpMesh::Self *self, int a2);
-  int fetchPositions(hkgpMesh::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
-  int countParts(hkgpMesh::Self *self);
-  int splitTriangle(uint32_t *a1, uint32_t *a2, uint32_t *a3);
-  int getConvexHull(hkgpMesh::Self *self);
-  hkgpMesh::Self *getConvexHullVolume(hkgpMesh::Self *self, hkgpMesh::Self *a2);
-  int invalidateConvexHull(hkgpMesh::Self *self);
-  int reset(hkgpMesh::Self *self);
-  void Construct_impl(hkgpMesh::Self *self);
-  void appendToGeometry(hkgpMesh::Self *self, hkGeometry::Self *a2, bool a3);
-  uint32_t *setPartId(hkgpMesh::Self *self, int a2);
-  uint32_t *setVerticesData(hkgpMesh::Self *self, int a2, float a3);
-  uint32_t *setVerticesTag(hkgpMesh::Self *self, int a2);
-  uint32_t *copyPartIdToVerticesW(hkgpMesh::Self *self);
-  hkgpMesh::Self *assignVertexNormals(hkgpMesh::Self *self);
-  hkMatrix3f::Self *tetrahedronVolume6(hkMatrix3f::Self *a1, int a2, int a3);
-  bool isConcave(int a1, int a2, int a3, float a4);
-  hkgpMesh::Self *findEdge(hkgpMesh::Self *self, const Vertex *a2, const Vertex *a3, const Vertex *a4);
-  uint32_t *flipEdge(uint32_t *a1, int a2, int a3, int a4);
-  hkgpMesh::Self *setPartIdsAsPlaneIndices(hkgpMesh::Self **self);
-  bool hasPosition(uint32_t *a1, float *a2);
-  uint32_t *removeTriangle(uint32_t *a1, int *a2);
-  int sortTrianglesByArea(hkgpMesh::Self *self, float a2);
-  int removeOrphanVertices(hkgpMesh::Self *self);
-  hkgpMesh::Self *reportBadAreaTriangle(hkgpMesh::Self *self);
-  hkgpMesh::Self *reportBadEdgeLength(hkgpMesh::Self *self);
-  int setPlane( hkgpMesh::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, hkVector4f::Self *a5, bool a6);
-  int setPlane(hkgpMesh::Self *a1, uint32_t *a2, hkVector4f::Self *a3, char a4);
-  int updatePlane(hkgpMesh::Self *a1, uint32_t *a2);
-  int updatePlaneEquations(hkgpMesh::Self *self);
-  uint32_t *createTriangle(hkgpMesh::Self *self, Vertex *a2, Vertex *a3, Vertex *a4);
-  hkgpMesh::Self *reportDuplicatedEdge(hkgpMesh::Self *self);
-  hkgpMesh::Self *reportInvalidEdgeWinding(hkgpMesh::Self *self);
-  int bindEdgeList(hkgpMesh::Self *self, hkArray<hkgpMeshBase::Edge, hkContainerHeapAllocator::Self> *a2);
-  int *removePartTriangles(hkgpMesh::Self *self, int a2);
-  int *removePlaneTriangles(hkgpMesh::Self *self, int a2);
-  uint32_t *remapPlaneIndex(hkgpMesh::Self *self, int a2, int a3);
-  uint8_t *checkEdgeCollapseConvex(uint8_t *a1, int a2, int a3, int a4, int a5);
-  uint32_t *splitEdge(uint32_t *a1, hkgpMesh::Self *a2, uint32_t *a3, int a4, int a5, char a6);
-  uint32_t *splitEdge(uint32_t *a1, hkgpMesh::Self *a2, uint32_t *a3, int a4, uint32_t *a5, char a6);
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6,
-            typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && (g4_can_pass<A5, int>::value || g4_can_pass<A5, uint32_t *>::value) && g4_can_pass<A6, char>::value)), int>::type = 0>
-  inline uint32_t *splitEdge(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) {
-    return splitEdge(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<char>(a6));
-  }
-  hkgpMesh::Self *clone(hkgpMesh::Self *self);
-  void append(hkgpMesh::Self *self, hkgpMesh::Self *a2);
-  uint32_t *collapseEdge(hkgpMesh::Self *a1, uint32_t *a2, int a3, char a4);
-  int countFanPlanes(int a1, ...);
-  uint8_t *checkEdgeCollapseConvex(uint8_t *a1, int a2, int a3, int a4);
-  int rebuildConvexHull(hkgpConvexHull::Self **self);
-  int appendFromGeometryRaw(hkgpMesh::Self *self, const hkGeometry::Self *a2, const hkMatrix4f::Self *a3, bool a4);
-  int appendFromGeometry( hkgpMesh::Self *self, const hkGeometry::Self *a2, const hkMatrix4f::Self *a3, int a4, bool a5, bool a6);
-  int appendFromGeometry( hkgpMesh::Self *self, const hkGeometry::Self *a2, const hkTransformf::Self *a3, int a4, bool a5, bool a6);
-  int appendFromConvexHull(hkgpMesh::Self *self, const hkgpConvexHull::Self *a2);
-  hkgpMesh::Self *applyLaplacianSmoothing( int a1, int a2, int a3, int a4, hkgpMesh::Self *self, float a6);
-  int setPartIdAsConvexQuads(hkgpMesh::Self *self, float a2);
-  int fetchAreaSortedTriangles( hkgpMesh::Self *self, hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator::Self> *a2, bool a3);
-  int floodFillDetachedParts(hkgpMesh::Self *self);
-  int floodFillDetachedOrMaterialBoundariesParts(hkgpMesh::Self *self);
-  uint32_t *simplify(hkgpMesh::Self *a1, float *a2);
-  int computeQEM(int a1, unsigned int a2, int a3);
-  int initializeQEM(hkgpMesh::Self *self);
-  int flipPartOrientation(hkgpMesh::Self *self, int a2);
-  uint32_t *extractAllLoops(int a1, int *a2, int a3);
-  int appendConcaveEdges(hkgpMesh::Self *self, float a2, float a3, const hkgpMesh::Self *a4);
-  int buildPlaneIndices(hkgpMesh::Self *self, float a2, float a3, bool a4);
-  int enumerateOverlaps( hkgpMesh::Self *self, hkgpMesh::IConvexOverlap::IConvexShape *a2, hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator::Self> *a3, float a4, bool a5);
-  int checkOverlap(hkgpMesh::Self *self, hkgpMesh::IConvexOverlap::IConvexShape *a2, float a3, bool a4);
-  int enumerateTriangleOverlaps( hkgpMesh::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator::Self> *a5);
-  int checkTriangleOverlap( hkgpMesh::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4);
-  uint32_t *rebuildTrianglesTree(int **self, float a2);
-  float *locate(int a1, hkVector4f::Self *a2, hkVector4f::Self *a3, char a4);
-  int explodeParts(hkgpMesh::Self *a1, int *a2, char a3, char a4, char a5, int a6);
-  int *squaredDistanceToPoint(int *a1, int a2, hkVector4f::Self *a3, uint32_t *a4, int *a5);
-  hkgpMesh::Self *projectPointOnSurface( int a1, int a2, int a3, int a4, hkgpMesh::Self *self, int a6, hkVector4f::Self *a7, hkVector4f::Self *a8, int a9);
-  float *projectPointOnSurface( int a1, int a2, int a3, int a4, hkgpMesh::Self *self, int a6, const hkVector4f::Self *a7, hkVector4f::Self *a8, float *a9, int a10);
-  bool computeOffsetPoint(int a1, float *a2, float *a3, float *a4, int a5, char a6);
-  int generateConcaveEdges( float **self, float a2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a3, unsigned int a4, hkgpJobQueue *a5);
-  hkgpMesh::Self *removePartFromClassification( hkgpMesh::Self *self, int a2, const hkTransformf::Self *a3, const hkgpMesh::Self *a4, bool a5);
-  hkgpMesh::Self *generateSurfaceSamples(hkgpMesh::Self *a1, int a2, hkArrayBase<hkVector4f::Self> *a3, char a4);
-  char *removeButterflies(hkgpMesh::Self *self, int a2);
-  bool hasValidTopology(hkgpMesh::Self *self, bool a2);
-  int bindEdge(int a1, int a2, int a3, char a4, char a5);
-  int retriangulateFromPlanes(hkgpMesh::Self *self);
-  int fixBindings(hkgpMesh::Self *self);
-  void simplifyPlanes(hkgpMesh::Self *self, bool a2);
-  int simplifyQEM(hkgpMesh::Self *self, int a2, float a3);
-  void generateEmptySpaceSamples( hkgpMesh::Self *self, int a2, float a3, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a4, bool a5);
-  int fillHoles(hkgpMesh::Self *a1, uint32_t *a2);
-}
 
 struct g4_hkgpCgoInternal {
   uint8_t opaque[256];

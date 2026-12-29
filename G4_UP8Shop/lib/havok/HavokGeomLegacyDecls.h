@@ -3,34 +3,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok/HavokCoreLegacyDecls.h"
 
-namespace hkcdPlanarGeometryPrimitives {
-    template <unsigned long long N0> struct Collection {
-        uint8_t opaque[256];
-        static uintptr_t Members;
-    };
-    template <unsigned long long N0> uintptr_t Collection<N0>::Members = 0;
-}
 
-template <typename T0, typename T1> struct hkcdStaticMeshTree {
-  template <typename A = void> struct BuildGeometryProvider { uint8_t opaque[64]; };
-  struct CustomGeometryConverter;
-  struct Decoder;
-  struct SubTree {
-    template <typename... T> struct VertexCounter { uint8_t opaque[64]; };
-    uint8_t opaque[64];
-  };
-  struct DynamicTree { uint8_t opaque[64]; };
-  struct DataSorter { uint8_t opaque[32]; };
-  struct HalfEdge { uint8_t opaque[16]; };
-  struct Quad { uint8_t opaque[32]; };
-};
-template <typename T0, typename T1, unsigned long long N2, unsigned long long N3> struct hkcdStaticMeshTreeCommonConfig;
-template <typename T0, typename T1, typename T2, typename T3> struct hkgpAbstractMesh {
-  struct EdgeIterator {
-    uint8_t opaque[32];
-    template <typename... A> static inline void next(A... a) { g4_recovered_call<void, 1>(&g4r_1629930, a...); }
-  };
-};
 template <typename T0, unsigned long long N1, unsigned long long N2> struct hkcdTreeQueries {
   template <typename A, typename B = void> struct SlotPair { uint8_t opaque[16]; };
   template <typename A> struct AabbCastWrapper {};
@@ -43,12 +16,9 @@ template <typename T0, unsigned long long N1, unsigned long long N2> struct hkcd
   template <typename A> struct AllPairsWrapper {};
   template <typename A> struct RayCastBatchWrapper {};
 };
-template <typename T0, typename T1, typename T2> struct hkcdConvexCellsTree;
 struct hkcdGsk_Vector4Shape;
 namespace hkGeometryProcessing {
-  template <typename T0, typename T1> struct IFunction;
   template <typename T0, unsigned long long N1, typename T2> struct PoolAllocator;
-  template <typename T0> struct ConstFunction;
 } // namespace hkGeometryProcessing
 namespace hkGeometryUtils {
   struct GridInput {
@@ -64,10 +34,6 @@ namespace hkGeometryUtils {
     };
   } // namespace Node
 } // namespace hkGeometryUtils
-namespace hkcdConvexCellsCollection {
-  struct Cell;
-  struct CellIdDiscriminant;
-} // namespace hkcdConvexCellsCollection
 namespace hkcdDynamicTree {
   template <typename T0> struct Tree {
     struct SAHBin;
@@ -81,36 +47,17 @@ namespace hkcdDynamicTree {
   template <unsigned long long N0, typename T1, typename T2> struct InplaceStorage;
 } // namespace hkcdDynamicTree
 namespace hkcdGskBase {
-  template <typename T0> struct RayCastShapeInterface;
 } // namespace hkcdGskBase
-namespace hkcdPlanarGeometryPolygonCollection {
-  struct Polygon;
-  struct PolygonIdDiscriminant;
-} // namespace hkcdPlanarGeometryPolygonCollection
 namespace hkcdPlanarGeometryPrimitives {
   template <typename T0> struct CollectionManager;
-  template <unsigned long long N0> struct Collection;
   struct PlaneIdDiscriminant;
 } // namespace hkcdPlanarGeometryPrimitives
-namespace hkcdPlanarSolid {
-  struct ArrayIdDiscriminant;
-  struct ArraySlot;
-} // namespace hkcdPlanarSolid
 namespace hkcdSimdTreeUtils {
   namespace Build {
-    template <typename T0> struct RefitT;
     struct GetLeafAabbFromAabbs;
     struct GetLeafAabbFromAabbs16;
     struct GetLeafAabbFromICustomRefit;
     struct GetLeafAabbFromSpheres;
-    namespace IRefit {
-      template <typename T0> struct GetClusterAabb {
-        static int opCall( hkIntSpaceUtil::Self *a1, unsigned int a2, hkAabb::Self *a3);
-        uint8_t opaque[64];
-        typedef GetClusterAabb Self;
-        
-      };
-    } // namespace IRefit
   } // namespace Build
   namespace Tables {
     static constexpr uint8_t g_maskToBitCount[16] = {
@@ -132,17 +79,6 @@ namespace hkcdTreeQueriesStacks {
 namespace hkgpAbstractMeshDefinitions {
   template <typename T0, typename T1, typename T2> struct List { struct Item; };
 } // namespace hkgpAbstractMeshDefinitions
-namespace hkgpConvexHull {
-  struct AbsoluteScaleConfig { uint8_t opaque[256]; };
-  namespace BuildConfig { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
-  struct SimplifyConfig { uint8_t opaque[256]; };
-  struct Vertex {
-    int16_t x;
-    int16_t y;
-    uint32_t flags;
-    uint8_t opaque[248];
-  };
-} // namespace hkgpConvexHull
 namespace hkgpConvexHullImpl {
   struct Edge;
   struct Triangle;
@@ -158,11 +94,6 @@ namespace hkgpIndexedMeshDefinitions {
   struct Triangle;
   struct Vertex;
 } // namespace hkgpIndexedMeshDefinitions
-namespace hkgpMesh {
-  namespace IConvexOverlap {
-    struct IConvexShape;
-  } // namespace IConvexOverlap
-} // namespace hkgpMesh
 namespace hkgpMeshBase {
   struct BaseVertex;
   struct Edge;
@@ -175,19 +106,6 @@ namespace hkgpMeshInternals {
 namespace hkgpTopology {
   template <typename T0, typename T1, typename T2, typename T3> struct Edge { uint8_t opaque[32]; template <typename... A> static inline bool isMaster(A... a) { return g4_recovered_call<bool, 1>(&g4r_1628200, a...); } };
 } // namespace hkgpTopology
-template <typename A, typename V, typename T, typename ED, typename EP, int N1, int N2, int N3, bool B>
-struct hkgpTriangulatorType {
-  typedef hkgpTriangulatorType Self;
-  uint8_t opaque[64];
-  struct Edge { uint8_t opaque[16]; };
-  template <typename... Args> static inline int setDomainFromPoints(Args... a) { return g4_recovered_call<int, 5>(&g4r_1667090, a...); }
-};
-namespace IConvexOverlapImpl {
-  struct Self { uint8_t opaque[256]; };
-  namespace ShapeInterface {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ShapeInterface
-} // namespace IConvexOverlapImpl
 namespace hkArrayBase_hkcdDynamicTree_Tree_hkc_3d430a {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayBase_hkcdDynamicTree_Tree_hkc_3d430a
@@ -260,12 +178,6 @@ namespace hkGeomConvexHullTester {
 namespace hkGeomHull {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkGeomHull
-namespace hkGeometry {
-  struct Self { uint8_t opaque[256]; };
-  namespace Triangle {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Triangle
-} // namespace hkGeometry
 namespace hkGeometryProcessing {
   struct Self { uint8_t opaque[256]; };
   namespace ConstFunction_hkGeometryProcessing_IFu_6a1646 {
@@ -292,9 +204,6 @@ namespace hkGeometryUtility {
 } // namespace hkGeometryUtility
 namespace hkGeometryUtils {
   struct Self { uint8_t opaque[256]; };
-  namespace IVertices {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IVertices
   namespace Node {
     struct Self { uint8_t opaque[256]; };
     namespace Edge {
@@ -317,15 +226,6 @@ namespace hkcdBspImpl {
     struct Self { uint8_t opaque[256]; };
   } // namespace MatPoly
 } // namespace hkcdBspImpl
-namespace hkcdConvexCellsCollection {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdConvexCellsCollection
-namespace hkcdConvexCellsTree2D {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdConvexCellsTree2D
-namespace hkcdConvexCellsTree3D {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdConvexCellsTree3D
 namespace hkcdConvexCellsTreeImpl {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdConvexCellsTreeImpl
@@ -338,12 +238,6 @@ namespace hkcdConvexCellsTree_hkcdPlanarGeometryPolygo_d6568e {
 namespace hkcdConvexPenetrationUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdConvexPenetrationUtil
-namespace hkcdDynamicAabbTree {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdDynamicAabbTree
-namespace hkcdDynamicSimdTree {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdDynamicSimdTree
 namespace hkcdDynamicTree {
   struct Self { uint8_t opaque[256]; };
   namespace AnisotropicMetric {
@@ -430,9 +324,6 @@ namespace hkcdGskBase {
   namespace RayCastShapeInterface_hkcdGsk_Vector4Shape_842aea {
     struct Self { uint8_t opaque[256]; };
   } // namespace RayCastShapeInterface_hkcdGsk_Vector4Shape_842aea
-  namespace ShapeInterface {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ShapeInterface
 } // namespace hkcdGskBase
 namespace hkcdGskImpl_IConvexOverlapImpl_Shape_d4c5ca {
   struct Self { uint8_t opaque[256]; };
@@ -443,9 +334,6 @@ namespace hkcdGskImpl_hkcdGskBase_RayCastShape_4e4547 {
 namespace hkcdGskImpl_hkcdGsk_Vector4ShapeInte_315686 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdGskImpl_hkcdGsk_Vector4ShapeInte_315686
-namespace hkcdGsk_Vector4ShapeInterface {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdGsk_Vector4ShapeInterface
 namespace hkcdMathErrorBoundsCalculator {
   struct Self { uint8_t opaque[256]; };
   namespace Vector {
@@ -458,30 +346,9 @@ namespace hkcdOperandImpl {
     struct Self { uint8_t opaque[256]; };
   } // namespace SrcPoly
 } // namespace hkcdOperandImpl
-namespace hkcdPlanarCsgOperand {
-  struct Self { uint8_t opaque[256]; };
-  namespace GeomSource {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace GeomSource
-} // namespace hkcdPlanarCsgOperand
-namespace hkcdPlanarEntity {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdPlanarEntity
-namespace hkcdPlanarGeometry {
-  struct Self { uint8_t opaque[256]; };
-  namespace VertexStorage {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace VertexStorage
-} // namespace hkcdPlanarGeometry
 namespace hkcdPlanarGeometryBooleanUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdPlanarGeometryBooleanUtil
-namespace hkcdPlanarGeometryPlanesCollection {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdPlanarGeometryPlanesCollection
-namespace hkcdPlanarGeometryPolygonCollection {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdPlanarGeometryPolygonCollection
 namespace hkcdPlanarGeometryPredicates {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdPlanarGeometryPredicates
@@ -509,27 +376,12 @@ namespace hkcdPlanarGeometrySimplifier {
 namespace hkcdPlanarGeometryWeldUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdPlanarGeometryWeldUtil
-namespace hkcdPlanarSolid {
-  struct Self { uint8_t opaque[256]; };
-  namespace ArrayMgr {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ArrayMgr
-  namespace Node {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Node
-  namespace NodeStorage {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace NodeStorage
-} // namespace hkcdPlanarSolid
 namespace hkcdPlaneWeldUtilImpl {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdPlaneWeldUtilImpl
 namespace hkcdRayCastTriangle {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdRayCastTriangle
-namespace hkcdShape {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdShape
 namespace hkcdShapeDispatchType {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdShapeDispatchType
@@ -539,28 +391,10 @@ namespace hkcdShapeInfoCodecType {
 namespace hkcdShapeType {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdShapeType
-namespace hkcdSimdTree {
-  struct Self { uint8_t opaque[256]; };
-  namespace IParallelBuild {
-    struct Self { uint8_t opaque[256]; };
-    namespace IRunnable {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IRunnable
-  } // namespace IParallelBuild
-  namespace Node {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Node
-} // namespace hkcdSimdTree
 namespace hkcdSimdTreeUtils {
   struct Self { uint8_t opaque[256]; };
   namespace Build {
     struct Self { uint8_t opaque[256]; };
-    namespace EmptyRunnable {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace EmptyRunnable
-    namespace IRefit {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IRefit
     namespace RefitT_hkcdSimdTreeUtils_Build_1bd04f {
       struct Self { uint8_t opaque[256]; };
     } // namespace RefitT_hkcdSimdTreeUtils_Build_1bd04f
@@ -573,17 +407,11 @@ namespace hkcdSimdTreeUtils {
     namespace RefitT_hkcdSimdTreeUtils_Build_aa1cd6 {
       struct Self { uint8_t opaque[256]; };
     } // namespace RefitT_hkcdSimdTreeUtils_Build_aa1cd6
-    namespace Task {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace Task
   } // namespace Build
   namespace CompactAndCount_GenericSimd {
     struct Self { uint8_t opaque[256]; };
   } // namespace CompactAndCount_GenericSimd
 } // namespace hkcdSimdTreeUtils
-namespace hkcdStaticAabbTree {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkcdStaticAabbTree
 namespace hkcdStaticMeshTreeBase {
   struct Self { uint8_t opaque[256]; };
   namespace Connectivity {
@@ -668,15 +496,6 @@ namespace hkcdStaticTree {
 namespace hkcdTriangleUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkcdTriangleUtil
-namespace hkcdVertexGeometry {
-  struct Self { uint8_t opaque[256]; };
-  namespace VPolygonCollection {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace VPolygonCollection
-  namespace VPolygonCollectionBase {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace VPolygonCollectionBase
-} // namespace hkcdVertexGeometry
 namespace hkcdVertexGeometryImpl {
   struct Self { uint8_t opaque[256]; };
   namespace VertexLinePair {
@@ -707,33 +526,12 @@ namespace hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e27 {
     struct Self { uint8_t opaque[256]; };
   } // namespace EdgeIterator
 } // namespace hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e27
-namespace hkgpConvexHull {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkgpConvexHull
 namespace hkgpConvexHullImpl {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkgpConvexHullImpl
-namespace hkgpIndexedMesh {
-  struct Self { uint8_t opaque[256]; };
-  namespace IEdgeCollapse {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IEdgeCollapse
-  namespace ITriangleRemoval {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ITriangleRemoval
-  namespace IVertexRemoval {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IVertexRemoval
-} // namespace hkgpIndexedMesh
 namespace hkgpIndexedMeshInternals {
   struct Self { uint8_t opaque[256]; };
-  namespace DefaultEdgeCollapseInterface {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace DefaultEdgeCollapseInterface
 } // namespace hkgpIndexedMeshInternals
-namespace hkgpMesh {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkgpMesh
 namespace hkgpTopology {
   struct Self { uint8_t opaque[256]; };
   namespace Edge_hkgpConvexHullImpl_Edge_5a0c24 {
@@ -758,25 +556,7 @@ namespace hkndPlanarSimplificationImpl {
 struct IConvexOverlap;
 struct IConvexShape;
 struct hkcdPlanarEntityDebugger;
-struct hkgpCgoInternal { uint8_t opaque[256]; struct EdgeInfo { uint8_t opaque[32]; }; struct ErrorCollector { uint8_t opaque[32]; }; };
-struct hkgpJobQueue;
-struct hkgpTriangulatorBase {
-  uint8_t opaque[256];
-  struct VertexBase { uint8_t opaque[64]; };
-  struct TriangleBase { uint8_t opaque[64]; };
-  template <typename... A> struct DefaultEdgeData { uint8_t opaque[32]; };
-  template <typename... A> struct SparseEdgeDataPolicy { uint8_t opaque[32]; template <typename T = void, typename... B> static inline void setEdgeData(B...) {} };
-};
-namespace IConvexOverlapImpl {
-  namespace ShapeInterface {
-    void Destroy(IConvexOverlapImpl::ShapeInterface::Self *self);
-    void Destroy_ea1654af0(IConvexOverlapImpl::ShapeInterface::Self *self);
-    float * getSupportingVertices(int a1, int *a2, float *a3, int a4, float *a5, int a6, float *a7, float *a8);
-  } // namespace ShapeInterface
-  bool checkOverlap(IConvexOverlapImpl::Self *self, const hkgpMesh::IConvexOverlap::IConvexShape *a2, const hkgpMesh::IConvexOverlap::IConvexShape *a3, float a4);
-  void Destroy(IConvexOverlapImpl::Self *self);
-  void Destroy_ea16548f0(IConvexOverlapImpl::Self *self);
-} // namespace IConvexOverlapImpl
+#include "havok/HavokGeomTypes.h"
 namespace hkArrayBase_hkcdDynamicTree_Tree_hkc_3d430a {
   hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>::SAHTask> * clearAndDeallocate(hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr::Self>::SAHTask> *self, hkMemoryAllocator::Self *a2);
 } // namespace hkArrayBase_hkcdDynamicTree_Tree_hkc_3d430a
@@ -902,18 +682,6 @@ namespace hkGeomHull {
   int visitAllNextAndMirrorEdges(int a1, int a2);
   hkGeomHull::Self * isValidTopology(hkGeomHull::Self *self, int a2);
 } // namespace hkGeomHull
-namespace hkGeometry {
-  namespace Triangle {
-    void * staticClass();
-  } // namespace Triangle
-  extern uintptr_t GeometryType;
-  void Construct(hkGeometry::Self *self, const hkGeometry::Self *a2);
-  uint32_t * Construct(uint32_t *a1);
-  hkGeometry::Self * clear(hkGeometry::Self *self);
-  hkGeometry::Self * isValid(hkGeometry::Self *self, uint32_t *a2);
-  hkGeometry::Self * appendGeometry(hkGeometry::Self *self, const hkGeometry::Self *a2, const hkMatrix4f::Self *a3, float *a4);
-  void * staticClass();
-} // namespace hkGeometry
 namespace hkGeometryProcessing {
   namespace ConstFunction_hkGeometryProcessing_IFu_6a1646 {
     void Destroy(hkGeometryProcessing::ConstFunction<hkGeometryProcessing::IFunction<hkVector4f::Self, float>> *self);
@@ -993,11 +761,6 @@ namespace hkGeometryUtility {
   void createConvexGeometry(int a1, int *a2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a3);
 } // namespace hkGeometryUtility
 namespace hkGeometryUtils {
-  namespace IVertices {
-    void Destroy(hkGeometryUtils::IVertices::Self *self);
-    int isWeldingAllowed();
-    void Destroy_ea17e1fd0(hkGeometryUtils::IVertices::Self *self);
-  } // namespace IVertices
   namespace Node {
     namespace Edge {
       hkGeometryUtils::Node::Edge::Self * Construct(hkGeometryUtils::Node::Edge::Self *self, const hkGeometryUtils::Node::Edge::Self *a2);
@@ -1061,47 +824,6 @@ namespace hkcdBspImpl {
     bool less(hkcdBspImpl::MatPoly::Self *self, const hkcdBspImpl::MatPoly::Self *a2);
   } // namespace MatPoly
 } // namespace hkcdBspImpl
-namespace hkcdConvexCellsCollection {
-  struct Cell;
-  struct CellIdDiscriminant;
-  void Destroy(hkcdConvexCellsCollection::Self *self);
-  void Destroy_ea1591e90(hkcdConvexCellsCollection::Self *self);
-} // namespace hkcdConvexCellsCollection
-namespace hkcdConvexCellsTree2D {
-  extern uintptr_t s_polyBounds;
-  void Destroy(hkcdConvexCellsTree2D::Self *self);
-  void Destroy_ea15aba40(hkcdConvexCellsTree2D::Self *self);
-  hkcdConvexCellsTree2D::Self * createBoundaryCell(hkcdConvexCellsTree2D::Self *self, uint32_t *a2);
-  int buildFromSolid(hkcdConvexCellsTree2D::Self *self, hkcdPlanarSolid::Self *a2);
-  hkcdPlanarGeometry::Self * Construct(volatile int32_t **a1, hkcdPlanarGeometryPlanesCollection::Self **a2, volatile int32_t *a3);
-} // namespace hkcdConvexCellsTree2D
-namespace hkcdConvexCellsTree3D {
-  void Destroy(hkcdConvexCellsTree3D::Self *self);
-  void Destroy_ea15ae4d0(hkcdConvexCellsTree3D::Self *self);
-  void Construct(hkcdConvexCellsTree3D::Self *self, hkcdConvexCellsCollection::Self *a2, hkcdPlanarGeometry::Self *a3, const hkcdConvexCellsTree3D::Self *a4);
-  void Construct(hkcdConvexCellsTree3D::Self *self, hkcdConvexCellsCollection::Self *a2, hkcdPlanarGeometry::Self *a3, bool a4);
-  int * collectLeafCells(int a1, hkMemoryAllocator::Self *a2);
-  int * collectSolidCells(int a1, hkMemoryAllocator::Self *a2);
-  int getUniquePolygonIdsFromCellIds(int a1, int *a2, int *a3);
-  int markBoundaryCells(int a1, int a2, uint32_t *a3);
-  int computeSolidRegionIslands(int a1, int *a2);
-  hkcdConvexCellsTree3D::Self * findOutputCell(hkcdConvexCellsTree3D::Self *self, int a2);
-  unsigned int inferCellsLabels(int a1);
-  unsigned int relabelCellsFromSolid(hkcdConvexCellsTree3D::Self *self, const hkcdPlanarSolid::Self *a2);
-  int reassignSolidGeomLabels(int a1, int a2, int a3, uint32_t *a4);
-  int extractBoundaryPolygonsFromCellIds(int a1, int *a2, hkcdPlanarGeometry::Self *a3, int *a4);
-  int buildSolidFromSubsetOfCells(int a1, int *a2);
-  hkcdConvexCellsTree3D::Self * createBoundaryCell(hkcdConvexCellsTree3D::Self *self, int a2);
-  int extractCellGeometry(int a1, int a2, uint32_t *a3);
-  void Construct(hkcdConvexCellsTree3D::Self *self, hkcdPlanarGeometry::Self *a2, bool a3);
-  unsigned int updateConnectivity(int a1, int a2, int a3, int a4, int a5, int a6);
-  int splitCell(int a1, int a2, int a3, int a4, int *a5, int *a6);
-  int buildFromSolid(hkcdConvexCellsTree3D::Self *self, hkcdPlanarSolid::Self *a2);
-  void Construct(hkcdConvexCellsTree3D::Self *self, const hkcdConvexCellsTree3D::Self *a2);
-  double * computeCellVertices(int a1, int a2, int *a3, char a4);
-  unsigned int removeCellsOfType(int a1, int a2);
-  int debugPrint(hkcdConvexCellsTree3D::Self *self);
-} // namespace hkcdConvexCellsTree3D
 namespace hkcdConvexCellsTreeImpl {
   int vectorEq(uint32_t *a1, uint32_t *a2);
   unsigned int vectorLess(uint32_t *a1, uint32_t *a2);
@@ -1123,55 +845,6 @@ namespace hkcdConvexPenetrationUtil {
   int getPointForSimplex(hkcdConvexPenetrationUtil::Self *self, const hkVector4f::Self *a2, Vertex *a3);
   hkcdConvexPenetrationUtil::Self * findBestProjection(hkcdConvexPenetrationUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, Vertex *a4, Vertex *a5);
 } // namespace hkcdConvexPenetrationUtil
-namespace hkcdDynamicAabbTree {
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkcdDynamicAabbTree::Self *self);
-  void Destroy_ea160baa0(hkcdDynamicAabbTree::Self *self);
-  void Construct(hkcdDynamicAabbTree::Self *self);
-  int Construct(int a1, int a2);
-  unsigned int remove(hkcdDynamicAabbTree::Self *self, unsigned int a2);
-  int clear(hkcdDynamicAabbTree::Self *self);
-  int getLeafData(hkcdDynamicAabbTree::Self *self, unsigned int a2);
-  int getMemoryFootPrint(hkcdDynamicAabbTree::Self *self);
-  int getNumLeaves(hkcdDynamicAabbTree::Self *self);
-  hkcdDynamicAabbTree::Self * reserveLeaves(hkcdDynamicAabbTree::Self *self, int a2, int a3);
-  int insert(hkcdDynamicAabbTree::Self *self, const hkAabb::Self *a2, unsigned int a3);
-  int insertPoint(hkcdDynamicAabbTree::Self *self, const hkVector4f::Self *a2, unsigned int a3);
-  int tryInsert(int a1, uint32_t *a2, int a3, uint32_t *a4);
-  int tryInsertPoint(int a1, int *a2, int a3, uint32_t *a4);
-  unsigned int update(hkcdDynamicAabbTree::Self *self, unsigned int a2, const hkAabb::Self *a3);
-  int rebuildFast(hkcdDynamicAabbTree::Self *self, int a2);
-  int optimizeIncremental(hkcdDynamicAabbTree::Self *self, int a2, int a3);
-  int castSphere(int a1, int a2, unsigned int *a3, int *a4, int a5);
-  int queryAabb(int a1, float *a2, int a3);
-  uint32_t * queryAabb(uint32_t *a1, int a2, float *a3, int a4);
-  int getClosestPoint(int a1, float *a2, float *a3, float *a4);
-  int getClosestPoint(int a1, float *a2, float *a3, int a4, float *a5);
-  int getAllPairs(float a1, int a2, int a3, int a4);
-  int getAllPairs(float a1, int a2, int a3);
-  hkcdDynamicAabbTree::Self * rebuild(hkcdDynamicAabbTree::Self *self, int a2);
-  int castRay(int a1, float *a2, unsigned int *a3, int a4);
-} // namespace hkcdDynamicAabbTree
-namespace hkcdDynamicSimdTree {
-  void Destroy(pthread_mutex_t *self);
-  void Destroy_ea15f41f0(pthread_mutex_t *self);
-  int refitBranch(hkcdDynamicSimdTree::Self *self, int a2);
-  int clear(hkcdDynamicSimdTree::Self *self, bool a2);
-  int reserveLeaves(hkcdDynamicSimdTree::Self *self, int a2, bool a3);
-  int allocateLeaf(hkcdDynamicSimdTree::Self *self);
-  int releaseLeaf(hkcdDynamicSimdTree::Self *self, int a2);
-  hkAabb::Self * getLeafAabb(hkcdDynamicSimdTree::Self *self, int a2, hkAabb::Self *a3);
-  int refitLeaf(hkcdDynamicSimdTree::Self *self, int a2, const hkAabb::Self *a3);
-  int refitAllLeaves(hkcdDynamicSimdTree::Self *a1, int a2, int a3, uint32_t *a4, int a5, int a6, int *a7, int a8, int a9, int a10, int a11);
-  int removeLeaf(hkcdDynamicSimdTree::Self *a1, int a2, hkMemoryAllocator::Self *a3);
-  int initializeThreadContexts(int *a1, int *a2, int a3, int a4);
-  unsigned int * releaseThreadContexts(uint32_t *a1, unsigned int *a2, int a3);
-  int checkIntegrity(hkcdDynamicSimdTree::Self *self);
-  int allocateNode(pthread_mutex_t *self, bool a2);
-  unsigned int insertLeaf(pthread_mutex_t *a1, int a2, float *a3, unsigned int Node, uint32_t *a5);
-  bool updateLeaf(pthread_mutex_t *a1, int a2, float *a3, char a4, hkMemoryAllocator::Self *a5);
-} // namespace hkcdDynamicSimdTree
 namespace hkcdDynamicTree {
   namespace AnisotropicMetric {
     void * staticClass();
@@ -1282,7 +955,6 @@ namespace hkcdFourAabb {
   float * getCompoundAabb(hkcdFourAabb::Self *self, __m128 *a2);
 } // namespace hkcdFourAabb
 namespace hkcdGsk {
-  extern uintptr_t Cache;
   int linearCast(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
   int getClosestPoint(int a1, int a2, int a3, int a4, int a5, uint8_t *a6, int a7);
   int getClosestPoint(int a1, int a2, int a3, int a4, int a5, int a6, int a7, uint8_t *a8, int a9);
@@ -1295,10 +967,6 @@ namespace hkcdGskBase {
     void Destroy_ea1a9ebb0(hkcdGskBase::RayCastShapeInterface<hkcdGsk_Vector4Shape> *self);
     uint32_t * getSupportingVertices(int a1, int *a2, float *a3, int a4, int a5, uint32_t *a6, uint32_t *a7, uint32_t *a8);
   } // namespace RayCastShapeInterface_hkcdGsk_Vector4Shape_842aea
-  namespace ShapeInterface {
-    void Destroy(hkcdGskBase::ShapeInterface::Self *self);
-    void Destroy_ea1654ba0(hkcdGskBase::ShapeInterface::Self *self);
-  } // namespace ShapeInterface
 
   extern uintptr_t _checkTriangleBoundaries;
   extern uintptr_t _processEdgeTriangle;
@@ -1323,11 +991,6 @@ namespace hkcdGskImpl_hkcdGsk_Vector4ShapeInte_315686 {
   int getClosestPointImpl(__m128 *a1, int a2, int *a3, int *a4, int a5, uint32_t *a6, int *a7, int *a8, int a9);
   int linearCast_hkcdGsk_Cache_b79ca7(__m128 *a1, int a2, uint32_t *a3, int *a4, int a5, int a6, float *a7, int *a8);
 } // namespace hkcdGskImpl_hkcdGsk_Vector4ShapeInte_315686
-namespace hkcdGsk_Vector4ShapeInterface {
-  void Destroy(hkcdGsk_Vector4ShapeInterface::Self *self);
-  void Destroy_ea1a9eb60(hkcdGsk_Vector4ShapeInterface::Self *self);
-  int getSupportingVertices(int a1, int *a2, float *a3, int *a4, float *a5, uint32_t *a6, int a7, float *a8);
-} // namespace hkcdGsk_Vector4ShapeInterface
 namespace hkcdMathErrorBoundsCalculator {
   namespace Vector {
     unsigned int setMul(hkcdMathErrorBoundsCalculator::Vector::Self *self, const hkcdMathErrorBoundsCalculator::Vector::Self *a2, const hkcdMathErrorBoundsCalculator::Vector::Self *a3);
@@ -1340,85 +1003,6 @@ namespace hkcdOperandImpl {
     bool less(hkcdOperandImpl::SrcPoly::Self *self, const hkcdOperandImpl::SrcPoly::Self *a2);
   } // namespace SrcPoly
 } // namespace hkcdOperandImpl
-namespace hkcdPlanarCsgOperand {
-  namespace GeomSource {
-    void * staticClass();
-    hkcdPlanarCsgOperand::GeomSource::Self * Construct(hkcdPlanarCsgOperand::GeomSource::Self *self);
-    hkcdPlanarCsgOperand::GeomSource::Self * Construct(hkcdPlanarCsgOperand::GeomSource::Self *self, const hkcdPlanarCsgOperand::Self *a2, int a3);
-    void Construct();
-    void Destroy(hkcdPlanarCsgOperand::GeomSource::Self *self);
-  } // namespace GeomSource
-  extern uintptr_t Members;
-  void * staticClass();
-  void Construct(hkcdPlanarCsgOperand::Self *self);
-  uint32_t * Construct(uint32_t *a1);
-  void Destroy(hkcdPlanarCsgOperand::Self *self);
-  void Destroy_ea1592980(hkcdPlanarCsgOperand::Self *self);
-  int getOrCreateConvexCellTree(hkcdPlanarCsgOperand::Self *self, bool a2, bool a3);
-  int setPlanesCollection(hkcdPlanarCsgOperand::Self *self, const hkcdPlanarGeometryPlanesCollection::Self *a2, int *a3);
-  int shiftPlaneIds(hkcdPlanarCsgOperand::Self *self, int a2);
-  int getPlanesCollection(hkcdPlanarCsgOperand::Self *self);
-  volatile int32_t * buildFinalGeometry(volatile int32_t **a1, volatile int32_t **a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
-  int createGeometryFromGeometrySource(hkcdPlanarCsgOperand::Self *a1, int a2, int a3, int a4, int a5, hkcdPlanarGeometryPlanesCollection::Self *a6);
-  int collectUsedPlaneIds(hkcdPlanarCsgOperand::Self *self, hkBitField::Self *a2);
-  int addGeometrySource(hkcdPlanarCsgOperand::Self *self, const hkcdPlanarCsgOperand::GeomSource::Self *a2);
-  int buildDanglingGeometry(hkcdPlanarCsgOperand::Self *self, int a2, int a3, hkcdPlanarSolid::Self *a4);
-  int copyData(hkcdPlanarCsgOperand::Self *self, const hkcdPlanarCsgOperand::Self *a2, bool a3, bool a4, bool a5, bool a6);
-  int copyData(hkcdPlanarCsgOperand::Self *self, const hkcdPlanarCsgOperand::Self *a2, hkcdPlanarGeometryPlanesCollection::Self *a3, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdPlanarGeometryPolygonCollection::Self> *a4, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdConvexCellsCollection::Self> *a5, hkcdPlanarGeometryPrimitives::Collection<28> *a6, int a7, volatile int32_t *a8);
-  void simplifyFromBoundaries(hkcdPlanarCsgOperand::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, unsigned int a14, int a15, int a16, int a17, int a18);
-  void buildGeometryFromGeomSources(hkcdPlanarCsgOperand::Self *self, bool a2, bool a3);
-  int removeUnusedPlanes(hkcdPlanarCsgOperand::Self *self);
-} // namespace hkcdPlanarCsgOperand
-namespace hkcdPlanarEntity {
-  extern uintptr_t Members;
-  void extractGeometry();
-  void Destroy(hkcdPlanarEntity::Self *self);
-  void Destroy_ea159abb0(hkcdPlanarEntity::Self *self);
-  void * staticClass();
-} // namespace hkcdPlanarEntity
-namespace hkcdPlanarGeometry {
-  namespace VertexStorage {
-    void Destroy(hkcdPlanarGeometry::VertexStorage::Self *self);
-    void Destroy_ea15d2130(hkcdPlanarGeometry::VertexStorage::Self *self);
-  } // namespace VertexStorage
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkcdPlanarGeometry::Self *self);
-  void Destroy_ea15d2360(hkcdPlanarGeometry::Self *self);
-  void Construct(hkcdPlanarGeometry::Self *self, const hkcdPlanarGeometry::Self *a2);
-  void weldPolygonVertices();
-  int approxClassify(int *a1, int a2, int a3);
-  double * transformVerticesCache(hkcdPlanarGeometry::Self *self, __m128 *a2, bool a3);
-  unsigned int shiftPlaneIds(hkcdPlanarGeometry::Self *self, int a2);
-  int checkPlanesConsistency(hkcdPlanarGeometry::Self *self);
-  unsigned int remapPolygonMaterialIds(hkcdPlanarGeometry::Self *self, hkArray<unsigned int, hkContainerHeapAllocator::Self> *a2);
-  unsigned int containsPolygonsWithInvalidMaterial(hkcdPlanarGeometry::Self *self);
-  unsigned int collectUsedPlaneIds(hkcdPlanarGeometry::Self *self, hkBitField::Self *a2);
-  unsigned int collectUsedMaterialIds(hkcdPlanarGeometry::Self *self, hkBitField::Self *a2);
-  unsigned int getAllPolygons(int a1, hkMemoryAllocator::Self *a2);
-  hkcdPlanarGeometry::Self * setPlanesCollection(hkcdPlanarGeometry::Self *self, hkcdPlanarGeometryPlanesCollection::Self *a2, const int *a3);
-  void (**Construct(uint32_t *a1, int a2, int a3, int a4))(hkcdPlanarGeometry::Self * self);
-  int clipPolygon(int a1, int a2, int *a3, int *a4, int a5, int a6, int a7);
-  int classify(uint32_t *a1, int a2, int a3);
-  unsigned int removePolygons(int a1, uint32_t *a2);
-  unsigned int keepPolygons(int a1, uint32_t *a2);
-  int * addPolygon(int *a1, int a2, int a3, int a4, int a5);
-  unsigned int recomputeVerticesCache(hkcdPlanarGeometry::Self *self, int a2);
-  hkcdPlanarGeometry::Self * Construct(hkcdPlanarGeometry::Self *a1, int a2);
-  unsigned int computePolygonApproxVertices(uint32_t *a1, uint32_t *a2);
-  hkLifoAllocator::Self * split(uint32_t *a1, int a2, int a3, uint32_t *a4, uint32_t *a5);
-  uint32_t * extractPolygonGeometry(int a1, hkSimdInt<256> *a2, int *a3);
-  uint32_t * extractPolygonsGeometry(int a1, uint32_t *a2, uint32_t *a3);
-  int extractGeometry(hkcdPlanarGeometryPrimitives::Collection<28> **self, hkGeometry::Self *a2);
-  int appendGeometryPolygons(uint32_t *a1, int a2, int a3, unsigned int a4, uint32_t *a5, hkMemoryAllocator::Self *a6, char a7, int a8);
-  int check2dIntersection(uint32_t *a1, uint32_t *a2, uint32_t *a3);
-  int check2dIntersection(int a1, uint32_t *a2, int a3, uint32_t *a4);
-  int appendGeometryPolygons(int a1, int a2, uint32_t *a3, char a4, int *a5, int a6);
-  hkArrayUtil::Self * getAllPolygonsPlanes(int a1, uint32_t *a2, int *a3, char a4);
-  void weldPlanes(const hkcdPlanarGeometryPlanesCollection::Self **self, hkArray<int, hkContainerHeapAllocator::Self> *a2);
-  int checkPolygonCachedValues(uint32_t *a1, uint32_t *a2);
-  int checkPolygonConvexity(uint32_t *a1, uint32_t *a2);
-} // namespace hkcdPlanarGeometry
 namespace hkcdPlanarGeometryBooleanUtil {
   hkcdBspBooleanImpl::Self * setOperatorsForInPlaceMerge(hkcdPlanarGeometryBooleanUtil::Self *self, hkcdPlanarCsgOperand::Self *a2);
   int finalizeInPlaceMerge(hkcdBspBooleanImpl::Self *a1, hkcdPlanarCsgOperand::Self *a2, char a3);
@@ -1427,36 +1011,6 @@ namespace hkcdPlanarGeometryBooleanUtil {
   int * compute(hkcdPlanarCsgOperand::Self *a1, int a2, hkcdPlanarCsgOperand::Self *a3, hkcdPlanarCsgOperand::Self **a4, int *a5, int a6, char a7, hkArray<int, hkContainerHeapAllocator::Self> *a8, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdConvexCellsCollection::Self> *a9);
   int addCoplanarPolygonsToMesh(hkcdPlanarGeometry::Self *a1, unsigned int *a2, unsigned int a3, int *a4);
 } // namespace hkcdPlanarGeometryBooleanUtil
-namespace hkcdPlanarGeometryPlanesCollection {
-  extern uintptr_t Members;
-  int getPlane(int a1, int a2, int a3);
-  void * staticClass();
-  void Destroy(hkcdPlanarGeometryPlanesCollection::Self *self);
-  void Destroy_ea15c9fc0(hkcdPlanarGeometryPlanesCollection::Self *self);
-  hkcdPlanarGeometryPrimitives::Plane::Self * Construct(uint32_t *a1, int a2);
-  hkcdPlanarGeometryPrimitives::Plane::Self * createBoundaryPlanes(hkcdPlanarGeometryPlanesCollection::Self *self);
-  void Construct(hkcdPlanarGeometryPlanesCollection::Self *self);
-  void Construct(hkcdPlanarGeometryPlanesCollection::Self *self, const hkAabb::Self *a2, int a3);
-  int computeMappingBetweenPlaneSets(hkcdPlanarGeometryPlanesCollection::Self *self, const hkcdPlanarGeometryPlanesCollection::Self *a2, const hkcdPlanarGeometryPlanesCollection::Self *a3);
-  int * computeMaxNumUsedBits(hkcdPlanarGeometryPlanesCollection::Self *self, int *a2, int *a3);
-  int applyTransform(__m128i a1, hkcdPlanarGeometryPlanesCollection::Self *self, const hkQTransform::Self *a3, char a4, bool a5, int a6, int a7);
-  int append(hkcdPlanarGeometryPlanesCollection::Self *self, const hkcdPlanarGeometryPlanesCollection::Self *a2, hkArray<hkHandle<unsigned int, 268435455u, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator::Self> *a3);
-  int weldPlanes(hkcdPlanarGeometryPlanesCollection::Self *self, hkArray<int, hkContainerHeapAllocator::Self> *a2);
-  int removePlanes(hkcdPlanarGeometryPlanesCollection::Self *self, const hkBitField::Self *a2, hkArray<int, hkContainerHeapAllocator::Self> *a3);
-  void Construct(hkcdPlanarGeometryPlanesCollection::Self *self, const hkcdPlanarGeometryPlanesCollection::Self *a2);
-  int * createMergedCollection(hkcdPlanarGeometryPlanesCollection::Self *self, const hkcdPlanarGeometryPlanesCollection::Self *a2, const hkcdPlanarGeometryPlanesCollection::Self *a3);
-} // namespace hkcdPlanarGeometryPlanesCollection
-namespace hkcdPlanarGeometryPolygonCollection {
-  struct Polygon;
-  struct PolygonIdDiscriminant;
-  void * staticClass();
-  void Destroy(hkcdPlanarGeometryPolygonCollection::Self *self);
-  void Destroy_ea15c9490(hkcdPlanarGeometryPolygonCollection::Self *self);
-  void Construct(hkcdPlanarGeometryPolygonCollection::Self *self);
-  void Construct(hkcdPlanarGeometryPolygonCollection::Self *self, const hkcdPlanarGeometryPolygonCollection::Self *a2);
-  uint32_t * Construct(uint32_t *a1);
-  unsigned int compactStorage(hkcdPlanarGeometryPolygonCollection::Self *self);
-} // namespace hkcdPlanarGeometryPolygonCollection
 namespace hkcdPlanarGeometryPredicates {
   int computeIntersectionDeterminants(int64_t *a1, int a2, int64_t *a3, int a4);
   bool sameOrientation(hkcdPlanarGeometryPredicates::Self *self, const hkcdPlanarGeometryPrimitives::Plane::Self *a2);
@@ -1519,48 +1073,6 @@ namespace hkcdPlanarGeometryWeldUtil {
   int computeMappingBetweenPlaneSets(uint32_t *a1, uint32_t *a2, int *a3, int a4);
   int getPotentiallyCollidingPoints(uint32_t *a1, unsigned int a2, int a3);
 } // namespace hkcdPlanarGeometryWeldUtil
-namespace hkcdPlanarSolid {
-  namespace ArrayMgr {
-    void Destroy(hkcdPlanarSolid::ArrayMgr::Self *self);
-    void Destroy_ea1592230(hkcdPlanarSolid::ArrayMgr::Self *self);
-  } // namespace ArrayMgr
-  namespace Node {
-    void * staticClass();
-  } // namespace Node
-  namespace NodeStorage {
-    extern uintptr_t Members;
-    void Destroy(hkcdPlanarSolid::NodeStorage::Self *self);
-    void Destroy_ea15b6be0(hkcdPlanarSolid::NodeStorage::Self *self);
-    void * staticClass();
-  } // namespace NodeStorage
-  struct ArrayIdDiscriminant;
-  struct ArraySlot;
-  extern uintptr_t Members;
-  void * staticClass();
-  int classifyPolygons(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-  void Destroy(hkcdPlanarSolid::Self *self);
-  void Destroy_ea15bceb0(hkcdPlanarSolid::Self *self);
-  int Construct(uint32_t *a1, int a2, int a3, int a4, int a5);
-  uint32_t * Construct(uint32_t *a1);
-  hkcdPlanarSolid::Self * clear(hkcdPlanarSolid::Self *self);
-  int buildConvex(int a1, int a2, int a3);
-  hkcdPlanarSolid::Self * setPlanesCollection(hkcdPlanarSolid::Self *self, const hkcdPlanarGeometryPlanesCollection::Self *a2, int *a3, bool a4);
-  uint32_t * shiftPlaneIds(hkcdPlanarSolid::Self *self, int a2);
-  uint32_t * collectUsedPlaneIds(hkcdPlanarSolid::Self *self, hkBitField::Self *a2);
-  int collapseIdenticalLabels(hkcdPlanarSolid::Self *self);
-  int optimizeStorage(hkcdPlanarSolid::Self *self);
-  int pickSplittingPlane(int a1, int a2, int a3, int a4, unsigned int a5, uint32_t *a6, int a7);
-  int buildTree(int a1, int a2, int a3, unsigned int *a4, unsigned int *a5, uint8_t a6);
-  int buildTree2D(int a1, int a2, int a3, unsigned int *a4, unsigned int *a5);
-  int collapseUnknownLabels(hkcdPlanarSolid::Self *self);
-  int classifyInsideOrBoundaryPolygons(int a1, int a2, unsigned int *a3, int *a4);
-  int computeMaxDepth(hkcdPlanarSolid::Self *self);
-  int computeNumLeafNodes(hkcdPlanarSolid::Self *self);
-  int computeNumNodesWithLabel(hkcdPlanarSolid::Self *self, unsigned int a2);
-  int classifyPolygons(int a1, int a2, int a3, uint32_t *a4, int *a5, int *a6, int *a7, uint32_t *a8);
-  int computeBoundary(int a1, int a2, hkcdPlanarGeometry::Self *a3);
-  int dbgPrint(hkcdPlanarSolid::Self *self);
-} // namespace hkcdPlanarSolid
 namespace hkcdPlaneWeldUtilImpl {
   unsigned int vectorLess(uint32_t *a1, uint32_t *a2);
 } // namespace hkcdPlaneWeldUtilImpl
@@ -1575,10 +1087,6 @@ namespace hkcdRayCastTriangle {
   int * rayTriangleImpl_true_true_true_ecd8b5(int *a1, float *a2, float *a3, float *a4, float *a5, int a6, float *a7, int a8);
   int * safeUsingDynamicTolerance(int *a1, float *a2, float *a3, float *a4, float *a5, int a6, float *a7, int a8);
 } // namespace hkcdRayCastTriangle
-namespace hkcdShape {
-  void * staticClass();
-  uint32_t * Construct(uint32_t *a1);
-} // namespace hkcdShape
 namespace hkcdShapeDispatchType {
   void * staticClass();
 } // namespace hkcdShapeDispatchType
@@ -1625,50 +1133,8 @@ namespace hkcdShapeType {
   extern uintptr_t USER2;
   void * staticClass();
 } // namespace hkcdShapeType
-namespace hkcdSimdTree {
-  namespace IParallelBuild {
-    namespace IRunnable {
-      void Destroy(hkcdSimdTree::IParallelBuild::IRunnable::Self *self);
-      void Destroy_ea15f3eb0(hkcdSimdTree::IParallelBuild::IRunnable::Self *self);
-    } // namespace IRunnable
-  } // namespace IParallelBuild
-  namespace Node {
-    void * staticClass();
-  } // namespace Node
-  extern uintptr_t BuildContext;
-  void * staticClass();
-  void Destroy(hkcdSimdTree::Self *self);
-  void Destroy_ea15f3f70(hkcdSimdTree::Self *self);
-  uint32_t * clear(hkcdSimdTree::Self *self);
-  uint32_t * Construct(int *a1, uint32_t *a2);
-  int getDepth(hkcdSimdTreeUtils::Self **self, hkcdSimdTree::Node::Self *a2);
-  int countLeaves(hkcdSimdTree::Self *self, int a2, bool a3);
-  int countLeaves(hkcdSimdTree::Self *self, hkArray<int, hkContainerHeapAllocator::Self> *a2);
-  int buildFromAabbs(hkcdSimdTree::Self *a1, int a2, int a3);
-  int buildFromSpheres(hkcdSimdTree::Self *a1, int a2, int a3);
-  int buildCustom(hkcdSimdTree::Self *a1, int a2, int a3);
-  int checkIntegrity(hkcdSimdTree::Self *self);
-  void runDiagnostics();
-  void buildFromAabbs(hkcdSimdTree::Self *a1, int a2, const void *a3, int a4, int a5);
-} // namespace hkcdSimdTree
 namespace hkcdSimdTreeUtils {
   namespace Build {
-    namespace EmptyRunnable {
-      void run();
-      void Destroy(hkcdSimdTreeUtils::Build::EmptyRunnable::Self *self);
-      void Destroy_ea15f3e10(hkcdSimdTreeUtils::Build::EmptyRunnable::Self *self);
-    } // namespace EmptyRunnable
-    namespace IRefit {
-
-      extern uintptr_t _refitNode;
-      void Destroy(hkcdSimdTreeUtils::Build::IRefit::Self *self);
-      void Destroy_ea15f3d20(hkcdSimdTreeUtils::Build::IRefit::Self *self);
-      int refitNode_hkcdSimdTreeUtils_Build_19571c(uint32_t *a1, int a2, int a3);
-      int refitNode_hkcdSimdTreeUtils_Build_80437c(int *a1, int a2, __m128 *a3);
-      int refitNode_hkcdSimdTreeUtils_Build_dcc7df(hkIntSpaceUtil::Self *a1, int a2, __m128 *a3);
-      int refitNode_hkcdSimdTreeUtils_Build_f16f63(int *a1, int a2, __m128 *a3);
-      void refitNode_hkcdSimdTreeUtils_Build_c3760f(hkcdSimdTreeUtils::Build::IRefit::Self *self, const hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> *a2, __m128 *a3);
-    } // namespace IRefit
     namespace RefitT_hkcdSimdTreeUtils_Build_1bd04f {
       void Destroy(hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres> *self);
       void Destroy_ea15f3d80(hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres> *self);
@@ -1693,11 +1159,6 @@ namespace hkcdSimdTreeUtils {
       void refitBranch(hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> *self, const hkVector4f::Self *a2, int a3, hkcdSimdTree::Node::Self *a4, int a5, int a6);
       void refitNode(hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> *self, const hkVector4f::Self *a2, int a3, const hkcdSimdTree::Node::Self *a4, __m128 *a5);
     } // namespace RefitT_hkcdSimdTreeUtils_Build_aa1cd6
-    namespace Task {
-      void Destroy(hkcdSimdTreeUtils::Build::Task::Self *self);
-      void Destroy_ea15f3e60(hkcdSimdTreeUtils::Build::Task::Self *self);
-      int run(volatile int32_t **self);
-    } // namespace Task
     struct GetLeafAabbFromAabbs;
     struct GetLeafAabbFromAabbs16;
     struct GetLeafAabbFromICustomRefit;
@@ -1716,24 +1177,6 @@ namespace hkcdSimdTreeUtils {
   } // namespace CompactAndCount_GenericSimd
   int getMaxDepth(hkcdSimdTreeUtils::Self *self, const hkcdSimdTree::Node::Self *a2, int a3);
 } // namespace hkcdSimdTreeUtils
-namespace hkcdStaticAabbTree {
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkcdStaticAabbTree::Self *self);
-  void Destroy_ea1604690(hkcdStaticAabbTree::Self *self);
-  void Construct(hkcdStaticAabbTree::Self *self);
-  int Construct(int a1, int a2);
-  int getMemoryFootPrint(hkcdStaticAabbTree::Self *self);
-  int getNumLeaves(hkcdStaticAabbTree::Self *self);
-  int buildFromDynamicTree(hkcdStaticAabbTree::Self *self, const hkcdDynamicAabbTree::Self *a2);
-  int castSphere(int a1, float *a2, unsigned int *a3, float *a4, int a5);
-  int queryAabb(int a1, float *a2, int a3);
-  int queryAabb_ea1607090(int a1, float *a2, int a3);
-  int getClosestPoint(int a1, float *a2, float *a3, int a4, float *a5);
-  int getAllPairs(float a1, int a2, int a3);
-  int getAllPairs(float a1, int a2, int a3, int a4);
-  int castRay(int a1, float *a2, unsigned int *a3, int a4);
-} // namespace hkcdStaticAabbTree
 namespace hkcdStaticMeshTreeBase {
   namespace Connectivity {
     int reset(hkcdStaticMeshTreeBase::Connectivity::Self *self);
@@ -1853,35 +1296,6 @@ namespace hkcdTriangleUtil {
   int clipWithPlane(float *a1, float *a2, float *a3, float *a4, float *a5, float *a6);
   bool checkForFlatConvexQuad(hkcdTriangleUtil::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
 } // namespace hkcdTriangleUtil
-namespace hkcdVertexGeometry {
-  namespace VPolygonCollection {
-    void Destroy(hkcdVertexGeometry::VPolygonCollection::Self *self);
-    void Destroy_ea159ad20(hkcdVertexGeometry::VPolygonCollection::Self *self);
-  } // namespace VPolygonCollection
-  namespace VPolygonCollectionBase {
-    void Destroy(hkcdVertexGeometry::VPolygonCollectionBase::Self *self);
-    void Destroy_ea159ac70(hkcdVertexGeometry::VPolygonCollectionBase::Self *self);
-    hkcdVertexGeometry::VPolygonCollectionBase::Self * Construct(hkcdVertexGeometry::VPolygonCollectionBase::Self *self);
-    hkcdVertexGeometry::VPolygonCollectionBase::Self * Construct(hkcdVertexGeometry::VPolygonCollectionBase::Self *self, const hkcdVertexGeometry::VPolygonCollectionBase::Self *a2);
-  } // namespace VPolygonCollectionBase
-  namespace Edge { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
-  namespace Line { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-  namespace Vertex { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-  void Destroy(hkcdVertexGeometry::Self *self);
-  void Destroy_ea159afa0(hkcdVertexGeometry::Self *self);
-  int remapVertices(hkcdVertexGeometry::Self *self, const hkArray<int, hkContainerHeapAllocator::Self> *a2);
-  int remapLines(hkcdVertexGeometry::Self *self, const hkArray<int, hkContainerHeapAllocator::Self> *a2);
-  int remapEdges(hkcdVertexGeometry::Self *self, const hkArray<int, hkContainerHeapAllocator::Self> *a2);
-  int * getAllPolygonIds(int a1, hkMemoryAllocator::Self *a2);
-  int weldVertices(hkcdVertexGeometry::Self *self);
-  int repairTJunctions(hkcdVertexGeometry::Self *self);
-  int weldIdenticalVertices(hkcdVertexGeometry::Self *self);
-  int weldIdenticalLines(hkcdVertexGeometry::Self *self);
-  int weldLines(hkcdVertexGeometry::Self *self);
-  int weldIdenticalEdges(hkcdVertexGeometry::Self *self);
-  hkcdVertexGeometry::Self * createFromPlanarGeometry(int a1, int a2);
-  hkcdVertexGeometry::Self * createFromPlanarGeometry(hkcdVertexGeometry::Self *self);
-} // namespace hkcdVertexGeometry
 namespace hkcdVertexGeometryImpl {
   namespace VertexLinePair {
     bool less(hkcdVertexGeometryImpl::VertexLinePair::Self *self, const hkcdVertexGeometryImpl::VertexLinePair::Self *a2);
@@ -1923,105 +1337,6 @@ namespace hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e27 {
   void Destroy(hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator::Self> *self);
   void Destroy_ea1640760(hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator::Self> *self);
 } // namespace hkgpAbstractMesh_hkgpIndexedMeshDefinitio_896e27
-namespace hkgpConvexHull {
-  struct AbsoluteScaleConfig;
-  namespace BuildConfig { /* Self already defined */ }
-  extern uintptr_t Inputs;
-  struct SimplifyConfig;
-  extern uintptr_t Triangle;
-  struct Vertex;
-  void Construct(hkgpConvexHull::Self *self);
-  char * userData(hkgpConvexHull::Self *self);
-  char * userObject(hkgpConvexHull::Self *self);
-  int deleteUserObject(hkgpConvexHull::Self *self);
-  int reset(hkgpConvexHull::Self *self);
-  void Destroy(hkgpConvexHull::Self *self);
-  void Destroy_ea1625f20(hkgpConvexHull::Self *self);
-  int uid(hkgpConvexHull::Self *self);
-  int changeUid(hkgpConvexHull::Self *self, unsigned int a2);
-  int32_t * resetUidGenerator();
-  int build(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int a3, const hkgpConvexHull::BuildConfig::Self *a4);
-  int build(hkgpConvexHull::Self *a1, int a2, const hkgpConvexHull::BuildConfig::Self *a3);
-  int buildPlanar(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int a3, const hkVector4f::Self *a4, const hkgpConvexHull::BuildConfig::Self *a5);
-  int buildPlanar(hkgpConvexHull::Self *a1, int a2, const hkVector4f::Self *a3, const hkgpConvexHull::BuildConfig::Self *a4);
-  hkgpConvexHull::Self * hasIndices(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * hasMassProperties(hkgpConvexHull::Self *self, int a2);
-  int hasValidMassProperties(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * isVertexUsed(hkgpConvexHull::Self *self, const hkVector4f::Self **a2, bool *a3);
-  int getConfiguration(hkgpConvexHull::Self *self);
-  int getConfiguration_ea1626530(hkgpConvexHull::Self *self);
-  int getDimensions(hkgpConvexHull::Self *self);
-  hkgpConvexHull::Self * getProjectionAxis(hkgpConvexHull::Self *self, int a2);
-  int getProjectionPlane(hkgpConvexHull::Self *self);
-  int getNumVertices(hkgpConvexHull::Self *self);
-  int getFirstVertex(hkgpConvexHull::Self *self);
-  int getNext(hkgpConvexHull::Self *self, const Vertex *a2);
-  hkgpConvexHull::Self * getPosition(hkgpConvexHull::Self *self, const Vertex *a2, int *a3);
-  uint16_t * getSourcePosition(hkgpConvexHull::Self *self, const Vertex *a2);
-  int getBoundingBox(int a1, hkgpConvexHull::Self *a2, int a3, float a4, float a5);
-  int getNumTriangles(hkgpConvexHull::Self *self);
-  int getFirstTriangle(hkgpConvexHull::Self *self);
-  int getNext(int a1, int a2);
-  int getVertex(int a1, int a2, int a3);
-  float * getPlaneEquation(float *a1, hkgpConvexHull::Self *a2, int a3);
-  unsigned int getNeighbour(int a1, int a2, int a3);
-  int getSupportingVertex(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, hkVector4f::Self *a3);
-  hkgpConvexHull::Self * getMinimumDistanceFromPlane(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, __m128 *a3);
-  hkgpConvexHull::Self * getMaximumDistanceFromPlane(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, float *a3);
-  float * getWidth(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int32_t *a3);
-  int getNearestVertex(int a1, int a2, float *a3, int *a4);
-  float * getFarthestVertex(int a1, int a2, float *a3, int *a4);
-  int getCentroid(hkgpConvexHull::Self *self);
-  char classify(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, float a3, float *a4);
-  void generateGeometry(int a1, int a2, int *a3, int a4, int a5);
-  hkArrayUtil::Self * fetchPositions(int a1, int a2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a3);
-  int buildFromPlanes(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int a3, const hkgpConvexHull::BuildConfig::Self *a4);
-  int buildFromPlanes(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, int a3, const hkVector4f::Self *a4, const hkgpConvexHull::BuildConfig::Self *a5);
-  hkgpConvexHull::Self * getEdgeLengths(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * clone(hkgpConvexHullImpl::Self **self);
-  int buildFromDiscs(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, hkSphere::Self *a3, int a4, const hkgpConvexHull::BuildConfig::Self *a5);
-  void buildIndices(int a1, int a2, char a3);
-  int generateIndexedFaces(int a1, int a2, int *a3, int *a4, char a5);
-  int generateIndexedFaces(int a1, int a2, hkArray<int, hkContainerHeapAllocator::Self> *a3, hkArray<int, hkContainerHeapAllocator::Self> *a4, char a5);
-  char * isPointInside(char *a1, int a2, float *a3, char a4, float a5);
-  hkgpConvexHull::Self * clipLine(hkgpConvexHull::Self *self, char ***a2, const hkVector4f::Self *a3, hkVector4f::Self *a4, float *a5, float *a6, float a7);
-  hkgpConvexHullImpl::Self * getOrientedRectangle(char ***self, const hkVector4f::Self *a2, hkVector4f::Self *a3, hkTransformf::Self *a4);
-  float * getOrientedBoundingBox(hkgpConvexHull::Self *self, hkVector4f::Self *a2, hkTransformf::Self *a3);
-  int getWidthBounds(hkgpConvexHull::Self *a1, float *a2, float *a3);
-  hkgpConvexHull::Self * getMinWidth(hkgpConvexHull::Self *self, hkgpConvexHull::Self *a2);
-  hkgpConvexHull::Self * getMaxWidth(hkgpConvexHull::Self *self, hkgpConvexHull::Self *a2);
-  hkgpConvexHull::Self * getBestProjectionPlane(hkgpConvexHull::Self *self, hkgpConvexHull::Self *a2);
-  int getNumPlanes(hkgpConvexHull::Self *self);
-  int getPlane(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * maximumDistanceToPlanes(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, float *a3, int *a4);
-  int fetchPlanes(hkgpConvexHull::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
-  int getIndex(hkgpConvexHull::Self *self, const Vertex *a2);
-  int getIndex(int a1, int a2);
-  long double collapseEdges(int a1, int a2, int a3, int a4, hkgpConvexHull::Self *self, float a6, int a7);
-  hkgpConvexHull::Self * rayCast(hkgpConvexHull::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, int *a5, int *a6);
-  Vertex * fetchBevelPlanes(hkgpConvexHull::Self *self, float a2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a3);
-  int generateVertexAdjacencyGraph(hkgpConvexHull::Self *self, hkArray<int, hkContainerHeapAllocator::Self> *a2, hkArray<int, hkContainerHeapAllocator::Self> *a3);
-  int generatePlanesPerVertex(hkgpConvexHull::Self *self, hkArray<int, hkContainerHeapAllocator::Self> *a2, hkArray<int, hkContainerHeapAllocator::Self> *a3);
-  hkgpConvexHull::Self * buildMassProperties(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * ensureContainment(hkgpConvexHull::Self *self, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> **a2, float **a3);
-  hkgpConvexHull::Self * simplify(hkgpConvexHull::Self *self, const hkgpConvexHull::SimplifyConfig **a2, hkArray<int, hkContainerHeapAllocator::Self> *a3);
-  uint8_t * decimateVertices(uint8_t *a1, int a2, char *a3, char a4, char a5);
-  hkgpConvexHull::Self * expandByPlanarMargin(hkgpConvexHull::Self *self, hkgpConvexHull::Self *a2, float a3);
-  hkgpConvexHull::Self * getVolume(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * getSurfaceArea(hkgpConvexHull::Self *self, int a2);
-  hkgpConvexHull::Self * getSphericity(hkgpConvexHull::Self *self, int a2);
-  long double mergePlanes(int a1, int a2, int a3, int a4, hkgpConvexHull::Self *self, float a6);
-  int getLocalInertia(hkgpConvexHull::Self *self, hkTransformf::Self *a2, hkVector4f::Self *a3);
-  int getWorldInertia(hkgpConvexHull::Self *self);
-  int getCenterOfMass(hkgpConvexHull::Self *self);
-  long double absoluteScale(hkgpConvexHull::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2, const hkgpConvexHull::AbsoluteScaleConfig *a3);
-  int computeLocalTransform(hkgpConvexHull::Self *self, hkTransformf::Self *a2);
-  int splitByPlane(__m128 ***self, const hkVector4f::Self *a2, hkgpConvexHull::Self **a3, hkgpConvexHull::Self **a4, float a5);
-  hkgpConvexHull::Self * getMajorPlane(hkgpConvexHull::Self *self, hkgpConvexHull::Self *a2);
-  int subdivide(hkgpConvexHullImpl::Self **a1, int a2, hkMemoryAllocator::Self *a3, float a4);
-  float * getMajorPlanes(char **self, hkVector4f::Self *a2);
-  template <typename... A> inline int isPointInside(A...) { return 0; }
-} // namespace hkgpConvexHull
 namespace hkgpConvexHullImpl {
   struct Edge;
   template <typename T0> struct FanVolume { static int opCall(float **a1, int a2, int a3); };
@@ -2056,56 +1371,9 @@ namespace hkgpConvexHullImpl {
   int splitByPlane_hkgpConvexHullImpl_Posit_01df9c(__m128 **a1, float *a2, hkgpConvexHull::Self **a3, hkgpConvexHull::Self **a4, float a5);
   void buildIndices_hkgpConvexHullImpl_Posit_0450a3(hkgpConvexHullImpl::Self *self);
 } // namespace hkgpConvexHullImpl
-namespace hkgpIndexedMesh {
-  namespace IEdgeCollapse {
-    void Destroy(hkgpIndexedMesh::IEdgeCollapse::Self *self);
-    void Destroy_ea1650090(hkgpIndexedMesh::IEdgeCollapse::Self *self);
-  } // namespace IEdgeCollapse
-  namespace ITriangleRemoval {
-    void Destroy(hkgpIndexedMesh::ITriangleRemoval::Self *self);
-    void Destroy_ea16500e0(hkgpIndexedMesh::ITriangleRemoval::Self *self);
-  } // namespace ITriangleRemoval
-  namespace IVertexRemoval {
-    void Destroy(hkgpIndexedMesh::IVertexRemoval::Self *self);
-    void Destroy_ea1650130(hkgpIndexedMesh::IVertexRemoval::Self *self);
-  } // namespace IVertexRemoval
-  extern uintptr_t EdgeBarrier;
-  extern uintptr_t SortByAscendingReferences;
-  extern uintptr_t StripConfig;
-  void Destroy(hkgpIndexedMesh::Self *self);
-  void Destroy_ea1646440(hkgpIndexedMesh::Self *self);
-  int reset(hkgpIndexedMesh::Self *self);
-  void Construct(hkgpIndexedMesh::Self *self);
-  uint32_t * appendTriangle(hkgpIndexedMesh::Self *self, const unsigned int *a2, unsigned int a3, int a4, int a5);
-} // namespace hkgpIndexedMesh
 namespace hkgpIndexedMeshInternals {
-  namespace DefaultEdgeCollapseInterface {
-    void bind();
-    int validTriangleSet();
-    void removeVertex();
-    void removeTriangle();
-    void Destroy(hkgpIndexedMeshInternals::DefaultEdgeCollapseInterface::Self *self);
-    void Destroy_ea1650040(hkgpIndexedMeshInternals::DefaultEdgeCollapseInterface::Self *self);
-  } // namespace DefaultEdgeCollapseInterface
   extern uintptr_t TriangleSortLess;
 } // namespace hkgpIndexedMeshInternals
-namespace hkgpMesh {
-  extern uintptr_t CollapseMetric;
-  extern uintptr_t ExternShape;
-  extern uintptr_t FanEdgeCollector;
-  extern uintptr_t HoleFillingConfig;
-
-  extern uintptr_t Location;
-  extern uintptr_t SimplifyConfig;
-  extern uintptr_t SingleEdge;
-  extern uintptr_t SortByArea;
-  extern uintptr_t SurfaceSamplingConfig;
-  extern uintptr_t TriangleShape;
-  extern uintptr_t eHollows;
-  extern uintptr_t fixTJunctions;
-  uint32_t * flipEdge(uint32_t *a1, int a2, int a3, int a4);
-  void append(hkgpMesh::Self *self, hkgpMesh::Self *a2);
-} // namespace hkgpMesh
 namespace hkgpTopology {
   namespace Edge_hkgpConvexHullImpl_Edge_5a0c24 {
     bool isMaster(hkgpTopology::Edge<hkgpConvexHullImpl::Edge, hkgpConvexHullImpl::Vertex, hkgpConvexHullImpl::Triangle, hkgpConvexHullImpl::Vertex*> *self);
@@ -2156,9 +1424,6 @@ float * sub_1630240(int a1, hkgpConvexHull::Self *a2);
 float * sub_16304D0(int a1, hkgpConvexHull::Self *a2, int a3);
 float * sub_1630600(int a1, hkgpConvexHull::Self *a2, int a3);
 float * sub_1630740(int a1, hkgpConvexHull::Self *a2, int a3);
-namespace hkcdVertexGeometry {
-  void (**hkcdVertexGeometry(uint32_t *a1, int a2, int a3))(hkcdVertexGeometry::VPolygonCollection::Self *);
-} // namespace hkcdVertexGeometry
 namespace hkgpCgo {
   int optimize(uint8_t *a1, hkGeometry::Self *a2, int a3, int a4);
 }
@@ -2174,47 +1439,16 @@ namespace hkgpCgo {
   int load(hkgpCgoInternal *self, hkGeometry::Self *a2);
   void bake(hkgpCgoInternal *self);
   int checkIntegrity(hkgpCgoInternal *self);
-namespace hkgpConvexHull {
-  int getPlaneIndex(int a1, int a2);
-}
 namespace hkgpConvexHullImpl {
   bool clipLine(char **self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, float *a5, float a6);
   int insert(hkgpConvexHullImpl::Self *self, const Vertex *a2);
   int flushPending(__m128i a1, hkgpConvexHullImpl::Self *self);
   int build(hkgpConvexHullImpl::Self *self, const hkVector4f::Self *a2, int a3, bool a4, const hkgpConvexHullImpl::Self *a5);
 }
-namespace hkgpIndexedMesh {
-  int getReachableRing(int a1, unsigned int a2, int a3, hkMemoryAllocator::Self *a4);
-  int collapseEdge(uint32_t *a1, unsigned int *a2, int a3, int a4, uint32_t *a5, void (***a6)(hkgpIndexedMesh::IVertexRemoval::Self * self));
-  int getBothRings(int a1, unsigned int a2, int a3, int *a4);
-}
 struct hkgpJobQueue;
-namespace hkgpMesh {
-  int splitTriangle(uint32_t *a1, uint32_t *a2, uint32_t *a3);
-  bool isConcave(int a1, int a2, int a3, float a4);
-  bool hasPosition(uint32_t *a1, float *a2);
-  int computeQEM(int a1, unsigned int a2, int a3);
-  int explodeParts(hkgpMesh::Self *a1, int *a2, char a3, char a4, char a5, int a6);
-  bool computeOffsetPoint(int a1, float *a2, float *a3, float *a4, int a5, char a6);
-  int generateConcaveEdges(float **self, float a2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a3, unsigned int a4, hkgpJobQueue *a5);
-  int bindEdge(int a1, int a2, int a3, char a4, char a5);
-  int retriangulateFromPlanes(hkgpMesh::Self *self);
-  int fixBindings(hkgpMesh::Self *self);
-  void simplifyPlanes(hkgpMesh::Self *self, bool a2);
-  int simplifyQEM(hkgpMesh::Self *self, int a2, float a3);
-  void generateEmptySpaceSamples(hkgpMesh::Self *self, int a2, float a3, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a4, bool a5);
-  int fillHoles(hkgpMesh::Self *a1, uint32_t *a2);
-}
 namespace hkgpMeshInternals { namespace ConcaveEdgeJob {
   int run(hkgpMesh::Self **self);
 } }
-namespace hkcdPlanarGeometry {
-  template <typename A1, typename A2, typename A3, typename A4> inline int appendGeometryPolygons(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarGeometry::appendGeometryPolygons(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int *>(0), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> inline unsigned int keepPolygons(A1 a1, A2 a2) { return hkcdPlanarGeometry::keepPolygons(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
-namespace hkcdPlanarGeometryPlanesCollection {
-  template <typename A1, typename A2, typename A3, typename A4> inline int computeMappingBetweenPlaneSets(A1 a1, A2 a2, A3 a3, A4) { return hkcdPlanarGeometryPlanesCollection::computeMappingBetweenPlaneSets(g4_arg_cast<hkcdPlanarGeometryPlanesCollection::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPlanesCollection::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPlanesCollection::Self *>(a3)); }
-}
 namespace hkcdRayCastTriangle {
   template <typename A1> inline int * hkcdSegmentBundleTriangleIntersect(A1 a1) { return hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0)); }
 }
@@ -2232,16 +1466,6 @@ namespace hkcdDynamicTree { namespace Tree_hkcdDynamicTree_DynamicS_192716 {
 } }
 namespace hkcdDynamicTree { namespace Tree_hkcdDynamicTree_DynamicS_ddc0b8 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sortBranch_hkpTreeBroadPhaseInterna_1d0a95(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_ddc0b8::sortBranch_hkpTreeBroadPhaseInterna_1d0a95(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace hkcdPlanarGeometry {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline unsigned int collectUsedMaterialIds(A1 a1, A2 a2, A3, A4, A5, A6, A7, A8) { return hkcdPlanarGeometry::collectUsedMaterialIds(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<hkBitField::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline double * transformVerticesCache(A1 a1, A2 a2, A3 a3, A4) { return hkcdPlanarGeometry::transformVerticesCache(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<__m128 *>(a2), g4_arg_cast<bool>(a3)); }
-}
-namespace hkcdPlanarGeometry { namespace VertexStorage {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometry::VertexStorage::Self *>::value)), int>::type = 0> inline void Destroy_ea15d2130(A1 a1) { hkcdPlanarGeometry::VertexStorage::Destroy_ea15d2130(g4_arg_cast<hkcdPlanarGeometry::VertexStorage::Self *>(a1)); }
-} }
-namespace hkcdPlanarSolid { namespace Node {
-  template <typename A1, typename A2> inline void * staticClass(A1, A2) { return hkcdPlanarSolid::Node::staticClass(); }
 } }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkgpCgoInternal *>::value)), int>::type = 0> inline void bake(A1 a1) { ::bake(g4_arg_cast<hkgpCgoInternal *>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, float *>::value && g4_can_pass<A7, uint32_t *>::value && g4_can_pass<A8, char>::value)), int>::type = 0> inline int * hkcdRayCastConvex(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::hkcdRayCastConvex(g4_arg_cast<int *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<float *>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<char>(a8)); }
@@ -2275,88 +1499,25 @@ namespace hkcdDynamicTree { namespace Tree_hkcdDynamicTree_DynamicS_ddc0b8 {
 namespace hkcdGsk {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int32_t *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value) || (g4_can_pass<A1, int32_t *>::value && g4_can_pass<A2, int32_t *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> inline int rayCast(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdGsk::rayCast(g4_arg_cast<int>(a1), g4_arg_cast<int32_t *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4)); }
 }
-namespace hkcdPlanarGeometry {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline void (**Construct(A1 a1, A2 a2, A3 a3, A4 a4))(hkcdPlanarGeometry::Self * self) { return hkcdPlanarGeometry::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, unsigned int>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, hkMemoryAllocator::Self *>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline int appendGeometryPolygons(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkcdPlanarGeometry::appendGeometryPolygons(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<hkMemoryAllocator::Self *>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline unsigned int getAllPolygons(A1 a1, A2 a2) { return hkcdPlanarGeometry::getAllPolygons(g4_arg_cast<int>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A2, hkcdPlanarGeometryPlanesCollection::Self *>::value && g4_can_pass<A3, const int *>::value)), int>::type = 0> inline hkcdPlanarGeometry::Self * setPlanesCollection(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometry::setPlanesCollection(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<hkcdPlanarGeometryPlanesCollection::Self *>(a2), g4_arg_cast<const int *>(a3)); }
-}
-namespace hkcdPlanarSolid {
-  template <typename A1, typename A2> inline int Construct(A1 a1, A2 a2) { return hkcdPlanarSolid::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
 namespace hkcdTriangleUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> inline bool isDegenerate(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdTriangleUtil::isDegenerate(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4)); }
 }
 namespace hkArrayBase_hkcdPlanarCsgOperand_Geo_f35c23 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkArrayBase<hkcdPlanarCsgOperand::GeomSource::Self> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, const hkcdPlanarCsgOperand::GeomSource::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline hkArrayBase<hkcdPlanarCsgOperand::GeomSource::Self> * append(A1 a1, A2 a2, A3 a3, A4 a4) { return hkArrayBase_hkcdPlanarCsgOperand_Geo_f35c23::append(g4_arg_cast<hkArrayBase<hkcdPlanarCsgOperand::GeomSource::Self> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<const hkcdPlanarCsgOperand::GeomSource::Self *>(a3), g4_arg_cast<int>(a4)); }
 }
-namespace hkGeometry {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkGeometry::Self *>::value)), int>::type = 0> inline hkGeometry::Self * clear(A1 a1) { return hkGeometry::clear(g4_arg_cast<hkGeometry::Self *>(a1)); }
-}
-namespace hkcdConvexCellsTree3D {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkcdConvexCellsTree3D::Self *>::value && g4_can_pass<A2, hkcdConvexCellsCollection::Self *>::value && g4_can_pass<A3, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A4, const hkcdConvexCellsTree3D::Self *>::value) || (g4_can_pass<A1, hkcdConvexCellsTree3D::Self *>::value && g4_can_pass<A2, hkcdConvexCellsCollection::Self *>::value && g4_can_pass<A3, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A4, bool>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkcdConvexCellsTree3D::Construct(g4_arg_cast<hkcdConvexCellsTree3D::Self *>(a1), g4_arg_cast<hkcdConvexCellsCollection::Self *>(a2), g4_arg_cast<hkcdPlanarGeometry::Self *>(a3), g4_arg_cast<const hkcdConvexCellsTree3D::Self *>(a4)); }
-}
 namespace hkcdDynamicTree { namespace Tree_hkcdDynamicTree_DynamicS_40926f {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32::Self> *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, const hkAabb::Self *>::value)), int>::type = 0> inline int internalRemove(A1 a1, A2 a2, A3 a3) { return hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_40926f::internalRemove(g4_arg_cast<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32::Self> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<const hkAabb::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32::Self> *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, const hkAabb::Self *>::value)), int>::type = 0> inline unsigned int kineticUpdate(A1 a1, A2 a2, A3 a3) { return hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_40926f::kineticUpdate(g4_arg_cast<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32::Self> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<const hkAabb::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32::Self> *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, const hkAabb::Self *>::value)), int>::type = 0> inline unsigned int update(A1 a1, A2 a2, A3 a3) { return hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_40926f::update(g4_arg_cast<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32::Self> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<const hkAabb::Self *>(a3)); }
 } }
-namespace hkgpConvexHull {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkgpConvexHull::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const hkgpConvexHull::BuildConfig::Self *>::value)), int>::type = 0> inline int build(A1 a1, A2 a2, A3 a3) { return hkgpConvexHull::build(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const hkgpConvexHull::BuildConfig::Self *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline void buildIndices(A1 a1, A2 a2, A3 a3) { hkgpConvexHull::buildIndices(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkArrayUtil::Self * fetchPositions(A1 a1, A2 a2, A3 a3) { return hkgpConvexHull::fetchPositions(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a3)); }
-}
-namespace hkcdPlanarGeometry {
-  template <typename... Args> inline int copyVerticesCacheFrom(Args... a) { return g4_recovered_call<int, 2>(&g4r_15d3ae0, a...); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, char>::value)), int>::type = 0> inline hkArrayUtil::Self * getAllPolygonsPlanes(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarGeometry::getAllPolygonsPlanes(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<char>(a4)); }
-}
-namespace hkgpConvexHull {
-  // [Step 2: hkgpConvexHull::fetchPlanes wired at end of header]
-  // [Step 2: hkgpConvexHull::fetchBevelPlanes wired at end of header]
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline int generateIndexedFaces(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkgpConvexHull::generateIndexedFaces(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<char>(a5)); }
-}
-namespace hkgpIndexedMesh {
-  // [Step 2: hkgpIndexedMesh::appendFromGeometry wired at end of header]
-  // [Step 2: hkgpIndexedMesh::generateStrips wired at end of header]
-}
-namespace hkgpMesh {
-  // [Step 2: hkgpMesh::appendFromGeometry wired at end of header]
-  // [Step 2: hkgpMesh::assignVertexNormals wired at end of header]
-  // [Step 2: hkgpMesh::rebuildTrianglesTree wired at end of header]
-  // [Step 2: hkgpMesh::appendToGeometry wired at end of header]
-}
 namespace hkGeometryUtils {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkGeometryUtils::Self *>::value && g4_can_pass<A2, hkGeometry::Self *>::value)), int>::type = 0> inline int weldVertices(A1 a1, A2 a2) { return hkGeometryUtils::weldVertices(g4_arg_cast<hkGeometryUtils::Self *>(a1), g4_arg_cast<hkGeometry::Self *>(a2)); }
-}
-namespace hkcdConvexCellsTree3D {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline int * collectSolidCells(A1 a1, A2 a2) { return hkcdConvexCellsTree3D::collectSolidCells(g4_arg_cast<int>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
 }
 namespace hkcdPlanarGeometrySimplifier {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A2, const hkcdVertexGeometry::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, hkcdPlanarSolid::Self *>::value)), int>::type = 0> inline int buildSimplifyingSolidForPolygonGroup(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarGeometrySimplifier::buildSimplifyingSolidForPolygonGroup(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<const hkcdVertexGeometry::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<hkcdPlanarSolid::Self *>(a4)); }
 }
-namespace hkcdPlanarSolid {
-  // [Step 3: hkcdPlanarSolid::Construct wired at end of header]
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int buildConvex(A1 a1, A2 a2, A3 a3) { return hkcdPlanarSolid::buildConvex(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace hkcdVertexGeometry {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline hkcdVertexGeometry::Self * createFromPlanarGeometry(A1 a1, A2 a2) { return hkcdVertexGeometry::createFromPlanarGeometry(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline int * getAllPolygonIds(A1 a1, A2 a2) { return hkcdVertexGeometry::getAllPolygonIds(g4_arg_cast<int>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
-}
-namespace hkcdConvexCellsTree3D {
-  template <typename A1, typename A2, typename A3> inline int extractBoundaryPolygonsFromCellIds(A1 a1, A2 a2, A3 a3) { return hkcdConvexCellsTree3D::extractBoundaryPolygonsFromCellIds(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<hkcdPlanarGeometry::Self *>(a3), g4_arg_cast<int *>(0)); }
-}
 namespace hkcdPlanarGeometryBooleanUtil {
   template <typename A1, typename A2, typename A3> inline int addCoplanarPolygonsToMesh(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometryBooleanUtil::addCoplanarPolygonsToMesh(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(0)); }
-}
-namespace hkcdPlanarSolid {
-  template <typename A1, typename A2, typename A3, typename A4> inline int buildTree(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarSolid::buildTree(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int *>(a4), g4_arg_cast<unsigned int *>(0), g4_arg_cast<uint8_t>(0)); }
-}
-namespace hkgpConvexHull {
-  template <typename A1> inline hkgpConvexHull::Self * buildMassProperties(A1 a1) { return hkgpConvexHull::buildMassProperties(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1> inline uint8_t * decimateVertices(A1 a1) { return hkgpConvexHull::decimateVertices(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<char>(0), g4_arg_cast<char>(0)); }
-}
-namespace hkGeometry {
-  template <typename A1, typename A2, typename A3> inline hkGeometry::Self * appendGeometry(A1 a1, A2 a2, A3 a3) { return hkGeometry::appendGeometry(g4_arg_cast<hkGeometry::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2), g4_arg_cast<const hkMatrix4f::Self *>(a3), g4_arg_cast<float *>(0)); }
 }
 namespace hkGeometryUtils {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, hkGeometryUtils::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, float *>::value && g4_can_pass<A7, const hkTransformf::Self *>::value)), int>::type = 0> inline int createCapsuleGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkGeometryUtils::createCapsuleGeometry(g4_arg_cast<hkGeometryUtils::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<float *>(a6), g4_arg_cast<const hkTransformf::Self *>(a7)); }
@@ -2404,9 +1565,6 @@ namespace hkGeomConvexHullTester {
   template <typename A1> inline uint8_t * findSameEdges(A1 a1) { return hkGeomConvexHullTester::findSameEdges(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint16_t **>(0), g4_arg_cast<uint8_t *>(0), g4_arg_cast<uint8_t *>(0), g4_arg_cast<uint8_t *>(0)); }
   template <typename A1> inline bool * isValidHull(A1 a1) { return hkGeomConvexHullTester::isValidHull(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkGeomConvexHullBuilder::Self *>(0)); }
 }
-namespace hkGeometry {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1) { return hkGeometry::Construct(g4_arg_cast<uint32_t *>(a1)); }
-}
 namespace hkGeometryProcessing {
   template <typename A1, typename A2, typename A3> inline void octahedronToNormal(A1 a1, A2 a2, A3) { hkGeometryProcessing::octahedronToNormal(g4_arg_cast<hkGeometryProcessing::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
 }
@@ -2425,10 +1583,6 @@ namespace hkcdBspBooleanImpl {
   template <typename... Args> inline int setOperands(Args...) { return 0; }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline uint32_t * initializeStackWithLeaves(A1 a1, A2 a2, A3 a3) { return hkcdBspBooleanImpl::initializeStackWithLeaves(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3)); }
 }
-namespace hkcdConvexCellsTree2D {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t **>::value && g4_can_pass<A2, hkcdPlanarGeometryPlanesCollection::Self **>::value && g4_can_pass<A3, volatile int32_t *>::value)), int>::type = 0> inline hkcdPlanarGeometry::Self * Construct(A1 a1, A2 a2, A3 a3) { return hkcdConvexCellsTree2D::Construct(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<hkcdPlanarGeometryPlanesCollection::Self **>(a2), g4_arg_cast<volatile int32_t *>(a3)); }
-  template <typename A1> inline hkcdConvexCellsTree2D::Self * createBoundaryCell(A1 a1) { return hkcdConvexCellsTree2D::createBoundaryCell(g4_arg_cast<hkcdConvexCellsTree2D::Self *>(a1), g4_arg_cast<uint32_t *>(0)); }
-}
 namespace hkcdConvexCellsTree_hkcdConvexCellsCollectio_d1c16d {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>::value && g4_can_pass<A2, const hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>::value)), int>::type = 0> inline __m128i * Construct(A1 a1, A2 a2) { return hkcdConvexCellsTree_hkcdConvexCellsCollectio_d1c16d::Construct(g4_arg_cast<hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>(a1), g4_arg_cast<const hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>(a2)); }
 }
@@ -2436,9 +1590,6 @@ namespace hkcdConvexPenetrationUtil {
   template <typename A1> inline uint32_t * builtTetrahedron(A1 a1) { return hkcdConvexPenetrationUtil::builtTetrahedron(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4> inline hkcdConvexPenetrationUtil::Self * findBestProjection(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdConvexPenetrationUtil::findBestProjection(g4_arg_cast<hkcdConvexPenetrationUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<Vertex *>(a4), g4_arg_cast<Vertex *>(0)); }
   template <typename A1> inline int getPointForSimplex(A1 a1) { return hkcdConvexPenetrationUtil::getPointForSimplex(g4_arg_cast<hkcdConvexPenetrationUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(0), g4_arg_cast<Vertex *>(0)); }
-}
-namespace hkcdDynamicAabbTree {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return hkcdDynamicAabbTree::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkcdDynamicTree { namespace Tree_hkcdDynamicTree_DynamicS_192716 {
   template <typename A1> inline uint32_t * rebuildBranchSAH(A1 a1) { return hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_192716::rebuildBranchSAH(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
@@ -2449,29 +1600,6 @@ namespace hkcdFourAabb {
 }
 namespace hkcdGskBase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, __m128 *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int *>::value && g4_can_pass<A7, int *>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, uint32_t *>::value)), int>::type = 0> inline int handlePenetration(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return hkcdGskBase::handlePenetration(g4_arg_cast<__m128 *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<int>(a8), g4_arg_cast<uint32_t *>(a9)); }
-}
-namespace hkcdPlanarCsgOperand {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarCsgOperand::Self *>::value) || (g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkcdPlanarCsgOperand::Construct(g4_arg_cast<hkcdPlanarCsgOperand::Self *>(a1)); }
-}
-namespace hkcdPlanarCsgOperand { namespace GeomSource {
-  template <typename A1, typename A2> inline hkcdPlanarCsgOperand::GeomSource::Self * Construct(A1 a1, A2 a2) { return hkcdPlanarCsgOperand::GeomSource::Construct(g4_arg_cast<hkcdPlanarCsgOperand::GeomSource::Self *>(a1), g4_arg_cast<const hkcdPlanarCsgOperand::Self *>(a2), g4_arg_cast<int>(0)); }
-} }
-namespace hkcdPlanarGeometry {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int approxClassify(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometry::approxClassify(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int check2dIntersection(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometry::check2dIntersection(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int check2dIntersection(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarGeometry::check2dIntersection(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int classify(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometry::classify(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int clipPolygon(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkcdPlanarGeometry::clipPolygon(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline unsigned int computePolygonApproxVertices(A1 a1, A2 a2) { return hkcdPlanarGeometry::computePolygonApproxVertices(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline unsigned int removePolygons(A1 a1, A2 a2) { return hkcdPlanarGeometry::removePolygons(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline hkLifoAllocator::Self * split(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkcdPlanarGeometry::split(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5)); }
-}
-namespace hkcdPlanarGeometryPlanesCollection {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, hkcdPlanarGeometryPlanesCollection::Self *>::value && g4_can_pass<A2, const hkcdPlanarGeometryPlanesCollection::Self *>::value)), int>::type = 0> inline hkcdPlanarGeometryPrimitives::Plane::Self * Construct(A1 a1, A2 a2) { return hkcdPlanarGeometryPlanesCollection::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1> inline int weldPlanes(A1 a1) { return hkcdPlanarGeometryPlanesCollection::weldPlanes(g4_arg_cast<hkcdPlanarGeometryPlanesCollection::Self *>(a1), g4_arg_cast<hkArray<int, hkContainerHeapAllocator::Self> *>(0)); }
-}
-namespace hkcdPlanarGeometryPolygonCollection {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometryPolygonCollection::Self *>::value) || (g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkcdPlanarGeometryPolygonCollection::Construct(g4_arg_cast<hkcdPlanarGeometryPolygonCollection::Self *>(a1)); }
 }
 namespace hkcdPlanarGeometryPredicates {
   template <typename A1> inline double * approximateIntersectionFast(A1 a1) { return hkcdPlanarGeometryPredicates::approximateIntersectionFast(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<double *>(0)); }
@@ -2485,27 +1613,8 @@ namespace hkcdPlanarGeometryPrimitives { namespace Collection_28_8c884a {
 namespace hkcdPlanarGeometryPrimitives { namespace Plane {
   template <typename A1> inline int64_t getExactOffset(A1 a1) { return hkcdPlanarGeometryPrimitives::Plane::getExactOffset(g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a1), g4_arg_cast<hkSimdInt<128> *>(0)); }
 } }
-namespace hkcdPlanarSolid {
-  void (**Construct( uint32_t *a1, int a2, int a3, int a4))(hkcdPlanarSolid::NodeStorage::Self * self);
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1) { return hkcdPlanarSolid::Construct(g4_arg_cast<uint32_t *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int buildTree2D(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return hkcdPlanarSolid::buildTree2D(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int *>(a4), g4_arg_cast<unsigned int *>(a5)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int *>::value && g4_can_pass<A6, int *>::value && g4_can_pass<A7, int *>::value && g4_can_pass<A8, uint32_t *>::value)), int>::type = 0> inline int classifyPolygons(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkcdPlanarSolid::classifyPolygons(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5), g4_arg_cast<int *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<uint32_t *>(a8)); }
-}
 namespace hkcdRayCastTriangle {
   template <typename A1> inline int * safeUsingDynamicTolerance(A1 a1) { return hkcdRayCastTriangle::safeUsingDynamicTolerance(g4_arg_cast<int *>(a1), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0)); }
-}
-namespace hkcdShape {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1) { return hkcdShape::Construct(g4_arg_cast<uint32_t *>(a1)); }
-}
-namespace hkcdSimdTree {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return hkcdSimdTree::Construct(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
-namespace hkcdSimdTreeUtils { namespace Build { namespace IRefit {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int refitNode_hkcdSimdTreeUtils_Build_19571c(A1 a1, A2 a2, A3 a3) { return hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_19571c(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdSimdTreeUtils::Build::IRefit::Self *>::value && g4_can_pass<A2, const hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> *>::value && g4_can_pass<A3, __m128 *>::value)), int>::type = 0> inline void refitNode_hkcdSimdTreeUtils_Build_c3760f(A1 a1, A2 a2, A3 a3) { hkcdSimdTreeUtils::Build::IRefit::refitNode_hkcdSimdTreeUtils_Build_c3760f(g4_arg_cast<hkcdSimdTreeUtils::Build::IRefit::Self *>(a1), g4_arg_cast<const hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> *>(a2), g4_arg_cast<__m128 *>(a3)); }
-} } }
-namespace hkcdStaticAabbTree {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return hkcdStaticAabbTree::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkcdStaticMeshTreeBase {
   template <typename A1, typename A2> inline void Construct(A1, A2) { hkcdStaticMeshTreeBase::Construct(); }
@@ -2526,10 +1635,6 @@ namespace hkcdWingedEdge { namespace Triangle {
 } }
 namespace hkgpCgo {
   extern uintptr_t ClusterData;
-}
-namespace hkgpConvexHull {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline void generateGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { hkgpConvexHull::generateGeometry(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-  template <typename A1> inline int getSupportingVertex(A1 a1) { return hkgpConvexHull::getSupportingVertex(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(0), g4_arg_cast<hkVector4f::Self *>(0)); }
 }
 namespace hkgpConvexHullImpl {
   template <typename A1> inline hkgpConvexHullImpl::Self * transform(A1 a1) { return hkgpConvexHullImpl::transform(g4_arg_cast<hkgpConvexHullImpl::Self *>(a1), g4_arg_cast<const Vertex *>(0), g4_arg_cast<int *>(0)); }
@@ -2555,9 +1660,6 @@ namespace hkgpConvexHullImpl {
 }
 namespace hkcdConvexPenetrationUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdConvexPenetrationUtil::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, Vertex *>::value)), int>::type = 0> inline int getPointForSimplex(A1 a1, A2 a2, A3 a3) { return hkcdConvexPenetrationUtil::getPointForSimplex(g4_arg_cast<hkcdConvexPenetrationUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<Vertex *>(a3)); }
-}
-namespace hkgpMesh {
-  template <typename... Args> inline int Destroy(Args... a) { return g4_recovered_call<int, 1>(&g4r_1658f30, a...); }
 }
 namespace hkAlgorithm {
   uint16_t *quickSortRecursive_09325f( int a1, int a2, int a3);
@@ -2591,12 +1693,6 @@ namespace hkAlgorithm {
   void quickSortRecursive_f0b3c0( hkAlgorithm::Self *self, Vertex *a2, int a3, int (*a4)(uint32_t *, char *));
   int quickSortRecursive_f41303(int a1, int a2, int a3);
 }
-namespace hkgpMesh { namespace IConvexOverlap {
-  void DestroyDeleting(void *self);
-} }
-namespace hkgpConvexHull { namespace BuildConfig {
-  Self *Construct(Self *self);
-} }
 namespace hkAlgorithm {
   template <typename... Args> inline int quickSortRecursive_71a3c9(Args... a) { return g4_recovered_call<int, 4>(&g4r_15498b0, a...); }
   template <typename... Args> inline int quickSortRecursive_4671dd(Args... a) { return g4_recovered_call<int, 4>(&g4r_16cbbc0, a...); }
@@ -2629,10 +1725,6 @@ namespace hkAlgorithm {
 namespace hkGeometryProcessing {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkGeometryProcessing::Self *>::value && g4_can_pass<A2, const hkAabb::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkMemoryAllocator::Self *>::value && g4_can_pass<A5, hkArray<int, hkContainerHeapAllocator::Self> *>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int generateClusters(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkGeometryProcessing::generateClusters(g4_arg_cast<hkGeometryProcessing::Self *>(a1), g4_arg_cast<const hkAabb::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<hkArray<int, hkContainerHeapAllocator::Self> *>(a5)); }
 }
-namespace hkgpMesh {
-  // [Step 2: hkgpMesh::getBoundingBox wired at end of header]
-  // [Step 2: hkgpMesh::squaredDistanceToPoint wired at end of header]
-}
 namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void quickSortRecursive_b1f75a(A1 a1, A2 a2, A3 a3, A4 a4, A5) { hkAlgorithm::quickSortRecursive_b1f75a(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<hkcdVertexGeometryImpl::VertexLinePair::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, char *)>(a4)); }
 }
@@ -2649,12 +1741,6 @@ namespace hkAlgorithm {
 namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void quickSortRecursive_f0b3c0(A1 a1, A2 a2, A3 a3, A4 a4, A5) { hkAlgorithm::quickSortRecursive_f0b3c0(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<Vertex *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(uint32_t *, char *)>(a4)); }
 }
-namespace hkgpMesh {
-  template <typename... Args> inline int Construct(Args...) { return 0; }
-}
-namespace hkgpConvexHull {
-  // [Step 2: hkgpConvexHull::getPlane wired at end of header]
-}
   int addVertex(hkGeometry::Self * a1, const hkVector4f::Self * a2);
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkGeometry::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> inline auto addVertex(A1 a1, A2 a2) { return ::addVertex(g4_arg_cast<hkGeometry::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto addVertex(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::addVertex(g4_arg_cast<hkGeometry::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
@@ -2665,74 +1751,3 @@ namespace hkcdPlanarGeometryPrimitives { namespace Plane {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometryPrimitives::Plane::Self *>::value && g4_can_pass<A2, hkcdPlanarGeometryPrimitives::Plane::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1, A2 a2) { return ::hkcdPlanarGeometryPrimitives::Plane::Construct(g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a1), g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a2)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto Construct(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::hkcdPlanarGeometryPrimitives::Plane::Construct(g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a1), g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a2)); }
 } }
-namespace hkgpConvexHull {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkgpConvexHull::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline auto fetchBevelPlanes(A1 a1, A2 a2, A3 a3) { return ::hkgpConvexHull::fetchBevelPlanes(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a3)); }
-  template <typename A1, typename A2> inline auto fetchBevelPlanes(A1 a1, A2 a2) { return ::hkgpConvexHull::fetchBevelPlanes(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto fetchBevelPlanes(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::hkgpConvexHull::fetchBevelPlanes(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a3)); }
-}
-namespace hkgpConvexHull {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkgpConvexHull::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline auto fetchPlanes(A1 a1, A2 a2) { return ::hkgpConvexHull::fetchPlanes(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
-  template <typename A1> inline auto fetchPlanes(A1 a1) { return ::hkgpConvexHull::fetchPlanes(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto fetchPlanes(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::hkgpConvexHull::fetchPlanes(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
-}
-namespace hkgpConvexHull {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkgpConvexHull::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getPlane(A1 a1, A2 a2) { return ::hkgpConvexHull::getPlane(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1> inline auto getPlane(A1 a1) { return ::hkgpConvexHull::getPlane(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getPlane(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::hkgpConvexHull::getPlane(g4_arg_cast<hkgpConvexHull::Self *>(a1), g4_arg_cast<int>(a2)); }
-}
-namespace hkgpIndexedMesh {
-  uint32_t * appendFromGeometry(hkgpIndexedMesh::Self * a1, const hkGeometry::Self * a2);
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkgpIndexedMesh::Self *>::value && g4_can_pass<A2, const hkGeometry::Self *>::value)), int>::type = 0> inline auto appendFromGeometry(A1 a1, A2 a2) { return ::hkgpIndexedMesh::appendFromGeometry(g4_arg_cast<hkgpIndexedMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2)); }
-  template <typename A1> inline auto appendFromGeometry(A1 a1) { return ::hkgpIndexedMesh::appendFromGeometry(g4_arg_cast<hkgpIndexedMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(0)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto appendFromGeometry(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::hkgpIndexedMesh::appendFromGeometry(g4_arg_cast<hkgpIndexedMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2)); }
-}
-namespace hkgpIndexedMesh {
-  int generateStrips(int a1, int * a2, hkMemoryAllocator::Self * a3, hkMemoryAllocator::Self * a4, int * a5);
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, hkMemoryAllocator::Self *>::value && g4_can_pass<A4, hkMemoryAllocator::Self *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline auto generateStrips(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::hkgpIndexedMesh::generateStrips(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<int *>(a5)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline auto generateStrips(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkgpIndexedMesh::generateStrips(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<int *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> inline auto generateStrips(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::hkgpIndexedMesh::generateStrips(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<int *>(a5)); }
-}
-namespace hkgpMesh {
-  int appendFromGeometry(hkgpMesh::Self * a1, const hkGeometry::Self * a2, const hkMatrix4f::Self * a3, int a4, bool a5, bool a6);
-  int appendFromGeometry(hkgpMesh::Self * a1, const hkGeometry::Self * a2, const hkTransformf::Self * a3, int a4, bool a5, bool a6);
-  struct hkgpMesh_appendFromGeometry_ovl6 {
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> static inline auto call(std::true_type, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkgpMesh::appendFromGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2), g4_arg_cast<const hkMatrix4f::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<bool>(a6)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> static inline auto call(std::false_type, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkgpMesh::appendFromGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<bool>(a6)); }
-  };
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkgpMesh::Self *>::value && g4_can_pass<A2, const hkGeometry::Self *>::value && g4_can_pass<A3, const hkMatrix4f::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, bool>::value && g4_can_pass<A6, bool>::value) || (g4_can_pass<A1, hkgpMesh::Self *>::value && g4_can_pass<A2, const hkGeometry::Self *>::value && g4_can_pass<A3, const hkTransformf::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, bool>::value && g4_can_pass<A6, bool>::value)), int>::type = 0> inline auto appendFromGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkgpMesh_appendFromGeometry_ovl6::call(std::integral_constant<bool, (!g4_can_pass<A3, const hkTransformf::Self *>::value)>{}, a1, a2, a3, a4, a5, a6); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline auto appendFromGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::hkgpMesh::appendFromGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2), g4_arg_cast<const hkMatrix4f::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<bool>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename Extra1, typename... ExtraRest> inline auto appendFromGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, Extra1, ExtraRest...) { return ::hkgpMesh::appendFromGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<const hkGeometry::Self *>(a2), g4_arg_cast<const hkMatrix4f::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<bool>(a6)); }
-}
-namespace hkgpMesh {
-  void appendToGeometry(hkgpMesh::Self * a1, hkGeometry::Self * a2, bool a3);
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkgpMesh::Self *>::value && g4_can_pass<A2, hkGeometry::Self *>::value && g4_can_pass<A3, bool>::value)), int>::type = 0> inline int appendToGeometry(A1 a1, A2 a2, A3 a3) { ::hkgpMesh::appendToGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<hkGeometry::Self *>(a2), g4_arg_cast<bool>(a3)); return 0; }
-  template <typename A1, typename A2> inline int appendToGeometry(A1 a1, A2 a2) { ::hkgpMesh::appendToGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<hkGeometry::Self *>(a2), g4_arg_cast<bool>(0)); return 0; }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline int appendToGeometry(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { ::hkgpMesh::appendToGeometry(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<hkGeometry::Self *>(a2), g4_arg_cast<bool>(a3)); return 0; }
-}
-namespace hkgpMesh {
-  hkgpMesh::Self * assignVertexNormals(hkgpMesh::Self * a1);
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkgpMesh::Self *>::value)), int>::type = 0> inline auto assignVertexNormals(A1 a1) { return ::hkgpMesh::assignVertexNormals(g4_arg_cast<hkgpMesh::Self *>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto assignVertexNormals(A1 a1, Extra1, ExtraRest...) { return ::hkgpMesh::assignVertexNormals(g4_arg_cast<hkgpMesh::Self *>(a1)); }
-}
-namespace hkgpMesh {
-  hkgpMesh::Self * getBoundingBox(hkgpMesh::Self * a1, int a2);
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkgpMesh::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getBoundingBox(A1 a1, A2 a2) { return ::hkgpMesh::getBoundingBox(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1> inline auto getBoundingBox(A1 a1) { return ::hkgpMesh::getBoundingBox(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getBoundingBox(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::hkgpMesh::getBoundingBox(g4_arg_cast<hkgpMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
-}
-namespace hkgpMesh {
-  uint32_t * rebuildTrianglesTree(int ** a1, float a2);
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline auto rebuildTrianglesTree(A1 a1, A2 a2) { return ::hkgpMesh::rebuildTrianglesTree(g4_arg_cast<int **>(a1), g4_arg_cast<float>(a2)); }
-  template <typename A1> inline auto rebuildTrianglesTree(A1 a1) { return ::hkgpMesh::rebuildTrianglesTree(g4_arg_cast<int **>(a1), g4_arg_cast<float>(0)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto rebuildTrianglesTree(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::hkgpMesh::rebuildTrianglesTree(g4_arg_cast<int **>(a1), g4_arg_cast<float>(a2)); }
-}
-namespace hkgpMesh {
-  int * squaredDistanceToPoint(int * a1, int a2, hkVector4f::Self * a3, uint32_t * a4, int * a5);
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkVector4f::Self *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline auto squaredDistanceToPoint(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::hkgpMesh::squaredDistanceToPoint(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkVector4f::Self *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
-  template <typename A1> inline auto squaredDistanceToPoint(A1 a1) { return ::hkgpMesh::squaredDistanceToPoint(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<hkVector4f::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
-  template <typename A1, typename A2, typename A3> inline auto squaredDistanceToPoint(A1 a1, A2 a2, A3 a3) { return ::hkgpMesh::squaredDistanceToPoint(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkVector4f::Self *>(a3), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> inline auto squaredDistanceToPoint(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::hkgpMesh::squaredDistanceToPoint(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkVector4f::Self *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
-}
-namespace hkcdPlanarSolid {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkcdPlanarSolid::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-}
