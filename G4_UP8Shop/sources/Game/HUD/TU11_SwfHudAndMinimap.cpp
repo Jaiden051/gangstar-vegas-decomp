@@ -8,6 +8,7 @@
 #include "Game/HUD/HudWidgets.h"
 #include "Game/HUD/HudButtons.h"
 #include "Game/HUD/HudTouchControls.h"
+#include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU11_SwfHudAndMinimap.h"
 
@@ -540,8 +541,7 @@ int sub_7F4110()
 // ----------------------------------------------------------------------------
 int sub_7F4170(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AOEManager *>(static_cast<uintptr_t>(a1))->AOEManager::~AOEManager();
   return a1;
 }
 
@@ -561,8 +561,7 @@ void sub_7F4190(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7F41C0(uint8_t *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  a1[4] = 1;
+  reinterpret_cast<AOEManager *>(a1)->AOEManager::~AOEManager();
   opDelete(a1);
 }
 
@@ -1634,36 +1633,7 @@ char * sub_7F60A0(int a1, int a2, char *src, char a4, char a5, char *a6)
 // ============================================================================
 int (**sub_7F62A0(int a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  v1 = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B540);
-  if ( v1 != 0 )
-  {
-    if ( *(uint32_t *)(v1 + 4) != 0 )
-      opDeleteArray(*(void **)(v1 + 4));
-    *(uint32_t *)(v1 + 4) = 0;
-    v2 = *(uint32_t *)(a1 + 8);
-    if ( v2 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(*(uint32_t *)(a1 + 8));
-  }
-  v3 = *(uint32_t *)(a1 + 12);
-  *(uint32_t *)(a1 + 8) = 0;
-  if ( v3 != 0 )
-  {
-    if ( *(uint32_t *)(v3 + 4) != 0 )
-      opDeleteArray(*(void **)(v3 + 4));
-    *(uint32_t *)(v3 + 4) = 0;
-    v4 = *(uint32_t *)(a1 + 12);
-    if ( v4 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v4 + 4))(*(uint32_t *)(a1 + 12));
-  }
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AchievementManager *>(static_cast<uintptr_t>(a1))->AchievementManager::~AchievementManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -1672,36 +1642,7 @@ int (**sub_7F62A0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7F6350(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  v1 = a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_205B540);
-  if ( v1 != 0 )
-  {
-    if ( *(uint32_t *)(v1 + 4) != 0 )
-      opDeleteArray(*(void **)(v1 + 4));
-    *(uint32_t *)(v1 + 4) = 0;
-    v2 = a1[2];
-    if ( v2 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(a1[2]);
-  }
-  v3 = a1[3];
-  a1[2] = 0;
-  if ( v3 != 0 )
-  {
-    if ( *(uint32_t *)(v3 + 4) != 0 )
-      opDeleteArray(*(void **)(v3 + 4));
-    *(uint32_t *)(v3 + 4) = 0;
-    v4 = a1[3];
-    if ( v4 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v4 + 4))(a1[3]);
-  }
-  a1[3] = 0;
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AchievementManager *>(a1)->AchievementManager::~AchievementManager();
   opDelete(a1);
 }
 
@@ -10123,46 +10064,7 @@ int sub_807880(int a1)
 // ============================================================================
 int (**sub_8078F0(int a1))(int)
 {
-  int v1;
-  int v2;
-  void *s;
-  int v4;
-  int v5;
-  int v6;
-  void *v7;
-  int v8;
-
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B540);
-  *(uint32_t *)(a1 + 16) = 0;
-  v1 = sub_4EBBF0(0x18u, 1);
-  v2 = dword_20D9540;
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_205B568);
-  *(uint32_t *)(v1 + 8) = v2;
-  *(uint32_t *)(v1 + 12) = v1 + 12;
-  *(uint32_t *)(v1 + 16) = v1 + 12;
-  *(uint32_t *)(v1 + 4) = 0;
-  *(uint8_t *)(v1 + 20) = 0;
-  s = (void *)sub_4EBC30(4 * v2, 1);
-  v4 = *(uint32_t *)(v1 + 8);
-  *(uint32_t *)(v1 + 4) = (uint32_t)(uintptr_t)(s);
-  memset(s, 0, 4 * v4);
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_205B5A8);
-  *(uint32_t *)(a1 + 8) = v1;
-  v5 = sub_4EBBF0(0x18u, 1);
-  v6 = dword_20D9560;
-  *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205B568);
-  *(uint32_t *)(v5 + 8) = v6;
-  *(uint32_t *)(v5 + 12) = v5 + 12;
-  *(uint32_t *)(v5 + 16) = v5 + 12;
-  *(uint32_t *)(v5 + 4) = 0;
-  *(uint8_t *)(v5 + 20) = 0;
-  v7 = (void *)sub_4EBC30(4 * v6, 1);
-  v8 = *(uint32_t *)(v5 + 8);
-  *(uint32_t *)(v5 + 4) = (uint32_t)(uintptr_t)(v7);
-  memset(v7, 0, 4 * v8);
-  *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205B5E8);
-  *(uint32_t *)(a1 + 12) = v5;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AchievementManager();
   return (int (**)(int))(uintptr_t)(&off_205B5E8);
 }
 // ----------------------------------------------------------------------------
@@ -10629,8 +10531,7 @@ int (**sub_808250(int a1))(int)
 // ----------------------------------------------------------------------------
 int sub_8082D0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B618);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AOEManager();
   return a1;
 }
 

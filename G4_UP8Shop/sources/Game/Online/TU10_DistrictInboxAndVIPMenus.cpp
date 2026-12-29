@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Online/DialogAndGPSManagers.h"
 #include "Game/Online/FactionManager.h"
+#include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Online/ItemManager.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
@@ -2430,20 +2431,7 @@ int sub_77CD50(int a1, char *a2, int a3, int a4, int a5, gameswf::ASValue::Self 
 // ============================================================================
 int (**sub_77CEB0(int a1))(int)
 {
-  glwebtools::UrlConnection::Self *v1;
-
-  v1 = *(glwebtools::UrlConnection::Self **)(a1 + 24);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A250);
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-  }
-  *(uint32_t *)(a1 + 24) = 0;
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<RNService *>(static_cast<uintptr_t>(a1))->RNService::~RNService();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -2770,28 +2758,7 @@ void sub_77D5D0(void **a1)
 // ============================================================================
 int (**sub_77D630(int a1))(int)
 {
-  int *v1;
-  int *v2;
-
-  v1 = *(int **)(a1 + 20);
-  v2 = *(int **)(a1 + 16);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A360);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( v2[2] != 0 )
-        sub_4EB870(v2[2]);
-      v2 += 5;
-    }
-    while ( v1 != v2 );
-    v2 = *(int **)(a1 + 16);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<menu::menuEventMgr::MenuEventManager *>(static_cast<uintptr_t>(a1))->menu::menuEventMgr::MenuEventManager::~MenuEventManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -2990,20 +2957,7 @@ int sub_77D9C0(gameswf::ASValue::Self **a1)
 // ----------------------------------------------------------------------------
 void sub_77DAE0(uint32_t *a1)
 {
-  glwebtools::UrlConnection::Self *v1;
-
-  v1 = (glwebtools::UrlConnection::Self *)a1[6];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A250);
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-  }
-  a1[6] = 0;
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<RNService *>(a1)->RNService::~RNService();
   opDelete(a1);
 }
 
@@ -3016,33 +2970,7 @@ void sub_77DAE0(uint32_t *a1)
 // ============================================================================
 int (**sub_77DB60(int a1))(int)
 {
-  void **v1;
-  void **v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A190);
-  g4_std::string::Destroy(a1 + 36);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  v1 = *(void ***)(a1 + 12);
-  v2 = *(void ***)(a1 + 8);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v2 + 9);
-      g4_std::string::Destroy(v2 + 8);
-      g4_std::string::Destroy(v2 + 6);
-      if ( v2[3] != nullptr )
-        opDelete(v2[3]);
-      v2 += 12;
-    }
-    while ( v1 != v2 );
-    v2 = *(void ***)(a1 + 8);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DynamicPriceManager *>(static_cast<uintptr_t>(a1))->DynamicPriceManager::~DynamicPriceManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -3051,7 +2979,7 @@ int (**sub_77DB60(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_77DC10(void *a1)
 {
-  sub_77DB60((int)(uintptr_t)(a1));
+  reinterpret_cast<DynamicPriceManager *>(a1)->DynamicPriceManager::~DynamicPriceManager();
   opDelete(a1);
 }
 
@@ -3437,28 +3365,7 @@ int sub_77E350(gameswf::ASValue::Self **a1)
 // ----------------------------------------------------------------------------
 void sub_77E440(uint32_t *a1)
 {
-  int *v1;
-  int *v2;
-
-  v1 = (int *)a1[5];
-  v2 = (int *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A360);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      if ( v2[2] != 0 )
-        sub_4EB870(v2[2]);
-      v2 += 5;
-    }
-    while ( v1 != v2 );
-    v2 = (int *)a1[4];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 3));
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<menu::menuEventMgr::MenuEventManager *>(a1)->menu::menuEventMgr::MenuEventManager::~MenuEventManager();
   opDelete(a1);
 }
 
@@ -8462,16 +8369,7 @@ long double sub_7852A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_7852B0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A190);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 32) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DynamicPriceManager();
   return a1;
 }
 
@@ -12362,9 +12260,7 @@ LABEL_16:
 // ----------------------------------------------------------------------------
 int sub_78B450(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A488);
-  *(uint8_t *)(a1 + 5) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) NotificationManager();
   return a1;
 }
 
@@ -12631,16 +12527,7 @@ int sub_78B970(int a1)
 // ----------------------------------------------------------------------------
 int sub_78BA10(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A250);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 5) = 0;
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 12) = 0;
-  *(uint8_t *)(a1 + 13) = 0;
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 28) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) RNService();
   return a1;
 }
 
@@ -16388,16 +16275,8 @@ int sub_78DC40(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_793360(int a1)
 {
-  int result;
-
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A360);
-  *(uint32_t *)(a1 + 8) = 0;
-  result = (int)(uintptr_t)(glf::Mutex::Construct(a1 + 12, 0));
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  return result;
+  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) menu::menuEventMgr::MenuEventManager();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&p->m_mutex));
 }
 
 // ----------------------------------------------------------------------------
@@ -57294,8 +57173,7 @@ void nullsub_250()
 // ----------------------------------------------------------------------------
 int sub_7E4990(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<NotificationManager *>(static_cast<uintptr_t>(a1))->NotificationManager::~NotificationManager();
   return a1;
 }
 
@@ -57983,8 +57861,7 @@ void sub_7E5130(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7E5160(uint8_t *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  a1[4] = 1;
+  reinterpret_cast<NotificationManager *>(a1)->NotificationManager::~NotificationManager();
   opDelete(a1);
 }
 

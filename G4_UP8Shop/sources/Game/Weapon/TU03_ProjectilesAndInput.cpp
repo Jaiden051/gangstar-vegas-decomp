@@ -8,6 +8,7 @@
 #include "Game/Entity/GameObjectList.h"
 #include "Game/Entity/LevelObject.h"
 #include "Game/Entity/Path.h"
+#include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/ProjectileManager.h"
@@ -3443,33 +3444,8 @@ void sub_5AC270(void *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5AC2E0()
 {
-  dword_20D34C0 = (int)(uintptr_t)(&off_2049B10);
-  dword_20D3520 = (int)(uintptr_t)(&dword_20D3518);
-  dword_20D3524 = (int)(uintptr_t)(&dword_20D3518);
-  byte_20D34C4 = 0;
-  dword_20D34C8 = 0;
-  dword_20D34CC = -1;
-  dword_20D34D0 = 0;
-  dword_20D34D4 = 0;
-  dword_20D34D8 = 0;
-  dword_20D34DC = 0;
-  dword_20D34E0 = 0;
-  byte_20D34E4 = 0;
-  dword_20D34E8 = 0;
-  dword_20D34EC = 0;
-  byte_20D34F0 = 0;
-  dword_20D34F4 = 0;
-  dword_20D34F8 = 0;
-  dword_20D34FC = 0;
-  dword_20D3500 = 0;
-  dword_20D3504 = 0;
-  dword_20D3508 = 0;
-  dword_20D350C = 0;
-  dword_20D3510 = 0;
-  dword_20D3518 = 0;
-  dword_20D351C = 0;
-  dword_20D3528 = 0;
-  return sub_5A8EB0(&dword_20D3518 - 22);
+  auto *p = new (&dword_20D34C0) StockManager();
+  return reinterpret_cast<uint32_t *>(p);
 }
 
 // ----------------------------------------------------------------------------
@@ -9580,33 +9556,8 @@ int sub_5B5430(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B54D0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049B10);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = -1;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint8_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 96) = a1 + 88;
-  *(uint32_t *)(a1 + 100) = a1 + 88;
-  return sub_5A8EB0((uint32_t *)a1);
+  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StockManager();
+  return reinterpret_cast<uint32_t *>(p);
 }
 
 // ----------------------------------------------------------------------------
@@ -20976,19 +20927,7 @@ int sub_5D3700(int a1)
 // ============================================================================
 int (**sub_5D43D0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049B10);
-  sub_5B7020((uint32_t *)a1);
-  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-    a1 + 84,
-    *(void **)(a1 + 92));
-  if ( *(uint32_t *)(a1 + 64) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 64));
-  if ( *(uint32_t *)(a1 + 52) != 0 )
-    opDelete(*(void **)(a1 + 52));
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 16));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<StockManager *>(static_cast<uintptr_t>(a1))->StockManager::~StockManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -20997,19 +20936,7 @@ int (**sub_5D43D0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_5D4450(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049B10);
-  sub_5B7020(a1);
-  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-    (int)(uintptr_t)(a1 + 21),
-    (void *)a1[23]);
-  if ( a1[16] != 0 )
-    sub_4EB870(a1[16]);
-  if ( a1[13] != 0 )
-    opDelete((void *)a1[13]);
-  if ( a1[4] != 0 )
-    sub_4EB870(a1[4]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<StockManager *>(a1)->StockManager::~StockManager();
   opDelete(a1);
 }
 
