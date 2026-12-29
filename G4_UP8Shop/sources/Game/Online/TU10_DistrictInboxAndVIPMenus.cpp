@@ -12,6 +12,7 @@
 #include "iap/IapLegacyDecls.h"
 #include "sociallib/SocialLibLegacyDecls.h"
 #include "Game/CoreStates/CoreAppBridges.h"
+#include "Game/HUD/Wave30SwfSubclasses.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/TweakerSystem.h"
@@ -55938,11 +55939,11 @@ void nullsub_243()
 
 // ----------------------------------------------------------------------------
 // Function: sub_7E4430  (binary VA: 0x7e4430)
-// Original: sub_7E4430
+// Original: gameswf::RenderFX::EventListener::~EventListener() [base]
 // ----------------------------------------------------------------------------
 uint32_t * sub_7E4430(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A508);
+  reinterpret_cast<gameswf::RenderFX::EventListener *>(a1)->gameswf::RenderFX::EventListener::~EventListener();
   return a1;
 }
 
@@ -57117,11 +57118,11 @@ void sub_7E5100(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7E5130  (binary VA: 0x7e5130)
-// Original: sub_7E5130
+// Original: gameswf::RenderFX::EventListener::~EventListener() [deleting]
 // ----------------------------------------------------------------------------
 void sub_7E5130(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A508);
+  reinterpret_cast<gameswf::RenderFX::EventListener *>(a1)->gameswf::RenderFX::EventListener::~EventListener();
   opDelete(a1);
 }
 
@@ -58022,13 +58023,11 @@ int sub_7E6260(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7E6270  (binary VA: 0x7e6270)
-// Original: sub_7E6270
+// Original: Game::MenuFlashBase::~MenuFlashBase() [base]
 // ----------------------------------------------------------------------------
 void sub_7E6270(gameswf::RenderFX::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A2E8);
-  *((uint32_t *)a1 + 85) = ((uint32_t)(uintptr_t)&off_205A340);
-  sub_7E6170(a1);
+  reinterpret_cast<Game::MenuFlashBase *>(a1)->Game::MenuFlashBase::~MenuFlashBase();
 }
 
 // ----------------------------------------------------------------------------
@@ -58042,13 +58041,11 @@ int sub_7E62A0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7E62B0  (binary VA: 0x7e62b0)
-// Original: sub_7E62B0
+// Original: Game::MenuFlashBase::~MenuFlashBase() [deleting]
 // ----------------------------------------------------------------------------
 void sub_7E62B0(gameswf::RenderFX::Self *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A2E8);
-  *((uint32_t *)a1 + 85) = ((uint32_t)(uintptr_t)&off_205A340);
-  sub_7E6170(a1);
+  reinterpret_cast<Game::MenuFlashBase *>(a1)->Game::MenuFlashBase::~MenuFlashBase();
   opDelete(a1);
 }
 

@@ -2,6 +2,7 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
+#include "Game/HUD/Wave30SwfSubclasses.h"
 #include "VoxLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
@@ -40950,11 +40951,11 @@ uint32_t * sub_774440(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_774460  (binary VA: 0x774460)
-// Original: sub_774460
+// Original: SwfHostInterface::~SwfHostInterface() [base]
 // ----------------------------------------------------------------------------
 uint32_t * sub_774460(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_208E028);
+  reinterpret_cast<SwfHostInterface *>(a1)->SwfHostInterface::~SwfHostInterface();
   return a1;
 }
 
@@ -44932,11 +44933,11 @@ void g4_std::sort_gnu_cxx_normal_iterator_c737d5(int a1, unsigned int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_779AD0  (binary VA: 0x779ad0)
-// Original: sub_779AD0
+// Original: SwfHostInterface::~SwfHostInterface() [deleting]
 // ----------------------------------------------------------------------------
 void sub_779AD0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_208E028);
+  reinterpret_cast<SwfHostInterface *>(a1)->SwfHostInterface::~SwfHostInterface();
   opDelete(a1);
 }
 

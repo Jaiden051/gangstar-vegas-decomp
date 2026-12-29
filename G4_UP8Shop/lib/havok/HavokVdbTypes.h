@@ -624,7 +624,7 @@ public:
     virtual void vslot_03_setOwner(void *a0); // [3] 0x18efe50
     uint32_t m_words[19];
     // Legacy decompiled static members & shims (zero-mangling-churn)
-    static hkProcessContext::Self * setOwner(hkProcessContext::Self *self, hkVisualDebugger::Self *a2);
+    static hkProcessContext::Self * setOwner(hkProcessContext::Self *self, void *a2) __asm__("_ZN16hkProcessContext8setOwnerEPNS_4SelfEPN16hkVisualDebugger4SelfE");
     static void Destroy(hkProcessContext::Self *self);
     static void Destroy_ea18eff10(hkProcessContext::Self *self);
     static int addThreadPoolTimers(uint32_t *a1, int a2, int a3, int a4, int a5, int a6);
@@ -634,7 +634,7 @@ public:
     template <typename A1, typename A2, typename A3> static inline void Destroy_ea18eff10(A1 a1, A2, A3) { hkProcessContext::Destroy_ea18eff10(g4_arg_cast<hkProcessContext::Self *>(a1)); }
     template <typename A1, typename A2, typename A3> static inline int addThreadPoolTimers(A1 a1, A2 a2, A3 a3) { return hkProcessContext::addThreadPoolTimers(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename A3> static inline int syncTimers(A1 a1, A2 a2, A3) { return hkProcessContext::syncTimers(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline hkProcessContext::Self * setOwner(A1 a1, A2 a2, A3) { return hkProcessContext::setOwner(g4_arg_cast<hkProcessContext::Self *>(a1), g4_arg_cast<hkVisualDebugger::Self *>(a2)); }
+    template <typename A1, typename A2, typename A3> static inline hkProcessContext::Self * setOwner(A1 a1, A2 a2, A3) { return hkProcessContext::setOwner(g4_arg_cast<hkProcessContext::Self *>(a1), g4_arg_cast<void *>(a2)); }
 };
 
 // hkProcessFactory (32D-1: sizeof=28, dsize=28, align=4; _ZTV 0x20a89e0 (28B, 5 slots))

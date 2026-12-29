@@ -4,6 +4,7 @@
 #include "GlitchVideoLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/CoreStates/CoreAppBridges.h"
+#include "Game/HUD/Wave30SwfSubclasses.h"
 #include "Game/HUD/HudElement.h"
 #include "Game/HUD/VirtualButton.h"
 #include "Game/HUD/Gauge.h"
@@ -13335,112 +13336,11 @@ int sub_8132B0(int a1)
 // ============================================================================
 // Address:   0x8132c0 (size: 501 bytes)
 // Symbol:    sub_8132C0
-// Demangled: sub_8132C0
+// Demangled: Game::SwfHud::~SwfHud() [base]
 // ============================================================================
 void ( **sub_8132C0(int a1))()
 {
-  int v1;
-  int v2;
-  void *v3;
-  int v4;
-  uint32_t *v5;
-  int i;
-  gameswf::RefCounted::Self *v7;
-  int v8;
-  gameswf::Self *v9;
-  int v10;
-  int v12;
-  uint32_t *v13;
-  unsigned int v14;
-  gameswf::CharacterHandle::Self *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-
-  v1 = *(uint32_t *)(a1 + 412);
-  v2 = a1 + 404;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B448);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205B4A4);
-  for ( *(uint32_t *)(a1 + 344) = ((uint32_t)(uintptr_t)&off_205B4FC); v1 != v2; v1 = sub_1904890(v1) )
-  {
-    if ( *(uint32_t *)(v1 + 20) != 0 )
-    {
-      v15 = *(gameswf::CharacterHandle::Self **)(v1 + 20);
-      gameswf::CharacterHandle::Destroy(v15);
-      opDelete(v15);
-    }
-    *(uint32_t *)(v1 + 20) = 0;
-  }
-  g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-    a1 + 400,
-    *(void **)(a1 + 408));
-  *(uint32_t *)(a1 + 412) = v2;
-  *(uint32_t *)(a1 + 416) = v2;
-  v3 = *(void **)(a1 + 456);
-  *(uint32_t *)(a1 + 408) = 0;
-  *(uint32_t *)(a1 + 420) = 0;
-  g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(
-    a1 + 448,
-    v3);
-  g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase(
-    a1 + 424,
-    *(void **)(a1 + 432));
-  g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-    a1 + 400,
-    *(void **)(a1 + 408));
-  g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase(
-    a1 + 376,
-    *(void **)(a1 + 384));
-  v4 = *(uint32_t *)(a1 + 364);
-  v5 = (uint32_t *)(a1 + 4);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_208FA88);
-  *(uint32_t *)(a1 + 344) = ((uint32_t)(uintptr_t)&off_208FAE0);
-  if ( v4 <= 0 )
-  {
-    if ( v4 < 0 )
-    {
-      v12 = 4 * v4;
-      do
-      {
-        v13 = (uint32_t *)(v12 + *(uint32_t *)(a1 + 360));
-        if ( v13 != nullptr )
-          *v13 = 0;
-        v12 += 4;
-        ++v4;
-      }
-      while ( v4 != 0 );
-    }
-  }
-  else
-  {
-    for ( i = 0; i != v4; ++i )
-    {
-      v7 = *(gameswf::RefCounted::Self **)(v5[89] + 4 * i);
-      if ( v7 != nullptr )
-      {
-        v16 = v5;
-        gameswf::RefCounted::dropRef(v7);
-        v5 = v16;
-      }
-    }
-  }
-  v8 = *(uint32_t *)(a1 + 372);
-  *(uint32_t *)(a1 + 364) = 0;
-  if ( v8 == 0 )
-  {
-    v9 = *(gameswf::Self **)(a1 + 360);
-    v10 = *(uint32_t *)(a1 + 368);
-    *(uint32_t *)(a1 + 368) = 0;
-    if ( v9 != nullptr )
-    {
-      v17 = v5;
-      gameswf::free_internal(v9, (void *)(4 * v10), v14);
-      v5 = v17;
-    }
-    *(uint32_t *)(a1 + 360) = 0;
-  }
-  *(uint32_t *)(a1 + 344) = (uint32_t)(uintptr_t)(&off_205A508);
-  gameswf::RenderFX::Destroy((gameswf::RenderFX::Self *)v5);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205B6A8);
+  reinterpret_cast<Game::SwfHud *>(static_cast<uintptr_t>(a1))->Game::SwfHud::~SwfHud();
   return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_205B6A8));
 }
 // ----------------------------------------------------------------------------
@@ -13463,11 +13363,12 @@ int sub_8134D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8134E0  (binary VA: 0x8134e0)
-// Original: sub_8134E0
+// Original: Game::SwfHud::~SwfHud() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8134E0(char *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_8134e0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<Game::SwfHud *>(a1)->Game::SwfHud::~SwfHud();
+  opDelete(a1);
 }
 
 

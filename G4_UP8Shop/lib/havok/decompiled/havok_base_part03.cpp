@@ -4959,7 +4959,7 @@ LABEL_7:
     if ( v4 == -1 )
       goto LABEL_7;
 LABEL_3:
-    if ( connect(v4, &addr, 0x10u) >= 0 )
+    if ( ::connect(v4, &addr, 0x10u) >= 0 )
     {
       *(uint32_t *)self = 0;
       return self;

@@ -7,27 +7,12 @@
 namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a
-namespace hkBsdSocket {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkBsdSocket
-namespace hkSocket {
-  struct Self { uint8_t opaque[256]; };
-  namespace ReaderAdapter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ReaderAdapter
-  namespace WriterAdapter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace WriterAdapter
-} // namespace hkSocket
 namespace hkVdbStreamReportUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVdbStreamReportUtil
 namespace hkVersionReporter {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVersionReporter
-namespace hkVisualDebugger {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkVisualDebugger
 namespace hkpActiveContactPointViewer {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpActiveContactPointViewer
@@ -162,49 +147,10 @@ struct hkRemoteObjectClientSideListener {
 };
 struct hkpShapeDisplayBuilderEnvironment;
 #include "havok/HavokVdbTypes.h"
+#include "havok/HavokVdbResidualTypes.h"
 namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a {
   int spliceInto(hkArrayBase<hkpBallSocketChainData::ConstraintInfo::Self> *self, hkMemoryAllocator::Self *a2, int a3, int a4, const hkpBallSocketChainData::ConstraintInfo::Self *a5, int a6);
 } // namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a
-namespace hkBsdSocket {
-  hkBsdSocket::Self * isOk(hkBsdSocket::Self *self, int a2);
-  uint32_t * asyncSelect(uint32_t *a1);
-  int close(hkBsdSocket::Self *self);
-  void Destroy(hkBsdSocket::Self *self);
-  ssize_t read(hkBsdSocket::Self *self, void *buf, size_t n);
-  ssize_t write(hkBsdSocket::Self *self, void *buf, size_t n);
-  bool canRead(hkBsdSocket::Self *self);
-  void Destroy_ea1590f00(hkBsdSocket::Self *self);
-  hkBsdSocket::Self * createSocket(hkBsdSocket::Self *self, uint32_t *a2);
-  void Construct(hkBsdSocket::Self *self, int a2);
-  hkBsdSocket::Self * connect(hkBsdSocket::Self *self, char *a2, char *cp, int16_t a4);
-  uint32_t * setBlocking(uint32_t *a1);
-  hkBsdSocket::Self * pollForNewClient(hkBsdSocket::Self *self);
-} // namespace hkBsdSocket
-namespace hkSocket {
-  namespace ReaderAdapter {
-    int read(hkSocket::ReaderAdapter::Self *self, char *a2, int a3);
-    hkSocket::ReaderAdapter::Self * isOk(hkSocket::ReaderAdapter::Self *self, int a2);
-    void Destroy(hkSocket::ReaderAdapter::Self *self);
-    void Destroy_ea1588320(hkSocket::ReaderAdapter::Self *self);
-  } // namespace ReaderAdapter
-  namespace WriterAdapter {
-    int write(hkSocket::WriterAdapter::Self *self, char *a2, int a3);
-    hkSocket::WriterAdapter::Self * isOk(hkSocket::WriterAdapter::Self *self, int a2);
-    void Destroy(hkSocket::WriterAdapter::Self *self);
-    void Destroy_ea1588380(hkSocket::WriterAdapter::Self *self);
-  } // namespace WriterAdapter
-  extern uintptr_t create;
-  extern uintptr_t s_platformGetAddressString;
-  extern uintptr_t s_platformNetInit;
-  extern uintptr_t s_platformNetInitialized[64];
-  extern uintptr_t s_platformNetQuit;
-  uint32_t * asyncSelect(uint32_t *a1);
-  int canRead();
-  int * getAddress(hkSocket::Self *self, hkStringBuf::Self *a2, int *a3);
-  void Destroy(hkSocket::Self *self);
-  void Destroy_ea15883e0(hkSocket::Self *self);
-  void Construct(hkSocket::Self *self);
-} // namespace hkSocket
 namespace hkVdbStreamReportUtil {
   void generateReport(hkVdbStreamReportUtil::Self *self, const hkTrackerScanSnapshot::Self *a2);
 } // namespace hkVdbStreamReportUtil
@@ -216,35 +162,6 @@ namespace hkVersionReporter {
   hkVersionReporter::Self * receiveVersionInformation(hkVersionReporter::Self *self, hkDisplaySerializeIStream::Self *a2, int *a3, int *a4, hkStringPtr::Self *a5, hkStringPtr::Self *a6);
   hkVersionReporter::Self * receiveVersionInformation(hkVersionReporter::Self *self, hkStreamReader::Self *a2, int *a3, int *a4, hkStringPtr::Self *a5, hkStringPtr::Self *a6);
 } // namespace hkVersionReporter
-namespace hkVisualDebugger {
-  int addContext(hkVisualDebugger::Self *self, hkProcessContext::Self *a2);
-  hkStringBuf::Self * createRequiredAndDefaultProcessList(int *a1, int a2, hkStringBuf::Self *a3);
-  int deleteClient(hkVisualDebugger::Self *self, int a2);
-  int endCapture(hkVisualDebugger::Self *self);
-  int SupressPollForNewClient(hkVisualDebugger::Self *self, int a2);
-  int writeStep(hkVisualDebugger::Self *self, int a2, float a3);
-  int createClient(hkVisualDebugger::Self *self, hkSocket::Self *a2, hkStreamReader::Self *a3, hkStreamWriter::Self *a4);
-  void clearDefaultAndRequiredProcesses(hkVisualDebugger::Self *self);
-  hkStringPtr::Self * addDefaultProcess(hkVisualDebugger::Self *self, hkString::Self *a2);
-  hkStringPtr::Self * addRequiredProcess(hkVisualDebugger::Self *self, hkString::Self *a2);
-  int addTrackedObject(hkVisualDebugger::Self *self, void *a2, const hkClass::Self *a3, const char *a4, unsigned int a5);
-  int removeTrackedObject(hkVisualDebugger::Self *self, void *a2);
-  int addTrackedObjectCallback(uint32_t *a1, int a2, int a3);
-  void removeTrackedObjectCallback(uint32_t *a1, int a2);
-  int getCurrentProcesses(int a1, int *a2);
-  hkVisualDebugger::Self * removeContext(hkVisualDebugger::Self *self, hkProcessContext::Self *a2);
-  int getCurrentProcessByName(hkVisualDebugger::Self *self, char *a2);
-  int Construct(hkVisualDebugger::Self *a1, uint32_t *a2, int a3);
-  int shutdown(hkVisualDebugger::Self *self);
-  void Destroy(hkVisualDebugger::Self *self);
-  void Destroy_ea18d8580(hkVisualDebugger::Self *self);
-  int serve(hkVisualDebugger::Self *self, char *a2);
-  int capture(hkVisualDebugger::Self *self, hkString::Self *a2);
-  int capture(hkVisualDebugger::Self *self, hkMemoryTrack::Self *a2, hkMemoryTrack::Self *a3);
-  hkVisualDebugger::Self * pollForNewClients(hkVisualDebugger::Self *self);
-  hkVisualDebugger::Self * step(hkVisualDebugger::Self *self, float a2);
-  int removeDefaultProcess(hkVisualDebugger::Self *self, hkString::Self *a2);
-} // namespace hkVisualDebugger
 namespace hkpActiveContactPointViewer {
   extern uintptr_t s_tag;
   int getProcessTag();
@@ -850,9 +767,6 @@ namespace hkVdbStreamReportUtil {
 }
 namespace hkpPhysicsContext {
   template <typename A1> inline int registerAllPhysicsProcesses(A1) { return hkpPhysicsContext::registerAllPhysicsProcesses(); }
-}
-namespace hkBsdSocket {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkBsdSocket::Self *>::value)), int>::type = 0> inline hkBsdSocket::Self * pollForNewClient(A1 a1) { return hkBsdSocket::pollForNewClient(g4_arg_cast<hkBsdSocket::Self *>(a1)); }
 }
 namespace hkpPointToPathDrawer {
   template <typename A1, typename A2> inline int drawConstraint(A1 a1, A2 a2) { return hkpPointToPathDrawer::drawConstraint(g4_arg_cast<hkpPointToPathDrawer::Self *>(a1), g4_arg_cast<const hkpPointToPathConstraintData::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(0), g4_arg_cast<const hkTransformf::Self *>(0), g4_arg_cast<hkDebugDisplayHandler::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }

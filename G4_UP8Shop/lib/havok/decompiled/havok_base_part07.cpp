@@ -3950,7 +3950,7 @@ hkDisplayBox::Self * hkDisplayBox::setParameters(hkDisplayBox::Self *self, const
 // Function: hkProcessContext::setOwner  (binary VA: 0x18efe50)
 // Original: hkProcessContext::setOwner
 // ----------------------------------------------------------------------------
-hkProcessContext::Self * hkProcessContext::setOwner(hkProcessContext::Self *self, hkVisualDebugger::Self *a2)
+hkProcessContext::Self * hkProcessContext::setOwner(hkProcessContext::Self *self, void *a2)
 {
   *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(a2);
   return self;

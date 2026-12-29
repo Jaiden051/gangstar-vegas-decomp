@@ -104,9 +104,6 @@ namespace hkxAttribute {
 namespace hkxAttributeGroup {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkxAttributeGroup
-namespace hkxBlobMeshShape {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkxBlobMeshShape
 namespace hkxVertexDescription {
   struct Self { uint8_t opaque[256]; };
   namespace ElementDecl {
@@ -115,6 +112,7 @@ namespace hkxVertexDescription {
 } // namespace hkxVertexDescription
 #include "havok/HavokSerializeTypes.h"
 #include "havok/HavokSceneDataTypes.h"
+#include "havok/HavokBlobMeshShapeTypes.h"
 namespace BasicArrayImplementation_char_id_1c265f {
   void Destroy(BasicArrayImplementation<char *> *self);
   int getType(BasicArrayImplementation<char *> *self);
@@ -550,17 +548,6 @@ namespace hkxAttributeGroup {
   hkxAttributeGroup::Self * getQuaternionValue(hkxAttributeGroup::Self *self, hkxAttributeGroup::Self *a2, char *a3, hkQuaternionf::Self *a4, uint32_t *a5);
   hkxAttributeGroup::Self * getMatrixValue(hkxAttributeGroup::Self *self, hkxAttributeGroup::Self *a2, char *a3, hkMatrix4f::Self *a4, hkMatrix4f::Self *a5);
 } // namespace hkxAttributeGroup
-namespace hkxBlobMeshShape {
-  int getNumSections();
-  void lockSection();
-  void unlockSection();
-  unsigned int getName(hkxBlobMeshShape::Self *self);
-  void * getClassType();
-  hkStringPtr::Self * setName(hkxBlobMeshShape::Self *self, hkString::Self *a2);
-  void Destroy(hkxBlobMeshShape::Self *self);
-  void Destroy_ea186ff80(hkxBlobMeshShape::Self *self);
-  void * staticClass();
-} // namespace hkxBlobMeshShape
 namespace hkxVertexDescription {
   namespace ElementDecl {
     void * staticClass();

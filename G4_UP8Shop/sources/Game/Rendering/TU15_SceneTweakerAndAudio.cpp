@@ -16,6 +16,7 @@
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
+#include "Game/Rendering/Wave30GlitchLeaves.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "Game/Rendering/VFXAndRenderEffects.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
@@ -4186,17 +4187,11 @@ int sub_85F9A0(int *a1, int a2)
 // ============================================================================
 // Address:   0x85fa70 (size: 96 bytes)
 // Symbol:    sub_85FA70
-// Demangled: sub_85FA70
+// Demangled: AndroidAssetReadFile::~AndroidAssetReadFile() [base]
 // ============================================================================
 int (**sub_85FA70(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205EBE8);
-  if ( a1[3] != 0 )
-    AAsset_close(a1[3]);
-  a1[3] = 0;
-  a1[4] = 0;
-  g4_std::string::Destroy(a1 + 6);
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<AndroidAssetReadFile *>(a1)->AndroidAssetReadFile::~AndroidAssetReadFile();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -4320,17 +4315,11 @@ void sub_85FCC0(glitch::collada::CRootSceneNode::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_85FD40  (binary VA: 0x85fd40)
-// Original: sub_85FD40
+// Original: AndroidAssetReadFile::~AndroidAssetReadFile() [deleting]
 // ----------------------------------------------------------------------------
 void sub_85FD40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205EBE8);
-  if ( a1[3] != 0 )
-    AAsset_close(a1[3]);
-  a1[3] = 0;
-  a1[4] = 0;
-  g4_std::string::Destroy(a1 + 6);
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<AndroidAssetReadFile *>(a1)->AndroidAssetReadFile::~AndroidAssetReadFile();
   opDelete(a1);
 }
 
@@ -36569,24 +36558,20 @@ void sub_8AEC40(int a1)
 // ============================================================================
 // Address:   0x8aec70 (size: 71 bytes)
 // Symbol:    sub_8AEC70
-// Demangled: sub_8AEC70
+// Demangled: CStreamingBufferHolder::~CStreamingBufferHolder() [base]
 // ============================================================================
 int (**sub_8AEC70(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20634D0);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDeleteArray(*(void **)(a1 + 8));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingBufferHolder *>(static_cast<uintptr_t>(a1))->CStreamingBufferHolder::~CStreamingBufferHolder();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8AECC0  (binary VA: 0x8aecc0)
-// Original: sub_8AECC0
+// Original: CCustomFileSystem::~CCustomFileSystem() [base]
 // ----------------------------------------------------------------------------
 void sub_8AECC0(glitch::io::CGlfFileSystem::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205EC88);
-  glitch::io::CGlfFileSystem::Destroy(a1);
+  reinterpret_cast<CCustomFileSystem *>(a1)->CCustomFileSystem::~CCustomFileSystem();
 }
 
 // ----------------------------------------------------------------------------
@@ -36600,22 +36585,20 @@ void sub_8AECF0(glitch::collada::CColladaFactory::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AED20  (binary VA: 0x8aed20)
-// Original: sub_8AED20
+// Original: CustomTexturePolicySelector::~CustomTexturePolicySelector() [base]
 // ----------------------------------------------------------------------------
 void sub_8AED20(glitch::video::ITexturePolicySelector::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205EE70);
-  glitch::video::ITexturePolicySelector::Destroy(a1);
+  reinterpret_cast<CustomTexturePolicySelector *>(a1)->CustomTexturePolicySelector::~CustomTexturePolicySelector();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AED50  (binary VA: 0x8aed50)
-// Original: sub_8AED50
+// Original: CustomIrrFactory::~CustomIrrFactory() [base]
 // ----------------------------------------------------------------------------
 void sub_8AED50(glitch::CIrrFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205EE88);
-  glitch::CIrrFactory::Destroy(a1);
+  reinterpret_cast<CustomIrrFactory *>(a1)->CustomIrrFactory::~CustomIrrFactory();
 }
 
 // ----------------------------------------------------------------------------
@@ -36669,13 +36652,11 @@ int sub_8AEE30(uint32_t *a1)
 // ============================================================================
 // Address:   0x8aee60 (size: 67 bytes)
 // Symbol:    sub_8AEE60
-// Demangled: sub_8AEE60
+// Demangled: CStreamingMutexHolder::~CStreamingMutexHolder() [base]
 // ============================================================================
 int (**sub_8AEE60(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20634E8);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 2));
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingMutexHolder *>(a1)->CStreamingMutexHolder::~CStreamingMutexHolder();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -36747,12 +36728,11 @@ void sub_8AEFF0(glf::Task::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AF070  (binary VA: 0x8af020)
-// Original: sub_8AF070
+// Original: CCustomZipReader::~CCustomZipReader() [base]
 // ----------------------------------------------------------------------------
 void sub_8AF070(glitch::io::CZipReader::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061BE8);
-  glitch::io::CZipReader::Destroy(a1);
+  reinterpret_cast<CCustomZipReader *>(a1)->CCustomZipReader::~CCustomZipReader();
 }
 
 // ----------------------------------------------------------------------------
@@ -37374,24 +37354,21 @@ int sub_8AF910(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AF970  (binary VA: 0x8af970)
-// Original: sub_8AF970
+// Original: CStreamingMutexHolder::~CStreamingMutexHolder() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AF970(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20634E8);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 2));
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CStreamingMutexHolder *>(a1)->CStreamingMutexHolder::~CStreamingMutexHolder();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AF9C0  (binary VA: 0x8af9c0)
-// Original: sub_8AF9C0
+// Original: CustomTexturePolicySelector::~CustomTexturePolicySelector() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AF9C0(glitch::video::ITexturePolicySelector::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205EE70);
-  glitch::video::ITexturePolicySelector::Destroy(a1);
+  reinterpret_cast<CustomTexturePolicySelector *>(a1)->CustomTexturePolicySelector::~CustomTexturePolicySelector();
   opDelete(a1);
 }
 
@@ -37407,23 +37384,21 @@ void sub_8AFA00(glf::Task::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AFA40  (binary VA: 0x8afa40)
-// Original: sub_8AFA40
+// Original: CCustomFileSystem::~CCustomFileSystem() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AFA40(glitch::io::CGlfFileSystem::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205EC88);
-  glitch::io::CGlfFileSystem::Destroy(a1);
+  reinterpret_cast<CCustomFileSystem *>(a1)->CCustomFileSystem::~CCustomFileSystem();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AFA80  (binary VA: 0x8afa80)
-// Original: sub_8AFA80
+// Original: CustomIrrFactory::~CustomIrrFactory() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AFA80(glitch::CIrrFactory::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205EE88);
-  glitch::CIrrFactory::Destroy(a1);
+  reinterpret_cast<CustomIrrFactory *>(a1)->CustomIrrFactory::~CustomIrrFactory();
   opDelete(a1);
 }
 
@@ -37458,12 +37433,11 @@ void sub_8AFB60(glitch::collada::CColladaFactory::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AFBA0  (binary VA: 0x8afba0)
-// Original: sub_8AFBA0
+// Original: CCustomZipReader::~CCustomZipReader() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AFBA0(glitch::io::CZipReader::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061BE8);
-  glitch::io::CZipReader::Destroy(a1);
+  reinterpret_cast<CCustomZipReader *>(a1)->CCustomZipReader::~CCustomZipReader();
   opDelete(a1);
 }
 
@@ -37504,14 +37478,11 @@ int sub_8AFC50(int a1, const char **a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8AFCE0  (binary VA: 0x8afce0)
-// Original: sub_8AFCE0
+// Original: CStreamingBufferHolder::~CStreamingBufferHolder() [deleting]
 // ----------------------------------------------------------------------------
 void sub_8AFCE0(void **a1)
 {
-  *a1 = &off_20634D0;
-  if ( a1[2] != nullptr )
-    opDeleteArray(a1[2]);
-  *a1 = &off_20483C0;
+  reinterpret_cast<CStreamingBufferHolder *>(a1)->CStreamingBufferHolder::~CStreamingBufferHolder();
   opDelete(a1);
 }
 
