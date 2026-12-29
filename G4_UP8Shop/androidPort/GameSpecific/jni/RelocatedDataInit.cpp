@@ -9990,10 +9990,10 @@ extern "C" {
   void g4_relfn_18361(void) __asm__("_ZN6glotv312EventOfError7DestroyEPNS0_4SelfE");
   void g4_relfn_18362(void) __asm__("_ZN6glotv313TCPConnection11HandleWriteEv");
   void g4_relfn_18363(void) __asm__("_ZN6glotv315AsyncHTTPClient11HandleCheckEPNS0_4SelfE");
-  void g4_relfn_18364(void) __asm__("_ZN6glotv315AsyncHTTPClient13HandleConnectEiiPNS0_4SelfEPKN5boost6system10error_code4SelfE");
+  uint64_t g4_relreal_18364(uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_ZN6glotv315AsyncHTTPClient13HandleConnectEiiPNS0_4SelfEPKN5boost6system10error_code4SelfE");
   void g4_relfn_18365(void) __asm__("_ZN6glotv315AsyncHTTPClient13HandleResolveEiPiPj");
   void g4_relfn_18366(void) __asm__("_ZN6glotv315AsyncHTTPClient17HandleReadContentEiiPNS0_4SelfEPKN5boost6system10error_code4SelfE");
-  void g4_relfn_18367(void) __asm__("_ZN6glotv315AsyncHTTPClient17HandleReadHeadersEiPNS0_4SelfEPKN5boost6system10error_code4SelfE");
+  uint64_t g4_relreal_18367(uintptr_t, uintptr_t, uintptr_t) __asm__("_ZN6glotv315AsyncHTTPClient17HandleReadHeadersEiPNS0_4SelfEPKN5boost6system10error_code4SelfE");
   void g4_relfn_18368(void) __asm__("_ZN6glotv315AsyncHTTPClient18HandleWriteRequestEPNS0_4SelfEPKN5boost6system10error_code4SelfE");
   void g4_relfn_18369(void) __asm__("_ZN6glotv315AsyncHTTPClient20HandleReadStatusLineEPNS0_4SelfEPKN5boost6system10error_code4SelfE");
   void g4_relfn_1837(void) __asm__("_Z10sub_6B2960PN16hkpTriggerVolume4SelfE");
@@ -20226,7 +20226,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9350(void) __asm__("_Z11sub_19E7280iiPc");
   void g4_relfn_9351(void) __asm__("_Z11sub_19E7DE0iPi");
   void g4_relfn_9352(void) __asm__("_Z11sub_19E8220iPiPji");
-  void g4_relfn_9353(void) __asm__("_Z11sub_19E8310iiiiPji");
+  uint64_t g4_relreal_9353(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_19E8310iiiiPji");
   void g4_relfn_9354(void) __asm__("_Z11sub_19E8970iiPi");
   void g4_relfn_9355(void) __asm__("_Z11sub_19E8E30iiPi");
   void g4_relfn_9356(void) __asm__("_Z11sub_19E9810iPiS_");
@@ -20260,7 +20260,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9381(void) __asm__("_Z11sub_19F8B20ii");
   void g4_relfn_9382(void) __asm__("_Z11sub_19F9100Pji");
   void g4_relfn_9383(void) __asm__("_Z11sub_19F9120Pji");
-  void g4_relfn_9384(void) __asm__("_Z11sub_19F9130iiiPj");
+  uint64_t g4_relreal_9384(uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_19F9130iiiPj");
   void g4_relfn_9385(void) __asm__("_Z11sub_19F9170PiPhii");
   void g4_relfn_9386(void) __asm__("_Z11sub_19F9230PiPciiii");
   void g4_relfn_9387(void) __asm__("_Z11sub_19F9300ii");
@@ -20370,16 +20370,16 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9480(void) __asm__("_Z11sub_1A31E90iPPv");
   void g4_relfn_9481(void) __asm__("_Z11sub_1A31EF0v");
   void g4_relfn_9482(void) __asm__("_Z11sub_1A31F10PPv");
-  void g4_relfn_9483(void) __asm__("_Z11sub_1A31F40iiiPji");
-  void g4_relfn_9484(void) __asm__("_Z11sub_1A320D0iiiiPji");
+  uint64_t g4_relreal_9483(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_1A31F40iiiPji");
+  uint64_t g4_relreal_9484(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_1A320D0iiiiPji");
   void g4_relfn_9485(void) __asm__("_Z11sub_1A32140iPiPji");
-  void g4_relfn_9486(void) __asm__("_Z11sub_1A32280iiiiii");
+  uint64_t g4_relreal_9486(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_1A32280iiiiii");
   void g4_relfn_9487(void) __asm__("_Z11sub_1A322F0PPPvPPcj");
-  void g4_relfn_9488(void) __asm__("_Z11sub_1A323C0iiiPiPji");
+  uint64_t g4_relreal_9488(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_1A323C0iiiPiPji");
   void g4_relfn_9489(void) __asm__("_Z11sub_1A32430iiiiPji");
   void g4_relfn_949(void) __asm__("_Z10sub_61FC70ii");
   void g4_relfn_9490(void) __asm__("_Z11sub_1A32C90iiPc");
-  void g4_relfn_9491(void) __asm__("_Z11sub_1A33180iiiPPiPji");
+  uint64_t g4_relreal_9491(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t) __asm__("_Z11sub_1A33180iiiPPiPji");
   void g4_relfn_9492(void) __asm__("_Z11sub_1A33B40iPjPc");
   void g4_relfn_9493(void) __asm__("_Z11sub_1A33D20iPPiPji");
   void g4_relfn_9494(void) __asm__("_Z11sub_1A34580iiPi");
@@ -20870,7 +20870,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_9929(void) __asm__("_ZN10glwebtools14UrlRequestCore7DestroyEPNS0_4SelfE");
   void g4_relfn_993(void) __asm__("_Z10sub_639620i");
   void g4_relfn_9930(void) __asm__("_ZN10glwebtools14UrlRequestCore9CanDeleteEPNS0_4SelfE");
-  void g4_relfn_9931(void) __asm__("_ZN10glwebtools17UrlConnectionCore16RunRequestStaticEiPNS0_4SelfE");
+  uint64_t g4_relreal_9931(uintptr_t, uintptr_t) __asm__("_ZN10glwebtools17UrlConnectionCore16RunRequestStaticEiPNS0_4SelfE");
   void g4_relfn_9932(void) __asm__("_ZN10glwebtools17UrlConnectionCore17Destroy_ea13ec0a0EPPNS_15UrlResponseCore4SelfE");
   void g4_relfn_9933(void) __asm__("_ZN10glwebtools17UrlConnectionCore4DropEPNS0_4SelfE");
   void g4_relfn_9934(void) __asm__("_ZN10glwebtools17UrlConnectionCore4GrabEPNS0_4SelfE");
@@ -21852,6 +21852,16 @@ static uint64_t g4_relfn_901(uintptr_t a0, uintptr_t a1) { return g4_relreal_901
 static uint64_t g4_relfn_20543(uintptr_t a0, uintptr_t a1) { return g4_relreal_20543(0.0L, a0, a1); }
 static void g4_relfn_9444(int buf, int num, double entropy) { g4_relreal_9444(0, buf, num, entropy); }
 static void g4_relfn_9445(int buf, int num) { g4_relreal_9445(0, buf, num); }
+static uint64_t g4_relfn_18364(uintptr_t a0, uintptr_t a1) { return g4_relreal_18364(0, 0, a0, a1); }
+static uint64_t g4_relfn_18367(uintptr_t a0, uintptr_t a1) { return g4_relreal_18367(0, a0, a1); }
+static uint64_t g4_relfn_9931(uintptr_t a0, uintptr_t a1) { (void)a1; return g4_relreal_9931(0, a0); }
+static uint64_t g4_relfn_9353(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3) { return g4_relreal_9353(0, 0, a0, a1, a2, a3); }
+static uint64_t g4_relfn_9384(uintptr_t a0, uintptr_t a1) { return g4_relreal_9384(0, 0, a0, a1); }
+static uint64_t g4_relfn_9483(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3) { return g4_relreal_9483(0, a0, a1, a2, a3); }
+static uint64_t g4_relfn_9484(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3) { return g4_relreal_9484(0, 0, a0, a1, a2, a3); }
+static uint64_t g4_relfn_9486(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3) { return g4_relreal_9486(0, 0, a0, a1, a2, a3); }
+static uint64_t g4_relfn_9488(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3) { return g4_relreal_9488(0, 0, a0, a1, a2, a3); }
+static uint64_t g4_relfn_9491(uintptr_t a0, uintptr_t a1, uintptr_t a2, uintptr_t a3) { return g4_relreal_9491(0, 0, a0, a1, a2, a3); }
 
 // Forward declarations to C++-mangled JNI implementations / helpers
 extern "C" {

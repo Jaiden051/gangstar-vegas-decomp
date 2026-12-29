@@ -811,6 +811,10 @@ extern char g4sym_13ebd10[] __asm__("_ZN10glwebtools17UrlConnectionCore8SetToken
 extern char g4sym_13ebe80[] __asm__("_ZN10glwebtools17UrlConnectionCore14SetIntanceNameEii");
 extern char g4sym_13ec0f0[] __asm__("_ZN10glwebtools17UrlConnectionCore14CreateImplDataEPNS0_4SelfE");
 extern char g4sym_13ef5b0[] __asm__("_ZN10glwebtools17UrlConnectionCore16RunRequestStaticEiPNS0_4SelfE");
+static void *g4pad_13ef5b0(void *a0, void *a1) {
+  (void)a1;
+  return ((void *(*)(int, void *))g4sym_13ef5b0)(0, a0);
+}
 extern char g4sym_13ef5e0[] __asm__("_ZN10glwebtools20UrlConnection_CurlCB13HeaderWriteCBEPNS0_4SelfEPvjj");
 extern char g4sym_13ef610[] __asm__("_ZN10glwebtools20UrlConnection_CurlCB11DataWriteCBEPNS0_4SelfEPcjj");
 extern char g4sym_13ef6e0[] __asm__("_ZN10glwebtools20UrlConnection_CurlCB10ProgressCBEPNS0_4SelfE");
@@ -13830,7 +13834,7 @@ extern char g4rx_1385af0[] __asm__("g4r_1385af0");
 #define G4V_13ebd10 ((void *)g4sym_13ebd10)
 #define G4V_13ebe80 ((void *)g4sym_13ebe80)
 #define G4V_13ec0f0 ((void *)g4sym_13ec0f0)
-#define G4V_13ef5b0 ((void *)g4sym_13ef5b0)
+#define G4V_13ef5b0 ((void *)&g4pad_13ef5b0)
 #define G4V_13ef5e0 ((void *)g4sym_13ef5e0)
 #define G4V_13ef610 ((void *)g4sym_13ef610)
 #define G4V_13ef6e0 ((void *)g4sym_13ef6e0)
@@ -18359,7 +18363,7 @@ void g4r_122b1f0(int32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, uint32_t *
 uint32_t * g4r_1247aa0(uint32_t * g4p_this, int32_t g4p_a2);
 uint32_t * g4r_1258870(uint32_t * g4p_this);
 void g4r_1327810(uint32_t * g4p_this);
-void g4r_1370ee0(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_this, uint32_t * g4p_a4);
+void g4r_1370ee0(uint32_t * g4p_this, uint32_t * g4p_a4);
 int32_t g4r_13afeb0(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_13e0800(uint32_t * g4p_this, uint32_t * g4p_a2);
 uint32_t * g4r_13e3510(uint32_t * g4p_this, uint32_t * g4p_a2);
@@ -18489,7 +18493,7 @@ int32_t g4r_122b9d0(int32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, uint32_
 int32_t g4r_12482e0(uint32_t * g4p_this);
 int32_t g4r_125f8f0(char * * g4p_this, uint32_t * g4p_a2, uint32_t g4p_a3);
 int32_t g4r_132a5e0(int32_t g4p_a1, uint32_t * g4p_a2);
-void g4r_1375130(int32_t g4p_a1, uint32_t * g4p_this, uint32_t * g4p_a3);
+void g4r_1375130(uint32_t * g4p_this, uint32_t * g4p_a3);
 uint32_t * g4r_13b6420(uint32_t * g4p_this, uint32_t * g4p_a2);
 uint32_t * g4r_13e0e60(uint32_t * g4p_this, uint8_t * g4p_a2);
 int32_t g4r_13f52f0(uint32_t * g4p_this, char * g4p_a2, char * g4p_s);
@@ -152328,13 +152332,11 @@ void g4r_1327810(uint32_t * g4p_this)
 #undef v94
 
 // x86 VA 0x1370ee0  _ZN6glotv315AsyncHTTPClient13HandleConnectERKN5boost6system10error_codeE  (sp fixes: )
-void g4r_1370ee0(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_this, uint32_t * g4p_a4)
+void g4r_1370ee0(uint32_t * g4p_this, uint32_t * g4p_a4)
 {
   unsigned char _g4sf[416] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x1370ee0u);
-  int32_t a1 = g4p_a1;
-  int32_t a2 = g4p_a2;
 #define this (*(uint32_t * *)(_g4sf + 404))
 #define a4 (*(uint32_t * *)(_g4sf + 408))
   int32_t v4;
@@ -177902,12 +177904,11 @@ LABEL_25:
 #undef v102
 
 // x86 VA 0x1375130  _ZN6glotv315AsyncHTTPClient17HandleReadHeadersERKN5boost6system10error_codeE  (sp fixes: )
-void g4r_1375130(int32_t g4p_a1, uint32_t * g4p_this, uint32_t * g4p_a3)
+void g4r_1375130(uint32_t * g4p_this, uint32_t * g4p_a3)
 {
   unsigned char _g4sf[128] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x1375130u);
-  int32_t a1 = g4p_a1;
 #define this (*(uint32_t * *)(_g4sf + 116))
 #define a3 (*(uint32_t * *)(_g4sf + 120))
   int32_t v3;
