@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Physics/PhysicsStates.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
 #include "Game/Entity/Handleable.h"
+
+#include <new>
 extern "C" void g4r_6883f0(void);
 extern "C" void g4r_69b5c0(void);
 extern "C" void g4r_69ba80(void);
@@ -18566,10 +18569,10 @@ int sub_6A0B90(int *a1, int *a2)
     sub_6C1580(v16);
     sub_6C4E40(v7, v16);
     v8 = (uint32_t *)sub_4EBBF0(4u, 1);
-    *v8 = (uint32_t)(uintptr_t)(&off_2058F48);
+    new (v8) PhysicsCharacterStateClimbing();
     sub_6C4E40(v7, v8);
     v9 = (uint32_t *)sub_4EBBF0(8u, 1);
-    *v9 = (uint32_t)(uintptr_t)(&off_2058F88);
+    new (v9) PhysicsCharacterStateFlying();
     sub_6C4E40(v7, v9);
     (*(void (**)(uint32_t, const char *, int))(**(uint32_t **)((char *)a1 + *(uint32_t *)(*a1 - 12) + 28) + 140))(
       *(int *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 28),
@@ -18983,10 +18986,10 @@ int sub_6A1810(int a1, int *a2)
     sub_6C1580(v14);
     sub_6C4E40(v6, v14);
     v7 = (uint32_t *)sub_4EBBF0(4u, 1);
-    *v7 = (uint32_t)(uintptr_t)(&off_2058F48);
+    new (v7) PhysicsCharacterStateClimbing();
     sub_6C4E40(v6, v7);
     v8 = (uint32_t *)sub_4EBBF0(8u, 1);
-    *v8 = (uint32_t)(uintptr_t)(&off_2058F88);
+    new (v8) PhysicsCharacterStateFlying();
     sub_6C4E40(v6, v8);
     (*(void (**)(uint32_t, const char *, int))(**(uint32_t **)(a1 + 108) + 140))(
       *(uint32_t *)(a1 + 108),

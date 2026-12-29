@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreSubManagers.h"
+#include "Game/Physics/PhysicsStates.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
 
 #include <new>
@@ -696,7 +697,7 @@ int sub_6BA910()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6BA920(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsState *>(a1)->PhysicsState::~PhysicsState();
   return a1;
 }
 
@@ -842,7 +843,7 @@ int sub_6BAAD0(hkpUnaryAction::Self *a1, hkpEntity::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_6BAB00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsState *>(a1)->PhysicsState::~PhysicsState();
   opDelete(a1);
 }
 
@@ -3430,8 +3431,7 @@ int sub_6C13A0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C1580(uint32_t *a1)
 {
-  a1[1] = 1069547520;
-  *a1 = (uint32_t)(uintptr_t)(&off_20553E8);
+  new (a1) PhysicsCharacterStateJumping();
   return a1;
 }
 
@@ -3441,13 +3441,7 @@ uint32_t * sub_6C1580(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6C15C0(int a1)
 {
-  *(uint32_t *)(a1 + 8) = 1065353216;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055428);
-  *(uint32_t *)(a1 + 12) = 1092616192;
-  *(uint32_t *)(a1 + 16) = 1128792064;
-  *(uint8_t *)(a1 + 20) = 1;
-  *(uint8_t *)(a1 + 21) = 1;
-  *(uint8_t *)(a1 + 22) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsCharacterStateOnGround();
   return a1;
 }
 
@@ -3457,10 +3451,7 @@ int sub_6C15C0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C16C0(uint32_t *a1)
 {
-  a1[1] = 1065353216;
-  *a1 = (uint32_t)(uintptr_t)(&off_2055468);
-  a1[2] = 1092616192;
-  a1[3] = 1112014848;
+  new (a1) PhysicsCharacterStateInWater();
   return a1;
 }
 
@@ -3481,15 +3472,7 @@ uint32_t * sub_6C1750(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C1780(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20554C8);
-  a1[6] = 0;
-  a1[5] = 0;
-  a1[4] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[1] = 1065353216;
-  a1[2] = 1092616192;
-  a1[3] = 1112014848;
+  new (a1) PhysicsCharacterStateParachute();
   return a1;
 }
 
@@ -3701,10 +3684,7 @@ uint32_t * sub_6C1C30(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C1C90(uint32_t *a1)
 {
-  a1[1] = 1028443341;
-  *a1 = (uint32_t)(uintptr_t)(&off_2055568);
-  a1[2] = 1092616192;
-  a1[3] = 1112014848;
+  new (a1) PhysicsCharacterStateSkydiving();
   return a1;
 }
 
@@ -5163,7 +5143,7 @@ g4_m128_lane<float>(v53, 0) =g4_m128_lane<float>(v53, 0) + 1.0;
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4140(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20555C8);
+  new (a1) PhysicsHelicopterStateFalling();
   return a1;
 }
 
@@ -5173,7 +5153,7 @@ uint32_t * sub_6C4140(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4160(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055608);
+  new (a1) PhysicsHelicopterStateFlying();
   return a1;
 }
 
@@ -5227,7 +5207,7 @@ int sub_6C4180(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4280(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055668);
+  new (a1) PhysicsHelicopterStateOnGround();
   return a1;
 }
 
@@ -5398,7 +5378,7 @@ uint32_t * sub_6C4560(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C45B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20556E8);
+  new (a1) PhysicsJetpackStateFalling();
   return a1;
 }
 
@@ -5408,9 +5388,7 @@ uint32_t * sub_6C45B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6C45D0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055728);
-  *(uint32_t *)(a1 + 8) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsJetpackStateFlying();
   return a1;
 }
 
@@ -5519,7 +5497,7 @@ uint32_t * sub_6C46F0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C47D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055788);
+  new (a1) PhysicsJetpackStateOnGround();
   return a1;
 }
 
@@ -9905,7 +9883,7 @@ uint32_t * sub_6D2780(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D27A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsJetpackStateOnGround *>(a1)->PhysicsJetpackStateOnGround::~PhysicsJetpackStateOnGround();
   return a1;
 }
 
@@ -9915,7 +9893,7 @@ uint32_t * sub_6D27A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D27C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsJetpackStateFlying *>(a1)->PhysicsJetpackStateFlying::~PhysicsJetpackStateFlying();
   return a1;
 }
 
@@ -9925,7 +9903,7 @@ uint32_t * sub_6D27C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D27E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsJetpackStateFalling *>(a1)->PhysicsJetpackStateFalling::~PhysicsJetpackStateFalling();
   return a1;
 }
 
@@ -9945,7 +9923,7 @@ uint32_t * sub_6D2800(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2820(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsHelicopterStateOnGround *>(a1)->PhysicsHelicopterStateOnGround::~PhysicsHelicopterStateOnGround();
   return a1;
 }
 
@@ -9955,7 +9933,7 @@ uint32_t * sub_6D2820(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2840(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsHelicopterStateFlying *>(a1)->PhysicsHelicopterStateFlying::~PhysicsHelicopterStateFlying();
   return a1;
 }
 
@@ -9965,7 +9943,7 @@ uint32_t * sub_6D2840(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2860(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsHelicopterStateFalling *>(a1)->PhysicsHelicopterStateFalling::~PhysicsHelicopterStateFalling();
   return a1;
 }
 
@@ -9975,7 +9953,7 @@ uint32_t * sub_6D2860(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2880(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateSkydiving *>(a1)->PhysicsCharacterStateSkydiving::~PhysicsCharacterStateSkydiving();
   return a1;
 }
 
@@ -10005,7 +9983,7 @@ uint32_t * sub_6D28C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D28E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateParachute *>(a1)->PhysicsCharacterStateParachute::~PhysicsCharacterStateParachute();
   return a1;
 }
 
@@ -10015,7 +9993,7 @@ uint32_t * sub_6D28E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2900(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateInWater *>(a1)->PhysicsCharacterStateInWater::~PhysicsCharacterStateInWater();
   return a1;
 }
 
@@ -10025,7 +10003,7 @@ uint32_t * sub_6D2900(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2920(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateOnGround *>(a1)->PhysicsCharacterStateOnGround::~PhysicsCharacterStateOnGround();
   return a1;
 }
 
@@ -10035,7 +10013,7 @@ uint32_t * sub_6D2920(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2940(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateJumping *>(a1)->PhysicsCharacterStateJumping::~PhysicsCharacterStateJumping();
   return a1;
 }
 
@@ -10105,7 +10083,7 @@ void sub_6D2A50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2A80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateJumping *>(a1)->PhysicsCharacterStateJumping::~PhysicsCharacterStateJumping();
   opDelete(a1);
 }
 
@@ -10115,7 +10093,7 @@ void sub_6D2A80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2AB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateOnGround *>(a1)->PhysicsCharacterStateOnGround::~PhysicsCharacterStateOnGround();
   opDelete(a1);
 }
 
@@ -10125,7 +10103,7 @@ void sub_6D2AB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2AE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateInWater *>(a1)->PhysicsCharacterStateInWater::~PhysicsCharacterStateInWater();
   opDelete(a1);
 }
 
@@ -10135,7 +10113,7 @@ void sub_6D2AE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2B10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateParachute *>(a1)->PhysicsCharacterStateParachute::~PhysicsCharacterStateParachute();
   opDelete(a1);
 }
 
@@ -10145,7 +10123,7 @@ void sub_6D2B10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2B40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsCharacterStateSkydiving *>(a1)->PhysicsCharacterStateSkydiving::~PhysicsCharacterStateSkydiving();
   opDelete(a1);
 }
 
@@ -10155,7 +10133,7 @@ void sub_6D2B40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2B70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsHelicopterStateFalling *>(a1)->PhysicsHelicopterStateFalling::~PhysicsHelicopterStateFalling();
   opDelete(a1);
 }
 
@@ -10165,7 +10143,7 @@ void sub_6D2B70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2BA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsHelicopterStateFlying *>(a1)->PhysicsHelicopterStateFlying::~PhysicsHelicopterStateFlying();
   opDelete(a1);
 }
 
@@ -10175,7 +10153,7 @@ void sub_6D2BA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2BD0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsHelicopterStateOnGround *>(a1)->PhysicsHelicopterStateOnGround::~PhysicsHelicopterStateOnGround();
   opDelete(a1);
 }
 
@@ -10185,7 +10163,7 @@ void sub_6D2BD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2C00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsJetpackStateFalling *>(a1)->PhysicsJetpackStateFalling::~PhysicsJetpackStateFalling();
   opDelete(a1);
 }
 
@@ -10195,7 +10173,7 @@ void sub_6D2C00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2C30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsJetpackStateFlying *>(a1)->PhysicsJetpackStateFlying::~PhysicsJetpackStateFlying();
   opDelete(a1);
 }
 
@@ -10205,7 +10183,7 @@ void sub_6D2C30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2C60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055848);
+  reinterpret_cast<PhysicsJetpackStateOnGround *>(a1)->PhysicsJetpackStateOnGround::~PhysicsJetpackStateOnGround();
   opDelete(a1);
 }
 
