@@ -1,16 +1,13 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU35_MenuControllerPart15.h"
+#include "Game/IO/DataStream.h"
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_c21700(void);
-extern "C" void g4r_c217e0(void);
-
-
-
+#include <cstring>
+#include <new>
 
 // ----------------------------------------------------------------------------
 // Function: sub_C211B0  (binary VA: 0xc211b0)
-// Original: sub_C211B0
+// Original: _GLOBAL__I_..._sources_IO_DataStream_DataStream.cpp
 // ----------------------------------------------------------------------------
 int sub_C211B0()
 {
@@ -37,433 +34,192 @@ int sub_C211B0()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C212B0  (binary VA: 0xc212b0)
-// Original: sub_C212B0
+// ABI compatibility bridges -> DataStream (sources/Game/IO/DataStream.cpp)
 // ----------------------------------------------------------------------------
+
+// Function: sub_C212B0  (binary VA: 0xc212b0) -> DataStream::Read
 int sub_C212B0(int a1, int a2, int a3)
 {
-  return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 8) + 12))(*(uint32_t *)(a1 + 8), a2, a3);
+  return reinterpret_cast<DataStream *>(a1)->DataStream::Read(reinterpret_cast<void *>(a2), a3);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C212E0  (binary VA: 0xc212e0)
-// Original: sub_C212E0
-// ----------------------------------------------------------------------------
+// Function: sub_C212E0  (binary VA: 0xc212e0) -> DataStream::Write
 int sub_C212E0(int a1, int a2, int a3)
 {
-  return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 8) + 16))(*(uint32_t *)(a1 + 8), a2, a3);
+  return reinterpret_cast<DataStream *>(a1)->DataStream::Write(reinterpret_cast<const void *>(a2), a3);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21310  (binary VA: 0xc21310)
-// Original: sub_C21310
-// ----------------------------------------------------------------------------
+// Function: sub_C21310  (binary VA: 0xc21310) -> DataStream::Seek
 int sub_C21310(int a1, int a2, int a3)
 {
-  return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 8) + 20))(*(uint32_t *)(a1 + 8), a2, a3);
+  return reinterpret_cast<DataStream *>(a1)->DataStream::Seek(a2, a3);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21340  (binary VA: 0xc21340)
-// Original: sub_C21340
-// ----------------------------------------------------------------------------
+// Function: sub_C21340  (binary VA: 0xc21340) -> DataStream::Tell
 int sub_C21340(int a1)
 {
-  return (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 8) + 24))(*(uint32_t *)(a1 + 8));
+  return reinterpret_cast<const DataStream *>(a1)->DataStream::Tell();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21360  (binary VA: 0xc21360)
-// Original: sub_C21360
-// ----------------------------------------------------------------------------
+// Function: sub_C21360  (binary VA: 0xc21360) -> DataStream::DataStream(Stream&, endian)
 int sub_C21360(int a1, int a2, int a3)
 {
-  int result;
-
-  sub_C22A10(a1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B768);
-  *(uint32_t *)(a1 + 8) = a2;
-  result = *(uint8_t *)(a2 + 4);
-  *(uint8_t *)(a1 + 4) = result;
-  *(uint8_t *)(a1 + 12) = a3 == 1;
-  return result;
+  DataStream *ds = new (reinterpret_cast<void *>(a1)) DataStream(
+      *reinterpret_cast<Stream *>(a2),
+      static_cast<DataStream::endian>(a3));
+  return ds->IsOpen() ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C213C0  (binary VA: 0xc213c0)
-// Original: sub_C213C0
-// ----------------------------------------------------------------------------
+// Function: sub_C213C0  (binary VA: 0xc213c0) -> DataStream::Skip
 int sub_C213C0(int a1, int a2)
 {
-  return G4_VCALL<int>(a1, 20, a2, 1);
+  return reinterpret_cast<DataStream *>(a1)->Skip(a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C213F0  (binary VA: 0xc213f0)
-// Original: sub_C213F0
-// ----------------------------------------------------------------------------
+// Function: sub_C213F0  (binary VA: 0xc213f0) -> DataStream::ReadBoolean
 bool sub_C213F0(int a1)
 {
-  return (uint8_t)sub_C22A30(*(uint32_t *)(a1 + 8)) != 0;
+  return reinterpret_cast<DataStream *>(a1)->ReadBoolean();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21420  (binary VA: 0xc21420)
-// Original: sub_C21420
-// ----------------------------------------------------------------------------
+// Function: sub_C21420  (binary VA: 0xc21420) -> DataStream::ReadByte
 int sub_C21420(int a1)
 {
-  return sub_C22A30(*(uint32_t *)(a1 + 8));
+  return static_cast<uint8_t>(reinterpret_cast<DataStream *>(a1)->ReadByte());
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21450  (binary VA: 0xc21450)
-// Original: sub_C21450
-// ----------------------------------------------------------------------------
+// Function: sub_C21450  (binary VA: 0xc21450) -> DataStream::ReadUnsignedByte
 int sub_C21450(int a1)
 {
-  return sub_C22A30(*(uint32_t *)(a1 + 8));
+  return reinterpret_cast<DataStream *>(a1)->ReadUnsignedByte();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21480  (binary VA: 0xc21480)
-// Original: sub_C21480
-// ----------------------------------------------------------------------------
+// Function: sub_C21480  (binary VA: 0xc21480) -> DataStream::ReadShort
 int sub_C21480(uint8_t *a1)
 {
-  int result;
-  typedef uint16_t _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-
-  v2 = 0;
-  G4_VCALL<void>(a1, 12, &v2, 2);
-  result = v2;
-  if ( a1[12] != 0 )
-    return ((int16_t)v2 << 8) | HIBYTE(v2);
-  return result;
+  return reinterpret_cast<DataStream *>(a1)->ReadShort();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C214D0  (binary VA: 0xc214d0)
-// Original: sub_C214D0
-// ----------------------------------------------------------------------------
+// Function: sub_C214D0  (binary VA: 0xc214d0) -> DataStream::ReadUnsignedShort
 int sub_C214D0(uint8_t *a1)
 {
-  int result;
-  typedef uint16_t _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-
-  v2 = 0;
-  G4_VCALL<void>(a1, 12, &v2, 2);
-  result = v2;
-  if ( a1[12] != 0 )
-    return ((int16_t)v2 << 8) | HIBYTE(v2);
-  return result;
+  return reinterpret_cast<DataStream *>(a1)->ReadUnsignedShort();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21520  (binary VA: 0xc21520)
-// Original: sub_C21520
-// ----------------------------------------------------------------------------
+// Function: sub_C21520  (binary VA: 0xc21520) -> DataStream::ReadInt
 unsigned int sub_C21520(uint8_t *a1)
 {
-  unsigned int result;
-  uint32_t v2;
-  unsigned int v3[4];
-
-  v3[0] = 0;
-  G4_VCALL<void>(a1, 12, v3, 4);
-  result = v3[0];
-  v2 = __builtin_bswap32(v3[0]);
-  if ( a1[12] != 0 )
-    return v2;
-  return result;
+  return static_cast<unsigned int>(reinterpret_cast<DataStream *>(a1)->ReadInt());
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21570  (binary VA: 0xc21570)
-// Original: sub_C21570
-// ----------------------------------------------------------------------------
+// Function: sub_C21570  (binary VA: 0xc21570) -> DataStream::ReadFloat
 long double sub_C21570(uint8_t *a1)
 {
-  float v1;
-  uint32_t v2;
-  unsigned int v4[4];
-
-  G4_VCALL<void>(a1, 12, v4, 4);
-  v1 = *(float *)v4;
-  *(float *)&v2 = COERCE_FLOAT(__builtin_bswap32(v4[0]));
-  if ( a1[12] != 0 )
-    return *(float *)&v2;
-  return v1;
+  return static_cast<long double>(reinterpret_cast<DataStream *>(a1)->ReadFloat());
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C215C0  (binary VA: 0xc215c0)
-// Original: sub_C215C0
-// ----------------------------------------------------------------------------
+// Function: sub_C215C0  (binary VA: 0xc215c0) -> DataStream::SkipWhite
 int sub_C215C0(uint32_t **a1)
 {
-  int result;
-  uint8_t v2[13];
-
-  while ( 1 )
-  {
-    result = (*(int (**)(uint32_t *, uint8_t *, int))(*a1[2] + 32))(a1[2], v2, 1);
-    if ( v2[0] != 0 )
-      break;
-    ((void (*)(uint32_t **, int, int))(*a1)[5])(a1, 1, 1);
-  }
-  return result;
+  return reinterpret_cast<DataStream *>(a1)->SkipWhite();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21610  (binary VA: 0xc21610)
-// Original: sub_C21610
-// ----------------------------------------------------------------------------
+// Function: sub_C21610  (binary VA: 0xc21610) -> DataStream::ReadUTF(char*, int)
 int sub_C21610(uint8_t *a1, int a2)
 {
-  int16_t v2;
-  int v3;
-  typedef int _g4_t_v5;
-  typedef int16_t _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-
-  v6 = 0;
-  G4_VCALL<void>(a1, 12, &v6, 2);
-  v2 = v6;
-  if ( a1[12] != 0 )
-    v2 = (v6 << 8) | HIBYTE(v6);
-  v3 = *(uint32_t *)a1;
-  v6 = v2;
-  v5 = v2;
-  (*(void (**)(uint8_t *, int, uint32_t))(v3 + 12))(a1, a2, v2);
-  *(uint8_t *)(a2 + v5) = 0;
-  return a2;
+  return (int)(uintptr_t)reinterpret_cast<DataStream *>(a1)->ReadUTF(reinterpret_cast<char *>(a2)); // G4_PTR32
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21690  (binary VA: 0xc21690)
-// Original: sub_C21690
-// ----------------------------------------------------------------------------
+// Function: sub_C21690  (binary VA: 0xc21690) -> DataStream::ReadString(char*, int)
 int sub_C21690(uint8_t *a1, int a2)
 {
-  unsigned int v2;
-  uint32_t v3;
-  int v4;
-  unsigned int v6[6];
-
-  v6[0] = 0;
-  G4_VCALL<void>(a1, 12, v6, 4);
-  v2 = v6[0];
-  v3 = __builtin_bswap32(v6[0]);
-  if ( a1[12] != 0 )
-    v2 = v3;
-  v4 = *(uint32_t *)a1;
-  v6[0] = v2;
-  (*(void (**)(uint8_t *, int, unsigned int))(v4 + 12))(a1, a2, v2);
-  *(uint8_t *)(a2 + v2) = 0;
-  return a2;
+  return (int)(uintptr_t)reinterpret_cast<DataStream *>(a1)->ReadString(reinterpret_cast<char *>(a2)); // G4_PTR32
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21700  (binary VA: 0xc21700)
-// Original: sub_C21700
-// ----------------------------------------------------------------------------
-int sub_C21700(uint32_t *a1, int *a2, int a3, uint16_t a4)
+// Function: sub_C21700  (binary VA: 0xc21700) -> DataStream::ReadStringShortSize(std::string&)
+int sub_C21700(uint32_t *a1, int *a2, int /*a3*/, uint16_t /*a4*/)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c21700)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+  return reinterpret_cast<DataStream *>(a1)->ReadStringShortSize(a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C217E0  (binary VA: 0xc217e0)
-// Original: sub_C217E0
-// ----------------------------------------------------------------------------
-size_t sub_C217E0(uint8_t *a1, uint8_t *a2, int *a3, int a4, unsigned int a5)
+// Function: sub_C217E0  (binary VA: 0xc217e0) -> DataStream::ReadString(std::string&)
+size_t sub_C217E0(uint8_t * /*a1*/, uint8_t *a2, int *a3, int /*a4*/, unsigned int /*a5*/)
 {
-  return (size_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c217e0)((uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+  return reinterpret_cast<DataStream *>(a2)->ReadString(static_cast<void *>(a3));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C218B0  (binary VA: 0xc218b0)
-// Original: sub_C218B0
-// ----------------------------------------------------------------------------
+// Function: sub_C218B0  (binary VA: 0xc218b0) -> DataStream::WriteBoolean
 int sub_C218B0(int a1, uint8_t a2)
 {
-  return sub_C22A60(*(uint32_t *)(a1 + 8), a2);
+  return reinterpret_cast<DataStream *>(a1)->WriteBoolean(a2 != 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C218E0  (binary VA: 0xc218e0)
-// Original: sub_C218E0
-// ----------------------------------------------------------------------------
+// Function: sub_C218E0  (binary VA: 0xc218e0) -> DataStream::WriteByte
 int sub_C218E0(int a1, char a2)
 {
-  return sub_C22A60(*(uint32_t *)(a1 + 8), a2);
+  return reinterpret_cast<DataStream *>(a1)->WriteByte(a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21910  (binary VA: 0xc21910)
-// Original: sub_C21910
-// ----------------------------------------------------------------------------
+// Function: sub_C21910  (binary VA: 0xc21910) -> DataStream::WriteShort
 int sub_C21910(uint8_t *a1, int16_t a2)
 {
-  int16_t v2;
-  uint16_t v4[7];
-
-  v2 = a2;
-  if ( a1[12] != 0 )
-    v2 = (a2 << 8) | HIBYTE(a2);
-  v4[0] = v2;
-  return G4_VCALL<int>(a1, 16, v4, 2);
+  return reinterpret_cast<DataStream *>(a1)->WriteShort(a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21960  (binary VA: 0xc21960)
-// Original: sub_C21960
-// ----------------------------------------------------------------------------
+// Function: sub_C21960  (binary VA: 0xc21960) -> DataStream::WriteInt
 int sub_C21960(uint8_t *a1, unsigned int a2)
 {
-  unsigned int v2;
-  uint32_t v3;
-
-  v2 = a2;
-  v3 = __builtin_bswap32(a2);
-  if ( a1[12] != 0 )
-    v2 = v3;
-  a2 = v2;
-  return G4_VCALL<int>(a1, 16, &a2, 4);
+  return reinterpret_cast<DataStream *>(a1)->WriteInt(static_cast<int32_t>(a2));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C219A0  (binary VA: 0xc219a0)
-// Original: sub_C219A0
-// ----------------------------------------------------------------------------
+// Function: sub_C219A0  (binary VA: 0xc219a0) -> DataStream::WriteFloat
 int sub_C219A0(uint8_t *a1, unsigned int a2)
 {
-  uint32_t v2;
-  uint32_t v4[4];
-
-  v2 = a2;
-  if ( a1[12] != 0 )
-    v2 = __builtin_bswap32(a2);
-  v4[0] = v2;
-  return G4_VCALL<int>(a1, 16, v4, 4);
+  float f = 0.0f;
+  std::memcpy(&f, &a2, sizeof(f));
+  return reinterpret_cast<DataStream *>(a1)->WriteFloat(f);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C219E0  (binary VA: 0xc219e0)
-// Original: sub_C219E0
-// ----------------------------------------------------------------------------
+// Function: sub_C219E0  (binary VA: 0xc219e0) -> DataStream::WriteUTF
 int sub_C219E0(uint8_t *a1, char *s)
 {
-  size_t v2;
-  size_t v3;
-  uint16_t v5[7];
-
-  v2 = strlen(s);
-  v3 = v2;
-  if ( a1[12] != 0 )
-    LOWORD(v2) = ((uint16_t)v2 << 8) | BYTE1(v2);
-  v5[0] = v2;
-  G4_VCALL<void>(a1, 16, v5, 2);
-  return G4_VCALL<int>(a1, 16, s, v3);
+  return reinterpret_cast<DataStream *>(a1)->WriteUTF(s);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21A70  (binary VA: 0xc21a70)
-// Original: sub_C21A70
-// ----------------------------------------------------------------------------
+// Function: sub_C21A70  (binary VA: 0xc21a70) -> DataStream::Peek1
 int sub_C21A70(int a1)
 {
-  uint8_t v2[13];
-
-  (*(void (**)(uint32_t, uint8_t *, int))(**(uint32_t **)(a1 + 8) + 32))(*(uint32_t *)(a1 + 8), v2, 1);
-  return v2[0];
+  return reinterpret_cast<DataStream *>(a1)->Peek1();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21AA0  (binary VA: 0xc21aa0)
-// Original: sub_C21AA0
-// ----------------------------------------------------------------------------
+// Function: sub_C21AA0  (binary VA: 0xc21aa0) -> DataStream::Peek2
 int sub_C21AA0(int a1)
 {
-  int result;
-  typedef uint16_t _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-
-  (*(void (**)(uint32_t, uint16_t *, int))(**(uint32_t **)(a1 + 8) + 32))(*(uint32_t *)(a1 + 8), &v2, 2);
-  result = v2;
-  if ( *(uint8_t *)(a1 + 12) != 0 )
-    return ((int16_t)v2 << 8) | HIBYTE(v2);
-  return result;
+  return reinterpret_cast<DataStream *>(a1)->Peek2();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21AF0  (binary VA: 0xc21af0)
-// Original: sub_C21AF0
-// ----------------------------------------------------------------------------
+// Function: sub_C21AF0  (binary VA: 0xc21af0) -> DataStream::Peek4
 int sub_C21AF0(int a1)
 {
-  int result;
-  unsigned int v2[4];
-
-  (*(void (**)(uint32_t, unsigned int *, int))(**(uint32_t **)(a1 + 8) + 32))(*(uint32_t *)(a1 + 8), v2, 4);
-  result = v2[0];
-  if ( *(uint8_t *)(a1 + 12) != 0 )
-    return ((int)(v2[0] & 0xFF0000) >> 8) | HIBYTE(v2[0]) | (v2[0] << 24) | ((v2[0] & 0xFF00) << 8);
-  return result;
+  return reinterpret_cast<DataStream *>(a1)->Peek4();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21B50  (binary VA: 0xc21b50)
-// Original: sub_C21B50
-// ----------------------------------------------------------------------------
+// Function: sub_C21B50  (binary VA: 0xc21b50) -> DataStream::~DataStream (D1)
 uint32_t * sub_C21B50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206B7E8);
+  reinterpret_cast<DataStream *>(a1)->DataStream::~DataStream();
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21B70  (binary VA: 0xc21b70)
-// Original: sub_C21B70
-// ----------------------------------------------------------------------------
+// Function: sub_C21B70  (binary VA: 0xc21b70) -> DataStream::Size
 int sub_C21B70(int a1)
 {
-  return (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 8) + 36))(*(uint32_t *)(a1 + 8));
+  return reinterpret_cast<DataStream *>(a1)->DataStream::Size();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C21B90  (binary VA: 0xc21b90)
-// Original: sub_C21B90
-// ----------------------------------------------------------------------------
+// Function: sub_C21B90  (binary VA: 0xc21b90) -> DataStream::~DataStream (D0)
 void sub_C21B90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206B7E8);
+  reinterpret_cast<DataStream *>(a1)->DataStream::~DataStream();
   opDelete(a1);
 }
-
-
