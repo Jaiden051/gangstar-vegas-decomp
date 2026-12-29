@@ -8,6 +8,7 @@
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Online/SystemSingletons.h"
 #include "Game/Online/StockItem.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "Game/Spawn/SpawnManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
@@ -1468,14 +1469,7 @@ int sub_8DC600(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8DC630()
 {
-  uint32_t *v0;
-
-  v0 = (uint32_t *)opNew(0x50u);
-  memset(v0, 0, 0x50u);
-  v0[6] = 1065353216;
-  v0[16] = 1065353216;
-  *v0 = (uint32_t)(uintptr_t)(&off_20643A8);
-  return v0;
+  return reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x50u)))) JetpackPhaseNode3());
 }
 
 // ----------------------------------------------------------------------------
@@ -1484,14 +1478,7 @@ uint32_t * sub_8DC630()
 // ----------------------------------------------------------------------------
 uint32_t * sub_8DC690()
 {
-  uint32_t *v0;
-
-  v0 = (uint32_t *)opNew(0x50u);
-  memset(v0, 0, 0x50u);
-  v0[6] = 1065353216;
-  v0[16] = 1065353216;
-  *v0 = (uint32_t)(uintptr_t)(&off_2064398);
-  return v0;
+  return reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x50u)))) JetpackPhaseNode2());
 }
 
 // ----------------------------------------------------------------------------
@@ -1500,14 +1487,7 @@ uint32_t * sub_8DC690()
 // ----------------------------------------------------------------------------
 uint32_t * sub_8DC6F0()
 {
-  uint32_t *v0;
-
-  v0 = (uint32_t *)opNew(0x50u);
-  memset(v0, 0, 0x50u);
-  v0[6] = 1065353216;
-  v0[16] = 1065353216;
-  *v0 = (uint32_t)(uintptr_t)(&off_2064388);
-  return v0;
+  return reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x50u)))) JetpackPhaseNode1());
 }
 
 // ----------------------------------------------------------------------------
@@ -5675,14 +5655,7 @@ bool sub_8E2F10(int a1)
 // ============================================================================
 int (**sub_8E3160(uint32_t *a1))(int)
 {
-  void *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2064E10);
-  v1 = (void *)a1[2];
-  a1[3] = (uint32_t)(uintptr_t)(v1);
-  if ( v1 != nullptr )
-    opDelete(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  reinterpret_cast<TimedRewardListener *>(a1)->TimedRewardListener::~TimedRewardListener();
   return (int (**)(int))(uintptr_t)(&off_205A410);
 }
 // ----------------------------------------------------------------------------
@@ -5691,14 +5664,7 @@ int (**sub_8E3160(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8E31B0(uint32_t *a1)
 {
-  void *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2064E10);
-  v1 = (void *)a1[2];
-  a1[3] = (uint32_t)(uintptr_t)(v1);
-  if ( v1 != nullptr )
-    opDelete(v1);
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  reinterpret_cast<TimedRewardListener *>(a1)->TimedRewardListener::~TimedRewardListener();
   opDelete(a1);
 }
 
@@ -34970,32 +34936,9 @@ char sub_91FF70(long double a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_9202D0(long double a1, int a2, int a3)
 {
-  int result;
-  gameswf::Self *v4;
-  void *v5;
-  int v6[6];
-
-  result = a2;
-  if ( *(uint32_t *)(a2 + 36) == a3 )
-  {
-    sub_91FF70(a1, a2);
-    memset(v6, 0, 12);
-    v4 = (gameswf::Self *)off_20BB7D0[0];
-    if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
-    {
-      sub_793360((int)(uintptr_t)(&unk_20D2B98));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2B90);
-      __cxa_atexit((void (*)(void *))sub_77D630, &unk_20D2B98, &unk_20D1280);
-    }
-    v5 = nullptr;
-    if ( byte_20D2B9C == 0 )
-      v5 = &unk_20D2B98;
-    sub_7B8B70((int)(uintptr_t)(v5), v4, (int)(uintptr_t)(v6), 0);
-    result = v6[0];
-    if ( v6[0] != 0 )
-      return sub_4EB870(v6[0]);
-  }
-  return result;
+  (void)a1;
+  reinterpret_cast<TimedRewardListener *>(static_cast<uintptr_t>(a2))->TimedRewardListener::OnTimeBasedEvent(a3, 0);
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
@@ -35004,44 +34947,9 @@ int sub_9202D0(long double a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_9203E0(long double a1, int a2, int a3)
 {
-  int *v3;
-  int v4;
-  int *v5;
-  int result;
-
-  *(uint32_t *)a2 = (uint32_t)(uintptr_t)(&off_2064E10);
-  *(uint8_t *)(a2 + 4) = 0;
-  *(uint8_t *)(a2 + 5) = 1;
-  *(uint32_t *)(a2 + 8) = 0;
-  *(uint32_t *)(a2 + 12) = 0;
-  *(uint32_t *)(a2 + 16) = 0;
-  *(uint32_t *)(a2 + 32) = a3;
-  *(uint32_t *)(a2 + 36) = -1;
-  *(uint8_t *)(a2 + 40) = 0;
-  sub_91FF70(a1, a2);
-  if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    sub_A3F880(&dword_20D1300);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D1304 == 0 )
-    v3 = (int *)(&dword_20D1300);
-  sub_A772C0(v3, a2, 1);
-  v4 = 60 * *(uint32_t *)(dword_20D97F0 + 28 * *(uint32_t *)(a2 + 32) + 8);
-  if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    sub_A3F880(&dword_20D1300);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-  }
-  v5 = nullptr;
-  if ( byte_20D1304 == 0 )
-    v5 = (int *)(&dword_20D1300);
-  result = sub_A3F9B0(v5, v4, 2, 1, 0, 0);
-  *(uint32_t *)(a2 + 36) = result;
-  return result;
+  (void)a1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a2))) TimedRewardListener(a3);
+  return *reinterpret_cast<int *>(static_cast<uintptr_t>(a2) + 36);
 }
 
 // ----------------------------------------------------------------------------

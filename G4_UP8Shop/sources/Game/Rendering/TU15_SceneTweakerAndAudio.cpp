@@ -3,6 +3,7 @@
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
@@ -844,17 +845,7 @@ int sub_85BBE0(int a1, int a2)
 // ============================================================================
 int (**sub_85BC20(uint32_t *a1))(int)
 {
-  int v1;
-  int v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2061600);
-  v1 = a1[3];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 12))(a1[3]);
-  v2 = a1[2];
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 12))(a1[2]);
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<CustomSceneNodeUserData *>(a1)->CustomSceneNodeUserData::~CustomSceneNodeUserData();
   return (int (**)(int))(uintptr_t)(&off_2048990);
 }
 // ----------------------------------------------------------------------------
@@ -4814,17 +4805,7 @@ int sub_8603A0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_860460(uint32_t *a1)
 {
-  int v1;
-  int v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2061600);
-  v1 = a1[3];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 12))(a1[3]);
-  v2 = a1[2];
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 12))(a1[2]);
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<CustomSceneNodeUserData *>(a1)->CustomSceneNodeUserData::~CustomSceneNodeUserData();
   opDelete(a1);
 }
 
@@ -14030,11 +14011,7 @@ int sub_8735D0(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_873640(uint32_t *a1)
 {
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2061600);
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
+  new (static_cast<void *>(a1)) CustomSceneNodeUserData();
   return a1;
 }
 
@@ -14057,12 +14034,7 @@ int * sub_873680(int *a1, int a2)
   v2 = *(uint32_t **)(a2 + 248);
   if ( v2 == nullptr )
   {
-    v2 = (uint32_t *)sub_4EBBF0(0x14u, 1);
-    v2[1] = 0;
-    v2[2] = 0;
-    *v2 = (uint32_t)(uintptr_t)(&off_2061600);
-    v2[3] = 0;
-    v2[4] = 0;
+    v2 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)))) CustomSceneNodeUserData());
     sub_542530((int)(uintptr_t)(v2));
     v5 = *(uint32_t *)(a2 + 248);
     *(uint32_t *)(a2 + 248) = (uint32_t)(uintptr_t)(v2);
@@ -14077,19 +14049,7 @@ LABEL_5:
     G4_VCALL<void>(v3, 8);
     return a1;
   }
-  v3 = sub_4EBBF0(0x24u, 1);
-  *(uint32_t *)(v3 + 4) = 0;
-  *(uint8_t *)(v3 + 8) = 0;
-  *(uint32_t *)v3 = (uint32_t)(uintptr_t)(&off_20635E0);
-  *(uint8_t *)(v3 + 9) = 0;
-  *(uint8_t *)(v3 + 10) = 0;
-  *(uint8_t *)(v3 + 11) = 0;
-  *(uint32_t *)(v3 + 12) = 2139095039;
-  *(uint32_t *)(v3 + 16) = 2139095039;
-  *(uint32_t *)(v3 + 20) = 2139095039;
-  *(uint32_t *)(v3 + 24) = -8388609;
-  *(uint32_t *)(v3 + 28) = -8388609;
-  *(uint32_t *)(v3 + 32) = -8388609;
+  v3 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x24u, 1)))) RenderingInfo());
   sub_542530(v3);
   v6 = v2[2];
   v2[2] = v3;
@@ -14120,12 +14080,7 @@ void sub_8737F0(int a1)
     v1 = *(uint32_t **)(a1 + 248);
     if ( v1 == nullptr )
     {
-      v1 = (uint32_t *)sub_4EBBF0(0x14u, 1);
-      v1[1] = 0;
-      v1[2] = 0;
-      *v1 = (uint32_t)(uintptr_t)(&off_2061600);
-      v1[3] = 0;
-      v1[4] = 0;
+      v1 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)))) CustomSceneNodeUserData());
       sub_542530((int)(uintptr_t)(v1));
       v4 = *(uint32_t *)(a1 + 248);
       *(uint32_t *)(a1 + 248) = (uint32_t)(uintptr_t)(v1);
@@ -14134,11 +14089,7 @@ void sub_8737F0(int a1)
     }
     if ( v1[3] == 0 )
     {
-      v2 = (uint32_t *)sub_4EBBF0(0x10u, 1);
-      v2[1] = 0;
-      v2[2] = 1065353216;
-      *v2 = (uint32_t)(uintptr_t)(&off_20635F8);
-      v2[3] = -1082130432;
+      v2 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x10u, 1)))) OptimizationInfo());
       sub_542530((int)(uintptr_t)(v2));
       v3 = v1[3];
       v1[3] = (uint32_t)(uintptr_t)(v2);
@@ -14160,12 +14111,7 @@ int sub_8738F0(int a1, int a2)
   v2 = *(uint32_t **)(a1 + 248);
   if ( v2 == nullptr )
   {
-    v2 = (uint32_t *)sub_4EBBF0(0x14u, 1);
-    v2[1] = 0;
-    v2[2] = 0;
-    *v2 = (uint32_t)(uintptr_t)(&off_2061600);
-    v2[3] = 0;
-    v2[4] = 0;
+    v2 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)))) CustomSceneNodeUserData());
     sub_542530((int)(uintptr_t)(v2));
     v4 = *(uint32_t *)(a1 + 248);
     *(uint32_t *)(a1 + 248) = (uint32_t)(uintptr_t)(v2);
@@ -34244,7 +34190,7 @@ int sub_8ACE20()
 // ----------------------------------------------------------------------------
 uint32_t * sub_8ACE30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<RenderingInfo *>(a1)->RenderingInfo::~RenderingInfo();
   return a1;
 }
 
@@ -34254,9 +34200,7 @@ uint32_t * sub_8ACE30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_8ACE50(uint32_t *a1)
 {
-  a1[2] = 1330499022;
-  a1[3] = 1330499022;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<OptimizationInfo *>(a1)->OptimizationInfo::~OptimizationInfo();
   return a1;
 }
 
@@ -36601,9 +36545,7 @@ void sub_8AE9C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AE9F0(uint32_t *a1)
 {
-  a1[2] = 1330499022;
-  a1[3] = 1330499022;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<OptimizationInfo *>(a1)->OptimizationInfo::~OptimizationInfo();
   opDelete(a1);
 }
 
@@ -36613,7 +36555,7 @@ void sub_8AE9F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8AEA30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<RenderingInfo *>(a1)->RenderingInfo::~RenderingInfo();
   opDelete(a1);
 }
 

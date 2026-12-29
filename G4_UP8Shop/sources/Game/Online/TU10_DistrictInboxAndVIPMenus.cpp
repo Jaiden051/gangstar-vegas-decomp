@@ -10,6 +10,7 @@
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
 #include <new>
@@ -376,7 +377,7 @@ void nullsub_225()
 // ----------------------------------------------------------------------------
 uint32_t * sub_77A5C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A1D8);
+  reinterpret_cast<DistrictManager::Property *>(a1)->DistrictManager::Property::~Property();
   return a1;
 }
 
@@ -395,7 +396,7 @@ void nullsub_226()
 // ----------------------------------------------------------------------------
 uint32_t * sub_77A5F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  reinterpret_cast<PawnShop *>(a1)->PawnShop::~PawnShop();
   return a1;
 }
 
@@ -505,7 +506,7 @@ void nullsub_236()
 // ----------------------------------------------------------------------------
 void sub_77A6D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  reinterpret_cast<PawnShop *>(a1)->PawnShop::~PawnShop();
   opDelete(a1);
 }
 
@@ -515,7 +516,7 @@ void sub_77A6D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_77A700(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A1D8);
+  reinterpret_cast<DistrictManager::Property *>(a1)->DistrictManager::Property::~Property();
   opDelete(a1);
 }
 
@@ -9381,15 +9382,8 @@ uint32_t * sub_786AA0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_786B50(int a1, int a2)
 {
-  int v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1D8);
-  *(uint32_t *)(a1 + 4) = a2;
-  *(uint8_t *)(a1 + 8) = 0;
-  sub_BDECE0(a1 + 16, 0);
-  v2 = dword_20D9710 + 44 * *(uint32_t *)(a1 + 4);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v2 + 32) + 8);
-  return (int)(uintptr_t)(sub_BDEE30(a1 + 16, *(uint32_t *)(dword_20D9690 + 16 * *(uint32_t *)(v2 + 24) + 8)));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DistrictManager::Property(a2);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -25203,14 +25197,8 @@ int sub_7A4BD0(int a1)
 // ----------------------------------------------------------------------------
 int sub_7A4C50(int a1)
 {
-  int *v1;
-
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 5) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A228);
-  *(uint32_t *)(a1 + 8) = -1;
-  v1 = sub_70D580();
-  return ((sub_A772C0(v1, a1, 1)), (int)0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PawnShop();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -25700,14 +25688,7 @@ int (**sub_7A5670(long double a1, int a2))(int)
 // ============================================================================
 int (**sub_7A58E0(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205A1C0);
-  v1 = sub_70D580();
-  sub_A3F930(v1, a1);
-  if ( a1[6] != 0 )
-    sub_4EB870(a1[6]);
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  reinterpret_cast<DistrictManager::District *>(a1)->DistrictManager::District::~District();
   return (int (**)(int))(uintptr_t)(&off_205A410);
 }
 // ----------------------------------------------------------------------------
@@ -25716,14 +25697,7 @@ int (**sub_7A58E0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7A5940(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205A1C0);
-  v1 = sub_70D580();
-  sub_A3F930(v1, a1);
-  if ( a1[6] != 0 )
-    sub_4EB870(a1[6]);
-  *a1 = (uint32_t)(uintptr_t)(&off_205A410);
+  reinterpret_cast<DistrictManager::District *>(a1)->DistrictManager::District::~District();
   opDelete(a1);
 }
 
@@ -25733,58 +25707,8 @@ void sub_7A5940(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_7A59A0(int a1, int a2)
 {
-  int *v2;
-  unsigned int v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  int result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1C0);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 5) = 1;
-  *(uint32_t *)(a1 + 8) = a2;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = -1;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  v2 = sub_70D580();
-  sub_A772C0(v2, a1, 1);
-  v3 = *(uint32_t *)(a1 + 12);
-  v4 = 40 * *(uint32_t *)(a1 + 8);
-  if ( v3 > 3 )
-  {
-    v5 = dword_20D9750 + v4;
-  }
-  else
-  {
-    v5 = dword_20D9750 + v4;
-    v6 = *(uint32_t *)(v5 + 16);
-    if ( v6 >= 0 && v6 < (unsigned int)dword_20D96C0 )
-    {
-      v7 = (uint32_t *)(dword_20D96B0 + 44 * v6);
-      v8 = v7[10];
-      if ( v8 >= 0 && v8 < (unsigned int)dword_20D96E0 )
-      {
-        *(uint32_t *)(a1 + 48) = *(uint32_t *)(*(uint32_t *)(dword_20D96D0 + 16 * v8 + 8) + 4 * v3);
-        v9 = 0;
-        if ( v3 < v7[9] )
-          v9 = *(uint32_t *)(v7[8] + 4 * v3);
-        *(uint32_t *)(a1 + 44) = v9;
-      }
-    }
-  }
-  result = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v5 + 32) + 8);
-  *(uint32_t *)(a1 + 20) = result;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DistrictManager::District(a2);
+  return *(int *)(static_cast<uintptr_t>(a1) + 20);
 }
 
 // ----------------------------------------------------------------------------
@@ -26863,13 +26787,7 @@ LABEL_6:
   if ( v5 == v3 || v5[4] > a2 )
   {
 LABEL_24:
-    v9 = sub_4EBBF0(0xCu, 1);
-    *(uint8_t *)(v9 + 4) = 0;
-    *(uint8_t *)(v9 + 5) = 1;
-    *(uint32_t *)(v9 + 8) = -1;
-    *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_205A228);
-    v10 = sub_70D580();
-    sub_A772C0(v10, v9, 1);
+    v9 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0xCu, 1)))) PawnShop());
     *(uint32_t *)g4_std::map_unsigned_int_InboxManage_43f65c::opIndex(
                  (std::map<unsigned int,InboxManager::FriendTimeEvent *> *)(a1 + 40),
                  &a2) = v9;
@@ -29414,54 +29332,8 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int sub_7ACE30(uint32_t *a1)
 {
-  uint32_t *v1;
-  int *v2;
-  int result;
-  int v4;
-  int v5;
-  uint32_t *v6;
-  int *v7;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205A2D0);
-  sub_5F76C0(a1 + 9, 0);
-  sub_5F76C0(a1 + 8, 0);
-  v1 = a1;
-  if ( a1[4] != 0 )
-  {
-    sub_4EB870(a1[4]);
-    v1 = a1;
-  }
-  v2 = (int *)v1[1];
-  result = a1[2];
-  v7 = (int *)result;
-  if ( (int *)result != v2 )
-  {
-    do
-    {
-      v4 = v2[1];
-      v5 = *v2;
-      if ( v4 != *v2 )
-      {
-        do
-        {
-          v6 = (uint32_t *)v5;
-          v5 += 4;
-          sub_5F76C0(v6, 0);
-        }
-        while ( v4 != v5 );
-        v5 = *v2;
-      }
-      if ( v5 != 0 )
-        sub_4EB870(v5);
-      v2 += 3;
-    }
-    while ( v7 != v2 );
-    result = (int)(uintptr_t)(a1);
-    v2 = (int *)a1[1];
-  }
-  if ( v2 != nullptr )
-    return sub_4EB870((int)(uintptr_t)(v2));
-  return result;
+  reinterpret_cast<LevelObjectGroupTracker *>(a1)->LevelObjectGroupTracker::~LevelObjectGroupTracker();
+  return (int)(uintptr_t)(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -29470,7 +29342,7 @@ int sub_7ACE30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7ACF10(uint32_t *a1)
 {
-  sub_7ACE30(a1);
+  reinterpret_cast<LevelObjectGroupTracker *>(a1)->LevelObjectGroupTracker::~LevelObjectGroupTracker();
   opDelete(a1);
 }
 
@@ -38567,14 +38439,7 @@ unsigned int sub_7BDD00(uint32_t *a1)
     v5 = 0;
     do
     {
-      v6 = sub_4EBBF0(0x18u, 1);
-      *(uint32_t *)v6 = (uint32_t)(uintptr_t)(&off_205A1D8);
-      *(uint32_t *)(v6 + 4) = v5;
-      *(uint8_t *)(v6 + 8) = 0;
-      sub_BDECE0(v6 + 16, 0);
-      v7 = dword_20D9710 + 44 * *(uint32_t *)(v6 + 4);
-      *(uint32_t *)(v6 + 12) = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v7 + 32) + 8);
-      sub_BDEE30(v6 + 16, *(uint32_t *)(dword_20D9690 + 16 * *(uint32_t *)(v7 + 24) + 8));
+      v6 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x18u, 1)))) DistrictManager::Property(v5));
       result = a1[2];
       *(uint32_t *)(result + 4 * v5++) = v6;
     }
@@ -38787,56 +38652,7 @@ unsigned int sub_7BDFB0(uint32_t *a1)
     do
     {
       v9 = sub_4EBBF0(0x34u, 1);
-      *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_205A1C0);
-      v10 = (uint32_t *)v9;
-      *(uint8_t *)(v9 + 4) = 0;
-      *(uint8_t *)(v9 + 5) = 1;
-      *(uint32_t *)(v9 + 8) = v5;
-      *(uint32_t *)(v9 + 12) = 0;
-      v11 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_172E4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0;
-      *(uint32_t *)(v9 + 16) = -1;
-      *(uint32_t *)(v9 + 24) = 0;
-      *(uint32_t *)(v9 + 28) = 0;
-      *(uint32_t *)(v9 + 32) = 0;
-      *(uint32_t *)(v9 + 36) = -1;
-      *(uint32_t *)(v9 + 40) = -1;
-      *(uint32_t *)(v9 + 44) = 0;
-      *(uint32_t *)(v9 + 48) = 0;
-      if ( v11 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-      {
-        sub_A3F880(&dword_20D1300);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-        __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-      }
-      v12 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_17304)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
-        v12 = (int *)(&dword_20D1300);
-      sub_A772C0(v12, v10, 1);
-      v31 = (g4_cxa_guard_t *)v10[3];
-      v13 = 40 * v10[2];
-      if ( (unsigned int)(uintptr_t)(v31) <= 3 )
-      {
-        v6 = dword_20D9750 + v13;
-        v7 = *(uint32_t *)(v6 + 16);
-        if ( v7 >= 0 && v7 < (unsigned int)dword_20D96C0 )
-        {
-          v33 = (char *)(dword_20D96B0 + 44 * v7);
-          v8 = *((uint32_t *)v33 + 10);
-          if ( v8 >= 0 && v8 < (unsigned int)dword_20D96E0 )
-          {
-            v38 = 0;
-            v10[12] = *(uint32_t *)(*(uint32_t *)(dword_20D96D0 + 16 * *((uint32_t *)v33 + 10) + 8) + 4 * (uint32_t)(uintptr_t)(v31));
-            if ( (unsigned int)(uintptr_t)(v31) < *((uint32_t *)v33 + 9) )
-              v38 = *(uint32_t *)(*((uint32_t *)v33 + 8) + 4 * (uint32_t)(uintptr_t)(v31));
-            v10[11] = v38;
-          }
-        }
-      }
-      else
-      {
-        v6 = dword_20D9750 + v13;
-      }
-      v10[5] = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v6 + 32) + 8);
+      v10 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(v9))) DistrictManager::District(v5));
       result = a1[6];
       *(uint32_t *)(result + 4 * v5++) = (uint32_t)(uintptr_t)(v10);
     }
@@ -51587,18 +51403,7 @@ void * sub_7D6D60(int a1)
   _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 76u);
   _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 84u);
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A2D0);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = -1;
-  *(uint32_t *)(a1 + 32) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 32), 0);
-  *(uint32_t *)(a1 + 36) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 36), 0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelObjectGroupTracker();
   v99 = nullptr;
   v100 = nullptr;
   v101 = 0;

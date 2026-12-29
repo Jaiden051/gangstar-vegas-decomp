@@ -8,6 +8,7 @@
 #include "Game/CoreStates/ControlHandlers.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "TU17_CharacterAndAnimation.h"
 
 #include <cstring>
@@ -50433,27 +50434,7 @@ void sub_A014A0(int a1)
         *v26 = 0;
         v26[1] = 0;
         *(uint32_t *)(a1 + 2872) = (uint32_t)(uintptr_t)(v26);
-        v27 = opNew(0x50u);
-        *(uint8_t *)(v27 + 4) = 0;
-        *(uint32_t *)(v27 + 8) = 0;
-        *(uint32_t *)v27 = (uint32_t)(uintptr_t)(&off_2064378);
-        *(uint32_t *)(v27 + 12) = 0;
-        *(uint32_t *)(v27 + 16) = 0;
-        *(uint32_t *)(v27 + 20) = 0;
-        *(uint32_t *)(v27 + 24) = 1065353216;
-        *(uint32_t *)(v27 + 28) = 0;
-        *(uint32_t *)(v27 + 32) = 0;
-        *(uint32_t *)(v27 + 36) = 0;
-        *(uint32_t *)(v27 + 40) = 0;
-        *(uint32_t *)(v27 + 44) = 0;
-        *(uint32_t *)(v27 + 48) = 0;
-        *(uint32_t *)(v27 + 52) = 0;
-        *(uint32_t *)(v27 + 56) = 0;
-        *(uint32_t *)(v27 + 60) = 0;
-        *(uint32_t *)(v27 + 64) = 1065353216;
-        *(uint32_t *)(v27 + 68) = 0;
-        *(uint32_t *)(v27 + 72) = 0;
-        *(uint32_t *)(v27 + 76) = 0;
+        v27 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x50u)))) JetpackPhaseNode0());
         sub_8ECA40(*(uint32_t **)(a1 + 2872), v27);
         v28 = sub_5F28E0();
         sub_AC4FE0((vox::EmitterHandle::Self *)v51, (int)(uintptr_t)(v28), (glf::Self *)"sfx_jetpack_equip", 1028443341);

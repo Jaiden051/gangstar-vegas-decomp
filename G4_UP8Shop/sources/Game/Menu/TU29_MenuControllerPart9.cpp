@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/OnlineClanAndVip.h"
 #include "TU29_MenuControllerPart9.h"
+
+#include <new>
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_c07850(void);
@@ -2805,71 +2808,8 @@ void sub_C09F40(Json::Value::Self *a1, std::map<int,int> *a2, int a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_C0A0A0(int a1)
 {
-  int v1;
-  void **v2;
-  char *v3;
-  char *v4;
-  void *v6;
-  int v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B440);
-  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-    a1 + 312,
-    *(uint32_t **)(a1 + 320));
-  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-    a1 + 288,
-    *(uint32_t **)(a1 + 296));
-  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-    a1 + 264,
-    *(uint32_t **)(a1 + 272));
-  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-    a1 + 240,
-    *(uint32_t **)(a1 + 248));
-  g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(
-    a1 + 216,
-    *(void **)(a1 + 224));
-  if ( *(uint32_t *)(a1 + 204) != 0 )
-    opDelete(*(void **)(a1 + 204));
-  v1 = a1 + 204;
-  do
-  {
-    if ( *(uint32_t *)(v1 - 12) != 0 )
-      opDelete(*(void **)(v1 - 12));
-    v1 -= 12;
-  }
-  while ( a1 + 156 != v1 );
-  v7 = a1 + 156;
-  v2 = (void **)(a1 + 148);
-  do
-  {
-    v3 = (char *)*v2;
-    v4 = (char *)*(v2 - 1);
-    if ( *v2 != v4 )
-    {
-      do
-      {
-        v6 = v4;
-        v4 += 4;
-        g4_std::string::Destroy(v6);
-      }
-      while ( v3 != v4 );
-    }
-    if ( *(uint32_t *)(v7 - 12) != 0 )
-      opDelete(*(void **)(v7 - 12));
-    v7 -= 12;
-    v2 -= 3;
-  }
-  while ( a1 + 108 != v7 );
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(
-    a1 + 40,
-    *(void **)(a1 + 48));
-  g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 8);
-  return sub_6D4070((uint32_t *)a1);
+  reinterpret_cast<VipCrmManager *>(static_cast<uintptr_t>(a1))->VipCrmManager::~VipCrmManager();
+  return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -2878,7 +2818,7 @@ uint32_t * sub_C0A0A0(int a1)
 // ----------------------------------------------------------------------------
 void sub_C0A260(void *a1)
 {
-  sub_C0A0A0((int)(uintptr_t)(a1));
+  reinterpret_cast<VipCrmManager *>(a1)->VipCrmManager::~VipCrmManager();
   opDelete(a1);
 }
 
@@ -3301,63 +3241,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 void sub_C0BBB0(size_t a1)
 {
-  int v1[2];
-
-  sub_6E45E0((uint32_t *)a1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B440);
-  g4_std::string::construct_from_cstr(a1 + 8, "crmGameConfig.json", (int)(uintptr_t)(v1));
-  g4_std::string::construct_from_cstr(a1 + 12, "vipStatus.save", (int)(uintptr_t)(v1) + 1);
-  *(uint32_t *)(a1 + 28) = a1 + 20;
-  *(uint32_t *)(a1 + 32) = a1 + 20;
-  *(uint32_t *)(a1 + 52) = a1 + 44;
-  *(uint32_t *)(a1 + 56) = a1 + 44;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 72) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(__m128i *)(a1 + 108) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 124) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 140) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 156) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 172) = g4_m128_from<__m128i>(0LL);
-  *(__m128i *)(a1 + 188) = g4_m128_from<__m128i>(0LL);
-  *(uint32_t *)(a1 + 228) = a1 + 220;
-  *(uint32_t *)(a1 + 232) = a1 + 220;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 252) = a1 + 244;
-  *(uint32_t *)(a1 + 256) = a1 + 244;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint32_t *)(a1 + 236) = 0;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 260) = 0;
-  *(uint32_t *)(a1 + 268) = 0;
-  *(uint32_t *)(a1 + 276) = a1 + 268;
-  *(uint32_t *)(a1 + 280) = a1 + 268;
-  *(uint32_t *)(a1 + 272) = 0;
-  *(uint32_t *)(a1 + 284) = 0;
-  *(uint32_t *)(a1 + 300) = a1 + 292;
-  *(uint32_t *)(a1 + 304) = a1 + 292;
-  *(uint32_t *)(a1 + 292) = 0;
-  *(uint32_t *)(a1 + 296) = 0;
-  *(uint32_t *)(a1 + 308) = 0;
-  *(uint32_t *)(a1 + 316) = 0;
-  *(uint32_t *)(a1 + 320) = 0;
-  *(uint32_t *)(a1 + 332) = 0;
-  *(uint32_t *)(a1 + 324) = a1 + 316;
-  *(uint32_t *)(a1 + 328) = a1 + 316;
-  *(uint8_t *)(a1 + 336) = 0;
-  *(uint32_t *)(a1 + 340) = -1;
-  *(uint32_t *)(a1 + 344) = -1;
-  sub_C0B740(a1);
+  new (reinterpret_cast<void *>(a1)) VipCrmManager();
 }
 
 // ----------------------------------------------------------------------------

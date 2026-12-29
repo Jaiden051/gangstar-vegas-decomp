@@ -4,6 +4,8 @@
 #include "Game/Entity/GameObjectInterface.h"
 #include "Game/Entity/BaseObject.h"
 #include "Game/Entity/TriggerZone.h"
+#include "Game/Online/OnlineClanAndVip.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "Game/Spawn/SpawnEntities.h"
 #include "Game/Spawn/Pickupable.h"
 #include "Game/Spawn/SpawnManagers.h"
@@ -582,13 +584,8 @@ int sub_714FB0(int a1)
 // ----------------------------------------------------------------------------
 int sub_715010(uint32_t *a1)
 {
-  int result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2059148);
-  result = a1[1];
-  if ( result != 0 )
-    return sub_4EB870(result);
-  return result;
+  reinterpret_cast<StatCounters *>(a1)->StatCounters::~StatCounters();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1425,9 +1422,7 @@ void sub_716220(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_716270(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2059148);
-  if ( a1[1] != 0 )
-    sub_4EB870(a1[1]);
+  reinterpret_cast<StatCounters *>(a1)->StatCounters::~StatCounters();
   opDelete(a1);
 }
 
@@ -3203,37 +3198,7 @@ int sub_71A460(uint32_t *a1, uint32_t *a2)
     {
       v8 = *(uint32_t *)(v4 + 4 * v5);
       v48 = v6;
-      v9 = opNew(0x74u);
-      *(uint32_t *)(v9 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-      *(uint32_t *)(v9 + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-      *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_2049628);
-      g4_std::string::construct_copy(v9 + 12, v8 + 12);
-      g4_std::string::construct_copy(v9 + 16, v8 + 16);
-      *(uint8_t *)(v9 + 20) = *(uint8_t *)(v8 + 20);
-      g4_std::string::construct_copy(v9 + 24, v8 + 24);
-      g4_std::string::construct_copy(v9 + 28, v8 + 28);
-      *(uint32_t *)(v9 + 32) = *(uint32_t *)(v8 + 32);
-      *(uint32_t *)(v9 + 36) = *(uint32_t *)(v8 + 36);
-      *(uint32_t *)(v9 + 40) = *(uint32_t *)(v8 + 40);
-      *(uint8_t *)(v9 + 44) = *(uint8_t *)(v8 + 44);
-      *(uint32_t *)(v9 + 48) = *(uint32_t *)(v8 + 48);
-      *(uint32_t *)(v9 + 52) = *(uint32_t *)(v8 + 52);
-      *(uint32_t *)(v9 + 56) = *(uint32_t *)(v8 + 56);
-      *(uint32_t *)(v9 + 60) = *(uint32_t *)(v8 + 60);
-      *(uint32_t *)(v9 + 64) = *(uint32_t *)(v8 + 64);
-      g4_std::string::construct_copy(v9 + 68, v8 + 68);
-      g4_std::string::construct_copy(v9 + 72, v8 + 72);
-      g4_std::string::construct_copy(v9 + 76, v8 + 76);
-      g4_std::string::construct_copy(v9 + 80, v8 + 80);
-      g4_std::string::construct_copy(v9 + 84, v8 + 84);
-      g4_std::string::construct_copy(v9 + 88, v8 + 88);
-      g4_std::string::construct_copy(v9 + 92, v8 + 92);
-      *(uint32_t *)(v9 + 96) = *(uint32_t *)(v8 + 96);
-      *(uint32_t *)(v9 + 100) = *(uint32_t *)(v8 + 100);
-      *(uint32_t *)(v9 + 104) = *(uint32_t *)(v8 + 104);
-      *(uint32_t *)(v9 + 108) = *(uint32_t *)(v8 + 108);
-      g4_std::string::construct_copy(v9 + 112, v8 + 112);
-      g4_std::string::assign_str(v9 + 4, v8 + 4);
+      v9 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x74u)))) OnlinePlayerProfile(*reinterpret_cast<const OnlinePlayerProfile *>(static_cast<uintptr_t>(v8))));
       v6 = v48;
       v10 = (int *)v48[5];
       if ( v10 == (int *)v48[6] )
@@ -3323,37 +3288,7 @@ LABEL_9:
     {
       v17 = *(uint32_t *)(result + 4 * v13);
       v49 = v15;
-      v18 = opNew(0x74u);
-      *(uint32_t *)(v18 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-      *(uint32_t *)(v18 + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-      *(uint32_t *)v18 = (uint32_t)(uintptr_t)(&off_2049628);
-      g4_std::string::construct_copy(v18 + 12, v17 + 12);
-      g4_std::string::construct_copy(v18 + 16, v17 + 16);
-      *(uint8_t *)(v18 + 20) = *(uint8_t *)(v17 + 20);
-      g4_std::string::construct_copy(v18 + 24, v17 + 24);
-      g4_std::string::construct_copy(v18 + 28, v17 + 28);
-      *(uint32_t *)(v18 + 32) = *(uint32_t *)(v17 + 32);
-      *(uint32_t *)(v18 + 36) = *(uint32_t *)(v17 + 36);
-      *(uint32_t *)(v18 + 40) = *(uint32_t *)(v17 + 40);
-      *(uint8_t *)(v18 + 44) = *(uint8_t *)(v17 + 44);
-      *(uint32_t *)(v18 + 48) = *(uint32_t *)(v17 + 48);
-      *(uint32_t *)(v18 + 52) = *(uint32_t *)(v17 + 52);
-      *(uint32_t *)(v18 + 56) = *(uint32_t *)(v17 + 56);
-      *(uint32_t *)(v18 + 60) = *(uint32_t *)(v17 + 60);
-      *(uint32_t *)(v18 + 64) = *(uint32_t *)(v17 + 64);
-      g4_std::string::construct_copy(v18 + 68, v17 + 68);
-      g4_std::string::construct_copy(v18 + 72, v17 + 72);
-      g4_std::string::construct_copy(v18 + 76, v17 + 76);
-      g4_std::string::construct_copy(v18 + 80, v17 + 80);
-      g4_std::string::construct_copy(v18 + 84, v17 + 84);
-      g4_std::string::construct_copy(v18 + 88, v17 + 88);
-      g4_std::string::construct_copy(v18 + 92, v17 + 92);
-      *(uint32_t *)(v18 + 96) = *(uint32_t *)(v17 + 96);
-      *(uint32_t *)(v18 + 100) = *(uint32_t *)(v17 + 100);
-      *(uint32_t *)(v18 + 104) = *(uint32_t *)(v17 + 104);
-      *(uint32_t *)(v18 + 108) = *(uint32_t *)(v17 + 108);
-      g4_std::string::construct_copy(v18 + 112, v17 + 112);
-      g4_std::string::assign_str(v18 + 4, v17 + 4);
+      v18 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x74u)))) OnlinePlayerProfile(*reinterpret_cast<const OnlinePlayerProfile *>(static_cast<uintptr_t>(v17))));
       v15 = v49;
       v19 = (int *)v49[8];
       if ( v19 == (int *)v49[9] )
@@ -36861,42 +36796,8 @@ char sub_76BBA0(int a1)
 // ----------------------------------------------------------------------------
 unsigned int sub_76C300(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  unsigned int result;
-  typedef uint32_t _g4_t_v4[2];
-  typedef uint32_t _g4_t_v5[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2059148);
-  a1[2] = 0;
-  a1[3] = 0;
-  sub_BDF780(v4);
-  v5[0] = v4[0];
-  v1 = a1[2];
-  v2 = a1[1];
-  v5[1] = v4[1];
-  result = (v1 - v2) >> 3;
-  if ( dword_20D95C0 > result )
-    return ((g4_std::vector_ProtectedUnsignedInt_Gam_3ceb25::M_fill_insert(
-             a1 + 1,
-             v1,
-             dword_20D95C0 - result,
-             v5)), (unsigned int)0);
-  if ( dword_20D95C0 < result )
-  {
-    result = v2 + 8 * dword_20D95C0;
-    a1[2] = result;
-  }
-  return result;
+  new (static_cast<void *>(a1)) StatCounters();
+  return (a1[2] - a1[1]) >> 3;
 }
 
 // ----------------------------------------------------------------------------
@@ -38247,14 +38148,7 @@ int sub_76FD60(int a1)
       v12 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
       v6 = (gameswf::ASObject::Self *)sub_4EBBF0(0x28u, 1);
       gameswf::ASObject::ASObject(v6, v12);
-      v36 = (int (**)(int))(uintptr_t)(&off_2049420);
-      std::memcpy(s, v5 + 1, sizeof(s));
-      std::memcpy(v38, v5 + 17, sizeof(v38));
-      std::memcpy(v39, v5 + 33, sizeof(v39));
-      std::memcpy(v40, v5 + 49, sizeof(v40));
-      std::memcpy(v41, v5 + 65, 65);
-      v42 = v5[82];
-      v43 = v5[83];
+      new (static_cast<void *>(&v36)) ClanDataEntry(*reinterpret_cast<const ClanDataEntry *>(v5));
       v13 = dword_20D9970;
       v7 = sub_5A5890(v39, 0x1A6EB70Au);
       v8 = (char *)sub_AC5E50(v11, *(uint32_t *)(v13 + 164 * v7 + 12));

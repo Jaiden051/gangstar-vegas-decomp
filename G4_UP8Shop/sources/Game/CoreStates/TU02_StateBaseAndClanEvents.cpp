@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/OnlineClanAndVip.h"
 #include "Game/Online/OnlineManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
@@ -401,7 +402,7 @@ void sub_54EF00()
 // ----------------------------------------------------------------------------
 uint32_t * sub_54EF20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049420);
+  reinterpret_cast<ClanDataEntry *>(a1)->ClanDataEntry::~ClanDataEntry();
   return a1;
 }
 
@@ -411,7 +412,7 @@ uint32_t * sub_54EF20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_54EF40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049430);
+  reinterpret_cast<ClanMetaIds *>(a1)->ClanMetaIds::~ClanMetaIds();
   return a1;
 }
 
@@ -421,7 +422,7 @@ uint32_t * sub_54EF40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_54EF60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049440);
+  reinterpret_cast<ClanNodeData *>(a1)->ClanNodeData::~ClanNodeData();
   return a1;
 }
 
@@ -440,14 +441,8 @@ void nullsub_26()
 // ----------------------------------------------------------------------------
 int sub_54EF90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049498);
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 6);
-  g4_std::string::Destroy(a1 + 5);
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 3);
-  g4_std::string::Destroy(a1 + 2);
-  { g4_std::string::Destroy(a1 + 1); return 0; }
+  reinterpret_cast<online::socialNetwork::FormattedShareMessage *>(a1)->online::socialNetwork::FormattedShareMessage::~FormattedShareMessage();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -456,19 +451,8 @@ int sub_54EF90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_54F020(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049450);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 11);
-  g4_std::string::Destroy(a1 + 10);
-  g4_std::string::Destroy(a1 + 9);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 6);
-  g4_std::string::Destroy(a1 + 5);
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 3);
-  g4_std::string::Destroy(a1 + 2);
-  { g4_std::string::Destroy(a1 + 1); return 0; }
+  reinterpret_cast<ClanEventHeader *>(a1)->ClanEventHeader::~ClanEventHeader();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -491,7 +475,7 @@ int sub_54F0D0()
 // ----------------------------------------------------------------------------
 void sub_54F140(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049440);
+  reinterpret_cast<ClanNodeData *>(a1)->ClanNodeData::~ClanNodeData();
   opDelete(a1);
 }
 
@@ -501,7 +485,7 @@ void sub_54F140(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_54F170(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049430);
+  reinterpret_cast<ClanMetaIds *>(a1)->ClanMetaIds::~ClanMetaIds();
   opDelete(a1);
 }
 
@@ -511,7 +495,7 @@ void sub_54F170(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_54F1A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049420);
+  reinterpret_cast<ClanDataEntry *>(a1)->ClanDataEntry::~ClanDataEntry();
   opDelete(a1);
 }
 
@@ -1160,11 +1144,7 @@ uint32_t * sub_550040(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
   if ( v8 != (uint32_t *)-16 )
   {
     v8[4] = *a5;
-    v8[5] = (uint32_t)(uintptr_t)(&off_2049440);
-    v8[6] = a5[2];
-    v8[7] = a5[3];
-    v8[8] = a5[4];
-    v8[9] = a5[5];
+    new (static_cast<void *>(&v8[5])) ClanNodeData(static_cast<int32_t>(a5[2]), static_cast<int32_t>(a5[3]), static_cast<int32_t>(a5[4]), static_cast<int32_t>(a5[5]));
   }
   v12 = v8;
   sub_1904970(v13, v8, a4, v9);
@@ -1612,14 +1592,7 @@ int sub_550910(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_5509E0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049498);
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 20);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<online::socialNetwork::FormattedShareMessage *>(a1)->online::socialNetwork::FormattedShareMessage::~FormattedShareMessage();
   opDelete(a1);
 }
 
@@ -2073,19 +2046,7 @@ LABEL_22:
 // ----------------------------------------------------------------------------
 void sub_551280(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049450);
-  g4_std::string::Destroy(a1 + 48);
-  g4_std::string::Destroy(a1 + 44);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 20);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<ClanEventHeader *>(a1)->ClanEventHeader::~ClanEventHeader();
   opDelete(a1);
 }
 
@@ -4162,45 +4123,8 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 int32_t sub_553F70(__m128i *a1)
 {
-  int32_t *v1;
-  int i;
-  int32_t *v3;
-  int32_t result;
-
-g4_m128_lane<int32_t>(*(a1), 0) = (int32_t)(uintptr_t)(&off_20493A0);
-  v1 = &g4_m128_lane<int32_t>(*(a1), 1);
-  do
-  {
-    v1[1] = 0;
-    v1[2] = 0;
-    v1[5] = 0;
-    v1[3] = (int32_t)(uintptr_t)(v1 + 1);
-    v1[4] = (int32_t)(uintptr_t)(v1 + 1);
-    v1 += 6;
-  }
-  while ( v1 != (int32_t *)((char *)g4_m128_ptr<int64_t>(a1[15]) + 4) );
-g4_m128_lane<int32_t>(a1[15], 1) = 0;
-g4_m128_lane<int8_t>(a1[15], 8) = 1;
-g4_m128_lane<int8_t>(a1[15], 9) = 0;
-g4_m128_lane<int32_t>(a1[15], 3) = 0;
-  sub_A77410(&a1[16], 1, 1, "OfflineStoreTimer");
-  a1[21] = g4_m128_from<__m128i>(0LL);
-  a1[22] = g4_m128_from<__m128i>(0LL);
-  a1[23] = g4_m128_from<__m128i>(0LL);
-  a1[24] = g4_m128_from<__m128i>(0LL);
-  a1[25] = g4_m128_from<__m128i>(0LL);
-g4_m128_lane<int32_t>(a1[20], 3) = (int32_t)(uintptr_t)(&unk_213B814);
-  sub_A73270(&g4_m128_lane<uint32_t>(a1[16], 2), a1);
-  for ( i = 0; i != 10; ++i )
-  {
-    v3 = &g4_m128_lane<int32_t>(a1[21], 2 * i);
-    *v3 = 0;
-    v3[1] = 0;
-  }
-  result = *(uint32_t *)(dword_20D97F0 + 24);
-g4_m128_lane<int32_t>(a1[21], 1) = 0;
-g4_m128_lane<int32_t>(a1[21], 0) = result;
-  return result;
+  new (static_cast<void *>(a1)) OfflineStoreManager();
+  return g4_m128_lane<int32_t>(a1[21], 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -8285,194 +8209,8 @@ int sub_559FB0(int a1, int a2, uint32_t *a3, unsigned int *a4)
 // ----------------------------------------------------------------------------
 uint8_t * sub_55A120(int a1)
 {
-  int v1;
-  unsigned int v2;
-  uint8_t *v3;
-  __m128i *v4;
-  unsigned int v5;
-  unsigned int v6;
-  int v7;
-  uint8_t *v8;
-  unsigned int v9;
-  __m128i *v10;
-  unsigned int v11;
-  int v12;
-  uint8_t *v13;
-  unsigned int v14;
-  __m128i *v15;
-  int v16;
-  uint8_t *v17;
-  unsigned int v18;
-  __m128i *v19;
-  unsigned int v20;
-  unsigned int v21;
-  uint8_t *result;
-  __m128i *v23;
-  unsigned int v24;
-  int v25;
-  unsigned int v26;
-  int v27;
-  unsigned int v28;
-  unsigned int v29;
-  unsigned int v30;
-  unsigned int v31;
-  unsigned int v32;
-  unsigned int v33;
-  unsigned int v34;
-  unsigned int v35;
-  unsigned int v36;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049420);
-  *(uint8_t *)(a1 + 324) = 0;
-  *(uint32_t *)(a1 + 328) = -1;
-  *(uint32_t *)(a1 + 332) = -1;
-  v1 = a1 + 68;
-  v2 = -(a1 + 4) & 0xF;
-  v3 = (uint8_t *)(a1 + 4);
-  if ( v2 != 0 )
-  {
-    do
-      *v3++ = 0;
-    while ( v2 > (unsigned int)(uintptr_t)(&v3[-a1 - 4]) );
-  }
-  v32 = 64 - v2;
-  v26 = 16 * ((64 - v2) >> 4);
-  if ( v26 == 0 )
-    goto LABEL_38;
-  v4 = (__m128i *)(a1 + v2 + 4);
-  v5 = 0;
-  do
-  {
-    ++v5;
-    *v4++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v5 < v32 >> 4 );
-  v3 += v26;
-  if ( v32 != v26 )
-  {
-LABEL_38:
-    do
-      *v3++ = 0;
-    while ( v3 != (uint8_t *)v1 );
-  }
-  v6 = -v1 & 0xF;
-  v7 = a1 + 132;
-  v8 = (uint8_t *)(a1 + 68);
-  if ( v6 != 0 )
-  {
-    do
-      *v8++ = 0;
-    while ( (unsigned int)(uintptr_t)(&v8[-v1]) < v6 );
-  }
-  v33 = 64 - v6;
-  v29 = 16 * ((64 - v6) >> 4);
-  if ( v29 == 0 )
-    goto LABEL_39;
-  v27 = a1 + v6 + 68;
-  v9 = 0;
-  v10 = (__m128i *)v27;
-  do
-  {
-    ++v9;
-    *v10++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v9 < v33 >> 4 );
-  v8 += v29;
-  if ( v33 != v29 )
-  {
-LABEL_39:
-    do
-      *v8++ = 0;
-    while ( v8 != (uint8_t *)v7 );
-  }
-  v11 = -v7 & 0xF;
-  v12 = a1 + 196;
-  v13 = (uint8_t *)(a1 + 132);
-  if ( v11 != 0 )
-  {
-    do
-      *v13++ = 0;
-    while ( (unsigned int)(uintptr_t)(&v13[-v7]) < v11 );
-  }
-  v34 = 64 - v11;
-  v30 = 16 * ((64 - v11) >> 4);
-  if ( v30 == 0 )
-    goto LABEL_40;
-  v25 = a1 + v11 + 132;
-  v14 = 0;
-  v15 = (__m128i *)v25;
-  do
-  {
-    ++v14;
-    *v15++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v14 < v34 >> 4 );
-  v13 += v30;
-  if ( v34 != v30 )
-  {
-LABEL_40:
-    do
-      *v13++ = 0;
-    while ( v13 != (uint8_t *)v12 );
-  }
-  v16 = a1 + 260;
-  v17 = (uint8_t *)(a1 + 196);
-  v18 = -v12 & 0xF;
-  if ( v18 != 0 )
-  {
-    do
-      *v17++ = 0;
-    while ( (unsigned int)(uintptr_t)(&v17[-v12]) < v18 );
-  }
-  v35 = 64 - v18;
-  v28 = 16 * ((64 - v18) >> 4);
-  if ( v28 == 0 )
-    goto LABEL_41;
-  v19 = (__m128i *)(a1 + v18 + 196);
-  v20 = 0;
-  do
-  {
-    ++v20;
-    *v19++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v20 < v35 >> 4 );
-  v17 += v28;
-  if ( v35 != v28 )
-  {
-LABEL_41:
-    do
-      *v17++ = 0;
-    while ( v17 != (uint8_t *)v16 );
-  }
-  v21 = -v16 & 0xF;
-  result = (uint8_t *)(a1 + 260);
-  if ( v21 != 0 )
-  {
-    do
-      *result++ = 0;
-    while ( v21 > (unsigned int)(uintptr_t)(&result[-v16]) );
-  }
-  v36 = 64 - v21;
-  v31 = 16 * ((64 - v21) >> 4);
-  if ( v31 == 0 )
-    goto LABEL_42;
-  v23 = (__m128i *)(a1 + v21 + 260);
-  v24 = 0;
-  do
-  {
-    ++v24;
-    *v23++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v24 < v36 >> 4 );
-  result += v31;
-  if ( v36 != v31 )
-  {
-LABEL_42:
-    do
-      *result++ = 0;
-    while ( result != (uint8_t *)(a1 + 324) );
-  }
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanDataEntry();
+  return reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1) + 324);
 }
 
 // ----------------------------------------------------------------------------
@@ -8481,15 +8219,8 @@ LABEL_42:
 // ----------------------------------------------------------------------------
 char * sub_55A4A0(int a1, const char **a2, const char **a3, const char **a4, const char **a5, const char **a6, char a7, int a8, int a9)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049420);
-  *(uint8_t *)(a1 + 324) = a7;
-  *(uint32_t *)(a1 + 328) = a8;
-  *(uint32_t *)(a1 + 332) = a9;
-  strncpy((char *)(a1 + 4), *a2, 0x40u);
-  strncpy((char *)(a1 + 68), *a3, 0x40u);
-  strncpy((char *)(a1 + 132), *a4, 0x40u);
-  strncpy((char *)(a1 + 196), *a5, 0x40u);
-  return strncpy((char *)(a1 + 260), *a6, 0x40u);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanDataEntry(a2, a3, a4, a5, a6, a7, a8, a9);
+  return reinterpret_cast<char *>(static_cast<uintptr_t>(a1) + 260);
 }
 
 // ----------------------------------------------------------------------------
@@ -8498,10 +8229,7 @@ char * sub_55A4A0(int a1, const char **a2, const char **a3, const char **a4, con
 // ----------------------------------------------------------------------------
 uint32_t * sub_55A580(uint32_t *a1)
 {
-  a1[1] = -1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2049430);
-  a1[2] = -1;
-  a1[3] = -1;
+  new (static_cast<void *>(a1)) ClanMetaIds();
   return a1;
 }
 
@@ -8511,10 +8239,7 @@ uint32_t * sub_55A580(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_55A5B0(uint32_t *a1, int a2, int a3, int a4)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049430);
-  a1[1] = a4;
-  a1[2] = a2;
-  a1[3] = a3;
+  new (static_cast<void *>(a1)) ClanMetaIds(a2, a3, a4);
   return a1;
 }
 
@@ -8524,8 +8249,7 @@ uint32_t * sub_55A5B0(uint32_t *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_55A5E0(int a1)
 {
-  *(__m128i *)(a1 + 4) = _mm_cmpeq_epi32(__m128i{}, __m128i{});
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049440);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanNodeData();
   return a1;
 }
 
@@ -8535,27 +8259,7 @@ int sub_55A5E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_55A610(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049450);
-  *(uint32_t *)(a1 + 52) = -1;
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint8_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 57) = 0;
-  *(uint8_t *)(a1 + 58) = 0;
-  *(uint8_t *)(a1 + 59) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = -1;
-  *(uint32_t *)(a1 + 68) = -1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanEventHeader();
   return a1;
 }
 
@@ -8729,47 +8433,8 @@ char * sub_55A920(char *dest, char *src, int a3, char a4, char a5, int a6)
 // ----------------------------------------------------------------------------
 int sub_55A980(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049460);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2049450);
-  *(uint32_t *)(a1 + 56) = -1;
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 52) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint8_t *)(a1 + 61) = 0;
-  *(uint32_t *)(a1 + 76) = (uint32_t)(uintptr_t)(&off_2049430);
-  *(uint8_t *)(a1 + 62) = 0;
-  *(uint8_t *)(a1 + 63) = 0;
-  *(uint8_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = -1;
-  *(uint32_t *)(a1 + 72) = -1;
-  *(uint32_t *)(a1 + 80) = -1;
-  *(uint32_t *)(a1 + 84) = -1;
-  *(uint32_t *)(a1 + 88) = -1;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 104) = a1 + 96;
-  *(uint32_t *)(a1 + 108) = a1 + 96;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 128) = a1 + 120;
-  *(uint32_t *)(a1 + 132) = a1 + 120;
-  sub_A77410(a1 + 140, 0, 0, "SocialEvent");
-  *(uint8_t *)(a1 + 216) = 0;
-  *(uint8_t *)(a1 + 217) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  return sub_A73270(a1 + 148, a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SocialClanEvent();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9003,14 +8668,9 @@ uint32_t * sub_55AF50(uint32_t *a1, int a2, uint32_t *a3)
   _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 44u);
 
-  v12[1] = (uint32_t)(uintptr_t)(&off_2049440);
   v12[0] = a2;
   v3 = (uint32_t *)a1[31];
-  v13 = a3[1];
-  v14 = a3[2];
-  v4 = a3[4];
-  v15 = a3[3];
-  v16 = v4;
+  new (static_cast<void *>(&v12[1])) ClanNodeData(static_cast<int32_t>(a3[1]), static_cast<int32_t>(a3[2]), static_cast<int32_t>(a3[3]), static_cast<int32_t>(a3[4]));
   v9 = a1 + 30;
   if ( v3 == nullptr )
   {
@@ -9054,11 +8714,7 @@ LABEL_12:
   if ( v8 != (uint32_t *)-16 )
   {
     v8[4] = v12[0];
-    v8[5] = (uint32_t)(uintptr_t)(&off_2049440);
-    v8[6] = v13;
-    v8[7] = v14;
-    v8[8] = v15;
-    v8[9] = v16;
+    new (static_cast<void *>(&v8[5])) ClanNodeData(static_cast<int32_t>(v13), static_cast<int32_t>(v14), static_cast<int32_t>(v15), static_cast<int32_t>(v16));
   }
   result = (uint32_t *)sub_1904970(v10, v8, v3, v9);
   ++a1[34];
@@ -11671,85 +11327,8 @@ int sub_55F4D0(int a1, int a2, int a3, uint32_t *a4, void **a5)
 // ----------------------------------------------------------------------------
 int sub_55F560(uint32_t *a1, int a2, int a3, void **a4)
 {
-  int v4;
-  char *v5;
-  int v6;
-  typedef uint32_t *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef void *_g4_t_v14;
-  typedef char _g4_t_s[540];
-  enum : size_t {
-    _g4_s0 = 656u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (25u + sizeof(_g4_t_v9)) > _g4_s1 ? (25u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v11)) > _g4_s3 ? (32u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v12)) > _g4_s4 ? (36u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v13)) > _g4_s5 ? (40u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v14)) > _g4_s6 ? (44u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_s)) > _g4_s7 ? (48u + sizeof(_g4_t_s)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 25u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 48u);
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2049498);
-  a1[1] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[2] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[3] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[4] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[5] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[6] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[7] = (uint32_t)(uintptr_t)(&unk_213B814);
-  g4_std_compat::string_assign((int)(uintptr_t)(a1 + 4), "NOT_LOCALIZED_SHAREDMSG_PICTURE_URL", 0x23u);
-  g4_std_compat::string_assign((int)(uintptr_t)(a1 + 3), "NOT_LOCALIZED_SHAREDMSG_TITLE", 0x1Du);
-  g4_std_compat::string_assign((int)(uintptr_t)(a1 + 6), "NOT_LOCALIZED_SHAREDMSG_ACTION", 0x1Eu);
-  v8 = a1 + 1;
-  if ( a3 != 0 )
-    g4_std_compat::string_assign((int)(uintptr_t)(a1 + 1), &unk_1B15112, 0);
-  else
-    g4_std_compat::string_assign((int)(uintptr_t)(a1 + 1), "NOT_LOCALIZED_SHAREDMSG_POST", 0x1Cu);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "#PLAYERNAME#", (int)(uintptr_t)(&v9));
-  g4_std::string::construct_copy(&v10, v8);
-  while ( 1 )
-  {
-    v4 = g4_std_compat::string_find(&v10, v11, 0, *(uint32_t *)(v11 - 12));
-    if ( v4 == -1 )
-      break;
-    sub_193A9B0((int)(uintptr_t)(&v10), v4, *(uint32_t *)(v11 - 12), *a4, *((uint32_t *)*a4 - 3));
-  }
-  g4_std::string::assign_str(v8, &v10);
-  v5 = "http://tinyurl.com/8a6z2dl";
-  g4_std::string::Destroy(&v10);
-  g4_std::string::Destroy(&v11);
-  if ( (uint8_t)sub_B9E810() == 0 )
-    v5 = "http://tinyurl.com/72ry86r";
-  g4_std_compat::string_assign((int)(uintptr_t)(a1 + 2), v5, 0x1Au);
-  sprintf(s, "<a href=\"%s\">%s</a>", v5, "NOT_LOCALIZED_SHAREDMSG_POST");
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), s, (int)(uintptr_t)(&v9) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "#GAMELINK_GAMETITLE#", (int)(uintptr_t)(&v9) + 1);
-  g4_std::string::construct_copy(&v12, v8);
-  while ( 1 )
-  {
-    v6 = g4_std_compat::string_find(&v12, v13, 0, *(uint32_t *)(v13 - 12));
-    if ( v6 == -1 )
-      break;
-    sub_193A9B0((int)(uintptr_t)(&v12), v6, *(uint32_t *)(v13 - 12), v14, *((uint32_t *)v14 - 3));
-  }
-  g4_std::string::assign_str(v8, &v12);
-  g4_std::string::Destroy(&v12);
-  g4_std::string::Destroy(&v13);
-  return ((g4_std::string::Destroy(&v14)), (int)0);
+  new (static_cast<void *>(a1)) online::socialNetwork::FormattedShareMessage(a2, a3, a4);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -11787,86 +11366,8 @@ void sub_55F890(int a1, int a2, int a3, uint32_t *a4)
 // ----------------------------------------------------------------------------
 int sub_55F8E0(int a1)
 {
-  int v1;
-  int v2;
-  int *v3;
-  int v4;
-  int v5;
-  char *SaveFolder;
-  int result;
-  int v8[8];
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20494A8);
-  *(uint32_t *)(a1 + 4) = a1 + 4;
-  *(uint32_t *)(a1 + 8) = a1 + 4;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 56) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 64) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 68) = -1;
-  *(uint32_t *)(a1 + 72) = -1;
-  *(uint32_t *)(a1 + 76) = -1;
-  *(uint8_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  Json::Value::Construct(a1 + 88, 0);
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 116) = a1 + 108;
-  *(uint32_t *)(a1 + 120) = a1 + 108;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 140) = 8;
-  v1 = opNew(0x20u);
-  v2 = *(uint32_t *)(a1 + 140);
-  *(uint32_t *)(a1 + 136) = v1;
-  v3 = (int *)(v1 + ((2 * v2 - 2) & 0xFFFFFFFC));
-  *v3 = opNew(0x200u);
-  *(uint32_t *)(a1 + 156) = (uint32_t)(uintptr_t)(v3);
-  v4 = *v3;
-  *(uint32_t *)(a1 + 172) = (uint32_t)(uintptr_t)(v3);
-  *(uint32_t *)(a1 + 148) = v4;
-  *(uint32_t *)(a1 + 152) = v4 + 512;
-  v5 = *v3;
-  *(uint32_t *)(a1 + 144) = v4;
-  *(uint32_t *)(a1 + 164) = v5;
-  *(uint32_t *)(a1 + 160) = v5;
-  *(uint32_t *)(a1 + 200) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 168) = v5 + 512;
-  *(uint32_t *)(a1 + 188) = a1 + 180;
-  *(uint32_t *)(a1 + 192) = a1 + 180;
-  glf::Mutex::Construct(a1 + 204, 0);
-  SaveFolder = AndroidOS_GetSaveFolder();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8) + 1, SaveFolder, (int)(uintptr_t)(v8));
-  g4_std::string::assign_str(a1 + 200, (char *)v8 + 1);
-  g4_std::string::Destroy((char *)v8 + 1);
-  g4_std::string::append(a1 + 200, "/avatars", 8u);
-  result = glf::fs::DoesFileExist(*(char **)(a1 + 200), (char *)&reinterpret_cast<G4Elf32Sym *>(stru_6FF4)->st_info);
-  if ( (uint8_t)result == 0 )
-    return glf::fs::MkDir(*(char **)(a1 + 200), (char *)&reinterpret_cast<G4Elf32Sym *>(stru_6FF4)->st_info);
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AvatarCacheManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -12414,326 +11915,8 @@ int sub_560620(int a1)
 // ----------------------------------------------------------------------------
 int sub_560830(int a1)
 {
-  int result;
-  int v2[7];
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20494B8);
-  *(uint32_t *)(a1 + 32) = a1 + 24;
-  *(uint32_t *)(a1 + 36) = a1 + 24;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 56) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 60) = -1;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint8_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 73) = 0;
-  *(uint8_t *)(a1 + 74) = 0;
-  g4_std::string::construct_from_cstr(a1 + 76, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  *(uint32_t *)(a1 + 108) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 176) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 152) = a1 + 144;
-  *(uint32_t *)(a1 + 156) = a1 + 144;
-  *(uint8_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint8_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint8_t *)(a1 + 94) = 0;
-  *(uint32_t *)(a1 + 96) = -1;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 180) = -1;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 192) = 0;
-  *(uint8_t *)(a1 + 193) = 0;
-  *(uint8_t *)(a1 + 194) = 0;
-  g4_std::string::construct_from_cstr(a1 + 196, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  *(uint32_t *)(a1 + 228) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 296) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 272) = a1 + 264;
-  *(uint32_t *)(a1 + 276) = a1 + 264;
-  *(uint8_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint8_t *)(a1 + 212) = 0;
-  *(uint8_t *)(a1 + 213) = 0;
-  *(uint8_t *)(a1 + 214) = 0;
-  *(uint32_t *)(a1 + 216) = -1;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint32_t *)(a1 + 232) = 0;
-  *(uint32_t *)(a1 + 236) = 0;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 252) = 0;
-  *(uint32_t *)(a1 + 256) = 0;
-  *(uint32_t *)(a1 + 264) = 0;
-  *(uint32_t *)(a1 + 268) = 0;
-  *(uint32_t *)(a1 + 280) = 0;
-  *(uint32_t *)(a1 + 284) = 0;
-  *(uint32_t *)(a1 + 288) = 0;
-  *(uint32_t *)(a1 + 292) = 0;
-  *(uint32_t *)(a1 + 300) = -1;
-  *(uint32_t *)(a1 + 304) = 0;
-  *(uint32_t *)(a1 + 308) = 0;
-  *(uint8_t *)(a1 + 312) = 0;
-  *(uint8_t *)(a1 + 313) = 0;
-  *(uint8_t *)(a1 + 314) = 0;
-  g4_std::string::construct_from_cstr(a1 + 316, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  *(uint32_t *)(a1 + 348) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 416) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 392) = a1 + 384;
-  *(uint32_t *)(a1 + 396) = a1 + 384;
-  *(uint8_t *)(a1 + 320) = 0;
-  *(uint32_t *)(a1 + 324) = 0;
-  *(uint32_t *)(a1 + 328) = 0;
-  *(uint8_t *)(a1 + 332) = 0;
-  *(uint8_t *)(a1 + 333) = 0;
-  *(uint8_t *)(a1 + 334) = 0;
-  *(uint32_t *)(a1 + 336) = -1;
-  *(uint32_t *)(a1 + 340) = 0;
-  *(uint32_t *)(a1 + 344) = 0;
-  *(uint32_t *)(a1 + 352) = 0;
-  *(uint32_t *)(a1 + 356) = 0;
-  *(uint32_t *)(a1 + 360) = 0;
-  *(uint32_t *)(a1 + 364) = 0;
-  *(uint32_t *)(a1 + 368) = 0;
-  *(uint32_t *)(a1 + 372) = 0;
-  *(uint32_t *)(a1 + 376) = 0;
-  *(uint32_t *)(a1 + 384) = 0;
-  *(uint32_t *)(a1 + 388) = 0;
-  *(uint32_t *)(a1 + 400) = 0;
-  *(uint32_t *)(a1 + 404) = 0;
-  *(uint32_t *)(a1 + 408) = 0;
-  *(uint32_t *)(a1 + 412) = 0;
-  *(uint32_t *)(a1 + 420) = -1;
-  *(uint32_t *)(a1 + 424) = 0;
-  *(uint32_t *)(a1 + 428) = 0;
-  *(uint8_t *)(a1 + 432) = 0;
-  *(uint8_t *)(a1 + 433) = 0;
-  *(uint8_t *)(a1 + 434) = 0;
-  g4_std::string::construct_from_cstr(a1 + 436, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  *(uint32_t *)(a1 + 468) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 536) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 512) = a1 + 504;
-  *(uint32_t *)(a1 + 516) = a1 + 504;
-  *(uint8_t *)(a1 + 440) = 0;
-  *(uint32_t *)(a1 + 444) = 0;
-  *(uint32_t *)(a1 + 448) = 0;
-  *(uint8_t *)(a1 + 452) = 0;
-  *(uint8_t *)(a1 + 453) = 0;
-  *(uint8_t *)(a1 + 454) = 0;
-  *(uint32_t *)(a1 + 456) = -1;
-  *(uint32_t *)(a1 + 460) = 0;
-  *(uint32_t *)(a1 + 464) = 0;
-  *(uint32_t *)(a1 + 472) = 0;
-  *(uint32_t *)(a1 + 476) = 0;
-  *(uint32_t *)(a1 + 480) = 0;
-  *(uint32_t *)(a1 + 484) = 0;
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint32_t *)(a1 + 492) = 0;
-  *(uint32_t *)(a1 + 496) = 0;
-  *(uint32_t *)(a1 + 504) = 0;
-  *(uint32_t *)(a1 + 508) = 0;
-  *(uint32_t *)(a1 + 520) = 0;
-  *(uint32_t *)(a1 + 524) = 0;
-  *(uint32_t *)(a1 + 528) = 0;
-  *(uint32_t *)(a1 + 532) = 0;
-  *(uint32_t *)(a1 + 540) = -1;
-  *(uint32_t *)(a1 + 544) = 0;
-  *(uint32_t *)(a1 + 548) = 0;
-  *(uint8_t *)(a1 + 552) = 0;
-  *(uint8_t *)(a1 + 553) = 0;
-  *(uint8_t *)(a1 + 554) = 0;
-  g4_std::string::construct_from_cstr(a1 + 556, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  *(uint32_t *)(a1 + 588) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 656) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 632) = a1 + 624;
-  *(uint32_t *)(a1 + 636) = a1 + 624;
-  *(uint8_t *)(a1 + 560) = 0;
-  *(uint32_t *)(a1 + 564) = 0;
-  *(uint32_t *)(a1 + 568) = 0;
-  *(uint8_t *)(a1 + 572) = 0;
-  *(uint8_t *)(a1 + 573) = 0;
-  *(uint8_t *)(a1 + 574) = 0;
-  *(uint32_t *)(a1 + 576) = -1;
-  *(uint32_t *)(a1 + 580) = 0;
-  *(uint32_t *)(a1 + 584) = 0;
-  *(uint32_t *)(a1 + 592) = 0;
-  *(uint32_t *)(a1 + 596) = 0;
-  *(uint32_t *)(a1 + 600) = 0;
-  *(uint32_t *)(a1 + 604) = 0;
-  *(uint32_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint32_t *)(a1 + 616) = 0;
-  *(uint32_t *)(a1 + 624) = 0;
-  *(uint32_t *)(a1 + 628) = 0;
-  *(uint32_t *)(a1 + 640) = 0;
-  *(uint32_t *)(a1 + 644) = 0;
-  *(uint32_t *)(a1 + 648) = 0;
-  *(uint32_t *)(a1 + 652) = 0;
-  *(uint32_t *)(a1 + 660) = -1;
-  *(uint32_t *)(a1 + 664) = 0;
-  *(uint32_t *)(a1 + 668) = 0;
-  *(uint8_t *)(a1 + 672) = 0;
-  *(uint8_t *)(a1 + 673) = 0;
-  *(uint8_t *)(a1 + 674) = 0;
-  g4_std::string::construct_from_cstr(a1 + 676, (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  *(uint32_t *)(a1 + 708) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 776) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 752) = a1 + 744;
-  *(uint32_t *)(a1 + 756) = a1 + 744;
-  *(uint8_t *)(a1 + 680) = 0;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint32_t *)(a1 + 688) = 0;
-  *(uint8_t *)(a1 + 692) = 0;
-  *(uint8_t *)(a1 + 693) = 0;
-  *(uint8_t *)(a1 + 694) = 0;
-  *(uint32_t *)(a1 + 696) = -1;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 704) = 0;
-  *(uint32_t *)(a1 + 712) = 0;
-  *(uint32_t *)(a1 + 716) = 0;
-  *(uint32_t *)(a1 + 720) = 0;
-  *(uint32_t *)(a1 + 724) = 0;
-  *(uint32_t *)(a1 + 728) = 0;
-  *(uint32_t *)(a1 + 732) = 0;
-  *(uint32_t *)(a1 + 736) = 0;
-  *(uint32_t *)(a1 + 744) = 0;
-  *(uint32_t *)(a1 + 748) = 0;
-  *(uint32_t *)(a1 + 760) = 0;
-  *(uint32_t *)(a1 + 764) = 0;
-  *(uint32_t *)(a1 + 768) = 0;
-  *(uint32_t *)(a1 + 772) = 0;
-  *(uint32_t *)(a1 + 780) = -1;
-  *(uint32_t *)(a1 + 784) = 0;
-  *(uint32_t *)(a1 + 788) = 0;
-  *(uint8_t *)(a1 + 792) = 0;
-  *(uint8_t *)(a1 + 793) = 0;
-  *(uint8_t *)(a1 + 794) = 0;
-  g4_std::string::construct_from_cstr(a1 + 796, (char *)&unk_1B15112, (int)(uintptr_t)(v2) + 1);
-  *(uint32_t *)(a1 + 828) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 896) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 872) = a1 + 864;
-  *(uint32_t *)(a1 + 876) = a1 + 864;
-  *(uint8_t *)(a1 + 800) = 0;
-  *(uint32_t *)(a1 + 804) = 0;
-  *(uint32_t *)(a1 + 808) = 0;
-  *(uint8_t *)(a1 + 812) = 0;
-  *(uint8_t *)(a1 + 813) = 0;
-  *(uint8_t *)(a1 + 814) = 0;
-  *(uint32_t *)(a1 + 816) = -1;
-  *(uint32_t *)(a1 + 820) = 0;
-  *(uint32_t *)(a1 + 824) = 0;
-  *(uint32_t *)(a1 + 832) = 0;
-  *(uint32_t *)(a1 + 836) = 0;
-  *(uint32_t *)(a1 + 840) = 0;
-  *(uint32_t *)(a1 + 844) = 0;
-  *(uint32_t *)(a1 + 848) = 0;
-  *(uint32_t *)(a1 + 852) = 0;
-  *(uint32_t *)(a1 + 856) = 0;
-  *(uint32_t *)(a1 + 864) = 0;
-  *(uint32_t *)(a1 + 868) = 0;
-  *(uint32_t *)(a1 + 880) = 0;
-  *(uint32_t *)(a1 + 884) = 0;
-  *(uint32_t *)(a1 + 888) = 0;
-  *(uint32_t *)(a1 + 892) = 0;
-  *(uint32_t *)(a1 + 900) = -1;
-  *(uint32_t *)(a1 + 904) = 0;
-  *(uint32_t *)(a1 + 908) = 0;
-  *(uint8_t *)(a1 + 912) = 0;
-  *(uint8_t *)(a1 + 913) = 0;
-  *(uint8_t *)(a1 + 914) = 0;
-  g4_std::string::construct_from_cstr(a1 + 916, (char *)&unk_1B15112, (int)(uintptr_t)(v2) + 1);
-  *(uint32_t *)(a1 + 948) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 992) = a1 + 984;
-  *(uint32_t *)(a1 + 996) = a1 + 984;
-  *(uint32_t *)(a1 + 1016) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint8_t *)(a1 + 920) = 0;
-  *(uint32_t *)(a1 + 924) = 0;
-  *(uint32_t *)(a1 + 928) = 0;
-  *(uint8_t *)(a1 + 932) = 0;
-  *(uint8_t *)(a1 + 933) = 0;
-  *(uint8_t *)(a1 + 934) = 0;
-  *(uint32_t *)(a1 + 936) = -1;
-  *(uint32_t *)(a1 + 940) = 0;
-  *(uint32_t *)(a1 + 944) = 0;
-  *(uint32_t *)(a1 + 952) = 0;
-  *(uint32_t *)(a1 + 956) = 0;
-  *(uint32_t *)(a1 + 960) = 0;
-  *(uint32_t *)(a1 + 964) = 0;
-  *(uint32_t *)(a1 + 968) = 0;
-  *(uint32_t *)(a1 + 972) = 0;
-  *(uint32_t *)(a1 + 976) = 0;
-  *(uint32_t *)(a1 + 984) = 0;
-  *(uint32_t *)(a1 + 988) = 0;
-  *(uint32_t *)(a1 + 1000) = 0;
-  *(uint32_t *)(a1 + 1004) = 0;
-  *(uint32_t *)(a1 + 1008) = 0;
-  *(uint32_t *)(a1 + 1012) = 0;
-  *(uint32_t *)(a1 + 1020) = -1;
-  *(uint32_t *)(a1 + 1024) = 0;
-  *(uint32_t *)(a1 + 1028) = 0;
-  *(uint8_t *)(a1 + 1032) = 0;
-  *(uint8_t *)(a1 + 1033) = 0;
-  *(uint8_t *)(a1 + 1034) = 0;
-  g4_std::string::construct_from_cstr(a1 + 1036, (char *)&unk_1B15112, (int)(uintptr_t)(v2) + 1);
-  *(uint32_t *)(a1 + 1068) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint8_t *)(a1 + 1040) = 0;
-  *(uint32_t *)(a1 + 1044) = 0;
-  *(uint32_t *)(a1 + 1048) = 0;
-  *(uint8_t *)(a1 + 1052) = 0;
-  *(uint8_t *)(a1 + 1053) = 0;
-  *(uint8_t *)(a1 + 1054) = 0;
-  *(uint32_t *)(a1 + 1056) = -1;
-  *(uint32_t *)(a1 + 1060) = 0;
-  *(uint32_t *)(a1 + 1064) = 0;
-  *(uint32_t *)(a1 + 1072) = 0;
-  *(uint32_t *)(a1 + 1076) = 0;
-  *(uint32_t *)(a1 + 1080) = 0;
-  *(uint32_t *)(a1 + 1084) = 0;
-  *(uint8_t *)(a1 + 1088) = 0;
-  *(uint8_t *)(a1 + 1089) = 0;
-  *(uint32_t *)(a1 + 1092) = -1;
-  *(uint32_t *)(a1 + 1096) = 4;
-  *(uint32_t *)(a1 + 1100) = -1;
-  *(uint32_t *)(a1 + 1104) = 0;
-  glf::Mutex::Construct(a1 + 1108, 0);
-  result = (int)(uintptr_t)(glf::Mutex::Construct(a1 + 1112, 0));
-  *(uint32_t *)(a1 + 4) = a1;
-  *(uint32_t *)(a1 + 124) = a1;
-  *(uint32_t *)(a1 + 244) = a1;
-  *(uint32_t *)(a1 + 364) = a1;
-  *(uint32_t *)(a1 + 484) = a1;
-  *(uint32_t *)(a1 + 604) = a1;
-  *(uint32_t *)(a1 + 724) = a1;
-  *(uint32_t *)(a1 + 844) = a1;
-  *(uint32_t *)(a1 + 964) = a1;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanServiceManager();
+  return a1 + 1112;
 }
 
 // ----------------------------------------------------------------------------
@@ -20090,140 +19273,7 @@ int sub_573900(int a1)
 // ----------------------------------------------------------------------------
 void sub_573A50(uint32_t *a1)
 {
-  glwebtools::UrlConnection::Self *v1;
-  char *v2;
-  glf::Mutex::Self *v3;
-  glf::Mutex::Self *i;
-  int v5;
-  int j;
-  int v7;
-  glf::Mutex::Self *v8;
-  glf::Mutex::Self *k;
-  char *v10;
-  glf::Mutex::Self *v11;
-  glf::Mutex::Self *m;
-  int v13;
-  int n;
-  int v15;
-  glf::Mutex::Self *v16;
-  glf::Mutex::Self *ii;
-  glf::Mutex::Self *v18;
-  glf::Mutex::Self *v19;
-  glf::Mutex::Self *v20;
-  glf::Mutex::Self *v21;
-  int v22;
-  int v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  char *v29;
-  char *v30;
-
-  v1 = (glwebtools::UrlConnection::Self *)a1[271];
-  *a1 = (uint32_t)(uintptr_t)(&off_20494B8);
-  if ( v1 != nullptr )
-  {
-    sub_A70AD0(v1);
-    opDelete(v1);
-  }
-  a1[271] = 0;
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 278));
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 277));
-  v29 = (char *)(a1 + 181);
-  v30 = (char *)(a1 + 271);
-  v2 = (char *)(a1 + 271);
-  v24 = a1 + 268;
-  v25 = a1 + 251;
-  v27 = a1 + 242;
-  do
-  {
-    v22 = v2 - v30;
-    v3 = *(glf::Mutex::Self **)((char *)v24  + ((uintptr_t)(v2) - (uintptr_t)(v30 ))+ 4);
-    for ( i = *(glf::Mutex::Self **)((char *)v24  + ((uintptr_t)(v2) - (uintptr_t)(v30))); v3 != i; i = (glf::Mutex::Self *)((char *)i + 20) )
-    {
-      v18 = i;
-      gaia::BaseJSONServiceResponse::Destroy(v18);
-    }
-    if ( *((uint32_t *)v2 - 3) != 0 )
-      opDelete(*((void **)v2 - 3));
-    g4_std::string::Destroy(v2 - 16);
-    g4_std::string::Destroy(v2 - 48);
-    g4_std::string::Destroy(v2 - 68);
-    v5 = *(uint32_t *)((char *)v25 + v22 + 4);
-    for ( j = *(uint32_t *)((char *)v25 + v22); v5 != j; j += 120 )
-    {
-      sub_545FA0(j + 48);
-      g4_std::string::Destroy(j + 44);
-      g4_std::string::Destroy(j + 40);
-      g4_std::string::Destroy(j + 28);
-      g4_std::string::Destroy(j + 24);
-      g4_std::string::Destroy(j + 20);
-      v7 = j + 16;
-      g4_std::string::Destroy(v7);
-    }
-    if ( *((uint32_t *)v2 - 20) != 0 )
-      sub_4EB870(*((uint32_t *)v2 - 20));
-    std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-      (int)(uintptr_t)(v2 - 104),
-      *((void **)v2 - 24));
-    v8 = *(glf::Mutex::Self **)((char *)v27 + v22 + 4);
-    for ( k = *(glf::Mutex::Self **)((char *)v27 + v22); v8 != k; k = (glf::Mutex::Self *)((char *)k + 20) )
-    {
-      v19 = k;
-      gaia::BaseJSONServiceResponse::Destroy(v19);
-    }
-    if ( *((uint32_t *)v2 - 29) != 0 )
-      opDelete(*((void **)v2 - 29));
-    v2 -= 120;
-  }
-  while ( v29 != v2 );
-  v10 = (char *)(a1 + 181);
-  v26 = a1 + 161;
-  v28 = a1 + 152;
-  do
-  {
-    v23 = v10 - v29;
-    v11 = *((glf::Mutex::Self **)v10 - 2);
-    for ( m = *((glf::Mutex::Self **)v10 - 3); v11 != m; m = (glf::Mutex::Self *)((char *)m + 20) )
-    {
-      v20 = m;
-      gaia::BaseJSONServiceResponse::Destroy(v20);
-    }
-    if ( *((uint32_t *)v10 - 3) != 0 )
-      opDelete(*((void **)v10 - 3));
-    g4_std::string::Destroy(v10 - 16);
-    g4_std::string::Destroy(v10 - 48);
-    g4_std::string::Destroy(v10 - 68);
-    v13 = *(uint32_t *)((char *)v26 + v23 + 4);
-    for ( n = *(uint32_t *)((char *)v26 + v23); v13 != n; n += 120 )
-    {
-      sub_545FA0(n + 48);
-      g4_std::string::Destroy(n + 44);
-      g4_std::string::Destroy(n + 40);
-      g4_std::string::Destroy(n + 28);
-      g4_std::string::Destroy(n + 24);
-      g4_std::string::Destroy(n + 20);
-      v15 = n + 16;
-      g4_std::string::Destroy(v15);
-    }
-    if ( *((uint32_t *)v10 - 20) != 0 )
-      sub_4EB870(*((uint32_t *)v10 - 20));
-    std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-      (int)(uintptr_t)(v10 - 104),
-      *((void **)v10 - 24));
-    v16 = *(glf::Mutex::Self **)((char *)v28 + v23 + 4);
-    for ( ii = *(glf::Mutex::Self **)((char *)v28 + v23); v16 != ii; ii = (glf::Mutex::Self *)((char *)ii + 20) )
-    {
-      v21 = ii;
-      gaia::BaseJSONServiceResponse::Destroy(v21);
-    }
-    if ( *((uint32_t *)v10 - 29) != 0 )
-      opDelete(*((void **)v10 - 29));
-    v10 -= 120;
-  }
-  while ( a1 + 1 != (uint32_t *)v10 );
+  reinterpret_cast<ClanServiceManager *>(a1)->ClanServiceManager::~ClanServiceManager();
 }
 
 // ----------------------------------------------------------------------------
@@ -20232,7 +19282,7 @@ void sub_573A50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_573D90(uint32_t *a1)
 {
-  sub_573A50(a1);
+  reinterpret_cast<ClanServiceManager *>(a1)->ClanServiceManager::~ClanServiceManager();
   opDelete(a1);
 }
 
@@ -20378,20 +19428,7 @@ int sub_574790(int a1, uint32_t *a2)
     {
       v10 = *(uint32_t *)(v6 + 4 * v7);
       v24 = v8;
-      v11 = opNew(0x74u);
-      *(uint32_t *)(v11 + 4) = (uint32_t)(uintptr_t)(&unk_213B814);
-      *(uint32_t *)(v11 + 8) = (uint32_t)(uintptr_t)(&unk_213B814);
-      *(uint32_t *)v11 = (uint32_t)(uintptr_t)(&off_2049628);
-      g4_std::string::construct_copy(v11 + 12, v10 + 12);
-      g4_std::string::construct_copy(v11 + 16, v10 + 16);
-      *(uint8_t *)(v11 + 20) = *(uint8_t *)(v10 + 20);
-      g4_std::string::construct_copy(v11 + 24, v10 + 24);
-      g4_std::string::construct_copy(v11 + 28, v10 + 28);
-      *(uint32_t *)(v11 + 32) = *(uint32_t *)(v10 + 32);
-      *(uint32_t *)(v11 + 36) = *(uint32_t *)(v10 + 36);
-      *(uint32_t *)(v11 + 40) = *(uint32_t *)(v10 + 40);
-      sub_59D040(v11 + 44, v10 + 44);
-      g4_std::string::assign_str(v11 + 4, v10 + 4);
+      v11 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x74u)))) OnlinePlayerProfile(*reinterpret_cast<const OnlinePlayerProfile *>(static_cast<uintptr_t>(v10))));
       v8 = v24;
       v29[0] = v11;
       v12 = (int *)v24[5];
@@ -20428,20 +19465,7 @@ int sub_574790(int a1, uint32_t *a2)
     {
       v18 = *(uint32_t *)(v14 + 4 * v15);
       v25 = v16;
-      v19 = opNew(0x74u);
-      *(uint32_t *)(v19 + 4) = (uint32_t)(uintptr_t)(&unk_213B814);
-      *(uint32_t *)(v19 + 8) = (uint32_t)(uintptr_t)(&unk_213B814);
-      *(uint32_t *)v19 = (uint32_t)(uintptr_t)(&off_2049628);
-      g4_std::string::construct_copy(v19 + 12, v18 + 12);
-      g4_std::string::construct_copy(v19 + 16, v18 + 16);
-      *(uint8_t *)(v19 + 20) = *(uint8_t *)(v18 + 20);
-      g4_std::string::construct_copy(v19 + 24, v18 + 24);
-      g4_std::string::construct_copy(v19 + 28, v18 + 28);
-      *(uint32_t *)(v19 + 32) = *(uint32_t *)(v18 + 32);
-      *(uint32_t *)(v19 + 36) = *(uint32_t *)(v18 + 36);
-      *(uint32_t *)(v19 + 40) = *(uint32_t *)(v18 + 40);
-      sub_59D040(v19 + 44, v18 + 44);
-      g4_std::string::assign_str(v19 + 4, v18 + 4);
+      v19 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x74u)))) OnlinePlayerProfile(*reinterpret_cast<const OnlinePlayerProfile *>(static_cast<uintptr_t>(v18))));
       v16 = v25;
       v28 = v19;
       v20 = (int *)v25[8];
@@ -20508,23 +19532,8 @@ void sub_574CC0(void **a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_574D30(uint32_t *a1)
 {
-  uint32_t *result;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20493A0);
-  g4_std::string::Destroy(a1 + 83);
-  sub_A3C1F0(a1 + 64);
-  result = a1 + 61;
-  do
-  {
-    v2 = result - 6;
-    g4_std::Rb_tree_unsigned_int_pair_unsign_a77218::M_erase(
-      (int)(uintptr_t)(result - 6),
-      (void *)*(result - 4));
-    result = v2;
-  }
-  while ( a1 + 1 != v2 );
-  return result;
+  reinterpret_cast<OfflineStoreManager *>(a1)->OfflineStoreManager::~OfflineStoreManager();
+  return a1 + 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -20575,22 +19584,7 @@ int sub_574DA0(int a1)
 // ----------------------------------------------------------------------------
 void sub_574E60(char *a1)
 {
-  void **v1;
-  char *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20493A0);
-  g4_std::string::Destroy(a1 + 332);
-  sub_A3C1F0(a1 + 256);
-  v1 = (void **)(a1 + 244);
-  do
-  {
-    v2 = (char *)(v1 - 6);
-    g4_std::Rb_tree_unsigned_int_pair_unsign_a77218::M_erase(
-      (int)(uintptr_t)(v1 - 6),
-      *(v1 - 4));
-    v1 = (void **)v2;
-  }
-  while ( a1 + 4 != v2 );
+  reinterpret_cast<OfflineStoreManager *>(a1)->OfflineStoreManager::~OfflineStoreManager();
   opDelete(a1);
 }
 
@@ -20600,190 +19594,7 @@ void sub_574E60(char *a1)
 // ----------------------------------------------------------------------------
 void sub_574EE0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  unsigned int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int v9;
-  unsigned int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  unsigned int v15;
-  unsigned int v16;
-  int v17;
-  int v18;
-  void *v19;
-  int v20;
-  void *v21;
-  void **v22;
-  unsigned int v23;
-  void *v24;
-  int v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  unsigned int v30;
-
-  v1 = *(uint32_t *)(a1 + 24);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20494A8);
-  v3 = *(uint32_t *)(a1 + 20);
-  v2 = v3;
-  if ( (unsigned int)(v1 - v3) >> 2 != 0 )
-  {
-    v4 = 0;
-    v30 = 0;
-    while ( 1 )
-    {
-      v5 = *(uint32_t *)(v2 + 4 * v4);
-      if ( v5 != 0 )
-      {
-        v6 = *(uint32_t *)(v5 + 20);
-        v7 = *(uint32_t *)(v5 + 16);
-        v8 = v7;
-        if ( (unsigned int)(v6 - v7) >> 2 != 0 )
-        {
-          v9 = 0;
-          v10 = 0;
-          while ( 1 )
-          {
-            v11 = *(uint32_t *)(v7 + 4 * v9);
-            if ( v11 != 0 )
-            {
-              G4_VCALL<void>(v11, 4);
-              v8 = *(uint32_t *)(v5 + 16);
-              v6 = *(uint32_t *)(v5 + 20);
-            }
-            v9 = ++v10;
-            if ( v10 >= (v6 - v8) >> 2 )
-              break;
-            v7 = v8;
-          }
-        }
-        v12 = *(uint32_t *)(v5 + 32);
-        v13 = *(uint32_t *)(v5 + 28);
-        v14 = v13;
-        if ( (unsigned int)(v12 - v13) >> 2 != 0 )
-        {
-          v15 = 0;
-          v16 = 0;
-          while ( 1 )
-          {
-            v17 = *(uint32_t *)(v13 + 4 * v15);
-            if ( v17 != 0 )
-            {
-              G4_VCALL<void>(v17, 4);
-              v14 = *(uint32_t *)(v5 + 28);
-              v12 = *(uint32_t *)(v5 + 32);
-            }
-            v15 = ++v16;
-            if ( v16 >= (v12 - v14) >> 2 )
-              break;
-            v13 = v14;
-          }
-          v8 = *(uint32_t *)(v5 + 16);
-        }
-        *(uint32_t *)(v5 + 20) = v8;
-        *(uint32_t *)(v5 + 32) = v14;
-        g4_std::string::Destroy(v5 + 40);
-        if ( *(uint32_t *)(v5 + 28) != 0 )
-          opDelete(*(void **)(v5 + 28));
-        if ( *(uint32_t *)(v5 + 16) != 0 )
-          opDelete(*(void **)(v5 + 16));
-        g4_std::string::Destroy(v5 + 12);
-        g4_std::string::Destroy(v5 + 8);
-        g4_std::string::Destroy(v5 + 4);
-        g4_std::string::Destroy(v5);
-        opDelete((void *)v5);
-        v3 = *(uint32_t *)(a1 + 20);
-        v1 = *(uint32_t *)(a1 + 24);
-      }
-      v4 = ++v30;
-      if ( v30 >= (v1 - v3) >> 2 )
-        break;
-      v2 = v3;
-    }
-  }
-  v18 = a1;
-  v19 = *(void **)(a1 + 48);
-  *(uint32_t *)(a1 + 24) = v3;
-  if ( v19 != nullptr )
-  {
-    sub_59D4A0(v19);
-    opDelete(v19);
-    v18 = a1;
-  }
-  glf::Mutex::Destroy((glf::Mutex::Self *)(v18 + 204));
-  g4_std::string::Destroy(a1 + 200);
-  g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    a1 + 176,
-    *(uint32_t **)(a1 + 184));
-  v20 = a1;
-  v21 = *(void **)(a1 + 136);
-  if ( v21 != nullptr )
-  {
-    v22 = *(void ***)(a1 + 156);
-    v23 = *(uint32_t *)(a1 + 172) + 4;
-    if ( v23 > (unsigned int)(uintptr_t)(v22) )
-    {
-      do
-      {
-        v24 = *v22++;
-        opDelete(v24);
-      }
-      while ( v23 > (unsigned int)(uintptr_t)(v22) );
-      v21 = *(void **)(a1 + 136);
-    }
-    opDelete(v21);
-    v20 = a1;
-  }
-  std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-    v20 + 104,
-    *(void **)(v20 + 112));
-  Json::Value::Destroy((Json::Value::Self *)(a1 + 88));
-  g4_std::string::Destroy(a1 + 64);
-  g4_std::string::Destroy(a1 + 60);
-  g4_std::string::Destroy(a1 + 56);
-  v25 = a1;
-  if ( *(uint32_t *)(a1 + 32) != 0 )
-  {
-    opDelete(*(void **)(a1 + 32));
-    v25 = a1;
-  }
-  if ( *(uint32_t *)(v25 + 20) != 0 )
-    opDelete(*(void **)(v25 + 20));
-  v26 = *(uint32_t **)(a1 + 12);
-  if ( v26 != (uint32_t *)(a1 + 12) )
-  {
-    while ( 1 )
-    {
-      v27 = (uint32_t *)*v26;
-      Json::Value::Destroy((Json::Value::Self *)(v26 + 2));
-      opDelete(v26);
-      if ( v27 == (uint32_t *)(a1 + 12) )
-        break;
-      v26 = v27;
-    }
-  }
-  v28 = *(uint32_t **)(a1 + 4);
-  if ( v28 != (uint32_t *)(a1 + 4) )
-  {
-    while ( 1 )
-    {
-      v29 = (uint32_t *)*v28;
-      Json::Value::Destroy((Json::Value::Self *)(v28 + 2));
-      opDelete(v28);
-      if ( v29 == (uint32_t *)(a1 + 4) )
-        break;
-      v28 = v29;
-    }
-  }
+  reinterpret_cast<AvatarCacheManager *>(static_cast<uintptr_t>(a1))->AvatarCacheManager::~AvatarCacheManager();
 }
 
 // ----------------------------------------------------------------------------
@@ -20792,7 +19603,7 @@ void sub_574EE0(int a1)
 // ----------------------------------------------------------------------------
 void sub_5751C0(void *a1)
 {
-  sub_574EE0((int)(uintptr_t)(a1));
+  reinterpret_cast<AvatarCacheManager *>(a1)->AvatarCacheManager::~AvatarCacheManager();
   opDelete(a1);
 }
 
@@ -21772,28 +20583,8 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 int sub_5767C0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049460);
-  sub_A3C1F0(a1 + 140);
-  g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(
-    a1 + 116,
-    *(void **)(a1 + 124));
-  g4_std::Rb_tree_pair_int_vector_RewardIn_8dc0e7::M_erase(
-    a1 + 92,
-    *(void **)(a1 + 100));
-  *(uint32_t *)(a1 + 76) = (uint32_t)(uintptr_t)(&off_2049430);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2049450);
-  g4_std::string::Destroy(a1 + 52);
-  g4_std::string::Destroy(a1 + 48);
-  g4_std::string::Destroy(a1 + 44);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 20);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
-  return ((g4_std::string::Destroy(a1 + 8)), (int)0);
+  reinterpret_cast<SocialClanEvent *>(static_cast<uintptr_t>(a1))->SocialClanEvent::~SocialClanEvent();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -21802,28 +20593,7 @@ int sub_5767C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_5768B0(void **a1)
 {
-  *a1 = &off_2049460;
-  sub_A3C1F0(a1 + 35);
-  g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(
-    (int)(uintptr_t)(a1 + 29),
-    a1[31]);
-  g4_std::Rb_tree_pair_int_vector_RewardIn_8dc0e7::M_erase(
-    (int)(uintptr_t)(a1 + 23),
-    a1[25]);
-  a1[19] = &off_2049430;
-  a1[1] = &off_2049450;
-  g4_std::string::Destroy(a1 + 13);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 11);
-  g4_std::string::Destroy(a1 + 10);
-  g4_std::string::Destroy(a1 + 9);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 6);
-  g4_std::string::Destroy(a1 + 5);
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 3);
-  g4_std::string::Destroy(a1 + 2);
+  reinterpret_cast<SocialClanEvent *>(a1)->SocialClanEvent::~SocialClanEvent();
   opDelete(a1);
 }
 
@@ -21931,11 +20701,7 @@ void sub_5769B0(uint32_t *a1, int a2, uint32_t *a3)
     {
       if ( v8 != nullptr )
       {
-        *(uint32_t *)v8 = (uint32_t)(uintptr_t)(&off_2049440);
-        *((uint32_t *)v8 + 1) = *((uint32_t *)v9 + 1);
-        *((uint32_t *)v8 + 2) = *((uint32_t *)v9 + 2);
-        *((uint32_t *)v8 + 3) = *((uint32_t *)v9 + 3);
-        *((uint32_t *)v8 + 4) = *((uint32_t *)v9 + 4);
+        new (static_cast<void *>(v8)) ClanNodeData(*((int32_t *)v9 + 1), *((int32_t *)v9 + 2), *((int32_t *)v9 + 3), *((int32_t *)v9 + 4));
       }
       v9 += 20;
       v8 += 20;
@@ -21999,11 +20765,7 @@ LABEL_37:
         {
           if ( v24 != nullptr )
           {
-            *v24 = (uint32_t)(uintptr_t)(&off_2049440);
-            v24[1] = *((uint32_t *)v25 + 1);
-            v24[2] = *((uint32_t *)v25 + 2);
-            v24[3] = *((uint32_t *)v25 + 3);
-            v24[4] = *((uint32_t *)v25 + 4);
+            new (static_cast<void *>(v24)) ClanNodeData(*((int32_t *)v25 + 1), *((int32_t *)v25 + 2), *((int32_t *)v25 + 3), *((int32_t *)v25 + 4));
           }
           v25 += 20;
           v24 += 5;
@@ -31211,15 +29973,8 @@ int sub_59D040(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_59D130(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049628);
-  sub_545FA0((int)(uintptr_t)(a1 + 11));
-  g4_std::string::Destroy(a1 + 7);
-  g4_std::string::Destroy(a1 + 6);
-  g4_std::string::Destroy(a1 + 4);
-  g4_std::string::Destroy(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 2);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<OnlinePlayerProfile *>(a1)->OnlinePlayerProfile::~OnlinePlayerProfile();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -31228,15 +29983,7 @@ int sub_59D130(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_59D1B0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049628);
-  sub_545FA0((int)(uintptr_t)(a1 + 44));
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<OnlinePlayerProfile *>(a1)->OnlinePlayerProfile::~OnlinePlayerProfile();
   opDelete(a1);
 }
 
@@ -31273,46 +30020,8 @@ int sub_59D240(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_59D330(int a1)
 {
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049628);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint8_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  g4_std::string::construct_from_cstr(a1 + 68, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
-  g4_std::string::construct_from_cstr(a1 + 72, (char *)&unk_1B15112, (int)(uintptr_t)(&v2) + 1);
-  g4_std::string::construct_from_cstr(a1 + 76, (char *)&unk_1B15112, (int)(uintptr_t)(&v2) + 2);
-  g4_std::string::construct_from_cstr(a1 + 80, "Fadecut", (int)(uintptr_t)(&v2) + 3);
-  g4_std::string::construct_from_cstr(a1 + 84, "Torso_nude", (int)(uintptr_t)(&v3));
-  g4_std::string::construct_from_cstr(a1 + 88, "Legs_boxer", (int)(uintptr_t)(&v3) + 1);
-  g4_std::string::construct_from_cstr(a1 + 92, (char *)&unk_1B15112, (int)(uintptr_t)(&v3) + 2);
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = -1;
-  *(uint32_t *)(a1 + 104) = -1;
-  *(uint32_t *)(a1 + 108) = -1;
-  return (int)(uintptr_t)(g4_std::string::construct_from_cstr(a1 + 112, (char *)&unk_1B15112, (int)(uintptr_t)(&v3) + 3));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) OnlinePlayerProfile();
+  return a1 + 112;
 }
 
 // ----------------------------------------------------------------------------
@@ -31398,15 +30107,7 @@ int sub_59D4A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_59D5A0(int a1)
 {
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2049628);
-  sub_545FA0(a1 + 52);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 20);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
+  reinterpret_cast<OnlinePlayerProfile *>(static_cast<uintptr_t>(a1) + 8)->OnlinePlayerProfile::~OnlinePlayerProfile();
   g4_std::string::Destroy(a1 + 4);
   return ((g4_std::string::Destroy(a1)), (int)0);
 }
@@ -32591,15 +31292,7 @@ LABEL_11:
     v9 = *v2;
     if ( *v2 != nullptr )
     {
-      v9[2] = &off_2049628;
-      sub_545FA0((int)(uintptr_t)(v9 + 13));
-      g4_std::string::Destroy(v9 + 9);
-      g4_std::string::Destroy(v9 + 8);
-      g4_std::string::Destroy(v9 + 6);
-      g4_std::string::Destroy(v9 + 5);
-      v9[2] = &off_2048980;
-      g4_std::string::Destroy(v9 + 4);
-      g4_std::string::Destroy(v9 + 3);
+      reinterpret_cast<OnlinePlayerProfile *>(v9 + 2)->OnlinePlayerProfile::~OnlinePlayerProfile();
       g4_std::string::Destroy(v9 + 1);
       g4_std::string::Destroy(v9);
       opDelete(v9);
@@ -34310,7 +33003,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                                         a1,
                                         (uint32_t *)(*(void **)(v4 + 12)));
                                       v5 = *(uint32_t *)(v4 + 8);
-                                      *(uint32_t *)(v4 + 20) = (uint32_t)(uintptr_t)(&off_2049440);
+                                      reinterpret_cast<ClanNodeData *>(static_cast<uintptr_t>(v4) + 20)->ClanNodeData::~ClanNodeData();
                                       opDelete((void *)v4);
                                       if ( v5 == 0 )
                                         break;
@@ -34318,7 +33011,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                                     }
                                   }
                                   v6 = (uint32_t *)v14[2];
-                                  v14[5] = (uint32_t)(uintptr_t)(&off_2049440);
+                                  reinterpret_cast<ClanNodeData *>(v14 + 5)->ClanNodeData::~ClanNodeData();
                                   opDelete(v14);
                                   if ( v6 == nullptr )
                                     break;
@@ -34326,7 +33019,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                                 }
                               }
                               v7 = (uint32_t *)v15[2];
-                              v15[5] = (uint32_t)(uintptr_t)(&off_2049440);
+                              reinterpret_cast<ClanNodeData *>(v15 + 5)->ClanNodeData::~ClanNodeData();
                               opDelete(v15);
                               if ( v7 == nullptr )
                                 break;
@@ -34334,7 +33027,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                             }
                           }
                           v8 = (uint32_t *)v20[2];
-                          v20[5] = (uint32_t)(uintptr_t)(&off_2049440);
+                          reinterpret_cast<ClanNodeData *>(v20 + 5)->ClanNodeData::~ClanNodeData();
                           opDelete(v20);
                           if ( v8 == nullptr )
                             break;
@@ -34342,7 +33035,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                         }
                       }
                       v9 = (uint32_t *)v19[2];
-                      v19[5] = (uint32_t)(uintptr_t)(&off_2049440);
+                      reinterpret_cast<ClanNodeData *>(v19 + 5)->ClanNodeData::~ClanNodeData();
                       opDelete(v19);
                       if ( v9 == nullptr )
                         break;
@@ -34350,7 +33043,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                     }
                   }
                   v10 = (uint32_t *)v18[2];
-                  v18[5] = (uint32_t)(uintptr_t)(&off_2049440);
+                  reinterpret_cast<ClanNodeData *>(v18 + 5)->ClanNodeData::~ClanNodeData();
                   opDelete(v18);
                   if ( v10 == nullptr )
                     break;
@@ -34358,7 +33051,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
                 }
               }
               v11 = (uint32_t *)v17[2];
-              v17[5] = (uint32_t)(uintptr_t)(&off_2049440);
+              reinterpret_cast<ClanNodeData *>(v17 + 5)->ClanNodeData::~ClanNodeData();
               opDelete(v17);
               if ( v11 == nullptr )
                 break;
@@ -34366,7 +33059,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
             }
           }
           v12 = (uint32_t *)v16[2];
-          v16[5] = (uint32_t)(uintptr_t)(&off_2049440);
+          reinterpret_cast<ClanNodeData *>(v16 + 5)->ClanNodeData::~ClanNodeData();
           opDelete(v16);
           if ( v12 == nullptr )
             break;
@@ -34374,7 +33067,7 @@ void g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(int a1, uint32_t *
         }
       }
       v13 = (uint32_t *)a2[2];
-      a2[5] = (uint32_t)(uintptr_t)(&off_2049440);
+      reinterpret_cast<ClanNodeData *>(a2 + 5)->ClanNodeData::~ClanNodeData();
       opDelete(a2);
       if ( v13 == nullptr )
         break;
@@ -34427,11 +33120,7 @@ int g4_std::vector_RewardInfo_a74e14::Construct(std::vector<RewardInfo> *self, c
     {
       if ( v10 != nullptr )
       {
-        *v10 = (uint32_t)(uintptr_t)(&off_2049440);
-        v10[1] = v9[1];
-        v10[2] = v9[2];
-        v10[3] = v9[3];
-        v10[4] = v9[4];
+        new (static_cast<void *>(v10)) ClanNodeData(static_cast<int32_t>(v9[1]), static_cast<int32_t>(v9[2]), static_cast<int32_t>(v9[3]), static_cast<int32_t>(v9[4]));
       }
       v9 += 5;
       v10 += 5;

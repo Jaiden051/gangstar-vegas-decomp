@@ -3,6 +3,7 @@
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
@@ -11746,51 +11747,8 @@ void nullsub_116()
 // ----------------------------------------------------------------------------
 int sub_66E710(uint32_t *a1)
 {
-  int v1;
-  glitch::video::CMaterial::Self *v2;
-  bool v3;
-  glitch::video::CMaterial::Self *v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204DEF8);
-  v1 = a1[1];
-  a1[1] = 0;
-  v6 = v1;
-  sub_5ED480(&v6);
-  v2 = (glitch::video::CMaterial::Self *)a1[2];
-  a1[2] = 0;
-  if ( v2 != nullptr )
-  {
-    v3 = *(uint32_t *)v2 == 2;
-    _mm_mfence();
-    if ( v3 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v2);
-    if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v2);
-      gll_operator_delete_arr((int)(uintptr_t)(v2));
-    }
-    v4 = (glitch::video::CMaterial::Self *)a1[2];
-    if ( v4 != nullptr )
-    {
-      v3 = *(uint32_t *)v4 == 2;
-      _mm_mfence();
-      if ( v3 )
-        glitch::video::CMaterial::removeFromRootSceneNode(v4);
-      if ( __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-      {
-        glitch::video::CMaterial::Destroy(v4);
-        gll_operator_delete_arr((int)(uintptr_t)(v4));
-      }
-    }
-  }
-  return sub_5ED480(a1 + 1);
+  reinterpret_cast<VirtualTexture *>(a1)->VirtualTexture::~VirtualTexture();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -11980,51 +11938,7 @@ LABEL_25:
 // ----------------------------------------------------------------------------
 void sub_66EE10(int *a1)
 {
-  int v1;
-  glitch::video::CMaterial::Self *v2;
-  bool v3;
-  glitch::video::CMaterial::Self *v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-
-  *a1 = (int)(uintptr_t)(&off_204DEF8);
-  v1 = a1[1];
-  a1[1] = 0;
-  v5 = v1;
-  sub_5ED480(&v5);
-  v2 = (glitch::video::CMaterial::Self *)a1[2];
-  a1[2] = 0;
-  if ( v2 != nullptr )
-  {
-    v3 = *(uint32_t *)v2 == 2;
-    _mm_mfence();
-    if ( v3 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v2);
-    if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v2);
-      gll_operator_delete_arr((int)(uintptr_t)(v2));
-    }
-    v4 = (glitch::video::CMaterial::Self *)a1[2];
-    if ( v4 != nullptr )
-    {
-      v3 = *(uint32_t *)v4 == 2;
-      _mm_mfence();
-      if ( v3 )
-        glitch::video::CMaterial::removeFromRootSceneNode(v4);
-      if ( __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-      {
-        glitch::video::CMaterial::Destroy(v4);
-        gll_operator_delete_arr((int)(uintptr_t)(v4));
-      }
-    }
-  }
-  sub_5ED480(a1 + 1);
+  reinterpret_cast<VirtualTexture *>(a1)->VirtualTexture::~VirtualTexture();
   opDelete(a1);
 }
 

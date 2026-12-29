@@ -1,9 +1,11 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "Game/CoreStates/StateMachine.h"
 #include "Game/Online/LargeCoreManagers.h"
+#include "Game/Online/OnlineClanAndVip.h"
 #include "Game/Online/OnlineManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 
 #include <new>
 extern "C" void g4r_4f5af0(void);
@@ -37334,7 +37336,7 @@ void sub_541800()
 // ----------------------------------------------------------------------------
 uint32_t * sub_541810(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<glitch::IUserData *>(a1)->glitch::IUserData::~IUserData();
   return a1;
 }
 
@@ -37644,9 +37646,8 @@ int sub_541B80(int a1)
 // ----------------------------------------------------------------------------
 int sub_541BA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 2);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<OnlineProfileBase *>(a1)->OnlineProfileBase::~OnlineProfileBase();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -37760,7 +37761,7 @@ void sub_541D00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_541D30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2048990);
+  reinterpret_cast<glitch::IUserData *>(a1)->glitch::IUserData::~IUserData();
   opDelete(a1);
 }
 
@@ -38453,9 +38454,7 @@ void sub_542B00(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_542B40(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048980);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<OnlineProfileBase *>(a1)->OnlineProfileBase::~OnlineProfileBase();
   opDelete(a1);
 }
 

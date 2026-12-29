@@ -7,6 +7,7 @@
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/XmlMap.h"
 #include "Game/Online/SystemSingletons.h"
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 
 #include <new>
 extern "C" void g4r_a6dca0(void);
@@ -5084,26 +5085,7 @@ void nullsub_420()
 // ----------------------------------------------------------------------------
 void sub_A23AF0(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  int i;
-  void *v4;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067C28);
-  v1 = (uint32_t *)a1[1];
-  v2 = ((int32_t)(a1[2] - (int)(uintptr_t)(v1))) >> 2;
-  if ( v2 != 0 )
-  {
-    for ( i = 0; i != v2; ++i )
-    {
-      v4 = (void *)v1[i];
-      opDelete(v4);
-      v1 = (uint32_t *)a1[1];
-    }
-  }
-  a1[2] = (uint32_t)(uintptr_t)(v1);
-  if ( v1 != nullptr )
-    opDelete(v1);
+  reinterpret_cast<TimeBasedListenerList *>(a1)->TimeBasedListenerList::~TimeBasedListenerList();
 }
 
 // ----------------------------------------------------------------------------
@@ -19396,26 +19378,7 @@ LABEL_24:
 // ----------------------------------------------------------------------------
 void sub_A399B0(uint32_t *a1)
 {
-  uint32_t *v1;
-  int v2;
-  int i;
-  void *v4;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067C28);
-  v1 = (uint32_t *)a1[1];
-  v2 = ((int32_t)(a1[2] - (int)(uintptr_t)(v1))) >> 2;
-  if ( v2 != 0 )
-  {
-    for ( i = 0; i != v2; ++i )
-    {
-      v4 = (void *)v1[i];
-      opDelete(v4);
-      v1 = (uint32_t *)a1[1];
-    }
-  }
-  a1[2] = (uint32_t)(uintptr_t)(v1);
-  if ( v1 != nullptr )
-    opDelete(v1);
+  reinterpret_cast<TimeBasedListenerList *>(a1)->TimeBasedListenerList::~TimeBasedListenerList();
   opDelete(a1);
 }
 
@@ -25054,10 +25017,7 @@ int sub_A43C90(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_A43D30(uint32_t *a1)
 {
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2067C28);
-  a1[2] = 0;
-  a1[3] = 0;
+  new (static_cast<void *>(a1)) TimeBasedListenerList();
   return a1;
 }
 

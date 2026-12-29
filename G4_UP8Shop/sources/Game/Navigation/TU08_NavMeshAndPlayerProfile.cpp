@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Navigation/NavMeshManager.h"
 #include "Game/Navigation/NavMeshAndPathFinding.h"
+#include "Game/Online/OnlineClanAndVip.h"
 #include "Game/Persistence/Persistence.h"
 #include "Game/Persistence/Preferences.h"
 #include "Game/Persistence/SaveGame.h"
@@ -22854,90 +22855,7 @@ int sub_70AF90(int a1)
 // ----------------------------------------------------------------------------
 int sub_70AFE0(int a1, int a2)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049420);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 8);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 12);
-  *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 16);
-  *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 20);
-  *(uint32_t *)(a1 + 24) = *(uint32_t *)(a2 + 24);
-  *(uint32_t *)(a1 + 28) = *(uint32_t *)(a2 + 28);
-  *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 32);
-  *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 36);
-  *(uint32_t *)(a1 + 40) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 44);
-  *(uint32_t *)(a1 + 48) = *(uint32_t *)(a2 + 48);
-  *(uint32_t *)(a1 + 52) = *(uint32_t *)(a2 + 52);
-  *(uint32_t *)(a1 + 56) = *(uint32_t *)(a2 + 56);
-  *(uint32_t *)(a1 + 60) = *(uint32_t *)(a2 + 60);
-  *(uint32_t *)(a1 + 64) = *(uint32_t *)(a2 + 64);
-  *(uint32_t *)(a1 + 68) = *(uint32_t *)(a2 + 68);
-  *(uint32_t *)(a1 + 72) = *(uint32_t *)(a2 + 72);
-  *(uint32_t *)(a1 + 76) = *(uint32_t *)(a2 + 76);
-  *(uint32_t *)(a1 + 80) = *(uint32_t *)(a2 + 80);
-  *(uint32_t *)(a1 + 84) = *(uint32_t *)(a2 + 84);
-  *(uint32_t *)(a1 + 88) = *(uint32_t *)(a2 + 88);
-  *(uint32_t *)(a1 + 92) = *(uint32_t *)(a2 + 92);
-  *(uint32_t *)(a1 + 96) = *(uint32_t *)(a2 + 96);
-  *(uint32_t *)(a1 + 100) = *(uint32_t *)(a2 + 100);
-  *(uint32_t *)(a1 + 104) = *(uint32_t *)(a2 + 104);
-  *(uint32_t *)(a1 + 108) = *(uint32_t *)(a2 + 108);
-  *(uint32_t *)(a1 + 112) = *(uint32_t *)(a2 + 112);
-  *(uint32_t *)(a1 + 116) = *(uint32_t *)(a2 + 116);
-  *(uint32_t *)(a1 + 120) = *(uint32_t *)(a2 + 120);
-  *(uint32_t *)(a1 + 124) = *(uint32_t *)(a2 + 124);
-  *(uint32_t *)(a1 + 128) = *(uint32_t *)(a2 + 128);
-  *(uint32_t *)(a1 + 132) = *(uint32_t *)(a2 + 132);
-  *(uint32_t *)(a1 + 136) = *(uint32_t *)(a2 + 136);
-  *(uint32_t *)(a1 + 140) = *(uint32_t *)(a2 + 140);
-  *(uint32_t *)(a1 + 144) = *(uint32_t *)(a2 + 144);
-  *(uint32_t *)(a1 + 148) = *(uint32_t *)(a2 + 148);
-  *(uint32_t *)(a1 + 152) = *(uint32_t *)(a2 + 152);
-  *(uint32_t *)(a1 + 156) = *(uint32_t *)(a2 + 156);
-  *(uint32_t *)(a1 + 160) = *(uint32_t *)(a2 + 160);
-  *(uint32_t *)(a1 + 164) = *(uint32_t *)(a2 + 164);
-  *(uint32_t *)(a1 + 168) = *(uint32_t *)(a2 + 168);
-  *(uint32_t *)(a1 + 172) = *(uint32_t *)(a2 + 172);
-  *(uint32_t *)(a1 + 176) = *(uint32_t *)(a2 + 176);
-  *(uint32_t *)(a1 + 180) = *(uint32_t *)(a2 + 180);
-  *(uint32_t *)(a1 + 184) = *(uint32_t *)(a2 + 184);
-  *(uint32_t *)(a1 + 188) = *(uint32_t *)(a2 + 188);
-  *(uint32_t *)(a1 + 192) = *(uint32_t *)(a2 + 192);
-  *(uint32_t *)(a1 + 196) = *(uint32_t *)(a2 + 196);
-  *(uint32_t *)(a1 + 200) = *(uint32_t *)(a2 + 200);
-  *(uint32_t *)(a1 + 204) = *(uint32_t *)(a2 + 204);
-  *(uint32_t *)(a1 + 208) = *(uint32_t *)(a2 + 208);
-  *(uint32_t *)(a1 + 212) = *(uint32_t *)(a2 + 212);
-  *(uint32_t *)(a1 + 216) = *(uint32_t *)(a2 + 216);
-  *(uint32_t *)(a1 + 220) = *(uint32_t *)(a2 + 220);
-  *(uint32_t *)(a1 + 224) = *(uint32_t *)(a2 + 224);
-  *(uint32_t *)(a1 + 228) = *(uint32_t *)(a2 + 228);
-  *(uint32_t *)(a1 + 232) = *(uint32_t *)(a2 + 232);
-  *(uint32_t *)(a1 + 236) = *(uint32_t *)(a2 + 236);
-  *(uint32_t *)(a1 + 240) = *(uint32_t *)(a2 + 240);
-  *(uint32_t *)(a1 + 244) = *(uint32_t *)(a2 + 244);
-  *(uint32_t *)(a1 + 248) = *(uint32_t *)(a2 + 248);
-  *(uint32_t *)(a1 + 252) = *(uint32_t *)(a2 + 252);
-  *(uint32_t *)(a1 + 256) = *(uint32_t *)(a2 + 256);
-  *(uint32_t *)(a1 + 260) = *(uint32_t *)(a2 + 260);
-  *(uint32_t *)(a1 + 264) = *(uint32_t *)(a2 + 264);
-  *(uint32_t *)(a1 + 268) = *(uint32_t *)(a2 + 268);
-  *(uint32_t *)(a1 + 272) = *(uint32_t *)(a2 + 272);
-  *(uint32_t *)(a1 + 276) = *(uint32_t *)(a2 + 276);
-  *(uint32_t *)(a1 + 280) = *(uint32_t *)(a2 + 280);
-  *(uint32_t *)(a1 + 284) = *(uint32_t *)(a2 + 284);
-  *(uint32_t *)(a1 + 288) = *(uint32_t *)(a2 + 288);
-  *(uint32_t *)(a1 + 292) = *(uint32_t *)(a2 + 292);
-  *(uint32_t *)(a1 + 296) = *(uint32_t *)(a2 + 296);
-  *(uint32_t *)(a1 + 300) = *(uint32_t *)(a2 + 300);
-  *(uint32_t *)(a1 + 304) = *(uint32_t *)(a2 + 304);
-  *(uint32_t *)(a1 + 308) = *(uint32_t *)(a2 + 308);
-  *(uint32_t *)(a1 + 312) = *(uint32_t *)(a2 + 312);
-  *(uint32_t *)(a1 + 316) = *(uint32_t *)(a2 + 316);
-  *(uint32_t *)(a1 + 320) = *(uint32_t *)(a2 + 320);
-  *(uint8_t *)(a1 + 324) = *(uint8_t *)(a2 + 324);
-  *(uint32_t *)(a1 + 328) = *(uint32_t *)(a2 + 328);
-  *(uint32_t *)(a1 + 332) = *(uint32_t *)(a2 + 332);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ClanDataEntry(*reinterpret_cast<const ClanDataEntry *>(static_cast<uintptr_t>(a2)));
   return a1;
 }
 
