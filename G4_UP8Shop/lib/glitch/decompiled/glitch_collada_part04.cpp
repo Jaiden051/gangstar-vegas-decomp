@@ -5,6 +5,7 @@ extern "C" void g4r_daaab0(void);
 extern "C" void g4r_daab30(void);
 extern "C" void g4r_daaba0(void);
 extern "C" void g4r_dab450(void);
+extern "C" void g4r_dabbc0(void);
 extern "C" void g4r_d7ea40(void);
 extern "C" void g4r_d7f750(void);
 extern "C" void g4r_d7f990(void);
@@ -386,7 +387,7 @@ namespace CColladaDatabase {
   uint32_t * constructGNPSEmitter(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3, int a4, int a5, int *a6);
   int * constructGNPSEmitter(int *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4, uint32_t **a5);
   uint32_t * constructForce(uint32_t *a1, int a2, int a3);
-  uint32_t * constructForce(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3);
+  uint32_t * constructForce(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4);
   uint32_t * constructForce_eadab190(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3);
   uint32_t * constructForce(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3);
   volatile int32_t ** constructAnimationPackage(volatile int32_t **self, char *a2, char *a3);
@@ -420,7 +421,7 @@ namespace COnDemandReader {
 namespace CResFileManager {
   struct glitch::collada::CResFileManager::Self * CResFileManager(glitch::collada::CResFileManager::Self *self, glitch::IDevice::Self *a2);
   glitch::collada::CResFileManager::Self * getReadFile(glitch::collada::CResFileManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, boost::intrusive_ptr<glitch::io::IReadFile> *a3);
-  int checkVersion(glitch::collada::CResFileManager::Self *self);
+  int checkVersion(glitch::collada::CResFileManager::Self *self, const char *a2);
   glitch::collada::CResFileManager::Self * get(glitch::collada::CResFileManager::Self *self, const char *a2, const char *a3);
   int unload(glitch::collada::CResFileManager::Self *self, const char *a2, char a3);
   int unload(glitch::collada::CResFileManager::Self *a1, int a2, char a3);
@@ -9201,8 +9202,10 @@ uint32_t *glitch::collada::CColladaDatabase::constructForce(uint32_t *a1, int a2
 uint32_t *glitch::collada::CColladaDatabase::constructForce(
         uint32_t *a1,
         glitch::collada::CColladaDatabase::Self *a2,
-        int a3)
+        int a3,
+        int a4)
 {
+  (void)a4;
   int Force;
 
   Force = glitch::collada::CColladaDatabase::getForce(a2, a3);
@@ -9821,22 +9824,9 @@ int glitch::collada::CResFileManager::checkVersion()
 // Symbol:    _ZN6glitch7collada15CResFileManager12checkVersionEPKc
 // Demangled: glitch::collada::CResFileManager::checkVersion(char const*)
 // ============================================================================
-int glitch::collada::CResFileManager::checkVersion(glitch::collada::CResFileManager::Self *self)
+int glitch::collada::CResFileManager::checkVersion(glitch::collada::CResFileManager::Self *self, const char *a2)
 {
-  int v1;
-  typedef volatile int32_t *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-
-  (*(void (**)(volatile int32_t **, int, int))(**(uint32_t **)(*((uint32_t *)self + 8) + 32) + 12))(&v3, (int)(uintptr_t)(*(uint32_t **)(*((uint32_t *)self + 8) + 32)), (int)(uintptr_t)(a2));
-  v1 = glitch::collada::CResFileManager::checkVersion();
-  if ( v3 != nullptr )
-    sub_5459C0(v3);
-  return v1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_dabbc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 

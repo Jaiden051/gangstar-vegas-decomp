@@ -48,7 +48,7 @@
 // [0x18a6f50] (24 bytes) StructArrayImplementation::Object::getClass(void)const
 // int StructArrayImplementation::Object::getClass(StructArrayImplementation::Object *this);
 // [0x18a6f70] (98 bytes) StructArrayImplementation::Object::hasMember(char const*)const
-// int StructArrayImplementation::Object::hasMember(StructArrayImplementation::Object *this);
+// int StructArrayImplementation::Object::hasMember(StructArrayImplementation::Object *this, const char *a2);
 // [0x18a6fe0] (55 bytes) StructArrayImplementation::Object::isSet(_hkDataObject_MemberHandle const*)
 // int StructArrayImplementation::Object::isSet(int a1, uint32_t *a2);
 // [0x18a7020] (20 bytes) StructArrayImplementation::Object::getHandle(void)const

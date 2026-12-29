@@ -7,6 +7,7 @@ extern "C" void g4r_1550d20(void);
 extern "C" void g4r_1550dd0(void);
 extern "C" void g4r_1550ed0(void);
 extern "C" void g4r_1550fc0(void);
+extern "C" void g4r_1555480(void);
 extern "C" void g4r_1557c20(void);
 extern "C" void g4r_15594f0(void);
 extern "C" void g4r_1561e30(void);
@@ -7221,23 +7222,9 @@ int hkFreeListMemorySystem::garbageCollectShared(hkFreeListMemorySystem::Self *s
 // Function: hkFreeListMemorySystem::setHeapSoftLimit  (binary VA: 0x1555480)
 // Original: hkFreeListMemorySystem::setHeapSoftLimit
 // ----------------------------------------------------------------------------
-hkFreeListMemorySystem::Self * hkFreeListMemorySystem::setHeapSoftLimit(hkFreeListMemorySystem::Self *self, int a2)
+hkFreeListMemorySystem::Self * hkFreeListMemorySystem::setHeapSoftLimit(hkFreeListMemorySystem::Self *self, int a2, int a3)
 {
-  hkFreeListMemorySystem::Self *result;
-  int v3;
-
-  result = self;
-  v3 = *(uint32_t *)(a2 + 16);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(hkFreeListMemorySystem::Self *, int, int))(*(uint32_t *)v3 + 16))(self, (int)(uintptr_t)((uint32_t *)v3), (int)(uintptr_t)(a3));
-    return self;
-  }
-  else
-  {
-    *(uint32_t *)self = 0;
-  }
-  return result;
+  return (hkFreeListMemorySystem::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1555480)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

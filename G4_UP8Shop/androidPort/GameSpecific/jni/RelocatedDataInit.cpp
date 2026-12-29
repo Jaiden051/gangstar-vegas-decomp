@@ -2875,7 +2875,7 @@ extern "C" {
   void g4_relfn_12089(void) __asm__("_ZN22hkFreeListMemorySystem15printStatisticsEPNS_4SelfExP15pthread_mutex_tiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii");
   void g4_relfn_1209(void) __asm__("_Z10sub_67AE60Pji");
   void g4_relfn_12090(void) __asm__("_ZN22hkFreeListMemorySystem16getHeapSoftLimitEPNS_4SelfE");
-  void g4_relfn_12091(void) __asm__("_ZN22hkFreeListMemorySystem16setHeapSoftLimitEPNS_4SelfEi");
+  void g4_relfn_12091(void) __asm__("_ZN22hkFreeListMemorySystem16setHeapSoftLimitEPNS_4SelfEii");
   void g4_relfn_12092(void) __asm__("_ZN22hkFreeListMemorySystem17Destroy_ea15562e0EPNS_4SelfE");
   void g4_relfn_12093(void) __asm__("_ZN22hkFreeListMemorySystem17getMemorySnapshotEPNS_4SelfEPN16hkMemorySnapshot4SelfES4_");
   void g4_relfn_12094(void) __asm__("_ZN22hkFreeListMemorySystem17heapCanAllocTotalEPNS_4SelfEi");
@@ -2971,7 +2971,7 @@ extern "C" {
   void g4_relfn_12175(void) __asm__("_ZN22hkpCollisionDispatcher17Destroy_ea16c35b0EPNS_4SelfE");
   void g4_relfn_12176(void) __asm__("_ZN22hkpCollisionDispatcher7DestroyEPNS_4SelfE");
   void g4_relfn_12177(void) __asm__("_ZN22hkpCollisionFilterList17Destroy_ea16f4340EPNS_4SelfE");
-  void g4_relfn_12178(void) __asm__("_ZN22hkpCollisionFilterList18isCollisionEnabledEPNS_4SelfEPKN13hkpCollidable4SelfES5_");
+  void g4_relfn_12178(void) __asm__("_ZN22hkpCollisionFilterList18isCollisionEnabledEPNS_4SelfEPKN13hkpCollidable4SelfES5_S5_");
   void g4_relfn_12179(void) __asm__("_ZN22hkpCollisionFilterList4initEPNS_4SelfEPN8hkpWorld4SelfE");
   void g4_relfn_1218(void) __asm__("_Z10sub_67D5C0i");
   void g4_relfn_12180(void) __asm__("_ZN22hkpCollisionFilterList7DestroyEPNS_4SelfE");
@@ -3567,7 +3567,7 @@ extern "C" {
   void g4_relfn_12708(void) __asm__("_ZN25StructArrayImplementation6Object8getClassEPNS0_4SelfE");
   void g4_relfn_12709(void) __asm__("_ZN25StructArrayImplementation6Object9getHandleEPNS0_4SelfEi");
   void g4_relfn_1271(void) __asm__("_Z10sub_681FB0ifi");
-  void g4_relfn_12710(void) __asm__("_ZN25StructArrayImplementation6Object9hasMemberEPNS0_4SelfE");
+  void g4_relfn_12710(void) __asm__("_ZN25StructArrayImplementation6Object9hasMemberEPNS0_4SelfEPKc");
   void g4_relfn_12711(void) __asm__("_ZN25StructArrayImplementation7DestroyEPNS_4SelfE");
   void g4_relfn_12712(void) __asm__("_ZN25StructArrayImplementation7getSizeEPNS_4SelfE");
   void g4_relfn_12713(void) __asm__("_ZN25StructArrayImplementation7getTypeEPNS_4SelfE");
@@ -4419,7 +4419,7 @@ extern "C" {
   void g4_relfn_13469(void) __asm__("_ZN32hkpMapPointsToSubShapeContactMgr19addContactPointImplEiPjS0_iiii");
   void g4_relfn_1347(void) __asm__("_Z10sub_6835C0i");
   void g4_relfn_13470(void) __asm__("_ZN32hkpMapPointsToSubShapeContactMgr22removeContactPointImplEPNS_4SelfEtPN18hkpConstraintOwner4SelfE");
-  void g4_relfn_13471(void) __asm__("_ZN32hkpMapPointsToSubShapeContactMgr24reserveContactPointsImplEPNS_4SelfEi");
+  void g4_relfn_13471(void) __asm__("_ZN32hkpMapPointsToSubShapeContactMgr24reserveContactPointsImplEPNS_4SelfEii");
   void g4_relfn_13472(void) __asm__("_ZN32hkpMapPointsToSubShapeContactMgr7DestroyEPNS_4SelfE");
   void g4_relfn_13473(void) __asm__("_ZN32hkpMapPointsToSubShapeContactMgr7cleanupEPNS_4SelfE");
   void g4_relfn_13474(void) __asm__("_ZN32hkpSerializedDisplayRbTransforms17Destroy_ea1831330EPNS_4SelfE");
@@ -21615,7 +21615,7 @@ void g4_havok_hkpSimpleShapePhantom_setTransformAndLinearCast(void);
   void g4_relfn_20843(void) __asm__("_ZN6glitch2io11CAttributes21setAttribute_eaeedfd0EPNS1_4SelfEPcPf");
   void g4_relfn_20844(void) __asm__("_ZN6glitch2io11CAttributes21setAttribute_eaeee350EPNS1_4SelfEPcPf");
   void g4_relfn_20845(void) __asm__("_ZN6glitch2io11CAttributes21setAttribute_eaeee5a0EPNS1_4SelfEPcPf");
-  void g4_relfn_20846(void) __asm__("_ZN6glitch2io14CGlfFileSystem19createXMLReaderUTF8EPPViPKc");
+  void g4_relfn_20846(void) __asm__("_ZN6glitch2io14CGlfFileSystem19createXMLReaderUTF8EPPViPKcS6_");
   void g4_relfn_20847(void) __asm__("_ZN6glitch2io10IAttribute9setStringEv");
   void g4_relfn_20848(void) __asm__("_ZN6glitch2io10IAttribute17setColor_eaef8640Ev");
   void g4_relfn_20849(void) __asm__("_ZN6glitch2io10IAttribute18setLine2d_eaef8740Ev");

@@ -15418,7 +15418,7 @@ namespace StringManager {
 namespace StructArrayImplementation {
   namespace Object {
     int getClass(StructArrayImplementation::Object::Self *self);
-    int hasMember(StructArrayImplementation::Object::Self *self);
+    int hasMember(StructArrayImplementation::Object::Self *self, const char *a2);
     int isSet(int a1, uint32_t *a2);
     StructArrayImplementation::Object::Self * getHandle(StructArrayImplementation::Object::Self *self, int a2);
     int getMemberIterator();
@@ -28666,7 +28666,7 @@ namespace glitch {
       int addPakFileArchive(glitch::io::CGlfFileSystem::Self *self, const char *a2, bool a3, bool a4);
       glitch::io::CGlfFileSystem::Self * createXMLReader(glitch::io::CGlfFileSystem::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, boost::intrusive_ptr<glitch::io::IReadFile> *a3);
       glitch::io::CGlfFileSystem::Self * createXMLReaderUTF8(glitch::io::CGlfFileSystem::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, boost::intrusive_ptr<glitch::io::IReadFile> *a3);
-      volatile int32_t ** createXMLReaderUTF8(volatile int32_t **self, const char *a2);
+      volatile int32_t ** createXMLReaderUTF8(volatile int32_t **self, const char *a2, const char *a3);
     } // namespace CGlfFileSystem
     namespace CGlfReadFile {
       extern uintptr_t PoolMutex;
@@ -30943,7 +30943,7 @@ namespace glitch {
       int createRenderTarget(int a1, int a2, int a3, int a4, int a5);
       int createMultipleRenderTarget(int a1, int a2, int a3);
       int loadMaterialTechniqueMaps(glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess::Self **self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2);
-      int loadMaterialTechniqueMaps(glitch::video::IVideoDriver::Self *self);
+      int loadMaterialTechniqueMaps(glitch::video::IVideoDriver::Self *self, const char *a2);
       int unloadMaterialTechniqueMaps(glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess::Self **self);
       int instantiateIrradianceManager(glitch::IDevice::Self **self);
       int updateIrradianceCache(glitch::video::IVideoDriver::Self *a1, int a2);
@@ -35414,7 +35414,7 @@ namespace hkFreeListArray_hkcdPlanarSolid_ArraySlo_c5e0b7 {
 } // namespace hkFreeListArray_hkcdPlanarSolid_ArraySlo_c5e0b7
 namespace hkFreeListMemorySystem {
   int garbageCollectShared(hkFreeListMemorySystem::Self *self);
-  hkFreeListMemorySystem::Self * setHeapSoftLimit(hkFreeListMemorySystem::Self *self, int a2);
+  hkFreeListMemorySystem::Self * setHeapSoftLimit(hkFreeListMemorySystem::Self *self, int a2, int a3);
   int getHeapSoftLimit(hkFreeListMemorySystem::Self *self);
   int heapCanAllocTotal(hkFreeListMemorySystem::Self *self, int a2);
   int getUncachedLockedHeapAllocator(hkFreeListMemorySystem::Self *self);
@@ -40538,7 +40538,7 @@ namespace hkpCollisionFilter {
 namespace hkpCollisionFilterList {
   extern uintptr_t Members;
   void * staticClass();
-  hkpCollisionFilterList::Self * isCollisionEnabled(hkpCollisionFilterList::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3);
+  hkpCollisionFilterList::Self * isCollisionEnabled(hkpCollisionFilterList::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, const hkpCollidable::Self *a4);
   uint8_t * isCollisionEnabled(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7);
   uint8_t * isCollisionEnabled_ea16f3f90(uint8_t *a1, int a2, int a3, int a4, int a5);
   uint8_t * isCollisionEnabled_ea16f4030(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
@@ -41917,7 +41917,7 @@ namespace hkpMalleableConstraintData {
 } // namespace hkpMalleableConstraintData
 namespace hkpMapPointsToSubShapeContactMgr {
   int addContactPointImpl(int a1, uint32_t *a2, uint32_t *a3, int a4, int a5, int a6, int a7);
-  hkpMapPointsToSubShapeContactMgr::Self * reserveContactPointsImpl(hkpMapPointsToSubShapeContactMgr::Self *self, int a2);
+  hkpMapPointsToSubShapeContactMgr::Self * reserveContactPointsImpl(hkpMapPointsToSubShapeContactMgr::Self *self, int a2, int a3);
   int removeContactPointImpl(hkpMapPointsToSubShapeContactMgr::Self *self, uint16_t a2, hkpConstraintOwner::Self *a3);
   int processContactImpl(int a1, int a2, int a3, int a4, int a5);
   int cleanup(hkpMapPointsToSubShapeContactMgr::Self *self);
@@ -95460,7 +95460,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, char>::value)), int>::type = 0> inline int sub_6194A0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_6194A0(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<char>(a6)); }
 template <typename A1> inline int sub_61A310(A1 a1) { return ::sub_61A310(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_61B4E0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_61B4E0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-template <typename A1> inline glitch::core::Self * sub_61DA30(A1 a1) { return ::sub_61DA30(g4_arg_cast<__m128d>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3> inline char sub_61E270(A1 a1, A2 a2, A3 a3) { return ::sub_61E270(g4_arg_cast<__m128d>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int>(0)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint16_t *>::value)), int>::type = 0> inline size_t sub_620490(A1 a1) { return ::sub_620490(g4_arg_cast<uint16_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_620630(A1 a1) { return ::sub_620630(g4_arg_cast<uint32_t *>(a1)); }
@@ -96176,7 +96175,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int * sub_8CB1B0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_8CB1B0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int **>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int sub_8CB3F0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_8CB3F0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int **>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_8D0E10(A1 a1) { return ::sub_8D0E10(g4_arg_cast<int>(a1)); }
-template <typename A1> inline glitch::core::Self * sub_8D2A60(A1 a1) { return ::sub_8D2A60(g4_arg_cast<__m128d>(a1), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3> inline char sub_8D32C0(A1 a1, A2 a2, A3 a3) { return ::sub_8D32C0(g4_arg_cast<__m128d>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<uint32_t *>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int sub_8D3970(A1 a1, A2 a2) { return ::sub_8D3970(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_8D60F0(A1 a1, A2 a2) { return ::sub_8D60F0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }

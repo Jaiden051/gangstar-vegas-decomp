@@ -6306,7 +6306,7 @@ int glitch::video::IVideoDriver::loadMaterialTechniqueMaps(glitch::video::CMater
 // Function: glitch::video::IVideoDriver::loadMaterialTechniqueMaps  (binary VA: 0xd9a740)
 // Original: glitch::video::IVideoDriver::loadMaterialTechniqueMaps
 // ----------------------------------------------------------------------------
-int glitch::video::IVideoDriver::loadMaterialTechniqueMaps(glitch::video::IVideoDriver::Self *self)
+int glitch::video::IVideoDriver::loadMaterialTechniqueMaps(glitch::video::IVideoDriver::Self *self, const char *a2)
 {
   int result;
   typedef uint8_t _g4_t_v2;

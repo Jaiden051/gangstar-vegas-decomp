@@ -8,7 +8,7 @@
 #include "Core/Utils/DecompTypes.h"
 
 // [0xeefe40] (176 bytes) glitch::io::CGlfFileSystem::createXMLReaderUTF8(char const*)
-// volatile int32_t **glitch::io::CGlfFileSystem::createXMLReaderUTF8( volatile int32_t **this, const char *a2);
+// volatile int32_t **glitch::io::CGlfFileSystem::createXMLReaderUTF8( volatile int32_t **this, const char *a2, const char *a3);
 // [0xef3dd0] (912 bytes) glitch::io::CAttributes::setAttribute(char const*,wchar_t const*)
 // int glitch::io::CAttributes::setAttribute(int ***this, const char *a2, wchar_t *a3);
 // [0xef4160] (735 bytes) glitch::io::CAttributes::addString(char const*,wchar_t const*,bool)

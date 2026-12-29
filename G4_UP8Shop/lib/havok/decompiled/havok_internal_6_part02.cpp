@@ -8,6 +8,7 @@ extern "C" void g4r_18a6f20(void);
 extern "C" void g4r_18a6f30(void);
 extern "C" void g4r_18a6f40(void);
 extern "C" void g4r_18a6f50(void);
+extern "C" void g4r_18a6f70(void);
 extern "C" void g4r_18a6fe0(void);
 extern "C" void g4r_18a7020(void);
 extern "C" void g4r_18a7050(void);
@@ -378,37 +379,9 @@ int StructArrayImplementation::Object::getClass(StructArrayImplementation::Objec
 // Function: StructArrayImplementation::Object::hasMember  (binary VA: 0x18a6f70)
 // Original: StructArrayImplementation::Object::hasMember
 // ----------------------------------------------------------------------------
-int StructArrayImplementation::Object::hasMember(StructArrayImplementation::Object::Self *self)
+int StructArrayImplementation::Object::hasMember(StructArrayImplementation::Object::Self *self, const char *a2)
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-
-  (*(void (**)(int *, int, int))(*(uint32_t *)self + 128))(&v6, (int)(uintptr_t)((uint32_t *)self), (int)(uintptr_t)(a2));
-  v1 = *((uint32_t *)self + 3);
-  v2 = *(uint32_t *)(v1 + 16);
-  if ( v2 <= 0 )
-    return 0;
-  v3 = *(uint32_t **)(v1 + 12);
-  if ( v6 != *v3 )
-  {
-    v4 = 0;
-    while ( ++v4 != v2 )
-    {
-      if ( v6 == v3[2 * v4] )
-        return 1;
-    }
-    return 0;
-  }
-  return 1;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_18a6f70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

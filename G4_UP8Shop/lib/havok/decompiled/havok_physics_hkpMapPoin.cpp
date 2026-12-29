@@ -2,6 +2,7 @@
 #include "havok_physics_hkpMapPoin.h"
 
 // recovered bodies (sources/Recovered)
+extern "C" void g4r_16e99f0(void);
 extern "C" void g4r_16e9a20(void);
 extern "C" void g4r_16e9a50(void);
 extern "C" void g4r_16e9c80(void);
@@ -23,10 +24,9 @@ int hkpMapPointsToSubShapeContactMgr::addContactPointImpl(int a1, uint32_t *a2, 
 // Function: hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl  (binary VA: 0x16e99f0)
 // Original: hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl
 // ----------------------------------------------------------------------------
-hkpMapPointsToSubShapeContactMgr::Self * hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl(hkpMapPointsToSubShapeContactMgr::Self *self, int a2)
+hkpMapPointsToSubShapeContactMgr::Self * hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl(hkpMapPointsToSubShapeContactMgr::Self *self, int a2, int a3)
 {
-  (*(void (**)(hkpMapPointsToSubShapeContactMgr::Self *, int, int))(**(uint32_t **)(a2 + 12) + 24))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 12)), (int)(uintptr_t)(a3));
-  return self;
+  return (hkpMapPointsToSubShapeContactMgr::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16e99f0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------

@@ -638,7 +638,7 @@
 // [0xdaafa0] (259 bytes) glitch::collada::CColladaDatabase::constructForce(glitch::collada::SForce *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // uint32_t *glitch::collada::CColladaDatabase::constructForce(uint32_t *a1, int a2, int a3);
 // [0xdab0b0] (100 bytes) glitch::collada::CColladaDatabase::constructForce(int,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
-// uint32_t *glitch::collada::CColladaDatabase::constructForce( uint32_t *a1, glitch::collada::CColladaDatabase *a2, int a3);
+// uint32_t *glitch::collada::CColladaDatabase::constructForce( uint32_t *a1, glitch::collada::CColladaDatabase *a2, int a3, int a4);
 // [0xdab120] (100 bytes) glitch::collada::CColladaDatabase::constructForce(char const*,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
 // uint32_t *glitch::collada::CColladaDatabase::constructForce( uint32_t *a1, glitch::collada::CColladaDatabase *a2, char *a3);
 // [0xdab190] (86 bytes) glitch::collada::CColladaDatabase::constructForce(glitch::collada::SInstanceForce *,boost::intrusive_ptr<glitch::collada::CRootSceneNode> const&)const
@@ -668,7 +668,7 @@
 // [0xdabbb0] (9 bytes) glitch::collada::CResFileManager::checkVersion(boost::intrusive_ptr<glitch::io::IReadFile> const&)
 // int glitch::collada::CResFileManager::checkVersion();
 // [0xdabbc0] (114 bytes) glitch::collada::CResFileManager::checkVersion(char const*)
-// int glitch::collada::CResFileManager::checkVersion(glitch::collada::CResFileManager *this);
+// int glitch::collada::CResFileManager::checkVersion(glitch::collada::CResFileManager *this, const char *a2);
 // [0xdabc40] (333 bytes) glitch::collada::CResFileManager::get(char const*)
 // glitch::collada::CResFileManager *glitch::collada::CResFileManager::get( glitch::collada::CResFileManager *this, const char *a2, const char *a3);
 // [0xdabd90] (248 bytes) glitch::collada::CResFileManager::unload(std::_Rb_tree_iterator<std::pair<std::basic_string<char,std::char_traits<char>,glitch::core::SAllocator<char,(glitch::memory::E_MEMORY_HINT)0>> const,boost::intrusive_ptr<glitch::collada::CResFile>>>,bool)

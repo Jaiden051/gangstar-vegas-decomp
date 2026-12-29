@@ -10,7 +10,7 @@
 // [0x16e9840] (431 bytes) hkpMapPointsToSubShapeContactMgr::addContactPointImpl(hkpCdBody const&,hkpCdBody const&,hkpProcessCollisionInput const&,hkpProcessCollisionOutput &,hkpGskCache const*,hkContactPoint &)
 // int hkpMapPointsToSubShapeContactMgr::addContactPointImpl( int a1, uint32_t *a2, uint32_t *a3, int a4, int a5, int a6, int a7);
 // [0x16e99f0] (48 bytes) hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl(int)
-// hkpMapPointsToSubShapeContactMgr *hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl( hkpMapPointsToSubShapeContactMgr *this, int a2);
+// hkpMapPointsToSubShapeContactMgr *hkpMapPointsToSubShapeContactMgr::reserveContactPointsImpl( hkpMapPointsToSubShapeContactMgr *this, int a2, int a3);
 // [0x16e9a20] (41 bytes) hkpMapPointsToSubShapeContactMgr::removeContactPointImpl(unsigned short,hkpConstraintOwner &)
 // int hkpMapPointsToSubShapeContactMgr::removeContactPointImpl( hkpMapPointsToSubShapeContactMgr *this, uint16_t a2, hkpConstraintOwner *a3);
 // [0x16e9a50] (56 bytes) hkpMapPointsToSubShapeContactMgr::processContactImpl(hkpCollidable const&,hkpCollidable const&,hkpProcessCollisionInput const&,hkpProcessCollisionData &)

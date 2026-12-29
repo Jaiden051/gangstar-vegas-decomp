@@ -386,7 +386,7 @@
 // [0xd9a6e0] (85 bytes) glitch::video::IVideoDriver::loadMaterialTechniqueMaps(boost::intrusive_ptr<glitch::io::IReadFile> const&)
 // int glitch::video::IVideoDriver::loadMaterialTechniqueMaps( glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess **this, const boost::intrusive_ptr<glitch::io::IReadFile> *a2);
 // [0xd9a740] (132 bytes) glitch::video::IVideoDriver::loadMaterialTechniqueMaps(char const*)
-// int glitch::video::IVideoDriver::loadMaterialTechniqueMaps(glitch::video::IVideoDriver *this);
+// int glitch::video::IVideoDriver::loadMaterialTechniqueMaps(glitch::video::IVideoDriver *this, const char *a2);
 // [0xd9a7d0] (64 bytes) glitch::video::IVideoDriver::unloadMaterialTechniqueMaps(void)
 // int glitch::video::IVideoDriver::unloadMaterialTechniqueMaps( glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess **this);
 // [0xd9a810] (75 bytes) glitch::video::CNullDriver::CBuffer::CBuffer(glitch::video::IVideoDriver *,glitch::video::SBufferDesc const&)

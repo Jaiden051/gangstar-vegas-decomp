@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok_physics_hkpCollisi.h"
 
+extern "C" void g4r_16f3e40(void);
 extern "C" void g4r_16f3ee0(void);
 extern "C" void g4r_16f3f90(void);
 extern "C" void g4r_16f4030(void);
@@ -338,48 +339,9 @@ void hkpCollisionAgent::Destroy_ea16db610(hkpCollisionAgent::Self *self)
 // Function: hkpCollisionFilterList::isCollisionEnabled  (binary VA: 0x16f3e40)
 // Original: hkpCollisionFilterList::isCollisionEnabled
 // ----------------------------------------------------------------------------
-hkpCollisionFilterList::Self * hkpCollisionFilterList::isCollisionEnabled(hkpCollisionFilterList::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3)
+hkpCollisionFilterList::Self * hkpCollisionFilterList::isCollisionEnabled(hkpCollisionFilterList::Self *self, const hkpCollidable::Self *a2, const hkpCollidable::Self *a3, const hkpCollidable::Self *a4)
 {
-  const hkpCollidable::Self *v3;
-  int v4;
-  int v5;
-  typedef const hkpCollidable::Self *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v8)) > _g4_s1 ? (15u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
-
-  v3 = a2;
-  v4 = *((uint32_t *)a2 + 13) - 1;
-  v5 = 4 * v4;
-  if ( v4 >= 0 )
-  {
-    while ( 1 )
-    {
-      v7 = v3;
-      (*(void (**)(uint8_t *, int, int, int))(**(uint32_t **)(*((uint32_t *)v3 + 12) + v5) + 24))(v8, (int)(uintptr_t)(*(uint32_t **)(*((uint32_t *)v3 + 12) + v5)), (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
-      v3 = v7;
-      if ( v8[0] == 0 )
-        break;
-      --v4;
-      v5 -= 4;
-      if ( v4 == -1 )
-        goto LABEL_6;
-    }
-    *(uint8_t *)self = 0;
-    return self;
-  }
-  else
-  {
-LABEL_6:
-    *(uint8_t *)self = 1;
-    return self;
-  }
+  return (hkpCollisionFilterList::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_16f3e40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------

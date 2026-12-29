@@ -1584,33 +1584,30 @@ int sub_BE7560(int a1, int a2)
   unsigned int v2;
   int v3;
   uint32_t *v4;
+  int result = -1;
   typedef uint8_t _g4_t_v6[36];
   typedef uint8_t _g4_t_v7[48];
-  typedef int _g4_t_v8;
   enum : size_t {
     _g4_s0 = 192u,
     _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v7)) > _g4_s1 ? (44u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (100u + sizeof(_g4_t_v8)) > _g4_s2 ? (100u + sizeof(_g4_t_v8)) : _g4_s2
+    _g4_s2 = (44u + sizeof(_g4_t_v7)) > _g4_s1 ? (44u + sizeof(_g4_t_v7)) : _g4_s1
   };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
+  alignas(16) uint8_t _g4_sf[_g4_s2];
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 100u);
 
-  v8 = a1;
-  v2 = *(uint32_t *)(a2 + 20);
+  v2 = *(uint32_t *)(a1 + 20);
   v3 = sub_732CE0();
   v4 = (uint32_t *)sub_733A60(v3, v2);
   if ( v4 == nullptr || *v4 == 0 )
     return -1;
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v7, nullptr);
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v6, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), *(char **)(uintptr_t)a3, (gameswf::CharacterHandle::Self *)v7);
+  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v6, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v4), *(char **)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v7);
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v7);
   if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v6) != 0 )
-    a1 = gameswf::CharacterHandle::getCurrentFrame((gameswf::CharacterHandle::Self *)v6) + 1;
+    result = gameswf::CharacterHandle::getCurrentFrame((gameswf::CharacterHandle::Self *)v6) + 1;
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v6);
-  return a1;
+  return result;
 }
 
 // ----------------------------------------------------------------------------

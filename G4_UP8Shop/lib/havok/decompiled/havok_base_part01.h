@@ -860,7 +860,7 @@
 // [0x1555460] (28 bytes) hkFreeListMemorySystem::garbageCollectShared(void)
 // int hkFreeListMemorySystem::garbageCollectShared(hkFreeListMemorySystem *this);
 // [0x1555480] (69 bytes) hkFreeListMemorySystem::setHeapSoftLimit(int)
-// hkFreeListMemorySystem *hkFreeListMemorySystem::setHeapSoftLimit(hkFreeListMemorySystem *this, int a2);
+// hkFreeListMemorySystem *hkFreeListMemorySystem::setHeapSoftLimit(hkFreeListMemorySystem *this, int a2, int a3);
 // [0x15554d0] (30 bytes) hkFreeListMemorySystem::getHeapSoftLimit(void)const
 // int hkFreeListMemorySystem::getHeapSoftLimit(hkFreeListMemorySystem *this);
 // [0x15554f0] (41 bytes) hkFreeListMemorySystem::heapCanAllocTotal(int)

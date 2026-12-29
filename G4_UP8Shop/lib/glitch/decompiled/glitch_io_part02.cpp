@@ -47,7 +47,7 @@ void g4r_f05450(void);
 // Function: glitch::io::CGlfFileSystem::createXMLReaderUTF8  (binary VA: 0xeefe40)
 // Original: glitch::io::CGlfFileSystem::createXMLReaderUTF8
 // ----------------------------------------------------------------------------
-volatile int32_t ** glitch::io::CGlfFileSystem::createXMLReaderUTF8(volatile int32_t **self, const char *a2)
+volatile int32_t ** glitch::io::CGlfFileSystem::createXMLReaderUTF8(volatile int32_t **self, const char *a2, const char *a3)
 {
   volatile int32_t **v2;
   volatile int32_t *v3;
