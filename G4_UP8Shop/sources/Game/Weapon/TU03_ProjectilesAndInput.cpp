@@ -527,7 +527,7 @@ uint32_t * sub_5A7C80(int a1)
       result = v2;
     }
   }
-  *(__m128i *)(a1 + 8) = g4_m128_from<__m128i>(0LL);
+  memset((void *)(uintptr_t)(a1 + 8), 0, 16); // G4_PTR32
   return result;
 }
 
@@ -1202,7 +1202,7 @@ void sub_5A8880(char *a1)
       v1 = v2;
     }
   }
-  *(__m128i *)(a1 + 8) = g4_m128_from<__m128i>(0LL);
+  memset(a1 + 8, 0, 16);
   opDelete(a1);
 }
 
@@ -7936,7 +7936,7 @@ uint32_t * sub_5B3300(int a1)
       result = v2;
     }
   }
-  *(__m128i *)(a1 + 8) = g4_m128_from<__m128i>(0LL);
+  memset((void *)(uintptr_t)(a1 + 8), 0, 16); // G4_PTR32
   return result;
 }
 

@@ -106,11 +106,11 @@ int sub_BFF270()
 {
   if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
   {
-    sub_A728F0((int)byte_20D3300);
+    sub_A728F0(&byte_20D3300);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
-    __cxa_atexit((void (*)(void *))sub_545B10, byte_20D3300, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
   }
-  return sub_A6CC50((int)byte_20D3300, 0);
+  return sub_A6CC50(&byte_20D3300, 0);
 }
 
 // ----------------------------------------------------------------------------
