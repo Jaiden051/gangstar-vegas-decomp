@@ -10,6 +10,7 @@
 #include "GlitchIoLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "Game/Rendering/Wave30SceneAndStreaming.h"
+#include "Game/Rendering/Wave30ColladaSceneNodes.h"
 #include "GlitchStreamingLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "VoxLegacyDecls.h"
@@ -1065,7 +1066,8 @@ int sub_85BFE0(int a1, int a2, int a3, int a4, int a5)
 // ----------------------------------------------------------------------------
 int sub_85C040(uint32_t *a1)
 {
-  return sub_85C060((glitch::collada::CRootSceneNode::Self *)((char *)a1 + *(uint32_t *)(*a1 - 12)));
+  reinterpret_cast<CustomRootSceneNode *>((char *)a1 + *(int32_t *)(*a1 - 12))->CustomRootSceneNode::~CustomRootSceneNode();
+  return (int)(uintptr_t)(&off_20483C0);
 }
 
 // ----------------------------------------------------------------------------
@@ -1074,7 +1076,8 @@ int sub_85C040(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_85C050(uint32_t *a1)
 {
-  return sub_85C060((glitch::collada::CRootSceneNode::Self *)((char *)a1 + *(uint32_t *)(*a1 - 24)));
+  reinterpret_cast<CustomRootSceneNode *>((char *)a1 + *(int32_t *)(*a1 - 24))->CustomRootSceneNode::~CustomRootSceneNode();
+  return (int)(uintptr_t)(&off_20483C0);
 }
 
 
@@ -1086,12 +1089,7 @@ int sub_85C050(uint32_t *a1)
 // ============================================================================
 int (**sub_85C060(glitch::collada::CRootSceneNode::Self *a1))(int)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061390);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_20614E8);
-  *((uint32_t *)a1 + 110) = (uint32_t)(uintptr_t)(&off_20614C8);
-  glitch::collada::CRootSceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 110) = ((uint32_t)(uintptr_t)&off_2060CEC);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<CustomRootSceneNode *>(a1)->CustomRootSceneNode::~CustomRootSceneNode();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
@@ -4305,13 +4303,8 @@ int sub_85FCB0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_85FCC0(glitch::collada::CRootSceneNode::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2061390);
-  *((uint32_t *)a1 + 110) = (uint32_t)(uintptr_t)(&off_20614C8);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_20614E8);
-  glitch::collada::CRootSceneNode::Destroy(a1);
-  *((uint32_t *)a1 + 110) = ((uint32_t)(uintptr_t)&off_2060CEC);
-  *((uint32_t *)a1 + 111) = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<CustomRootSceneNode *>(a1)->CustomRootSceneNode::~CustomRootSceneNode();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -36386,7 +36379,8 @@ int (**sub_8AEE60(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_8AEEB0(glitch::collada::CMeshSceneNode::Self *a1)
 {
-  return sub_8AEED0((glitch::collada::CMeshSceneNode::Self *)((char *)a1 + *(uint32_t *)(*(uint32_t *)a1 - 12)));
+  reinterpret_cast<CGameColladaMeshSceneNodeB *>((char *)a1 + *(int32_t *)(*(uint32_t *)a1 - 12))->CGameColladaMeshSceneNodeB::~CGameColladaMeshSceneNodeB();
+  return (int)(uintptr_t)(&off_20483C0);
 }
 
 // ----------------------------------------------------------------------------
@@ -36395,7 +36389,8 @@ int sub_8AEEB0(glitch::collada::CMeshSceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8AEEC0(glitch::collada::CMeshSceneNode::Self *a1)
 {
-  return sub_8AEED0((glitch::collada::CMeshSceneNode::Self *)((char *)a1 + *(uint32_t *)(*(uint32_t *)a1 - 24)));
+  reinterpret_cast<CGameColladaMeshSceneNodeB *>((char *)a1 + *(int32_t *)(*(uint32_t *)a1 - 24))->CGameColladaMeshSceneNodeB::~CGameColladaMeshSceneNodeB();
+  return (int)(uintptr_t)(&off_20483C0);
 }
 
 
@@ -36407,7 +36402,8 @@ int sub_8AEEC0(glitch::collada::CMeshSceneNode::Self *a1)
 // ============================================================================
 int (**sub_8AEED0(glitch::collada::CMeshSceneNode::Self *a1))(int)
 {
-  return (int (**)(int))(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8aeed0)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameColladaMeshSceneNodeB *>(a1)->CGameColladaMeshSceneNodeB::~CGameColladaMeshSceneNodeB();
+  return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8AEF50  (binary VA: 0x8aef50)
@@ -36415,7 +36411,8 @@ int (**sub_8AEED0(glitch::collada::CMeshSceneNode::Self *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_8AEF50(glitch::collada::CMeshSceneNode::Self *a1)
 {
-  return sub_8AEF70((glitch::collada::CMeshSceneNode::Self *)((char *)a1 + *(uint32_t *)(*(uint32_t *)a1 - 12)));
+  reinterpret_cast<CGameColladaMeshSceneNodeA *>((char *)a1 + *(int32_t *)(*(uint32_t *)a1 - 12))->CGameColladaMeshSceneNodeA::~CGameColladaMeshSceneNodeA();
+  return (int)(uintptr_t)(&off_20483C0);
 }
 
 // ----------------------------------------------------------------------------
@@ -36424,7 +36421,8 @@ int sub_8AEF50(glitch::collada::CMeshSceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_8AEF60(glitch::collada::CMeshSceneNode::Self *a1)
 {
-  return sub_8AEF70((glitch::collada::CMeshSceneNode::Self *)((char *)a1 + *(uint32_t *)(*(uint32_t *)a1 - 24)));
+  reinterpret_cast<CGameColladaMeshSceneNodeA *>((char *)a1 + *(int32_t *)(*(uint32_t *)a1 - 24))->CGameColladaMeshSceneNodeA::~CGameColladaMeshSceneNodeA();
+  return (int)(uintptr_t)(&off_20483C0);
 }
 
 
@@ -36436,7 +36434,8 @@ int sub_8AEF60(glitch::collada::CMeshSceneNode::Self *a1)
 // ============================================================================
 int (**sub_8AEF70(glitch::collada::CMeshSceneNode::Self *a1))(int)
 {
-  return (int (**)(int))(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8aef70)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<CGameColladaMeshSceneNodeA *>(a1)->CGameColladaMeshSceneNodeA::~CGameColladaMeshSceneNodeA();
+  return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8AEFF0  (binary VA: 0x8aeff0)
@@ -37263,13 +37262,8 @@ int sub_8AFE70(glitch::collada::CMeshSceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFE80(glitch::collada::CMeshSceneNode::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20604F0);
-  *((uint32_t *)a1 + 70) = (uint32_t)(uintptr_t)(&off_206062C);
-  *((uint32_t *)a1 + 71) = ((uint32_t)(uintptr_t)&off_206064C);
-  glitch::collada::CMeshSceneNode::Destroy((volatile int32_t **)(uintptr_t)(a1), (volatile int32_t **)(uintptr_t)(&off_20604A4));
-  *((uint32_t *)a1 + 70) = ((uint32_t)(uintptr_t)&off_205FFEC);
-  *((uint32_t *)a1 + 71) = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<CGameColladaMeshSceneNodeA *>(a1)->CGameColladaMeshSceneNodeA::~CGameColladaMeshSceneNodeA();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -37296,13 +37290,8 @@ int sub_8AFF10(glitch::collada::CMeshSceneNode::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_8AFF20(glitch::collada::CMeshSceneNode::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2060B70);
-  *((uint32_t *)a1 + 70) = (uint32_t)(uintptr_t)(&off_2060CAC);
-  *((uint32_t *)a1 + 71) = ((uint32_t)(uintptr_t)&off_2060CCC);
-  glitch::collada::CMeshSceneNode::Destroy((volatile int32_t **)(uintptr_t)(a1), (volatile int32_t **)(uintptr_t)(&off_2060B24));
-  *((uint32_t *)a1 + 70) = ((uint32_t)(uintptr_t)&off_206066C);
-  *((uint32_t *)a1 + 71) = (uint32_t)(uintptr_t)(&off_20483C0);
-  opDelete(a1);
+  reinterpret_cast<CGameColladaMeshSceneNodeB *>(a1)->CGameColladaMeshSceneNodeB::~CGameColladaMeshSceneNodeB();
+  opDelete((void *)a1);
 }
 
 // ----------------------------------------------------------------------------

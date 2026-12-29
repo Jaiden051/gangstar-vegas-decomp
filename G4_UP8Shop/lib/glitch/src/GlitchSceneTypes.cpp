@@ -127,6 +127,7 @@ extern "C" {
   void g4r_efdd60(uint32_t * g4p_this);
   int32_t g4r_efde10(uint32_t * g4p_arg0_1, int32_t g4p_a2, uint32_t * * g4p_a3);
   void g4r_efdf80(uint32_t * g4p_this);
+  int32_t g4r_eff440(uint32_t * g4p_arg0_1, int32_t g4p_a2, uint32_t * * g4p_a3);
   void g4r_f019e0(uint32_t * g4p_this);
   void g4r_f01a50(uint32_t * g4p_this);
   void g4r_f03650(uint32_t * g4p_this);
@@ -670,7 +671,12 @@ template <> void CSceneGraphTraversalBasedCuller<SFlattenCuller, SCameraContext>
 template class CSceneGraphTraversalBasedCuller<SFlattenCuller, SCameraContext>;
 
 template <> CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::~CSceneGraphTraversalBasedCuller() = default;
-template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::start(CSceneManager *, const void *) {}
+template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::start(CSceneManager *smgr, const void *rootNode)
+{
+    g4r_eff440(reinterpret_cast<uint32_t *>(this),
+               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(rootNode)));
+}
 template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::start(CSceneManager *smgr, const void *nodeList, int32_t)
 {
     g4r_efa880(reinterpret_cast<uint32_t *>(this),
