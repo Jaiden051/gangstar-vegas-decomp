@@ -35,6 +35,15 @@ struct G4VoxEmitterHandle {
     int32_t m_groupId;   // +0x08
 };
 
+// Full 32-byte vox::EmitterHandle layout (MUST remain alignof == 4 on ARM32
+// to match v1.8.2f x86 data layout).
+struct G4VoxEmitterHandleFull {
+    void    *m_vptr;      // +0x00 (&off_208D8A8)
+    int32_t  m_emitterId; // +0x04 (-1)
+    int32_t  m_groupId;   // +0x08 (-1)
+    uint32_t m_data[5];   // +0x0c..+0x1f (0)
+};
+
 // Raw GNU libstdc++ 32-bit std::list sentinel header (8 bytes, align 4).
 // User-defined default ctor constructs circular empty list directly in caller's sret buffer.
 struct G4ListRaw {

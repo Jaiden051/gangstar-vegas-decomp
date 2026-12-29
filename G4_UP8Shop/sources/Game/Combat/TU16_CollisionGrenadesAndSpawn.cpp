@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Combat/WorldCombatEntities.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Spawn/SpawnManagers.h"
@@ -1877,7 +1878,8 @@ int sub_8DD190(int a1)
 // ----------------------------------------------------------------------------
 int sub_8DD1C0(int a1)
 {
-  return sub_C166A0(a1);
+  reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(a1))->CoverObject::PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2406,14 +2408,8 @@ int sub_8DDED0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DDF30(int a1)
 {
-  int v1;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 536);
-  result = a1 + 472;
-  if ( v1 != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)v1 + 172))(*(uint32_t *)(a1 + 536));
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const CoverObject *>(static_cast<uintptr_t>(a1))->CoverObject::GetRotation()));
 }
 
 // ----------------------------------------------------------------------------
@@ -5698,84 +5694,7 @@ int sub_8E29C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_8E2B00(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  int *v3;
-  int v4;
-  int *v5;
-  int v6;
-  int *v7;
-  int v8;
-  int *v9;
-  int v10;
-  uint32_t v11[4];
-
-  v1 = (char *)a1[124];
-  if ( *((uint32_t *)v1 - 3) != 0 )
-  {
-    if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-    {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-      __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-    }
-    v7 = nullptr;
-    if ( byte_20D4A64 == 0 )
-      v7 = (int *)(&dword_20D4A60);
-    v8 = sub_5C8D90(v7, v1, 0);
-    v11[0] = v8;
-    if ( v8 != 0 )
-    {
-      v9 = (int *)a1[127];
-      if ( v9 == (int *)a1[128] )
-      {
-        sub_8DF400((int)(uintptr_t)(a1 + 126), v11);
-      }
-      else
-      {
-        v10 = 0;
-        if ( v9 != nullptr )
-        {
-          *v9 = v8;
-          v10 = a1[127];
-        }
-        a1[127] = v10 + 4;
-      }
-    }
-  }
-  v2 = (char *)a1[125];
-  if ( *((uint32_t *)v2 - 3) != 0 )
-  {
-    if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-    {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-      __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4A64 == 0 )
-      v3 = (int *)(&dword_20D4A60);
-    v4 = sub_5C8D90(v3, v2, 0);
-    v11[0] = v4;
-    if ( v4 != 0 )
-    {
-      v5 = (int *)a1[127];
-      if ( v5 == (int *)a1[128] )
-      {
-        sub_8DF400((int)(uintptr_t)(a1 + 126), v11);
-      }
-      else
-      {
-        v6 = 0;
-        if ( v5 != nullptr )
-        {
-          *v5 = v4;
-          v6 = a1[127];
-        }
-        a1[127] = v6 + 4;
-      }
-    }
-  }
+  reinterpret_cast<CoverObject *>(a1)->CoverObject::PostLoad();
 }
 
 // ----------------------------------------------------------------------------
@@ -6636,46 +6555,10 @@ int sub_8E58E0(int a1)
 // ----------------------------------------------------------------------------
 float * sub_8E5A00(float *a1, float *a2)
 {
-  int *v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  float *v9;
-  float v10; // xmm0_4
-  float v11; // xmm2_4
-
-  v2 = *((int **)a2 + 134);
-  if ( v2 != nullptr )
-  {
-    v3 = *v2;
-    if ( (*((uint8_t *)v2 + 245) & 8) != 0 )
-    {
-      v9 = (float *)(*(int (**)(int *))(v3 + 64))(v2);
-      v10 = (float)(v9[5] + v9[2]) * 0.5;
-      v11 = (float)(v9[3] + *v9) * 0.5;
-      a1[1] = (float)(v9[4] + v9[1]) * 0.5;
-      a1[2] = v10;
-      *a1 = v11;
-    }
-    else
-    {
-      v4 = (uint32_t *)(*(int (**)(int *))(v3 + 72))(v2);
-      v5 = v4[14];
-      v6 = v4[13];
-      v7 = v4[12];
-      *((uint32_t *)a1 + 1) = v6;
-      *(uint32_t *)a1 = v7;
-      *((uint32_t *)a1 + 2) = v5;
-    }
-  }
-  else
-  {
-    *a1 = a2[115];
-    a1[1] = a2[116];
-    a1[2] = a2[117];
-  }
+  G4Vec3f pos = reinterpret_cast<const CoverObject *>(a2)->CoverObject::GetPosition();
+  a1[0] = pos.x;
+  a1[1] = pos.y;
+  a1[2] = pos.z;
   return a1;
 }
 
@@ -37501,18 +37384,7 @@ int sub_923A70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_923AD0(int a1, char *a2)
 {
-  sub_734B50((uint32_t *)a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064168);
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20641AC);
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 64) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 84) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 88) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 92) = (uint32_t)(uintptr_t)(&dword_213B814);
-  _mm_storel_ps((double *)(a1 + 96), G4_BITCAST<__m128>(xmmword_1C7C230));
-  _mm_storeh_ps((double *)(a1 + 104), G4_BITCAST<__m128>(xmmword_1C7C230));
+  new (reinterpret_cast<Exoskeleton *>(static_cast<uintptr_t>(a1))) Exoskeleton(a2);
   return &dword_213B814;
 }
 
@@ -37531,21 +37403,9 @@ int sub_923B50(int a1)
 // ----------------------------------------------------------------------------
 void sub_923B60(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2064168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20641AC);
-  g4_std::string::Destroy(a1 + 23);
-  g4_std::string::Destroy(a1 + 22);
-  g4_std::string::Destroy(a1 + 21);
-  v1 = a1[18];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 18), v1 + 16);
-  a1[18] = 0;
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  sub_71C220((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<Exoskeleton *>(a1);
+  self->Exoskeleton::~Exoskeleton();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -37566,20 +37426,8 @@ int sub_923C00(int a1)
 // ============================================================================
 void ( **sub_923C10(uint32_t *a1))()
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2064168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20641AC);
-  g4_std::string::Destroy(a1 + 23);
-  g4_std::string::Destroy(a1 + 22);
-  g4_std::string::Destroy(a1 + 21);
-  v1 = a1[18];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 18), v1 + 16);
-  a1[18] = 0;
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 15);
-  return (void (**)())(uintptr_t)(sub_71C220((int)(uintptr_t)(a1)));
+  reinterpret_cast<Exoskeleton *>(a1)->Exoskeleton::~Exoskeleton();
+  return reinterpret_cast<void (**)()>(&off_204A768);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_923CA0  (binary VA: 0x923ca0)
@@ -37615,21 +37463,7 @@ void sub_923CA0(uint32_t *a1, int a2, char *a3)
       (*(void (**)(uint32_t))(*(uint32_t *)v3 + 12))(a1[1342]);
     a1[1342] = 0;
   }
-  v4 = (uint32_t *)opNew(0x90u);
-  sub_734B50(v4, "Exoskeleton");
-  *v4 = (uint32_t)(uintptr_t)(&off_2064168);
-  v4[3] = ((uint32_t)(uintptr_t)&off_20641AC);
-  v4[17] = 0;
-  v4[15] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4[16] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4[21] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4[22] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4[23] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v4[18] = 0;
-  v4[24] = 0;
-  v4[25] = 0;
-  v4[26] = 0;
-  v4[27] = 1065353216;
+  v4 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x90u)))) Exoskeleton("Exoskeleton"));
   a1[1342] = (uint32_t)(uintptr_t)(v4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6[1]), a3, (int)(uintptr_t)(v6));
   v5 = a1[1342];
@@ -37672,51 +37506,8 @@ int sub_923E70(int a1)
 // ----------------------------------------------------------------------------
 int sub_923E80(int a1)
 {
-  int v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2063FC8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_206413C);
-  *(uint32_t *)(a1 + 508) = *(uint32_t *)(a1 + 504);
-  sub_5EDFE0((uint32_t **)(a1 + 536));
-  v1 = *(uint32_t *)(a1 + 532);
-  if ( v1 != 0 )
-    sub_5459F0(a1 + 532, v1 + 16);
-  v2 = *(uint32_t **)(a1 + 524);
-  *(uint32_t *)(a1 + 532) = 0;
-  if ( v2 != (uint32_t *)(a1 + 524) )
-  {
-    while ( 1 )
-    {
-      v3 = (uint32_t *)*v2;
-      opDelete(v2);
-      if ( v3 == (uint32_t *)(a1 + 524) )
-        break;
-      v2 = v3;
-    }
-  }
-  v4 = *(uint32_t **)(a1 + 516);
-  if ( (uint32_t *)(a1 + 516) != v4 )
-  {
-    while ( 1 )
-    {
-      v5 = (uint32_t *)*v4;
-      opDelete(v4);
-      if ( (uint32_t *)(a1 + 516) == v5 )
-        break;
-      v4 = v5;
-    }
-  }
-  if ( *(uint32_t *)(a1 + 504) != 0 )
-    opDelete(*(void **)(a1 + 504));
-  g4_std::string::Destroy(a1 + 500);
-  g4_std::string::Destroy(a1 + 496);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2064DDC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(a1))->CoverObject::~CoverObject();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 
 // ----------------------------------------------------------------------------
@@ -37725,29 +37516,8 @@ int sub_923E80(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_923F90(uint32_t *a1, int a2)
 {
-  sub_C1A3E0((int)(uintptr_t)(a1), a2);
-  a1[115] = 0;
-  a1[116] = 0;
-  a1[117] = 0;
-  a1[118] = 0;
-  a1[119] = 0;
-  a1[120] = 0;
-  *a1 = ((uint32_t)(uintptr_t)&off_2063FC8);
-  a1[121] = 1065353216;
-  a1[3] = ((uint32_t)(uintptr_t)&off_206413C);
-  a1[122] = -1;
-  a1[124] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[125] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[123] = 0;
-  a1[126] = 0;
-  a1[129] = (uint32_t)(uintptr_t)(a1 + 129);
-  a1[130] = (uint32_t)(uintptr_t)(a1 + 129);
-  a1[127] = 0;
-  a1[128] = 0;
-  a1[131] = (uint32_t)(uintptr_t)(a1 + 131);
-  a1[132] = (uint32_t)(uintptr_t)(a1 + 131);
-  a1[133] = 0;
-  return sub_8E1420(a1 + 134, nullptr);
+  auto *self = new (reinterpret_cast<CoverObject *>(a1)) CoverObject(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return reinterpret_cast<uint32_t *>(&self->m_attachNode);
 }
 
 // ----------------------------------------------------------------------------
@@ -38341,52 +38111,9 @@ int sub_927CD0(int a1)
 // ----------------------------------------------------------------------------
 void sub_927CE0(char *a1)
 {
-  int v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void **v5;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2063FC8);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_206413C);
-  *((uint32_t *)a1 + 127) = *((uint32_t *)a1 + 126);
-  sub_5EDFE0((uint32_t **)a1 + 134);
-  v1 = *((uint32_t *)a1 + 133);
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 532), v1 + 16);
-  v2 = *((void ***)a1 + 131);
-  *((uint32_t *)a1 + 133) = 0;
-  if ( v2 != (void **)(a1 + 524) )
-  {
-    while ( 1 )
-    {
-      v3 = (void **)*v2;
-      opDelete(v2);
-      if ( v3 == (void **)(a1 + 524) )
-        break;
-      v2 = v3;
-    }
-  }
-  v4 = *((void ***)a1 + 129);
-  if ( a1 + 516 != (char *)v4 )
-  {
-    while ( 1 )
-    {
-      v5 = (void **)*v4;
-      opDelete(v4);
-      if ( a1 + 516 == (char *)v5 )
-        break;
-      v4 = v5;
-    }
-  }
-  if ( *((uint32_t *)a1 + 126) != 0 )
-    opDelete(*((void **)a1 + 126));
-  g4_std::string::Destroy(a1 + 500);
-  g4_std::string::Destroy(a1 + 496);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2064C68);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2064DDC);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<CoverObject *>(a1);
+  self->CoverObject::~CoverObject();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -49921,7 +49648,7 @@ bool sub_95ECA0(int a1)
 // ----------------------------------------------------------------------------
 int * sub_95ECC0()
 {
-  return (int *)(&dword_20D70F4);
+  return const_cast<int *>(static_cast<const int *>(CoverObject::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -50164,7 +49891,7 @@ int sub_95EF40()
 // ----------------------------------------------------------------------------
 int * sub_95EF50()
 {
-  return (int *)(&dword_20D70E0);
+  return const_cast<int *>(static_cast<const int *>(Exoskeleton::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -50182,9 +49909,8 @@ void nullsub_374()
 // ----------------------------------------------------------------------------
 uint32_t * sub_95EF80(uint32_t *a1)
 {
-  *a1 = 0;
-  a1[1] = 0;
-  a1[2] = 0;
+  G4Vec3f pos = reinterpret_cast<const Exoskeleton *>(a1)->Exoskeleton::GetPosition();
+  std::memcpy(a1, &pos, sizeof(G4Vec3f));
   return a1;
 }
 
@@ -50194,7 +49920,8 @@ uint32_t * sub_95EF80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_95EFA0(int a1)
 {
-  return a1 + 96;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const Exoskeleton *>(static_cast<uintptr_t>(a1))->Exoskeleton::GetRotation()));
 }
 
 // ----------------------------------------------------------------------------

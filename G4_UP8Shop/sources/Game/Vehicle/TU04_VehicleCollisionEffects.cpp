@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
+#include "Game/Combat/WorldCombatEntities.h"
 #include "Game/CoreStates/StateBase.h"
+
+#include <new>
 extern "C" void g4r_621a80(void);
 extern "C" void g4r_6276d0(void);
 extern "C" void g4r_628b20(void);
@@ -748,14 +751,8 @@ void sub_61F1C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_61F220(uint32_t *a1, uint32_t *a2)
 {
-  int result;
-
-  a1[16] = a2[16];
-  a1[42] = a2[42];
-  g4_std::string::assign_str(a1 + 43, a2 + 43);
-  result = a2[44];
-  a1[44] = result;
-  return result;
+  reinterpret_cast<Cannonball *>(a1)->Cannonball::CopyFromTemplate(reinterpret_cast<const Cannonball *>(a2));
+  return static_cast<int>(a2[44]);
 }
 
 // ----------------------------------------------------------------------------
@@ -764,57 +761,9 @@ int sub_61F220(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_61F290(int a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *result;
-
-  *(uint32_t *)(a1 + 64) = a2[16];
-  *(uint32_t *)(a1 + 68) = a2[17];
-  *(uint32_t *)(a1 + 168) = a2[42];
-  g4_std::string::assign_str(a1 + 172, a2 + 43);
-  v2 = 0;
-  *(uint32_t *)(a1 + 176) = a2[44];
-  *(uint32_t *)(a1 + 460) = a2[115];
-  *(uint32_t *)(a1 + 464) = a2[116];
-  *(uint32_t *)(a1 + 468) = a2[117];
-  *(uint32_t *)(a1 + 472) = a2[118];
-  *(uint32_t *)(a1 + 476) = a2[119];
-  *(uint32_t *)(a1 + 480) = a2[120];
-  *(uint32_t *)(a1 + 484) = a2[121];
-  *(uint32_t *)(a1 + 488) = a2[122];
-  *(uint32_t *)(a1 + 492) = a2[123];
-  *(uint32_t *)(a1 + 496) = a2[124];
-  *(uint32_t *)(a1 + 724) = a2[181];
-  *(uint8_t *)(a1 + 728) = 1;
-  *(uint32_t *)(a1 + 732) = a2[183];
-  *(uint32_t *)(a1 + 736) = a2[184];
-  *(uint32_t *)(a1 + 748) = a2[187];
-  *(uint32_t *)(a1 + 752) = a2[188];
-  *(uint32_t *)(a1 + 756) = a2[189];
-  *(uint32_t *)(a1 + 760) = a2[190];
-  *(uint32_t *)(a1 + 764) = a2[191];
-  *(uint32_t *)(a1 + 768) = a2[192];
-  *(uint32_t *)(a1 + 772) = a2[193];
-  *(uint32_t *)(a1 + 776) = a2[194];
-  do
-  {
-    v3 = 3 * v2++;
-    v4 = 8 * v3 + 784;
-    v5 = (uint32_t *)((char *)a2 + v4);
-    v6 = (uint32_t *)(a1 + v4);
-    v6[1] = v5[1];
-    result = v6 + 1;
-    v6[2] = v5[2];
-    v6[3] = v5[3];
-    v6[4] = v5[4];
-    v6[5] = v5[5];
-    v6[6] = v5[6];
-  }
-  while ( v2 != 16 );
-  return result;
+  auto *self = reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1));
+  self->Arrow::CopyFromTemplate(reinterpret_cast<const Arrow *>(a2));
+  return reinterpret_cast<uint32_t *>(&self->m_boundingBoxes[15].minEdge);
 }
 
 // ----------------------------------------------------------------------------
@@ -909,13 +858,8 @@ int sub_61F620(int a1)
 // ----------------------------------------------------------------------------
 int sub_61F630(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BA48);
-  a1[3] = ((uint32_t)(uintptr_t)&off_204BBC4);
-  g4_std::string::Destroy(a1 + 138);
-  g4_std::string::Destroy(a1 + 137);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 121));
-  g4_std::string::Destroy(a1 + 116);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<Cannonball *>(a1)->Cannonball::~Cannonball();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 
 // ----------------------------------------------------------------------------
@@ -933,12 +877,8 @@ int sub_61F6B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_61F6C0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B688);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_204B804);
-  if ( *(uint32_t *)(a1 + 1172) != 0 )
-    opDelete(*(void **)(a1 + 1172));
-  g4_std::string::Destroy(a1 + 780);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))->Arrow::~Arrow();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 
 // ----------------------------------------------------------------------------
@@ -1140,30 +1080,7 @@ int sub_61FB80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_61FBA0(int a1, int a2)
 {
-  int (***v2)(uint32_t, int);
-  int v3;
-  int v4;
-
-  if ( G4_VCALL<int>(a1, 168) != 0 )
-  {
-    sub_C16F50(a1, a2);
-    *(uint32_t *)(a1 + 512) = *(uint32_t *)(a1 + 500);
-    *(uint32_t *)(a1 + 516) = *(uint32_t *)(a1 + 504);
-    *(uint32_t *)(a1 + 520) = *(uint32_t *)(a1 + 508);
-    v2 = *(int (****)(uint32_t, int))(a1 + 1172);
-    if ( v2 != nullptr )
-    {
-      v3 = (**v2)((uint32_t)(uintptr_t)(v2), a2);
-      v4 = *(uint32_t *)(a1 + 1172);
-      if ( v3 != v4 )
-      {
-        if ( v4 != 0 )
-          opDelete(*(void **)(a1 + 1172));
-        *(uint32_t *)(a1 + 1172) = v3;
-        *(uint32_t *)(v3 + 12) = a1;
-      }
-    }
-  }
+  reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))->Arrow::Update(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2621,13 +2538,9 @@ int sub_621540(int a1)
 // ----------------------------------------------------------------------------
 void sub_621550(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B688);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_204B804);
-  if ( *((uint32_t *)a1 + 293) != 0 )
-    opDelete(*((void **)a1 + 293));
-  g4_std::string::Destroy(a1 + 780);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<Arrow *>(a1);
+  self->Arrow::~Arrow();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -2645,14 +2558,9 @@ int sub_6215C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_6215D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BA48);
-  a1[3] = ((uint32_t)(uintptr_t)&off_204BBC4);
-  g4_std::string::Destroy(a1 + 138);
-  g4_std::string::Destroy(a1 + 137);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 121));
-  g4_std::string::Destroy(a1 + 116);
-  sub_C1ACB0(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<Cannonball *>(a1);
+  self->Cannonball::~Cannonball();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -12383,137 +12291,7 @@ void nullsub_96()
 // ----------------------------------------------------------------------------
 uint32_t * sub_635F70(int a1, int a2)
 {
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-
-  sub_C1A3E0(a1, a2);
-  v2 = (uint16_t *)(a1 + 540);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B688);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_204B804);
-  *(uint32_t *)(a1 + 460) = 0;
-  *(uint32_t *)(a1 + 464) = 0;
-  *(uint32_t *)(a1 + 468) = 0;
-  *(uint32_t *)(a1 + 472) = 0;
-  *(uint32_t *)(a1 + 476) = 0;
-  *(uint32_t *)(a1 + 480) = 0;
-  *(uint32_t *)(a1 + 484) = 0;
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint32_t *)(a1 + 492) = 0;
-  *(uint32_t *)(a1 + 500) = 0;
-  *(uint32_t *)(a1 + 504) = 0;
-  *(uint32_t *)(a1 + 508) = 0;
-  *(uint32_t *)(a1 + 512) = 0;
-  *(uint32_t *)(a1 + 516) = 0;
-  *(uint32_t *)(a1 + 520) = 0;
-  *(uint32_t *)(a1 + 524) = 0;
-  *(uint32_t *)(a1 + 528) = 0;
-  *(uint32_t *)(a1 + 532) = 0;
-  *(uint32_t *)(a1 + 536) = 1065353216;
-  v3 = 64;
-  if ( ((a1 + 540) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 541);
-    *(uint8_t *)(a1 + 540) = 0;
-    LOBYTE(v3) = 63;
-    if ( ((a1 + 541) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  *(uint32_t *)(a1 + 540) = 1065353216;
-  *(uint32_t *)(a1 + 560) = 1065353216;
-  *(uint32_t *)(a1 + 580) = 1065353216;
-  *(uint32_t *)(a1 + 600) = 1065353216;
-  *(uint32_t *)(a1 + 604) = 0;
-  *(uint32_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint32_t *)(a1 + 620) = 1065353216;
-  *(uint32_t *)(a1 + 624) = 0;
-  *(uint32_t *)(a1 + 628) = 0;
-  *(uint32_t *)(a1 + 632) = 0;
-  *(uint32_t *)(a1 + 636) = 1065353216;
-  *(uint32_t *)(a1 + 640) = 0;
-  *(uint32_t *)(a1 + 644) = 0;
-  *(uint32_t *)(a1 + 648) = 0;
-  *(uint32_t *)(a1 + 652) = 1065353216;
-  *(uint32_t *)(a1 + 656) = 0;
-  *(uint32_t *)(a1 + 660) = 0;
-  *(uint32_t *)(a1 + 664) = 0;
-  *(uint32_t *)(a1 + 668) = 0;
-  *(uint32_t *)(a1 + 672) = 0;
-  *(uint32_t *)(a1 + 676) = 0;
-  *(uint32_t *)(a1 + 680) = 0;
-  *(uint32_t *)(a1 + 684) = 0;
-  *(uint32_t *)(a1 + 688) = 0;
-  *(uint32_t *)(a1 + 692) = 0;
-  *(uint32_t *)(a1 + 696) = 0;
-  *(uint32_t *)(a1 + 700) = 0;
-  *(uint32_t *)(a1 + 708) = 0;
-  *(uint32_t *)(a1 + 712) = 0;
-  *(uint32_t *)(a1 + 716) = 0;
-  *(uint32_t *)(a1 + 780) = (uint32_t)(uintptr_t)(&dword_213B814);
-  _mm_storel_ps((double *)(a1 + 788), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 796), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 804), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storeh_ps((double *)(a1 + 812), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 820), G4_BITCAST<__m128>(xmmword_1C7C200));
-  _mm_storeh_ps((double *)(a1 + 828), G4_BITCAST<__m128>(xmmword_1C7C200));
-  _mm_storel_ps((double *)(a1 + 836), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 844), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 852), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 860), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 868), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 876), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 884), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 892), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 900), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 908), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 916), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 924), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 932), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 940), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 948), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 956), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 964), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 972), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 980), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 988), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 996), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 1004), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1012), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1020), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 1028), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1036), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1044), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  *(uint32_t *)(a1 + 1172) = 0;
-  _mm_storel_ps((double *)(a1 + 1052), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1060), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1068), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 1076), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1084), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1092), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 1100), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1108), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1116), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 1124), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1132), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1140), G4_BITCAST<__m128>(xmmword_1C7C1F0));
-  _mm_storel_ps((double *)(a1 + 1148), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storeh_ps((double *)(a1 + 1156), G4_BITCAST<__m128>(xmmword_1C7C1E0));
-  _mm_storel_ps((double *)(a1 + 1164), G4_BITCAST<__m128>(xmmword_1C7C1F0));
+  new (reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))) Arrow(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return &dword_213B814;
 }
 
@@ -12832,21 +12610,7 @@ int sub_637300(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_637360(uint32_t *a1, int a2)
 {
-  sub_C1A3E0((int)(uintptr_t)(a1), a2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BA48);
-  a1[3] = ((uint32_t)(uintptr_t)&off_204BBC4);
-  a1[116] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[122] = -1;
-  a1[123] = -1;
-  a1[124] = 0;
-  a1[125] = 0;
-  a1[126] = 0;
-  a1[127] = 0;
-  a1[128] = 0;
-  a1[121] = ((uint32_t)(uintptr_t)&off_208D8A8);
-  a1[131] = -1;
-  a1[137] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[138] = (uint32_t)(uintptr_t)(&dword_213B814);
+  new (reinterpret_cast<Cannonball *>(a1)) Cannonball(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return &dword_213B814;
 }
 
@@ -17925,7 +17689,7 @@ int sub_64B050(int a1)
 // ----------------------------------------------------------------------------
 int sub_64BF30(int a1)
 {
-  sub_64B050(a1);
+  reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::grabSceneNode(false);
   return 0;
 }
 
@@ -18990,7 +18754,7 @@ int * sub_653150()
 // ----------------------------------------------------------------------------
 int * sub_653170()
 {
-  return (int *)(&dword_20D566C);
+  return const_cast<int *>(static_cast<const int *>(Arrow::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -19026,11 +18790,8 @@ void nullsub_107()
 // ----------------------------------------------------------------------------
 int sub_6531C0(uint8_t *a1)
 {
-  int result;
-
-  result = G4_VCALL<int>(a1, 108, 0);
-  a1[728] = 1;
-  return result;
+  reinterpret_cast<Arrow *>(a1)->Arrow::OnReturnToPool();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -19039,7 +18800,7 @@ int sub_6531C0(uint8_t *a1)
 // ----------------------------------------------------------------------------
 int * sub_6531F0()
 {
-  return (int *)(&dword_20D5660);
+  return const_cast<int *>(static_cast<const int *>(Cannonball::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
@@ -19066,7 +18827,8 @@ void nullsub_109()
 // ----------------------------------------------------------------------------
 int sub_653230(int a1)
 {
-  return G4_VCALL<int>(a1, 108, 0);
+  reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::OnReturnToPool();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -19075,7 +18837,8 @@ int sub_653230(int a1)
 // ----------------------------------------------------------------------------
 int sub_653250(int a1)
 {
-  return *(uint32_t *)(a1 + 460);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::GetPhysicsBody()));
 }
 
 // ----------------------------------------------------------------------------
