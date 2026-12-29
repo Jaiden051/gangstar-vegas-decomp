@@ -1,3 +1,4 @@
+#include "Game/Grapher/TU20MiddlewareTypes.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
@@ -335,7 +336,7 @@ const char * sub_B657C0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_B659D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AE68);
+  reinterpret_cast<glads::GLAdsAndroid *>(a1)->glads::GLAdsAndroid::~GLAdsAndroid();
   return a1;
 }
 
@@ -453,7 +454,7 @@ int sub_B65CE0(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_B65D10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A800);
+  reinterpret_cast<pugi::xml_tree_walker *>(a1)->pugi::xml_tree_walker::~xml_tree_walker();
   return a1;
 }
 
@@ -1256,7 +1257,7 @@ void sub_B669D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B66A00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A800);
+  reinterpret_cast<pugi::xml_tree_walker *>(a1)->pugi::xml_tree_walker::~xml_tree_walker();
   opDelete(a1);
 }
 
@@ -1266,7 +1267,7 @@ void sub_B66A00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B66A30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AE68);
+  reinterpret_cast<glads::GLAdsAndroid *>(a1)->glads::GLAdsAndroid::~GLAdsAndroid();
   opDelete(a1);
 }
 
@@ -38672,7 +38673,7 @@ int sub_BC10A0(uint32_t *a1, int a2, char *a3, int a4, int a5, int a6, int a7, i
 // ----------------------------------------------------------------------------
 uint32_t * sub_BC1760(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AE68);
+  reinterpret_cast<glads::IGLAds *>(a1)->glads::IGLAds::~IGLAds();
   return a1;
 }
 
@@ -38682,7 +38683,7 @@ uint32_t * sub_BC1760(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BC1780(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer *>(a1)->pugi::xml_writer::~xml_writer();
   return a1;
 }
 
@@ -38692,7 +38693,7 @@ uint32_t * sub_BC1780(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BC17A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer_stream *>(a1)->pugi::xml_writer_stream::~xml_writer_stream();
   return a1;
 }
 
@@ -38702,7 +38703,7 @@ uint32_t * sub_BC17A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BC17C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer_glf_stream *>(a1)->pugi::xml_writer_glf_stream::~xml_writer_glf_stream();
   return a1;
 }
 
@@ -39081,7 +39082,7 @@ uint32_t * sub_BC1B60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BC1B80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer_file *>(a1)->pugi::xml_writer_file::~xml_writer_file();
   return a1;
 }
 
@@ -39715,7 +39716,7 @@ bool sub_BC23C0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_BC2400(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer_file *>(a1)->pugi::xml_writer_file::~xml_writer_file();
   opDelete(a1);
 }
 
@@ -39785,7 +39786,7 @@ void sub_BC2520(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BC2550(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer_glf_stream *>(a1)->pugi::xml_writer_glf_stream::~xml_writer_glf_stream();
   opDelete(a1);
 }
 
@@ -39795,7 +39796,7 @@ void sub_BC2550(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BC2580(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer_stream *>(a1)->pugi::xml_writer_stream::~xml_writer_stream();
   opDelete(a1);
 }
 
@@ -39805,7 +39806,7 @@ void sub_BC2580(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BC25B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AEF8);
+  reinterpret_cast<pugi::xml_writer *>(a1)->pugi::xml_writer::~xml_writer();
   opDelete(a1);
 }
 
@@ -39815,7 +39816,7 @@ void sub_BC25B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BC25E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AE68);
+  reinterpret_cast<glads::IGLAds *>(a1)->glads::IGLAds::~IGLAds();
   opDelete(a1);
 }
 
@@ -39880,8 +39881,7 @@ void sub_BC26D0(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BC2700(std::exception *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206A820);
-  g4_noop_dtor(a1);
+  reinterpret_cast<pugi::xpath_exception *>(a1)->pugi::xpath_exception::~xpath_exception();
 }
 
 // ----------------------------------------------------------------------------
@@ -39890,13 +39890,8 @@ void sub_BC2700(std::exception *a1)
 // ----------------------------------------------------------------------------
 void * sub_BC2730(uint32_t *a1)
 {
-  void *result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206A8F8);
-  result = (void *)a1[14];
-  if ( result != nullptr )
-    return (void *)VoxFreeInternal(result);
-  return result;
+  reinterpret_cast<vox::vs::VSEvent *>(a1)->vox::vs::VSEvent::~VSEvent();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -47273,8 +47268,7 @@ void sub_BCFB40(glf::Task::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_BCFB80(std::exception *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206A820);
-  g4_noop_dtor(a1);
+  reinterpret_cast<pugi::xpath_exception *>(a1)->pugi::xpath_exception::~xpath_exception();
   opDelete(a1);
 }
 
@@ -47366,9 +47360,7 @@ void sub_BCFD50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BCFDB0(void **a1)
 {
-  *a1 = &off_206A8F8;
-  if ( a1[14] != nullptr )
-    VoxFreeInternal(a1[14]);
+  reinterpret_cast<vox::vs::VSEvent *>(a1)->vox::vs::VSEvent::~VSEvent();
   opDelete(a1);
 }
 
