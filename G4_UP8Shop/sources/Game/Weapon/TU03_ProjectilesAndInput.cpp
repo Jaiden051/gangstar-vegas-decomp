@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
+#include "Game/Entity/GameObjectList.h"
+
+#include <new>
 extern "C" void g4r_5e9570(void);
 extern "C" void g4r_5a8ab0(void);
 extern "C" void g4r_5b03d0(void);
@@ -507,100 +510,45 @@ int sub_5A7C60(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7C80  (binary VA: 0x5a7c80)
-// Original: sub_5A7C80
+// Original: GameObjectList::~GameObjectList() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_5A7C80(int a1)
 {
-  uint32_t *result;
-  uint32_t *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049A88);
-  result = *(uint32_t **)(a1 + 16);
-  if ( result != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)result[111];
-      result = (uint32_t *)G4_VCALL<int>(result, 12);
-      if ( v2 == nullptr )
-        break;
-      result = v2;
-    }
-  }
-  memset((void *)(uintptr_t)(a1 + 8), 0, 16); // G4_PTR32
-  return result;
+  reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::~GameObjectList();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7CE0  (binary VA: 0x5a7ce0)
-// Original: sub_5A7CE0
+// Original: GameObjectList::AddLo(LevelObject *, bool)
 // ----------------------------------------------------------------------------
 int sub_5A7CE0(int a1, int a2)
 {
-  int result;
-  int v3;
-  int v4;
-
-  result = a2;
-  if ( *(uint32_t *)(a1 + 16) == 0 )
-  {
-    *(uint32_t *)(a1 + 16) = a2;
-LABEL_7:
-    *(uint32_t *)(a1 + 20) = a2;
-    return result;
-  }
-  v3 = *(uint32_t *)(a1 + 20);
-  v4 = *(uint32_t *)(v3 + 444);
-  if ( v4 != 0 )
-  {
-    *(uint32_t *)(v4 + 448) = a2;
-    *(uint32_t *)(a2 + 444) = v4;
-  }
-  *(uint32_t *)(v3 + 444) = a2;
-  *(uint32_t *)(a2 + 448) = v3;
-  if ( v3 == *(uint32_t *)(a1 + 20) )
-    goto LABEL_7;
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::AddLo(
+          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), false))); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7D30  (binary VA: 0x5a7d30)
-// Original: sub_5A7D30
+// Original: GameObjectList::RemoveLo(LevelObject *)
 // ----------------------------------------------------------------------------
 int sub_5A7D30(int a1, int a2)
 {
-  int v2;
-  int result;
-  int v4;
-
-  v2 = *(uint32_t *)(a2 + 448);
-  result = *(uint32_t *)(a2 + 444);
-  if ( v2 != 0 )
-    *(uint32_t *)(v2 + 444) = result;
-  if ( *(uint32_t *)(a1 + 16) == a2 )
-    *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 444);
-  v4 = *(uint32_t *)(a2 + 444);
-  if ( v4 != 0 )
-    *(uint32_t *)(v4 + 448) = *(uint32_t *)(a2 + 448);
-  if ( *(uint32_t *)(a1 + 20) == a2 )
-    *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 448);
-  *(uint32_t *)(a2 + 448) = 0;
-  *(uint32_t *)(a2 + 444) = 0;
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::RemoveLo(
+          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))))); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7DB0  (binary VA: 0x5a7db0)
-// Original: sub_5A7DB0
+// Original: GameObjectList::RemoveAndDestroy(GameObjectInterface *)
 // ----------------------------------------------------------------------------
 int sub_5A7DB0(int a1, int a2)
 {
-  int v2;
-
-  v2 = G4_VCALL<int>(a1, 12, a2);
-  if ( a2 != 0 )
-    G4_VCALL<void>(a2, 12);
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::RemoveAndDestroy(
+          reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(a2))))); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -1182,27 +1130,11 @@ void sub_5A8850(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8880  (binary VA: 0x5a8880)
-// Original: sub_5A8880
+// Original: GameObjectList::~GameObjectList() [D0]
 // ----------------------------------------------------------------------------
 void sub_5A8880(char *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049A88);
-  v1 = *((uint32_t **)a1 + 4);
-  if ( v1 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)v1[111];
-      G4_VCALL<void>(v1, 12);
-      if ( v2 == nullptr )
-        break;
-      v1 = v2;
-    }
-  }
-  memset(a1 + 8, 0, 16);
+  reinterpret_cast<GameObjectList *>(a1)->GameObjectList::~GameObjectList();
   opDelete(a1);
 }
 
@@ -1252,22 +1184,13 @@ int (**sub_5A8950(int a1))(int)
 }
 // ----------------------------------------------------------------------------
 // Function: sub_5A89C0  (binary VA: 0x5a89c0)
-// Original: sub_5A89C0
+// Original: NameIterationCondition::operator()(const GameObjectInterface *) const
 // ----------------------------------------------------------------------------
 int sub_5A89C0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  const char *s2;
-
-  v2 = G4_VCALL<int>(a2, 44);
-  v3 = 0;
-  if ( v2 != 0 )
-  {
-    s2 = (const char *)G4_VCALL<int>(a2, 44);
-    LOBYTE(v3) = strcmp(*(const char **)(a1 + 4), s2) == 0;
-  }
-  return v3;
+  return reinterpret_cast<const NameIterationCondition *>(static_cast<uintptr_t>(a1))
+      ->NameIterationCondition::operator()(
+          reinterpret_cast<const GameObjectInterface *>(static_cast<uintptr_t>(a2))) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7902,161 +7825,75 @@ int sub_5B31B0(int a1, char a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B32C0  (binary VA: 0x5b32c0)
-// Original: sub_5B32C0
+// Original: GameObjectList::GameObjectList()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B32C0(uint32_t *a1)
 {
-  a1[1] = -1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2049A88);
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
+  ::new (a1) GameObjectList();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B3300  (binary VA: 0x5b3300)
-// Original: sub_5B3300
+// Original: GameObjectList::Clear()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B3300(int a1)
 {
-  uint32_t *result;
-  uint32_t *v2;
-
-  result = *(uint32_t **)(a1 + 16);
-  if ( result != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)result[111];
-      result = (uint32_t *)G4_VCALL<int>(result, 12);
-      if ( v2 == nullptr )
-        break;
-      result = v2;
-    }
-  }
-  memset((void *)(uintptr_t)(a1 + 8), 0, 16); // G4_PTR32
-  return result;
+  reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->Clear();
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B3340  (binary VA: 0x5b3340)
-// Original: sub_5B3340
+// Original: GameObjectList::Size() const
 // ----------------------------------------------------------------------------
 int sub_5B3340(int a1)
 {
-  int v1;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 8);
-  for ( result = 0; v1 != 0; ++result )
-    v1 = *(uint32_t *)(v1 + 48);
-  return result;
+  return reinterpret_cast<const GameObjectList *>(static_cast<uintptr_t>(a1))->Size();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B3360  (binary VA: 0x5b3360)
-// Original: sub_5B3360
+// Original: GameObjectList::InsertAfter(GameObjectInterface *, GameObjectInterface *)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B3360(int a1, uint32_t *a2, int a3)
 {
-  uint32_t *result;
-  int v4;
-
-  result = a2;
-  v4 = *(uint32_t *)(a3 + 48);
-  if ( v4 != 0 )
-  {
-    *(uint32_t *)(v4 + 44) = (uint32_t)(uintptr_t)(a2);
-    a2[12] = v4;
-  }
-  *(uint32_t *)(a3 + 48) = (uint32_t)(uintptr_t)(a2);
-  a2[11] = a3;
-  if ( *(uint32_t *)(a1 + 12) == a3 )
-    *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(a2);
-  a2[10] = a1;
-  return result;
+  return reinterpret_cast<uint32_t *>(
+      reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->InsertAfter(
+          reinterpret_cast<GameObjectInterface *>(a2),
+          reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(a3))));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B33A0  (binary VA: 0x5b33a0)
-// Original: sub_5B33A0
+// Original: GameObjectList::InsertAfterLo(LevelObject *, LevelObject *)
 // ----------------------------------------------------------------------------
 int sub_5B33A0(int a1, int a2, int a3)
 {
-  int result;
-  int v4;
-
-  result = a3;
-  v4 = *(uint32_t *)(a3 + 444);
-  if ( v4 != 0 )
-  {
-    *(uint32_t *)(v4 + 448) = a2;
-    *(uint32_t *)(a2 + 444) = v4;
-  }
-  *(uint32_t *)(a3 + 444) = a2;
-  *(uint32_t *)(a2 + 448) = a3;
-  if ( *(uint32_t *)(a1 + 20) == a3 )
-    *(uint32_t *)(a1 + 20) = a2;
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->InsertAfterLo(
+          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)),
+          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a3))))); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B3400  (binary VA: 0x5b3400)
-// Original: sub_5B3400
+// Original: GameObjectList::ForEach(ForEachFunction &) const
 // ----------------------------------------------------------------------------
 int sub_5B3400(int a1, int (***a2)(uint32_t, int, uint32_t))
 {
-  int result;
-  int v3;
-
-  result = *(uint32_t *)(a1 + 16);
-  if ( result != 0 )
-  {
-    while ( 1 )
-    {
-      v3 = *(uint32_t *)(result + 444);
-      result = (**a2)((uint32_t)(uintptr_t)(a2), result, 0);
-      if ( (uint8_t)result == 0 || v3 == 0 )
-        break;
-      result = v3;
-    }
-  }
-  return result;
+  return reinterpret_cast<const GameObjectList *>(static_cast<uintptr_t>(a1))
+      ->ForEach(*reinterpret_cast<ForEachFunction *>(a2));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B3450  (binary VA: 0x5b3450)
-// Original: sub_5B3450
+// Original: GameObjectList::UpdateGameObjects(int, bool)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B3450(int a1, int a2, char a3)
 {
-  uint32_t *result;
-  uint32_t *v4;
-
-  result = *(uint32_t **)(a1 + 16);
-  if ( result != nullptr )
-  {
-    if ( a3 != 0 )
-    {
-      do
-        result = (uint32_t *)result[111];
-      while ( result != nullptr );
-    }
-    else
-    {
-      while ( 1 )
-      {
-        v4 = (uint32_t *)result[111];
-        result = (uint32_t *)G4_VCALL<int>(result, 24, a2);
-        if ( v4 == nullptr )
-          break;
-        result = v4;
-      }
-    }
-  }
-  return result;
+  reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->UpdateGameObjects(a2, a3 != 0);
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -16318,69 +16155,24 @@ int sub_5C1160(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C11D0  (binary VA: 0x5c11d0)
-// Original: sub_5C11D0
+// Original: GameObjectList::Remove(GameObjectInterface *)
 // ----------------------------------------------------------------------------
 int sub_5C11D0(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  v2 = a2[11];
-  v3 = a2[12];
-  if ( v2 != 0 )
-    *(uint32_t *)(v2 + 48) = v3;
-  if ( (uint32_t *)a1[2] == a2 )
-    a1[2] = a2[12];
-  v4 = a2[12];
-  if ( v4 != 0 )
-    *(uint32_t *)(v4 + 44) = a2[11];
-  if ( (uint32_t *)a1[3] == a2 )
-    a1[3] = a2[11];
-  a2[11] = 0;
-  a2[12] = 0;
-  a2[10] = 0;
-  v5 = sub_5EE7E0(a2);
-  if ( v5 != 0 )
-    G4_VCALL<void>(a1, 24, v5);
-  return v3;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObjectList *>(a1)->GameObjectList::Remove(
+          reinterpret_cast<GameObjectInterface *>(a2)))); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C1250  (binary VA: 0x5c1250)
-// Original: sub_5C1250
+// Original: GameObjectList::Add(GameObjectInterface *, bool)
 // ----------------------------------------------------------------------------
 int sub_5C1250(uint32_t *a1, uint32_t *a2, uint8_t a3)
 {
-  int v3;
-  int v4;
-  int result;
-
-  if ( a1[2] == 0 )
-  {
-    a1[2] = (uint32_t)(uintptr_t)(a2);
-LABEL_9:
-    a1[3] = (uint32_t)(uintptr_t)(a2);
-    goto LABEL_5;
-  }
-  v3 = a1[3];
-  v4 = *(uint32_t *)(v3 + 48);
-  if ( v4 != 0 )
-  {
-    *(uint32_t *)(v4 + 44) = (uint32_t)(uintptr_t)(a2);
-    a2[12] = v4;
-  }
-  *(uint32_t *)(v3 + 48) = (uint32_t)(uintptr_t)(a2);
-  a2[11] = v3;
-  if ( v3 == a1[3] )
-    goto LABEL_9;
-LABEL_5:
-  a2[10] = (uint32_t)(uintptr_t)(a1);
-  result = sub_5EE7E0(a2);
-  if ( result != 0 )
-    return G4_VCALL<int>(a1, 20, result, a3);
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<GameObjectList *>(a1)->GameObjectList::Add(
+          reinterpret_cast<GameObjectInterface *>(a2), a3 != 0))); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -28064,11 +27856,11 @@ int sub_5E60D0(int a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E60F0  (binary VA: 0x5e60f0)
-// Original: sub_5E60F0
+// Original: XmlMap::~XmlMap() [D1]
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E60F0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<XmlMap *>(a1)->XmlMap::~XmlMap();
   return a1;
 }
 
@@ -28110,20 +27902,20 @@ void nullsub_48()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6150  (binary VA: 0x5e6150)
-// Original: sub_5E6150
+// Original: GameObjectInterface::GetName() const
 // ----------------------------------------------------------------------------
 void * sub_5E6150()
 {
-  return &unk_1B15112;
+  return const_cast<void *>(reinterpret_cast<const void *>(GameObjectInterface::GetDefaultName()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6170  (binary VA: 0x5e6170)
-// Original: sub_5E6170
+// Original: GameObjectInterface::GetScriptLOD() const
 // ----------------------------------------------------------------------------
 int sub_5E6170(int a1)
 {
-  return *(uint32_t *)(a1 + 56);
+  return reinterpret_cast<const GameObjectInterface *>(static_cast<uintptr_t>(a1))->GameObjectInterface::GetScriptLOD();
 }
 
 // ----------------------------------------------------------------------------
@@ -30115,11 +29907,11 @@ void sub_5E7630(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E7660  (binary VA: 0x5e7660)
-// Original: sub_5E7660
+// Original: XmlMap::~XmlMap() [D0]
 // ----------------------------------------------------------------------------
 void sub_5E7660(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<XmlMap *>(a1)->XmlMap::~XmlMap();
   opDelete(a1);
 }
 

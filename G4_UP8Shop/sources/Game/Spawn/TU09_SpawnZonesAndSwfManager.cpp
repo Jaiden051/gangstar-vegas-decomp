@@ -1,5 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
+#include "Game/Entity/GameObjectInterface.h"
+
+#include <cstring>
+#include <new>
 extern "C" void g4r_75c7f0(void);
 extern "C" void g4r_765480(void);
 extern "C" void g4r_715050(void);
@@ -4793,51 +4797,12 @@ int sub_71C210(int a1)
 // ============================================================================
 // Address:   0x71c220 (size: 143 bytes)
 // Symbol:    sub_71C220
-// Demangled: sub_71C220
+// Demangled: GameObjectInterface::~GameObjectInterface() [D1]
 // ============================================================================
 void ( **sub_71C220(int a1))()
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  v1 = *(uint32_t ***)(a1 + 20);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v2 = *(uint32_t ***)(a1 + 16);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t ***)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v2);
-  v4 = *(uint32_t **)(a1 + 32);
-  v5 = *(uint32_t **)(a1 + 28);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *(uint32_t **)(a1 + 28);
-  }
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(a1))->GameObjectInterface::~GameObjectInterface();
+  return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71C2B0  (binary VA: 0x71c2b0)
@@ -4968,50 +4933,11 @@ int sub_71C400(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71C410  (binary VA: 0x71c410)
-// Original: sub_71C410
+// Original: GameObjectInterface::~GameObjectInterface() [D0]
 // ----------------------------------------------------------------------------
 void sub_71C410(void *a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  v1 = *((uint32_t ***)a1 + 5);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v2 = *((uint32_t ***)a1 + 4);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t ***)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v2);
-  v4 = *((uint32_t **)a1 + 8);
-  v5 = *((uint32_t **)a1 + 7);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *((uint32_t **)a1 + 7);
-  }
-  *((uint32_t *)a1 + 8) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<GameObjectInterface *>(a1)->GameObjectInterface::~GameObjectInterface();
   opDelete(a1);
 }
 
@@ -5089,54 +5015,12 @@ int sub_71C550(int a1)
 // ============================================================================
 // Address:   0x71c560 (size: 175 bytes)
 // Symbol:    sub_71C560
-// Demangled: sub_71C560
+// Demangled: Transformation::~Transformation() [D1]
 // ============================================================================
 void ( **sub_71C560(int a1))()
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059728);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_205976C);
-  g4_std::string::Destroy(a1 + 88);
-  v1 = *(uint32_t ***)(a1 + 20);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v2 = *(uint32_t ***)(a1 + 16);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t ***)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v2);
-  v4 = *(uint32_t **)(a1 + 32);
-  v5 = *(uint32_t **)(a1 + 28);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *(uint32_t **)(a1 + 28);
-  }
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
+  reinterpret_cast<Transformation *>(static_cast<uintptr_t>(a1))->Transformation::~Transformation();
+  return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71C610  (binary VA: 0x71c610)
@@ -5212,53 +5096,11 @@ int sub_71C6D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71C6E0  (binary VA: 0x71c6e0)
-// Original: sub_71C6E0
+// Original: Transformation::~Transformation() [D0]
 // ----------------------------------------------------------------------------
 void sub_71C6E0(char *a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059728);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_205976C);
-  g4_std::string::Destroy(a1 + 88);
-  v1 = *((uint32_t ***)a1 + 5);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  *((uint32_t *)a1 + 3) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v2 = *((uint32_t ***)a1 + 4);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t ***)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v2);
-  v4 = *((uint32_t **)a1 + 8);
-  v5 = *((uint32_t **)a1 + 7);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *((uint32_t **)a1 + 7);
-  }
-  *((uint32_t *)a1 + 8) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDelete(*((void **)a1 + 4));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<Transformation *>(a1)->Transformation::~Transformation();
   opDelete(a1);
 }
 
@@ -6323,96 +6165,12 @@ int sub_71D6E0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71D850  (binary VA: 0x71d850)
-// Original: sub_71D850
+// Original: Transformation::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71D850(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  char *v8;
-  typedef uint32_t *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11;
-  typedef uint8_t _g4_t_v12[7];
-  typedef uint8_t _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (17u + sizeof(_g4_t_v12)) > _g4_s2 ? (17u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v13)) > _g4_s3 ? (24u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v14)) > _g4_s4 ? (28u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 17u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-
-  v1 = (uint32_t *)opNew(0x18u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "position";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v12));
-  v1[1] = 60;
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204B1E8);
-  sub_A7A910(a1, "position", v1);
-  v4 = (uint32_t *)opNew(0x1Cu);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v4;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "rotation";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v6, (int)(uintptr_t)(&v12[1]));
-  v5[1] = 72;
-  v5[3] = 0;
-  v5[4] = 0;
-  v5[5] = 0;
-  v5[6] = 1065353216;
-  *v5 = (uint32_t)(uintptr_t)(&off_2059F48);
-  sub_A7A910(a1, "rotation", v5);
-  *(uint32_t *)&v12[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(v13, &v12[3]);
-  v10 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v14, v13);
-    v7 = v10;
-    *v10 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v8 = "name";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v14, v13);
-    v7 = v10;
-    v8 = "NonEmptyString";
-    *v10 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v11 = v7;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v8, (int)(uintptr_t)(&v12[2]));
-  v11[1] = 88;
-  *v11 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::construct_copy(v11 + 3, v14);
-  g4_std::string::Destroy(v14);
-  *v11 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v11 + 4, v13);
-  sub_A7A910(a1, "name", v11);
-  g4_std::string::Destroy(v13);
-  return ((g4_std::string::Destroy(&v12[3])), (int)0);
+  reinterpret_cast<Transformation *>(static_cast<uintptr_t>(a1))->Transformation::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18963,13 +18721,11 @@ int sub_734A70(uint32_t *a1, char *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_734B10  (binary VA: 0x734b10)
-// Original: sub_734B10
+// Original: Transformation::SetPosition(const G4Vec3f &)
 // ----------------------------------------------------------------------------
 uint32_t * sub_734B10(uint32_t *a1, uint32_t *a2)
 {
-  a1[15] = *a2;
-  a1[16] = a2[1];
-  a1[17] = a2[2];
+  reinterpret_cast<Transformation *>(a1)->SetPosition(*reinterpret_cast<const G4Vec3f *>(a2));
   return a1;
 }
 
@@ -18978,25 +18734,12 @@ uint32_t * sub_734B10(uint32_t *a1, uint32_t *a2)
 // ============================================================================
 // Address:   0x734b50 (size: 147 bytes)
 // Symbol:    sub_734B50
-// Demangled: sub_734B50
+// Demangled: GameObjectInterface::GameObjectInterface(const char *)
 // ============================================================================
 int (**sub_734B50(uint32_t *a1, char *a2))(int)
 {
-  sub_A6A8F0(a1, a2);
-  *a1 = ((uint32_t)(uintptr_t)&off_2059548);
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[3] = ((uint32_t)(uintptr_t)&off_205958C);
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = -1;
-  a1[14] = 0;
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205958C));
+  GameObjectInterface::ConstructBase(reinterpret_cast<GameObjectInterface *>(a1), a2);
+  return reinterpret_cast<int (**)(int)>(reinterpret_cast<uintptr_t>(&off_205958C));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_734BF0  (binary VA: 0x734bf0)
@@ -19920,32 +19663,11 @@ LABEL_3:
 
 // ----------------------------------------------------------------------------
 // Function: sub_7361D0  (binary VA: 0x7361d0)
-// Original: sub_7361D0
+// Original: Transformation::Transformation(const char *)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7361D0(uint32_t *a1, char *a2)
 {
-  sub_A6A8F0(a1, a2);
-  a1[15] = 0;
-  a1[16] = 0;
-  a1[17] = 0;
-  a1[18] = 0;
-  a1[19] = 0;
-  a1[20] = 0;
-  a1[21] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2059728);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205976C);
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = -1;
-  a1[14] = 0;
-  a1[22] = (uint32_t)(uintptr_t)(&dword_213B814);
+  ::new (a1) Transformation(a2);
   return &dword_213B814;
 }
 
@@ -44768,20 +44490,20 @@ int sub_774100(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_774120  (binary VA: 0x774120)
-// Original: sub_774120
+// Original: GameObjectInterface::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_774120()
 {
-  return (int *)(&dword_20D61E8);
+  return const_cast<int *>(reinterpret_cast<const int *>(GameObjectInterface::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_774140  (binary VA: 0x774140)
-// Original: sub_774140
+// Original: GameObjectInterface::getFrameActions() const
 // ----------------------------------------------------------------------------
 int sub_774140()
 {
-  return 0;
+  return GameObjectInterface::GetDefaultFrameActions();
 }
 
 // ----------------------------------------------------------------------------
@@ -44813,41 +44535,42 @@ void nullsub_224()
 
 // ----------------------------------------------------------------------------
 // Function: sub_774190  (binary VA: 0x774190)
-// Original: sub_774190
+// Original: Transformation::GetPosition() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_774190(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[15];
-  a1[1] = a2[16];
-  a1[2] = a2[17];
+  const G4Vec3f pos = reinterpret_cast<const Transformation *>(a2)->Transformation::GetPosition();
+  std::memcpy(a1, &pos, sizeof(pos));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7741B0  (binary VA: 0x7741b0)
-// Original: sub_7741B0
+// Original: Transformation::GetRotation() const
 // ----------------------------------------------------------------------------
 int sub_7741B0(int a1)
 {
-  return a1 + 72;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const Transformation *>(static_cast<uintptr_t>(a1))->Transformation::GetRotation())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7741C0  (binary VA: 0x7741c0)
-// Original: sub_7741C0
+// Original: Transformation::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_7741C0()
 {
-  return (int *)(&dword_20D61B8);
+  return const_cast<int *>(reinterpret_cast<const int *>(Transformation::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7741E0  (binary VA: 0x7741e0)
-// Original: sub_7741E0
+// Original: Transformation::GetName() const
 // ----------------------------------------------------------------------------
 int sub_7741E0(int a1)
 {
-  return *(uint32_t *)(a1 + 88);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Transformation *>(static_cast<uintptr_t>(a1))->Transformation::GetName())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------

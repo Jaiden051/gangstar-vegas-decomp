@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
+#include "Game/Entity/XmlMap.h"
 extern "C" void g4r_a6dca0(void);
 extern "C" void g4r_a77b20(void);
 extern "C" void g4r_a444e0(void);
@@ -42278,44 +42279,11 @@ int sub_A6A800(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A6A8F0  (binary VA: 0xa6a8f0)
-// Original: sub_A6A8F0
+// Original: XmlMap::XmlMap(const char *)
 // ----------------------------------------------------------------------------
 int sub_A6A8F0(int a1, char *a2)
 {
-  const char *v2;
-  size_t v3;
-  unsigned int v4;
-  const char *i;
-  int v6;
-  int result;
-  typedef unsigned int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef const char *_g4_t_s[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v9)) > _g4_s1 ? (27u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_s)) > _g4_s2 ? (28u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 27u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 28u);
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(s), a2, (int)(uintptr_t)(&v9));
-  GLFUtils::ToLowerCase(s, 0, -1);
-  v2 = s[0];
-  v3 = strlen(s[0]);
-  v4 = 0;
-  for ( i = &v2[v3]; v2 != i; v4 ^= (v4 << 6) + ((unsigned int)(v4) >> 2) - 1640531527 + v6 )
-    v6 = *v2++;
-  v8 = v4;
-  g4_std::string::Destroy(s);
-  *(uint32_t *)(a1 + 8) = v8;
-  result = sub_AB7A40();
-  *(uint8_t *)(a1 + 4) = result;
-  return result;
+  return XmlMap::ConstructBase(reinterpret_cast<XmlMap *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------

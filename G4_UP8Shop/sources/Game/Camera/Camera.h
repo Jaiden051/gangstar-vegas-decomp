@@ -13,6 +13,19 @@ struct G4Vec3f {
     float z;
 };
 
+// ABI-compatible quaternion (16 bytes, matching glitch::core::quaternion).
+struct G4Quatf {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+// ABI-compatible 4x4 float matrix (64 bytes, matching glitch::core::CMatrix4<float>).
+struct G4Mat4f {
+    float m[16];
+};
+
 // Minimal GNU libstdc++ 32-bit COW std::string storage slot (4 bytes).
 struct G4CowStringSlot {
     char *data;

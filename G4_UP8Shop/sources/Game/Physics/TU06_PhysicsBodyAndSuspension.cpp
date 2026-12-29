@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
+#include "Game/Entity/Handleable.h"
 extern "C" void g4r_6883f0(void);
 extern "C" void g4r_69b5c0(void);
 extern "C" void g4r_69ba80(void);
@@ -23698,48 +23699,11 @@ void sub_6B1C50(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6B1C80  (binary VA: 0x6b1c80)
-// Original: sub_6B1C80
+// Original: Gangstar::Handleable::~Handleable() [D1]
 // ----------------------------------------------------------------------------
 void sub_6B1C80(int a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v1 = *(uint32_t ***)(a1 + 8);
-  v2 = *(uint32_t ***)(a1 + 4);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t ***)(a1 + 4);
-  }
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v2);
-  v4 = *(uint32_t **)(a1 + 20);
-  v5 = *(uint32_t **)(a1 + 16);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *(uint32_t **)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
+  reinterpret_cast<Gangstar::Handleable *>(static_cast<uintptr_t>(a1))->Gangstar::Handleable::~Handleable();
 }
 
 // ----------------------------------------------------------------------------
@@ -25352,48 +25316,11 @@ int sub_6B3D00(hkpVehicleInstance::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6B3E10  (binary VA: 0x6b3e10)
-// Original: sub_6B3E10
+// Original: Gangstar::Handleable::~Handleable() [D0]
 // ----------------------------------------------------------------------------
 void sub_6B3E10(void *a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v1 = *((uint32_t ***)a1 + 2);
-  v2 = *((uint32_t ***)a1 + 1);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t ***)a1 + 1);
-  }
-  *((uint32_t *)a1 + 2) = (uint32_t)(uintptr_t)(v2);
-  v4 = *((uint32_t **)a1 + 5);
-  v5 = *((uint32_t **)a1 + 4);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *((uint32_t **)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    opDelete(*((void **)a1 + 1));
+  reinterpret_cast<Gangstar::Handleable *>(a1)->Gangstar::Handleable::~Handleable();
   opDelete(a1);
 }
 
