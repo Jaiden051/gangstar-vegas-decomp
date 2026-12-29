@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Gameplay/SideMissions.h"
+#include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
@@ -8967,44 +8968,9 @@ int sub_665250(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_6652B0(int a1, int a2, char a3)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204DEC8);
-  *(uint32_t *)(a1 + 4) = a2;
-  *(uint32_t *)(a1 + 32) = a1 + 32;
-  *(uint32_t *)(a1 + 36) = a1 + 32;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 108) = a1 + 100;
-  *(uint32_t *)(a1 + 112) = a1 + 100;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 144) = a1 + 136;
-  *(uint32_t *)(a1 + 148) = a1 + 136;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint8_t *)(a1 + 156) = a3;
-  *(uint32_t *)(a1 + 64) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsStreamer(
+      reinterpret_cast<void *>(static_cast<uintptr_t>(a2)),
+      a3 != 0);
   return a1;
 }
 
@@ -14360,18 +14326,7 @@ int sub_6746B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_674790(char *a1)
 {
-  char *v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204D5A8);
-  v1 = a1 + 64;
-  g4_std::string::Destroy(a1 + 72);
-  g4_std::string::Destroy(a1 + 68);
-  do
-  {
-    v1 -= 4;
-    sub_67E990(v1, 0);
-  }
-  while ( a1 + 4 != v1 );
+  reinterpret_cast<PhysicsRagdoll *>(a1)->PhysicsRagdoll::~PhysicsRagdoll();
   opDelete(a1);
 }
 
@@ -14718,13 +14673,7 @@ void sub_674EA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_674F50(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204D000);
-  if ( *(uint32_t *)(a1 + 28) != 0 )
-    opDelete(*(void **)(a1 + 28));
-  *(uint32_t *)(a1 + 28) = 0;
-  g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    a1 + 4,
-    *(uint32_t **)(a1 + 12));
+  reinterpret_cast<PhysicsMaterialInfo *>(static_cast<uintptr_t>(a1))->PhysicsMaterialInfo::~PhysicsMaterialInfo();
 }
 
 // ----------------------------------------------------------------------------
@@ -14733,16 +14682,7 @@ void sub_674F50(int a1)
 // ----------------------------------------------------------------------------
 void sub_674FB0(void **a1)
 {
-  uint32_t *v1;
-
-  *a1 = &off_204D000;
-  if ( a1[7] != nullptr )
-    opDelete(a1[7]);
-  v1 = (uint32_t *)(a1[3]);
-  a1[7] = nullptr;
-  g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    (int)(uintptr_t)(a1 + 1),
-    v1);
+  reinterpret_cast<PhysicsMaterialInfo *>(a1)->PhysicsMaterialInfo::~PhysicsMaterialInfo();
   opDelete(a1);
 }
 
@@ -15291,98 +15231,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 void sub_6757B0(int a1)
 {
-  void **v1;
-  void **v2;
-  void **v3;
-  void **v4;
-  void *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  char *v8;
-  char *v9;
-  void *v10;
-
-  v1 = *(void ***)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204DEC8);
-  if ( v1 != nullptr )
-  {
-    v2 = &v1[3 * (uint32_t)(uintptr_t)(*(v1 - 1))];
-    while ( v2 != v1 )
-    {
-      while ( 1 )
-      {
-        v2 -= 3;
-        if ( *v2 == nullptr )
-          break;
-        opDelete(*v2);
-        v1 = *(void ***)(a1 + 64);
-        if ( v2 == v1 )
-          goto LABEL_6;
-      }
-    }
-LABEL_6:
-    opDeleteArray(v2 - 1);
-  }
-  v3 = *(void ***)(a1 + 68);
-  *(uint32_t *)(a1 + 64) = 0;
-  if ( v3 != nullptr )
-  {
-    v4 = &v3[3 * (uint32_t)(uintptr_t)(*(v3 - 1))];
-    while ( v3 != v4 )
-    {
-      while ( 1 )
-      {
-        v4 -= 3;
-        if ( *v4 == nullptr )
-          break;
-        opDelete(*v4);
-        v3 = *(void ***)(a1 + 68);
-        if ( v3 == v4 )
-          goto LABEL_12;
-      }
-    }
-LABEL_12:
-    opDeleteArray(v3 - 1);
-  }
-  v5 = *(void **)(a1 + 140);
-  *(uint32_t *)(a1 + 68) = 0;
-  g4_std::Rb_tree_int_const_pair_int_const_195f4d::M_erase(
-    a1 + 132,
-    v5);
-  if ( *(uint32_t *)(a1 + 120) != 0 )
-    opDelete(*(void **)(a1 + 120));
-  g4_std::Rb_tree_PhysicsStreamerListener_69b871::M_erase(
-    a1 + 96,
-    *(void **)(a1 + 104));
-  v6 = *(uint32_t **)(a1 + 32);
-  if ( v6 != (uint32_t *)(a1 + 32) )
-  {
-    while ( 1 )
-    {
-      v7 = (uint32_t *)*v6;
-      opDelete(v6);
-      if ( v7 == (uint32_t *)(a1 + 32) )
-        break;
-      v6 = v7;
-    }
-  }
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  v8 = *(char **)(a1 + 12);
-  v9 = *(char **)(a1 + 8);
-  if ( v8 != v9 )
-  {
-    do
-    {
-      v10 = v9;
-      v9 += 4;
-      g4_std::string::Destroy(v10);
-    }
-    while ( v8 != v9 );
-    v9 = *(char **)(a1 + 8);
-  }
-  if ( v9 != nullptr )
-    opDelete(v9);
+  reinterpret_cast<PhysicsStreamer *>(static_cast<uintptr_t>(a1))->PhysicsStreamer::~PhysicsStreamer();
 }
 
 // ----------------------------------------------------------------------------
@@ -15391,7 +15240,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 void sub_6758F0(void *a1)
 {
-  sub_6757B0((int)(uintptr_t)(a1));
+  reinterpret_cast<PhysicsStreamer *>(a1)->PhysicsStreamer::~PhysicsStreamer();
   opDelete(a1);
 }
 
@@ -18537,7 +18386,7 @@ int sub_67D530(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_67D560(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204DDF8);
+  reinterpret_cast<PhysicsWaterEnvironment *>(a1)->PhysicsWaterEnvironment::~PhysicsWaterEnvironment();
   return a1;
 }
 
@@ -18991,7 +18840,7 @@ void g4_std::auto_ptr_WorldPhysicsLoadTask_ef53e5::Destroy(std::auto_ptr<WorldPh
 // ----------------------------------------------------------------------------
 void sub_67D980(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204DDF8);
+  reinterpret_cast<PhysicsWaterEnvironment *>(a1)->PhysicsWaterEnvironment::~PhysicsWaterEnvironment();
   opDelete(a1);
 }
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Physics/PhysicsStates.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
 #include "Game/Entity/Handleable.h"
@@ -4702,30 +4703,7 @@ uint32_t * sub_6885D0(uint32_t *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_688660(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = *(uint32_t **)(a1 + 20);
-  v2 = *(uint32_t **)(a1 + 16);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053708);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t **)(a1 + 16);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
+  reinterpret_cast<PhysicsCollision *>(static_cast<uintptr_t>(a1))->PhysicsCollision::~PhysicsCollision();
 }
 
 // ----------------------------------------------------------------------------
@@ -4734,30 +4712,7 @@ void sub_688660(int a1)
 // ----------------------------------------------------------------------------
 void sub_6886E0(void *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = *((uint32_t **)a1 + 5);
-  v2 = *((uint32_t **)a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053708);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t **)a1 + 4);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    opDelete(*((void **)a1 + 1));
+  reinterpret_cast<PhysicsCollision *>(a1)->PhysicsCollision::~PhysicsCollision();
   opDelete(a1);
 }
 
@@ -6055,46 +6010,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 void sub_68ADC0(int a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053A18);
-  sub_664630(*(uint32_t *)(a1 + 28), a1);
-  v1 = *(uint32_t ***)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v2 = *(uint32_t ***)(a1 + 4);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t ***)(a1 + 4);
-  }
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v2);
-  v4 = *(uint32_t **)(a1 + 20);
-  v5 = *(uint32_t **)(a1 + 16);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *(uint32_t **)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
+  reinterpret_cast<PhysicsExplosion *>(static_cast<uintptr_t>(a1))->PhysicsExplosion::~PhysicsExplosion();
 }
 
 // ----------------------------------------------------------------------------
@@ -6103,46 +6019,7 @@ void sub_68ADC0(int a1)
 // ----------------------------------------------------------------------------
 void sub_68AE60(void *a1)
 {
-  uint32_t **v1;
-  uint32_t **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053A18);
-  sub_664630(*((uint32_t *)a1 + 7), (int)(uintptr_t)(a1));
-  v1 = *((uint32_t ***)a1 + 2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v2 = *((uint32_t ***)a1 + 1);
-  if ( v2 != v1 )
-  {
-    do
-    {
-      v3 = *v2++;
-      *v3 = 0;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t ***)a1 + 1);
-  }
-  *((uint32_t *)a1 + 2) = (uint32_t)(uintptr_t)(v2);
-  v4 = *((uint32_t **)a1 + 5);
-  v5 = *((uint32_t **)a1 + 4);
-  if ( v5 != v4 )
-  {
-    do
-    {
-      v6 = (uint32_t *)*v5++;
-      *v6 = 0;
-    }
-    while ( v4 != v5 );
-    v5 = *((uint32_t **)a1 + 4);
-  }
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v5);
-  if ( v5 != nullptr )
-    opDelete(v5);
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    opDelete(*((void **)a1 + 1));
+  reinterpret_cast<PhysicsExplosion *>(a1)->PhysicsExplosion::~PhysicsExplosion();
   opDelete(a1);
 }
 
@@ -7731,15 +7608,7 @@ int sub_68E0F0(int a1)
 // ----------------------------------------------------------------------------
 void sub_68E190(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20511C8);
-  sub_658B30(a1);
-  if ( a1[20] != 0 )
-  {
-    G4_VCALL<void>(a1, 20);
-    sub_6B4810(a1[20]);
-    a1[20] = 0;
-  }
-  sub_672570(a1);
+  reinterpret_cast<PhysicsHavokRagdoll *>(a1)->PhysicsHavokRagdoll::~PhysicsHavokRagdoll();
   opDelete(a1);
 }
 
@@ -7749,15 +7618,8 @@ void sub_68E190(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_68E200(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20511C8);
-  sub_658B30(a1);
-  if ( a1[20] != 0 )
-  {
-    G4_VCALL<void>(a1, 20);
-    sub_6B4810(a1[20]);
-    a1[20] = 0;
-  }
-  return sub_672570(a1);
+  reinterpret_cast<PhysicsHavokRagdoll *>(a1)->PhysicsHavokRagdoll::~PhysicsHavokRagdoll();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7838,34 +7700,9 @@ int sub_68E600(int a1, hkString::Self *a2)
 // ----------------------------------------------------------------------------
 int sub_68E730(uint32_t *a1)
 {
-  int v1;
-  hkpWorld::Self *v2;
-  hkpAction::Self *v3;
-  int address;
-
-  v1 = a1[6];
-  *a1 = ((uint32_t)(uintptr_t)&off_2051520);
-  if ( v1 != 0 )
-  {
-    v2 = *(hkpWorld::Self **)(*(uint32_t *)(a1[46] + *(uint32_t *)(*(uint32_t *)a1[46] - 12) + 28) + 180);
-    hkpWorld::lock(v2);
-    v3 = (hkpAction::Self *)a1[6];
-    if ( *((uint32_t *)v3 + 2) != 0 )
-    {
-      hkpWorld::removeAction(v2, v3);
-      G4_VCALL<void>(a1[6], 48);
-      v3 = (hkpAction::Self *)a1[6];
-    }
-    sub_6B4810(v3);
-    hkpWorld::unlock(v2);
-    a1[6] = 0;
-  }
-  g4_std::string::Destroy(a1 + 47);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, uint32_t *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           224);
+  reinterpret_cast<PhysicsHavokVehicleBody *>(a1)->PhysicsHavokVehicleBody::~PhysicsHavokVehicleBody();
+  PhysicsHavokVehicleBody::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7874,28 +7711,8 @@ int sub_68E730(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_68E800(uint32_t *a1)
 {
-  int v1;
-  hkpWorld::Self *v2;
-  hkpAction::Self *v3;
-
-  v1 = a1[6];
-  *a1 = ((uint32_t)(uintptr_t)&off_2051520);
-  if ( v1 != 0 )
-  {
-    v2 = *(hkpWorld::Self **)(*(uint32_t *)(a1[46] + *(uint32_t *)(*(uint32_t *)a1[46] - 12) + 28) + 180);
-    hkpWorld::lock(v2);
-    v3 = (hkpAction::Self *)a1[6];
-    if ( *((uint32_t *)v3 + 2) != 0 )
-    {
-      hkpWorld::removeAction(v2, v3);
-      G4_VCALL<void>(a1[6], 48);
-      v3 = (hkpAction::Self *)a1[6];
-    }
-    sub_6B4810(v3);
-    hkpWorld::unlock(v2);
-    a1[6] = 0;
-  }
-  return ((g4_std::string::Destroy(a1 + 47)), (int)0);
+  reinterpret_cast<PhysicsHavokVehicleBody *>(a1)->PhysicsHavokVehicleBody::~PhysicsHavokVehicleBody();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7904,83 +7721,7 @@ int sub_68E800(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_68E8B0(int a1)
 {
-  int v1;
-  int v2;
-  hkpWorld::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t **v7;
-  uint32_t **v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204EAE8);
-  *(uint32_t *)(a1 + 36) = ((uint32_t)(uintptr_t)&off_204EB10);
-  v1 = *(uint32_t *)(a1 + 40);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 40));
-  v2 = *(uint32_t *)(a1 + 44);
-  *(uint32_t *)(a1 + 40) = 0;
-  if ( v2 != 0 )
-  {
-    v3 = *(hkpWorld::Self **)(*(uint32_t *)(a1 + 28) + 180);
-    hkpWorld::lock(v3);
-    hkpWorld::removePhantom(v3, *(hkpPhantom::Self **)(a1 + 48));
-    v4 = *(uint32_t *)(a1 + 44);
-    v5 = 0;
-    if ( v4 != 0 )
-      v5 = v4 + 8;
-    hkpWorld::removeWorldPostCollideListener(v3, v5);
-    sub_6B4810(*(uint32_t *)(a1 + 48));
-    sub_6B4810(*(uint32_t *)(a1 + 44));
-    hkpWorld::unlock(v3);
-  }
-  v6 = *(uint32_t *)(a1 + 128);
-  *(uint32_t *)(a1 + 124) = 0;
-  if ( v6 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 120),
-      4 * v6);
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 128) = 0x80000000;
-  hkpPhysicsSystem::Destroy((hkpPhysicsSystem::Self *)(a1 + 52));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053A18);
-  sub_664630(*(uint32_t *)(a1 + 28), a1);
-  v7 = *(uint32_t ***)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v8 = *(uint32_t ***)(a1 + 4);
-  if ( v8 != v7 )
-  {
-    do
-    {
-      v9 = *v8++;
-      *v9 = 0;
-    }
-    while ( v7 != v8 );
-    v8 = *(uint32_t ***)(a1 + 4);
-  }
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v8);
-  v10 = *(uint32_t **)(a1 + 20);
-  v11 = *(uint32_t **)(a1 + 16);
-  if ( v11 != v10 )
-  {
-    do
-    {
-      v12 = (uint32_t *)*v11++;
-      *v12 = 0;
-    }
-    while ( v10 != v11 );
-    v11 = *(uint32_t **)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v11);
-  if ( v11 != nullptr )
-    opDelete(v11);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
+  reinterpret_cast<PhysicsHavokExplosion *>(static_cast<uintptr_t>(a1))->PhysicsHavokExplosion::~PhysicsHavokExplosion();
 }
 
 // ----------------------------------------------------------------------------
@@ -7989,89 +7730,9 @@ void sub_68E8B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_68EA20(int a1)
 {
-  int v1;
-  int v2;
-  hkpWorld::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t **v7;
-  uint32_t **v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  int address;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204EAE8);
-  *(uint32_t *)(a1 + 36) = ((uint32_t)(uintptr_t)&off_204EB10);
-  v1 = *(uint32_t *)(a1 + 40);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 40));
-  v2 = *(uint32_t *)(a1 + 44);
-  *(uint32_t *)(a1 + 40) = 0;
-  if ( v2 != 0 )
-  {
-    v3 = *(hkpWorld::Self **)(*(uint32_t *)(a1 + 28) + 180);
-    hkpWorld::lock(v3);
-    hkpWorld::removePhantom(v3, *(hkpPhantom::Self **)(a1 + 48));
-    v4 = *(uint32_t *)(a1 + 44);
-    v5 = 0;
-    if ( v4 != 0 )
-      v5 = v4 + 8;
-    hkpWorld::removeWorldPostCollideListener(v3, v5);
-    sub_6B4810(*(uint32_t *)(a1 + 48));
-    sub_6B4810(*(uint32_t *)(a1 + 44));
-    hkpWorld::unlock(v3);
-  }
-  v6 = *(uint32_t *)(a1 + 128);
-  *(uint32_t *)(a1 + 124) = 0;
-  if ( v6 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 120),
-      4 * v6);
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 128) = 0x80000000;
-  hkpPhysicsSystem::Destroy((hkpPhysicsSystem::Self *)(a1 + 52));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053A18);
-  sub_664630(*(uint32_t *)(a1 + 28), a1);
-  v7 = *(uint32_t ***)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v8 = *(uint32_t ***)(a1 + 4);
-  if ( v8 != v7 )
-  {
-    do
-    {
-      v9 = *v8++;
-      *v9 = 0;
-    }
-    while ( v7 != v8 );
-    v8 = *(uint32_t ***)(a1 + 4);
-  }
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v8);
-  v10 = *(uint32_t **)(a1 + 20);
-  v11 = *(uint32_t **)(a1 + 16);
-  if ( v11 != v10 )
-  {
-    do
-    {
-      v12 = (uint32_t *)*v11++;
-      *v12 = 0;
-    }
-    while ( v10 != v11 );
-    v11 = *(uint32_t **)(a1 + 16);
-  }
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v11);
-  if ( v11 != nullptr )
-    opDelete(v11);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           644);
+  reinterpret_cast<PhysicsHavokExplosion *>(static_cast<uintptr_t>(a1))->PhysicsHavokExplosion::~PhysicsHavokExplosion();
+  PhysicsHavokExplosion::operator delete(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18488,15 +18149,9 @@ int * sub_6A0AF0(int *a1, int *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6A0B40(uint32_t *a1, int a2, int a3)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2053708);
-  a1[7] = a2;
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[8] = a3;
+  new (a1) PhysicsCollision(
+      reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(a2)),
+      static_cast<uint32_t>(a3));
   return a1;
 }
 
@@ -22354,7 +22009,7 @@ int sub_6B0C70()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B0C80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054DE8);
+  reinterpret_cast<hkpEntityListener *>(a1)->hkpEntityListener::~hkpEntityListener();
   return a1;
 }
 
@@ -22382,15 +22037,9 @@ void sub_6B0CB0()
 // ----------------------------------------------------------------------------
 int sub_6B0CC0(int a1, int a2)
 {
-  int result;
-
-  result = *(uint32_t *)(a2 + 8);
-  if ( result != 0 )
-  {
-    G4_VCALL<void>(a1, 12, a2);
-    return G4_VCALL<int>(a1, 8, a2);
-  }
-  return result;
+  reinterpret_cast<hkpEntityListener *>(static_cast<uintptr_t>(a1))->hkpEntityListener::entityShapeSetCallback(
+      reinterpret_cast<void *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -22560,7 +22209,7 @@ void sub_6B0E90()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B0EA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<hkpContactListener *>(a1)->hkpContactListener::~hkpContactListener();
   return a1;
 }
 
@@ -23507,8 +23156,7 @@ int sub_6B1930(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B1940(uint32_t *a1)
 {
-  a1[1] = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<PhysicsHavokOneSidedCollisionListener *>(a1)->PhysicsHavokOneSidedCollisionListener::~PhysicsHavokOneSidedCollisionListener();
   return a1;
 }
 
@@ -23556,7 +23204,7 @@ uint32_t * sub_6B19C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B19E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<PhysicsContactListener *>(a1)->PhysicsContactListener::~PhysicsContactListener();
   return a1;
 }
 
@@ -23576,7 +23224,7 @@ uint32_t * sub_6B1A00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6B1A20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<PhysicsContactListener *>(a1)->PhysicsContactListener::~PhysicsContactListener();
   opDelete(a1);
 }
 
@@ -23636,7 +23284,7 @@ void sub_6B1B00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6B1B30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<hkpContactListener *>(a1)->hkpContactListener::~hkpContactListener();
   opDelete(a1);
 }
 
@@ -23696,7 +23344,7 @@ void sub_6B1C20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6B1C50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054DE8);
+  reinterpret_cast<hkpEntityListener *>(a1)->hkpEntityListener::~hkpEntityListener();
   opDelete(a1);
 }
 
@@ -24167,15 +23815,9 @@ int sub_6B23B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B23C0(uint32_t *a1)
 {
-  int address;
-
-  a1[1] = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, uint32_t *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           8);
+  reinterpret_cast<PhysicsHavokOneSidedCollisionListener *>(a1)->PhysicsHavokOneSidedCollisionListener::~PhysicsHavokOneSidedCollisionListener();
+  PhysicsHavokOneSidedCollisionListener::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -24568,30 +24210,7 @@ int sub_6B2DC0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_6B2E60(int a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = *(uint32_t **)(a1 + 20);
-  v2 = *(uint32_t **)(a1 + 16);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053708);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t **)(a1 + 16);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDelete(*(void **)(a1 + 4));
+  reinterpret_cast<PhysicsCharacterCollision *>(static_cast<uintptr_t>(a1))->PhysicsCharacterCollision::~PhysicsCharacterCollision();
 }
 
 // ----------------------------------------------------------------------------
@@ -24600,30 +24219,7 @@ void sub_6B2E60(int a1)
 // ----------------------------------------------------------------------------
 void sub_6B2EE0(void *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = *((uint32_t **)a1 + 5);
-  v2 = *((uint32_t **)a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053708);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = *((uint32_t **)a1 + 4);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    opDelete(*((void **)a1 + 1));
+  reinterpret_cast<PhysicsCharacterCollision *>(a1)->PhysicsCharacterCollision::~PhysicsCharacterCollision();
   opDelete(a1);
 }
 
@@ -25940,29 +25536,9 @@ int sub_6B48D0(int *a1)
 // ----------------------------------------------------------------------------
 int sub_6B4970(uint32_t *a1)
 {
-  int v1;
-  int address;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2055308);
-  v1 = a1[21];
-  if ( v1 != 0 && *(uint8_t *)(v1 + 24) == 1 )
-    hkpEntity::removeEntityListener(*(char *)(v1 + 16) + v1, a1);
-  if ( a1[1] != 0 )
-    sub_6B4810(a1[1]);
-  *a1 = (uint32_t)(uintptr_t)(&off_2054DE8);
-  a1[1] = 0;
-  a1[21] = 0;
-  a1[8] = 1065353216;
-  a1[9] = -1;
-  a1[20] = 0;
-  a1[12] = -1;
-  a1[24] = 0;
-  a1[25] = -1;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, uint32_t *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           112);
+  reinterpret_cast<CachedTriangleInfo *>(a1)->CachedTriangleInfo::~CachedTriangleInfo();
+  CachedTriangleInfo::operator delete(a1);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -26000,23 +25576,7 @@ int sub_6B4A30(int *a1)
 // ============================================================================
 int (**sub_6B4AD0(uint32_t *a1))(int)
 {
-  int v1;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2055308);
-  v1 = a1[21];
-  if ( v1 != 0 && *(uint8_t *)(v1 + 24) == 1 )
-    hkpEntity::removeEntityListener(*(char *)(v1 + 16) + v1, a1);
-  if ( a1[1] != 0 )
-    sub_6B4810(a1[1]);
-  a1[1] = 0;
-  a1[21] = 0;
-  a1[8] = 1065353216;
-  a1[9] = -1;
-  a1[20] = 0;
-  a1[12] = -1;
-  a1[24] = 0;
-  a1[25] = -1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2054DE8);
+  reinterpret_cast<CachedTriangleInfo *>(a1)->CachedTriangleInfo::~CachedTriangleInfo();
   return (int (**)(int))(uintptr_t)(&off_2054DE8);
 }
 // ----------------------------------------------------------------------------
@@ -26227,30 +25787,8 @@ uint32_t * sub_6B4F20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6B4FB0(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[5];
-  v2 = (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = (uint32_t *)a1[4];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 3);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<PhysicsBodyCInfo *>(a1)->PhysicsBodyCInfo::~PhysicsBodyCInfo();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

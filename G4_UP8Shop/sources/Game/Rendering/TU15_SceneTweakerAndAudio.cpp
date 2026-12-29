@@ -2,6 +2,7 @@
 #include "TU15_SceneTweakerAndAudio.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/TweakerSystem.h"
+#include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
@@ -38288,30 +38289,8 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int sub_8B0690(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[5];
-  v2 = (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = (uint32_t *)a1[4];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 3);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<PhysicsCarBodyCInfo *>(a1)->PhysicsCarBodyCInfo::~PhysicsCarBodyCInfo();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -38320,30 +38299,7 @@ int sub_8B0690(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_8B0720(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[5];
-  v2 = (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2[12];
-      *v2 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v3 != nullptr )
-        opDelete(v3);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = (uint32_t *)a1[4];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 3);
-  g4_std::string::Destroy(a1 + 2);
+  reinterpret_cast<PhysicsCarBodyCInfo *>(a1)->PhysicsCarBodyCInfo::~PhysicsCarBodyCInfo();
   opDelete(a1);
 }
 
