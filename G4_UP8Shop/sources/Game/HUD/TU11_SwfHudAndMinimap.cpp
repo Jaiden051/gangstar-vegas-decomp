@@ -571,23 +571,8 @@ void sub_7F41C0(uint8_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7F41F0(uint32_t *a1)
 {
-  uint32_t *result;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  result = (uint32_t *)a1[3];
-  if ( result != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*result;
-      result = (uint32_t *)sub_4EB870((int)(uintptr_t)(result));
-      if ( v2 == a1 + 3 )
-        break;
-      result = v2;
-    }
-  }
-  return result;
+  reinterpret_cast<AchievementManager::Achievements *>(a1)->AchievementManager::Achievements::~Achievements();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1461,23 +1446,8 @@ void sub_7F5A60(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7F5C10(uint32_t *a1)
 {
-  uint32_t *result;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  result = (uint32_t *)a1[3];
-  if ( result != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*result;
-      result = (uint32_t *)sub_4EB870((int)(uintptr_t)(result));
-      if ( v2 == a1 + 3 )
-        break;
-      result = v2;
-    }
-  }
-  return result;
+  reinterpret_cast<AchievementManager::Tattoos *>(a1)->AchievementManager::Tattoos::~Tattoos();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1486,23 +1456,9 @@ uint32_t * sub_7F5C10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7F5C60(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  v1 = (uint32_t *)a1[3];
-  if ( v1 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      sub_4EB870((int)(uintptr_t)(v1));
-      if ( v2 == a1 + 3 )
-        break;
-      v1 = v2;
-    }
-  }
-  opDelete(a1);
+  auto *self = reinterpret_cast<AchievementManager::Achievements *>(a1);
+  self->AchievementManager::Achievements::~Achievements();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1511,23 +1467,8 @@ void sub_7F5C60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7F5CC0(uint32_t *a1)
 {
-  uint32_t *result;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  result = (uint32_t *)a1[3];
-  if ( result != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*result;
-      result = (uint32_t *)sub_4EB870((int)(uintptr_t)(result));
-      if ( v2 == a1 + 3 )
-        break;
-      result = v2;
-    }
-  }
-  return result;
+  reinterpret_cast<AchievementManager::Trophies *>(a1)->AchievementManager::Trophies::~Trophies();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1536,23 +1477,9 @@ uint32_t * sub_7F5CC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7F5D10(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  v1 = (uint32_t *)a1[3];
-  if ( v1 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      sub_4EB870((int)(uintptr_t)(v1));
-      if ( v2 == a1 + 3 )
-        break;
-      v1 = v2;
-    }
-  }
-  opDelete(a1);
+  auto *self = reinterpret_cast<AchievementManager::Trophies *>(a1);
+  self->AchievementManager::Trophies::~Trophies();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -1561,23 +1488,9 @@ void sub_7F5D10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7F5D70(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  v1 = (uint32_t *)a1[3];
-  if ( v1 != a1 + 3 )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)*v1;
-      sub_4EB870((int)(uintptr_t)(v1));
-      if ( v2 == a1 + 3 )
-        break;
-      v1 = v2;
-    }
-  }
-  opDelete(a1);
+  auto *self = reinterpret_cast<AchievementManager::Tattoos *>(a1);
+  self->AchievementManager::Tattoos::~Tattoos();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -10351,19 +10264,8 @@ int sub_807F30(int a1, unsigned int a2, int a3, uint8_t a4)
 // ----------------------------------------------------------------------------
 void * sub_807F70(int a1, int a2)
 {
-  void *s;
-  int v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  *(uint32_t *)(a1 + 8) = a2;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  *(uint8_t *)(a1 + 20) = 0;
-  s = (void *)sub_4EBC30(4 * a2, 1);
-  v3 = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(s);
-  return memset(s, 0, 4 * v3);
+  auto *self = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AchievementManager::Achievements(a2);
+  return self->m_unlockedCounts;
 }
 
 // ----------------------------------------------------------------------------
@@ -10480,22 +10382,7 @@ void sub_808170(uint32_t *a1)
 // ============================================================================
 int (**sub_8081D0(int a1))(int)
 {
-  int v1;
-  void *s;
-  int v3;
-
-  v1 = dword_20D9540;
-  *(uint32_t *)(a1 + 8) = dword_20D9540;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  s = (void *)sub_4EBC30(4 * v1, 1);
-  v3 = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(s);
-  memset(s, 0, 4 * v3);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B5A8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AchievementManager::Trophies();
   return (int (**)(int))(uintptr_t)(&off_205B5A8);
 }
 
@@ -10507,22 +10394,7 @@ int (**sub_8081D0(int a1))(int)
 // ============================================================================
 int (**sub_808250(int a1))(int)
 {
-  int v1;
-  void *s;
-  int v3;
-
-  v1 = dword_20D9560;
-  *(uint32_t *)(a1 + 8) = dword_20D9560;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B568);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 12) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = a1 + 12;
-  s = (void *)sub_4EBC30(4 * v1, 1);
-  v3 = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(s);
-  memset(s, 0, 4 * v3);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B5E8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AchievementManager::Tattoos();
   return (int (**)(int))(uintptr_t)(&off_205B5E8);
 }
 // ----------------------------------------------------------------------------

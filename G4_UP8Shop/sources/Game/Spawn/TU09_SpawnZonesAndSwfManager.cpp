@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
+#include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Entity/GameObjectInterface.h"
 #include "Game/Entity/BaseObject.h"
 #include "Game/Entity/TriggerZone.h"
@@ -15226,7 +15227,7 @@ void nullsub_220()
 // ----------------------------------------------------------------------------
 int sub_732CE0()
 {
-  return *(uint32_t *)(dword_20DDDC0 + 912);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(SwfManager::GetInstance())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -15235,63 +15236,8 @@ int sub_732CE0()
 // ----------------------------------------------------------------------------
 int sub_732D00(int a1)
 {
-  uint32_t *v1;
-  int result;
-  bool v3;
-  uint32_t *v4;
-
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint8_t *)(a1 + 53) = 0;
-  *(uint32_t *)a1 = 0;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  v1 = *(uint32_t **)(a1 + 28);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  if ( v1 != nullptr )
-  {
-    result = v1[1] - 1;
-    v3 = v1[1] == 1;
-    v1[1] = result;
-    if ( v3 )
-    {
-      G4_VCALL<void>(v1, 8);
-      result = v1[2] - 1;
-      v3 = v1[2] == 1;
-      v1[2] = result;
-      if ( v3 )
-        result = G4_VCALL<int>(v1, 12);
-    }
-  }
-  v4 = *(uint32_t **)(a1 + 36);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  if ( v4 != nullptr )
-  {
-    result = v4[1] - 1;
-    v3 = v4[1] == 1;
-    v4[1] = result;
-    if ( v3 )
-    {
-      G4_VCALL<void>(v4, 8);
-      result = v4[2] - 1;
-      v3 = v4[2] == 1;
-      v4[2] = result;
-      if ( v3 )
-        return G4_VCALL<int>(v4, 12);
-    }
-  }
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SwfManager();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -15300,7 +15246,8 @@ int sub_732D00(int a1)
 // ----------------------------------------------------------------------------
 int sub_732E40(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_732e40)((uint32_t)a1);
+  reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(a1))->SwfManager::~SwfManager();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/CoreSubManagers.h"
 #include "TU24_MenuControllerPart4.h"
+
+#include <new>
 
 // ----------------------------------------------------------------------------
 // Function: sub_BF9EC0  (binary VA: 0xbf9ec0)
@@ -35,19 +38,17 @@ int sub_BF9EC0()
 // ----------------------------------------------------------------------------
 int sub_BF9FC0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
 {
-  *a1 = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[8] = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::assign_str(a1, a2);
-  g4_std::string::assign_str(a1 + 1, a3);
-  g4_std::string::assign_str(a1 + 2, a4);
-  a1[3] = a5;
-  a1[4] = a6;
-  a1[5] = a7;
-  a1[6] = a8;
-  a1[7] = a9;
-  return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 8, a10));
+  new (a1) VirtualButtonManager(
+      reinterpret_cast<const void *>(static_cast<uintptr_t>(a2)),
+      reinterpret_cast<const void *>(static_cast<uintptr_t>(a3)),
+      reinterpret_cast<const void *>(static_cast<uintptr_t>(a4)),
+      a5,
+      a6,
+      a7,
+      a8,
+      a9,
+      reinterpret_cast<const void *>(static_cast<uintptr_t>(a10)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 8)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------

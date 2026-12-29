@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/CoreSubManagers.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
+
+#include <new>
 extern "C" void g4r_6baf00(void);
 extern "C" void g4r_6bea80(void);
 
@@ -5782,57 +5785,8 @@ uint32_t * sub_6C4CE0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 unsigned int sub_6C4D30(int a1)
 {
-  unsigned int v1;
-  unsigned int result;
-  int v3;
-  __m128i *v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int v9;
-  unsigned int v10;
-
-  v1 = -((uint8_t)(a1 & 0xF) >> 2) & 3;
-  if ( v1 != 0 )
-  {
-    for ( result = 0; result < v1; v3 = 25 - result )
-      *(uint32_t *)(a1 + 4 * result++) = 0;
-  }
-  else
-  {
-    v3 = 25;
-    result = 0;
-  }
-  v10 = 25 - v1;
-  v9 = (25 - v1) >> 2;
-  v8 = 4 * v9;
-  if ( 4 * v9 == 0 )
-    goto LABEL_8;
-  v4 = (__m128i *)(a1 + 4 * v1);
-  v5 = 0;
-  do
-  {
-    ++v5;
-    *v4++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v5 < v9 );
-  v3 -= v8;
-  result += v8;
-  if ( v10 != v8 )
-  {
-LABEL_8:
-    v6 = 4 * v3;
-    v7 = 0;
-    result = a1 + 4 * result;
-    do
-    {
-      *(uint32_t *)(result + v7) = 0;
-      v7 += 4;
-    }
-    while ( v7 != v6 );
-  }
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsStateManager();
+  return static_cast<unsigned int>(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -5841,19 +5795,8 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int sub_6C4E00(int a1)
 {
-  int i;
-  int result;
-
-  for ( i = 0; i != 25; ++i )
-  {
-    result = *(uint32_t *)(a1 + 4 * i);
-    if ( result != 0 )
-    {
-      result = (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(*(uint32_t *)(a1 + 4 * i));
-      *(uint32_t *)(a1 + 4 * i) = 0;
-    }
-  }
-  return result;
+  reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a1))->PhysicsStateManager::~PhysicsStateManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

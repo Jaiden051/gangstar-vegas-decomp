@@ -5,6 +5,7 @@
 #include "Game/Character/Character.h"
 #include "Game/Character/CinematicAndFadeManagers.h"
 #include "Game/Character/WantedLevelManager.h"
+#include "Game/CoreStates/CoreSubManagers.h"
 #include "TU17_CharacterAndAnimation.h"
 
 #include <cstring>
@@ -801,29 +802,8 @@ void sub_964F60(int a1)
 // ----------------------------------------------------------------------------
 int sub_964FE0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20670A0);
-  v1 = a1[2];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[2]);
-  v2 = a1[3];
-  a1[2] = 0;
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  v3 = a1[4];
-  a1[3] = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 4);
-  result = a1[5];
-  a1[4] = 0;
-  if ( result != 0 )
-    result = G4_VCALL<int>(result, 4);
-  a1[5] = 0;
-  return result;
+  reinterpret_cast<CControlManager *>(a1)->CControlManager::~CControlManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3260,29 +3240,9 @@ const char * sub_967E20(int a1)
 // ----------------------------------------------------------------------------
 void sub_967EB0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20670A0);
-  v1 = a1[2];
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(a1[2]);
-  v2 = a1[3];
-  a1[2] = 0;
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  v3 = a1[4];
-  a1[3] = 0;
-  if ( v3 != 0 )
-    G4_VCALL<void>(v3, 4);
-  v4 = a1[5];
-  a1[4] = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 4);
-  a1[5] = 0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<CControlManager *>(a1);
+  self->CControlManager::~CControlManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -32618,8 +32578,9 @@ int sub_9ACE60(int a1, char a2, char a3)
 // Function: sub_9AD100  (binary VA: 0x9ad100)
 // Original: sub_9AD100
 // ----------------------------------------------------------------------------
-int sub_9AD100(int a1)
+void g4_CControlManager_InitOwnFields(CControlManager *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   uint32_t *v1;
   int v2;
   int v3;
@@ -32632,21 +32593,7 @@ int sub_9AD100(int a1)
   int v10;
   void (*v11)(uint32_t, int);
   int v12;
-  int result;
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20670A0);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 32) = 0;
-  *(uint8_t *)(a1 + 33) = 0;
-  *(uint8_t *)(a1 + 34) = 1;
-  *(uint8_t *)(a1 + 35) = 0;
-  *(uint8_t *)(a1 + 36) = 1;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = -1;
-  *(uint32_t *)(a1 + 48) = 0;
   v1 = (uint32_t *)sub_4EBBF0(0xCu, 1);
   v1[1] = 0;
   *v1 = (uint32_t)(uintptr_t)(&off_2067148);
@@ -32703,9 +32650,13 @@ int sub_9AD100(int a1)
   v11 = *(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 20) + 36);
   v12 = sub_8F0680();
   v11(*(uint32_t *)(a1 + 20), v12);
-  result = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)(a1 + 4) = result;
-  return result;
+  *(uint32_t *)(a1 + 4) = *(uint32_t *)(a1 + 8);
+}
+
+int sub_9AD100(int a1)
+{
+  auto *self = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CControlManager();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(self->m_currentHandler)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
 #include "Game/Combat/WorldCombatEntities.h"
+#include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/CoreStates/GameStates.h"
 #include "Game/CoreStates/StateBase.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
@@ -412,18 +413,8 @@ void nullsub_90()
 // ----------------------------------------------------------------------------
 int sub_61ECD0(uint32_t *a1)
 {
-  int (***v1)(uint32_t);
-  int result;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204B628);
-  v1 = (int (***)(uint32_t))(a1 + 157);
-  do
-  {
-    v1 -= 26;
-    result = (**v1)((uint32_t)(uintptr_t)(v1));
-  }
-  while ( a1 + 1 != (uint32_t *)(v1) );
-  return result;
+  reinterpret_cast<TrailMgr *>(a1)->TrailMgr::~TrailMgr();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -720,17 +711,9 @@ void sub_61F120(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_61F150(char *a1)
 {
-  char *v1;
-
-  v1 = a1 + 628;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B628);
-  do
-  {
-    v1 -= 104;
-    (**(void (***)(char *))v1)(v1);
-  }
-  while ( a1 + 4 != v1 );
-  opDelete(a1);
+  auto *self = reinterpret_cast<TrailMgr *>(a1);
+  self->TrailMgr::~TrailMgr();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -11744,9 +11727,9 @@ LABEL_6:
 // Function: sub_635600  (binary VA: 0x635600)
 // Original: sub_635600
 // ----------------------------------------------------------------------------
-int sub_635600(int a1)
+void g4_TrailMgr_InitOwnFields(TrailMgr *self)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B628);
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_204B618);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)(a1 + 56) = 0;
@@ -11926,6 +11909,11 @@ int sub_635600(int a1)
   *(uint32_t *)(a1 + 644) = 0;
   *(uint32_t *)(a1 + 628) = 0;
   *(uint16_t *)(a1 + 632) = 0;
+}
+
+int sub_635600(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TrailMgr();
   return a1;
 }
 

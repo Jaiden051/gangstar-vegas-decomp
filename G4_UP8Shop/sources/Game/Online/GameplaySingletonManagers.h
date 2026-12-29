@@ -7,6 +7,8 @@
 #include <cstddef>
 #include <cstdint>
 
+class StatCounters;
+
 namespace menu {
 namespace menuEventMgr {
 class MenuEventHandler;
@@ -29,20 +31,71 @@ public:
 
 // ----------------------------------------------------------------------------
 // AchievementManager (TU11, vtable off_205B540 [2 slots])
+// + Nested Classes:
+//   - AchievementManager::Achievements (off_205B568 [9 slots], sizeof=24, dsize=21)
+//   - AchievementManager::Trophies     (off_205B5A8 [9 slots], sizeof=24, dsize=21)
+//   - AchievementManager::Tattoos      (off_205B5E8 [9 slots], sizeof=24, dsize=21)
 // .bss instance: unk_20D5DC8, guard: byte_20D5DC0.
 // sizeof == 20 (0x14), dsize == 20, align == 4.
 // ----------------------------------------------------------------------------
 class AchievementManager : public glf::Singleton<AchievementManager> {
 public:
+    class Achievements {
+    public:
+        explicit Achievements(int count); // C1: 0x807f70
+        virtual ~Achievements();          // [0..1] D1: 0x7f41f0, D0: 0x7f5c60
+        virtual int  GetCount() const;                                             // [2] 0x8188d0
+        virtual int  GetTotalUnlocked();                                           // [3] 0x7f4030
+        virtual void Load();                                                       // [4] 0x7f4000 (NOP)
+        virtual void Reset();                                                      // [5] 0x7f4010 (NOP)
+        virtual void TestCounterUnlock(const StatCounters &counters);              // [6] 0x7f4020 (NOP)
+        virtual bool IsUnlockedOnLoading(int index, const StatCounters &counters); // [7] 0x8188e0
+        virtual void Unlock(int index, bool showNotification);                     // [8] 0x8188f0 (NOP)
+
+        static void VerifyLayout();
+
+        int32_t  *m_unlockedCounts;    // +0x04 (new int[count])
+        int32_t   m_count;             // +0x08
+        G4ListRaw m_pendingList;       // +0x0c..+0x13 (std::list<int>, 8 B)
+        bool      m_isUnlockingPaused; // +0x14 (dsize == 21, NO explicit pad)
+    };
+
+    class Trophies : public Achievements {
+    public:
+        Trophies();           // C1: 0x8081d0
+        ~Trophies() override; // [0..1] D1: 0x7f5cc0, D0: 0x7f5d10
+        void Load() override;                                                       // [4] 0x7f44c0 (g4r_7f44c0)
+        void Reset() override;                                                      // [5] 0x7f4440 (g4r_7f4440)
+        void TestCounterUnlock(const StatCounters &counters) override;              // [6] 0x7f4710
+        bool IsUnlockedOnLoading(int index, const StatCounters &counters) override; // [7] 0x7f4640
+        void Unlock(int index, bool showNotification) override;                     // [8] 0x814400
+
+        static void VerifyLayout();
+    };
+
+    class Tattoos : public Achievements {
+    public:
+        Tattoos();           // C1: 0x808250
+        ~Tattoos() override; // [0..1] D1: 0x7f5c10, D0: 0x7f5d70
+        int  GetCount() const override;                                             // [2] 0x7f4110
+        int  GetTotalUnlocked() override;                                           // [3] 0x7f4060
+        void Load() override;                                                       // [4] 0x7f4390 (g4r_7f4390)
+        void Reset() override;                                                      // [5] 0x7f42d0 (g4r_7f42d0)
+        void TestCounterUnlock(const StatCounters &counters) override;              // [6] 0x7f5950
+        void Unlock(int index, bool showNotification) override;                     // [8] 0x813890
+
+        static void VerifyLayout();
+    };
+
     AchievementManager();           // C1: 0x8078f0
     ~AchievementManager() override; // [0..1] D1: 0x7f62a0, D0: 0x7f6350
 
     static AchievementManager *GetInstance();
     static void VerifyLayout();
 
-    void    *m_trophies; // +0x08 (AchievementManager::Trophies*, 24 B heap alloc)
-    void    *m_tattoos;  // +0x0c (AchievementManager::Tattoos*, 24 B heap alloc)
-    uint32_t m_field10;  // +0x10
+    Trophies *m_trophies; // +0x08 (24 B heap alloc in C1)
+    Tattoos  *m_tattoos;  // +0x0c (24 B heap alloc in C1)
+    uint32_t  m_field10;  // +0x10
 };
 
 // ----------------------------------------------------------------------------

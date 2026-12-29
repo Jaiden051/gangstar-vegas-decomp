@@ -5,6 +5,11 @@
 #include <cstring>
 #include <new>
 
+extern "C" int32_t g4r_7f44c0(uint32_t *g4p_a1);
+extern "C" int32_t g4r_7f4440(uint32_t *g4p_a1);
+extern "C" int32_t g4r_7f4390(int32_t g4p_a1);
+extern "C" int32_t g4r_7f42d0(int32_t g4p_arg0);
+
 namespace {
 
 template <typename Base>
@@ -12,34 +17,15 @@ struct TailProbe : public Base {
     uint8_t m_probe;
 };
 
-static void *AllocAchievementBucket(uint32_t count, void *finalVtable)
-{
-    uint32_t *bucket = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(0x18u, 1)));
-    bucket[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B568)); // G4_PTR32
-    bucket[2] = count;
-    bucket[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bucket + 3)); // G4_PTR32
-    bucket[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bucket + 3)); // G4_PTR32
-    bucket[1] = 0;
-    *reinterpret_cast<uint8_t *>(bucket + 5) = 0;
-
-    void *arr = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(4u * count, 1)));
-    uint32_t actualCount = bucket[2];
-    bucket[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arr)); // G4_PTR32
-    std::memset(arr, 0, 4u * actualCount);
-    bucket[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(finalVtable)); // G4_PTR32
-    return bucket;
-}
-
-static void DestroyAchievementBucket(void *&slot)
+template <typename Bucket>
+static void DestroyAchievementBucket(Bucket *&slot)
 {
     if (slot != nullptr)
     {
-        uint32_t *bucket = static_cast<uint32_t *>(slot);
-        if (bucket[1] != 0)
-            opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(bucket[1])));
-        bucket[1] = 0;
-        if (slot != nullptr)
-            G4_VCALL<void>(slot, 4); // D0 deleting destructor
+        if (slot->m_unlockedCounts != nullptr)
+            opDeleteArray(slot->m_unlockedCounts);
+        slot->m_unlockedCounts = nullptr;
+        G4_VCALL<void>(slot, 4); // D0 deleting destructor
     }
     slot = nullptr;
 }
@@ -102,14 +88,209 @@ AchievementManager *AchievementManager::GetInstance()
     return byte_20D5DCC == 0 ? reinterpret_cast<AchievementManager *>(&unk_20D5DC8) : nullptr;
 }
 
+// Binary VA: 0x807f70
+AchievementManager::Achievements::Achievements(int count)
+    : m_unlockedCounts(nullptr)
+    , m_count(count)
+    , m_pendingList()
+    , m_isUnlockingPaused(false)
+{
+    void *arr = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(4u * static_cast<uint32_t>(count), 1)));
+    m_unlockedCounts = static_cast<int32_t *>(arr);
+    std::memset(arr, 0, 4u * static_cast<size_t>(m_count));
+}
+
+// Binary VA: 0x7f41f0 (D1) / 0x7f5c60 (D0)
+AchievementManager::Achievements::~Achievements()
+{
+    void **node = static_cast<void **>(m_pendingList.m_next);
+    void **head = reinterpret_cast<void **>(&m_pendingList);
+    while (node != head)
+    {
+        void **next = static_cast<void **>(*node);
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(node))); // G4_PTR32
+        node = next;
+    }
+}
+
+void AchievementManager::Achievements::VerifyLayout()
+{
+    static_assert(sizeof(Achievements) == 0x18, "AchievementManager::Achievements size mismatch");
+    static_assert(alignof(Achievements) == 4, "AchievementManager::Achievements align mismatch");
+    static_assert(offsetof(Achievements, m_unlockedCounts) == 0x04, "Achievements::m_unlockedCounts");
+    static_assert(offsetof(Achievements, m_count) == 0x08, "Achievements::m_count");
+    static_assert(offsetof(Achievements, m_pendingList) == 0x0c, "Achievements::m_pendingList");
+    static_assert(offsetof(Achievements, m_isUnlockingPaused) == 0x14, "Achievements::m_isUnlockingPaused");
+    static_assert(offsetof(TailProbe<Achievements>, m_probe) == 0x15, "Achievements dsize must be 21");
+}
+
+// Binary VA: 0x8188d0
+int AchievementManager::Achievements::GetCount() const
+{
+    return m_count;
+}
+
+// Binary VA: 0x7f4030
+int AchievementManager::Achievements::GetTotalUnlocked()
+{
+    int total = 0;
+    for (int i = 0; i < m_count; ++i)
+    {
+        if (m_unlockedCounts[i] > 0)
+            ++total;
+    }
+    return total;
+}
+
+// Binary VA: 0x7f4000 (NOP)
+void AchievementManager::Achievements::Load()
+{
+}
+
+// Binary VA: 0x7f4010 (NOP)
+void AchievementManager::Achievements::Reset()
+{
+}
+
+// Binary VA: 0x7f4020 (NOP)
+void AchievementManager::Achievements::TestCounterUnlock(const StatCounters &)
+{
+}
+
+// Binary VA: 0x8188e0
+bool AchievementManager::Achievements::IsUnlockedOnLoading(int, const StatCounters &)
+{
+    return false;
+}
+
+// Binary VA: 0x8188f0 (NOP)
+void AchievementManager::Achievements::Unlock(int, bool)
+{
+}
+
+void AchievementManager::Trophies::VerifyLayout()
+{
+    static_assert(sizeof(Trophies) == 0x18, "AchievementManager::Trophies size mismatch");
+    static_assert(alignof(Trophies) == 4, "AchievementManager::Trophies align mismatch");
+    static_assert(offsetof(TailProbe<Trophies>, m_probe) == 0x15, "Trophies dsize must be 21");
+}
+
+// Binary VA: 0x8081d0
+AchievementManager::Trophies::Trophies()
+    : Achievements(static_cast<int>(dword_20D9540))
+{
+}
+
+// Binary VA: 0x7f5cc0 (D1) / 0x7f5d10 (D0)
+AchievementManager::Trophies::~Trophies()
+{
+}
+
+// Binary VA: 0x7f44c0 -> g4r_7f44c0
+void AchievementManager::Trophies::Load()
+{
+    g4r_7f44c0(reinterpret_cast<uint32_t *>(this));
+}
+
+// Binary VA: 0x7f4440 -> g4r_7f4440
+void AchievementManager::Trophies::Reset()
+{
+    g4r_7f4440(reinterpret_cast<uint32_t *>(this));
+}
+
+// Binary VA: 0x7f4710
+void AchievementManager::Trophies::TestCounterUnlock(const StatCounters &counters)
+{
+    sub_7F4710(
+        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        static_cast<int>(reinterpret_cast<uintptr_t>(&counters))); // G4_PTR32
+}
+
+// Binary VA: 0x7f4640
+bool AchievementManager::Trophies::IsUnlockedOnLoading(int index, const StatCounters &counters)
+{
+    return sub_7F4640(
+        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        index,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&counters))) != 0; // G4_PTR32
+}
+
+// Binary VA: 0x814400 (x86 never reads `this`; keep DFD int16_t sig for zero PCH rebuild)
+void AchievementManager::Trophies::Unlock(int index, bool showNotification)
+{
+    sub_814400(
+        static_cast<int16_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        index,
+        showNotification ? 1 : 0);
+}
+
+void AchievementManager::Tattoos::VerifyLayout()
+{
+    static_assert(sizeof(Tattoos) == 0x18, "AchievementManager::Tattoos size mismatch");
+    static_assert(alignof(Tattoos) == 4, "AchievementManager::Tattoos align mismatch");
+    static_assert(offsetof(TailProbe<Tattoos>, m_probe) == 0x15, "Tattoos dsize must be 21");
+}
+
+// Binary VA: 0x808250
+AchievementManager::Tattoos::Tattoos()
+    : Achievements(static_cast<int>(dword_20D9560))
+{
+}
+
+// Binary VA: 0x7f5c10 (D1) / 0x7f5d70 (D0)
+AchievementManager::Tattoos::~Tattoos()
+{
+}
+
+// Binary VA: 0x7f4110
+int AchievementManager::Tattoos::GetCount() const
+{
+    return sub_7F4110();
+}
+
+// Binary VA: 0x7f4060
+int AchievementManager::Tattoos::GetTotalUnlocked()
+{
+    return sub_7F4060(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+
+// Binary VA: 0x7f4390 -> g4r_7f4390
+void AchievementManager::Tattoos::Load()
+{
+    g4r_7f4390(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+
+// Binary VA: 0x7f42d0 -> g4r_7f42d0
+void AchievementManager::Tattoos::Reset()
+{
+    g4r_7f42d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+
+// Binary VA: 0x7f5950
+void AchievementManager::Tattoos::TestCounterUnlock(const StatCounters &counters)
+{
+    sub_7F5950(
+        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        static_cast<int>(reinterpret_cast<uintptr_t>(&counters))); // G4_PTR32
+}
+
+// Binary VA: 0x813890
+void AchievementManager::Tattoos::Unlock(int index, bool showNotification)
+{
+    sub_813890(
+        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        index,
+        showNotification ? 1 : 0);
+}
+
 // Binary VA: 0x8078f0
 AchievementManager::AchievementManager()
     : m_trophies(nullptr)
     , m_tattoos(nullptr)
     , m_field10(0)
 {
-    m_trophies = AllocAchievementBucket(dword_20D9540, &off_205B5A8);
-    m_tattoos = AllocAchievementBucket(dword_20D9560, &off_205B5E8);
+    m_trophies = new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Trophies), 1)))) Trophies();
+    m_tattoos = new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Tattoos), 1)))) Tattoos();
 }
 
 // Binary VA: 0x7f62a0 (D1) / 0x7f6350 (D0)
