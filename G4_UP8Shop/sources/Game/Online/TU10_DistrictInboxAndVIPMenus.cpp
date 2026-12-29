@@ -3,6 +3,7 @@
 #include "Game/Online/FactionManager.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Online/ItemManager.h"
+#include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
@@ -2727,12 +2728,7 @@ int sub_77D400(long double a1, int a2)
 // ============================================================================
 int (**sub_77D570(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1E8);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  g4_std::string::Destroy(a1 + 8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<EnergyCRMManager *>(static_cast<uintptr_t>(a1))->EnergyCRMManager::~EnergyCRMManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -2741,13 +2737,9 @@ int (**sub_77D570(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_77D5D0(void **a1)
 {
-  *a1 = &off_205A1E8;
-  if ( a1[5] != nullptr )
-    opDelete(a1[5]);
-  g4_std::string::Destroy(a1 + 2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<EnergyCRMManager *>(a1);
+  self->EnergyCRMManager::~EnergyCRMManager();
+  opDelete(self);
 }
 
 
@@ -9908,23 +9900,7 @@ LABEL_7:
 // ----------------------------------------------------------------------------
 void sub_787570(int a1)
 {
-  int v1[3];
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1E8);
-  *(uint8_t *)(a1 + 4) = 0;
-  g4_std::string::construct_from_cstr(a1 + 8, "crmGameConfig.json", (int)(uintptr_t)(v1));
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint8_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 17) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  sub_787280((uint32_t *)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) EnergyCRMManager();
 }
 
 // ----------------------------------------------------------------------------

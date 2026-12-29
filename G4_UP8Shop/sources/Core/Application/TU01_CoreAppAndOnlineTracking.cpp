@@ -1,5 +1,6 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "Game/CoreStates/StateMachine.h"
+#include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 
 #include <new>
@@ -4157,123 +4158,7 @@ LABEL_16:
 // ============================================================================
 int (**sub_4F4720(int a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  glwebtools::UrlConnection::Self *v4;
-  glwebtools::UrlConnection::Self *v5;
-  glwebtools::UrlConnection::Self *v6;
-  glwebtools::UrlConnection::Self *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  glwebtools::UrlConnection::Self *v11;
-  glwebtools::UrlConnection::Self *v12;
-  glwebtools::UrlConnection::Self *v13;
-  glwebtools::UrlConnection::Self *v14;
-  glwebtools::UrlConnection::Self *v15;
-  glwebtools::UrlConnection::Self *v16;
-  glwebtools::UrlConnection::Self *v17;
-  glwebtools::UrlConnection::Self *v18;
-  glwebtools::UrlConnection::Self *v19;
-
-  v1 = (uint32_t *)(a1 + 8);
-  v2 = *(uint32_t **)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048460);
-  if ( (uint32_t *)(a1 + 8) != v2 )
-  {
-    v3 = v2;
-    do
-      v3 = (uint32_t *)*v3;
-    while ( v1 != v3 );
-    for ( ; v1 != v2; v2 = (uint32_t *)*v2 )
-    {
-      if ( v2[2] != 0 )
-      {
-        v15 = (glwebtools::UrlConnection::Self *)v2[2];
-        sub_A70AD0(v15);
-        opDelete(v15);
-      }
-      v2[2] = 0;
-    }
-  }
-  v4 = *(glwebtools::UrlConnection::Self **)(a1 + 76);
-  v16 = *(glwebtools::UrlConnection::Self **)(a1 + 80);
-  if ( v16 != v4 )
-  {
-    do
-    {
-      v11 = v4;
-      v4 = (glwebtools::UrlConnection::Self *)((char *)v4 + 4);
-      g4_std::string::Destroy(v11);
-    }
-    while ( v16 != v4 );
-    v4 = *(glwebtools::UrlConnection::Self **)(a1 + 76);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  v5 = *(glwebtools::UrlConnection::Self **)(a1 + 64);
-  v17 = *(glwebtools::UrlConnection::Self **)(a1 + 68);
-  if ( v17 != v5 )
-  {
-    do
-    {
-      v12 = v5;
-      v5 = (glwebtools::UrlConnection::Self *)((char *)v5 + 4);
-      g4_std::string::Destroy(v12);
-    }
-    while ( v17 != v5 );
-    v5 = *(glwebtools::UrlConnection::Self **)(a1 + 64);
-  }
-  if ( v5 != nullptr )
-    opDelete(v5);
-  v6 = *(glwebtools::UrlConnection::Self **)(a1 + 52);
-  v18 = *(glwebtools::UrlConnection::Self **)(a1 + 56);
-  if ( v18 != v6 )
-  {
-    do
-    {
-      v13 = v6;
-      v6 = (glwebtools::UrlConnection::Self *)((char *)v6 + 4);
-      g4_std::string::Destroy(v13);
-    }
-    while ( v18 != v6 );
-    v6 = *(glwebtools::UrlConnection::Self **)(a1 + 52);
-  }
-  if ( v6 != nullptr )
-    opDelete(v6);
-  v7 = *(glwebtools::UrlConnection::Self **)(a1 + 40);
-  v19 = *(glwebtools::UrlConnection::Self **)(a1 + 44);
-  if ( v19 != v7 )
-  {
-    do
-    {
-      v14 = v7;
-      v7 = (glwebtools::UrlConnection::Self *)((char *)v7 + 8);
-      g4_std::string::Destroy(v14);
-    }
-    while ( v19 != v7 );
-    v7 = *(glwebtools::UrlConnection::Self **)(a1 + 40);
-  }
-  if ( v7 != nullptr )
-    opDelete(v7);
-  g4_std::string::Destroy(a1 + 28);
-  g4_std::string::Destroy(a1 + 24);
-  g4_std::string::Destroy(a1 + 20);
-  g4_std::string::Destroy(a1 + 16);
-  v8 = *(uint32_t **)(a1 + 8);
-  if ( v8 != v1 )
-  {
-    while ( 1 )
-    {
-      v9 = (uint32_t *)*v8;
-      opDelete(v8);
-      if ( v9 == v1 )
-        break;
-      v8 = v9;
-    }
-  }
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<ConnectStatusLogger *>(static_cast<uintptr_t>(a1))->ConnectStatusLogger::~ConnectStatusLogger();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -4282,8 +4167,9 @@ int (**sub_4F4720(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_4F48B0(void *a1)
 {
-  sub_4F4720((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<ConnectStatusLogger *>(a1);
+  self->ConnectStatusLogger::~ConnectStatusLogger();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -28831,8 +28717,9 @@ int sub_527090(uint32_t *a1)
 // Function: sub_527C00  (binary VA: 0x527c00)
 // Original: sub_527C00
 // ----------------------------------------------------------------------------
-int sub_527C00(int a1)
+void g4_ConnectStatusLogger_InitOwnFields(ConnectStatusLogger *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   int v2;
   int v3;
@@ -28982,8 +28869,6 @@ int sub_527C00(int a1)
   _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 120u);
   _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 124u);
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048460);
-  *(uint8_t *)(a1 + 4) = 0;
   *(uint32_t *)(a1 + 8) = a1 + 8;
   *(uint32_t *)(a1 + 12) = a1 + 8;
   g4_std::string::construct_from_cstr(a1 + 16, "logConnectStatus", (int)(uintptr_t)(&v50));
@@ -29414,7 +29299,13 @@ int sub_527C00(int a1)
     }
     *(uint32_t *)(a1 + 80) = v48 + 4;
   }
-  return ((g4_std::string::Destroy(v81)), (int)0);
+  g4_std::string::Destroy(v81);
+}
+
+int sub_527C00(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ConnectStatusLogger();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -38997,28 +38888,7 @@ int boost::system::system_error::what(boost::system::system_error::Self *self)
 // ============================================================================
 int (**sub_542FF0(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  void *v4;
-
-  v1 = *(char **)(a1 + 16);
-  v2 = *(char **)(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D10);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 12);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<FederationFriendSync *>(static_cast<uintptr_t>(a1))->FederationFriendSync::~FederationFriendSync();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -39027,29 +38897,9 @@ int (**sub_542FF0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_543060(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  v1 = (char *)a1[4];
-  v2 = (char *)a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_2048D10);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[3];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<FederationFriendSync *>(a1);
+  self->FederationFriendSync::~FederationFriendSync();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -44157,67 +44007,7 @@ void * sub_548590()
 // ----------------------------------------------------------------------------
 int * sub_548620()
 {
-  int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-
-  if ( byte_20D31D0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D31D0) != 0 )
-  {
-    dword_20D31E0 = (int)(uintptr_t)(&off_2048CF0);
-    byte_20D31E4 = 0;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20D31E8), "crmGameConfig.json", (int)(uintptr_t)(&v1) + 1);
-    dword_20D31EC = 0;
-    dword_20D31F0 = 0;
-    dword_20D31F4 = 0;
-    dword_20D31F8 = -1;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(algn_20D31FC), (char *)&unk_1B15112, (int)(uintptr_t)(&v1));
-    dword_20D3200 = 0;
-    dword_20D3218 = (int)(uintptr_t)(&dword_20D3210);
-    dword_20D321C = (int)(uintptr_t)(&dword_20D3210);
-    dword_20D3204 = 0;
-    dword_20D3208 = 0;
-    dword_20D3210 = 0;
-    dword_20D3214 = 0;
-    dword_20D3220 = 0;
-    dword_20D3224 = 13;
-    dword_20D3228 = 1;
-    byte_20D322C = 0;
-    dword_20D3230 = 0;
-    byte_20D3234 = 0;
-    byte_20D3235 = 0;
-    byte_20D3236 = 0;
-    byte_20D3237 = 0;
-    byte_20D3238 = 0;
-    sub_BDECE0(&unk_20D323C, 0);
-    sub_BDECE0(&unk_20D3244, 0);
-    dword_20D324C = 0;
-    dword_20D3250 = 0;
-    dword_20D3254 = 0;
-    dword_20D3258 = 0;
-    dword_20D325C = 0;
-    dword_20D3260 = 0;
-    dword_20D3264 = 0;
-    dword_20D3268 = 0;
-    dword_20D326C = 0;
-    byte_20D3270 = 0;
-    dword_20D3274 = 0;
-    sub_BDECE0(&unk_20D3278, *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1);
-    sub_BDECE0(&unk_20D3280, 1);
-    sub_5DE820((char *)&unk_20D31E8 - 8);
-    sub_5BD9C0((char *)&unk_20D31E8 - 8);
-    sub_5DA910((char *)&unk_20D31E8 - 8);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D31D0);
-    __cxa_atexit((void (*)(void *))sub_549580, (char *)&unk_20D31E8 - 8, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D31E4 == 0 )
-    return (int *)(&dword_20D31E0);
-  return result;
+  return reinterpret_cast<int *>(AdsCRMConfig::GetInstance());
 }
 
 // ----------------------------------------------------------------------------
@@ -45028,87 +44818,7 @@ void g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase(int a1, uint32_t *
 // ============================================================================
 int (**sub_549580(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-  char *v4;
-  char *v5;
-  char *v6;
-  char *v7;
-  char *v8;
-  char *v9;
-  void *v11;
-  void *v12;
-  void *v13;
-
-  v1 = *(char **)(a1 + 136);
-  v2 = *(char **)(a1 + 132);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CF0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v11 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v11);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 132);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = *(char **)(a1 + 124);
-  v4 = *(char **)(a1 + 120);
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v12 = v4;
-      v4 += 4;
-      g4_std::string::Destroy(v12);
-    }
-    while ( v3 != v4 );
-    v4 = *(char **)(a1 + 120);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  v5 = *(char **)(a1 + 112);
-  v6 = *(char **)(a1 + 108);
-  if ( v5 != v6 )
-  {
-    do
-    {
-      v13 = v6;
-      v6 += 4;
-      g4_std::string::Destroy(v13);
-    }
-    while ( v5 != v6 );
-    v6 = *(char **)(a1 + 108);
-  }
-  if ( v6 != nullptr )
-    opDelete(v6);
-  g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase(
-    a1 + 44,
-    *(uint32_t **)(a1 + 52));
-  g4_std::string::Destroy(a1 + 28);
-  v7 = *(char **)(a1 + 16);
-  v8 = *(char **)(a1 + 12);
-  if ( v7 != v8 )
-  {
-    do
-    {
-      v9 = v8 + 4;
-      v8 += 16;
-      g4_std::string::Destroy(v9);
-    }
-    while ( v7 != v8 );
-    v8 = *(char **)(a1 + 12);
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  g4_std::string::Destroy(a1 + 8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AdsCRMConfig *>(static_cast<uintptr_t>(a1))->AdsCRMConfig::~AdsCRMConfig();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -45117,88 +44827,9 @@ int (**sub_549580(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_5496A0(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-  char *v4;
-  char *v5;
-  char *v6;
-  char *v7;
-  char *v8;
-  char *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-
-  v1 = (char *)a1[34];
-  v2 = (char *)a1[33];
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CF0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v10 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v10);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[33];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = (char *)a1[31];
-  v4 = (char *)a1[30];
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v11 = v4;
-      v4 += 4;
-      g4_std::string::Destroy(v11);
-    }
-    while ( v3 != v4 );
-    v4 = (char *)a1[30];
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  v5 = (char *)a1[28];
-  v6 = (char *)a1[27];
-  if ( v5 != v6 )
-  {
-    do
-    {
-      v12 = v6;
-      v6 += 4;
-      g4_std::string::Destroy(v12);
-    }
-    while ( v5 != v6 );
-    v6 = (char *)a1[27];
-  }
-  if ( v6 != nullptr )
-    opDelete(v6);
-  g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase(
-    (int)(uintptr_t)(a1 + 11),
-    (uint32_t *)a1[13]);
-  g4_std::string::Destroy(a1 + 7);
-  v7 = (char *)a1[4];
-  v8 = (char *)a1[3];
-  if ( v7 != v8 )
-  {
-    do
-    {
-      v9 = v8 + 4;
-      v8 += 16;
-      g4_std::string::Destroy(v9);
-    }
-    while ( v7 != v8 );
-    v8 = (char *)a1[3];
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  g4_std::string::Destroy(a1 + 2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<AdsCRMConfig *>(a1);
+  self->AdsCRMConfig::~AdsCRMConfig();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

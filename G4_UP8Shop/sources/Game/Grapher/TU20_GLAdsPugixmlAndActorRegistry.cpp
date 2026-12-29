@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Online/SmallSingletons.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU20_GLAdsPugixmlAndActorRegistry.h"
 
@@ -899,7 +900,8 @@ int sub_B66360()
 // ----------------------------------------------------------------------------
 int sub_B66380(int a1)
 {
-  return sub_B66390(a1 - 8);
+  reinterpret_cast<ConfigFile *>(static_cast<uintptr_t>(a1 - 8))->ConfigFile::~ConfigFile();
+  return a1 - 8;
 }
 
 // ----------------------------------------------------------------------------
@@ -908,9 +910,7 @@ int sub_B66380(int a1)
 // ----------------------------------------------------------------------------
 int sub_B66390(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_204A768);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<ConfigFile *>(static_cast<uintptr_t>(a1))->ConfigFile::~ConfigFile();
   return a1;
 }
 
@@ -1272,7 +1272,10 @@ void sub_B66A30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B66A60(int a1)
 {
-  { sub_B66A70((void *)(a1 - 8)); return 0; }
+  auto *self = reinterpret_cast<ConfigFile *>(static_cast<uintptr_t>(a1 - 8));
+  self->ConfigFile::~ConfigFile();
+  opDelete(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1281,10 +1284,9 @@ int sub_B66A60(int a1)
 // ----------------------------------------------------------------------------
 void sub_B66A70(uint32_t *a1)
 {
-  a1[2] = ((uint32_t)(uintptr_t)&off_204A768);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<ConfigFile *>(a1);
+  self->ConfigFile::~ConfigFile();
+  opDelete(self);
 }
 
 
@@ -4945,7 +4947,8 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int sub_B6BD00(int a1)
 {
-  return sub_B6BD10(a1 - 8);
+  reinterpret_cast<ConfigFile *>(static_cast<uintptr_t>(a1 - 8))->ConfigFile::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4954,53 +4957,8 @@ int sub_B6BD00(int a1)
 // ----------------------------------------------------------------------------
 int sub_B6BD10(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-  char *v4;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint32_t *_g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef int _g4_t_v9[3];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v7)) > _g4_s1 ? (0u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v8)) > _g4_s2 ? (12u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (30u + sizeof(_g4_t_v9)) > _g4_s3 ? (30u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 30u);
-
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v8 = "NonEmptyString";
-  else
-    v8 = "windows_pos_x";
-  v6 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v8, (int)(uintptr_t)(v9));
-  v6[1] = 12;
-  v6[3] = 100;
-  *v6 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1 + 8, "windows_pos_x", (int)(uintptr_t)(v6));
-  v3 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v4 = "NonEmptyString";
-  else
-    v4 = "windows_pos_y";
-  v7 = v3;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v4, (int)(uintptr_t)(v9) + 1);
-  v7[1] = 16;
-  v7[3] = 100;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A188);
-  return sub_A7A910(a1 + 8, "windows_pos_y", (int)(uintptr_t)(v7));
+  reinterpret_cast<ConfigFile *>(static_cast<uintptr_t>(a1))->ConfigFile::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -33047,61 +33005,8 @@ int (**sub_BA3220(int a1, char *a2))(int)
 // ----------------------------------------------------------------------------
 int sub_BA32A0(int a1)
 {
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-  char *v4;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint32_t *_g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef int _g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v7)) > _g4_s1 ? (0u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v8)) > _g4_s2 ? (12u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (30u + sizeof(_g4_t_v9)) > _g4_s3 ? (30u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 30u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B1F8);
-  *(uint8_t *)(a1 + 4) = 0;
-  sub_A6A8F0(a1 + 8, "ConfigFile");
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206ACA8);
-  *(uint32_t *)(a1 + 20) = 100;
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_206ACC0);
-  *(uint32_t *)(a1 + 24) = 100;
-  sub_A6A9B0(a1 + 8, 1);
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v8 = "NonEmptyString";
-  else
-    v8 = "windows_pos_x";
-  v6 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v8, (int)(uintptr_t)(v9));
-  v6[1] = 12;
-  v6[3] = 100;
-  *v6 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1 + 8, "windows_pos_x", (int)(uintptr_t)(v6));
-  v3 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 12) == 0;
-  *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v4 = "NonEmptyString";
-  else
-    v4 = "windows_pos_y";
-  v7 = v3;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v4, (int)(uintptr_t)(v9) + 1);
-  v7[1] = 16;
-  v7[3] = 100;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A188);
-  return sub_A7A910(a1 + 8, "windows_pos_y", (int)(uintptr_t)(v7));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ConfigFile();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

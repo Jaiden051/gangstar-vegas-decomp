@@ -10,6 +10,7 @@
 #include "Game/Entity/LevelObject.h"
 #include "Game/Entity/Path.h"
 #include "Game/Online/GameplaySingletonManagers.h"
+#include "Game/Online/SmallSingletons.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
@@ -29719,10 +29720,7 @@ int sub_5E8860(int a1, int a2, char *a3)
 // ============================================================================
 int (**sub_5E8920(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A790);
-  TiXmlDocument::Destroy((TiXmlDocument::Self *)(a1 + 8));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DeviceSpecificXmlConfig *>(static_cast<uintptr_t>(a1))->DeviceSpecificXmlConfig::~DeviceSpecificXmlConfig();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 
@@ -29734,31 +29732,7 @@ int (**sub_5E8920(int a1))(int)
 // ============================================================================
 int (**sub_5E8970(int a1))(int)
 {
-  int v1;
-  int v2;
-  int *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B158);
-  v1 = a1 + 12;
-  v2 = a1 + 24;
-  do
-  {
-    while ( 1 )
-    {
-      v3 = *(int **)(v2 - 12);
-      if ( v3 != nullptr && *(uint8_t *)(v2 - 4) != 0 )
-        break;
-      v2 -= 12;
-      if ( v1 == v2 )
-        goto LABEL_6;
-    }
-    v2 -= 12;
-    sub_5240B0(v3);
-  }
-  while ( v1 != v2 );
-LABEL_6:
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DoorClearCache *>(static_cast<uintptr_t>(a1))->DoorClearCache::~DoorClearCache();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -29977,11 +29951,9 @@ void sub_5E8DA0(glitch::collada::CColladaFactory::Self *a1)
 // ----------------------------------------------------------------------------
 void sub_5E8DE0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A790);
-  TiXmlDocument::Destroy((TiXmlDocument::Self *)(a1 + 8));
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<DeviceSpecificXmlConfig *>(a1);
+  self->DeviceSpecificXmlConfig::~DeviceSpecificXmlConfig();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -30839,32 +30811,9 @@ int sub_5EA380(int a1, int a2, char *a3)
 // ----------------------------------------------------------------------------
 void sub_5EA440(char *a1)
 {
-  char *v1;
-  char *v2;
-  int *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B158);
-  v1 = a1 + 12;
-  v2 = a1 + 24;
-  do
-  {
-    while ( 1 )
-    {
-      v3 = *((int **)v2 - 3);
-      if ( v3 != nullptr && *(v2 - 4) != 0 )
-        break;
-      v2 -= 12;
-      if ( v1 == v2 )
-        goto LABEL_6;
-    }
-    v2 -= 12;
-    sub_5240B0(v3);
-  }
-  while ( v1 != v2 );
-LABEL_6:
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<DoorClearCache *>(a1);
+  self->DoorClearCache::~DoorClearCache();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

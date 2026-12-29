@@ -1,5 +1,6 @@
 #include "Core/XmlData/DataManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Online/SmallSingletons.h"
 #include <cstdarg>
 #include <cstdio>
 #include <new>
@@ -2813,13 +2814,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int sub_AA7ED0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069438);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 12;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CountdownTimeManager();
   return a1;
 }
 

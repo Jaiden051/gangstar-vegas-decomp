@@ -1,6 +1,7 @@
 #include "Game/CoreStates/GameStates.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/SmallSingletons.h"
 
 extern "C" {
 int32_t g4r_63a530(void);
@@ -27,17 +28,7 @@ struct TailProbe : public Base {
 
 int GetMovieConfigSingleton()
 {
-    if (byte_20D5350 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5350)) != 0)
-    {
-        dword_20D5360 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A790)); // G4_PTR32
-        byte_20D5364 = 0;
-        TiXmlDocument::Construct(reinterpret_cast<TiXmlDocument::Self *>(unk_20D5368), true);
-        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5350));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_5E8920), &dword_20D5360, &unk_20D1280);
-    }
-    return byte_20D5364 == 0
-        ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D5360)) // G4_PTR32
-        : 0;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(DeviceSpecificXmlConfig::GetInstance())); // G4_PTR32
 }
 
 int *GetEventManagerSingleton()

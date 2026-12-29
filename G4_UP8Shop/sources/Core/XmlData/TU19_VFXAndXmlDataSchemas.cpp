@@ -2,6 +2,7 @@
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include <cstdarg>
 #include <new>
@@ -28433,12 +28434,7 @@ int sub_AD4AC0(int a1, int a2)
 // ============================================================================
 int (**sub_AD4B40(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069438);
-  g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<CountdownTimeManager *>(static_cast<uintptr_t>(a1))->CountdownTimeManager::~CountdownTimeManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -28447,13 +28443,9 @@ int (**sub_AD4B40(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_AD4B90(void **a1)
 {
-  *a1 = &off_2069438;
-  g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase(
-    (int)(uintptr_t)(a1 + 2),
-    a1[4]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<CountdownTimeManager *>(a1);
+  self->CountdownTimeManager::~CountdownTimeManager();
+  opDelete(self);
 }
 
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"
 #include "TU02_StateBaseAndClanEvents.h"
 
@@ -4676,10 +4677,7 @@ int sub_554700(int a1)
 // ----------------------------------------------------------------------------
 int sub_554890(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049508);
-  *(uint32_t *)(a1 + 8) = -1;
-  *(uint8_t *)(a1 + 12) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ForumNewsManager();
   return a1;
 }
 
@@ -30847,8 +30845,7 @@ int sub_59C4C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_59C4E0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<ForumNewsManager *>(static_cast<uintptr_t>(a1))->ForumNewsManager::~ForumNewsManager();
   return a1;
 }
 
@@ -30890,9 +30887,9 @@ void sub_59C550(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_59C580(uint8_t *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  a1[4] = 1;
-  opDelete(a1);
+  auto *self = reinterpret_cast<ForumNewsManager *>(a1);
+  self->ForumNewsManager::~ForumNewsManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
