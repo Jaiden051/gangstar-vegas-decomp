@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/CheatSystem.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
@@ -6537,33 +6538,8 @@ int sub_B6E470()
 // ----------------------------------------------------------------------------
 int sub_B6E510(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<Cheat *>(a1)->Cheat::~Cheat();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8378,33 +8354,8 @@ int sub_B71560()
 // ----------------------------------------------------------------------------
 int sub_B716D0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatAchievement *>(a1)->CheatAchievement::~CheatAchievement();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8413,33 +8364,8 @@ int sub_B716D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71750(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatScript *>(a1)->CheatScript::~CheatScript();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8448,35 +8374,7 @@ int sub_B71750(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B717D0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206ABE8);
-  g4_std::string::Destroy(a1 + 7);
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatSpawn *>(a1)->CheatSpawn::~CheatSpawn();
   opDelete(a1);
 }
 
@@ -8486,33 +8384,7 @@ void sub_B717D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71870(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<Cheat *>(a1)->Cheat::~Cheat();
   opDelete(a1);
 }
 
@@ -8522,33 +8394,8 @@ void sub_B71870(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71900(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatTrace *>(a1)->CheatTrace::~CheatTrace();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8557,33 +8404,8 @@ int sub_B71900(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71980(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatStat *>(a1)->CheatStat::~CheatStat();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8592,35 +8414,8 @@ int sub_B71980(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71A00(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206ABE8);
-  g4_std::string::Destroy(a1 + 7);
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatSpawn *>(a1)->CheatSpawn::~CheatSpawn();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8629,33 +8424,8 @@ int sub_B71A00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71AA0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatGrapher *>(a1)->CheatGrapher::~CheatGrapher();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8664,33 +8434,8 @@ int sub_B71AA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71B20(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatDebugSwitch *>(a1)->CheatDebugSwitch::~CheatDebugSwitch();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8699,33 +8444,8 @@ int sub_B71B20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B71BA0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<CheatCommand *>(a1)->CheatCommand::~CheatCommand();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8734,33 +8454,7 @@ int sub_B71BA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71C20(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatAchievement *>(a1)->CheatAchievement::~CheatAchievement();
   opDelete(a1);
 }
 
@@ -8770,33 +8464,7 @@ void sub_B71C20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71CB0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatGrapher *>(a1)->CheatGrapher::~CheatGrapher();
   opDelete(a1);
 }
 
@@ -8806,33 +8474,7 @@ void sub_B71CB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71D40(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatCommand *>(a1)->CheatCommand::~CheatCommand();
   opDelete(a1);
 }
 
@@ -8842,33 +8484,7 @@ void sub_B71D40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71DD0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatStat *>(a1)->CheatStat::~CheatStat();
   opDelete(a1);
 }
 
@@ -8878,33 +8494,7 @@ void sub_B71DD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71E60(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatTrace *>(a1)->CheatTrace::~CheatTrace();
   opDelete(a1);
 }
 
@@ -8914,33 +8504,7 @@ void sub_B71E60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71EF0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatScript *>(a1)->CheatScript::~CheatScript();
   opDelete(a1);
 }
 
@@ -8950,33 +8514,7 @@ void sub_B71EF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B71F80(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  void *v3;
-
-  v1 = (uint32_t *)a1[3];
-  v2 = v1 == (uint32_t *)a1[4];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  if ( !v2 )
-  {
-    do
-    {
-      v3 = (void *)*v1;
-      if ( *v1 != 0 )
-      {
-        g4_std::string::Destroy(*v1);
-        opDelete(v3);
-      }
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[4] );
-    v1 = (uint32_t *)a1[3];
-  }
-  a1[4] = (uint32_t)(uintptr_t)(v1);
-  g4_std::string::Destroy(a1 + 6);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  g4_std::string::Destroy(a1 + 1);
+  reinterpret_cast<CheatDebugSwitch *>(a1)->CheatDebugSwitch::~CheatDebugSwitch();
   opDelete(a1);
 }
 
@@ -9016,43 +8554,7 @@ void sub_B720C0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_B721B0(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-
-  v1 = (uint32_t *)a1[1];
-  v2 = v1 == (uint32_t *)a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AB90);
-  if ( !v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-        G4_VCALL<void>(*v1, 4);
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[2] );
-    v1 = (uint32_t *)a1[1];
-  }
-  a1[2] = (uint32_t)(uintptr_t)(v1);
-  v3 = (uint32_t *)a1[4];
-  if ( v3 != (uint32_t *)a1[5] )
-  {
-    do
-    {
-      if ( *v3 != 0 )
-        G4_VCALL<void>(*v3, 4);
-      *v3++ = 0;
-    }
-    while ( v3 != (uint32_t *)a1[5] );
-    v3 = (uint32_t *)a1[4];
-  }
-  a1[5] = (uint32_t)(uintptr_t)(v3);
-  g4_std::string::Destroy(a1 + 8);
-  if ( a1[4] != 0 )
-    sub_4EB870(a1[4]);
-  if ( a1[1] != 0 )
-    sub_4EB870(a1[1]);
+  reinterpret_cast<CheatMenu *>(a1)->CheatMenu::~CheatMenu();
   opDelete(a1);
 }
 
@@ -9062,46 +8564,8 @@ void sub_B721B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_B72270(uint32_t *a1)
 {
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-  int result;
-
-  v1 = (uint32_t *)a1[1];
-  v2 = v1 == (uint32_t *)a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_206AB90);
-  if ( !v2 )
-  {
-    do
-    {
-      if ( *v1 != 0 )
-        G4_VCALL<void>(*v1, 4);
-      *v1++ = 0;
-    }
-    while ( v1 != (uint32_t *)a1[2] );
-    v1 = (uint32_t *)a1[1];
-  }
-  a1[2] = (uint32_t)(uintptr_t)(v1);
-  v3 = (uint32_t *)a1[4];
-  if ( v3 != (uint32_t *)a1[5] )
-  {
-    do
-    {
-      if ( *v3 != 0 )
-        G4_VCALL<void>(*v3, 4);
-      *v3++ = 0;
-    }
-    while ( v3 != (uint32_t *)a1[5] );
-    v3 = (uint32_t *)a1[4];
-  }
-  a1[5] = (uint32_t)(uintptr_t)(v3);
-  g4_std::string::Destroy(a1 + 8);
-  if ( a1[4] != 0 )
-    sub_4EB870(a1[4]);
-  result = a1[1];
-  if ( result != 0 )
-    return sub_4EB870(a1[1]);
-  return result;
+  reinterpret_cast<CheatMenu *>(a1)->CheatMenu::~CheatMenu();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -32195,23 +31659,8 @@ int sub_BA22C0(uint32_t *a1, int a2, int a3)
 // ============================================================================
 int (**sub_BA2330(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AAA8);
-  return (int (**)(int))(uintptr_t)(&off_206AAA8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatAchievement(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_BA23B0  (binary VA: 0xba23b0)
@@ -32413,23 +31862,8 @@ uint8_t * sub_BA2800()
 // ============================================================================
 int (**sub_BA28A0(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AAE8);
-  return (int (**)(int))(uintptr_t)(&off_206AAE8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatCommand(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_BA2920  (binary VA: 0xba2920)
@@ -32457,23 +31891,8 @@ size_t sub_BA2920(int a1, unsigned int a2, char *a3, int a4, int a5)
 // ============================================================================
 int (**sub_BA2980(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AB28);
-  return (int (**)(int))(uintptr_t)(&off_206AB28);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatDebugSwitch(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 
 
@@ -32484,23 +31903,8 @@ int (**sub_BA2980(int a1, char *a2))(int)
 // ============================================================================
 int (**sub_BA2A00(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AB68);
-  return (int (**)(int))(uintptr_t)(&off_206AB68);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatGrapher(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_BA2A80  (binary VA: 0xba2a80)
@@ -32908,23 +32312,8 @@ uint32_t ** sub_BA3000(int a1, int a2, int a3, int a4)
 // ============================================================================
 int (**sub_BA3090(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206ABA8);
-  return (int (**)(int))(uintptr_t)(&off_206ABA8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatScript(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_BA3110  (binary VA: 0xba3110)
@@ -32932,17 +32321,8 @@ int (**sub_BA3090(int a1, char *a2))(int)
 // ----------------------------------------------------------------------------
 int sub_BA3110(int a1, char *a2, char *a3)
 {
-  int v4[3];
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a3, (int)(uintptr_t)(v4) + 1);
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206ABE8);
-  return (int)(uintptr_t)(g4_std::string::construct_from_cstr(a1 + 28, a2, (int)(uintptr_t)(v4)));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatSpawn(a2, a3);
+  return 0;
 }
 
 
@@ -32954,23 +32334,8 @@ int sub_BA3110(int a1, char *a2, char *a3)
 // ============================================================================
 int (**sub_BA31A0(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AC28);
-  return (int (**)(int))(uintptr_t)(&off_206AC28);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatStat(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 
 
@@ -32981,23 +32346,8 @@ int (**sub_BA31A0(int a1, char *a2))(int)
 // ============================================================================
 int (**sub_BA3220(int a1, char *a2))(int)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AA68);
-  g4_std::string::construct_from_cstr(a1 + 4, a2, (int)(uintptr_t)(&v3));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AC68);
-  return (int (**)(int))(uintptr_t)(&off_206AC68);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatTrace(a2);
+  return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1))));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_BA32A0  (binary VA: 0xba32a0)
@@ -39141,188 +38491,8 @@ unsigned int sub_BBFC80(int *a3, int16_t a4, int a5, unsigned int a6, char a7)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BBFE40(int a1)
 {
-  void *src;
-  int v2;
-  unsigned int v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  typedef uint32_t *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef uint32_t *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v15)) > _g4_s1 ? (8u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v17)) > _g4_s3 ? (8u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v18)) > _g4_s4 ? (8u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v19)) > _g4_s5 ? (8u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v20)) > _g4_s6 ? (8u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v21)) > _g4_s7 ? (8u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v22)) > _g4_s8 ? (8u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (18u + sizeof(_g4_t_v23)) > _g4_s9 ? (18u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (20u + sizeof(_g4_t_v24)) > _g4_s10 ? (20u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v25)) > _g4_s11 ? (24u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v26)) > _g4_s12 ? (28u + sizeof(_g4_t_v26)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 18u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 28u);
-
-  v26[0] = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AB90);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 28) = 0;
-  *(uint8_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::vector_Cheat_GameAllocator_Chea_10c78e::M_fill_insert(a1 + 4, nullptr, 8, (int)(uintptr_t)(v26));
-  src = *(void **)(a1 + 20);
-  v2 = *(uint32_t *)(a1 + 16);
-  v26[0] = 0;
-  v3 = ((int)(uintptr_t)(src) - v2) >> 2;
-  if ( v3 != 0 )
-  {
-    if ( v3 > 1 )
-      *(uint32_t *)(a1 + 20) = v2 + 4;
-  }
-  else
-  {
-    g4_std::vector_Cheat_GameAllocator_Chea_10c78e::M_fill_insert(a1 + 16, src, 1, (int)(uintptr_t)(v26));
-  }
-  v4 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v4 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v14 = v4;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 1), "Grapher", (int)(uintptr_t)(&v23));
-  v14[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v14 + 8) = 1;
-  v14[3] = 0;
-  v14[4] = 0;
-  v14[5] = 0;
-  *v14 = (uint32_t)(uintptr_t)(&off_206AB68);
-  **(uint32_t **)(a1 + 4) = (uint32_t)(uintptr_t)(v14);
-  v5 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v5 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v15 = v5;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5 + 1), "Debug Switches", (int)(uintptr_t)(&v23) + 1);
-  v15[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v15 + 8) = 1;
-  v15[3] = 0;
-  v15[4] = 0;
-  v15[5] = 0;
-  *v15 = (uint32_t)(uintptr_t)(&off_206AB28);
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 4) = (uint32_t)(uintptr_t)(v15);
-  v6 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v6 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v16 = v6;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6 + 1), "Scripts", (int)(uintptr_t)(&v24));
-  v16[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v16 + 8) = 1;
-  v16[3] = 0;
-  v16[4] = 0;
-  v16[5] = 0;
-  *v16 = (uint32_t)(uintptr_t)(&off_206ABA8);
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 8) = (uint32_t)(uintptr_t)(v16);
-  v7 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v7 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v17 = v7;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 1), "Stats", (int)(uintptr_t)(&v24) + 1);
-  v17[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v17 + 8) = 0;
-  v17[3] = 0;
-  v17[4] = 0;
-  v17[5] = 0;
-  *v17 = (uint32_t)(uintptr_t)(&off_206AC28);
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 12) = (uint32_t)(uintptr_t)(v17);
-  v8 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v8 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v18 = v8;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8 + 1), "Traces", (int)(uintptr_t)(&v24) + 2);
-  v18[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v18 + 8) = 1;
-  v18[3] = 0;
-  v18[4] = 0;
-  v18[5] = 0;
-  *v18 = (uint32_t)(uintptr_t)(&off_206AC68);
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 16) = (uint32_t)(uintptr_t)(v18);
-  v9 = (uint32_t *)sub_4EBBF0(0x170u, 1);
-  *v9 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v19 = v9;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 1), "Commands", (int)(uintptr_t)(&v24) + 3);
-  v19[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v19 + 8) = 0;
-  v19[3] = 0;
-  v19[4] = 0;
-  v19[5] = 0;
-  *v19 = (uint32_t)(uintptr_t)(&off_206AAE8);
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 20) = (uint32_t)(uintptr_t)(v19);
-  v10 = (uint32_t *)sub_4EBBF0(0x20u, 1);
-  *v10 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v20 = v10;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 1), "Spawn", (int)(uintptr_t)(&v25) + 1);
-  v20[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v20 = (uint32_t)(uintptr_t)(&off_206ABE8);
-  *((uint8_t *)v20 + 8) = 1;
-  v20[3] = 0;
-  v20[4] = 0;
-  v20[5] = 0;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v20 + 7), "Primitive", (int)(uintptr_t)(&v25));
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 24) = (uint32_t)(uintptr_t)(v20);
-  v11 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v11 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v21 = v11;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v11 + 1), "Achievements", (int)(uintptr_t)(&v25) + 2);
-  v21[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)v21 + 8) = 1;
-  v21[3] = 0;
-  v21[4] = 0;
-  v21[5] = 0;
-  *v21 = (uint32_t)(uintptr_t)(&off_206AAA8);
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 28) = (uint32_t)(uintptr_t)(v21);
-  v12 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  *v12 = (uint32_t)(uintptr_t)(&off_206AA68);
-  v22 = v12;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 1), "Scripts", (int)(uintptr_t)(&v25) + 3);
-  *((uint8_t *)v22 + 8) = 1;
-  v22[3] = 0;
-  v22[4] = 0;
-  v22[5] = 0;
-  v22[6] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v22 = (uint32_t)(uintptr_t)(&off_206ABA8);
-  **(uint32_t **)(a1 + 16) = (uint32_t)(uintptr_t)(v22);
-  return v22;
+  auto *m = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CheatMenu();
+  return reinterpret_cast<uint32_t *>(*reinterpret_cast<Cheat **>(m->m_scriptCheats.m_start));
 }
 
 // ----------------------------------------------------------------------------
