@@ -129731,7 +129731,7 @@ uint32_t * * g4r_c7cee0(uint32_t * * g4p_this, int32_t g4p_a2, int32_t g4p_a3)
         v19 = G4D_1b5b755;
       }
       G4C_192d040((int *)&v37, (int)v19, v18);
-      G4C_192e1e0(&v37, COERCE_UNSIGNED_INT(v30));
+      G4C_192e1e0(&v37, g4r_d2u((double)(v30)));
       break;
     case 5:
       v16 = 0;

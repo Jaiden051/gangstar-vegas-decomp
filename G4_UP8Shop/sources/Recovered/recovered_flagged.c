@@ -209399,7 +209399,7 @@ LABEL_27:
     G4C_192d040(v14, (int)G4D_1b65f0d, 14);
     G4C_192d040(v14, (int)G4D_1b5bab7, 2);
     v101 = v12;
-    G4C_192e1e0(v14, COERCE_UNSIGNED_INT(v101));
+    G4C_192e1e0(v14, g4r_d2u((double)(v101)));
   }
   v15 = G4C_fdb190((int *)**(_DWORD **)(a1 + 12), 1);
   v16 = a2[48];
@@ -209419,7 +209419,7 @@ LABEL_27:
     G4C_192d040(v17, (int)G4D_1b65f1c, 14);
     G4C_192d040(v17, (int)G4D_1b5bab7, 2);
     v102 = v15;
-    G4C_192e1e0(v17, COERCE_UNSIGNED_INT(v102));
+    G4C_192e1e0(v17, g4r_d2u((double)(v102)));
   }
   DSPEv = G4C_fdb780(**(void ***)(a1 + 12));
   v18 = a2[48];
@@ -209736,7 +209736,7 @@ LABEL_80:
     G4C_192d040(v41, (int)G4D_1b65f0d, 14);
     G4C_192d040(v41, (int)G4D_1b5bab7, 2);
     v103 = v39;
-    G4C_192e1e0(v41, COERCE_UNSIGNED_INT(v103));
+    G4C_192e1e0(v41, g4r_d2u((double)(v103)));
   }
   v42 = G4C_fdb190(
           (int *)*(_DWORD *)(*(_DWORD *)(a1 + 12) + 4),
@@ -209758,7 +209758,7 @@ LABEL_80:
     G4C_192d040(v44, (int)G4D_1b65f1c, 14);
     G4C_192d040(v44, (int)G4D_1b5bab7, 2);
     v104 = v42;
-    G4C_192e1e0(v44, COERCE_UNSIGNED_INT(v104));
+    G4C_192e1e0(v44, g4r_d2u((double)(v104)));
   }
   v97 = G4C_fdb780(*(void **)(*(_DWORD *)(a1 + 12) + 4));
   v45 = v2[48];

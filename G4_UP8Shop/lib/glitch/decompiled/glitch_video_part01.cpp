@@ -14720,12 +14720,11 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
     if ( *(uint32_t *)(v3 + 2972) != 0 )
     {
       CurrentDisplay = (int)(uintptr_t)(eglGetCurrentDisplay());
-      if ( (*(int (**)(int, glf::App::Self *, bool, uint32_t, uint32_t))(v3 + 2980))(
+      if ( (*(int (**)(int, glf::App::Self *, bool, uint64_t))(v3 + 2980))(
              CurrentDisplay,
              v12,
              a2 != 0,
-             a2,
-             HIDWORD(a2)) != 12534 )
+             a2) != 12534 )
       {
 LABEL_13:
         v10 = (glf::App::Self *)glf::App::GetInstance();

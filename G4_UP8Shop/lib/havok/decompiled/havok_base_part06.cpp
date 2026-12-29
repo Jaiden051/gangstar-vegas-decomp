@@ -6344,6 +6344,7 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
   int64_t v26; // 0:esi.4,4:edi.4
 
   v4 = self;
+  float v_frameMs = 16.0f;
   if ( *((uint8_t *)self + 104) != 0 )
   {
     v17 = hkStopwatch::getTicksPerSecond();
@@ -6353,7 +6354,7 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
       v16 = hkStopwatch::getTickCounter();
       v25 = v16 + v25 - *(uint64_t *)((char *)self + 108);
     }
-    hkStopwatch::divide64(v25, v17);
+    v_frameMs = (float)hkStopwatch::divide64(v25, v17) * 1000.0f;
     v13 = hkStopwatch::getTickCounter();
     v14 = self;
     *((uint8_t *)self + 140) = 0;
@@ -6366,6 +6367,8 @@ hkVisualDebugger::Self * hkVisualDebugger::step(hkVisualDebugger::Self *self, fl
     v4 = self;
   }
   *((uint8_t *)v4 + 104) = 1;
+  if ( fabsf(a2) <= 1.1920929e-7f && *((uint8_t *)v4 + 152) != 0 )
+    a2 = v_frameMs;
   G4_VCALL<void>(self, 24);
   v5 = *((uint32_t *)self + 5) - 1;
   v6 = 8 * v5;

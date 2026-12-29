@@ -2133,13 +2133,14 @@ int vox::VoxEngine::DebugStreamSendCommand(vox::VoxEngine::Self *self, int a2, c
 long double vox::VoxEngine::GetInitTime()
 {
   vox::VoxThread::Self *v1;
+  double res = 0.0;
 
   vox::VoxThread::GetCurThreadId(v1);
   sub_BA06A0();
   if ( vox::VoxEngine::m_internal[0] != 0 )
-    vox::VoxEngineInternal::GetInitTime((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
+    res = (double)vox::VoxEngineInternal::GetInitTime((vox::VoxEngineInternal::Self *)vox::VoxEngine::m_internal[0]);
   sub_BA06B0();
-  return (double)0.0;
+  return res;
 }
 
 

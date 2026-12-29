@@ -10881,7 +10881,7 @@ long double sub_AB0C50(int a1, vox::EmitterHandle::Self *a2)
 
   result = 0.0;
   if ( *(uint8_t *)(a1 + 72) != 0 )
-    vox::VoxEngine::GetPitch(*(vox::VoxEngine::Self **)(a1 + 8), a2);
+    result = vox::VoxEngine::GetPitch(*(vox::VoxEngine::Self **)(a1 + 8), a2);
   return result;
 }
 
@@ -10895,7 +10895,7 @@ long double sub_AB0C90(int a1, vox::EmitterHandle::Self *a2)
 
   result = 0.0;
   if ( *(uint8_t *)(a1 + 72) != 0 )
-    vox::VoxEngine::GetGain(*(vox::VoxEngine::Self **)(a1 + 8), a2);
+    result = vox::VoxEngine::GetGain(*(vox::VoxEngine::Self **)(a1 + 8), a2);
   return result;
 }
 
@@ -12806,7 +12806,7 @@ void sub_AB3030(long double a1, int a2, int a3, int *a4, int **a5)
         if ( byte_20D4AC4 == 0 )
           v21 = (int *)(&dword_20D4AC0);
         if ( *((uint8_t *)v21 + 72) == 0
-          || (vox::VoxEngine::GetGain((vox::VoxEngine::Self *)v21[2], (vox::EmitterHandle::Self *)v88), (v53 = v14) < 1.0) )
+          || (v53 = (double)vox::VoxEngine::GetGain((vox::VoxEngine::Self *)v21[2], (vox::EmitterHandle::Self *)v88)) < 1.0 )
         {
           if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
           {

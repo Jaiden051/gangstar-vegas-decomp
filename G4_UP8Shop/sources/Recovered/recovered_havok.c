@@ -598763,7 +598763,7 @@ LABEL_75:
     G4C_192d040(v39, (int)G4D_1b3b38c, 1);
     G4C_192d040(v39, (int)G4D_1b66bbe, 12);
     G4C_192d040(v39, (int)G4D_1b5bab7, 2);
-    G4C_192e1e0(v39, COERCE_UNSIGNED_INT((float)(v34 * v37)));
+    G4C_192e1e0(v39, g4r_d2u((double)((float)(v34 * v37))));
     if ( (a3 & 8) == 0 )
       goto LABEL_15;
     goto LABEL_79;
@@ -598789,7 +598789,7 @@ LABEL_79:
     G4C_192d040(v41, (int)G4D_1b3b38c, 1);
     G4C_192d040(v41, (int)G4D_1b66bcb, 11);
     G4C_192d040(v41, (int)G4D_1b5bab7, 2);
-    G4C_192e1e0(v41, COERCE_UNSIGNED_INT(v126));
+    G4C_192e1e0(v41, g4r_d2u((double)(v126)));
     if ( (a3 & 0x10) == 0 )
       goto LABEL_16;
     goto LABEL_83;
@@ -598827,7 +598827,7 @@ LABEL_83:
     G4C_192d040(v46, (int)G4D_1b3b38c, 1);
     G4C_192d040(v46, (int)G4D_1b66bd7, 13);
     G4C_192d040(v46, (int)G4D_1b5bab7, 2);
-    G4C_192e1e0(v46, COERCE_UNSIGNED_INT(v44));
+    G4C_192e1e0(v46, g4r_d2u((double)(v44)));
     if ( (a3 & 0x20) == 0 )
       goto LABEL_17;
     goto LABEL_89;
@@ -598853,7 +598853,7 @@ LABEL_89:
     G4C_192d040(v48, (int)G4D_1b3b38c, 1);
     G4C_192d040(v48, (int)G4D_1b66be5, 12);
     G4C_192d040(v48, (int)G4D_1b5bab7, 2);
-    G4C_192e1e0(v48, COERCE_UNSIGNED_INT(v127));
+    G4C_192e1e0(v48, g4r_d2u((double)(v127)));
     if ( (a3 & 0x40) == 0 )
       goto LABEL_18;
     goto LABEL_93;
@@ -599232,7 +599232,7 @@ LABEL_25:
       G4C_192d040(v92, (int)G4D_1b3b38c, 1);
       G4C_192d040(v92, (int)G4D_1b66c63, 17);
       G4C_192d040(v92, (int)G4D_1b5bab7, 2);
-      G4C_192e1e0(v92, COERCE_UNSIGNED_INT(PlayCursorEv));
+      G4C_192e1e0(v92, g4r_d2u((double)(PlayCursorEv)));
     }
   }
   if ( (a3 & 0x20000) != 0 )
@@ -599284,7 +599284,7 @@ LABEL_25:
       G4C_192d040(v85, (int)G4D_1b66c75, 14);
       G4C_192d040(v85, (int)G4D_1b5bab7, 2);
       v128 = PlaybackDelayEv;
-      G4C_192e1e0(v85, COERCE_UNSIGNED_INT(v128));
+      G4C_192e1e0(v85, g4r_d2u((double)(v128)));
     }
   }
   if ( (a3 & 0x80000) != 0 )
