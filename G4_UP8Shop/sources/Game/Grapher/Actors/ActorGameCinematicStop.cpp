@@ -16,7 +16,7 @@ int ActorGameCinematicStop::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCinematicStop::ActorGameCinematicStop(v3, -1);
+    ActorGameCinematicStop::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -29,7 +29,7 @@ int ActorGameCinematicStop::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCinematicStop::ActorGameCinematicStop(v3, a1);
+    ActorGameCinematicStop::Construct(v3, a1);
   }
   return v3;
 }
@@ -37,7 +37,7 @@ int ActorGameCinematicStop::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0x845b90):
-int (**ActorGameCinematicStop::ActorGameCinematicStop(grapher::ActorBase::Self *a1, unsigned int a2))(int)
+int (**ActorGameCinematicStop::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
   ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205CCC8);

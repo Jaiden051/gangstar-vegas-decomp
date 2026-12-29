@@ -17,7 +17,7 @@ int ActorGameCinematicPlay::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameCinematicPlay::ActorGameCinematicPlay(v3, -1);
+    ActorGameCinematicPlay::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -30,7 +30,7 @@ int ActorGameCinematicPlay::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameCinematicPlay::ActorGameCinematicPlay(v3, a1);
+    ActorGameCinematicPlay::Construct(v3, a1);
   }
   return v3;
 }
@@ -38,7 +38,7 @@ int ActorGameCinematicPlay::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0x845520):
-int (**ActorGameCinematicPlay::ActorGameCinematicPlay(int a1, unsigned int a2))(int)
+int (**ActorGameCinematicPlay::Construct(int a1, unsigned int a2))(int)
 {
   ActorGameBase::Construct((grapher::ActorBase::Self *)a1, a2);
   *(uint8_t *)(a1 + 52) = 0;

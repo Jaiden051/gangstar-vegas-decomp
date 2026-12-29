@@ -15,7 +15,7 @@ int ActorGameWorldTime::CreateInstance(int a1, int a2, int a3)
   if ( a1 == -1 )
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorGameWorldTime::ActorGameWorldTime(v3, -1);
+    ActorGameWorldTime::Construct(v3, -1);
     if ( v3 != 0 )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ int ActorGameWorldTime::CreateInstance(int a1, int a2, int a3)
   else
   {
     v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorGameWorldTime::ActorGameWorldTime(v3, a1);
+    ActorGameWorldTime::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ int ActorGameWorldTime::CreateInstance(int a1, int a2, int a3)
 
 
 // Constructor (0x82a0e0):
-int (**ActorGameWorldTime::ActorGameWorldTime(grapher::ActorBase::Self *a1, unsigned int a2))(int)
+int (**ActorGameWorldTime::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int)
 {
   ActorGameBase::Construct(a1, a2);
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205BE28);

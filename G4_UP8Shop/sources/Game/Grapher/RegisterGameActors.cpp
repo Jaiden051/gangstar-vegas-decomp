@@ -1057,7 +1057,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v277);
   if ( a2 != 0 )
   {
-    ActorBehavior::ActorBehavior((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorBehavior::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorBehavior::Destroy((grapher::ActorBase::Self *)v468);
   }
   v36 = grapher::ActorManager::GetInstance();
@@ -1068,7 +1068,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v278);
   if ( a2 != 0 )
   {
-    ActorBehaviorChild::ActorBehaviorChild((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorBehaviorChild::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorBehaviorChild::Destroy((grapher::ActorBase::Self *)v468);
   }
   v37 = grapher::ActorManager::GetInstance();
@@ -1090,7 +1090,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v280);
   if ( a2 != 0 )
   {
-    ActorGameCameraPreset::ActorGameCameraPreset((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorGameCameraPreset::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCameraPreset::Destroy((grapher::ActorBase::Self *)v468);
   }
   v39 = grapher::ActorManager::GetInstance();
@@ -1816,7 +1816,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v346);
   if ( a2 != 0 )
   {
-    ActorSoundAction::ActorSoundAction((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
+    ActorSoundAction::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorSoundAction::Destroy((grapher::ActorBase::Self *)v468);
   }
   v105 = grapher::ActorManager::GetInstance();
@@ -1827,7 +1827,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v347);
   if ( a2 != 0 )
   {
-    ActorGameCinematicDialog::ActorGameCinematicDialog(v468, -1);
+    ActorGameCinematicDialog::Construct(v468, -1);
     ActorGameCinematicDialog::Destroy(v468);
   }
   v106 = grapher::ActorManager::GetInstance();
@@ -1838,7 +1838,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v348);
   if ( a2 != 0 )
   {
-    ActorGameCinematicFadeIn::ActorGameCinematicFadeIn(v468, -1);
+    ActorGameCinematicFadeIn::Construct(v468, -1);
     ActorGameCinematicFadeIn::Destroy(v468);
   }
   v107 = grapher::ActorManager::GetInstance();
@@ -1849,7 +1849,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v349);
   if ( a2 != 0 )
   {
-    ActorGameCinematicFadeOut::ActorGameCinematicFadeOut(v468, -1);
+    ActorGameCinematicFadeOut::Construct(v468, -1);
     ActorGameCinematicFadeOut::Destroy(v468);
   }
   v108 = grapher::ActorManager::GetInstance();
@@ -1860,7 +1860,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v350);
   if ( a2 != 0 )
   {
-    ActorGameCinematicPlay::ActorGameCinematicPlay((int)(uintptr_t)(v468), -1);
+    ActorGameCinematicPlay::Construct((int)(uintptr_t)(v468), -1);
     ActorGameCinematicPlay::Destroy(v468);
   }
   v109 = grapher::ActorManager::GetInstance();
@@ -1882,7 +1882,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v352);
   if ( a2 != 0 )
   {
-    ActorGameCinematicSetCam::ActorGameCinematicSetCam(v468, -1);
+    ActorGameCinematicSetCam::Construct(v468, -1);
     ActorGameCinematicSetCam::Destroy(v468);
   }
   v111 = grapher::ActorManager::GetInstance();
@@ -1893,7 +1893,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v353);
   if ( a2 != 0 )
   {
-    ActorGameCinematicSetPreanimatedCam::ActorGameCinematicSetPreanimatedCam(v468, -1);
+    ActorGameCinematicSetPreanimatedCam::Construct(v468, -1);
     ActorGameCinematicSetPreanimatedCam::Destroy(v468);
   }
   v112 = grapher::ActorManager::GetInstance();
@@ -1904,7 +1904,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v354);
   if ( a2 != 0 )
   {
-    ActorGameCinematicShakeCam::ActorGameCinematicShakeCam(v468, -1);
+    ActorGameCinematicShakeCam::Construct(v468, -1);
     ActorGameCinematicShakeCam::Destroy(v468);
   }
   v113 = grapher::ActorManager::GetInstance();
@@ -1915,7 +1915,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v355);
   if ( a2 != 0 )
   {
-    ActorGameCinematicStart::ActorGameCinematicStart(v468, -1);
+    ActorGameCinematicStart::Construct(v468, -1);
     ActorGameCinematicStart::Destroy(v468);
   }
   v114 = grapher::ActorManager::GetInstance();
@@ -1926,7 +1926,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v356);
   if ( a2 != 0 )
   {
-    ActorGameCinematicStop::ActorGameCinematicStop(v468, -1);
+    ActorGameCinematicStop::Construct(v468, -1);
     ActorGameCinematicStop::Destroy(v468);
   }
   v115 = grapher::ActorManager::GetInstance();
@@ -2780,7 +2780,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v433);
   if ( a2 != 0 )
   {
-    ActorGameSoundFX::ActorGameSoundFX(v468, -1);
+    ActorGameSoundFX::Construct(v468, -1);
     ActorGameSoundFX::Destroy(v468);
   }
   v192 = grapher::ActorManager::GetInstance();
@@ -2791,7 +2791,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v434);
   if ( a2 != 0 )
   {
-    ActorGameSoundAmbience::ActorGameSoundAmbience(v468, -1);
+    ActorGameSoundAmbience::Construct(v468, -1);
     ActorGameSoundAmbience::Destroy(v468);
   }
   v193 = grapher::ActorManager::GetInstance();
@@ -2802,7 +2802,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v435);
   if ( a2 != 0 )
   {
-    ActorGameSoundOneLiners::ActorGameSoundOneLiners(v468, -1);
+    ActorGameSoundOneLiners::Construct(v468, -1);
     ActorGameSoundOneLiners::Destroy(v468);
   }
   v194 = grapher::ActorManager::GetInstance();
@@ -2813,7 +2813,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v436);
   if ( a2 != 0 )
   {
-    ActorGameSoundMusic::ActorGameSoundMusic(v468, -1);
+    ActorGameSoundMusic::Construct(v468, -1);
     ActorGameSoundMusic::Destroy(v468);
   }
   v195 = grapher::ActorManager::GetInstance();
@@ -2890,7 +2890,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v443);
   if ( a2 != 0 )
   {
-    ActorGameWorldCoverEligible::ActorGameWorldCoverEligible(v468, -1);
+    ActorGameWorldCoverEligible::Construct(v468, -1);
     ActorGameWorldCoverEligible::Destroy(v468);
   }
   v202 = grapher::ActorManager::GetInstance();
@@ -2901,7 +2901,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v444);
   if ( a2 != 0 )
   {
-    ActorGameWorldItem::ActorGameWorldItem(v468, -1);
+    ActorGameWorldItem::Construct(v468, -1);
     ActorGameWorldItem::Destroy(v468);
   }
   v203 = grapher::ActorManager::GetInstance();
@@ -2912,7 +2912,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v445);
   if ( a2 != 0 )
   {
-    ActorGameWorldChangeLocation::ActorGameWorldChangeLocation(v468, -1);
+    ActorGameWorldChangeLocation::Construct(v468, -1);
     ActorGameWorldChangeLocation::Destroy(v468);
   }
   v204 = grapher::ActorManager::GetInstance();
@@ -2923,7 +2923,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v446);
   if ( a2 != 0 )
   {
-    ActorGameWorldRace::ActorGameWorldRace(v468, -1);
+    ActorGameWorldRace::Construct(v468, -1);
     ActorGameWorldRace::Destroy(v468);
   }
   v205 = grapher::ActorManager::GetInstance();
@@ -2934,7 +2934,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v447);
   if ( a2 != 0 )
   {
-    ActorGameWorldSetLock::ActorGameWorldSetLock(v468, -1);
+    ActorGameWorldSetLock::Construct(v468, -1);
     ActorGameWorldSetLock::Destroy(v468);
   }
   v206 = grapher::ActorManager::GetInstance();
@@ -2945,7 +2945,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v448);
   if ( a2 != 0 )
   {
-    ActorGameWorldTime::ActorGameWorldTime(v468, -1);
+    ActorGameWorldTime::Construct(v468, -1);
     ActorGameWorldTime::Destroy(v468);
   }
   v207 = grapher::ActorManager::GetInstance();
@@ -2956,7 +2956,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v449);
   if ( a2 != 0 )
   {
-    ActorGameWorldTimeFormat::ActorGameWorldTimeFormat(v468, -1);
+    ActorGameWorldTimeFormat::Construct(v468, -1);
     ActorGameWorldTimeFormat::Destroy(v468);
   }
   v208 = grapher::ActorManager::GetInstance();
@@ -2967,7 +2967,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   g4_std::string::Destroy(&v450);
   if ( a2 != 0 )
   {
-    ActorGameWorldTimeScale::ActorGameWorldTimeScale(v468, -1);
+    ActorGameWorldTimeScale::Construct(v468, -1);
     return sub_81E9A0(v468);
   }
   return result;

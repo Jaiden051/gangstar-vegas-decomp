@@ -597,8 +597,7 @@ void ActorGameCharacterLaunchCharacter::Destroy_ea84d1e0(grapher::ActorBase::Sel
 // ----------------------------------------------------------------------------
 void ActorGameCameraPreset::Destroy_ea84d210(grapher::ActorBase::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205D6A8);
-  grapher::ActorBase::Destroy(a1);
+  reinterpret_cast<ActorGameCameraPreset *>(a1)->ActorGameCameraPreset::~ActorGameCameraPreset();
 }
 
 // ----------------------------------------------------------------------------

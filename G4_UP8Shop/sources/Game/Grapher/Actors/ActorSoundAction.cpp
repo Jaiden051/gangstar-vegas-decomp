@@ -15,7 +15,7 @@ grapher::ActorBase::Self * ActorSoundAction::CreateInstance(unsigned int a1, int
   if ( a1 == -1 )
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
-    ActorSoundAction::ActorSoundAction(v3, 0xFFFFFFFF);
+    ActorSoundAction::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
       G4_VCALL<void>(v3, 8);
@@ -28,7 +28,7 @@ grapher::ActorBase::Self * ActorSoundAction::CreateInstance(unsigned int a1, int
   else
   {
     v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
-    ActorSoundAction::ActorSoundAction(v3, a1);
+    ActorSoundAction::Construct(v3, a1);
   }
   return v3;
 }
@@ -36,7 +36,7 @@ grapher::ActorBase::Self * ActorSoundAction::CreateInstance(unsigned int a1, int
 
 
 // Constructor (0x854d10):
-int (**ActorSoundAction::ActorSoundAction(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
+int (**ActorSoundAction::Construct(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *)
 {
   grapher::ActorBase::Construct(a1, a2);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205D928);
