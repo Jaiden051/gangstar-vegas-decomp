@@ -5,6 +5,7 @@
 #include "Game/Entity/TriggerZone.h"
 #include "Game/Spawn/SpawnEntities.h"
 #include "Game/Spawn/Pickupable.h"
+#include "Game/Spawn/SpawnManagers.h"
 
 #include <cstring>
 #include <new>
@@ -5226,35 +5227,8 @@ int sub_71FD10(int a1)
 // ============================================================================
 int (**sub_71FE50(int a1))(int)
 {
-  uint32_t *v1;
-  volatile int32_t *v2;
-  int v3;
-
-  v1 = *(uint32_t **)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059718);
-  if ( v1 != nullptr )
-  {
-    v2 = (volatile int32_t *)((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-    if ( __sync_fetch_and_add(v2 + 1, 0xFFFFFFFF) == 1 )
-    {
-      G4_VCALL<void>(v2, 8);
-      G4_VCALL<void>(v2, 4);
-    }
-  }
-  v3 = a1 + 56;
-  do
-  {
-    if ( *(uint32_t *)(v3 - 12) != 0 )
-      opDelete(*(void **)(v3 - 12));
-    v3 -= 12;
-  }
-  while ( a1 + 32 != v3 );
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  g4_std::string::Destroy(a1 + 16);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<PickupableManager *>(static_cast<uintptr_t>(a1))->PickupableManager::~PickupableManager();
+  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71FF00  (binary VA: 0x71ff00)
@@ -5271,35 +5245,9 @@ int sub_71FF00(int a1)
 // ----------------------------------------------------------------------------
 void sub_720140(char *a1)
 {
-  uint32_t *v1;
-  volatile int32_t *v2;
-  void **v3;
-
-  v1 = *((uint32_t **)a1 + 16);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059718);
-  if ( v1 != nullptr )
-  {
-    v2 = (volatile int32_t *)((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-    if ( __sync_fetch_and_add(v2 + 1, 0xFFFFFFFF) == 1 )
-    {
-      G4_VCALL<void>(v2, 8);
-      G4_VCALL<void>(v2, 4);
-    }
-  }
-  v3 = (void **)(a1 + 56);
-  do
-  {
-    if ( *(v3 - 3) != nullptr )
-      opDelete(*(v3 - 3));
-    v3 -= 3;
-  }
-  while ( a1 + 32 != (char *)v3 );
-  if ( *((uint32_t *)a1 + 5) != 0 )
-    opDelete(*((void **)a1 + 5));
-  g4_std::string::Destroy(a1 + 16);
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<PickupableManager *>(a1);
+  self->PickupableManager::~PickupableManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -37140,26 +37088,9 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 unsigned int sub_76C650(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2059780);
-  *(uint32_t *)(a1 + 8) = 0;
-  glf::Mutex::Construct(a1 + 12, 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  memset((void *)(a1 + 20), 0, 0x24u);
-  memset((void *)(a1 + 56), 0, 0x24u);
-  *(uint8_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 93) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 1065353216;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  return sub_76C3C0(a1);
+  unsigned int res = 0;
+  new (reinterpret_cast<SpawnManager *>(static_cast<uintptr_t>(a1))) SpawnManager(&res);
+  return res;
 }
 
 // ----------------------------------------------------------------------------
@@ -37168,26 +37099,9 @@ unsigned int sub_76C650(int a1)
 // ----------------------------------------------------------------------------
 unsigned int sub_76C710()
 {
-  dword_20D5C20 = (int)((uint32_t)(uintptr_t)&off_2059780);
-  byte_20D5C24 = 0;
-  dword_20D5C28 = 0;
-  glf::Mutex::Construct(&unk_20D5C2C, 0);
-  memset(&unk_20D5C34, 0, 0x24u);
-  memset(&unk_20D5C58, 0, 0x24u);
-  dword_20D5C30 = 0;
-  dword_20D5C80 = 0;
-  dword_20D5C84 = 0;
-  dword_20D5C88 = 0;
-  dword_20D5C8C = 0;
-  dword_20D5C90 = 0;
-  dword_20D5C94 = 0;
-  byte_20D5C7C = 0;
-  byte_20D5C7D = 0;
-  dword_20D5C98 = 1065353216;
-  dword_20D5C9C = 0;
-  dword_20D5CA0 = 0;
-  dword_20D5CA4 = 0;
-  return sub_76C3C0((int)(uintptr_t)(&unk_20D5C2C) - 12);
+  unsigned int res = 0;
+  new (reinterpret_cast<SpawnManager *>(&dword_20D5C20)) SpawnManager(&res);
+  return res;
 }
 
 // ----------------------------------------------------------------------------
@@ -37936,61 +37850,8 @@ int sub_76F2D0(glf::TaskDirector::Self *a1)
 // ============================================================================
 int (**sub_76F420(void **a1))(int)
 {
-  int v1;
-  glf::TaskDirector::Self *Instance;
-  int v3;
-  int v5;
-  int v6;
-  glf::TaskDirector::Self *v7;
-  glf::TaskDirector::Self *v8;
-  unsigned int v9;
-
-  *a1 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2059780));
-  sub_76F0F0((int)(uintptr_t)(a1));
-  glf::TaskDirector::GetInstance(v7);
-  v1 = dword_20D6410;
-  if ( dword_20D6410 == 0 )
-  {
-    while ( __sync_val_compare_and_swap(&dword_20D6414, 0, 1) != 0 )
-      glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v9);
-    if ( dword_20D6410 == 0 )
-    {
-      v5 = opNew(0x84u);
-      *(uint32_t *)(v5 + 128) = 0;
-      _mm_mfence();
-      dword_20D6410 = v5;
-    }
-    _mm_mfence();
-    dword_20D6414 = 0;
-    v1 = dword_20D6410;
-  }
-  if ( *(int *)(v1 + 128) > 0 )
-  {
-    Instance = (glf::TaskDirector::Self *)glf::TaskDirector::GetInstance(v8);
-    v3 = dword_20D6410;
-    if ( dword_20D6410 == 0 )
-    {
-      while ( __sync_val_compare_and_swap(&dword_20D6414, 0, 1) != 0 )
-        glf::Thread::Sleep((glf::Thread::Self *)((char *)&dword_0 + 1), v9);
-      if ( dword_20D6410 == 0 )
-      {
-        v6 = opNew(0x84u);
-        *(uint32_t *)(v6 + 128) = 0;
-        _mm_mfence();
-        dword_20D6410 = v6;
-      }
-      _mm_mfence();
-      dword_20D6414 = 0;
-      v3 = dword_20D6410;
-    }
-    glf::TaskDirector::StopThread(Instance, v3, 0);
-  }
-  if ( a1[31] != nullptr )
-    opDelete(a1[31]);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 3));
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<SpawnManager *>(a1)->SpawnManager::~SpawnManager();
+  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_76F5B0  (binary VA: 0x76f5b0)
@@ -37998,7 +37859,9 @@ int (**sub_76F420(void **a1))(int)
 // ----------------------------------------------------------------------------
 void sub_76F5B0(void **a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_76f5b0)((uint32_t)(uintptr_t)a1);
+  auto *self = reinterpret_cast<SpawnManager *>(a1);
+  self->SpawnManager::~SpawnManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

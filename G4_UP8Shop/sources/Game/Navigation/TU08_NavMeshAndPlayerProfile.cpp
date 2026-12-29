@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Navigation/NavMeshManager.h"
 #include "Game/Persistence/Persistence.h"
 #include "Game/Persistence/Preferences.h"
 #include "Game/Persistence/SaveGame.h"
@@ -5939,18 +5940,7 @@ void nullsub_186()
 // ----------------------------------------------------------------------------
 int sub_6DFAA0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586E8);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 12;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
+  new (reinterpret_cast<NavMeshManager *>(static_cast<uintptr_t>(a1))) NavMeshManager();
   return a1;
 }
 
@@ -17366,37 +17356,8 @@ LABEL_29:
 // ============================================================================
 int (**sub_6FCB10(int a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  v2 = a1 + 12;
-  for ( *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586E8); v2 != v1; v1 = sub_1904890(v1) )
-  {
-    v3 = *(uint32_t *)(v1 + 20);
-    if ( v3 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(v1 + 20));
-    v4 = *(uint32_t *)(v1 + 24);
-    *(uint32_t *)(v1 + 20) = 0;
-    if ( v4 != 0 )
-      G4_VCALL<void>(v4, 4);
-    *(uint32_t *)(v1 + 24) = 0;
-  }
-  g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint32_t *)(a1 + 20) = v2;
-  *(uint32_t *)(a1 + 24) = v2;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(
-    a1 + 8,
-    nullptr);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<NavMeshManager *>(static_cast<uintptr_t>(a1))->NavMeshManager::~NavMeshManager();
+  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6FCBD0  (binary VA: 0x6fcbd0)
@@ -17404,37 +17365,9 @@ int (**sub_6FCB10(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_6FCBD0(char *a1)
 {
-  char *v1;
-  char *v2;
-  int v3;
-  int v4;
-
-  v1 = *((char **)a1 + 5);
-  v2 = a1 + 12;
-  for ( *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586E8); v2 != v1; v1 = (char *)sub_1904890(v1) )
-  {
-    v3 = *((uint32_t *)v1 + 5);
-    if ( v3 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*((uint32_t *)v1 + 5));
-    v4 = *((uint32_t *)v1 + 6);
-    *((uint32_t *)v1 + 5) = 0;
-    if ( v4 != 0 )
-      G4_VCALL<void>(v4, 4);
-    *((uint32_t *)v1 + 6) = 0;
-  }
-  g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(
-    (int)(uintptr_t)(a1 + 8),
-    *((void **)a1 + 4));
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v2);
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(v2);
-  *((uint32_t *)a1 + 4) = 0;
-  *((uint32_t *)a1 + 7) = 0;
-  g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(
-    (int)(uintptr_t)(a1 + 8),
-    nullptr);
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<NavMeshManager *>(a1);
+  self->NavMeshManager::~NavMeshManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

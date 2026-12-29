@@ -2,6 +2,7 @@
 #include "TU16_CollisionGrenadesAndSpawn.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/RioTransformation.h"
+#include "Game/Spawn/SpawnManagers.h"
 #include "Game/Weapon/Inventory.h"
 
 #include <new>
@@ -8405,29 +8406,8 @@ void sub_8E8850(volatile int32_t **a1)
 // ============================================================================
 int (**sub_8E88B0(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  void *v4;
-
-  v1 = *(char **)(a1 + 12);
-  v2 = *(char **)(a1 + 8);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E00);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 20;
-      sub_960200(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 8);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  return (int (**)(int))(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<SpawnGroupManager *>(static_cast<uintptr_t>(a1))->SpawnGroupManager::~SpawnGroupManager();
+  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_8E8920  (binary VA: 0x8e8920)
@@ -8435,29 +8415,9 @@ int (**sub_8E88B0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8E8920(uint32_t *a1)
 {
-  char *v1;
-  char *v2;
-  void *v3;
-
-  v1 = (char *)a1[3];
-  v2 = (char *)a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_2064E00);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = v2;
-      v2 += 20;
-      sub_960200(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SpawnGroupManager *>(a1);
+  self->SpawnGroupManager::~SpawnGroupManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -17078,11 +17038,7 @@ int sub_8F7150(int a1)
 // ----------------------------------------------------------------------------
 int sub_8F71A0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E00);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
+  new (reinterpret_cast<SpawnGroupManager *>(static_cast<uintptr_t>(a1))) SpawnGroupManager();
   return a1;
 }
 

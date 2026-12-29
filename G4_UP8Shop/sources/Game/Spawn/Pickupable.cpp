@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Spawn/Pickupable.h"
+#include "Game/Spawn/SpawnManagers.h"
 
 extern "C" {
 void g4r_75d940(int32_t g4p_a1);
@@ -59,17 +60,6 @@ inline void AddStringProperty(XmlMap *obj, const char *propName, uint32_t offset
     g4_std::string::Destroy(&emptySrc);
 }
 
-inline int *GetPickupableManagerSingleton()
-{
-    if (byte_20D5D00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D00)) != 0)
-    {
-        sub_71FF00(0);
-        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D00));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_71FE50), &dword_20D5D20, &unk_20D1280);
-    }
-    return (byte_20D5D24 == 0) ? reinterpret_cast<int *>(&dword_20D5D20) : nullptr;
-}
-
 inline int *GetEventManagerSingleton()
 {
     if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0)
@@ -117,12 +107,12 @@ Pickupable::Pickupable(const char *className, int32_t pickupType)
     , m_flag61(false)
     , m_visual(nullptr)
 {
-    int *mgr = GetPickupableManagerSingleton();
+    PickupableManager *mgr = PickupableManager::GetInstance();
     if (static_cast<uint32_t>(m_pickupType) <= 1u)
     {
-        int *vec = &mgr[3 * m_pickupType + 8];
-        uint32_t *finish = reinterpret_cast<uint32_t *>(mgr[3 * m_pickupType + 9]);
-        if (finish == reinterpret_cast<uint32_t *>(mgr[3 * m_pickupType + 10]))
+        G4VectorRaw *vec = &mgr->m_pickupables[m_pickupType];
+        uint32_t *finish = static_cast<uint32_t *>(vec->m_finish);
+        if (finish == static_cast<uint32_t *>(vec->m_endOfStorage))
         {
             uint32_t selfPtr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
             g4_std::vector_Pickupable_55f798::M_insert_aux(
@@ -134,9 +124,13 @@ Pickupable::Pickupable(const char *className, int32_t pickupType)
         {
             if (finish != nullptr)
                 *finish = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
-            mgr[3 * m_pickupType + 9] = static_cast<int>(reinterpret_cast<uintptr_t>(finish + 1)); // G4_PTR32
+            vec->m_finish = finish + 1;
         }
-        mgr[m_pickupType + 14] = *vec;
+        uint32_t startAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec->m_start)); // G4_PTR32
+        if (m_pickupType == 0)
+            mgr->m_field38 = startAddr;
+        else
+            mgr->m_field3C = startAddr;
     }
 }
 
@@ -355,8 +349,8 @@ void ItemDrop::OnCollect()
         reinterpret_cast<gameswf::Self **>(&m_str90),
         itemExtra); // G4_PTR32
 
-    int *mgr = GetPickupableManagerSingleton();
-    mgr[2] = m_shopItemOid;
+    PickupableManager *mgr = PickupableManager::GetInstance();
+    mgr->m_field08 = m_shopItemOid;
     m_isCollected = true;
 }
 
