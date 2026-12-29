@@ -67,9 +67,6 @@ namespace hkpMousePickingViewer {
 namespace hkpPhantomDisplayViewer {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpPhantomDisplayViewer
-namespace hkpPhysicsContext {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpPhysicsContext
 namespace hkpPointToPathDrawer {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpPointToPathDrawer
@@ -148,6 +145,7 @@ struct hkRemoteObjectClientSideListener {
 struct hkpShapeDisplayBuilderEnvironment;
 #include "havok/HavokVdbTypes.h"
 #include "havok/HavokVdbResidualTypes.h"
+#include "havok/HavokDynamicsVdbTypes.h"
 namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a {
   int spliceInto(hkArrayBase<hkpBallSocketChainData::ConstraintInfo::Self> *self, hkMemoryAllocator::Self *a2, int a3, int a4, const hkpBallSocketChainData::ConstraintInfo::Self *a5, int a6);
 } // namespace hkArrayBase_hkpBallSocketChainData_C_f2ba7a
@@ -324,30 +322,6 @@ namespace hkpPhantomDisplayViewer {
   int worldAddedCallback(hkpPhantomDisplayViewer::Self *self, hkpWorld::Self *a2);
   char phantomAddedCallback(hkpPhantomDisplayViewer::Self *self, hkpPhantomDisplayViewer::Self **a2);
 } // namespace hkpPhantomDisplayViewer
-namespace hkpPhysicsContext {
-  const char * getType();
-  hkVisualDebugger::Self * actionAddedCallback(hkpPhysicsContext::Self *self, hkpAction::Self *a2);
-  hkVisualDebugger::Self * entityAddedCallback(hkpPhysicsContext::Self *self, hkpEntity::Self *a2);
-  hkVisualDebugger::Self * phantomAddedCallback(hkpPhysicsContext::Self *self, hkpPhantom::Self *a2);
-  int entityRemovedCallback(hkpPhysicsContext::Self *self, hkpEntity::Self *a2);
-  int phantomRemovedCallback(hkpPhysicsContext::Self *self, hkpPhantom::Self *a2);
-  int actionRemovedCallback(hkpPhysicsContext::Self *self, hkpAction::Self *a2);
-  void constraintRemovedCallback(hkVisualDebugger::Self **self, hkpConstraintInstance::Self *a2);
-  int constraintAddedCallback(hkpPhysicsContext::Self *self, hkpConstraintInstance::Self *a2);
-  int registerAllPhysicsProcesses();
-  void Construct(hkpPhysicsContext::Self *self);
-  void addForInspection(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
-  void addWorld(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
-  int removeFromInspection(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
-  void removeWorld(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
-  void worldDeletedCallback(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
-  void Destroy(hkpPhysicsContext::Self *self);
-  void Destroy_ea182d6d0(hkpPhysicsContext::Self *self);
-  void setOwner(hkpPhysicsContext::Self *self, hkVisualDebugger::Self *a2);
-  int findWorld(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
-  void addWorldAddedListener(hkpPhysicsContext::Self *self, hkpPhysicsContextWorldListener::Self *a2);
-  void removeWorldAddedListener(hkpPhysicsContext::Self *self, hkpPhysicsContextWorldListener::Self *a2);
-} // namespace hkpPhysicsContext
 namespace hkpPointToPathDrawer {
   int drawConstraint(hkpPointToPathDrawer::Self *self, const hkpPointToPathConstraintData::Self *a2, const hkTransformf::Self *a3, const hkTransformf::Self *a4, hkDebugDisplayHandler::Self *a5, int a6, int a7);
 } // namespace hkpPointToPathDrawer
@@ -691,9 +665,6 @@ namespace hkpMousePickingViewer {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline hkpMousePickingViewer::Self * pickObject(A1 a1, A2 a2, A3 a3, A4 a4, A5, A6, A7, A8) { return hkpMousePickingViewer::pickObject(g4_arg_cast<hkpMousePickingViewer::Self *>(a1), g4_arg_cast<uint64_t>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<hkVector4f::Self *>(a4)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMousePickingViewer::Self *>::value)), int>::type = 0> inline hkpWorld::Self * releaseObject(A1 a1) { return hkpMousePickingViewer::releaseObject(g4_arg_cast<hkpMousePickingViewer::Self *>(a1)); }
 }
-namespace hkpPhysicsContext {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhysicsContext::Self *>::value && g4_can_pass<A2, hkpPhantom::Self *>::value)), int>::type = 0> inline int phantomRemovedCallback(A1 a1, A2 a2) { return hkpPhysicsContext::phantomRemovedCallback(g4_arg_cast<hkpPhysicsContext::Self *>(a1), g4_arg_cast<hkpPhantom::Self *>(a2)); }
-}
 namespace hkpSingleBodyConstraintViewer {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSingleBodyConstraintViewer::Self *>::value)), int>::type = 0> inline void Destroy_ea184b9d0(A1 a1) { hkpSingleBodyConstraintViewer::Destroy_ea184b9d0(g4_arg_cast<hkpSingleBodyConstraintViewer::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpSingleBodyConstraintViewer::Self *>::value && g4_can_pass<A2, uint64_t>::value && g4_can_pass<A3, const hkVector4f::Self *>::value)), int>::type = 0> inline hkpSingleBodyConstraintViewer::Self * pickObject(A1 a1, A2 a2, A3 a3) { return hkpSingleBodyConstraintViewer::pickObject(g4_arg_cast<hkpSingleBodyConstraintViewer::Self *>(a1), g4_arg_cast<uint64_t>(a2), g4_arg_cast<const hkVector4f::Self *>(a3)); }
@@ -713,9 +684,6 @@ namespace hkpConstraintDrawer {
 namespace hkpContactPointViewer {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3) { return hkpContactPointViewer::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpContactPointViewer::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpContactPointViewer::Destroy(g4_arg_cast<hkpContactPointViewer::Self *>(a1)); }
-}
-namespace hkpPhysicsContext {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhysicsContext::Self *>::value && g4_can_pass<A2, hkpPhysicsContextWorldListener::Self *>::value)), int>::type = 0> inline void removeWorldAddedListener(A1 a1, A2 a2) { hkpPhysicsContext::removeWorldAddedListener(g4_arg_cast<hkpPhysicsContext::Self *>(a1), g4_arg_cast<hkpPhysicsContextWorldListener::Self *>(a2)); }
 }
 namespace hkpPrimitiveDrawer {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, hkpPrimitiveDrawer::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, const hkVector4f::Self *>::value && g4_can_pass<A5, unsigned int>::value && g4_can_pass<A6, float>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline int displayArrow(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkpPrimitiveDrawer::displayArrow(g4_arg_cast<hkpPrimitiveDrawer::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<float>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
@@ -764,9 +732,6 @@ namespace hkpPrimitiveDrawer {
 }
 namespace hkVdbStreamReportUtil {
   template <typename A1, typename A2, typename A3> inline void generateReport(A1 a1, A2 a2, A3) { hkVdbStreamReportUtil::generateReport(g4_arg_cast<hkVdbStreamReportUtil::Self *>(a1), g4_arg_cast<const hkTrackerScanSnapshot::Self *>(a2)); }
-}
-namespace hkpPhysicsContext {
-  template <typename A1> inline int registerAllPhysicsProcesses(A1) { return hkpPhysicsContext::registerAllPhysicsProcesses(); }
 }
 namespace hkpPointToPathDrawer {
   template <typename A1, typename A2> inline int drawConstraint(A1 a1, A2 a2) { return hkpPointToPathDrawer::drawConstraint(g4_arg_cast<hkpPointToPathDrawer::Self *>(a1), g4_arg_cast<const hkpPointToPathConstraintData::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(0), g4_arg_cast<const hkTransformf::Self *>(0), g4_arg_cast<hkDebugDisplayHandler::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }

@@ -5,12 +5,6 @@
 
 struct hkpTreeBroadPhaseSpatialTree16;
 struct hkpTreeBroadPhaseSpatialTree32;
-namespace hkpConvexRadiusBuilder {
-  namespace hkpConvexRadiusBuilderEnvironment { struct Self { uint8_t opaque[256]; }; }
-} // namespace hkpConvexRadiusBuilder
-namespace hkpToiResourceMgr {
-  struct ConstraintViolationInfo;
-} // namespace hkpToiResourceMgr
 namespace InternalInertiaTensorComputer {
   struct Self { uint8_t opaque[256]; };
 } // namespace InternalInertiaTensorComputer
@@ -104,21 +98,9 @@ namespace hkp1Lin2AngJacobian {
 namespace hkp2dAngConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkp2dAngConstraintAtom
-namespace hkp3AxisSweep {
-  struct Self { uint8_t opaque[256]; };
-  namespace hkpBpAxis {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace hkpBpAxis
-} // namespace hkp3AxisSweep
 namespace hkp3dAngConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkp3dAngConstraintAtom
-namespace hkpAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpAction
-namespace hkpActionListener {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpActionListener
 namespace hkpAgent1nSector {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpAgent1nSector
@@ -137,35 +119,20 @@ namespace hkpAngLimitConstraintAtom {
 namespace hkpAngMotorConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpAngMotorConstraintAtom
-namespace hkpAngularDashpotAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpAngularDashpotAction
 namespace hkpArrayAction {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpArrayAction
 namespace hkpAtomSolverFunctions {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpAtomSolverFunctions
-namespace hkpBallGun {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpBallGun
-namespace hkpBinaryAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpBinaryAction
 namespace hkpBoxBoxCollisionDetection {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpBoxBoxCollisionDetection
 namespace hkpBoxBoxManifold {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpBoxBoxManifold
-namespace hkpBoxMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpBoxMotion
 namespace hkpBreakableBody {
   struct Self { uint8_t opaque[256]; };
-  namespace Controller {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Controller
 } // namespace hkpBreakableBody
 namespace hkpBridgeAtoms {
   struct Self { uint8_t opaque[256]; };
@@ -192,24 +159,9 @@ namespace hkpCdBody {
 namespace hkpCenterOfMassChangerModifierConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpCenterOfMassChangerModifierConstraintAtom
-namespace hkpCharacterControllerCinfo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpCharacterControllerCinfo
-namespace hkpCharacterMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpCharacterMotion
-namespace hkpCharacterProxyCinfo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpCharacterProxyCinfo
-namespace hkpCharacterRigidBody {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpCharacterRigidBody
 namespace hkpCharacterRigidBodyCinfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpCharacterRigidBodyCinfo
-namespace hkpCharacterRigidBodyListener {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpCharacterRigidBodyListener
 namespace hkpCogWheelConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpCogWheelConstraintAtom
@@ -243,9 +195,6 @@ namespace hkpConstraintAtom {
 namespace hkpConstraintCallbackUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConstraintCallbackUtil
-namespace hkpConstraintChainInstanceAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpConstraintChainInstanceAction
 namespace hkpConstraintChainUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConstraintChainUtil
@@ -258,84 +207,36 @@ namespace hkpConstraintDataCloningUtil {
 namespace hkpConstraintDataUtils {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConstraintDataUtils
-namespace hkpConstraintOwner {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpConstraintOwner
 namespace hkpConstraintSolverSetup {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConstraintSolverSetup
 namespace hkpConstraintUtils {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConstraintUtils
-namespace hkpContinuousSimulation {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpContinuousSimulation
 namespace hkpConvexPenetrationUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConvexPenetrationUtil
-namespace hkpConvexRadiusBuilder {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpConvexRadiusBuilder
 namespace hkpConvexVerticesConnectivityUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpConvexVerticesConnectivityUtil
-namespace hkpDashpotAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpDashpotAction
-namespace hkpDefaultToiResourceMgr {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpDefaultToiResourceMgr
-namespace hkpDefaultWorldMaintenanceMgr {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpDefaultWorldMaintenanceMgr
-namespace hkpDefaultWorldMemoryWatchDog {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpDefaultWorldMemoryWatchDog
 namespace hkpDeformableAngConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpDeformableAngConstraintAtom
 namespace hkpDeformableLinConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpDeformableLinConstraintAtom
-namespace hkpEndOfStepCallbackUtil {
-  struct Self { uint8_t opaque[256]; };
-  namespace Collision {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Collision
-} // namespace hkpEndOfStepCallbackUtil
-namespace hkpEntity {
-  struct Self { uint8_t opaque[256]; };
-  namespace ExtendedListeners {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ExtendedListeners
-  namespace SmallArraySerializeOverrideType {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace SmallArraySerializeOverrideType
-  namespace SpuCollisionCallback {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace SpuCollisionCallback
-} // namespace hkpEntity
 namespace hkpEntityAabbUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpEntityAabbUtil
 namespace hkpEntityCallbackUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpEntityCallbackUtil
-namespace hkpFirstPersonGun {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpFirstPersonGun
-namespace hkpFixedRigidMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpFixedRigidMotion
 namespace hkpGenericConstraintDataScheme {
   struct Self { uint8_t opaque[256]; };
   namespace ConstraintInfo {
     struct Self { uint8_t opaque[256]; };
   } // namespace ConstraintInfo
 } // namespace hkpGenericConstraintDataScheme
-namespace hkpGravityGun {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpGravityGun
 namespace hkpGroupFilterUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpGroupFilterUtil
@@ -345,21 +246,9 @@ namespace hkpGsk {
 namespace hkpGskCache {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpGskCache
-namespace hkpGunProjectile {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpGunProjectile
 namespace hkpHavokSnapshot {
   struct Self { uint8_t opaque[256]; };
-  namespace ConvertListener {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ConvertListener
 } // namespace hkpHavokSnapshot
-namespace hkpHingeLimitsData {
-  struct Self { uint8_t opaque[256]; };
-  namespace Atoms {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Atoms
-} // namespace hkpHingeLimitsData
 namespace hkpIgnoreModifierConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpIgnoreModifierConstraintAtom
@@ -372,9 +261,6 @@ namespace hkpInertiaTensorComputer {
 namespace hkpJacobianSchema {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpJacobianSchema
-namespace hkpKeyframedRigidMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpKeyframedRigidMotion
 namespace hkpLinConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpLinConstraintAtom
@@ -399,9 +285,6 @@ namespace hkpMassChangerModifierConstraintAtom {
 namespace hkpMaterial {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpMaterial
-namespace hkpMaxSizeMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpMaxSizeMotion
 namespace hkpMeshMaterial {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpMeshMaterial
@@ -465,18 +348,6 @@ namespace hkpMoppUsingFloatAabbVirtualMachine_hkpMoppPlanesQueryInput_cdf53b {
 namespace hkpMoppUtility {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpMoppUtility
-namespace hkpMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpMotion
-namespace hkpMotorAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpMotorAction
-namespace hkpMountedBallGun {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpMountedBallGun
-namespace hkpMouseSpringAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpMouseSpringAction
 namespace hkpMovingSurfaceModifierConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpMovingSurfaceModifierConstraintAtom
@@ -498,42 +369,18 @@ namespace hkpPairLinearCastJob {
 namespace hkpPhantomCallbackShape {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpPhantomCallbackShape
-namespace hkpPhysicsContextWorldListener {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpPhysicsContextWorldListener
-namespace hkpPhysicsData {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpPhysicsData
-namespace hkpProjectileGun {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpProjectileGun
 namespace hkpPulleyConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpPulleyConstraintAtom
 namespace hkpRackAndPinionConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpRackAndPinionConstraintAtom
-namespace hkpRagdollLimitsData {
-  struct Self { uint8_t opaque[256]; };
-  namespace Atoms {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Atoms
-} // namespace hkpRagdollLimitsData
 namespace hkpRagdollMotorConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpRagdollMotorConstraintAtom
-namespace hkpRejectChassisListener {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpRejectChassisListener
-namespace hkpReorientAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpReorientAction
 namespace hkpResponseModifier {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpResponseModifier
-namespace hkpRigidBody {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpRigidBody
 namespace hkpRigidBodyCinfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpRigidBodyCinfo
@@ -579,9 +426,6 @@ namespace hkpShapeRayCastJob {
 namespace hkpShapeShrinker {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpShapeShrinker
-namespace hkpSimpleBreakableMaterial {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpSimpleBreakableMaterial
 namespace hkpSimpleCollisionResponse {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpSimpleCollisionResponse
@@ -603,21 +447,9 @@ namespace hkpSimpleContactConstraintDataInfo {
 namespace hkpSimpleContactConstraintUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpSimpleContactConstraintUtil
-namespace hkpSimulation {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpSimulation
-namespace hkpSimulationIsland {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpSimulationIsland
 namespace hkpSoftContactModifierConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpSoftContactModifierConstraintAtom
-namespace hkpSphereMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpSphereMotion
-namespace hkpSpringAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpSpringAction
 namespace hkpStableStiffSpringSchema {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpStableStiffSpringSchema
@@ -708,24 +540,12 @@ namespace hkpSymmetricAgent_hkpShapeCollectionAgent_42da58 {
 namespace hkpSymmetricAgent_hkpTransformAgent_17024b {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpSymmetricAgent_hkpTransformAgent_17024b
-namespace hkpThinBoxMotion {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpThinBoxMotion
-namespace hkpToiResourceMgr {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpToiResourceMgr
 namespace hkpTreeBroadPhaseInternals {
   struct Self { uint8_t opaque[256]; };
   namespace ConvexQuerySorted {
     struct Self { uint8_t opaque[256]; };
   } // namespace ConvexQuerySorted
 } // namespace hkpTreeBroadPhaseInternals
-namespace hkpTriggerVolume {
-  struct Self { uint8_t opaque[256]; };
-  namespace EventInfo {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventInfo
-} // namespace hkpTriggerVolume
 namespace hkpTwistLimitConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpTwistLimitConstraintAtom
@@ -738,12 +558,6 @@ namespace hkpTypedBroadPhaseHandle {
 namespace hkpTyremarkPoint {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpTyremarkPoint
-namespace hkpTyremarksWheel {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpTyremarksWheel
-namespace hkpUnaryAction {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpUnaryAction
 namespace hkpViscousSurfaceModifierConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpViscousSurfaceModifierConstraintAtom
@@ -756,9 +570,6 @@ namespace hkpWheelFrictionConstraintAtom {
     struct Self { uint8_t opaque[256]; };
   } // namespace Axle
 } // namespace hkpWheelFrictionConstraintAtom
-namespace hkpWorld {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpWorld
 namespace hkpWorldAgentUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpWorldAgentUtil
@@ -777,9 +588,6 @@ namespace hkpWorldGetClosestPointsJob {
 namespace hkpWorldLinearCastJob {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpWorldLinearCastJob
-namespace hkpWorldMaintenanceMgr {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpWorldMaintenanceMgr
 namespace hkpWorldMemoryUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpWorldMemoryUtil
@@ -804,9 +612,11 @@ struct hkpVelocityAccumulator { uint8_t opaque[128]; };
 struct hkpVelocityAccumulatorOffset;
 #include "havok/HavokPhysicsBases.h"
 #include "havok/HavokCollideShapesTypes.h"
+#include "havok/HavokConstraintTypes.h"
+#include "havok/HavokDynamicsPreCollideTypes.h"
 #include "havok/HavokCollideBroadphaseTypes.h"
 #include "havok/HavokCollideAgentsTypes.h"
-#include "havok/HavokConstraintTypes.h"
+#include "havok/HavokDynamicsCoreTypes.h"
 namespace hkpBvCompressedMeshShape_Internals {
   struct GeometryProvider { uint8_t opaque[256];
       static void (**getCustomPrimitiveInfos( long double a1, int a2, hkpCylinderShape::Self *a3, uint32_t *a4))(hkpSingleShapeContainer::Self * self);  };
@@ -1077,80 +887,9 @@ namespace hkp1Lin2AngJacobian {
 namespace hkp2dAngConstraintAtom {
   void * staticClass();
 } // namespace hkp2dAngConstraintAtom
-namespace hkp3AxisSweep {
-  namespace hkpBpAxis {
-    template <int N0> int insertTail(int *a1, int a2, int a3, int a4);
-    uint16_t * insert(int *a1, int a2, unsigned int a3, uint16_t a4, uint16_t a5, uint16_t *a6, uint16_t *a7);
-    unsigned int remove(hkp3AxisSweep::hkpBpAxis::Self *self, int a2, int a3);
-    char * find(int a1, char *a2, char *a3, uint16_t a4);
-  } // namespace hkpBpAxis
-  extern uintptr_t _fixDeterministicOrderAfterNodeIdWasDecreased;
-  extern uintptr_t _querySingleAabb;
-  extern uintptr_t hkpBpEndPoint;
-  namespace hkpBpNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-  extern uintptr_t s_MaxVal;
-  int getOffsetLowHigh32bit(hkp3AxisSweep::Self *self, hkVector4f::Self *a2, hkVector4f::Self *a3);
-  int getType();
-  float * set32BitOffsetAndScale(hkp3AxisSweep::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4);
-  bool areAabbsOverlapping(hkp3AxisSweep::Self *self, const hkpBroadPhaseHandle *a2, const hkpBroadPhaseHandle *a3);
-  int getNumObjects(hkp3AxisSweep::Self *self);
-  int getAabbCacheSize(hkp3AxisSweep::Self *self);
-  void checkDeterminism();
-  void Destroy(hkp3AxisSweep::Self *self);
-  void Destroy_ea16a7580(hkp3AxisSweep::Self *self);
-  int addObject(float *a1, int a2, unsigned int *a3, int a4, int a5);
-  hkVector4f::Self * getExtents(hkp3AxisSweep::Self *self, hkVector4f::Self *a2, hkVector4f::Self *a3);
-  float * shiftBroadPhase(int a1, __m128 *a2, float *a3, int a4);
-  hkLifoAllocator::Self * castRay(int a1, float *a2, int a3, int a4);
-  int castAabb(int a1, int a2, int a3);
-  uint32_t * beginOverlap(int a1, int a2, hkMemoryAllocator::Self *a3);
-  uint32_t * endOverlap(int a1, int a2, hkMemoryAllocator::Self *a3);
-  uint32_t * beginOverlapCheckMarker(int a1, int a2, int16_t a3, int a4, hkMemoryAllocator::Self *a5);
-  int endOverlapCheckMarker(int a1, int a2, int16_t a3, int a4, int *a5);
-  uint16_t * fixDeterministicOrderAfterNodeIdWasDecreased(hkp3AxisSweep::Self *self, unsigned int a2);
-  int updateAabb(uint32_t *a1, unsigned int *a2, unsigned int *a3, hkMemoryAllocator::Self *a4, int *a5);
-  unsigned int ** updateAabbs(int a1, unsigned int **a2, unsigned int *a3, int a4, hkMemoryAllocator::Self *a5, int *a6);
-  unsigned int ** updateAabbsUint32(uint32_t *a1, unsigned int **a2, uint32_t *a3, int a4, hkMemoryAllocator::Self *a5, int *a6);
-  int shiftAllObjects(int a1, int a2, int a3, hkMemoryAllocator::Self *a4);
-  void Construct(hkp3AxisSweep::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, int a4);
-  unsigned int updateNodesAfterInsert(int a1, unsigned int a2, int a3, uint16_t *a4);
-  int collide1Axis(int a1, int a2, int a3, int a4, int a5, int a6, hkMemoryAllocator::Self *a7);
-  void collide1Axis(int a1, int a2, int a3, hkMemoryAllocator::Self *a4);
-  unsigned int updateNodesAfterBatchTailInsert(int a1, unsigned int a2, int a3, int16_t a4, uint16_t *a5);
-  int updateNodesAfterDelete(int a1, int a2, int a3, uint16_t *a4);
-  unsigned int setBitsBasedOnXInterval(uint32_t *a1, int a2, int a3, int a4, int16_t a5, int a6);
-  uint32_t * reQuerySingleObject(uint32_t *a1, uint32_t *a2, hkMemoryAllocator::Self *a3);
-  int querySingleAabbAddObject(uint32_t *a1, int a2, int16_t a3, unsigned int *a4, uint32_t *a5, hkMemoryAllocator::Self *a6);
-  int addObject(int *a1, unsigned int *a2, uint32_t *a3, hkMemoryAllocator::Self *a4, char a5);
-  unsigned int querySingleAabbRemoveObject(uint32_t *a1, int a2, int16_t a3, unsigned int *a4, uint32_t *a5, hkMemoryAllocator::Self *a6);
-  void checkConsistency();
-  int querySingleAabbSub(int a1, int a2, unsigned int *a3, uint32_t *a4, int a5, hkMemoryAllocator::Self *a6, uint32_t *a7, int a8);
-  int querySingleAabb(int a1, unsigned int *a2, int a3, hkMemoryAllocator::Self *a4, uint32_t *a5, int a6);
-  int querySingleAabb(int a1, unsigned int *a2, hkMemoryAllocator::Self *a3);
-  int querySingleAabbWithCollector(int a1, unsigned int *a2, int a3);
-  float * getAabbFromNode(int a1, uint16_t *a2, float *a3);
-  float * getAabb(hkp3AxisSweep::Self *self, const hkpBroadPhaseHandle *a2, hkAabb::Self *a3);
-  float * getAllAabbs(uint32_t *a1, int *a2);
-  char * getOriginalAabb(hkp3AxisSweep::Self *self);
-  int addObjectBatch(int a1, uint32_t *a2, uint32_t *a3, hkMemoryAllocator::Self *a4);
-  uint16_t * calcAabbCacheInternal(uint32_t *a1, int a2, int a3);
-  int calcAabbCache(uint32_t *a1, uint32_t *a2, int a3);
-  int calcAabbCache(hkp3AxisSweep::Self *self, const hkAabb::Self *a2, char *a3);
-  uint16_t * defragment(hkp3AxisSweep::Self *self);
-} // namespace hkp3AxisSweep
 namespace hkp3dAngConstraintAtom {
   void * staticClass();
 } // namespace hkp3dAngConstraintAtom
-namespace hkpAction {
-  extern uintptr_t Members;
-  void * staticClass();
-} // namespace hkpAction
-namespace hkpActionListener {
-  void Destroy(hkpActionListener::Self *self);
-  void actionAddedCallback();
-  void actionRemovedCallback();
-  void Destroy_ea182c950(hkpActionListener::Self *self);
-} // namespace hkpActionListener
 namespace hkpAgent1nSector {
   void * staticClass();
 } // namespace hkpAgent1nSector
@@ -1175,14 +914,6 @@ namespace hkpAngLimitConstraintAtom {
 namespace hkpAngMotorConstraintAtom {
   void * staticClass();
 } // namespace hkpAngMotorConstraintAtom
-namespace hkpAngularDashpotAction {
-  void * staticClass();
-  int applyAction(int a1, int a2);
-  void Destroy(hkpAngularDashpotAction::Self *self);
-  void Destroy_ea182bd70(hkpAngularDashpotAction::Self *self);
-  void Construct(hkpAngularDashpotAction::Self *self, hkpRigidBody::Self *a2, hkpRigidBody::Self *a3, unsigned int a4);
-  hkpAngularDashpotAction::Self * clone(unsigned int *a1, int a2, int a3);
-} // namespace hkpAngularDashpotAction
 namespace hkpArrayAction {
   extern uintptr_t Members;
   void * staticClass();
@@ -1199,27 +930,6 @@ namespace hkpAtomSolverFunctions {
   template <typename... Ts, typename... A> inline int solveWheelFriction(A...) { return 0; }
   int computeInverseVirtualMass3D(float *a1, float *a2, float *a3, float *a4, float *a5, float *a6, int a7, float *a8, float *a9);
 } // namespace hkpAtomSolverFunctions
-namespace hkpBallGun {
-  void * staticClass();
-  uint32_t * reset(hkpBallGun::Self *self, hkpWorld::Self *a2);
-  void Destroy(hkpBallGun::Self *self);
-  void Destroy_ea183b180(hkpBallGun::Self *self);
-  void Construct(hkpBallGun::Self *self, int a2);
-} // namespace hkpBallGun
-namespace hkpBinaryAction {
-  extern uintptr_t Members;
-  extern uintptr_t _referenceBodies;
-  void * staticClass();
-  void * getClassType();
-  hkpWorld::Self * entityRemovedCallback(hkpBinaryAction::Self *self);
-  int getEntities(int a1, hkMemoryAllocator::Self *a2);
-  void Destroy(hkpBinaryAction::Self *self);
-  void Destroy_ea1b03120(hkpBinaryAction::Self *self);
-  int32_t referenceBodies(hkpBinaryAction::Self *self);
-  void Construct(hkpBinaryAction::Self *self, hkpEntity::Self *a2, hkpEntity::Self *a3, unsigned int a4);
-  hkpWorld::Self * setEntityA(hkpWorld::Self **self, hkpEntity::Self *a2);
-  hkpWorld::Self * setEntityB(hkpWorld::Self **self, hkpEntity::Self *a2);
-} // namespace hkpBinaryAction
 namespace hkpBoxBoxCollisionDetection {
   extern uintptr_t m_contactNormalAngularCosTolerance;
   extern uintptr_t m_coplanerAngularCosTolerance;
@@ -1243,34 +953,7 @@ namespace hkpBoxBoxManifold {
   int addPoint(int a1, int a2, int64_t a3);
   hkpBoxBoxManifold::Self * removePoint(hkpBoxBoxManifold::Self *self, int a2);
 } // namespace hkpBoxBoxManifold
-namespace hkpBoxMotion {
-  void * staticClass();
-  hkMatrix3f::Self * getInertiaInvLocal(hkpBoxMotion::Self *self, hkMatrix3f::Self *a2);
-  hkpBoxMotion::Self * setInertiaInvLocal(hkpBoxMotion::Self *self, const hkMatrix3f::Self *a2);
-  float * applyPointImpulse(hkpBoxMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-  hkpBoxMotion::Self * applyForce(hkpBoxMotion::Self *self, float a2, const hkVector4f::Self *a3);
-  int applyForce(hkpBoxMotion::Self *self, unsigned int a2, __m128 *a3, const hkVector4f::Self *a4);
-  int applyTorque(hkpBoxMotion::Self *self, unsigned int a2, __m128 *a3);
-  hkMatrix3f::Self * getInertiaLocal(hkpBoxMotion::Self *self, hkMatrix3f::Self *a2);
-  int setMass(int a1, unsigned int *a2);
-  void Destroy(hkpBoxMotion::Self *self);
-  hkMatrix3f::Self * getInertiaInvWorld(hkpBoxMotion::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaWorld(hkpBoxMotion::Self *self, hkMatrix3f::Self *a2);
-  void Destroy_ea1768f70(hkpBoxMotion::Self *self);
-  hkpBoxMotion::Self * setMass(hkpBoxMotion::Self *self, unsigned int a2);
-  float * getProjectedPointVelocitySimd(float *a1, float *a2, float *a3, float *a4, float *a5);
-  float * getProjectedPointVelocity(hkpBoxMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, float *a5);
-  hkpBoxMotion::Self * applyAngularImpulse(hkpBoxMotion::Self *self, const hkVector4f::Self *a2);
-  int setInertiaLocal(hkpBoxMotion::Self *self, const hkMatrix3f::Self *a2);
-  void Construct(hkpBoxMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-} // namespace hkpBoxMotion
 namespace hkpBreakableBody {
-  namespace Controller {
-    extern uintptr_t Members;
-    void Destroy(hkpBreakableBody::Controller::Self *self);
-    void Destroy_ea172b140(hkpBreakableBody::Controller::Self *self);
-    void * staticClass();
-  } // namespace Controller
   extern uintptr_t Members;
   void * staticClass();
 } // namespace hkpBreakableBody
@@ -1293,67 +976,9 @@ namespace hkpCenterOfMassChangerModifierConstraintAtom {
   float * collisionResponseBeginCallback(float *a1, int a2, int a3, float *a4, int a5, float *a6);
   float * collisionResponseEndCallback(float *a1, int a2, int a3, int a4, float *a5, int a6, float *a7);
 } // namespace hkpCenterOfMassChangerModifierConstraintAtom
-namespace hkpCharacterControllerCinfo {
-  void * staticClass();
-} // namespace hkpCharacterControllerCinfo
-namespace hkpCharacterMotion {
-  hkpCharacterMotion::Self * setInertiaInvLocal(hkpCharacterMotion::Self *self, const hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaInvLocal(hkpCharacterMotion::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaInvWorld(hkpCharacterMotion::Self *self, hkMatrix3f::Self *a2);
-  float * applyPointImpulse(hkpCharacterMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-  hkpCharacterMotion::Self * applyForce(hkpCharacterMotion::Self *self, float a2, const hkVector4f::Self *a3);
-  int applyForce(hkpCharacterMotion::Self *self, unsigned int a2, __m128 *a3, const hkVector4f::Self *a4);
-  int applyTorque(hkpCharacterMotion::Self *self, unsigned int a2, __m128 *a3);
-  float * getProjectedPointVelocity(hkpCharacterMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, float *a5);
-  uint32_t * getProjectedPointVelocitySimd(int a1, float *a2, float *a3, float *a4, uint32_t *a5);
-  hkpCharacterMotion::Self * setInertiaLocal(hkpCharacterMotion::Self *self, const hkMatrix3f::Self *a2);
-  void Destroy(hkpCharacterMotion::Self *self);
-  void Destroy_ea1752770(hkpCharacterMotion::Self *self);
-  hkpCharacterMotion::Self * applyAngularImpulse(hkpCharacterMotion::Self *self, const hkVector4f::Self *a2);
-  hkMatrix3f::Self * getInertiaWorld(hkpCharacterMotion::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaLocal(hkpCharacterMotion::Self *self, hkMatrix3f::Self *a2);
-  void * staticClass();
-} // namespace hkpCharacterMotion
-namespace hkpCharacterProxyCinfo {
-  void Destroy(hkpCharacterProxyCinfo::Self *self);
-  void Destroy_ea1837110(hkpCharacterProxyCinfo::Self *self);
-  void * staticClass();
-} // namespace hkpCharacterProxyCinfo
-namespace hkpCharacterRigidBody {
-  int postSimulationCallback(hkpCharacterRigidBody::Self *self, hkpWorld::Self *a2);
-  int entityAddedCallback(hkpCharacterRigidBody::Self *self, hkpWorld::Self **a2);
-  int checkSupport(int a1, int a2, int *a3);
-  int getGround(int a1, uint32_t *a2, char a3, int a4);
-  hkpWorld::Self * entityRemovedCallback(hkpCharacterRigidBody::Self *self, hkpWorld::Self **a2);
-  void Destroy(hkpCharacterRigidBody::Self *self);
-  void Destroy_ea1832b00(hkpCharacterRigidBody::Self *self);
-  int getSupportInfo(int a1, int a2, uint32_t *a3);
-  void Construct(hkpCharacterRigidBody::Self *self, const hkpCharacterRigidBodyCinfo::Self *a2);
-  hkpWorld::Self * setListener(hkpCharacterRigidBody::Self *self, hkpCharacterRigidBodyListener::Self *a2);
-  hkpWorld::Self * removeListener(hkpCharacterRigidBody::Self *self);
-  int getRigidBody(hkpCharacterRigidBody::Self *self);
-  hkpCharacterRigidBody::Self * setLinearAccelerationToMassModifier(hkpCharacterRigidBody::Self *self, const hkVector4f::Self *a2);
-  hkpCharacterRigidBody::Self * setMaxForce(hkpCharacterRigidBody::Self *self, float a2);
-  int setLinearVelocity(hkpCharacterRigidBody::Self *self, const hkVector4f::Self *a2, float a3);
-  int getLinearVelocity(hkpCharacterRigidBody::Self *self);
-  int setAngularVelocity(hkpCharacterRigidBody::Self *self, const hkVector4f::Self *a2);
-  int getAngularVelocity(hkpCharacterRigidBody::Self *self);
-  int getPosition(hkpCharacterRigidBody::Self *self);
-} // namespace hkpCharacterRigidBody
 namespace hkpCharacterRigidBodyCinfo {
   void * staticClass();
 } // namespace hkpCharacterRigidBodyCinfo
-namespace hkpCharacterRigidBodyListener {
-  void Destroy(hkpCharacterRigidBodyListener::Self *self);
-  int processActualPoints(int a1, int a2, int a3, int a4, int a5, int a6);
-  void Destroy_ea182e4d0(hkpCharacterRigidBodyListener::Self *self);
-  int unweldContactPoints(int a1, int a2, int a3, int a4, uint32_t *a5);
-  int considerCollisionEntryForSlope(int a1, int a2, int a3, int a4, int a5, hkMemoryAllocator::Self *a6);
-  int considerCollisionEntryForMassModification(__m128i a1, int a2, int a3, int a4, int a5, hkpResponseModifier::Self *a6, uint32_t *a7);
-  hkpCharacterRigidBody::Self * discardVerticalPoints(hkpCharacterRigidBodyListener::Self *self, hkpCharacterRigidBody::Self *a2);
-  int processActualPoints(hkpCharacterRigidBodyListener::Self *self, hkpWorld::Self *a2, hkpCharacterRigidBody::Self *a3);
-  int characterCallback(hkpCharacterRigidBodyListener::Self *self, hkpWorld::Self *a2, hkpCharacterRigidBody::Self *a3);
-} // namespace hkpCharacterRigidBodyListener
 namespace hkpCogWheelConstraintAtom {
   void * staticClass();
 } // namespace hkpCogWheelConstraintAtom
@@ -1434,15 +1059,6 @@ namespace hkpConstraintCallbackUtil {
   int fireConstraintBroken(int a1);
   int fireConstraintRepaired(int a1);
 } // namespace hkpConstraintCallbackUtil
-namespace hkpConstraintChainInstanceAction {
-  void * staticClass();
-  void applyAction();
-  int clone();
-  int entityRemovedCallback(hkpConstraintChainInstanceAction::Self *self, hkpEntity::Self *a2);
-  unsigned int getEntities(int a1, int *a2);
-  void Destroy(hkpConstraintChainInstanceAction::Self *self);
-  void Destroy_ea1763a90(hkpConstraintChainInstanceAction::Self *self);
-} // namespace hkpConstraintChainInstanceAction
 namespace hkpConstraintChainUtil {
   int addConstraintToBallSocketChain(hkpConstraintChainUtil::Self *self, hkpConstraintChainInstance::Self *a2, hkpEntity::Self *a3);
   int addConstraintToPoweredChain(hkpConstraintChainUtil::Self *self, hkpConstraintChainInstance::Self *a2, hkpEntity::Self *a3, const hkVector4f::Self *a4, hkpConstraintMotor::Self *a5, hkpConstraintMotor::Self *a6);
@@ -1501,14 +1117,6 @@ namespace hkpConstraintDataUtils {
   hkpConstraintDataUtils::Self * getConstraintPivots(hkpConstraintDataUtils::Self *self, const hkpConstraintData::Self *a2, hkVector4f::Self *a3, hkVector4f::Self *a4);
   hkpConstraintDataUtils::Self * getConstraintMotors(hkpConstraintDataUtils::Self *self, const hkpConstraintData::Self *a2, hkpConstraintMotor::Self **a3, hkpConstraintMotor::Self **a4, hkpConstraintMotor::Self **a5);
 } // namespace hkpConstraintDataUtils
-namespace hkpConstraintOwner {
-  void addConstraintToCriticalLockedIsland();
-  void removeConstraintFromCriticalLockedIsland();
-  void addCallbackRequest();
-  void checkAccessRw();
-  void Destroy(hkpConstraintOwner::Self *self);
-  void Destroy_ea1762a40(hkpConstraintOwner::Self *self);
-} // namespace hkpConstraintOwner
 namespace hkpConstraintSolverSetup {
   extern uintptr_t _buildJacobianElements;
   int calcBufferOffsetsForSolve(uint32_t *a1, int a2, int a3, uint32_t *a4);
@@ -1531,33 +1139,6 @@ namespace hkpConstraintUtils {
   int convertToPowered(int a1, hkpConstraintMotor::Self *a2, char a3);
   hkpConstraintUtils::Self * checkAndFixConstraint(hkpConstraintUtils::Self *self, const hkpConstraintData::Self **a2, float a3, float a4);
 } // namespace hkpConstraintUtils
-namespace hkpContinuousSimulation {
-  void assertThereIsNoCollisionInformationForEntities();
-  void assertThereIsNoCollisionInformationForAgent();
-  int warpTime(hkpContinuousSimulation::Self *self, float a2);
-  void Destroy(hkpContinuousSimulation::Self *self);
-  void Destroy_ea17407b0(hkpContinuousSimulation::Self *self);
-  int removeCollisionInformationForAgent(int a1, int a2);
-  void collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(int a1, int *a2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a3);
-  void Construct(hkpContinuousSimulation::Self *self, hkpWorld::Self *a2);
-  hkpContinuousSimulation::Self * create(hkpContinuousSimulation::Self *self);
-  void collideEntitiesBroadPhaseContinuousFindPairs(int a1, int *a2, int a3, int a4, int a5, int a6);
-  void collideEntitiesBroadPhaseContinuous(hkpContinuousSimulation::Self *self, hkpEntity::Self **a2, int a3, hkpWorld::Self *a4, char *a5);
-  int collideEntitiesNarrowPhaseContinuous(int a1, int a2, int a3, int a4);
-  void removeToiEventsOfEntities(hkpContinuousSimulation::Self *self, hkpEntity::Self **a2, int a3);
-  void removeToiEventsOfEntity(hkpContinuousSimulation::Self *self, hkpEntity::Self *a2);
-  int handleSimpleToi(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19);
-  int handleAllToisTill(hkpContinuousSimulation::Self *self, int a2);
-  int advanceTimeInternal(long double a1, hkpContinuousSimulation::Self *self);
-  int advanceTime(long double a1, hkpWorld::Self **self);
-  void resetCollisionInformationForEntities(hkpContinuousSimulation::Self *a1, hkpEntity::Self **a2, hkpEntity::Self **a3, int a4, int a5);
-  void addToiEvent(uint32_t *a1, uint32_t *a2, int a3);
-  int collideIslandNarrowPhaseContinuous(uint32_t *a1, int a2, uint32_t *a3);
-  int collideInternal(hkpWorld::Self **a1, float *a2);
-  void processAgentCollideContinuous(uint32_t *a1, int a2, uint32_t *a3, float *a4);
-  hkLifoAllocator::Self * collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(uint32_t *a1, int a2, int a3, uint32_t *a4, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a5);
-  int processAgentNnEntries(uint32_t *a1, int a2, int a3, int *a4, int a5, int a6);
-} // namespace hkpContinuousSimulation
 namespace hkpConvexPenetrationUtil {
   void codeBegin();
   int getPointForSimplex(hkpConvexPenetrationUtil::Self *self, const hkVector4f::Self *a2, Vertex *a3);
@@ -1568,28 +1149,6 @@ namespace hkpConvexPenetrationUtil {
   int calculatePenetrationDepth(int a1, float *a2);
   void codeEnd();
 } // namespace hkpConvexPenetrationUtil
-namespace hkpConvexRadiusBuilder {
-  namespace hkpConvexRadiusBuilderEnvironment { /* Self already defined */ }
-  void Destroy(hkpConvexRadiusBuilder::Self *self);
-  void Destroy_ea1854500(hkpConvexRadiusBuilder::Self *self);
-  uint32_t * getInitialContinueData();
-  void Construct(hkpConvexRadiusBuilder::Self *self, const hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *a2);
-  __m128 * buildShapeDisplay_Box(int a1, __m128 *a2, uint32_t *a3, __m128 **a4, __m128 *a5);
-  uint8_t * buildShapeDisplay_UserShapes(uint8_t *a1, int a2, int a3, int a4, int a5);
-  int getCurrentRawGeometry(int a1, uint32_t *a2);
-  int buildShapeDisplay_Triangle(int a1, int a2, hkTransformf::Self *a3, uint32_t *a4, float *a5);
-  int buildShapeDisplay_ConvexVertices(int a1, hkpConvexVerticesShape::Self *a2, hkTransformf::Self *a3, hkMemoryAllocator::Self *a4);
-  hkpConvexRadiusBuilder::Self * resetCurrentRawGeometry(hkpConvexRadiusBuilder::Self *self);
-  int buildShapeDisplay_ConvexTransform(int a1, int a2, hkTransformf::Self *a3, hkMemoryAllocator::Self *a4);
-  __m128 * buildShapeDisplay(int a1, hkpConvexVerticesShape::Self *a2, hkTransformf::Self *a3, __m128 **a4, __m128 *a5);
-  __m128 * buildDisplayGeometries(hkpConvexRadiusBuilder::Self *a1, hkpConvexVerticesShape::Self *a2, int a3);
-  __m128 * buildDisplayGeometries_ea1857010(hkpConvexRadiusBuilder::Self *a1, hkpConvexVerticesShape::Self *a2, int a3);
-  __m128 * buildShapeDisplay_ConvexPiece(int a1, int a2, hkTransformf::Self *a3, __m128 **a4);
-  int buildPartialShapeDisplay_ConvexTransform(int a1, int a2, hkTransformf::Self *a3, int a4, int a5, int a6, hkMemoryAllocator::Self *a7);
-  uint8_t * buildPartialShapeDisplay(uint8_t *a1, int a2, hkpConvexVerticesShape::Self *a3, hkTransformf::Self *a4, int a5, uint32_t *a6, int a7, __m128 **a8, __m128 *a9);
-  uint8_t * buildPartialDisplayGeometries(uint8_t *a1, hkpConvexRadiusBuilder::Self *a2, hkpConvexVerticesShape::Self *a3, uint32_t *a4, int a5, int a6);
-  uint8_t * buildPartialShapeDisplay_ShapeContainer(uint8_t *a1, int a2, int a3, hkTransformf::Self *a4, int a5, int *a6, uint32_t *a7, __m128 **a8, __m128 *a9);
-} // namespace hkpConvexRadiusBuilder
 namespace hkpConvexVerticesConnectivityUtil {
   uint32_t * createGeometry(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2);
   uint32_t * createGeometry(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2, const hkpConvexVerticesConnectivity::Self *a3);
@@ -1600,109 +1159,12 @@ namespace hkpConvexVerticesConnectivityUtil {
   long double calculateVolume(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2);
   hkpConvexVerticesShape::Self * cut(hkpConvexVerticesConnectivityUtil::Self *self, const hkpConvexVerticesShape::Self *a2, const hkVector4f::Self *a3, float a4);
 } // namespace hkpConvexVerticesConnectivityUtil
-namespace hkpDashpotAction {
-  extern uintptr_t Members;
-  void * staticClass();
-  int applyAction(int a1, float *a2);
-  void Destroy(hkpDashpotAction::Self *self);
-  void Destroy_ea1840d40(hkpDashpotAction::Self *self);
-  void Construct(hkpDashpotAction::Self *self, hkpRigidBody::Self *a2, hkpRigidBody::Self *a3, unsigned int a4);
-  hkpDashpotAction::Self * clone(unsigned int *a1, int a2, int a3);
-} // namespace hkpDashpotAction
-namespace hkpDefaultToiResourceMgr {
-  extern uintptr_t s_priorityClassMap;
-  extern uintptr_t s_priorityClassRatios;
-  void * getClassType();
-  int getScratchpadCapacity(hkpDefaultToiResourceMgr::Self *self);
-  void Destroy(hkpDefaultToiResourceMgr::Self *self);
-  int resourcesDepleted();
-  int cannotSolve();
-  void Destroy_ea17fab50(hkpDefaultToiResourceMgr::Self *self);
-  int endToiAndFreeResources(int a1, int a2, int a3, int a4);
-  void Construct(hkpDefaultToiResourceMgr::Self *self);
-  uint8_t * shouldHandleGivenToi(uint8_t *a1);
-  uint32_t * beginToiAndSetupResources(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5);
-} // namespace hkpDefaultToiResourceMgr
-namespace hkpDefaultWorldMaintenanceMgr {
-  int init(hkpDefaultWorldMaintenanceMgr::Self *self, hkpWorld::Self *a2);
-  void Destroy(hkpDefaultWorldMaintenanceMgr::Self *self);
-  void Destroy_ea173f4d0(hkpDefaultWorldMaintenanceMgr::Self *self);
-  int performMaintenanceNoSplit(int a1, int a2, int a3);
-  int performMaintenance(int a1, hkpWorldOperationUtil::Self *a2, int a3);
-  void Construct(hkpDefaultWorldMaintenanceMgr::Self *self);
-} // namespace hkpDefaultWorldMaintenanceMgr
-namespace hkpDefaultWorldMemoryWatchDog {
-  extern uintptr_t Members;
-  void * staticClass();
-  int getAmountOfFreeHeapMemoryRequested(hkpDefaultWorldMemoryWatchDog::Self *self);
-  void Destroy(hkpDefaultWorldMemoryWatchDog::Self *self);
-  hkpWorld::Self * reduceConstraintsInIsland(int16_t a1, int a2);
-  void Destroy_ea17705b0(hkpDefaultWorldMemoryWatchDog::Self *self);
-  void Construct(hkpDefaultWorldMemoryWatchDog::Self *self, int a2);
-  int removeObjectsFromIsland(hkpDefaultWorldMemoryWatchDog::Self *self, hkpSimulationIsland::Self *a2, int a3, int *a4);
-  int freeHeapMemoryTillRequestedAmountIsAvailable(hkpDefaultWorldMemoryWatchDog::Self *self, hkpWorld::Self *a2);
-} // namespace hkpDefaultWorldMemoryWatchDog
 namespace hkpDeformableAngConstraintAtom {
   void * staticClass();
 } // namespace hkpDeformableAngConstraintAtom
 namespace hkpDeformableLinConstraintAtom {
   void * staticClass();
 } // namespace hkpDeformableLinConstraintAtom
-namespace hkpEndOfStepCallbackUtil {
-  namespace Collision {
-    hkpEndOfStepCallbackUtil::Collision::Self * opEq(hkpEndOfStepCallbackUtil::Collision::Self *self, const hkpEndOfStepCallbackUtil::Collision::Self *a2, uint32_t *a3);
-  } // namespace Collision
-  extern uintptr_t NewCollision;
-  void Destroy(hkpEndOfStepCallbackUtil::Self *self);
-  void Destroy_ea1767480(hkpEndOfStepCallbackUtil::Self *self);
-  void Construct(hkpEndOfStepCallbackUtil::Self *self);
-  uint32_t * registerCollision(uint32_t *a1, int a2, int a3, int a4);
-  uint32_t * unregisterCollision(uint32_t *a1, int a2, int a3, int a4);
-  int fireContactPointEventsForCollision(uint32_t *a1, int (***a2)(uint32_t, uint32_t *), int a3);
-  int postSimulationCallback(hkpEndOfStepCallbackUtil::Self *self);
-} // namespace hkpEndOfStepCallbackUtil
-namespace hkpEntity {
-  namespace ExtendedListeners {
-    void * staticClass();
-  } // namespace ExtendedListeners
-  namespace SmallArraySerializeOverrideType {
-    void * staticClass();
-  } // namespace SmallArraySerializeOverrideType
-  namespace SpuCollisionCallback {
-    void * staticClass();
-  } // namespace SpuCollisionCallback
-  extern uintptr_t Members;
-  int getMotionState();
-  void Construct(hkpEntity::Self *self, const hkpShape::Self *a2);
-  hkpEntity::Self * updateCachedAabb(hkpEntity::Self *self);
-  void setCachedShapeData(hkpEntity::Self *self, const hkpWorld::Self *a2, const hkpShape::Self *a3);
-  int addEntityListener(int a1, int a2);
-  int removeEntityListener(int a1, int a2);
-  int addEntityActivationListener(int a1, int a2);
-  uint32_t * removeEntityActivationListener(int a1, int a2);
-  int addContactListener(int a1, int a2);
-  uint32_t * removeContactListener(int a1, int a2);
-  void Destroy(hkpEntity::Self *self);
-  void Destroy_ea1732520(hkpEntity::Self *self);
-  int deallocateInternalArrays(hkpEntity::Self *self);
-  int findContactMgrTo(hkpEntity::Self *self, const hkpEntity::Self *a2);
-  hkpEntity::Self * isActive(hkpEntity::Self *self, int a2);
-  hkpWorld::Self * activate(hkpEntity::Self *self);
-  hkpEntity::Self * requestDeactivation(hkpEntity::Self *self);
-  void deactivate(hkpEntity::Self *self);
-  hkpWorld::Self * activateAsCriticalOperation(hkpEntity::Self *self);
-  hkpEntity::Self * requestDeactivationAsCriticalOperation(hkpEntity::Self *self);
-  void deactivateAsCriticalOperation(hkpEntity::Self *self);
-  int getNumConstraints(hkpEntity::Self *self);
-  int getConstraint(hkpEntity::Self *self, int a2);
-  int getConstraint_ea1732ea0(hkpEntity::Self *self, int a2);
-  int getAllConstraints(hkpEntity::Self *a1, int *a2);
-  char * getConstraintMastersImpl(hkpEntity::Self *self);
-  char * getConstraintMastersRwImpl(hkpEntity::Self *self);
-  char * getConstraintSlavesImpl(hkpEntity::Self *self);
-  hkpEntity::Self * sortConstraintsSlavesDeterministically(int self);
-  void * staticClass();
-} // namespace hkpEntity
 namespace hkpEntityAabbUtil {
   hkpEntityAabbUtil::Self * entityBatchInvalidateAabb(hkpEntityAabbUtil::Self *self, hkpEntity::Self *const *a2);
   int entityBatchRecalcAabb(int a1, int a2, int a3);
@@ -1720,29 +1182,6 @@ namespace hkpEntityCallbackUtil {
   int fireContactPointRemovedInternal(int a1, int a2);
   int fireContactProcessInternal(int a1, int a2);
 } // namespace hkpEntityCallbackUtil
-namespace hkpFirstPersonGun {
-  void * staticClass();
-  void initGun();
-  void stepGun();
-  void fireGun();
-  void reset();
-  unsigned int getName(hkpFirstPersonGun::Self *self);
-  int quitGun(hkpFirstPersonGun::Self *self, hkpWorld::Self *a2);
-  void Destroy(hkpFirstPersonGun::Self *self);
-  void Destroy_ea1840110(hkpFirstPersonGun::Self *self);
-  void Construct(hkpFirstPersonGun::Self *self);
-  float * calcVelocityToTarget(hkpFirstPersonGun::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float a4, float *a5);
-} // namespace hkpFirstPersonGun
-namespace hkpFixedRigidMotion {
-  void * staticClass();
-  void setStepPosition();
-  hkpMotion::Self * getPositionAndVelocities(hkpFixedRigidMotion::Self *self, hkpMotion::Self *a2);
-  void setLinearVelocity();
-  void setAngularVelocity();
-  void Destroy(hkpFixedRigidMotion::Self *self);
-  void Destroy_ea1775e00(hkpFixedRigidMotion::Self *self);
-  void Construct(hkpFixedRigidMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-} // namespace hkpFixedRigidMotion
 namespace hkpGenericConstraintDataScheme {
   namespace ConstraintInfo {
     void * staticClass();
@@ -1750,21 +1189,6 @@ namespace hkpGenericConstraintDataScheme {
   void * staticClass();
   int Construct(uint32_t *a1, int a2);
 } // namespace hkpGenericConstraintDataScheme
-namespace hkpGravityGun {
-  void * staticClass();
-  void Destroy(hkpGravityGun::Self *self);
-  void Destroy_ea1843f70(hkpGravityGun::Self *self);
-  void Construct(hkpGravityGun::Self *self);
-  const hkpRigidBody::Self * pickBody(hkpGravityGun::Self *self, const hkTransformf::Self *a2, const hkpRigidBody::Self *a3, const hkpWorld::Self *a4);
-  int takeObject(hkpGravityGun::Self *self, hkpRigidBody::Self *a2);
-  int dropObject(hkpGravityGun::Self *self, int a2);
-  int reset(hkpGravityGun::Self *self);
-  float * gravityGunPull(hkpGravityGun::Self *self, const hkTransformf::Self *a2, const hkpRigidBody::Self *a3, const hkpWorld::Self *a4);
-  hkpEntity::Self * gravityGunPush(hkpGravityGun::Self *self, const hkTransformf::Self *a2, const hkpRigidBody::Self *a3, const hkpWorld::Self *a4);
-  hkpGravityGun::Self * gravityGunPutDown(hkpGravityGun::Self *self);
-  void gravityGunStep(__m128 *self, float a2, const hkTransformf::Self *a3, const hkpRigidBody::Self *a4);
-  void stepGun(hkpGravityGun::Self *self, float a2, hkpWorld::Self *a3, const hkpRigidBody::Self *a4, const hkTransformf::Self *a5, bool a6, bool a7);
-} // namespace hkpGravityGun
 namespace hkpGroupFilterUtil {
   const hkpConstraintInstance::Self *const * disableCollisionsBetweenConstraintBodies(hkpGroupFilterUtil::Self *self, const hkpConstraintInstance::Self *const *a2, int a3);
 } // namespace hkpGroupFilterUtil
@@ -1786,50 +1210,13 @@ namespace hkpGskCache {
   hkpGskCache::Self * init(hkpGskCache::Self *self, const hkpConvexShape::Self *a2, const hkpConvexShape::Self *a3, const hkTransformf::Self *a4);
   int initTriangle(hkpGskCache::Self *self, const hkpConvexShape::Self *a2, const hkpTriangleShape::Self *a3, const hkTransformf::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, float a11, int a12, int a13, int a14, int a15, int a16, int a17, float a18, float a19, float a20, float a21, float a22, float a23, float a24, float a25, float a26, int a27, int a28, int a29, int a30, int16_t a31);
 } // namespace hkpGskCache
-namespace hkpGunProjectile {
-  extern uintptr_t _destroyBody;
-  int onHit(int a1);
-  void onUpdate();
-  int contactPointCallback(int a1, int a2);
-  void Construct(hkpGunProjectile::Self *self, hkpProjectileGun::Self *a2, hkpRigidBody::Self *a3);
-  int destroy(hkpGunProjectile::Self *self);
-  hkpEntity::Self * addToWorld(hkpGunProjectile::Self *self, hkpWorld::Self *a2);
-  hkpWorld::Self * removeFromWorld(hkpGunProjectile::Self *self);
-  hkpWorld::Self * destroyBody(hkpGunProjectile::Self *self);
-  void Destroy(hkpGunProjectile::Self *self);
-  void Destroy_ea184e0d0(hkpGunProjectile::Self *self);
-  hkpWorld::Self * onDestroy(hkpGunProjectile::Self *self);
-  hkpGunProjectile::Self * update(hkpGunProjectile::Self *self, float a2);
-  uint32_t * setHitListening(hkpGunProjectile::Self *self, bool a2);
-  int flyTrue(hkpGunProjectile::Self *self, hkpRigidBody::Self *a2, float a3);
-} // namespace hkpGunProjectile
 namespace hkpHavokSnapshot {
-  namespace ConvertListener {
-    void Destroy(hkpHavokSnapshot::ConvertListener::Self *self);
-    void Destroy_ea18315f0(hkpHavokSnapshot::ConvertListener::Self *self);
-    hkClass::Self * addObjectCallback(hkpHavokSnapshot::ConvertListener::Self *self, hkpTriSampledHeightFieldCollection::Self **a2, const hkClass::Self **a3);
-  } // namespace ConvertListener
   int load(hkpHavokSnapshot::Self *self, hkStreamReader::Self *a2);
   bool * save(bool *a1, int a2, int a3, int a4, char a5, int a6, uint32_t *a7);
   bool * saveUnderRootLevel(bool *a1, void *a2, hkClass::Self *a3, int a4, char a5, int a6);
   bool * save(bool *a1, void *a2, int a3, char a4, int a5);
   bool * save(bool *a1, const hkpWorld::Self *a2, int a3, char a4, int a5, bool a6);
 } // namespace hkpHavokSnapshot
-namespace hkpHingeLimitsData {
-  namespace Atoms {
-    void * staticClass();
-  } // namespace Atoms
-  void * staticClass();
-  uint32_t * getRuntimeInfo(int a1, int a2, uint32_t *a3);
-  int getType();
-  void Destroy(hkpHingeLimitsData::Self *self);
-  uint32_t * getConstraintInfo(int a1, uint32_t *a2);
-  hkpHingeLimitsData::Self * isValid(hkpHingeLimitsData::Self *self, int a2);
-  void Destroy_ea171cf10(hkpHingeLimitsData::Self *self);
-  void Construct(hkpHingeLimitsData::Self *self);
-  const hkMatrix3f::Self * setInWorldSpace(hkpHingeLimitsData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4);
-  hkpHingeLimitsData::Self * setInBodySpace(hkpHingeLimitsData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
-} // namespace hkpHingeLimitsData
 namespace hkpIgnoreModifierConstraintAtom {
   void * staticClass();
   int getConstraintInfo(uint16_t *a1, uint32_t *a2);
@@ -1853,32 +1240,6 @@ namespace hkpJacobianSchema {
   extern uint8_t s_schemaSize[44];
   void verifySchemaInfoArrays();
 } // namespace hkpJacobianSchema
-namespace hkpKeyframedRigidMotion {
-  void * staticClass();
-  void setMass();
-  void setMass_ea175d830();
-  void setMassInv();
-  void setMassInv_ea175d850();
-  hkMatrix3f::Self * getInertiaLocal(hkpKeyframedRigidMotion::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaWorld(hkpKeyframedRigidMotion::Self *self, hkMatrix3f::Self *a2);
-  void setInertiaLocal();
-  void setInertiaInvLocal();
-  hkMatrix3f::Self * getInertiaInvLocal(hkpKeyframedRigidMotion::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaInvWorld(hkpKeyframedRigidMotion::Self *self, hkMatrix3f::Self *a2);
-  void applyLinearImpulse();
-  void applyPointImpulse();
-  void applyAngularImpulse();
-  void applyForce();
-  void applyForce_ea175d940();
-  void applyTorque();
-  void setStepPosition();
-  float * getProjectedPointVelocity(hkpKeyframedRigidMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, float *a5);
-  uint32_t * getProjectedPointVelocitySimd(float *a1, float *a2, float *a3, float *a4, uint32_t *a5);
-  void Destroy(hkpKeyframedRigidMotion::Self *self);
-  void Destroy_ea175dbb0(hkpKeyframedRigidMotion::Self *self);
-  int setStoredMotion(hkpKeyframedRigidMotion::Self *self, hkpMaxSizeMotion::Self *a2);
-  void Construct(hkpKeyframedRigidMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-} // namespace hkpKeyframedRigidMotion
 namespace hkpLinConstraintAtom {
   void * staticClass();
 } // namespace hkpLinConstraintAtom
@@ -1911,11 +1272,6 @@ namespace hkpMaterial {
   extern uintptr_t Members;
   void * staticClass();
 } // namespace hkpMaterial
-namespace hkpMaxSizeMotion {
-  void Destroy(hkpMaxSizeMotion::Self *self);
-  void Destroy_ea172d740(hkpMaxSizeMotion::Self *self);
-  void * staticClass();
-} // namespace hkpMaxSizeMotion
 namespace hkpMeshMaterial {
   void * staticClass();
 } // namespace hkpMeshMaterial
@@ -2026,59 +1382,6 @@ namespace hkpMoppUtility {
   hkpMoppMediator::Self * buildCodeInternal(hkpMoppMediator::Self *a1, int a2, hkpMoppCompilerInput::Self *a3, int a4);
   hkpMoppMediator::Self * buildCode(hkpShapeContainer::Self *a1, hkpMoppCompilerInput::Self *a2, int a3);
 } // namespace hkpMoppUtility
-namespace hkpMotion {
-  void * staticClass();
-  void Destroy(hkpMotion::Self *self);
-  int setMass(hkpMotion::Self *self, float a2);
-  hkpMotion::Self * setMassInv(hkpMotion::Self *self, float a2);
-  int setMassInv(int a1, uint32_t *a2);
-  hkpMotion::Self * setLinearVelocity(hkpMotion::Self *self, const hkVector4f::Self *a2);
-  hkpMotion::Self * setAngularVelocity(hkpMotion::Self *self, const hkVector4f::Self *a2);
-  hkpMotion::Self * applyLinearImpulse(hkpMotion::Self *self, const hkVector4f::Self *a2);
-  hkpMotion::Self * getMotionStateAndVelocitiesAndDeactivationType(hkpMotion::Self *self, hkpMotion::Self *a2);
-  int setMass(int *a1, unsigned int *a2);
-  int setCenterOfMassInLocal(hkpMotion::Self *self, const hkVector4f::Self *a2);
-  int setPosition(hkpMotion::Self *self, const hkVector4f::Self *a2);
-  int setRotation(hkpMotion::Self *self, const hkQuaternionf::Self *a2);
-  int setPositionAndRotation(hkpMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-  int setTransform(hkpMotion::Self *self, const hkTransformf::Self *a2);
-  void Destroy_ea1740150(hkpMotion::Self *self);
-  void Construct(hkpMotion::Self *self);
-  void Construct(hkpMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3, bool a4);
-  long double getMass(hkpMotion::Self *self);
-  int approxTransformAt(hkpMotion::Self *self, float a2, hkTransformf::Self *a3);
-  int setDeactivationClass(hkpMotion::Self *self, int a2);
-  int requestDeactivation(hkpMotion::Self *self);
-} // namespace hkpMotion
-namespace hkpMotorAction {
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkpMotorAction::Self *self);
-  int applyAction(int a1, const hkMatrix3f::Self *a2, int a3);
-  void Destroy_ea1829300(hkpMotorAction::Self *self);
-  void Construct(hkpMotorAction::Self *self, hkpRigidBody::Self *a2, const hkVector4f::Self *a3, float a4, float a5);
-  int clone(int a1, int a2, int a3);
-} // namespace hkpMotorAction
-namespace hkpMountedBallGun {
-  void * staticClass();
-  void Destroy(hkpMountedBallGun::Self *self);
-  void Destroy_ea1848500(hkpMountedBallGun::Self *self);
-  uint32_t * fireGun(hkpMountedBallGun::Self *self, hkpWorld::Self *a2, const hkTransformf::Self *a3);
-  void Construct(hkpMountedBallGun::Self *self, int a2);
-} // namespace hkpMountedBallGun
-namespace hkpMouseSpringAction {
-  extern uintptr_t s_name;
-  void * staticClass();
-  hkMatrix3f::Self * applyAction(int a1, int a2);
-  void Destroy(hkpMouseSpringAction::Self *self);
-  void Destroy_ea1829f60(hkpMouseSpringAction::Self *self);
-  void Construct(hkpMouseSpringAction::Self *self, hkpRigidBody::Self *a2);
-  hkpMouseSpringAction::Self * clone(uint32_t *a1, int a2, int a3);
-  hkStringPtr::Self * Construct(hkpUnaryAction::Self *a1, uint32_t *a2, uint32_t *a3, int a4, int a5, int a6, hkpEntity::Self *a7, int *a8);
-  int setMousePosition(hkpMouseSpringAction::Self *self, const hkVector4f::Self *a2);
-  hkpMouseSpringAction::Self * setMaxRelativeForce(hkpMouseSpringAction::Self *self, float a2);
-  hkpWorld::Self * entityRemovedCallback(hkpMouseSpringAction::Self *self);
-} // namespace hkpMouseSpringAction
 namespace hkpMovingSurfaceModifierConstraintAtom {
   void * staticClass();
   float * collisionResponseBeginCallback(float *a1, float *a2, int a3, int a4, int a5, float *a6);
@@ -2102,83 +1405,15 @@ namespace hkpPairLinearCastJob {
 namespace hkpPhantomCallbackShape {
   void * staticClass();
 } // namespace hkpPhantomCallbackShape
-namespace hkpPhysicsContextWorldListener {
-  void Destroy(hkpPhysicsContextWorldListener::Self *self);
-  void Destroy_ea18468b0(hkpPhysicsContextWorldListener::Self *self);
-} // namespace hkpPhysicsContextWorldListener
-namespace hkpPhysicsData {
-  extern uintptr_t Members;
-  void * staticClass();
-  void Destroy(hkpPhysicsData::Self *self);
-  void Destroy_ea1845170(hkpPhysicsData::Self *self);
-  void Construct(hkpPhysicsData::Self *self);
-  int populateFromWorld(hkpPhysicsData::Self *self, const hkpWorld::Self *a2, int a3);
-  hkpAgentRegisterUtil::Self ** createWorld(int a1, char a2);
-  int splitPhysicsSystems(uint32_t *a1, int a2);
-  int findPhysicsSystemByName(hkpPhysicsData::Self *self, char *a2);
-  int findRigidBodyByName(hkpPhysicsData::Self *self, char *a2);
-} // namespace hkpPhysicsData
-namespace hkpProjectileGun {
-  void * staticClass();
-  void onGunFired();
-  int stepGun(hkpProjectileGun::Self *self, float a2, hkpWorld::Self *a3, const hkpRigidBody::Self *a4, const hkTransformf::Self *a5, bool a6, bool a7);
-  hkpProjectileGun::Self * fireGun(hkpProjectileGun::Self *self, hkpWorld::Self *a2, const hkTransformf::Self *a3);
-  int Construct(hkpFirstPersonGun::Self *a1, int a2, int a3);
-  int clearProjectiles(hkpProjectileGun::Self *self);
-  int reset(hkpProjectileGun::Self *self);
-  void Destroy(hkpProjectileGun::Self *self);
-  void Destroy_ea184e8a0(hkpProjectileGun::Self *self);
-  int destroyAgedProjectiles(hkpProjectileGun::Self *self, float a2);
-  hkpGunProjectile::Self * updateProjectiles(hkpProjectileGun::Self *self, float a2);
-  int clearHitProjectiles(hkpProjectileGun::Self *self);
-  void removeDestroyedProjectiles(hkpProjectileGun::Self *self);
-  void onUpdate(hkpProjectileGun::Self *self, float a2);
-  hkpEntity::Self * addProjectile(hkpProjectileGun::Self *self, hkpGunProjectile::Self *a2);
-  int getFirstActiveProjectile(hkpProjectileGun::Self *self);
-} // namespace hkpProjectileGun
 namespace hkpPulleyConstraintAtom {
   void * staticClass();
 } // namespace hkpPulleyConstraintAtom
 namespace hkpRackAndPinionConstraintAtom {
   void * staticClass();
 } // namespace hkpRackAndPinionConstraintAtom
-namespace hkpRagdollLimitsData {
-  namespace Atoms {
-    void * staticClass();
-  } // namespace Atoms
-  void * staticClass();
-  uint32_t * getRuntimeInfo(int a1, int a2, uint32_t *a3);
-  int getType();
-  void Destroy(hkpRagdollLimitsData::Self *self);
-  int getConstraintInfo(int a1, int a2);
-  hkpRagdollLimitsData::Self * isValid(hkpRagdollLimitsData::Self *self, float *a2);
-  void Destroy_ea1714790(hkpRagdollLimitsData::Self *self);
-  hkpRagdollLimitsData::Self * setInWorldSpace(hkpRagdollLimitsData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
-  hkpRagdollLimitsData::Self * setInBodySpace(hkpRagdollLimitsData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
-  int setConeLimitStabilization(int a1, int a2, char a3);
-  void Construct(hkpRagdollLimitsData::Self *self);
-  hkMatrix3f::Self * getConstraintFrameA(hkpRagdollLimitsData::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getConstraintFrameB(hkpRagdollLimitsData::Self *self, hkMatrix3f::Self *a2);
-} // namespace hkpRagdollLimitsData
 namespace hkpRagdollMotorConstraintAtom {
   void * staticClass();
 } // namespace hkpRagdollMotorConstraintAtom
-namespace hkpRejectChassisListener {
-  void Destroy(hkpRejectChassisListener::Self *self);
-  int collidableAddedCallback(int a1, int a2);
-  void collidableRemovedCallback();
-  void Destroy_ea1868a10(hkpRejectChassisListener::Self *self);
-  void * staticClass();
-} // namespace hkpRejectChassisListener
-namespace hkpReorientAction {
-  void * staticClass();
-  int applyAction(int a1, int a2);
-  void Destroy(hkpReorientAction::Self *self);
-  void Destroy_ea1846fc0(hkpReorientAction::Self *self);
-  void Construct(hkpReorientAction::Self *self);
-  void Construct(hkpReorientAction::Self *self, hkpRigidBody::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, float a5, float a6);
-  hkpReorientAction::Self * clone(int a1, int a2, int a3);
-} // namespace hkpReorientAction
 namespace hkpResponseModifier {
   extern const uint16_t tableOfAdditionalSchemaSizes[8];
   int setInvMassScalingForContact(hkpResponseModifier::Self *self, hkpDynamicsContactMgr::Self *a3, hkpRigidBody::Self *a4, hkpRigidBody::Self *a5, hkpConstraintOwner::Self *a6, const hkVector4f::Self *a7);
@@ -2190,44 +1425,6 @@ namespace hkpResponseModifier {
   int disableConstraint(hkpConstraintOwner::Self **self, hkpConstraintInstance::Self *a3);
   int enableConstraint(hkpResponseModifier::Self *self, hkpConstraintInstance::Self *a3);
 } // namespace hkpResponseModifier
-namespace hkpRigidBody {
-  void * staticClass();
-  char * getMotionState(hkpRigidBody::Self *self);
-  void Destroy(hkpRigidBody::Self *self);
-  void Destroy_ea175b9a0(hkpRigidBody::Self *self);
-  int updateCachedShapeInfo(hkpRigidBody::Self *self, const hkpShape::Self *a2, hkVector4f::Self *a3, float a4, float a5, float a6, float a7);
-  int setShape(hkpRigidBody::Self *self, const hkpShape::Self *a2);
-  int updateShape(hkpRigidBody::Self *a1, int a2);
-  hkUFloat8::Self * createDynamicRigidMotion(int a1, hkVector4f::Self *a2, hkQuaternionf::Self *a3, int a4, float *a5, int a6, int a7, int a8, hkpMotion::Self *a9);
-  int setMotionType(hkpWorld::Self *a1, int a2, hkpEntity::Self *a3, int a4);
-  int setCenterOfMassLocal(hkpRigidBody::Self *self, const hkVector4f::Self *a2);
-  bool isDeactivationEnabled(hkpRigidBody::Self *self);
-  void enableDeactivation(hkpRigidBody::Self *self, bool a2);
-  void Construct(hkpRigidBody::Self *self, const hkpRigidBodyCinfo::Self *a2);
-  int getCinfo(hkpRigidBody::Self *self, hkpRigidBodyCinfo::Self *a2);
-  int * clone(hkpRigidBody::Self *self);
-  int getStoredDynamicMotion(hkpRigidBody::Self *self);
-  int getStoredDynamicMotion_ea175cef0(hkpRigidBody::Self *self);
-  hkpEntity::Self * updateBroadphaseAndResetCollisionInformationOfWarpedBody(hkpRigidBody::Self *self);
-  hkpEntity::Self * setPosition(hkpRigidBody::Self *self, const hkVector4f::Self *a2);
-  hkpEntity::Self * setRotation(hkpRigidBody::Self *self, const hkQuaternionf::Self *a2);
-  hkpEntity::Self * setPositionAndRotation(hkpRigidBody::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-  hkpEntity::Self * setTransform(hkpRigidBody::Self *self, const hkTransformf::Self *a2);
-  int setMass(hkpRigidBody::Self *self, float a2);
-  int setMassInv(hkpRigidBody::Self *self, float a2);
-  hkpRigidBody::Self * setFriction(hkpRigidBody::Self *self, float a2);
-  hkpRigidBody::Self * setRollingFrictionMultiplier(hkpRigidBody::Self *self, float a2);
-  hkpRigidBody::Self * setRestitution(hkpRigidBody::Self *self, float a2);
-  int setInertiaLocal(hkpRigidBody::Self *self, const hkMatrix3f::Self *a2);
-  int setInertiaInvLocal(hkpRigidBody::Self *self, const hkMatrix3f::Self *a2);
-  hkpEntity::Self * setPositionAndRotationAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-  int setLinearVelocityAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2);
-  int setAngularVelocityAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2);
-  int applyLinearImpulseAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2);
-  int applyPointImpulseAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-  int applyAngularImpulseAsCriticalOperation(hkpRigidBody::Self *self, const hkVector4f::Self *a2);
-  hkpRigidBody::Self * checkPerformance(hkpRigidBody::Self *self, int a2);
-} // namespace hkpRigidBody
 namespace hkpRigidBodyCinfo {
   void Construct(hkpRigidBodyCinfo::Self *self);
   hkpRigidBodyCinfo::Self * setMassProperties(hkpRigidBodyCinfo::Self *self, const hkMassProperties::Self *a2);
@@ -2321,18 +1518,6 @@ namespace hkpShapeShrinker {
   hkpConvexVerticesShape::Self * shrinkByConvexRadius(long double a1, int a2, hkMemoryAllocator::Self *a3, char a4);
   int shrinkConvexVerticesShape(float a1, float a2, float a3, float a4, hkpConvexVerticesShape::Self *a5, float a6, float a7, float a8, hkString::Self *a9, char a10);
 } // namespace hkpShapeShrinker
-namespace hkpSimpleBreakableMaterial {
-  void * staticClass();
-  void * getClassType();
-  int setDefaultMapping(hkpSimpleBreakableMaterial::Self *self);
-  hkpSimpleBreakableMaterial::Self * getShapeKeyMaterial(hkpSimpleBreakableMaterial::Self *self);
-  void Destroy(hkpSimpleBreakableMaterial::Self *self);
-  void Destroy_ea173fa80(hkpSimpleBreakableMaterial::Self *self);
-  void Construct(hkpSimpleBreakableMaterial::Self *self, float a2);
-  uint32_t * Construct(uint32_t *a1, int a2);
-  void Construct(hkpSimpleBreakableMaterial::Self *self, const hkpSimpleBreakableMaterial::Self *a2);
-  hkpSimpleBreakableMaterial::Self * duplicate(hkpSimpleBreakableMaterial::Self *self);
-} // namespace hkpSimpleBreakableMaterial
 namespace hkpSimpleCollisionResponse {
   int solveSingleContact(int a1, float a2, int a3, int a4, float *a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, float a36, float a37, float a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46, float a47, float a48, float a49, float a50, float a51, int a52, int a53, int a54, int a55, unsigned int a56, unsigned int a57, unsigned int a58, unsigned int a59, float a60, float a61, float a62, int a63, int a64);
   int solveSingleContact2(int *a1, int a2, int a3, int a4, int a5, int a6, int a7, float *a8, int a9, int a10, int a11, int a12, hkMatrix3f::Self *a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, float a32, float a33, float a34, int a35, int a36, int a37, int a38, int a39, float a40, float a41, float a42, int a43);
@@ -2358,95 +1543,11 @@ namespace hkpSimpleContactConstraintDataInfo {
 namespace hkpSimpleContactConstraintUtil {
   hkpSimpleContactConstraintUtil::Self * calculateSeparatingVelocity(hkpSimpleContactConstraintUtil::Self *self, const hkpRigidBody::Self *a2, const hkpRigidBody::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, const hkContactPoint::Self *a6);
 } // namespace hkpSimpleContactConstraintUtil
-namespace hkpSimulation {
-  int integrateInternal(hkpSimulation::Self *self, const hkStepInfo *stepInfo);
-  extern uintptr_t Members;
-  extern uintptr_t createContinuous;
-  extern uintptr_t createDiscrete;
-  extern uintptr_t createMultithreaded;
-  void * staticClass();
-  int stepBeginSt();
-  int finishMtStep();
-  void getMultithreadConfig();
-  void setMultithreadConfig();
-  void assertThereIsNoCollisionInformationForEntities();
-  void removeCollisionInformationForAgent();
-  void assertThereIsNoCollisionInformationForAgent();
-  void warpTime();
-  void Destroy(hkpSimulation::Self *self);
-  int stepDeltaTime(hkpSimulation::Self *self, hkpWorld::Self *a2);
-  int processAgentResetCollisionInformation(int a1, int a2, uint32_t *a3);
-  uint32_t * processAgentCollideDiscrete(int a1, int a2, int *a3, uint32_t *a4);
-  void Destroy_ea176c730(hkpSimulation::Self *self);
-  void Construct(hkpSimulation::Self *self, hkpWorld::Self *a2);
-  hkpSimulation::Self * create(hkpSimulation::Self *self);
-  hkpSimulation::Self * setFrameTimeMarker(hkpSimulation::Self *self, float a2);
-  int isSimulationAtMarker(hkpSimulation::Self *self);
-  int isSimulationAtPsi(hkpSimulation::Self *self);
-  void checkDeltaTimeIsOk();
-  int reCollideAfterStepFailure(hkpSimulation::Self *self);
-  int collide(hkpSimulation::Self *self);
-  long double snapSimulateTimeAndGetTimeToAdvanceTo(hkpSimulation::Self *self);
-  int advanceTime(hkpWorldCallbackUtil::Self **self);
-  int collideEntitiesBroadPhaseDiscrete(hkpEntity::Self **a1, int a2, hkpWorld::Self *a3);
-  int applyActions(hkpSimulation::Self *self);
-  int integrate(hkpSimulation::Self *self, int a2);
-  void processAgentsOfEntities(int a1, int a2, int a3, int a4, char *a5, int a6, int a7);
-  void collideEntitiesNarrowPhaseDiscrete(int a1, int a2, int a3, int a4, int a5);
-  hkpWorld::Self * collideEntitiesDiscrete(int a1, hkpSimulation::Self *a2, hkpEntity::Self **a3, hkpWorld::Self *a4, int *a5, int a6);
-  void resetCollisionInformationForEntities(int a1, hkpEntityAabbUtil::Self *a2, hkpEntity::Self **a3, int a4, char a5);
-} // namespace hkpSimulation
-namespace hkpSimulationIsland {
-  void * getClassType();
-  int addCallbackRequest(hkpSimulationIsland::Self *self, hkpConstraintInstance::Self *a2, char a3);
-  int addConstraintToCriticalLockedIsland(hkpSimulationIsland::Self *self, hkpConstraintInstance::Self *a2);
-  int removeConstraintFromCriticalLockedIsland(hkpSimulationIsland::Self *self, hkpConstraintInstance::Self *a2);
-  void Destroy(hkpSimulationIsland::Self *self);
-  void Destroy_ea17838f0(hkpSimulationIsland::Self *self);
-  void Construct(hkpSimulationIsland::Self *self, hkpWorld::Self *a2);
-  int internalAddEntity(hkpSimulationIsland::Self *self, hkpEntity::Self *a2);
-  hkpSimulationIsland::Self * internalRemoveEntity(hkpSimulationIsland::Self *self, hkpEntity::Self *a2);
-  int addAction(hkpSimulationIsland::Self *self, hkpAction::Self *a2);
-  int removeAction(hkpSimulationIsland::Self *self, hkpAction::Self *a2);
-  bool isFullyConnected(hkpSimulationIsland::Self *self, hkUnionFind::Self *a2);
-  int isFullyConnected(hkpSimulationIsland::Self *self);
-  void isValid();
-  hkpSimulationIsland::Self * mergeConstraintInfo(hkpSimulationIsland::Self *self, hkpSimulationIsland::Self *a2);
-  void markForWrite();
-} // namespace hkpSimulationIsland
 namespace hkpSoftContactModifierConstraintAtom {
   void * staticClass();
   int collisionResponseBeginCallback(int a1, int a2, int a3, int *a4, int a5, int *a6);
   float * collisionResponseEndCallback(int a1, int a2, int a3, int a4, float *a5, int a6, float *a7);
 } // namespace hkpSoftContactModifierConstraintAtom
-namespace hkpSphereMotion {
-  void * staticClass();
-  int getInertiaWorld(hkpSphereMotion::Self *self, hkMatrix3f::Self *a2);
-  hkpSphereMotion::Self * setInertiaInvLocal(hkpSphereMotion::Self *self, const hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaInvLocal(hkpSphereMotion::Self *self, hkMatrix3f::Self *a2);
-  hkMatrix3f::Self * getInertiaInvWorld(hkpSphereMotion::Self *self, hkMatrix3f::Self *a2);
-  float * applyPointImpulse(hkpSphereMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-  hkpSphereMotion::Self * applyForce(hkpSphereMotion::Self *self, float a2, const hkVector4f::Self *a3);
-  int applyForce(hkpSphereMotion::Self *self, unsigned int a2, __m128 *a3, const hkVector4f::Self *a4);
-  int applyTorque(hkpSphereMotion::Self *self, unsigned int a2, __m128 *a3);
-  float * getProjectedPointVelocity(hkpSphereMotion::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float *a4, float *a5);
-  float * getProjectedPointVelocitySimd(float *a1, float *a2, float *a3, float *a4, float *a5);
-  hkpSphereMotion::Self * setInertiaLocal(hkpSphereMotion::Self *self, const hkMatrix3f::Self *a2);
-  void Destroy(hkpSphereMotion::Self *self);
-  void Destroy_ea1771e90(hkpSphereMotion::Self *self);
-  hkpSphereMotion::Self * applyAngularImpulse(hkpSphereMotion::Self *self, const hkVector4f::Self *a2);
-  hkMatrix3f::Self * getInertiaLocal(hkpSphereMotion::Self *self, hkMatrix3f::Self *a2);
-} // namespace hkpSphereMotion
-namespace hkpSpringAction {
-  void * staticClass();
-  void Destroy(hkpSpringAction::Self *self);
-  void Destroy_ea182aea0(hkpSpringAction::Self *self);
-  const hkTransformf::Self * applyAction(float a1, float a2, float a3, int a4, int a5, int a6, int a7, float a8, int a9, int a10, int a11, float a12, int a13, int a14);
-  void Construct(hkpSpringAction::Self *self, hkpRigidBody::Self *a2, hkpRigidBody::Self *a3, unsigned int a4);
-  int clone(int a1, int a2, int a3);
-  const hkVector4f::Self * setPositionsInWorldSpace(hkpSpringAction::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-  int setPositionsInBodySpace(hkpSpringAction::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-} // namespace hkpSpringAction
 namespace hkpStableStiffSpringSchema {
   unsigned int setArms(hkpStableStiffSpringSchema::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
 } // namespace hkpStableStiffSpringSchema
@@ -2674,19 +1775,6 @@ namespace hkpSymmetricAgent_hkpTransformAgent_17024b {
   int linearCast(int a1, int a2, const hkTransformf::Self **a3, int a4, int a5, int a6);
   void Destroy_ea16ce560(hkpSymmetricAgent<hkpTransformAgent::Self> *self);
 } // namespace hkpSymmetricAgent_hkpTransformAgent_17024b
-namespace hkpThinBoxMotion {
-  void Destroy(hkpThinBoxMotion::Self *self);
-  void Destroy_ea17316a0(hkpThinBoxMotion::Self *self);
-  void * staticClass();
-  void Construct(hkpThinBoxMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-} // namespace hkpThinBoxMotion
-namespace hkpToiResourceMgr {
-  struct ConstraintViolationInfo;
-  void Destroy(hkpToiResourceMgr::Self *self);
-  int cannotSolve();
-  int resourcesDepleted();
-  void Destroy_ea17fac00(hkpToiResourceMgr::Self *self);
-} // namespace hkpToiResourceMgr
 namespace hkpTreeBroadPhaseInternals {
   namespace ConvexQuerySorted {
     int processLeaf(int a1, int a2);
@@ -2703,32 +1791,6 @@ namespace hkpTreeBroadPhaseInternals {
   struct RayCastQuery { typedef RayCastQuery Self; uint8_t opaque[64]; };
   namespace UpdatePairsQuery { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
 } // namespace hkpTreeBroadPhaseInternals
-namespace hkpTriggerVolume {
-  namespace EventInfo {
-    void * staticClass();
-  } // namespace EventInfo
-  extern uintptr_t Members;
-  void triggerEventCallback();
-  hkpTriggerVolume::Self * bodyOrderForQueues(hkpTriggerVolume::Self *self, const hkpTriggerVolume::EventInfo::Self *a2, const hkpTriggerVolume::EventInfo::Self *a3);
-  hkpTriggerVolume::Self * bodyOrderForArrays(hkpTriggerVolume::Self *self, const hkpRigidBody::Self *a2, const hkpRigidBody::Self *a3);
-  int32_t collisionRemovedCallback(uint32_t *a1, uint32_t *a2);
-  int32_t collisionAddedCallback(__m128i a1, uint32_t *a2, int a3);
-  int32_t contactPointCallback(uint32_t *a1, uint32_t *a2);
-  void Destroy(hkpTriggerVolume::Self *self);
-  void Destroy_ea18243e0(hkpTriggerVolume::Self *self);
-  uint32_t * Construct(uint32_t *a1);
-  int triggerBodyEnteredWorld(hkpTriggerVolume::Self *self, hkpWorld::Self *a2);
-  int entityAddedCallback(hkpTriggerVolume::Self *self, hkpWorld::Self **a2);
-  void Construct(hkpTriggerVolume::Self *self, hkpWorld::Self **a2);
-  int triggerBodyLeftBroadphase(hkpTriggerVolume::Self *self);
-  int triggerBodyLeftWorld(hkpTriggerVolume::Self *self);
-  uint32_t * entityDeletedCallback(hkpTriggerVolume::Self *self, hkpEntity::Self *a2);
-  int entityRemovedCallback(hkpRigidBody::Self **self, hkpEntity::Self *a2);
-  hkpTriggerVolume::Self * entityShapeSetCallback(hkpTriggerVolume::Self *self, hkpEntity::Self *a2);
-  int postSimulationCallback(hkpTriggerVolume::Self *self);
-  int updateOverlaps(hkpTriggerVolume::Self *self);
-  void * staticClass();
-} // namespace hkpTriggerVolume
 namespace hkpTwistLimitConstraintAtom {
   void * staticClass();
 } // namespace hkpTwistLimitConstraintAtom
@@ -2748,25 +1810,6 @@ namespace hkpTyremarkPoint {
   void Construct(hkpTyremarkPoint::Self *self);
   long double getTyremarkStrength(hkpTyremarkPoint::Self *self);
 } // namespace hkpTyremarkPoint
-namespace hkpTyremarksWheel {
-  void Destroy(hkpTyremarksWheel::Self *self);
-  void Destroy_ea1869320(hkpTyremarksWheel::Self *self);
-  void * staticClass();
-  void Construct(hkpTyremarksWheel::Self *self);
-  void * setNumPoints(hkpTyremarksWheel::Self *self, void *a2);
-  int getTyremarkPoint(hkpTyremarksWheel::Self *self, int a2);
-  int addTyremarkPoint(hkpTyremarksWheel::Self *self, hkpTyremarkPoint::Self *a2);
-} // namespace hkpTyremarksWheel
-namespace hkpUnaryAction {
-  extern uintptr_t Members;
-  void * staticClass();
-  hkpWorld::Self * entityRemovedCallback(hkpUnaryAction::Self *self);
-  int getEntities(int a1, hkMemoryAllocator::Self *a2);
-  void Destroy(hkpUnaryAction::Self *self);
-  void Destroy_ea1747df0(hkpUnaryAction::Self *self);
-  void Construct(hkpUnaryAction::Self *self, hkpEntity::Self *a2, unsigned int a3);
-  hkpWorld::Self * setEntity(hkpWorld::Self **self, hkpEntity::Self *a2);
-} // namespace hkpUnaryAction
 namespace hkpViscousSurfaceModifierConstraintAtom {
   void * staticClass();
 } // namespace hkpViscousSurfaceModifierConstraintAtom
@@ -2783,122 +1826,6 @@ namespace hkpWheelFrictionConstraintAtom {
   } // namespace Axle
   void * staticClass();
 } // namespace hkpWheelFrictionConstraintAtom
-namespace hkpWorld {
-  extern uintptr_t m_forceMultithreadedSimulation[64];
-  void * staticClass();
-  int Construct(int a1);
-  void Construct(hkpWorld::Self *self, const hkpWorldCinfo::Self *info, char *sdkversion);
-  int attachActionToEntity(hkpWorld::Self *self, hkpAction::Self *a2, hkpEntity::Self *a3);
-  int detachActionFromEntity(hkpWorld::Self *self, hkpSimulationIsland::Self **a2, hkpEntity::Self *a3, int a4, int a5, int a6);
-  hkpWorld::Self * setGravity(hkpWorld::Self *self, const hkVector4f::Self *a2);
-  int addActionListener(hkpWorld::Self *self, hkpActionListener::Self *a2);
-  hkpWorld::Self * removeActionListener(hkpWorld::Self *self, hkpActionListener::Self *a2);
-  int addConstraintListener(hkpWorld::Self *self, hkpConstraintListener::Self *a2);
-  hkpWorld::Self * removeConstraintListener(hkpWorld::Self *self, hkpConstraintListener::Self *a2);
-  int addEntityListener(uint32_t *a1, int a2);
-  uint32_t * removeEntityListener(uint32_t *a1, int a2);
-  int addPhantomListener(hkpWorld::Self *self, hkpPhantomListener::Self *a2);
-  hkpWorld::Self * removePhantomListener(hkpWorld::Self *self, hkpPhantomListener::Self *a2);
-  int addIslandActivationListener(uint32_t *a1, int a2);
-  uint32_t * removeIslandActivationListener(uint32_t *a1, int a2);
-  int addWorldPostCollideListener(uint32_t *a1, int a2);
-  uint32_t * removeWorldPostCollideListener(uint32_t *a1, int a2);
-  int addWorldPostSimulationListener(hkpWorld::Self *self, hkpWorldPostSimulationListener::Self *a2);
-  hkpWorld::Self * removeWorldPostSimulationListener(hkpWorld::Self *self, hkpWorldPostSimulationListener::Self *a2);
-  int addWorldPostIntegrateListener(uint32_t *a1, int a2);
-  uint32_t * removeWorldPostIntegrateListener(uint32_t *a1, int a2);
-  int addIslandPostCollideListener(uint32_t *a1, int a2);
-  uint32_t * removeIslandPostCollideListener(uint32_t *a1, int a2);
-  int addIslandPostIntegrateListener(uint32_t *a1, int a2);
-  uint32_t * removeIslandPostIntegrateListener(uint32_t *a1, int a2);
-  int addContactListener(uint32_t *a1, int a2);
-  uint32_t * removeContactListener(uint32_t *a1, int a2);
-  int addWorldDeletionListener(hkpWorld::Self *self, hkpWorldDeletionListener::Self *a2);
-  hkpWorld::Self * removeWorldDeletionListener(hkpWorld::Self *self, hkpWorldDeletionListener::Self *a2);
-  int addContactImpulseLimitBreachedListener(uint32_t *a1, int a2);
-  uint32_t * removeContactImpulseLimitBreachedListener(uint32_t *a1, int a2);
-  int addWorldExtension(hkpWorld::Self *self, hkpWorldExtension::Self *a2);
-  int removeWorldExtension(hkpWorld::Self *self, hkpWorldExtension::Self *a2);
-  int findWorldExtension(hkpWorld::Self *self, int a2);
-  long double getCurrentTime(hkpWorld::Self *self);
-  long double getCurrentPsiTime(hkpWorld::Self *self);
-  int setFrameTimeMarker(hkpSimulation::Self **self, float a2);
-  int isSimulationAtMarker(hkpSimulation::Self **self);
-  int isSimulationAtPsi(hkpSimulation::Self **self);
-  int finishMtStep(int a1, int a2, int a3);
-  int getMultithreadConfig(hkpWorld::Self *self, hkpMultithreadConfig::Self *a2);
-  int setMultithreadConfig(hkpWorld::Self *self, const hkpMultithreadConfig::Self *a2, hkJobQueue::Self *a3);
-  void checkDeterminismOfIslandBroadPhase();
-  void checkDeterminism();
-  int getCinfo(hkpWorld::Self *a1, uint32_t *a2);
-  int getMemoryWatchDog(hkpWorld::Self *self);
-  int setMemoryWatchDog(hkpWorld::Self *self, hkWorldMemoryAvailableWatchDog::Self *a2);
-  void checkAccessGetActiveSimulationIslands();
-  int setBroadPhaseBorder(hkpWorld::Self *self, hkpBroadPhaseBorder::Self *a2);
-  int getBroadPhaseBorder(hkpWorld::Self *self);
-  int castRay(int a1, int *a2, int a3);
-  int castRay(int a1, int a2, int a3);
-  int castRayMt(uint32_t *a1, int a2, int a3, pthread_mutex_t *a4, int a5, hkSemaphore::Self *a6, int *a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, pthread_mutex_t *a16, int a17, hkSemaphore::Self *a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27);
-  int getClosestPoints(int a1, uint32_t *a2, int a3, int a4);
-  int getClosestPointsMt(uint32_t *a1, int a2, int a3, pthread_mutex_t *a4, int a5, hkSemaphore::Self *a6, uint32_t *a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, pthread_mutex_t *a16, int a17, hkSemaphore::Self *a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27);
-  int getPenetrations(int a1, uint32_t *a2, int a3, int a4);
-  int linearCast(uint32_t *a1, int a2, int a3, int a4, int a5);
-  int linearCastMt(uint32_t *a1, int a2, int a3, pthread_mutex_t *a4, int a5, hkSemaphore::Self *a6, uint32_t *a7, int a8, int a9, int a10, uint32_t *a11, int a12, int a13, int a14, int a15, pthread_mutex_t *a16, int a17, hkSemaphore::Self *a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27);
-  hkpPhysicsSystem::Self * getWorldAsOneSystem(hkpWorld::Self *self);
-  int * getWorldAsSystems(hkpWorld::Self *a1, hkMemoryAllocator::Self *a2);
-  int internal_executePendingOperations(hkpWorld::Self *self);
-  int internal_executePendingBodyOperations(hkpWorld::Self *self);
-  int shiftBroadPhase(int a1, int *a2, float *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18);
-  hkpWorld::Self * removeActionImmediately(hkpWorld::Self *self, hkpAction::Self *a2, int a3, int a4, int a5, int a6);
-  int * checkConstraintsViolated(hkpWorld::Self *self);
-  int queueOperation(int a1, int a2);
-  int reenableCollisionBetweenEntityPair(hkpWorld::Self *self, hkpEntity::Self *a2, hkpEntity::Self *a3);
-  hkpEntity::Self * addEntity(hkpWorld::Self *a1, hkpEntity::Self *a2, int a3);
-  hkpWorld::Self * removeEntity(hkpWorld::Self *self, hkpEntity::Self *a2, hkpWorld::Self *a3);
-  int reintegrateAndRecollideEntities(int a1, int a2, int a3, int a4);
-  int removePhantom(hkpWorld::Self *self, hkpPhantom::Self *a2);
-  int activateRegion(hkpWorld::Self *self, const hkAabb::Self *a2, int a3);
-  int updateCollisionFilterOnPhantom(hkpWorld::Self *a1, int a2, int a3);
-  int addEntityBatch(int a1, hkpEntity::Self *a2, int a3, int a4);
-  hkpWorld::Self * removeEntityBatch(hkpWorld::Self *self, hkpWorld::Self **a2, int a3);
-  int updateCollisionFilterOnEntity(hkpWorld::Self *a1, int a2, int a3, int a4);
-  hkpPhantom::Self * addPhantom(hkpWorld::Self *self, hkpPhantom::Self *a2);
-  int addPhantomBatch(hkpWorld::Self *self, hkpPhantom::Self *const *a2, int a3);
-  int removePhantomBatch(hkpWorld::Self *self, hkpPhantom::Self *const *a2, int a3);
-  int removeAll(hkpWorld::Self *self);
-  void Destroy(hkpWorld::Self *self);
-  void Destroy_ea173b320(hkpWorld::Self *self);
-  hkpAction::Self * addAction(hkpWorld::Self *self, hkpAction::Self *a2);
-  int addConstraint(hkpWorld::Self *self, hkpConstraintInstance::Self *a2);
-  hkpConstraintInstance::Self * createAndAddConstraintInstance(hkpWorld::Self *self, hkpRigidBody::Self *a2, hkpRigidBody::Self *a3, hkpConstraintData::Self *a4);
-  void addPhysicsSystem(hkpWorld::Self *self, const hkpPhysicsSystem::Self *a2);
-  hkpWorld::Self * removeAction(hkpWorld::Self *self, hkpAction::Self *a2);
-  int removePhysicsSystem(hkpWorld::Self *self, const hkpPhysicsSystem::Self *a2);
-  int updateCollisionFilterOnWorld(int a1, int a2, int a3);
-  int setCollisionFilter(int a1, int a2, char a3, int a4, int a5);
-  int addBodyOperation(int a1, int a2, int a3, int a4, int a5);
-  int queueCallback(int a1, int a2, int a3);
-  int findInitialContactPoints(hkpWorld::Self *self, hkpEntity::Self **a2, int a3);
-  int findInitialContactPointsOfAllEntities(hkpWorld::Self *self);
-  int calcRequiredSolverBufferSize(hkpWorldOperationUtil::Self *a1, signed int *a2);
-  int lock(hkpWorld::Self *self);
-  int unlock(hkpWorld::Self *self);
-  int stepDeltaTime(hkpWorld::Self *self, float a2);
-  int integrate(hkpWorld::Self *self, float a2);
-  int collide(hkpWorld::Self *self);
-  int advanceTime(hkpWorld::Self *self);
-  int initMtStep(hkpWorld::Self *self, hkJobQueue::Self *a2, float a3);
-  int stepMultithreaded(hkpWorld::Self *a1, pthread_mutex_t *a2, int a3, float a4);
-  void lockReadOnly();
-  void unlockReadOnly();
-  int checkUnmarked();
-  hkpWorld::Self * lockIslandForConstraintUpdate(pthread_mutex_t **self);
-  hkpWorld::Self * lockForIslandSplit(pthread_mutex_t **self);
-  int unlockIslandForConstraintUpdate(hkpWorld::Self *self);
-  int unlockForIslandSplit(hkpWorld::Self *self);
-  hkMultiThreadCheck::Self * setMultithreadedAccessChecking(int a1, int a2);
-  bool getMultithreadedAccessChecking(hkpWorld::Self *self);
-} // namespace hkpWorld
 namespace hkpWorldAgentUtil {
   int getIslandFromAgentEntry(unsigned int a1, int a2, int a3);
   int removeAgent(unsigned int a1);
@@ -2963,10 +1890,6 @@ namespace hkpWorldGetClosestPointsJob {
 namespace hkpWorldLinearCastJob {
   void setRunsOnSpuOrPpu();
 } // namespace hkpWorldLinearCastJob
-namespace hkpWorldMaintenanceMgr {
-  void Destroy(hkpWorldMaintenanceMgr::Self *self);
-  void Destroy_ea173f740(hkpWorldMaintenanceMgr::Self *self);
-} // namespace hkpWorldMaintenanceMgr
 namespace hkpWorldMemoryUtil {
   uint32_t * watchHeapMemory(hkpWorldMemoryUtil::Self *self);
   int checkMemoryForIntegration(hkpWorldMemoryUtil::Self *self);
@@ -3164,21 +2087,6 @@ void (**sub_172CB70())(hkpSimpleShapePhantom::Self * self);
 namespace hkpCollidable { namespace BoundingVolumeData {
   struct hkpCollidable::BoundingVolumeData::Self *BoundingVolumeData( hkpCollidable::BoundingVolumeData::Self *self);
 } }
-namespace hkpEntity {
-  void (**Construct(int a1, int a2))(hkpKeyframedRigidMotion::Self * self);
-}
-namespace hkpGravityGun {
-  void (**Construct(int a1, int a2))(hkpGravityGun::Self * self);
-  template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> inline void (**Construct(A1 a1, A2 a2))(hkpGravityGun::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-}
-namespace hkpWorld {
-  template <typename A1> inline hkpWorld::Self * removeWorldPostSimulationListener(A1 a1) { return hkpWorld::removeWorldPostSimulationListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldPostSimulationListener::Self *>(0)); }
-  template <typename A1> inline int addWorldPostSimulationListener(A1 a1) { return hkpWorld::addWorldPostSimulationListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldPostSimulationListener::Self *>(0)); }
-  template <typename A1, typename A2> inline hkpWorld::Self * removeEntity(A1 a1, A2 a2) { return hkpWorld::removeEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<hkpWorld::Self *>(0)); }
-  template <typename A1> inline hkpWorld::Self * removePhantomListener(A1 a1) { return hkpWorld::removePhantomListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpPhantomListener::Self *>(0)); }
-  template <typename A1> inline hkpWorld::Self * removeActionListener(A1 a1) { return hkpWorld::removeActionListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpActionListener::Self *>(0)); }
-  template <typename A1> inline int addActionListener(A1 a1) { return hkpWorld::addActionListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpActionListener::Self *>(0)); }
-}
 namespace hkpMoppModifyVirtualMachine {
   template <typename A1> inline bool * queryModicationPointsRecursive(A1 a1) { return hkpMoppModifyVirtualMachine::queryModicationPointsRecursive(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<uint8_t *>(0), g4_arg_cast<int>(0)); }
 }
@@ -3194,18 +2102,6 @@ namespace hkpWorldCallbackUtil {
 }
 namespace hkpWorldConstraintUtil {
   template <typename A1, typename A2> inline hkpWorldConstraintUtil::Self * removeConstraint(A1 a1, A2) { return hkpWorldConstraintUtil::removeConstraint(g4_arg_cast<hkpWorldConstraintUtil::Self *>(a1)); }
-}
-namespace hkpMotion {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpMotion::Self *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int setDeactivationClass(A1 a1, A2 a2) { return hkpMotion::setDeactivationClass(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<int>(a2)); }
-  inline void Construct() { hkpMotion::Construct(g4_arg_cast<hkpMotion::Self *>(0)); }
-  inline int requestDeactivation() { return hkpMotion::requestDeactivation(g4_arg_cast<hkpMotion::Self *>(0)); }
-  inline long double getMass() { return hkpMotion::getMass(g4_arg_cast<hkpMotion::Self *>(0)); }
-  template <typename A1> inline hkpMotion::Self * setLinearVelocity(A1 a1) { return hkpMotion::setLinearVelocity(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(0)); }
-  template <typename A1> inline hkpMotion::Self * setAngularVelocity(A1 a1) { return hkpMotion::setAngularVelocity(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(0)); }
-}
-namespace hkpEntity {
-  template <typename A1, typename std::enable_if<!(std::is_same<A1, hkpEntity::Self *>::value), int>::type = 0> inline hkpWorld::Self * activate(A1 a1) { return hkpEntity::activate(g4_arg_cast<hkpEntity::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> inline int addEntityListener(A1 a1, A2 a2) { return hkpEntity::addEntityListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpSaveContactPointsUtil {
   template <typename A1> inline uint32_t * serialize1nTrack(A1 a1) { return hkpSaveContactPointsUtil::serialize1nTrack(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
@@ -3255,9 +2151,6 @@ namespace hkpMeshWeldingUtility {
 namespace hkpMoppCompiler {
   template <typename A1> inline void Destroy(A1) { hkpMoppCompiler::Destroy(); }
 }
-namespace hkpBallGun {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpBallGun::Self *>::value && std::is_same<A2, int>::value), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkpBallGun::Construct(g4_arg_cast<hkpBallGun::Self *>(a1), g4_arg_cast<int>(a2)); }
-}
 namespace hkpConstraintChainUtil {
   template <typename A1> inline uint32_t * findConstraintLinkBetweenEntities(A1 a1) { return hkpConstraintChainUtil::findConstraintLinkBetweenEntities(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<int *>(0), g4_arg_cast<int *>(0)); }
 }
@@ -3294,9 +2187,6 @@ namespace hkSweptTransformUtil {
 namespace hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * unary_hkcdDynamicTree_Tree_hkc_c56f53(A1 a1, A2 a2, A3 a3) { return hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::unary_hkcdDynamicTree_Tree_hkc_c56f53(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace hkpBoxMotion {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBoxMotion::Self *>::value && g4_can_pass<A2, const hkMatrix3f::Self *>::value)), int>::type = 0> inline hkpBoxMotion::Self * setInertiaInvLocal(A1 a1, A2 a2) { return hkpBoxMotion::setInertiaInvLocal(g4_arg_cast<hkpBoxMotion::Self *>(a1), g4_arg_cast<const hkMatrix3f::Self *>(a2)); }
-}
 namespace hkpCollectionAgent3 {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value)), int>::type = 0> inline int process(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpCollectionAgent3::process(g4_arg_cast<int **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5)); }
 }
@@ -3311,16 +2201,6 @@ namespace hkpConstraintDataUtils {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintDataUtils::Self *>::value)), int>::type = 0> inline int deepClone(A1 a1) { return hkpConstraintDataUtils::deepClone(g4_arg_cast<hkpConstraintDataUtils::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintDataUtils::Self *>::value && g4_can_pass<A2, const hkpConstraintData::Self *>::value)), int>::type = 0> inline float * getPivot(A1 a1, A2 a2) { return hkpConstraintDataUtils::getPivot(g4_arg_cast<hkpConstraintDataUtils::Self *>(a1), g4_arg_cast<const hkpConstraintData::Self *>(a2)); }
 }
-namespace hkpEndOfStepCallbackUtil {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEndOfStepCallbackUtil::Self *>::value)), int>::type = 0> inline int postSimulationCallback(A1 a1) { return hkpEndOfStepCallbackUtil::postSimulationCallback(g4_arg_cast<hkpEndOfStepCallbackUtil::Self *>(a1)); }
-  template <typename A1, typename A2> inline uint32_t * unregisterCollision(A1 a1, A2 a2) { return hkpEndOfStepCallbackUtil::unregisterCollision(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
-namespace hkpEntity {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value)), int>::type = 0> inline void deactivate(A1 a1) { hkpEntity::deactivate(g4_arg_cast<hkpEntity::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int getAllConstraints(A1 a1, A2 a2) { return hkpEntity::getAllConstraints(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<int *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value)), int>::type = 0> inline char * getConstraintMastersImpl(A1 a1) { return hkpEntity::getConstraintMastersImpl(g4_arg_cast<hkpEntity::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline hkpEntity::Self * sortConstraintsSlavesDeterministically(A1 a1) { return hkpEntity::sortConstraintsSlavesDeterministically(g4_arg_cast<int>(a1)); }
-}
 namespace hkpGsk {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline float * convertFeatureToClosestDistance(A1 a1, A2 a2, A3 a3) { return hkpGsk::convertFeatureToClosestDistance(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3)); }
 }
@@ -3333,43 +2213,14 @@ namespace hkpMeshWeldingUtility {
 namespace hkpMoppCompiler {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpMoppCompiler::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> inline hkpMoppCompiler::Self * enableInterleavedBuilding(A1 a1, A2 a2) { return hkpMoppCompiler::enableInterleavedBuilding(g4_arg_cast<hkpMoppCompiler::Self *>(a1), g4_arg_cast<bool>(a2)); }
 }
-namespace hkpMotion {
-  template <typename A1, typename A2, typename A3, typename A4> inline void Destroy(A1 a1, A2, A3, A4) { hkpMotion::Destroy(g4_arg_cast<hkpMotion::Self *>(a1)); }
-  template <typename A1> inline int setMass(A1 a1) { return hkpMotion::setMass(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<float>(0)); }
-  template <typename A1> inline void * staticClass(A1) { return hkpMotion::staticClass(); }
-}
 namespace hkpResponseModifier {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintOwner::Self **>::value && g4_can_pass<A2, hkpConstraintInstance::Self *>::value)), int>::type = 0> inline int disableConstraint(A1 a1, A2 a2) { return hkpResponseModifier::disableConstraint(g4_arg_cast<hkpConstraintOwner::Self **>(a1), g4_arg_cast<hkpConstraintInstance::Self *>(a2)); }
-}
-namespace hkpRigidBody {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRigidBody::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value)), int>::type = 0> inline int setShape(A1 a1, A2 a2) { return hkpRigidBody::setShape(g4_arg_cast<hkpRigidBody::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2)); }
 }
 namespace hkpShapeHashUtil {
   template <typename A1, typename A2> inline void ** writeShapeContainer(A1 a1, A2 a2) { return hkpShapeHashUtil::writeShapeContainer(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }
 }
 namespace hkpSymmetricAgent_hkpMultiSphereAgent_c244fc {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int linearCast(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpSymmetricAgent_hkpMultiSphereAgent_c244fc::linearCast(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-}
-namespace hkpTriggerVolume {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpTriggerVolume::Self *>::value && g4_can_pass<A2, hkpWorld::Self **>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkpTriggerVolume::Construct(g4_arg_cast<hkpTriggerVolume::Self *>(a1), g4_arg_cast<hkpWorld::Self **>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpTriggerVolume::Self *>::value)), int>::type = 0> inline int triggerBodyLeftBroadphase(A1 a1) { return hkpTriggerVolume::triggerBodyLeftBroadphase(g4_arg_cast<hkpTriggerVolume::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpTriggerVolume::Self *>::value)), int>::type = 0> inline int triggerBodyLeftWorld(A1 a1) { return hkpTriggerVolume::triggerBodyLeftWorld(g4_arg_cast<hkpTriggerVolume::Self *>(a1)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2> inline int Construct(A1 a1, A2) { return hkpWorld::Construct(g4_arg_cast<int>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpWorld::Destroy(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int addContactImpulseLimitBreachedListener(A1 a1, A2 a2) { return hkpWorld::addContactImpulseLimitBreachedListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int addEntityListener(A1 a1, A2 a2) { return hkpWorld::addEntityListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2> inline int attachActionToEntity(A1 a1, A2 a2) { return hkpWorld::attachActionToEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpAction::Self *>(a2), g4_arg_cast<hkpEntity::Self *>(0)); }
-  template <typename A1, typename A2, typename A3> inline int castRayMt(A1 a1, A2 a2, A3 a3) { return hkpWorld::castRayMt(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<pthread_mutex_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<hkSemaphore::Self *>(0), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<pthread_mutex_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<hkSemaphore::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int getBroadPhaseBorder(A1 a1) { return hkpWorld::getBroadPhaseBorder(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int getCinfo(A1 a1, A2 a2) { return hkpWorld::getCinfo(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int getMemoryWatchDog(A1 a1) { return hkpWorld::getMemoryWatchDog(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1> inline void lockReadOnly(A1) { hkpWorld::lockReadOnly(); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int removeAll(A1 a1) { return hkpWorld::removeAll(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * removeEntityListener(A1 a1, A2 a2) { return hkpWorld::removeEntityListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpPhantom::Self *const *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int removePhantomBatch(A1 a1, A2 a2, A3 a3) { return hkpWorld::removePhantomBatch(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpPhantom::Self *const *>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline hkMultiThreadCheck::Self * setMultithreadedAccessChecking(A1 a1, A2 a2) { return hkpWorld::setMultithreadedAccessChecking(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpWorldAgentUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int getIslandFromAgentEntry(A1 a1, A2 a2, A3 a3) { return hkpWorldAgentUtil::getIslandFromAgentEntry(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -3382,10 +2233,6 @@ namespace hkpWorldCallbackUtil {
 }
 namespace hkpWorldLinearCastJob {
   template <typename A1, typename A2> inline void setRunsOnSpuOrPpu(A1, A2) { hkpWorldLinearCastJob::setRunsOnSpuOrPpu(); }
-}
-namespace hkpWorldMaintenanceMgr {
-  template <typename A1, typename A2> inline void Destroy(A1 a1, A2) { hkpWorldMaintenanceMgr::Destroy(g4_arg_cast<hkpWorldMaintenanceMgr::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3> inline void Destroy_ea173f740(A1 a1, A2, A3) { hkpWorldMaintenanceMgr::Destroy_ea173f740(g4_arg_cast<hkpWorldMaintenanceMgr::Self *>(a1)); }
 }
 namespace hkpWorldOperationUtil {
   template <typename A1, typename A2> inline int addEntitySI(A1 a1, A2 a2) { return hkpWorldOperationUtil::addEntitySI(g4_arg_cast<hkpSimulationIsland::Self **>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<int>(0)); }
@@ -3448,15 +2295,6 @@ namespace hkSweptTransformf {
 namespace hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline int unary_hkcdDynamicTree_Tree_hkc_3abaaf(A1 a1, A2 a2, A3 a3) { return hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::unary_hkcdDynamicTree_Tree_hkc_3abaaf(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<float *>(a3)); }
 }
-namespace hkpBallGun {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpBallGun::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpBallGun::Destroy(g4_arg_cast<hkpBallGun::Self *>(a1)); }
-}
-namespace hkpBinaryAction {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpBinaryAction::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, hkpEntity::Self *>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkpBinaryAction::Construct(g4_arg_cast<hkpBinaryAction::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<hkpEntity::Self *>(a3), g4_arg_cast<unsigned int>(a4)); }
-}
-namespace hkpBoxMotion {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpBoxMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkpBoxMotion::Construct(g4_arg_cast<hkpBoxMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
-}
 namespace hkpBridgeConstraintAtom {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBridgeConstraintAtom::Self *>::value && g4_can_pass<A2, hkpConstraintData::Self *>::value)), int>::type = 0> inline hkpBridgeConstraintAtom::Self * init(A1 a1, A2 a2) { return hkpBridgeConstraintAtom::init(g4_arg_cast<hkpBridgeConstraintAtom::Self *>(a1), g4_arg_cast<hkpConstraintData::Self *>(a2)); }
 }
@@ -3490,11 +2328,6 @@ namespace hkpConstraintDataUtils {
 namespace hkpConstraintUtils {
   template <typename A1, typename A2> inline int convertToLimits(A1 a1, A2) { return hkpConstraintUtils::convertToLimits(g4_arg_cast<hkpConstraintDataUtils::Self **>(a1)); }
 }
-namespace hkpEntity {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkpEntity::Construct(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpEntity::Destroy(g4_arg_cast<hkpEntity::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value && g4_can_pass<A2, const hkpWorld::Self *>::value && g4_can_pass<A3, const hkpShape::Self *>::value)), int>::type = 0> inline void setCachedShapeData(A1 a1, A2 a2, A3 a3) { hkpEntity::setCachedShapeData(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<const hkpWorld::Self *>(a2), g4_arg_cast<const hkpShape::Self *>(a3)); }
-}
 namespace hkpEntityAabbUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int entityBatchRecalcAabb(A1 a1, A2 a2, A3 a3) { return hkpEntityAabbUtil::entityBatchRecalcAabb(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
@@ -3507,13 +2340,6 @@ namespace hkpEntityCallbackUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int fireContactProcessInternal(A1 a1, A2 a2) { return hkpEntityCallbackUtil::fireContactProcessInternal(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2> inline int fireEntityDeleted(A1 a1, A2) { return hkpEntityCallbackUtil::fireEntityDeleted(g4_arg_cast<hkpEntityCallbackUtil::Self *>(a1)); }
 }
-namespace hkpFirstPersonGun {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpFirstPersonGun::Self *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkpFirstPersonGun::Construct(g4_arg_cast<hkpFirstPersonGun::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkpFirstPersonGun::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> inline float * calcVelocityToTarget(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpFirstPersonGun::calcVelocityToTarget(g4_arg_cast<hkpFirstPersonGun::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<float>(a4), g4_arg_cast<float *>(a5)); }
-}
-namespace hkpFixedRigidMotion {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpFixedRigidMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkpFixedRigidMotion::Construct(g4_arg_cast<hkpFixedRigidMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
-}
 namespace hkpGsk {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, __m128 *>::value && g4_can_pass<A2, const hkpConvexShape::Self *>::value && g4_can_pass<A3, const hkpConvexShape::Self *>::value && g4_can_pass<A4, const hkTransformf::Self *>::value && g4_can_pass<A5, hkVector4f::Self *>::value)), int>::type = 0> inline int getClosestFeature(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpGsk::getClosestFeature(g4_arg_cast<__m128 *>(a1), g4_arg_cast<const hkpConvexShape::Self *>(a2), g4_arg_cast<const hkpConvexShape::Self *>(a3), g4_arg_cast<const hkTransformf::Self *>(a4), g4_arg_cast<hkVector4f::Self *>(a5)); }
 }
@@ -3522,10 +2348,6 @@ namespace hkpGskCache {
 }
 namespace hkpInertiaTensorComputer {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpInertiaTensorComputer::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value && g4_can_pass<A3, float>::value)), int>::type = 0> inline int setShapeVolumeMassProperties(A1 a1, A2 a2, A3 a3) { return hkpInertiaTensorComputer::setShapeVolumeMassProperties(g4_arg_cast<hkpInertiaTensorComputer::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2), g4_arg_cast<float>(a3)); }
-}
-namespace hkpKeyframedRigidMotion {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpKeyframedRigidMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkpKeyframedRigidMotion::Construct(g4_arg_cast<hkpKeyframedRigidMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpKeyframedRigidMotion::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpKeyframedRigidMotion::Destroy(g4_arg_cast<hkpKeyframedRigidMotion::Self *>(a1)); }
 }
 namespace hkpMassChangerModifierConstraintAtom {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline void * collisionResponseBeginCallback(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback(g4_arg_cast<float *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
@@ -3560,23 +2382,9 @@ namespace hkpMoppLongRayVirtualMachine {
 namespace hkpMoppUtility {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpShapeContainer::Self *>::value && g4_can_pass<A2, hkpMoppCompilerInput::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline hkpMoppMediator::Self * buildCode(A1 a1, A2 a2, A3 a3) { return hkpMoppUtility::buildCode(g4_arg_cast<hkpShapeContainer::Self *>(a1), g4_arg_cast<hkpMoppCompilerInput::Self *>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace hkpMotion {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMotion::Self *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkpMotion::Construct(g4_arg_cast<hkpMotion::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value && g4_can_pass<A4, bool>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkpMotion::Construct(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3), g4_arg_cast<bool>(a4)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMotion::Self *>::value)), int>::type = 0> inline long double getMass(A1 a1) { return hkpMotion::getMass(g4_arg_cast<hkpMotion::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMotion::Self *>::value)), int>::type = 0> inline int requestDeactivation(A1 a1) { return hkpMotion::requestDeactivation(g4_arg_cast<hkpMotion::Self *>(a1)); }
-}
-namespace hkpMouseSpringAction {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, hkpEntity::Self *>::value && g4_can_pass<A8, int *>::value)), int>::type = 0> inline hkStringPtr::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkpMouseSpringAction::Construct(g4_arg_cast<hkpUnaryAction::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<hkpEntity::Self *>(a7), g4_arg_cast<int *>(a8)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpMouseSpringAction::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline hkpMouseSpringAction::Self * setMaxRelativeForce(A1 a1, A2 a2) { return hkpMouseSpringAction::setMaxRelativeForce(g4_arg_cast<hkpMouseSpringAction::Self *>(a1), g4_arg_cast<float>(a2)); }
-}
 namespace hkpMovingSurfaceModifierConstraintAtom {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, float *>::value)), int>::type = 0> inline float * collisionResponseBeginCallback(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<float *>(a6)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, float *>::value)), int>::type = 0> inline float * collisionResponseEndCallback(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkpMovingSurfaceModifierConstraintAtom::collisionResponseEndCallback(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<float *>(a7)); }
-}
-namespace hkpRigidBody {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRigidBody::Self *>::value && g4_can_pass<A2, const hkpRigidBodyCinfo::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkpRigidBody::Construct(g4_arg_cast<hkpRigidBody::Self *>(a1), g4_arg_cast<const hkpRigidBodyCinfo::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRigidBody::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value)), int>::type = 0> inline hkpEntity::Self * setTransform(A1 a1, A2 a2) { return hkpRigidBody::setTransform(g4_arg_cast<hkpRigidBody::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2)); }
 }
 namespace hkpShapeKeyTable {
   template <typename A1, typename A2> inline void Construct(A1 a1, A2) { hkpShapeKeyTable::Construct(g4_arg_cast<hkpShapeKeyTable::Self *>(a1)); }
@@ -3589,54 +2397,17 @@ namespace hkpShapeKeyTable {
 namespace hkpSimpleContactConstraintAtomUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimpleContactConstraintAtom::Self *>::value && g4_can_pass<A2, uint8_t *>::value)), int>::type = 0> inline hkpSimpleContactConstraintAtom::Self * expandOne(A1 a1, A2 a2) { return hkpSimpleContactConstraintAtomUtil::expandOne(g4_arg_cast<hkpSimpleContactConstraintAtom::Self *>(a1), g4_arg_cast<uint8_t *>(a2)); }
 }
-namespace hkpSimulation {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value && g4_can_pass<A2, hkpWorld::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkpSimulation::Construct(g4_arg_cast<hkpSimulation::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpSimulation::Destroy(g4_arg_cast<hkpSimulation::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline void processAgentsOfEntities(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { hkpSimulation::processAgentsOfEntities(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-}
 namespace hkpSoftContactModifierConstraintAtom {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int *>::value)), int>::type = 0> inline int collisionResponseBeginCallback(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int *>(a6)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, float *>::value)), int>::type = 0> inline float * collisionResponseEndCallback(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkpSoftContactModifierConstraintAtom::collisionResponseEndCallback(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<float *>(a7)); }
-}
-namespace hkpThinBoxMotion {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpThinBoxMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkpThinBoxMotion::Construct(g4_arg_cast<hkpThinBoxMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
 }
 namespace hkpTypedBroadPhaseDispatcher {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int addPairs(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpTypedBroadPhaseDispatcher::addPairs(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline void removeDuplicates(A1 a1, A2 a2) { hkpTypedBroadPhaseDispatcher::removeDuplicates(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int removePairs(A1 a1, A2 a2, A3 a3) { return hkpTypedBroadPhaseDispatcher::removePairs(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace hkpUnaryAction {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkpUnaryAction::Construct(g4_arg_cast<hkpUnaryAction::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<unsigned int>(a3)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpUnaryAction::Destroy(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value)), int>::type = 0> inline hkpWorld::Self * entityRemovedCallback(A1 a1) { return hkpUnaryAction::entityRemovedCallback(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
-  template <typename A1, typename A2> inline hkpWorld::Self * entityRemovedCallback(A1 a1, A2) { return hkpUnaryAction::entityRemovedCallback(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self **>::value && g4_can_pass<A2, hkpEntity::Self *>::value)), int>::type = 0> inline hkpWorld::Self * setEntity(A1 a1, A2 a2) { return hkpUnaryAction::setEntity(g4_arg_cast<hkpWorld::Self **>(a1), g4_arg_cast<hkpEntity::Self *>(a2)); }
-}
 namespace hkpWeldingUtility {
   template <typename A1, typename A2> inline int calcEdgeAngleBitcode(A1 a1, A2) { return hkpWeldingUtility::calcEdgeAngleBitcode(g4_arg_cast<hkpWeldingUtility::Self *>(a1)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpActionListener::Self *>::value)), int>::type = 0> inline int addActionListener(A1 a1, A2 a2) { return hkpWorld::addActionListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpActionListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpConstraintListener::Self *>::value)), int>::type = 0> inline int addConstraintListener(A1 a1, A2 a2) { return hkpWorld::addConstraintListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpConstraintListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int addContactListener(A1 a1, A2 a2) { return hkpWorld::addContactListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpPhantomListener::Self *>::value)), int>::type = 0> inline int addPhantomListener(A1 a1, A2 a2) { return hkpWorld::addPhantomListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpPhantomListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpWorldPostSimulationListener::Self *>::value)), int>::type = 0> inline int addWorldPostSimulationListener(A1 a1, A2 a2) { return hkpWorld::addWorldPostSimulationListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldPostSimulationListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpAction::Self *>::value && g4_can_pass<A3, hkpEntity::Self *>::value)), int>::type = 0> inline int attachActionToEntity(A1 a1, A2 a2, A3 a3) { return hkpWorld::attachActionToEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpAction::Self *>(a2), g4_arg_cast<hkpEntity::Self *>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorldOperationUtil::Self *>::value && g4_can_pass<A2, signed int *>::value)), int>::type = 0> inline int calcRequiredSolverBufferSize(A1 a1, A2 a2) { return hkpWorld::calcRequiredSolverBufferSize(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<signed int *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpSimulationIsland::Self **>::value && g4_can_pass<A3, hkpEntity::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int detachActionFromEntity(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpWorld::detachActionFromEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpSimulationIsland::Self **>(a2), g4_arg_cast<hkpEntity::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int internal_executePendingBodyOperations(A1 a1) { return hkpWorld::internal_executePendingBodyOperations(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int internal_executePendingOperations(A1 a1) { return hkpWorld::internal_executePendingOperations(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int lock(A1 a1) { return hkpWorld::lock(g4_arg_cast<hkpWorld::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int queueOperation(A1 a1, A2 a2) { return hkpWorld::queueOperation(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpAction::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline hkpWorld::Self * removeActionImmediately(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpWorld::removeActionImmediately(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpAction::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpActionListener::Self *>::value)), int>::type = 0> inline hkpWorld::Self * removeActionListener(A1 a1, A2 a2) { return hkpWorld::removeActionListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpActionListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpConstraintListener::Self *>::value)), int>::type = 0> inline hkpWorld::Self * removeConstraintListener(A1 a1, A2 a2) { return hkpWorld::removeConstraintListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpConstraintListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * removeContactListener(A1 a1, A2 a2) { return hkpWorld::removeContactListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, hkpWorld::Self *>::value)), int>::type = 0> inline hkpWorld::Self * removeEntity(A1 a1, A2 a2, A3 a3) { return hkpWorld::removeEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<hkpWorld::Self *>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpPhantomListener::Self *>::value)), int>::type = 0> inline hkpWorld::Self * removePhantomListener(A1 a1, A2 a2) { return hkpWorld::removePhantomListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpPhantomListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpWorldPostSimulationListener::Self *>::value)), int>::type = 0> inline hkpWorld::Self * removeWorldPostSimulationListener(A1 a1, A2 a2) { return hkpWorld::removeWorldPostSimulationListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldPostSimulationListener::Self *>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value)), int>::type = 0> inline int unlock(A1 a1) { return hkpWorld::unlock(g4_arg_cast<hkpWorld::Self *>(a1)); }
 }
 namespace hkpWorldAgentUtil {
   template <typename A1, typename A2, typename A3, typename A4> inline int warpTime(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorldAgentUtil::warpTime(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
@@ -3679,26 +2450,11 @@ namespace hkpConstraintDataUtils {
   template <typename A1, typename A2> inline float * getPivotA(A1 a1, A2) { return hkpConstraintDataUtils::getPivotA(g4_arg_cast<hkpConstraintDataUtils::Self *>(a1)); }
   template <typename A1, typename A2> inline float * getPivotB(A1 a1, A2) { return hkpConstraintDataUtils::getPivotB(g4_arg_cast<hkpConstraintDataUtils::Self *>(a1)); }
 }
-namespace hkpConvexRadiusBuilder {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A3, hkTransformf::Self *>::value && g4_can_pass<A4, __m128 **>::value && g4_can_pass<A5, __m128 *>::value)), int>::type = 0> inline __m128 * buildShapeDisplay(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpConvexRadiusBuilder::buildShapeDisplay(g4_arg_cast<int>(a1), g4_arg_cast<hkpConvexVerticesShape::Self *>(a2), g4_arg_cast<hkTransformf::Self *>(a3), g4_arg_cast<__m128 **>(a4), g4_arg_cast<__m128 *>(a5)); }
-}
 namespace hkpMeshWeldingUtility {
   template <typename A1, typename A2, typename A3> inline int calcSingleEdgeBitcode(A1 a1, A2 a2, A3) { return hkpMeshWeldingUtility::calcSingleEdgeBitcode(g4_arg_cast<hkpMeshWeldingUtility::Self *>(a1), g4_arg_cast<uint16_t>(a2)); }
 }
-namespace hkpMotion {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> inline hkpMotion::Self * setAngularVelocity(A1 a1, A2 a2) { return hkpMotion::setAngularVelocity(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> inline hkpMotion::Self * setLinearVelocity(A1 a1, A2 a2) { return hkpMotion::setLinearVelocity(g4_arg_cast<hkpMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
-}
 namespace hkpSimpleContactConstraintAtomUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpSimpleContactConstraintAtom::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline hkpSimpleContactConstraintAtom::Self * optimizeCapacity(A1 a1, A2 a2, A3 a3) { return hkpSimpleContactConstraintAtomUtil::optimizeCapacity(g4_arg_cast<hkpSimpleContactConstraintAtom::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t *>(a3)); }
-}
-namespace hkpSimulation {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value)), int>::type = 0> inline int reCollideAfterStepFailure(A1 a1) { return hkpSimulation::reCollideAfterStepFailure(g4_arg_cast<hkpSimulation::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value)), int>::type = 0> inline long double snapSimulateTimeAndGetTimeToAdvanceTo(A1 a1) { return hkpSimulation::snapSimulateTimeAndGetTimeToAdvanceTo(g4_arg_cast<hkpSimulation::Self *>(a1)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpWorldDeletionListener::Self *>::value)), int>::type = 0> inline int addWorldDeletionListener(A1 a1, A2 a2) { return hkpWorld::addWorldDeletionListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldDeletionListener::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpWorldDeletionListener::Self *>::value)), int>::type = 0> inline hkpWorld::Self * removeWorldDeletionListener(A1 a1, A2 a2) { return hkpWorld::removeWorldDeletionListener(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldDeletionListener::Self *>(a2)); }
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename A3> inline int fireEntityShapeSet(A1 a1, A2 a2, A3) { return hkpWorldCallbackUtil::fireEntityShapeSet(g4_arg_cast<hkpWorldCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
@@ -3711,29 +2467,12 @@ namespace hkpWorldOperationUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWorldCallbackUtil::Self *>::value && g4_can_pass<A2, hkpWorldConstraintUtil::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int removeConstraintImmediately(A1 a1, A2 a2, A3 a3) { return hkpWorldOperationUtil::removeConstraintImmediately(g4_arg_cast<hkpWorldCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorldConstraintUtil::Self *>(a2), g4_arg_cast<int>(a3)); }
 }
 template <typename A1, typename A2, typename A3, typename A4> inline unsigned int hkAgentNmMachine_Process(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkAgentNmMachine_Process(g4_arg_cast<int *>(a1), g4_arg_cast<__m128i *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<unsigned int *>(0), g4_arg_cast<int *>(0)); }
-namespace hkpConvexRadiusBuilder {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkTransformf::Self *>::value && g4_can_pass<A4, __m128 **>::value)), int>::type = 0> inline __m128 * buildShapeDisplay_ConvexPiece(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexRadiusBuilder::buildShapeDisplay_ConvexPiece(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkTransformf::Self *>(a3), g4_arg_cast<__m128 **>(a4)); }
-}
-namespace hkpMountedBallGun {
-  void (**Construct(int a1, int a2))(hkpMountedBallGun::Self * self);
-  template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> inline void (**Construct(A1 a1, A2 a2))(hkpMountedBallGun::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-}
 namespace hkpResponseModifier {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpResponseModifier::Self *>::value && g4_can_pass<A2, hkpConstraintInstance::Self *>::value)), int>::type = 0> inline int enableConstraint(A1 a1, A2 a2) { return hkpResponseModifier::enableConstraint(g4_arg_cast<hkpResponseModifier::Self *>(a1), g4_arg_cast<hkpConstraintInstance::Self *>(a2)); }
-}
-namespace hkpRigidBody {
-  void (**Construct(uint32_t *a1, int a2))(hkpRigidBody::Self * self);
 }
 namespace hkpSaveContactPointsUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int loadContactPoints(A1 a1, A2 a2, A3 a3) { return hkpSaveContactPointsUtil::loadContactPoints(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, hkpPhysicsSystemWithContacts::Self *>::value)), int>::type = 0> inline int saveContactPoints(A1 a1, A2 a2, A3 a3) { return hkpSaveContactPointsUtil::saveContactPoints(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<hkpPhysicsSystemWithContacts::Self *>(a3)); }
-}
-namespace hkpSimpleBreakableMaterial {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, hkpSimpleBreakableMaterial::Self *>::value && g4_can_pass<A2, float>::value) || (g4_can_pass<A1, hkpSimpleBreakableMaterial::Self *>::value && g4_can_pass<A2, const hkpSimpleBreakableMaterial::Self *>::value)), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return hkpSimpleBreakableMaterial::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline int * getWorldAsSystems(A1 a1, A2 a2) { return hkpWorld::getWorldAsSystems(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int updateCollisionFilterOnEntity(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorld::updateCollisionFilterOnEntity(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2> inline int firePostSimulationCallback(A1 a1, A2) { return hkpWorldCallbackUtil::firePostSimulationCallback(g4_arg_cast<hkpWorldCallbackUtil::Self *>(a1)); }
@@ -3762,21 +2501,10 @@ namespace hkpConstraintChainUtil {
 namespace hkpConstraintDataCloningUtil {
   template <typename A1, typename A2> inline hkpMalleableConstraintData::Self * deepClone(A1 a1, A2) { return hkpConstraintDataCloningUtil::deepClone(g4_arg_cast<hkpConstraintDataCloningUtil::Self *>(a1)); }
 }
-namespace hkpContinuousSimulation {
-  template <typename A1> inline int collideIslandNarrowPhaseContinuous(A1 a1) { return hkpContinuousSimulation::collideIslandNarrowPhaseContinuous(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
-}
-namespace hkpConvexRadiusBuilder {
-  template <typename... Args> inline int buildShapeDisplay_Cylinder(Args...) { return 0; }
-  template <typename... Args> inline int buildShapeDisplay_ShapeContainer(Args...) { return 0; }
-  template <typename A1> inline int buildShapeDisplay_Triangle(A1 a1) { return hkpConvexRadiusBuilder::buildShapeDisplay_Triangle(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<hkTransformf::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<float *>(0)); }
-}
 namespace hkpEntityCallbackUtil {
   template <typename A1, typename A2> inline int fireEntityAdded(A1 a1, A2) { return hkpEntityCallbackUtil::fireEntityAdded(g4_arg_cast<hkpEntityCallbackUtil::Self *>(a1)); }
   template <typename A1, typename A2> inline int fireEntityRemoved(A1 a1, A2) { return hkpEntityCallbackUtil::fireEntityRemoved(g4_arg_cast<hkpEntityCallbackUtil::Self *>(a1)); }
   template <typename A1, typename A2> inline int fireEntityShapeSet(A1 a1, A2) { return hkpEntityCallbackUtil::fireEntityShapeSet(g4_arg_cast<hkpEntityCallbackUtil::Self *>(a1)); }
-}
-namespace hkpFirstPersonGun {
-  template <typename... Args> inline int sweepSphere(Args...) { return 0; }
 }
 namespace hkpGsk {
   template <typename... Args> inline int getClosestPoint(Args... a) { return g4_recovered_call<int, 5>(&g4r_1791de0, a...); }
@@ -3797,15 +2525,6 @@ namespace hkpSerializedTrack1nInfo {
 namespace hkpShapeRayCastJob {
   template <typename A1> inline void setRunsOnSpuOrPpu(A1) { hkpShapeRayCastJob::setRunsOnSpuOrPpu(); }
 }
-namespace hkpSimulationIsland {
-  template <typename A1> inline void isValid(A1) { hkpSimulationIsland::isValid(); }
-}
-namespace hkpWorld {
-  template <typename... Args> inline int removeConstraint(Args... a) { return g4_recovered_call<int, 3>(&g4r_173b9b0, a...); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self **>::value)), int>::type = 0> inline int isSimulationAtMarker(A1 a1) { return hkpWorld::isSimulationAtMarker(g4_arg_cast<hkpSimulation::Self **>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self **>::value)), int>::type = 0> inline int isSimulationAtPsi(A1 a1) { return hkpWorld::isSimulationAtPsi(g4_arg_cast<hkpSimulation::Self **>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self **>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline int setFrameTimeMarker(A1 a1, A2 a2) { return hkpWorld::setFrameTimeMarker(g4_arg_cast<hkpSimulation::Self **>(a1), g4_arg_cast<float>(a2)); }
-}
 namespace hkpWorldAgentUtil {
   template <typename... Args> inline int addAgent(Args... a) { return g4_recovered_call<int, 3>(&g4r_175b240, a...); }
 }
@@ -3818,9 +2537,6 @@ namespace hkpWorldOperationUtil {
   template <typename A1, typename A2, typename A3> inline int removeEntityBP(A1 a1, A2 a2, A3) { return hkpWorldOperationUtil::removeEntityBP(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
 }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, char *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * hkPoweredChain_DisableMotorInMatrixRow_NextConstraint(A1 a1, A2 a2) { return ::hkPoweredChain_DisableMotorInMatrixRow_NextConstraint(g4_arg_cast<char *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-namespace hkpSimulationIsland {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulationIsland::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value)), int>::type = 0> inline hkpSimulationIsland::Self * internalRemoveEntity(A1 a1, A2 a2) { return hkpSimulationIsland::internalRemoveEntity(g4_arg_cast<hkpSimulationIsland::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2)); }
-}
 namespace hkpWorldOperationUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWorldOperationUtil::Self *>::value && g4_can_pass<A2, hkpWorld::Self *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline int internalActivateIsland(A1 a1, A2 a2, A3 a3) { return hkpWorldOperationUtil::internalActivateIsland(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2), g4_arg_cast<char>(a3)); }
   template <typename A1, typename A2, typename A3> inline int removePhantomBP(A1 a1, A2 a2, A3 a3) { return hkpWorldOperationUtil::removePhantomBP(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2), g4_arg_cast<hkpPhantom::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0)); }
@@ -3830,13 +2546,6 @@ namespace hkSweptTransformUtil {
   template <typename A1, typename A2, typename A3> inline const hkVector4f::Self * setCentreOfRotationLocal(A1 a1, A2 a2, A3) { return hkSweptTransformUtil::setCentreOfRotationLocal(g4_arg_cast<hkSweptTransformUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
   template <typename A1, typename A2, typename A3> inline const hkVector4f::Self * warpToPosition(A1 a1, A2 a2, A3) { return hkSweptTransformUtil::warpToPosition(g4_arg_cast<hkSweptTransformUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
   template <typename A1, typename A2, typename A3> inline int warpToRotation(A1 a1, A2 a2, A3) { return hkSweptTransformUtil::warpToRotation(g4_arg_cast<hkSweptTransformUtil::Self *>(a1), g4_arg_cast<const hkQuaternionf::Self *>(a2)); }
-}
-namespace hkpConvexRadiusBuilder {
-  template <typename A1> inline uint8_t * buildPartialShapeDisplay(A1 a1) { return hkpConvexRadiusBuilder::buildPartialShapeDisplay(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<hkpConvexVerticesShape::Self *>(0), g4_arg_cast<hkTransformf::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<__m128 **>(0), g4_arg_cast<__m128 *>(0)); }
-  template <typename A1> inline uint8_t * buildPartialShapeDisplay_ShapeContainer(A1 a1) { return hkpConvexRadiusBuilder::buildPartialShapeDisplay_ShapeContainer(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<hkTransformf::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<__m128 **>(0), g4_arg_cast<__m128 *>(0)); }
-}
-namespace hkpEntity {
-  template <typename A1> inline hkpEntity::Self * isActive(A1 a1) { return hkpEntity::isActive(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<int>(0)); }
 }
 namespace hkpInertiaTensorComputer {
   template <typename A1, typename A2, typename A3, typename A4> inline int computeShapeVolumeMassProperties(A1 a1, A2 a2, A3 a3, A4) { return hkpInertiaTensorComputer::computeShapeVolumeMassProperties(g4_arg_cast<hkpInertiaTensorComputer::Self *>(a1), g4_arg_cast<const hkcdShape::Self *>(a2), g4_arg_cast<int32_t *>(a3)); }
@@ -3852,8 +2561,6 @@ namespace hkpShapeShrinker {
 }
 namespace hkpSimpleContactConstraintAtomUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int allocateAtom(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkpSimpleContactConstraintAtomUtil::allocateAtom(g4_arg_cast<hkpSimpleContactConstraintAtomUtil::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int16_t>(a4)); }
-}
-namespace hkpSimulation {
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename A3> inline int fireActionRemoved(A1 a1, A2 a2, A3) { return hkpWorldCallbackUtil::fireActionRemoved(g4_arg_cast<hkpWorldCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
@@ -3879,24 +2586,11 @@ namespace hkpCompressedMeshShapeBuilder {
   template <typename A1> inline int addChunk(A1 a1) { return hkpCompressedMeshShapeBuilder::addChunk(g4_arg_cast<hkpCompressedMeshShapeBuilder::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0), g4_arg_cast<int *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCompressedMeshShapeBuilder::Self *>::value && g4_can_pass<A2, hkGeometry::Self *>::value) || (g4_can_pass<A1, hkpCompressedMeshShapeBuilder::Self *>::value && g4_can_pass<A2, hkpCompressedMeshShapeBuilder::MappingTree::Self *>::value)), int>::type = 0> inline hkpCompressedMeshShapeBuilder::Self * snapGeometry(A1 a1, A2 a2) { return hkpCompressedMeshShapeBuilder::snapGeometry(g4_arg_cast<hkpCompressedMeshShapeBuilder::Self *>(a1), g4_arg_cast<hkGeometry::Self *>(a2)); }
 }
-namespace hkpConvexRadiusBuilder {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A4, hkTransformf::Self *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, __m128 **>::value && g4_can_pass<A9, __m128 *>::value)), int>::type = 0> inline uint8_t * buildPartialShapeDisplay(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return hkpConvexRadiusBuilder::buildPartialShapeDisplay(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkpConvexVerticesShape::Self *>(a3), g4_arg_cast<hkTransformf::Self *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<int>(a7), g4_arg_cast<__m128 **>(a8), g4_arg_cast<__m128 *>(a9)); }
-}
 namespace hkpGenericConstraintDataScheme {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return hkpGenericConstraintDataScheme::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpPairLinearCastJob {
   template <typename A1> inline void setRunsOnSpuOrPpu(A1) { hkpPairLinearCastJob::setRunsOnSpuOrPpu(); }
-}
-namespace hkpRejectChassisListener {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpRejectChassisListener::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpRejectChassisListener::Destroy(g4_arg_cast<hkpRejectChassisListener::Self *>(a1)); }
-}
-namespace hkpRigidBody {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRigidBody::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> inline hkpEntity::Self * setPosition(A1 a1, A2 a2) { return hkpRigidBody::setPosition(g4_arg_cast<hkpRigidBody::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
-}
-namespace hkpSimulationIsland {
-  template <typename A1> inline void markForWrite(A1) { hkpSimulationIsland::markForWrite(); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulationIsland::Self *>::value && g4_can_pass<A2, hkpSimulationIsland::Self *>::value)), int>::type = 0> inline hkpSimulationIsland::Self * mergeConstraintInfo(A1 a1, A2 a2) { return hkpSimulationIsland::mergeConstraintInfo(g4_arg_cast<hkpSimulationIsland::Self *>(a1), g4_arg_cast<hkpSimulationIsland::Self *>(a2)); }
 }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint8_t *>::value)), int>::type = 0> inline uint32_t * hkAgentMachine_processTransformedShapes(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::hkAgentMachine_processTransformedShapes(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t *>(a5)); }
 namespace hkSweptTransformUtil {
@@ -3909,22 +2603,8 @@ namespace hkpMoppObbVirtualMachine {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int queryAabb(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpMoppObbVirtualMachine::queryAabb(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int queryObb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpMoppObbVirtualMachine::queryObb(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float>(a5), g4_arg_cast<int>(a6)); }
 }
-namespace hkpRigidBody {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkVector4f::Self *>::value && g4_can_pass<A3, hkQuaternionf::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, hkpMotion::Self *>::value)), int>::type = 0> inline hkUFloat8::Self * createDynamicRigidMotion(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return hkpRigidBody::createDynamicRigidMotion(g4_arg_cast<int>(a1), g4_arg_cast<hkVector4f::Self *>(a2), g4_arg_cast<hkQuaternionf::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<hkpMotion::Self *>(a9)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpWorldExtension::Self *>::value)), int>::type = 0> inline int addWorldExtension(A1 a1, A2 a2) { return hkpWorld::addWorldExtension(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorldExtension::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int findWorldExtension(A1 a1, A2 a2) { return hkpWorld::findWorldExtension(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<int>(a2)); }
-}
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename A3> inline hkpWorldCallbackUtil::Self * fireIslandActivated(A1 a1, A2 a2, A3) { return hkpWorldCallbackUtil::fireIslandActivated(g4_arg_cast<hkpWorldCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
-}
-namespace hkpRagdollLimitsData {
-  template <typename A1, typename A2> inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollLimitsData::setConeLimitStabilization(0, g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int addEntityBatch(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorld::addEntityBatch(g4_arg_cast<int>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpWorld::Self **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline hkpWorld::Self * removeEntityBatch(A1 a1, A2 a2, A3 a3) { return hkpWorld::removeEntityBatch(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpWorld::Self **>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace hkpWorldAgentUtil {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value)), int>::type = 0> inline int removeAgentAndItsToiEvents(A1 a1) { return hkpWorldAgentUtil::removeAgentAndItsToiEvents(g4_arg_cast<unsigned int>(a1)); }
@@ -3938,19 +2618,9 @@ namespace hkpWorldOperationUtil {
 }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline int hkAgent1nMachine_Weld(A1 a1, A2 a2, A3 a3) { return ::hkAgent1nMachine_Weld(g4_arg_cast<int **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline bool hkpWorldBodyOperationQueueSortCmp(A1 a1, A2 a2) { return ::hkpWorldBodyOperationQueueSortCmp(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-namespace hkp3AxisSweep {
-  template <typename A1> inline int querySingleAabbAddObject(A1 a1) { return hkp3AxisSweep::querySingleAabbAddObject(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<unsigned int *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
-  template <typename A1> inline unsigned int setBitsBasedOnXInterval(A1 a1) { return hkp3AxisSweep::setBitsBasedOnXInterval(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<int>(0)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int addWorldPostCollideListener(A1 a1, A2 a2) { return hkpWorld::addWorldPostCollideListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-}
 namespace hkpWorldOperationUtil {
   extern uintptr_t BiggestOperation;
   template <typename A1, typename A2, typename A3> inline hkpWorld::Self * removeIslandFromDirtyList(A1 a1, A2 a2, A3) { return hkpWorldOperationUtil::removeIslandFromDirtyList(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
-}
-namespace hkp3AxisSweep {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkMemoryAllocator::Self *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int querySingleAabb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkp3AxisSweep::querySingleAabb(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6)); }
 }
 namespace hkpConvexPenetrationUtil {
   template <typename A1> inline uint32_t * builtTetrahedron(A1 a1) { return hkpConvexPenetrationUtil::builtTetrahedron(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkpConvexPenetrationUtil::Self *>(0), g4_arg_cast<float *>(0), g4_arg_cast<uint32_t *>(0)); }
@@ -3994,9 +2664,6 @@ namespace hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline float * unary_hkcdStaticTree_DefaultTr_35cc02(A1 a1, A2 a2, A3 a3) { return hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::unary_hkcdStaticTree_DefaultTr_35cc02(g4_arg_cast<float *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<float *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline uint8_t * unary_hkcdStaticTree_DefaultTr_ec58bc(A1 a1, A2 a2, A3 a3) { return hkcdTreeQueries_hkcdTreeQueriesStacks_Dy_799dd9::unary_hkcdStaticTree_DefaultTr_ec58bc(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<float *>(a3)); }
 }
-namespace hkp3AxisSweep {
-  template <typename A1> inline uint16_t * calcAabbCacheInternal(A1 a1) { return hkp3AxisSweep::calcAabbCacheInternal(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
 namespace hkpAgentRegisterUtil {
   template <typename A1, typename A2> inline int registerAllAgents(A1 a1, A2) { return hkpAgentRegisterUtil::registerAllAgents(g4_arg_cast<hkpAgentRegisterUtil::Self *>(a1)); }
 }
@@ -4004,10 +2671,6 @@ namespace hkpConvexPenetrationUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkpConvexPenetrationUtil::Self *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline uint32_t * builtTetrahedron(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexPenetrationUtil::builtTetrahedron(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkpConvexPenetrationUtil::Self *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, hkcdWingedEdge::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> inline float * convertResultToFeature(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexPenetrationUtil::convertResultToFeature(g4_arg_cast<int>(a1), g4_arg_cast<hkcdWingedEdge::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float *>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, uint32_t *>::value)), int>::type = 0> inline uint32_t * tryToExpandPolytope(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpConvexPenetrationUtil::tryToExpandPolytope(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<uint32_t *>(a6)); }
-}
-namespace hkpEntity {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int addContactListener(A1 a1, A2 a2) { return hkpEntity::addContactListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int removeEntityListener(A1 a1, A2 a2) { return hkpEntity::removeEntityListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpGroupFilterUtil {
   template <typename A1, typename A2, typename A3, typename A4> inline const hkpConstraintInstance::Self *const * disableCollisionsBetweenConstraintBodies(A1 a1, A2 a2, A3 a3, A4) { return hkpGroupFilterUtil::disableCollisionsBetweenConstraintBodies(g4_arg_cast<hkpGroupFilterUtil::Self *>(a1), g4_arg_cast<const hkpConstraintInstance::Self *const *>(a2), g4_arg_cast<int>(a3)); }
@@ -4025,20 +2688,9 @@ namespace hkpMoppKDopGeometriesVirtualMachine {
 namespace hkpMoppSphereVirtualMachine {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int querySphere(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpMoppSphereVirtualMachine::querySphere(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<int>(a4)); }
 }
-namespace hkpPhysicsData {
-  template <typename A1> inline void * staticClass(A1) { return hkpPhysicsData::staticClass(); }
-}
-namespace hkpRigidBody {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRigidBody::Self *>::value && g4_can_pass<A2, hkpRigidBodyCinfo::Self *>::value)), int>::type = 0> inline int getCinfo(A1 a1, A2 a2) { return hkpRigidBody::getCinfo(g4_arg_cast<hkpRigidBody::Self *>(a1), g4_arg_cast<hkpRigidBodyCinfo::Self *>(a2)); }
-}
 namespace hkpSimpleCollisionResponse {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int solveSingleContact(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkpSimpleCollisionResponse::solveSingleContact(g4_arg_cast<int>(a1), g4_arg_cast<float>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> inline int solveSingleContact2(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkpSimpleCollisionResponse::solveSingleContact2(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<float *>(a8), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<hkMatrix3f::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0)); }
-}
-namespace hkpWorld {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, hkpPhantom::Self *>::value)), int>::type = 0> inline hkpPhantom::Self * addPhantom(A1 a1, A2 a2) { return hkpWorld::addPhantom(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<hkpPhantom::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int castRay(A1 a1, A2 a2, A3 a3) { return hkpWorld::castRay(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * removeWorldPostCollideListener(A1 a1, A2 a2) { return hkpWorld::removeWorldPostCollideListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int fireContactPointCallback(A1 a1, A2 a2) { return hkpWorldCallbackUtil::fireContactPointCallback(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -4055,16 +2707,6 @@ namespace hkpWorldOperationUtil {
 struct hkWorldOperation { struct BiggestOperation { uint8_t opaque[64]; }; };
 struct hkpBodyOperationEntry { uint8_t opaque[32]; };
 namespace hkWorldOperation_helper { }
-namespace hkpGunProjectile {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline hkpWorld::Self * onDestroy(A1 a1, A2, A3, A4, A5) { return hkpGunProjectile::onDestroy(g4_arg_cast<hkpGunProjectile::Self *>(a1)); }
-}
-namespace hkp3AxisSweep { namespace hkpBpNode {
-  extern uintptr_t s_memberOffsets[16];
-} }
-namespace hkpConvexRadiusBuilder { namespace hkpConvexRadiusBuilderEnvironment {
-  // [Step 2: hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Construct wired at end of header]
-  Self *Construct( Self *self);
-} }
 namespace hkBvTreeAgent3 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int invalidateTim(A1 a1, A2 a2, A3 a3) { return hkBvTreeAgent3::invalidateTim(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
@@ -4100,7 +2742,3 @@ namespace hkBvTreeAgent3 {
 namespace hkPredGskAgent3 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int16_t>::value)), int>::type = 0> inline int removePoint(A1 a1, A2 a2, A3 a3) { return hkPredGskAgent3::removePoint(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int16_t>(a3)); }
 }
-namespace hkpConvexRadiusBuilder { namespace hkpConvexRadiusBuilderEnvironment {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Construct(g4_arg_cast<hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto Construct(A1 a1, Extra1, ExtraRest...) { return ::hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Construct(g4_arg_cast<hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *>(a1)); }
-} }

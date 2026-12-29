@@ -574,7 +574,7 @@ void hkpCharacterRigidBody::Construct(hkpCharacterRigidBody::Self *self, const h
 // Function: hkpCharacterRigidBody::setListener  (binary VA: 0x1833b90)
 // Original: hkpCharacterRigidBody::setListener
 // ----------------------------------------------------------------------------
-hkpWorld::Self * hkpCharacterRigidBody::setListener(hkpCharacterRigidBody::Self *self, hkpCharacterRigidBodyListener::Self *a2)
+hkpWorld::Self * hkpCharacterRigidBody::setListener(hkpCharacterRigidBody::Self *self, void *a2)
 {
   return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1833b90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

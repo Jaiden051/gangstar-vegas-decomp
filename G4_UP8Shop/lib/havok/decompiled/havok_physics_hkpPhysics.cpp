@@ -138,7 +138,7 @@ int hkpPhysicsSystem::copy(hkpPhysicsSystem::Self *self, const hkpPhysicsSystem:
 // Function: hkpPhysicsSystem::addRigidBody  (binary VA: 0x1764cc0)
 // Original: hkpPhysicsSystem::addRigidBody
 // ----------------------------------------------------------------------------
-int hkpPhysicsSystem::addRigidBody(hkpPhysicsSystem::Self *self, hkpRigidBody::Self *a2)
+int hkpPhysicsSystem::addRigidBody(hkpPhysicsSystem::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1764cc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -165,7 +165,7 @@ int hkpPhysicsSystem::addConstraint(hkpPhysicsSystem::Self *self, void *a2)
 // Function: hkpPhysicsSystem::addAction  (binary VA: 0x1764ea0)
 // Original: hkpPhysicsSystem::addAction
 // ----------------------------------------------------------------------------
-int hkpPhysicsSystem::addAction(hkpPhysicsSystem::Self *self, hkpAction::Self *a2)
+int hkpPhysicsSystem::addAction(hkpPhysicsSystem::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1764ea0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

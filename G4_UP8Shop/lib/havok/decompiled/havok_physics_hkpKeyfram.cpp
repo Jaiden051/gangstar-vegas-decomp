@@ -226,7 +226,7 @@ void hkpKeyframedRigidMotion::Destroy_ea175dbb0(hkpKeyframedRigidMotion::Self *s
 // Function: hkpKeyframedRigidMotion::setStoredMotion  (binary VA: 0x175dc10)
 // Original: hkpKeyframedRigidMotion::setStoredMotion
 // ----------------------------------------------------------------------------
-int hkpKeyframedRigidMotion::setStoredMotion(hkpKeyframedRigidMotion::Self *self, hkpMaxSizeMotion::Self *a2)
+int hkpKeyframedRigidMotion::setStoredMotion(hkpKeyframedRigidMotion::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_175dc10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

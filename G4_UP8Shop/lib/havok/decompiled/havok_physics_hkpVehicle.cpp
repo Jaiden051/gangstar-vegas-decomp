@@ -742,7 +742,7 @@ long double hkpVehicleInstance::calcKMPH(hkpVehicleInstance::Self *self)
 // Function: hkpVehicleInstance::calcCurrentPositionAndRotation  (binary VA: 0x185d6c0)
 // Original: hkpVehicleInstance::calcCurrentPositionAndRotation
 // ----------------------------------------------------------------------------
-float * hkpVehicleInstance::calcCurrentPositionAndRotation(hkpVehicleInstance::Self *self, const hkpRigidBody::Self *a2, const hkpVehicleSuspension::Self *a3, int a4, hkVector4f::Self *a5, hkQuaternionf::Self *a6)
+float * hkpVehicleInstance::calcCurrentPositionAndRotation(hkpVehicleInstance::Self *self, const hkpRigidBody::Self *a2, const void *a3, int a4, hkVector4f::Self *a5, hkQuaternionf::Self *a6)
 {
   return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_185d6c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }

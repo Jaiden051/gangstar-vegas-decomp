@@ -163,8 +163,13 @@ public:
 class hkpBreakableMultiMaterial : public hkpBreakableMaterial {
 public:
     struct Self { uint8_t opaque[256]; };
-    struct InverseMapping {
+    // hkpBreakableMultiMaterial::InverseMapping (32B-1: sizeof=32, dsize=32, align=4; _ZTVN25hkpBreakableMultiMaterial14InverseMappingE @ 0x209eb78, 28B, 5 slots)
+    class InverseMapping : public hkReferencedObject {
+    public:
         struct Self { uint8_t opaque[256]; };
+        ~InverseMapping() override; // [0] D1=0x172f780
+        uint32_t m_data_08[6]; // +0x8..+0x1f
+        // Legacy decompiled static members & shims (zero-mangling-churn)
         static void Destroy(hkpBreakableMultiMaterial::InverseMapping::Self *self);
         static void Destroy_ea172f830(hkpBreakableMultiMaterial::InverseMapping::Self *self);
         static hkpBreakableMultiMaterial::InverseMapping::Self * Construct(hkpBreakableMultiMaterial::InverseMapping::Self *self);
@@ -315,17 +320,17 @@ public:
     static void Destroy(hkpPhysicsSystem::Self *self);
     static void Destroy_ea1764600(hkpPhysicsSystem::Self *self);
     static int copy(hkpPhysicsSystem::Self *self, const hkpPhysicsSystem::Self *a2);
-    static int addRigidBody(hkpPhysicsSystem::Self *self, hkpRigidBody::Self *a2);
+    static int addRigidBody(hkpPhysicsSystem::Self *self, void *a2) __asm__("_ZN16hkpPhysicsSystem12addRigidBodyEPNS_4SelfEPN12hkpRigidBody4SelfE");
     static int addPhantom(hkpPhysicsSystem::Self *self, void *a2) __asm__("_ZN16hkpPhysicsSystem10addPhantomEPNS_4SelfEPN10hkpPhantom4SelfE");
     static int addConstraint(hkpPhysicsSystem::Self *self, void *a2) __asm__("_ZN16hkpPhysicsSystem13addConstraintEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
-    static int addAction(hkpPhysicsSystem::Self *self, hkpAction::Self *a2);
+    static int addAction(hkpPhysicsSystem::Self *self, void *a2) __asm__("_ZN16hkpPhysicsSystem9addActionEPNS_4SelfEPN9hkpAction4SelfE");
     static int removeRigidBody(hkpPhysicsSystem::Self *self, int a2);
     static int removePhantom(hkpPhysicsSystem::Self *self, int a2);
     static int removeConstraint(hkpPhysicsSystem::Self *self, int a2);
     static int removeAction(hkpPhysicsSystem::Self *self, int a2);
     static int removeNullPhantoms(hkpPhysicsSystem::Self *self);
     static float * transform(hkpPhysicsSystem::Self *self, const hkTransformf::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhysicsSystem::Self *>::value && g4_can_pass<A2, hkpAction::Self *>::value)), int>::type = 0> static inline int addAction(A1 a1, A2 a2) { return hkpPhysicsSystem::addAction(g4_arg_cast<hkpPhysicsSystem::Self *>(a1), g4_arg_cast<hkpAction::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhysicsSystem::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline int addAction(A1 a1, A2 a2) { return hkpPhysicsSystem::addAction(g4_arg_cast<hkpPhysicsSystem::Self *>(a1), g4_arg_cast<void *>(a2)); }
 };
 
 // hkpWorldDeletionListener (32B-1: sizeof=4, dsize=4, align=4; _ZTV24hkpWorldDeletionListener @ 0x209e848, 24B, 4 slots)

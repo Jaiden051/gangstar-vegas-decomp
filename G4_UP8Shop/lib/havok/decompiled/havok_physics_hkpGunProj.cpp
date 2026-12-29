@@ -47,7 +47,7 @@ int hkpGunProjectile::contactPointCallback(int a1, int a2)
 // Function: hkpGunProjectile::Construct  (binary VA: 0x184de80)
 // Original: hkpGunProjectile::hkpGunProjectile
 // ----------------------------------------------------------------------------
-void hkpGunProjectile::Construct(hkpGunProjectile::Self *self, hkpProjectileGun::Self *a2, hkpRigidBody::Self *a3)
+void hkpGunProjectile::Construct(hkpGunProjectile::Self *self, void *a2, hkpRigidBody::Self *a3)
 {
   reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_184de80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }

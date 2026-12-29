@@ -159,7 +159,7 @@ int hkpWorld::Construct(int a1)
 // Function: hkpWorld::attachActionToEntity  (binary VA: 0x17338a0)
 // Original: hkpWorld::attachActionToEntity
 // ----------------------------------------------------------------------------
-int hkpWorld::attachActionToEntity(hkpWorld::Self *self, hkpAction::Self *a2, hkpEntity::Self *a3)
+int hkpWorld::attachActionToEntity(hkpWorld::Self *self, hkpAction::Self *a2, void *a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17338a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
@@ -168,7 +168,7 @@ int hkpWorld::attachActionToEntity(hkpWorld::Self *self, hkpAction::Self *a2, hk
 // Function: hkpWorld::detachActionFromEntity  (binary VA: 0x1733980)
 // Original: hkpWorld::detachActionFromEntity
 // ----------------------------------------------------------------------------
-int hkpWorld::detachActionFromEntity(hkpWorld::Self *self, hkpSimulationIsland::Self **a2, hkpEntity::Self *a3, int a4, int a5, int a6)
+int hkpWorld::detachActionFromEntity(hkpWorld::Self *self, void *a2, void *a3, int a4, int a5, int a6)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1733980)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
@@ -244,7 +244,7 @@ uint32_t * hkpWorld::removeEntityListener(uint32_t *a1, int a2)
 // Function: hkpWorld::addPhantomListener  (binary VA: 0x1733d90)
 // Original: hkpWorld::addPhantomListener
 // ----------------------------------------------------------------------------
-int hkpWorld::addPhantomListener(hkpWorld::Self *self, hkpPhantomListener::Self *a2)
+int hkpWorld::addPhantomListener(hkpWorld::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1733d90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -253,7 +253,7 @@ int hkpWorld::addPhantomListener(hkpWorld::Self *self, hkpPhantomListener::Self 
 // Function: hkpWorld::removePhantomListener  (binary VA: 0x1733e00)
 // Original: hkpWorld::removePhantomListener
 // ----------------------------------------------------------------------------
-hkpWorld::Self * hkpWorld::removePhantomListener(hkpWorld::Self *self, hkpPhantomListener::Self *a2)
+hkpWorld::Self * hkpWorld::removePhantomListener(hkpWorld::Self *self, void *a2)
 {
   return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1733e00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -469,7 +469,7 @@ long double hkpWorld::getCurrentPsiTime(hkpWorld::Self *self)
 // Function: hkpWorld::setFrameTimeMarker  (binary VA: 0x17347a0)
 // Original: hkpWorld::setFrameTimeMarker
 // ----------------------------------------------------------------------------
-int hkpWorld::setFrameTimeMarker(hkpSimulation::Self **self, float a2)
+int hkpWorld::setFrameTimeMarker(void *self, float a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_17347a0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
 }
@@ -478,18 +478,18 @@ int hkpWorld::setFrameTimeMarker(hkpSimulation::Self **self, float a2)
 // Function: hkpWorld::isSimulationAtMarker  (binary VA: 0x17347e0)
 // Original: hkpWorld::isSimulationAtMarker
 // ----------------------------------------------------------------------------
-int hkpWorld::isSimulationAtMarker(hkpSimulation::Self **self)
+int hkpWorld::isSimulationAtMarker(void *self)
 {
-  return hkpSimulation::isSimulationAtMarker(*(self + 2));
+  return hkpSimulation::isSimulationAtMarker(*((hkpSimulation::Self **)self + 2));
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpWorld::isSimulationAtPsi  (binary VA: 0x1734810)
 // Original: hkpWorld::isSimulationAtPsi
 // ----------------------------------------------------------------------------
-int hkpWorld::isSimulationAtPsi(hkpSimulation::Self **self)
+int hkpWorld::isSimulationAtPsi(void *self)
 {
-  return hkpSimulation::isSimulationAtPsi(*(self + 2));
+  return hkpSimulation::isSimulationAtPsi(*((hkpSimulation::Self **)self + 2));
 }
 
 // ----------------------------------------------------------------------------
@@ -577,7 +577,7 @@ void hkpWorld::checkAccessGetActiveSimulationIslands()
 // Function: hkpWorld::setBroadPhaseBorder  (binary VA: 0x1734f50)
 // Original: hkpWorld::setBroadPhaseBorder
 // ----------------------------------------------------------------------------
-int hkpWorld::setBroadPhaseBorder(hkpWorld::Self *self, hkpBroadPhaseBorder::Self *a2)
+int hkpWorld::setBroadPhaseBorder(hkpWorld::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1734f50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -743,7 +743,7 @@ int hkpWorld::queueOperation(int a1, int a2)
 // Function: hkpWorld::reenableCollisionBetweenEntityPair  (binary VA: 0x17372e0)
 // Original: hkpWorld::reenableCollisionBetweenEntityPair
 // ----------------------------------------------------------------------------
-int hkpWorld::reenableCollisionBetweenEntityPair(hkpWorld::Self *self, hkpEntity::Self *a2, hkpEntity::Self *a3)
+int hkpWorld::reenableCollisionBetweenEntityPair(hkpWorld::Self *self, void *a2, void *a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17372e0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
@@ -752,16 +752,16 @@ int hkpWorld::reenableCollisionBetweenEntityPair(hkpWorld::Self *self, hkpEntity
 // Function: hkpWorld::addEntity  (binary VA: 0x1737400)
 // Original: hkpWorld::addEntity
 // ----------------------------------------------------------------------------
-hkpEntity::Self * hkpWorld::addEntity(hkpWorld::Self *a1, hkpEntity::Self *a2, int a3)
+void * hkpWorld::addEntity(hkpWorld::Self *a1, void *a2, int a3)
 {
-  return (hkpEntity::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1737400)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1737400)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpWorld::removeEntity  (binary VA: 0x1737650)
 // Original: hkpWorld::removeEntity
 // ----------------------------------------------------------------------------
-hkpWorld::Self * hkpWorld::removeEntity(hkpWorld::Self *self, hkpEntity::Self *a2, hkpWorld::Self *a3)
+hkpWorld::Self * hkpWorld::removeEntity(hkpWorld::Self *self, void *a2, hkpWorld::Self *a3)
 {
   return (hkpWorld::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1737650)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
@@ -779,7 +779,7 @@ int hkpWorld::reintegrateAndRecollideEntities(int a1, int a2, int a3, int a4)
 // Function: hkpWorld::removePhantom  (binary VA: 0x1737840)
 // Original: hkpWorld::removePhantom
 // ----------------------------------------------------------------------------
-int hkpWorld::removePhantom(hkpWorld::Self *self, hkpPhantom::Self *a2)
+int hkpWorld::removePhantom(hkpWorld::Self *self, void *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1737840)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -806,7 +806,7 @@ int hkpWorld::updateCollisionFilterOnPhantom(hkpWorld::Self *a1, int a2, int a3)
 // Function: hkpWorld::addEntityBatch  (binary VA: 0x1737f90)
 // Original: hkpWorld::addEntityBatch
 // ----------------------------------------------------------------------------
-int hkpWorld::addEntityBatch(int a1, hkpEntity::Self *a2, int a3, int a4)
+int hkpWorld::addEntityBatch(int a1, void *a2, int a3, int a4)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1737f90)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
@@ -833,16 +833,16 @@ int hkpWorld::updateCollisionFilterOnEntity(hkpWorld::Self *a1, int a2, int a3, 
 // Function: hkpWorld::addPhantom  (binary VA: 0x1739520)
 // Original: hkpWorld::addPhantom
 // ----------------------------------------------------------------------------
-hkpPhantom::Self * hkpWorld::addPhantom(hkpWorld::Self *self, hkpPhantom::Self *a2)
+void * hkpWorld::addPhantom(hkpWorld::Self *self, void *a2)
 {
-  return (hkpPhantom::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1739520)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1739520)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: hkpWorld::addPhantomBatch  (binary VA: 0x17396b0)
 // Original: hkpWorld::addPhantomBatch
 // ----------------------------------------------------------------------------
-int hkpWorld::addPhantomBatch(hkpWorld::Self *self, hkpPhantom::Self *const *a2, int a3)
+int hkpWorld::addPhantomBatch(hkpWorld::Self *self, const void *a2, int a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_17396b0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
@@ -851,7 +851,7 @@ int hkpWorld::addPhantomBatch(hkpWorld::Self *self, hkpPhantom::Self *const *a2,
 // Function: hkpWorld::removePhantomBatch  (binary VA: 0x1739ca0)
 // Original: hkpWorld::removePhantomBatch
 // ----------------------------------------------------------------------------
-int hkpWorld::removePhantomBatch(hkpWorld::Self *self, hkpPhantom::Self *const *a2, int a3)
+int hkpWorld::removePhantomBatch(hkpWorld::Self *self, const void *a2, int a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1739ca0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
@@ -905,7 +905,7 @@ int hkpWorld::addConstraint(hkpWorld::Self *self, hkpConstraintInstance::Self *a
 // Function: hkpWorld::createAndAddConstraintInstance  (binary VA: 0x173b7a0)
 // Original: hkpWorld::createAndAddConstraintInstance
 // ----------------------------------------------------------------------------
-hkpConstraintInstance::Self * hkpWorld::createAndAddConstraintInstance(hkpWorld::Self *self, hkpRigidBody::Self *a2, hkpRigidBody::Self *a3, hkpConstraintData::Self *a4)
+hkpConstraintInstance::Self * hkpWorld::createAndAddConstraintInstance(hkpWorld::Self *self, void *a2, void *a3, hkpConstraintData::Self *a4)
 {
   return (hkpConstraintInstance::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_173b7a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
 }
@@ -986,7 +986,7 @@ int hkpWorld::queueCallback(int a1, int a2, int a3)
 // Function: hkpWorld::findInitialContactPoints  (binary VA: 0x173c550)
 // Original: hkpWorld::findInitialContactPoints
 // ----------------------------------------------------------------------------
-int hkpWorld::findInitialContactPoints(hkpWorld::Self *self, hkpEntity::Self **a2, int a3)
+int hkpWorld::findInitialContactPoints(hkpWorld::Self *self, void *a2, int a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_173c550)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
