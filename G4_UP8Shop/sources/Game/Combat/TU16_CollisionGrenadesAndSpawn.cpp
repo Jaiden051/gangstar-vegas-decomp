@@ -7,6 +7,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Spawn/SpawnManagers.h"
+#include "Game/Vehicle/GroundAndWaterVehicles.h"
 #include "Game/Weapon/Inventory.h"
 
 #include <new>
@@ -18077,8 +18078,9 @@ int sub_8F8BE0(int a1, int a2)
 // Function: sub_8F8E90  (binary VA: 0x8f8e90)
 // Original: sub_8F8E90
 // ----------------------------------------------------------------------------
-int sub_8F8E90(int a1, int a2)
+void g4_Car_InitOwnFields(uint32_t *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
@@ -18092,14 +18094,8 @@ int sub_8F8E90(int a1, int a2)
   uint16_t *v12;
   uint16_t *v13;
   unsigned int v14;
-  int result;
   uint16_t *v16;
 
-  sub_8964D0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2065828);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2065B78);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2065B88);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2065B94);
   *(uint32_t *)(a1 + 2536) = 0;
   *(uint32_t *)(a1 + 2540) = ((uint32_t)(uintptr_t)&off_208D8A8);
   *(uint32_t *)(a1 + 2544) = -1;
@@ -18327,14 +18323,18 @@ LABEL_11:
   v14 -= 2;
   ++v13;
 LABEL_17:
-  result = 0;
   memset(v13, 0, 4 * (v14 >> 2));
   v16 = &v13[2 * (v14 >> 2)];
   if ( (v14 & 2) != 0 )
     *v16++ = 0;
   if ( (v14 & 1) != 0 )
     *(uint8_t *)v16 = 0;
-  return result;
+}
+
+int sub_8F8E90(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Car(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41908,7 +41908,7 @@ void sub_930530(int a1)
 // ----------------------------------------------------------------------------
 void sub_930A40(int a1, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_930a40)((uint32_t)a1, (uint32_t)a2);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Hovercraft(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -42051,7 +42051,7 @@ int sub_931610(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_931B30(uint32_t *a1, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_931b30)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  new (a1) Boat(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -43345,62 +43345,7 @@ int sub_935C70(int a1)
 // ----------------------------------------------------------------------------
 void sub_935C80(char *a1)
 {
-  vox::EmitterHandle::Self *v1;
-  vox::EmitterHandle::Self *v2;
-  void **v3;
-  void **v4;
-  vox::EmitterHandle::Self *v5;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20654A8);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_20657F8);
-  *((uint32_t *)a1 + 116) = (uint32_t)(uintptr_t)(&off_2065814);
-  *((uint32_t *)a1 + 115) = (uint32_t)(uintptr_t)(&off_2065808);
-  sub_5F7820((uint32_t *)a1 + 1236, 0);
-  v1 = *((vox::EmitterHandle::Self **)a1 + 1231);
-  v2 = *((vox::EmitterHandle::Self **)a1 + 1230);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 = (vox::EmitterHandle::Self *)((char *)v2 + 4);
-      sub_5F7820(v5, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *((vox::EmitterHandle::Self **)a1 + 1230);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 4912);
-  *((uint32_t *)a1 + 1199) = (uint32_t)(uintptr_t)(&off_204A200);
-  if ( *((uint32_t *)a1 + 1211) != 0 )
-    opDelete(*((void **)a1 + 1211));
-  v3 = *((void ***)a1 + 683);
-  v4 = *((void ***)a1 + 682);
-  *((uint32_t *)a1 + 1191) = (uint32_t)(uintptr_t)(&off_2055870);
-  *((uint32_t *)a1 + 1174) = (uint32_t)(uintptr_t)(&off_2055870);
-  *((uint32_t *)a1 + 678) = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( v3 != v4 )
-  {
-    do
-    {
-      *v4 = &off_204A200;
-      if ( v4[12] != nullptr )
-        opDelete(v4[12]);
-      v4 += 29;
-    }
-    while ( v3 != v4 );
-    v4 = *((void ***)a1 + 682);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  g4_std::string::Destroy(a1 + 2724);
-  g4_std::string::Destroy(a1 + 2720);
-  sub_86AAD0((uint32_t *)a1 + 661);
-  sub_86AAD0((uint32_t *)a1 + 645);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 2548));
-  sub_4EE520((uint32_t *)a1 + 634);
-  sub_89F110((int)(uintptr_t)(a1));
+  reinterpret_cast<Boat *>(a1)->Boat::~Boat();
   opDelete(a1);
 }
 
@@ -43417,7 +43362,7 @@ int sub_935E20(int a1)
 // Function: sub_935E30  (binary VA: 0x935e30)
 // Original: sub_935E30
 // ----------------------------------------------------------------------------
-int sub_935E30(uint32_t *a1)
+void g4_Car_DestroyOwnFields(uint32_t *a1)
 {
   vox::EmitterHandle::Self *v1;
   vox::EmitterHandle::Self *v2;
@@ -43435,13 +43380,9 @@ int sub_935E30(uint32_t *a1)
   vox::EmitterHandle::Self *v15;
   vox::EmitterHandle::Self *v16;
 
-  *a1 = ((uint32_t)(uintptr_t)&off_2065828);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2065B78);
   v1 = (vox::EmitterHandle::Self *)a1[1695];
   v2 = (vox::EmitterHandle::Self *)a1[1694];
-  a1[116] = (uint32_t)(uintptr_t)(&off_2065B94);
   v3 = a1[631];
-  a1[115] = (uint32_t)(uintptr_t)(&off_2065B88);
   a1[632] = v3;
   if ( v1 != v2 )
   {
@@ -43520,7 +43461,12 @@ int sub_935E30(uint32_t *a1)
   g4_std::string::Destroy(v9 + 2584);
   g4_std::string::Destroy(v9 + 2580);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v9 + 2540));
-  return sub_89F110(v9);
+}
+
+int sub_935E30(uint32_t *a1)
+{
+  reinterpret_cast<Car *>(a1)->Car::~Car();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43538,7 +43484,7 @@ int sub_936050(int a1)
 // ----------------------------------------------------------------------------
 void sub_936060(uint32_t *a1)
 {
-  sub_935E30(a1);
+  reinterpret_cast<Car *>(a1)->Car::~Car();
   opDelete(a1);
 }
 
@@ -43683,8 +43629,9 @@ int sub_936360(int a1)
 // Function: sub_936370  (binary VA: 0x936370)
 // Original: sub_936370
 // ----------------------------------------------------------------------------
-int sub_936370(int a1)
+void g4_Hovercraft_DestroyOwnFields(uint32_t *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   vox::EmitterHandle::Self *v1;
   vox::EmitterHandle::Self *v2;
   vox::EmitterHandle::Self *v3;
@@ -43694,10 +43641,6 @@ int sub_936370(int a1)
 
   v1 = *(vox::EmitterHandle::Self **)(a1 + 6976);
   v2 = *(vox::EmitterHandle::Self **)(a1 + 6972);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2065F48);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2066298);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_20662A8);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_20662B4);
   if ( v1 != v2 )
   {
     do
@@ -43732,7 +43675,12 @@ int sub_936370(int a1)
   sub_86AAD0((uint32_t *)(a1 + 6836));
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 6804));
   sub_4EE520((uint32_t *)(a1 + 6792));
-  return sub_935E30((uint32_t *)a1);
+}
+
+int sub_936370(int a1)
+{
+  reinterpret_cast<Hovercraft *>(static_cast<uintptr_t>(a1))->Hovercraft::~Hovercraft();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43748,18 +43696,15 @@ int sub_936490(int a1)
 // Function: sub_9364A0  (binary VA: 0x9364a0)
 // Original: sub_9364A0
 // ----------------------------------------------------------------------------
-int sub_9364A0(int a1)
+void g4_Boat_DestroyOwnFields(uint32_t *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   vox::EmitterHandle::Self *v1;
   vox::EmitterHandle::Self *v2;
   void **v3;
   void **v4;
   vox::EmitterHandle::Self *v6;
 
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20654A8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_20657F8);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2065814);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2065808);
   sub_5F7820((uint32_t *)(a1 + 4944), 0);
   v1 = *(vox::EmitterHandle::Self **)(a1 + 4924);
   v2 = *(vox::EmitterHandle::Self **)(a1 + 4920);
@@ -43805,7 +43750,12 @@ int sub_9364A0(int a1)
   sub_86AAD0((uint32_t *)(a1 + 2580));
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 2548));
   sub_4EE520((uint32_t *)(a1 + 2536));
-  return sub_89F110(a1);
+}
+
+int sub_9364A0(int a1)
+{
+  reinterpret_cast<Boat *>(static_cast<uintptr_t>(a1))->Boat::~Boat();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43823,54 +43773,7 @@ int sub_936AC0(int a1)
 // ----------------------------------------------------------------------------
 void sub_936AD0(char *a1)
 {
-  vox::EmitterHandle::Self *v1;
-  vox::EmitterHandle::Self *v2;
-  vox::EmitterHandle::Self *v3;
-  vox::EmitterHandle::Self *v4;
-  vox::EmitterHandle::Self *v5;
-  vox::EmitterHandle::Self *v6;
-
-  v1 = *((vox::EmitterHandle::Self **)a1 + 1744);
-  v2 = *((vox::EmitterHandle::Self **)a1 + 1743);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2065F48);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2066298);
-  *((uint32_t *)a1 + 115) = (uint32_t)(uintptr_t)(&off_20662A8);
-  *((uint32_t *)a1 + 116) = (uint32_t)(uintptr_t)(&off_20662B4);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 = (vox::EmitterHandle::Self *)((char *)v2 + 4);
-      sub_5F7820(v5, 0);
-    }
-    while ( v1 != v2 );
-    v2 = *((vox::EmitterHandle::Self **)a1 + 1743);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  sub_5F7820((uint32_t *)a1 + 1735, 0);
-  v3 = *((vox::EmitterHandle::Self **)a1 + 1730);
-  v4 = *((vox::EmitterHandle::Self **)a1 + 1729);
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = v4;
-      v4 = (vox::EmitterHandle::Self *)((char *)v4 + 4);
-      sub_5F7820(v6, 0);
-    }
-    while ( v3 != v4 );
-    v4 = *((vox::EmitterHandle::Self **)a1 + 1729);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  if ( *((uint32_t *)a1 + 1725) != 0 )
-    opDelete(*((void **)a1 + 1725));
-  sub_86AAD0((uint32_t *)a1 + 1709);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 6804));
-  sub_4EE520((uint32_t *)a1 + 1698);
-  sub_935E30(a1);
+  reinterpret_cast<Hovercraft *>(a1)->Hovercraft::~Hovercraft();
   opDelete(a1);
 }
 

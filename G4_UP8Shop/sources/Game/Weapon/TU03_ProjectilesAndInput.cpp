@@ -11,6 +11,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Vehicle/GroundAndWaterVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
 #include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/ProjectileManager.h"
@@ -34557,7 +34558,7 @@ int sub_5EFC60(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x1A88u, 1);
-  sub_8F8E90(v4, "Car");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Car("Car");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -34965,7 +34966,7 @@ int sub_5F0500(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x1B80u, 1);
-  sub_930A40(v4, "Hovercraft");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Hovercraft("Hovercraft");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -35033,7 +35034,7 @@ int sub_5F0670(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x1368u, 1);
-  sub_931B30(v4, "Boat");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Boat("Boat");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
