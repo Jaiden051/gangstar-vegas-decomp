@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
+#include "Game/AI/TemplateData.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/EventSystem.h"
@@ -21903,79 +21904,8 @@ LABEL_16:
 // ----------------------------------------------------------------------------
 int sub_A3DE10(int a1)
 {
-  const char *v1;
-  size_t v2;
-  unsigned int v3;
-  const char *i;
-  int v5;
-  typedef unsigned int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef const char *_g4_t_s[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v8)) > _g4_s1 ? (27u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_s)) > _g4_s2 ? (28u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 27u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 28u);
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(s), "TemplateData", (int)(uintptr_t)(&v8));
-  GLFUtils::ToLowerCase(s, 0, -1);
-  v1 = s[0];
-  v2 = strlen(s[0]);
-  v3 = 0;
-  for ( i = &v1[v2]; v1 != i; v3 ^= (v3 << 6) + ((unsigned int)(v3) >> 2) - 1640531527 + v5 )
-    v5 = *v1++;
-  v7 = v3;
-  g4_std::string::Destroy(s);
-  *(uint32_t *)(a1 + 8) = v7;
-  *(uint8_t *)(a1 + 4) = sub_AB7A40();
-  *(uint32_t *)(a1 + 12) = -1;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_204A6A0);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 21) = 0;
-  *(uint32_t *)(a1 + 132) = a1 + 124;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 136) = a1 + 124;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 156) = a1 + 148;
-  *(uint32_t *)(a1 + 160) = a1 + 148;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint8_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067AE8);
-  return (int)(uintptr_t)(sub_B7CCD0(a1 + 176));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TemplateDataFromXML();
+  return a1 + 176;
 }
 
 // ----------------------------------------------------------------------------
@@ -21993,78 +21923,7 @@ int sub_A3E010(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_A3E3D0(int a1)
 {
-  const char *v1;
-  size_t v2;
-  unsigned int v3;
-  const char *i;
-  int v5;
-  typedef unsigned int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef const char *_g4_t_s[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v8)) > _g4_s1 ? (27u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_s)) > _g4_s2 ? (28u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 27u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 28u);
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(s), "TemplateData", (int)(uintptr_t)(&v8));
-  GLFUtils::ToLowerCase(s, 0, -1);
-  v1 = s[0];
-  v2 = strlen(s[0]);
-  v3 = 0;
-  for ( i = &v1[v2]; v1 != i; v3 ^= (v3 << 6) + ((unsigned int)(v3) >> 2) - 1640531527 + v5 )
-    v5 = *v1++;
-  v7 = v3;
-  g4_std::string::Destroy(s);
-  *(uint32_t *)(a1 + 8) = v7;
-  *(uint8_t *)(a1 + 4) = sub_AB7A40();
-  *(uint32_t *)(a1 + 12) = -1;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067B68);
-  *(uint8_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 21) = 0;
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_204A6A0);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = -1;
-  *(uint32_t *)(a1 + 40) = -1;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 132) = a1 + 124;
-  *(uint32_t *)(a1 + 136) = a1 + 124;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint8_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 156) = a1 + 148;
-  *(uint32_t *)(a1 + 160) = a1 + 148;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TemplateData();
   return a1 + 148;
 }
 
@@ -45981,9 +45840,7 @@ LABEL_5:
 LABEL_13:
         v17 = v7;
         v8 = (uint32_t *)sub_4EBBF0(0xB4u, 1);
-        sub_A3E3D0((int)(uintptr_t)(v8));
-        *v8 = (uint32_t)(uintptr_t)(&off_2067AE8);
-        sub_B7CCD0(v8 + 44);
+        new (v8) TemplateDataFromXML();
         v8[44] = v24;
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), v17, (int)(uintptr_t)(&v21) + 1);
         if ( byte_20D5060 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5060) != 0 )
@@ -56881,15 +56738,7 @@ glf::debugger::Tweakable::Self * sub_A8D890(int a1)
 // ============================================================================
 void ( **sub_A8D8E0(int a1))()
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067B68);
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_204A6A0);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    a1 + 144,
-    *(uint32_t **)(a1 + 152));
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    a1 + 120,
-    *(uint32_t **)(a1 + 128));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<TemplateData *>(static_cast<uintptr_t>(a1))->TemplateData::~TemplateData();
   return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
 }
 
@@ -56901,15 +56750,7 @@ void ( **sub_A8D8E0(int a1))()
 // ============================================================================
 void ( **sub_A8D950(int a1))()
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067B68);
-  *(uint32_t *)(a1 + 116) = (uint32_t)(uintptr_t)(&off_204A6A0);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    a1 + 144,
-    *(uint32_t **)(a1 + 152));
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    a1 + 120,
-    *(uint32_t **)(a1 + 128));
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<TemplateDataFromXML *>(static_cast<uintptr_t>(a1))->TemplateDataFromXML::~TemplateDataFromXML();
   return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -56918,15 +56759,7 @@ void ( **sub_A8D950(int a1))()
 // ----------------------------------------------------------------------------
 void sub_A8D9C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2067B68);
-  a1[29] = (uint32_t)(uintptr_t)(&off_204A6A0);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    (int)(uintptr_t)(a1 + 36),
-    (uint32_t *)a1[38]);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    (int)(uintptr_t)(a1 + 30),
-    (uint32_t *)a1[32]);
-  *a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<TemplateData *>(a1)->TemplateData::~TemplateData();
   opDelete(a1);
 }
 
@@ -56936,15 +56769,7 @@ void sub_A8D9C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A8DA40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2067B68);
-  a1[29] = (uint32_t)(uintptr_t)(&off_204A6A0);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    (int)(uintptr_t)(a1 + 36),
-    (uint32_t *)a1[38]);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    (int)(uintptr_t)(a1 + 30),
-    (uint32_t *)a1[32]);
-  *a1 = ((uint32_t)(uintptr_t)&off_204A768);
+  reinterpret_cast<TemplateDataFromXML *>(a1)->TemplateDataFromXML::~TemplateDataFromXML();
   opDelete(a1);
 }
 

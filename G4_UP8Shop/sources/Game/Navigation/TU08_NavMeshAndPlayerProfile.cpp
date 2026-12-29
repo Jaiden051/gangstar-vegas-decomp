@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Navigation/NavMeshManager.h"
+#include "Game/Navigation/NavMeshAndPathFinding.h"
 #include "Game/Persistence/Persistence.h"
 #include "Game/Persistence/Preferences.h"
 #include "Game/Persistence/SaveGame.h"
@@ -130,7 +131,7 @@ int sub_6D3C20()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D3D20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20587A8);
+  reinterpret_cast<NavMeshPathFindingNode *>(a1)->NavMeshPathFindingNode::~NavMeshPathFindingNode();
   return a1;
 }
 
@@ -229,7 +230,7 @@ int sub_6D3E30(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D3E40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20587A8);
+  reinterpret_cast<PathFindingNode *>(a1)->PathFindingNode::~PathFindingNode();
   return a1;
 }
 
@@ -1190,7 +1191,7 @@ void sub_6D4AB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D4AE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20587A8);
+  reinterpret_cast<PathFindingNode *>(a1)->PathFindingNode::~PathFindingNode();
   opDelete(a1);
 }
 
@@ -1200,7 +1201,7 @@ void sub_6D4AE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D4B10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20587A8);
+  reinterpret_cast<NavMeshPathFindingNode *>(a1)->NavMeshPathFindingNode::~NavMeshPathFindingNode();
   opDelete(a1);
 }
 
@@ -1213,10 +1214,7 @@ void sub_6D4B10(uint32_t *a1)
 // ============================================================================
 int (**sub_6D4B40(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058808);
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20587A8);
+  reinterpret_cast<WaypointPathFindingEdge *>(static_cast<uintptr_t>(a1))->WaypointPathFindingEdge::~WaypointPathFindingEdge();
   return (int (**)(int))(uintptr_t)(&off_20587A8);
 }
 
@@ -1259,33 +1257,7 @@ int (**sub_6D4BF0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_6D4C70(int a1)
 {
-  void (***v1)(uint32_t);
-  void (***v2)(uint32_t);
-  void *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586D8);
-  v1 = *(void (****)(uint32_t))(a1 + 20);
-  if ( v1 != nullptr )
-  {
-    if ( v1 != &v1[16 * (uint32_t)(uintptr_t)(*(v1 - 1))] )
-    {
-      v2 = &v1[16 * (uint32_t)(uintptr_t)(*(v1 - 1))];
-      do
-      {
-        v2 -= 16;
-        (**v2)((uint32_t)(uintptr_t)(v2));
-        v1 = *(void (****)(uint32_t))(a1 + 20);
-      }
-      while ( v1 != v2 );
-    }
-    opDeleteArray(v1 - 1);
-  }
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDeleteArray(*(void **)(a1 + 16));
-  v3 = *(void **)(a1 + 4);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v3);
-  if ( v3 != nullptr )
-    opDelete(v3);
+  reinterpret_cast<NavMesh *>(static_cast<uintptr_t>(a1))->NavMesh::~NavMesh();
 }
 
 // ----------------------------------------------------------------------------
@@ -2175,10 +2147,7 @@ void sub_6D6020(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D6070(void **a1)
 {
-  *a1 = &off_2058808;
-  if ( a1[4] != nullptr )
-    opDelete(a1[4]);
-  *a1 = &off_20587A8;
+  reinterpret_cast<WaypointPathFindingEdge *>(a1)->WaypointPathFindingEdge::~WaypointPathFindingEdge();
   opDelete(a1);
 }
 
@@ -3471,33 +3440,7 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 void sub_6D90F0(void *a1)
 {
-  void (***v1)(uint32_t);
-  void (***v2)(uint32_t);
-  void *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586D8);
-  v1 = *((void (****)(uint32_t))a1 + 5);
-  if ( v1 != nullptr )
-  {
-    if ( v1 != &v1[16 * (uint32_t)(uintptr_t)(*(v1 - 1))] )
-    {
-      v2 = &v1[16 * (uint32_t)(uintptr_t)(*(v1 - 1))];
-      do
-      {
-        v2 -= 16;
-        (**v2)((uint32_t)(uintptr_t)(v2));
-        v1 = *((void (****)(uint32_t))a1 + 5);
-      }
-      while ( v1 != v2 );
-    }
-    opDeleteArray(v1 - 1);
-  }
-  if ( *((uint32_t *)a1 + 4) != 0 )
-    opDeleteArray(*((void **)a1 + 4));
-  v3 = *((void **)a1 + 1);
-  *((uint32_t *)a1 + 2) = (uint32_t)(uintptr_t)(v3);
-  if ( v3 != nullptr )
-    opDelete(v3);
+  reinterpret_cast<NavMesh *>(a1)->NavMesh::~NavMesh();
   opDelete(a1);
 }
 
@@ -5750,12 +5693,7 @@ int sub_6DE720(float *a1, char *a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_6DEDD0(int a1)
 {
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586D8);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint16_t *)(a1 + 24) = 0;
-  *(uint16_t *)(a1 + 26) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) NavMesh();
   return a1;
 }
 
@@ -5765,12 +5703,7 @@ int sub_6DEDD0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6DEE10(int a1)
 {
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20586D8);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint16_t *)(a1 + 24) = 0;
-  *(uint16_t *)(a1 + 26) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) NavMesh();
   return a1;
 }
 
@@ -6162,44 +6095,7 @@ int sub_6DFF10(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6DFF60(int a1)
 {
-  *(uint32_t *)(a1 + 40) = a1 + 32;
-  *(uint32_t *)(a1 + 44) = a1 + 32;
-  *(uint32_t *)(a1 + 64) = a1 + 56;
-  *(uint32_t *)(a1 + 68) = a1 + 56;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058708);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 76) = ((uint32_t)(uintptr_t)&off_2058720);
-  *(uint32_t *)(a1 + 104) = -1;
-  *(uint8_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) NavMeshPathFinding();
   return a1;
 }
 
@@ -6668,27 +6564,7 @@ unsigned int sub_6E0AE0(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_6E0B30(int a1)
 {
-  *(uint32_t *)(a1 + 12) = -1082130432;
-  *(uint32_t *)(a1 + 8) = -1082130432;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058748);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint16_t *)(a1 + 34) &= 0x8000u;
-  *(uint8_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint16_t *)(a1 + 16) = -1;
-  *(uint16_t *)(a1 + 18) = -1;
-  *(uint16_t *)(a1 + 20) = -1;
-  *(uint16_t *)(a1 + 22) = -1;
-  *(uint16_t *)(a1 + 24) = -1;
-  *(uint16_t *)(a1 + 26) = -1;
-  *(uint16_t *)(a1 + 28) = -1;
-  *(uint16_t *)(a1 + 30) = -1;
-  *(uint16_t *)(a1 + 32) = -1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) NavMeshPathFindingNode();
   return a1;
 }
 
@@ -7606,27 +7482,7 @@ void nullsub_187()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6E2EE0(uint32_t *a1)
 {
-  a1[1] = 0;
-  a1[10] = (uint32_t)(uintptr_t)(a1 + 8);
-  a1[11] = (uint32_t)(uintptr_t)(a1 + 8);
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[16] = (uint32_t)(uintptr_t)(a1 + 14);
-  a1[17] = (uint32_t)(uintptr_t)(a1 + 14);
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[12] = 0;
-  a1[14] = 0;
-  a1[15] = 0;
-  a1[18] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_20587E0);
-  a1[19] = 0;
-  a1[20] = 0;
-  a1[21] = 0;
-  a1[22] = 0;
+  new (a1) WaypointPathFinding();
   return a1;
 }
 
@@ -7913,20 +7769,7 @@ int sub_6E2FA0(int a1, float a2, float *a3)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6E35F0(uint32_t *a1)
 {
-  a1[3] = -1082130432;
-  a1[2] = -1082130432;
-  *a1 = (uint32_t)(uintptr_t)(&off_2058808);
-  a1[1] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
+  new (a1) WaypointPathFindingEdge();
   return a1;
 }
 
@@ -7936,58 +7779,13 @@ uint32_t * sub_6E35F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6E3660(int a1, float *a2, float *a3, int a4, char a5, char a6)
 {
-  int result;
-  float v7; // xmm0_4
-  float v8; // xmm1_4
-  int v9;
-  int v10;
-
-  result = a1;
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(a3);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = -1082130432;
-  *(uint32_t *)(a1 + 8) = -1082130432;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058808);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = a4;
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(a2);
-  v7 = a3[1] - a2[1];
-  v8 = a3[2] - a2[2];
-  *(float *)(a1 + 44) = fsqrt(
-                          (float)((float)(v7 * v7) + (float)((float)(*a3 - *a2) * (float)(*a3 - *a2)))
-                        + (float)(v8 * v8));
-  *(float *)(a1 + 48) = fsqrt(
-                          (float)((float)(a3[1] - a2[1]) * (float)(a3[1] - a2[1]))
-                        + (float)((float)(*a3 - *a2) * (float)(*a3 - *a2)));
-  *(float *)(a1 + 52) = (float)(((*(uint16_t *)(a4 + 2) >> 2) & 0xFFF) * ((*(uint8_t *)a4 >> 4) + (*(uint8_t *)a4 & 0xF) - 1))
-                      * 0.5;
-  if ( a6 != 0 )
-  {
-    *(uint32_t *)(a1 + 36) = 32;
-    v9 = 33;
-    if ( *(uint16_t *)(a4 + 6) == 0 )
-    {
-      *(uint32_t *)(a1 + 36) = 40;
-      LOBYTE(v9) = 41;
-    }
-    if ( a5 != 0 && *(char *)(a4 + 3) < 0 )
-      *(uint32_t *)(a1 + 36) = v9;
-  }
-  else
-  {
-    v10 = 1;
-    if ( *(uint16_t *)(a4 + 4) == 0 )
-    {
-      *(uint32_t *)(a1 + 36) = 8;
-      LOBYTE(v10) = 9;
-    }
-    if ( a5 != 0 && (*(uint8_t *)(a4 + 3) & 0x40) != 0 )
-      *(uint32_t *)(a1 + 36) = v10;
-  }
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) WaypointPathFindingEdge(
+      reinterpret_cast<G4Vec3f *>(a2),
+      reinterpret_cast<G4Vec3f *>(a3),
+      reinterpret_cast<void *>(static_cast<uintptr_t>(a4)),
+      a5 != 0,
+      a6 != 0);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -16428,29 +16226,8 @@ int sub_6F98F0(int a1, int a2)
       v57 = v3 + 14;
       do
       {
-        v6 = v4 - (char *)(v3 + 1);
-        *((uint32_t *)v4 + 1) = 0;
-        *(uint32_t *)((char *)v66 + v6 + 4) = -1082130432;
-        *(uint32_t *)((char *)v66 + v6) = -1082130432;
-        *((uint16_t *)v4 + 17) &= 0x8000u;
-        *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_2058748);
+        new (v4) NavMeshPathFindingNode();
         --v69;
-        v4[36] = 0;
-        *(uint32_t *)((char *)v5 + v6) = 0;
-        *(uint32_t *)((char *)v5 + v6 + 4) = 0;
-        *(uint32_t *)((char *)v5 + v6 + 8) = 0;
-        *(uint32_t *)((char *)v57 + v6) = 0;
-        *(uint32_t *)((char *)v57 + v6 + 4) = 0;
-        *(uint32_t *)((char *)v57 + v6 + 8) = 0;
-        *((uint16_t *)v4 + 8) = -1;
-        *((uint16_t *)v4 + 9) = -1;
-        *((uint16_t *)v4 + 10) = -1;
-        *((uint16_t *)v4 + 11) = -1;
-        *((uint16_t *)v4 + 12) = -1;
-        *((uint16_t *)v4 + 13) = -1;
-        *((uint16_t *)v4 + 14) = -1;
-        *((uint16_t *)v4 + 15) = -1;
-        *((uint16_t *)v4 + 16) = -1;
         v4 += 64;
       }
       while ( v69 != -2 );
@@ -17460,7 +17237,8 @@ int sub_6FCD50(int *a1)
 // ----------------------------------------------------------------------------
 int sub_6FCF10(int a1)
 {
-  return ((sub_6FCF20(a1 - 76)), (int)0);
+  reinterpret_cast<NavMeshPathFinding *>(static_cast<uintptr_t>(a1 - 76))->NavMeshPathFinding::~NavMeshPathFinding();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -17469,75 +17247,7 @@ int sub_6FCF10(int a1)
 // ----------------------------------------------------------------------------
 void sub_6FCF20(int a1)
 {
-  void *v1;
-  void *v2;
-  uint32_t **v3;
-  uint32_t **v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  void *v9;
-
-  v1 = *(void **)(a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058708);
-  *(uint32_t *)(a1 + 76) = ((uint32_t)(uintptr_t)&off_2058720);
-  if ( v1 != nullptr )
-  {
-    sub_70DAB0(v1);
-    opDelete(v1);
-  }
-  v2 = *(void **)(a1 + 148);
-  *(uint32_t *)(a1 + 4) = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = *(uint32_t ***)(a1 + 84);
-  *(uint32_t *)(a1 + 76) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v4 = *(uint32_t ***)(a1 + 80);
-  if ( v4 != v3 )
-  {
-    do
-    {
-      v5 = *v4++;
-      *v5 = 0;
-    }
-    while ( v3 != v4 );
-    v4 = *(uint32_t ***)(a1 + 80);
-  }
-  *(uint32_t *)(a1 + 84) = (uint32_t)(uintptr_t)(v4);
-  v6 = *(uint32_t **)(a1 + 96);
-  v7 = *(uint32_t **)(a1 + 92);
-  if ( v7 != v6 )
-  {
-    do
-    {
-      v8 = (uint32_t *)*v7++;
-      *v8 = 0;
-    }
-    while ( v6 != v7 );
-    v7 = *(uint32_t **)(a1 + 92);
-  }
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(v7);
-  if ( v7 != nullptr )
-    opDelete(v7);
-  if ( *(uint32_t *)(a1 + 80) != 0 )
-    opDelete(*(void **)(a1 + 80));
-  v9 = *(void **)(a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059088);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a1 + 8);
-  if ( v9 != nullptr )
-  {
-    sub_70DAB0(v9);
-    opDelete(v9);
-  }
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    a1 + 52,
-    *(void **)(a1 + 60));
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    a1 + 28,
-    *(void **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
+  reinterpret_cast<NavMeshPathFinding *>(static_cast<uintptr_t>(a1))->NavMeshPathFinding::~NavMeshPathFinding();
 }
 
 // ----------------------------------------------------------------------------
@@ -17546,7 +17256,10 @@ void sub_6FCF20(int a1)
 // ----------------------------------------------------------------------------
 int sub_6FD040(int a1)
 {
-  return ((sub_6FD050((void *)(a1 - 76))), (int)0);
+  NavMeshPathFinding *obj = reinterpret_cast<NavMeshPathFinding *>(static_cast<uintptr_t>(a1 - 76));
+  obj->NavMeshPathFinding::~NavMeshPathFinding();
+  opDelete(obj);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -17555,75 +17268,7 @@ int sub_6FD040(int a1)
 // ----------------------------------------------------------------------------
 void sub_6FD050(void *a1)
 {
-  void *v1;
-  void *v2;
-  uint32_t **v3;
-  uint32_t **v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  void *v9;
-
-  v1 = *((void **)a1 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058708);
-  *((uint32_t *)a1 + 19) = ((uint32_t)(uintptr_t)&off_2058720);
-  if ( v1 != nullptr )
-  {
-    sub_70DAB0(v1);
-    opDelete(v1);
-  }
-  v2 = *((void **)a1 + 37);
-  *((uint32_t *)a1 + 1) = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = *((uint32_t ***)a1 + 21);
-  *((uint32_t *)a1 + 19) = (uint32_t)(uintptr_t)(&off_2054CA8);
-  v4 = *((uint32_t ***)a1 + 20);
-  if ( v4 != v3 )
-  {
-    do
-    {
-      v5 = *v4++;
-      *v5 = 0;
-    }
-    while ( v3 != v4 );
-    v4 = *((uint32_t ***)a1 + 20);
-  }
-  *((uint32_t *)a1 + 21) = (uint32_t)(uintptr_t)(v4);
-  v6 = *((uint32_t **)a1 + 24);
-  v7 = *((uint32_t **)a1 + 23);
-  if ( v7 != v6 )
-  {
-    do
-    {
-      v8 = (uint32_t *)*v7++;
-      *v8 = 0;
-    }
-    while ( v6 != v7 );
-    v7 = *((uint32_t **)a1 + 23);
-  }
-  *((uint32_t *)a1 + 24) = (uint32_t)(uintptr_t)(v7);
-  if ( v7 != nullptr )
-    opDelete(v7);
-  if ( *((uint32_t *)a1 + 20) != 0 )
-    opDelete(*((void **)a1 + 20));
-  v9 = *((void **)a1 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059088);
-  *((uint32_t *)a1 + 3) = *((uint32_t *)a1 + 2);
-  if ( v9 != nullptr )
-  {
-    sub_70DAB0(v9);
-    opDelete(v9);
-  }
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    (int)(uintptr_t)(a1) + 52,
-    *((void **)a1 + 15));
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    (int)(uintptr_t)(a1) + 28,
-    *((void **)a1 + 9));
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    opDelete(*((void **)a1 + 2));
+  reinterpret_cast<NavMeshPathFinding *>(a1)->NavMeshPathFinding::~NavMeshPathFinding();
   opDelete(a1);
 }
 
@@ -18252,51 +17897,9 @@ LABEL_12:
       g4_std::string::construct_copy(&v47, a2);
       g4_std::string::append((int)(uintptr_t)(&v47), ".bin", 4u);
       v45 = (g4_cxa_guard_t *)sub_4EBBF0(0x1Cu, 1);
-      v45[1] = 0;
-      *v45 = (g4_cxa_guard_t)&off_20586D8;
-      v45[2] = 0;
-      v45[3] = 0;
-      *((uint16_t *)v45 + 12) = 0;
-      *((uint16_t *)v45 + 13) = 0;
+      new (v45) NavMesh();
       v18 = sub_4EBBF0(0xA0u, 1);
-      *(uint32_t *)(v18 + 4) = 0;
-      *(uint32_t *)(v18 + 8) = 0;
-      *(uint32_t *)(v18 + 12) = 0;
-      *(uint32_t *)(v18 + 16) = 0;
-      *(uint32_t *)(v18 + 20) = 0;
-      *(uint32_t *)(v18 + 24) = 0;
-      *(uint32_t *)(v18 + 32) = 0;
-      *(uint32_t *)(v18 + 36) = 0;
-      *(uint32_t *)(v18 + 48) = 0;
-      *(uint32_t *)(v18 + 40) = v18 + 32;
-      *(uint32_t *)(v18 + 44) = v18 + 32;
-      *(uint32_t *)(v18 + 64) = v18 + 56;
-      *(uint32_t *)(v18 + 68) = v18 + 56;
-      *(uint32_t *)v18 = (uint32_t)(uintptr_t)(&off_2058708);
-      *(uint32_t *)(v18 + 56) = 0;
-      *(uint32_t *)(v18 + 76) = ((uint32_t)(uintptr_t)&off_2058720);
-      *(uint32_t *)(v18 + 60) = 0;
-      *(uint32_t *)(v18 + 72) = 0;
-      *(uint32_t *)(v18 + 80) = 0;
-      *(uint32_t *)(v18 + 84) = 0;
-      *(uint32_t *)(v18 + 88) = 0;
-      *(uint32_t *)(v18 + 92) = 0;
-      *(uint32_t *)(v18 + 96) = 0;
-      *(uint32_t *)(v18 + 100) = 0;
-      *(uint32_t *)(v18 + 104) = -1;
-      *(uint8_t *)(v18 + 108) = 0;
-      *(uint32_t *)(v18 + 112) = 0;
-      *(uint32_t *)(v18 + 116) = 0;
-      *(uint32_t *)(v18 + 120) = 0;
-      *(uint32_t *)(v18 + 124) = 0;
-      *(uint32_t *)(v18 + 136) = 0;
-      *(uint32_t *)(v18 + 132) = 0;
-      *(uint32_t *)(v18 + 128) = 0;
-      *(uint32_t *)(v18 + 140) = 0;
-      *(uint32_t *)(v18 + 144) = 0;
-      *(uint32_t *)(v18 + 148) = 0;
-      *(uint32_t *)(v18 + 152) = 0;
-      *(uint32_t *)(v18 + 156) = 0;
+      new (reinterpret_cast<void *>(static_cast<uintptr_t>(v18))) NavMeshPathFinding();
       v19 = &a1[2 * v43 + 8];
       v19[2] = v18;
       v19[1] = (uint32_t)(uintptr_t)(v45);
@@ -18454,43 +18057,7 @@ uint32_t * sub_705140(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_7051B0(int a1)
 {
-  int v1;
-  unsigned int v2;
-  uint32_t *v3;
-  void *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20587E0);
-  v1 = *(uint32_t *)(a1 + 8);
-  if ( (unsigned int)(*(uint32_t *)(a1 + 12) - v1) >> 2 != 0 )
-  {
-    v2 = 0;
-    do
-    {
-      v3 = (uint32_t *)(v1 + 4 * v2);
-      if ( *v3 != 0 )
-        G4_VCALL<void>(*v3, 4);
-      *v3 = 0;
-      v1 = *(uint32_t *)(a1 + 8);
-      ++v2;
-    }
-    while ( v2 < ((int32_t)(*(uint32_t *)(a1 + 12) - v1)) >> 2 );
-  }
-  v4 = *(void **)(a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20590A0);
-  *(uint32_t *)(a1 + 12) = v1;
-  if ( v4 != nullptr )
-  {
-    sub_70F3D0(v4);
-    opDelete(v4);
-  }
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    a1 + 52,
-    *(void **)(a1 + 60));
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    a1 + 28,
-    *(void **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
+  reinterpret_cast<WaypointPathFinding *>(static_cast<uintptr_t>(a1))->WaypointPathFinding::~WaypointPathFinding();
 }
 
 // ----------------------------------------------------------------------------
@@ -18499,43 +18066,7 @@ void sub_7051B0(int a1)
 // ----------------------------------------------------------------------------
 void sub_705270(void *a1)
 {
-  int v1;
-  unsigned int v2;
-  uint32_t *v3;
-  void *v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20587E0);
-  v1 = *((uint32_t *)a1 + 2);
-  if ( (unsigned int)(*((uint32_t *)a1 + 3) - v1) >> 2 != 0 )
-  {
-    v2 = 0;
-    do
-    {
-      v3 = (uint32_t *)(v1 + 4 * v2);
-      if ( *v3 != 0 )
-        G4_VCALL<void>(*v3, 4);
-      *v3 = 0;
-      v1 = *((uint32_t *)a1 + 2);
-      ++v2;
-    }
-    while ( v2 < ((int32_t)(*((uint32_t *)a1 + 3) - v1)) >> 2 );
-  }
-  v4 = *((void **)a1 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20590A0);
-  *((uint32_t *)a1 + 3) = v1;
-  if ( v4 != nullptr )
-  {
-    sub_70F3D0(v4);
-    opDelete(v4);
-  }
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    (int)(uintptr_t)(a1) + 52,
-    *((void **)a1 + 15));
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    (int)(uintptr_t)(a1) + 28,
-    *((void **)a1 + 9));
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    opDelete(*((void **)a1 + 2));
+  reinterpret_cast<WaypointPathFinding *>(a1)->WaypointPathFinding::~WaypointPathFinding();
   opDelete(a1);
 }
 
@@ -26132,24 +25663,7 @@ void g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 void sub_70EC70(int a1)
 {
-  uint32_t *v1;
-
-  v1 = *(uint32_t **)(a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059088);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a1 + 8);
-  if ( v1 != nullptr )
-  {
-    sub_70DAB0(v1);
-    opDelete(v1);
-  }
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    a1 + 52,
-    *(uint32_t **)(a1 + 60));
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    a1 + 28,
-    *(uint32_t **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
+  reinterpret_cast<PathFinding<NavMeshPathFindingNode *> *>(static_cast<uintptr_t>(a1))->PathFinding<NavMeshPathFindingNode *>::~PathFinding();
 }
 
 // ----------------------------------------------------------------------------
@@ -26167,24 +25681,7 @@ bool sub_70ED00(int a1, int a2, float *a3, char **a4, uint32_t *a5, char a6, int
 // ----------------------------------------------------------------------------
 void sub_70F340(void *a1)
 {
-  uint32_t *v1;
-
-  v1 = *((uint32_t **)a1 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2059088);
-  *((uint32_t *)a1 + 3) = *((uint32_t *)a1 + 2);
-  if ( v1 != nullptr )
-  {
-    sub_70DAB0(v1);
-    opDelete(v1);
-  }
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    (int)(uintptr_t)(a1) + 52,
-    *((uint32_t **)a1 + 15));
-  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-    (int)(uintptr_t)(a1) + 28,
-    *((uint32_t **)a1 + 9));
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    opDelete(*((void **)a1 + 2));
+  reinterpret_cast<PathFinding<NavMeshPathFindingNode *> *>(a1)->PathFinding<NavMeshPathFindingNode *>::~PathFinding();
   opDelete(a1);
 }
 
@@ -28037,24 +27534,7 @@ void g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(int a1, uint32_t *a
 // ----------------------------------------------------------------------------
 void sub_7110D0(int a1)
 {
-  uint32_t *v1;
-
-  v1 = *(uint32_t **)(a1 + 4);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20590A0);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a1 + 8);
-  if ( v1 != nullptr )
-  {
-    sub_70F3D0(v1);
-    opDelete(v1);
-  }
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    a1 + 52,
-    *(uint32_t **)(a1 + 60));
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    a1 + 28,
-    *(uint32_t **)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
+  reinterpret_cast<PathFinding<WaypointPathFindingEdge *> *>(static_cast<uintptr_t>(a1))->PathFinding<WaypointPathFindingEdge *>::~PathFinding();
 }
 
 // ----------------------------------------------------------------------------
@@ -28072,24 +27552,7 @@ bool sub_711160(int a1, int a2, float *a3, char **a4, uint32_t *a5, char a6, int
 // ----------------------------------------------------------------------------
 void sub_7117A0(void *a1)
 {
-  uint32_t *v1;
-
-  v1 = *((uint32_t **)a1 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20590A0);
-  *((uint32_t *)a1 + 3) = *((uint32_t *)a1 + 2);
-  if ( v1 != nullptr )
-  {
-    sub_70F3D0(v1);
-    opDelete(v1);
-  }
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    (int)(uintptr_t)(a1) + 52,
-    *((uint32_t **)a1 + 15));
-  g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-    (int)(uintptr_t)(a1) + 28,
-    *((uint32_t **)a1 + 9));
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    opDelete(*((void **)a1 + 2));
+  reinterpret_cast<PathFinding<WaypointPathFindingEdge *> *>(a1)->PathFinding<WaypointPathFindingEdge *>::~PathFinding();
   opDelete(a1);
 }
 

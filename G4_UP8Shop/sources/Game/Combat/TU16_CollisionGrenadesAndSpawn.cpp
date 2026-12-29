@@ -7,6 +7,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Online/SystemSingletons.h"
+#include "Game/Online/StockItem.h"
 #include "Game/Spawn/SpawnManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
@@ -37992,21 +37993,7 @@ void sub_927CE0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_927DF0(char *a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  v1 = *((uint32_t *)a1 + 44);
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 176), v1 + 16);
-  v2 = *((uint32_t *)a1 + 37);
-  *((uint32_t *)a1 + 44) = 0;
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<VehicleItem *>(a1)->VehicleItem::~VehicleItem();
   opDelete(a1);
 }
 
@@ -39436,8 +39423,7 @@ int sub_92B4F0(int a1, int a2, char a3)
 // ============================================================================
 int (**sub_92B700(uint32_t *a1, int a2))()
 {
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_20650C8);
+  new (a1) CertificateItem(a2);
   return (int (**)())(uintptr_t)(&off_20650C8);
 }
 // ----------------------------------------------------------------------------
@@ -39446,14 +39432,8 @@ int (**sub_92B700(uint32_t *a1, int a2))()
 // ----------------------------------------------------------------------------
 int sub_92B750(uint32_t *a1, int a2)
 {
-  int result;
-
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2065048);
-  a1[52] = 0;
-  result = *(uint32_t *)(dword_20D7E90 + 276 * a2 + 216);
-  a1[53] = result;
-  return result;
+  BundleItem *obj = new (a1) BundleItem(a2);
+  return static_cast<int>(obj->m_bundleFieldD4);
 }
 
 // ----------------------------------------------------------------------------
@@ -39462,9 +39442,8 @@ int sub_92B750(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_92B7D0(uint32_t *a1, int a2)
 {
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  return (int)(uintptr_t)(sub_BDECE0(a1 + 52, 0));
+  ItemWithQuantity *obj = new (a1) ItemWithQuantity(a2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&obj->m_quantity));
 }
 
 
@@ -39476,10 +39455,7 @@ int sub_92B7D0(uint32_t *a1, int a2)
 // ============================================================================
 int (**sub_92B830(uint32_t *a1, int a2))()
 {
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 52, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2065088);
+  new (a1) ClanLogoItem(a2);
   return (int (**)())(uintptr_t)(&off_2065088);
 }
 
@@ -39491,10 +39467,7 @@ int (**sub_92B830(uint32_t *a1, int a2))()
 // ============================================================================
 int (**sub_92B8A0(uint32_t *a1, int a2))()
 {
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 52, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2065008);
+  new (a1) ConsumableItem(a2);
   return (int (**)())(uintptr_t)(&off_2065008);
 }
 // ----------------------------------------------------------------------------
@@ -39503,59 +39476,8 @@ int (**sub_92B8A0(uint32_t *a1, int a2))()
 // ----------------------------------------------------------------------------
 int sub_92B910(int a1, int a2)
 {
-  bool v2;
-  int *v3;
-  int result;
-  typedef int64_t _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-
-  sub_92B4F0(a1, a2, 0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 208, 0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064F68);
-  sub_BDECE0(a1 + 216, *(uint32_t *)(dword_20D7E90 + 276 * a2 + 36));
-  v2 = byte_20D5130 == 0;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint8_t *)(a1 + 228) = 0;
-  *(uint32_t *)(a1 + 232) = -1;
-  *(uint32_t *)(a1 + 236) = -1;
-  if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5130) != 0 )
-  {
-    byte_20D5144 = 0;
-    dword_20D5140 = (int)(uintptr_t)(&off_204A6C0);
-    dword_20D5148 = 0;
-    dword_20D514C = 0;
-    dword_20D5150 = 0;
-    dword_20D5154 = 0;
-    dword_20D5158 = 0;
-    dword_20D515C = 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5130);
-    __cxa_atexit((void (*)(void *))sub_5E79C0, &dword_20D5140, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D5144 == 0 )
-    v3 = (int *)(&dword_20D5140);
-  HIDWORD(v5) = (uint32_t)(uintptr_t)(v3);
-  LODWORD(v5) = (uint32_t)(uintptr_t)(v6);
-  sub_78D010(v5, a2);
-  result = v6[0];
-  if ( v6[0] != 0 )
-  {
-    sub_78D7D0(v6);
-    *(uint32_t *)(a1 + 224) = *(uint32_t *)(dword_20D7E90 + 276 * a2 + 40) * sub_78D7A0(v6);
-    *(uint32_t *)(a1 + 232) = sub_78D800(v6);
-    result = sub_78D830(v6);
-    *(uint32_t *)(a1 + 236) = result;
-  }
-  return result;
+  WeaponItem *obj = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) WeaponItem(a2);
+  return obj->m_weaponFieldEC != -1 ? obj->m_weaponFieldEC : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -39564,18 +39486,8 @@ int sub_92B910(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_92BAF0(uint32_t *a1, int a2)
 {
-  int result;
-  int v3[3];
-
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 52, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2064EA8);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(a1 + 54), *(char **)(dword_20D7E90 + 276 * a2 + 104), (int)(uintptr_t)(v3));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(a1 + 55), *(char **)(dword_20D7E90 + 276 * a2 + 76), (int)(uintptr_t)(v3) + 1);
-  result = *(uint32_t *)(dword_20D7E90 + 276 * a2 + 72);
-  a1[56] = result;
-  return result;
+  CustomItem *obj = new (a1) CustomItem(a2);
+  return obj->m_customSlotId;
 }
 
 // ----------------------------------------------------------------------------
@@ -39584,23 +39496,8 @@ int sub_92BAF0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_92BBD0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int result;
-
-  sub_92B4F0(a1, a2, 0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 208, 0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E68);
-  sub_BDECE0(a1 + 216, *(uint32_t *)(dword_20D7E90 + 276 * a2 + 68));
-  v2 = dword_20D7E90 + 276 * a2;
-  v3 = *(uint32_t *)(v2 + 112);
-  *(uint32_t *)(a1 + 228) = -1;
-  *(uint32_t *)(a1 + 224) = v3;
-  *(uint8_t *)(a1 + 232) = 0;
-  result = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v2 + 196) + 8);
-  *(uint32_t *)(a1 + 228) = result;
-  return result;
+  VehicleItem *obj = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) VehicleItem(a2);
+  return obj->m_vehicleFieldE4;
 }
 
 // ----------------------------------------------------------------------------
@@ -39609,23 +39506,8 @@ int sub_92BBD0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_92BCB0(uint32_t *a1, int a2)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  sub_92B4F0((int)(uintptr_t)(a1), a2, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 52, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_2064EA8);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(a1 + 54), *(char **)(dword_20D7E90 + 276 * a2 + 104), (int)(uintptr_t)(&v3) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(a1 + 55), *(char **)(dword_20D7E90 + 276 * a2 + 76), (int)(uintptr_t)(&v3) + 2);
-  a1[56] = *(uint32_t *)(dword_20D7E90 + 276 * a2 + 72);
-  *a1 = (uint32_t)(uintptr_t)(&off_2064F08);
-  return (int)(uintptr_t)(g4_std::string::construct_from_cstr((int)(uintptr_t)(a1 + 57), *(char **)(dword_20D7E90 + 276 * a2 + 108), (int)(uintptr_t)(&v3)));
+  ExoskeletonItem *obj = new (a1) ExoskeletonItem(a2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&obj->m_exoAssetName));
 }
 
 // ----------------------------------------------------------------------------
@@ -39810,14 +39692,8 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int sub_92C260(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<StockItem *>(static_cast<uintptr_t>(a1))->StockItem::~StockItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40088,100 +39964,8 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int sub_92CB00(int a1, int a2)
 {
-  int v2;
-  void *v3;
-  int v4;
-  int v5;
-  int v6;
-  void *v7;
-  int v8;
-  int v9;
-  int result;
-  typedef char _g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef unsigned int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef unsigned int _g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef uint8_t _g4_t_v18[100];
-  typedef uint8_t _g4_t_v19[64];
-  typedef int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v14)) > _g4_s3 ? (20u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v15)) > _g4_s4 ? (20u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v16)) > _g4_s5 ? (24u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v17)) > _g4_s6 ? (28u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v18)) > _g4_s7 ? (40u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (140u + sizeof(_g4_t_v19)) > _g4_s8 ? (140u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (204u + sizeof(_g4_t_v20)) > _g4_s9 ? (204u + sizeof(_g4_t_v20)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 140u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 204u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_8F7860(a1 + 4, a2, 0);
-  *(uint32_t *)(a1 + 176) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  *(uint16_t *)(a1 + 180) = -1;
-  *(uint16_t *)(a1 + 182) = -1;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint8_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 189) = 0;
-  *(uint8_t *)(a1 + 190) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint8_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  v2 = *((uint32_t *)sub_548500() + 41);
-  if ( v2 != 0 )
-    sub_554660(v2);
-  v12 = sub_BDEDA0(a1 + 92);
-  v11 = *(uint8_t *)(a1 + 16);
-  v14 = sub_BDEDA0(a1 + 8);
-  v17 = *(uint32_t *)(a1 + 4);
-  v3 = sub_548500();
-  sub_558860((int)(uintptr_t)(v18), (int)(uintptr_t)(v3), 0, v17, v14, v11, v12);
-  LOBYTE(v12) = v18[60];
-  g4_std::string::Destroy(v18);
-  v4 = 0;
-  v5 = 0;
-  if ( (uint8_t)v12 != 0 )
-  {
-    v13 = sub_BDEDA0(a1 + 92);
-    v15 = *(uint8_t *)(a1 + 16);
-    v6 = sub_BDEDA0(a1 + 8);
-    v16 = *(uint32_t *)(a1 + 4);
-    v7 = sub_548500();
-    sub_558860((int)(uintptr_t)(v19), (int)(uintptr_t)(v7), 0, v16, v6, v15, v13);
-    v8 = 86400 / v20;
-    g4_std::string::Destroy(v19);
-    v5 = v8;
-    v4 = -v8;
-  }
-  *(uint32_t *)(a1 + 200) = sub_A45060(v4, v5);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066668);
-  sub_BDECE0(a1 + 208, 0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064FC8);
-  *(uint32_t *)(a1 + 216) = -1;
-  v9 = dword_20D7E90 + 276 * a2;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 216) = *(uint32_t *)(v9 + 48);
-  result = *(uint32_t *)(dword_20D7070 + 1132);
-  *(uint8_t *)(a1 + 62) = a2 == *(uint32_t *)(result + 60);
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ProjectileItem(a2);
+  return *(uint32_t *)(dword_20D7070 + 1132);
 }
 
 // ----------------------------------------------------------------------------
@@ -40190,17 +39974,7 @@ int sub_92CB00(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_92CD80(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064EA8);
-  g4_std::string::Destroy(a1 + 220);
-  g4_std::string::Destroy(a1 + 216);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<CustomItem *>(a1)->CustomItem::~CustomItem();
   opDelete(a1);
 }
 
@@ -40210,17 +39984,8 @@ void sub_92CD80(char *a1)
 // ----------------------------------------------------------------------------
 int sub_92CE20(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064EA8);
-  g4_std::string::Destroy(a1 + 220);
-  g4_std::string::Destroy(a1 + 216);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<CustomItem *>(static_cast<uintptr_t>(a1))->CustomItem::~CustomItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40229,14 +39994,7 @@ int sub_92CE20(int a1)
 // ----------------------------------------------------------------------------
 void sub_92CEC0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<StockItem *>(a1)->StockItem::~StockItem();
   opDelete(a1);
 }
 
@@ -40246,14 +40004,7 @@ void sub_92CEC0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_92CF40(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<ConsumableItem *>(a1)->ConsumableItem::~ConsumableItem();
   opDelete(a1);
 }
 
@@ -40263,14 +40014,8 @@ void sub_92CF40(char *a1)
 // ----------------------------------------------------------------------------
 int sub_92CFC0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<ConsumableItem *>(static_cast<uintptr_t>(a1))->ConsumableItem::~ConsumableItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40279,14 +40024,8 @@ int sub_92CFC0(int a1)
 // ----------------------------------------------------------------------------
 int sub_92D040(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<WeaponItem *>(static_cast<uintptr_t>(a1))->WeaponItem::~WeaponItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40295,14 +40034,8 @@ int sub_92D040(int a1)
 // ----------------------------------------------------------------------------
 int sub_92D0C0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<VehicleItem *>(static_cast<uintptr_t>(a1))->VehicleItem::~VehicleItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40311,21 +40044,8 @@ int sub_92D0C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_92D140(int a1)
 {
-  int v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064FC8);
-  v1 = *(uint32_t *)(a1 + 220);
-  if ( v1 != 0 )
-    sub_5459F0(a1 + 220, v1 + 16);
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<ProjectileItem *>(static_cast<uintptr_t>(a1))->ProjectileItem::~ProjectileItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -40334,14 +40054,7 @@ int sub_92D140(int a1)
 // ----------------------------------------------------------------------------
 void sub_92D1F0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<WeaponItem *>(a1)->WeaponItem::~WeaponItem();
   opDelete(a1);
 }
 
@@ -40351,21 +40064,7 @@ void sub_92D1F0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_92D270(char *a1)
 {
-  int v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064FC8);
-  v1 = *((uint32_t *)a1 + 55);
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 220), v1 + 16);
-  *((uint32_t *)a1 + 55) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<ProjectileItem *>(a1)->ProjectileItem::~ProjectileItem();
   opDelete(a1);
 }
 
@@ -52331,14 +52030,8 @@ LABEL_23:
 // ----------------------------------------------------------------------------
 int sub_961720(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<BundleItem *>(static_cast<uintptr_t>(a1))->BundleItem::~BundleItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -52347,14 +52040,8 @@ int sub_961720(int a1)
 // ----------------------------------------------------------------------------
 int sub_9617A0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<ItemWithQuantity *>(static_cast<uintptr_t>(a1))->ItemWithQuantity::~ItemWithQuantity();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -52363,14 +52050,8 @@ int sub_9617A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_961820(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<CertificateItem *>(static_cast<uintptr_t>(a1))->CertificateItem::~CertificateItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -52379,14 +52060,7 @@ int sub_961820(int a1)
 // ----------------------------------------------------------------------------
 void sub_9618A0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<CertificateItem *>(a1)->CertificateItem::~CertificateItem();
   opDelete(a1);
 }
 
@@ -52396,14 +52070,7 @@ void sub_9618A0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_961920(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<BundleItem *>(a1)->BundleItem::~BundleItem();
   opDelete(a1);
 }
 
@@ -52413,14 +52080,7 @@ void sub_961920(char *a1)
 // ----------------------------------------------------------------------------
 void sub_9619A0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<ItemWithQuantity *>(a1)->ItemWithQuantity::~ItemWithQuantity();
   opDelete(a1);
 }
 
@@ -52430,14 +52090,8 @@ void sub_9619A0(char *a1)
 // ----------------------------------------------------------------------------
 int sub_961A20(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<ClanLogoItem *>(static_cast<uintptr_t>(a1))->ClanLogoItem::~ClanLogoItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -52446,14 +52100,7 @@ int sub_961A20(int a1)
 // ----------------------------------------------------------------------------
 void sub_961AA0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<ClanLogoItem *>(a1)->ClanLogoItem::~ClanLogoItem();
   opDelete(a1);
 }
 
@@ -52463,19 +52110,7 @@ void sub_961AA0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_961B20(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064F08);
-  g4_std::string::Destroy(a1 + 228);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064EA8);
-  g4_std::string::Destroy(a1 + 220);
-  g4_std::string::Destroy(a1 + 216);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)a1 + 44, 0);
-  if ( *((uint32_t *)a1 + 37) != 0 )
-    sub_4EB870(*((uint32_t *)a1 + 37));
-  if ( *((uint32_t *)a1 + 34) != 0 )
-    opDelete(*((void **)a1 + 34));
-  g4_std::string::Destroy(a1 + 120);
-  g4_std::string::Destroy(a1 + 28);
+  reinterpret_cast<ExoskeletonItem *>(a1)->ExoskeletonItem::~ExoskeletonItem();
   opDelete(a1);
 }
 
@@ -52485,19 +52120,8 @@ void sub_961B20(char *a1)
 // ----------------------------------------------------------------------------
 int sub_961BE0(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064F08);
-  g4_std::string::Destroy(a1 + 228);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064EA8);
-  g4_std::string::Destroy(a1 + 220);
-  g4_std::string::Destroy(a1 + 216);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064E28);
-  sub_5F76C0((uint32_t *)(a1 + 176), 0);
-  if ( *(uint32_t *)(a1 + 148) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 148));
-  if ( *(uint32_t *)(a1 + 136) != 0 )
-    opDelete(*(void **)(a1 + 136));
-  g4_std::string::Destroy(a1 + 120);
-  return ((g4_std::string::Destroy(a1 + 28)), (int)0);
+  reinterpret_cast<ExoskeletonItem *>(static_cast<uintptr_t>(a1))->ExoskeletonItem::~ExoskeletonItem();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
