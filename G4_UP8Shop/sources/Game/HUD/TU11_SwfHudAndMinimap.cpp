@@ -6,6 +6,8 @@
 #include "Game/HUD/MiniMap.h"
 #include "Game/HUD/Lock.h"
 #include "Game/HUD/HudWidgets.h"
+#include "Game/HUD/HudButtons.h"
+#include "Game/HUD/HudTouchControls.h"
 #include "TU11_SwfHudAndMinimap.h"
 
 #include <cstring>
@@ -288,24 +290,8 @@ int sub_7F3B50(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_7F3B70(int a1)
 {
-  char v1;
-  int v2;
-  int v3;
-  int result;
-
-  v1 = 0;
-  v2 = *(uint32_t *)(a1 + 12);
-  v3 = *(uint32_t *)(v2 + 4);
-  if ( v3 != 0 )
-  {
-    v1 = G4_VCALL<int>(v3, 16, "LevelUp_mc", 0);
-    v2 = *(uint32_t *)(a1 + 12);
-  }
-  *(uint8_t *)(a1 + 117) = v1;
-  result = *(uint32_t *)(v2 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 12, "LevelUp_mc", 0, 0);
-  return result;
+  reinterpret_cast<LevelUpButton *>(static_cast<uintptr_t>(a1))->LevelUpButton::OnHide(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -343,12 +329,7 @@ int sub_7F3D40(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_7F3D50(int a1, unsigned int a2)
 {
-  int result;
-
-  result = 0;
-  if ( a2 <= 3 )
-    return *(uint8_t *)(*(uint32_t *)(a1 + 140) + 32 * a2);
-  return result;
+  return reinterpret_cast<const HudScreen *>(static_cast<uintptr_t>(a1))->HudScreen::isUsed(static_cast<int>(a2)) ? 1 : 0; // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -367,13 +348,7 @@ int sub_7F3D70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
 // ----------------------------------------------------------------------------
 uint32_t * sub_7F3E70(uint32_t *a1)
 {
-  int v2;
-  int v3;
-
-  v2 = a1[28];
-  v3 = v2 + a1[33];
-  a1[41] = a1[32] + v2;
-  a1[42] = v3;
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::ResetPosition();
   return a1;
 }
 
@@ -383,15 +358,8 @@ uint32_t * sub_7F3E70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_7F3EA0(int a1, int a2)
 {
-  int result;
-
-  result = G4_VCALL<int>(dword_20D42C0, 56, a2);
-  if ( result != 0 )
-  {
-    result = (int)(float)((float)((float)*(int16_t *)(result + 2) + *(float *)(a1 + 140)) / *(float *)(a1 + 144));
-    *(uint32_t *)(a1 + 128) = result;
-  }
-  return result;
+  reinterpret_cast<StepSlider *>(static_cast<uintptr_t>(a1))->StepSlider::OnProcessTouch(a2); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -400,7 +368,8 @@ int sub_7F3EA0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_7F3F10(int a1)
 {
-  return G4_VCALL<int>(a1, 12);
+  reinterpret_cast<ThrowButton *>(static_cast<uintptr_t>(a1))->ThrowButton::updateFont(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -409,7 +378,8 @@ int sub_7F3F10(int a1)
 // ----------------------------------------------------------------------------
 int sub_7F3F30(int a1)
 {
-  return G4_VCALL<int>(a1, 12);
+  reinterpret_cast<ThrowButton *>(static_cast<uintptr_t>(a1))->ThrowButton::OnShow(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -428,18 +398,8 @@ int sub_7F3F50(int a1)
 // ----------------------------------------------------------------------------
 int sub_7F3F70(uint32_t *a1)
 {
-  int result;
-  int v2;
-  int v3;
-
-  result = (int)(uintptr_t)(a1);
-  v2 = a1[3];
-  a1[28] = -1;
-  a1[27] = -1;
-  v3 = *(uint32_t *)(v2 + 4);
-  if ( v3 != 0 )
-    return G4_VCALL<int>(v3, 44, "text", "/", a1 + 6, "tf_slash");
-  return result;
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::updateFont();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(a1)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -888,26 +848,7 @@ void sub_7F4A50(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_7F4A90(int a1)
 {
-  int v1;
-  int v2;
-
-  if ( *(uint8_t *)(a1 + 116) == 0 )
-  {
-    v1 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-    if ( v1 != 0 )
-    {
-      (*(void (**)(uint32_t, const char *, int, int, const char *))(*(uint32_t *)v1 + 40))(
-        *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-        "visible",
-        1065353216,
-        a1 + 24,
-        "progress");
-      v2 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-      if ( v2 != 0 )
-        G4_VCALL<void>(v2, 24, "show", 1, a1 + 24, "progress");
-    }
-    *(uint8_t *)(a1 + 116) = 1;
-  }
+  reinterpret_cast<SprintButton *>(static_cast<uintptr_t>(a1))->SprintButton::Press(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -916,20 +857,7 @@ void sub_7F4A90(int a1)
 // ----------------------------------------------------------------------------
 void sub_7F4B40(int a1)
 {
-  int v1;
-  int v2;
-
-  if ( *(uint32_t *)(a1 + 156) == 1 )
-  {
-    v1 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-    if ( v1 != 0
-      && G4_VCALL<int>(v1, 76, "visible", a1 + 24, "LiftArrows_mc", 0) != 0 )
-    {
-      v2 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-      if ( v2 != 0 )
-        G4_VCALL<void>(v2, 40, "visible", 0, a1 + 24, "LiftArrows_mc");
-    }
-  }
+  reinterpret_cast<SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::Press(); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -947,29 +875,8 @@ int sub_7F4C00(int a1)
 // ----------------------------------------------------------------------------
 int sub_7F4E50(int a1, unsigned int a2)
 {
-  int result;
-  int v3;
-  typedef uint16_t _g4_t_v4[12];
-  typedef int *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-
-  v5 = &a1;
-  result = a2;
-  v3 = a1;
-  if ( a2 <= 3 )
-  {
-    result = (*(int (**)(uint16_t *, int, int))(*(uint32_t *)dword_20D42C0 + 68))(v4, (int)(uintptr_t)((uint32_t *)dword_20D42C0), (int)(uintptr_t)(a2));
-    if ( v4[0] != 0 || v4[1] != 0 )
-      *(uint8_t *)(v3 + 117) = 0;
-  }
-  return result;
+  reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->WeaponSelector::OnProcessTouch(static_cast<int>(a2)); // G4_PTR32
+  return static_cast<int>(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1679,52 +1586,8 @@ void sub_7F5D70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint8_t * sub_7F5DD0(uint32_t *a1, char a2)
 {
-  uint8_t *result;
-
-  if ( a2 != 0 )
-  {
-    result = (uint8_t *)a1[35];
-    a1[2] |= 0x40u;
-    if ( *result == 0 )
-    {
-LABEL_3:
-      if ( result[32] == 0 )
-        goto LABEL_4;
-      goto LABEL_9;
-    }
-  }
-  else
-  {
-    result = (uint8_t *)a1[35];
-    a1[2] &= ~0x40u;
-    if ( *result == 0 )
-      goto LABEL_3;
-  }
-  G4_VCALL<void>(a1, 52, 0);
-  result = (uint8_t *)a1[35];
-  if ( result[32] == 0 )
-  {
-LABEL_4:
-    if ( result[64] == 0 )
-      goto LABEL_5;
-    goto LABEL_10;
-  }
-LABEL_9:
-  G4_VCALL<void>(a1, 52, 1);
-  result = (uint8_t *)a1[35];
-  if ( result[64] == 0 )
-  {
-LABEL_5:
-    if ( result[96] == 0 )
-      return result;
-    return (uint8_t *)G4_VCALL<int>(a1, 52, 3);
-  }
-LABEL_10:
-  G4_VCALL<void>(a1, 52, 2);
-  result = (uint8_t *)a1[35];
-  if ( result[96] != 0 )
-    return (uint8_t *)G4_VCALL<int>(a1, 52, 3);
-  return result;
+  reinterpret_cast<HudScreen *>(a1)->HudScreen::lock(a2 != 0);
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -2104,88 +1967,8 @@ int sub_7F7620(int a1)
 // ----------------------------------------------------------------------------
 int sub_7F7780(int a1)
 {
-  int v1;
-  int *v2;
-  int v3;
-  int *v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v9;
-  int v10;
-  uint32_t v11[7];
-
-  if ( *(uint8_t *)(a1 + 117) != 0 )
-  {
-    v1 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-    if ( v1 != 0 )
-      G4_VCALL<void>(v1, 12, "LevelUp_mc", 1, 0);
-    *(uint8_t *)(a1 + 117) = 0;
-  }
-  *(uint8_t *)(a1 + 116) = 0;
-  v11[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-  {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-    __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D34C4 == 0 )
-    v2 = (int *)(&dword_20D34C0);
-  v3 = sub_5B8020((int)(uintptr_t)(v2), 1);
-  if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-  {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-    __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D34C4 == 0 )
-    v4 = (int *)(&dword_20D34C0);
-  sub_5B82B0((int)(uintptr_t)(v4), (int)(uintptr_t)(v11), 1, v3);
-  if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-  {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-    __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-  }
-  v5 = nullptr;
-  if ( byte_20D34C4 == 0 )
-    v5 = (int *)(&dword_20D34C0);
-  if ( sub_5B8020((int)(uintptr_t)(v5), 1) <= 0 )
-  {
-    v9 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-    if ( v9 != 0 )
-    {
-      (*(void (**)(uint32_t, const char *, void *, int, uint32_t))(*(uint32_t *)v9 + 44))(
-        *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-        "qty",
-        &unk_1B15112,
-        a1 + 24,
-        0);
-      v10 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-      if ( v10 != 0 )
-        G4_VCALL<void>(v10, 44, "icon", "levelupman", a1 + 24, 0);
-    }
-  }
-  else
-  {
-    v6 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-    if ( v6 != 0 )
-    {
-      (*(void (**)(uint32_t, const char *, uint32_t, int, uint32_t))(*(uint32_t *)v6 + 44))(
-        *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-        "qty",
-        v11[0],
-        a1 + 24,
-        0);
-      v7 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-      if ( v7 != 0 )
-        G4_VCALL<void>(v7, 44, "icon", "level_up", a1 + 24, 0);
-    }
-  }
-  return ((g4_std::string::Destroy(v11)), (int)0);
+  reinterpret_cast<LevelUpButton *>(static_cast<uintptr_t>(a1))->LevelUpButton::OnShow(); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2215,55 +1998,8 @@ int sub_7F7D70(uint32_t *a1)
 // ============================================================================
 int (**sub_7F8030(int a1))(int)
 {
-  int (**result)(int);
-  int v2;
-  int v3;
-  char v4;
-  int *v5;
-  uint32_t v6[4];
-
-  result = *(int (***)(int))(a1 + 8);
-  if ( ((uint8_t)(uintptr_t)(result) & 1) != 0 )
-  {
-    if ( ((uint8_t)(uintptr_t)(result) & 2) != 0 )
-    {
-      result = *(int (***)(int))(a1 + 156);
-      if ( result != nullptr )
-        return result;
-      v3 = *(uint32_t *)(a1 + 160);
-      v4 = *(uint8_t *)(a1 + 173);
-      v6[1] = 10;
-      v6[0] = (uint32_t)(uintptr_t)(&off_205B668);
-      LOBYTE(v6[2]) = v4;
-      v6[3] = v3;
-      if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-      {
-        sub_A6BF60(&dword_20D54A0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-        __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-      }
-      v5 = nullptr;
-      if ( byte_20D54A8 == 0 )
-        v5 = (int *)(&dword_20D54A0);
-      sub_A736A0(v5, v6);
-      result = (int (**)(int))(uintptr_t)(&off_204B178);
-      v6[0] = (uint32_t)(uintptr_t)(&off_204B178);
-    }
-    if ( *(uint32_t *)(a1 + 156) == 0 )
-    {
-      v2 = *(uint32_t *)(a1 + 112);
-      result = *(int (***)(int))(*(uint32_t *)(a1 + 12) + 4);
-      if ( result != nullptr )
-        result = (int (**)(int))(*((int (**)(uint32_t, const char *, float, int, const char *))*result + 10))(
-                                          *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-                                          "x",
-                                          (float)(int32_t)((v2 - *(uint32_t *)(a1 + 120))),
-                                          a1 + 24,
-                                          "SlideButton_mc");
-      *(uint32_t *)(a1 + 116) = v2;
-    }
-  }
-  return result;
+  reinterpret_cast<SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::OnProcessTouchRelease(0); // G4_PTR32
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7F8190  (binary VA: 0x7f8190)
@@ -4094,119 +3830,10 @@ gameswf::Self * sub_7FA710(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
 {
-  int v3;
-  int v4;
-  const gameswf::String::Self **v5;
-  uint8_t *v6;
-  int v7;
-  int v9;
-  gameswf::Self *v10;
-  int v11;
-  gameswf::Self *result;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  void *v22;
-  void *retaddr;
-  typedef uint8_t *_g4_t_v23;
-  typedef uint32_t _g4_t_v24[5];
-  typedef uint8_t _g4_t_v25[12];
-  typedef uint8_t _g4_t_v26[32];
-  typedef char _g4_t_v27;
-  typedef uint8_t _g4_t_v28[20];
-  typedef int *_g4_t_v29;
-  typedef void *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef void *_g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef void *_g4_t_v34;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v24)) > _g4_s1 ? (44u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v25)) > _g4_s2 ? (64u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (76u + sizeof(_g4_t_v26)) > _g4_s3 ? (76u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (108u + sizeof(_g4_t_v27)) > _g4_s4 ? (108u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (140u + sizeof(_g4_t_v28)) > _g4_s5 ? (140u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (180u + sizeof(_g4_t_v29)) > _g4_s6 ? (180u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (184u + sizeof(_g4_t_v30)) > _g4_s7 ? (184u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (188u + sizeof(_g4_t_v31)) > _g4_s8 ? (188u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (192u + sizeof(_g4_t_v32)) > _g4_s9 ? (192u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (196u + sizeof(_g4_t_v33)) > _g4_s10 ? (196u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (200u + sizeof(_g4_t_v34)) > _g4_s11 ? (200u + sizeof(_g4_t_v34)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 64u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 76u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 108u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 140u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 180u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 184u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 188u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 192u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 196u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 200u);
-
-  (void)a2; (void)a3;
-  v9 = a1;
-  v10 = *(gameswf::Self **)(a1 + 116);
-  v11 = sub_8F0680(0);
-  result = (gameswf::Self *)sub_983C00(v11);
-  if ( v10 != result )
-  {
-    v14 = sub_8F0680(v13);
-    *(uint32_t *)(v9 + 116) = sub_983C00(v14);
-    v16 = sub_8F0680(v15);
-    if ( G4_VCALL<uint8_t>(v16, 740) != 0 )
-    {
-      v3 = v9;
-      v4 = sub_732CE0();
-      result = (gameswf::Self *)sub_733A60(v4, 1u);
-      v5 = (const gameswf::String::Self **)result;
-      if ( result != nullptr )
-      {
-        result = *(gameswf::Self **)result;
-        if ( result != nullptr )
-        {
-          sub_776320((gameswf::String::Self *)v28, (gameswf::Self *)"INFINITY_SYMBOL");
-          sub_776320((gameswf::String::Self *)&v27, (gameswf::Self *)"Strings");
-          sub_776320((gameswf::String::Self *)v26, (gameswf::Self *)"managers");
-          gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v24, *v5, (const gameswf::String::Self *)v26, (gameswf::String::Self *)&v27);
-          gameswf::ASClassHandle::getMember((gameswf::ASClassHandle::Self *)v25, (const gameswf::String::Self *)v24, (gameswf::String::Self *)v28);
-          v6 = (uint8_t *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)v25);
-          v7 = *(uint32_t *)(*(uint32_t *)(v3 + 12) + 4);
-          if ( v7 != 0 )
-          {
-            G4_VCALL<void>(v7, 44, "qty", v6, v3 + 24, 0);
-          }
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v25);
-          result = (gameswf::Self *)v24[0];
-          if ( v24[0] != 0 && (*(uint16_t *)v24[0])-- == 1 )
-            result = (gameswf::Self *)gameswf::free_internal(result, nullptr, 0);
-          sub_59CE50((int)(uintptr_t)(v26));
-          sub_59CE50((int)(uintptr_t)(&v27));
-          sub_59CE50((int)(uintptr_t)(v28));
-        }
-      }
-    }
-    else
-    {
-      v18 = sub_8F0680(v17);
-      result = (gameswf::Self *)sub_983C00(v18);
-      v19 = *(uint32_t *)(*(uint32_t *)(v9 + 12) + 4);
-      if ( v19 != 0 )
-        return (gameswf::Self *)G4_VCALL<int>(v19, 40, "qty", (float)(int)(uintptr_t)(result), v9 + 24, 0);
-    }
-  }
-  return result;
+  (void)a2;
+  (void)a3;
+  reinterpret_cast<ParachuteButton *>(static_cast<uintptr_t>(a1))->ParachuteButton::update(0); // G4_PTR32
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -4224,13 +3851,7 @@ gameswf::Self * sub_7FA880(int a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_7FAED0(int a1)
 {
-  if ( (*(uint8_t *)(a1 + 8) & 1) != 0
-    && G4_VCALL<uint8_t>(a1, 40) == 0
-    && *(uint32_t *)(a1 + 104) != 0
-    && (uint8_t)sub_5B1A00(*(uint32_t *)(a1 + 104)) != 0 )
-  {
-    sub_7FA880(a1, a1);
-  }
+  reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->WeaponSelector::update(0); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -5198,12 +4819,8 @@ unsigned int sub_7FCEE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7FCF70(uint32_t *a1)
 {
-  uint32_t *result;
-
-  result = a1;
-  if ( *((uint8_t *)a1 + 116) == 0 )
-    return (uint32_t *)sub_7FCC60(a1);
-  return result;
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::CheckShowOnHUDChange();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -5362,14 +4979,10 @@ void nullsub_271()
 // ============================================================================
 int (**sub_7FD910(int a1, int a2, char *a3, int a4))(int)
 {
-  sub_7F60A0(a1, a2, a3, 1, 1, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 104) = a4;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AA88);
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205AAF4);
-  *(uint8_t *)(a1 + 116) = 1;
-  *(uint8_t *)(a1 + 117) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelUpButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4)); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AAF4));
 }
 // ----------------------------------------------------------------------------
@@ -5922,13 +5535,10 @@ int sub_7FF7E0(int a1, char a2)
 // ============================================================================
 int (**sub_7FF7F0(uint32_t *a1, int a2, char *a3, int a4))(int)
 {
-  sub_7F60A0((int)(uintptr_t)(a1), a2, a3, 1, 1, (uint8_t *)&dword_0 + 1);
-  a1[27] = -1;
-  a1[26] = a4;
-  *a1 = (uint32_t)(uintptr_t)(&off_205AC08);
-  a1[28] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AC74);
-  a1[29] = -1;
+  new (a1) ParachuteButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4)); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AC74));
 }
 // ----------------------------------------------------------------------------
@@ -5994,10 +5604,7 @@ int sub_7FFA00(int a1)
 // ============================================================================
 int (**sub_7FFA70(uint32_t *a1, int a2, char *a3))(int)
 {
-  sub_7F60A0((int)(uintptr_t)(a1), a2, a3, 1, 1, nullptr);
-  *a1 = (uint32_t)(uintptr_t)(&off_205AD08);
-  a1[26] = -1;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AD74);
+  new (a1) Radio(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AD74));
 }
 // ----------------------------------------------------------------------------
@@ -6006,98 +5613,11 @@ int (**sub_7FFA70(uint32_t *a1, int a2, char *a3))(int)
 // ----------------------------------------------------------------------------
 unsigned int sub_7FFAE0(int a1, int a2, char *a3, int a4)
 {
-  int v4;
-  float v5; // xmm3_4
-  float v6; // xmm1_4
-  float v7; // xmm2_4
-  float v8; // xmm0_4
-  float v9; // xmm1_4
-  int v10;
-  float v11; // xmm0_4
-  float v12; // xmm4_4
-  float v13; // xmm0_4
-  unsigned int result;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-
-  sub_7F60A0(a1, a2, a3, 1, 0, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AD88);
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205ADF4);
-  *(uint32_t *)(a1 + 104) = a4;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint8_t *)(a1 + 152) = 0;
-  v4 = sub_4EBC30(0x80u, 1);
-  *(uint8_t *)v4 = 0;
-  *(uint8_t *)(v4 + 1) = 0;
-  *(uint32_t *)(v4 + 4) = 0;
-  *(uint32_t *)(v4 + 8) = 0;
-  *(uint16_t *)(v4 + 20) = 0;
-  *(uint16_t *)(v4 + 22) = 0;
-  *(uint32_t *)(v4 + 24) = -1;
-  *(uint8_t *)(v4 + 28) = 0;
-  *(uint8_t *)(v4 + 32) = 0;
-  *(uint8_t *)(v4 + 33) = 0;
-  *(uint32_t *)(v4 + 36) = 0;
-  *(uint32_t *)(v4 + 40) = 0;
-  *(uint16_t *)(v4 + 52) = 0;
-  *(uint16_t *)(v4 + 54) = 0;
-  *(uint32_t *)(v4 + 56) = -1;
-  *(uint8_t *)(v4 + 60) = 0;
-  *(uint8_t *)(v4 + 64) = 0;
-  *(uint8_t *)(v4 + 65) = 0;
-  *(uint32_t *)(v4 + 68) = 0;
-  *(uint32_t *)(v4 + 72) = 0;
-  *(uint16_t *)(v4 + 84) = 0;
-  *(uint16_t *)(v4 + 86) = 0;
-  *(uint32_t *)(v4 + 88) = -1;
-  *(uint8_t *)(v4 + 92) = 0;
-  *(uint8_t *)(v4 + 96) = 0;
-  *(uint8_t *)(v4 + 97) = 0;
-  *(uint32_t *)(v4 + 100) = 0;
-  *(uint32_t *)(v4 + 104) = 0;
-  *(uint16_t *)(v4 + 116) = 0;
-  *(uint16_t *)(v4 + 118) = 0;
-  *(uint32_t *)(v4 + 120) = -1;
-  *(uint8_t *)(v4 + 124) = 0;
-  *(uint32_t *)(a1 + 140) = v4;
-  *(uint32_t *)(a1 + 144) = -1;
-  *(uint32_t *)(a1 + 148) = -1;
-  sub_B9D330(dword_20DDDC0, &v15, v16);
-  v5 = (float)(v16[0] >> 1);
-  v6 = (float)(100 * (v16[0] >> 1)) * 0.01f;
-  v7 = (float)(v15 >> 1);
-  v8 = v5 - v6;
-  v9 = v6 + v5;
-  v10 = (int)v8;
-  v11 = (float)(100 * (v15 >> 1)) * 0.01f;
-  v12 = v7 - v11;
-  *(uint32_t *)(a1 + 112) = v10;
-  v13 = v11 + v7;
-  *(uint32_t *)(a1 + 120) = (int)v9;
-  *(uint32_t *)(a1 + 128) = v10;
-  *(uint32_t *)(a1 + 136) = (int)v9;
-  *(uint32_t *)(a1 + 108) = (int)v12;
-  *(uint32_t *)(a1 + 124) = (int)v12;
-  *(uint32_t *)(a1 + 116) = (int)v13;
-  *(uint32_t *)(a1 + 132) = (int)v13;
-  result = sub_7FCC60((uint32_t *)a1);
-  *(uint8_t *)(a1 + 100) = 1;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HudScreen(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a4))); // G4_PTR32
+  return 0u;
 }
 
 // ----------------------------------------------------------------------------
@@ -6106,45 +5626,7 @@ unsigned int sub_7FFAE0(int a1, int a2, char *a3, int a4)
 // ----------------------------------------------------------------------------
 bool sub_7FFD10(uint32_t *a1, int a2, int a3)
 {
-  int *v3;
-  float *v4;
-  float v5; // xmm1_4
-  float v6; // xmm3_4
-  float v7; // xmm4_4
-  float v8; // xmm5_4
-  float v9; // xmm2_4
-  bool result;
-  float v11; // xmm0_4
-  float v12; // xmm2_4
-  int v13;
-
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v3 = (int *)(&dword_20D49A0);
-  if ( (v3[12] & 2) == 0 || (v13 = v3[14], result = false, (v13 & *(uint32_t *)(a1[26] + 56)) != 0) )
-  {
-    v4 = (float *)(dword_20D90F0 + 540 * dword_20BAD70);
-    v5 = (float)(int32_t)(a1[29] - a1[27]);
-    v6 = v4[96] * v5;
-    v7 = v4[95];
-    v8 = v4[94];
-    v9 = v4[97];
-    result = false;
-    if ( (int)v6 <= a2 )
-    {
-      v11 = (float)(int32_t)(a1[30] - a1[28]);
-      v12 = v9 * v11;
-      if ( (int)v12 <= a3 && (int)(float)(v5 * v8) + (int)v6 >= a2 )
-        return (int)(float)(v11 * v7) + (int)v12 >= a3;
-    }
-  }
-  return result;
+  return reinterpret_cast<HudScreen *>(a1)->HudScreen::GetTouchScreenAction(a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -6540,37 +6022,11 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int sub_800AD0(int a1, int a2, char *a3, int a4)
 {
-  int v4;
-  int v5;
-  int result;
-
-  sub_7F60A0(a1, a2, a3, 1, 1, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AE08);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205AE74);
-  *(uint32_t *)(a1 + 144) = 1065353216;
-  *(uint32_t *)(a1 + 148) = 1065353216;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 156) = a4;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint8_t *)(a1 + 172) = 0;
-  *(uint8_t *)(a1 + 173) = 0;
-  sub_800840((uint32_t *)a1);
-  v4 = *(uint32_t *)(a1 + 112);
-  v5 = v4 + *(uint32_t *)(a1 + 132);
-  result = *(uint32_t *)(a1 + 128) + v4;
-  *(uint32_t *)(a1 + 164) = result;
-  *(uint32_t *)(a1 + 168) = v5;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SlideControl(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<SlideControl::SlideControlMode>(a4)); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6579,22 +6035,8 @@ int sub_800AD0(int a1, int a2, char *a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_800BE0(uint32_t *a1, int a2, int a3)
 {
-  int result;
-
-  if ( a2 != 0 )
-  {
-    result = *(uint32_t *)(a1[3] + 4);
-    if ( result != 0 )
-      result = G4_VCALL<int>(result, 40, "y", (float)(a3 - a1[31]), a1 + 6, "SlideButton_mc");
-  }
-  else
-  {
-    result = *(uint32_t *)(a1[3] + 4);
-    if ( result != 0 )
-      result = G4_VCALL<int>(result, 40, "x", (float)(a3 - a1[30]), a1 + 6, "SlideButton_mc");
-  }
-  a1[29] = a3;
-  return result;
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::SetSlideControl(a2, a3);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6603,25 +6045,8 @@ int sub_800BE0(uint32_t *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_800CB0(int a1, float a2)
 {
-  int result;
-  int v3;
-  int v4;
-  int v5;
-  float v6; // xmm0_4
-
-  result = a1;
-  v3 = *(uint32_t *)(a1 + 112);
-  v4 = v3 + *(uint32_t *)(a1 + 128);
-  v5 = *(uint32_t *)(a1 + 132) + v3;
-  v6 = fminf(fmaxf(a2, 0.0), 1.0);
-  if ( *(uint32_t *)(a1 + 156) != 0 )
-    v5 = (int)(float)((float)((float)v5 + 0.5) - (float)((float)(int32_t)((*(uint32_t *)(a1 + 108) - *(uint32_t *)(a1 + 104))) * v6));
-  else
-    v4 = (int)(float)((float)((float)v4 + 0.5) - (float)((float)(int32_t)((*(uint32_t *)(a1 + 108) - *(uint32_t *)(a1 + 104))) * v6));
-  *(uint32_t *)(a1 + 164) = v4;
-  *(uint32_t *)(a1 + 168) = v5;
-  *(float *)(a1 + 160) = v6;
-  return result;
+  reinterpret_cast<SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::SetSlidePosition(a2); // G4_PTR32
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -6630,7 +6055,8 @@ int sub_800CB0(int a1, float a2)
 // ----------------------------------------------------------------------------
 long double sub_800D50(int a1)
 {
-  return *(float *)(a1 + 160);
+  return static_cast<long double>(
+      reinterpret_cast<const SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::GetSlidePosition()); // G4_PTR32
 }
 
 
@@ -6701,13 +6127,11 @@ int sub_800F00(uint32_t *a1, int a2, char *a3, int a4)
 // ============================================================================
 int (**sub_800FA0(int a1, int a2, char *a3, int a4, char a5))(int)
 {
-  sub_7F60A0(a1, a2, a3, 1, a5, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 104) = a4;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B108);
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205B174);
-  *(uint8_t *)(a1 + 116) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SprintButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0); // G4_PTR32
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B174));
 }
 // ----------------------------------------------------------------------------
@@ -6825,53 +6249,12 @@ int sub_801230(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_801330(uint32_t *a1, int a2, char *a3, int a4, char a5)
 {
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  size_t v9;
-  char *v10;
-  size_t v11;
-  char *v12;
-  size_t v13;
-  char *v14;
-  size_t v15;
-  char *v16;
-  size_t v17;
-  char *v19;
-
-  sub_7F60A0((int)(uintptr_t)(a1), a2, a3, 1, a5, (uint8_t *)&dword_0 + 1);
-  a1[27] = -1;
-  a1[26] = a4;
-  *a1 = (uint32_t)(uintptr_t)(&off_205B228);
-  a1[28] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B294);
-  a1[29] = 0;
-  a1[30] = 10;
-  v5 = (uint32_t *)sub_4EBC30(0x2Cu, 1);
-  v6 = (int)(uintptr_t)(v5 + 1);
-  *v5 = 10;
-  v7 = v5 + 1;
-  v8 = v5 + 11;
-  do
-    *v7++ = (uint32_t)(uintptr_t)(&dword_213B814);
-  while ( v7 != v8 );
-  a1[31] = v6;
-  v19 = (char *)(uintptr_t)(off_20BBC10[0]);
-  v9 = strlen(off_20BBC10[0]);
-  g4_std_compat::string_assign(v6, v19, v9);
-  v10 = (char *)(uintptr_t)(off_20BBC10[0]);
-  v11 = strlen(off_20BBC10[0]);
-  g4_std_compat::string_assign(a1[31] + 4, v10, v11);
-  v12 = (char *)(uintptr_t)(off_20BBC0C[0]);
-  v13 = strlen(off_20BBC0C[0]);
-  g4_std_compat::string_assign(a1[31] + 8, v12, v13);
-  v14 = (char *)(uintptr_t)(off_20BBC0C[0]);
-  v15 = strlen(off_20BBC0C[0]);
-  g4_std_compat::string_assign(a1[31] + 20, v14, v15);
-  v16 = (char *)(uintptr_t)(off_20BBC00[0]);
-  v17 = strlen(off_20BBC00[0]);
-  return g4_std_compat::string_assign(a1[31] + 12, v16, v17);
+  new (a1) ThrowButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6919,22 +6302,9 @@ int sub_8015A0(int a1, uint8_t a2)
 // ----------------------------------------------------------------------------
 int sub_801620(int a1, int a2, char *a3)
 {
-  int v3;
-  int result;
-
-  sub_7F60A0(a1, a2, a3, 1, 1, nullptr);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B3A8);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205B414);
-  v3 = *(uint32_t *)(a1 + 12);
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 112) = -1;
-  *(uint8_t *)(a1 + 116) = 0;
-  *(uint8_t *)(a1 + 117) = 1;
-  result = *(uint32_t *)(v3 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 12, "Ammo_mc", 0, 0);
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) WeaponSelector(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6974,46 +6344,7 @@ gameswf::Self * sub_8017D0(int *a1)
 // ----------------------------------------------------------------------------
 void sub_801830(int a1, char *a2, int a3)
 {
-  int *v3;
-  int *v4;
-  int v5;
-  uint32_t *v6;
-  uint8_t v7[44];
-
-  if ( a2 != nullptr && *a2 != 0 )
-  {
-    if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
-    {
-      sub_ADB4E0(&dword_20D4AC0);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4AB0);
-      __cxa_atexit((void (*)(void *))sub_ADA1E0, &dword_20D4AC0, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4AC4 == 0 )
-      v3 = (int *)(&dword_20D4AC0);
-    sub_AC4FE0((vox::EmitterHandle::Self *)v7, (int)(uintptr_t)(v3), (glf::Self *)"menu_pause", 1028443341);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v7);
-    if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
-    {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
-      __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D34C4 == 0 )
-      v4 = (int *)(&dword_20D34C0);
-    v5 = sub_5B5830(v4, a3);
-    if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-    {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-      __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-    }
-    v6 = nullptr;
-    if ( byte_20D2D64 == 0 )
-      v6 = (uint32_t *)(&unk_20D2D60);
-    sub_7A08C0(v6, a2, 1, v5, a3, -1);
-  }
+  reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->WeaponSelector::OpenMenu(a2, a3); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -11598,57 +10929,8 @@ int sub_808F10()
 // ----------------------------------------------------------------------------
 int sub_8092B0(int a1, unsigned int a2)
 {
-  int result;
-  int v3;
-  unsigned int v4;
-  uint32_t **v5;
-
-  result = a2;
-  if ( a2 <= 3 )
-  {
-    v3 = *(uint32_t *)(a1 + 140) + 32 * a2;
-    v4 = *(uint32_t *)(v3 + 24);
-    if ( v4 <= 1 )
-    {
-      *(uint32_t *)(a1 + 4 * v4 + 144) = -1;
-      *(uint32_t *)(v3 + 24) = -1;
-      if ( v4 == 1 )
-      {
-        (*(void (**)(uint32_t, unsigned int))(**(uint32_t **)(a1 + 104) + 52))(*(uint32_t *)(a1 + 104), a2);
-        sub_7FD660(*(uint32_t **)(a1 + 104));
-        if ( *(uint8_t *)(dword_20D9B70 + 8) != 0 )
-        {
-          result = sub_7FD4D0(*(uint32_t **)(a1 + 104));
-        }
-        else
-        {
-          result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-          if ( result != 0 )
-            result = G4_VCALL<int>(result, 24, "hide", 1, *(uint32_t *)(a1 + 104) + 24, 0);
-        }
-      }
-    }
-    if ( *(uint8_t *)(v3 + 1) != 0 )
-    {
-      result = *((uint32_t *)sub_5F2A60() + 5);
-      if ( result != 0 )
-      {
-        result = *((uint32_t *)sub_5F2A60() + 5);
-        if ( result != 0 )
-        {
-          v5 = (uint32_t **)sub_5F2A60();
-          result = (*(int (**)(uint32_t *))(*v5[5] + 44))(v5[5]);
-        }
-      }
-      *(uint8_t *)(v3 + 1) = 0;
-    }
-    else if ( v4 != 1 )
-    {
-      ++*(uint32_t *)(v3 + 4);
-    }
-    *(uint8_t *)v3 = 0;
-  }
-  return result;
+  reinterpret_cast<HudScreen *>(static_cast<uintptr_t>(a1))->HudScreen::OnProcessTouchRelease(static_cast<int>(a2)); // G4_PTR32
+  return static_cast<int>(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -12219,7 +11501,7 @@ int sub_80BA60(int a1, int *a2, int a3, int a4, int a5, int a6, int a7, char *a8
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_80C1A0  (binary VA: 0x80bdb0)
+// Function: sub_80C1A0  (binary VA: 0x80c1a0)
 // Original: sub_80C1A0
 // ----------------------------------------------------------------------------
 uint32_t * sub_80C1A0(int a1, int a2, int a3)
@@ -12357,22 +11639,11 @@ int sub_80CE70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
 // ----------------------------------------------------------------------------
 int sub_80D0D0(int a1, int a2, char *a3, int a4, char a5)
 {
-  int v6[3];
-
-  sub_7F60A0(a1, a2, a3, 1, a5, (uint8_t *)&dword_0 + 1);
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 104) = a4;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B188);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205B1F4);
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint8_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  g4_std::string::construct_from_cstr(a1 + 124, "bounds", (int)(uintptr_t)(v6));
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StepSlider(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0); // G4_PTR32
   return 0;
 }
 
@@ -12635,12 +11906,8 @@ int (**sub_80D970(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_80D9A0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AD88);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_205ADF4);
-  if ( *(uint32_t *)(a1 + 140) != 0 )
-    opDeleteArray(*(void **)(a1 + 140));
-  *(uint32_t *)(a1 + 140) = 0;
-  return sub_80D840((uint32_t *)a1);
+  reinterpret_cast<HudScreen *>(static_cast<uintptr_t>(a1))->HudScreen::~HudScreen(); // G4_PTR32
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_80DA00  (binary VA: 0x80da00)
@@ -12681,10 +11948,9 @@ void sub_80DA70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80DAC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205AE88);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AEF4);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<Radio *>(a1);
+  self->Radio::~Radio();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -12752,9 +12018,8 @@ void sub_80DC10(uint32_t *a1)
 // ============================================================================
 int (**sub_80DC60(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205AE88);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AEF4);
-  return sub_80D840(a1);
+  reinterpret_cast<Radio *>(a1)->Radio::~Radio();
+  return nullptr;
 }
 
 
@@ -12765,9 +12030,8 @@ int (**sub_80DC60(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_80DC90(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205AE88);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AEF4);
-  return sub_80D840(a1);
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::~WeaponSelector();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_80DCC0  (binary VA: 0x80dcc0)
@@ -12786,10 +12050,9 @@ void sub_80DCC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80DD10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205AE88);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AEF4);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<WeaponSelector *>(a1);
+  self->WeaponSelector::~WeaponSelector();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -12867,9 +12130,8 @@ void sub_80DE90(uint32_t *a1)
 // ============================================================================
 int (**sub_80DEE0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  return sub_80D840(a1);
+  reinterpret_cast<SprintButton *>(a1)->SprintButton::~SprintButton();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_80DF10  (binary VA: 0x80df10)
@@ -12888,10 +12150,9 @@ void sub_80DF10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80DF70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<ParachuteButton *>(a1);
+  self->ParachuteButton::~ParachuteButton();
+  opDelete(self);
 }
 
 
@@ -12903,9 +12164,8 @@ void sub_80DF70(uint32_t *a1)
 // ============================================================================
 int (**sub_80DFC0(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  return sub_80D840(a1);
+  reinterpret_cast<SocialButton *>(a1)->SocialButton::~SocialButton();
+  return nullptr;
 }
 
 
@@ -12928,9 +12188,8 @@ int (**sub_80DFF0(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_80E020(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  return sub_80D840(a1);
+  reinterpret_cast<ParachuteButton *>(a1)->ParachuteButton::~ParachuteButton();
+  return nullptr;
 }
 
 
@@ -12941,9 +12200,8 @@ int (**sub_80E020(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_80E050(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  return sub_80D840(a1);
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::~LevelUpButton();
+  return nullptr;
 }
 
 
@@ -12963,10 +12221,9 @@ int (**sub_80E080(int *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_80E130(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<LevelUpButton *>(a1);
+  self->LevelUpButton::~LevelUpButton();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -12975,10 +12232,9 @@ void sub_80E130(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80E180(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SocialButton *>(a1);
+  self->SocialButton::~SocialButton();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13001,25 +12257,8 @@ void sub_80E1D0(uint32_t *a1)
 // ============================================================================
 int (**sub_80E220(uint32_t *a1))(int)
 {
-  int v1;
-  int i;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B228);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B294);
-  v1 = a1[31];
-  if ( v1 != 0 )
-  {
-    for ( i = v1 + 4 * *(uint32_t *)(v1 - 4); v1 != i; v1 = a1[31] )
-    {
-      i -= 4;
-      g4_std::string::Destroy(i);
-    }
-    opDeleteArray((void *)(v1 - 4));
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[31] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  return sub_80D840(a1);
+  reinterpret_cast<ThrowButton *>(a1)->ThrowButton::~ThrowButton();
+  return nullptr;
 }
 
 
@@ -13030,18 +12269,8 @@ int (**sub_80E220(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_80E2A0(uint32_t *a1))(int)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B188);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B1F4);
-  g4_std::string::Destroy(a1 + 31);
-  v1 = a1[30];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 30), v1 + 16);
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[30] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  return sub_80D840(a1);
+  reinterpret_cast<StepSlider *>(a1)->StepSlider::~StepSlider();
+  return nullptr;
 }
 // ----------------------------------------------------------------------------
 // Function: sub_80E310  (binary VA: 0x80e310)
@@ -13049,10 +12278,9 @@ int (**sub_80E2A0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_80E310(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SprintButton *>(a1);
+  self->SprintButton::~SprintButton();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13061,19 +12289,9 @@ void sub_80E310(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80E360(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B188);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B1F4);
-  g4_std::string::Destroy(a1 + 31);
-  v1 = a1[30];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 30), v1 + 16);
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[30] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<StepSlider *>(a1);
+  self->StepSlider::~StepSlider();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13092,26 +12310,9 @@ void sub_80E3E0(int *a1)
 // ----------------------------------------------------------------------------
 void sub_80E490(uint32_t *a1)
 {
-  int v1;
-  int i;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B228);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B294);
-  v1 = a1[31];
-  if ( v1 != 0 )
-  {
-    for ( i = v1 + 4 * *(uint32_t *)(v1 - 4); v1 != i; v1 = a1[31] )
-    {
-      i -= 4;
-      g4_std::string::Destroy(i);
-    }
-    opDeleteArray((void *)(v1 - 4));
-  }
-  *a1 = (uint32_t)(uintptr_t)(&off_205B2A8);
-  a1[31] = 0;
-  a1[1] = ((uint32_t)(uintptr_t)&off_205B314);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<ThrowButton *>(a1);
+  self->ThrowButton::~ThrowButton();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -13120,58 +12321,9 @@ void sub_80E490(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_80E520(void *a1)
 {
-  int v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AD88);
-  *((uint32_t *)a1 + 1) = ((uint32_t)(uintptr_t)&off_205ADF4);
-  if ( *((uint32_t *)a1 + 35) != 0 )
-    opDeleteArray(*((void **)a1 + 35));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205AA08);
-  v1 = *((uint32_t *)a1 + 16);
-  *((uint32_t *)a1 + 1) = ((uint32_t)(uintptr_t)&off_205AA74);
-  v2 = *((uint32_t **)a1 + 17);
-  *((uint32_t *)a1 + 35) = 0;
-  v7 = v2;
-  if ( (uint32_t *)v1 == v2 )
-  {
-    *((uint32_t *)a1 + 17) = v1;
-  }
-  else
-  {
-    v3 = (uint32_t *)v1;
-    do
-    {
-      g4_std::string::Destroy(v3 + 1);
-      v5 = v3;
-      v3 += 2;
-      sub_5F76C0(v5, 0);
-    }
-    while ( v7 != v3 );
-    v4 = *((uint32_t **)a1 + 16);
-    *((uint32_t *)a1 + 17) = v1;
-    if ( v4 != (uint32_t *)v1 )
-    {
-      do
-      {
-        g4_std::string::Destroy(v4 + 1);
-        v6 = v4;
-        v4 += 2;
-        sub_5F76C0(v6, 0);
-      }
-      while ( (uint32_t *)v1 != v4 );
-      v1 = *((uint32_t *)a1 + 16);
-    }
-  }
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
-  opDelete(a1);
+  auto *self = reinterpret_cast<HudScreen *>(a1);
+  self->HudScreen::~HudScreen();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -19158,9 +18310,8 @@ uint32_t * g4_std::vector_pair_Gangstar_Handle_Lev_496130::erase(uint32_t *a1, i
 // ============================================================================
 int (**sub_81A880(uint32_t *a1))(int)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205AE08);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AE74);
-  return sub_80D840(a1);
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::~SlideControl();
+  return nullptr;
 }
 
 
@@ -19192,10 +18343,9 @@ int (**sub_81A8E0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 void sub_81A950(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205AE08);
-  a1[1] = ((uint32_t)(uintptr_t)&off_205AE74);
-  sub_80D840(a1);
-  opDelete(a1);
+  auto *self = reinterpret_cast<SlideControl *>(a1);
+  self->SlideControl::~SlideControl();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
