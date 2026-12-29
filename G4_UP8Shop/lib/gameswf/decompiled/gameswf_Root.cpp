@@ -503,6 +503,21 @@ gameswf::Root::Self * gameswf::Root::screenToLogical(gameswf::Root::Self *self, 
 int gameswf::Root::setDisplayBounds(gameswf::Root::Self *a1, int a2, int a3, int a4, int a5, int a6)
 {
   *((uint32_t *)a1 + 37) = a6;
+  // Clamp NO_BORDER (scaleMode == 1) scaling width to 16:9 on ultrawide (>16:9)
+  // landscape displays so visible logical stage height stays >= 576px (above
+  // ResizeHelper::theMostCrammedHeight = 575) instead of cropping top/bottom of
+  // menus. Root[5..8] keeps the full physical viewport, so 3D rendering and
+  // viewport-anchored HUD elements still span the full ultrawide screen, and
+  // screens <= 16:9 remain bit-identical to x86.
+  if ( a6 == 1 && a4 > 0 && a5 > 0 )
+  {
+    const int max_w = (int)((float)a5 * (16.0f / 9.0f) + 0.5f);
+    if ( a4 > max_w )
+    {
+      a2 += (a4 - max_w) / 2;
+      a4 = max_w;
+    }
+  }
   return (int)reinterpret_cast<int32_t (*)(uint32_t, uint32_t, uint32_t, int32_t, int32_t)>(&g4r_10d26f0)(
     (uint32_t)(uintptr_t)a1,
     (uint32_t)a2,
