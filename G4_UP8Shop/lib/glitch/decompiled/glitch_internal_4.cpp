@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_4.h"
+#include "Game/Rendering/GlitchZeroPchCore.h"
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_f26cb0(void);
@@ -20426,12 +20427,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void sub_F2E370(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_208BC48);
-  if ( *((uint32_t *)a1 + 5) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 5));
-  if ( *((uint32_t *)a1 + 2) != 0 )
-    gll_operator_delete_arr(*((uint32_t *)a1 + 2));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::core::detail::SCycle *>(a1)->glitch::core::detail::SCycle::~SCycle();
   opDelete(a1);
 }
 
@@ -20540,12 +20536,7 @@ volatile int32_t * sub_F2EC90(volatile int32_t ***a1, volatile int32_t ***a2)
 // ============================================================================
 int (**sub_F2EDA0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_208BC48);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 20));
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    gll_operator_delete_arr(*(uint32_t *)(a1 + 8));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::core::detail::SCycle *>((uintptr_t)a1)->glitch::core::detail::SCycle::~SCycle();
   return (int (**)(int))(uintptr_t)(&off_20483C0);
 }
 // ----------------------------------------------------------------------------

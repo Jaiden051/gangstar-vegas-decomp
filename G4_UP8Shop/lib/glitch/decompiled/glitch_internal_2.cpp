@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_2.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
+#include "Game/Rendering/GlitchZeroPchCore.h"
 extern "C" void g4r_dff570(void);
 extern "C" void g4r_dff820(void);
 extern "C" void g4r_e01090(void);
@@ -1614,7 +1615,7 @@ int sub_DFB9F0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_DFBAE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20809A8);
+  reinterpret_cast<glitch::video::detail::SPredicate *>(a1)->glitch::video::detail::SPredicate::~SPredicate();
   return a1;
 }
 
@@ -1624,18 +1625,7 @@ uint32_t * sub_DFBAE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 bool sub_DFBB00(int a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  int v4;
-
-  v2 = 0;
-  v3 = *a2 + 4;
-  if ( *a2 == 0 )
-    v3 = 0;
-  v4 = *(uint32_t *)(a1 + 4);
-  if ( v4 != 0 )
-    v2 = v4 + 4;
-  return v3 == v2;
+  return reinterpret_cast<const glitch::video::detail::SCompareName *>((uintptr_t)a1)->SCompareName::operator()(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1644,7 +1634,7 @@ bool sub_DFBB00(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_DFBB30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20809A8);
+  reinterpret_cast<glitch::video::detail::SCompareType *>(a1)->glitch::video::detail::SCompareType::~SCompareType();
   return a1;
 }
 
@@ -2500,7 +2490,7 @@ void sub_DFD100(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_DFD2B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20809A8);
+  reinterpret_cast<glitch::video::detail::SPredicate *>(a1)->glitch::video::detail::SPredicate::~SPredicate();
   opDelete(a1);
 }
 
@@ -2510,7 +2500,7 @@ void sub_DFD2B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_DFD2E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20809A8);
+  reinterpret_cast<glitch::video::detail::SCompareType *>(a1)->glitch::video::detail::SCompareType::~SCompareType();
   opDelete(a1);
 }
 
@@ -2704,24 +2694,8 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 char sub_DFEF50(int a1, int a2)
 {
-  int v2;
-  char result;
-  int v4;
-
-  if ( *(uint8_t *)(a1 + 8) == 0 )
-    return *(uint8_t *)(a2 + 8) == *(uint32_t *)(a1 + 4);
-  v2 = *(uint32_t *)(a1 + 4);
-  result = 1;
-  v4 = *(uint8_t *)(a2 + 8);
-  if ( v2 != v4 )
-  {
-    if ( (unsigned int)(v4 - 53) <= 1 )
-      return v2 == 2 || (unsigned int)(v2 - 53) <= 1;
-    result = 0;
-    if ( v4 == 2 )
-      return v2 == 2 || (unsigned int)(v2 - 53) <= 1;
-  }
-  return result;
+  return reinterpret_cast<const glitch::video::detail::SCompareType *>((uintptr_t)a1)->SCompareType::operator()(
+      reinterpret_cast<const void *>((uintptr_t)a2)) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -24320,14 +24294,7 @@ uint32_t * sub_E1CE20(int a1)
 // ============================================================================
 int (**sub_E1D050(uint32_t *a1))(int)
 {
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v1;
-  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2032038);
-  v1 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)a1[1];
-  if ( v1 != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v1, v3);
-  *a1 = (uint32_t)(uintptr_t)(&off_20809A8);
+  reinterpret_cast<glitch::video::detail::SCompareName *>(a1)->glitch::video::detail::SCompareName::~SCompareName();
   return (int (**)(int))(uintptr_t)(&off_20809A8);
 }
 // ----------------------------------------------------------------------------
@@ -26786,26 +26753,7 @@ uint8_t * sub_E33490(int a1)
 // ----------------------------------------------------------------------------
 void sub_E334F0(uint32_t *a1)
 {
-  glitch::video::ITexture::Self *v1;
-  int v2;
-  glf::App::Self *Instance;
-
-  v1 = (glitch::video::ITexture::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_20809C0);
-  v2 = *((uint32_t *)v1 + 4);
-  if ( *(uint8_t *)(v2 + 45) != 0 )
-  {
-    if ( (*(uint8_t *)(v2 + 44) & 8) == 0
-      || G4_VCALL<int>(v1, 60) != 0
-      || (Instance = (glf::App::Self *)glf::App::GetInstance(), (uint8_t)glf::App::HasContext(Instance) != 0) )
-    {
-      glitch::video::ITexture::unmap(v1);
-    }
-    else
-    {
-      sub_E025B0((int)(uintptr_t)(v1));
-    }
-  }
+  reinterpret_cast<glitch::video::detail::ITextureOutputDataPolicy *>(a1)->glitch::video::detail::ITextureOutputDataPolicy::~ITextureOutputDataPolicy();
 }
 
 // ----------------------------------------------------------------------------
@@ -27023,26 +26971,7 @@ void sub_E338B0(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
 // ----------------------------------------------------------------------------
 void sub_E33970(uint32_t *a1)
 {
-  glitch::video::ITexture::Self *v1;
-  int v2;
-  glf::App::Self *Instance;
-
-  v1 = (glitch::video::ITexture::Self *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_20809C0);
-  v2 = *((uint32_t *)v1 + 4);
-  if ( *(uint8_t *)(v2 + 45) != 0 )
-  {
-    if ( (*(uint8_t *)(v2 + 44) & 8) == 0
-      || G4_VCALL<int>(v1, 60) != 0
-      || (Instance = (glf::App::Self *)glf::App::GetInstance(), (uint8_t)glf::App::HasContext(Instance) != 0) )
-    {
-      glitch::video::ITexture::unmap(v1);
-    }
-    else
-    {
-      sub_E025B0((int)(uintptr_t)(v1));
-    }
-  }
+  reinterpret_cast<glitch::video::detail::ITextureOutputDataPolicy *>(a1)->glitch::video::detail::ITextureOutputDataPolicy::~ITextureOutputDataPolicy();
   opDelete(a1);
 }
 

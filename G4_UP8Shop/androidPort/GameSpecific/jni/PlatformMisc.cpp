@@ -5,6 +5,7 @@
 // ============================================================================
 #include "PlatformMisc.h"
 #include "../../../sources/Core/Memory/GameAllocator.h"
+#include "Game/Rendering/GlitchZeroPchCore.h"
 extern "C" void g4r_4dccd0(void);
 
 // recovered bodies (sources/Recovered)
@@ -8369,7 +8370,7 @@ int androidSetWSLanguage(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDA20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::IReferenceCounted *>(a1)->glitch::IReferenceCounted::~IReferenceCounted();
   return a1;
 }
 
@@ -8424,8 +8425,7 @@ int sub_4DDA80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDA90(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_204838C);
-  a1[1] = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::io::IAttributeExchangingObject *>(a1)->glitch::io::IAttributeExchangingObject::~IAttributeExchangingObject();
   return a1;
 }
 
@@ -8453,7 +8453,7 @@ int sub_4DDAD0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDAE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::scene::IIKTarget *>(a1)->glitch::scene::IIKTarget::~IIKTarget();
   return a1;
 }
 
@@ -8463,9 +8463,8 @@ uint32_t * sub_4DDAE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDB00(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[2];
-  a1[1] = a2[3];
-  a1[2] = a2[4];
+  *reinterpret_cast<glitch::core::vector3d<float> *>(a1) =
+      reinterpret_cast<const glitch::scene::CIKTarget<glitch::core::vector3d<float>> *>(a2)->CIKTarget::getPosition();
   return a1;
 }
 
@@ -8564,7 +8563,7 @@ int sub_4DDC00(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDC40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::scene::CIKTarget<glitch::core::vector3d<float>> *>(a1)->CIKTarget::~CIKTarget();
   return a1;
 }
 
@@ -8574,7 +8573,7 @@ uint32_t * sub_4DDC40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_4DDC60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::scene::CIKTarget<glitch::core::vector3d<float>> *>(a1)->CIKTarget::~CIKTarget();
   opDelete(a1);
 }
 
@@ -8584,7 +8583,7 @@ void sub_4DDC60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_4DDC90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::scene::IIKTarget *>(a1)->glitch::scene::IIKTarget::~IIKTarget();
   opDelete(a1);
 }
 
@@ -8604,8 +8603,7 @@ int sub_4DDCC0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_4DDCD0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_204838C);
-  a1[1] = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::io::IAttributeExchangingObject *>(a1)->glitch::io::IAttributeExchangingObject::~IAttributeExchangingObject();
   opDelete(a1);
 }
 
@@ -8615,7 +8613,7 @@ void sub_4DDCD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_4DDD10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20483C0);
+  reinterpret_cast<glitch::IReferenceCounted *>(a1)->glitch::IReferenceCounted::~IReferenceCounted();
   opDelete(a1);
 }
 
@@ -8636,18 +8634,8 @@ void sub_4DDD40(glitch::irradiance::IIrradianceManager::Self *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDD90(uint32_t *a1)
 {
-  if ( LOBYTE(dword_20D1390) == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&dword_20D1390) != 0 )
-  {
-    *(uint32_t *)unk_20D1398 = 0;
-    *(uint32_t *)unk_20D139C = 0;
-    *(uint32_t *)unk_20D13A0 = 0;
-    *(uint32_t *)unk_20D13A4 = 1065353216;
-    _cxa_guard_release((g4_cxa_guard_t *)&dword_20D1390);
-  }
-  *a1 = *(uint32_t *)unk_20D1398;
-  a1[1] = *(uint32_t *)unk_20D139C;
-  a1[2] = *(uint32_t *)unk_20D13A0;
-  a1[3] = *(uint32_t *)unk_20D13A4;
+  glitch::scene::IIKTarget tmp;
+  *reinterpret_cast<G4GlitchQuat *>(a1) = tmp.glitch::scene::IIKTarget::getRotation();
   return a1;
 }
 
@@ -8657,16 +8645,8 @@ uint32_t * sub_4DDD90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_4DDE30(uint32_t *a1)
 {
-  if ( LOBYTE(dword_20D1370) == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&dword_20D1370) != 0 )
-  {
-    *(uint32_t *)unk_20D1378 = 0;
-    *(uint32_t *)unk_20D137C = 0;
-    *(uint32_t *)unk_20D1380 = 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&dword_20D1370);
-  }
-  *a1 = *(uint32_t *)unk_20D1378;
-  a1[1] = *(uint32_t *)unk_20D137C;
-  a1[2] = *(uint32_t *)unk_20D1380;
+  glitch::scene::IIKTarget tmp;
+  *reinterpret_cast<glitch::core::vector3d<float> *>(a1) = tmp.glitch::scene::IIKTarget::getPosition();
   return a1;
 }
 
@@ -9076,22 +9056,8 @@ void sub_4DE510(glitch::video::CNullDriver::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_4DE5C0(uint32_t *a1)
 {
-  int result;
-  volatile int32_t *v2;
-
-  result = (int)(uintptr_t)a1;
-  v2 = (volatile int32_t *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_2047EB8);
-  if ( v2 != nullptr )
-  {
-    result = __sync_fetch_and_add(v2 + 1, 0xFFFFFFFF);
-    if ( result == 1 )
-    {
-      G4_VCALL<void>(v2, 8);
-      return G4_VCALL<int>(v2, 4);
-    }
-  }
-  return result;
+  reinterpret_cast<glitch::collada::IBlendingBuffer *>(a1)->glitch::collada::IBlendingBuffer::~IBlendingBuffer();
+  return (int)(uintptr_t)a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -9100,15 +9066,7 @@ int sub_4DE5C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_4DE630(uint32_t *a1)
 {
-  volatile int32_t *v1;
-
-  v1 = (volatile int32_t *)a1[1];
-  *a1 = (uint32_t)(uintptr_t)(&off_2047EB8);
-  if ( v1 != nullptr && __sync_fetch_and_add(v1 + 1, 0xFFFFFFFF) == 1 )
-  {
-    G4_VCALL<void>(v1, 8);
-    G4_VCALL<void>(v1, 4);
-  }
+  reinterpret_cast<glitch::collada::IBlendingBuffer *>(a1)->glitch::collada::IBlendingBuffer::~IBlendingBuffer();
   opDelete(a1);
 }
 

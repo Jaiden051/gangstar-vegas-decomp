@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_internal_3.h"
+#include "Game/Rendering/GlitchZeroPchCore.h"
 #include <algorithm>
 extern "C" void g4r_e97d10(void);
 extern "C" void g4r_e97e60(void);
@@ -5991,7 +5992,7 @@ int sub_E9D160()
 // ============================================================================
 uint32_t *sub_E9D9A0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_20829E0);
+  reinterpret_cast<glitch::scene::detail::SPartCuller *>(a1)->glitch::scene::detail::SPartCuller::~SPartCuller();
   return a1;
 }
 
@@ -6003,7 +6004,7 @@ uint32_t *sub_E9D9A0(uint32_t *a1)
 // ============================================================================
 void sub_E9ECF0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_20829E0);
+  reinterpret_cast<glitch::scene::detail::SPartCuller *>(a1)->glitch::scene::detail::SPartCuller::~SPartCuller();
   opDelete(a1);
 }
 
