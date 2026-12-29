@@ -347,7 +347,9 @@ class INodeRegisterer {
 public:
     INodeRegisterer() = default;
     virtual ~INodeRegisterer();                // [0..1] D1 (0xf765d0), D0 (0xf769b0)
-    virtual void registerNode(void *node) = 0; // [2]
+    virtual uint32_t registerNode(void *node, const void *geometry, const void *material,
+                                  void *meshBuffer, int32_t pass, const void *pos,
+                                  int32_t param) = 0; // [2] 7-arg (0xf1aa00 / 0xf215a0 / 0xf27150)
 };
 
 namespace detail {

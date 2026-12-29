@@ -81,10 +81,10 @@ class ISceneNodeFactory : public glitch::IReferenceCounted {
 public:
     ISceneNodeFactory() = default;
     ~ISceneNodeFactory() override;                                                                       // [0..1] D1: 0xf76630, D0: 0xf76920
-    virtual glitch::scene::ISceneNode::Self *addSceneNode(int32_t type,
-                                                          glitch::scene::ISceneNode::Self *parent) = 0;  // [3]  pure
-    virtual glitch::scene::ISceneNode::Self *addSceneNode(const char *typeName,
-                                                          glitch::scene::ISceneNode::Self *parent) = 0;  // [4]  pure
+    virtual G4GlitchIntrusivePtrSret addSceneNode(int32_t type,
+                                                  glitch::scene::ISceneNode::Self *parent) = 0;  // [3]  pure (sret 4 B non-trivial)
+    virtual G4GlitchIntrusivePtrSret addSceneNode(const char *typeName,
+                                                  glitch::scene::ISceneNode::Self *parent) = 0;  // [4]  pure (sret 4 B non-trivial)
     virtual uint32_t getCreatableSceneNodeTypeCount() const = 0;                                         // [5]  pure
     virtual int32_t getCreateableSceneNodeType(uint32_t idx) const = 0;                                  // [6]  pure
     virtual const char *getCreateableSceneNodeTypeName(uint32_t idx) const = 0;                          // [7]  pure
