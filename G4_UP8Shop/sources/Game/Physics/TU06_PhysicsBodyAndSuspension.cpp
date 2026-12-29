@@ -486,11 +486,7 @@ int sub_6823C0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6823D0(uint32_t *a1)
 {
-  a1[5] = (uint32_t)(uintptr_t)(&off_2054D80);
-  a1[4] = (uint32_t)(uintptr_t)(&off_2054D98);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2054DB0);
-  a1[2] = (uint32_t)(uintptr_t)(&off_2054DD0);
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<PhysicsHavokCollisionFilter *>(a1)->PhysicsHavokCollisionFilter::~PhysicsHavokCollisionFilter();
   return a1;
 }
 
@@ -2669,20 +2665,8 @@ int sub_6849A0(int a1)
 // ============================================================================
 int (**sub_684A10(int a1))(int)
 {
-  int v1;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054C68);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    glf::FileStreamImpl::GetFilename(*(glf::FileStreamImpl::Self **)(a1 + 8));
-    (*(void (**)(uint32_t))(**(uint32_t **)(a1 + 8) + 8))(*(uint32_t *)(a1 + 8));
-    v1 = *(uint32_t *)(a1 + 8);
-    if ( v1 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 8));
-  }
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<GlfFileStreamHkReader *>(a1)->GlfFileStreamHkReader::~GlfFileStreamHkReader();
+  return (int (**)(int))(uintptr_t)(*(uint32_t *)a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_684A80  (binary VA: 0x684a80)
@@ -3775,19 +3759,9 @@ int sub_685FB0(int a1)
 // ----------------------------------------------------------------------------
 int sub_685FC0(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&off_2054D80);
-  *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(&off_2054D98);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2054DB0);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2054DD0);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 52;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<PhysicsHavokCollisionFilter *>(a1)->PhysicsHavokCollisionFilter::~PhysicsHavokCollisionFilter();
+  PhysicsHavokCollisionFilter::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsHavokCollisionFilter));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4730,26 +4704,9 @@ void sub_6886E0(void *a1)
 // ----------------------------------------------------------------------------
 int sub_688770(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054C68);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    glf::FileStreamImpl::GetFilename(*(glf::FileStreamImpl::Self **)(a1 + 8));
-    (*(void (**)(uint32_t))(**(uint32_t **)(a1 + 8) + 8))(*(uint32_t *)(a1 + 8));
-    v1 = *(uint32_t *)(a1 + 8);
-    if ( v1 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*(uint32_t *)(a1 + 8));
-  }
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  *(uint32_t *)(a1 + 8) = 0;
-  v2 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v3 = 12;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v3 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v2, 12, a1, v3);
+  reinterpret_cast<GlfFileStreamHkReader *>(a1)->GlfFileStreamHkReader::~GlfFileStreamHkReader();
+  GlfFileStreamHkReader::operator delete(reinterpret_cast<void *>(a1), sizeof(GlfFileStreamHkReader));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5009,42 +4966,9 @@ int (**sub_688E40(int a1, int a2))(int)
 // ----------------------------------------------------------------------------
 int sub_688F40(int a1)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i));
-        v1 = *(uint32_t *)(a1 + 20);
-      }
-    }
-  }
-  v4 = *(uint32_t *)(a1 + 24);
-  *(uint32_t *)(a1 + 20) = 0;
-  if ( v4 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 16),
-      4 * v4);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0x80000000;
-  v5 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v6 = 40;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v6 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v5, 12, a1, v6);
+  reinterpret_cast<PhysicsVehicleWheelCollideBase *>(a1)->PhysicsVehicleWheelCollideBase::~PhysicsVehicleWheelCollideBase();
+  PhysicsVehicleWheelCollideBase::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsVehicleWheelCollideBase));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5148,36 +5072,8 @@ float * sub_689190(float *result, float *a2, float *a3)
 // ============================================================================
 int (**sub_6892A0(uint32_t *a1))(int)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-
-  v1 = a1[5];
-  *a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(a1[4] + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1[4] + 4 * i));
-        v1 = a1[5];
-      }
-    }
-  }
-  v4 = a1[6];
-  a1[5] = 0;
-  if ( v4 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[4],
-      4 * v4);
-  a1[4] = 0;
-  a1[6] = 0x80000000;
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<PhysicsVehicleWheelCollideBase *>(a1)->PhysicsVehicleWheelCollideBase::~PhysicsVehicleWheelCollideBase();
+  return (int (**)(int))(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_689330  (binary VA: 0x689330)
@@ -5185,42 +5081,9 @@ int (**sub_6892A0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_689330(int a1)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i));
-        v1 = *(uint32_t *)(a1 + 20);
-      }
-    }
-  }
-  v4 = *(uint32_t *)(a1 + 24);
-  *(uint32_t *)(a1 + 20) = 0;
-  if ( v4 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 16),
-      4 * v4);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0x80000000;
-  v5 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v6 = 40;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v6 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v5, 12, a1, v6);
+  reinterpret_cast<PhysicsVehicleRayCastWheelCollide *>(a1)->PhysicsVehicleRayCastWheelCollide::~PhysicsVehicleRayCastWheelCollide();
+  PhysicsVehicleRayCastWheelCollide::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsVehicleRayCastWheelCollide));
+  return 0;
 }
 
 
@@ -5232,36 +5095,8 @@ int sub_689330(int a1)
 // ============================================================================
 int (**sub_689400(uint32_t *a1))(int)
 {
-  int v1;
-  int i;
-  int v3;
-  int v4;
-
-  v1 = a1[5];
-  *a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v1 > 0 )
-  {
-    for ( i = 0; i < v1; ++i )
-    {
-      v3 = *(uint32_t *)(a1[4] + 4 * i);
-      if ( v3 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1[4] + 4 * i));
-        v1 = a1[5];
-      }
-    }
-  }
-  v4 = a1[6];
-  a1[5] = 0;
-  if ( v4 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[4],
-      4 * v4);
-  a1[4] = 0;
-  a1[6] = 0x80000000;
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<PhysicsVehicleRayCastWheelCollide *>(a1)->PhysicsVehicleRayCastWheelCollide::~PhysicsVehicleRayCastWheelCollide();
+  return (int (**)(int))(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_689490  (binary VA: 0x689490)
@@ -7134,13 +6969,8 @@ int sub_68D770(int a1)
 // ============================================================================
 int (**sub_68D780(uint32_t *a1))(int)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2052208);
-  a1[2] = ((uint32_t)(uintptr_t)&off_2052228);
-  sub_6B4810(a1[5]);
-  sub_6B4810(a1[4]);
-  a1[2] = (uint32_t)(uintptr_t)(&off_2054D28);
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<hkpWindRegion *>(a1)->hkpWindRegion::~hkpWindRegion();
+  return (int (**)(int))(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_68D7E0  (binary VA: 0x68d7e0)
@@ -7515,69 +7345,8 @@ int sub_68DED0(int a1, int a2, int a3, uint8_t a4, int a5)
 // ============================================================================
 int (**sub_68DF80(uint32_t *a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int i;
-  int v6;
-  int v7;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2052408);
-  if ( a1[10] != 0 )
-    sub_6B4810(a1[10]);
-  v1 = a1[28];
-  a1[27] = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[26],
-      4 * v1);
-  v2 = a1[25];
-  a1[26] = 0;
-  a1[28] = 0x80000000;
-  a1[24] = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[23],
-      4 * v2);
-  v3 = a1[22];
-  a1[23] = 0;
-  a1[25] = 0x80000000;
-  a1[21] = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[20],
-      80 * v3);
-  v4 = a1[5];
-  a1[20] = 0;
-  a1[22] = 0x80000000;
-  *a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v4 > 0 )
-  {
-    for ( i = 0; i < v4; ++i )
-    {
-      v6 = *(uint32_t *)(a1[4] + 4 * i);
-      if ( v6 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)(a1[4] + 4 * i));
-        v4 = a1[5];
-      }
-    }
-  }
-  v7 = a1[6];
-  a1[5] = 0;
-  if ( v7 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[4],
-      4 * v7);
-  a1[4] = 0;
-  a1[6] = 0x80000000;
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<PhysicsVehicleLinearCastWheelCollideBase *>(a1)->PhysicsVehicleLinearCastWheelCollideBase::~PhysicsVehicleLinearCastWheelCollideBase();
+  return (int (**)(int))(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_68E0E0  (binary VA: 0x68e0e0)
@@ -7594,20 +7363,9 @@ int sub_68E0E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_68E0F0(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052208);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_2052228);
-  sub_6B4810(*(uint32_t *)(a1 + 20));
-  sub_6B4810(*(uint32_t *)(a1 + 16));
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2054D28);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 36;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<hkpWindRegion *>(a1)->hkpWindRegion::~hkpWindRegion();
+  hkpWindRegion::operator delete(reinterpret_cast<void *>(a1), sizeof(hkpWindRegion));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7749,75 +7507,9 @@ int sub_68EA20(int a1)
 // ----------------------------------------------------------------------------
 int sub_68EBB0(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int i;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052408);
-  if ( *(uint32_t *)(a1 + 40) != 0 )
-    sub_6B4810(*(uint32_t *)(a1 + 40));
-  v1 = *(uint32_t *)(a1 + 112);
-  *(uint32_t *)(a1 + 108) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 104),
-      4 * v1);
-  v2 = *(uint32_t *)(a1 + 100);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 112) = 0x80000000;
-  *(uint32_t *)(a1 + 96) = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 92),
-      4 * v2);
-  v3 = *(uint32_t *)(a1 + 88);
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 100) = 0x80000000;
-  *(uint32_t *)(a1 + 84) = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 80),
-      80 * v3);
-  v4 = *(uint32_t *)(a1 + 20);
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 88) = 0x80000000;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v4 > 0 )
-  {
-    for ( i = 0; i < v4; ++i )
-    {
-      v6 = *(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i);
-      if ( v6 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i));
-        v4 = *(uint32_t *)(a1 + 20);
-      }
-    }
-  }
-  v7 = *(uint32_t *)(a1 + 24);
-  *(uint32_t *)(a1 + 20) = 0;
-  if ( v7 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 16),
-      4 * v7);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0x80000000;
-  v8 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v9 = 128;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v9 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v8, 12, a1, v9);
+  reinterpret_cast<PhysicsVehicleLinearCastWheelCollideBase *>(a1)->PhysicsVehicleLinearCastWheelCollideBase::~PhysicsVehicleLinearCastWheelCollideBase();
+  PhysicsVehicleLinearCastWheelCollideBase::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsVehicleLinearCastWheelCollideBase));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -21787,7 +21479,7 @@ uint32_t * sub_6B0E30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B0E50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054D28);
+  reinterpret_cast<hkpWorldPostCollideListener *>(a1)->hkpWorldPostCollideListener::~hkpWorldPostCollideListener();
   return a1;
 }
 
@@ -22193,7 +21885,7 @@ uint32_t * sub_6B1340(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B1360(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<hkpCharacterRigidBodyCinfo *>(a1)->hkpCharacterRigidBodyCinfo::~hkpCharacterRigidBodyCinfo();
   return a1;
 }
 
@@ -22221,8 +21913,7 @@ int sub_6B13A0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B13B0(uint32_t *a1)
 {
-  a1[1] = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<PhysicsHavokEntityContactListener *>(a1)->PhysicsHavokEntityContactListener::~PhysicsHavokEntityContactListener();
   return a1;
 }
 
@@ -22241,7 +21932,7 @@ void nullsub_128()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B13F0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<hkpWind *>(a1)->hkpWind::~hkpWind();
   return a1;
 }
 
@@ -22700,7 +22391,7 @@ int sub_6B1840()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B1850(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20551F0);
+  reinterpret_cast<PhysicsHavokClosestRayHitCollector *>(a1)->PhysicsHavokClosestRayHitCollector::~PhysicsHavokClosestRayHitCollector();
   return a1;
 }
 
@@ -22713,20 +22404,8 @@ uint32_t * sub_6B1850(uint32_t *a1)
 // ============================================================================
 void ( **sub_6B1870(uint32_t *a1))()
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2055220);
-  v1 = a1[5];
-  a1[4] = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[3],
-      80 * v1);
-  a1[3] = 0;
-  a1[5] = 0x80000000;
-  *a1 = (uint32_t)(uintptr_t)(&off_20551F0);
-  return (void (**)())(uintptr_t)(&off_20551F0);
+  reinterpret_cast<PhysicsHavokRayHitCollector *>(a1)->PhysicsHavokRayHitCollector::~PhysicsHavokRayHitCollector();
+  return (void (**)())(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6B18F0  (binary VA: 0x6b18f0)
@@ -22790,7 +22469,7 @@ void sub_6B1970()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B1990(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20551F0);
+  reinterpret_cast<PhysicsIgnoreBodyRayHitCollector *>(a1)->PhysicsIgnoreBodyRayHitCollector::~PhysicsIgnoreBodyRayHitCollector();
   return a1;
 }
 
@@ -22809,7 +22488,7 @@ int sub_6B19B0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B19C0(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<PhysicsHavokWind *>(a1)->PhysicsHavokWind::~PhysicsHavokWind();
   return a1;
 }
 
@@ -22829,7 +22508,7 @@ uint32_t * sub_6B19E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B1A00(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
+  reinterpret_cast<GlfHkFileSystem *>(a1)->GlfHkFileSystem::~GlfHkFileSystem();
   return a1;
 }
 
@@ -22849,7 +22528,7 @@ void sub_6B1A20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6B1A50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_20551F0);
+  reinterpret_cast<PhysicsIgnoreBodyRayHitCollector *>(a1)->PhysicsIgnoreBodyRayHitCollector::~PhysicsIgnoreBodyRayHitCollector();
   opDelete(a1);
 }
 
@@ -22878,8 +22557,7 @@ int sub_6B1AB0(int a1)
 // ----------------------------------------------------------------------------
 void sub_6B1AC0(uint32_t *a1)
 {
-  a1[1] = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *a1 = (uint32_t)(uintptr_t)(&off_2054FC8);
+  reinterpret_cast<PhysicsHavokEntityContactListener *>(a1)->PhysicsHavokEntityContactListener::~PhysicsHavokEntityContactListener();
   opDelete(a1);
 }
 
@@ -22909,7 +22587,7 @@ void sub_6B1B30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6B1B60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2054D28);
+  reinterpret_cast<hkpWorldPostCollideListener *>(a1)->hkpWorldPostCollideListener::~hkpWorldPostCollideListener();
   opDelete(a1);
 }
 
@@ -22987,39 +22665,7 @@ int sub_6B1D00(int a1)
 // ----------------------------------------------------------------------------
 void sub_6B1D10(hkpVehicleInstance::Self *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  v1 = *((uint32_t *)a1 + 39);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054E28);
-  v2 = v1 - 1;
-  *((uint32_t *)a1 + 37) = ((uint32_t)(uintptr_t)&off_2054E7C);
-  if ( v2 >= 0 )
-  {
-    v3 = 4 * v2;
-    do
-    {
-      --v2;
-      v4 = *(uint32_t *)(*((uint32_t *)a1 + 38) + v3);
-      v3 -= 4;
-      hkpEntity::removeEntityListener(v4, (char *)a1 + 148);
-    }
-    while ( v2 != -1 );
-  }
-  v5 = *((uint32_t *)a1 + 40);
-  *((uint32_t *)a1 + 39) = 0;
-  if ( v5 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)a1 + 38),
-      4 * v5);
-  *((uint32_t *)a1 + 38) = 0;
-  *((uint32_t *)a1 + 40) = 0x80000000;
-  *((uint32_t *)a1 + 37) = (uint32_t)(uintptr_t)(&off_2054DE8);
-  hkpVehicleInstance::Destroy(a1);
+  reinterpret_cast<PhysicsVehicleInstance *>(a1)->PhysicsVehicleInstance::~PhysicsVehicleInstance();
 }
 
 
@@ -23079,11 +22725,7 @@ int sub_6B1E80(int a1)
 // ----------------------------------------------------------------------------
 void sub_6B1E90(hkpBroadPhaseBorder::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2055048);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_205507C);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2055094);
-  *((uint32_t *)a1 + 4) = ((uint32_t)(uintptr_t)&off_20550AC);
-  hkpBroadPhaseBorder::Destroy(a1);
+  reinterpret_cast<PhysicsHavokWorldBorder *>(a1)->PhysicsHavokWorldBorder::~PhysicsHavokWorldBorder();
 }
 
 // ----------------------------------------------------------------------------
@@ -23119,11 +22761,7 @@ int sub_6B1EF0(int a1)
 // ----------------------------------------------------------------------------
 void sub_6B1F00(hkpTriggerVolume::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2055148);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_205518C);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_20551B4);
-  *((uint32_t *)a1 + 4) = ((uint32_t)(uintptr_t)&off_20551CC);
-  hkpTriggerVolume::Destroy(a1);
+  reinterpret_cast<WaterTriggerVolume *>(a1)->WaterTriggerVolume::~WaterTriggerVolume();
 }
 
 // ----------------------------------------------------------------------------
@@ -23387,15 +23025,9 @@ int sub_6B21F0(uint32_t *a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int sub_6B22D0(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<GlfHkFileSystem *>(a1)->GlfHkFileSystem::~GlfHkFileSystem();
+  GlfHkFileSystem::operator delete(reinterpret_cast<void *>(a1), sizeof(GlfHkFileSystem));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23404,15 +23036,9 @@ int sub_6B22D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B2340(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 80;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<PhysicsHavokWind *>(a1)->PhysicsHavokWind::~PhysicsHavokWind();
+  PhysicsHavokWind::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsHavokWind));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23441,14 +23067,9 @@ int sub_6B23C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6B2420(uint32_t *a1)
 {
-  int address;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20551F0);
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  return (*(int (**)(uint32_t, uint32_t *, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 12))(
-           *(uint32_t *)(*(uint32_t *)address + 44),
-           a1,
-           112);
+  reinterpret_cast<PhysicsHavokClosestRayHitCollector *>(a1)->PhysicsHavokClosestRayHitCollector::~PhysicsHavokClosestRayHitCollector();
+  PhysicsHavokClosestRayHitCollector::operator delete(a1, sizeof(PhysicsHavokClosestRayHitCollector));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23491,15 +23112,9 @@ int sub_6B24F0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B2560(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 8;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<hkpWind *>(a1)->hkpWind::~hkpWind();
+  hkpWind::operator delete(reinterpret_cast<void *>(a1), sizeof(hkpWind));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23508,15 +23123,9 @@ int sub_6B2560(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B25D0(int a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 112;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v2 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<hkpCharacterRigidBodyCinfo *>(a1)->hkpCharacterRigidBodyCinfo::~hkpCharacterRigidBodyCinfo();
+  hkpCharacterRigidBodyCinfo::operator delete(reinterpret_cast<void *>(a1), sizeof(hkpCharacterRigidBodyCinfo));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23669,19 +23278,9 @@ int sub_6B2950(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B2960(hkpTriggerVolume::Self *a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2055148);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_205518C);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_20551B4);
-  *((uint32_t *)a1 + 4) = ((uint32_t)(uintptr_t)&off_20551CC);
-  hkpTriggerVolume::Destroy(a1);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 72;
-  if ( *((uint16_t *)a1 + 3) != 0xFFFF )
-    v2 = *((uint16_t *)a1 + 3);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<WaterTriggerVolume *>(a1)->WaterTriggerVolume::~WaterTriggerVolume();
+  WaterTriggerVolume::operator delete(a1, sizeof(WaterTriggerVolume));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23736,19 +23335,9 @@ int sub_6B2AA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B2AB0(hkpBroadPhaseBorder::Self *a1)
 {
-  int v1;
-  int v2;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2055048);
-  *((uint32_t *)a1 + 2) = ((uint32_t)(uintptr_t)&off_205507C);
-  *((uint32_t *)a1 + 3) = ((uint32_t)(uintptr_t)&off_2055094);
-  *((uint32_t *)a1 + 4) = ((uint32_t)(uintptr_t)&off_20550AC);
-  hkpBroadPhaseBorder::Destroy(a1);
-  v1 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v2 = 72;
-  if ( *((uint16_t *)a1 + 3) != 0xFFFF )
-    v2 = *((uint16_t *)a1 + 3);
-  return G4_VCALL<int>(v1, 12, a1, v2);
+  reinterpret_cast<PhysicsHavokWorldBorder *>(a1)->PhysicsHavokWorldBorder::~PhysicsHavokWorldBorder();
+  PhysicsHavokWorldBorder::operator delete(a1, sizeof(PhysicsHavokWorldBorder));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -23794,19 +23383,7 @@ int sub_6B2C00(int a1, hkpEntity::Self *a2)
 // ----------------------------------------------------------------------------
 void sub_6B2D40(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2055220);
-  v1 = a1[5];
-  a1[4] = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[3],
-      80 * v1);
-  a1[3] = 0;
-  a1[5] = 0x80000000;
-  *a1 = (uint32_t)(uintptr_t)(&off_20551F0);
+  reinterpret_cast<PhysicsHavokRayHitCollector *>(a1)->PhysicsHavokRayHitCollector::~PhysicsHavokRayHitCollector();
   opDelete(a1);
 }
 
@@ -24486,46 +24063,9 @@ int sub_6B3CF0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6B3D00(hkpVehicleInstance::Self *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-
-  v1 = *((uint32_t *)a1 + 39);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054E28);
-  v2 = v1 - 1;
-  *((uint32_t *)a1 + 37) = ((uint32_t)(uintptr_t)&off_2054E7C);
-  if ( v2 >= 0 )
-  {
-    v3 = 4 * v2;
-    do
-    {
-      --v2;
-      v4 = *(uint32_t *)(*((uint32_t *)a1 + 38) + v3);
-      v3 -= 4;
-      hkpEntity::removeEntityListener(v4, (char *)a1 + 148);
-    }
-    while ( v2 != -1 );
-  }
-  v5 = *((uint32_t *)a1 + 40);
-  *((uint32_t *)a1 + 39) = 0;
-  if ( v5 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)a1 + 38),
-      4 * v5);
-  *((uint32_t *)a1 + 38) = 0;
-  *((uint32_t *)a1 + 37) = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *((uint32_t *)a1 + 40) = 0x80000000;
-  hkpVehicleInstance::Destroy(a1);
-  v6 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v7 = 180;
-  if ( *((uint16_t *)a1 + 3) != 0xFFFF )
-    v7 = *((uint16_t *)a1 + 3);
-  return G4_VCALL<int>(v6, 12, a1, v7);
+  reinterpret_cast<PhysicsVehicleInstance *>(a1)->PhysicsVehicleInstance::~PhysicsVehicleInstance();
+  PhysicsVehicleInstance::operator delete(a1, sizeof(PhysicsVehicleInstance));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -25101,23 +24641,8 @@ int sub_6B4810(int a1)
 // ============================================================================
 int (**sub_6B4860(uint32_t *a1))(int)
 {
-  int v1;
-  int v2;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_20550C8);
-  if ( a1[26] != 0 )
-    sub_6B4810(a1[26]);
-  v1 = a1[22];
-  a1[26] = 0;
-  if ( v1 != 0 )
-    sub_6B4810(v1);
-  v2 = a1[21];
-  a1[22] = 0;
-  if ( v2 != 0 )
-    sub_6B4810(v2);
-  a1[21] = 0;
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<hkpWorldCinfo *>(a1)->hkpWorldCinfo::~hkpWorldCinfo();
+  return (int (**)(int))(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6B48D0  (binary VA: 0x6b48d0)
@@ -25200,29 +24725,9 @@ int (**sub_6B4AD0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_6B4B70(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20550C8);
-  if ( *(uint32_t *)(a1 + 104) != 0 )
-    sub_6B4810(*(uint32_t *)(a1 + 104));
-  v1 = *(uint32_t *)(a1 + 88);
-  *(uint32_t *)(a1 + 104) = 0;
-  if ( v1 != 0 )
-    sub_6B4810(v1);
-  v2 = *(uint32_t *)(a1 + 84);
-  *(uint32_t *)(a1 + 88) = 0;
-  if ( v2 != 0 )
-    sub_6B4810(v2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  *(uint32_t *)(a1 + 84) = 0;
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 240;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v4 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v3, 12, a1, v4);
+  reinterpret_cast<hkpWorldCinfo *>(a1)->hkpWorldCinfo::~hkpWorldCinfo();
+  hkpWorldCinfo::operator delete(reinterpret_cast<void *>(a1), sizeof(hkpWorldCinfo));
+  return 0;
 }
 
 
@@ -25234,69 +24739,8 @@ int sub_6B4B70(int a1)
 // ============================================================================
 int (**sub_6B4C30(uint32_t *a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int i;
-  int v6;
-  int v7;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2052408);
-  if ( a1[10] != 0 )
-    sub_6B4810(a1[10]);
-  v1 = a1[28];
-  a1[27] = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[26],
-      4 * v1);
-  v2 = a1[25];
-  a1[26] = 0;
-  a1[28] = 0x80000000;
-  a1[24] = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[23],
-      4 * v2);
-  v3 = a1[22];
-  a1[23] = 0;
-  a1[25] = 0x80000000;
-  a1[21] = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[20],
-      80 * v3);
-  v4 = a1[5];
-  a1[20] = 0;
-  a1[22] = 0x80000000;
-  *a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v4 > 0 )
-  {
-    for ( i = 0; i < v4; ++i )
-    {
-      v6 = *(uint32_t *)(a1[4] + 4 * i);
-      if ( v6 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)(a1[4] + 4 * i));
-        v4 = a1[5];
-      }
-    }
-  }
-  v7 = a1[6];
-  a1[5] = 0;
-  if ( v7 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      a1[4],
-      4 * v7);
-  a1[4] = 0;
-  a1[6] = 0x80000000;
-  *a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2054CB8));
+  reinterpret_cast<PhysicsVehicleLinearCastWheelCollide *>(a1)->PhysicsVehicleLinearCastWheelCollide::~PhysicsVehicleLinearCastWheelCollide();
+  return (int (**)(int))(uintptr_t)(*a1);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6B4D90  (binary VA: 0x6b4d90)
@@ -25304,75 +24748,9 @@ int (**sub_6B4C30(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_6B4D90(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int i;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052408);
-  if ( *(uint32_t *)(a1 + 40) != 0 )
-    sub_6B4810(*(uint32_t *)(a1 + 40));
-  v1 = *(uint32_t *)(a1 + 112);
-  *(uint32_t *)(a1 + 108) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 104),
-      4 * v1);
-  v2 = *(uint32_t *)(a1 + 100);
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 112) = 0x80000000;
-  *(uint32_t *)(a1 + 96) = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 92),
-      4 * v2);
-  v3 = *(uint32_t *)(a1 + 88);
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 100) = 0x80000000;
-  *(uint32_t *)(a1 + 84) = 0;
-  if ( v3 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 80),
-      80 * v3);
-  v4 = *(uint32_t *)(a1 + 20);
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 88) = 0x80000000;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2052348);
-  if ( v4 > 0 )
-  {
-    for ( i = 0; i < v4; ++i )
-    {
-      v6 = *(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i);
-      if ( v6 != 0 )
-      {
-        (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)(*(uint32_t *)(a1 + 16) + 4 * i));
-        v4 = *(uint32_t *)(a1 + 20);
-      }
-    }
-  }
-  v7 = *(uint32_t *)(a1 + 24);
-  *(uint32_t *)(a1 + 20) = 0;
-  if ( v7 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *(uint32_t *)(a1 + 16),
-      4 * v7);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2054CB8);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0x80000000;
-  v8 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v9 = 128;
-  if ( *(uint16_t *)(a1 + 6) != 0xFFFF )
-    v9 = *(uint16_t *)(a1 + 6);
-  return G4_VCALL<int>(v8, 12, a1, v9);
+  reinterpret_cast<PhysicsVehicleLinearCastWheelCollide *>(a1)->PhysicsVehicleLinearCastWheelCollide::~PhysicsVehicleLinearCastWheelCollide();
+  PhysicsVehicleLinearCastWheelCollide::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsVehicleLinearCastWheelCollide));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

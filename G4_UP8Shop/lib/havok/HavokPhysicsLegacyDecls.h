@@ -159,9 +159,6 @@ namespace hkpCdBody {
 namespace hkpCenterOfMassChangerModifierConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpCenterOfMassChangerModifierConstraintAtom
-namespace hkpCharacterRigidBodyCinfo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpCharacterRigidBodyCinfo
 namespace hkpCogWheelConstraintAtom {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpCogWheelConstraintAtom
@@ -576,9 +573,6 @@ namespace hkpWorldAgentUtil {
 namespace hkpWorldCallbackUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpWorldCallbackUtil
-namespace hkpWorldCinfo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpWorldCinfo
 namespace hkpWorldConstraintUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpWorldConstraintUtil
@@ -613,6 +607,7 @@ struct hkpVelocityAccumulatorOffset;
 #include "havok/HavokPhysicsBases.h"
 #include "havok/HavokCollideShapesTypes.h"
 #include "havok/HavokConstraintTypes.h"
+#include "havok/HavokDynamicsExtraBases.h"
 #include "havok/HavokDynamicsPreCollideTypes.h"
 #include "havok/HavokCollideBroadphaseTypes.h"
 #include "havok/HavokCollideAgentsTypes.h"
@@ -976,9 +971,6 @@ namespace hkpCenterOfMassChangerModifierConstraintAtom {
   float * collisionResponseBeginCallback(float *a1, int a2, int a3, float *a4, int a5, float *a6);
   float * collisionResponseEndCallback(float *a1, int a2, int a3, int a4, float *a5, int a6, float *a7);
 } // namespace hkpCenterOfMassChangerModifierConstraintAtom
-namespace hkpCharacterRigidBodyCinfo {
-  void * staticClass();
-} // namespace hkpCharacterRigidBodyCinfo
 namespace hkpCogWheelConstraintAtom {
   void * staticClass();
 } // namespace hkpCogWheelConstraintAtom
@@ -1867,13 +1859,6 @@ namespace hkpWorldCallbackUtil {
   int fireContactPointRemoved(int a1, int a2);
   int fireContactProcess(int a1, int a2);
 } // namespace hkpWorldCallbackUtil
-namespace hkpWorldCinfo {
-  void Construct(hkpWorldCinfo::Self *self);
-  hkpWorldCinfo::Self * setBroadPhaseWorldSize(hkpWorldCinfo::Self *self, unsigned int a2);
-  uint32_t * setupSolverInfo(uint32_t *a1, int a2);
-  float * Construct(float *a1, int a2);
-  void * staticClass();
-} // namespace hkpWorldCinfo
 namespace hkpWorldConstraintUtil {
   int addConstraint(hkpWorldConstraintUtil::Self *self, hkpWorld::Self *a2);
   hkpWorldConstraintUtil::Self * removeConstraint(hkpWorldConstraintUtil::Self *self);

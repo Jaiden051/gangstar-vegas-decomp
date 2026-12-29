@@ -5,19 +5,11 @@
 // HavokDynamicsVehicleTypes.h (2 _ZTVs), and upgraded hkpBreakableMultiMaterial::InverseMapping (1 _ZTV) -> 57 _ZTVs total.
 // 100% ZERO-PCH; alignas(4) NEON-safe; reuses G4HkPhysVec4Raw / G4HkBoolSret / G4HkResultSret from HavokPhysicsBases.h.
 
+#include "havok/HavokDynamicsExtraBases.h"
 #include "havok/HavokDynamicsPreCollideTypes.h"
 #include "havok/HavokCollideBroadphaseTypes.h"
 #include <cstddef>
 #include <cstdint>
-
-// hkpCharacterControllerCinfo (32B-3: sizeof=8, dsize=8, align=4; NO_ZTV abstract base)
-class hkpCharacterControllerCinfo : public hkReferencedObject {
-public:
-    struct Self { uint8_t opaque[256]; };
-    ~hkpCharacterControllerCinfo() override {}
-    // Legacy decompiled static members & shims (zero-mangling-churn)
-    static void * staticClass();
-};
 
 namespace hkpBreakableBody {
 // hkpBreakableBody::Controller (32B-1: sizeof=12, dsize=12, align=4; _ZTVN16hkpBreakableBody10ControllerE @ 0x209dd98, 28B, 5 slots)

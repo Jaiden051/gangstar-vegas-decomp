@@ -173,38 +173,9 @@ int sub_6D35F0(int a1)
 // ----------------------------------------------------------------------------
 int PhysicsHavokBuoyancyAction::Destroy(hkpUnaryAction::Self *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20578A8);
-  *((uint32_t *)a1 + 7) = ((uint32_t)(uintptr_t)&off_20578E0);
-  v1 = *((uint32_t *)a1 + 15);
-  *((uint32_t *)a1 + 14) = 0;
-  if ( v1 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)a1 + 13),
-      32 * v1);
-  v2 = *((uint32_t *)a1 + 12);
-  *((uint32_t *)a1 + 13) = 0;
-  *((uint32_t *)a1 + 15) = 0x80000000;
-  *((uint32_t *)a1 + 11) = 0;
-  if ( v2 >= 0 )
-    (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
-      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
-      *((uint32_t *)a1 + 10),
-      16 * v2);
-  *((uint32_t *)a1 + 10) = 0;
-  *((uint32_t *)a1 + 7) = (uint32_t)(uintptr_t)(&off_2054DE8);
-  *((uint32_t *)a1 + 12) = 0x80000000;
-  hkpUnaryAction::Destroy(a1);
-  v3 = *(uint32_t *)(*(uint32_t *)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE) + 44);
-  v4 = 64;
-  if ( *((uint16_t *)a1 + 3) != 0xFFFF )
-    v4 = *((uint16_t *)a1 + 3);
-  return G4_VCALL<int>(v3, 12, a1, v4);
+  reinterpret_cast<PhysicsHavokBuoyancyAction *>(a1)->PhysicsHavokBuoyancyAction::~PhysicsHavokBuoyancyAction();
+  PhysicsHavokBuoyancyAction::operator delete(a1, sizeof(PhysicsHavokBuoyancyAction));
+  return 0;
 }
 
 
