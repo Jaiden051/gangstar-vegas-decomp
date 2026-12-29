@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
+#include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "Game/Physics/PhysicsStates.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
 #include "TU07_HavokVehicleAndBuoyancy.h"
@@ -256,7 +257,7 @@ bool sub_6BA270(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6BA290(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsCharacterContext *>(a1)->PhysicsCharacterContext::~PhysicsCharacterContext();
   return a1;
 }
 
@@ -471,7 +472,7 @@ bool sub_6BA580(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6BA5A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsHelicopterContext *>(a1)->PhysicsHelicopterContext::~PhysicsHelicopterContext();
   return a1;
 }
 
@@ -641,7 +642,7 @@ bool sub_6BA820(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6BA840(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsJetpackContext *>(a1)->PhysicsJetpackContext::~PhysicsJetpackContext();
   return a1;
 }
 
@@ -651,7 +652,7 @@ uint32_t * sub_6BA840(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6BA860(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsContext *>(a1)->PhysicsContext::~PhysicsContext();
   return a1;
 }
 
@@ -745,7 +746,7 @@ int sub_6BA970()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6BA980(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsVTOLContext *>(a1)->PhysicsVTOLContext::~PhysicsVTOLContext();
   return a1;
 }
 
@@ -855,7 +856,7 @@ void sub_6BAB00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6BAB30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsVTOLContext *>(a1)->PhysicsVTOLContext::~PhysicsVTOLContext();
   opDelete(a1);
 }
 
@@ -865,7 +866,7 @@ void sub_6BAB30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6BAB60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsContext *>(a1)->PhysicsContext::~PhysicsContext();
   opDelete(a1);
 }
 
@@ -875,7 +876,7 @@ void sub_6BAB60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6BAB90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsJetpackContext *>(a1)->PhysicsJetpackContext::~PhysicsJetpackContext();
   opDelete(a1);
 }
 
@@ -885,7 +886,7 @@ void sub_6BAB90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6BABC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsHelicopterContext *>(a1)->PhysicsHelicopterContext::~PhysicsHelicopterContext();
   opDelete(a1);
 }
 
@@ -895,7 +896,7 @@ void sub_6BABC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6BABF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
+  reinterpret_cast<PhysicsCharacterContext *>(a1)->PhysicsCharacterContext::~PhysicsCharacterContext();
   opDelete(a1);
 }
 
@@ -3304,19 +3305,9 @@ uint32_t * sub_6C1870(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_6C18E0(int a1, int a2, int a3)
 {
-  *(uint32_t *)(a1 + 8) = a3;
-  *(uint32_t *)(a1 + 12) = a3;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055510);
-  *(uint32_t *)(a1 + 4) = a2;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 24) = 1;
-  *(uint8_t *)(a1 + 40) = 1;
-  *(uint32_t *)(a1 + 48) = 1112014848;
-  *(uint32_t *)(a1 + 44) = 1162039296;
-  *(uint32_t *)(a1 + 52) = 1065353216;
-  *(uint8_t *)(a1 + 20) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsCharacterContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return a1;
 }
 
@@ -3339,80 +3330,7 @@ int sub_6C1940(int a1, char a2)
 // ============================================================================
 int (**sub_6C1990(int a1))(int)
 {
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-
-  v1 = 64;
-  v2 = (uint16_t *)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055818);
-  *(uint32_t *)(a1 + 4) = 25;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 1065353216;
-  if ( ((a1 + 64) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 65);
-    *(uint8_t *)(a1 + 64) = 0;
-    LOWORD(v1) = 63;
-    if ( ((a1 + 65) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  *(uint32_t *)(a1 + 64) = 1065353216;
-  *(uint32_t *)(a1 + 84) = 1065353216;
-  *(uint32_t *)(a1 + 104) = 1065353216;
-  *(uint32_t *)(a1 + 124) = 1065353216;
-  *(uint8_t *)(a1 + 128) = 0;
-  *(uint8_t *)(a1 + 129) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 152) = 2;
-  *(uint32_t *)(a1 + 164) = 1065353216;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint8_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055528);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsCharacterContextInput();
   return (int (**)(int))(uintptr_t)(&off_2055528);
 }
 // ----------------------------------------------------------------------------
@@ -3421,16 +3339,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C1BF0(uint32_t *a1)
 {
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2055540);
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
+  new (a1) PhysicsCharacterContextOutput();
   return a1;
 }
 
@@ -5035,10 +4944,9 @@ uint32_t * sub_6C42F0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4330(uint32_t *a1, int a2, int a3)
 {
-  a1[2] = a3;
-  a1[3] = a3;
-  a1[1] = a2;
-  *a1 = (uint32_t)(uintptr_t)(&off_20556B0);
+  new (a1) PhysicsHelicopterContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return a1;
 }
 
@@ -5051,68 +4959,7 @@ uint32_t * sub_6C4330(uint32_t *a1, int a2, int a3)
 // ============================================================================
 int (**sub_6C4360(int a1))(int)
 {
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-
-  v1 = 64;
-  v2 = (uint16_t *)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055818);
-  *(uint32_t *)(a1 + 4) = 25;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 1065353216;
-  if ( ((a1 + 64) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 65);
-    *(uint8_t *)(a1 + 64) = 0;
-    LOWORD(v1) = 63;
-    if ( ((a1 + 65) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  *(uint32_t *)(a1 + 64) = 1065353216;
-  *(uint32_t *)(a1 + 84) = 1065353216;
-  *(uint32_t *)(a1 + 104) = 1065353216;
-  *(uint32_t *)(a1 + 124) = 1065353216;
-  *(uint8_t *)(a1 + 128) = 0;
-  *(uint8_t *)(a1 + 129) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint8_t *)(a1 + 164) = 0;
-  *(uint8_t *)(a1 + 165) = 0;
-  *(uint8_t *)(a1 + 166) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20556C8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsHelicopterContextInput();
   return (int (**)(int))(uintptr_t)(&off_20556C8);
 }
 // ----------------------------------------------------------------------------
@@ -5121,13 +4968,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4530(uint32_t *a1)
 {
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204E060);
+  new (a1) PhysicsHelicopterContextOutput();
   return a1;
 }
 
@@ -5301,10 +5142,9 @@ uint32_t * sub_6C47F0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4880(uint32_t *a1, int a2, int a3)
 {
-  a1[2] = a3;
-  a1[3] = a3;
-  a1[1] = a2;
-  *a1 = (uint32_t)(uintptr_t)(&off_20557D0);
+  new (a1) PhysicsJetpackContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return a1;
 }
 
@@ -5317,70 +5157,7 @@ uint32_t * sub_6C4880(uint32_t *a1, int a2, int a3)
 // ============================================================================
 int (**sub_6C48B0(int a1))(int)
 {
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-
-  v1 = 64;
-  v2 = (uint16_t *)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055818);
-  *(uint32_t *)(a1 + 4) = 25;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 1065353216;
-  if ( ((a1 + 64) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 65);
-    *(uint8_t *)(a1 + 64) = 0;
-    LOWORD(v1) = 63;
-    if ( ((a1 + 65) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  *(uint32_t *)(a1 + 64) = 1065353216;
-  *(uint32_t *)(a1 + 84) = 1065353216;
-  *(uint32_t *)(a1 + 104) = 1065353216;
-  *(uint32_t *)(a1 + 124) = 1065353216;
-  *(uint8_t *)(a1 + 128) = 0;
-  *(uint8_t *)(a1 + 129) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint8_t *)(a1 + 164) = 0;
-  *(uint8_t *)(a1 + 165) = 0;
-  *(uint8_t *)(a1 + 166) = 0;
-  *(uint32_t *)(a1 + 168) = -1078659925;
-  *(uint32_t *)(a1 + 172) = 1061752795;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20557E8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsJetpackContextInput();
   return (int (**)(int))(uintptr_t)(&off_20557E8);
 }
 // ----------------------------------------------------------------------------
@@ -5389,13 +5166,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4AB0(uint32_t *a1)
 {
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_2058688);
+  new (a1) PhysicsJetpackContextOutput();
   return a1;
 }
 
@@ -5422,10 +5193,9 @@ uint32_t * sub_6C4AE0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4B30(uint32_t *a1, int a2, int a3)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055800);
-  a1[1] = a2;
-  a1[2] = a3;
-  a1[3] = a3;
+  new (a1) PhysicsContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return a1;
 }
 
@@ -5444,61 +5214,8 @@ int sub_6C4B60(int a1)
 // ----------------------------------------------------------------------------
 int sub_6C4B80(int a1)
 {
-  unsigned int v1;
-  uint16_t *v2;
-  int result;
-  uint16_t *v4;
-
-  v1 = 64;
-  v2 = (uint16_t *)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055818);
-  *(uint32_t *)(a1 + 4) = 25;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 1065353216;
-  if ( ((a1 + 64) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 65);
-    *(uint8_t *)(a1 + 64) = 0;
-    LOWORD(v1) = 63;
-    if ( ((a1 + 65) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  result = 0;
-  memset(v2, 0, 4 * (v1 >> 2));
-  v4 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  *(uint32_t *)(a1 + 64) = 1065353216;
-  *(uint32_t *)(a1 + 84) = 1065353216;
-  *(uint32_t *)(a1 + 104) = 1065353216;
-  *(uint32_t *)(a1 + 124) = 1065353216;
-  *(uint8_t *)(a1 + 128) = 0;
-  *(uint8_t *)(a1 + 129) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsContextInput();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5507,13 +5224,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4CB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
+  new (a1) PhysicsContextOutput();
   return a1;
 }
 
@@ -5578,10 +5289,9 @@ int sub_6C4E40(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C4EA0(uint32_t *a1, int a2, int a3)
 {
-  a1[2] = a3;
-  a1[3] = a3;
-  a1[1] = a2;
-  *a1 = (uint32_t)(uintptr_t)(&off_20558A8);
+  new (a1) PhysicsVTOLContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return a1;
 }
 
@@ -5594,121 +5304,7 @@ uint32_t * sub_6C4EA0(uint32_t *a1, int a2, int a3)
 // ============================================================================
 int (**sub_6C4ED0(int a1))(int)
 {
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-  uint16_t *v4;
-  unsigned int v5;
-  uint16_t *v6;
-
-  v1 = 64;
-  v2 = (uint16_t *)(a1 + 64);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055818);
-  *(uint32_t *)(a1 + 4) = 25;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 1065353216;
-  if ( ((a1 + 64) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 65);
-    *(uint8_t *)(a1 + 64) = 0;
-    LOBYTE(v1) = 63;
-    if ( ((a1 + 65) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  *(uint32_t *)(a1 + 64) = 1065353216;
-  *(uint32_t *)(a1 + 84) = 1065353216;
-  *(uint32_t *)(a1 + 104) = 1065353216;
-  *(uint32_t *)(a1 + 124) = 1065353216;
-  *(uint8_t *)(a1 + 128) = 0;
-  *(uint8_t *)(a1 + 129) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  v4 = (uint16_t *)(a1 + 436);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20558C8);
-  sub_6EEA50(a1 + 140);
-  *(uint32_t *)(a1 + 372) = (uint32_t)(uintptr_t)(&off_2055818);
-  *(uint32_t *)(a1 + 376) = 25;
-  *(uint32_t *)(a1 + 380) = 0;
-  *(uint32_t *)(a1 + 384) = 0;
-  *(uint32_t *)(a1 + 388) = 0;
-  *(uint32_t *)(a1 + 392) = 0;
-  *(uint32_t *)(a1 + 396) = 0;
-  *(uint32_t *)(a1 + 400) = 0;
-  *(uint32_t *)(a1 + 404) = 0;
-  *(uint32_t *)(a1 + 408) = 0;
-  *(uint32_t *)(a1 + 412) = 0;
-  *(uint32_t *)(a1 + 416) = 0;
-  *(uint32_t *)(a1 + 420) = 0;
-  *(uint32_t *)(a1 + 424) = 0;
-  *(uint32_t *)(a1 + 428) = 0;
-  *(uint32_t *)(a1 + 432) = 1065353216;
-  v5 = 64;
-  if ( ((a1 + 436) & 1) != 0 )
-  {
-    v4 = (uint16_t *)(a1 + 437);
-    *(uint8_t *)(a1 + 436) = 0;
-    LOBYTE(v5) = 63;
-    if ( ((a1 + 437) & 2) == 0 )
-      goto LABEL_9;
-  }
-  else if ( (((uint8_t)a1 - 76) & 2) == 0 )
-  {
-    goto LABEL_9;
-  }
-  *v4 = 0;
-  v5 -= 2;
-  ++v4;
-LABEL_9:
-  memset(v4, 0, 4 * (v5 >> 2));
-  v6 = &v4[2 * (v5 >> 2)];
-  if ( (v5 & 2) != 0 )
-    *v6++ = 0;
-  if ( (v5 & 1) != 0 )
-    *(uint8_t *)v6 = 0;
-  *(uint32_t *)(a1 + 436) = 1065353216;
-  *(uint32_t *)(a1 + 456) = 1065353216;
-  *(uint32_t *)(a1 + 476) = 1065353216;
-  *(uint32_t *)(a1 + 496) = 1065353216;
-  *(uint8_t *)(a1 + 500) = 0;
-  *(uint8_t *)(a1 + 501) = 0;
-  *(uint32_t *)(a1 + 504) = 0;
-  *(uint32_t *)(a1 + 508) = 0;
-  *(uint32_t *)(a1 + 512) = 0;
-  *(uint32_t *)(a1 + 516) = 0;
-  *(uint32_t *)(a1 + 520) = 0;
-  *(uint32_t *)(a1 + 524) = 0;
-  *(uint32_t *)(a1 + 528) = 0;
-  *(uint32_t *)(a1 + 532) = 0;
-  *(uint8_t *)(a1 + 536) = 0;
-  *(uint8_t *)(a1 + 537) = 0;
-  *(uint8_t *)(a1 + 538) = 0;
-  *(uint32_t *)(a1 + 372) = (uint32_t)(uintptr_t)(&off_20556C8);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsVTOLContextInput();
   return (int (**)(int))(uintptr_t)(&off_20556C8);
 }
 // ----------------------------------------------------------------------------
@@ -5717,13 +5313,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 uint32_t * sub_6C51D0(uint32_t *a1)
 {
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_20586A0);
+  new (a1) PhysicsVTOLContextOutput();
   return a1;
 }
 
@@ -9151,7 +8741,7 @@ int * sub_6CFEA0(int a1, int a2, int a3, float *a4)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2290(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsContextInput *>(a1)->PhysicsContextInput::~PhysicsContextInput();
   return a1;
 }
 
@@ -9161,7 +8751,7 @@ uint32_t * sub_6D2290(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D22B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsContextOutput *>(a1)->PhysicsContextOutput::~PhysicsContextOutput();
   return a1;
 }
 
@@ -9171,7 +8761,7 @@ uint32_t * sub_6D22B0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D22D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsStateInfo *>(a1)->PhysicsStateInfo::~PhysicsStateInfo();
   return a1;
 }
 
@@ -9226,7 +8816,7 @@ int sub_6D2330()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2340(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateParachuteInfo *>(a1)->PhysicsCharacterStateParachuteInfo::~PhysicsCharacterStateParachuteInfo();
   return a1;
 }
 
@@ -9236,7 +8826,7 @@ uint32_t * sub_6D2340(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2360(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateInWaterInfo *>(a1)->PhysicsCharacterStateInWaterInfo::~PhysicsCharacterStateInWaterInfo();
   return a1;
 }
 
@@ -9246,7 +8836,7 @@ uint32_t * sub_6D2360(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2380(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateSkydivingInfo *>(a1)->PhysicsCharacterStateSkydivingInfo::~PhysicsCharacterStateSkydivingInfo();
   return a1;
 }
 
@@ -9274,7 +8864,7 @@ int sub_6D23B0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D23C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsHelicopterStateFlyingInfo *>(a1)->PhysicsHelicopterStateFlyingInfo::~PhysicsHelicopterStateFlyingInfo();
   return a1;
 }
 
@@ -9284,7 +8874,7 @@ uint32_t * sub_6D23C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D23E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsHelicopterStateOnGroundInfo *>(a1)->PhysicsHelicopterStateOnGroundInfo::~PhysicsHelicopterStateOnGroundInfo();
   return a1;
 }
 
@@ -9312,7 +8902,7 @@ int sub_6D2410()
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2420(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsJetpackStateFlyingInfo *>(a1)->PhysicsJetpackStateFlyingInfo::~PhysicsJetpackStateFlyingInfo();
   return a1;
 }
 
@@ -9322,7 +8912,7 @@ uint32_t * sub_6D2420(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2440(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsJetpackStateOnGroundInfo *>(a1)->PhysicsJetpackStateOnGroundInfo::~PhysicsJetpackStateOnGroundInfo();
   return a1;
 }
 
@@ -9332,7 +8922,7 @@ uint32_t * sub_6D2440(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2460(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsHelicopterContextInput *>(a1)->PhysicsHelicopterContextInput::~PhysicsHelicopterContextInput();
   return a1;
 }
 
@@ -9603,9 +9193,7 @@ int (**sub_6D26B0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2730(uint32_t *a1)
 {
-  a1[93] = (uint32_t)(uintptr_t)(&off_2055818);
-  a1[35] = (uint32_t)(uintptr_t)(&off_2055818);
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsVTOLContextInput *>(a1)->PhysicsVTOLContextInput::~PhysicsVTOLContextInput();
   return a1;
 }
 
@@ -9615,7 +9203,7 @@ uint32_t * sub_6D2730(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2760(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsVTOLContextOutput *>(a1)->PhysicsVTOLContextOutput::~PhysicsVTOLContextOutput();
   return a1;
 }
 
@@ -9625,7 +9213,7 @@ uint32_t * sub_6D2760(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2780(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsJetpackContextInput *>(a1)->PhysicsJetpackContextInput::~PhysicsJetpackContextInput();
   return a1;
 }
 
@@ -9665,7 +9253,7 @@ uint32_t * sub_6D27E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D2800(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsJetpackContextOutput *>(a1)->PhysicsJetpackContextOutput::~PhysicsJetpackContextOutput();
   return a1;
 }
 
@@ -9715,7 +9303,7 @@ uint32_t * sub_6D2880(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D28A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsCharacterContextOutput *>(a1)->PhysicsCharacterContextOutput::~PhysicsCharacterContextOutput();
   return a1;
 }
 
@@ -9725,7 +9313,7 @@ uint32_t * sub_6D28A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D28C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsCharacterContextInput *>(a1)->PhysicsCharacterContextInput::~PhysicsCharacterContextInput();
   return a1;
 }
 
@@ -9775,7 +9363,7 @@ uint32_t * sub_6D2940(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2960(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsCharacterContextInput *>(a1)->PhysicsCharacterContextInput::~PhysicsCharacterContextInput();
   opDelete(a1);
 }
 
@@ -9785,7 +9373,7 @@ void sub_6D2960(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2990(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsCharacterContextOutput *>(a1)->PhysicsCharacterContextOutput::~PhysicsCharacterContextOutput();
   opDelete(a1);
 }
 
@@ -9795,7 +9383,7 @@ void sub_6D2990(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D29C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsJetpackContextOutput *>(a1)->PhysicsJetpackContextOutput::~PhysicsJetpackContextOutput();
   opDelete(a1);
 }
 
@@ -9805,7 +9393,7 @@ void sub_6D29C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D29F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsJetpackContextInput *>(a1)->PhysicsJetpackContextInput::~PhysicsJetpackContextInput();
   opDelete(a1);
 }
 
@@ -9815,7 +9403,7 @@ void sub_6D29F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2A20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsVTOLContextOutput *>(a1)->PhysicsVTOLContextOutput::~PhysicsVTOLContextOutput();
   opDelete(a1);
 }
 
@@ -9825,7 +9413,7 @@ void sub_6D2A20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2A50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsHelicopterContextInput *>(a1)->PhysicsHelicopterContextInput::~PhysicsHelicopterContextInput();
   opDelete(a1);
 }
 
@@ -9945,7 +9533,7 @@ void sub_6D2C60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2C90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsJetpackStateOnGroundInfo *>(a1)->PhysicsJetpackStateOnGroundInfo::~PhysicsJetpackStateOnGroundInfo();
   opDelete(a1);
 }
 
@@ -9955,7 +9543,7 @@ void sub_6D2C90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2CC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsJetpackStateFlyingInfo *>(a1)->PhysicsJetpackStateFlyingInfo::~PhysicsJetpackStateFlyingInfo();
   opDelete(a1);
 }
 
@@ -9965,7 +9553,7 @@ void sub_6D2CC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2CF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsHelicopterStateOnGroundInfo *>(a1)->PhysicsHelicopterStateOnGroundInfo::~PhysicsHelicopterStateOnGroundInfo();
   opDelete(a1);
 }
 
@@ -9975,7 +9563,7 @@ void sub_6D2CF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2D20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsHelicopterStateFlyingInfo *>(a1)->PhysicsHelicopterStateFlyingInfo::~PhysicsHelicopterStateFlyingInfo();
   opDelete(a1);
 }
 
@@ -9985,7 +9573,7 @@ void sub_6D2D20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2D50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateSkydivingInfo *>(a1)->PhysicsCharacterStateSkydivingInfo::~PhysicsCharacterStateSkydivingInfo();
   opDelete(a1);
 }
 
@@ -9995,7 +9583,7 @@ void sub_6D2D50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2D80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateInWaterInfo *>(a1)->PhysicsCharacterStateInWaterInfo::~PhysicsCharacterStateInWaterInfo();
   opDelete(a1);
 }
 
@@ -10005,7 +9593,7 @@ void sub_6D2D80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2DB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateParachuteInfo *>(a1)->PhysicsCharacterStateParachuteInfo::~PhysicsCharacterStateParachuteInfo();
   opDelete(a1);
 }
 
@@ -10015,7 +9603,7 @@ void sub_6D2DB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2DE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsStateInfo *>(a1)->PhysicsStateInfo::~PhysicsStateInfo();
   opDelete(a1);
 }
 
@@ -10025,7 +9613,7 @@ void sub_6D2DE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2E10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsContextOutput *>(a1)->PhysicsContextOutput::~PhysicsContextOutput();
   opDelete(a1);
 }
 
@@ -10035,7 +9623,7 @@ void sub_6D2E10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2E40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsContextInput *>(a1)->PhysicsContextInput::~PhysicsContextInput();
   opDelete(a1);
 }
 
@@ -10045,9 +9633,7 @@ void sub_6D2E40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D2E70(uint32_t *a1)
 {
-  a1[93] = (uint32_t)(uintptr_t)(&off_2055818);
-  a1[35] = (uint32_t)(uintptr_t)(&off_2055818);
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsVTOLContextInput *>(a1)->PhysicsVTOLContextInput::~PhysicsVTOLContextInput();
   opDelete(a1);
 }
 

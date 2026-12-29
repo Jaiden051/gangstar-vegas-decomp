@@ -4,6 +4,7 @@
 #include "Game/Persistence/Preferences.h"
 #include "Game/Persistence/SaveGame.h"
 #include "Game/Physics/PhysicsStates.h"
+#include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "TU08_NavMeshAndPlayerProfile.h"
 
 #include <new>
@@ -1375,8 +1376,8 @@ int sub_6D4EC0(uint32_t *a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D4F00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058EF0);
-  return sub_6BA860(a1);
+  reinterpret_cast<PhysicsBoatContext *>(a1)->PhysicsBoatContext::~PhysicsBoatContext();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1385,8 +1386,8 @@ uint32_t * sub_6D4F00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D4F30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058D70);
-  return sub_6BA860(a1);
+  reinterpret_cast<PhysicsBikeContext *>(a1)->PhysicsBikeContext::~PhysicsBikeContext();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1395,8 +1396,8 @@ uint32_t * sub_6D4F30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D4F60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058BF0);
-  return sub_6BA860(a1);
+  reinterpret_cast<PhysicsAirplaneContext *>(a1)->PhysicsAirplaneContext::~PhysicsAirplaneContext();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2134,8 +2135,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 void sub_6D5F60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058BF0);
-  sub_6BA860(a1);
+  reinterpret_cast<PhysicsAirplaneContext *>(a1)->PhysicsAirplaneContext::~PhysicsAirplaneContext();
   opDelete(a1);
 }
 
@@ -2145,8 +2145,7 @@ void sub_6D5F60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D5FA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058EF0);
-  sub_6BA860(a1);
+  reinterpret_cast<PhysicsBoatContext *>(a1)->PhysicsBoatContext::~PhysicsBoatContext();
   opDelete(a1);
 }
 
@@ -2156,8 +2155,7 @@ void sub_6D5FA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_6D5FE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2058D70);
-  sub_6BA860(a1);
+  reinterpret_cast<PhysicsBikeContext *>(a1)->PhysicsBikeContext::~PhysicsBikeContext();
   opDelete(a1);
 }
 
@@ -11834,8 +11832,9 @@ uint32_t * sub_6EE9A0(uint32_t *a1, uint32_t *a2)
 // ============================================================================
 int (**sub_6EEA00(uint32_t *a1, int a2, int a3))(int)
 {
-  sub_6C4B30(a1, a2, a3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058BF0);
+  new (a1) PhysicsAirplaneContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return (int (**)(int))(uintptr_t)(&off_2058BF0);
 }
 // ----------------------------------------------------------------------------
@@ -11844,21 +11843,8 @@ int (**sub_6EEA00(uint32_t *a1, int a2, int a3))(int)
 // ----------------------------------------------------------------------------
 int sub_6EEA50(int a1)
 {
-  int result;
-
-  sub_6C4B80(a1);
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058C08);
-  *(uint8_t *)(a1 + 144) = 0;
-  *(uint8_t *)(a1 + 145) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  for ( result = 0; result != 16; ++result )
-    *(uint32_t *)(a1 + 4 * result + 168) = 0;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsAirplaneContextInput();
+  return 16;
 }
 
 // ----------------------------------------------------------------------------
@@ -11916,11 +11902,7 @@ int sub_6EEBB0(int a1, int a2)
 // ============================================================================
 int (**sub_6EECC0(int a1))(int)
 {
-  sub_6C4CB0((uint32_t *)a1);
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058C20);
-  *(uint8_t *)(a1 + 32) = 0;
-  *(uint8_t *)(a1 + 33) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsAirplaneContextOutput();
   return (int (**)(int))(uintptr_t)(&off_2058C20);
 }
 // ----------------------------------------------------------------------------
@@ -12037,8 +12019,9 @@ uint32_t * sub_6EEEC0(uint32_t *a1)
 // ============================================================================
 int (**sub_6EEEE0(uint32_t *a1, int a2, int a3))(int)
 {
-  sub_6C4B30(a1, a2, a3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058D70);
+  new (a1) PhysicsBikeContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return (int (**)(int))(uintptr_t)(&off_2058D70);
 }
 // ----------------------------------------------------------------------------
@@ -12047,19 +12030,7 @@ int (**sub_6EEEE0(uint32_t *a1, int a2, int a3))(int)
 // ----------------------------------------------------------------------------
 int sub_6EEF30(int a1)
 {
-  sub_6C4B80(a1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058D88);
-  *(uint32_t *)(a1 + 140) = 1120403456;
-  *(uint32_t *)(a1 + 144) = 1065353216;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 1065353216;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint8_t *)(a1 + 168) = 1;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsBikeContextInput();
   return 0;
 }
 
@@ -12121,15 +12092,7 @@ int sub_6EF1D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_6EF220(int a1)
 {
-  sub_6C4CB0((uint32_t *)a1);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058DA0);
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PhysicsBikeContextOutput();
   return 0;
 }
 
@@ -12246,8 +12209,9 @@ uint32_t * sub_6EF3C0(uint32_t *a1, uint32_t *a2)
 // ============================================================================
 int (**sub_6EF440(uint32_t *a1, int a2, int a3))(int)
 {
-  sub_6C4B30(a1, a2, a3);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058EF0);
+  new (a1) PhysicsBoatContext(
+      reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(a2)),
+      static_cast<PhysicsStateType>(a3));
   return (int (**)(int))(uintptr_t)(&off_2058EF0);
 }
 
@@ -12259,10 +12223,7 @@ int (**sub_6EF440(uint32_t *a1, int a2, int a3))(int)
 // ============================================================================
 int (**sub_6EF490(uint32_t *a1))(int)
 {
-  sub_6C4B80((int)(uintptr_t)(a1));
-  a1[35] = 1120403456;
-  *a1 = (uint32_t)(uintptr_t)(&off_2058F08);
-  a1[36] = 0;
+  new (a1) PhysicsBoatContextInput();
   return (int (**)(int))(uintptr_t)(&off_2058F08);
 }
 
@@ -12302,17 +12263,7 @@ int sub_6EF540(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6EF5C0(uint32_t *a1)
 {
-  sub_6C4CB0(a1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2058F20);
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[13] = 0;
-  a1[14] = 0;
-  a1[15] = 0;
+  new (a1) PhysicsBoatContextOutput();
   return 0;
 }
 
@@ -21745,7 +21696,7 @@ int sub_709220()
 // ----------------------------------------------------------------------------
 uint32_t * sub_709230(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateInAirInfo *>(a1)->PhysicsCharacterStateInAirInfo::~PhysicsCharacterStateInAirInfo();
   return a1;
 }
 
@@ -21848,7 +21799,7 @@ void nullsub_188()
 // ----------------------------------------------------------------------------
 uint32_t * sub_709310(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsAirplaneStateFlyingInfo *>(a1)->PhysicsAirplaneStateFlyingInfo::~PhysicsAirplaneStateFlyingInfo();
   return a1;
 }
 
@@ -21858,7 +21809,7 @@ uint32_t * sub_709310(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_709330(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsAirplaneStateOnGroundInfo *>(a1)->PhysicsAirplaneStateOnGroundInfo::~PhysicsAirplaneStateOnGroundInfo();
   return a1;
 }
 
@@ -21935,7 +21886,7 @@ int sub_7093F0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_709400(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBikeStateOnGroundInfo *>(a1)->PhysicsBikeStateOnGroundInfo::~PhysicsBikeStateOnGroundInfo();
   return a1;
 }
 
@@ -21945,7 +21896,7 @@ uint32_t * sub_709400(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_709420(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBikeStateInAirInfo *>(a1)->PhysicsBikeStateInAirInfo::~PhysicsBikeStateInAirInfo();
   return a1;
 }
 
@@ -22124,7 +22075,7 @@ int sub_709630()
 // ----------------------------------------------------------------------------
 uint32_t * sub_709640(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsBoatContextOutput *>(a1)->PhysicsBoatContextOutput::~PhysicsBoatContextOutput();
   return a1;
 }
 
@@ -22134,7 +22085,7 @@ uint32_t * sub_709640(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_709660(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsBoatContextInput *>(a1)->PhysicsBoatContextInput::~PhysicsBoatContextInput();
   return a1;
 }
 
@@ -22144,7 +22095,7 @@ uint32_t * sub_709660(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_709680(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBoatStateOnWaterInfo *>(a1)->PhysicsBoatStateOnWaterInfo::~PhysicsBoatStateOnWaterInfo();
   return a1;
 }
 
@@ -22154,7 +22105,7 @@ uint32_t * sub_709680(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7096A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBoatStateInAirInfo *>(a1)->PhysicsBoatStateInAirInfo::~PhysicsBoatStateInAirInfo();
   return a1;
 }
 
@@ -22164,7 +22115,7 @@ uint32_t * sub_7096A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7096C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsBikeContextOutput *>(a1)->PhysicsBikeContextOutput::~PhysicsBikeContextOutput();
   return a1;
 }
 
@@ -22174,7 +22125,7 @@ uint32_t * sub_7096C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7096E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsAirplaneContextOutput *>(a1)->PhysicsAirplaneContextOutput::~PhysicsAirplaneContextOutput();
   return a1;
 }
 
@@ -22184,7 +22135,7 @@ uint32_t * sub_7096E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_709700(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsAirplaneContextInput *>(a1)->PhysicsAirplaneContextInput::~PhysicsAirplaneContextInput();
   return a1;
 }
 
@@ -22426,7 +22377,7 @@ void sub_709B30(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709B60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsAirplaneContextInput *>(a1)->PhysicsAirplaneContextInput::~PhysicsAirplaneContextInput();
   opDelete(a1);
 }
 
@@ -22436,7 +22387,7 @@ void sub_709B60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709B90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsBoatContextInput *>(a1)->PhysicsBoatContextInput::~PhysicsBoatContextInput();
   opDelete(a1);
 }
 
@@ -22446,7 +22397,7 @@ void sub_709B90(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709BC0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsAirplaneContextOutput *>(a1)->PhysicsAirplaneContextOutput::~PhysicsAirplaneContextOutput();
   opDelete(a1);
 }
 
@@ -22456,7 +22407,7 @@ void sub_709BC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709BF0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsBikeContextOutput *>(a1)->PhysicsBikeContextOutput::~PhysicsBikeContextOutput();
   opDelete(a1);
 }
 
@@ -22466,7 +22417,7 @@ void sub_709BF0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709C20(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsBoatContextOutput *>(a1)->PhysicsBoatContextOutput::~PhysicsBoatContextOutput();
   opDelete(a1);
 }
 
@@ -22476,7 +22427,7 @@ void sub_709C20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709C50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsAirplaneStateFlyingInfo *>(a1)->PhysicsAirplaneStateFlyingInfo::~PhysicsAirplaneStateFlyingInfo();
   opDelete(a1);
 }
 
@@ -22486,7 +22437,7 @@ void sub_709C50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709C80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsAirplaneStateOnGroundInfo *>(a1)->PhysicsAirplaneStateOnGroundInfo::~PhysicsAirplaneStateOnGroundInfo();
   opDelete(a1);
 }
 
@@ -22496,7 +22447,7 @@ void sub_709C80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709CB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBikeStateInAirInfo *>(a1)->PhysicsBikeStateInAirInfo::~PhysicsBikeStateInAirInfo();
   opDelete(a1);
 }
 
@@ -22506,7 +22457,7 @@ void sub_709CB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709CE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBikeStateOnGroundInfo *>(a1)->PhysicsBikeStateOnGroundInfo::~PhysicsBikeStateOnGroundInfo();
   opDelete(a1);
 }
 
@@ -22516,7 +22467,7 @@ void sub_709CE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709D10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBoatStateInAirInfo *>(a1)->PhysicsBoatStateInAirInfo::~PhysicsBoatStateInAirInfo();
   opDelete(a1);
 }
 
@@ -22526,7 +22477,7 @@ void sub_709D10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709D40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsBoatStateOnWaterInfo *>(a1)->PhysicsBoatStateOnWaterInfo::~PhysicsBoatStateOnWaterInfo();
   opDelete(a1);
 }
 
@@ -22536,7 +22487,7 @@ void sub_709D40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_709D70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055870);
+  reinterpret_cast<PhysicsCharacterStateInAirInfo *>(a1)->PhysicsCharacterStateInAirInfo::~PhysicsCharacterStateInAirInfo();
   opDelete(a1);
 }
 
@@ -22549,10 +22500,7 @@ void sub_709D70(uint32_t *a1)
 // ============================================================================
 int (**sub_709DA0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058D88);
-  if ( *(uint32_t *)(a1 + 172) != 0 )
-    opDelete(*(void **)(a1 + 172));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2055818);
+  reinterpret_cast<PhysicsBikeContextInput *>(static_cast<uintptr_t>(a1))->PhysicsBikeContextInput::~PhysicsBikeContextInput();
   return (int (**)(int))(uintptr_t)(&off_2055818);
 }
 
@@ -22903,10 +22851,7 @@ void sub_70A570(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_70A5C0(void **a1)
 {
-  *a1 = &off_2058D88;
-  if ( a1[43] != nullptr )
-    opDelete(a1[43]);
-  *a1 = &off_2055818;
+  reinterpret_cast<PhysicsBikeContextInput *>(a1)->PhysicsBikeContextInput::~PhysicsBikeContextInput();
   opDelete(a1);
 }
 

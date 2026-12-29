@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Gameplay/SideMissions.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
+#include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
@@ -18573,7 +18574,7 @@ uint32_t * sub_67D7F0(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_67D810(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsHelicopterContextOutput *>(a1)->PhysicsHelicopterContextOutput::~PhysicsHelicopterContextOutput();
   return a1;
 }
 
@@ -18739,7 +18740,7 @@ void sub_67D9B0(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_67D9E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2055830);
+  reinterpret_cast<PhysicsHelicopterContextOutput *>(a1)->PhysicsHelicopterContextOutput::~PhysicsHelicopterContextOutput();
   opDelete(a1);
 }
 
