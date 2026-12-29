@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
 #include "Game/Weapon/Inventory.h"
 
@@ -26664,8 +26665,9 @@ void sub_8961A0(int a1)
 // Symbol:    sub_8961F0
 // Demangled: sub_8961F0
 // ============================================================================
-int (**sub_8961F0(int a1, int a2))(int)
+void g4_VTOL_InitOwnFields(uint32_t *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   typedef uint32_t *_g4_t_v3;
   typedef int _g4_t_v4;
   typedef int _g4_t_v5;
@@ -26686,15 +26688,10 @@ int (**sub_8961F0(int a1, int a2))(int)
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
 
-  sub_8F82D0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205E848);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_205EBA8);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_205EBB8);
   *(uint32_t *)(a1 + 6356) = 1065353216;
   *(uint32_t *)(a1 + 6368) = 1065353216;
   *(uint32_t *)(a1 + 6372) = 0;
   *(uint32_t *)(a1 + 6376) = 0;
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_205EBC4);
   *(uint32_t *)(a1 + 6360) = a1;
   *(uint32_t *)(a1 + 6364) = 0;
   *(uint8_t *)(a1 + 6380) = 0;
@@ -26741,6 +26738,11 @@ int (**sub_8961F0(int a1, int a2))(int)
   *(uint32_t *)(a1 + 6392) = 0;
   *(uint32_t *)(a1 + 6396) = 0;
   *(uint32_t *)(a1 + 6400) = 0;
+}
+
+int (**sub_8961F0(int a1, int a2))(int)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) VTOL(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return (int (**)(int))(uintptr_t)(&off_2055690);
 }
 
@@ -27502,22 +27504,18 @@ int sub_897A30(int a1)
 // Function: sub_897A40  (binary VA: 0x897a40)
 // Original: sub_897A40
 // ----------------------------------------------------------------------------
-int sub_897A40(uint32_t *a1)
+void g4_VTOL_DestroyOwnFields(uint32_t *a1)
 {
   void **v1;
   void **v2;
   void *v3;
 
-  *a1 = ((uint32_t)(uintptr_t)&off_205E848);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205EBA8);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205EBC4);
   v1 = (void **)a1[1611];
   v2 = (void **)a1[1610];
   a1[2386] = (uint32_t)(uintptr_t)(&off_2055870);
   a1[2351] = (uint32_t)(uintptr_t)(&off_2055870);
   a1[2340] = (uint32_t)(uintptr_t)(&off_2055870);
   a1[2311] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[115] = (uint32_t)(uintptr_t)(&off_205EBB8);
   a1[1606] = (uint32_t)(uintptr_t)(&off_204A1F0);
   if ( v1 != v2 )
   {
@@ -27541,7 +27539,12 @@ int sub_897A40(uint32_t *a1)
   if ( v3 != nullptr )
     opDelete(v3);
   a1[1591] = 0;
-  return sub_9360B0(a1);
+}
+
+int sub_897A40(uint32_t *a1)
+{
+  reinterpret_cast<VTOL *>(a1)->VTOL::~VTOL();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -28782,44 +28785,7 @@ int sub_89CE60(int a1)
 // ----------------------------------------------------------------------------
 void sub_89CE70(uint32_t *a1)
 {
-  void **v1;
-  void **v2;
-  void *v3;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_205E848);
-  a1[3] = ((uint32_t)(uintptr_t)&off_205EBA8);
-  a1[116] = (uint32_t)(uintptr_t)(&off_205EBC4);
-  v1 = (void **)a1[1611];
-  v2 = (void **)a1[1610];
-  a1[2386] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[2351] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[2340] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[2311] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[115] = (uint32_t)(uintptr_t)(&off_205EBB8);
-  a1[1606] = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      *v2 = &off_204A200;
-      if ( v2[12] != nullptr )
-        opDelete(v2[12]);
-      v2 += 29;
-    }
-    while ( v1 != v2 );
-    v2 = (void **)a1[1610];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 1609);
-  g4_std::string::Destroy(a1 + 1608);
-  sub_5F7820(a1 + 1601, 0);
-  v3 = (void *)a1[1591];
-  a1[1590] = 0;
-  if ( v3 != nullptr )
-    opDelete(v3);
-  a1[1591] = 0;
-  sub_9360B0(a1);
+  reinterpret_cast<VTOL *>(a1)->VTOL::~VTOL();
   opDelete(a1);
 }
 

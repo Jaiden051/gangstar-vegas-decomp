@@ -11,6 +11,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
 #include "Game/Weapon/Projectile.h"
@@ -34626,7 +34627,7 @@ int sub_5EFDD0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x2574u, 1);
-  sub_8961F0(v4, "VTOL");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) VTOL("VTOL");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -34762,7 +34763,7 @@ int sub_5F00B0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x18D4u, 1);
-  sub_8F82D0(v4, "Airplane");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Airplane("Airplane");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -34830,7 +34831,7 @@ int sub_5F0220(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x1FA0u, 1);
-  sub_9375F0(v4, "Jetpack");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Jetpack("Jetpack");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -34898,7 +34899,7 @@ int sub_5F0390(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x156Cu, 1);
-  sub_931610(v4, "Helicopter");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Helicopter("Helicopter");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {

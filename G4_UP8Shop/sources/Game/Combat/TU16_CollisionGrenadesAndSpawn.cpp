@@ -7,6 +7,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Entity/RioTransformation.h"
 #include "Game/Spawn/SpawnManagers.h"
+#include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
 #include "Game/Weapon/Inventory.h"
 
@@ -17824,15 +17825,9 @@ int sub_8F82C0(int a1)
 // Function: sub_8F82D0  (binary VA: 0x8f82d0)
 // Original: sub_8F82D0
 // ----------------------------------------------------------------------------
-int sub_8F82D0(int a1, int a2)
+void g4_Airplane_InitOwnFields(uint32_t *self)
 {
-  int result;
-
-  sub_8964D0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2065108);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2065464);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2065474);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2065480);
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   *(uint32_t *)(a1 + 2540) = -1;
   *(uint32_t *)(a1 + 2536) = ((uint32_t)(uintptr_t)&off_208D8A8);
   *(uint32_t *)(a1 + 2568) = ((uint32_t)(uintptr_t)&off_208D8A8);
@@ -18028,7 +18023,7 @@ int sub_8F82D0(int a1, int a2)
   *(uint32_t *)(a1 + 6272) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint32_t *)(a1 + 6264) = 0;
   *(uint32_t *)(a1 + 6268) = 0;
-  result = sub_86AA60(a1 + 6292, a1);
+  sub_86AA60(a1 + 6292, a1);
   *(uint32_t *)(a1 + 6304) = 0;
   *(uint32_t *)(a1 + 6308) = 1065353216;
   *(uint32_t *)(a1 + 6312) = 0;
@@ -18037,7 +18032,12 @@ int sub_8F82D0(int a1, int a2)
   *(uint32_t *)(a1 + 6280) = 0;
   *(uint32_t *)(a1 + 6284) = 0;
   *(uint32_t *)(a1 + 6288) = 0;
-  return result;
+}
+
+int sub_8F82D0(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Airplane(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41915,13 +41915,9 @@ void sub_930A40(int a1, int a2)
 // Function: sub_931610  (binary VA: 0x931610)
 // Original: sub_931610
 // ----------------------------------------------------------------------------
-int sub_931610(int a1, int a2)
+void g4_Helicopter_InitOwnFields(uint32_t *self)
 {
-  sub_8964D0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2065BA8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2065F04);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2065F14);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2065F20);
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   *(uint32_t *)(a1 + 2540) = -1;
   *(uint32_t *)(a1 + 2536) = ((uint32_t)(uintptr_t)&off_208D8A8);
   *(uint32_t *)(a1 + 2544) = -1;
@@ -42042,6 +42038,11 @@ int sub_931610(int a1, int a2)
   *(uint32_t *)(a1 + 2656) = 0;
   *(uint32_t *)(a1 + 2660) = 0;
   *(uint8_t *)(a1 + 1312) = 1;
+}
+
+int sub_931610(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Helicopter(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
   return 1065353216;
 }
 
@@ -42602,7 +42603,7 @@ int sub_932E00(int a1)
 // Function: sub_932E10  (binary VA: 0x932e10)
 // Original: sub_932E10
 // ----------------------------------------------------------------------------
-int sub_932E10(uint32_t *a1)
+void g4_Helicopter_DestroyOwnFields(uint32_t *a1)
 {
   uint32_t *v1;
   uint32_t *v2;
@@ -42610,10 +42611,6 @@ int sub_932E10(uint32_t *a1)
   uint32_t *v4;
   void *v5;
 
-  *a1 = ((uint32_t)(uintptr_t)&off_2065BA8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2065F04);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2065F14);
-  a1[116] = (uint32_t)(uintptr_t)(&off_2065F20);
   sub_5F7820(a1 + 1367, 0);
   sub_5F7820(a1 + 1366, 0);
   g4_std::string::Destroy(a1 + 1360);
@@ -42657,7 +42654,12 @@ int sub_932E10(uint32_t *a1)
   g4_std::string::Destroy(v2 + 643);
   g4_std::string::Destroy(v2 + 642);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v2 + 634));
-  return sub_89F110((int)(uintptr_t)(v2));
+}
+
+int sub_932E10(uint32_t *a1)
+{
+  reinterpret_cast<Helicopter *>(a1)->Helicopter::~Helicopter();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43501,7 +43503,7 @@ int sub_9360A0(int a1)
 // Function: sub_9360B0  (binary VA: 0x9360b0)
 // Original: sub_9360B0
 // ----------------------------------------------------------------------------
-int sub_9360B0(uint32_t *a1)
+void g4_Airplane_DestroyOwnFields(uint32_t *a1)
 {
   uint32_t *v1;
   uint32_t *v2;
@@ -43515,10 +43517,6 @@ int sub_9360B0(uint32_t *a1)
   vox::EmitterHandle::Self *v11;
   vox::EmitterHandle::Self *v12;
 
-  *a1 = ((uint32_t)(uintptr_t)&off_2065108);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2065464);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2065474);
-  a1[116] = (uint32_t)(uintptr_t)(&off_2065480);
   sub_86AAD0(a1 + 1573);
   g4_std::string::Destroy(a1 + 1568);
   v1 = a1 + 1568;
@@ -43594,7 +43592,12 @@ int sub_9360B0(uint32_t *a1)
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v2 + 650));
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v2 + 642));
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v2 + 634));
-  return sub_89F110((int)(uintptr_t)(v2));
+}
+
+int sub_9360B0(uint32_t *a1)
+{
+  reinterpret_cast<Airplane *>(a1)->Airplane::~Airplane();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43612,7 +43615,7 @@ int sub_936310(int a1)
 // ----------------------------------------------------------------------------
 void sub_936320(uint32_t *a1)
 {
-  sub_9360B0(a1);
+  reinterpret_cast<Airplane *>(a1)->Airplane::~Airplane();
   opDelete(a1);
 }
 
@@ -43921,9 +43924,9 @@ LABEL_9:
 // Function: sub_9375F0  (binary VA: 0x9375f0)
 // Original: sub_9375F0
 // ----------------------------------------------------------------------------
-uint32_t * sub_9375F0(int a1, int a2)
+void g4_Jetpack_InitOwnFields(uint32_t *self)
 {
-  uint32_t *result;
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   typedef int _g4_t_v4;
   typedef int _g4_t_v5;
   typedef int _g4_t_v6;
@@ -43941,135 +43944,6 @@ uint32_t * sub_9375F0(int a1, int a2)
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
   _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
 
-  sub_8964D0(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2065BA8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2065F04);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2065F14);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2065F20);
-  *(uint32_t *)(a1 + 2540) = -1;
-  *(uint32_t *)(a1 + 2536) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 2544) = -1;
-  *(uint32_t *)(a1 + 2568) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 2572) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 2548) = 0;
-  *(uint32_t *)(a1 + 2552) = 0;
-  *(uint32_t *)(a1 + 2556) = 0;
-  *(uint32_t *)(a1 + 2560) = 0;
-  *(uint32_t *)(a1 + 2564) = 0;
-  sub_86AA60(a1 + 2576, a1);
-  sub_86AA60(a1 + 2640, a1);
-  sub_86AC00(a1 + 2704, a1);
-  sub_8B4140(a1 + 2732);
-  *(uint32_t *)(a1 + 2732) = (uint32_t)(uintptr_t)(&off_204E020);
-  sub_661BA0(a1 + 4716);
-  *(uint32_t *)(a1 + 5156) = 0;
-  *(uint32_t *)(a1 + 4912) = (uint32_t)(uintptr_t)(&off_2055630);
-  *(uint32_t *)(a1 + 5160) = 0;
-  *(uint32_t *)(a1 + 5052) = (uint32_t)(uintptr_t)(&off_2055690);
-  *(uint32_t *)(a1 + 5164) = 0;
-  *(uint32_t *)(a1 + 5088) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 5092) = (uint32_t)(uintptr_t)(&off_204A200);
-  *(uint32_t *)(a1 + 5168) = 0;
-  *(uint32_t *)(a1 + 5100) = 2139095039;
-  *(uint32_t *)(a1 + 5104) = 2139095039;
-  *(uint32_t *)(a1 + 5108) = 2139095039;
-  *(uint32_t *)(a1 + 5112) = -8388609;
-  *(uint32_t *)(a1 + 5116) = -8388609;
-  *(uint32_t *)(a1 + 5120) = -8388609;
-  *(uint32_t *)(a1 + 5124) = 0;
-  *(uint32_t *)(a1 + 5128) = 0;
-  *(uint32_t *)(a1 + 5136) = 0;
-  *(uint32_t *)(a1 + 5152) = 0;
-  *(uint32_t *)(a1 + 5180) = 0;
-  *(uint32_t *)(a1 + 5096) = 0;
-  *(uint32_t *)(a1 + 5132) = 0;
-  *(uint32_t *)(a1 + 5140) = 0;
-  *(uint32_t *)(a1 + 5144) = 0;
-  *(uint32_t *)(a1 + 5148) = 0;
-  *(uint32_t *)(a1 + 5172) = 0;
-  *(uint32_t *)(a1 + 5176) = 0;
-  *(uint32_t *)(a1 + 5184) = 0;
-  *(uint32_t *)(a1 + 5188) = 0;
-  *(uint32_t *)(a1 + 5192) = 0;
-  *(uint32_t *)(a1 + 5196) = 0;
-  *(uint32_t *)(a1 + 5208) = (uint32_t)(uintptr_t)(&off_204A200);
-  *(uint32_t *)(a1 + 5200) = 0;
-  *(uint32_t *)(a1 + 5216) = 2139095039;
-  *(uint32_t *)(a1 + 5204) = 0;
-  *(uint32_t *)(a1 + 5220) = 2139095039;
-  *(uint32_t *)(a1 + 5224) = 2139095039;
-  *(uint32_t *)(a1 + 5228) = -8388609;
-  *(uint32_t *)(a1 + 5232) = -8388609;
-  *(uint32_t *)(a1 + 5236) = -8388609;
-  *(uint32_t *)(a1 + 5240) = 0;
-  *(uint32_t *)(a1 + 5244) = 0;
-  *(uint32_t *)(a1 + 5252) = 0;
-  *(uint32_t *)(a1 + 5268) = 0;
-  *(uint32_t *)(a1 + 5296) = 0;
-  *(uint32_t *)(a1 + 5212) = 0;
-  *(uint32_t *)(a1 + 5248) = 0;
-  *(uint32_t *)(a1 + 5256) = 0;
-  *(uint32_t *)(a1 + 5260) = 0;
-  *(uint32_t *)(a1 + 5264) = 0;
-  *(uint32_t *)(a1 + 5272) = 0;
-  *(uint32_t *)(a1 + 5276) = 0;
-  *(uint32_t *)(a1 + 5280) = 0;
-  *(uint32_t *)(a1 + 5284) = 0;
-  *(uint32_t *)(a1 + 5288) = 0;
-  *(uint32_t *)(a1 + 5292) = 0;
-  *(uint32_t *)(a1 + 5300) = 0;
-  *(uint32_t *)(a1 + 5304) = 0;
-  *(uint32_t *)(a1 + 5308) = 0;
-  *(uint32_t *)(a1 + 5312) = 0;
-  *(uint32_t *)(a1 + 5316) = 0;
-  *(uint32_t *)(a1 + 5324) = (uint32_t)(uintptr_t)(&off_204A200);
-  *(uint32_t *)(a1 + 5320) = 0;
-  *(uint32_t *)(a1 + 5332) = 2139095039;
-  *(uint32_t *)(a1 + 5336) = 2139095039;
-  *(uint32_t *)(a1 + 5340) = 2139095039;
-  *(uint32_t *)(a1 + 5344) = -8388609;
-  *(uint32_t *)(a1 + 5348) = -8388609;
-  *(uint32_t *)(a1 + 5352) = -8388609;
-  *(uint32_t *)(a1 + 5356) = 0;
-  *(uint32_t *)(a1 + 5360) = 0;
-  *(uint32_t *)(a1 + 5328) = 0;
-  *(uint32_t *)(a1 + 5364) = 0;
-  *(uint32_t *)(a1 + 5388) = 0;
-  *(uint32_t *)(a1 + 5392) = 0;
-  *(uint32_t *)(a1 + 5396) = 0;
-  *(uint32_t *)(a1 + 5400) = 0;
-  *(uint32_t *)(a1 + 5404) = 0;
-  *(uint32_t *)(a1 + 5408) = 0;
-  *(uint32_t *)(a1 + 5416) = 0;
-  *(uint32_t *)(a1 + 5420) = 0;
-  *(uint32_t *)(a1 + 5424) = 0;
-  *(uint32_t *)(a1 + 5428) = 0;
-  *(uint32_t *)(a1 + 5432) = 0;
-  *(uint32_t *)(a1 + 5368) = 0;
-  *(uint32_t *)(a1 + 5384) = 0;
-  *(uint32_t *)(a1 + 5412) = 0;
-  *(uint32_t *)(a1 + 5436) = 0;
-  *(uint32_t *)(a1 + 5440) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 5372) = 0;
-  *(uint32_t *)(a1 + 5376) = 0;
-  *(uint32_t *)(a1 + 5380) = 0;
-  *(uint32_t *)(a1 + 5464) = 0;
-  sub_5F7820((uint32_t *)(a1 + 5464), 0);
-  *(uint32_t *)(a1 + 5468) = 0;
-  sub_5F7820((uint32_t *)(a1 + 5468), 0);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20662C8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2066624);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2066634);
-  *(uint32_t *)(a1 + 2596) = 1065353216;
-  *(uint32_t *)(a1 + 2652) = 1065353216;
-  *(uint32_t *)(a1 + 2588) = 0;
-  *(uint32_t *)(a1 + 2592) = 0;
-  *(uint32_t *)(a1 + 2656) = 0;
-  *(uint32_t *)(a1 + 2660) = 0;
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2066640);
-  *(uint32_t *)(a1 + 5472) = -1;
-  *(uint8_t *)(a1 + 1348) = 0;
-  *(uint8_t *)(a1 + 1312) = 1;
   sub_8B4140(a1 + 5484);
   *(uint32_t *)(a1 + 5484) = (uint32_t)(uintptr_t)(&off_204E040);
   sub_661BA0(a1 + 7468);
@@ -44119,14 +43993,19 @@ uint32_t * sub_9375F0(int a1, int a2)
   *(uint32_t *)(a1 + 8032) = 0;
   sub_5F7820((uint32_t *)(a1 + 8032), 0);
   sub_8E1420((uint32_t *)(a1 + 8036), nullptr);
-  result = sub_8E1420((uint32_t *)(a1 + 8040), nullptr);
+  sub_8E1420((uint32_t *)(a1 + 8040), nullptr);
   *(uint32_t *)(a1 + 8052) = -1;
   *(uint32_t *)(a1 + 8056) = 0;
   *(uint32_t *)(a1 + 8060) = 0;
   *(uint32_t *)(a1 + 8064) = 0;
   *(uint32_t *)(a1 + 8068) = 0;
   *(uint8_t *)(a1 + 1348) = 0;
-  return result;
+}
+
+uint32_t * sub_9375F0(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Jetpack(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -44331,61 +44210,8 @@ int sub_938FA0(int a1)
 // ----------------------------------------------------------------------------
 void sub_938FB0(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  void *v5;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_2065BA8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2065F04);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2065F14);
-  a1[116] = (uint32_t)(uintptr_t)(&off_2065F20);
-  sub_5F7820(a1 + 1367, 0);
-  sub_5F7820(a1 + 1366, 0);
-  g4_std::string::Destroy(a1 + 1360);
-  v1 = a1 + 1360;
-  do
-  {
-    *(v1 - 29) = (uint32_t)(uintptr_t)(&off_204A200);
-    if ( *(v1 - 17) != 0 )
-      opDelete((void *)*(v1 - 17));
-    v1 -= 29;
-  }
-  while ( a1 + 1273 != v1 );
-  v2 = a1;
-  g4_std::string::Destroy(a1 + 1272);
-  v3 = (uint32_t *)a1[687];
-  a1[1263] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[1228] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[683] = (uint32_t)(uintptr_t)(&off_204A1F0);
-  if ( (uint32_t *)a1[688] != v3 )
-  {
-    v4 = (uint32_t *)a1[688];
-    do
-    {
-      v5 = (void *)v3[12];
-      *v3 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v5 != nullptr )
-        opDelete(v5);
-      v3 += 29;
-    }
-    while ( v4 != v3 );
-    v2 = a1;
-    v3 = (uint32_t *)a1[687];
-  }
-  if ( v3 != nullptr )
-    opDelete(v3);
-  g4_std::string::Destroy(v2 + 686);
-  g4_std::string::Destroy(v2 + 685);
-  sub_86ACE0((int)(uintptr_t)(v2 + 676));
-  sub_86AAD0(v2 + 660);
-  sub_86AAD0(v2 + 644);
-  g4_std::string::Destroy(v2 + 643);
-  g4_std::string::Destroy(v2 + 642);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v2 + 634));
-  sub_89F110((int)(uintptr_t)(v2));
-  opDelete(v2);
+  reinterpret_cast<Helicopter *>(a1)->Helicopter::~Helicopter();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -44401,26 +44227,18 @@ int sub_939190(int a1)
 // Function: sub_9391A0  (binary VA: 0x9391a0)
 // Original: sub_9391A0
 // ----------------------------------------------------------------------------
-int sub_9391A0(int a1)
+void g4_Jetpack_DestroyOwnFields(uint32_t *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   uint32_t *v1;
   void **v2;
   uint32_t *v3;
   uint32_t *v4;
   uint32_t *v5;
   void *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  void *v10;
-  uint32_t *v12;
 
   v1 = (uint32_t *)a1;
   v2 = *(void ***)(a1 + 8068);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20662C8);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2066624);
-  *(uint32_t *)(a1 + 460) = (uint32_t)(uintptr_t)(&off_2066634);
-  *(uint32_t *)(a1 + 464) = (uint32_t)(uintptr_t)(&off_2066640);
   if ( v2 != nullptr )
   {
     if ( v2[5] != nullptr )
@@ -44462,59 +44280,12 @@ int sub_9391A0(int a1)
     opDelete(v3);
   g4_std::string::Destroy(v1 + 1374);
   g4_std::string::Destroy(v1 + 1373);
-  *v1 = ((uint32_t)(uintptr_t)&off_2065BA8);
-  v1[3] = ((uint32_t)(uintptr_t)&off_2065F04);
-  v1[115] = (uint32_t)(uintptr_t)(&off_2065F14);
-  v1[116] = (uint32_t)(uintptr_t)(&off_2065F20);
-  v7 = v1 + 1360;
-  sub_5F7820(v1 + 1367, 0);
-  sub_5F7820(v1 + 1366, 0);
-  g4_std::string::Destroy(v1 + 1360);
-  v12 = v1 + 1273;
-  while ( v7 != v12 )
-  {
-    while ( 1 )
-    {
-      v7 -= 29;
-      *v7 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v7[12] == 0 )
-        break;
-      opDelete((void *)v7[12]);
-      if ( v7 == v12 )
-        goto LABEL_19;
-    }
-  }
-LABEL_19:
-  g4_std::string::Destroy(v1 + 1272);
-  v1[683] = (uint32_t)(uintptr_t)(&off_204A1F0);
-  v8 = (uint32_t *)v1[687];
-  v9 = (uint32_t *)v1[688];
-  v1[1263] = (uint32_t)(uintptr_t)(&off_2055870);
-  v1[1228] = (uint32_t)(uintptr_t)(&off_2055870);
-  if ( v9 != v8 )
-  {
-    do
-    {
-      v10 = (void *)v8[12];
-      *v8 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v10 != nullptr )
-        opDelete(v10);
-      v8 += 29;
-    }
-    while ( v9 != v8 );
-    v8 = (uint32_t *)v1[687];
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  g4_std::string::Destroy(v1 + 686);
-  g4_std::string::Destroy(v1 + 685);
-  sub_86ACE0((int)(uintptr_t)(v1 + 676));
-  sub_86AAD0(v1 + 660);
-  sub_86AAD0(v1 + 644);
-  g4_std::string::Destroy(v1 + 643);
-  g4_std::string::Destroy(v1 + 642);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v1 + 634));
-  return sub_89F110((int)(uintptr_t)(v1));
+}
+
+int sub_9391A0(int a1)
+{
+  reinterpret_cast<Jetpack *>(static_cast<uintptr_t>(a1))->Jetpack::~Jetpack();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -44532,119 +44303,8 @@ int sub_9394D0(int a1)
 // ----------------------------------------------------------------------------
 void sub_9394E0(uint32_t *a1)
 {
-  uint32_t *v1;
-  void **v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  void *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  void *v10;
-  uint32_t *v11;
-
-  v1 = a1;
-  v2 = (void **)a1[2017];
-  *a1 = ((uint32_t)(uintptr_t)&off_20662C8);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2066624);
-  a1[115] = (uint32_t)(uintptr_t)(&off_2066634);
-  a1[116] = (uint32_t)(uintptr_t)(&off_2066640);
-  if ( v2 != nullptr )
-  {
-    if ( v2[5] != nullptr )
-      opDelete(v2[5]);
-    if ( v2[2] != nullptr )
-      opDelete(v2[2]);
-    opDelete(v2);
-  }
-  a1[2017] = 0;
-  sub_5EDFE0((uint32_t **)a1 + 2010);
-  sub_5EDFE0((uint32_t **)a1 + 2009);
-  sub_5F7820(a1 + 2008, 0);
-  sub_5F7820(a1 + 2007, 0);
-  sub_5F7820(a1 + 2001, 0);
-  sub_5F7820(a1 + 1997, 0);
-  g4_std::string::Destroy(a1 + 1996);
-  g4_std::string::Destroy(a1 + 1995);
-  v3 = (uint32_t *)a1[1375];
-  a1[1371] = (uint32_t)(uintptr_t)(&off_204A1F0);
-  v4 = (uint32_t *)a1[1376];
-  a1[1953] = (uint32_t)(uintptr_t)(&off_2055870);
-  a1[1917] = (uint32_t)(uintptr_t)(&off_2055870);
-  if ( v4 != v3 )
-  {
-    v5 = v4;
-    do
-    {
-      v6 = (void *)v3[12];
-      *v3 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v6 != nullptr )
-        opDelete(v6);
-      v3 += 29;
-    }
-    while ( v5 != v3 );
-    v1 = a1;
-    v3 = (uint32_t *)a1[1375];
-  }
-  if ( v3 != nullptr )
-    opDelete(v3);
-  g4_std::string::Destroy(v1 + 1374);
-  g4_std::string::Destroy(v1 + 1373);
-  *v1 = ((uint32_t)(uintptr_t)&off_2065BA8);
-  v1[3] = ((uint32_t)(uintptr_t)&off_2065F04);
-  v1[115] = (uint32_t)(uintptr_t)(&off_2065F14);
-  v1[116] = (uint32_t)(uintptr_t)(&off_2065F20);
-  v7 = v1 + 1360;
-  sub_5F7820(v1 + 1367, 0);
-  sub_5F7820(v1 + 1366, 0);
-  g4_std::string::Destroy(v1 + 1360);
-  v11 = v1 + 1273;
-  while ( v7 != v11 )
-  {
-    while ( 1 )
-    {
-      v7 -= 29;
-      *v7 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v7[12] == 0 )
-        break;
-      opDelete((void *)v7[12]);
-      if ( v7 == v11 )
-        goto LABEL_19;
-    }
-  }
-LABEL_19:
-  g4_std::string::Destroy(v1 + 1272);
-  v1[683] = (uint32_t)(uintptr_t)(&off_204A1F0);
-  v8 = (uint32_t *)v1[687];
-  v9 = (uint32_t *)v1[688];
-  v1[1263] = (uint32_t)(uintptr_t)(&off_2055870);
-  v1[1228] = (uint32_t)(uintptr_t)(&off_2055870);
-  if ( v9 != v8 )
-  {
-    do
-    {
-      v10 = (void *)v8[12];
-      *v8 = (uint32_t)(uintptr_t)(&off_204A200);
-      if ( v10 != nullptr )
-        opDelete(v10);
-      v8 += 29;
-    }
-    while ( v9 != v8 );
-    v8 = (uint32_t *)v1[687];
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  g4_std::string::Destroy(v1 + 686);
-  g4_std::string::Destroy(v1 + 685);
-  sub_86ACE0((int)(uintptr_t)(v1 + 676));
-  sub_86AAD0(v1 + 660);
-  sub_86AAD0(v1 + 644);
-  g4_std::string::Destroy(v1 + 643);
-  g4_std::string::Destroy(v1 + 642);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(v1 + 634));
-  sub_89F110((int)(uintptr_t)(v1));
-  opDelete(v1);
+  reinterpret_cast<Jetpack *>(a1)->Jetpack::~Jetpack();
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
