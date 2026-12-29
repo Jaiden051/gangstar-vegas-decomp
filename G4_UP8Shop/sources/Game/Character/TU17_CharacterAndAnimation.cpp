@@ -2,6 +2,7 @@
 #include "Game/Camera/Camera.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
+#include "Game/Character/Character.h"
 #include "Game/Character/CinematicAndFadeManagers.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "TU17_CharacterAndAnimation.h"
@@ -32798,8 +32799,9 @@ void sub_9AD540(int a1)
 // Function: sub_9AD590  (binary VA: 0x9ad590)
 // Original: sub_9AD590
 // ----------------------------------------------------------------------------
-int sub_9AD590(int a1, int a2)
+void g4_Character_InitOwnFields(Character *self)
 {
+  const int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self));
   uint16_t *v2;
   unsigned int v3;
   uint16_t *v4;
@@ -32909,11 +32911,6 @@ int sub_9AD590(int a1, int a2)
   _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 120u);
   _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 124u);
 
-  sub_C1A3E0(a1, a2);
-  sub_9A16B0(a1 + 460, a1);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2067588);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_206787C);
-  *(uint32_t *)(a1 + 964) = (uint32_t)(uintptr_t)(&off_206788C);
   *(uint8_t *)(a1 + 968) = 0;
   *(uint32_t *)(a1 + 972) = 0;
   *(uint32_t *)(a1 + 976) = 0;
@@ -33762,8 +33759,14 @@ LABEL_9:
   sub_8E9610();
   sub_C11040(a1);
   result = dword_20D58C4;
-  *(uint32_t *)(a1 + 992) = dword_20D58C4;
-  return result;
+  *(uint32_t *)(a1 + 992) = result;
+}
+
+int sub_9AD590(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1)))
+      Character(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return dword_20D58C4;
 }
 
 // ----------------------------------------------------------------------------
@@ -34061,8 +34064,9 @@ int sub_9B1230(int a1)
 // Function: sub_9B1240  (binary VA: 0x9b1240)
 // Original: sub_9B1240
 // ----------------------------------------------------------------------------
-int sub_9B1240(int a1)
+void g4_Character_DestroyOwnFields(Character *self)
 {
+  const int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self));
   int v1;
   uint32_t *v2;
   int v3;
@@ -34107,10 +34111,7 @@ int sub_9B1240(int a1)
   vox::EmitterHandle::Self *v43;
 
   v1 = a1;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2067588);
-  *(uint32_t *)(a1 + 964) = (uint32_t)(uintptr_t)(&off_206788C);
   v2 = *(uint32_t **)(a1 + 600);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_206787C);
   if ( v2 != nullptr )
     sub_97BFB0(v2, 0, 0);
   v3 = *(uint32_t *)(a1 + 1132);
@@ -34365,28 +34366,15 @@ LABEL_66:
   sub_5F7770((uint32_t *)(v1 + 1120), 0);
   sub_5EDFE0((uint32_t **)(v1 + 976));
   sub_5EDFE0((uint32_t **)(v1 + 972));
-  *(uint32_t *)(v1 + 484) = (uint32_t)(uintptr_t)(&off_2067AB0);
-  sub_4EE520((uint32_t *)(v1 + 580));
-  sub_4EE520((uint32_t *)(v1 + 568));
-  sub_4EE520((uint32_t *)(v1 + 556));
-  sub_4EE520((uint32_t *)(v1 + 544));
-  sub_4EE520((uint32_t *)(v1 + 532));
-  sub_4EE520((uint32_t *)(v1 + 520));
-  sub_4EE520((uint32_t *)(v1 + 508));
-  sub_4EE520((uint32_t *)(v1 + 496));
-  v36 = *(uint32_t *)(v1 + 492);
-  if ( v36 != 0 )
-    sub_5459F0(v1 + 492, v36 + 28);
-  *(uint32_t *)(v1 + 484) = (uint32_t)(uintptr_t)(&off_2048990);
-  v37 = *(uint32_t *)(v1 + 480);
-  *(uint32_t *)(v1 + 492) = 0;
-  if ( v37 != 0 )
-    sub_5459F0(v1 + 480, v37 + 28);
-  v38 = *(uint32_t *)(v1 + 464);
-  *(uint32_t *)(v1 + 480) = 0;
-  if ( v38 != 0 )
-    sub_4EB870(v38);
-  return sub_C1ACB0(v1);
+  (void)v36;
+  (void)v37;
+  (void)v38;
+}
+
+int sub_9B1240(int a1)
+{
+  reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::~Character();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -34404,7 +34392,7 @@ int sub_9B1B60(int a1)
 // ----------------------------------------------------------------------------
 void sub_9B1B70(void *a1)
 {
-  sub_9B1240((int)(uintptr_t)(a1));
+  static_cast<Character *>(a1)->Character::~Character();
   opDelete(a1);
 }
 

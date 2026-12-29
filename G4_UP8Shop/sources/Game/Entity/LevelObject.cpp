@@ -643,9 +643,9 @@ bool LevelObject::isTaggedForKill() const
 }
 
 // [47] Binary VA: 0x5e6370
-void *LevelObject::getTargetingOffset() const
+int32_t LevelObject::getTargetingOffset() const
 {
-    return nullptr;
+    return 0;
 }
 
 // [48] Binary VA: 0x5e6380
@@ -961,8 +961,11 @@ void *LevelObject::GetSecondaryNodePointer()
 }
 
 // [84] Binary VA: 0x5e6510
-void LevelObject::vslot84_v182_added()
+void LevelObject::vslot84_v182_added(int32_t a2, int32_t a3, uint32_t *a4)
 {
+    (void)a2;
+    (void)a3;
+    (void)a4;
 }
 
 // [85] Binary VA: 0xc19230 (g4r-backed)
@@ -983,10 +986,10 @@ int32_t LevelObject::getSunOcclusion()
     return 0;
 }
 
-// [88] Binary VA: 0xc16a00 (kept intact in TU32)
-void LevelObject::updateSunOcclusion()
+// [88] Binary VA: 0xc16a00 (kept intact in TU32, softfp double)
+double LevelObject::updateSunOcclusion()
 {
-    sub_C16A00(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return static_cast<double>(sub_C16A00(reinterpret_cast<uint32_t *>(this)));
 }
 
 // [89] Binary VA: 0x5e6530

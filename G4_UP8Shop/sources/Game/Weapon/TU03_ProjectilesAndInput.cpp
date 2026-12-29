@@ -2,6 +2,7 @@
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Audio/SoundEmitter.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/Character/Player.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
@@ -34293,7 +34294,7 @@ int sub_5EF3B0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0x168Cu, 1);
-  sub_932090(v4, "Player");
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(v4))) Player("Player");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {

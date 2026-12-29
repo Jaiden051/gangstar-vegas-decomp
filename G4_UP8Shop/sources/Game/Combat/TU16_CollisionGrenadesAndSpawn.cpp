@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Character/Player.h"
 #include "Game/Combat/WorldCombatEntities.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/Path.h"
@@ -42072,8 +42073,9 @@ void sub_931B30(uint32_t *a1, int a2)
 // Function: sub_932090  (binary VA: 0x932090)
 // Original: sub_932090
 // ----------------------------------------------------------------------------
-int sub_932090(int a1, int a2)
+void g4_Player_InitOwnFields(Player *self)
 {
+  const int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self));
   int v2;
   uint32_t *v3;
   int v4;
@@ -42094,10 +42096,6 @@ int sub_932090(int a1, int a2)
   uint8_t *v19;
   int v20;
 
-  sub_9AD590(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064948);
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_2064C48);
-  *(uint32_t *)(a1 + 964) = (uint32_t)(uintptr_t)(&off_2064C58);
   *(uint32_t *)(a1 + 4980) = 1065353216;
   *(uint32_t *)(a1 + 4984) = 0;
   *(uint32_t *)(a1 + 4988) = 0;
@@ -42425,7 +42423,14 @@ LABEL_6:
   {
     *(uint32_t *)(a1 + 5656) = a1;
   }
-  return result;
+  (void)result;
+}
+
+int sub_932090(int a1, int a2)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1)))
+      Player(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -44767,8 +44772,9 @@ int sub_939C60(int a1)
 // Function: sub_939C70  (binary VA: 0x939c70)
 // Original: sub_939C70
 // ----------------------------------------------------------------------------
-int sub_939C70(uint32_t *a1)
+void g4_Player_DestroyOwnFields(Player *self)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(self);
   uint32_t *v1;
   int v2;
   int v3;
@@ -44794,9 +44800,6 @@ int sub_939C70(uint32_t *a1)
   uint32_t *v24;
 
   v1 = a1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2064948);
-  a1[3] = ((uint32_t)(uintptr_t)&off_2064C48);
-  a1[241] = (uint32_t)(uintptr_t)(&off_2064C58);
   sub_9E54B0(a1);
   sub_965840(a1);
   if ( (uint32_t *)dword_20D7070 == a1 )
@@ -44907,7 +44910,12 @@ int sub_939C70(uint32_t *a1)
   if ( v18 != 0 )
     sub_5459F0((int)(uintptr_t)(v24 + 1247), v18 + 16);
   v24[1247] = 0;
-  return sub_9B1240(v24);
+}
+
+int sub_939C70(uint32_t *a1)
+{
+  reinterpret_cast<Player *>(a1)->Player::~Player();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -44925,7 +44933,7 @@ int sub_939FB0(int a1)
 // ----------------------------------------------------------------------------
 void sub_939FC0(uint32_t *a1)
 {
-  sub_939C70(a1);
+  reinterpret_cast<Player *>(a1)->Player::~Player();
   opDelete(a1);
 }
 

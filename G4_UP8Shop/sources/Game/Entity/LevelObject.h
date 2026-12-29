@@ -61,7 +61,7 @@ public:
     virtual bool ShouldSnapToFloor() const;                                       // [44] +0x0b0 (0x5e6350)
     virtual bool TestSnapToFloor();                                               // [45] +0x0b4 (0xc10fe0)
     virtual bool isTaggedForKill() const;                                         // [46] +0x0b8 (0x5e6360)
-    virtual void *getTargetingOffset() const;                                     // [47] +0x0bc (0x5e6370)
+    virtual int32_t getTargetingOffset() const;                                   // [47] +0x0bc (0x5e6370)
     virtual int32_t getSpawnType();                                               // [48] +0x0c0 (0x5e6380)
     virtual int32_t GetMapIdx() const;                                            // [49] +0x0c4 (0x5e6390)
     virtual G4ListRaw GetSubMapIds() const;                                       // [50] +0x0c8 (0x5e63a0, sret)
@@ -98,11 +98,11 @@ public:
     virtual void moveTo(GameObjectInterface *target);                             // [81] +0x144 (0xc10ee0)
     virtual PhysicsBody *GetPhysicsBody() const;                                  // [82] +0x148 (0x5e64f0)
     virtual void *GetSecondaryNodePointer();                                      // [83] +0x14c (0x5e6500)
-    virtual void vslot84_v182_added();                                            // [84] +0x150 (0x5e6510)
+    virtual void vslot84_v182_added(int32_t a2, int32_t a3, uint32_t *a4);        // [84] +0x150 (0x5e6510)
     virtual void setLodNodes();                                                   // [85] +0x154 (0xc19230) [g4r]
     virtual void SnapToFloor();                                                   // [86] +0x158 (0xc1b080) [g4r]
     virtual int32_t getSunOcclusion();                                            // [87] +0x15c (0x5e6520)
-    virtual void updateSunOcclusion();                                            // [88] +0x160 (0xc16a00)
+    virtual double updateSunOcclusion();                                          // [88] +0x160 (0xc16a00, softfp double)
     virtual void addToDebugger();                                                 // [89] +0x164 (0x5e6530)
     virtual void removeFromDebugger();                                            // [90] +0x168 (0x5e6540)
 
