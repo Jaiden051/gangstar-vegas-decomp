@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part02.h"
+#include "Game/Rendering/GlitchXmlReaders.h"
 extern "C" void g4r_ef5730(void);
 extern "C" void g4r_f0f380(void);
 
@@ -6282,50 +6283,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::Destroy(void **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *v5;
-  std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *v6;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2085628));
-  if ( *(self + 2) != nullptr )
-    opDeleteArray(*(self + 2));
-  v1 = (int)(uintptr_t)(*(self + 16));
-  v2 = (int)(uintptr_t)(*(self + 15));
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)(v2 + 4));
-      v5 = (std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)v2;
-      v2 += 8;
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy(v5);
-    }
-    while ( v1 != v2 );
-    v2 = (int)(uintptr_t)(*(self + 15));
-  }
-  if ( v2 != 0 )
-    gll_operator_delete_arr(v2);
-  v3 = (int)(uintptr_t)(*(self + 13));
-  v4 = (int)(uintptr_t)(*(self + 12));
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = (std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)v4;
-      v4 += 4;
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy(v6);
-    }
-    while ( v3 != v4 );
-    v4 = (int)(uintptr_t)(*(self + 12));
-  }
-  if ( v4 != 0 )
-    gll_operator_delete_arr(v4);
-  g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 10));
-  g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 9));
-  *self = &off_20483C0;
+  reinterpret_cast<glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
 }
 
 // ----------------------------------------------------------------------------
@@ -6334,50 +6292,7 @@ void glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::Destroy(void **
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::Destroy_eaf00540(void **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *v5;
-  std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *v6;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2085628));
-  if ( *(self + 2) != nullptr )
-    opDeleteArray(*(self + 2));
-  v1 = (int)(uintptr_t)(*(self + 16));
-  v2 = (int)(uintptr_t)(*(self + 15));
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)(v2 + 4));
-      v5 = (std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)v2;
-      v2 += 8;
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy(v5);
-    }
-    while ( v1 != v2 );
-    v2 = (int)(uintptr_t)(*(self + 15));
-  }
-  if ( v2 != 0 )
-    gll_operator_delete_arr(v2);
-  v3 = (int)(uintptr_t)(*(self + 13));
-  v4 = (int)(uintptr_t)(*(self + 12));
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = (std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)v4;
-      v4 += 4;
-      g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy(v6);
-    }
-    while ( v3 != v4 );
-    v4 = (int)(uintptr_t)(*(self + 12));
-  }
-  if ( v4 != 0 )
-    gll_operator_delete_arr(v4);
-  g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 10));
-  g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 9));
-  *self = &off_20483C0;
+  reinterpret_cast<glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
   opDelete(self);
 }
 
@@ -8740,50 +8655,7 @@ void glitch::io::CEnumAttribute::Destroy_eaf03810(glitch::io::CEnumAttribute::Se
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::Destroy(void **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v5;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v6;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2085708));
-  if ( *(self + 2) != nullptr )
-    opDeleteArray(*(self + 2));
-  v1 = (int)(uintptr_t)(*(self + 16));
-  v2 = (int)(uintptr_t)(*(self + 15));
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(v2 + 4));
-      v5 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v2;
-      v2 += 8;
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v5);
-    }
-    while ( v1 != v2 );
-    v2 = (int)(uintptr_t)(*(self + 15));
-  }
-  if ( v2 != 0 )
-    gll_operator_delete_arr(v2);
-  v3 = (int)(uintptr_t)(*(self + 13));
-  v4 = (int)(uintptr_t)(*(self + 12));
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v4;
-      v4 += 4;
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v6);
-    }
-    while ( v3 != v4 );
-    v4 = (int)(uintptr_t)(*(self + 12));
-  }
-  if ( v4 != 0 )
-    gll_operator_delete_arr(v4);
-  g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 10));
-  g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 9));
-  *self = &off_20483C0;
+  reinterpret_cast<glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
 }
 
 // ----------------------------------------------------------------------------
@@ -8792,7 +8664,7 @@ void glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::Destroy(void **se
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::Destroy_eaf03a00(void **self)
 {
-  glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::Destroy(self);
+  reinterpret_cast<glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
   opDelete(self);
 }
 

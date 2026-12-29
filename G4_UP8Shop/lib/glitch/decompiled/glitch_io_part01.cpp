@@ -1,5 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "glitch_io_part01.h"
+#include "Game/Rendering/GlitchXmlReaders.h"
 #include <algorithm>
 
 extern "C" void g4r_ea5a70(void);
@@ -2977,7 +2978,7 @@ int glitch::io::CFileReadCallBack::getSize(glitch::io::CFileReadCallBack::Self *
 // ----------------------------------------------------------------------------
 void glitch::io::IIrrXMLReader_char_io_IXMLBase_0f46bc::Destroy(glitch::io::IIrrXMLReader<char, glitch::io::IXMLBase> *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2080D88);
+  self->IIrrXMLReader::~IIrrXMLReader();
 }
 
 // ----------------------------------------------------------------------------
@@ -2986,7 +2987,7 @@ void glitch::io::IIrrXMLReader_char_io_IXMLBase_0f46bc::Destroy(glitch::io::IIrr
 // ----------------------------------------------------------------------------
 void glitch::io::IIrrXMLReader_unsigned_short_io_IXMLBa_2e3cd4::Destroy(glitch::io::IIrrXMLReader<unsigned short, glitch::io::IXMLBase> *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2080E68);
+  self->IIrrXMLReader::~IIrrXMLReader();
 }
 
 // ----------------------------------------------------------------------------
@@ -2995,7 +2996,7 @@ void glitch::io::IIrrXMLReader_unsigned_short_io_IXMLBa_2e3cd4::Destroy(glitch::
 // ----------------------------------------------------------------------------
 void glitch::io::IIrrXMLReader_unsigned_long_io_IXMLBas_46452f::Destroy(glitch::io::IIrrXMLReader<unsigned long, glitch::io::IXMLBase> *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2080F48);
+  self->IIrrXMLReader::~IIrrXMLReader();
 }
 
 // ----------------------------------------------------------------------------
@@ -3400,7 +3401,7 @@ int glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::getParserFormat(glitch::
 // ----------------------------------------------------------------------------
 void glitch::io::IIrrXMLReader_unsigned_long_io_IXMLBas_46452f::Destroy_eae94800(glitch::io::IIrrXMLReader<unsigned long, glitch::io::IXMLBase> *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2080F48);
+  self->IIrrXMLReader::~IIrrXMLReader();
   opDelete(self);
 }
 
@@ -3410,7 +3411,7 @@ void glitch::io::IIrrXMLReader_unsigned_long_io_IXMLBas_46452f::Destroy_eae94800
 // ----------------------------------------------------------------------------
 void glitch::io::IIrrXMLReader_unsigned_short_io_IXMLBa_2e3cd4::Destroy_eae94830(glitch::io::IIrrXMLReader<unsigned short, glitch::io::IXMLBase> *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2080E68);
+  self->IIrrXMLReader::~IIrrXMLReader();
   opDelete(self);
 }
 
@@ -3420,7 +3421,7 @@ void glitch::io::IIrrXMLReader_unsigned_short_io_IXMLBa_2e3cd4::Destroy_eae94830
 // ----------------------------------------------------------------------------
 void glitch::io::IIrrXMLReader_char_io_IXMLBase_0f46bc::Destroy_eae94860(glitch::io::IIrrXMLReader<char, glitch::io::IXMLBase> *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2080D88);
+  self->IIrrXMLReader::~IIrrXMLReader();
   opDelete(self);
 }
 
@@ -3669,50 +3670,7 @@ void glitch::io::CUnZipReader::Destroy_eae95330(glitch::io::CUnZipReader::Self *
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::Destroy(void **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v5;
-  std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v6;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2080DE8));
-  if ( *(self + 1) != nullptr )
-    opDeleteArray(*(self + 1));
-  v1 = (int)(uintptr_t)(*(self + 15));
-  v2 = (int)(uintptr_t)(*(self + 14));
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(v2 + 4));
-      v5 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v2;
-      v2 += 8;
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v5);
-    }
-    while ( v1 != v2 );
-    v2 = (int)(uintptr_t)(*(self + 14));
-  }
-  if ( v2 != 0 )
-    gll_operator_delete_arr(v2);
-  v3 = (int)(uintptr_t)(*(self + 12));
-  v4 = (int)(uintptr_t)(*(self + 11));
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v4;
-      v4 += 4;
-      g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(v6);
-    }
-    while ( v3 != v4 );
-    v4 = (int)(uintptr_t)(*(self + 11));
-  }
-  if ( v4 != 0 )
-    gll_operator_delete_arr(v4);
-  g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 9));
-  g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 8));
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2080D88));
+  reinterpret_cast<glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
 }
 
 // ----------------------------------------------------------------------------
@@ -3721,7 +3679,7 @@ void glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::Destroy(void **self)
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::Destroy_eae95450(void **self)
 {
-  glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::Destroy(self);
+  reinterpret_cast<glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
   opDelete(self);
 }
 
@@ -3731,50 +3689,7 @@ void glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::Destroy_eae95450(void *
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::Destroy(void **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *v5;
-  std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *v6;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2080EC8));
-  if ( *(self + 1) != nullptr )
-    opDeleteArray(*(self + 1));
-  v1 = (int)(uintptr_t)(*(self + 15));
-  v2 = (int)(uintptr_t)(*(self + 14));
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_noop_dtor((std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *)(v2 + 4));
-      v5 = (std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *)v2;
-      v2 += 8;
-      g4_noop_dtor(v5);
-    }
-    while ( v1 != v2 );
-    v2 = (int)(uintptr_t)(*(self + 14));
-  }
-  if ( v2 != 0 )
-    gll_operator_delete_arr(v2);
-  v3 = (int)(uintptr_t)(*(self + 12));
-  v4 = (int)(uintptr_t)(*(self + 11));
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = (std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *)v4;
-      v4 += 4;
-      g4_noop_dtor(v6);
-    }
-    while ( v3 != v4 );
-    v4 = (int)(uintptr_t)(*(self + 11));
-  }
-  if ( v4 != 0 )
-    gll_operator_delete_arr(v4);
-  g4_noop_dtor((std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 9));
-  g4_noop_dtor((std::basic_string<unsigned short, std::char_traits<unsigned short>, glitch::core::SAllocator<unsigned short, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 8));
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2080E68));
+  reinterpret_cast<glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
 }
 
 // ----------------------------------------------------------------------------
@@ -3783,7 +3698,7 @@ void glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::Destroy(void **
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::Destroy_eae97e20(void **self)
 {
-  glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::Destroy(self);
+  reinterpret_cast<glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
   opDelete(self);
 }
 
@@ -3793,50 +3708,7 @@ void glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::Destroy_eae97e2
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::Destroy(void **self)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *v5;
-  std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *v6;
-
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2080FA8));
-  if ( *(self + 1) != nullptr )
-    opDeleteArray(*(self + 1));
-  v1 = (int)(uintptr_t)(*(self + 15));
-  v2 = (int)(uintptr_t)(*(self + 14));
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_noop_dtor((std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *)(v2 + 4));
-      v5 = (std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *)v2;
-      v2 += 8;
-      g4_noop_dtor(v5);
-    }
-    while ( v1 != v2 );
-    v2 = (int)(uintptr_t)(*(self + 14));
-  }
-  if ( v2 != 0 )
-    gll_operator_delete_arr(v2);
-  v3 = (int)(uintptr_t)(*(self + 12));
-  v4 = (int)(uintptr_t)(*(self + 11));
-  if ( v3 != v4 )
-  {
-    do
-    {
-      v6 = (std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *)v4;
-      v4 += 4;
-      g4_noop_dtor(v6);
-    }
-    while ( v3 != v4 );
-    v4 = (int)(uintptr_t)(*(self + 11));
-  }
-  if ( v4 != 0 )
-    gll_operator_delete_arr(v4);
-  g4_noop_dtor((std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 9));
-  g4_noop_dtor((std::basic_string<unsigned long, std::char_traits<unsigned long>, glitch::core::SAllocator<unsigned long, (glitch::memory::E_MEMORY_HINT)0>> *)(self + 8));
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2080F48));
+  reinterpret_cast<glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
 }
 
 // ----------------------------------------------------------------------------
@@ -3845,7 +3717,7 @@ void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::Destroy(void **
 // ----------------------------------------------------------------------------
 void glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::Destroy_eae97f70(void **self)
 {
-  glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::Destroy(self);
+  reinterpret_cast<glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *>(self)->CXMLReaderImpl::~CXMLReaderImpl();
   opDelete(self);
 }
 
