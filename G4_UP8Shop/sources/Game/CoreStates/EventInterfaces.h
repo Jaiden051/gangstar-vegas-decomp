@@ -3,6 +3,7 @@
 #include "Game/Camera/Camera.h"
 #include "Game/Entity/GameObjectInterface.h"
 #include "Game/HUD/HudElement.h"
+#include "Game/Persistence/Persistence.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -12,16 +13,6 @@
 struct G4UInt64Raw {
     uint32_t m_lo;
     uint32_t m_hi;
-};
-
-// Raw GNU libstdc++ 32-bit std::_Rb_tree header (24 bytes, align 4).
-struct G4RbTreeRaw {
-    uint32_t m_keyComparePad; // +0x00 (empty comparator + 3 pad bytes)
-    int32_t  m_color;         // +0x04
-    void    *m_parent;        // +0x08
-    void    *m_left;          // +0x0c
-    void    *m_right;         // +0x10
-    uint32_t m_nodeCount;     // +0x14
 };
 
 // Raw gameswf::ASValue x86 layout (12 bytes, align 4).

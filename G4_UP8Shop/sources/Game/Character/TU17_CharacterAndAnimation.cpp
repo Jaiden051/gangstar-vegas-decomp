@@ -2,6 +2,7 @@
 #include "Game/Camera/Camera.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
+#include "Game/Character/CinematicAndFadeManagers.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "TU17_CharacterAndAnimation.h"
 
@@ -1335,15 +1336,11 @@ void sub_9657B0(uint32_t *a1)
 // ============================================================================
 // Address:   0x9657f0 (size: 75 bytes)
 // Symbol:    sub_9657F0
-// Demangled: sub_9657F0
+// Demangled: FadeManager::~FadeManager() [D1]
 // ============================================================================
 int (**sub_9657F0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067090);
-  if ( *(uint32_t *)(a1 + 12) != 0 )
-    opDelete(*(void **)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<FadeManager *>(static_cast<uintptr_t>(a1))->FadeManager::~FadeManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -2458,16 +2455,13 @@ void sub_967090(void **a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_967150  (binary VA: 0x967150)
-// Original: sub_967150
+// Original: FadeManager::~FadeManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_967150(void **a1)
 {
-  *a1 = &off_2067090;
-  if ( a1[3] != nullptr )
-    opDelete(a1[3]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<FadeManager *>(a1);
+  self->FadeManager::~FadeManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -4639,29 +4633,12 @@ LABEL_20:
 
 // ----------------------------------------------------------------------------
 // Function: sub_96AEC0  (binary VA: 0x96aec0)
-// Original: sub_96AEC0
+// Original: FadeManager::FadeManager() [0-arg .bss clone]
 // ----------------------------------------------------------------------------
 int sub_96AEC0()
 {
-  typedef int _g4_t_v1[8];
-  typedef char _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v2)) > _g4_s1 ? (44u + sizeof(_g4_t_v2)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 44u);
-
-  dword_20D5DA8 = (int)(uintptr_t)(&off_2067090);
-  byte_20D5DAC = 0;
-  dword_20D5DB4 = 0;
-  dword_20D5DB8 = 0;
-  dword_20D5DBC = 0;
-  memset(v1, 0, sizeof(v1));
-  v2 = 0;
-  return sub_96AA40(0, 2u, v1);
+  new (&dword_20D5DA8) FadeManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5737,77 +5714,11 @@ void sub_96C4E0(glitch::scene::ISceneNode::Self *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_96C600  (binary VA: 0x96c600)
-// Original: sub_96C600
+// Original: CinematicManager::CinematicManager() [0-arg .bss clone]
 // ----------------------------------------------------------------------------
 uint32_t * sub_96C600()
 {
-  int *v0;
-  int v2[3];
-
-  dword_20D5240 = (int)(uintptr_t)(&off_2067068);
-  dword_20D5244 = (int)((uint32_t)(uintptr_t)&off_206707C);
-  memset(&unk_20D52A0, 0, 0x1Cu);
-  dword_20D5284 = (int)(uintptr_t)(&glitch::collada::CColladaDatabase::DefaultFactory);
-  dword_20D52A4 = (int)(uintptr_t)(&glitch::collada::CColladaDatabase::DefaultFactory);
-  byte_20D5248 = 0;
-  dword_20D524C = -1;
-  dword_20D5250 = 0;
-  dword_20D5254 = 0;
-  byte_20D5259 = 0;
-  byte_20D525A = 0;
-  dword_20D525C = 0;
-  dword_20D5260 = 0;
-  dword_20D5264 = 0;
-  dword_20D5268 = 0;
-  byte_20D526C = 1;
-  byte_20D526D = 0;
-  dword_20D527C = 0;
-  dword_20D5280 = 0;
-  dword_20D5288 = 0;
-  dword_20D528C = 0;
-  dword_20D5290 = 0;
-  dword_20D5294 = 0;
-  dword_20D5298 = 0;
-  dword_20D529C = 0;
-  dword_20D52BC = 0;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20D52D4), (char *)&unk_1B15112, (int)(uintptr_t)(v2) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20D52D8), (char *)&unk_1B15112, (int)(uintptr_t)(v2));
-  dword_20D52E0 = -1;
-  dword_20D52DC = (int)((uint32_t)(uintptr_t)&off_208D8A8);
-  dword_20D52E4 = -1;
-  dword_20D52E8 = 0;
-  dword_20D5308 = (int)(uintptr_t)(&dword_20D5308);
-  dword_20D530C = (int)(uintptr_t)(&dword_20D5308);
-  dword_20D52EC = 0;
-  dword_20D52F0 = 0;
-  dword_20D52F4 = 0;
-  dword_20D52F8 = 0;
-  dword_20D52FC = 0;
-  byte_20D5300 = 0;
-  byte_20D5301 = 0;
-  byte_20D5302 = 0;
-  byte_20D5303 = 0;
-  byte_20D5304 = 1;
-  byte_20D5310 = 0;
-  byte_20D5311 = 1;
-  dword_20D5330 = 0;
-  dword_20D5334 = 0;
-  dword_20D5338 = 0;
-  dword_20D533C = 0;
-  dword_20D5340 = (int)(uintptr_t)(&dword_20D5340);
-  dword_20D5344 = (int)(uintptr_t)(&dword_20D5340);
-  dword_20D5348 = 0;
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v0 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v0 = (int *)(&dword_20D54A0);
-  sub_A6C280(v0, 13, &dword_20D5240);
-  dword_20C1800[0] = *(uint32_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 152);
+  new (&dword_20D5240) CinematicManager();
   return dword_20C1800;
 }
 
@@ -7238,18 +7149,11 @@ void sub_96F1A0(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_96F310  (binary VA: 0x96f310)
-// Original: sub_96F310
+// Original: BehaviorManager::BehaviorManager()
 // ----------------------------------------------------------------------------
 int sub_96F310(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066908);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 12;
-  *(uint8_t *)(a1 + 32) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) BehaviorManager();
   return a1;
 }
 
@@ -11000,84 +10904,11 @@ uint32_t * sub_976070(int a1, int a2, glitch::scene::ISceneNode::Self **a3, glit
 
 // ----------------------------------------------------------------------------
 // Function: sub_976230  (binary VA: 0x976230)
-// Original: sub_976230
+// Original: CinematicManager::CinematicManager()
 // ----------------------------------------------------------------------------
 uint32_t * sub_976230(int a1)
 {
-  bool v1;
-  int *v2;
-  int v4[7];
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067068);
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_206707C);
-  *(uint32_t *)(a1 + 68) = (uint32_t)(uintptr_t)(&glitch::collada::CColladaDatabase::DefaultFactory);
-  *(uint32_t *)(a1 + 100) = (uint32_t)(uintptr_t)(&glitch::collada::CColladaDatabase::DefaultFactory);
-  *(uint8_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = -1;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 25) = 0;
-  *(uint8_t *)(a1 + 26) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint8_t *)(a1 + 44) = 1;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  g4_std::string::construct_from_cstr(a1 + 148, (char *)&unk_1B15112, (int)(uintptr_t)(v4));
-  g4_std::string::construct_from_cstr(a1 + 152, (char *)&unk_1B15112, (int)(uintptr_t)(v4) + 1);
-  *(uint32_t *)(a1 + 160) = -1;
-  v1 = byte_20D5480 == 0;
-  *(uint32_t *)(a1 + 156) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 164) = -1;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 200) = a1 + 200;
-  *(uint32_t *)(a1 + 204) = a1 + 200;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 192) = 0;
-  *(uint8_t *)(a1 + 193) = 0;
-  *(uint8_t *)(a1 + 194) = 0;
-  *(uint8_t *)(a1 + 195) = 0;
-  *(uint8_t *)(a1 + 196) = 1;
-  *(uint8_t *)(a1 + 208) = 0;
-  *(uint8_t *)(a1 + 209) = 1;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 252) = 0;
-  *(uint32_t *)(a1 + 256) = a1 + 256;
-  *(uint32_t *)(a1 + 260) = a1 + 256;
-  *(uint32_t *)(a1 + 264) = 0;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v2 = (int *)(&dword_20D54A0);
-  sub_A6C280(v2, 13, a1);
-  dword_20C1800[0] = *(uint32_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 152);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CinematicManager();
   return dword_20C1800;
 }
 
@@ -12106,54 +11937,29 @@ void sub_977A80(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_977AC0  (binary VA: 0x977ac0)
-// Original: sub_977AC0
+// Original: FadeManager::Draw()
 // ----------------------------------------------------------------------------
 void sub_977AC0(int a1)
 {
-  uint32_t *v1;
-  int v2;
-
-  v1 = *(uint32_t **)(a1 + 8);
-  if ( byte_20D186A != 0 )
-  {
-    if ( v1 == nullptr || v1[7] == 255 )
-      return;
-  }
-  else if ( v1 == nullptr )
-  {
-    return;
-  }
-  v2 = v1[2];
-  if ( v2 != 0 || v1[1] != 0 )
-  {
-    v1[1] = v2;
-    sub_638290(v1[7]);
-  }
+  reinterpret_cast<FadeManager *>(static_cast<uintptr_t>(a1))->Draw();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_977B30  (binary VA: 0x977b30)
-// Original: sub_977B30
+// Original: FadeManager::IsRenderingFullyOpaque() const
 // ----------------------------------------------------------------------------
 bool sub_977B30(int a1)
 {
-  int v1;
-  bool result;
-
-  v1 = *(uint32_t *)(a1 + 8);
-  result = false;
-  if ( v1 != 0 )
-    return *(uint32_t *)(v1 + 28) == 255;
-  return result;
+  return reinterpret_cast<const FadeManager *>(static_cast<uintptr_t>(a1))->IsRenderingFullyOpaque();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_977B50  (binary VA: 0x977b50)
-// Original: sub_977B50
+// Original: FadeManager::IsFullyIdle() const
 // ----------------------------------------------------------------------------
 bool sub_977B50(int a1)
 {
-  return *(uint32_t *)(a1 + 8) == 0;
+  return reinterpret_cast<const FadeManager *>(static_cast<uintptr_t>(a1))->IsFullyIdle();
 }
 
 // ----------------------------------------------------------------------------
@@ -24134,77 +23940,11 @@ int sub_992DD0(int a1)
 // ============================================================================
 // Address:   0x992de0 (size: 469 bytes)
 // Symbol:    sub_992DE0
-// Demangled: sub_992DE0
+// Demangled: CinematicManager::~CinematicManager() [D1]
 // ============================================================================
 int (**sub_992DE0(int a1))(int)
 {
-  bool v1;
-  int *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067068);
-  v1 = byte_20D5480 == 0;
-  *(uint32_t *)(a1 + 4) = ((uint32_t)(uintptr_t)&off_206707C);
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v2 = (int *)(&dword_20D54A0);
-  sub_A6C300(v2, 13, a1);
-  if ( *(uint32_t *)(a1 + 264) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 264));
-  v3 = *(uint32_t **)(a1 + 256);
-  if ( v3 != (uint32_t *)(a1 + 256) )
-  {
-    while ( 1 )
-    {
-      v4 = (uint32_t *)*v3;
-      opDelete(v3);
-      if ( v4 == (uint32_t *)(a1 + 256) )
-        break;
-      v3 = v4;
-    }
-  }
-  if ( *(uint32_t *)(a1 + 244) != 0 )
-    opDelete(*(void **)(a1 + 244));
-  v5 = *(uint32_t **)(a1 + 200);
-  if ( (uint32_t *)(a1 + 200) != v5 )
-  {
-    while ( 1 )
-    {
-      v6 = (uint32_t *)*v5;
-      opDelete(v5);
-      if ( (uint32_t *)(a1 + 200) == v6 )
-        break;
-      v5 = v6;
-    }
-  }
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 156));
-  g4_std::string::Destroy(a1 + 152);
-  g4_std::string::Destroy(a1 + 148);
-  sub_5EDFE0((uint32_t **)(a1 + 124));
-  if ( *(uint32_t *)(a1 + 120) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 120));
-  if ( *(uint32_t *)(a1 + 116) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 116));
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)(a1 + 96));
-  sub_5EDFE0((uint32_t **)(a1 + 92));
-  if ( *(uint32_t *)(a1 + 88) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 88));
-  if ( *(uint32_t *)(a1 + 84) != 0 )
-    sub_5459C0(*(volatile int32_t **)(a1 + 84));
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)(a1 + 64));
-  sub_5EDFE0((uint32_t **)(a1 + 60));
-  *(uint8_t *)(a1 + 8) = 1;
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  reinterpret_cast<CinematicManager *>(static_cast<uintptr_t>(a1))->CinematicManager::~CinematicManager();
   return (int (**)(int))(uintptr_t)(&off_204BDE8);
 }
 // ----------------------------------------------------------------------------
@@ -24218,12 +23958,13 @@ int sub_992FC0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_992FD0  (binary VA: 0x992fd0)
-// Original: sub_992FD0
+// Original: CinematicManager::~CinematicManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_992FD0(void *a1)
 {
-  sub_992DE0((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<CinematicManager *>(a1);
+  self->CinematicManager::~CinematicManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -27063,35 +26804,12 @@ int sub_99C9A0(long double a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_99C9C0  (binary VA: 0x99c9c0)
-// Original: sub_99C9C0
+// Original: CinematicManager::onEvent(const IEvent *, const EventManager *)
 // ----------------------------------------------------------------------------
-void sub_99C9C0(long double a1, int a2, uint32_t *a3)
+void sub_99C9C0(long double, int a2, uint32_t *a3)
 {
-  int v3;
-
-  if ( G4_VCALL<int>(a3, 8) == 13 )
-  {
-    v3 = a3[3];
-    if ( v3 == 27 )
-    {
-      if ( a3[2] == 2 )
-      {
-        if ( *(int *)(a2 + 20) <= 0 )
-          sub_99C580(a2, a1, (int)(uintptr_t)(a3));
-        *(uint8_t *)(a2 + 24) = 0;
-      }
-    }
-    else if ( v3 == 17 && a3[2] == 2 )
-    {
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      sub_82AB40();
-    }
-  }
+  reinterpret_cast<CinematicManager *>(static_cast<uintptr_t>(a2))->CinematicManager::onEvent(
+      reinterpret_cast<const IEvent *>(a3), nullptr);
 }
 
 // ----------------------------------------------------------------------------
@@ -32309,73 +32027,22 @@ int sub_9ABFA0()
 // ============================================================================
 // Address:   0x9ac0d0 (size: 168 bytes)
 // Symbol:    sub_9AC0D0
-// Demangled: sub_9AC0D0
+// Demangled: BehaviorManager::~BehaviorManager() [D1]
 // ============================================================================
 int (**sub_9AC0D0(int a1))(int)
 {
-  int v1;
-  int v2;
-  void **v4;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  v2 = a1 + 12;
-  for ( *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066908); v1 != v2; v1 = sub_1904890(v1) )
-  {
-    if ( *(uint32_t *)(v1 + 20) != 0 )
-    {
-      v4 = *(void ***)(v1 + 20);
-      sub_96DF10(v4);
-      opDelete(v4);
-    }
-  }
-  g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint32_t *)(a1 + 20) = v2;
-  *(uint32_t *)(a1 + 24) = v2;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-    a1 + 8,
-    nullptr);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<BehaviorManager *>(static_cast<uintptr_t>(a1))->BehaviorManager::~BehaviorManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_9AC180  (binary VA: 0x9ac180)
-// Original: sub_9AC180
+// Original: BehaviorManager::~BehaviorManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_9AC180(char *a1)
 {
-  int v1;
-  char *v2;
-  void **v3;
-
-  v1 = *((uint32_t *)a1 + 5);
-  v2 = a1 + 12;
-  for ( *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066908); (char *)v1 != v2; v1 = sub_1904890(v1) )
-  {
-    if ( *(uint32_t *)(v1 + 20) != 0 )
-    {
-      v3 = *(void ***)(v1 + 20);
-      sub_96DF10(v3);
-      opDelete(v3);
-    }
-  }
-  g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-    (int)(uintptr_t)(a1 + 8),
-    *((void **)a1 + 4));
-  *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v2);
-  *((uint32_t *)a1 + 6) = (uint32_t)(uintptr_t)(v2);
-  *((uint32_t *)a1 + 4) = 0;
-  *((uint32_t *)a1 + 7) = 0;
-  g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-    (int)(uintptr_t)(a1 + 8),
-    nullptr);
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<BehaviorManager *>(a1);
+  self->BehaviorManager::~BehaviorManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -37002,30 +36669,12 @@ uint32_t * sub_9BA510(int a1, int *a2, int *a3, int a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9BA6C0  (binary VA: 0x9ba6c0)
-// Original: sub_9BA6C0
+// Original: FadeManager::FadeManager() [1-arg]
 // ----------------------------------------------------------------------------
 int sub_9BA6C0(int a1)
 {
-  typedef uint32_t _g4_t_v2[8];
-  typedef char _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v3)) > _g4_s1 ? (44u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 44u);
-
-  memset(v2, 0, 28);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067090);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  v2[7] = 0;
-  v3 = 0;
-  return ((g4_std::vector_FadeContext_eec450::M_fill_insert(a1 + 12, 0, 2, v2)), (int)0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) FadeManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

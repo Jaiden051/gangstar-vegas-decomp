@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/DialogAndGPSManagers.h"
 #include "Game/Online/FactionManager.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
@@ -8763,71 +8764,23 @@ int sub_7859E0(int a1, double a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_785A60  (binary VA: 0x785a60)
-// Original: sub_785A60
+// Original: DialogManager::DialogManager()
 // ----------------------------------------------------------------------------
 int sub_785A60(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1A0);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = -1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DialogManager();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_785AA0  (binary VA: 0x785aa0)
-// Original: sub_785AA0
+// Original: DialogManager::ClearDialogs()
 // ----------------------------------------------------------------------------
 uint32_t ** sub_785AA0(int a1)
 {
-  uint32_t **result;
-  uint32_t *v2;
-  int v3;
-  int v4;
-  gameswf::ASValue::Self *v5;
-  uint32_t **v6;
-
-  result = *(uint32_t ***)(a1 + 8);
-  v6 = result;
-  if ( *(uint32_t ***)(a1 + 12) != result )
-  {
-    do
-    {
-      v2 = *v6;
-      if ( *v6 != nullptr )
-      {
-        v3 = v2[8];
-        v4 = v2[7];
-        if ( v3 != v4 )
-        {
-          do
-          {
-            gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v4 + 4));
-            v5 = (gameswf::ASValue::Self *)v4;
-            v4 += 16;
-            g4_std::string::Destroy(v5);
-          }
-          while ( v3 != v4 );
-          v4 = v2[7];
-        }
-        if ( v4 != 0 )
-          sub_4EB870(v4);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v2 + 4));
-        g4_std::string::Destroy(v2 + 3);
-        g4_std::string::Destroy(v2 + 2);
-        g4_std::string::Destroy(v2 + 1);
-        g4_std::string::Destroy(v2);
-        opDelete(v2);
-      }
-      *v6++ = nullptr;
-    }
-    while ( v6 != *(uint32_t ***)(a1 + 12) );
-    result = *(uint32_t ***)(a1 + 8);
-    *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(result);
-  }
-  return result;
+  auto *self = reinterpret_cast<DialogManager *>(static_cast<uintptr_t>(a1));
+  self->ClearDialogs();
+  return static_cast<uint32_t **>(self->m_dialogs.m_start);
 }
 
 
@@ -8835,31 +8788,22 @@ uint32_t ** sub_785AA0(int a1)
 // ============================================================================
 // Address:   0x785b80 (size: 83 bytes)
 // Symbol:    sub_785B80
-// Demangled: sub_785B80
+// Demangled: DialogManager::~DialogManager() [D1]
 // ============================================================================
 int (**sub_785B80(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1A0);
-  sub_785AA0(a1);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 8));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DialogManager *>(static_cast<uintptr_t>(a1))->DialogManager::~DialogManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_785BE0  (binary VA: 0x785be0)
-// Original: sub_785BE0
+// Original: DialogManager::~DialogManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_785BE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A1A0);
-  sub_785AA0((int)(uintptr_t)(a1));
-  if ( a1[2] != 0 )
-    sub_4EB870(a1[2]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<DialogManager *>(a1);
+  self->DialogManager::~DialogManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -29972,46 +29916,22 @@ void sub_7ACF50(uint8_t *a1, unsigned int a2)
 // ============================================================================
 // Address:   0x7acfb0 (size: 152 bytes)
 // Symbol:    sub_7ACFB0
-// Demangled: sub_7ACFB0
+// Demangled: GPSManager::~GPSManager() [D1]
 // ============================================================================
 int (**sub_7ACFB0(int a1))(int)
 {
-  int *v1;
-  gameswf::ASValue::Self *v2;
-
-  v1 = (int *)(a1 + 96);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A208);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(a1 + 96));
-  do
-  {
-    if ( v1 != (int *)(uintptr_t)(&dword_1C) )
-    {
-      v2 = (gameswf::ASValue::Self *)(v1 - 1);
-      do
-      {
-        v2 = (gameswf::ASValue::Self *)((char *)v2 - 12);
-        gameswf::ASValue::dropRefs(v2);
-      }
-      while ( v1 - 7 != (int *)v2 );
-    }
-    if ( *(v1 - 10) != 0 )
-      opDelete((void *)*(v1 - 10));
-    v1 -= 11;
-    sub_5F76C0(v1, 0);
-  }
-  while ( (int *)(a1 + 8) != v1 );
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<GPSManager *>(static_cast<uintptr_t>(a1))->GPSManager::~GPSManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7AD050  (binary VA: 0x7ad050)
-// Original: sub_7AD050
+// Original: GPSManager::~GPSManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_7AD050(void *a1)
 {
-  sub_7ACFB0((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<GPSManager *>(a1);
+  self->GPSManager::~GPSManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -30579,150 +30499,11 @@ LABEL_6:
 
 // ----------------------------------------------------------------------------
 // Function: sub_7ADD70  (binary VA: 0x7add70)
-// Original: sub_7ADD70
+// Original: GPSManager::GPSManager()
 // ----------------------------------------------------------------------------
 void sub_7ADD70(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint16_t _g4_t_v6[6];
-  typedef uint16_t _g4_t_v7[6];
-  typedef uint16_t _g4_t_v8[6];
-  typedef uint16_t _g4_t_v9[6];
-  typedef int _g4_t_v10;
-  typedef void *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[12];
-  typedef uint8_t _g4_t_v15[20];
-  typedef int _g4_t_v16;
-  typedef void *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef uint8_t _g4_t_v20[12];
-  typedef uint8_t _g4_t_v21[32];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v6)) > _g4_s2 ? (16u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v8)) > _g4_s4 ? (40u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v9)) > _g4_s5 ? (52u + sizeof(_g4_t_v9)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v10)) > _g4_s6 ? (64u + sizeof(_g4_t_v10)) : _g4_s6,
-    _g4_s8 = (68u + sizeof(_g4_t_v11)) > _g4_s7 ? (68u + sizeof(_g4_t_v11)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v12)) > _g4_s8 ? (72u + sizeof(_g4_t_v12)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v13)) > _g4_s9 ? (76u + sizeof(_g4_t_v13)) : _g4_s9,
-    _g4_s11 = (80u + sizeof(_g4_t_v14)) > _g4_s10 ? (80u + sizeof(_g4_t_v14)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v15)) > _g4_s11 ? (92u + sizeof(_g4_t_v15)) : _g4_s11,
-    _g4_s13 = (112u + sizeof(_g4_t_v16)) > _g4_s12 ? (112u + sizeof(_g4_t_v16)) : _g4_s12,
-    _g4_s14 = (116u + sizeof(_g4_t_v17)) > _g4_s13 ? (116u + sizeof(_g4_t_v17)) : _g4_s13,
-    _g4_s15 = (120u + sizeof(_g4_t_v18)) > _g4_s14 ? (120u + sizeof(_g4_t_v18)) : _g4_s14,
-    _g4_s16 = (124u + sizeof(_g4_t_v19)) > _g4_s15 ? (124u + sizeof(_g4_t_v19)) : _g4_s15,
-    _g4_s17 = (128u + sizeof(_g4_t_v20)) > _g4_s16 ? (128u + sizeof(_g4_t_v20)) : _g4_s16,
-    _g4_s18 = (140u + sizeof(_g4_t_v21)) > _g4_s17 ? (140u + sizeof(_g4_t_v21)) : _g4_s17
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 52u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 68u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 72u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 76u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 80u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 92u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 112u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 116u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 120u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 124u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 128u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 140u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A208);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 8), 0);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 25) = 0;
-  *(uint8_t *)(a1 + 36) = 0;
-  *(uint8_t *)(a1 + 37) = 0;
-  *(uint8_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 52), 0);
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint8_t *)(a1 + 68) = 0;
-  *(uint8_t *)(a1 + 69) = 0;
-  *(uint8_t *)(a1 + 80) = 0;
-  *(uint8_t *)(a1 + 81) = 0;
-  v1 = dword_20D9230;
-  *(uint8_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 96) = 0;
-  *(uint8_t *)(a1 + 97) = 0;
-  *(uint8_t *)(a1 + 108) = 0;
-  v10 = 0;
-  v2 = *(uint32_t *)(v1 + 96);
-  v5 = *(uint32_t *)(v1 + 100);
-  sub_5F76C0(&v10, 0);
-  *(double *)&v6[2] = (double)v2;
-  v11 = nullptr;
-  v12 = 0;
-  v13 = 0;
-  v14[0] = 0;
-  v14[1] = 0;
-  v15[0] = 0;
-  v15[1] = 0;
-  v15[12] = 0;
-  v6[0] = 2;
-  gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v14, (const gameswf::ASValue::Self *)v6);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v6);
-  v7[0] = 2;
-  *(double *)&v7[2] = (double)v5;
-  gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v15, (const gameswf::ASValue::Self *)v7);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v7);
-  sub_7ACC20(a1 + 8, &v10);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v15);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v14);
-  if ( v11 != nullptr )
-    opDelete(v11);
-  sub_5F76C0(&v10, 0);
-  v16 = 0;
-  v3 = *(uint32_t *)(dword_20D9230 + 104);
-  v4 = *(uint32_t *)(dword_20D9230 + 108);
-  sub_5F76C0(&v16, 0);
-  *(double *)&v8[2] = (double)v3;
-  v17 = nullptr;
-  v18 = 0;
-  v19 = 0;
-  v20[0] = 0;
-  v20[1] = 0;
-  v21[0] = 0;
-  v21[1] = 0;
-  v21[12] = 0;
-  v8[0] = 2;
-  gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v20, (const gameswf::ASValue::Self *)v8);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v8);
-  v9[0] = 2;
-  *(double *)&v9[2] = (double)v4;
-  gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v21, (const gameswf::ASValue::Self *)v9);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v9);
-  sub_7ACC20(a1 + 52, &v16);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v21);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v20);
-  if ( v17 != nullptr )
-    opDelete(v17);
-  sub_5F76C0(&v16, 0);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GPSManager();
 }
 
 // ----------------------------------------------------------------------------

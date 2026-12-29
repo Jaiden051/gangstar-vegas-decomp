@@ -1,4 +1,5 @@
 #include "TU19_VFXAndXmlDataSchemas.h"
+#include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
 #include <cstdarg>
 #include <new>
@@ -1029,7 +1030,7 @@ void sub_A95860()
 
 // ----------------------------------------------------------------------------
 // Function: sub_A95880  (binary VA: 0xa95880)
-// Original: sub_A95880
+// Original: TemplateManager::TemplateFileDatabase::DoReload()
 // ----------------------------------------------------------------------------
 int sub_A95880()
 {
@@ -1038,32 +1039,11 @@ int sub_A95880()
 
 // ----------------------------------------------------------------------------
 // Function: sub_A95890  (binary VA: 0xa95890)
-// Original: sub_A95890
+// Original: FileDatabase::~FileDatabase() [D1]
 // ----------------------------------------------------------------------------
 void sub_A95890(uint32_t *a1)
 {
-  void (***v1)(void *);
-  void (***v2)(void *);
-  void (**v3)(void *);
-  void (***v4)(void *);
-
-  v1 = (void (***)(void *))a1[3];
-  v2 = (void (***)(void *))a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F88);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *v2;
-      v4 = v2;
-      v2 += 7;
-      (*v3)(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (void (***)(void *))a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<FileDatabase *>(a1)->FileDatabase::~FileDatabase();
 }
 
 // ----------------------------------------------------------------------------
@@ -2773,33 +2753,13 @@ void sub_A98250(int a1, vox::EmitterHandle::Self *a2, long double a3, float a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A98320  (binary VA: 0xa98320)
-// Original: sub_A98320
+// Original: FileDatabase::~FileDatabase() [D0]
 // ----------------------------------------------------------------------------
 void sub_A98320(uint32_t *a1)
 {
-  void (***v1)(void *);
-  void (***v2)(void *);
-  void (**v3)(void *);
-  void (***v4)(void *);
-
-  v1 = (void (***)(void *))a1[3];
-  v2 = (void (***)(void *))a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F88);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *v2;
-      v4 = v2;
-      v2 += 7;
-      (*v3)(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (void (***)(void *))a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  opDelete(a1);
+  auto *self = reinterpret_cast<FileDatabase *>(a1);
+  self->FileDatabase::~FileDatabase();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -16023,22 +15983,11 @@ int sub_AB7A40()
 
 // ----------------------------------------------------------------------------
 // Function: sub_AB7A60  (binary VA: 0xab7a60)
-// Original: sub_AB7A60
+// Original: TemplateManager::TemplateManager()
 // ----------------------------------------------------------------------------
 int sub_AB7A60(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A020);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_206A030);
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 40) = a1 + 32;
-  *(uint32_t *)(a1 + 44) = a1 + 32;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TemplateManager();
   return a1;
 }
 
@@ -30978,149 +30927,22 @@ void sub_ADAF00(void *a1)
 // ============================================================================
 // Address:   0xadaf40 (size: 234 bytes)
 // Symbol:    sub_ADAF40
-// Demangled: sub_ADAF40
+// Demangled: TemplateManager::~TemplateManager() [D1]
 // ============================================================================
 int (**sub_ADAF40(int a1))(int)
 {
-  void (***v1)(void *);
-  void (***v2)(void *);
-  void (**v3)(void *);
-  int v4;
-  int v5;
-  int v6;
-  void (***v7)(void *);
-  void (***v8)(void *);
-  void (**v9)(void *);
-  void (***v11)(void *);
-  void (***v12)(void *);
-  void (***v13)(void *);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A020);
-  v1 = *(void (****)(void *))(a1 + 20);
-  v13 = *(void (****)(void *))(a1 + 16);
-  if ( v13 != v1 )
-  {
-    v2 = *(void (****)(void *))(a1 + 16);
-    do
-    {
-      v3 = *v2;
-      v11 = v2;
-      v2 += 7;
-      (*v3)(v11);
-    }
-    while ( v1 != v2 );
-  }
-  v4 = *(uint32_t *)(a1 + 40);
-  v5 = a1 + 32;
-  for ( *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v13); v5 != v4; v4 = sub_19048E0(v4) )
-  {
-    v6 = *(uint32_t *)(v4 + 20);
-    if ( v6 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v6 + 12))(*(uint32_t *)(v4 + 20));
-  }
-  g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(
-    a1 + 28,
-    *(void **)(a1 + 36));
-  *(uint32_t *)(a1 + 40) = v5;
-  *(uint32_t *)(a1 + 44) = v5;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(
-    a1 + 28,
-    nullptr);
-  v7 = *(void (****)(void *))(a1 + 20);
-  v8 = *(void (****)(void *))(a1 + 16);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&off_2069F88);
-  if ( v7 != v8 )
-  {
-    do
-    {
-      v9 = *v8;
-      v12 = v8;
-      v8 += 7;
-      (*v9)(v12);
-    }
-    while ( v7 != v8 );
-    v8 = *(void (****)(void *))(a1 + 16);
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<TemplateManager *>(static_cast<uintptr_t>(a1))->TemplateManager::~TemplateManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_ADB030  (binary VA: 0xadb030)
-// Original: sub_ADB030
+// Original: TemplateManager::~TemplateManager() [D0]
 // ----------------------------------------------------------------------------
 void sub_ADB030(char *a1)
 {
-  void (***v1)(void *);
-  void (***v2)(void *);
-  void (**v3)(void *);
-  char *v4;
-  char *v5;
-  int v6;
-  void (***v7)(void *);
-  void (***v8)(void *);
-  void (**v9)(void *);
-  void (***v10)(void *);
-  void (***v11)(void *);
-  void (***v12)(void *);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A020);
-  v1 = *((void (****)(void *))a1 + 5);
-  v12 = *((void (****)(void *))a1 + 4);
-  if ( v12 != v1 )
-  {
-    v2 = *((void (****)(void *))a1 + 4);
-    do
-    {
-      v3 = *v2;
-      v10 = v2;
-      v2 += 7;
-      (*v3)(v10);
-    }
-    while ( v1 != v2 );
-  }
-  v4 = *((char **)a1 + 10);
-  v5 = a1 + 32;
-  for ( *((uint32_t *)a1 + 5) = (uint32_t)(uintptr_t)(v12); v5 != v4; v4 = (char *)sub_19048E0(v4) )
-  {
-    v6 = *((uint32_t *)v4 + 5);
-    if ( v6 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v6 + 12))(*((uint32_t *)v4 + 5));
-  }
-  g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(
-    (int)(uintptr_t)(a1 + 28),
-    *((void **)a1 + 9));
-  *((uint32_t *)a1 + 10) = (uint32_t)(uintptr_t)(v5);
-  *((uint32_t *)a1 + 11) = (uint32_t)(uintptr_t)(v5);
-  *((uint32_t *)a1 + 9) = 0;
-  *((uint32_t *)a1 + 12) = 0;
-  g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(
-    (int)(uintptr_t)(a1 + 28),
-    nullptr);
-  v7 = *((void (****)(void *))a1 + 5);
-  v8 = *((void (****)(void *))a1 + 4);
-  *((uint32_t *)a1 + 2) = (uint32_t)(uintptr_t)(&off_2069F88);
-  if ( v7 != v8 )
-  {
-    do
-    {
-      v9 = *v8;
-      v11 = v8;
-      v8 += 7;
-      (*v9)(v11);
-    }
-    while ( v7 != v8 );
-    v8 = *((void (****)(void *))a1 + 4);
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<TemplateManager *>(a1);
+  self->TemplateManager::~TemplateManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -40414,63 +40236,22 @@ LABEL_12:
 
 // ----------------------------------------------------------------------------
 // Function: sub_AFA730  (binary VA: 0xafa730)
-// Original: sub_AFA730
+// Original: TemplateManager::TemplateFileDatabase::~TemplateFileDatabase() [D1]
 // ----------------------------------------------------------------------------
 void sub_AFA730(uint32_t *a1)
 {
-  void (***v1)(void *);
-  void (***v2)(void *);
-  void (**v3)(void *);
-  void (***v4)(void *);
-
-  v1 = (void (***)(void *))a1[3];
-  v2 = (void (***)(void *))a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F88);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *v2;
-      v4 = v2;
-      v2 += 7;
-      (*v3)(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (void (***)(void *))a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
+  reinterpret_cast<TemplateManager::TemplateFileDatabase *>(a1)->TemplateManager::TemplateFileDatabase::~TemplateFileDatabase();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AFA790  (binary VA: 0xafa790)
-// Original: sub_AFA790
+// Original: TemplateManager::TemplateFileDatabase::~TemplateFileDatabase() [D0]
 // ----------------------------------------------------------------------------
 void sub_AFA790(uint32_t *a1)
 {
-  void (***v1)(void *);
-  void (***v2)(void *);
-  void (**v3)(void *);
-  void (***v4)(void *);
-
-  v1 = (void (***)(void *))a1[3];
-  v2 = (void (***)(void *))a1[2];
-  *a1 = (uint32_t)(uintptr_t)(&off_2069F88);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *v2;
-      v4 = v2;
-      v2 += 7;
-      (*v3)(v4);
-    }
-    while ( v1 != v2 );
-    v2 = (void (***)(void *))a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  opDelete(a1);
+  auto *self = reinterpret_cast<TemplateManager::TemplateFileDatabase *>(a1);
+  self->TemplateManager::TemplateFileDatabase::~TemplateFileDatabase();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

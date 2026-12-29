@@ -1,6 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
+#include "Game/AI/TemplateManagers.h"
 #include "Game/Entity/XmlMap.h"
+
+#include <new>
 extern "C" void g4r_a6dca0(void);
 extern "C" void g4r_a77b20(void);
 extern "C" void g4r_a444e0(void);
@@ -19699,107 +19702,22 @@ LABEL_14:
 // ============================================================================
 // Address:   0xa3a260 (size: 295 bytes)
 // Symbol:    sub_A3A260
-// Demangled: sub_A3A260
+// Demangled: TemplateManagerXMLLoader::~TemplateManagerXMLLoader() [D1]
 // ============================================================================
 int (**sub_A3A260(int a1))(int)
 {
-  int *v1;
-  uint32_t *v2;
-  void *v3;
-  uint32_t *v5;
-  int *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067BD8);
-  if ( byte_20D50F0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50F0) != 0 )
-  {
-    byte_20D50FC = 0;
-    dword_20D50F8 = (int)(uintptr_t)(&off_2067BD8);
-    dword_20D5100 = 0;
-    dword_20D5104 = 0;
-    dword_20D5108 = 0;
-    byte_20D510C = 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50F0);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_A3A260), &dword_20D50F8, &unk_20D1280);
-  }
-  v1 = (int *)(&dword_20D50F8);
-  if ( byte_20D50FC != 0 )
-    v1 = nullptr;
-  v6 = v1;
-  v2 = (uint32_t *)v1[2];
-  v5 = (uint32_t *)v1[3];
-  if ( v2 != v5 )
-  {
-    do
-    {
-      v3 = (void *)*v2;
-      if ( *v2 != 0 )
-      {
-        sub_B7F610(*v2);
-        opDelete(v3);
-      }
-      ++v2;
-    }
-    while ( v5 != v2 );
-    v2 = (uint32_t *)v6[2];
-  }
-  v6[3] = (int)(uintptr_t)(v2);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<TemplateManagerXMLLoader *>(static_cast<uintptr_t>(a1))->TemplateManagerXMLLoader::~TemplateManagerXMLLoader();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
 // Function: sub_A3A390  (binary VA: 0xa3a390)
-// Original: sub_A3A390
+// Original: TemplateManagerXMLLoader::~TemplateManagerXMLLoader() [D0]
 // ----------------------------------------------------------------------------
 void sub_A3A390(void **a1)
 {
-  int *v1;
-  uint32_t *v2;
-  void *v3;
-  uint32_t *v4;
-  int *v5;
-
-  *a1 = &off_2067BD8;
-  if ( byte_20D50F0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50F0) != 0 )
-  {
-    byte_20D50FC = 0;
-    dword_20D50F8 = (int)(uintptr_t)(&off_2067BD8);
-    dword_20D5100 = 0;
-    dword_20D5104 = 0;
-    dword_20D5108 = 0;
-    byte_20D510C = 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50F0);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_A3A260), &dword_20D50F8, &unk_20D1280);
-  }
-  v1 = (int *)(&dword_20D50F8);
-  if ( byte_20D50FC != 0 )
-    v1 = nullptr;
-  v5 = v1;
-  v2 = (uint32_t *)v1[2];
-  v4 = (uint32_t *)v1[3];
-  if ( v2 != v4 )
-  {
-    do
-    {
-      v3 = (void *)*v2;
-      if ( *v2 != 0 )
-      {
-        sub_B7F610(*v2);
-        opDelete(v3);
-      }
-      ++v2;
-    }
-    while ( v4 != v2 );
-    v2 = (uint32_t *)v5[2];
-  }
-  v5[3] = (int)(uintptr_t)(v2);
-  if ( a1[2] != nullptr )
-    opDelete(a1[2]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<TemplateManagerXMLLoader *>(a1);
+  self->TemplateManagerXMLLoader::~TemplateManagerXMLLoader();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -22404,16 +22322,11 @@ char sub_A3E700(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A3E840  (binary VA: 0xa3e840)
-// Original: sub_A3E840
+// Original: TemplateManagerXMLLoader::TemplateManagerXMLLoader()
 // ----------------------------------------------------------------------------
 int sub_A3E840(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067BD8);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 20) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TemplateManagerXMLLoader();
   return a1;
 }
 
