@@ -6,9 +6,18 @@ extern "C" {
 int32_t g4r_b679f0(int32_t g4p_a1);
 int32_t g4r_b8e9f0(int32_t g4p_a1);
 void   *g4r_b8f5d0(uint32_t *g4p_a1);
+void   *g4r_b8f050(int32_t g4p_a1);
+void   *g4r_b8dab0(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_v7);
+int32_t g4r_b67970(uint32_t *g4p_a1, uint32_t *g4p_a2);
+int32_t g4r_b678d0(uint32_t *g4p_a1, uint32_t *g4p_a2);
+int32_t g4r_b67840(uint32_t *g4p_a1, uint32_t *g4p_a2);
+int32_t g4r_b677c0(uint32_t *g4p_a1, uint32_t *g4p_a2);
+int32_t g4r_b67720(uint32_t *g4p_a1, uint32_t *g4p_a2);
+int32_t g4r_b67690(uint32_t *g4p_a1, uint32_t *g4p_a2);
 }
 
 int (**sub_B8EC50(int a1))(int);
+int (**sub_B66AB0(int a1))(int);
 
 namespace {
 
@@ -211,11 +220,116 @@ int32_t VSSimpleEvent::Process(void *a, int32_t *b) {
     return sub_B68140(g4_ptr32(this), reinterpret_cast<int *>(a), b);
 }
 
+// ============================================================================
+// 4. Wave 30A-rem: vox::vs VehicleSounds Data Generators
+// ============================================================================
+
+VSDataGeneratorBase::~VSDataGeneratorBase() = default;
+
+VehicleSounds3DBase::~VehicleSounds3DBase() = default;
+
+uint32_t *VehicleSounds3DBase::Get3DEmitterParameters(uint32_t *out) {
+    return sub_B65E20(reinterpret_cast<uint32_t *>(this), out);
+}
+
+uint32_t *VehicleSounds3DBase::Get3DPositionState(uint32_t *out) {
+    return sub_B65EA0(reinterpret_cast<uint32_t *>(this), out);
+}
+
+uint32_t *VehicleSounds3DBase::Get3DVelocityState(uint32_t *out) {
+    return sub_B65F40(reinterpret_cast<uint32_t *>(this), out);
+}
+
+uint32_t *VehicleSounds3DBase::Set3DEmitterParameters(uint32_t *in) {
+    return sub_B65E60(reinterpret_cast<uint32_t *>(this), in);
+}
+
+uint32_t *VehicleSounds3DBase::Set3DPositionState(uint32_t *in) {
+    return sub_B65EF0(reinterpret_cast<uint32_t *>(this), in);
+}
+
+uint32_t *VehicleSounds3DBase::Set3DVelocityState(uint32_t *in) {
+    return sub_B65F80(reinterpret_cast<uint32_t *>(this), in);
+}
+
+// D1: 0xb8f050 -> direct non-circular g4r_b8f050 (base VehicleSounds3DBase dtor is trivial)
+VehicleSoundsInternal::~VehicleSoundsInternal() {
+    g4r_b8f050(g4_ptr32(this));
+}
+
+int VehicleSoundsInternal::GetData(int *buf, int nbSamples, int flags) {
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        g4r_b8dab0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(buf), nbSamples, flags))); // G4_PTR32
+}
+
+uint32_t *VehicleSoundsInternal::Get3DEmitterParameters(uint32_t *out) {
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        g4r_b67970(reinterpret_cast<uint32_t *>(this), out))); // G4_PTR32
+}
+
+uint32_t *VehicleSoundsInternal::Get3DPositionState(uint32_t *out) {
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        g4r_b678d0(reinterpret_cast<uint32_t *>(this), out))); // G4_PTR32
+}
+
+uint32_t *VehicleSoundsInternal::Get3DVelocityState(uint32_t *out) {
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        g4r_b67840(reinterpret_cast<uint32_t *>(this), out))); // G4_PTR32
+}
+
+uint32_t *VehicleSoundsInternal::Set3DEmitterParameters(uint32_t *in) {
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        g4r_b677c0(reinterpret_cast<uint32_t *>(this), in))); // G4_PTR32
+}
+
+uint32_t *VehicleSoundsInternal::Set3DPositionState(uint32_t *in) {
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        g4r_b67720(reinterpret_cast<uint32_t *>(this), in))); // G4_PTR32
+}
+
+uint32_t *VehicleSoundsInternal::Set3DVelocityState(uint32_t *in) {
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        g4r_b67690(reinterpret_cast<uint32_t *>(this), in))); // G4_PTR32
+}
+
+// D1: 0xb66ab0 -> one-way call to sub_B66AB0 (base MinibusDataGeneratorInterface dtor is trivial)
+VehicleSounds::~VehicleSounds() {
+    sub_B66AB0(g4_ptr32(this));
+}
+
+int VehicleSounds::GetData(int *buf, int nbSamples, int flags) {
+    return sub_B66160(g4_ptr32(this), g4_ptr32(buf), nbSamples, flags);
+}
+
+int32_t VehicleSounds::Get3DEmitterParameters(uint32_t *out) {
+    return sub_B661A0(g4_ptr32(this), g4_ptr32(out));
+}
+
+int32_t VehicleSounds::Get3DPositionState(uint32_t *out) {
+    return sub_B661D0(g4_ptr32(this), g4_ptr32(out));
+}
+
+int32_t VehicleSounds::Get3DVelocityState(uint32_t *out) {
+    return sub_B66200(g4_ptr32(this), g4_ptr32(out));
+}
+
+int32_t VehicleSounds::Set3DEmitterParameters(uint32_t *in) {
+    return sub_B66230(g4_ptr32(this), g4_ptr32(in));
+}
+
+int32_t VehicleSounds::Set3DPositionState(uint32_t *in) {
+    return sub_B66260(g4_ptr32(this), g4_ptr32(in));
+}
+
+int32_t VehicleSounds::Set3DVelocityState(uint32_t *in) {
+    return sub_B66290(g4_ptr32(this), g4_ptr32(in));
+}
+
 } // namespace vs
 } // namespace vox
 
 // ============================================================================
-// 4. Compile-Time Layout Verification (all 15 classes)
+// 5. Compile-Time Layout Verification (all 19 classes)
 // ============================================================================
 
 void VerifyTU20MiddlewareLayouts() {
@@ -238,4 +352,11 @@ void VerifyTU20MiddlewareLayouts() {
     static_assert(sizeof(vox::vs::VSClutchEvent) == 136 && alignof(vox::vs::VSClutchEvent) == 4, "VSClutchEvent");
     static_assert(sizeof(vox::vs::VSTurboDumpEvent) == 128 && alignof(vox::vs::VSTurboDumpEvent) == 4, "VSTurboDumpEvent");
     static_assert(sizeof(vox::vs::VSSimpleEvent) == 76 && alignof(vox::vs::VSSimpleEvent) == 4, "VSSimpleEvent");
+
+    static_assert(sizeof(vox::vs::VSDataGeneratorBase) == 4 && alignof(vox::vs::VSDataGeneratorBase) == 4, "VSDataGeneratorBase");
+    static_assert(sizeof(vox::vs::VehicleSounds3DBase) == 276 && alignof(vox::vs::VehicleSounds3DBase) == 4, "VehicleSounds3DBase");
+    static_assert(offsetof(vox::vs::VehicleSounds3DBase, m_voxFilters) == 0x74, "VehicleSounds3DBase::m_voxFilters");
+    static_assert(sizeof(vox::vs::VehicleSoundsInternal) == 1500 && alignof(vox::vs::VehicleSoundsInternal) == 4, "VehicleSoundsInternal");
+    static_assert(sizeof(vox::vs::VehicleSounds) == 8 && alignof(vox::vs::VehicleSounds) == 4, "VehicleSounds");
+    static_assert(offsetof(vox::vs::VehicleSounds, m_impl) == 0x04, "VehicleSounds::m_impl");
 }

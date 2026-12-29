@@ -1,13 +1,17 @@
 #pragma once
 
-// Phase 2 Slice 72 (Wave 30A Zero-PCH TU20 Middleware):
+// Phase 2 Slices 72 & 77 (Wave 30A Complete — Zero-PCH TU20 Middleware):
 //   - glads::IGLAds, glads::GLAdsAndroid (2 classes, 66 slots)
 //   - pugi::xml_writer, xml_writer_file, xml_writer_glf_stream, xml_writer_stream,
 //     xml_tree_walker, xpath_exception (6 classes, 20 slots)
 //   - vox::vs::VSSound, VSLayerSound, VSEventSound, VSEvent, VSClutchEvent,
 //     VSTurboDumpEvent, VSSimpleEvent (7 classes, 35 slots)
-// Total: 15 zero-PCH classes, 15 sub-vtables, 121 slots, 0 MI/VTT.
+//   - vox::vs::VSDataGeneratorBase, VehicleSounds3DBase, VehicleSoundsInternal,
+//     VehicleSounds (4 classes, 30 slots — Wave 30A-rem, completing 100% Wave 30A)
+// Total: 19 zero-PCH classes, 19 sub-vtables, 151 slots, 0 MI/VTT.
 // Ground truth: build_work/lib/x86/libGangstar4.so (v1.8.2f x86; TU20).
+
+#include "VoxTypes.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -229,6 +233,64 @@ public:
     // [3] inherits VSEvent::GetState (0xb67640)
     int32_t Process(void *a, int32_t *b) override;                // [4]    0xb68140
     uint32_t m_simpleFields[2];                                   // +0x44..+0x4b -> sizeof == 76 (0x4C)
+};
+
+// ============================================================================
+// 4. Wave 30A-rem: vox::vs VehicleSounds Data Generators (4 classes, 30 slots)
+// ============================================================================
+
+// 0x0206a838 (20 B _ZTV, 3 slots: D1, D0, pure GetData, sizeof == 4)
+class VSDataGeneratorBase : public vox::MinibusDataGeneratorInterface {
+public:
+    ~VSDataGeneratorBase() override;                              // [0..1] D1: 0xb65de0, D0: 0xb669d0
+    // [2] inherits pure GetData from vox::MinibusDataGeneratorInterface
+};
+
+// 0x0206a868 (44 B _ZTV, 9 slots: D1, D0, pure GetData, [3..8] 3D getters/setters, sizeof == 276)
+class VehicleSounds3DBase : public vox::MinibusDataGeneratorInterface {
+public:
+    ~VehicleSounds3DBase() override;                              // [0..1] D1: 0xb65e00, D0: 0xb669a0
+    // [2] inherits pure GetData from vox::MinibusDataGeneratorInterface
+    virtual uint32_t *Get3DEmitterParameters(uint32_t *out);      // [3] 0xb65e20
+    virtual uint32_t *Get3DPositionState(uint32_t *out);          // [4] 0xb65ea0
+    virtual uint32_t *Get3DVelocityState(uint32_t *out);          // [5] 0xb65f40
+    virtual uint32_t *Set3DEmitterParameters(uint32_t *in);       // [6] 0xb65e60
+    virtual uint32_t *Set3DPositionState(uint32_t *in);           // [7] 0xb65ef0
+    virtual uint32_t *Set3DVelocityState(uint32_t *in);           // [8] 0xb65f80
+
+    uint8_t m_3dEmitterParams[28];                                // +0x04..+0x1f (Vox3DEmitterParameters)
+    uint8_t m_3dPositionState[84];                                // +0x20..+0x73 (3D pos/vel state)
+    uint8_t m_voxFilters[160];                                    // +0x74..+0x113 (4x VoxFilter) -> sizeof == 276
+};
+
+// 0x0206a988 (44 B _ZTV, 9 slots, 0 pure, VoxAllocInternal(0x5DC = 1500 B))
+class VehicleSoundsInternal : public VehicleSounds3DBase {
+public:
+    ~VehicleSoundsInternal() override;                            // [0..1] D1: 0xb8f050 (g4r_b8f050), D0: 0xb8f590
+    int GetData(int *buf, int nbSamples, int flags) override;     // [2] 0xb8dab0 (g4r_b8dab0)
+    uint32_t *Get3DEmitterParameters(uint32_t *out) override;     // [3] 0xb67970 (g4r_b67970)
+    uint32_t *Get3DPositionState(uint32_t *out) override;         // [4] 0xb678d0 (g4r_b678d0)
+    uint32_t *Get3DVelocityState(uint32_t *out) override;         // [5] 0xb67840 (g4r_b67840)
+    uint32_t *Set3DEmitterParameters(uint32_t *in) override;      // [6] 0xb677c0 (g4r_b677c0)
+    uint32_t *Set3DPositionState(uint32_t *in) override;          // [7] 0xb67720 (g4r_b67720)
+    uint32_t *Set3DVelocityState(uint32_t *in) override;          // [8] 0xb67690 (g4r_b67690)
+
+    uint8_t m_internalState[1224];                                // +0x114..+0x5db -> sizeof == 1500 (0x5DC)
+};
+
+// 0x0206a9c8 (44 B _ZTV, 9 slots, 0 pure, opNew(8 B), pImpl wrapper)
+class VehicleSounds : public vox::MinibusDataGeneratorInterface {
+public:
+    ~VehicleSounds() override;                                    // [0..1] D1: 0xb66ab0, D0: 0xb68f30
+    int GetData(int *buf, int nbSamples, int flags) override;     // [2] 0xb66160
+    virtual int32_t Get3DEmitterParameters(uint32_t *out);        // [3] 0xb661a0
+    virtual int32_t Get3DPositionState(uint32_t *out);            // [4] 0xb661d0
+    virtual int32_t Get3DVelocityState(uint32_t *out);            // [5] 0xb66200
+    virtual int32_t Set3DEmitterParameters(uint32_t *in);         // [6] 0xb66230
+    virtual int32_t Set3DPositionState(uint32_t *in);             // [7] 0xb66260
+    virtual int32_t Set3DVelocityState(uint32_t *in);             // [8] 0xb66290
+
+    VehicleSoundsInternal *m_impl;                                // +0x04 -> sizeof == 8
 };
 
 } // namespace vs

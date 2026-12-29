@@ -556,7 +556,7 @@ int sub_B65DD0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_B65DE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AF10);
+  reinterpret_cast<vox::vs::VSDataGeneratorBase *>(a1)->vox::vs::VSDataGeneratorBase::~VSDataGeneratorBase();
   return a1;
 }
 
@@ -566,7 +566,7 @@ uint32_t * sub_B65DE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_B65E00(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AF10);
+  reinterpret_cast<vox::vs::VehicleSounds3DBase *>(a1)->vox::vs::VehicleSounds3DBase::~VehicleSounds3DBase();
   return a1;
 }
 
@@ -1243,7 +1243,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void sub_B669A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AF10);
+  reinterpret_cast<vox::vs::VehicleSounds3DBase *>(a1)->vox::vs::VehicleSounds3DBase::~VehicleSounds3DBase();
   opDelete(a1);
 }
 
@@ -1253,7 +1253,7 @@ void sub_B669A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_B669D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206AF10);
+  reinterpret_cast<vox::vs::VSDataGeneratorBase *>(a1)->vox::vs::VSDataGeneratorBase::~VSDataGeneratorBase();
   opDelete(a1);
 }
 
@@ -3029,17 +3029,7 @@ void sub_B68D80(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void sub_B68F30(void *a1)
 {
-  void (***v1)(uint32_t);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A9C8);
-  v1 = *((void (****)(uint32_t))a1 + 1);
-  if ( v1 != nullptr )
-  {
-    (**v1)(*((uint32_t *)a1 + 1));
-    VoxFreeInternal(*((void **)a1 + 1));
-  }
-  *((uint32_t *)a1 + 1) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AF10);
+  reinterpret_cast<vox::vs::VehicleSounds *>(a1)->vox::vs::VehicleSounds::~VehicleSounds();
   opDelete(a1);
 }
 
@@ -23617,7 +23607,7 @@ int (**sub_B8F050(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_B8F590(void *a1)
 {
-  sub_B8F050((int)(uintptr_t)(a1));
+  reinterpret_cast<vox::vs::VehicleSoundsInternal *>(a1)->vox::vs::VehicleSoundsInternal::~VehicleSoundsInternal();
   opDelete(a1);
 }
 
