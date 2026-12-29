@@ -103,14 +103,15 @@ public:
 // C2. TweakerCallbackBase<T> & TweakerCallback<T, Obj> Templates
 // ============================================================================
 
-// TweakerCallbackBase<T> (4 pure slots, NO virtual dtor, sizeof == 4).
+// TweakerCallbackBase<T> (4 concrete inline NOP slots, NO virtual dtor, sizeof == 4).
+// Matches x86 ELF vtables (0x0205a5d8, a638, a698, a6f8, a298, a2c8): 24 B, 0 pure virtuals.
 template <typename T>
 class TweakerCallbackBase {
 public:
-    virtual void SetObj(void *obj) = 0;      // [0]
-    virtual void Get(T &outVal) = 0;         // [1]
-    virtual void Set(const T &inVal) = 0;    // [2]
-    virtual void GetRange(void *outVec) = 0; // [3]
+    virtual void SetObj(void * /*obj*/) {}      // [0]
+    virtual void Get(T & /*outVal*/) {}         // [1]
+    virtual void Set(const T & /*inVal*/) {}    // [2]
+    virtual void GetRange(void * /*outVec*/) {} // [3]
 };
 
 // TweakerCallback<T, Obj> (4 slots, NO virtual dtor, sizeof == 68 (0x44) exact).
