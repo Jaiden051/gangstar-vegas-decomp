@@ -5,6 +5,7 @@
 #include "Game/Character/Character.h"
 #include "Game/Character/CinematicAndFadeManagers.h"
 #include "Game/Character/WantedLevelManager.h"
+#include "Game/CoreStates/ControlHandlers.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "TU17_CharacterAndAnimation.h"
 
@@ -30066,56 +30067,26 @@ uint32_t * sub_9A95C0(uint32_t *a1)
 // ============================================================================
 // Address:   0x9a9650 (size: 261 bytes)
 // Symbol:    sub_9A9650
-// Demangled: sub_9A9650
+// Demangled: SniperControlHandler::~SniperControlHandler()
 // ============================================================================
 int (**sub_9A9650(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067188);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_5F7770(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
-  return (int (**)(int))(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<SniperControlHandler *>(a1);
+  self->SniperControlHandler::~SniperControlHandler();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 
 
 // ============================================================================
 // Address:   0x9a9760 (size: 261 bytes)
 // Symbol:    sub_9A9760
-// Demangled: sub_9A9760
+// Demangled: OnFootControlHandler::~OnFootControlHandler()
 // ============================================================================
 int (**sub_9A9760(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067148);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_5F7770(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
-  return (int (**)(int))(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<OnFootControlHandler *>(a1);
+  self->OnFootControlHandler::~OnFootControlHandler();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_9A9870  (binary VA: 0x9a9870)
@@ -30365,53 +30336,23 @@ LABEL_20:
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A9B80  (binary VA: 0x9a9b80)
-// Original: sub_9A9B80
+// Original: OnFootControlHandler::~OnFootControlHandler() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A9B80(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067148);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_5F7770(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<OnFootControlHandler *>(a1);
+  self->OnFootControlHandler::~OnFootControlHandler();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A9C90  (binary VA: 0x9a9c90)
-// Original: sub_9A9C90
+// Original: SniperControlHandler::~SniperControlHandler() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A9C90(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2067188);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_5F7770(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<SniperControlHandler *>(a1);
+  self->SniperControlHandler::~SniperControlHandler();
   opDelete(a1);
 }
 
@@ -32403,108 +32344,46 @@ int sub_9AC7F0(int a1)
 // ============================================================================
 // Address:   0x9ac8b0 (size: 217 bytes)
 // Symbol:    sub_9AC8B0
-// Demangled: sub_9AC8B0
+// Demangled: TurretControlHandler::~TurretControlHandler()
 // ============================================================================
 int (**sub_9AC8B0(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20671C8);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 13, a1);
-  sub_6567A0(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
-  return (int (**)(int))(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<TurretControlHandler *>(a1);
+  self->TurretControlHandler::~TurretControlHandler();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 
 
 // ============================================================================
 // Address:   0x9ac990 (size: 325 bytes)
 // Symbol:    sub_9AC990
-// Demangled: sub_9AC990
+// Demangled: DrivingControlHandler::~DrivingControlHandler()
 // ============================================================================
 int (**sub_9AC990(uint32_t *a1))(int)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20670C8);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 9, a1);
-  sub_A6C300(v1, 11, a1);
-  sub_A6C300(v1, 14, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_A6C300(v1, 6, a1);
-  sub_6567A0(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
-  return (int (**)(int))(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<DrivingControlHandler *>(a1);
+  self->DrivingControlHandler::~DrivingControlHandler();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_9ACAE0  (binary VA: 0x9acae0)
-// Original: sub_9ACAE0
+// Original: TurretControlHandler::~TurretControlHandler() [D0]
 // ----------------------------------------------------------------------------
 void sub_9ACAE0(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20671C8);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 13, a1);
-  sub_6567A0(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<TurretControlHandler *>(a1);
+  self->TurretControlHandler::~TurretControlHandler();
   opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_9ACBD0  (binary VA: 0x9acbd0)
-// Original: sub_9ACBD0
+// Original: DrivingControlHandler::~DrivingControlHandler() [D0]
 // ----------------------------------------------------------------------------
 void sub_9ACBD0(uint32_t *a1)
 {
-  int *v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_20670C8);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 9, a1);
-  sub_A6C300(v1, 11, a1);
-  sub_A6C300(v1, 14, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_A6C300(v1, 6, a1);
-  sub_6567A0(a1 + 1, 0);
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<DrivingControlHandler *>(a1);
+  self->DrivingControlHandler::~DrivingControlHandler();
   opDelete(a1);
 }
 
@@ -32580,77 +32459,21 @@ int sub_9ACE60(int a1, char a2, char a3)
 // ----------------------------------------------------------------------------
 void g4_CControlManager_InitOwnFields(CControlManager *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
-  uint32_t *v1;
-  int v2;
-  int v3;
-  float v4; // xmm0_4
-  int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  int v8;
-  void (*v9)(uint32_t, int);
-  int v10;
-  void (*v11)(uint32_t, int);
-  int v12;
-
-  v1 = (uint32_t *)sub_4EBBF0(0xCu, 1);
-  v1[1] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_2067148);
-  sub_5F7770(v1 + 1, 0);
-  v1[2] = 0;
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v1);
-  v2 = sub_4EBBF0(0x64u, 1);
-  *(uint32_t *)(v2 + 4) = 0;
-  *(uint32_t *)v2 = (uint32_t)(uintptr_t)(&off_20670C8);
-  sub_6567A0((uint32_t *)(v2 + 4), 0);
-  *(uint32_t *)(v2 + 12) = 0;
-  *(uint32_t *)(v2 + 16) = 0;
-  *(uint32_t *)(v2 + 20) = 0;
-  *(uint32_t *)(v2 + 24) = 0;
-  *(uint32_t *)(v2 + 28) = 0;
-  *(uint32_t *)(v2 + 32) = 0;
-  *(uint32_t *)(v2 + 36) = 0;
-  *(uint32_t *)(v2 + 60) = 0;
-  *(uint32_t *)(v2 + 64) = 0;
-  *(uint32_t *)(v2 + 68) = 0;
-  *(uint32_t *)(v2 + 72) = 0;
-  *(uint32_t *)(v2 + 76) = 0;
-  *(uint32_t *)(v2 + 80) = 0;
-  *(uint32_t *)(v2 + 84) = 0;
-  *(uint32_t *)(v2 + 88) = 0;
-  *(uint8_t *)(v2 + 8) = 0;
-  *(uint32_t *)(v2 + 96) = 1065353216;
-  *(uint32_t *)(v2 + 92) = -1;
-  *(uint8_t *)(v2 + 52) = 0;
-  *(uint32_t *)(v2 + 56) = 1056964608;
-  v3 = dword_20D9210;
-  *(float *)(v2 + 40) = (float)*(int *)(dword_20D9210 + 8);
-  v4 = *(float *)(v3 + 12);
-  *(float *)(v2 + 44) = v4;
-  *(float *)(v2 + 48) = 1.0 - v4;
-  *(uint32_t *)(a1 + 12) = v2;
-  v5 = sub_4EBBF0(0x1Cu, 1);
-  sub_C00E50(v5);
-  *(uint32_t *)(a1 + 16) = v5;
-  v6 = (uint32_t *)sub_4EBBF0(8u, 1);
-  v6[1] = 0;
-  *v6 = (uint32_t)(uintptr_t)(&off_2067188);
-  sub_5F7770(v6 + 1, 0);
-  *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v6);
-  v7 = (uint32_t *)sub_4EBBF0(8u, 1);
-  v7[1] = 0;
-  *v7 = (uint32_t)(uintptr_t)(&off_20671C8);
-  sub_6567A0(v7 + 1, 0);
-  v8 = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(v7);
-  v9 = *(void (**)(uint32_t, int))(*(uint32_t *)v8 + 36);
-  v10 = sub_8F0680();
-  v9(*(uint32_t *)(a1 + 8), v10);
-  v11 = *(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 20) + 36);
-  v12 = sub_8F0680();
-  v11(*(uint32_t *)(a1 + 20), v12);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)(a1 + 8);
+  self->m_handlers[0] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
+      static_cast<uint32_t>(sub_4EBBF0(sizeof(OnFootControlHandler), 1))))) OnFootControlHandler(); // G4_PTR32
+  self->m_handlers[1] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
+      static_cast<uint32_t>(sub_4EBBF0(sizeof(DrivingControlHandler), 1))))) DrivingControlHandler(); // G4_PTR32
+  self->m_handlers[2] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
+      static_cast<uint32_t>(sub_4EBBF0(sizeof(FlyingControlHandler), 1))))) FlyingControlHandler(); // G4_PTR32
+  self->m_handlers[3] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
+      static_cast<uint32_t>(sub_4EBBF0(sizeof(SniperControlHandler), 1))))) SniperControlHandler(); // G4_PTR32
+  self->m_handlers[4] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
+      static_cast<uint32_t>(sub_4EBBF0(sizeof(TurretControlHandler), 1))))) TurretControlHandler(); // G4_PTR32
+  self->m_handlers[0]->setTarget(reinterpret_cast<LevelObject *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())))); // G4_PTR32
+  self->m_handlers[3]->setTarget(reinterpret_cast<LevelObject *>(
+      static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())))); // G4_PTR32
+  self->m_currentHandler = self->m_handlers[0];
 }
 
 int sub_9AD100(int a1)
@@ -51593,21 +51416,23 @@ int sub_A03D50(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03D70  (binary VA: 0xa03d70)
-// Original: sub_A03D70
+// Original: IControlHandler::~IControlHandler()
 // ----------------------------------------------------------------------------
 uint32_t * sub_A03D70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<IControlHandler *>(a1);
+  self->IControlHandler::~IControlHandler();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03D90  (binary VA: 0xa03d90)
-// Original: sub_A03D90
+// Original: IControlHandler::~IControlHandler() [D0]
 // ----------------------------------------------------------------------------
 void sub_A03D90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<IControlHandler *>(a1);
+  self->IControlHandler::~IControlHandler();
   opDelete(a1);
 }
 

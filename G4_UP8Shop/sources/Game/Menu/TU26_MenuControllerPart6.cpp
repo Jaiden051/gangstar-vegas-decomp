@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/ControlHandlers.h"
 #include "TU26_MenuControllerPart6.h"
+
+#include <new>
 extern "C" void g4r_c00920(void);
 
 
@@ -810,35 +813,12 @@ int * sub_C00920(long double a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C00AA0  (binary VA: 0xc00aa0)
-// Original: sub_C00AA0
+// Original: FlyingControlHandler::~FlyingControlHandler() [D0]
 // ----------------------------------------------------------------------------
 void sub_C00AA0(uint32_t *a1)
 {
-  int *v1;
-  int v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B408);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  sub_A6C300(v1, 9, a1);
-  sub_A6C300(v1, 11, a1);
-  sub_A6C300(v1, 14, a1);
-  sub_A6C300(v1, 13, a1);
-  sub_A6C300(v1, 6, a1);
-  v2 = a1[1];
-  if ( v2 != 0 )
-    sub_5459F0(a1 + 1, v2 + 16);
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<FlyingControlHandler *>(a1);
+  self->FlyingControlHandler::~FlyingControlHandler();
   opDelete(a1);
 }
 
@@ -895,50 +875,21 @@ void sub_C00C10(int a1, int a2)
 // ============================================================================
 // Address:   0xc00ce0 (size: 357 bytes)
 // Symbol:    sub_C00CE0
-// Demangled: sub_C00CE0
+// Demangled: FlyingControlHandler::~FlyingControlHandler()
 // ============================================================================
 int (**sub_C00CE0(uint32_t *a1))(int)
 {
-  int *v1;
-  int v2;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_206B408);
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60((int)(uintptr_t)(&dword_20D54A0));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300((int)(uintptr_t)(v1), 7, (int)(uintptr_t)(a1));
-  sub_A6C300((int)(uintptr_t)(v1), 8, (int)(uintptr_t)(a1));
-  sub_A6C300((int)(uintptr_t)(v1), 9, (int)(uintptr_t)(a1));
-  sub_A6C300((int)(uintptr_t)(v1), 11, (int)(uintptr_t)(a1));
-  sub_A6C300((int)(uintptr_t)(v1), 14, (int)(uintptr_t)(a1));
-  sub_A6C300((int)(uintptr_t)(v1), 13, (int)(uintptr_t)(a1));
-  sub_A6C300((int)(uintptr_t)(v1), 6, (int)(uintptr_t)(a1));
-  v2 = a1[1];
-  if ( v2 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 1), v2 + 16);
-  a1[1] = 0;
-  *a1 = (uint32_t)(uintptr_t)(&off_204BDE8);
-  return (int (**)(int))(uintptr_t)(&off_204BDE8);
+  auto *self = reinterpret_cast<FlyingControlHandler *>(a1);
+  self->FlyingControlHandler::~FlyingControlHandler();
+  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_C00E50  (binary VA: 0xc00e50)
-// Original: sub_C00E50
+// Original: FlyingControlHandler::FlyingControlHandler()
 // ----------------------------------------------------------------------------
 int sub_C00E50(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B408);
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) FlyingControlHandler(); // G4_PTR32
   return a1;
 }
 

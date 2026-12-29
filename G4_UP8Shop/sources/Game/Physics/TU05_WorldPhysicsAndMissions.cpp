@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Gameplay/SideMissions.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
@@ -12637,116 +12638,65 @@ int sub_671230(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_671280  (binary VA: 0x671280)
-// Original: sub_671280
+// Original: AmbulanceSideMission::~AmbulanceSideMission()
 // ----------------------------------------------------------------------------
 int sub_671280(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204DF48);
-  if ( a1[11] != 0 )
-    sub_4EB870(a1[11]);
-  *a1 = ((uint32_t)(uintptr_t)&off_204E0C8);
-  g4_std::string::Destroy(a1 + 9);
-  return sub_671130(a1 + 6);
+  auto *self = reinterpret_cast<AmbulanceSideMission *>(a1);
+  self->~AmbulanceSideMission();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6712E0  (binary VA: 0x6712e0)
-// Original: sub_6712E0
+// Original: DeliverySideMission::~DeliverySideMission()
 // ----------------------------------------------------------------------------
 int sub_6712E0(uint32_t *a1)
 {
-  int v1;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_204DF88);
-  v1 = a1[10];
-  a1[11] = v1;
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  *a1 = ((uint32_t)(uintptr_t)&off_204E0C8);
-  g4_std::string::Destroy(a1 + 9);
-  return sub_671130(a1 + 6);
+  auto *self = reinterpret_cast<DeliverySideMission *>(a1);
+  self->~DeliverySideMission();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_671340  (binary VA: 0x671340)
-// Original: sub_671340
+// Original: SideMission::~SideMission()
 // ----------------------------------------------------------------------------
 int sub_671340(uint32_t *a1)
 {
-  *a1 = ((uint32_t)(uintptr_t)&off_204E0C8);
-  g4_std::string::Destroy(a1 + 9);
-  return sub_671130(a1 + 6);
+  auto *self = reinterpret_cast<SideMission *>(a1);
+  self->~SideMission();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_671390  (binary VA: 0x671390)
-// Original: sub_671390
+// Original: AmbulanceSideMission::AmbulanceSideMission()
 // ----------------------------------------------------------------------------
 int sub_671390(int *a1)
 {
-  typedef int _g4_t_v2[2];
-  typedef uint8_t _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  memset(a1, 0, 0x28u);
-  *a1 = (int)((uint32_t)(uintptr_t)&off_204E0C8);
-  sub_671130(a1 + 6);
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[9] = (int)(uintptr_t)(&dword_213B814);
-  a1[13] = 0;
-  a1[1] = 0;
-  *a1 = (int)(uintptr_t)(&off_204DF48);
-  a1[2] = 1;
-  a1[3] = -9999;
-  a1[4] = 0;
-  a1[5] = 0;
-  sub_671130(a1 + 6);
-  *((uint8_t *)a1 + 28) = 0;
-  a1[10] = 0;
-  sub_AB7AC0((int)(uintptr_t)(v2), (glf::Self *)"CheckpointHosto");
-  sub_65BB90((int)(uintptr_t)(v2), a1 + 11);
-  return ((g4_std::string::Destroy(v3)), (int)0);
+  new (a1) AmbulanceSideMission();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_671470  (binary VA: 0x671470)
-// Original: sub_671470
+// Original: TaxiSideMission::TaxiSideMission()
 // ----------------------------------------------------------------------------
 int sub_671470(int *a1)
 {
-  int result;
-
-  memset(a1, 0, 0x28u);
-  *a1 = (int)((uint32_t)(uintptr_t)&off_204E0C8);
-  sub_671130(a1 + 6);
-  a1[1] = 0;
-  a1[2] = 1;
-  a1[9] = (int)(uintptr_t)(&dword_213B814);
-  a1[3] = -9999;
-  a1[4] = 0;
-  *a1 = (int)(uintptr_t)(&off_204DFC8);
-  a1[5] = 0;
-  result = sub_671130(a1 + 6);
-  *((uint8_t *)a1 + 28) = 0;
-  a1[10] = 0;
-  return result;
+  new (a1) TaxiSideMission();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_671510  (binary VA: 0x671510)
-// Original: sub_671510
+// Original: DeliverySideMission::DeliverySideMission()
 // ----------------------------------------------------------------------------
 int sub_671510(int *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_671510)((uint32_t)(uintptr_t)a1);
+  new (a1) DeliverySideMission();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

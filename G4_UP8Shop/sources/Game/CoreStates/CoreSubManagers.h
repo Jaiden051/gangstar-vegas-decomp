@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+class IControlHandler;
 class PhysicsState;
 class SideMission;
 class TaxiSideMission;
@@ -110,8 +111,8 @@ public:
 
     static void VerifyLayout();
 
-    void    *m_currentHandler; // +0x04 (active handler pointer)
-    void    *m_handlers[5];    // +0x08..+0x1b ([0..3] deleted via D0 in ~CControlManager)
+    IControlHandler *m_currentHandler; // +0x04 (active handler pointer)
+    IControlHandler *m_handlers[5];    // +0x08..+0x1b ([0..3] deleted via D0 in ~CControlManager)
     uint32_t m_field1C;        // +0x1c
     bool     m_flags20[5];     // +0x20..+0x24 (init 0, 0, 1, 0, 1)
     uint32_t m_field28;        // +0x28 (init 0)
