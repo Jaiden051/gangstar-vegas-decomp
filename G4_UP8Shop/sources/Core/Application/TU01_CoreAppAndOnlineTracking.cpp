@@ -1288,7 +1288,7 @@ volatile int32_t ** sub_4EFEF0(volatile int32_t **a1, int a2, int a3, int a4, in
   char g4b = (*(char (**)(int, int, int))(*(uint32_t *)v6 + 108))(v6, a3, a5);
   (*(void (**)(uint8_t *, int, int, int))(*(uint32_t *)v6 + 84))(v10, v6, a3, a5);
   v7 = (volatile int32_t *)opNew(0x10Cu, 0);
-  glitch::collada::CModularSkinnedMesh::CModularSkinnedMesh(
+  glitch::collada::CModularSkinnedMesh::ConstructLegacy(
     __m128d{},
     (glitch::collada::CModularSkinnedMesh::Self *)v7,
     (const glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3,
@@ -1329,7 +1329,7 @@ volatile int32_t ** sub_4EFFD0(volatile int32_t **a1, int a2, int a3, int a4, in
   char g4b = (*(char (**)(int, int, int))(*(uint32_t *)v6 + 108))(v6, a3, a5);
   (*(void (**)(uint8_t *, int, int, int))(*(uint32_t *)v6 + 84))(v10, v6, a3, a5);
   v7 = (volatile int32_t *)opNew(0x10Cu, 0);
-  glitch::collada::CModularSkinnedMesh::CModularSkinnedMesh(
+  glitch::collada::CModularSkinnedMesh::ConstructLegacy(
     __m128d{},
     (glitch::collada::CModularSkinnedMesh::Self *)v7,
     (const glitch::collada::CColladaDatabase::Self *)(uintptr_t)a3,

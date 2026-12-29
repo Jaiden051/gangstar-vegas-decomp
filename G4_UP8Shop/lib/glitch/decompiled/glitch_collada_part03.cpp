@@ -3698,8 +3698,9 @@ int glitch::collada::CWindForceSceneNode::Construct(glitch::IObject::Self *a1, u
 // Function: glitch::collada::CAnimationFilterBase::Construct  (binary VA: 0xd54e20)
 // Original: glitch::collada::CAnimationFilterBase::CAnimationFilterBase
 // ----------------------------------------------------------------------------
-volatile int32_t * glitch::collada::CAnimationFilterBase::Construct(glitch::collada::CAnimationFilterBase::Self *self, const boost::intrusive_ptr<glitch::collada::ISceneNodeAnimator::Self> *a2)
+volatile int32_t * glitch::collada::CAnimationFilterBase::Construct(glitch::collada::CAnimationFilterBase::Self *self, const void *g4p_a2)
 {
+  const boost::intrusive_ptr<glitch::collada::ISceneNodeAnimator::Self> *a2 = (const boost::intrusive_ptr<glitch::collada::ISceneNodeAnimator::Self> *)g4p_a2;
   volatile int32_t *result;
   int v3;
   int v4;
@@ -11459,9 +11460,9 @@ char ** glitch::collada::getStringsInternal_ead61710()
 // ============================================================================
 // Address:   0xd61730 (size: 192 bytes)
 // Symbol:    _ZN6glitch7collada18ISceneNodeAnimatorC2Ev
-// Demangled: glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(void)
+// Demangled: glitch::collada::ISceneNodeAnimator::ConstructLegacy(void)
 // ============================================================================
-void (**glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(
+void (**glitch::collada::ISceneNodeAnimator::ConstructLegacy(
         glitch::collada::ISceneNodeAnimator::Self *self,
         int *a2))(glitch::collada::ISceneNodeAnimator::Self * self)
 {
@@ -11497,14 +11498,14 @@ void (**glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(
 // ============================================================================
 // Address:   0xd617f0 (size: 119 bytes)
 // Symbol:    _ZN6glitch7collada25CSceneNodeAnimatorBlenderC1Ev
-// Demangled: glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(void)
+// Demangled: glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(void)
 // ============================================================================
-void (**glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(
+void (**glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(
         glitch::collada::CSceneNodeAnimatorBlender::Self *self))(glitch::collada::CSceneNodeAnimatorBlender::Self * self)
 {
   *((uint32_t *)self + 21) = (uint32_t)(uintptr_t)(&off_20483C0);
   *((uint32_t *)self + 22) = 0;
-  glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(self, (int *)&off_20780E4);
+  glitch::collada::ISceneNodeAnimator::ConstructLegacy(self, (int *)&off_20780E4);
   glitch::collada::CSceneNodeAnimatorBlenderBase::Construct((glitch::collada::CSceneNodeAnimatorBlenderBase::Self *)((glitch::collada::CSceneNodeAnimatorBlender::Self *)((char *)self + 40)));
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_207810C);
   *((uint32_t *)self + 21) = ((uint32_t)(uintptr_t)&off_20781DC);
@@ -11516,15 +11517,15 @@ void (**glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(
 // ============================================================================
 // Address:   0xd61870 (size: 105 bytes)
 // Symbol:    _ZN6glitch7collada25CSceneNodeAnimatorBlenderC2Ev
-// Demangled: glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(void)
+// Demangled: glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(void)
 // ============================================================================
-void (**glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(
+void (**glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(
         glitch::collada::CSceneNodeAnimatorBlender::Self *self,
         int *a2))(glitch::collada::CSceneNodeAnimatorBlender::Self * self)
 {
   int v2;
 
-  glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(self, a2 + 1);
+  glitch::collada::ISceneNodeAnimator::ConstructLegacy(self, a2 + 1);
   glitch::collada::CSceneNodeAnimatorBlenderBase::Construct((glitch::collada::CSceneNodeAnimatorBlenderBase::Self *)((glitch::collada::CSceneNodeAnimatorBlender::Self *)((char *)self + 40)));
   v2 = *a2;
   *(uint32_t *)self = *a2;
@@ -11537,14 +11538,14 @@ void (**glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(
 // ============================================================================
 // Address:   0xd618e0 (size: 124 bytes)
 // Symbol:    _ZN6glitch7collada30CSceneNodeAnimatorTrackBlenderC1Ev
-// Demangled: glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrackBlender(void)
+// Demangled: glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(void)
 // ============================================================================
-void (**glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrackBlender(
+void (**glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(
         glitch::collada::CSceneNodeAnimatorTrackBlender::Self *self))(glitch::collada::CSceneNodeAnimatorTrackBlender::Self * self)
 {
   *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)(&off_20483C0);
   *((uint32_t *)self + 26) = 0;
-  glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(self, (int *)((uint32_t)(uintptr_t)&off_2078B04));
+  glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(self, (int *)((uint32_t)(uintptr_t)&off_2078B04));
   *((uint32_t *)self + 21) = 0;
   *((uint32_t *)self + 22) = 0;
   *((uint32_t *)self + 23) = 0;
@@ -11559,15 +11560,15 @@ void (**glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrack
 // ============================================================================
 // Address:   0xd61960 (size: 122 bytes)
 // Symbol:    _ZN6glitch7collada30CSceneNodeAnimatorTrackBlenderC2Ev
-// Demangled: glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrackBlender(void)
+// Demangled: glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(void)
 // ============================================================================
-void (**glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrackBlender(
+void (**glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(
         glitch::collada::CSceneNodeAnimatorTrackBlender::Self *self,
         int *a2))(glitch::collada::CSceneNodeAnimatorTrackBlender::Self * self)
 {
   int v2;
 
-  glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(self, a2 + 1);
+  glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(self, a2 + 1);
   v2 = *a2;
   *(uint32_t *)self = *a2;
   *(uint32_t *)((char *)self + *(uint32_t *)(v2 - 12)) = a2[9];
@@ -11619,9 +11620,9 @@ int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::Construct(glitch::co
 // ============================================================================
 // Address:   0xd61c10 (size: 153 bytes)
 // Symbol:    _ZN6glitch7collada18ISceneNodeAnimatorC1Ev
-// Demangled: glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(void)
+// Demangled: glitch::collada::ISceneNodeAnimator::ConstructLegacy(void)
 // ============================================================================
-void (**glitch::collada::ISceneNodeAnimator::ISceneNodeAnimator(
+void (**glitch::collada::ISceneNodeAnimator::ConstructLegacy(
         glitch::collada::ISceneNodeAnimator::Self *self))(glitch::collada::ISceneNodeAnimator::Self * self)
 {
   *((uint32_t *)self + 10) = (uint32_t)(uintptr_t)(&off_2078F0C);

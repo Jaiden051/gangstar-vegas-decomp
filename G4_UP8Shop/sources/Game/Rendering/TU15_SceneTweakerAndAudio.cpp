@@ -7875,7 +7875,7 @@ LABEL_11:
       goto LABEL_3;
     case 2:
       v8 = (glitch::collada::CSceneNodeAnimatorBlender::Self *)sub_4EBBF0(0x5Cu, 1);
-      glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(v8);
+      glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(v8);
       if ( v8 == nullptr )
         goto LABEL_8;
       goto LABEL_7;
@@ -7896,7 +7896,7 @@ LABEL_3:
       return a1;
     case 4:
       v8 = (glitch::collada::CSceneNodeAnimatorBlender::Self *)sub_4EBBF0(0x6Cu, 1);
-      glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrackBlender(v8);
+      glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(v8);
       if ( v8 != nullptr )
 LABEL_7:
         sub_8B1B00((char *)v8 + *(uint32_t *)(*(uint32_t *)v8 - 12) + 4);

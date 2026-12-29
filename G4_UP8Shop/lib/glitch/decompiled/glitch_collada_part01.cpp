@@ -6323,13 +6323,14 @@ LABEL_61:
 // Symbol:    _ZNK6glitch7collada15CColladaFactory14createAnimatorERKNS0_16CColladaDatabaseERKN5boost13intrusive_ptrINS0_13CAnimationSetEEERKNS0_9anim_pack19SAnimationGraphNodeE
 // Demangled: glitch::collada::CColladaFactory::createAnimator(glitch::collada::CColladaDatabase const&,boost::intrusive_ptr<glitch::collada::CAnimationSet> const&,glitch::collada::anim_pack::SAnimationGraphNode const&)const
 // ============================================================================
-glitch::collada::ISceneNodeAnimator::Self **glitch::collada::CColladaFactory::createAnimator(
-        glitch::collada::ISceneNodeAnimator::Self **a1,
+void **glitch::collada::CColladaFactory::createAnimator(
+        void **g4p_a1,
         int a2,
         int a3,
         int a4,
         int a5)
 {
+  glitch::collada::ISceneNodeAnimator::Self **a1 = (glitch::collada::ISceneNodeAnimator::Self **)g4p_a1;
   glitch::collada::ISceneNodeAnimator::Self *v5;
   glitch::collada::ISceneNodeAnimator::Self *v6;
   glitch::collada::CSceneNodeAnimatorBlender::Self *v8;
@@ -6351,7 +6352,7 @@ glitch::collada::ISceneNodeAnimator::Self **glitch::collada::CColladaFactory::cr
       goto LABEL_3;
     case 2:
       v8 = (glitch::collada::CSceneNodeAnimatorBlender::Self *)operator new(0x5Cu);
-      glitch::collada::CSceneNodeAnimatorBlender::CSceneNodeAnimatorBlender(v8);
+      glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(v8);
       if ( v8 == nullptr )
         goto LABEL_9;
       goto LABEL_8;
@@ -6368,10 +6369,10 @@ LABEL_4:
       *a1 = v5;
       if ( v6 != nullptr )
         goto LABEL_5;
-      return a1;
+      return (void **)a1;
     case 4:
       v8 = (glitch::collada::CSceneNodeAnimatorBlender::Self *)operator new(0x6Cu);
-      glitch::collada::CSceneNodeAnimatorTrackBlender::CSceneNodeAnimatorTrackBlender(v8);
+      glitch::collada::CSceneNodeAnimatorTrackBlender::ConstructLegacy(v8);
       if ( v8 != nullptr )
 LABEL_8:
         sub_8B1B00((volatile int32_t *)((char *)v8 + *(uint32_t *)(*(uint32_t *)v8 - 12) + 4));
@@ -6379,14 +6380,14 @@ LABEL_9:
       v6 = *a1;
       *a1 = (glitch::collada::ISceneNodeAnimator::Self *)(v8);
       if ( v6 == nullptr )
-        return a1;
+        return (void **)a1;
 LABEL_5:
       sub_5459C0((volatile int32_t *)((char *)v6 + *(uint32_t *)(*(uint32_t *)v6 - 12)));
       break;
     default:
-      return a1;
+      return (void **)a1;
   }
-  return a1;
+  return (void **)a1;
 }
 
 
@@ -6460,10 +6461,10 @@ LABEL_6:
 // ============================================================================
 // Address:   0xd06550 (size: 108 bytes)
 // Symbol:    _ZN6glitch7collada27CParametricController1DBaseC2ERKNS0_16CColladaDatabaseEPKNS0_9anim_pack21SParametricControllerERKN5boost13intrusive_ptrINS0_20IAnimationDictionaryEEE
-// Demangled: glitch::collada::CParametricController1DBase::CParametricController1DBase(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
+// Demangled: glitch::collada::CParametricController1DBase::ConstructLegacy(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada27CParametricController1DBaseC1ERKNS0_16CColladaDatabaseEPKNS0_9anim_pack21SParametricControllerERKN5boost13intrusive_ptrINS0_20IAnimationDictionaryEEE'
-int glitch::collada::CParametricController1DBase::CParametricController1DBase(
+int glitch::collada::CParametricController1DBase::ConstructLegacy(
         uint32_t *a1,
         int a2,
         int a3,
@@ -6505,7 +6506,7 @@ float *glitch::collada::CCircularParametricController1d::Construct(
   float v11; // xmm1_4
   float v12; // xmm0_4
 
-  glitch::collada::CParametricController1DBase::CParametricController1DBase((uint32_t *)(a1), a2, a3, a4);
+  glitch::collada::CParametricController1DBase::ConstructLegacy((uint32_t *)(a1), a2, a3, a4);
   a1[12] = 0.0;
   a1[13] = 0.0;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206F728);
@@ -6531,10 +6532,10 @@ float *glitch::collada::CCircularParametricController1d::Construct(
 // ============================================================================
 // Address:   0xd06690 (size: 108 bytes)
 // Symbol:    _ZN6glitch7collada27CParametricController2DBaseC2ERKNS0_16CColladaDatabaseEPKNS0_9anim_pack21SParametricControllerERKN5boost13intrusive_ptrINS0_20IAnimationDictionaryEEE
-// Demangled: glitch::collada::CParametricController2DBase::CParametricController2DBase(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
+// Demangled: glitch::collada::CParametricController2DBase::ConstructLegacy(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada27CParametricController2DBaseC1ERKNS0_16CColladaDatabaseEPKNS0_9anim_pack21SParametricControllerERKN5boost13intrusive_ptrINS0_20IAnimationDictionaryEEE'
-int glitch::collada::CParametricController2DBase::CParametricController2DBase(
+int glitch::collada::CParametricController2DBase::ConstructLegacy(
         uint32_t *a1,
         int a2,
         int a3,
@@ -6783,7 +6784,7 @@ void (**glitch::collada::CPlanarParametricController2d::Construct(
         int a3,
         int a4))(glitch::collada::CPlanarParametricController2d::Self *__hidden self)
 {
-  glitch::collada::CParametricController2DBase::CParametricController2DBase(a1, a2, a3, a4);
+  glitch::collada::CParametricController2DBase::ConstructLegacy(a1, a2, a3, a4);
   *a1 = ((uint32_t)(uintptr_t)&off_206F7E8);
   return (void (**)(glitch::collada::CPlanarParametricController2d::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_206F7E8));
 }
@@ -6801,7 +6802,7 @@ void (**glitch::collada::CSphericalParametricController2d::Construct(
         int a3,
         int a4))(glitch::collada::CSphericalParametricController2d::Self *__hidden self)
 {
-  glitch::collada::CParametricController2DBase::CParametricController2DBase(a1, a2, a3, a4);
+  glitch::collada::CParametricController2DBase::ConstructLegacy(a1, a2, a3, a4);
   *a1 = ((uint32_t)(uintptr_t)&off_206F828);
   return (void (**)(glitch::collada::CSphericalParametricController2d::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_206F828));
 }
@@ -6837,10 +6838,10 @@ int glitch::collada::CSphericalParametricController2d::getClipWeights(
 // ============================================================================
 // Address:   0xd07a60 (size: 108 bytes)
 // Symbol:    _ZN6glitch7collada23CParametricController3dC2ERKNS0_16CColladaDatabaseEPKNS0_9anim_pack21SParametricControllerERKN5boost13intrusive_ptrINS0_20IAnimationDictionaryEEE
-// Demangled: glitch::collada::CParametricController3d::CParametricController3d(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
+// Demangled: glitch::collada::CParametricController3d::ConstructLegacy(glitch::collada::CColladaDatabase const&,glitch::collada::anim_pack::SParametricController const*,boost::intrusive_ptr<glitch::collada::IAnimationDictionary> const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada23CParametricController3dC1ERKNS0_16CColladaDatabaseEPKNS0_9anim_pack21SParametricControllerERKN5boost13intrusive_ptrINS0_20IAnimationDictionaryEEE'
-int glitch::collada::CParametricController3d::CParametricController3d(uint32_t *a1, int a2, int a3, int a4)
+int glitch::collada::CParametricController3d::ConstructLegacy(uint32_t *a1, int a2, int a3, int a4)
 {
   int v4;
   int result;
@@ -6879,7 +6880,7 @@ float *glitch::collada::CCylindricalParametricController3D::Construct(
   float v12; // xmm1_4
   float v13; // xmm0_4
 
-  glitch::collada::CParametricController3d::CParametricController3d((uint32_t *)(a1), a2, a3, a4);
+  glitch::collada::CParametricController3d::ConstructLegacy((uint32_t *)(a1), a2, a3, a4);
   a1[12] = 0.0;
   a1[13] = 0.0;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206F868);
@@ -10467,10 +10468,10 @@ volatile int32_t **glitch::collada::CColladaFactory::createMorph(
 // ============================================================================
 // Address:   0xd0db20 (size: 1755 bytes)
 // Symbol:    _ZN6glitch7collada12CSkinnedMeshC2ERKNS0_16CColladaDatabaseEPNS_5video12IVideoDriverERNS0_11SControllerEPNS0_14CRootSceneNodeEb
-// Demangled: glitch::collada::CSkinnedMesh::CSkinnedMesh(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SController &,glitch::collada::CRootSceneNode *,bool)
+// Demangled: glitch::collada::CSkinnedMesh::ConstructLegacy(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SController &,glitch::collada::CRootSceneNode *,bool)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada12CSkinnedMeshC1ERKNS0_16CColladaDatabaseEPNS_5video12IVideoDriverERNS0_11SControllerEPNS0_14CRootSceneNodeEb'
-int glitch::collada::CSkinnedMesh::CSkinnedMesh(
+int glitch::collada::CSkinnedMesh::ConstructLegacy(
         glitch::collada::IMesh::Self *a1,
         const glitch::collada::CColladaDatabase::Self *a2,
         glitch::video::IVideoDriver::Self *a3,
@@ -10498,7 +10499,7 @@ volatile int32_t **glitch::collada::CColladaFactory::createSkin(
   volatile int32_t *v6;
 
   v6 = (volatile int32_t *)operator new(0x104u);
-  glitch::collada::CSkinnedMesh::CSkinnedMesh((glitch::collada::IMesh::Self *)v6, a3, a4, a5, a6, 1);
+  glitch::collada::CSkinnedMesh::ConstructLegacy((glitch::collada::IMesh::Self *)v6, a3, a4, a5, a6, 1);
   *a1 = v6;
   if ( v6 != nullptr )
     sub_8B1B00(v6 + 1);

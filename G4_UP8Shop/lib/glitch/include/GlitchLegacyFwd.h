@@ -3,7 +3,7 @@
 
 // [Wave 26 W26-S3] glitch::IDevice recovered in GlitchCoreTypes.h
 namespace glitch { namespace IObject { struct Self; } }
-namespace glitch { namespace collada { namespace CColladaFactory { struct Self; } } }
+// [W26-S9B] CColladaFactory moved to GlitchColladaFactoryDecl.h
 namespace glitch { namespace collada { namespace CMeshSceneNode { struct Self; } } }
 namespace glitch { namespace collada { namespace CRootSceneNode { struct Self; } } }
 // [Wave 26 W26-S6] glitch::collada::ps::CParticleSystem recovered in GlitchColladaPsTypes.h
@@ -49,3 +49,4 @@ namespace glitch { namespace video { namespace detail { namespace globalmaterial
 #include "GlitchVideoTypes.h"
 #include "GlitchColladaPsTypes.h"
 #include "Game/Rendering/GlitchSceneInterfaces.h"
+#include "GlitchColladaFactoryDecl.h"

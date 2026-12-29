@@ -411,36 +411,16 @@ namespace CColladaDatabase {
   template <typename A1> static inline uint32_t *constructNode(A1 a1) { if (a1) *(uintptr_t *)a1 = 0; return (uint32_t *)(uintptr_t)a1; }
   template <typename A1, typename A2, typename A3> static inline uint32_t *constructNode(A1 a1, A2, A3) { if (a1) *(uintptr_t *)a1 = 0; return (uint32_t *)(uintptr_t)a1; }
 }
-namespace CEventsManager {
-  glitch::collada::CEventsManager::Self * onTimeJump(glitch::collada::CEventsManager::Self *self);
-  int getEventTimeFromEventName(glitch::collada::CEventsManager::Self *self, const char *s1);
-  void onUpdate(glitch::collada::CEventsManager::Self *self, float a2, float a3, float a4, float a5);
-  glitch::collada::CEventsManager::Self * onUpdate(glitch::collada::CEventsManager::Self *self, float a2, float a3);
-}
-namespace COnDemandReader {
-  int read(glitch::collada::COnDemandReader::Self *self, int a2, int a3, void *a4);
-  int read_ead8a610(glitch::collada::COnDemandReader::Self *self, int a2, int a3, void *a4);
-  void Destroy(volatile int32_t **self);
-  volatile int32_t * COnDemandReader(glitch::collada::COnDemandReader::Self *self, volatile int32_t **a2);
-}
-namespace CResFileManager {
-  struct glitch::collada::CResFileManager::Self * CResFileManager(glitch::collada::CResFileManager::Self *self, glitch::IDevice::Self *a2);
-  glitch::collada::CResFileManager::Self * getReadFile(glitch::collada::CResFileManager::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, boost::intrusive_ptr<glitch::io::IReadFile> *a3);
-  int checkVersion(glitch::collada::CResFileManager::Self *self, const char *a2);
-  glitch::collada::CResFileManager::Self * get(glitch::collada::CResFileManager::Self *self, const char *a2, const char *a3);
-  int unload(glitch::collada::CResFileManager::Self *self, const char *a2, char a3);
-  int unload(glitch::collada::CResFileManager::Self *a1, int a2, char a3);
-  int unloadAll(glitch::collada::CResFileManager::Self *self);
-}
-namespace CResFileReader {
-  int tell(glitch::collada::CResFileReader::Self *self);
-  int read(glitch::collada::CResFileReader::Self *self, void *a2, unsigned int a3);
-  int seek(glitch::collada::CResFileReader::Self *self, int a2, bool a3);
-  int getSize(glitch::collada::CResFileReader::Self *self);
-}
+/* [W26-S9B] inline namespace CEventsManager moved to GlitchColladaTypes.h */
+/* [W26-S9B] inline namespace COnDemandReader moved to GlitchColladaTypes.h */
+/* [W26-S9B] inline namespace CResFileManager moved to GlitchColladaTypes.h */
+/* [W26-S9B] inline namespace CResFileReader moved to GlitchColladaTypes.h */
+#if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CSceneNodeAnimatorBlender {
   unsigned int addAnimator(glitch::collada::CSceneNodeAnimatorBlender::Self *self, volatile int32_t **a2);
 }
+#endif
+#if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CTimelineController {
   bool willReachClipEnd(glitch::collada::CTimelineController::Self *self, float a2);
   int setClip(glitch::collada::CTimelineController::Self *self, const char *a2);
@@ -472,6 +452,7 @@ namespace CTimelineController {
   glitch::collada::CTimelineController::Self * init(glitch::collada::CTimelineController::Self *self, float a2, float a3);
   int setAnimationClips(uint32_t *a1, uint32_t *a2);
 }
+#endif
 } } // namespace glitch::collada
 // === end [b26_collada04_r3] ===
 
@@ -9388,10 +9369,10 @@ int glitch::collada::CColladaDatabase::constructCommandNode(int a1, glitch::coll
 // ============================================================================
 // Address:   0xdab4c0 (size: 61 bytes)
 // Symbol:    _ZN6glitch7collada15COnDemandReaderC1ERKN5boost13intrusive_ptrINS_2io9IReadFileEEE
-// Demangled: glitch::collada::COnDemandReader::COnDemandReader(boost::intrusive_ptr<glitch::io::IReadFile> const&)
+// Demangled: glitch::collada::COnDemandReader::ConstructLegacy(boost::intrusive_ptr<glitch::io::IReadFile> const&)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada15COnDemandReaderC2ERKN5boost13intrusive_ptrINS_2io9IReadFileEEE'
-volatile int32_t *glitch::collada::COnDemandReader::COnDemandReader(
+volatile int32_t *glitch::collada::COnDemandReader::ConstructLegacy(
         glitch::collada::COnDemandReader::Self *self,
         volatile int32_t **a2)
 {
@@ -9593,10 +9574,10 @@ LABEL_32:
 // ============================================================================
 // Address:   0xdab820 (size: 118 bytes)
 // Symbol:    _ZN6glitch7collada15CResFileManagerC1EPNS_7IDeviceE
-// Demangled: glitch::collada::CResFileManager::CResFileManager(glitch::IDevice *)
+// Demangled: glitch::collada::CResFileManager::ConstructLegacy(glitch::IDevice *)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada15CResFileManagerC2EPNS_7IDeviceE'
-struct glitch::collada::CResFileManager::Self *glitch::collada::CResFileManager::CResFileManager(
+struct glitch::collada::CResFileManager::Self *glitch::collada::CResFileManager::ConstructLegacy(
         glitch::collada::CResFileManager::Self *self,
         glitch::IDevice::Self *a2)
 {

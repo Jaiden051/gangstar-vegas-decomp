@@ -10662,10 +10662,10 @@ int glitch::collada::CModularSkinnedMesh::init(
 // ============================================================================
 // Address:   0xd32740 (size: 715 bytes)
 // Symbol:    _ZN6glitch7collada19CModularSkinnedMeshC1ERKNS0_16CColladaDatabaseEPNS_5video12IVideoDriverEPNS0_20SInstanceModularSkinEPNS0_14CRootSceneNodeEbRKNS0_20SProcessBufferConfigEb
-// Demangled: glitch::collada::CModularSkinnedMesh::CModularSkinnedMesh(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SInstanceModularSkin *,glitch::collada::CRootSceneNode *,bool,glitch::collada::SProcessBufferConfig const&,bool)
+// Demangled: glitch::collada::CModularSkinnedMesh::ConstructLegacy(glitch::collada::CColladaDatabase const&,glitch::video::IVideoDriver *,glitch::collada::SInstanceModularSkin *,glitch::collada::CRootSceneNode *,bool,glitch::collada::SProcessBufferConfig const&,bool)
 // ============================================================================
 // Alternative name is '_ZN6glitch7collada19CModularSkinnedMeshC2ERKNS0_16CColladaDatabaseEPNS_5video12IVideoDriverEPNS0_20SInstanceModularSkinEPNS0_14CRootSceneNodeEbRKNS0_20SProcessBufferConfigEb'
-int glitch::collada::CModularSkinnedMesh::CModularSkinnedMesh(
+int glitch::collada::CModularSkinnedMesh::ConstructLegacy(
         __m128d a1,
         glitch::collada::CModularSkinnedMesh::Self *a2,
         const glitch::collada::CColladaDatabase::Self *a3,
@@ -20499,9 +20499,9 @@ int glitch::collada::animation_track::CTextureTransformEx::applyBlendedValue(
 // ============================================================================
 // Address:   0xd49470 (size: 110 bytes)
 // Symbol:    _ZN6glitch7collada24CTimelineControllerCloneC2ERKN5boost13intrusive_ptrINS_5scene19ITimelineControllerEEE
-// Demangled: glitch::collada::CTimelineControllerClone::CTimelineControllerClone(boost::intrusive_ptr<glitch::scene::ITimelineController> const&)
+// Demangled: glitch::collada::CTimelineControllerClone::ConstructLegacy(boost::intrusive_ptr<glitch::scene::ITimelineController> const&)
 // ============================================================================
-volatile int32_t *glitch::collada::CTimelineControllerClone::CTimelineControllerClone(
+volatile int32_t *glitch::collada::CTimelineControllerClone::ConstructLegacy(
         glitch::scene::ITimelineController::Self *a1,
         int *a2,
         volatile int32_t **a3)
@@ -20526,9 +20526,9 @@ volatile int32_t *glitch::collada::CTimelineControllerClone::CTimelineController
 // ============================================================================
 // Address:   0xd494e0 (size: 115 bytes)
 // Symbol:    _ZN6glitch7collada24CTimelineControllerCloneC1ERKN5boost13intrusive_ptrINS_5scene19ITimelineControllerEEE
-// Demangled: glitch::collada::CTimelineControllerClone::CTimelineControllerClone(boost::intrusive_ptr<glitch::scene::ITimelineController> const&)
+// Demangled: glitch::collada::CTimelineControllerClone::ConstructLegacy(boost::intrusive_ptr<glitch::scene::ITimelineController> const&)
 // ============================================================================
-volatile int32_t *glitch::collada::CTimelineControllerClone::CTimelineControllerClone(
+volatile int32_t *glitch::collada::CTimelineControllerClone::ConstructLegacy(
         glitch::scene::ITimelineController::Self *a1,
         volatile int32_t **a2)
 {
