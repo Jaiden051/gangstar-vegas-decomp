@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Entity/BaseObject.h"
+#include <new>
 
 namespace {
 
@@ -35,28 +37,17 @@ BaseObject::~BaseObject() = default;
 // [0] Binary VA: 0x71d6e0
 void BaseObject::DeclareProperties()
 {
-    uint32_t emptyStr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
-    uint32_t defaultVal = 0;
+    G4CowStringSlot emptyStr = { reinterpret_cast<char *>(&dword_213B814) };
+    G4CowStringSlot defaultVal = { nullptr };
     g4_std::string::construct_copy(&defaultVal, &emptyStr);
 
-    uint32_t *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x14u))); // G4_PTR32
-    uint32_t tmpCopy = 0;
+    G4CowStringSlot tmpCopy = { nullptr };
     g4_std::string::construct_copy(&tmpCopy, &defaultVal);
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
-
     const char *label = m_alwaysNeedSymbols ? "name" : "NonEmptyString";
-    char allocTmp[4];
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-        const_cast<char *>(label),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp[0]))); // G4_PTR32
-
-    prop[1] = static_cast<uint32_t>(offsetof(LevelObject, m_id)); // 172
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488)); // G4_PTR32
-    g4_std::string::construct_copy(prop + 3, &tmpCopy);
+    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4CowStringSlot>)))); // G4_PTR32
+    auto *prop = ::new (mem) SimpleTypeProperty<G4CowStringSlot>(
+        static_cast<uint32_t>(offsetof(LevelObject, m_id)), label, tmpCopy, defaultVal);
     g4_std::string::Destroy(&tmpCopy);
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8)); // G4_PTR32
-    g4_std::string::construct_copy(prop + 4, &defaultVal);
 
     sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(this)), "name", prop); // G4_PTR32
     g4_std::string::Destroy(&defaultVal);

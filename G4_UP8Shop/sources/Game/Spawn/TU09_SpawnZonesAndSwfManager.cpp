@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
@@ -41266,8 +41267,8 @@ void sub_7749A0(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_7749E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4PropGlitchVec3> *>(a1)->SimpleTypeProperty<G4PropGlitchVec3>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41276,23 +41277,7 @@ int sub_7749E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_774A10(uint32_t *a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x1Cu, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v1 = (uint32_t)(uintptr_t)(&off_2059F08);
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  v1[6] = 1065353216;
-  v1[1] = a1[1];
-  g4_std::string::assign_str(v1 + 2, a1 + 2);
-  v1[3] = a1[3];
-  v1[4] = a1[4];
-  v1[5] = a1[5];
-  v1[6] = a1[6];
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4PropGlitchQuat> *>(a1)->SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -41301,18 +41286,7 @@ uint32_t * sub_774A10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_774AC0(uint32_t *a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x18u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v1 = (uint32_t)(uintptr_t)(&off_205A0A8);
-  v1[1] = a1[1];
-  g4_std::string::assign_str(v1 + 2, a1 + 2);
-  v1[3] = a1[3];
-  v1[4] = a1[4];
-  v1[5] = a1[5];
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4PropGlitchVec3> *>(a1)->SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -41321,8 +41295,8 @@ uint32_t * sub_774AC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_774B50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropGlitchVec3> *>(a1)->SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41331,8 +41305,8 @@ int sub_774B50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_774B80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropGlitchQuat> *>(a1)->SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41341,8 +41315,8 @@ int sub_774B80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_774BB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4PropGlitchQuat> *>(a1)->SimpleTypeProperty<G4PropGlitchQuat>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41351,8 +41325,7 @@ int sub_774BB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_774BE0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<G4PropGlitchVec3> *>(a1)->SimpleTypeProperty<G4PropGlitchVec3>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -41362,8 +41335,7 @@ void sub_774BE0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_774C30(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<G4PropGlitchQuat> *>(a1)->SimpleTypeProperty<G4PropGlitchQuat>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -41373,8 +41345,7 @@ void sub_774C30(char *a1)
 // ----------------------------------------------------------------------------
 void sub_774C80(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropGlitchQuat> *>(a1)->SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -41384,8 +41355,7 @@ void sub_774C80(char *a1)
 // ----------------------------------------------------------------------------
 void sub_774CD0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropGlitchVec3> *>(a1)->SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -41395,28 +41365,7 @@ void sub_774CD0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_774D20(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  void *v3;
-
-  v1 = a1[4];
-  v2 = a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A128);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[3];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 2);
+  reinterpret_cast<SimpleTypeProperty<G4PropStrVec> *>(a1)->SimpleTypeProperty<G4PropStrVec>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -41426,28 +41375,8 @@ void sub_774D20(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_774DA0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v4;
-
-  v1 = a1[4];
-  v2 = a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A128);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = a1[3];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4PropStrVec> *>(a1)->SimpleTypeProperty<G4PropStrVec>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -41456,28 +41385,7 @@ int sub_774DA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_774E10(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  void *v3;
-
-  v1 = a1[4];
-  v2 = a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A128);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2;
-      v2 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[3];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 2);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropStrVec> *>(a1)->SimpleTypePropertyCoreImpl<G4PropStrVec>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -41487,28 +41395,8 @@ void sub_774E10(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_774E90(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v4;
-
-  v1 = a1[4];
-  v2 = a1[3];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A128);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = a1[3];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropStrVec> *>(a1)->SimpleTypePropertyCoreImpl<G4PropStrVec>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -45324,21 +45212,7 @@ LABEL_26:
 // ----------------------------------------------------------------------------
 uint32_t * sub_779D10(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x18u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_205A128);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  g4_std::vector_string_GameAllocator_str_742bc0::opAssign(
-    (std::vector<std::string, GameAllocator<std::string>> *)(v1 + 3),
-    (const std::vector<std::string, GameAllocator<std::string>> *)(a1 + 12));
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4PropStrVec> *>(a1)->SimpleTypePropertyCoreImpl<G4PropStrVec>::Clone());
 }
 
 // ----------------------------------------------------------------------------

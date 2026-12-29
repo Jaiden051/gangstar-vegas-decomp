@@ -1,4 +1,5 @@
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 
 #include "Core/Utils/DecompTypes.h"
 
@@ -16,17 +17,9 @@ struct TailProbe : public Base {
 
 static void RegisterBoolXmlProperty(XmlMap *xmlMap, const char *propName, uint32_t fieldOffsetFromXmlMap)
 {
-    uint32_t *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
-    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
     const char *label = xmlMap->m_alwaysNeedSymbols ? propName : "NonEmptyString";
-    uint32_t allocTag = 0;
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)), // G4_PTR32
-        const_cast<char *>(label),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
-    prop[1] = fieldOffsetFromXmlMap;
-    *reinterpret_cast<uint8_t *>(prop + 3) = 0;
-    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448)); // G4_PTR32
+    auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<bool>)))))
+        SimpleTypeProperty<bool>(fieldOffsetFromXmlMap, label, false);
     sub_A7A910(
         static_cast<int>(reinterpret_cast<uintptr_t>(xmlMap)), // G4_PTR32
         const_cast<char *>(propName),

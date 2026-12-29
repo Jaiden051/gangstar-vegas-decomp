@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
@@ -7999,7 +8000,7 @@ LABEL_36:
   v338 = 0.0;
   v346 = v226;
   LOBYTE(v339) = 0;
-  v336 = COERCE_FLOAT(&off_204B138);
+  ::new (&v336) PhysicsWorld::QueryCollideRay;
   v340 = 0;
   v344 = v184;
   v332 = 0.0;

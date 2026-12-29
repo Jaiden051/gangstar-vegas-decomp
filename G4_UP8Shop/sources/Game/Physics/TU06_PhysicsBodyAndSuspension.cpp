@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
@@ -3836,7 +3837,7 @@ int sub_686060(int *a1, int *a2, int *a3, int a4, int a5)
   _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 60u);
 
   v19[2] = (*(int (**)(int))(*(int *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 44))((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12));
-  v19[0] = (uint32_t)(uintptr_t)(&off_204B138);
+  ::new (&v19[0]) PhysicsWorld::QueryCollideRay;
   v7 = *a1;
   v8 = *a2;
   v25 = *a3;
@@ -18776,7 +18777,7 @@ int sub_6A1D50(int *a1, int *a2, int *a3, int a4, int a5)
   _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 60u);
 
   v17[2] = (*(int (**)(int))(*(int *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 44))((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12));
-  v17[0] = (uint32_t)(uintptr_t)(&off_204B138);
+  ::new (&v17[0]) PhysicsWorld::QueryCollideRay;
   v5 = *a1;
   v6 = *a2;
   v23 = *a3;
@@ -18928,13 +18929,13 @@ int sub_6A1F90(int *a1, int a2, int *a3)
   v14[26] = 1065353216;
   v14[31] = 1065353216;
   v15[9] = v14[8];
-  v15[0] = (uint32_t)(uintptr_t)(&off_2055368);
+  ::new (&v15[0]) PhysicsWorld::QueryShapeBox;
   v15[10] = v14[9];
   v15[11] = 1065353216;
   v15[16] = 1065353216;
   v15[17] = 1140457472;
   v15[18] = 1140457472;
-  v8[0] = (uint32_t)(uintptr_t)(&off_204A240);
+  ::new (&v8[0]) PhysicsWorld::QueryCollideShape;
   v13 = v15;
   v5 = *a1;
   v15[12] = v14[11];
@@ -19168,7 +19169,7 @@ int sub_6A3010(int *a1, int a2, float *a3)
     *(float *)&v19[28] = v15;
     v19[29] = v19[13];
     v19[30] = v9;
-    v20[0] = (uint32_t)(uintptr_t)(&off_2055368);
+    ::new (&v20[0]) PhysicsWorld::QueryShapeBox;
     v20[2] = v19[1];
     v20[3] = v19[2];
     v20[6] = 1065353216;
@@ -19184,7 +19185,7 @@ int sub_6A3010(int *a1, int a2, float *a3)
     v20[14] = v19[13];
     v19[31] = 1065353216;
     v20[15] = v9;
-    v13[0] = (uint32_t)(uintptr_t)(&off_204A240);
+    ::new (&v13[0]) PhysicsWorld::QueryCollideShape;
     v18 = v20;
     v10 = *a1;
     v20[16] = 1065353216;

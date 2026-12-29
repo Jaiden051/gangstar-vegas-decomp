@@ -37,11 +37,14 @@ struct PhysicsClimbOutput;
 struct PhysicsJumpOutput;
 
 // Non-trivial 4-byte std::string return wrapper forcing hidden `sret` in r0 (matches sub_687B00).
+#ifndef G4_STD_STRING_SRET_DEFINED
+#define G4_STD_STRING_SRET_DEFINED
 struct G4StdStringSret {
     char *m_data;
     G4StdStringSret() = default;
     G4StdStringSret(const G4StdStringSret &other) : m_data(other.m_data) {}
 };
+#endif
 
 // Abstract handleable base physics body (original: PhysicsBody / TU06,
 // vtable off_2052F68 [69 slots], C++ base: Gangstar::Handleable (+0, 28 B),

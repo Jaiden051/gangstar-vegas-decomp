@@ -1,8 +1,10 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Spawn/SpawnEntities.h"
 
 #include <cfloat>
 #include <cstring>
+#include <new>
 
 namespace {
 
@@ -13,60 +15,32 @@ struct TailProbe : public Base {
 
 inline void AddVec3Property(XmlMap *obj, const char *propName, uint32_t offset)
 {
-    char allocTag = 0;
-    uint32_t *desc = reinterpret_cast<uint32_t *>(opNew(0x18u));
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
     const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(desc + 2)), // G4_PTR32
-        const_cast<char *>(label),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
-    desc[1] = offset;
-    desc[3] = 0;
-    desc[4] = 0;
-    desc[5] = 0;
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B1E8)); // G4_PTR32
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropVec3>)))))
+        SimpleTypeProperty<G4PropVec3>(offset, label, G4PropVec3{0.0f, 0.0f, 0.0f});
     sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(obj)), const_cast<char *>(propName), desc); // G4_PTR32
 }
 
 inline void AddIntProperty(XmlMap *obj, const char *propName, uint32_t offset, int32_t defaultVal)
 {
-    char allocTag = 0;
-    uint32_t *desc = reinterpret_cast<uint32_t *>(opNew(0x10u));
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
     const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(desc + 2)), // G4_PTR32
-        const_cast<char *>(label),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
-    desc[1] = offset;
-    desc[3] = static_cast<uint32_t>(defaultVal);
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A188)); // G4_PTR32
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<int32_t>)))))
+        SimpleTypeProperty<int32_t>(offset, label, defaultVal);
     sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(obj)), const_cast<char *>(propName), desc); // G4_PTR32
 }
 
 inline void AddStringProperty(XmlMap *obj, const char *propName, uint32_t offset)
 {
-    char allocTag = 0;
     G4CowStringSlot emptySrc = { reinterpret_cast<char *>(&dword_213B814) };
     G4CowStringSlot defaultCopy = { nullptr };
     G4CowStringSlot tmpCopy = { nullptr };
     g4_std::string::construct_copy(&defaultCopy, &emptySrc);
-
-    uint32_t *desc = reinterpret_cast<uint32_t *>(opNew(0x14u));
     g4_std::string::construct_copy(&tmpCopy, &defaultCopy);
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
+
     const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(desc + 2)), // G4_PTR32
-        const_cast<char *>(label),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
-    desc[1] = offset;
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488)); // G4_PTR32
-    g4_std::string::construct_copy(desc + 3, &tmpCopy);
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4CowStringSlot>)))))
+        SimpleTypeProperty<G4CowStringSlot>(offset, label, tmpCopy, defaultCopy);
     g4_std::string::Destroy(&tmpCopy);
-    desc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8)); // G4_PTR32
-    g4_std::string::construct_copy(desc + 4, &defaultCopy);
     sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(obj)), const_cast<char *>(propName), desc); // G4_PTR32
 
     g4_std::string::Destroy(&defaultCopy);

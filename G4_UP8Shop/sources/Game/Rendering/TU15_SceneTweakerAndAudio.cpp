@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
@@ -25206,7 +25207,7 @@ int sub_88FE20(uint32_t *a1, int a2, int a3)
   v40 = v7[9] * 100.0;
   v38 = 100.0 * v7[10];
   sub_5EBF20(v57, v48);
-  v58 = (void **)(&off_204B138);
+  ::new (&v58) PhysicsWorld::QueryCollideRay;
   v63 = v56[0];
   v43 = v42 + v57[0];
   v64 = v56[1];
@@ -25312,9 +25313,9 @@ LABEL_29:
   }
   if ( v10 != nullptr )
     opDelete(v10);
-  v51[0] = (uint32_t)(uintptr_t)(&off_204A220);
+  ::new (&v51[0]) PhysicsWorld::QueryShapeSphere;
   v62 = v43;
-  v58 = (void **)(&off_204A240);
+  ::new (&v58) PhysicsWorld::QueryCollideShape;
   v63 = v41;
   v64 = v39;
   v51[1] = 1106247680;

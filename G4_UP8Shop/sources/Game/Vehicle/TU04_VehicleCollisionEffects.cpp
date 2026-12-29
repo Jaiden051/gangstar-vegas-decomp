@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU04_VehicleCollisionEffects.h"
@@ -17453,7 +17454,7 @@ long double sub_64F270(int a1, float *a2, int a3)
       v6 = 10000.0 * *(float *)(a1 + 12);
 LABEL_9:
       v7 = *a2;
-      LODWORD(v28[0]) = (uint32_t)(uintptr_t)(&off_204B138);
+      ::new (&v28[0]) PhysicsWorld::QueryCollideRay;
       v8 = a2[1];
       v28[1] = 0.0;
       v9 = a2[2];

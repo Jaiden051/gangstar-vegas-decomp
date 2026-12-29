@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include <new>
 
 extern "C" {
 void   g4r_96cc40(int32_t g4p_arg0);
@@ -213,56 +215,32 @@ void SceneCamera::DeclareProperties()
     const int rioAddr = static_cast<int>(reinterpret_cast<uintptr_t>(rio)); // G4_PTR32
     LevelObject::DeclareProperties();
 
-    char allocTmp[8];
-    auto addFloatProp = [&](const char *name, uint32_t offset, int tmpIdx) {
-        uint32_t *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u))); // G4_PTR32
-        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
+    auto addFloatProp = [&](const char *name, uint32_t offset) {
         const char *label = rio->m_alwaysNeedSymbols ? name : "NonEmptyString";
-        g4_std::string::construct_from_cstr(
-            static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-            const_cast<char *>(label),
-            static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp[tmpIdx]))); // G4_PTR32
-        prop[1] = offset;
-        prop[3] = 0;
-        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308)); // G4_PTR32
+        auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<float>)))))
+            SimpleTypeProperty<float>(offset, label, 0.0f);
         sub_A7A910(rioAddr, const_cast<char *>(name), prop);
     };
 
     // "targetPosition" (Vector3f, offset 488 relative to RioTransformation)
     {
-        uint32_t *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x18u))); // G4_PTR32
-        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
         const char *label = rio->m_alwaysNeedSymbols ? "targetPosition" : "NonEmptyString";
-        g4_std::string::construct_from_cstr(
-            static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-            const_cast<char *>(label),
-            static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp[0]))); // G4_PTR32
-        prop[1] = 488u;
-        prop[3] = 0;
-        prop[4] = 0;
-        prop[5] = 0;
-        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B1E8)); // G4_PTR32
+        auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropVec3>)))))
+            SimpleTypeProperty<G4PropVec3>(488u, label, G4PropVec3{0.0f, 0.0f, 0.0f});
         sub_A7A910(rioAddr, "targetPosition", prop);
     }
 
-    addFloatProp("fov", 524u, 1);
-    addFloatProp("minVerticalAngle", 552u, 2);
-    addFloatProp("maxVerticalAngle", 556u, 3);
-    addFloatProp("minHorizontalAngle", 560u, 4);
-    addFloatProp("maxHorinzontalAngle", 564u, 5); // original typo preserved verbatim
+    addFloatProp("fov", 524u);
+    addFloatProp("minVerticalAngle", 552u);
+    addFloatProp("maxVerticalAngle", 556u);
+    addFloatProp("minHorizontalAngle", 560u);
+    addFloatProp("maxHorinzontalAngle", 564u); // original typo preserved verbatim
 
     // "hasCollision" (bool, offset 604 relative to RioTransformation)
     {
-        uint32_t *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u))); // G4_PTR32
-        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
         const char *label = rio->m_alwaysNeedSymbols ? "hasCollision" : "NonEmptyString";
-        g4_std::string::construct_from_cstr(
-            static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-            const_cast<char *>(label),
-            static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp[6]))); // G4_PTR32
-        prop[1] = 604u;
-        *reinterpret_cast<uint8_t *>(prop + 3) = 0;
-        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448)); // G4_PTR32
+        auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<bool>)))))
+            SimpleTypeProperty<bool>(604u, label, false);
         sub_A7A910(rioAddr, "hasCollision", prop);
     }
 }

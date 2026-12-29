@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "GrapherLegacyDecls.h"
 #include "Game/CoreStates/Wave24GameManagers.h"
 #include "Core/Utils/DecompTypes.h"
@@ -12955,7 +12956,7 @@ int sub_6725D0(int a1, int a2, int a3)
       v33 = v3[30 * v26 + 13];
       v29[2] = v8;
       v34 = v3[30 * v26 + 14];
-      v29[0] = (uint32_t)(uintptr_t)(&off_204B138);
+      ::new (&v29[0]) PhysicsWorld::QueryCollideRay;
       v35 = v3[30 * v26 + 15];
       v32 = v9;
       v36 = v3[30 * v26 + 16];

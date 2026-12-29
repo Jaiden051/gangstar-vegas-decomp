@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU03_ProjectilesAndInput.h"
@@ -27682,8 +27683,8 @@ int64_t sub_5E6C50(int a1)
 // ----------------------------------------------------------------------------
 int sub_5E6C70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<Property *>(a1)->Property::~Property();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29671,8 +29672,7 @@ int sub_5E8FB0(uint32_t *a1, int a2, int *a3)
 // ----------------------------------------------------------------------------
 void sub_5E9050(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyNumericImpl<uint32_t> *>(a1)->SimpleTypePropertyNumericImpl<uint32_t>::~SimpleTypePropertyNumericImpl();
   opDelete(a1);
 }
 
@@ -29682,17 +29682,7 @@ void sub_5E9050(char *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E90A0(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x10u, 1);
-  v1[1] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A488);
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  g4_std::string::assign_str(v1 + 3, a1 + 12);
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4CowStringSlot> *>(a1)->SimpleTypePropertyCoreImpl<G4CowStringSlot>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29701,19 +29691,7 @@ uint32_t * sub_5E90A0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E9130(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x14u, 1);
-  v1[1] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  g4_std::string::assign_str(v1 + 3, a1 + 12);
-  g4_std::string::assign_str(v1 + 4, a1 + 16);
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypeProperty<G4CowStringSlot> *>(a1)->SimpleTypeProperty<G4CowStringSlot>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29722,16 +29700,7 @@ uint32_t * sub_5E9130(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E91E0(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x10u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v1 = (uint32_t)(uintptr_t)(&off_204A288);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  v1[3] = *(uint32_t *)(a1 + 12);
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<float> *>(a1)->SimpleTypePropertyCoreImpl<float>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29740,16 +29709,7 @@ uint32_t * sub_5E91E0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E9270(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x10u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v1 = (uint32_t)(uintptr_t)(&off_204A348);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  v1[3] = *(uint32_t *)(a1 + 12);
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<uint32_t> *>(a1)->SimpleTypePropertyCoreImpl<uint32_t>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29758,16 +29718,7 @@ uint32_t * sub_5E9270(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E9300(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x10u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v1 = (uint32_t)(uintptr_t)(&off_204A108);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  v1[3] = *(uint32_t *)(a1 + 12);
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<int32_t> *>(a1)->SimpleTypePropertyCoreImpl<int32_t>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29776,16 +29727,7 @@ uint32_t * sub_5E9300(int a1)
 // ----------------------------------------------------------------------------
 int sub_5E9390(int a1)
 {
-  int v1;
-
-  v1 = sub_4EBBF0(0x10u, 1);
-  *(uint32_t *)(v1 + 4) = 0;
-  *(uint32_t *)(v1 + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_204A408);
-  *(uint32_t *)(v1 + 4) = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 8, a1 + 8);
-  *(uint8_t *)(v1 + 12) = *(uint8_t *)(a1 + 12);
-  return v1;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<const SimpleTypePropertyCoreImpl<bool> *>(a1)->SimpleTypePropertyCoreImpl<bool>::Clone()));
 }
 
 // ----------------------------------------------------------------------------
@@ -29794,17 +29736,7 @@ int sub_5E9390(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E9420(int a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x10u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[3] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A508);
-  v1[1] = *(uint32_t *)(a1 + 4);
-  g4_std::string::assign_str(v1 + 2, a1 + 8);
-  v1[3] = *(uint32_t *)(a1 + 12);
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4PropColor> *>(a1)->SimpleTypePropertyCoreImpl<G4PropColor>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29813,21 +29745,7 @@ uint32_t * sub_5E9420(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E94B0(uint32_t *a1)
 {
-  uint32_t *v1;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x18u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  *v1 = (uint32_t)(uintptr_t)(&off_204B1A8);
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  v1[1] = a1[1];
-  g4_std::string::assign_str(v1 + 2, a1 + 2);
-  v1[3] = a1[3];
-  v1[4] = a1[4];
-  v1[5] = a1[5];
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4PropVec3> *>(a1)->SimpleTypePropertyCoreImpl<G4PropVec3>::Clone());
 }
 
 // ----------------------------------------------------------------------------
@@ -29891,11 +29809,7 @@ int sub_5E9680(int a1)
 // ----------------------------------------------------------------------------
 void sub_5E9810(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B228);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 2);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropIntVec> *>(a1)->SimpleTypePropertyCoreImpl<G4PropIntVec>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -29905,8 +29819,8 @@ void sub_5E9810(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9870(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<bool> *>(a1)->SimpleTypePropertyCoreImpl<bool>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29915,8 +29829,8 @@ int sub_5E9870(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E98A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<int32_t> *>(a1)->SimpleTypePropertyCoreImpl<int32_t>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29925,8 +29839,8 @@ int sub_5E98A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E98D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<uint32_t> *>(a1)->SimpleTypePropertyCoreImpl<uint32_t>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29935,8 +29849,8 @@ int sub_5E98D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9900(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<float> *>(a1)->SimpleTypePropertyCoreImpl<float>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29945,8 +29859,8 @@ int sub_5E9900(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9930(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropVec3> *>(a1)->SimpleTypePropertyCoreImpl<G4PropVec3>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29955,8 +29869,8 @@ int sub_5E9930(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9960(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropColor> *>(a1)->SimpleTypePropertyCoreImpl<G4PropColor>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29965,8 +29879,7 @@ int sub_5E9960(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9990(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<Property *>(a1)->Property::~Property();
   opDelete(a1);
 }
 
@@ -29976,10 +29889,8 @@ void sub_5E9990(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E99E0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::Destroy(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4CowStringSlot> *>(a1)->SimpleTypePropertyCoreImpl<G4CowStringSlot>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -29988,11 +29899,8 @@ int sub_5E99E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9A30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B228);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropIntVec> *>(a1)->SimpleTypePropertyCoreImpl<G4PropIntVec>::~SimpleTypePropertyCoreImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30001,8 +29909,7 @@ int sub_5E9A30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9A90(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<G4PropColor> *>(a1)->SimpleTypeProperty<G4PropColor>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30012,8 +29919,7 @@ void sub_5E9A90(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9AE0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<bool> *>(a1)->SimpleTypeProperty<bool>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30023,8 +29929,7 @@ void sub_5E9AE0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9B30(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<int32_t> *>(a1)->SimpleTypeProperty<int32_t>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30034,8 +29939,7 @@ void sub_5E9B30(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9B80(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<float> *>(a1)->SimpleTypeProperty<float>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30045,8 +29949,8 @@ void sub_5E9B80(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9BD0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<bool> *>(a1)->SimpleTypeProperty<bool>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30055,8 +29959,7 @@ int sub_5E9BD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9C00(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<bool> *>(a1)->SimpleTypePropertyCoreImpl<bool>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30066,8 +29969,8 @@ void sub_5E9C00(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9C50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<int32_t> *>(a1)->SimpleTypeProperty<int32_t>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30076,8 +29979,8 @@ int sub_5E9C50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9C80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<uint32_t> *>(a1)->SimpleTypeProperty<uint32_t>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30086,8 +29989,8 @@ int sub_5E9C80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9CB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<float> *>(a1)->SimpleTypeProperty<float>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30096,8 +29999,7 @@ int sub_5E9CB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9CE0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<G4PropVec3> *>(a1)->SimpleTypeProperty<G4PropVec3>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30107,8 +30009,8 @@ void sub_5E9CE0(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9D30(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4PropColor> *>(a1)->SimpleTypeProperty<G4PropColor>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30117,8 +30019,7 @@ int sub_5E9D30(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9D60(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropColor> *>(a1)->SimpleTypePropertyCoreImpl<G4PropColor>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30128,8 +30029,8 @@ void sub_5E9D60(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9DB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4PropVec3> *>(a1)->SimpleTypeProperty<G4PropVec3>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30138,8 +30039,7 @@ int sub_5E9DB0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9DE0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4PropVec3> *>(a1)->SimpleTypePropertyCoreImpl<G4PropVec3>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30149,8 +30049,7 @@ void sub_5E9DE0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9E30(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<int32_t> *>(a1)->SimpleTypePropertyCoreImpl<int32_t>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30160,8 +30059,8 @@ void sub_5E9E30(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9E80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyNumericImpl<int32_t> *>(a1)->SimpleTypePropertyNumericImpl<int32_t>::~SimpleTypePropertyNumericImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30170,8 +30069,7 @@ int sub_5E9E80(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9EB0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyNumericImpl<int32_t> *>(a1)->SimpleTypePropertyNumericImpl<int32_t>::~SimpleTypePropertyNumericImpl();
   opDelete(a1);
 }
 
@@ -30181,8 +30079,7 @@ void sub_5E9EB0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9F00(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyNumericImpl<float> *>(a1)->SimpleTypePropertyNumericImpl<float>::~SimpleTypePropertyNumericImpl();
   opDelete(a1);
 }
 
@@ -30192,8 +30089,8 @@ void sub_5E9F00(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9F50(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyNumericImpl<float> *>(a1)->SimpleTypePropertyNumericImpl<float>::~SimpleTypePropertyNumericImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30202,8 +30099,7 @@ int sub_5E9F50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E9F80(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<float> *>(a1)->SimpleTypePropertyCoreImpl<float>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30213,8 +30109,8 @@ void sub_5E9F80(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5E9FD0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypePropertyNumericImpl<uint32_t> *>(a1)->SimpleTypePropertyNumericImpl<uint32_t>::~SimpleTypePropertyNumericImpl();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30223,8 +30119,7 @@ int sub_5E9FD0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5EA000(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<uint32_t> *>(a1)->SimpleTypePropertyCoreImpl<uint32_t>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30234,8 +30129,7 @@ void sub_5EA000(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5EA050(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<uint32_t> *>(a1)->SimpleTypeProperty<uint32_t>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30245,11 +30139,8 @@ void sub_5EA050(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5EA0A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B228);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4PropIntVec> *>(a1)->SimpleTypeProperty<G4PropIntVec>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30258,10 +30149,7 @@ int sub_5EA0A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5EA100(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypePropertyCoreImpl<G4CowStringSlot> *>(a1)->SimpleTypePropertyCoreImpl<G4CowStringSlot>::~SimpleTypePropertyCoreImpl();
   opDelete(a1);
 }
 
@@ -30271,12 +30159,8 @@ void sub_5EA100(char *a1)
 // ----------------------------------------------------------------------------
 int sub_5EA160(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::Destroy(a1 + 4);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::Destroy(a1 + 3);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  return ((g4_std::string::Destroy(a1 + 2)), (int)0);
+  reinterpret_cast<SimpleTypeProperty<G4CowStringSlot> *>(a1)->SimpleTypeProperty<G4CowStringSlot>::~SimpleTypeProperty();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30285,12 +30169,7 @@ int sub_5EA160(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5EA1D0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::Destroy(a1 + 16);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 8);
+  reinterpret_cast<SimpleTypeProperty<G4CowStringSlot> *>(a1)->SimpleTypeProperty<G4CowStringSlot>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30300,11 +30179,7 @@ void sub_5EA1D0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_5EA240(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B228);
-  if ( a1[3] != 0 )
-    sub_4EB870(a1[3]);
-  *a1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  g4_std::string::Destroy(a1 + 2);
+  reinterpret_cast<SimpleTypeProperty<G4PropIntVec> *>(a1)->SimpleTypeProperty<G4PropIntVec>::~SimpleTypeProperty();
   opDelete(a1);
 }
 
@@ -30965,115 +30840,7 @@ int sub_5EAF10(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5EB090(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *src;
-  unsigned int v4;
-  int v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  char *v10;
-  unsigned int v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  unsigned int v15;
-  uint8_t *dest;
-
-  v1 = (uint32_t *)sub_4EBBF0(0x18u, 1);
-  v1[1] = 0;
-  v1[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204B228);
-  v1[1] = a1[1];
-  g4_std::string::assign_str(v1 + 2, a1 + 2);
-  if ( v1 != a1 )
-  {
-    v2 = (uint32_t *)a1[4];
-    src = (uint32_t *)a1[3];
-    v4 = v2 - src;
-    dest = (uint8_t *)v1[3];
-    v15 = v4;
-    if ( v4 <= ((int32_t)(v1[5] - (int)(uintptr_t)(dest))) >> 2 )
-    {
-      v10 = (char *)v1[4];
-      v11 = (v10 - (char *)(dest)) >> 2;
-      if ( v4 > v11 )
-      {
-        v12 = &src[v11];
-        if ( v11 != 0 )
-        {
-          memmove(dest, src, 4 * v11);
-          v10 = (char *)v1[4];
-          dest = (uint8_t *)v1[3];
-          v2 = (uint32_t *)a1[4];
-          v12 = (uint32_t *)(a1[3] + ((v10 - (char *)(dest)) & 0xFFFFFFFC));
-        }
-        if ( v2 == v12 )
-        {
-          v8 = (int)(uintptr_t)(&dest[4 * v15]);
-        }
-        else
-        {
-          do
-          {
-            if ( v10 != nullptr )
-              *(uint32_t *)v10 = *v12;
-            ++v12;
-            v10 += 4;
-          }
-          while ( v12 != v2 );
-          v8 = v1[3] + 4 * v15;
-        }
-      }
-      else
-      {
-        v8 = v1[3];
-        if ( v4 != 0 )
-        {
-          memmove(dest, src, 4 * v4);
-          v8 = 4 * v15 + v1[3];
-        }
-      }
-    }
-    else
-    {
-      v5 = 0;
-      v14 = 0;
-      if ( v4 != 0 )
-      {
-        v14 = 4 * v4;
-        v5 = sub_4EB830(4 * v4);
-      }
-      if ( src != v2 )
-      {
-        v6 = (uint32_t *)v5;
-        do
-        {
-          if ( v6 != nullptr )
-            *v6 = *src;
-          ++src;
-          ++v6;
-        }
-        while ( v2 != src );
-      }
-      v7 = v1[3];
-      if ( v7 != 0 )
-      {
-        v13 = v5;
-        sub_4EB870(v7);
-        v5 = v13;
-      }
-      v1[3] = v5;
-      v8 = v14 + v5;
-      v1[5] = v8;
-    }
-    v1[4] = v8;
-  }
-  return v1;
+  return reinterpret_cast<uint32_t *>(reinterpret_cast<const SimpleTypePropertyCoreImpl<G4PropIntVec> *>(a1)->SimpleTypePropertyCoreImpl<G4PropIntVec>::Clone());
 }
 
 // ----------------------------------------------------------------------------

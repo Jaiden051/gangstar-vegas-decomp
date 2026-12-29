@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Camera/Camera.h"
@@ -28367,7 +28368,7 @@ void sub_9A2440(int a1)
       v10 = v9[2] * 100.0;
       v11 = v9[1] * 100.0;
       v12 = 100.0 * *v9;
-      v25[0] = (uint32_t)(uintptr_t)(&off_204B138);
+      ::new (&v25[0]) PhysicsWorld::QueryCollideRay;
       v23[2] = v10 + v22;
       v28 = v17;
       v23[0] = v12 + v20;
@@ -29535,7 +29536,7 @@ LABEL_8:
       if ( v60 == *(int **)(v4 + 4248) || (v16 = *(uint32_t *)(v4 + 2184)) != 0 && (int *)sub_8EB5B0(v16) == v60 )
       {
         v17 = v3[2];
-        v79 = COERCE_FLOAT(&off_204B138);
+        ::new (&v79) PhysicsWorld::QueryCollideRay;
         v18 = *((uint32_t *)v3 + 1);
         v19 = *v3;
         v84 = v74;

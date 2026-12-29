@@ -1,3 +1,4 @@
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Core/Utils/DecompTypes.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
 #include "Game/Character/CharacterAnimAndSpawnTasks.h"
@@ -37937,7 +37938,7 @@ int sub_927E80(int a1)
       v8 = v7[2];
       v9 = *((uint32_t *)v7 + 1);
       v16 = *v7;
-      v15[0] = (uint32_t)(uintptr_t)(&off_204B138);
+      ::new (&v15[0]) PhysicsWorld::QueryCollideRay;
       v19 = v16;
       v17 = v9;
       v20 = v9;

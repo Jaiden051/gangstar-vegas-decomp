@@ -1,5 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Entity/GameObjectInterface.h"
+#include <new>
 
 void GameObjectInterface::VerifyLayout()
 {
@@ -143,38 +145,19 @@ Transformation::Transformation(const char *className)
 void Transformation::DeclareProperties()
 {
     const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
-    char allocTag0 = 0;
-    char allocTag1 = 0;
 
     // Property 1: "position" (Vector3f at offset 60)
-    uint32_t *posDesc = reinterpret_cast<uint32_t *>(opNew(0x18u));
-    posDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
     const char *posLabel = m_alwaysNeedSymbols ? "position" : "NonEmptyString";
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(posDesc + 2)), // G4_PTR32
-        const_cast<char *>(posLabel),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag0))); // G4_PTR32
-    posDesc[1] = static_cast<uint32_t>(offsetof(Transformation, m_position));
-    posDesc[3] = 0;
-    posDesc[4] = 0;
-    posDesc[5] = 0;
-    posDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B1E8)); // G4_PTR32
+    auto *posDesc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropVec3>)))))
+        SimpleTypeProperty<G4PropVec3>(
+            static_cast<uint32_t>(offsetof(Transformation, m_position)), posLabel, G4PropVec3{0.0f, 0.0f, 0.0f});
     sub_A7A910(selfAddr, const_cast<char *>("position"), posDesc);
 
     // Property 2: "rotation" (Quaternion at offset 72, default (0, 0, 0, 1))
-    uint32_t *rotDesc = reinterpret_cast<uint32_t *>(opNew(0x1Cu));
-    rotDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8)); // G4_PTR32
     const char *rotLabel = m_alwaysNeedSymbols ? "rotation" : "NonEmptyString";
-    g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(rotDesc + 2)), // G4_PTR32
-        const_cast<char *>(rotLabel),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag1))); // G4_PTR32
-    rotDesc[1] = static_cast<uint32_t>(offsetof(Transformation, m_rotation));
-    rotDesc[3] = 0;
-    rotDesc[4] = 0;
-    rotDesc[5] = 0;
-    rotDesc[6] = 0x3F800000u; // 1.0f
-    rotDesc[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059F48)); // G4_PTR32
+    auto *rotDesc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropGlitchQuat>)))))
+        SimpleTypeProperty<G4PropGlitchQuat>(
+            static_cast<uint32_t>(offsetof(Transformation, m_rotation)), rotLabel, G4PropGlitchQuat{0.0f, 0.0f, 0.0f, 1.0f});
     sub_A7A910(selfAddr, const_cast<char *>("rotation"), rotDesc);
 }
 
