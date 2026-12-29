@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/StreamBase.h"
 #include "TU18_TemplateLoaderAndAICamera.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/AI/TemplateData.h"
@@ -523,19 +524,7 @@ int sub_A18880(int a1)
 // ============================================================================
 int (**sub_A188C0(int a1))(int)
 {
-  bool v1;
-  int v3;
-
-  v1 = *(uint8_t *)(a1 + 8) == 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067CE8);
-  if ( !v1 )
-  {
-    (*(void (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 8))(*(uint32_t *)(a1 + 4));
-    v3 = *(uint32_t *)(a1 + 4);
-    if ( v3 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*(uint32_t *)(a1 + 4));
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068E68);
+  reinterpret_cast<StreamGlfFile *>(static_cast<uintptr_t>(a1))->StreamGlfFile::~StreamGlfFile();
   return (int (**)(int))(uintptr_t)(&off_2068E68);
 }
 // ----------------------------------------------------------------------------
@@ -18989,19 +18978,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void sub_A391A0(uint8_t *a1)
 {
-  bool v1;
-  int v2;
-
-  v1 = a1[8] == 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067CE8);
-  if ( !v1 )
-  {
-    (*(void (**)(uint32_t))(**((uint32_t **)a1 + 1) + 8))(*((uint32_t *)a1 + 1));
-    v2 = *((uint32_t *)a1 + 1);
-    if ( v2 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(*((uint32_t *)a1 + 1));
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068E68);
+  reinterpret_cast<StreamGlfFile *>(a1)->StreamGlfFile::~StreamGlfFile();
   opDelete(a1);
 }
 
@@ -26760,11 +26737,8 @@ LABEL_27:
 // ----------------------------------------------------------------------------
 int sub_A46990(int a1, int a2, char a3, uint8_t a4)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067CE8);
-  *(uint32_t *)(a1 + 4) = a2;
-  *(uint8_t *)(a1 + 8) = a3;
-  *(uint8_t *)(a1 + 9) = (uint8_t)a4;
-  *(uint8_t *)(a1 + 10) = 0;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StreamGlfFile(
+      reinterpret_cast<void *>(static_cast<uintptr_t>(a2)), a3 != 0, a4 != 0);
   return a1;
 }
 
@@ -52452,7 +52426,7 @@ int sub_A86170()
 // ----------------------------------------------------------------------------
 uint32_t * sub_A86180(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2068E68);
+  reinterpret_cast<StreamBase *>(a1)->StreamBase::~StreamBase();
   return a1;
 }
 
@@ -52735,7 +52709,7 @@ void sub_A86440(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_A86470(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2068E68);
+  reinterpret_cast<StreamBase *>(a1)->StreamBase::~StreamBase();
   opDelete(a1);
 }
 

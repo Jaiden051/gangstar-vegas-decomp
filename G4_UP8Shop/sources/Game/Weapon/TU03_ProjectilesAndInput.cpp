@@ -6,6 +6,7 @@
 #include "Game/Character/Player.h"
 #include "Game/CoreStates/CoreAppBridges.h"
 #include "Game/CoreStates/EventSystem.h"
+#include "Game/CoreStates/IOAndInputDevices.h"
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/GameObjectList.h"
 #include "Game/Entity/LevelObject.h"
@@ -679,8 +680,7 @@ char * sub_5A7F40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5A7F60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049EE8);
-  dword_20D42D4 = 0;
+  reinterpret_cast<FileSystemBase *>(a1)->FileSystemBase::~FileSystemBase();
   return a1;
 }
 
@@ -690,8 +690,7 @@ uint32_t * sub_5A7F60(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5A7F90(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049EE8);
-  dword_20D42D4 = 0;
+  reinterpret_cast<FileSystemGlf *>(a1)->FileSystemGlf::~FileSystemGlf();
   return a1;
 }
 
@@ -1104,8 +1103,7 @@ void sub_5A87A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5A87D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049EE8);
-  dword_20D42D4 = 0;
+  reinterpret_cast<FileSystemGlf *>(a1)->FileSystemGlf::~FileSystemGlf();
   opDelete(a1);
 }
 
@@ -1115,8 +1113,7 @@ void sub_5A87D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5A8810(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049EE8);
-  dword_20D42D4 = 0;
+  reinterpret_cast<FileSystemBase *>(a1)->FileSystemBase::~FileSystemBase();
   opDelete(a1);
 }
 
@@ -1161,15 +1158,7 @@ int (**sub_5A88E0(uint32_t *a1))(int)
 // ============================================================================
 int (**sub_5A8950(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049F88);
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 36) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 80) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 124) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 168) = 0;
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDeleteArray(*(void **)(a1 + 4));
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<TouchScreenBase *>(static_cast<uintptr_t>(a1))->TouchScreenBase::~TouchScreenBase();
   return (int (**)(int))(uintptr_t)(&off_2048D88);
 }
 // ----------------------------------------------------------------------------
@@ -3409,15 +3398,7 @@ int sub_5AC150(uint32_t *a1, int a2, char a3)
 // ----------------------------------------------------------------------------
 void sub_5AC270(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049F88);
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 36) = 0;
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 80) = 0;
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 124) = 0;
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 168) = 0;
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    opDeleteArray(*((void **)a1 + 1));
-  *((uint32_t *)a1 + 1) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<TouchScreenBase *>(a1)->TouchScreenBase::~TouchScreenBase();
   opDelete(a1);
 }
 
@@ -5673,26 +5654,9 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B0060(int a1, int a2)
 {
-  (void)a1;
-  uint32_t *v1;
-  volatile int32_t *v2;
-  volatile int32_t *v3;
-  volatile int32_t *v5[7];
-
-  v1 = (uint32_t *)sub_4EBBF0(8u, 1);
-  *v1 = (uint32_t)(uintptr_t)(&off_204B328);
-  v1[1] = 0;
-  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a2); // fs->open(sret, fs, path)
-  v2 = v5[0];
-  if ( v5[0] != nullptr )
-    __sync_add_and_fetch(v5[0] + 1, 1u);
-  v3 = (volatile int32_t *)v1[1];
-  v1[1] = (uint32_t)(uintptr_t)(v2);
-  if ( v3 != nullptr )
-    sub_5459C0(v3);
-  if ( v5[0] != nullptr )
-    sub_5459C0(v5[0]);
-  return v1;
+  return reinterpret_cast<uint32_t *>(
+      reinterpret_cast<FileSystemGlf *>(static_cast<uintptr_t>(a1))->FileSystemGlf::openResource(
+          reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))));
 }
 
 // ----------------------------------------------------------------------------
@@ -5701,26 +5665,9 @@ uint32_t * sub_5B0060(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B0120(int a1, int a2)
 {
-  (void)a1;
-  uint32_t *v1;
-  volatile int32_t *v2;
-  volatile int32_t *v3;
-  volatile int32_t *v5[7];
-
-  v1 = (uint32_t *)sub_4EBBF0(8u, 1);
-  *v1 = (uint32_t)(uintptr_t)(&off_204B328);
-  v1[1] = 0;
-  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a2); // fs->open(sret, fs, path)
-  v2 = v5[0];
-  if ( v5[0] != nullptr )
-    __sync_add_and_fetch(v5[0] + 1, 1u);
-  v3 = (volatile int32_t *)v1[1];
-  v1[1] = (uint32_t)(uintptr_t)(v2);
-  if ( v3 != nullptr )
-    sub_5459C0(v3);
-  if ( v5[0] != nullptr )
-    sub_5459C0(v5[0]);
-  return v1;
+  return reinterpret_cast<uint32_t *>(
+      reinterpret_cast<FileSystemGlf *>(static_cast<uintptr_t>(a1))->FileSystemGlf::openFile(
+          reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))));
 }
 
 // ----------------------------------------------------------------------------
@@ -5729,26 +5676,9 @@ uint32_t * sub_5B0120(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B01E0(int a1, int a2)
 {
-  (void)a1;
-  uint32_t *v1;
-  volatile int32_t *v2;
-  volatile int32_t *v3;
-  volatile int32_t *v5[7];
-
-  v1 = (uint32_t *)sub_4EBBF0(8u, 1);
-  *v1 = (uint32_t)(uintptr_t)(&off_204B328);
-  v1[1] = 0;
-  (*(void (**)(volatile int32_t **, uint32_t, char *))(**(uint32_t **)(*(uint32_t *)(dword_20DDDC0 + 832) + 32) + 12))(v5, *(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 32), (char *)(uintptr_t)a2); // fs->open(sret, fs, path)
-  v2 = v5[0];
-  if ( v5[0] != nullptr )
-    __sync_add_and_fetch(v5[0] + 1, 1u);
-  v3 = (volatile int32_t *)v1[1];
-  v1[1] = (uint32_t)(uintptr_t)(v2);
-  if ( v3 != nullptr )
-    sub_5459C0(v3);
-  if ( v5[0] != nullptr )
-    sub_5459C0(v5[0]);
-  return v1;
+  return reinterpret_cast<uint32_t *>(
+      reinterpret_cast<FileSystemGlf *>(static_cast<uintptr_t>(a1))->FileSystemGlf::openSavefile(
+          reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))));
 }
 
 // ----------------------------------------------------------------------------
@@ -12291,40 +12221,8 @@ void nullsub_42()
 // ----------------------------------------------------------------------------
 int sub_5B9ED0(int a1)
 {
-  int result;
-  __m128 v2;
-  __m128 v3;
-  __m128 v4;
-  __m128 v5;
-  __m128 v6;
-  __m128 v7;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B168);
-  result = (int)(uintptr_t)(glf::Mutex::Construct(a1 + 4, 0));
-  *(uint8_t *)(a1 + 92) = 0;
-g4_m128_raw(v2) = *(unsigned int *)(a1 + 72);
-  *(uint8_t *)(a1 + 93) = 0;
-  dword_20D4314 = 2;
-  *(uint32_t *)(a1 + 68) =g4_m128_lane<int32_t>(v2, 0);
-  v3 = _mm_cmple_ss(v2, g4_m128_from<__m128>(0LL));
-  *(uint32_t *)(a1 + 72) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v3, g4_m128_u32(0x3FC90FDBu)), 0))
-                       |g4_m128_lane<int32_t>(v3, 0) & 0xBFC90FDB;
-g4_m128_raw(v4) = *(unsigned int *)(a1 + 80);
-  *(uint32_t *)(a1 + 76) =g4_m128_lane<int32_t>(v4, 0);
-  v5 = _mm_cmple_ss(v4, g4_m128_from<__m128>(0LL));
-  *(uint32_t *)(a1 + 80) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v5, g4_m128_u32(0x3FC90FDBu)), 0))
-                       |g4_m128_lane<int32_t>(v5, 0) & 0xBFC90FDB;
-g4_m128_raw(v6) = *(unsigned int *)(a1 + 88);
-  *(uint32_t *)(a1 + 84) =g4_m128_lane<int32_t>(v6, 0);
-  v7 = _mm_cmple_ss(v6, g4_m128_from<__m128>(0LL));
-  *(uint64_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 88) =g4_m128_lane<uint32_t>(_mm_andnot_ps(v7, g4_m128_u32(0x3FC90FDBu)), 0) |g4_m128_lane<int32_t>(v7, 0) & 0xBFC90FDB;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Accelerometer();
+  return a1 + 4;
 }
 
 // ----------------------------------------------------------------------------
@@ -13880,8 +13778,7 @@ int sub_5BC870(int *a1, int *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5BC8C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2049EE8);
-  dword_20D42D4 = (int)(uintptr_t)(a1);
+  FileSystemBase::ConstructBase(reinterpret_cast<FileSystemBase *>(a1));
   return a1;
 }
 
@@ -13900,8 +13797,7 @@ void nullsub_43()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5BC8F0(uint32_t *a1)
 {
-  dword_20D42D4 = (int)(uintptr_t)(a1);
-  *a1 = (uint32_t)(uintptr_t)(&off_2049F28);
+  new (a1) FileSystemGlf();
   return a1;
 }
 
@@ -13952,32 +13848,9 @@ int sub_5BC980(int a1)
 // ----------------------------------------------------------------------------
 int sub_5BC9B0(int a1)
 {
-  uint8_t *v1;
-  int result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049F88);
-  *(uint8_t *)(a1 + 12) = 1;
-  *(uint32_t *)(a1 + 16) = 0;
-  v1 = (uint8_t *)sub_4EBC30(0xB0u, 1);
-  v1[80] = 0;
-  v1[124] = 0;
-  v1[168] = 0;
-  v1[24] = 0;
-  v1[68] = 0;
-  v1[112] = 0;
-  v1[156] = 0;
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v1);
-  v1[36] = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 40) = -1;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 80) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 84) = -1;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 124) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 128) = -1;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 168) = 0;
-  result = *(uint32_t *)(a1 + 4);
-  *(uint32_t *)(result + 172) = -1;
-  *(uint32_t *)(a1 + 8) = 0;
-  return result;
+  TouchScreenBase *ts = reinterpret_cast<TouchScreenBase *>(static_cast<uintptr_t>(a1));
+  TouchScreenBase::ConstructBase(ts);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(ts->m_touchSlots));
 }
 
 // ----------------------------------------------------------------------------
@@ -14081,32 +13954,7 @@ int sub_5BCB70(int a1)
 // ============================================================================
 int (**sub_5BCB90(int a1))(int)
 {
-  uint8_t *v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049F88);
-  *(uint8_t *)(a1 + 12) = 1;
-  *(uint32_t *)(a1 + 16) = 0;
-  v1 = (uint8_t *)sub_4EBC30(0xB0u, 1);
-  v1[80] = 0;
-  v1[124] = 0;
-  v1[168] = 0;
-  v1[24] = 0;
-  v1[68] = 0;
-  v1[112] = 0;
-  v1[156] = 0;
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v1);
-  v1[36] = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 40) = -1;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 80) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 84) = -1;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 124) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 128) = -1;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 168) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + 172) = -1;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B368);
-  dword_20D42C0 = a1;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TouchScreenGlf();
   return (int (**)(int))(uintptr_t)(&off_204B368);
 }
 // ----------------------------------------------------------------------------
@@ -26768,7 +26616,7 @@ uint32_t * sub_5E6010(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E6030(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A028);
+  reinterpret_cast<IFileStream *>(a1)->IFileStream::~IFileStream();
   return a1;
 }
 
@@ -26938,7 +26786,7 @@ int sub_5E61B0()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E61C0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B2A8);
+  reinterpret_cast<IStreamBase *>(a1)->IStreamBase::~IStreamBase();
   return a1;
 }
 
@@ -28848,7 +28696,7 @@ void sub_5E7600(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E7630(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B2A8);
+  reinterpret_cast<IStreamBase *>(a1)->IStreamBase::~IStreamBase();
   opDelete(a1);
 }
 
@@ -28888,7 +28736,7 @@ void sub_5E76C0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5E76F0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204A028);
+  reinterpret_cast<IFileStream *>(a1)->IFileStream::~IFileStream();
   opDelete(a1);
 }
 
@@ -29086,8 +28934,7 @@ int sub_5E7AD0(int a1)
 // ----------------------------------------------------------------------------
 void sub_5E7B10(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B168);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 1));
+  reinterpret_cast<Accelerometer *>(a1)->Accelerometer::~Accelerometer();
 }
 
 // ----------------------------------------------------------------------------
@@ -29816,8 +29663,7 @@ int sub_5E8CB0(int a1, int a2, char a3)
 // ----------------------------------------------------------------------------
 void sub_5E8CE0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_204B168);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 1));
+  reinterpret_cast<Accelerometer *>(a1)->Accelerometer::~Accelerometer();
   opDelete(a1);
 }
 
@@ -30604,15 +30450,7 @@ void sub_5EA240(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_5EA2A0(void *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049F88);
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 36) = 0;
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 80) = 0;
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 124) = 0;
-  *(uint8_t *)(*((uint32_t *)a1 + 1) + 168) = 0;
-  if ( *((uint32_t *)a1 + 1) != 0 )
-    opDeleteArray(*((void **)a1 + 1));
-  *((uint32_t *)a1 + 1) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<TouchScreenGlf *>(a1)->TouchScreenGlf::~TouchScreenGlf();
   opDelete(a1);
 }
 
@@ -30625,15 +30463,7 @@ void sub_5EA2A0(void *a1)
 // ============================================================================
 int (**sub_5EA310(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049F88);
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 36) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 80) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 124) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 168) = 0;
-  if ( *(uint32_t *)(a1 + 4) != 0 )
-    opDeleteArray(*(void **)(a1 + 4));
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<TouchScreenGlf *>(static_cast<uintptr_t>(a1))->TouchScreenGlf::~TouchScreenGlf();
   return (int (**)(int))(uintptr_t)(&off_2048D88);
 }
 // ----------------------------------------------------------------------------
@@ -31657,18 +31487,7 @@ int (**sub_5EB9E0(int a1))(int)
 // ============================================================================
 int (**sub_5EBAD0(int a1))(int)
 {
-  volatile int32_t *v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B328);
-  v1 = *(volatile int32_t **)(a1 + 4);
-  *(uint32_t *)(a1 + 4) = 0;
-  if ( v1 != nullptr )
-  {
-    sub_5459C0(v1);
-    if ( *(uint32_t *)(a1 + 4) != 0 )
-      sub_5459C0(*(volatile int32_t **)(a1 + 4));
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B2A8);
+  reinterpret_cast<IFileStreamGlf *>(static_cast<uintptr_t>(a1))->IFileStreamGlf::~IFileStreamGlf();
   return (int (**)(int))(uintptr_t)(&off_204B2A8);
 }
 // ----------------------------------------------------------------------------
@@ -31677,18 +31496,7 @@ int (**sub_5EBAD0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_5EBB30(void *a1)
 {
-  volatile int32_t *v1;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B328);
-  v1 = *((volatile int32_t **)a1 + 1);
-  *((uint32_t *)a1 + 1) = 0;
-  if ( v1 != nullptr )
-  {
-    sub_5459C0(v1);
-    if ( *((uint32_t *)a1 + 1) != 0 )
-      sub_5459C0(*((volatile int32_t **)a1 + 1));
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204B2A8);
+  reinterpret_cast<IFileStreamGlf *>(a1)->IFileStreamGlf::~IFileStreamGlf();
   opDelete(a1);
 }
 
