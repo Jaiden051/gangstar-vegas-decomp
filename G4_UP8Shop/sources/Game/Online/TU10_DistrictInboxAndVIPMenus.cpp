@@ -399,7 +399,7 @@ void nullsub_226()
 // ----------------------------------------------------------------------------
 uint32_t * sub_77A5F0(uint32_t *a1)
 {
-  reinterpret_cast<PawnShop *>(a1)->PawnShop::~PawnShop();
+  reinterpret_cast<InboxManager::FriendTimeEvent *>(a1)->InboxManager::FriendTimeEvent::~FriendTimeEvent();
   return a1;
 }
 
@@ -509,7 +509,7 @@ void nullsub_236()
 // ----------------------------------------------------------------------------
 void sub_77A6D0(uint32_t *a1)
 {
-  reinterpret_cast<PawnShop *>(a1)->PawnShop::~PawnShop();
+  reinterpret_cast<InboxManager::FriendTimeEvent *>(a1)->InboxManager::FriendTimeEvent::~FriendTimeEvent();
   opDelete(a1);
 }
 
@@ -5035,56 +5035,7 @@ LABEL_19:
 // ----------------------------------------------------------------------------
 void sub_780570(uint32_t *a1)
 {
-  int v1;
-  unsigned int v2;
-  uint32_t *v3;
-  unsigned int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-
-  v1 = a1[5];
-  *a1 = (uint32_t)(uintptr_t)(&off_205A1B0);
-  if ( v1 != 0 )
-  {
-    v2 = 0;
-    do
-    {
-      v3 = (uint32_t *)(a1[2] + 4 * v2);
-      if ( *v3 != 0 )
-        G4_VCALL<void>(*v3, 4);
-      *v3 = 0;
-      ++v2;
-    }
-    while ( v2 < a1[5] );
-  }
-  if ( a1[9] != 0 )
-  {
-    v4 = 0;
-    do
-    {
-      v5 = (uint32_t *)(a1[6] + 4 * v4);
-      if ( *v5 != 0 )
-        G4_VCALL<void>(*v5, 4);
-      *v5 = 0;
-      ++v4;
-    }
-    while ( v4 < a1[9] );
-  }
-  v6 = a1[6];
-  v7 = a1[2];
-  a1[3] = v7;
-  a1[7] = v6;
-  a1[5] = 0;
-  if ( v6 != 0 )
-  {
-    sub_4EB870(v6);
-    v7 = a1[2];
-  }
-  if ( v7 != 0 )
-    sub_4EB870(v7);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DistrictManager *>(a1)->DistrictManager::~DistrictManager();
   opDelete(a1);
 }
 
@@ -5097,54 +5048,7 @@ void sub_780570(uint32_t *a1)
 // ============================================================================
 int (**sub_780640(int a1))(int)
 {
-  unsigned int v1;
-  uint32_t *v2;
-  unsigned int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1B0);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-  {
-    v1 = 0;
-    do
-    {
-      v2 = (uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * v1);
-      if ( *v2 != 0 )
-        G4_VCALL<void>(*v2, 4);
-      *v2 = 0;
-      ++v1;
-    }
-    while ( v1 < *(uint32_t *)(a1 + 20) );
-  }
-  if ( *(uint32_t *)(a1 + 36) != 0 )
-  {
-    v3 = 0;
-    do
-    {
-      v4 = (uint32_t *)(*(uint32_t *)(a1 + 24) + 4 * v3);
-      if ( *v4 != 0 )
-        G4_VCALL<void>(*v4, 4);
-      *v4 = 0;
-      ++v3;
-    }
-    while ( v3 < *(uint32_t *)(a1 + 36) );
-  }
-  v5 = *(uint32_t *)(a1 + 24);
-  v6 = *(uint32_t *)(a1 + 8);
-  *(uint32_t *)(a1 + 12) = v6;
-  *(uint32_t *)(a1 + 28) = v5;
-  *(uint32_t *)(a1 + 20) = 0;
-  if ( v5 != 0 )
-  {
-    sub_4EB870(v5);
-    v6 = *(uint32_t *)(a1 + 8);
-  }
-  if ( v6 != 0 )
-    sub_4EB870(v6);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DistrictManager *>(static_cast<uintptr_t>(a1))->DistrictManager::~DistrictManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -16871,14 +16775,7 @@ void * sub_794990()
 // ----------------------------------------------------------------------------
 uint32_t * sub_794AB0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A370);
-  a1[4] = (uint32_t)(uintptr_t)(a1 + 2);
-  a1[5] = (uint32_t)(uintptr_t)(a1 + 2);
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[6] = 0;
-  a1[7] = -1;
-  a1[8] = (uint32_t)(uintptr_t)(&dword_213B814);
+  new (a1) MenuModelHandler();
   return a1;
 }
 
@@ -22641,40 +22538,8 @@ void sub_79FD40(int a1)
 // ----------------------------------------------------------------------------
 void * sub_7A0040(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A218);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 20) = 1;
-  *(uint8_t *)(a1 + 21) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 52) = a1 + 44;
-  *(uint32_t *)(a1 + 56) = a1 + 44;
-  glf::Mutex::Construct(a1 + 68, 0);
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 80) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 84) = -1;
-  *(uint32_t *)(a1 + 88) = -1;
-  *(uint8_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  return sub_548500();
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) InboxManager();
+  return &unk_20D2460;
 }
 
 // ----------------------------------------------------------------------------
@@ -23216,40 +23081,8 @@ uint8_t sub_7A0E90(uint32_t *a1, int a2, char a3, int a4)
 // ----------------------------------------------------------------------------
 void * sub_7A0FC0()
 {
-  dword_20D2C60 = (int)(uintptr_t)(&off_205A218);
-  byte_20D2C64 = 0;
-  dword_20D2C68 = 0;
-  dword_20D2C6C = 0;
-  dword_20D2C70 = 0;
-  byte_20D2C74 = 1;
-  byte_20D2C75 = 0;
-  dword_20D2C94 = (int)(uintptr_t)(&dword_20D2C8C);
-  dword_20D2C98 = (int)(uintptr_t)(&dword_20D2C8C);
-  dword_20D2C78 = (int)(uintptr_t)(&dword_213B814);
-  dword_20D2C7C = 0;
-  dword_20D2C80 = 0;
-  dword_20D2C84 = 0;
-  dword_20D2C8C = 0;
-  dword_20D2C90 = 0;
-  dword_20D2C9C = 0;
-  dword_20D2CA0 = 0;
-  glf::Mutex::Construct(algn_20D2CA4, 0);
-  dword_20D2CAC = (int)(uintptr_t)(&dword_213B814);
-  dword_20D2CB0 = (int)(uintptr_t)(&dword_213B814);
-  dword_20D2CA8 = 0;
-  dword_20D2CB4 = -1;
-  dword_20D2CB8 = -1;
-  byte_20D2CBC = 0;
-  dword_20D2CC0 = 0;
-  dword_20D2CC4 = 0;
-  dword_20D2CC8 = 0;
-  dword_20D2CCC = 0;
-  dword_20D2CD0 = 0;
-  dword_20D2CD4 = 0;
-  dword_20D2CD8 = 0;
-  dword_20D2CDC = 0;
-  dword_20D2CE0 = 0;
-  return sub_548500();
+  new (&dword_20D2C60) InboxManager();
+  return &unk_20D2460;
 }
 
 // ----------------------------------------------------------------------------
@@ -25175,7 +25008,7 @@ int sub_7A4BD0(int a1)
 // ----------------------------------------------------------------------------
 int sub_7A4C50(int a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) PawnShop();
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) InboxManager::FriendTimeEvent();
   return 0;
 }
 
@@ -26765,7 +26598,7 @@ LABEL_6:
   if ( v5 == v3 || v5[4] > a2 )
   {
 LABEL_24:
-    v9 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0xCu, 1)))) PawnShop());
+    v9 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0xCu, 1)))) InboxManager::FriendTimeEvent());
     *(uint32_t *)g4_std::map_unsigned_int_InboxManage_43f65c::opIndex(
                  (std::map<unsigned int,InboxManager::FriendTimeEvent *> *)(a1 + 40),
                  &a2) = v9;
@@ -30110,56 +29943,7 @@ int sub_7AE390(int a1)
 // ============================================================================
 int (**sub_7AE4A0(int a1))(int)
 {
-  void *v1;
-  void *v2;
-  void **v3;
-  void **v4;
-  glf::Mutex::Self *v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A218);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    opDelete(*(void **)(a1 + 8));
-  v1 = *(void **)(a1 + 12);
-  *(uint32_t *)(a1 + 8) = 0;
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *(void **)(a1 + 16);
-  *(uint32_t *)(a1 + 12) = 0;
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *(uint32_t *)(a1 + 16) = 0;
-  sub_7AE300(a1);
-  v3 = *(void ***)(a1 + 124);
-  v4 = *(void ***)(a1 + 120);
-  if ( v3 != v4 )
-  {
-    do
-    {
-      if ( v4[12] != nullptr )
-        opDelete(v4[12]);
-      g4_std::string::Destroy(v4 + 1);
-      v6 = (glf::Mutex::Self *)v4;
-      v4 += 15;
-      g4_std::string::Destroy(v6);
-    }
-    while ( v3 != v4 );
-    v4 = *(void ***)(a1 + 120);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  if ( *(uint32_t *)(a1 + 104) != 0 )
-    opDelete(*(void **)(a1 + 104));
-  g4_std::string::Destroy(a1 + 80);
-  g4_std::string::Destroy(a1 + 76);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 68));
-  g4_std::Rb_tree_unsigned_int_pair_unsign_0717e0::M_erase(
-    a1 + 40,
-    *(void **)(a1 + 48));
-  if ( *(uint32_t *)(a1 + 28) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 28));
-  g4_std::string::Destroy(a1 + 24);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<InboxManager *>(static_cast<uintptr_t>(a1))->InboxManager::~InboxManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -30168,7 +29952,7 @@ int (**sub_7AE4A0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7AE5D0(void *a1)
 {
-  sub_7AE4A0((int)(uintptr_t)(a1));
+  reinterpret_cast<InboxManager *>(a1)->InboxManager::~InboxManager();
   opDelete(a1);
 }
 
@@ -37867,7 +37651,8 @@ LABEL_14:
 // ----------------------------------------------------------------------------
 int sub_7BD090(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7bd090)((uint32_t)a1);
+  reinterpret_cast<MenuModelHandler *>(static_cast<uintptr_t>(a1))->MenuModelHandler::~MenuModelHandler();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -37876,7 +37661,7 @@ int sub_7BD090(int a1)
 // ----------------------------------------------------------------------------
 void sub_7BD340(void *a1)
 {
-  sub_7BD090((int)(uintptr_t)(a1));
+  reinterpret_cast<MenuModelHandler *>(a1)->MenuModelHandler::~MenuModelHandler();
   opDelete(a1);
 }
 
@@ -38727,19 +38512,8 @@ unsigned int sub_7BE440(uint32_t *a1)
 // ----------------------------------------------------------------------------
 unsigned int sub_7BE4E0(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A1B0);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint8_t *)(a1 + 40) = 0;
-  sub_7BDD00((uint32_t *)a1);
-  return sub_7BDFB0((uint32_t *)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DistrictManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

@@ -3237,63 +3237,7 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 void sub_7F9C00(uint32_t *a1)
 {
-  unsigned int v1;
-  void **v2;
-  int *v3;
-  int v4;
-  void *v5;
-  void *v6;
-  unsigned int v7;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_205B530);
-  if ( a1[5] != 0 )
-  {
-    v1 = 0;
-    do
-    {
-      v2 = (void **)(a1[2] + 4 * v1);
-      if ( *v2 != nullptr )
-        opDelete(*v2);
-      *v2 = nullptr;
-      ++v1;
-    }
-    while ( v1 < a1[5] );
-  }
-  if ( a1[9] != 0 )
-  {
-    v7 = 0;
-    do
-    {
-      v3 = (int *)(a1[6] + 4 * v7);
-      v4 = *v3;
-      if ( *v3 != 0 )
-      {
-        *(uint32_t *)(v4 + 12) = *(uint32_t *)(v4 + 8);
-        g4_std::string::Destroy(v4 + 20);
-        if ( *(uint32_t *)(v4 + 8) != 0 )
-          opDelete(*(void **)(v4 + 8));
-        opDelete((void *)v4);
-      }
-      ++v7;
-      *v3 = 0;
-    }
-    while ( v7 < a1[9] );
-  }
-  v5 = (void *)a1[6];
-  v6 = (void *)a1[2];
-  a1[3] = (uint32_t)(uintptr_t)(v6);
-  a1[7] = (uint32_t)(uintptr_t)(v5);
-  a1[5] = 0;
-  a1[9] = 0;
-  if ( v5 != nullptr )
-  {
-    opDelete(v5);
-    v6 = (void *)a1[2];
-  }
-  if ( v6 != nullptr )
-    opDelete(v6);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AbilityManager *>(a1)->AbilityManager::~AbilityManager();
   opDelete(a1);
 }
 
@@ -3306,65 +3250,7 @@ void sub_7F9C00(uint32_t *a1)
 // ============================================================================
 int (**sub_7F9D00(int a1))(int)
 {
-  int v1;
-  unsigned int v2;
-  void **v3;
-  int *v4;
-  int v5;
-  void *v6;
-  void *v7;
-  unsigned int v9;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B530);
-  if ( v1 != 0 )
-  {
-    v2 = 0;
-    do
-    {
-      v3 = (void **)(*(uint32_t *)(a1 + 8) + 4 * v2);
-      if ( *v3 != nullptr )
-        opDelete(*v3);
-      *v3 = nullptr;
-      ++v2;
-    }
-    while ( v2 < *(uint32_t *)(a1 + 20) );
-  }
-  if ( *(uint32_t *)(a1 + 36) != 0 )
-  {
-    v9 = 0;
-    do
-    {
-      v4 = (int *)(*(uint32_t *)(a1 + 24) + 4 * v9);
-      v5 = *v4;
-      if ( *v4 != 0 )
-      {
-        *(uint32_t *)(v5 + 12) = *(uint32_t *)(v5 + 8);
-        g4_std::string::Destroy(v5 + 20);
-        if ( *(uint32_t *)(v5 + 8) != 0 )
-          opDelete(*(void **)(v5 + 8));
-        opDelete((void *)v5);
-      }
-      ++v9;
-      *v4 = 0;
-    }
-    while ( v9 < *(uint32_t *)(a1 + 36) );
-  }
-  v6 = *(void **)(a1 + 24);
-  v7 = *(void **)(a1 + 8);
-  *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v7);
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(v6);
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  if ( v6 != nullptr )
-  {
-    opDelete(v6);
-    v7 = *(void **)(a1 + 8);
-  }
-  if ( v7 != nullptr )
-    opDelete(v7);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<AbilityManager *>(static_cast<uintptr_t>(a1))->AbilityManager::~AbilityManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -15019,49 +14905,8 @@ int sub_815440(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_8155A0(int a1)
 {
-  unsigned int v1;
-  int v2;
-  unsigned int v3;
-  int v4;
-  int v5;
-  float v6; // xmm1_4
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205B530);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  v1 = dword_20D9F40;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = -1;
-  *(uint32_t *)(a1 + 20) = v1;
-  sub_7F8FE0(a1 + 8, v1);
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-  {
-    v2 = 0;
-    v3 = 0;
-    do
-    {
-      v4 = sub_4EBBF0(0x10u, 1);
-      *(uint32_t *)v4 = v3;
-      *(uint32_t *)(v4 + 8) = 1065353216;
-      *(uint32_t *)(v4 + 4) = 0;
-      v5 = dword_20D9F30 + v2;
-      v2 += 36;
-      v6 = *(float *)(v5 + 8);
-      *(float *)(v4 + 8) = 0.01f * v6;
-      *(float *)(v4 + 12) = *(float *)(v5 + 12) - v6;
-      *(uint32_t *)(*(uint32_t *)(a1 + 8) + 4 * v3++) = v4;
-    }
-    while ( v3 < *(uint32_t *)(a1 + 20) );
-  }
-  sub_804C00((uint32_t *)a1);
-  return sub_8150F0((uint32_t *)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AbilityManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

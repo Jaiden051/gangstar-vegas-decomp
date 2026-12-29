@@ -143,19 +143,17 @@ void OptimizationInfo::drop()
 // 2. DistrictManager::District & DistrictManager::Property
 // ============================================================================
 
-namespace DistrictManager {
-
-void District::VerifyLayout()
+void DistrictManager::District::VerifyLayout()
 {
-    static_assert(sizeof(District) == 0x34, "DistrictManager::District size mismatch");
-    static_assert(alignof(District) == 4, "DistrictManager::District align mismatch");
-    static_assert(offsetof(District, m_id) == 0x08, "m_id offset mismatch");
-    static_assert(offsetof(District, m_props) == 0x18, "m_props offset mismatch");
-    static_assert(offsetof(District, m_field30) == 0x30, "m_field30 offset mismatch");
+    static_assert(sizeof(DistrictManager::District) == 0x34, "DistrictManager::District size mismatch");
+    static_assert(alignof(DistrictManager::District) == 4, "DistrictManager::District align mismatch");
+    static_assert(offsetof(DistrictManager::District, m_id) == 0x08, "m_id offset mismatch");
+    static_assert(offsetof(DistrictManager::District, m_props) == 0x18, "m_props offset mismatch");
+    static_assert(offsetof(DistrictManager::District, m_field30) == 0x30, "m_field30 offset mismatch");
 }
 
 // Binary VA: 0x7a59a0
-District::District(int32_t id)
+DistrictManager::District::District(int32_t id)
     : ITimeBasedEventListener(),
       m_id(id),
       m_field0C(0),
@@ -201,7 +199,7 @@ District::District(int32_t id)
 }
 
 // Binary VA: 0x7a58e0 (D1) / 0x7a5940 (D0)
-District::~District()
+DistrictManager::District::~District()
 {
     int *mgr = sub_70D580();
     sub_A3F930(mgr, reinterpret_cast<uint32_t *>(this));
@@ -210,22 +208,22 @@ District::~District()
 }
 
 // Binary VA: 0x77a5b0 (nop)
-void District::OnTimeBasedEvent(int32_t /*eventId*/, int32_t /*param*/)
+void DistrictManager::District::OnTimeBasedEvent(int32_t /*eventId*/, int32_t /*param*/)
 {
 }
 
-void Property::VerifyLayout()
+void DistrictManager::Property::VerifyLayout()
 {
-    static_assert(sizeof(Property) == 0x18, "DistrictManager::Property size mismatch");
-    static_assert(alignof(Property) == 4, "DistrictManager::Property align mismatch");
-    static_assert(offsetof(Property, m_id) == 0x04, "m_id offset mismatch");
-    static_assert(offsetof(Property, m_owned) == 0x08, "m_owned offset mismatch");
-    static_assert(offsetof(Property, m_cost) == 0x0c, "m_cost offset mismatch");
-    static_assert(offsetof(Property, m_encrypted) == 0x10, "m_encrypted offset mismatch");
+    static_assert(sizeof(DistrictManager::Property) == 0x18, "DistrictManager::Property size mismatch");
+    static_assert(alignof(DistrictManager::Property) == 4, "DistrictManager::Property align mismatch");
+    static_assert(offsetof(DistrictManager::Property, m_id) == 0x04, "m_id offset mismatch");
+    static_assert(offsetof(DistrictManager::Property, m_owned) == 0x08, "m_owned offset mismatch");
+    static_assert(offsetof(DistrictManager::Property, m_cost) == 0x0c, "m_cost offset mismatch");
+    static_assert(offsetof(DistrictManager::Property, m_encrypted) == 0x10, "m_encrypted offset mismatch");
 }
 
 // Binary VA: 0x786b50
-Property::Property(int32_t id)
+DistrictManager::Property::Property(int32_t id)
     : m_id(id),
       m_owned(false),
       m_cost(0),
@@ -243,23 +241,21 @@ Property::Property(int32_t id)
 }
 
 // Binary VA: 0x77a5c0 (D1) / 0x77a700 (D0)
-Property::~Property() = default;
-
-} // namespace DistrictManager
+DistrictManager::Property::~Property() = default;
 
 // ============================================================================
-// 3. PawnShop, StatCounters, VirtualTexture, LevelObjectGroupTracker
+// 3. InboxManager::FriendTimeEvent, StatCounters, VirtualTexture, LevelObjectGroupTracker
 // ============================================================================
 
-void PawnShop::VerifyLayout()
+void InboxManager::FriendTimeEvent::VerifyLayout()
 {
-    static_assert(sizeof(PawnShop) == 0x0c, "PawnShop size mismatch");
-    static_assert(alignof(PawnShop) == 4, "PawnShop align mismatch");
-    static_assert(offsetof(PawnShop, m_eventId) == 0x08, "m_eventId offset mismatch");
+    static_assert(sizeof(InboxManager::FriendTimeEvent) == 0x0c, "InboxManager::FriendTimeEvent size mismatch");
+    static_assert(alignof(InboxManager::FriendTimeEvent) == 4, "InboxManager::FriendTimeEvent align mismatch");
+    static_assert(offsetof(InboxManager::FriendTimeEvent, m_eventId) == 0x08, "m_eventId offset mismatch");
 }
 
 // Binary VA: 0x7a4c50
-PawnShop::PawnShop()
+InboxManager::FriendTimeEvent::FriendTimeEvent()
     : ITimeBasedEventListener(),
       m_eventId(-1)
 {
@@ -268,10 +264,10 @@ PawnShop::PawnShop()
 }
 
 // Binary VA: 0x77a5f0 (D1) / 0x77a6d0 (D0)
-PawnShop::~PawnShop() = default;
+InboxManager::FriendTimeEvent::~FriendTimeEvent() = default;
 
 // Binary VA: 0x77a610 (nop)
-void PawnShop::OnTimeBasedEvent(int32_t /*eventId*/, int32_t /*param*/)
+void InboxManager::FriendTimeEvent::OnTimeBasedEvent(int32_t /*eventId*/, int32_t /*param*/)
 {
 }
 

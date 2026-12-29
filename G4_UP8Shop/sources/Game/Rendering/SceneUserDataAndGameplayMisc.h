@@ -10,6 +10,7 @@
 //   struct ITimeBasedEventListener   (DecompForwardDecls.h:13266, CoreUtilDebugTweaker.h)
 
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
+#include "Game/CoreStates/Wave24GameManagers.h"
 #include "Game/Persistence/Persistence.h"
 
 #include <cstddef>
@@ -77,10 +78,8 @@ public:
     uint32_t m_hash0C;                                                      // +0x0c (0xbf800000 / dtor: 0x4f4dd9ce)
 };
 
-namespace DistrictManager {
-
 // DistrictManager::District (TU10, off_205A1C0 [3 slots], C1: 0x7a59a0, sizeof == 0x34 [52 B])
-class District : public ITimeBasedEventListener {
+class DistrictManager::District : public ITimeBasedEventListener {
 public:
     explicit District(int32_t id);                                          // C1: 0x7a59a0
     ~District() override;                                                   // [0..1] D1: 0x7a58e0, D0: 0x7a5940
@@ -100,8 +99,8 @@ public:
 };
 
 // DistrictManager::Property (TU10, off_205A1D8 [2 slots], C1: 0x786b50, sizeof == 0x18 [24 B]).
-// Tag MUST be `struct` to match DecompForwardDecls.h:325.
-struct Property {
+// Tag MUST be `struct` to match Wave24GameManagers.h.
+struct DistrictManager::Property {
     explicit Property(int32_t id);                                          // C1: 0x786b50
     virtual ~Property();                                                    // [0..1] D1: 0x77a5c0, D0: 0x77a700
 
@@ -113,13 +112,10 @@ struct Property {
     uint32_t m_encrypted[2];                                                // +0x10..+0x17
 };
 
-} // namespace DistrictManager
-
-// PawnShop (TU10, off_205A228 [3 slots], C1: 0x7a4c50, sizeof == 0x0c [12 B])
-class PawnShop : public ITimeBasedEventListener {
-public:
-    PawnShop();                                                             // C1: 0x7a4c50
-    ~PawnShop() override;                                                   // [0..1] D1: 0x77a5f0, D0: 0x77a6d0
+// InboxManager::FriendTimeEvent (TU10, off_205A228 [3 slots], C1: 0x7a4c50, sizeof == 0x0c [12 B])
+struct InboxManager::FriendTimeEvent : public ITimeBasedEventListener {
+    FriendTimeEvent();                                                      // C1: 0x7a4c50
+    ~FriendTimeEvent() override;                                            // [0..1] D1: 0x77a5f0, D0: 0x77a6d0
     void OnTimeBasedEvent(int32_t eventId, int32_t param) override;         // [2]    0x77a610 (nop)
 
     static void VerifyLayout();

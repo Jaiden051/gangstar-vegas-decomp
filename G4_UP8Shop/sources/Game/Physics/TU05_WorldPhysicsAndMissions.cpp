@@ -1,4 +1,5 @@
 #include "GrapherLegacyDecls.h"
+#include "Game/CoreStates/Wave24GameManagers.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Gameplay/SideMissions.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
@@ -14565,153 +14566,7 @@ int sub_6752C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_675360(int a1)
 {
-  int v1;
-  int v2;
-  void *v3;
-  int v4;
-  void **v5;
-  void **v6;
-  char *v7;
-  char *v8;
-  char *v9;
-  char *v10;
-  char *v11;
-  char *v12;
-  char *v13;
-  char *v14;
-  char *v15;
-  char *v16;
-  void *v17;
-  void *v18;
-  void *v19;
-  void *v20;
-  void *v21;
-  void *v22;
-
-  v1 = *(uint32_t *)(a1 + 160);
-  v2 = a1 + 152;
-  for ( *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204DE28); v2 != v1; v1 = sub_1904890(v1) )
-  {
-    if ( *(uint32_t *)(v1 + 20) != 0 )
-    {
-      v22 = *(void **)(v1 + 20);
-      sub_6C4E00(v22);
-      opDelete(v22);
-    }
-  }
-  g4_std::Rb_tree_string_pair_string_const_6fe71e::M_erase(
-    a1 + 148,
-    *(void **)(a1 + 156));
-  v3 = *(void **)(a1 + 32);
-  *(uint32_t *)(a1 + 160) = v2;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 164) = v2;
-  *(uint32_t *)(a1 + 168) = 0;
-  if ( v3 != nullptr )
-    opDelete(v3);
-  v4 = *(uint32_t *)(a1 + 12);
-  *(uint32_t *)(a1 + 32) = 0;
-  if ( v4 != 0 )
-    G4_VCALL<void>(v4, 4);
-  *(uint32_t *)(a1 + 12) = 0;
-  g4_std::Rb_tree_string_pair_string_const_6fe71e::M_erase(
-    a1 + 148,
-    *(void **)(a1 + 156));
-  v5 = *(void ***)(a1 + 140);
-  v6 = *(void ***)(a1 + 136);
-  if ( v5 != v6 )
-  {
-    do
-    {
-      if ( v6[7] != nullptr )
-        opDelete(v6[7]);
-      v6 += 10;
-    }
-    while ( v5 != v6 );
-    v6 = *(void ***)(a1 + 136);
-  }
-  if ( v6 != nullptr )
-    opDelete(v6);
-  if ( *(uint32_t *)(a1 + 124) != 0 )
-    opDelete(*(void **)(a1 + 124));
-  v7 = *(char **)(a1 + 116);
-  v8 = *(char **)(a1 + 112);
-  if ( v7 != v8 )
-  {
-    do
-    {
-      v17 = v8;
-      v8 += 4;
-      sub_67E990(v17, 0);
-    }
-    while ( v7 != v8 );
-    v8 = *(char **)(a1 + 112);
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  v9 = *(char **)(a1 + 104);
-  v10 = *(char **)(a1 + 100);
-  if ( v9 != v10 )
-  {
-    do
-    {
-      v18 = v10;
-      v10 += 4;
-      sub_67E990(v18, 0);
-    }
-    while ( v9 != v10 );
-    v10 = *(char **)(a1 + 100);
-  }
-  if ( v10 != nullptr )
-    opDelete(v10);
-  v11 = *(char **)(a1 + 92);
-  v12 = *(char **)(a1 + 88);
-  if ( v11 != v12 )
-  {
-    do
-    {
-      v19 = v12;
-      v12 += 4;
-      sub_67E990(v19, 0);
-    }
-    while ( v11 != v12 );
-    v12 = *(char **)(a1 + 88);
-  }
-  if ( v12 != nullptr )
-    opDelete(v12);
-  v13 = *(char **)(a1 + 80);
-  v14 = *(char **)(a1 + 76);
-  if ( v13 != v14 )
-  {
-    do
-    {
-      v20 = v14;
-      v14 += 4;
-      sub_67E990(v20, 0);
-    }
-    while ( v13 != v14 );
-    v14 = *(char **)(a1 + 76);
-  }
-  if ( v14 != nullptr )
-    opDelete(v14);
-  g4_std::Rb_tree_PhysicsBreakablePartList_9a7b38::M_erase(
-    a1 + 52,
-    *(void **)(a1 + 60));
-  v15 = *(char **)(a1 + 44);
-  v16 = *(char **)(a1 + 40);
-  if ( v15 != v16 )
-  {
-    do
-    {
-      v21 = v16;
-      v16 += 20;
-      sub_67E990(v21, 0);
-    }
-    while ( v15 != v16 );
-    v16 = *(char **)(a1 + 40);
-  }
-  if ( v16 != nullptr )
-    opDelete(v16);
+  reinterpret_cast<PhysicsWorld *>(static_cast<uintptr_t>(a1))->PhysicsWorld::~PhysicsWorld();
 }
 
 // ----------------------------------------------------------------------------
@@ -14720,7 +14575,7 @@ void sub_675360(int a1)
 // ----------------------------------------------------------------------------
 void sub_6755A0(void *a1)
 {
-  sub_675360((int)(uintptr_t)(a1));
+  reinterpret_cast<PhysicsWorld *>(a1)->PhysicsWorld::~PhysicsWorld();
   opDelete(a1);
 }
 
@@ -16753,103 +16608,10 @@ bool sub_67C0D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_67C120(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  int result;
-
   *a1 = (uint32_t)(uintptr_t)(&off_204DE28);
-  a1[4] = 0;
-  a1[1] = 0;
-  a1[16] = (uint32_t)(uintptr_t)(a1 + 14);
-  a1[17] = (uint32_t)(uintptr_t)(a1 + 14);
-  a1[2] = 0;
-  a1[5] = 1036831949;
-  a1[6] = 1063675494;
-  a1[7] = 0;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[14] = 0;
-  a1[15] = 0;
-  a1[18] = 0;
-  a1[19] = 0;
-  a1[20] = 0;
-  a1[21] = 0;
-  a1[22] = 0;
-  a1[23] = 0;
-  a1[24] = 0;
-  a1[25] = 0;
-  a1[26] = 0;
-  a1[27] = 0;
-  a1[28] = 0;
-  a1[29] = 0;
-  a1[30] = 0;
-  a1[31] = 0;
-  a1[32] = 0;
-  a1[33] = 0;
-  a1[34] = 0;
-  a1[35] = 0;
-  a1[36] = 0;
-  a1[38] = 0;
-  a1[39] = 0;
-  a1[42] = 0;
-  a1[40] = (uint32_t)(uintptr_t)(a1 + 38);
-  a1[41] = (uint32_t)(uintptr_t)(a1 + 38);
-  v1 = (uint32_t *)opNew(0x24u);
-  v1[2] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204D000);
-  v1[3] = 0;
-  v1[6] = 0;
-  v1[4] = (uint32_t)(uintptr_t)(v1 + 2);
-  v1[5] = (uint32_t)(uintptr_t)(v1 + 2);
-  v1[7] = 0;
-  v1[8] = 0;
-  sub_67B940(v1);
-  a1[9] = (uint32_t)(uintptr_t)(v1);
-  v2 = (uint32_t *)opNew(0x88u);
-  sub_65DD50(v2);
-  a1[8] = (uint32_t)(uintptr_t)(v2);
-  result = opNew(0xA0u);
-  *(uint32_t *)(result + 4) = (uint32_t)(uintptr_t)(a1);
-  *(uint32_t *)(result + 40) = 0;
-  *(uint32_t *)result = (uint32_t)(uintptr_t)(&off_204DEC8);
-  *(uint32_t *)(result + 44) = 0;
-  *(uint32_t *)(result + 48) = 0;
-  *(uint32_t *)(result + 32) = result + 32;
-  *(uint32_t *)(result + 36) = result + 32;
-  *(uint32_t *)(result + 52) = 0;
-  *(uint32_t *)(result + 56) = 0;
-  *(uint32_t *)(result + 60) = 0;
-  *(uint32_t *)(result + 108) = result + 100;
-  *(uint32_t *)(result + 112) = result + 100;
-  *(uint32_t *)(result + 8) = 0;
-  *(uint32_t *)(result + 12) = 0;
-  *(uint32_t *)(result + 16) = 0;
-  *(uint32_t *)(result + 20) = 0;
-  *(uint32_t *)(result + 24) = 0;
-  *(uint32_t *)(result + 28) = 0;
-  *(uint32_t *)(result + 72) = 0;
-  *(uint32_t *)(result + 76) = 0;
-  *(uint32_t *)(result + 80) = 0;
-  *(uint32_t *)(result + 84) = 0;
-  *(uint32_t *)(result + 88) = 0;
-  *(uint32_t *)(result + 92) = 0;
-  *(uint32_t *)(result + 100) = 0;
-  *(uint32_t *)(result + 104) = 0;
-  *(uint32_t *)(result + 116) = 0;
-  *(uint32_t *)(result + 120) = 0;
-  *(uint32_t *)(result + 124) = 0;
-  *(uint32_t *)(result + 128) = 0;
-  *(uint32_t *)(result + 136) = 0;
-  *(uint32_t *)(result + 140) = 0;
-  *(uint32_t *)(result + 152) = 0;
-  *(uint32_t *)(result + 144) = result + 136;
-  *(uint32_t *)(result + 148) = result + 136;
-  *(uint8_t *)(result + 156) = 1;
-  *(uint32_t *)(result + 68) = 0;
-  *(uint32_t *)(result + 64) = 0;
-  a1[3] = result;
-  return result;
+  PhysicsWorld *w = reinterpret_cast<PhysicsWorld *>(a1);
+  PhysicsWorld::ConstructBase(w);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(w->m_streamer)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -18259,7 +18021,7 @@ uint32_t * sub_67D720(uint32_t *a1)
 // ----------------------------------------------------------------------------
 long double sub_67D740(int a1)
 {
-  return *(float *)(a1 + 20);
+  return reinterpret_cast<const PhysicsWorld *>(static_cast<uintptr_t>(a1))->PhysicsWorld::GetRestitution();
 }
 
 // ----------------------------------------------------------------------------
@@ -18268,7 +18030,7 @@ long double sub_67D740(int a1)
 // ----------------------------------------------------------------------------
 int sub_67D750(int a1, uint32_t *a2)
 {
-  *(uint32_t *)(a1 + 20) = *a2;
+  reinterpret_cast<PhysicsWorld *>(static_cast<uintptr_t>(a1))->PhysicsWorld::SetRestitution(*reinterpret_cast<const float *>(a2));
   return a1;
 }
 
@@ -18278,7 +18040,7 @@ int sub_67D750(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 long double sub_67D760(int a1)
 {
-  return *(float *)(a1 + 24);
+  return reinterpret_cast<const PhysicsWorld *>(static_cast<uintptr_t>(a1))->PhysicsWorld::GetCollisionRestitution();
 }
 
 // ----------------------------------------------------------------------------
@@ -18287,7 +18049,7 @@ long double sub_67D760(int a1)
 // ----------------------------------------------------------------------------
 int sub_67D770(int a1, uint32_t *a2)
 {
-  *(uint32_t *)(a1 + 24) = *a2;
+  reinterpret_cast<PhysicsWorld *>(static_cast<uintptr_t>(a1))->PhysicsWorld::SetCollisionRestitution(*reinterpret_cast<const float *>(a2));
   return a1;
 }
 

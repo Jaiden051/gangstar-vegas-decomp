@@ -2583,54 +2583,8 @@ int * sub_5AB130(int *a1, int a2, int *a3, int *a4)
 // ----------------------------------------------------------------------------
 int sub_5AB200()
 {
-  uint32_t *v0;
-  int result;
-
-  byte_20D4A64 = 0;
-  dword_20D4A60 = (int)(uintptr_t)(&off_2049AC0);
-  dword_20D4A68 = 0;
-  dword_20D4A6C = 0;
-  dword_20D4A70 = 0;
-  dword_20D4A74 = 0;
-  dword_20D4A78 = 0;
-  dword_20D4A7C = 0;
-  dword_20D4A84 = 0;
-  dword_20D4A88 = 0;
-  dword_20D4A8C = 0;
-  byte_20D4A98 = 0;
-  byte_20D4A99 = 0;
-  dword_20D4A9C = 0;
-  dword_20D4AA0 = 0;
-  dword_20D4AA4 = 0;
-  v0 = (uint32_t *)sub_4EBC30(0x64u, 1);
-  *v0 = 4;
-  v0[2] = -1;
-  v0[1] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v0[3] = 0;
-  v0[4] = 0;
-  v0[5] = 0;
-  v0[6] = 0;
-  v0[7] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v0[8] = -1;
-  v0[9] = 0;
-  v0[10] = 0;
-  v0[11] = 0;
-  v0[12] = 0;
-  v0[13] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v0[14] = -1;
-  v0[15] = 0;
-  v0[16] = 0;
-  v0[17] = 0;
-  v0[18] = 0;
-  v0[19] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v0[20] = -1;
-  v0[21] = 0;
-  v0[22] = 0;
-  v0[23] = 0;
-  v0[24] = 0;
-  result = (int)(uintptr_t)(v0 + 1);
-  dword_20D4A80 = result;
-  return result;
+  GameObjectManager *inst = new (&dword_20D4A60) GameObjectManager();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(inst->m_lists)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -3103,30 +3057,7 @@ LABEL_41:
 // ============================================================================
 int (**sub_5ABAF0(int a1))(int)
 {
-  int v1;
-  int v2;
-  int v4;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049AC0);
-  if ( *(uint32_t *)(a1 + 60) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 60));
-  v1 = *(uint32_t *)(a1 + 40);
-  v2 = *(uint32_t *)(a1 + 36);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 8;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *(uint32_t *)(a1 + 36);
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<GameObjectManager *>(static_cast<uintptr_t>(a1))->GameObjectManager::~GameObjectManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -3767,30 +3698,7 @@ int sub_5AD160(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_5AD240(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  void *v3;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2049AC0);
-  if ( a1[15] != 0 )
-    sub_4EB870(a1[15]);
-  v1 = a1[10];
-  v2 = a1[9];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = (void *)v2;
-      v2 += 8;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = a1[9];
-  }
-  if ( v2 != 0 )
-    sub_4EB870(v2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<GameObjectManager *>(a1)->GameObjectManager::~GameObjectManager();
   opDelete(a1);
 }
 
@@ -8054,54 +7962,8 @@ void nullsub_38()
 // ----------------------------------------------------------------------------
 uint32_t * sub_5B3AF0(int a1)
 {
-  uint32_t *v1;
-  uint32_t *result;
-
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049AC0);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 57) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  v1 = (uint32_t *)sub_4EBC30(0x64u, 1);
-  *v1 = 4;
-  v1[2] = -1;
-  v1[1] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v1[3] = 0;
-  v1[4] = 0;
-  v1[5] = 0;
-  v1[6] = 0;
-  v1[7] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v1[8] = -1;
-  v1[9] = 0;
-  v1[10] = 0;
-  v1[11] = 0;
-  v1[12] = 0;
-  v1[13] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v1[14] = -1;
-  v1[15] = 0;
-  v1[16] = 0;
-  v1[17] = 0;
-  v1[18] = 0;
-  v1[19] = (uint32_t)(uintptr_t)(&off_2049A88);
-  v1[20] = -1;
-  v1[21] = 0;
-  v1[22] = 0;
-  v1[23] = 0;
-  v1[24] = 0;
-  result = v1 + 1;
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(result);
-  return result;
+  GameObjectManager *inst = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GameObjectManager();
+  return reinterpret_cast<uint32_t *>(inst->m_lists);
 }
 
 // ----------------------------------------------------------------------------
@@ -38368,13 +38230,7 @@ void g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(int a1, uint32_t *
 // ----------------------------------------------------------------------------
 void sub_5F6940(int a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204A6A0);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    a1 + 28,
-    *(uint32_t **)(a1 + 36));
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    a1 + 4,
-    *(uint32_t **)(a1 + 12));
+  reinterpret_cast<ValueMap *>(static_cast<uintptr_t>(a1))->ValueMap::~ValueMap();
 }
 
 // ----------------------------------------------------------------------------
@@ -38383,13 +38239,7 @@ void sub_5F6940(int a1)
 // ----------------------------------------------------------------------------
 void sub_5F69A0(uint32_t **a1)
 {
-  *a1 = &off_204A6A0;
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    (int)(uintptr_t)(a1 + 7),
-    a1[9]);
-  g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-    (int)(uintptr_t)(a1 + 1),
-    a1[3]);
+  reinterpret_cast<ValueMap *>(a1)->ValueMap::~ValueMap();
   opDelete(a1);
 }
 

@@ -1,29 +1,7 @@
 #pragma once
 // Wave 24A evicted Game Core Manager decls (non-PCH).
-// Temporary 256-byte ValueMap placeholder matches pre-eviction layout until Wave 24A lands real 52-B ValueMap.
-struct ValueMap { uint8_t opaque[256]; };
-namespace AbilityManager {
-  struct Ability;
-  struct AbilityDefinition;
-} // namespace AbilityManager
-namespace DistrictManager {
-  struct Property;
-} // namespace DistrictManager
-namespace GameObjectManager {
-  struct Alias;
-} // namespace GameObjectManager
-namespace InboxManager {
-  struct FriendTimeEvent;
-} // namespace InboxManager
-namespace MenuModelHandler {
-  struct MenuModel;
-} // namespace MenuModelHandler
-namespace PhysicsWorld {
-  struct CollideOutput;
-} // namespace PhysicsWorld
-namespace StringManager {
-  struct Self { uint8_t opaque[256]; };
-} // namespace StringManager
+#include "Game/CoreStates/Wave24GameManagers.h"
+
 namespace g4_std {
   namespace map_gameswf_String_MenuModel_05b907 {
     struct Self { uint8_t opaque[256]; };
@@ -54,12 +32,6 @@ namespace g4_std {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_GameObjectManager_Alias_00b215
 } // namespace g4_std
-namespace StringManager {
-  int GetCount(int a1);
-  const char * GetString(int a1, int a2);
-  int GetStringId(int a1, int a2);
-  const char * GetSectionString(int a1, int a2, int a3);
-} // namespace StringManager
 namespace g4_std {
   namespace map_gameswf_String_MenuModel_05b907 {
     std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> * find(std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> *self, const String *a2, char *a3);

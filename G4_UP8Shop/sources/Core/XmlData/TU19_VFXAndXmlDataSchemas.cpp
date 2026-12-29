@@ -1,4 +1,5 @@
 #include "GrapherLegacyDecls.h"
+#include "Game/CoreStates/Wave24GameManagers.h"
 #include "TU19_VFXAndXmlDataSchemas.h"
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
@@ -30259,186 +30260,8 @@ void sub_ADAB10(char *a1)
 // ----------------------------------------------------------------------------
 int sub_ADABF0(int a1)
 {
-  unsigned int v1;
-  unsigned int v2;
-  int v3;
-  int v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  unsigned int v10;
-  int v11;
-  int *v12;
-  int v13;
-  int v14;
-  uint32_t *v15;
-  int v16;
-  size_t v17;
-  int v18;
-  int result;
-  int v20;
-  int v21;
-  size_t v22;
-  size_t v23;
-  int v24;
-  int v25;
-  int v26;
-  uint32_t *v27;
-  unsigned int v28;
-  int *v29;
-  unsigned int v30;
-  uint32_t *v31;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A010);
-  v1 = dword_20D9B00;
-  if ( dword_20D9B00 != 0 )
-  {
-    v2 = 0;
-    v30 = 0;
-    do
-    {
-      while ( 1 )
-      {
-        if ( v2 == *(uint32_t *)(a1 + 28) )
-        {
-          v3 = *(uint32_t *)(a1 + 16);
-          v4 = *(uint32_t *)(a1 + 20);
-          v5 = -858993459 * ((v4 - v3) >> 2);
-          if ( v5 != 0 )
-            break;
-        }
-        v2 = ++v30;
-        if ( v30 >= v1 )
-          goto LABEL_23;
-      }
-      v6 = *(uint32_t *)(a1 + 16);
-      v25 = 0;
-      v28 = 0;
-      while ( 1 )
-      {
-        if ( v5 > v28 && *(uint8_t *)(v3 + v25) != 0 )
-        {
-          v7 = v6 + v25;
-          v8 = *(uint32_t *)(v7 + 12);
-          v9 = *(uint32_t *)(v7 + 8);
-          if ( (unsigned int)(v8 - v9) >> 3 != 0 )
-          {
-            v10 = 0;
-            do
-            {
-              v11 = v9 + 8 * v10;
-              v12 = *(int **)(v11 + 4);
-              if ( *(v12 - 3) != 0 )
-              {
-                if ( *(v12 - 1) > 0 )
-                {
-                  v13 = opNew(0xDu);
-                  *(uint32_t *)(v13 + 4) = 0;
-                  *(uint32_t *)(v13 + 8) = 0;
-                  v14 = *(uint32_t *)(v11 + 4);
-                  if ( (void *)(v14 - 12) != (void *)g4_empty_rep_ci
-                    && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
-                  {
-                    v24 = v13;
-                    opDelete((void *)(v14 - 12));
-                    v13 = v24;
-                  }
-                  v12 = (int *)(v13 + 12);
-                  *(uint32_t *)(v11 + 4) = (uint32_t)(uintptr_t)(v12);
-                }
-                if ( v12 - 3 != (int *)(void *)g4_empty_rep_ci )
-                {
-                  *(v12 - 1) = 0;
-                  *(v12 - 3) = 0;
-                  *(uint8_t *)v12 = 0;
-                }
-                v7 = *(uint32_t *)(a1 + 16) + v25;
-                v9 = *(uint32_t *)(v7 + 8);
-                v8 = *(uint32_t *)(v7 + 12);
-              }
-              ++v10;
-            }
-            while ( v10 < (v8 - v9) >> 3 );
-          }
-          *(uint8_t *)v7 = 0;
-          v6 = *(uint32_t *)(a1 + 16);
-          v4 = *(uint32_t *)(a1 + 20);
-        }
-        ++v28;
-        v25 += 20;
-        v5 = -858993459 * ((v4 - v6) >> 2);
-        if ( v28 >= v5 )
-          break;
-        v3 = v6;
-      }
-      v2 = ++v30;
-      v1 = dword_20D9B00;
-    }
-    while ( v30 < dword_20D9B00 );
-  }
-LABEL_23:
-  g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase(
-    a1 + 40,
-    *(void **)(a1 + 48));
-  g4_std::string::Destroy(a1 + 36);
-  v15 = *(uint32_t **)(a1 + 16);
-  v31 = *(uint32_t **)(a1 + 20);
-  v27 = v15;
-  if ( v31 != v15 )
-  {
-    v29 = (int *)(v15 + 3);
-    do
-    {
-      v16 = *(v29 - 1);
-      v26 = *v29;
-      if ( *v29 != v16 )
-      {
-        v17 = *(v29 - 1);
-        do
-        {
-          v18 = *(uint32_t *)(v17 + 4);
-          if ( (void *)(v18 - 12) != (void *)g4_empty_rep_ci
-            && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            opDelete((void *)(v18 - 12));
-          }
-          v22 = v17;
-          v17 += 8;
-          g4_std::string::Destroy(v22);
-        }
-        while ( v26 != v17 );
-        v16 = v27[2];
-      }
-      if ( v16 != 0 )
-        sub_4EB870(v16);
-      g4_std::string::Destroy(v27 + 1);
-      v27 += 5;
-      v29 += 5;
-    }
-    while ( v31 != v27 );
-    v27 = *(uint32_t **)(a1 + 16);
-  }
-  result = (int)(uintptr_t)(v27);
-  if ( v27 != nullptr )
-    result = sub_4EB870((int)(uintptr_t)(v27));
-  v20 = *(uint32_t *)(a1 + 8);
-  v21 = *(uint32_t *)(a1 + 4);
-  if ( v20 != v21 )
-  {
-    do
-    {
-      v23 = v21;
-      v21 += 4;
-      g4_std::string::Destroy(v23);
-    }
-    while ( v20 != v21 );
-    v21 = *(uint32_t *)(a1 + 4);
-  }
-  if ( v21 != 0 )
-    return sub_4EB870(v21);
-  return result;
+  reinterpret_cast<StringManager *>(static_cast<uintptr_t>(a1))->StringManager::~StringManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -30447,7 +30270,7 @@ LABEL_23:
 // ----------------------------------------------------------------------------
 void sub_ADAF00(void *a1)
 {
-  sub_ADABF0((int)(uintptr_t)(a1));
+  reinterpret_cast<StringManager *>(a1)->StringManager::~StringManager();
   opDelete(a1);
 }
 
@@ -31412,22 +31235,8 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int sub_AF1C80(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A010);
-  a1[1] = 0;
-  a1[9] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = -1;
-  *((uint8_t *)a1 + 32) = 1;
-  a1[11] = 0;
-  a1[12] = 0;
-  a1[15] = 0;
-  a1[13] = (uint32_t)(uintptr_t)(a1 + 11);
-  a1[14] = (uint32_t)(uintptr_t)(a1 + 11);
-  return xmldata::DataManager::Unload(a1);
+  new (a1) StringManager();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
