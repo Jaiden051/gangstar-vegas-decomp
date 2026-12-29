@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CheatSystem.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU20_GLAdsPugixmlAndActorRegistry.h"
@@ -1336,10 +1337,7 @@ int sub_B66B40(int a1)
 // ----------------------------------------------------------------------------
 void sub_B66B50(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206AD68);
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<DebugSwitchesTweakers *>(a1)->DebugSwitchesTweakers::~DebugSwitchesTweakers();
 }
 
 // ----------------------------------------------------------------------------
@@ -1357,32 +1355,7 @@ int sub_B66B90(int a1)
 // ----------------------------------------------------------------------------
 void sub_B66BA0(glf::debugger::Tweakable::Self *a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-  glf::debugger::Tweakable::Self *v2;
-  int v3;
-  glf::debugger::Tweakable::Self *v4;
-
-  v1 = *((glf::debugger::Tweakable::Self **)a1 + 29);
-  v2 = *((glf::debugger::Tweakable::Self **)a1 + 28);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206AE28);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_206AE48);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)v2;
-      v4 = v2;
-      v2 = (glf::debugger::Tweakable::Self *)((char *)v2 + 12);
-      (*(void (**)(glf::debugger::Tweakable::Self *))(v3 + 8))(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *((glf::debugger::Tweakable::Self **)a1 + 28);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<LocationTweakers *>(a1)->LocationTweakers::~LocationTweakers();
 }
 
 // ----------------------------------------------------------------------------
@@ -1400,47 +1373,7 @@ int sub_B66C10(int a1)
 // ----------------------------------------------------------------------------
 void sub_B66C20(glf::debugger::Tweakable::Self *a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-  glf::debugger::Tweakable::Self *v2;
-  int v3;
-  glf::debugger::Tweakable::Self *v4;
-
-  v1 = *((glf::debugger::Tweakable::Self **)a1 + 79);
-  v2 = *((glf::debugger::Tweakable::Self **)a1 + 78);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206ADC8);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_206ADE8);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)v2;
-      v4 = v2;
-      v2 = (glf::debugger::Tweakable::Self *)((char *)v2 + 12);
-      (*(void (**)(glf::debugger::Tweakable::Self *))(v3 + 8))(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *((glf::debugger::Tweakable::Self **)a1 + 78);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy((char *)a1 + 296);
-  g4_std::string::Destroy((char *)a1 + 280);
-  g4_std::string::Destroy((char *)a1 + 264);
-  g4_std::string::Destroy((char *)a1 + 256);
-  g4_std::string::Destroy((char *)a1 + 252);
-  g4_std::string::Destroy((char *)a1 + 236);
-  g4_std::string::Destroy((char *)a1 + 228);
-  g4_std::string::Destroy((char *)a1 + 224);
-  g4_std::string::Destroy((char *)a1 + 208);
-  g4_std::string::Destroy((char *)a1 + 200);
-  g4_std::string::Destroy((char *)a1 + 196);
-  sub_AA6B40((int)(uintptr_t)(a1) + 164);
-  g4_std::string::Destroy((char *)a1 + 156);
-  sub_AA6B40((int)(uintptr_t)(a1) + 120);
-  g4_std::string::Destroy((char *)a1 + 112);
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<GrapherTweakers *>(a1)->GrapherTweakers::~GrapherTweakers();
 }
 
 // ----------------------------------------------------------------------------
@@ -2660,10 +2593,7 @@ int sub_B688D0(int a1)
 // ----------------------------------------------------------------------------
 void sub_B688E0(glf::debugger::Tweakable::Self *a1)
 {
-  *((uint8_t *)a1 + 108) = 1;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206AD68);
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<DebugSwitchesTweakers *>(a1)->DebugSwitchesTweakers::~DebugSwitchesTweakers();
   opDelete(a1);
 }
 
@@ -5662,32 +5592,7 @@ int sub_B6D6E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_B6D6F0(glf::debugger::Tweakable::Self *a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-  glf::debugger::Tweakable::Self *v2;
-  int v3;
-  glf::debugger::Tweakable::Self *v4;
-
-  v1 = *((glf::debugger::Tweakable::Self **)a1 + 29);
-  v2 = *((glf::debugger::Tweakable::Self **)a1 + 28);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206AE28);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_206AE48);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)v2;
-      v4 = v2;
-      v2 = (glf::debugger::Tweakable::Self *)((char *)v2 + 12);
-      (*(void (**)(glf::debugger::Tweakable::Self *))(v3 + 8))(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *((glf::debugger::Tweakable::Self **)a1 + 28);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<LocationTweakers *>(a1)->LocationTweakers::~LocationTweakers();
   opDelete(a1);
 }
 
@@ -10787,47 +10692,7 @@ int sub_B76F10(int a1)
 // ----------------------------------------------------------------------------
 void sub_B76F20(glf::debugger::Tweakable::Self *a1)
 {
-  glf::debugger::Tweakable::Self *v1;
-  glf::debugger::Tweakable::Self *v2;
-  int v3;
-  glf::debugger::Tweakable::Self *v4;
-
-  v1 = *((glf::debugger::Tweakable::Self **)a1 + 79);
-  v2 = *((glf::debugger::Tweakable::Self **)a1 + 78);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206ADC8);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_206ADE8);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)v2;
-      v4 = v2;
-      v2 = (glf::debugger::Tweakable::Self *)((char *)v2 + 12);
-      (*(void (**)(glf::debugger::Tweakable::Self *))(v3 + 8))(v4);
-    }
-    while ( v1 != v2 );
-    v2 = *((glf::debugger::Tweakable::Self **)a1 + 78);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy((char *)a1 + 296);
-  g4_std::string::Destroy((char *)a1 + 280);
-  g4_std::string::Destroy((char *)a1 + 264);
-  g4_std::string::Destroy((char *)a1 + 256);
-  g4_std::string::Destroy((char *)a1 + 252);
-  g4_std::string::Destroy((char *)a1 + 236);
-  g4_std::string::Destroy((char *)a1 + 228);
-  g4_std::string::Destroy((char *)a1 + 224);
-  g4_std::string::Destroy((char *)a1 + 208);
-  g4_std::string::Destroy((char *)a1 + 200);
-  g4_std::string::Destroy((char *)a1 + 196);
-  sub_AA6B40((int)(uintptr_t)(a1) + 164);
-  g4_std::string::Destroy((char *)a1 + 156);
-  sub_AA6B40((int)(uintptr_t)(a1) + 120);
-  g4_std::string::Destroy((char *)a1 + 112);
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<GrapherTweakers *>(a1)->GrapherTweakers::~GrapherTweakers();
   opDelete(a1);
 }
 
@@ -33255,10 +33120,7 @@ void sub_BA4930()
 // ============================================================================
 int (**sub_BA4940(glf::debugger::Tweakable::Self *a1))(int)
 {
-  sub_AA67A0(a1, "DebugSwitches");
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206AD68);
-  *((uint8_t *)a1 + 108) = 0;
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_206AD88);
+  new (a1) DebugSwitchesTweakers();
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_206AD88));
 }
 // ----------------------------------------------------------------------------
@@ -47442,8 +47304,8 @@ void sub_BCFC00(glf::TaskThreadImpl::Self *a1)
 // ----------------------------------------------------------------------------
 int sub_BCFC40(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A048);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<GrapherTweakers::GrapherExecScript *>(a1)->GrapherTweakers::GrapherExecScript::~GrapherExecScript();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -47452,8 +47314,8 @@ int sub_BCFC40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_BCFC70(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206A048);
-  return ((g4_std::string::Destroy(a1 + 1)), (int)0);
+  reinterpret_cast<LocationTweakers::LocationTweakersExec *>(a1)->LocationTweakers::LocationTweakersExec::~LocationTweakersExec();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -47462,8 +47324,7 @@ int sub_BCFC70(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_BCFCA0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A048);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<GrapherTweakers::GrapherExecScript *>(a1)->GrapherTweakers::GrapherExecScript::~GrapherExecScript();
   opDelete(a1);
 }
 
@@ -47473,8 +47334,7 @@ void sub_BCFCA0(char *a1)
 // ----------------------------------------------------------------------------
 void sub_BCFCF0(char *a1)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A048);
-  g4_std::string::Destroy(a1 + 4);
+  reinterpret_cast<LocationTweakers::LocationTweakersExec *>(a1)->LocationTweakers::LocationTweakersExec::~LocationTweakersExec();
   opDelete(a1);
 }
 

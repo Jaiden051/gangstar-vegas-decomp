@@ -1,5 +1,6 @@
 #include "Core/XmlData/DataManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Online/SmallSingletons.h"
 #include <cstdarg>
 #include <cstdio>
@@ -1022,35 +1023,7 @@ int sub_AA5CA0(int a1, void *a2)
 // ============================================================================
 int (**sub_AA5F80(glf::debugger::Tweakable::Self *a1))(int)
 {
-  glf::debugger::Tweakable::Construct(a1);
-  *((uint8_t *)a1 + 85) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20693E8);
-  *((uint32_t *)a1 + 23) = 0;
-  *((uint32_t *)a1 + 24) = 0;
-  *((uint32_t *)a1 + 25) = 0;
-  *((uint32_t *)a1 + 22) = (uint32_t)(uintptr_t)(&off_2069408);
-  g4_std_compat::string_assign((int)(uintptr_t)(a1) + 64, "TemplateTweaker", 0xFu);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2069328);
-  *((uint8_t *)a1 + 108) = 0;
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_2069348);
-  *((uint32_t *)a1 + 28) = 0;
-  *((uint32_t *)a1 + 29) = 0;
-  *((uint32_t *)a1 + 30) = 0;
-  *((uint32_t *)a1 + 31) = 0;
-  *((uint32_t *)a1 + 32) = 0;
-  *((uint32_t *)a1 + 33) = 0;
-  *((uint32_t *)a1 + 34) = 0;
-  *((uint32_t *)a1 + 35) = 0;
-  *((uint32_t *)a1 + 36) = 0;
-  *((uint32_t *)a1 + 37) = 0;
-  *((uint32_t *)a1 + 38) = 0;
-  *((uint32_t *)a1 + 39) = 0;
-  *((uint32_t *)a1 + 40) = 0;
-  *((uint8_t *)a1 + 164) = 1;
-  *((uint8_t *)a1 + 165) = 1;
-  *((uint8_t *)a1 + 166) = 0;
-  *((uint8_t *)a1 + 167) = 0;
-  *((uint8_t *)a1 + 168) = 0;
+  new (a1) TemplateTweakers();
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2069348));
 }
 // ----------------------------------------------------------------------------
@@ -1549,14 +1522,7 @@ void sub_AA6AC0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_AA6B00(uint32_t *a1)
 {
-  *a1 = 0;
-  a1[1] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[2] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[3] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[4] = (uint32_t)(uintptr_t)(&unk_213B814);
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
+  new (a1) FileListingTweaker();
   return a1;
 }
 
@@ -1566,31 +1532,8 @@ uint32_t * sub_AA6B00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AA6B40(int a1)
 {
-  int *v1;
-  int *v2;
-  int v3;
-  int *v5;
-
-  v1 = *(int **)(a1 + 24);
-  v2 = *(int **)(a1 + 20);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *v2;
-      v5 = v2;
-      v2 += 6;
-      (*(void (**)(int *))(v3 + 8))(v5);
-    }
-    while ( v1 != v2 );
-    v2 = *(int **)(a1 + 20);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 16);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 8);
-  return ((g4_std::string::Destroy(a1 + 4)), (int)0);
+  reinterpret_cast<FileListingTweaker *>(static_cast<uintptr_t>(a1))->~FileListingTweaker();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
+#include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Online/DialogAndGPSManagers.h"
 #include "Game/Online/FactionManager.h"
 #include "Game/Online/GameplaySingletonManagers.h"
@@ -56502,7 +56503,7 @@ uint32_t * sub_7E4490(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_7E44B0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValueBase *>(a1)->TweakerValueBase::~TweakerValueBase();
   return a1;
 }
 
@@ -57603,7 +57604,7 @@ void sub_7E50A0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_7E50D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValueBase *>(a1)->TweakerValueBase::~TweakerValueBase();
   opDelete(a1);
 }
 
@@ -61684,7 +61685,8 @@ void sub_7E9BB0(int a1)
 // ----------------------------------------------------------------------------
 void sub_7E9C50(char *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7e9c50)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<TweakerButton *>(a1)->TweakerButton::~TweakerButton();
+  opDelete(a1);
 }
 
 
@@ -61696,70 +61698,7 @@ void sub_7E9C50(char *a1)
 // ============================================================================
 int (**sub_7E9D60(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v5)) > _g4_s1 ? (0u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v8)) > _g4_s4 ? (32u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A668);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    opDelete(*(void **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  sub_7AA4E0(v8, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v8);
-  v1 = (char *)v8[0];
-  v6 = (char *)v8[1];
-  if ( v8[1] != v8[0] )
-  {
-    do
-    {
-      v4 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v1 );
-    v1 = (char *)v8[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *(char **)(a1 + 20);
-  v7 = *(char **)(a1 + 24);
-  if ( v7 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v5);
-    }
-    while ( v7 != v2 );
-    v2 = *(char **)(a1 + 20);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValue<float> *>(static_cast<uintptr_t>(a1))->TweakerValue<float>::~TweakerValue();
   return (int (**)(int))(uintptr_t)(&off_205A568);
 }
 
@@ -61771,70 +61710,7 @@ int (**sub_7E9D60(int a1))(int)
 // ============================================================================
 int (**sub_7E9E60(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v5)) > _g4_s1 ? (0u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v8)) > _g4_s4 ? (32u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A5A8);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    opDelete(*(void **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  sub_7AA4E0(v8, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v8);
-  v1 = (char *)v8[0];
-  v6 = (char *)v8[1];
-  if ( v8[1] != v8[0] )
-  {
-    do
-    {
-      v4 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v1 );
-    v1 = (char *)v8[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *(char **)(a1 + 20);
-  v7 = *(char **)(a1 + 24);
-  if ( v7 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v5);
-    }
-    while ( v7 != v2 );
-    v2 = *(char **)(a1 + 20);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValue<bool> *>(static_cast<uintptr_t>(a1))->TweakerValue<bool>::~TweakerValue();
   return (int (**)(int))(uintptr_t)(&off_205A568);
 }
 // ----------------------------------------------------------------------------
@@ -61843,7 +61719,8 @@ int (**sub_7E9E60(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7E9F60(char *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7e9f60)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<TweakerValue<bool> *>(a1)->TweakerValue<bool>::~TweakerValue();
+  opDelete(a1);
 }
 
 
@@ -61855,70 +61732,7 @@ void sub_7E9F60(char *a1)
 // ============================================================================
 int (**sub_7EA070(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v5)) > _g4_s1 ? (0u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v8)) > _g4_s4 ? (32u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A608);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    opDelete(*(void **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  sub_7AA4E0(v8, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 28));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v8);
-  v1 = (char *)v8[0];
-  v6 = (char *)v8[1];
-  if ( v8[1] != v8[0] )
-  {
-    do
-    {
-      v4 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v1 );
-    v1 = (char *)v8[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *(char **)(a1 + 28);
-  v7 = *(char **)(a1 + 32);
-  if ( v7 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v5);
-    }
-    while ( v7 != v2 );
-    v2 = *(char **)(a1 + 28);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValue<G4TweakerVec3> *>(static_cast<uintptr_t>(a1))->TweakerValue<G4TweakerVec3>::~TweakerValue();
   return (int (**)(int))(uintptr_t)(&off_205A568);
 }
 // ----------------------------------------------------------------------------
@@ -61927,70 +61741,7 @@ int (**sub_7EA070(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7EA170(char *a1)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v3;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef uint32_t _g4_t_v7[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v4)) > _g4_s1 ? (0u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v6)) > _g4_s3 ? (28u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v7)) > _g4_s4 ? (32u + sizeof(_g4_t_v7)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A608);
-  if ( *((uint32_t *)a1 + 2) != 0 )
-  {
-    opDelete(*((void **)a1 + 2));
-    *((uint32_t *)a1 + 2) = 0;
-  }
-  sub_7AA4E0(v7, *(uint32_t *)(*((uint32_t *)a1 + 1) + 60));
-  sub_7E5D80(*((uint32_t *)a1 + 1), (void ***)a1 + 7);
-  sub_7E9730(*((uint32_t *)a1 + 1), *((char **)a1 + 3));
-  sub_7E5D80(*((uint32_t *)a1 + 1), (void ***)v7);
-  v1 = (char *)v7[0];
-  v5 = (char *)v7[1];
-  if ( v7[1] != v7[0] )
-  {
-    do
-    {
-      v3 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v5 != v1 );
-    v1 = (char *)v7[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *((char **)a1 + 7);
-  v6 = *((char **)a1 + 8);
-  if ( v6 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v2 );
-    v2 = *((char **)a1 + 7);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValue<G4TweakerVec3> *>(a1)->TweakerValue<G4TweakerVec3>::~TweakerValue();
   opDelete(a1);
 }
 
@@ -62000,7 +61751,8 @@ void sub_7EA170(char *a1)
 // ----------------------------------------------------------------------------
 void sub_7EA280(char *a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7ea280)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<TweakerValue<float> *>(a1)->TweakerValue<float>::~TweakerValue();
+  opDelete(a1);
 }
 
 
@@ -62012,70 +61764,7 @@ void sub_7EA280(char *a1)
 // ============================================================================
 int (**sub_7EA390(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v5)) > _g4_s1 ? (0u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v8)) > _g4_s4 ? (32u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A6C8);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    opDelete(*(void **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  sub_7AA4E0(v8, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v8);
-  v1 = (char *)v8[0];
-  v6 = (char *)v8[1];
-  if ( v8[1] != v8[0] )
-  {
-    do
-    {
-      v4 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v1 );
-    v1 = (char *)v8[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *(char **)(a1 + 20);
-  v7 = *(char **)(a1 + 24);
-  if ( v7 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v5);
-    }
-    while ( v7 != v2 );
-    v2 = *(char **)(a1 + 20);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValue<int32_t> *>(static_cast<uintptr_t>(a1))->TweakerValue<int32_t>::~TweakerValue();
   return (int (**)(int))(uintptr_t)(&off_205A568);
 }
 
@@ -62087,70 +61776,7 @@ int (**sub_7EA390(int a1))(int)
 // ============================================================================
 int (**sub_7EA490(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v5)) > _g4_s1 ? (0u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v8)) > _g4_s4 ? (32u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A6C8);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    opDelete(*(void **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  sub_7AA4E0(v8, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v8);
-  v1 = (char *)v8[0];
-  v6 = (char *)v8[1];
-  if ( v8[1] != v8[0] )
-  {
-    do
-    {
-      v4 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v1 );
-    v1 = (char *)v8[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *(char **)(a1 + 20);
-  v7 = *(char **)(a1 + 24);
-  if ( v7 != v2 )
-  {
-    do
-    {
-      v5 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v5);
-    }
-    while ( v7 != v2 );
-    v2 = *(char **)(a1 + 20);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerButton *>(static_cast<uintptr_t>(a1))->TweakerButton::~TweakerButton();
   return (int (**)(int))(uintptr_t)(&off_205A568);
 }
 // ----------------------------------------------------------------------------
@@ -62159,70 +61785,7 @@ int (**sub_7EA490(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_7EA590(char *a1)
 {
-  char *v1;
-  char *v2;
-  typedef char *_g4_t_v3;
-  typedef char *_g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef uint32_t _g4_t_v7[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v4)) > _g4_s1 ? (0u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v6)) > _g4_s3 ? (28u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v7)) > _g4_s4 ? (32u + sizeof(_g4_t_v7)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A6C8);
-  if ( *((uint32_t *)a1 + 2) != 0 )
-  {
-    opDelete(*((void **)a1 + 2));
-    *((uint32_t *)a1 + 2) = 0;
-  }
-  sub_7AA4E0(v7, *(uint32_t *)(*((uint32_t *)a1 + 1) + 60));
-  sub_7E5D80(*((uint32_t *)a1 + 1), (void ***)a1 + 5);
-  sub_7E9730(*((uint32_t *)a1 + 1), *((char **)a1 + 3));
-  sub_7E5D80(*((uint32_t *)a1 + 1), (void ***)v7);
-  v1 = (char *)v7[0];
-  v5 = (char *)v7[1];
-  if ( v7[1] != v7[0] )
-  {
-    do
-    {
-      v3 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v5 != v1 );
-    v1 = (char *)v7[0];
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  v2 = *((char **)a1 + 5);
-  v6 = *((char **)a1 + 6);
-  if ( v6 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v4);
-    }
-    while ( v6 != v2 );
-    v2 = *((char **)a1 + 5);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerValue<int32_t> *>(a1)->TweakerValue<int32_t>::~TweakerValue();
   opDelete(a1);
 }
 

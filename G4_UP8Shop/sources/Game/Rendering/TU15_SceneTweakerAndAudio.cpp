@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU15_SceneTweakerAndAudio.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
+#include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/Vehicle.h"
@@ -1100,21 +1101,7 @@ int sub_85C0E0(int a1)
 // ----------------------------------------------------------------------------
 void sub_85C0F0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205F108);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_205F128);
-  if ( *((uint32_t *)a1 + 41) != 0 )
-    opDelete(*((void **)a1 + 41));
-  if ( *((uint32_t *)a1 + 38) != 0 )
-    opDelete(*((void **)a1 + 38));
-  if ( *((uint32_t *)a1 + 35) != 0 )
-    opDelete(*((void **)a1 + 35));
-  if ( *((uint32_t *)a1 + 32) != 0 )
-    opDelete(*((void **)a1 + 32));
-  if ( *((uint32_t *)a1 + 29) != 0 )
-    opDelete(*((void **)a1 + 29));
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<CCustomSceneManagerTweaker *>(a1)->CCustomSceneManagerTweaker::~CCustomSceneManagerTweaker();
 }
 
 // ----------------------------------------------------------------------------
@@ -5334,21 +5321,7 @@ int sub_8611C0(int a1)
 // ----------------------------------------------------------------------------
 void sub_8611D0(glf::debugger::Tweakable::Self *a1)
 {
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205F108);
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_205F128);
-  if ( *((uint32_t *)a1 + 41) != 0 )
-    opDelete(*((void **)a1 + 41));
-  if ( *((uint32_t *)a1 + 38) != 0 )
-    opDelete(*((void **)a1 + 38));
-  if ( *((uint32_t *)a1 + 35) != 0 )
-    opDelete(*((void **)a1 + 35));
-  if ( *((uint32_t *)a1 + 32) != 0 )
-    opDelete(*((void **)a1 + 32));
-  if ( *((uint32_t *)a1 + 29) != 0 )
-    opDelete(*((void **)a1 + 29));
-  *((uint8_t *)a1 + 108) = 1;
-  *((uint32_t *)a1 + 26) = (uint32_t)(uintptr_t)(&off_2048CA0);
-  sub_A98FB0(a1);
+  reinterpret_cast<CCustomSceneManagerTweaker *>(a1)->CCustomSceneManagerTweaker::~CCustomSceneManagerTweaker();
   opDelete(a1);
 }
 
@@ -13372,30 +13345,8 @@ int sub_871E70(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_871EB0(glf::debugger::Tweakable::Self *a1)
 {
-  int result;
-
-  sub_AA67A0(a1, "CCustomSceneManagerTweaker");
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205F108);
-  *((uint8_t *)a1 + 108) = 0;
-  *((uint32_t *)a1 + 26) = ((uint32_t)(uintptr_t)&off_205F128);
-  result = *(uint32_t *)(sub_B97E00() + 16);
-  *((uint32_t *)a1 + 29) = 0;
-  *((uint32_t *)a1 + 28) = result;
-  *((uint32_t *)a1 + 30) = 0;
-  *((uint32_t *)a1 + 31) = 0;
-  *((uint32_t *)a1 + 32) = 0;
-  *((uint32_t *)a1 + 33) = 0;
-  *((uint32_t *)a1 + 34) = 0;
-  *((uint32_t *)a1 + 35) = 0;
-  *((uint32_t *)a1 + 36) = 0;
-  *((uint32_t *)a1 + 37) = 0;
-  *((uint32_t *)a1 + 38) = 0;
-  *((uint32_t *)a1 + 39) = 0;
-  *((uint32_t *)a1 + 40) = 0;
-  *((uint32_t *)a1 + 41) = 0;
-  *((uint32_t *)a1 + 42) = 0;
-  *((uint32_t *)a1 + 43) = 0;
-  return result;
+  CCustomSceneManagerTweaker *obj = new (a1) CCustomSceneManagerTweaker();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(obj->m_sceneMgr));
 }
 
 // ----------------------------------------------------------------------------
@@ -43624,100 +43575,7 @@ volatile int32_t * g4_std::vector_intrusive_ptr_scene_ICul_fd0e1c::M_insert_aux(
 // ============================================================================
 int (**sub_8B9410(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-  typedef char *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef char *_g4_t_v9;
-  typedef char *_g4_t_v10;
-  typedef uint32_t _g4_t_v11[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v6)) > _g4_s1 ? (0u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v7)) > _g4_s2 ? (0u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v9)) > _g4_s4 ? (28u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v10)) > _g4_s5 ? (28u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v11)) > _g4_s6 ? (32u + sizeof(_g4_t_v11)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2063568);
-  v1 = *(char **)(a1 + 84);
-  v8 = *(char **)(a1 + 88);
-  if ( v8 != v1 )
-  {
-    do
-    {
-      v5 = v1;
-      v1 += 4;
-      g4_std::string::Destroy(v5);
-    }
-    while ( v8 != v1 );
-    v1 = *(char **)(a1 + 84);
-  }
-  if ( v1 != nullptr )
-    opDelete(v1);
-  g4_std::string::Destroy(a1 + 80);
-  g4_std::string::Destroy(a1 + 76);
-  if ( *(uint32_t *)(a1 + 60) != 0 )
-    opDelete(*(void **)(a1 + 60));
-  if ( *(uint32_t *)(a1 + 48) != 0 )
-    opDelete(*(void **)(a1 + 48));
-  sub_A98EB0((uint32_t *)(a1 + 32));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A6C8);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-  {
-    opDelete(*(void **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  sub_88C980(v11, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
-  sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v11);
-  v2 = (char *)v11[0];
-  v9 = (char *)v11[1];
-  if ( v11[1] != v11[0] )
-  {
-    do
-    {
-      v6 = v2;
-      v2 += 4;
-      g4_std::string::Destroy(v6);
-    }
-    while ( v9 != v2 );
-    v2 = (char *)v11[0];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  v3 = *(char **)(a1 + 20);
-  v10 = *(char **)(a1 + 24);
-  if ( v10 != v3 )
-  {
-    do
-    {
-      v7 = v3;
-      v3 += 4;
-      g4_std::string::Destroy(v7);
-    }
-    while ( v10 != v3 );
-    v3 = *(char **)(a1 + 20);
-  }
-  if ( v3 != nullptr )
-    opDelete(v3);
-  g4_std::string::Destroy(a1 + 12);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205A568);
+  reinterpret_cast<TweakerFilteredRange *>(static_cast<uintptr_t>(a1))->TweakerFilteredRange::~TweakerFilteredRange();
   return (int (**)(int))(uintptr_t)(&off_205A568);
 }
 // ----------------------------------------------------------------------------
@@ -43726,7 +43584,7 @@ int (**sub_8B9410(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_8B9590(void *a1)
 {
-  sub_8B9410((int)(uintptr_t)(a1));
+  reinterpret_cast<TweakerFilteredRange *>(a1)->TweakerFilteredRange::~TweakerFilteredRange();
   opDelete(a1);
 }
 
