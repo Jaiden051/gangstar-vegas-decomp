@@ -19,6 +19,7 @@
 
 #include "Game/Camera/Camera.h"
 #include "Game/Entity/GameObjectList.h"
+#include "Game/Grapher/ActorGameBase.h"
 #include "Game/Grapher/GrapherCore.h"
 
 #include <cstddef>
@@ -40,11 +41,10 @@ public:
     virtual bool operator()(LevelObject *obj, void *userData) = 0; // [0] +0x00 (pure)
 };
 
-namespace ActorGameBase {
-
 // Local functor in ActorGameBase::GetObjects (TU14, off_205DD40 [1 slot]).
+// Out-of-line nested definition of `class ActorGameBase`.
 // sizeof == 12 (0x0c), dsize == 12, align == 4.
-struct GetObjectsFunctor : public ForEachFunction {
+struct ActorGameBase::GetObjectsFunctor : public ForEachFunction {
     typedef bool (*PredicateFn)(LevelObject *);
 
     GetObjectsFunctor(PredicateFn pred, void *outList)
@@ -59,8 +59,9 @@ struct GetObjectsFunctor : public ForEachFunction {
 };
 
 // Local faction-predicate functor in ActorGameBase::GetObjects (TU14, off_205DD30 [1 slot]).
+// Out-of-line nested definition of `class ActorGameBase`.
 // sizeof == 16 (0x10), dsize == 16, align == 4.
-struct GetObjectsFactionFunctor : public ForEachFunction {
+struct ActorGameBase::GetObjectsFactionFunctor : public ForEachFunction {
     typedef bool (FactionManager::*FactionPredicateFn)(int, int);
 
     GetObjectsFactionFunctor(FactionPredicateFn pred, void *outList)
@@ -73,8 +74,6 @@ struct GetObjectsFactionFunctor : public ForEachFunction {
     FactionPredicateFn m_predicate; // +0x04..+0x0b (8-byte Itanium PMF)
     void              *m_outList;   // +0x0c
 };
-
-} // namespace ActorGameBase
 
 // ============================================================================
 // 2. grapher::Holder & grapher::HolderT<T> (5 instantiations, TU12 + lib/grapher)

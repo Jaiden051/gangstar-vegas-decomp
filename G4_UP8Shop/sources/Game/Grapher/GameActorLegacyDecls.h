@@ -1,6 +1,7 @@
 #pragma once
 // Wave 24C evicted 207 Game/Lib Actor* decls (non-PCH).
 #include "GrapherLegacyDecls.h"
+#include "Game/Grapher/ActorGameBase.h"
 namespace ActorGameCharacterState {
   struct CharacterState;
 } // namespace ActorGameCharacterState
@@ -55,9 +56,6 @@ namespace ActorDivideInt {
 namespace ActorEnd {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorEnd
-namespace ActorGameBase {
-  struct Self { uint8_t opaque[256]; };
-} // namespace ActorGameBase
 namespace ActorGameCameraPreset {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorGameCameraPreset
@@ -664,8 +662,6 @@ namespace ActorDivideInt {
 } // namespace ActorDivideInt
 namespace ActorEnd {
 } // namespace ActorEnd
-namespace ActorGameBase {
-} // namespace ActorGameBase
 namespace ActorGameCameraPreset {
 } // namespace ActorGameCameraPreset
 namespace ActorGameCharacterAim {
@@ -1214,10 +1210,6 @@ namespace ActorDivideInt {
 namespace ActorEnd {
   grapher::ActorEnd::Self * CreateInstance(unsigned int a1, int a2, int a3);
 } // namespace ActorEnd
-namespace ActorGameBase {
-  grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
-  void Destroy(grapher::ActorBase::Self *a1);
-} // namespace ActorGameBase
 namespace ActorGameCameraPreset {
   int (**ActorGameCameraPreset(grapher::ActorBase::Self *a1, unsigned int a2))(grapher::ActorBase::Self *);
   grapher::ActorBase::Self * CreateInstance(unsigned int a1, int a2, int a3);
@@ -2449,17 +2441,6 @@ namespace ActorDivideInt {
 }
 namespace ActorEnd {
   grapher::ActorEnd::Self * CreateInstance_eabc34e0(unsigned int a1, int a2, int a3);
-}
-namespace ActorGameBase {
-  void Destroy_ov2(grapher::ActorBase::Self *a1);
-  void Destroy_ov3(grapher::ActorBase::Self *a1);
-  void Destroy_ov4(grapher::ActorBase::Self *a1);
-  void Destroy_ov5(grapher::ActorBase::Self *a1);
-  void Destroy_ov6(grapher::ActorBase::Self *a1);
-  void Destroy_ov7(grapher::ActorBase::Self *a1);
-  void Destroy_ov8(grapher::ActorBase::Self *a1);
-  void Destroy_ea84cd50(grapher::ActorBase::Self *a1);
-  grapher::ActorBase::Self * CreateInstance_eabc4980(unsigned int a1, int a2, int a3);
 }
 namespace ActorGameCameraPreset {
   void Destroy_ea84d210(grapher::ActorBase::Self *a1);

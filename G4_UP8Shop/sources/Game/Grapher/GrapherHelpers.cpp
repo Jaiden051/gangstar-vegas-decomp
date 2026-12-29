@@ -31,20 +31,18 @@ char *emptyCowRep()
 // 1. ActorGameBase::GetObjectsFunctor & GetObjectsFactionFunctor
 // ============================================================================
 
-namespace ActorGameBase {
-
-void GetObjectsFunctor::VerifyLayout()
+void ActorGameBase::GetObjectsFunctor::VerifyLayout()
 {
     static_assert(sizeof(ForEachFunction) == 4, "ForEachFunction size mismatch");
-    static_assert(sizeof(GetObjectsFunctor) == 12, "GetObjectsFunctor size mismatch");
-    static_assert(alignof(GetObjectsFunctor) == 4, "GetObjectsFunctor align mismatch");
-    static_assert(offsetof(TailProbe<GetObjectsFunctor>, m_tailByte) == 12, "GetObjectsFunctor dsize mismatch");
-    static_assert(offsetof(GetObjectsFunctor, m_predicate) == 4, "m_predicate mismatch");
-    static_assert(offsetof(GetObjectsFunctor, m_outList) == 8, "m_outList mismatch");
+    static_assert(sizeof(ActorGameBase::GetObjectsFunctor) == 12, "GetObjectsFunctor size mismatch");
+    static_assert(alignof(ActorGameBase::GetObjectsFunctor) == 4, "GetObjectsFunctor align mismatch");
+    static_assert(offsetof(TailProbe<ActorGameBase::GetObjectsFunctor>, m_tailByte) == 12, "GetObjectsFunctor dsize mismatch");
+    static_assert(offsetof(ActorGameBase::GetObjectsFunctor, m_predicate) == 4, "m_predicate mismatch");
+    static_assert(offsetof(ActorGameBase::GetObjectsFunctor, m_outList) == 8, "m_outList mismatch");
 }
 
 // [0] Binary VA: 0x85a830
-bool GetObjectsFunctor::operator()(LevelObject *obj, void *userData)
+bool ActorGameBase::GetObjectsFunctor::operator()(LevelObject *obj, void *userData)
 {
     (void)userData;
     if (m_predicate != nullptr && m_predicate(obj))
@@ -58,25 +56,23 @@ bool GetObjectsFunctor::operator()(LevelObject *obj, void *userData)
     return true;
 }
 
-void GetObjectsFactionFunctor::VerifyLayout()
+void ActorGameBase::GetObjectsFactionFunctor::VerifyLayout()
 {
-    static_assert(sizeof(GetObjectsFactionFunctor) == 16, "GetObjectsFactionFunctor size mismatch");
-    static_assert(alignof(GetObjectsFactionFunctor) == 4, "GetObjectsFactionFunctor align mismatch");
-    static_assert(offsetof(TailProbe<GetObjectsFactionFunctor>, m_tailByte) == 16, "GetObjectsFactionFunctor dsize mismatch");
-    static_assert(offsetof(GetObjectsFactionFunctor, m_predicate) == 4, "m_predicate mismatch");
-    static_assert(offsetof(GetObjectsFactionFunctor, m_outList) == 12, "m_outList mismatch");
+    static_assert(sizeof(ActorGameBase::GetObjectsFactionFunctor) == 16, "GetObjectsFactionFunctor size mismatch");
+    static_assert(alignof(ActorGameBase::GetObjectsFactionFunctor) == 4, "GetObjectsFactionFunctor align mismatch");
+    static_assert(offsetof(TailProbe<ActorGameBase::GetObjectsFactionFunctor>, m_tailByte) == 16, "GetObjectsFactionFunctor dsize mismatch");
+    static_assert(offsetof(ActorGameBase::GetObjectsFactionFunctor, m_predicate) == 4, "m_predicate mismatch");
+    static_assert(offsetof(ActorGameBase::GetObjectsFactionFunctor, m_outList) == 12, "m_outList mismatch");
 }
 
 // [0] Binary VA: 0x85aa00 (non-circular delegation to g4r_85aa00)
-bool GetObjectsFactionFunctor::operator()(LevelObject *obj, void *userData)
+bool ActorGameBase::GetObjectsFactionFunctor::operator()(LevelObject *obj, void *userData)
 {
     (void)userData;
     return g4r_85aa00(
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj))) != 0u;
 }
-
-} // namespace ActorGameBase
 
 // ============================================================================
 // 2. grapher::Holder & grapher::HolderT<T>
