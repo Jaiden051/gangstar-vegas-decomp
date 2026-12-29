@@ -394,10 +394,12 @@ template <typename T>
 inline uint32_t COERCE_UNSIGNED_INT(const T& v) { return G4_BITCAST<uint32_t>(v); }
 
 inline int64_t COERCE__INT64(double d)   { return G4_BITCAST<int64_t>(d); }
+inline int64_t COERCE__INT64(float f)    { return G4_BITCAST<int64_t>(static_cast<double>(f)); }
 template <typename T>
 inline int64_t COERCE__INT64(const T& v) { return G4_BITCAST<int64_t>(v); }
 
 inline uint64_t COERCE_UNSIGNED_INT64(double d)   { return G4_BITCAST<uint64_t>(d); }
+inline uint64_t COERCE_UNSIGNED_INT64(float f)    { return G4_BITCAST<uint64_t>(static_cast<double>(f)); }
 template <typename T>
 inline uint64_t COERCE_UNSIGNED_INT64(const T& v) { return G4_BITCAST<uint64_t>(v); }
 

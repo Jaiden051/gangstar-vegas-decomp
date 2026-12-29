@@ -7892,7 +7892,7 @@ LABEL_15:
                     v8 = v16;
                   }
                   if ( v8 != nullptr )
-                    ASN1_INTEGER_free((char)(uintptr_t)(v8));
+                    ASN1_INTEGER_free((int)(uintptr_t)(v8));
                   goto LABEL_19;
                 }
               }
@@ -8157,7 +8157,7 @@ int AUTHORITY_KEYID_new()
 // ----------------------------------------------------------------------------
 int AUTHORITY_KEYID_free(int a1)
 {
-  return ASN1_item_free(a1, AUTHORITY_KEYID_it);
+  return ASN1_item_free(a1, (uint8_t *)&AUTHORITY_KEYID_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8184,7 +8184,7 @@ int sub_19E6D80(int a1, int *a2, uint32_t *a3, int a4)
 // ----------------------------------------------------------------------------
 int POLICYINFO_free(int a1)
 {
-  return ASN1_item_free(a1, POLICYINFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&POLICYINFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8202,7 +8202,7 @@ int CERTIFICATEPOLICIES_new()
 // ----------------------------------------------------------------------------
 int CERTIFICATEPOLICIES_free(int a1)
 {
-  return ASN1_item_free(a1, CERTIFICATEPOLICIES_it);
+  return ASN1_item_free(a1, (uint8_t *)&CERTIFICATEPOLICIES_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8211,7 +8211,7 @@ int CERTIFICATEPOLICIES_free(int a1)
 // ----------------------------------------------------------------------------
 int POLICYINFO_new()
 {
-  return ASN1_item_new((int)POLICYINFO_it);
+  return ASN1_item_new((int)(uintptr_t)&POLICYINFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8229,7 +8229,7 @@ int POLICYQUALINFO_new()
 // ----------------------------------------------------------------------------
 int POLICYQUALINFO_free(int a1)
 {
-  return ASN1_item_free(a1, POLICYQUALINFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&POLICYQUALINFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8247,7 +8247,7 @@ int USERNOTICE_new()
 // ----------------------------------------------------------------------------
 int USERNOTICE_free(int a1)
 {
-  return ASN1_item_free(a1, USERNOTICE_it);
+  return ASN1_item_free(a1, (uint8_t *)&USERNOTICE_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8545,7 +8545,7 @@ LABEL_62:
   sk_pop_free((void **)v25, (void (*)(uint32_t))((int (*)(void **))ASN1_STRING_free));
   sk_pop_free(v24, (void (*)(uint32_t))X509V3_conf_free);
 LABEL_59:
-  POLICYQUALINFO_free((char)(uintptr_t)(v43));
+  POLICYQUALINFO_free((int)(uintptr_t)(v43));
   X509V3_section_free(a2, v35);
 LABEL_29:
   POLICYINFO_free(v40);
@@ -8563,7 +8563,7 @@ LABEL_31:
 // ----------------------------------------------------------------------------
 int NOTICEREF_free(int a1)
 {
-  return ASN1_item_free(a1, NOTICEREF_it);
+  return ASN1_item_free(a1, (uint8_t *)&NOTICEREF_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8667,7 +8667,7 @@ LABEL_15:
 // ----------------------------------------------------------------------------
 int DIST_POINT_free(int a1)
 {
-  return ASN1_item_free(a1, DIST_POINT_it);
+  return ASN1_item_free(a1, (uint8_t *)&DIST_POINT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8863,7 +8863,7 @@ int sub_19E8620(int a1, int a2, const char *a3, char **a4)
     X509V3_section_free(a2, v8);
     v9 = *v6;
     *v6 = nullptr;
-    X509_NAME_free((char)(uintptr_t)(v6));
+    X509_NAME_free((int)(uintptr_t)(v6));
     if ( v13 == 0 || sk_num((int)(uintptr_t)(v9)) <= 0 )
     {
 LABEL_6:
@@ -8917,7 +8917,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 int DIST_POINT_NAME_free(int a1)
 {
-  return ASN1_item_free(a1, DIST_POINT_NAME_it);
+  return ASN1_item_free(a1, (uint8_t *)&DIST_POINT_NAME_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8926,7 +8926,7 @@ int DIST_POINT_NAME_free(int a1)
 // ----------------------------------------------------------------------------
 int DIST_POINT_new()
 {
-  return ASN1_item_new((int)DIST_POINT_it);
+  return ASN1_item_new((int)(uintptr_t)&DIST_POINT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9080,7 +9080,7 @@ int CRL_DIST_POINTS_new()
 // ----------------------------------------------------------------------------
 int CRL_DIST_POINTS_free(int a1)
 {
-  return ASN1_item_free(a1, CRL_DIST_POINTS_it);
+  return ASN1_item_free(a1, (uint8_t *)&CRL_DIST_POINTS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9098,7 +9098,7 @@ int ISSUING_DIST_POINT_new()
 // ----------------------------------------------------------------------------
 int ISSUING_DIST_POINT_free(int a1)
 {
-  return ASN1_item_free(a1, ISSUING_DIST_POINT_it);
+  return ASN1_item_free(a1, (uint8_t *)&ISSUING_DIST_POINT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9242,7 +9242,7 @@ int OTHERNAME_new()
 // ----------------------------------------------------------------------------
 int OTHERNAME_free(int a1)
 {
-  return ASN1_item_free(a1, OTHERNAME_it);
+  return ASN1_item_free(a1, (uint8_t *)&OTHERNAME_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9260,7 +9260,7 @@ int EDIPARTYNAME_new()
 // ----------------------------------------------------------------------------
 int EDIPARTYNAME_free(int a1)
 {
-  return ASN1_item_free(a1, EDIPARTYNAME_it);
+  return ASN1_item_free(a1, (uint8_t *)&EDIPARTYNAME_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9278,7 +9278,7 @@ int GENERAL_NAME_new()
 // ----------------------------------------------------------------------------
 int GENERAL_NAME_free(int a1)
 {
-  return ASN1_item_free(a1, GENERAL_NAME_it);
+  return ASN1_item_free(a1, (uint8_t *)&GENERAL_NAME_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9296,7 +9296,7 @@ int GENERAL_NAMES_new()
 // ----------------------------------------------------------------------------
 int GENERAL_NAMES_free(int a1)
 {
-  return ASN1_item_free(a1, GENERAL_NAMES_it);
+  return ASN1_item_free(a1, (uint8_t *)&GENERAL_NAMES_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9456,7 +9456,7 @@ int GENERAL_NAME_get0_otherName(int a1, uint32_t *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int ACCESS_DESCRIPTION_free(int a1)
 {
-  return ASN1_item_free(a1, ACCESS_DESCRIPTION_it);
+  return ASN1_item_free(a1, (uint8_t *)&ACCESS_DESCRIPTION_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9520,7 +9520,7 @@ int * sub_19E9810(int a1, int *a2, int *a3)
 // ----------------------------------------------------------------------------
 int ACCESS_DESCRIPTION_new()
 {
-  return ASN1_item_new((int)ACCESS_DESCRIPTION_it);
+  return ASN1_item_new((int)(uintptr_t)&ACCESS_DESCRIPTION_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9625,7 +9625,7 @@ int AUTHORITY_INFO_ACCESS_new()
 // ----------------------------------------------------------------------------
 int AUTHORITY_INFO_ACCESS_free(int a1)
 {
-  return ASN1_item_free(a1, AUTHORITY_INFO_ACCESS_it);
+  return ASN1_item_free(a1, (uint8_t *)&AUTHORITY_INFO_ACCESS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9902,7 +9902,7 @@ int GENERAL_SUBTREE_new()
 // ----------------------------------------------------------------------------
 int GENERAL_SUBTREE_free(int a1)
 {
-  return ASN1_item_free(a1, GENERAL_SUBTREE_it);
+  return ASN1_item_free(a1, (uint8_t *)&GENERAL_SUBTREE_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9920,7 +9920,7 @@ int NAME_CONSTRAINTS_new()
 // ----------------------------------------------------------------------------
 int NAME_CONSTRAINTS_free(int a1)
 {
-  return ASN1_item_free(a1, NAME_CONSTRAINTS_it);
+  return ASN1_item_free(a1, (uint8_t *)&NAME_CONSTRAINTS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10005,7 +10005,7 @@ LABEL_15:
       NAME_CONSTRAINTS_free(v10);
     v10 = 0;
     if ( v8 != nullptr )
-      GENERAL_SUBTREE_free((char)(uintptr_t)(v8));
+      GENERAL_SUBTREE_free((int)(uintptr_t)(v8));
   }
   return v10;
 }
@@ -10095,7 +10095,7 @@ int POLICY_CONSTRAINTS_new()
 // ----------------------------------------------------------------------------
 int POLICY_CONSTRAINTS_free(int a1)
 {
-  return ASN1_item_free(a1, POLICY_CONSTRAINTS_it);
+  return ASN1_item_free(a1, (uint8_t *)&POLICY_CONSTRAINTS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10137,7 +10137,7 @@ uint32_t * sub_19EA9F0(int a1, int a2, int *a3)
     {
       ERR_put_error(34, 146, 151, (int)(uintptr_t)(&unk_1B15112), 0);
 LABEL_9:
-      POLICY_CONSTRAINTS_free((char)(uintptr_t)(v7));
+      POLICY_CONSTRAINTS_free((int)(uintptr_t)(v7));
       return nullptr;
     }
   }
@@ -10183,7 +10183,7 @@ int sub_19EABD0(int a1, int *a2, int a3)
 // ----------------------------------------------------------------------------
 int POLICY_MAPPING_free(int a1)
 {
-  return ASN1_item_free(a1, POLICY_MAPPING_it);
+  return ASN1_item_free(a1, (uint8_t *)&POLICY_MAPPING_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10192,7 +10192,7 @@ int POLICY_MAPPING_free(int a1)
 // ----------------------------------------------------------------------------
 int POLICY_MAPPING_new()
 {
-  return ASN1_item_new((int)POLICY_MAPPING_it);
+  return ASN1_item_new((int)(uintptr_t)&POLICY_MAPPING_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -13535,7 +13535,7 @@ int NETSCAPE_CERT_SEQUENCE_new()
 // ----------------------------------------------------------------------------
 int NETSCAPE_CERT_SEQUENCE_free(int a1)
 {
-  return ASN1_item_free(a1, NETSCAPE_CERT_SEQUENCE_it);
+  return ASN1_item_free(a1, (uint8_t *)&NETSCAPE_CERT_SEQUENCE_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -14264,7 +14264,7 @@ int NETSCAPE_SPKAC_new()
 // ----------------------------------------------------------------------------
 int NETSCAPE_SPKAC_free(int a1)
 {
-  return ASN1_item_free(a1, NETSCAPE_SPKAC_it);
+  return ASN1_item_free(a1, (uint8_t *)&NETSCAPE_SPKAC_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -14282,7 +14282,7 @@ int NETSCAPE_SPKI_new()
 // ----------------------------------------------------------------------------
 int NETSCAPE_SPKI_free(int a1)
 {
-  return ASN1_item_free(a1, NETSCAPE_SPKI_it);
+  return ASN1_item_free(a1, (uint8_t *)&NETSCAPE_SPKI_it);
 }
 
 // ----------------------------------------------------------------------------

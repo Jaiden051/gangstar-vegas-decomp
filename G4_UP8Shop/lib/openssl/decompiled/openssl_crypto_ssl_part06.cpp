@@ -1263,7 +1263,7 @@ LABEL_34:
   if ( v2 == nullptr || v50 == -1 && v56 == 0 )
     return v2;
   n = i2d_ASN1_TYPE((int)(uintptr_t)(v2), &v41);
-  ASN1_TYPE_free((char)(uintptr_t)v2);
+  ASN1_TYPE_free((int)(uintptr_t)v2);
   src = v41;
   if ( v50 == -1 )
   {
@@ -1656,9 +1656,9 @@ int PKCS5_pbe_set0_algor(int a1, unsigned int a2, int a3, void *src, int a5)
         {
           goto LABEL_9;
         }
-        if ( ASN1_item_pack((int)(uintptr_t)(v7), (int)PBEPARAM_it, (void ***)&v14) != nullptr )
+        if ( ASN1_item_pack((int)(uintptr_t)(v7), (int)(uintptr_t)&PBEPARAM_it, (void ***)&v14) != nullptr )
         {
-          PBEPARAM_free((char)(uintptr_t)v7);
+          PBEPARAM_free((int)(uintptr_t)v7);
           v11 = v14;
           v12 = OBJ_nid2obj(a2);
           v13 = (int)(uintptr_t)(v11);
@@ -1671,7 +1671,7 @@ int PKCS5_pbe_set0_algor(int a1, unsigned int a2, int a3, void *src, int a5)
     }
     ERR_put_error(13, 215, 65, (int)(uintptr_t)(&unk_1B15112), 0);
 LABEL_9:
-    PBEPARAM_free((char)(uintptr_t)v7);
+    PBEPARAM_free((int)(uintptr_t)v7);
     goto LABEL_10;
   }
   ERR_put_error(13, 215, 65, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -1905,10 +1905,10 @@ char *** PKCS5_pbe2_set_iv(uint32_t *a1, int a2, void *a3, int a4, void *src, un
     v19 = ASN1_TYPE_new();
     v18[1] = (char **)v19;
     if ( v19 != 0
-      && ASN1_item_pack((int)(uintptr_t)(v12), (int)PBKDF2PARAM_it, (void ***)(*(uint32_t *)(*(uint32_t *)v9 + 4) + 4)) != nullptr )
+      && ASN1_item_pack((int)(uintptr_t)(v12), (int)(uintptr_t)&PBKDF2PARAM_it, (void ***)(*(uint32_t *)(*(uint32_t *)v9 + 4) + 4)) != nullptr )
     {
       **(uint32_t **)(*(uint32_t *)v9 + 4) = 16;
-      PBKDF2PARAM_free((char)(uintptr_t)v12);
+      PBKDF2PARAM_free((int)(uintptr_t)v12);
       v20 = (char ***)X509_ALGOR_new();
       if ( v20 != nullptr )
       {
@@ -1917,7 +1917,7 @@ char *** PKCS5_pbe2_set_iv(uint32_t *a1, int a2, void *a3, int a4, void *src, un
         if ( v21 != 0 )
         {
           *v20 = OBJ_nid2obj(0xA1u);
-          if ( ASN1_item_pack(v9, (int)PBE2PARAM_it, (void ***)v20[1] + 1) != nullptr )
+          if ( ASN1_item_pack(v9, (int)(uintptr_t)&PBE2PARAM_it, (void ***)v20[1] + 1) != nullptr )
           {
             *v20[1] = (char *)&word_10;
             PBE2PARAM_free(v9);
@@ -1939,9 +1939,9 @@ LABEL_34:
 LABEL_35:
   PBE2PARAM_free(v9);
   ASN1_STRING_free(v27);
-  PBKDF2PARAM_free((char)(uintptr_t)v12);
+  PBKDF2PARAM_free((int)(uintptr_t)v12);
   X509_ALGOR_free(0);
-  X509_ALGOR_free((char)(uintptr_t)v20);
+  X509_ALGOR_free((int)(uintptr_t)v20);
   return nullptr;
 }
 
@@ -4059,7 +4059,7 @@ int CMS_stream(uint32_t *a1, int *a2)
 // ----------------------------------------------------------------------------
 int d2i_CMS_bio(uint32_t *a1, int *a2)
 {
-  return ASN1_item_d2i_bio((int)CMS_ContentInfo_it, a1, a2);
+  return ASN1_item_d2i_bio((int)(uintptr_t)&CMS_ContentInfo_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4068,7 +4068,7 @@ int d2i_CMS_bio(uint32_t *a1, int *a2)
 // ----------------------------------------------------------------------------
 int i2d_CMS_bio(uint32_t *a1, int a2)
 {
-  return ASN1_item_i2d_bio((int)CMS_ContentInfo_it, a1, a2);
+  return ASN1_item_i2d_bio((int)(uintptr_t)&CMS_ContentInfo_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4137,7 +4137,7 @@ bool PEM_write_CMS(int a1, int a2)
 // ----------------------------------------------------------------------------
 int BIO_new_CMS(int a1, int a2)
 {
-  return BIO_new_NDEF(a1, a2, CMS_ContentInfo_it);
+  return BIO_new_NDEF(a1, a2, (int)(uintptr_t)&CMS_ContentInfo_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -4146,7 +4146,7 @@ int BIO_new_CMS(int a1, int a2)
 // ----------------------------------------------------------------------------
 int i2d_CMS_bio_stream(int a1, int a2, int a3, int a4)
 {
-  return i2d_ASN1_bio_stream(a1, a2, a3, a4, CMS_ContentInfo_it);
+  return i2d_ASN1_bio_stream(a1, a2, a3, a4, (int)(uintptr_t)&CMS_ContentInfo_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -4155,7 +4155,7 @@ int i2d_CMS_bio_stream(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int PEM_write_bio_CMS_stream(int a1, int a2, int a3, int a4)
 {
-  return PEM_write_bio_ASN1_stream(a1, a2, a3, a4, &off_1B8A460, CMS_ContentInfo_it);
+  return PEM_write_bio_ASN1_stream(a1, a2, a3, a4, &off_1B8A460, (int)(uintptr_t)&CMS_ContentInfo_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -5448,7 +5448,7 @@ int PKCS12_new()
 // ----------------------------------------------------------------------------
 int PKCS12_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS12_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS12_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -5484,7 +5484,7 @@ int PKCS12_MAC_DATA_new()
 // ----------------------------------------------------------------------------
 int PKCS12_MAC_DATA_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS12_MAC_DATA_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS12_MAC_DATA_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -5520,7 +5520,7 @@ int PKCS12_BAGS_new()
 // ----------------------------------------------------------------------------
 int PKCS12_BAGS_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS12_BAGS_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS12_BAGS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -5556,7 +5556,7 @@ int PKCS12_SAFEBAG_new()
 // ----------------------------------------------------------------------------
 int PKCS12_SAFEBAG_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS12_SAFEBAG_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS12_SAFEBAG_it);
 }
 
 // ----------------------------------------------------------------------------

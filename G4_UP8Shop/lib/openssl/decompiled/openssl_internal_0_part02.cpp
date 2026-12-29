@@ -2768,7 +2768,7 @@ int DISPLAYTEXT_new()
 // ----------------------------------------------------------------------------
 int DISPLAYTEXT_free(int a1)
 {
-  return ASN1_item_free(a1, DISPLAYTEXT_it);
+  return ASN1_item_free(a1, (uint8_t *)&DISPLAYTEXT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -2786,7 +2786,7 @@ int DIRECTORYSTRING_new()
 // ----------------------------------------------------------------------------
 int DIRECTORYSTRING_free(int a1)
 {
-  return ASN1_item_free(a1, DIRECTORYSTRING_it);
+  return ASN1_item_free(a1, (uint8_t *)&DIRECTORYSTRING_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -7062,7 +7062,7 @@ int sub_1997600(uint32_t *a1, int a2)
     if ( v5 != nullptr )
     {
       v11 = i2d_ASN1_INTEGER((int)(uintptr_t)(v5), &v12);
-      ASN1_INTEGER_free((char)(uintptr_t)(v5));
+      ASN1_INTEGER_free((int)(uintptr_t)(v5));
       v6 = v12;
       v7 = (int)(uintptr_t)(OBJ_nid2obj(28));
       v10 = (int)(uintptr_t)(v6);
@@ -7086,7 +7086,7 @@ int sub_1997600(uint32_t *a1, int a2)
     ASN1_STRING_free((void **)v3);
   v8 = 0;
   if ( v5 != nullptr )
-    ASN1_INTEGER_free((char)(uintptr_t)(v5));
+    ASN1_INTEGER_free((int)(uintptr_t)(v5));
   return v8;
 }
 
@@ -7140,7 +7140,7 @@ int sub_19977A0(char *a1, int a2)
         if ( DH_generate_key(v5) != 0 )
         {
           EVP_PKEY_assign(a1, 0x1Cu, (int)(uintptr_t)(v5));
-          ASN1_INTEGER_free((char)(uintptr_t)(v6));
+          ASN1_INTEGER_free((int)(uintptr_t)(v6));
           return 1;
         }
       }
@@ -7201,7 +7201,7 @@ int sub_1997940(int a1, int a2)
     if ( v5 != nullptr )
     {
       v6 = i2d_ASN1_INTEGER((int)(uintptr_t)(v5), &v12);
-      ASN1_INTEGER_free((char)(uintptr_t)(v5));
+      ASN1_INTEGER_free((int)(uintptr_t)(v5));
       if ( v6 <= 0 )
       {
         ERR_put_error(5, 109, 65, &unk_1B15112, 0);
@@ -7916,7 +7916,7 @@ int sub_1999420(uint32_t *a1, int a2)
     if ( v5 != nullptr )
     {
       v11 = i2d_ASN1_INTEGER((int)(uintptr_t)(v5), &v12);
-      ASN1_INTEGER_free((char)(uintptr_t)(v5));
+      ASN1_INTEGER_free((int)(uintptr_t)(v5));
       v6 = v12;
       v7 = (int)(uintptr_t)(OBJ_nid2obj(116));
       v10 = (int)(uintptr_t)(v6);
@@ -7940,7 +7940,7 @@ int sub_1999420(uint32_t *a1, int a2)
     ASN1_STRING_free((void **)v3);
   v8 = 0;
   if ( v5 != nullptr )
-    ASN1_INTEGER_free((char)(uintptr_t)(v5));
+    ASN1_INTEGER_free((int)(uintptr_t)(v5));
   return v8;
 }
 
@@ -8052,7 +8052,7 @@ LABEL_18:
               if ( v15 != nullptr )
                 sk_pop_free(v15, (int)(uintptr_t)(ASN1_TYPE_free));
               else
-                ASN1_INTEGER_free((char)(uintptr_t)(v5));
+                ASN1_INTEGER_free((int)(uintptr_t)(v5));
               return v2;
             }
             ERR_put_error(10, 115, 109, &unk_1B15112, 0);
@@ -8097,7 +8097,7 @@ LABEL_7:
 LABEL_8:
   BN_CTX_free(v7);
   if ( v5 != nullptr )
-    ASN1_INTEGER_free((char)(uintptr_t)(v5));
+    ASN1_INTEGER_free((int)(uintptr_t)(v5));
   sk_pop_free(v15, (int)(uintptr_t)(ASN1_TYPE_free));
   v14 = v6;
   v2 = 0;
@@ -10523,7 +10523,7 @@ int X9_62_PENTANOMIAL_new()
 // ----------------------------------------------------------------------------
 int X9_62_PENTANOMIAL_free(int a1)
 {
-  return ASN1_item_free(a1, X9_62_PENTANOMIAL_it);
+  return ASN1_item_free(a1, (uint8_t *)&X9_62_PENTANOMIAL_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10541,7 +10541,7 @@ int X9_62_CHARACTERISTIC_TWO_new()
 // ----------------------------------------------------------------------------
 int X9_62_CHARACTERISTIC_TWO_free(int a1)
 {
-  return ASN1_item_free(a1, X9_62_CHARACTERISTIC_TWO_it);
+  return ASN1_item_free(a1, (uint8_t *)&X9_62_CHARACTERISTIC_TWO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10559,7 +10559,7 @@ int ECPARAMETERS_new()
 // ----------------------------------------------------------------------------
 int ECPARAMETERS_free(int a1)
 {
-  return ASN1_item_free(a1, ECPARAMETERS_it);
+  return ASN1_item_free(a1, (uint8_t *)&ECPARAMETERS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10577,7 +10577,7 @@ int ECPKPARAMETERS_new()
 // ----------------------------------------------------------------------------
 int ECPKPARAMETERS_free(int a1)
 {
-  return ASN1_item_free(a1, ECPKPARAMETERS_it);
+  return ASN1_item_free(a1, (uint8_t *)&ECPKPARAMETERS_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -11091,7 +11091,7 @@ LABEL_5:
   if ( curve_name == 0 || (*v3 = 0, v16 = (int)(uintptr_t)(OBJ_nid2obj(curve_name)), v3[1] = v16, v16 == 0) )
   {
 LABEL_6:
-    ECPKPARAMETERS_free((char)(uintptr_t)(v3));
+    ECPKPARAMETERS_free((int)(uintptr_t)(v3));
     return nullptr;
   }
   return v3;

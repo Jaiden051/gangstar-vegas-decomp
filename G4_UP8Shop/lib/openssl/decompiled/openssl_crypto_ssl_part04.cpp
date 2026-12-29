@@ -28,7 +28,7 @@ void g4r_19f3640(void);
 // ----------------------------------------------------------------------------
 int PKCS7_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -37,7 +37,7 @@ int PKCS7_free(int a1)
 // ----------------------------------------------------------------------------
 int i2d_PKCS7_NDEF(int a1, void **a2)
 {
-  return ASN1_item_ndef_i2d(a1, a2, (int)PKCS7_it);
+  return ASN1_item_ndef_i2d(a1, a2, (int)(uintptr_t)&PKCS7_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -46,7 +46,7 @@ int i2d_PKCS7_NDEF(int a1, void **a2)
 // ----------------------------------------------------------------------------
 int PKCS7_dup(int a1)
 {
-  return ASN1_item_dup(PKCS7_it, a1);
+  return ASN1_item_dup((int)(uintptr_t)&PKCS7_it, a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -82,7 +82,7 @@ int PKCS7_SIGNED_new()
 // ----------------------------------------------------------------------------
 int PKCS7_SIGNED_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_SIGNED_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_SIGNED_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -118,7 +118,7 @@ int PKCS7_SIGNER_INFO_new()
 // ----------------------------------------------------------------------------
 int PKCS7_SIGNER_INFO_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_SIGNER_INFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_SIGNER_INFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -154,7 +154,7 @@ int PKCS7_ISSUER_AND_SERIAL_new()
 // ----------------------------------------------------------------------------
 int PKCS7_ISSUER_AND_SERIAL_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_ISSUER_AND_SERIAL_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_ISSUER_AND_SERIAL_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -190,7 +190,7 @@ int PKCS7_ENVELOPE_new()
 // ----------------------------------------------------------------------------
 int PKCS7_ENVELOPE_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_ENVELOPE_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_ENVELOPE_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -226,7 +226,7 @@ int PKCS7_RECIP_INFO_new()
 // ----------------------------------------------------------------------------
 int PKCS7_RECIP_INFO_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_RECIP_INFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_RECIP_INFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -262,7 +262,7 @@ int PKCS7_ENC_CONTENT_new()
 // ----------------------------------------------------------------------------
 int PKCS7_ENC_CONTENT_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_ENC_CONTENT_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_ENC_CONTENT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -298,7 +298,7 @@ int PKCS7_SIGN_ENVELOPE_new()
 // ----------------------------------------------------------------------------
 int PKCS7_SIGN_ENVELOPE_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_SIGN_ENVELOPE_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_SIGN_ENVELOPE_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -334,7 +334,7 @@ int PKCS7_ENCRYPT_new()
 // ----------------------------------------------------------------------------
 int PKCS7_ENCRYPT_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_ENCRYPT_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_ENCRYPT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -370,7 +370,7 @@ int PKCS7_DIGEST_new()
 // ----------------------------------------------------------------------------
 int PKCS7_DIGEST_free(int a1)
 {
-  return ASN1_item_free(a1, PKCS7_DIGEST_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS7_DIGEST_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -379,7 +379,7 @@ int PKCS7_DIGEST_free(int a1)
 // ----------------------------------------------------------------------------
 int PKCS7_print_ctx(int a1, char a2, int a3, int a4)
 {
-  return ASN1_item_print(a1, a2, a3, PKCS7_it, a4);
+  return ASN1_item_print(a1, a2, a3, (int)(uintptr_t)&PKCS7_it, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -8155,7 +8155,7 @@ int X509_certificate_type(int a1, int *a2)
 // ----------------------------------------------------------------------------
 int X509_verify(uint32_t *a1, int a2)
 {
-  return ASN1_item_verify(X509_CINF_it, a1[1], a1[2], *a1, a2);
+  return ASN1_item_verify((int)(uintptr_t)&X509_CINF_it, a1[1], a1[2], *a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8174,7 +8174,7 @@ int X509_REQ_verify(uint32_t *a1, int a2)
 int X509_sign(uint32_t *a1, int a2, int a3)
 {
   *(uint32_t *)(*a1 + 48) = 1;
-  return ASN1_item_sign(X509_CINF_it, *(uint32_t *)(*a1 + 8), a1[1], a1[2], *a1, a2, a3);
+  return ASN1_item_sign((int)(uintptr_t)&X509_CINF_it, *(uint32_t *)(*a1 + 8), a1[1], a1[2], *a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -8202,7 +8202,7 @@ int X509_CRL_sign(uint32_t *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int d2i_X509_fp(int a1, int a2)
 {
-  return ASN1_item_d2i_fp(X509_it, a1, a2);
+  return ASN1_item_d2i_fp((int)(uintptr_t)&X509_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8211,7 +8211,7 @@ int d2i_X509_fp(int a1, int a2)
 // ----------------------------------------------------------------------------
 int i2d_X509_fp(int a1, int a2)
 {
-  return ASN1_item_i2d_fp(X509_it, a1, a2);
+  return ASN1_item_i2d_fp((int)(uintptr_t)&X509_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8220,7 +8220,7 @@ int i2d_X509_fp(int a1, int a2)
 // ----------------------------------------------------------------------------
 int d2i_X509_bio(int a1, int a2)
 {
-  return ASN1_item_d2i_bio(X509_it, a1, a2);
+  return ASN1_item_d2i_bio((int)(uintptr_t)&X509_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8229,7 +8229,7 @@ int d2i_X509_bio(int a1, int a2)
 // ----------------------------------------------------------------------------
 int i2d_X509_bio(int a1, int a2)
 {
-  return ASN1_item_i2d_bio(X509_it, a1, a2);
+  return ASN1_item_i2d_bio((int)(uintptr_t)&X509_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8274,7 +8274,7 @@ int i2d_X509_CRL_bio(int a1, int a2)
 // ----------------------------------------------------------------------------
 int d2i_PKCS7_fp(int a1, int a2)
 {
-  return ASN1_item_d2i_fp(PKCS7_it, a1, a2);
+  return ASN1_item_d2i_fp((int)(uintptr_t)&PKCS7_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8283,7 +8283,7 @@ int d2i_PKCS7_fp(int a1, int a2)
 // ----------------------------------------------------------------------------
 int i2d_PKCS7_fp(int a1, int a2)
 {
-  return ASN1_item_i2d_fp(PKCS7_it, a1, a2);
+  return ASN1_item_i2d_fp((int)(uintptr_t)&PKCS7_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8292,7 +8292,7 @@ int i2d_PKCS7_fp(int a1, int a2)
 // ----------------------------------------------------------------------------
 int d2i_PKCS7_bio(int a1, int a2)
 {
-  return ASN1_item_d2i_bio(PKCS7_it, a1, a2);
+  return ASN1_item_d2i_bio((int)(uintptr_t)&PKCS7_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8301,7 +8301,7 @@ int d2i_PKCS7_bio(int a1, int a2)
 // ----------------------------------------------------------------------------
 int i2d_PKCS7_bio(int a1, int a2)
 {
-  return ASN1_item_i2d_bio(PKCS7_it, a1, a2);
+  return ASN1_item_i2d_bio((int)(uintptr_t)&PKCS7_it, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -8614,7 +8614,7 @@ bool X509_pubkey_digest(int a1, uint32_t *a2, int a3, uint32_t *a4)
 // ----------------------------------------------------------------------------
 int X509_digest(int a1, int a2, int a3, int a4)
 {
-  return ASN1_item_digest(X509_it, a2, a1, a3, a4);
+  return ASN1_item_digest((int)(uintptr_t)&X509_it, a2, a1, a3, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -8641,7 +8641,7 @@ int X509_REQ_digest(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int X509_NAME_digest(int a1, int a2, int a3, int a4)
 {
-  return ASN1_item_digest(X509_NAME_it, a2, a1, a3, a4);
+  return ASN1_item_digest((int)(uintptr_t)&X509_NAME_it, a2, a1, a3, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -8650,7 +8650,7 @@ int X509_NAME_digest(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int PKCS7_ISSUER_AND_SERIAL_digest(int a1, int a2, int a3, int a4)
 {
-  return ASN1_item_digest(PKCS7_ISSUER_AND_SERIAL_it, a2, a1, a3, a4);
+  return ASN1_item_digest((int)(uintptr_t)&PKCS7_ISSUER_AND_SERIAL_it, a2, a1, a3, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -9490,7 +9490,7 @@ int i2d_CERTIFICATEPOLICIES(int a1, void **a2)
 // ----------------------------------------------------------------------------
 int d2i_POLICYINFO(int *a1, char **a2, int a3)
 {
-  return ASN1_item_d2i(a1, a2, a3, (int)POLICYINFO_it);
+  return ASN1_item_d2i(a1, a2, a3, (int)(uintptr_t)&POLICYINFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9499,7 +9499,7 @@ int d2i_POLICYINFO(int *a1, char **a2, int a3)
 // ----------------------------------------------------------------------------
 int i2d_POLICYINFO(int a1, void **a2)
 {
-  return ASN1_item_i2d(a1, a2, (int)POLICYINFO_it);
+  return ASN1_item_i2d(a1, a2, (int)(uintptr_t)&POLICYINFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9589,7 +9589,7 @@ int i2d_DIST_POINT_NAME(int a1, void **a2)
 // ----------------------------------------------------------------------------
 int d2i_DIST_POINT(int *a1, char **a2, int a3)
 {
-  return ASN1_item_d2i(a1, a2, a3, (int)DIST_POINT_it);
+  return ASN1_item_d2i(a1, a2, a3, (int)(uintptr_t)&DIST_POINT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9598,7 +9598,7 @@ int d2i_DIST_POINT(int *a1, char **a2, int a3)
 // ----------------------------------------------------------------------------
 int i2d_DIST_POINT(int a1, void **a2)
 {
-  return ASN1_item_i2d(a1, a2, (int)DIST_POINT_it);
+  return ASN1_item_i2d(a1, a2, (int)(uintptr_t)&DIST_POINT_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9715,7 +9715,7 @@ int i2d_GENERAL_NAMES(int a1, void **a2)
 // ----------------------------------------------------------------------------
 int d2i_ACCESS_DESCRIPTION(int *a1, char **a2, int a3)
 {
-  return ASN1_item_d2i(a1, a2, a3, (int)ACCESS_DESCRIPTION_it);
+  return ASN1_item_d2i(a1, a2, a3, (int)(uintptr_t)&ACCESS_DESCRIPTION_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9724,7 +9724,7 @@ int d2i_ACCESS_DESCRIPTION(int *a1, char **a2, int a3)
 // ----------------------------------------------------------------------------
 int i2d_ACCESS_DESCRIPTION(int a1, void **a2)
 {
-  return ASN1_item_i2d(a1, a2, (int)ACCESS_DESCRIPTION_it);
+  return ASN1_item_i2d(a1, a2, (int)(uintptr_t)&ACCESS_DESCRIPTION_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -10200,7 +10200,7 @@ void ** X509_get1_ocsp(int a1)
         break;
     }
   }
-  AUTHORITY_INFO_ACCESS_free((char)(uintptr_t)(ext_d2i));
+  AUTHORITY_INFO_ACCESS_free((int)(uintptr_t)(ext_d2i));
   return v6;
 }
 
@@ -12638,7 +12638,7 @@ int ASN1_TIME_new()
 // ----------------------------------------------------------------------------
 int ASN1_TIME_free(int a1)
 {
-  return ASN1_item_free(a1, ASN1_TIME_it);
+  return ASN1_item_free(a1, (uint8_t *)&ASN1_TIME_it);
 }
 
 // ----------------------------------------------------------------------------

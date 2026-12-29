@@ -142,7 +142,7 @@ int X509_REVOKED_new()
 // ----------------------------------------------------------------------------
 int X509_REVOKED_free(int a1)
 {
-  return ASN1_item_free(a1, X509_REVOKED_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_REVOKED_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -178,7 +178,7 @@ int X509_CRL_INFO_new()
 // ----------------------------------------------------------------------------
 int X509_CRL_INFO_free(int a1)
 {
-  return ASN1_item_free(a1, X509_CRL_INFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_CRL_INFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -214,7 +214,7 @@ int X509_CRL_new()
 // ----------------------------------------------------------------------------
 int X509_CRL_free(int a1)
 {
-  return ASN1_item_free(a1, X509_CRL_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_CRL_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -223,7 +223,7 @@ int X509_CRL_free(int a1)
 // ----------------------------------------------------------------------------
 int X509_CRL_dup(int a1)
 {
-  return ASN1_item_dup((int)X509_CRL_it, a1);
+  return ASN1_item_dup((int)(uintptr_t)&X509_CRL_it, a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -405,7 +405,7 @@ int X509_PUBKEY_new()
 // ----------------------------------------------------------------------------
 int X509_PUBKEY_free(int a1)
 {
-  return ASN1_item_free(a1, X509_PUBKEY_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_PUBKEY_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -854,7 +854,7 @@ int X509_REQ_INFO_new()
 // ----------------------------------------------------------------------------
 int X509_REQ_INFO_free(int a1)
 {
-  return ASN1_item_free(a1, X509_REQ_INFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_REQ_INFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -890,7 +890,7 @@ int X509_REQ_new()
 // ----------------------------------------------------------------------------
 int X509_REQ_free(int a1)
 {
-  return ASN1_item_free(a1, X509_REQ_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_REQ_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -899,7 +899,7 @@ int X509_REQ_free(int a1)
 // ----------------------------------------------------------------------------
 int X509_REQ_dup(int a1)
 {
-  return ASN1_item_dup((int)X509_REQ_it, a1);
+  return ASN1_item_dup((int)(uintptr_t)&X509_REQ_it, a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -935,7 +935,7 @@ int X509_SIG_new()
 // ----------------------------------------------------------------------------
 int X509_SIG_free(int a1)
 {
-  return ASN1_item_free(a1, X509_SIG_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_SIG_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -1007,7 +1007,7 @@ int X509_VAL_new()
 // ----------------------------------------------------------------------------
 int X509_VAL_free(int a1)
 {
-  return ASN1_item_free(a1, X509_VAL_it);
+  return ASN1_item_free(a1, (uint8_t *)&X509_VAL_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -8566,7 +8566,7 @@ uint32_t * CMS_add1_recipient_cert(int *a1, int a2, int a3)
   v12 = sub_1A0D1C0(a1);
   if ( v12 != 0 )
   {
-    v3 = (uint32_t *)ASN1_item_new((int)CMS_RecipientInfo_it);
+    v3 = (uint32_t *)ASN1_item_new((int)(uintptr_t)&CMS_RecipientInfo_it);
     if ( v3 != nullptr )
     {
       v4 = (uint32_t *)ASN1_item_new((int)(uintptr_t)(&CMS_KeyTransRecipientInfo_it));
@@ -8591,7 +8591,7 @@ uint32_t * CMS_add1_recipient_cert(int *a1, int a2, int a3)
 LABEL_13:
           v10 = (char)(uintptr_t)(v3);
           v3 = nullptr;
-          ASN1_item_free(v10, CMS_RecipientInfo_it);
+          ASN1_item_free(v10, (uint8_t *)&CMS_RecipientInfo_it);
           return v3;
         }
         v6 = *(uint32_t *)(v11 + 12);
@@ -8775,7 +8775,7 @@ LABEL_6:
       }
     }
     v20 = v11;
-    v10 = (uint32_t *)ASN1_item_new((int)CMS_RecipientInfo_it);
+    v10 = (uint32_t *)ASN1_item_new((int)(uintptr_t)&CMS_RecipientInfo_it);
     if ( v10 == nullptr )
       goto LABEL_17;
     v14 = ASN1_item_new((int)(uintptr_t)(&CMS_KEKRecipientInfo_it));
@@ -8817,7 +8817,7 @@ LABEL_17:
       {
         v19 = (char)(uintptr_t)(v10);
         v10 = nullptr;
-        ASN1_item_free(v19, CMS_RecipientInfo_it);
+        ASN1_item_free(v19, (uint8_t *)&CMS_RecipientInfo_it);
       }
     }
   }
@@ -9108,7 +9108,7 @@ int CMS_ContentInfo_new()
 // ----------------------------------------------------------------------------
 int CMS_ContentInfo_free(int a1)
 {
-  return ASN1_item_free(a1, CMS_ContentInfo_it);
+  return ASN1_item_free(a1, (uint8_t *)&CMS_ContentInfo_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -9117,7 +9117,7 @@ int CMS_ContentInfo_free(int a1)
 // ----------------------------------------------------------------------------
 bool CMS_ContentInfo_print_ctx(uint32_t *a1, int *a2, int a3, int *a4)
 {
-  return ASN1_item_print(a1, a2, a3, (int)CMS_ContentInfo_it, a4);
+  return ASN1_item_print(a1, a2, a3, (int)(uintptr_t)&CMS_ContentInfo_it, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -9444,13 +9444,13 @@ int CMS_add0_CertificateChoices(int *a1)
     return 0;
   if ( *v1 != nullptr || (v6 = (int *)(sk_new_null()), v4 = 0, *v2 = v6, v6 != nullptr) )
   {
-    v3 = ASN1_item_new((int)CMS_CertificateChoices_it);
+    v3 = ASN1_item_new((int)(uintptr_t)&CMS_CertificateChoices_it);
     v4 = v3;
     if ( v3 != 0 && sk_push(*v2, v3) == 0 )
     {
       v7 = v4;
       v4 = 0;
-      ASN1_item_free(v7, CMS_CertificateChoices_it);
+      ASN1_item_free(v7, (uint8_t *)&CMS_CertificateChoices_it);
     }
   }
   return v4;
@@ -9538,13 +9538,13 @@ int CMS_add0_RevocationInfoChoice(int *a1)
     return 0;
   if ( *v4 != nullptr || (v6 = (int *)(sk_new_null()), v2 = 0, *v4 = v6, v6 != nullptr) )
   {
-    v5 = ASN1_item_new((int)CMS_RevocationInfoChoice_it);
+    v5 = ASN1_item_new((int)(uintptr_t)&CMS_RevocationInfoChoice_it);
     v2 = v5;
     if ( v5 != 0 && sk_push(*v4, v5) == 0 )
     {
       v7 = v2;
       v2 = 0;
-      ASN1_item_free(v7, CMS_RevocationInfoChoice_it);
+      ASN1_item_free(v7, (uint8_t *)&CMS_RevocationInfoChoice_it);
     }
   }
   return v2;
@@ -10279,7 +10279,7 @@ uint32_t * CMS_add1_signer(int *a1, int a2, uint32_t *a3, int digestbyname, int 
     v6 = sub_1A0FAA0(a1);
     if ( v6 == 0 )
       return v5;
-    v5 = (uint32_t *)ASN1_item_new((int)CMS_SignerInfo_it);
+    v5 = (uint32_t *)ASN1_item_new((int)(uintptr_t)&CMS_SignerInfo_it);
     if ( v5 == nullptr )
     {
       ERR_put_error(46, 102, 65, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -10289,7 +10289,7 @@ LABEL_25:
 LABEL_26:
         v26 = (char)(uintptr_t)(v5);
         v5 = nullptr;
-        ASN1_item_free(v26, CMS_SignerInfo_it);
+        ASN1_item_free(v26, (uint8_t *)&CMS_SignerInfo_it);
       }
       return v5;
     }
@@ -14537,7 +14537,7 @@ int ECDSA_SIG_new()
 // ----------------------------------------------------------------------------
 int ECDSA_SIG_free(int a1)
 {
-  return ASN1_item_free(a1, ECDSA_SIG_it);
+  return ASN1_item_free(a1, (uint8_t *)&ECDSA_SIG_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -17222,7 +17222,7 @@ int d2i_PKCS8PrivateKey_bio(int a1, void **a2, int (*a3)(char *, int, uint32_t, 
   else
   {
     v6 = PKCS8_decrypt(v4, v10, v5);
-    X509_SIG_free((char)(uintptr_t)(v4));
+    X509_SIG_free((int)(uintptr_t)(v4));
     v7 = 0;
     if ( v6 != 0 )
     {
@@ -18129,7 +18129,7 @@ LABEL_9:
     X509_SIG_free(v13);
     return v8;
   }
-  X509_ALGOR_free((char)(uintptr_t)(*v8));
+  X509_ALGOR_free((int)(uintptr_t)(*v8));
   v10 = (void **)v8[1];
   *v8 = v9;
   ASN1_STRING_free(v10);
@@ -18185,7 +18185,7 @@ int d2i_PKCS12_fp(int a1, int *a2)
 // ----------------------------------------------------------------------------
 int PKCS12_x5092certbag(int a1)
 {
-  return (int)(uintptr_t)(PKCS12_item_pack_safebag(a1, X509_it, 158, 152));
+  return (int)(uintptr_t)(PKCS12_item_pack_safebag(a1, (int)(uintptr_t)&X509_it, 158, 152));
 }
 
 // ----------------------------------------------------------------------------
@@ -18194,7 +18194,7 @@ int PKCS12_x5092certbag(int a1)
 // ----------------------------------------------------------------------------
 int PKCS12_x509crl2certbag(int a1)
 {
-  return (int)(uintptr_t)(PKCS12_item_pack_safebag(a1, X509_CRL_it, 160, 153));
+  return (int)(uintptr_t)(PKCS12_item_pack_safebag(a1, (int)(uintptr_t)&X509_CRL_it, 160, 153));
 }
 
 // ----------------------------------------------------------------------------
@@ -18207,7 +18207,7 @@ int PKCS12_certbag2x509(int a1)
 
   v1 = 0;
   if ( OBJ_obj2nid(*(uint32_t *)a1) == 152 && OBJ_obj2nid(**(uint32_t **)(a1 + 4)) == 158 )
-    return ASN1_item_unpack(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4), X509_it);
+    return ASN1_item_unpack(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4), (int)(uintptr_t)&X509_it);
   return v1;
 }
 
@@ -18221,7 +18221,7 @@ int PKCS12_certbag2x509crl(int a1)
 
   v1 = 0;
   if ( OBJ_obj2nid(*(uint32_t *)a1) == 153 && OBJ_obj2nid(**(uint32_t **)(a1 + 4)) == 160 )
-    return ASN1_item_unpack(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4), X509_CRL_it);
+    return ASN1_item_unpack(*(uint32_t *)(*(uint32_t *)(a1 + 4) + 4), (int)(uintptr_t)&X509_CRL_it);
   return v1;
 }
 
@@ -19863,8 +19863,8 @@ int X509_REQ_add_extensions_nid(int *a1, int a2, unsigned int a3)
   {
     LOBYTE(v5) = 0;
 LABEL_6:
-    X509_ATTRIBUTE_free((char)(uintptr_t)(v5));
-    ASN1_TYPE_free((char)(uintptr_t)(v3));
+    X509_ATTRIBUTE_free((int)(uintptr_t)(v5));
+    ASN1_TYPE_free((int)(uintptr_t)(v3));
     return 0;
   }
   *v3 = 16;

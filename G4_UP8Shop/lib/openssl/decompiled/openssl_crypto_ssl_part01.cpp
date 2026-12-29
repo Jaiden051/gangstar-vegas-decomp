@@ -19787,7 +19787,7 @@ int PKCS8_PRIV_KEY_INFO_new()
 // ----------------------------------------------------------------------------
 int PKCS8_PRIV_KEY_INFO_free(int a1)
 {
-  return ASN1_item_free(a1, &PKCS8_PRIV_KEY_INFO_it);
+  return ASN1_item_free(a1, (uint8_t *)&PKCS8_PRIV_KEY_INFO_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -20239,7 +20239,7 @@ int ASN1_INTEGER_new()
 // ----------------------------------------------------------------------------
 int ASN1_INTEGER_free(int a1)
 {
-  return ASN1_item_free(a1, ASN1_INTEGER_it);
+  return ASN1_item_free(a1, (uint8_t *)&ASN1_INTEGER_it);
 }
 
 // ----------------------------------------------------------------------------
@@ -20275,7 +20275,7 @@ int ASN1_ENUMERATED_new()
 // ----------------------------------------------------------------------------
 int ASN1_ENUMERATED_free(int a1)
 {
-  return ASN1_item_free(a1, ASN1_ENUMERATED_it);
+  return ASN1_item_free(a1, (uint8_t *)&ASN1_ENUMERATED_it);
 }
 
 // ----------------------------------------------------------------------------
