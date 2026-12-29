@@ -212,7 +212,7 @@ namespace sociallib {
     int getUserLikes(int a1, int a2, uint32_t *a3);
     int likeApplicationObject(int a1, int a2, int a3);
     int likeApplication(int a1, int a2);
-    int getFriendsData(int a1, int a2, int a3, char a4, char a5, char a6);
+    int getFriendsData(int a1, int a2, int a3, int a4, int a5, char a6);
     int getAppId(int a1, int a2);
     int getUserAvatar(int a1, int a2, int a3);
     int getAvatar(int a1, int a2, int a3);
@@ -650,7 +650,7 @@ namespace sociallib {
 } // namespace sociallib
 namespace sociallib { namespace ClientSNSInterface {
   template <typename A1> inline int GetAccessToken(A1 a1) { return sociallib::ClientSNSInterface::GetAccessToken(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, char>::value)), int>::type = 0> inline int getFriendsData(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return sociallib::ClientSNSInterface::getFriendsData(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5), g4_arg_cast<char>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, char>::value)), int>::type = 0> inline int getFriendsData(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return sociallib::ClientSNSInterface::getFriendsData(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<char>(a6)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int getUid(A1 a1, A2 a2) { return sociallib::ClientSNSInterface::getUid(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const std::vector<std::string> *>::value && g4_can_pass<A4, char>::value)), int>::type = 0> inline int getUserData(A1 a1, A2 a2, A3 a3, A4 a4) { return sociallib::ClientSNSInterface::getUserData(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const std::vector<std::string> *>(a3), g4_arg_cast<char>(a4)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int isLoggedIn(A1 a1, A2 a2) { return sociallib::ClientSNSInterface::isLoggedIn(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }

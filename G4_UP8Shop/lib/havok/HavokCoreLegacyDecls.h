@@ -2893,8 +2893,8 @@ namespace hkOstream {
   int opShl(int a1, const char **a2);
   int opShl(int a1, float a2);
   inline int opShl(int a1, double a2) { return opShl(a1, static_cast<float>(a2)); }
-  int opShl_ea1550050(int a1, char *a2);
-  int opShl_ea15500e0(int a1, char *a2);
+  int opShl_ea1550050(int a1, int64_t a2);
+  int opShl_ea15500e0(int a1, uint64_t a2);
   int printf(hkOstream::Self *self, char *a2, ...);
   template <typename A1, typename A2, typename A3, typename std::enable_if<!g4_can_pass<A1, hkOstream::Self *>::value, int>::type = 0> inline int printf(A1 a1, A2 a2, A3 a3) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2), a3); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!g4_can_pass<A1, hkOstream::Self *>::value, int>::type = 0> inline int printf(A1 a1, A2 a2, A3 a3, A4 a4) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2), a3, a4); }
@@ -4509,7 +4509,7 @@ namespace hkQsTransformf {
 }
 namespace hkString {
   template <typename A1, typename A2, typename A3, typename A4> inline void * memSet(A1 a1, A2 a2, A3 a3, A4) { return hkString::memSet(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, const char *>::value)), int>::type = 0> inline int snprintf(A1 a1, A2 a2, A3 a3, A4 a4) { return hkString::snprintf(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<const char *>(a4)); }
+  template <typename A1, typename A2, typename A3, typename... Rest, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int snprintf(A1 a1, A2 a2, A3 a3, Rest... rest) { return hkString::snprintf(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<char *>(a3), rest...); }
 }
 namespace hkAlgorithm {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sortList(A1 a1) { return hkAlgorithm::sortList(g4_arg_cast<uint32_t *>(a1)); }

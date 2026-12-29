@@ -4806,7 +4806,7 @@ int hkOstream::opShl(int a1, float a2)
 // Function: hkOstream::opShl_ea1550050  (binary VA: 0x1550050)
 // Original: hkOstream::operator<<
 // ----------------------------------------------------------------------------
-int hkOstream::opShl_ea1550050(int a1, char *a2)
+int hkOstream::opShl_ea1550050(int a1, int64_t a2)
 {
   int v2;
   void (*v3)(int, uint8_t *, int);
@@ -4834,7 +4834,7 @@ int hkOstream::opShl_ea1550050(int a1, char *a2)
 // Function: hkOstream::opShl_ea15500e0  (binary VA: 0x15500e0)
 // Original: hkOstream::operator<<
 // ----------------------------------------------------------------------------
-int hkOstream::opShl_ea15500e0(int a1, char *a2)
+int hkOstream::opShl_ea15500e0(int a1, uint64_t a2)
 {
   int v2;
   void (*v3)(int, uint8_t *, int);

@@ -552,9 +552,9 @@
 // [0x154ffd0] (123 bytes) hkOstream::operator<<(float)
 // int hkOstream::operator<<(int a1, float a2);
 // [0x1550050] (130 bytes) hkOstream::operator<<(long long)
-// int hkOstream::operator<<(int a1, char *a2);
+// int hkOstream::operator<<(int a1, int64_t a2);
 // [0x15500e0] (130 bytes) hkOstream::operator<<(unsigned long long)
-// int hkOstream::operator<<(int a1, char *a2);
+// int hkOstream::operator<<(int a1, uint64_t a2);
 // [0x1550170] (112 bytes) hkOstream::printf(char const*,...)
 // int hkOstream::printf(hkOstream *this, char *a2, ...);
 // [0x15501e0] (95 bytes) hkOstream::operator<<(hkVector4f const&)

@@ -4534,7 +4534,7 @@ int sociallib::ClientSNSInterface::likeApplication(int a1, int a2)
 // Function: sociallib::ClientSNSInterface::getFriendsData  (binary VA: 0x1410520)
 // Original: sociallib::ClientSNSInterface::getFriendsData
 // ----------------------------------------------------------------------------
-int sociallib::ClientSNSInterface::getFriendsData(int a1, int a2, int a3, char a4, char a5, char a6)
+int sociallib::ClientSNSInterface::getFriendsData(int a1, int a2, int a3, int a4, int a5, char a6)
 {
   int result;
   unsigned int v7;

@@ -278,7 +278,7 @@
 // [0x1410440] (210 bytes) sociallib::ClientSNSInterface::likeApplication(sociallib::ClientSNSEnum)
 // int sociallib::ClientSNSInterface::likeApplication(int a1, int a2);
 // [0x1410520] (300 bytes) sociallib::ClientSNSInterface::getFriendsData(sociallib::ClientSNSEnum,sociallib::FriendTypeEnum,int,int,bool)
-// int sociallib::ClientSNSInterface::getFriendsData(int a1, int a2, int a3, char a4, char a5, char a6);
+// int sociallib::ClientSNSInterface::getFriendsData(int a1, int a2, int a3, int a4, int a5, char a6);
 // [0x1410650] (210 bytes) sociallib::ClientSNSInterface::getAppId(sociallib::ClientSNSEnum)
 // int sociallib::ClientSNSInterface::getAppId(int a1, int a2);
 // [0x1410730] (242 bytes) sociallib::ClientSNSInterface::getUserAvatar(sociallib::ClientSNSEnum,std::string)
