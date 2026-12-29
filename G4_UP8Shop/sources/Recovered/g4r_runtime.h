@@ -115,11 +115,53 @@ static inline uint8_t __ROL1__(uint8_t v, int n) { n &= 7; return n ? (uint8_t)(
 static inline uint8_t __ROR1__(uint8_t v, int n) { n &= 7; return n ? (uint8_t)((v >> n) | (v << (8 - n))) : v; }
 static inline uint64_t __ROL8__(uint64_t v, int n) { n &= 63; return n ? (v << n) | (v >> (64 - n)) : v; }
 static inline uint64_t __ROR8__(uint64_t v, int n) { n &= 63; return n ? (v >> n) | (v << (64 - n)) : v; }
-// carry / overflow of x + y and x - y
-#define __CFADD__(x, y) ((__typeof__(x))((x) + (y)) < (__typeof__(x))(x))
-#define __CFSUB__(x, y) ((__typeof__(x))(x) < (__typeof__(x))(y))
-#define __OFADD__(x, y) ({ __typeof__((x) + (y)) _o; __builtin_add_overflow((x), (y), &_o); })
-#define __OFSUB__(x, y) ({ __typeof__((x) - (y)) _o; __builtin_sub_overflow((x), (y), &_o); })
+// carry / overflow of x + y and x - y (single-eval, width-preserving, pointer-safe)
+static inline uint64_t g4r_flag_bits_s(int64_t v) { return (uint64_t)v; }
+static inline uint64_t g4r_flag_bits_u(uint64_t v) { return v; }
+static inline uint64_t g4r_flag_bits_p(const void *v) { return (uint64_t)(uintptr_t)v; }
+#define G4R_FLAG_BITS(v) _Generic((v), \
+  _Bool: g4r_flag_bits_u, \
+  unsigned char: g4r_flag_bits_u, \
+  unsigned short: g4r_flag_bits_u, \
+  unsigned int: g4r_flag_bits_u, \
+  unsigned long: g4r_flag_bits_u, \
+  unsigned long long: g4r_flag_bits_u, \
+  char: g4r_flag_bits_s, \
+  signed char: g4r_flag_bits_s, \
+  short: g4r_flag_bits_s, \
+  int: g4r_flag_bits_s, \
+  long: g4r_flag_bits_s, \
+  long long: g4r_flag_bits_s, \
+  default: g4r_flag_bits_p)(v)
+#define G4R_FLAG_W(x, y) (sizeof(x) > sizeof(y) ? sizeof(x) : sizeof(y))
+static inline int g4r_cfadd(uint64_t x, uint64_t y, size_t w) {
+  if (w == 1) { uint8_t  o; return __builtin_add_overflow((uint8_t)x,  (uint8_t)y,  &o); }
+  if (w == 2) { uint16_t o; return __builtin_add_overflow((uint16_t)x, (uint16_t)y, &o); }
+  if (w == 4) { uint32_t o; return __builtin_add_overflow((uint32_t)x, (uint32_t)y, &o); }
+  { uint64_t o; return __builtin_add_overflow(x, y, &o); }
+}
+static inline int g4r_cfsub(uint64_t x, uint64_t y, size_t w) {
+  if (w == 1) { uint8_t  o; return __builtin_sub_overflow((uint8_t)x,  (uint8_t)y,  &o); }
+  if (w == 2) { uint16_t o; return __builtin_sub_overflow((uint16_t)x, (uint16_t)y, &o); }
+  if (w == 4) { uint32_t o; return __builtin_sub_overflow((uint32_t)x, (uint32_t)y, &o); }
+  { uint64_t o; return __builtin_sub_overflow(x, y, &o); }
+}
+static inline int g4r_ofadd(uint64_t x, uint64_t y, size_t w) {
+  if (w == 1) { int8_t  o; return __builtin_add_overflow((int8_t)x,  (int8_t)y,  &o); }
+  if (w == 2) { int16_t o; return __builtin_add_overflow((int16_t)x, (int16_t)y, &o); }
+  if (w == 4) { int32_t o; return __builtin_add_overflow((int32_t)x, (int32_t)y, &o); }
+  { int64_t o; return __builtin_add_overflow((int64_t)x, (int64_t)y, &o); }
+}
+static inline int g4r_ofsub(uint64_t x, uint64_t y, size_t w) {
+  if (w == 1) { int8_t  o; return __builtin_sub_overflow((int8_t)x,  (int8_t)y,  &o); }
+  if (w == 2) { int16_t o; return __builtin_sub_overflow((int16_t)x, (int16_t)y, &o); }
+  if (w == 4) { int32_t o; return __builtin_sub_overflow((int32_t)x, (int32_t)y, &o); }
+  { int64_t o; return __builtin_sub_overflow((int64_t)x, (int64_t)y, &o); }
+}
+#define __CFADD__(x, y) g4r_cfadd(G4R_FLAG_BITS(x), G4R_FLAG_BITS(y), G4R_FLAG_W(x, y))
+#define __CFSUB__(x, y) g4r_cfsub(G4R_FLAG_BITS(x), G4R_FLAG_BITS(y), G4R_FLAG_W(x, y))
+#define __OFADD__(x, y) g4r_ofadd(G4R_FLAG_BITS(x), G4R_FLAG_BITS(y), G4R_FLAG_W(x, y))
+#define __OFSUB__(x, y) g4r_ofsub(G4R_FLAG_BITS(x), G4R_FLAG_BITS(y), G4R_FLAG_W(x, y))
 #define __SETS__(x) ((x) < 0)
 #define __SETP__(x, y) (__builtin_parity((uint8_t)((x) - (y))) == 0)
 #define G4R_PMF_IS_VIRTUAL(p) (((uint32_t)(p) & 1u) != 0 && (uint32_t)(p) < 0x10000u)

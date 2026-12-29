@@ -260,7 +260,7 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
         || G4_VCALL<int>(v17, 56) != *((uint32_t *)self + 36) )
       {
         v18 = *((uint32_t *)self + 7 * v22 + 13);
-        sprintf(s, "%s#%s");
+        sprintf(s, "%s#%s", v24, (const char *)(uintptr_t)v18);
         VideoBitmapAlpha = gameswf::createVideoBitmapAlpha(
                              (int *)self + 35,
                              s,
@@ -302,7 +302,7 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
         || G4_VCALL<int>(v6, 56) != *((uint32_t *)self + 38) )
       {
         v19 = *((uint32_t *)v23 + 1);
-        sprintf(s, "%s#%s");
+        sprintf(s, "%s#%s", "VideoCb", (const char *)(uintptr_t)v19);
         v7 = gameswf::createVideoBitmapAlpha(
                (int *)self + 37,
                s,
@@ -344,7 +344,7 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
         || G4_VCALL<int>(v11, 56) != *((uint32_t *)self + 40) )
       {
         v20 = *((uint32_t *)v23 + 1);
-        sprintf(s, "%s#%s");
+        sprintf(s, "%s#%s", "VideoCr", (const char *)(uintptr_t)v20);
         v12 = gameswf::createVideoBitmapAlpha(
                 (int *)self + 39,
                 s,
