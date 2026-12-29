@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Camera/Camera.h"
 #include "TU17_CharacterAndAnimation.h"
+
+#include <cstring>
 extern "C" void g4r_96c4e0(void);
 extern "C" void g4r_97ddc0(void);
 extern "C" void g4r_9ce6b0(void);
@@ -642,83 +645,53 @@ int sub_964D30(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_964D60  (binary VA: 0x964d60)
-// Original: sub_964D60
+// Original: Camera::setPosition(const vector3d<float>&)
 // ----------------------------------------------------------------------------
 uint32_t * sub_964D60(uint32_t *a1, uint32_t *a2)
 {
-  a1[4] = *a2;
-  a1[5] = a2[1];
-  a1[6] = a2[2];
+  reinterpret_cast<Camera *>(a1)->Camera::setPosition(*reinterpret_cast<const G4Vec3f *>(a2));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_964D80  (binary VA: 0x964d80)
-// Original: sub_964D80
+// Original: Camera::getPosition() const
 // ----------------------------------------------------------------------------
 int sub_964D80(int a1)
 {
-  return a1 + 16;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getPosition())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_964D90  (binary VA: 0x964d90)
-// Original: sub_964D90
+// Original: Camera::getLookAt() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_964D90(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[7];
-  a1[1] = a2[8];
-  a1[2] = a2[9];
+  G4Vec3f v = reinterpret_cast<const Camera *>(a2)->Camera::getLookAt();
+  std::memcpy(a1, &v, sizeof(v));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_964DB0  (binary VA: 0x964db0)
-// Original: sub_964DB0
+// Original: Camera::zoom(float)
 // ----------------------------------------------------------------------------
 int sub_964DB0(int a1, float a2)
 {
-  int result;
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-
-  result = a1;
-  v3 = *(float *)(a1 + 64);
-  if ( *(uint8_t *)(a1 + 60) == 0 )
-    *(float *)(a1 + 56) = v3;
-  v4 = v3 - a2;
-  *(float *)(a1 + 64) = v3 - a2;
-  if ( (float)(v3 - a2) <= 1.0 )
-  {
-    *(uint32_t *)(a1 + 64) = 1065353216;
-    v4 = 1.0;
-  }
-  *(uint8_t *)(a1 + 60) = 1;
-  *(float *)(a1 + 68) = (float)(v4 / v3) * *(float *)(a1 + 68);
-  return result;
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::zoom(a2);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_964E10  (binary VA: 0x964e10)
-// Original: sub_964E10
+// Original: Camera::resetZoom()
 // ----------------------------------------------------------------------------
 int sub_964E10(int a1)
 {
-  int result;
-  float v2; // xmm1_4
-  float v3; // xmm0_4
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 60) != 0 )
-  {
-    v2 = *(float *)(a1 + 64);
-    v3 = *(float *)(a1 + 56);
-    *(float *)(a1 + 64) = v3;
-    *(float *)(a1 + 68) = (float)(v3 / v2) * *(float *)(a1 + 68);
-  }
-  *(uint8_t *)(a1 + 60) = 0;
-  return result;
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::resetZoom();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1520,11 +1493,12 @@ int sub_965AF0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_965B70  (binary VA: 0x965b70)
-// Original: sub_965B70
+// Original: Camera::updateAngles(float, float)
 // ----------------------------------------------------------------------------
 int sub_965B70(int a1, float a2, float a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_965b70)((uint32_t)a1, COERCE_UNSIGNED_INT(a2), COERCE_UNSIGNED_INT(a3));
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::updateAngles(a2, a3);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -10130,16 +10104,17 @@ void nullsub_393()
 
 // ----------------------------------------------------------------------------
 // Function: sub_973DD0  (binary VA: 0x973dd0)
-// Original: sub_973DD0
+// Original: Camera::getTarget() const
 // ----------------------------------------------------------------------------
 int sub_973DD0(int a1)
 {
-  return *(uint32_t *)(a1 + 12);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->getTarget())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_973DF0  (binary VA: 0x973df0)
-// Original: sub_973DF0
+// Original: Camera::clean()
 // ----------------------------------------------------------------------------
 void sub_973DF0()
 {
@@ -23447,11 +23422,13 @@ uint16_t * sub_989EA0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_98A020  (binary VA: 0x98a020)
-// Original: sub_98A020
+// Original: Camera::getFacing() const
 // ----------------------------------------------------------------------------
 float * sub_98A020(float *a1, int a2)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_98a020)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  G4Vec3f v = reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a2))->Camera::getFacing();
+  std::memcpy(a1, &v, sizeof(v));
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -29586,16 +29563,12 @@ char sub_9A57E0(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A58F0  (binary VA: 0x9a58f0)
-// Original: sub_9A58F0
+// Original: Camera::setTarget(LevelObject *)
 // ----------------------------------------------------------------------------
 void sub_9A58F0(int a1, int a2)
 {
-  int v2;
-
-  v2 = 0;
-  if ( a2 != 0 )
-    v2 = a2 + 12;
-  sub_5F76C0((uint32_t *)(a1 + 12), v2);
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->setTarget(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -29644,31 +29617,13 @@ int sub_9A5960(uint32_t *a1, uint32_t *a2, int a3, int a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A59E0  (binary VA: 0x9a59e0)
-// Original: sub_9A59E0
+// Original: Camera::Camera(Camera::LookAt *) [C2]
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A59E0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 12), 0);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 92) = a2;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint8_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 96) = (uint32_t)(uintptr_t)(&dword_213B814);
+  Camera::ConstructBase(
+      reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1)),
+      reinterpret_cast<Camera::LookAt *>(static_cast<uintptr_t>(a2)));
   return &dword_213B814;
 }
 
@@ -30087,13 +30042,11 @@ uint32_t * sub_9A6530(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A67D0  (binary VA: 0x9a67d0)
-// Original: sub_9A67D0
+// Original: Camera::~Camera() [D1]
 // ----------------------------------------------------------------------------
 void sub_9A67D0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<Camera *>(a1)->Camera::~Camera();
 }
 
 // ----------------------------------------------------------------------------
@@ -30198,13 +30151,11 @@ void sub_9A6A30(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9A6AA0  (binary VA: 0x9a6aa0)
-// Original: sub_9A6AA0
+// Original: Camera::~Camera() [D0]
 // ----------------------------------------------------------------------------
 void sub_9A6AA0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2066968);
-  g4_std::string::Destroy(a1 + 24);
-  sub_5F76C0(a1 + 3, 0);
+  reinterpret_cast<Camera *>(a1)->Camera::~Camera();
   opDelete(a1);
 }
 
@@ -53090,21 +53041,21 @@ int sub_A03B00(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03B20  (binary VA: 0xa03b20)
-// Original: sub_A03B20
+// Original: Camera::enter()
 // ----------------------------------------------------------------------------
 int sub_A03B20(int a1)
 {
-  *(uint8_t *)(a1 + 52) = 1;
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::enter();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03B30  (binary VA: 0xa03b30)
-// Original: sub_A03B30
+// Original: Camera::exit()
 // ----------------------------------------------------------------------------
 int sub_A03B30(int a1)
 {
-  *(uint8_t *)(a1 + 52) = 0;
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::exit();
   return a1;
 }
 
@@ -53146,48 +53097,49 @@ void nullsub_412()
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03B80  (binary VA: 0xa03b80)
-// Original: sub_A03B80
+// Original: Camera::hasCollisions() const
 // ----------------------------------------------------------------------------
 int sub_A03B80()
 {
-  return 1;
+  return Camera::HasCollisionsDefault() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03B90  (binary VA: 0xa03b90)
-// Original: sub_A03B90
+// Original: Camera::getCameraPreset() const
 // ----------------------------------------------------------------------------
 int sub_A03B90(int a1)
 {
-  return *(uint32_t *)(a1 + 96);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getCameraPreset())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03BA0  (binary VA: 0xa03ba0)
-// Original: sub_A03BA0
+// Original: Camera::setLookAtHeightOffset(float)
 // ----------------------------------------------------------------------------
 int sub_A03BA0(int a1, int a2)
 {
-  *(uint32_t *)(a1 + 84) = a2;
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::setLookAtHeightOffset(COERCE_FLOAT(a2));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03BB0  (binary VA: 0xa03bb0)
-// Original: sub_A03BB0
+// Original: Camera::getLookAtHeightOffset() const
 // ----------------------------------------------------------------------------
 long double sub_A03BB0(int a1)
 {
-  return *(float *)(a1 + 84);
+  return reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getLookAtHeightOffset();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03BC0  (binary VA: 0xa03bc0)
-// Original: sub_A03BC0
+// Original: Camera::getLookAtHeight() const
 // ----------------------------------------------------------------------------
 long double sub_A03BC0(int a1)
 {
-  return (float)(*(float *)(a1 + 84) + *(float *)(a1 + 80));
+  return reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getLookAtHeight();
 }
 
 // ----------------------------------------------------------------------------
@@ -53486,11 +53438,13 @@ void g4_std::vector_Character_InteractionFun_a5432a::Destroy(void **self)
 
 // ----------------------------------------------------------------------------
 // Function: sub_A03F70  (binary VA: 0xa03f70)
-// Original: sub_A03F70
+// Original: Camera::setCameraPreset(const std::string&)
 // ----------------------------------------------------------------------------
 int sub_A03F70(int a1, int a2)
 {
-  return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 96, a2));
+  reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->Camera::setCameraPreset(
+      *reinterpret_cast<const G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return a1 + 96;
 }
 
 // ----------------------------------------------------------------------------

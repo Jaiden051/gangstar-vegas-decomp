@@ -1,18 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Camera/FollowCamera.h"
 #include "TU25_MenuControllerPart5.h"
-extern "C" void g4r_bfbb80(void);
 
-
-
-
-
-
-
-
-
+#include <cstring>
+#include <new>
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_bfbeb0(void);
 extern "C" void g4r_bfb870(void);
 
 
@@ -47,167 +40,72 @@ int sub_BFA560()
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA660  (binary VA: 0xbfa660)
-// Original: sub_BFA660
+// Original: FollowCamera::getLookAt() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_BFA660(uint32_t *a1, uint32_t *a2)
 {
-  *a1 = a2[39];
-  a1[1] = a2[40];
-  a1[2] = a2[41];
+  G4Vec3f v = reinterpret_cast<const FollowCamera *>(a2)->FollowCamera::getLookAt();
+  std::memcpy(a1, &v, sizeof(v));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA690  (binary VA: 0xbfa690)
-// Original: sub_BFA690
+// Original: FollowCamera::setPosition(const vector3d<float>&)
 // ----------------------------------------------------------------------------
 uint32_t * sub_BFA690(uint32_t *a1, int *a2)
 {
-  int v3;
-  int v4;
-  int v5;
-
-  v3 = *a2;
-  a1[25] = *a2;
-  v4 = a2[1];
-  a1[26] = v4;
-  v5 = a2[2];
-  a1[27] = v5;
-  a1[28] = v3;
-  a1[29] = v4;
-  a1[30] = v5;
-  a1[31] = *a2;
-  a1[32] = a2[1];
-  a1[33] = a2[2];
-  a1[37] = 0;
-  a1[38] = 0;
-  a1[34] = 0;
-  a1[35] = 0;
-  a1[36] = 0;
-  a1[4] = *a2;
-  a1[5] = a2[1];
-  a1[6] = a2[2];
+  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::setPosition(*reinterpret_cast<const G4Vec3f *>(a2));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA720  (binary VA: 0xbfa720)
-// Original: sub_BFA720
+// Original: FollowCamera::setPosition(const vector3d<float>&, int)
 // ----------------------------------------------------------------------------
 int sub_BFA720(int a1, int *a2, int a3)
 {
-  float v3; // xmm0_4
-  int result;
-  int v5;
-  int v6;
-  int v7;
-
-  v3 = (float)a3;
-  result = a1;
-  if ( (float)a3 == 0.0 )
-  {
-    v5 = *a2;
-    *(uint32_t *)(a1 + 100) = *a2;
-    v6 = a2[1];
-    *(uint32_t *)(a1 + 104) = v6;
-    v7 = a2[2];
-    *(uint32_t *)(a1 + 108) = v7;
-  }
-  else
-  {
-    v5 = *(uint32_t *)(a1 + 100);
-    v6 = *(uint32_t *)(a1 + 104);
-    v7 = *(uint32_t *)(a1 + 108);
-  }
-  *(uint32_t *)(a1 + 112) = v5;
-  *(uint32_t *)(a1 + 116) = v6;
-  *(uint32_t *)(a1 + 120) = v7;
-  *(uint32_t *)(a1 + 124) = *a2;
-  *(uint32_t *)(a1 + 128) = a2[1];
-  *(uint32_t *)(a1 + 132) = a2[2];
-  *(uint32_t *)(a1 + 136) = 0;
-  *(float *)(a1 + 148) = v3;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(float *)(a1 + 152) = v3;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 16) = v5;
-  *(uint32_t *)(a1 + 20) = v6;
-  *(uint32_t *)(a1 + 24) = v7;
-  return result;
+  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::setPosition(
+      *reinterpret_cast<const G4Vec3f *>(a2), a3);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA7F0  (binary VA: 0xbfa7f0)
-// Original: sub_BFA7F0
+// Original: FollowCamera::getCameraPreset() const
 // ----------------------------------------------------------------------------
 const char * sub_BFA7F0(int a1)
 {
-  const char *result;
-
-  result = *(const char **)(a1 + 96);
-  if ( *((uint32_t *)result - 3) == 0 )
-  {
-    result = "FollowCameraExterior";
-    if ( *(uint32_t *)(a1 + 392) != 0 )
-      return "FollowCameraInterior";
-  }
-  return result;
+  return reinterpret_cast<const FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::getCameraPreset();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA820  (binary VA: 0xbfa820)
-// Original: sub_BFA820
+// Original: FollowCamera::enter()
 // ----------------------------------------------------------------------------
 int sub_BFA820(int a1)
 {
-  int result;
-
-  result = sub_973DD0(a1);
-  if ( result != 0 )
-  {
-    result = sub_973DD0(a1);
-    *(uint8_t *)(result + 1971) = 1;
-  }
-  *(uint8_t *)(a1 + 52) = 1;
-  return result;
+  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::enter();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA870  (binary VA: 0xbfa870)
-// Original: sub_BFA870
+// Original: FollowCamera::~FollowCamera() [D1]
 // ----------------------------------------------------------------------------
 void sub_BFA870(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206B388);
-  sub_9A67D0(a1);
+  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::~FollowCamera();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFA8A0  (binary VA: 0xbfa8a0)
-// Original: sub_BFA8A0
+// Original: FollowCamera::resetLock(bool)
 // ----------------------------------------------------------------------------
 float * sub_BFA8A0(float *a1, char a2)
 {
-  float *result;
-
-  result = a1;
-  if ( a2 != 0 && a1[87] > 0.0 )
-  {
-    a1[84] = 0.275f;
-    a1[83] = 0.275f;
-    a1[82] = 0.275f;
-    a1[85] = 0.0;
-    a1[86] = 0.0;
-  }
-  else
-  {
-    a1[89] = 0.0;
-    a1[88] = 0.0;
-    a1[87] = 0.0;
-    a1[90] = 0.0;
-    a1[91] = 0.0;
-  }
-  return result;
+  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::resetLock(a2 != 0);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -443,12 +341,11 @@ int sub_BFAB60(float *a1, float *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFB040  (binary VA: 0xbfb040)
-// Original: sub_BFB040
+// Original: FollowCamera::~FollowCamera() [D0]
 // ----------------------------------------------------------------------------
 void sub_BFB040(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_206B388);
-  sub_9A67D0(a1);
+  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::~FollowCamera();
   opDelete(a1);
 }
 
@@ -671,186 +568,41 @@ uint32_t * sub_BFB2C0(uint32_t *result, uint32_t *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFB320  (binary VA: 0xbfb320)
-// Original: sub_BFB320
+// Original: FollowCamera::hasCollisions() const
 // ----------------------------------------------------------------------------
 int sub_BFB320(int a1)
 {
-  int v1;
-  int v2;
-  int v4;
-  int v5;
-
-  v1 = 1;
-  v2 = sub_973DD0(a1);
-  if ( v2 != 0 && *(uint32_t *)(*(uint32_t *)(v2 + 408) - 12) != 0 )
-  {
-    v4 = *(uint32_t *)(v2 + 404);
-    if ( v4 != 0 && (G4_VCALL<int>(v4, 32) & 2) != 0 )
-    {
-      v5 = sub_973DD0(a1);
-      LOBYTE(v5) = *(uint32_t *)(v5 + 2180) != 2;
-      return v5;
-    }
-  }
-  return v1;
+  return reinterpret_cast<const FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::hasCollisions() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFB3A0  (binary VA: 0xbfb3a0)
-// Original: sub_BFB3A0
+// Original: FollowCamera::getCharacter()
 // ----------------------------------------------------------------------------
 int sub_BFB3A0(int a1)
 {
-  return sub_973DD0(a1);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const FollowCamera *>(static_cast<uintptr_t>(a1))->getTarget())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFB3D0  (binary VA: 0xbfb3d0)
-// Original: sub_BFB3D0
+// Original: FollowCamera::goBehind(LevelObject *)
 // ----------------------------------------------------------------------------
 void sub_BFB3D0(float *a1, int a2)
 {
-  float *v2;
-  int *v3;
-  int v4;
-  int v5;
-  float v6; // xmm0_4
-  float v7; // xmm1_4
-  float v8; // xmm1_4
-  float v9; // xmm0_4
-  float v10; // xmm2_4
-  float v11; // xmm3_4
-  float v12; // xmm2_4
-  float v13; // xmm4_4
-  float *v14;
-  int *v15;
-  float v16; // xmm5_4
-  float v17; // xmm2_4
-  float v18; // xmm3_4
-  float v19; // xmm1_4
-  float v20; // xmm2_4
-  float v21; // xmm0_4
-  int v22;
-  float *v23;
-  float v24; // xmm5_4
-  float v25; // xmm0_4
-  float v26; // xmm1_4
-  float v27;
-  float *v28;
-  float *v29;
-  typedef int *_g4_t_v30;
-  typedef int *_g4_t_v31;
-  typedef float _g4_t_v32;
-  typedef float _g4_t_v33;
-  typedef float _g4_t_v34[3];
-  typedef float _g4_t_v35[6];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (4u + sizeof(_g4_t_v30)) > _g4_s0 ? (4u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v31)) > _g4_s1 ? (4u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (76u + sizeof(_g4_t_v32)) > _g4_s2 ? (76u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (80u + sizeof(_g4_t_v33)) > _g4_s3 ? (80u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (92u + sizeof(_g4_t_v34)) > _g4_s4 ? (92u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (104u + sizeof(_g4_t_v35)) > _g4_s5 ? (104u + sizeof(_g4_t_v35)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 76u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 80u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 92u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 104u);
-
-  if ( a2 != 0 )
-  {
-    v2 = *((float **)a1 + 23);
-    v3 = *(int **)v2;
-    if ( *(uint32_t *)v2 != 0 )
-    {
-      v4 = *v3;
-      v30 = *(int **)v2;
-      if ( (*((uint8_t *)v3 + 245) & 8) != 0 )
-      {
-        v28 = (float *)(*(int (**)(int *))(v4 + 64))(v30);
-        v7 = (float)(v28[3] + *v28) * 0.5;
-        v6 = (float)(v28[4] + v28[1]) * 0.5;
-      }
-      else
-      {
-        v5 = (*(int (**)(int *))(v4 + 72))(v30);
-        v6 = *(float *)(v5 + 52);
-        v7 = *(float *)(v5 + 48);
-      }
-      v33 = v6 + v2[2];
-      v32 = v7 + v2[1];
-    }
-    else
-    {
-      v33 = 0.0;
-      v32 = 0.0;
-    }
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a2 + 52))(v34, (uint32_t)(uintptr_t)(a2));
-    v8 = v34[0] - v32;
-    v9 = v34[1] - v33;
-    v10 = (float)(v9 * v9) + (float)(v8 * v8);
-    if ( v10 != 0.0 )
-    {
-      v11 = 1.0 / fsqrt(v10);
-      v12 = (float)((float)((float)(v10 * v11) * v11) + -3.0) * (float)(v11 * -0.5);
-      v8 = v8 * v12;
-      v9 = v9 * v12;
-    }
-    v13 = a1[17];
-    v14 = *((float **)a1 + 23);
-    v15 = *(int **)v14;
-    v16 = 0.0;
-    v17 = sqrt((double)a1[16] * a1[16] - (double)v13 * v13);
-    v18 = v17 * v8;
-    v19 = 0.0;
-    v20 = v17 * v9;
-    v21 = 0.0;
-    if ( *(uint32_t *)v14 != 0 )
-    {
-      v22 = *v15;
-      v31 = *(int **)v14;
-      if ( (*((uint8_t *)v15 + 245) & 8) != 0 )
-      {
-        v29 = (float *)(*(int (**)(int *))(v22 + 64))(v31);
-        v26 = (float)(v29[3] + *v29) * 0.5;
-        v25 = (float)(v29[4] + v29[1]) * 0.5;
-        v24 = (float)(v29[5] + v29[2]) * 0.5;
-      }
-      else
-      {
-        v23 = (float *)(*(int (**)(int *))(v22 + 72))(v31);
-        v24 = v23[14];
-        v25 = v23[13];
-        v26 = v23[12];
-      }
-      v19 = v26 + v14[1];
-      v21 = v25 + v14[2];
-      v16 = v24 + v14[3];
-    }
-    v27 = *a1;
-    v35[0] = v19 - v18;
-    v35[1] = v21 - v20;
-    v35[2] = v13 + v16;
-    (*(void (**)(float *, float *))(LODWORD(v27) + 8))(a1, v35);
-  }
+  reinterpret_cast<FollowCamera *>(a1)->goBehind(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFB650  (binary VA: 0xbfb650)
-// Original: sub_BFB650
+// Original: FollowCamera::setClimbingMode(bool)
 // ----------------------------------------------------------------------------
 int sub_BFB650(int a1, char a2)
 {
-  int result;
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 400) != a2 )
-    *(uint8_t *)(a1 + 400) = a2;
-  return result;
+  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->setClimbingMode(a2 != 0);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -997,134 +749,59 @@ int sub_BFB870(const char *a1, int *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFBB80  (binary VA: 0xbfbb80)
-// Original: sub_BFBB80
+// Original: FollowCamera::setGlobals(FollowCamera::eFollowMode)
 // ----------------------------------------------------------------------------
 int sub_BFBB80(int *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_bfbb80)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  reinterpret_cast<FollowCamera *>(a1)->setGlobals(static_cast<FollowCamera::eFollowMode>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFBEB0  (binary VA: 0xbfbeb0)
-// Original: sub_BFBEB0
+// Original: FollowCamera::_init(LevelObject *, FollowCamera::eCamDirection, bool)
 // ----------------------------------------------------------------------------
 int sub_BFBEB0(int a1, int a2, int a3, char a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_bfbeb0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->_init(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)),
+      static_cast<FollowCamera::eCamDirection>(a3),
+      a4 != 0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFC860  (binary VA: 0xbfc860)
-// Original: sub_BFC860
+// Original: FollowCamera::setFollowMode(FollowCamera::eFollowMode)
 // ----------------------------------------------------------------------------
 int sub_BFC860(int a1, int a2)
 {
-  int v2;
-
-  *(uint32_t *)(a1 + 392) = a2;
-  v2 = sub_973DD0(a1);
-  return sub_BFBEB0(a1, v2, 0, 1);
+  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->setFollowMode(
+      static_cast<FollowCamera::eFollowMode>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFC8C0  (binary VA: 0xbfc8c0)
-// Original: sub_BFC8C0
+// Original: FollowCamera::init(LevelObject *, int, bool)
 // ----------------------------------------------------------------------------
 int sub_BFC8C0(int a1, int a2, int a3, char a4)
 {
-  int result;
-
-  result = sub_BFBEB0(a1, a2, a3, a4);
-  *(uint8_t *)(a1 + 52) = 0;
-  return result;
+  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::init(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), a3, a4 != 0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFC900  (binary VA: 0xbfc900)
-// Original: sub_BFC900
+// Original: FollowCamera::FollowCamera(Character *, Camera::LookAt *)
 // ----------------------------------------------------------------------------
 int sub_BFC900(int a1, int a2, int a3)
 {
-  int result;
-
-  sub_9A59E0(a1, a3);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B388);
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = 0;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = 0;
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0;
-  *(uint32_t *)(a1 + 220) = 0;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint32_t *)(a1 + 228) = 0;
-  *(uint32_t *)(a1 + 232) = 0;
-  *(uint32_t *)(a1 + 236) = 0;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 252) = 0;
-  *(uint32_t *)(a1 + 256) = 0;
-  *(uint32_t *)(a1 + 260) = 0;
-  *(uint32_t *)(a1 + 264) = 0;
-  *(uint32_t *)(a1 + 268) = 0;
-  *(uint32_t *)(a1 + 272) = 0;
-  *(uint32_t *)(a1 + 276) = 0;
-  *(uint32_t *)(a1 + 280) = 0;
-  *(uint32_t *)(a1 + 284) = 0;
-  *(uint32_t *)(a1 + 288) = 0;
-  *(uint32_t *)(a1 + 292) = 0;
-  *(uint32_t *)(a1 + 296) = 0;
-  *(uint32_t *)(a1 + 300) = 0;
-  *(uint32_t *)(a1 + 304) = 0;
-  *(uint32_t *)(a1 + 308) = 0;
-  *(uint32_t *)(a1 + 312) = 0;
-  *(uint32_t *)(a1 + 316) = 0;
-  *(uint32_t *)(a1 + 320) = 0;
-  *(uint32_t *)(a1 + 336) = 0;
-  *(uint32_t *)(a1 + 332) = 0;
-  *(uint32_t *)(a1 + 328) = 0;
-  *(uint32_t *)(a1 + 340) = 0;
-  *(uint32_t *)(a1 + 344) = 0;
-  *(uint32_t *)(a1 + 356) = 0;
-  *(uint32_t *)(a1 + 352) = 0;
-  *(uint32_t *)(a1 + 348) = 0;
-  *(uint32_t *)(a1 + 360) = 0;
-  *(uint8_t *)(a1 + 324) = 1;
-  *(uint32_t *)(a1 + 364) = 0;
-  *(uint32_t *)(a1 + 376) = 0;
-  *(uint32_t *)(a1 + 380) = 0;
-  *(uint32_t *)(a1 + 384) = 0;
-  *(uint8_t *)(a1 + 372) = 0;
-  *(uint32_t *)(a1 + 392) = 0;
-  *(uint8_t *)(a1 + 400) = 0;
-  result = sub_BFBEB0(a1, a2, 0, 1);
-  *(uint8_t *)(a1 + 52) = 0;
-  return result;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) FollowCamera(
+      reinterpret_cast<Character *>(static_cast<uintptr_t>(a2)),
+      reinterpret_cast<Camera::LookAt *>(static_cast<uintptr_t>(a3)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1999,10 +1676,10 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
             {
               if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
               {
-                v286 = COERCE_FLOAT((uint32_t)(uintptr_t)byte_20D3300); // G4_PTR32
-                sub_A728F0((int)byte_20D3300);
+                v286 = COERCE_FLOAT((uint32_t)(uintptr_t)&byte_20D3300); // G4_PTR32
+                sub_A728F0(&byte_20D3300);
                 _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
-                __cxa_atexit((void (*)(void *))sub_545B10, byte_20D3300, &unk_20D1280);
+                __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
               }
               if ( byte_20D3390 == 0 )
               {
@@ -2743,62 +2420,24 @@ LABEL_110:
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFEE60  (binary VA: 0xbfee60)
-// Original: sub_BFEE60
+// Original: Camera::LookAt::getPosition() const
 // ----------------------------------------------------------------------------
 float * sub_BFEE60(float *a1, float *a2)
 {
-  int *v2;
-  int v3;
-  float *v4;
-  float v5; // xmm0_4
-  float v6; // xmm1_4
-  float v7; // xmm2_4
-  float *v9;
-  int *v10;
-
-  v2 = *(int **)a2;
-  if ( *(uint32_t *)a2 != 0 )
-  {
-    v3 = *v2;
-    v10 = *(int **)a2;
-    if ( (*((uint8_t *)v2 + 245) & 8) != 0 )
-    {
-      v9 = (float *)(*(int (**)(int *))(v3 + 64))(v10);
-      v7 = (float)(v9[3] + *v9) * 0.5;
-      v6 = (float)(v9[4] + v9[1]) * 0.5;
-      v5 = (float)(v9[5] + v9[2]) * 0.5;
-    }
-    else
-    {
-      v4 = (float *)(*(int (**)(int *))(v3 + 72))(v10);
-      v5 = v4[14];
-      v6 = v4[13];
-      v7 = v4[12];
-    }
-    *a1 = v7;
-    a1[1] = v6;
-    a1[2] = v5;
-    *a1 = v7 + a2[1];
-    a1[1] = v6 + a2[2];
-    a1[2] = v5 + a2[3];
-  }
-  else
-  {
-    *a1 = 0.0;
-    a1[1] = 0.0;
-    a1[2] = 0.0;
-  }
+  G4Vec3f v = reinterpret_cast<const Camera::LookAt *>(a2)->getPosition();
+  std::memcpy(a1, &v, sizeof(v));
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BFEF40  (binary VA: 0xbfef40)
-// Original: sub_BFEF40
+// Original: FollowCamera::setCameraPreset(const std::string&)
 // ----------------------------------------------------------------------------
 int sub_BFEF40(int *a1, int a2)
 {
-  g4_std::string::assign_str(a1 + 24, a2);
-  return sub_BFBB80(a1, a1[98]);
+  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::setCameraPreset(
+      *reinterpret_cast<const G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 
