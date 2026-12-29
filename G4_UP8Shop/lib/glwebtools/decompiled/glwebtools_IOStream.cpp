@@ -202,7 +202,7 @@ void glwebtools::IOStream::Destroy_ea1405ab0(glwebtools::IOStream::Self *self)
 // Demangled: glwebtools::IOStream::IOStream(void)
 // ============================================================================
 // Alternative name is '_ZN10glwebtools8IOStreamC2Ev'
-int (**glwebtools::IOStream::IOStream(glwebtools::IOStream::Self *self))(glf::FileStreamImpl::Self *)
+int (**glwebtools::IOStream::Construct(glwebtools::IOStream::Self *self))(glf::FileStreamImpl::Self *)
 {
   glf::FileStreamImpl::Self *v1;
 

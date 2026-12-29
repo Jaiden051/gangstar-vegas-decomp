@@ -1,6 +1,7 @@
 #pragma once
 // Unified PCH eviction legacy declarations (Wave27_25B:Glotv3) — non-PCH.
 #include "Core/Utils/DecompTypes.h"
+#include "Glotv3/Glotv3Types.h"
 
 namespace boost {
   namespace detail {
@@ -28,54 +29,6 @@ namespace boost {
   } // namespace detail
 } // namespace boost
 namespace glotv3 {
-  namespace Event {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Event
-  namespace EventOfDataBuffered {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfDataBuffered
-  namespace EventOfEraseEverything {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfEraseEverything
-  namespace EventOfError {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfError
-  namespace EventOfGameLaunchResume {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfGameLaunchResume
-  namespace EventOfGlotAppDetails {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfGlotAppDetails
-  namespace EventOfInstallFromIAD {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfInstallFromIAD
-  namespace EventOfInstallReferral {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfInstallReferral
-  namespace EventOfLog {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfLog
-  namespace EventOfReinstall {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfReinstall
-  namespace EventOfSpyConfirmFailed {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfSpyConfirmFailed
-  namespace EventOfSpyConfirmReceived {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfSpyConfirmReceived
-  namespace EventOfSpyConfirmSending {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfSpyConfirmSending
-  namespace EventOfTimerFired {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfTimerFired
-  namespace EventOfUserDevice {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfUserDevice
-  namespace EventOfUserIdentifiersChanged {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace EventOfUserIdentifiersChanged
   namespace EventValue {
     struct Self { uint8_t opaque[256]; };
     namespace op_rapidjson {
@@ -155,194 +108,9 @@ namespace glotv3 {
   namespace DNSClient {
     void Construct(glotv3::DNSClient::Self *self, glotv3::TrackingManager::Self *a2);
   } // namespace DNSClient
-  namespace Event {
-    extern uintptr_t BehaviorOfKey;
-    extern uintptr_t Type;
-    extern uintptr_t keyConnectivity;
-    extern uintptr_t keyCount;
-    extern uintptr_t keyCountSmartBatch;
-    extern uintptr_t keyData;
-    extern uintptr_t keyEventRoot;
-    extern uintptr_t keyGameTime;
-    extern uintptr_t keyGameVersion;
-    extern uintptr_t keyMonotonic;
-    extern uintptr_t keyPreviousTimeOnDevice;
-    extern uintptr_t keyPromotedBatch;
-    extern uintptr_t keySessionId;
-    extern uintptr_t keySessionTime;
-    extern uintptr_t keyToken;
-    extern uintptr_t keyTs;
-    extern uintptr_t keyTsLocal;
-    extern uintptr_t keyType;
-    extern uintptr_t keyUuid;
-    void Destroy(glotv3::Event::Self *self);
-    void Destroy_ea133d8a0(glotv3::Event::Self *self);
-    glotv3::Event::Self * setIsAutomatic(glotv3::Event::Self *self, bool a2);
-    int isAutomatic(glotv3::Event::Self *self);
-    int setPriority(int a1, int a2);
-    int getPriority(glotv3::Event::Self *self);
-    void * getRoot(glotv3::Event::Self *self);
-    const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> * setRoot(glotv3::Event::Self *self, const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *a2);
-    void setData(glotv3::Event::Self *self, rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *a2);
-    int removeKeyPair(int a1, uint8_t **a2);
-    int removeRootPair(int a1, uint8_t **a2);
-    bool hasRootPair(int a1, uint8_t **a2);
-    bool hasToken(glotv3::Event::Self *self);
-    bool hasTimestamp(glotv3::Event::Self *self);
-    int getToken(glotv3::Event::Self *self);
-    int getTimestamp(glotv3::Event::Self *self);
-    int hasData(glotv3::Event::Self *self);
-    bool hasKeyPair(int a1, uint8_t **a2);
-    bool hasSmartCount(glotv3::Event::Self *self);
-    bool hasCount(glotv3::Event::Self *self);
-    bool hasConnectivity(glotv3::Event::Self *self);
-    bool hasGameTime(glotv3::Event::Self *self);
-    int getSmartCount(glotv3::Event::Self *self);
-    int getCount(glotv3::Event::Self *self);
-    long double getSessionTime(glotv3::Event::Self *self);
-    int getSessionId(glotv3::Event::Self *self);
-    long double getGameTime(glotv3::Event::Self *self);
-    int getConnectivity(glotv3::Event::Self *self);
-    long double getKeyPairAsDouble(int a1, char **a2);
-    int getKeyPairAsUInt(int a1, char **a2);
-    int getKeyPairType(int a1, const char **a2);
-    glotv3::Event::Self * getGameVersion(glotv3::Event::Self *self, int a2);
-    uint32_t * getKeyPair(uint32_t *a1, int a2, char **a3);
-    int hasType(glotv3::Event::Self *self);
-    int getEventType(glotv3::Event::Self *self);
-    bool isLibspyEvent(glotv3::Event::Self *self);
-    glotv3::Event::Self * getUUID(glotv3::Event::Self *self, uint32_t *a2);
-    char ** addKeyPairWithSerDesType(int a1, uint8_t **a2, uint32_t *a3);
-    char ** addKeyPair(int a1, uint8_t **a2, void *a3);
-    void setSmartCount(glotv3::Event::Self *self, void *a2);
-    void setCount(glotv3::Event::Self *self, void *a2);
-    void setSessionTime(glotv3::Event::Self *self, double a2);
-    void setSessionId(glotv3::Event::Self *self, void *a2);
-    void setGameTime(glotv3::Event::Self *self, double a2);
-    void setConnectivity(int a1, void *a2);
-    char ** addKeyPair(int a1, uint8_t **a2, uint8_t **a3);
-    char ** setGameVersion(int a1, uint8_t **a2);
-    char ** addRootPairWithSerDesType(int a1, uint8_t **a2, uint32_t *a3);
-    char ** addRootPair(int a1, uint8_t **a2, void *a3);
-    void setEventType(glotv3::Event::Self *self, void *a2);
-    void setToken(glotv3::Event::Self *self, void *a2);
-    char ** addRootPair(int a1, uint8_t **a2, uint8_t **a3);
-    volatile int32_t * setRootKeysValues(glotv3::Event::Self *self);
-    glotv3::Event::Self * Construct(glotv3::Event::Self *self, bool a2);
-    void serializeToImplementation(glotv3::Event::Self *a1, char **a2);
-    const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> * deserializeToImplementation(glotv3::Event::Self *self, std::vector<char> *a2);
-  } // namespace Event
   namespace EventList {
     char * addEvent(int a1, glotv3::Event::Self **a2);
   } // namespace EventList
-  namespace EventOfDataBuffered {
-    void Destroy(glotv3::EventOfDataBuffered::Self *self);
-    void Destroy_ea1347670(glotv3::EventOfDataBuffered::Self *self);
-    void Construct(glotv3::EventOfDataBuffered::Self *self);
-  } // namespace EventOfDataBuffered
-  namespace EventOfEraseEverything {
-    void Destroy(glotv3::EventOfEraseEverything::Self *self);
-    void Destroy_ea13473a0(glotv3::EventOfEraseEverything::Self *self);
-    void Construct(glotv3::EventOfEraseEverything::Self *self);
-  } // namespace EventOfEraseEverything
-  namespace EventOfError {
-    extern uintptr_t k_KeyErrorTrackerId;
-    extern uintptr_t k_KeyReason;
-    extern uintptr_t k_KeyRevision;
-    void Destroy(glotv3::EventOfError::Self *self);
-    void Destroy_ea1347210(glotv3::EventOfError::Self *self);
-    int Construct(glotv3::Event::Self *a1, void *a2, uint8_t **a3);
-    glotv3::Event::Self ** s_OfType(glotv3::Event::Self **a1, void *a2, int a3);
-  } // namespace EventOfError
-  namespace EventOfGameLaunchResume {
-    extern uintptr_t k_KeyChannelID;
-    extern uintptr_t k_KeyCrashDetection;
-    extern uintptr_t k_KeyLaunchType;
-    extern uintptr_t k_KeyTimeBetweenSessions;
-    extern uintptr_t k_KeyTimeSpent;
-    void Destroy(glotv3::EventOfGameLaunchResume::Self *self);
-    void Destroy_ea1347620(glotv3::EventOfGameLaunchResume::Self *self);
-    void Construct(glotv3::EventOfGameLaunchResume::Self *self, bool a2, bool a3, bool a4, double a5, void *a6);
-    void ResetDetectedLaunchAfterRestartDevice(glotv3::EventOfGameLaunchResume::Self *self, bool a2);
-    void SetChannelID(glotv3::EventOfGameLaunchResume::Self *self, void *a2);
-  } // namespace EventOfGameLaunchResume
-  namespace EventOfGlotAppDetails {
-    extern uintptr_t k_KeyDownloadCode;
-    extern uintptr_t k_KeyIgpCode;
-    extern uintptr_t k_KeyInjectedIgpCode;
-    void Destroy(glotv3::EventOfGlotAppDetails::Self *self);
-    void Destroy_ea13475d0(glotv3::EventOfGlotAppDetails::Self *self);
-    glotv3::EventOfGlotAppDetails::Self * Construct(glotv3::EventOfGlotAppDetails::Self *self);
-  } // namespace EventOfGlotAppDetails
-  namespace EventOfInstallFromIAD {
-    void Destroy(glotv3::EventOfInstallFromIAD::Self *self);
-    void Destroy_ea1347440(glotv3::EventOfInstallFromIAD::Self *self);
-    void Construct(glotv3::EventOfInstallFromIAD::Self *self);
-  } // namespace EventOfInstallFromIAD
-  namespace EventOfInstallReferral {
-    extern uintptr_t k_KeyUtmCampaign;
-    extern uintptr_t k_KeyUtmContent;
-    extern uintptr_t k_KeyUtmMedium;
-    extern uintptr_t k_KeyUtmSource;
-    extern uintptr_t k_KeyUtmTerm;
-    void Destroy(glotv3::EventOfInstallReferral::Self *self);
-    void Destroy_ea1347580(glotv3::EventOfInstallReferral::Self *self);
-    void Construct(glotv3::EventOfInstallReferral::Self *self);
-    char ** SetInstallRefferal(glotv3::EventOfInstallReferral::Self *self, std::map<std::string,std::string> *a2);
-  } // namespace EventOfInstallReferral
-  namespace EventOfLog {
-    void Destroy(glotv3::EventOfLog::Self *self);
-    void Destroy_ea1347260(glotv3::EventOfLog::Self *self);
-    void Construct(glotv3::Event::Self *a1, uint8_t **a2, uint8_t **a3, void *a4);
-  } // namespace EventOfLog
-  namespace EventOfReinstall {
-    void Destroy(glotv3::EventOfReinstall::Self *self);
-    void Destroy_ea1347490(glotv3::EventOfReinstall::Self *self);
-    void Construct(glotv3::EventOfReinstall::Self *self);
-  } // namespace EventOfReinstall
-  namespace EventOfSpyConfirmFailed {
-    void Destroy(glotv3::EventOfSpyConfirmFailed::Self *self);
-    void Destroy_ea13472b0(glotv3::EventOfSpyConfirmFailed::Self *self);
-    int Construct(glotv3::Event::Self *a1, uint8_t **a2, uint8_t **a3);
-  } // namespace EventOfSpyConfirmFailed
-  namespace EventOfSpyConfirmReceived {
-    void Destroy(glotv3::EventOfSpyConfirmReceived::Self *self);
-    void Destroy_ea1347300(glotv3::EventOfSpyConfirmReceived::Self *self);
-    int Construct(glotv3::Event::Self *a1, uint8_t **a2);
-  } // namespace EventOfSpyConfirmReceived
-  namespace EventOfSpyConfirmSending {
-    void Destroy(glotv3::EventOfSpyConfirmSending::Self *self);
-    void Destroy_ea1347350(glotv3::EventOfSpyConfirmSending::Self *self);
-    int Construct(glotv3::Event::Self *a1, uint8_t **a2);
-  } // namespace EventOfSpyConfirmSending
-  namespace EventOfTimerFired {
-    void Destroy(glotv3::EventOfTimerFired::Self *self);
-    void Destroy_ea13473f0(glotv3::EventOfTimerFired::Self *self);
-    void Construct(glotv3::EventOfTimerFired::Self *self);
-  } // namespace EventOfTimerFired
-  namespace EventOfUserDevice {
-    extern uintptr_t k_KeyCarrier;
-    extern uintptr_t k_KeyCountry;
-    extern uintptr_t k_KeyEncrypted;
-    extern uintptr_t k_KeyFirmware;
-    extern uintptr_t k_KeyJBroken;
-    extern uintptr_t k_KeyLanguage;
-    extern uintptr_t k_KeyLibraryRevision;
-    extern uintptr_t k_KeyName;
-    void Destroy(glotv3::EventOfUserDevice::Self *self);
-    void Destroy_ea1347530(glotv3::EventOfUserDevice::Self *self);
-    void Construct(glotv3::EventOfUserDevice::Self *self);
-  } // namespace EventOfUserDevice
-  namespace EventOfUserIdentifiersChanged {
-    extern uintptr_t k_KeyIDFANew;
-    extern uintptr_t k_KeyIDFAOld;
-    extern uintptr_t k_KeyIDFVNew;
-    extern uintptr_t k_KeyIDFVOld;
-    extern uintptr_t k_KeyReinstall;
-    void Destroy(glotv3::EventOfUserIdentifiersChanged::Self *self);
-    void Destroy_ea13474e0(glotv3::EventOfUserIdentifiersChanged::Self *self);
-    void Construct(glotv3::Event::Self *a1, uint8_t **a2, uint8_t **a3, uint8_t **a4, uint8_t **a5, uint8_t a6);
-  } // namespace EventOfUserIdentifiersChanged
   namespace EventValue {
     namespace op_rapidjson {
       char * GenericValue_rapidjson_UTF8_char_rapi_ca157b(void *self);
@@ -432,13 +200,6 @@ namespace glotv3 {
   } // namespace Writer
 } // namespace glotv3
 int sub_506A60(uint32_t *a1, char a2, char a3, int a4, int a5, int a6, int a7, int a8, uint32_t *a9, glotv3::EventValue::Self *a10, int a11);
-namespace glotv3 { namespace Event {
-  char ** addKeyPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_convertible<A1, int>::value && std::is_convertible<A2, uint8_t **>::value), int>::type = 0>
-  inline char ** addKeyPair(A1 a1, A2 a2, glotv3::EventValue::Self *a3) { return addKeyPair((int)(uintptr_t)a1, (uint8_t **)(uintptr_t)a2, a3); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!std::is_convertible<A3, glotv3::EventValue::Self *>::value, int>::type = 0>
-  inline char ** addKeyPair(A1 a1, A2 a2, A3 a3) { return addKeyPair((int)(uintptr_t)a1, (uint8_t **)(uintptr_t)a2, (uint8_t **)(uintptr_t)a3); }
-} }
 namespace glotv3 { namespace EventValue {
   inline void Destroy(glotv3::EventValue::Self *self) { Destroy(reinterpret_cast<void **>(self)); }
   inline void Destroy(uint8_t *self) { Destroy(reinterpret_cast<void **>(self)); }
@@ -454,10 +215,6 @@ namespace glotv3 {
   int SetAutomaticEventParameters(glotv3::TrackingManager::Self **a1, int a2);
   } // namespace SingletonMutexedProcessor
 } // namespace glotv3
-namespace glotv3 { namespace Event {
-  template <typename A1, typename A2, typename A3> inline void setGameTime(A1 a1, A2 a2, A3) { glotv3::Event::setGameTime(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<double>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, double>::value)), int>::type = 0> inline void setSessionTime(A1 a1, A2 a2) { glotv3::Event::setSessionTime(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<double>(a2)); }
-} }
 namespace glotv3 {
   namespace EventList {
   void ** addRootPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
@@ -469,17 +226,6 @@ namespace glotv3 {
 } // namespace glotv3
 namespace glotv3 { namespace EventValue {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, const char **>::value) || (g4_can_pass<A1, glotv3::EventValue::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, char **>::value && g4_can_pass<A2, int **>::value) || (g4_can_pass<A1, glotv3::EventValue::Self *>::value && g4_can_pass<A2, const glotv3::EventValue::Self *>::value)), int>::type = 0> inline char * Construct(A1 a1, A2 a2) { return glotv3::EventValue::Construct(g4_arg_cast<char **>(a1), g4_arg_cast<const char **>(a2)); }
-} }
-namespace glotv3 { namespace Event {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> inline glotv3::Event::Self * Construct(A1 a1, A2 a2) { return glotv3::Event::Construct(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<bool>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glotv3::Event::Destroy(g4_arg_cast<glotv3::Event::Self *>(a1)); }
-  char ** addRootPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_convertible<A1, int>::value && std::is_convertible<A2, uint8_t **>::value), int>::type = 0>
-  inline char ** addRootPair(A1 a1, A2 a2, glotv3::EventValue::Self *a3) { return glotv3::Event::addRootPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2), a3); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value && g4_can_pass<A3, uint8_t **>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value && g4_can_pass<A3, void *>::value) || std::is_convertible<A3, glotv3::EventValue::Self *>::value), int>::type = 0>
-  inline char ** addRootPair(A1 a1, A2 a2, A3 a3) { return glotv3::Event::addRootPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2), g4_arg_cast<uint8_t **>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline void setEventType(A1 a1, A2 a2) { glotv3::Event::setEventType(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<void *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> inline glotv3::Event::Self * setIsAutomatic(A1 a1, A2 a2) { return glotv3::Event::setIsAutomatic(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<bool>(a2)); }
 } }
 namespace glotv3 {
   namespace EventList {
@@ -493,30 +239,7 @@ namespace glotv3 { namespace TrackingManager {
   void (*ViaGlwt2Threads( int a1, int a2, glotv3::TrackingManager::Self *self, pthread_mutex_t **a4))();
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::TrackingManager::Self *>::value)), int>::type = 0> inline glotv3::TrackingManager::Self * getInstance(A1 a1) { return glotv3::TrackingManager::getInstance(g4_arg_cast<glotv3::TrackingManager::Self *>(a1)); }
 } }
-namespace glotv3 { namespace Event {
-  char ** addKeyPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
-} }
-namespace glotv3 { namespace Event {
-  char ** addKeyPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
-} }
-namespace glotv3 { namespace EventOfError {
-  template <typename A1> inline glotv3::Event::Self ** s_OfType(A1 a1) { return glotv3::EventOfError::s_OfType(g4_arg_cast<glotv3::Event::Self **>(a1), g4_arg_cast<void *>(0), g4_arg_cast<int>(0)); }
-} }
-namespace glotv3 { namespace Event {
-  char ** addRootPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
-} }
-namespace glotv3 { namespace Event {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char **>::value)), int>::type = 0> inline uint32_t * getKeyPair(A1 a1, A2 a2, A3 a3) { return glotv3::Event::getKeyPair(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char **>(a3)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline glotv3::Event::Self * getUUID(A1 a1, A2 a2) { return glotv3::Event::getUUID(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-} }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, uint32_t *>::value && g4_can_pass<A10, glotv3::EventValue::Self *>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline int sub_506A60(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return ::sub_506A60(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<uint32_t *>(a9), g4_arg_cast<glotv3::EventValue::Self *>(a10), g4_arg_cast<int>(a11)); }
-namespace glotv3 { namespace EventOfGameLaunchResume {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, glotv3::EventOfGameLaunchResume::Self *>::value && g4_can_pass<A2, bool>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, double>::value && g4_can_pass<A6, void *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { glotv3::EventOfGameLaunchResume::Construct(g4_arg_cast<glotv3::EventOfGameLaunchResume::Self *>(a1), g4_arg_cast<bool>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<double>(a5), g4_arg_cast<void *>(a6)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::EventOfGameLaunchResume::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline void SetChannelID(A1 a1, A2 a2) { glotv3::EventOfGameLaunchResume::SetChannelID(g4_arg_cast<glotv3::EventOfGameLaunchResume::Self *>(a1), g4_arg_cast<void *>(a2)); }
-} }
-namespace glotv3 { namespace EventOfUserIdentifiersChanged {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, uint8_t **>::value && g4_can_pass<A3, uint8_t **>::value && g4_can_pass<A4, uint8_t **>::value && g4_can_pass<A5, uint8_t **>::value && g4_can_pass<A6, uint8_t>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { glotv3::EventOfUserIdentifiersChanged::Construct(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<uint8_t **>(a2), g4_arg_cast<uint8_t **>(a3), g4_arg_cast<uint8_t **>(a4), g4_arg_cast<uint8_t **>(a5), g4_arg_cast<uint8_t>(a6)); }
-} }
 namespace glotv3 { namespace TrackingManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int AddEvent(A1 a1, A2 a2) { return glotv3::TrackingManager::AddEvent(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
   template <typename A1> inline void Update(A1) { glotv3::TrackingManager::Update(); }
@@ -534,14 +257,6 @@ namespace glotv3 {
   template <typename A1, typename A2> inline void WriteToLibSpy(A1 a1, A2 a2) { glotv3::SingletonMutexedProcessor::WriteToLibSpy(0, 0, 0, g4_arg_cast<int>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
   } // namespace SingletonMutexedProcessor
 } // namespace glotv3
-namespace glotv3 { namespace Event {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline long double getKeyPairAsDouble(A1 a1, A2 a2) { return glotv3::Event::getKeyPairAsDouble(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline int getKeyPairAsUInt(A1 a1, A2 a2) { return glotv3::Event::getKeyPairAsUInt(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value)), int>::type = 0> inline bool hasKeyPair(A1 a1, A2 a2) { return glotv3::Event::hasKeyPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value)), int>::type = 0> inline int removeKeyPair(A1 a1, A2 a2) { return glotv3::Event::removeKeyPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline void setCount(A1 a1, A2 a2) { glotv3::Event::setCount(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<void *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline void setSmartCount(A1 a1, A2 a2) { glotv3::Event::setSmartCount(g4_arg_cast<glotv3::Event::Self *>(a1), g4_arg_cast<void *>(a2)); }
-} }
 namespace glotv3 {
   namespace EventList {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline char * addEvent(A1 a1, A2 a2) { return glotv3::EventList::addEvent(g4_arg_cast<int>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }

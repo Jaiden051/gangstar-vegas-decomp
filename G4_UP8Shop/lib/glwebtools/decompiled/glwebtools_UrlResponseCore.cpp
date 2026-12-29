@@ -151,7 +151,7 @@ glwebtools::UrlResponseCore::Self * glwebtools::UrlResponseCore::Construct(glweb
   *((uint32_t *)self + 6) = 0;
   *(uint32_t *)self = 0;
   v1 = (glwebtools::MutableData::Self *)sub_4EBE70(0x14u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-  result = (glwebtools::UrlResponseCore::Self *)(glwebtools::MutableData::MutableData(v1, (glwebtools::Self *)&word_10));
+  result = (glwebtools::UrlResponseCore::Self *)(glwebtools::MutableData::Construct(v1, (glwebtools::Self *)&word_10));
   *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(v1);
   return result;
 }
@@ -178,7 +178,7 @@ int glwebtools::UrlResponseCore::AddData(glwebtools::UrlResponseCore::Self *self
   if ( v3 != nullptr )
     return glwebtools::MutableData::AppendData(v3, a2, a3);
   v3 = (glwebtools::MutableData::Self *)sub_4EBE70(0x14u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-  glwebtools::MutableData::MutableData(v3, (glwebtools::Self *)&word_10);
+  glwebtools::MutableData::Construct(v3, (glwebtools::Self *)&word_10);
   *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(v3);
   if ( v3 != nullptr )
     return glwebtools::MutableData::AppendData(v3, a2, a3);

@@ -98,7 +98,7 @@ size_t glwebtools::UrlConnection_CurlCB::DataWrite(glwebtools::UrlConnection_Cur
     {
       v11 = *((uint32_t *)self + 6);
       v12 = (glwebtools::MutableData::Self *)sub_4EBE70(0x14u, 4, (int)(uintptr_t)(&unk_1B15112), (int)(uintptr_t)(&unk_1B15112), 0);
-      glwebtools::MutableData::MutableData(v12, (glwebtools::Self *)&word_10);
+      glwebtools::MutableData::Construct(v12, (glwebtools::Self *)&word_10);
       v3 = v11;
       if ( v12 != nullptr )
       {

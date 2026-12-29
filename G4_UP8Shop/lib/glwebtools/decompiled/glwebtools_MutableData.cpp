@@ -37,7 +37,7 @@ void glwebtools::MutableData::Destroy_ea1405c00(glwebtools::MutableData::Self *s
 // Demangled: glwebtools::MutableData::MutableData(unsigned int)
 // ============================================================================
 // Alternative name is '_ZN10glwebtools11MutableDataC2Ej'
-struct glwebtools::MutableData::Self *glwebtools::MutableData::MutableData(
+struct glwebtools::MutableData::Self *glwebtools::MutableData::Construct(
         glwebtools::MutableData::Self *self,
         glwebtools::Self *a2)
 {

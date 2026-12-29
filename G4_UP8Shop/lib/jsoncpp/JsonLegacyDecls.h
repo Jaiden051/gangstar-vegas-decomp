@@ -2,20 +2,9 @@
 // Unified PCH eviction legacy declarations (Wave27_25B:jsoncpp) — non-PCH.
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools/GlWebToolsLegacyDecls.h"
+#include "jsoncpp/JsonTypes.h"
 
 namespace Json {
-  namespace DefaultValueAllocator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace DefaultValueAllocator
-  namespace FastWriter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace FastWriter
-  namespace GLOTWriter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace GLOTWriter
-  namespace StyledWriter {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace StyledWriter
   namespace Value {
     struct Self { uint8_t opaque[256]; };
     namespace CZString {
@@ -25,12 +14,6 @@ namespace Json {
       struct Self { uint8_t opaque[256]; };
     } // namespace CommentInfo
   } // namespace Value
-  namespace ValueAllocator {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ValueAllocator
-  namespace Writer {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Writer
 } // namespace Json
 namespace g4_std {
   namespace Deque_base_Json_Value_740ed4 {
@@ -50,29 +33,6 @@ namespace g4_std {
   } // namespace list_Json_Value_f7971b
 } // namespace g4_std
 namespace Json {
-  namespace DefaultValueAllocator {
-    void Destroy(Json::DefaultValueAllocator::Self *self);
-    int makeMemberName(Json::DefaultValueAllocator::Self *self, const char *a2);
-    int releaseMemberName(Json::DefaultValueAllocator::Self *self, char *a2);
-    void releaseStringValue(Json::DefaultValueAllocator::Self *self, char *ptr);
-    void * duplicateStringValue(Json::DefaultValueAllocator::Self *self, char *s, size_t a3);
-    void Destroy_ea11a4bf0(Json::DefaultValueAllocator::Self *self);
-  } // namespace DefaultValueAllocator
-  namespace FastWriter {
-    Json::FastWriter::Self * enableYAMLCompatibility(Json::FastWriter::Self *self);
-    void writeValue(Json::FastWriter::Self *self, const Json::Value::Self *a2);
-    Json::FastWriter::Self * write(Json::FastWriter::Self *self, const Json::Value::Self *a2, Json::Value::Self *a3);
-    void Destroy(Json::FastWriter::Self *self);
-    void Destroy_ea11a95a0(Json::FastWriter::Self *self);
-  } // namespace FastWriter
-  namespace GLOTWriter {
-    Json::GLOTWriter::Self * enableYAMLCompatibility(Json::GLOTWriter::Self *self);
-    void writeValue(Json::GLOTWriter::Self *self, const Json::Value::Self *a2, unsigned int a3);
-    Json::GLOTWriter::Self * write(Json::GLOTWriter::Self *self, const Json::Value::Self *a2, Json::Value::Self *a3, unsigned int a4);
-    Json::GLOTWriter::Self * write(Json::GLOTWriter::Self *self, const Json::Value::Self *a2, Json::Value::Self *a3);
-    void Destroy(Json::GLOTWriter::Self *self);
-    void Destroy_ea11a9530(Json::GLOTWriter::Self *self);
-  } // namespace GLOTWriter
   namespace Path {
     const Json::Value::Self * resolve(Json::Path::Self *self, const Json::Value::Self *a2);
     Json::Path::Self * resolve(Json::Path::Self *self, const Json::Value::Self *a2, const Json::Value::Self *a3, Json::Value::Self *a4);
@@ -92,23 +52,6 @@ namespace Json {
     int writeArrayValue(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3);
     int write(long double a1, Json::StyledStreamWriter::Self *a2, int a3, Json::Value::Self *a4);
   } // namespace StyledStreamWriter
-  namespace StyledWriter {
-    int writeIndent(Json::StyledWriter::Self *self);
-    int writeWithIndent(Json::StyledWriter::Self *a1, int a2);
-    int indent(Json::StyledWriter::Self *self);
-    int unindent(Json::StyledWriter::Self *self);
-    int hasCommentForValue(Json::StyledWriter::Self *self, const Json::Value::Self *a2);
-    int * normalizeEOL(int *a1, uint32_t *a2);
-    char writeCommentBeforeValue(Json::StyledWriter::Self *self, const Json::Value::Self *a2);
-    char writeCommentAfterValueOnSameLine(Json::StyledWriter::Self *self, const Json::Value::Self *a2);
-    int pushValue(int a1, int a2);
-    void writeValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3);
-    bool isMultineArray(Json::StyledWriter::Self **self, const Json::Value::Self *a3);
-    int writeArrayValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3);
-    Json::StyledWriter::Self * write(Json::StyledWriter::Self *self, const Json::Value::Self *a3, Json::Value::Self *a4);
-    void Destroy(Json::StyledWriter::Self *self);
-    void Destroy_ea11a9720(Json::StyledWriter::Self *self);
-  } // namespace StyledWriter
   namespace Value {
     namespace CZString {
       void Construct(int *a1, int a2, int a3);
@@ -204,14 +147,6 @@ namespace Json {
     Json::Value::Self * removeMember(Json::Value::Self *a1, char *a2, int *a3);
     int resize(Json::Value::Self *self, unsigned int a2);
   } // namespace Value
-  namespace ValueAllocator {
-    void Destroy(Json::ValueAllocator::Self *self);
-    void Destroy_ea11a14b0(Json::ValueAllocator::Self *self);
-  } // namespace ValueAllocator
-  namespace Writer {
-    void Destroy(Json::Writer::Self *self);
-    void Destroy_ea11a57e0(Json::Writer::Self *self);
-  } // namespace Writer
   int opShl(long double a1, int a2, Json::Value::Self *a3);
 } // namespace Json
 namespace g4_std {
@@ -282,8 +217,6 @@ namespace Json { namespace Value { namespace CommentInfo {
   struct glwebtools::Json::Value::CommentInfo::Self *CommentInfo( glwebtools::Json::Value::CommentInfo::Self *self);
 } } }
 namespace Json { namespace Value {
-} }
-namespace Json { namespace Value {
   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, Json::Value::Self *>::value, int>::type = 0> inline void * opIndex(A1 a1, A2 a2) { return opIndex((Json::Value::Self *)(uintptr_t)a1, (const char *)(uintptr_t)a2); }
   inline void * opIndex(Json::Value::Self *self, uintptr_t *a2) { return opIndex(self, reinterpret_cast<const char *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, Json::Value::Self *>::value, int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return Construct((int)(uintptr_t)a1, (uint32_t *)(uintptr_t)a2); }
@@ -291,18 +224,11 @@ namespace Json { namespace Value {
 namespace Json { namespace Value {
   Json::Value::Self * Construct(Json::Value::Self *self, int a2);
 } }
-namespace Json { namespace FastWriter {
-  /* Self already defined */
-  void * Construct(void *self);
-} }
 namespace Json { namespace Value {
   template <typename A1> inline Json::Value::Self * asString(A1 a1) { return Json::Value::asString(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
 } }
 namespace g4_std { namespace Deque_base_Json_Value_740ed4 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::_Deque_base<Json::Value::Self *> *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline int M_initialize_map(A1 a1, A2 a2) { return g4_std::Deque_base_Json_Value_740ed4::M_initialize_map(g4_arg_cast<std::_Deque_base<Json::Value::Self *> *>(a1), g4_arg_cast<unsigned int>(a2)); }
-} }
-namespace Json { namespace FastWriter {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Json::FastWriter::Self *>::value && g4_can_pass<A2, const Json::Value::Self *>::value && g4_can_pass<A3, Json::Value::Self *>::value)), int>::type = 0> inline Json::FastWriter::Self * write(A1 a1, A2 a2, A3 a3) { return Json::FastWriter::write(g4_arg_cast<Json::FastWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2), g4_arg_cast<Json::Value::Self *>(a3)); }
 } }
 namespace Json {
   namespace Reader {
@@ -325,9 +251,6 @@ namespace Json { namespace Value {
 namespace g4_std { namespace deque_Json_Value_be3ad0 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::deque<Json::Value::Self *> *>::value && g4_can_pass<A2, Json::Value::Self **>::value)), int>::type = 0> inline Json::Value::Self ** push_back(A1 a1, A2 a2) { return g4_std::deque_Json_Value_be3ad0::push_back(g4_arg_cast<std::deque<Json::Value::Self *> *>(a1), g4_arg_cast<Json::Value::Self **>(a2)); }
 } }
-namespace Json { namespace StyledWriter {
-  // [Step 2: Json::StyledWriter::Construct wired at end of header]
-} }
 namespace Json { namespace Value { namespace CZString {
   Json::Value::CZString::Self *Construct(Json::Value::CZString::Self *self, int a2);
 } } }
@@ -345,8 +268,6 @@ namespace Json { namespace Value {
 namespace Json { namespace Value { namespace CommentInfo {
   // [Step 2: Json::Value::CommentInfo::CommentInfo wired at end of header]
 } } }
-namespace Json { namespace StyledWriter {
-} }
 namespace Json { namespace Value {
   template <typename A1> inline Json::Value::Self * begin(A1 a1) { return Json::Value::begin(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<uint8_t *>(0)); }
 } }
@@ -360,32 +281,18 @@ namespace Json { namespace Value {
   template <typename A1, typename A2> inline int isArray(A1 a1, A2) { return Json::Value::isArray(g4_arg_cast<Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline bool isValidIndex(A1 a1, A2 a2) { return Json::Value::isValidIndex(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
-namespace Json { namespace FastWriter {
-  Self *Construct(Self *self);
-} }
-namespace Json { namespace GLOTWriter {
-  Self *Construct(Self *self);
-} }
-namespace Json { namespace StyledWriter {
-  Self *Construct(Self *self);
-} }
 inline Json::Value::Self * sub_4EF530() { return ::sub_4EF530(g4_arg_cast<Json::Value::Self **>(0), g4_arg_cast<const Json::Value::Self **>(0)); }
 inline void sub_4EF6C0() { ::sub_4EF6C0(g4_arg_cast<int>(0), g4_arg_cast<Json::Value::Self *>(0)); }
 template <typename A1> inline Json::Value::Self * sub_545B70(A1 a1) { return ::sub_545B70(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int *>(0)); }
 inline void sub_550C80() { ::sub_550C80(g4_arg_cast<const Json::Value::Self **>(0), g4_arg_cast<const Json::Value::Self *>(0)); }
 inline void sub_550E60() { ::sub_550E60(g4_arg_cast<const Json::Value::Self **>(0), g4_arg_cast<const Json::Value::Self *>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, Json::Value::Self *>::value)), int>::type = 0> inline int sub_B9EAA0(A1 a1, A2 a2) { return ::sub_B9EAA0(g4_arg_cast<int>(a1), g4_arg_cast<Json::Value::Self *>(a2)); }
-namespace Json { namespace FastWriter {
-  template <typename A1, typename A2> inline Json::FastWriter::Self * write(A1 a1, A2 a2) { return Json::FastWriter::write(g4_arg_cast<Json::FastWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2), g4_arg_cast<Json::Value::Self *>(0)); }
-} }
 namespace Json {
   namespace StyledStreamWriter {
   template <typename A1, typename A2> inline int writeArrayValue(A1 a1, A2 a2) { return Json::StyledStreamWriter::writeArrayValue(0.0L, g4_arg_cast<Json::StyledStreamWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
   template <typename A1, typename A2> inline void writeValue(A1 a1, A2 a2) { Json::StyledStreamWriter::writeValue(0.0L, g4_arg_cast<Json::StyledStreamWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
   } // namespace StyledStreamWriter
 } // namespace Json
-namespace Json { namespace StyledWriter {
-} }
 namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value)), int>::type = 0> inline int isArray(A1 a1) { return Json::Value::isArray(g4_arg_cast<Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const char **>::value && g4_can_pass<A2, const Json::Value::Self *>::value)), int>::type = 0> inline char opEq(A1 a1, A2 a2) { return Json::Value::opEq(g4_arg_cast<const char **>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
@@ -407,10 +314,6 @@ namespace Json { namespace Value {
 } }
 namespace Json { namespace Value {
   template <typename A1, typename A2> inline int asInt(A1 a1, A2) { return Json::Value::asInt(g4_arg_cast<Json::Value::Self *>(a1)); }
-} }
-namespace Json { namespace StyledWriter {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::StyledWriter::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::Json::StyledWriter::Construct(g4_arg_cast<Json::StyledWriter::Self *>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto Construct(A1 a1, Extra1, ExtraRest...) { return ::Json::StyledWriter::Construct(g4_arg_cast<Json::StyledWriter::Self *>(a1)); }
 } }
 namespace Json { namespace Value { namespace CommentInfo {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::CommentInfo::Self *>::value)), int>::type = 0> inline auto CommentInfo(A1 a1) { return ::Json::Value::CommentInfo::Construct(g4_arg_cast<Json::Value::CommentInfo::Self *>(a1)); }

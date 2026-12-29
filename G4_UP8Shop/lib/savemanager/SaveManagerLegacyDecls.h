@@ -2,32 +2,17 @@
 // Unified PCH eviction legacy declarations (Wave27_25B:savemanager) — non-PCH.
 #include "Core/Utils/DecompTypes.h"
 #include "jsoncpp/JsonLegacyDecls.h"
+#include "savemanager/SaveManagerTypes.h"
 
 namespace savemanager {
-  namespace IStorageWrapper {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace IStorageWrapper
   namespace SaveGameManager {
     struct Self { uint8_t opaque[256]; };
   } // namespace SaveGameManager
-  namespace SavesStorageWrapper {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace SavesStorageWrapper
 } // namespace savemanager
 namespace savemanager {
   namespace CloudSave {
     Json::Value::Self * SetGameSpecificData(savemanager::CloudSave::Self *self, const Json::Value::Self *a2);
   } // namespace CloudSave
-  namespace IStorageWrapper {
-    int CloseFile(int a1, FILE *stream);
-    int char2pathString_t(int a1, int a2, int a3);
-    int GetFileWithPath(int a1, void (***a2)(int *), int a3);
-    int Remove(void (***a1)(int *), int a2);
-    int Rename(void (***a1)(int *), int a2, int a3);
-    FILE * OpenFile(void (***a1)(int *), int a2, int a3);
-    int GetFileSize(void (***a1)(int *), int a2, __off_t *a3);
-    int char2pathString_t(int a1, const char **a2, int a3);
-  } // namespace IStorageWrapper
   namespace SaveGameManager {
     extern uintptr_t s_instance;
     savemanager::SaveGameManager::Self * Construct(savemanager::SaveGameManager::Self *self);
@@ -64,28 +49,14 @@ namespace savemanager {
     int PerformAsyncAction(glwebtools::Thread::Self **self, uint32_t *a2);
     int GenerateCustomerCareLink(int a1, int a2, int a3, int a4, char a5, int a6, int a7);
   } // namespace SaveGameManager
-  namespace SavesStorageWrapper {
-    savemanager::SavesStorageWrapper::Self * GetStorageFilePath(savemanager::SavesStorageWrapper::Self *self);
-  } // namespace SavesStorageWrapper
 } // namespace savemanager
 int sub_6F32A0(long double a1, savemanager::SaveGameManager::Self *a2);
-namespace savemanager { namespace IStorageWrapper {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, void (***)(int *)>::value && std::is_same<A2, int>::value), int>::type = 0> inline int Remove(A1 a1, A2 a2) { return savemanager::IStorageWrapper::Remove(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, void (***)(int *)>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value), int>::type = 0> inline int Rename(A1 a1, A2 a2, A3 a3) { return savemanager::IStorageWrapper::Rename(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, void (***)(int *)>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value), int>::type = 0> inline FILE * OpenFile(A1 a1, A2 a2, A3 a3) { return savemanager::IStorageWrapper::OpenFile(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-} }
 namespace savemanager { namespace SaveGameManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Thread::Self **>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int PerformAsyncAction(A1 a1, A2 a2) { return savemanager::SaveGameManager::PerformAsyncAction(g4_arg_cast<glwebtools::Thread::Self **>(a1), g4_arg_cast<uint32_t *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, savemanager::SaveGameManager::Self *>::value)), int>::type = 0> inline char * ResetCloud(A1 a1) { return savemanager::SaveGameManager::ResetCloud(g4_arg_cast<savemanager::SaveGameManager::Self *>(a1)); }
   template <typename A1> inline int RestoreCloudSave(A1 a1) { return savemanager::SaveGameManager::RestoreCloudSave(g4_arg_cast<savemanager::SaveGameManager::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<const gaia::GLUID::Self *>(0), g4_arg_cast<int>(0)); }
 } }
-namespace savemanager { namespace SavesStorageWrapper {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, savemanager::SavesStorageWrapper::Self *>::value)), int>::type = 0> inline savemanager::SavesStorageWrapper::Self * GetStorageFilePath(A1 a1) { return savemanager::SavesStorageWrapper::GetStorageFilePath(g4_arg_cast<savemanager::SavesStorageWrapper::Self *>(a1)); }
-} }
 template <typename A1> inline int sub_6F32A0(A1 a1) { return ::sub_6F32A0(0.0L, g4_arg_cast<savemanager::SaveGameManager::Self *>(a1)); }
-namespace savemanager { namespace IStorageWrapper {
-  template <typename A1> inline int GetFileWithPath(A1 a1) { return savemanager::IStorageWrapper::GetFileWithPath(g4_arg_cast<int>(a1), g4_arg_cast<void (***)(int *)>(0), g4_arg_cast<int>(0)); }
-} }
 namespace savemanager { namespace SaveGameManager {
   template <typename A1> inline void * GetCloudSaves(A1 a1) { return savemanager::SaveGameManager::GetCloudSaves(g4_arg_cast<glwebtools::Thread::Self **>(a1), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<void *>(0), g4_arg_cast<void *>(0)); }
 } }
