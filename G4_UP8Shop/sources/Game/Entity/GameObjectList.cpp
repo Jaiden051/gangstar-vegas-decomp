@@ -1,22 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Entity/GameObjectList.h"
+#include "Game/Entity/LevelObject.h"
 
 #include <cstring>
-
-namespace {
-
-// Intrusive LevelObject list links live at LevelObject+0x1bc (next) and +0x1c0 (prev).
-inline LevelObject *&LoNextRef(LevelObject *lo)
-{
-    return *reinterpret_cast<LevelObject **>(reinterpret_cast<uint8_t *>(lo) + 0x1bc);
-}
-
-inline LevelObject *&LoPrevRef(LevelObject *lo)
-{
-    return *reinterpret_cast<LevelObject **>(reinterpret_cast<uint8_t *>(lo) + 0x1c0);
-}
-
-} // namespace
 
 void GameObjectList::VerifyLayout()
 {
@@ -142,14 +128,14 @@ LevelObject *GameObjectList::AddLo(LevelObject *lo, bool /*atFront*/)
     }
 
     LevelObject *tail = m_loTail;
-    LevelObject *afterTail = LoNextRef(tail);
+    LevelObject *afterTail = tail->m_loNext;
     if (afterTail != nullptr)
     {
-        LoPrevRef(afterTail) = lo;
-        LoNextRef(lo) = afterTail;
+        afterTail->m_loPrev = lo;
+        lo->m_loNext = afterTail;
     }
-    LoNextRef(tail) = lo;
-    LoPrevRef(lo) = tail;
+    tail->m_loNext = lo;
+    lo->m_loPrev = tail;
     if (tail == m_loTail)
         m_loTail = lo;
     return lo;
@@ -158,19 +144,19 @@ LevelObject *GameObjectList::AddLo(LevelObject *lo, bool /*atFront*/)
 // Binary VA: 0x5a7d30
 LevelObject *GameObjectList::RemoveLo(LevelObject *lo)
 {
-    LevelObject *prev = LoPrevRef(lo);
-    LevelObject *next = LoNextRef(lo);
+    LevelObject *prev = lo->m_loPrev;
+    LevelObject *next = lo->m_loNext;
     if (prev != nullptr)
-        LoNextRef(prev) = next;
+        prev->m_loNext = next;
     if (m_loHead == lo)
-        m_loHead = LoNextRef(lo);
-    if (LoNextRef(lo) != nullptr)
-        LoPrevRef(LoNextRef(lo)) = LoPrevRef(lo);
+        m_loHead = lo->m_loNext;
+    if (lo->m_loNext != nullptr)
+        lo->m_loNext->m_loPrev = lo->m_loPrev;
     if (m_loTail == lo)
-        m_loTail = LoPrevRef(lo);
+        m_loTail = lo->m_loPrev;
 
-    LoPrevRef(lo) = nullptr;
-    LoNextRef(lo) = nullptr;
+    lo->m_loPrev = nullptr;
+    lo->m_loNext = nullptr;
     return next;
 }
 
@@ -180,7 +166,7 @@ void GameObjectList::Clear()
     LevelObject *cur = m_loHead;
     while (cur != nullptr)
     {
-        LevelObject *next = LoNextRef(cur);
+        LevelObject *next = cur->m_loNext;
         G4_VCALL<void>(cur, 12);
         cur = next;
     }
@@ -219,14 +205,14 @@ GameObjectInterface *GameObjectList::InsertAfter(GameObjectInterface *obj, GameO
 // Binary VA: 0x5b33a0
 LevelObject *GameObjectList::InsertAfterLo(LevelObject *lo, LevelObject *after)
 {
-    LevelObject *next = LoNextRef(after);
+    LevelObject *next = after->m_loNext;
     if (next != nullptr)
     {
-        LoPrevRef(next) = lo;
-        LoNextRef(lo) = next;
+        next->m_loPrev = lo;
+        lo->m_loNext = next;
     }
-    LoNextRef(after) = lo;
-    LoPrevRef(lo) = after;
+    after->m_loNext = lo;
+    lo->m_loPrev = after;
     if (m_loTail == after)
         m_loTail = lo;
     return after;
@@ -243,7 +229,7 @@ int GameObjectList::ForEach(ForEachFunction &fn) const
     int result = static_cast<int>(reinterpret_cast<uintptr_t>(cur)); // G4_PTR32
     while (cur != nullptr)
     {
-        LevelObject *next = LoNextRef(cur);
+        LevelObject *next = cur->m_loNext;
         result = vtable[0](fnAddr, static_cast<int>(reinterpret_cast<uintptr_t>(cur)), 0u); // G4_PTR32
         if (static_cast<uint8_t>(result) == 0 || next == nullptr)
             break;
@@ -262,13 +248,13 @@ void GameObjectList::UpdateGameObjects(int32_t dt, bool skipUpdate)
     if (skipUpdate)
     {
         while (cur != nullptr)
-            cur = LoNextRef(cur);
+            cur = cur->m_loNext;
         return;
     }
 
     while (cur != nullptr)
     {
-        LevelObject *next = LoNextRef(cur);
+        LevelObject *next = cur->m_loNext;
         G4_VCALL<void>(cur, 24, dt);
         cur = next;
     }

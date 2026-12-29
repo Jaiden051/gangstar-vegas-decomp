@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 
-class LevelObject;
+struct LevelObject;
 class ForEachFunction;
 
 // Predicate interface for GameObjectManager iteration (1-slot vtable, no virtual dtor, sizeof == 4).

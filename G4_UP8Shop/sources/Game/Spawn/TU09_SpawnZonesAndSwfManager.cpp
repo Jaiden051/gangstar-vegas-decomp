@@ -1,6 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU09_SpawnZonesAndSwfManager.h"
 #include "Game/Entity/GameObjectInterface.h"
+#include "Game/Entity/BaseObject.h"
 
 #include <cstring>
 #include <new>
@@ -734,22 +735,22 @@ uint16_t * sub_7151D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_715230  (binary VA: 0x715230)
-// Original: sub_715230
+// Original: non-virtual thunk to BaseObject::~BaseObject()
 // ----------------------------------------------------------------------------
 int sub_715230(int a1)
 {
-  return sub_715240(a1 - 12);
+  reinterpret_cast<BaseObject *>(static_cast<uintptr_t>(a1 - 12))->BaseObject::~BaseObject();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_715240  (binary VA: 0x715240)
-// Original: sub_715240
+// Original: BaseObject::~BaseObject()
 // ----------------------------------------------------------------------------
 int sub_715240(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  return sub_C1ACB0(a1);
+  reinterpret_cast<BaseObject *>(a1)->BaseObject::~BaseObject();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1527,22 +1528,23 @@ int sub_716000(int a1, uint32_t *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_716210  (binary VA: 0x716210)
-// Original: sub_716210
+// Original: non-virtual thunk to BaseObject::~BaseObject() [deleting]
 // ----------------------------------------------------------------------------
 int sub_716210(int a1)
 {
-  return ((sub_716220((void *)(a1 - 12))), (int)0);
+  auto *obj = reinterpret_cast<BaseObject *>(static_cast<uintptr_t>(a1 - 12));
+  obj->BaseObject::~BaseObject();
+  opDelete(obj);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_716220  (binary VA: 0x716220)
-// Original: sub_716220
+// Original: BaseObject::~BaseObject() [deleting]
 // ----------------------------------------------------------------------------
 void sub_716220(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  sub_C1ACB0(a1);
+  reinterpret_cast<BaseObject *>(a1)->BaseObject::~BaseObject();
   opDelete(a1);
 }
 
@@ -6103,64 +6105,12 @@ int sub_71D370(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71D6E0  (binary VA: 0x71d6e0)
-// Original: sub_71D6E0
+// Original: BaseObject::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71D6E0(int a1)
 {
-  uint32_t *v1;
-  char *v2;
-  typedef uint32_t *_g4_t_v4;
-  typedef uint32_t *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[2];
-  typedef int _g4_t_v8;
-  typedef uint8_t _g4_t_v9[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (31u + sizeof(_g4_t_v6)) > _g4_s2 ? (31u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v7)) > _g4_s3 ? (32u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v8)) > _g4_s4 ? (40u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v9)) > _g4_s5 ? (44u + sizeof(_g4_t_v9)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 31u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-
-  v7[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(&v8, v7);
-  v4 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v9, &v8);
-    v1 = v4;
-    *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v2 = "name";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v9, &v8);
-    v1 = v4;
-    *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v2 = "NonEmptyString";
-  }
-  v5 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v6));
-  v5[1] = 172;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::construct_copy(v5 + 3, v9);
-  g4_std::string::Destroy(v9);
-  *v5 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v5 + 4, &v8);
-  sub_A7A910(a1, "name", v5);
-  g4_std::string::Destroy(&v8);
-  g4_std::string::Destroy(v7);
-  return sub_C12D00(a1);
+  reinterpret_cast<BaseObject *>(static_cast<uintptr_t>(a1))->BaseObject::DeclareProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7629,68 +7579,12 @@ void sub_720140(char *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7201F0  (binary VA: 0x7201f0)
-// Original: sub_7201F0
+// Original: BaseObject::enable()
 // ----------------------------------------------------------------------------
 int sub_7201F0(int a1)
 {
-  int result;
-  int v2;
-  void *v3;
-  int v4;
-  void (*v5)(int, uint32_t **);
-  uint32_t *v6;
-  volatile int32_t *v7;
-  void (*v8)(int);
-  glitch::scene::ISceneNode::Self *v9;
-  typedef uint32_t *_g4_t_v10;
-  typedef uint8_t _g4_t_v11[24];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-
-  sub_C1BBF0(a1);
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v2, 76, 1);
-    if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-    {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-      __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4D84 == 0 )
-      v3 = &unk_20D4D80;
-    v4 = sub_5B9810((int)(uintptr_t)(v3));
-    v5 = *(void (**)(int, uint32_t **))(*(uint32_t *)v4 + 104);
-    v6 = (uint32_t *)G4_VCALL<int>(a1, 168);
-    v10 = v6;
-    if ( v6 != nullptr )
-      __sync_add_and_fetch((uint32_t *)((char *)v6 + *(uint32_t *)(*v6 - 16) + 4), 1u);
-    v5(v4, &v10);
-    if ( v10 != nullptr )
-    {
-      v7 = (volatile int32_t *)((uint32_t *)((char *)v10 + *(uint32_t *)(*v10 - 16)));
-      if ( __sync_fetch_and_add(v7 + 1, 0xFFFFFFFF) == 1 )
-      {
-        G4_VCALL<void>(v7, 8);
-        G4_VCALL<void>(v7, 4);
-      }
-    }
-    void (*g4v8)(int, uint8_t *) = *(void (**)(int, uint8_t *))(*(uint32_t *)a1 + 308);
-    (*(void (**)(uint8_t *, int))(*(uint32_t *)a1 + 52))(v11, a1);
-    g4v8(a1, v11);
-    v9 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-    return (int)(uintptr_t)(glitch::scene::ISceneNode::updateAbsolutePosition(v9, true));
-  }
-  return result;
+  reinterpret_cast<BaseObject *>(static_cast<uintptr_t>(a1))->BaseObject::enable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18105,106 +17999,35 @@ gameswf::RenderFX::Self * sub_733C70(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_733D70  (binary VA: 0x733d70)
-// Original: sub_733D70
+// Original: BaseObject::BaseObject(const char *)
 // ----------------------------------------------------------------------------
 int sub_733D70(uint32_t *a1, int a2)
 {
-  sub_C1A3E0((int)(uintptr_t)(a1), a2);
-  *a1 = (uint32_t)(uintptr_t)(&off_2059168);
-  a1[3] = ((uint32_t)(uintptr_t)&off_20592DC);
-  return sub_C163E0(a1, 1);
+  BaseObject *obj = ::new (a1) BaseObject(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  *reinterpret_cast<uint32_t *>(obj) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059168)); // G4_PTR32
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(obj) + 12u) =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20592DC)); // G4_PTR32
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_733DD0  (binary VA: 0x733dd0)
-// Original: sub_733DD0
+// Original: BaseObject::initSceneNode()
 // ----------------------------------------------------------------------------
 int sub_733DD0(int a1)
 {
-  int result;
-  int v2;
-  uint8_t v3;
-  void *v4;
-  int v5;
-  uint32_t *v6;
-  volatile int32_t *v7;
-  glitch::scene::ISceneNode::Self *v8;
-  typedef void (*_g4_t_v9)(int, uint32_t);
-  typedef void (*_g4_t_v10)(int, uint32_t **);
-  typedef uint32_t *_g4_t_v11;
-  typedef uint8_t _g4_t_v12[40];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v10)) > _g4_s1 ? (0u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v11)) > _g4_s2 ? (4u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v12)) > _g4_s3 ? (8u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-
-  (*(void (**)(uint8_t *, int))(*(uint32_t *)a1 + 52))(v12, a1);
-  if ( G4_VCALL<int>(a1, 168) == 0 )
-    sub_C1BB90(a1);
-  G4_VCALL<void>(a1, 80, 0);
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    v9 = *(void (**)(int, uint32_t))(*(uint32_t *)v2 + 76);
-    v3 = sub_C170A0(a1);
-    v9(v2, v3);
-    if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-    {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-      __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D4D84 == 0 )
-      v4 = &unk_20D4D80;
-    v5 = sub_5B9810((int)(uintptr_t)(v4));
-    v10 = *(void (**)(int, uint32_t **))(*(uint32_t *)v5 + 104);
-    v6 = (uint32_t *)G4_VCALL<int>(a1, 168);
-    v11 = v6;
-    if ( v6 != nullptr )
-      __sync_add_and_fetch((uint32_t *)((char *)v6 + *(uint32_t *)(*v6 - 16) + 4), 1u);
-    v10(v5, &v11);
-    if ( v11 != nullptr )
-    {
-      v7 = (volatile int32_t *)((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 16)));
-      if ( __sync_fetch_and_add(v7 + 1, 0xFFFFFFFF) == 1 )
-      {
-        G4_VCALL<void>(v7, 8);
-        G4_VCALL<void>(v7, 4);
-      }
-    }
-    G4_VCALL<void>(a1, 308, v12);
-    v8 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-    return (int)(uintptr_t)(glitch::scene::ISceneNode::updateAbsolutePosition(v8, true));
-  }
-  return result;
+  reinterpret_cast<BaseObject *>(static_cast<uintptr_t>(a1))->initSceneNode();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_733F90  (binary VA: 0x733f90)
-// Original: sub_733F90
+// Original: BaseObject::WarmUp()
 // ----------------------------------------------------------------------------
 int sub_733F90(int *a1)
 {
-  int v1;
-  uint32_t v3[4];
-
-  sub_C10F50(a1);
-  v1 = *a1;
-  v3[0] = a1[61];
-  v3[1] = a1[62];
-  v3[2] = a1[63];
-  (*(void (**)(int *, uint32_t *))(v1 + 308))(a1, v3);
-  return sub_733DD0((int)(uintptr_t)(a1));
+  reinterpret_cast<BaseObject *>(a1)->BaseObject::WarmUp();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -44602,11 +44425,11 @@ int * sub_774220()
 
 // ----------------------------------------------------------------------------
 // Function: sub_774240  (binary VA: 0x774240)
-// Original: sub_774240
+// Original: BaseObject::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_774240()
 {
-  return (int *)(&dword_20D6244);
+  return const_cast<int *>(static_cast<const int *>(BaseObject::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Entity/GameObjectList.h"
+#include "Game/Entity/LevelObject.h"
 #include "Game/Weapon/ProjectileManager.h"
 #include "Game/Weapon/WeaponryManager.h"
 
@@ -27782,38 +27783,22 @@ void nullsub_51()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6230  (binary VA: 0x5e6230)
-// Original: sub_5E6230
+// Original: LevelObject::hide(bool)
 // ----------------------------------------------------------------------------
 int sub_5E6230(int a1)
 {
-  int result;
-  int v2;
-
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    return G4_VCALL<int>(v2, 76, 0);
-  }
-  return result;
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::hide(false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6270  (binary VA: 0x5e6270)
-// Original: sub_5E6270
+// Original: LevelObject::show(bool)
 // ----------------------------------------------------------------------------
 int sub_5E6270(int a1)
 {
-  int result;
-  int v2;
-
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    return G4_VCALL<int>(v2, 76, 1);
-  }
-  return result;
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::show(false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -27836,7 +27821,7 @@ void nullsub_53()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E62D0  (binary VA: 0x5e62d0)
-// Original: sub_5E62D0
+// Original: LevelObject::applyDamage(...)
 // ----------------------------------------------------------------------------
 int sub_5E62D0()
 {
@@ -27845,7 +27830,7 @@ int sub_5E62D0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E62E0  (binary VA: 0x5e62e0)
-// Original: sub_5E62E0
+// Original: LevelObject::playSFX(int)
 // ----------------------------------------------------------------------------
 int sub_5E62E0()
 {
@@ -27872,7 +27857,7 @@ void nullsub_55()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6310  (binary VA: 0x5e6310)
-// Original: sub_5E6310
+// Original: LevelObject::hasCollisions() const
 // ----------------------------------------------------------------------------
 int sub_5E6310()
 {
@@ -27881,7 +27866,7 @@ int sub_5E6310()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6320  (binary VA: 0x5e6320)
-// Original: sub_5E6320
+// Original: LevelObject::GetLastDamageFilter() const
 // ----------------------------------------------------------------------------
 int sub_5E6320()
 {
@@ -27890,7 +27875,7 @@ int sub_5E6320()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6330  (binary VA: 0x5e6330)
-// Original: sub_5E6330
+// Original: LevelObject::vslot41_v182_added() const
 // ----------------------------------------------------------------------------
 int sub_5E6330()
 {
@@ -27899,25 +27884,26 @@ int sub_5E6330()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6340  (binary VA: 0x5e6340)
-// Original: sub_5E6340
+// Original: LevelObject::GetName() const
 // ----------------------------------------------------------------------------
 int sub_5E6340(int a1)
 {
-  return *(uint32_t *)(a1 + 172);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::GetName())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6350  (binary VA: 0x5e6350)
-// Original: sub_5E6350
+// Original: LevelObject::ShouldSnapToFloor() const
 // ----------------------------------------------------------------------------
 bool sub_5E6350(int a1)
 {
-  return (int32_t)*(uint32_t *)(a1 + 304) > 0;
+  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::ShouldSnapToFloor();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6360  (binary VA: 0x5e6360)
-// Original: sub_5E6360
+// Original: LevelObject::isTaggedForKill() const
 // ----------------------------------------------------------------------------
 int sub_5E6360()
 {
@@ -27926,7 +27912,7 @@ int sub_5E6360()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6370  (binary VA: 0x5e6370)
-// Original: sub_5E6370
+// Original: LevelObject::getTargetingOffset() const
 // ----------------------------------------------------------------------------
 int sub_5E6370()
 {
@@ -27935,16 +27921,16 @@ int sub_5E6370()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6380  (binary VA: 0x5e6380)
-// Original: sub_5E6380
+// Original: LevelObject::getSpawnType()
 // ----------------------------------------------------------------------------
 int sub_5E6380(int a1)
 {
-  return *(uint32_t *)(a1 + 168);
+  return reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getSpawnType();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6390  (binary VA: 0x5e6390)
-// Original: sub_5E6390
+// Original: LevelObject::GetMapIdx() const
 // ----------------------------------------------------------------------------
 int sub_5E6390()
 {
@@ -27953,18 +27939,17 @@ int sub_5E6390()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E63A0  (binary VA: 0x5e63a0)
-// Original: sub_5E63A0
+// Original: LevelObject::GetSubMapIds() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E63A0(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(a1);
-  a1[1] = (uint32_t)(uintptr_t)(a1);
+  ::new (a1) G4ListRaw();
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E63B0  (binary VA: 0x5e63b0)
-// Original: sub_5E63B0
+// Original: LevelObject::IsSubMapId() const
 // ----------------------------------------------------------------------------
 int sub_5E63B0()
 {
@@ -27973,7 +27958,7 @@ int sub_5E63B0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E63C0  (binary VA: 0x5e63c0)
-// Original: sub_5E63C0
+// Original: LevelObject::isDead() const
 // ----------------------------------------------------------------------------
 int sub_5E63C0()
 {
@@ -27982,7 +27967,7 @@ int sub_5E63C0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E63D0  (binary VA: 0x5e63d0)
-// Original: sub_5E63D0
+// Original: LevelObject::getSpeed() const
 // ----------------------------------------------------------------------------
 long double sub_5E63D0()
 {
@@ -27991,49 +27976,37 @@ long double sub_5E63D0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E63E0  (binary VA: 0x5e63e0)
-// Original: sub_5E63E0
+// Original: LevelObject::getLinearVelocity() const
 // ----------------------------------------------------------------------------
 uint32_t * sub_5E63E0(uint32_t *a1)
 {
-  *a1 = 0;
-  a1[1] = 0;
-  a1[2] = 0;
+  *reinterpret_cast<G4Vec3f *>(a1) = G4Vec3f{0.0f, 0.0f, 0.0f};
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6400  (binary VA: 0x5e6400)
-// Original: sub_5E6400
+// Original: LevelObject::getHeight() const
 // ----------------------------------------------------------------------------
 long double sub_5E6400(int a1)
 {
-  typedef uint8_t _g4_t_v2[8];
-  typedef float _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-
-  (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)a1 + 52))(v2, (uint32_t)(uintptr_t)(a1));
-  return v3;
+  return static_cast<long double>(
+      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getHeight());
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6430  (binary VA: 0x5e6430)
-// Original: sub_5E6430
+// Original: LevelObject::getLockOffset() const
 // ----------------------------------------------------------------------------
 long double sub_5E6430(int a1)
 {
-  return *(float *)(a1 + 376);
+  return static_cast<long double>(
+      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getLockOffset());
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6440  (binary VA: 0x5e6440)
-// Original: sub_5E6440
+// Original: LevelObject::getSkinMesh()
 // ----------------------------------------------------------------------------
 int sub_5E6440()
 {
@@ -28042,16 +28015,16 @@ int sub_5E6440()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6450  (binary VA: 0x5e6450)
-// Original: sub_5E6450
+// Original: LevelObject::hasLod() const
 // ----------------------------------------------------------------------------
 bool sub_5E6450(int a1)
 {
-  return *(uint32_t *)(a1 + 416) != 0;
+  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::hasLod();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6460  (binary VA: 0x5e6460)
-// Original: sub_5E6460
+// Original: LevelObject::canDelete() const
 // ----------------------------------------------------------------------------
 int sub_5E6460()
 {
@@ -28060,16 +28033,16 @@ int sub_5E6460()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6470  (binary VA: 0x5e6470)
-// Original: sub_5E6470
+// Original: LevelObject::isAttacked() const
 // ----------------------------------------------------------------------------
 bool sub_5E6470(int a1)
 {
-  return G4_VCALL<int>(a1, 252) != 0;
+  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::isAttacked();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E6490  (binary VA: 0x5e6490)
-// Original: sub_5E6490
+// Original: LevelObject::WasAttackedThisFrame() const
 // ----------------------------------------------------------------------------
 int sub_5E6490()
 {
@@ -28078,11 +28051,11 @@ int sub_5E6490()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E64A0  (binary VA: 0x5e64a0)
-// Original: sub_5E64A0
+// Original: LevelObject::setInvulnerable(bool)
 // ----------------------------------------------------------------------------
 int sub_5E64A0(int a1, char a2)
 {
-  *(uint8_t *)(a1 + 190) = a2;
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::setInvulnerable(a2 != 0);
   return a1;
 }
 

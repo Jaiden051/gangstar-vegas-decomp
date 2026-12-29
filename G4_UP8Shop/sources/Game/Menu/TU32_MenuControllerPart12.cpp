@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "TU32_MenuControllerPart12.h"
+#include "Game/Entity/LevelObject.h"
+
+#include <new>
 extern "C" void g4r_c180f0(void);
 
 
@@ -93,7 +96,7 @@ int sub_C10C70()
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10EA0  (binary VA: 0xc10ea0)
-// Original: sub_C10EA0
+// Original: LevelObject::getProperty(int) const
 // ----------------------------------------------------------------------------
 int sub_C10EA0()
 {
@@ -111,40 +114,36 @@ void nullsub_522()
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10EC0  (binary VA: 0xc10ec0)
-// Original: sub_C10EC0
+// Original: LevelObject::getMapIcon() const
 // ----------------------------------------------------------------------------
 int sub_C10EC0(int a1)
 {
-  return *(uint32_t *)(a1 + 192);
+  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getMapIcon();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10ED0  (binary VA: 0xc10ed0)
-// Original: sub_C10ED0
+// Original: LevelObject::getFrameActions() const
 // ----------------------------------------------------------------------------
 int sub_C10ED0(int a1)
 {
-  return *(uint32_t *)(a1 + 184);
+  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getFrameActions();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10EE0  (binary VA: 0xc10ee0)
-// Original: sub_C10EE0
+// Original: LevelObject::moveTo(GameObjectInterface *)
 // ----------------------------------------------------------------------------
 int sub_C10EE0(int a1, int a2)
 {
-  int (*v2)(int, uint8_t *, int);
-  uint8_t v4[12];
-
-  v2 = *(int (**)(int, uint8_t *, int))(*(uint32_t *)a1 + 320);
-  int rot = G4_VCALL<int>(a2, 56);
-  (*(void (**)(uint8_t *, int))(*(uint32_t *)a2 + 52))(v4, a2);
-  return v2(a1, v4, rot);
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::moveTo(
+      reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10F50  (binary VA: 0xc10f50)
-// Original: sub_C10F50
+// Original: LevelObject::WarmUp()
 // ----------------------------------------------------------------------------
 void sub_C10F50()
 {
@@ -171,7 +170,7 @@ void nullsub_524()
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10F80  (binary VA: 0xc10f80)
-// Original: sub_C10F80
+// Original: LevelObject::Stop()
 // ----------------------------------------------------------------------------
 void sub_C10F80()
 {
@@ -180,18 +179,13 @@ void sub_C10F80()
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10F90  (binary VA: 0xc10f90)
-// Original: sub_C10F90
+// Original: LevelObject::SetFlag(int, bool)
 // ----------------------------------------------------------------------------
 int sub_C10F90(int64_t a1, char a2)
 {
-  int result;
-
-  result = a1;
-  if ( a2 != 0 )
-    *(uint32_t *)(a1 + 176) |= HIDWORD(a1);
-  else
-    *(uint32_t *)(a1 + 176) &= ~HIDWORD(a1);
-  return result;
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(LODWORD(a1)))->LevelObject::SetFlag(
+      static_cast<int32_t>(HIDWORD(a1)), a2 != 0);
+  return static_cast<int>(LODWORD(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -214,136 +208,61 @@ void nullsub_526()
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10FD0  (binary VA: 0xc10fd0)
-// Original: sub_C10FD0
+// Original: LevelObject::isAlive() const
 // ----------------------------------------------------------------------------
 int sub_C10FD0(int a1)
 {
-  return *(uint32_t *)(a1 + 176) & 1;
+  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::isAlive() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10FE0  (binary VA: 0xc10fe0)
-// Original: sub_C10FE0
+// Original: LevelObject::TestSnapToFloor()
 // ----------------------------------------------------------------------------
 int sub_C10FE0(uint8_t *a1)
 {
-  int result;
-
-  result = a1[308];
-  if ( (uint8_t)result == 0 )
-  {
-    if ( G4_VCALL<uint8_t>(a1, 176) != 0 )
-    {
-      G4_VCALL<void>(a1, 344);
-      return a1[308];
-    }
-    else
-    {
-      a1[308] = 1;
-      return 1;
-    }
-  }
-  return result;
+  return reinterpret_cast<LevelObject *>(a1)->LevelObject::TestSnapToFloor() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11040  (binary VA: 0xc11040)
-// Original: sub_C11040
+// Original: LevelObject::GetGlitchSceneNode() const
 // ----------------------------------------------------------------------------
 int sub_C11040(int a1)
 {
-  return *(uint32_t *)(a1 + 72);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::GetGlitchSceneNode())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11050  (binary VA: 0xc11050)
-// Original: sub_C11050
+// Original: LevelObject::getAttacker() const
 // ----------------------------------------------------------------------------
 int sub_C11050(int a1)
 {
-  return *(uint32_t *)(a1 + 452);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getAttacker())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11060  (binary VA: 0xc11060)
-// Original: sub_C11060
+// Original: LevelObject::clearAttacker()
 // ----------------------------------------------------------------------------
 int sub_C11060(int a1)
 {
-  return G4_VCALL<int>(a1, 280, 0);
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::clearAttacker();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11080  (binary VA: 0xc11080)
-// Original: sub_C11080
+// Original: LevelObject::notifyLevelObjectOfDespawn()
 // ----------------------------------------------------------------------------
 uint32_t ** sub_C11080(uint32_t *a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *i;
-  int v6;
-  uint32_t **result;
-  uint32_t **v8;
-  uint32_t *v9;
-
-  v1 = *(uint32_t **)(a1[16] + 32);
-  v2 = (uint32_t *)v1[4];
-  if ( v2 != nullptr )
-  {
-    do
-    {
-      G4_VCALL<void>(v2, 136, a1);
-      v2 = (uint32_t *)v2[111];
-    }
-    while ( v2 != nullptr );
-    v1 = *(uint32_t **)(a1[16] + 32);
-  }
-  v3 = (uint32_t *)v1[22];
-  if ( v3 != nullptr )
-  {
-    do
-    {
-      G4_VCALL<void>(v3, 136, a1);
-      v3 = (uint32_t *)v3[111];
-    }
-    while ( v3 != nullptr );
-    v1 = *(uint32_t **)(a1[16] + 32);
-  }
-  v4 = (uint32_t *)v1[16];
-  if ( v4 != nullptr )
-  {
-    do
-    {
-      G4_VCALL<void>(v4, 136, a1);
-      v4 = (uint32_t *)v4[111];
-    }
-    while ( v4 != nullptr );
-    v1 = *(uint32_t **)(a1[16] + 32);
-  }
-  for ( i = (uint32_t *)v1[10]; i != nullptr; i = (uint32_t *)i[111] )
-    G4_VCALL<void>(i, 136, a1);
-  if ( sub_8F0680() != 0 )
-  {
-    v6 = sub_8F0680();
-    G4_VCALL<void>(v6, 136, a1);
-  }
-  result = (uint32_t **)a1[4];
-  v8 = (uint32_t **)a1[5];
-  if ( result != v8 )
-  {
-    do
-    {
-      v9 = *result++;
-      *v9 = 0;
-    }
-    while ( v8 != result );
-    result = (uint32_t **)a1[4];
-  }
-  a1[5] = (uint32_t)(uintptr_t)(result);
-  return result;
+  LevelObject *lo = reinterpret_cast<LevelObject *>(a1);
+  lo->LevelObject::notifyLevelObjectOfDespawn();
+  return static_cast<uint32_t **>(lo->m_strongHandles.m_start);
 }
 
 // ----------------------------------------------------------------------------
@@ -541,140 +460,52 @@ int sub_C11180(int a1, uint8_t a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C114C0  (binary VA: 0xc114c0)
-// Original: sub_C114C0
+// Original: LevelObject::addHealth(int, bool)
 // ----------------------------------------------------------------------------
 char sub_C114C0(int *a1, int a2, char a3)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-
-  sub_BDEDB0(a1 + 72, a2);
-  v3 = sub_BDED20(a1 + 70);
-  v4 = sub_BDEF50(a1 + 72, v3);
-  if ( (uint8_t)v4 != 0 )
-  {
-    if ( a3 != 0 )
-    {
-      v4 = a1[72];
-      v6 = a1[73];
-      a1[70] = v4;
-      a1[71] = v6;
-    }
-    else
-    {
-      v4 = a1[70];
-      v5 = a1[71];
-      a1[72] = v4;
-      a1[73] = v5;
-    }
-  }
-  return v4;
+  return static_cast<char>(reinterpret_cast<LevelObject *>(a1)->LevelObject::addHealth(a2, a3 != 0));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11570  (binary VA: 0xc11570)
-// Original: sub_C11570
+// Original: LevelObject::moveTo(const G4Vec3f &, const G4Quatf &)
 // ----------------------------------------------------------------------------
 void sub_C11570(uint8_t *a1, int a2, int a3)
 {
-  if ( (a1[176] & 1) != 0 )
-  {
-    G4_VCALL<void>(a1, 316, a3);
-    G4_VCALL<void>(a1, 308, a2);
-    if ( G4_VCALL<uint8_t>(a1, 176) != 0 )
-      G4_VCALL<void>(a1, 344);
-  }
+  reinterpret_cast<LevelObject *>(a1)->LevelObject::moveTo(
+      *reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(a2)),
+      *reinterpret_cast<const G4Quatf *>(static_cast<uintptr_t>(a3)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C115D0  (binary VA: 0xc115d0)
-// Original: sub_C115D0
+// Original: LevelObject::SetPosition(const G4Vec3f &)
 // ----------------------------------------------------------------------------
 int sub_C115D0(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  glitch::scene::ISceneNode::Self *v4;
-  int result;
-
-  if ( G4_VCALL<int>(a1, 168) != 0 )
-  {
-    v2 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v2, 184, a2);
-    v3 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v3, 168, a1 + 58);
-    v4 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-    return (int)(uintptr_t)(glitch::scene::ISceneNode::updateAbsolutePosition(v4, false));
-  }
-  else
-  {
-    a1[19] = *a2;
-    a1[20] = a2[1];
-    result = a2[2];
-    a1[21] = result;
-  }
-  return result;
+  reinterpret_cast<LevelObject *>(a1)->LevelObject::SetPosition(*reinterpret_cast<const G4Vec3f *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11680  (binary VA: 0xc11680)
-// Original: sub_C11680
+// Original: LevelObject::GetRotation() const
 // ----------------------------------------------------------------------------
 int sub_C11680(int a1)
 {
-  int v1;
-  int v2;
-  int v3;
-
-  if ( byte_20DE820 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DE820) != 0 )
-  {
-    dword_20DE828 = 0;
-    dword_20DE82C = 0;
-    dword_20DE830 = 0;
-    dword_20DE834 = 1065353216;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20DE820);
-  }
-  v1 = G4_VCALL<int>(a1, 168);
-  v2 = a1 + 88;
-  if ( v1 != 0 )
-  {
-    v3 = G4_VCALL<int>(a1, 168);
-    return G4_VCALL<int>(v3, 172);
-  }
-  return v2;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::GetRotation())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11730  (binary VA: 0xc11730)
-// Original: sub_C11730
+// Original: LevelObject::getBoundingBox()
 // ----------------------------------------------------------------------------
 int sub_C11730(int a1)
 {
-  int v1;
-  int *v2;
-
-  if ( G4_VCALL<int>(a1, 168) != 0 )
-  {
-    v1 = G4_VCALL<int>(a1, 168);
-    return G4_VCALL<int>(v1, 64);
-  }
-  else
-  {
-    v2 = (int *)(&dword_20DE848);
-    if ( byte_20DE840 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DE840) != 0 )
-    {
-      dword_20DE848 = 2139095039;
-      dword_20DE84C = 2139095039;
-      dword_20DE850 = 2139095039;
-      dword_20DE854 = -8388609;
-      dword_20DE858 = -8388609;
-      dword_20DE85C = -8388609;
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20DE840);
-    }
-  }
-  return (int)(uintptr_t)(v2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      &reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getBoundingBox())); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -1332,74 +1163,22 @@ int sub_C12540(int *a1, float *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C12620  (binary VA: 0xc12620)
-// Original: sub_C12620
+// Original: LevelObject::OnDespawn()
 // ----------------------------------------------------------------------------
 int sub_C12620(int a1)
 {
-  int result;
-
-  result = G4_VCALL<int>(a1, 40, 1, 0);
-  if ( byte_20D4A50 == 0 )
-  {
-    result = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50);
-    if ( result != 0 )
-    {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-      result = __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-    }
-  }
-  if ( byte_20D4A64 == 0 && byte_20D4A98 == 0 )
-    return G4_VCALL<int>(a1, 124);
-  return result;
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::OnDespawn();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C126E0  (binary VA: 0xc126e0)
-// Original: sub_C126E0
+// Original: LevelObject::GetPosition() const
 // ----------------------------------------------------------------------------
 float * sub_C126E0(float *a1, float *a2)
 {
-  int v2;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  float *v9;
-  float v10; // xmm0_4
-  float v11; // xmm2_4
-
-  if ( G4_VCALL<int>(a2, 168) != 0 )
-  {
-    v2 = G4_VCALL<int>(a2, 168);
-    v3 = *(uint32_t *)v2;
-    if ( (*(uint8_t *)(v2 + 245) & 8) != 0 )
-    {
-      v9 = (float *)(*(int (**)(int))(v3 + 64))(v2);
-      v10 = (float)(v9[5] + v9[2]) * 0.5;
-      v11 = (float)(v9[3] + *v9) * 0.5;
-      a1[1] = (float)(v9[4] + v9[1]) * 0.5;
-      a1[2] = v10;
-      *a1 = v11;
-    }
-    else
-    {
-      v4 = (uint32_t *)(*(int (**)(int))(v3 + 72))(v2);
-      v5 = v4[14];
-      v6 = v4[13];
-      v7 = v4[12];
-      *((uint32_t *)a1 + 1) = v6;
-      *(uint32_t *)a1 = v7;
-      *((uint32_t *)a1 + 2) = v5;
-    }
-  }
-  else
-  {
-    *a1 = a2[19];
-    a1[1] = a2[20];
-    a1[2] = a2[21];
-  }
+  *reinterpret_cast<G4Vec3f *>(a1) =
+      reinterpret_cast<const LevelObject *>(a2)->LevelObject::GetPosition();
   return a1;
 }
 
@@ -3926,17 +3705,11 @@ int sub_C163D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C163E0  (binary VA: 0xc163e0)
-// Original: sub_C163E0
+// Original: LevelObject::setType(unsigned int)
 // ----------------------------------------------------------------------------
 unsigned int sub_C163E0(int a1, unsigned int a2)
 {
-  unsigned int result;
-
-  result = a2;
-  if ( a2 >= 4 )
-    result = 0;
-  *(uint32_t *)(a1 + 184) = result;
-  return result;
+  return reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->setType(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5619,179 +5392,26 @@ void sub_C19230(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1A310  (binary VA: 0xc1a310)
-// Original: sub_C1A310
+// Original: LevelObject::setAttacker(Character *)
 // ----------------------------------------------------------------------------
 void sub_C1A310(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int v4;
-  char *v5;
-  int v6;
-  int v7[4];
-
-  v2 = 0;
-  v3 = *(uint32_t *)(a1 + 452);
-  if ( a2 != 0 )
-    v2 = a2 + 12;
-  if ( v3 != 0 )
-    sub_5459F0(a1 + 452, v3 + 16);
-  if ( v2 != 0 )
-  {
-    v4 = 0;
-    *(uint32_t *)(a1 + 452) = v2 - 12;
-    v7[0] = a1 + 452;
-    if ( v2 != 12 )
-      v4 = v2;
-    v5 = *(char **)(v4 + 8);
-    if ( v5 == *(char **)(v4 + 12) )
-    {
-      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(v4 + 4, v5, v7);
-    }
-    else
-    {
-      v6 = 0;
-      if ( v5 != nullptr )
-      {
-        *(uint32_t *)v5 = a1 + 452;
-        v6 = *(uint32_t *)(v4 + 8);
-      }
-      *(uint32_t *)(v4 + 8) = v6 + 4;
-    }
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 452) = 0;
-  }
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::setAttacker(
+      reinterpret_cast<Character *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1A3E0  (binary VA: 0xc1a3e0)
-// Original: sub_C1A3E0
+// Original: LevelObject::LevelObject(const char *)
 // ----------------------------------------------------------------------------
 void * sub_C1A3E0(int a1, int a2)
 {
-  bool v2;
-  int *v3;
-  void *result;
-  int v5[7];
-
-  sub_734B50(a1, a2);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206B548);
-  v2 = byte_20D4A50 == 0;
-  *(uint32_t *)(a1 + 12) = ((uint32_t)(uintptr_t)&off_206B6BC);
-  *(uint8_t *)(a1 + 60) = 0;
-  *(uint8_t *)(a1 + 61) = 0;
-  if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-  {
-    sub_5B3AF0(&dword_20D4A60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-    __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-  }
-  v3 = nullptr;
-  v2 = byte_20D4A64 == 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  if ( v2 )
-    v3 = (int *)(&dword_20D4A60);
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 64) = (uint32_t)(uintptr_t)(v3);
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 104) = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 1065353216;
-  *(uint32_t *)(a1 + 108) = -1;
-  *(uint32_t *)(a1 + 112) = -1;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 136) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 172) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 128) = 0;
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint8_t *)(a1 + 144) = -1;
-  *(uint8_t *)(a1 + 145) = 0;
-  *(uint32_t *)(a1 + 148) = -1;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint8_t *)(a1 + 180) = 0;
-  *(uint8_t *)(a1 + 181) = 0;
-  *(uint8_t *)(a1 + 182) = 0;
-  *(uint32_t *)(a1 + 184) = -1;
-  *(uint8_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 189) = 0;
-  *(uint32_t *)(a1 + 208) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 220) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 190) = 0;
-  *(uint32_t *)(a1 + 192) = -1;
-  *(uint32_t *)(a1 + 196) = -1;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint32_t *)(a1 + 212) = 0;
-  *(uint32_t *)(a1 + 216) = 0;
-  g4_std::string::construct_from_cstr(a1 + 224, (char *)&unk_1B15112, (int)(uintptr_t)(v5));
-  g4_std::string::construct_from_cstr(a1 + 228, (char *)&unk_1B15112, (int)(uintptr_t)(v5) + 1);
-  *(uint32_t *)(a1 + 232) = 1065353216;
-  *(uint32_t *)(a1 + 236) = 1065353216;
-  *(uint32_t *)(a1 + 240) = 1065353216;
-  *(uint32_t *)(a1 + 244) = 0;
-  *(uint32_t *)(a1 + 248) = 0;
-  *(uint32_t *)(a1 + 252) = 0;
-  *(uint32_t *)(a1 + 256) = 0;
-  *(uint32_t *)(a1 + 260) = 0;
-  *(uint32_t *)(a1 + 264) = 0;
-  *(uint32_t *)(a1 + 268) = 1065353216;
-  *(uint32_t *)(a1 + 272) = -1;
-  *(uint8_t *)(a1 + 276) = 0;
-  *(uint8_t *)(a1 + 277) = 0;
-  *(uint8_t *)(a1 + 278) = 0;
-  sub_BDECE0(a1 + 280, 100);
-  sub_BDECE0(a1 + 288, 100);
-  *(uint32_t *)(a1 + 392) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 296) = 100;
-  *(uint8_t *)(a1 + 300) = 0;
-  *(uint32_t *)(a1 + 304) = 0;
-  *(uint8_t *)(a1 + 308) = 0;
-  *(uint8_t *)(a1 + 309) = 0;
-  *(uint32_t *)(a1 + 312) = 1015580809;
-  *(uint8_t *)(a1 + 316) = 0;
-  *(uint32_t *)(a1 + 320) = 0;
-  *(uint32_t *)(a1 + 324) = 1065353216;
-  *(uint32_t *)(a1 + 328) = 1148846080;
-  *(uint32_t *)(a1 + 332) = 1148846080;
-  *(uint32_t *)(a1 + 336) = 1065353216;
-  *(uint8_t *)(a1 + 340) = 0;
-  *(uint8_t *)(a1 + 341) = 0;
-  *(uint32_t *)(a1 + 344) = 0;
-  *(uint32_t *)(a1 + 348) = 0;
-  *(uint32_t *)(a1 + 352) = 0;
-  *(uint32_t *)(a1 + 356) = 0;
-  *(uint32_t *)(a1 + 360) = 0;
-  *(uint32_t *)(a1 + 364) = -1;
-  *(uint32_t *)(a1 + 368) = 1065353216;
-  *(uint32_t *)(a1 + 372) = 1065353216;
-  *(uint32_t *)(a1 + 376) = 1120403456;
-  *(uint8_t *)(a1 + 380) = 0;
-  *(uint8_t *)(a1 + 381) = 0;
-  *(uint32_t *)(a1 + 384) = -1;
-  *(uint8_t *)(a1 + 397) = -1;
-  result = sub_AB7AC0(a1 + 400, nullptr);
-  *(uint32_t *)(a1 + 412) = -1;
-  *(uint32_t *)(a1 + 416) = 0;
-  *(uint32_t *)(a1 + 420) = 0;
-  *(uint8_t *)(a1 + 424) = 1;
-  *(uint32_t *)(a1 + 428) = -1;
-  *(uint32_t *)(a1 + 432) = 0;
-  *(uint32_t *)(a1 + 436) = 0;
-  *(uint32_t *)(a1 + 440) = 0;
-  *(uint32_t *)(a1 + 444) = 0;
-  *(uint32_t *)(a1 + 448) = 0;
-  *(uint32_t *)(a1 + 452) = 0;
-  *(uint32_t *)(a1 + 456) = 0;
-  return result;
+  LevelObject *lo = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelObject(
+      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+  *reinterpret_cast<uint32_t *>(lo) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B548)); // G4_PTR32
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(lo) + 12u) =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B6BC)); // G4_PTR32
+  return lo;
 }
 
 // ----------------------------------------------------------------------------
@@ -5851,40 +5471,11 @@ LABEL_8:
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1AA10  (binary VA: 0xc1aa10)
-// Original: sub_C1AA10
+// Original: LevelObject::disable()
 // ----------------------------------------------------------------------------
 void sub_C1AA10(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  if ( (a1[44] & 1) != 0 )
-  {
-    G4_VCALL<void>(a1, 124);
-    sub_C1A860((int)(uintptr_t)(a1));
-    v1 = *a1;
-    a1[44] &= 0xFFFFFDFC;
-    v2 = a1[16];
-    if ( (*(int (**)(uint32_t *))(v1 + 168))(a1) != 0 )
-    {
-      v3 = G4_VCALL<int>(a1, 168);
-      G4_VCALL<void>(v3, 76, 0);
-      v4 = G4_VCALL<int>(a1, 168);
-      G4_VCALL<void>(v4, 132);
-      G4_VCALL<void>(a1, 84);
-    }
-    if ( G4_VCALL<int>(a1, 332) != 0 )
-    {
-      v5 = G4_VCALL<int>(a1, 332);
-      G4_VCALL<void>(v5, 132);
-    }
-    G4_VCALL<void>(v2, 8, a1);
-    sub_5B4460(v2, (int)(uintptr_t)(a1), 3);
-    G4_VCALL<void>(a1, 264, a1[42]);
-  }
+  reinterpret_cast<LevelObject *>(a1)->LevelObject::disable();
 }
 
 // ----------------------------------------------------------------------------
@@ -5933,76 +5524,44 @@ void sub_C1AB20(uint32_t *a1, char a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1ACA0  (binary VA: 0xc1aca0)
-// Original: sub_C1ACA0
+// Original: non-virtual thunk to LevelObject::~LevelObject()
 // ----------------------------------------------------------------------------
 int sub_C1ACA0(int a1)
 {
-  return sub_C1ACB0(a1 - 12);
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1 - 12))->LevelObject::~LevelObject();
+  return 0;
 }
-
-
 
 // ============================================================================
 // Address:   0xc1acb0 (size: 368 bytes)
 // Symbol:    sub_C1ACB0
-// Demangled: sub_C1ACB0
+// Demangled: LevelObject::~LevelObject()
 // ============================================================================
 void ( **sub_C1ACB0(uint32_t *a1))()
 {
-  int v1;
-  int v2;
-  uint32_t *v3;
-  volatile int32_t *v4;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_206B548);
-  a1[3] = ((uint32_t)(uintptr_t)&off_206B6BC);
-  if ( *(uint32_t *)(a1[102] - 12) != 0 && a1[101] != 0 )
-    sub_A3E700(a1[101]);
-  sub_C1A860((int)(uintptr_t)(a1));
-  sub_C15D00((int)(uintptr_t)(a1));
-  v1 = a1[113];
-  if ( v1 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 113), v1 + 16);
-  a1[113] = 0;
-  g4_std::string::Destroy(a1 + 102);
-  g4_std::string::Destroy(a1 + 98);
-  g4_std::string::Destroy(a1 + 57);
-  g4_std::string::Destroy(a1 + 56);
-  g4_std::string::Destroy(a1 + 55);
-  g4_std::string::Destroy(a1 + 52);
-  g4_std::string::Destroy(a1 + 43);
-  v2 = a1[35];
-  if ( v2 != 0 )
-    sub_5459F0((int)(uintptr_t)(a1 + 35), v2 + 4);
-  a1[35] = 0;
-  g4_std::string::Destroy(a1 + 34);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 26));
-  v3 = (uint32_t *)a1[18];
-  if ( v3 == nullptr )
-    return (void (**)())(uintptr_t)(sub_71C220((int)(uintptr_t)(a1)));
-  v4 = (volatile int32_t *)((uint32_t *)((char *)v3 + *(uint32_t *)(*v3 - 16)));
-  if ( __sync_fetch_and_add(v4 + 1, 0xFFFFFFFF) != 1 )
-    return (void (**)())(uintptr_t)(sub_71C220((int)(uintptr_t)(a1)));
-  G4_VCALL<void>(v4, 8);
-  G4_VCALL<void>(v4, 4);
-  return (void (**)())(uintptr_t)(sub_71C220((int)(uintptr_t)(a1)));
+  reinterpret_cast<LevelObject *>(a1)->LevelObject::~LevelObject();
+  return nullptr;
 }
+
 // ----------------------------------------------------------------------------
 // Function: sub_C1AE20  (binary VA: 0xc1ae20)
-// Original: sub_C1AE20
+// Original: non-virtual thunk to LevelObject::~LevelObject() [deleting]
 // ----------------------------------------------------------------------------
 int sub_C1AE20(int a1)
 {
-  return ((sub_C1AE30((void *)(a1 - 12))), (int)0);
+  auto *lo = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1 - 12));
+  lo->LevelObject::~LevelObject();
+  opDelete(lo);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1AE30  (binary VA: 0xc1ae30)
-// Original: sub_C1AE30
+// Original: LevelObject::~LevelObject() [deleting]
 // ----------------------------------------------------------------------------
 void sub_C1AE30(uint32_t *a1)
 {
-  sub_C1ACB0(a1);
+  reinterpret_cast<LevelObject *>(a1)->LevelObject::~LevelObject();
   opDelete(a1);
 }
 
@@ -6759,11 +6318,11 @@ int sub_C1C090(int a1, int a2, char *s)
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1C280  (binary VA: 0xc1c280)
-// Original: sub_C1C280
+// Original: LevelObject::GetRtti() const
 // ----------------------------------------------------------------------------
 int * sub_C1C280()
 {
-  return (int *)(&dword_20DE814);
+  return const_cast<int *>(static_cast<const int *>(LevelObject::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
