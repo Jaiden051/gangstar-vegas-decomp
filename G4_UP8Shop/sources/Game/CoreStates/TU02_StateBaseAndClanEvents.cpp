@@ -1,5 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Online/SystemSingletons.h"
 #include "TU02_StateBaseAndClanEvents.h"
+
+#include <new>
 extern "C" void g4r_5600f0(void);
 extern "C" void g4r_563080(void);
 extern "C" void g4r_57cb50(void);
@@ -3231,71 +3234,9 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 void sub_552710(char *a1)
 {
-  glwebtools::UrlConnection::Self **i;
-  glwebtools::UrlConnection::Self *v2;
-  int v3;
-  glwebtools::UrlConnection::Self **dest;
-  glwebtools::UrlConnection::Self **v5;
-  glwebtools::UrlConnection::Self **v6;
-  glwebtools::UrlConnection::Self **v7;
-  glwebtools::UrlConnection::Self *v8;
-  glf::Mutex::Self *v9;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20494C8);
-  v9 = (glf::Mutex::Self *)(a1 + 24);
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 24));
-  for ( i = *((glwebtools::UrlConnection::Self ***)a1 + 3); i != *((glwebtools::UrlConnection::Self ***)a1 + 4); ++i )
-  {
-    while ( sub_A47710(*i) != 0 )
-    {
-      if ( ++i == *((glwebtools::UrlConnection::Self ***)a1 + 4) )
-        goto LABEL_6;
-    }
-    v2 = *i;
-    sub_A476E0(v2);
-  }
-LABEL_6:
-  v3 = 0;
-  glf::Mutex::Unlock(v9);
-  glf::Mutex::Lock(v9);
-  dest = *((glwebtools::UrlConnection::Self ***)a1 + 3);
-  v5 = *((glwebtools::UrlConnection::Self ***)a1 + 4);
-  while ( dest != v5 )
-  {
-    while ( (unsigned int)(sub_A47710(*dest) - 1) > 1 )
-    {
-      ++dest;
-      ++v3;
-      if ( dest == *((glwebtools::UrlConnection::Self ***)a1 + 4) )
-        goto LABEL_10;
-    }
-    if ( *dest != nullptr )
-    {
-      v8 = *dest;
-      sub_A70AD0(*dest);
-      opDelete(v8);
-    }
-    *dest = nullptr;
-    v6 = dest + 1;
-    v7 = *((glwebtools::UrlConnection::Self ***)a1 + 4);
-    if ( v7 != dest + 1 && v7 - v6 != 0 )
-    {
-      memmove(dest, dest + 1, 4 * (v7 - v6));
-      v7 = *((glwebtools::UrlConnection::Self ***)a1 + 4);
-    }
-    v5 = v7 - 1;
-    *((uint32_t *)a1 + 4) = (uint32_t)(uintptr_t)(v5);
-    dest = (glwebtools::UrlConnection::Self **)(*((uint32_t *)a1 + 3) + 4 * v3);
-  }
-LABEL_10:
-  glf::Mutex::Unlock(v9);
-  g4_std::string::Destroy(a1 + 32);
-  glf::Mutex::Destroy(v9);
-  if ( *((uint32_t *)a1 + 3) != 0 )
-    opDelete(*((void **)a1 + 3));
-  a1[4] = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<OpenGraphPoster *>(a1);
+  self->OpenGraphPoster::~OpenGraphPoster();
+  opDelete(self);
 }
 
 
@@ -3307,70 +3248,7 @@ LABEL_10:
 // ============================================================================
 int (**sub_552870(int a1))(int)
 {
-  glwebtools::UrlConnection::Self **i;
-  glwebtools::UrlConnection::Self *v2;
-  int v3;
-  glwebtools::UrlConnection::Self **dest;
-  glwebtools::UrlConnection::Self **v5;
-  glwebtools::UrlConnection::Self **v7;
-  glwebtools::UrlConnection::Self **v8;
-  glwebtools::UrlConnection::Self *v9;
-  glf::Mutex::Self *v10;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20494C8);
-  v10 = (glf::Mutex::Self *)(a1 + 24);
-  glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 24));
-  for ( i = *(glwebtools::UrlConnection::Self ***)(a1 + 12); i != *(glwebtools::UrlConnection::Self ***)(a1 + 16); ++i )
-  {
-    while ( sub_A47710(*i) != 0 )
-    {
-      if ( ++i == *(glwebtools::UrlConnection::Self ***)(a1 + 16) )
-        goto LABEL_6;
-    }
-    v2 = *i;
-    sub_A476E0(v2);
-  }
-LABEL_6:
-  v3 = 0;
-  glf::Mutex::Unlock(v10);
-  glf::Mutex::Lock(v10);
-  dest = *(glwebtools::UrlConnection::Self ***)(a1 + 12);
-  v5 = *(glwebtools::UrlConnection::Self ***)(a1 + 16);
-  while ( dest != v5 )
-  {
-    while ( (unsigned int)(sub_A47710(*dest) - 1) > 1 )
-    {
-      ++dest;
-      ++v3;
-      if ( dest == *(glwebtools::UrlConnection::Self ***)(a1 + 16) )
-        goto LABEL_10;
-    }
-    if ( *dest != nullptr )
-    {
-      v9 = *dest;
-      sub_A70AD0(*dest);
-      opDelete(v9);
-    }
-    *dest = nullptr;
-    v7 = dest + 1;
-    v8 = *(glwebtools::UrlConnection::Self ***)(a1 + 16);
-    if ( v8 != dest + 1 && v8 - v7 != 0 )
-    {
-      memmove(dest, dest + 1, 4 * (v8 - v7));
-      v8 = *(glwebtools::UrlConnection::Self ***)(a1 + 16);
-    }
-    v5 = v8 - 1;
-    *(uint32_t *)(a1 + 16) = (uint32_t)(uintptr_t)(v5);
-    dest = (glwebtools::UrlConnection::Self **)(*(uint32_t *)(a1 + 12) + 4 * v3);
-  }
-LABEL_10:
-  glf::Mutex::Unlock(v10);
-  g4_std::string::Destroy(a1 + 32);
-  glf::Mutex::Destroy(v10);
-  if ( *(uint32_t *)(a1 + 12) != 0 )
-    opDelete(*(void **)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<OpenGraphPoster *>(static_cast<uintptr_t>(a1))->OpenGraphPoster::~OpenGraphPoster();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -13264,23 +13142,8 @@ int sub_561940()
 // ----------------------------------------------------------------------------
 int sub_561950(int a1)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
-
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_20494C8);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  glf::Mutex::Construct(a1 + 24, 0);
-  *(uint8_t *)(a1 + 28) = 0;
-  return (int)(uintptr_t)(g4_std::string::construct_from_cstr(a1 + 32, (char *)&unk_1B15112, (int)(uintptr_t)(&v2)));
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) OpenGraphPoster();
+  return a1 + 32;
 }
 
 // ----------------------------------------------------------------------------
@@ -15085,17 +14948,8 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int sub_564440(int a1)
 {
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049390);
-  sub_BDECE0(a1 + 8, 0);
-  *(uint32_t *)(a1 + 28) = a1 + 20;
-  *(uint32_t *)(a1 + 32) = a1 + 20;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(&unk_213B814);
-  *(uint32_t *)(a1 + 44) = 0;
-  return sub_564040((uint32_t *)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) BanManager();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -19124,8 +18978,9 @@ glf::Mutex::Self * sub_56E4C0(uint32_t *a1, int a2)
 // Function: sub_56E5D0  (binary VA: 0x56e5d0)
 // Original: sub_56E5D0
 // ----------------------------------------------------------------------------
-void * sub_56E5D0(int a1)
+void g4_FederationService_InitOwnFields(FederationService *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   Json::Value::Self **v2;
   Json::Value::Self *v3;
@@ -19181,8 +19036,6 @@ void * sub_56E5D0(int a1)
   _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 76u);
 
   v1 = a1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049488);
-  *(uint8_t *)(a1 + 4) = 0;
   *(uint8_t *)(a1 + 5) = 0;
   *(uint8_t *)(a1 + 6) = 0;
   *(uint8_t *)(a1 + 7) = 0;
@@ -19404,6 +19257,11 @@ LABEL_13:
   *(uint32_t *)(v1 + 492) = v1 + 492;
   *(uint32_t *)(v1 + 496) = v1 + 492;
   *(uint32_t *)(v1 + 516) = (uint32_t)(uintptr_t)(&unk_213B814);
+}
+
+void * sub_56E5D0(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) FederationService();
   return &unk_213B814;
 }
 
@@ -20796,13 +20654,7 @@ int sub_574B60(int a1, Json::Value::Self *a2)
 // ============================================================================
 int (**sub_574C60(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049390);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::Rb_tree_BanManager_BanType_pair_0e0e8e::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<BanManager *>(static_cast<uintptr_t>(a1))->BanManager::~BanManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -20811,14 +20663,9 @@ int (**sub_574C60(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_574CC0(void **a1)
 {
-  *a1 = &off_2049390;
-  g4_std::string::Destroy(a1 + 10);
-  g4_std::Rb_tree_BanManager_BanType_pair_0e0e8e::M_erase(
-    (int)(uintptr_t)(a1 + 4),
-    a1[6]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<BanManager *>(a1);
+  self->BanManager::~BanManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -23352,8 +23199,9 @@ void sub_579A20(int a1)
 // Symbol:    sub_57A380
 // Demangled: sub_57A380
 // ============================================================================
-int (**sub_57A380(int a1))(int)
+void g4_FederationService_DestroyOwnFields(FederationService *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   int v2;
   uint32_t *v3;
@@ -23442,7 +23290,7 @@ int (**sub_57A380(int a1))(int)
 
   v1 = *(uint32_t *)(a1 + 480);
   v2 = a1 + 472;
-  for ( *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049488); v2 != v1; v1 = sub_1904890(v1) )
+  for ( ; v2 != v1; v1 = sub_1904890(v1) )
   {
     if ( *(uint32_t *)(v1 + 20) != 0 )
       opDelete(*(void **)(v1 + 20));
@@ -23891,8 +23739,11 @@ int (**sub_57A380(int a1))(int)
   glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 20));
   glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 16));
   glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 12));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+}
+
+int (**sub_57A380(int a1))(int)
+{
+  reinterpret_cast<FederationService *>(static_cast<uintptr_t>(a1))->FederationService::~FederationService();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -23901,8 +23752,9 @@ int (**sub_57A380(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_57AAB0(void *a1)
 {
-  sub_57A380((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<FederationService *>(a1);
+  self->FederationService::~FederationService();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -31139,32 +30991,7 @@ int sub_59C700(std::exception *a1)
 // ============================================================================
 int (**sub_59C730(int a1))(int)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049580);
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 36));
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-    opDelete(*(void **)(a1 + 20));
-  v1 = *(char **)(a1 + 12);
-  v2 = *(char **)(a1 + 8);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v2 + 28);
-      v3 = v2 + 20;
-      v2 += 52;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 8);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<LNService *>(static_cast<uintptr_t>(a1))->LNService::~LNService();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 
@@ -31453,33 +31280,9 @@ void sub_59CD60(std::exception *a1)
 // ----------------------------------------------------------------------------
 void sub_59CDB0(void **a1)
 {
-  char *v1;
-  char *v2;
-  char *v3;
-
-  *a1 = &off_2049580;
-  glf::Mutex::Destroy((glf::Mutex::Self *)(a1 + 9));
-  if ( a1[5] != nullptr )
-    opDelete(a1[5]);
-  v1 = (char *)a1[3];
-  v2 = (char *)a1[2];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      g4_std::string::Destroy(v2 + 28);
-      v3 = v2 + 20;
-      v2 += 52;
-      g4_std::string::Destroy(v3);
-    }
-    while ( v1 != v2 );
-    v2 = (char *)a1[2];
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<LNService *>(a1);
+  self->LNService::~LNService();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

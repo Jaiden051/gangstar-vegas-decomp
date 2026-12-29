@@ -57,4 +57,13 @@ protected:
     bool m_isDestroyed;                            // +0x04 (0 in ctor, 1 in dtor)
 };
 
+// Dependent singleton mixin (empty derived from glf::Singleton<T>).
+// sizeof == 8, dsize == 5, align == 4; vtable identical to glf::Singleton<T> (2 slots).
+template <typename T, typename Dep>
+class SingletonWithDep : public Singleton<T> {
+public:
+    SingletonWithDep() = default;
+    ~SingletonWithDep() override = default;
+};
+
 } // namespace glf

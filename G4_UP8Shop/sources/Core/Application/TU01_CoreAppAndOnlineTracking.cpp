@@ -1,5 +1,6 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
 #include "Game/CoreStates/StateMachine.h"
+#include "Game/Online/SystemSingletons.h"
 
 #include <new>
 extern "C" void g4r_4f5af0(void);
@@ -1190,53 +1191,7 @@ void sub_4EFCC0(uint32_t *a1)
 // ============================================================================
 int (**sub_4EFD40(int a1))(int)
 {
-  int v1;
-  int v2;
-  int v3;
-  void *addr;
-  int v6;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048910);
-  v1 = *(uint32_t *)(a1 + 8);
-  v2 = *(uint32_t *)(a1 + 12);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 16);
-      if ( v3 != 0 )
-      {
-        if ( *(uint32_t *)(v3 + 20) != 0 )
-        {
-          munmap(*(void **)(v3 + 8), *(uint32_t *)(v3 + 12));
-          fclose(*(FILE **)(v3 + 20));
-          *(uint32_t *)(v3 + 20) = 0;
-        }
-        opDelete((void *)v3);
-        v2 = *(uint32_t *)(a1 + 12);
-      }
-      v1 += 20;
-    }
-    while ( v1 != v2 );
-    v1 = *(uint32_t *)(a1 + 8);
-    if ( v2 != v1 )
-    {
-      do
-      {
-        v6 = v2;
-        addr = (void *)(v1 + 4);
-        v1 += 20;
-        g4_std::string::Destroy(addr);
-        v2 = v6;
-      }
-      while ( v1 != v6 );
-      v1 = *(uint32_t *)(a1 + 8);
-    }
-  }
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<GameDataFilesMgr *>(static_cast<uintptr_t>(a1))->GameDataFilesMgr::~GameDataFilesMgr();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -5157,54 +5112,9 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 void sub_4F58A0(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  void *addr;
-  int v5;
-
-  *a1 = (uint32_t)(uintptr_t)(&off_2048910);
-  v1 = a1[2];
-  v2 = a1[3];
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v3 = *(uint32_t *)(v1 + 16);
-      if ( v3 != 0 )
-      {
-        if ( *(uint32_t *)(v3 + 20) != 0 )
-        {
-          munmap(*(void **)(v3 + 8), *(uint32_t *)(v3 + 12));
-          fclose(*(FILE **)(v3 + 20));
-          *(uint32_t *)(v3 + 20) = 0;
-        }
-        opDelete((void *)v3);
-        v2 = a1[3];
-      }
-      v1 += 20;
-    }
-    while ( v1 != v2 );
-    v1 = a1[2];
-    if ( v2 != v1 )
-    {
-      do
-      {
-        v5 = v2;
-        addr = (void *)(v1 + 4);
-        v1 += 20;
-        g4_std::string::Destroy(addr);
-        v2 = v5;
-      }
-      while ( v1 != v5 );
-      v1 = a1[2];
-    }
-  }
-  if ( v1 != 0 )
-    sub_4EB870(v1);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<GameDataFilesMgr *>(a1);
+  self->GameDataFilesMgr::~GameDataFilesMgr();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -25690,35 +25600,7 @@ glitch::video::IVideoDriver::Self * sub_51F2C0()
 // ----------------------------------------------------------------------------
 int sub_51F480(int a1)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048900);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 5) = 1;
-  g4_std::string::construct_from_cstr(a1 + 16, "na", (int)(uintptr_t)(&v2));
-  *(uint8_t *)(a1 + 20) = 0;
-  g4_std::string::construct_from_cstr(a1 + 24, "na", (int)(uintptr_t)(&v2) + 1);
-  g4_std::string::construct_from_cstr(a1 + 28, "na", (int)(uintptr_t)(&v2) + 2);
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint8_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 32) = 100;
-  *(uint32_t *)(a1 + 68) = a1 + 60;
-  *(uint32_t *)(a1 + 72) = a1 + 60;
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ExecLog();
   return a1 + 60;
 }
 
@@ -37543,8 +37425,9 @@ void sub_53BBA0(int a1, char a2, int a3)
 // Symbol:    sub_53C5A0
 // Demangled: sub_53C5A0
 // ============================================================================
-int (**sub_53C5A0(int a1))(int)
+void g4_ExecLog_DestroyOwnFields(ExecLog *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   int v2;
   uint32_t *v3;
@@ -37557,7 +37440,6 @@ int (**sub_53C5A0(int a1))(int)
   uint32_t *v11;
   int v12;
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048900);
   v1 = a1 + 60;
   v2 = *(uint32_t *)(a1 + 68);
   v12 = v2;
@@ -37623,8 +37505,11 @@ int (**sub_53C5A0(int a1))(int)
   g4_std::string::Destroy(a1 + 28);
   g4_std::string::Destroy(a1 + 24);
   g4_std::string::Destroy(a1 + 16);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+}
+
+int (**sub_53C5A0(int a1))(int)
+{
+  reinterpret_cast<ExecLog *>(static_cast<uintptr_t>(a1))->ExecLog::~ExecLog();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -37633,8 +37518,9 @@ int (**sub_53C5A0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_53C700(void *a1)
 {
-  sub_53C5A0((int)(uintptr_t)(a1));
-  opDelete(a1);
+  auto *self = reinterpret_cast<ExecLog *>(a1);
+  self->ExecLog::~ExecLog();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -37643,7 +37529,8 @@ void sub_53C700(void *a1)
 // ----------------------------------------------------------------------------
 int sub_53C740(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_53c740)((uint32_t)a1);
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GameDataFilesMgr();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

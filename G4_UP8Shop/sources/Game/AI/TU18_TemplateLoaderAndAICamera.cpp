@@ -3,6 +3,7 @@
 #include "Game/AI/TemplateManagers.h"
 #include "Game/CoreStates/EventSystem.h"
 #include "Game/Entity/XmlMap.h"
+#include "Game/Online/SystemSingletons.h"
 
 #include <new>
 extern "C" void g4r_a6dca0(void);
@@ -5138,11 +5139,7 @@ int sub_A23B90(int a1)
 // ============================================================================
 int (**sub_A23BD0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068C90);
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    sub_4EB870(*(uint32_t *)(a1 + 8));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<DebugConsole *>(static_cast<uintptr_t>(a1))->DebugConsole::~DebugConsole();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -18446,32 +18443,8 @@ uint32_t * sub_A38690(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
 // ----------------------------------------------------------------------------
 int sub_A38770()
 {
-  int result;
-
-  dword_20D1300 = (int)(uintptr_t)(&off_2067BE8);
-  dword_20D1320 = (int)(uintptr_t)(&dword_20D1318);
-  dword_20D1324 = (int)(uintptr_t)(&dword_20D1318);
-  byte_20D1304 = 0;
-  byte_20D1311 = 0;
-  dword_20D1318 = 0;
-  dword_20D131C = 0;
-  dword_20D1328 = 0;
-  dword_20D1330 = 0;
-  dword_20D1334 = 0;
-  dword_20D1340 = 0;
-  dword_20D1338 = (int)(uintptr_t)(&dword_20D1330);
-  dword_20D133C = (int)(uintptr_t)(&dword_20D1330);
-  dword_20D1344 = time(nullptr);
-  dword_20D1348 = dword_20D1344;
-  dword_20D134C = 0;
-  dword_20D1350 = 0;
-  dword_20D1354 = 0;
-  dword_20D1358 = 0;
-  dword_20D135C = 0;
-  byte_20D1360 = 0;
-  result = getDeviceRooted();
-  byte_20D1310 = result != 0;
-  return result;
+  auto *self = new (&dword_20D1300) TimeBasedManager();
+  return self->m_isDeviceRooted ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18584,12 +18557,9 @@ void sub_A389F0(void **a1)
 // ----------------------------------------------------------------------------
 void sub_A38A60(uint32_t *a1)
 {
-  *a1 = (uint32_t)(uintptr_t)(&off_2068C90);
-  if ( a1[2] != 0 )
-    sub_4EB870(a1[2]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<DebugConsole *>(a1);
+  self->DebugConsole::~DebugConsole();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -22465,34 +22435,8 @@ int sub_A3F680(int a1, char *a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_A3F880(int a1)
 {
-  time_t v1;
-  int result;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067BE8);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint8_t *)(a1 + 17) = 0;
-  *(uint32_t *)(a1 + 32) = a1 + 24;
-  *(uint32_t *)(a1 + 36) = a1 + 24;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 56) = a1 + 48;
-  *(uint32_t *)(a1 + 60) = a1 + 48;
-  v1 = time(nullptr);
-  *(uint32_t *)(a1 + 68) = v1;
-  *(uint32_t *)(a1 + 72) = v1;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint8_t *)(a1 + 96) = 0;
-  result = getDeviceRooted();
-  *(uint8_t *)(a1 + 16) = result != 0;
-  return result;
+  auto *self = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TimeBasedManager();
+  return self->m_isDeviceRooted ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -27819,7 +27763,7 @@ const char ** sub_A47800(const char **a1, int a2)
 // Function: sub_A47850  (binary VA: 0xa47850)
 // Original: sub_A47850
 // ----------------------------------------------------------------------------
-int sub_A47850(int a1)
+static int g4_VersionUpdater_InitKeychain(int a1)
 {
   char v1; // di
   const char *Instance;
@@ -27860,23 +27804,6 @@ int sub_A47850(int a1)
   _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
   _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067D20);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 25) = 0;
-  *(uint8_t *)(a1 + 26) = 0;
-  *(uint8_t *)(a1 + 27) = 0;
-  *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 40) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 52) = 1;
   v1 = (char)off_20C1774[0];
   Instance = (const char *)SecureStorageManager::GetInstance(v15);
   SecureStorageManager::GetValueFromKeychain((SecureStorageManager::Self *)v21, Instance, (DataSharingGangstar::Self *)off_20C1774[0]);
@@ -27969,6 +27896,17 @@ LABEL_28:
       goto LABEL_10;
   }
   return ((g4_std::string::Destroy(v21)), (int)0);
+}
+
+void g4_VersionUpdater_InitOwnFields(VersionUpdater *self)
+{
+  g4_VersionUpdater_InitKeychain(static_cast<int>(reinterpret_cast<uintptr_t>(self))); // G4_PTR32
+}
+
+int sub_A47850(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) VersionUpdater();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -45979,36 +45917,7 @@ void sub_A70AD0(void **a1)
 // ============================================================================
 int (**sub_A70B50(int a1))(int)
 {
-  void **v1;
-  int v2;
-
-  v1 = *(void ***)(a1 + 20);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067D20);
-  if ( v1 != nullptr )
-  {
-    glwebtools::GlWebTools::Destroy((glwebtools::GlWebTools::Self *)(v1 + 21));
-    if ( v1[18] != nullptr )
-      opDelete(v1[18]);
-    std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-      (int)(uintptr_t)(v1 + 12),
-      v1[14]);
-    g4_std::string::Destroy(v1 + 7);
-    g4_std::string::Destroy(v1 + 6);
-    glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)(v1 + 2));
-    glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v1);
-    opDelete(v1);
-  }
-  v2 = *(uint32_t *)(a1 + 16);
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(*(uint32_t *)(a1 + 16));
-  g4_std::string::Destroy(a1 + 48);
-  g4_std::string::Destroy(a1 + 44);
-  g4_std::string::Destroy(a1 + 40);
-  g4_std::string::Destroy(a1 + 36);
-  g4_std::string::Destroy(a1 + 32);
-  g4_std::string::Destroy(a1 + 28);
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<VersionUpdater *>(static_cast<uintptr_t>(a1))->VersionUpdater::~VersionUpdater();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -46017,37 +45926,9 @@ int (**sub_A70B50(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_A70C40(uint32_t *a1)
 {
-  void **v1;
-  int v2;
-
-  v1 = (void **)a1[5];
-  *a1 = (uint32_t)(uintptr_t)(&off_2067D20);
-  if ( v1 != nullptr )
-  {
-    glwebtools::GlWebTools::Destroy((glwebtools::GlWebTools::Self *)(v1 + 21));
-    if ( v1[18] != nullptr )
-      opDelete(v1[18]);
-    std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-      (int)(uintptr_t)(v1 + 12),
-      v1[14]);
-    g4_std::string::Destroy(v1 + 7);
-    g4_std::string::Destroy(v1 + 6);
-    glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)(v1 + 2));
-    glwebtools::UrlConnection::Destroy((glwebtools::UrlConnection::Self *)v1);
-    opDelete(v1);
-  }
-  v2 = a1[4];
-  if ( v2 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(a1[4]);
-  g4_std::string::Destroy(a1 + 12);
-  g4_std::string::Destroy(a1 + 11);
-  g4_std::string::Destroy(a1 + 10);
-  g4_std::string::Destroy(a1 + 9);
-  g4_std::string::Destroy(a1 + 8);
-  g4_std::string::Destroy(a1 + 7);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
-  opDelete(a1);
+  auto *self = reinterpret_cast<VersionUpdater *>(a1);
+  self->VersionUpdater::~VersionUpdater();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -46316,8 +46197,9 @@ int sub_A72660(int a1)
 // Function: sub_A726A0  (binary VA: 0xa726a0)
 // Original: sub_A726A0
 // ----------------------------------------------------------------------------
-size_t sub_A726A0(int a1)
+size_t g4_DebugConsole_InitOwnFields(DebugConsole *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   int *v2;
   bool v3;
@@ -46354,12 +46236,6 @@ size_t sub_A726A0(int a1)
   _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
   _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
 
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2068C90);
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
   v1 = sub_4EBBF0(0xCu, 1);
   *(uint8_t *)(v1 + 4) = 0;
   *(uint32_t *)(v1 + 8) = (uint32_t)(uintptr_t)("Default");
@@ -46469,6 +46345,12 @@ size_t sub_A726A0(int a1)
   }
   *(uint32_t *)(a1 + 12) = v16 + 4;
   return result;
+}
+
+size_t sub_A726A0(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DebugConsole();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -46841,15 +46723,7 @@ int sub_A72FD0(int a1, char *a2)
 // ============================================================================
 int (**sub_A731A0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067BE8);
-  g4_std::Rb_tree_int_pair_int_const_TimeB_9ad689::M_erase(
-    a1 + 44,
-    *(void **)(a1 + 52));
-  g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_erase(
-    a1 + 20,
-    *(void **)(a1 + 28));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast<TimeBasedManager *>(static_cast<uintptr_t>(a1))->TimeBasedManager::~TimeBasedManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -46858,16 +46732,9 @@ int (**sub_A731A0(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_A73200(void **a1)
 {
-  *a1 = &off_2067BE8;
-  g4_std::Rb_tree_int_pair_int_const_TimeB_9ad689::M_erase(
-    (int)(uintptr_t)(a1 + 11),
-    a1[13]);
-  g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_erase(
-    (int)(uintptr_t)(a1 + 5),
-    a1[7]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast<TimeBasedManager *>(a1);
+  self->TimeBasedManager::~TimeBasedManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

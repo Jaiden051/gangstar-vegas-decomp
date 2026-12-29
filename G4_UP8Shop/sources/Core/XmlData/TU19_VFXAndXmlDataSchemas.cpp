@@ -2,6 +2,7 @@
 #include "Game/AI/TemplateManagers.h"
 #include "Game/Audio/SoundManager.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
+#include "Game/Online/SystemSingletons.h"
 #include <cstdarg>
 #include <new>
 extern "C" void g4r_a95ab0(void);
@@ -7491,39 +7492,10 @@ uint32_t * sub_AA8890(int a1, uint32_t *a2)
 // Function: sub_AA8EF0  (binary VA: 0xaa8ef0)
 // Original: sub_AA8EF0
 // ----------------------------------------------------------------------------
-int * sub_AA8EF0(int a1)
+int *g4_DataManager_InitDep()
 {
   int *result;
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069448);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 20) = a1 + 12;
-  *(uint32_t *)(a1 + 24) = a1 + 12;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 44) = a1 + 36;
-  *(uint32_t *)(a1 + 48) = a1 + 36;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 68) = a1 + 60;
-  *(uint32_t *)(a1 + 72) = a1 + 60;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 92) = a1 + 84;
-  *(uint32_t *)(a1 + 96) = a1 + 84;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  *(uint32_t *)(a1 + 124) = 0;
-  *(uint32_t *)(a1 + 128) = 0;
   if ( byte_20DCB70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DCB70) != 0 )
   {
     dword_20DCB80 = (int)(uintptr_t)(&off_2069FA8);
@@ -7552,6 +7524,12 @@ int * sub_AA8EF0(int a1)
     result = (int *)(&dword_20DCB80);
   *((uint8_t *)result + 16) = 0;
   return result;
+}
+
+int * sub_AA8EF0(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ::DataManager();
+  return byte_20DCB88 == 0 ? reinterpret_cast<int *>(&dword_20DCB80) : nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -28487,21 +28465,7 @@ void sub_AD4B90(void **a1)
 // ============================================================================
 int (**sub_AD4BF0(int a1))(int)
 {
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2069448);
-  g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase(
-    a1 + 80,
-    *(void **)(a1 + 88));
-  g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(
-    a1 + 56,
-    *(void **)(a1 + 64));
-  g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(
-    a1 + 32,
-    *(void **)(a1 + 40));
-  g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase(
-    a1 + 8,
-    *(void **)(a1 + 16));
-  *(uint8_t *)(a1 + 4) = 1;
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048CA0);
+  reinterpret_cast< ::DataManager *>(static_cast<uintptr_t>(a1))->::DataManager::~DataManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
 // ----------------------------------------------------------------------------
@@ -28970,22 +28934,9 @@ int sub_AD52F0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_AD5320(void **a1)
 {
-  *a1 = &off_2069448;
-  g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase(
-    (int)(uintptr_t)(a1 + 20),
-    a1[22]);
-  g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(
-    (int)(uintptr_t)(a1 + 14),
-    a1[16]);
-  g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(
-    (int)(uintptr_t)(a1 + 8),
-    a1[10]);
-  g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase(
-    (int)(uintptr_t)(a1 + 2),
-    a1[4]);
-  *((uint8_t *)a1 + 4) = 1;
-  *a1 = &off_2048CA0;
-  opDelete(a1);
+  auto *self = reinterpret_cast< ::DataManager *>(a1);
+  self->::DataManager::~DataManager();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

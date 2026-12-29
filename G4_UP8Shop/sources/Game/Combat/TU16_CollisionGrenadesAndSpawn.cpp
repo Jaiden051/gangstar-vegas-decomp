@@ -6,6 +6,7 @@
 #include "Game/Entity/GameObject.h"
 #include "Game/Entity/Path.h"
 #include "Game/Entity/RioTransformation.h"
+#include "Game/Online/SystemSingletons.h"
 #include "Game/Spawn/SpawnManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
@@ -21758,34 +21759,7 @@ char * sub_901500(char *a1, uint8_t a2)
 // ============================================================================
 int (**sub_901820(int a1))(int)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2064150);
-  sub_5EDFE0((uint32_t **)(a1 + 212));
-  g4_std::string::Destroy(a1 + 208);
-  v1 = *(uint32_t **)(a1 + 200);
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = *(uint32_t **)(a1 + 196);
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  v3 = *(uint32_t **)(a1 + 192);
-  if ( v3 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v3 + *(uint32_t *)(*v3 - 16)));
-  v4 = *(uint32_t **)(a1 + 188);
-  if ( v4 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 16)));
-  sub_5EDFE0((uint32_t **)(a1 + 184));
-  v5 = *(uint32_t **)(a1 + 180);
-  if ( v5 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 16)));
-  sub_5EDFE0((uint32_t **)(a1 + 176));
-  sub_5EDFE0((uint32_t **)(a1 + 172));
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2048D88);
+  reinterpret_cast<DayTime *>(static_cast<uintptr_t>(a1))->DayTime::~DayTime();
   return (int (**)(int))(uintptr_t)(&off_2048D88);
 }
 // ----------------------------------------------------------------------------
@@ -22424,7 +22398,8 @@ int sub_902CA0(int a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_902F90(uint32_t *a1)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_902f90)((uint32_t)(uintptr_t)a1);
+  new (a1) DayTime();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -22514,35 +22489,9 @@ uint32_t * sub_905A40(glitch::scene::ISceneNode::Self *a1, uint32_t *a2, int a3)
 // ----------------------------------------------------------------------------
 void sub_905D10(uint32_t **a1)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-
-  *a1 = &off_2064150;
-  sub_5EDFE0(a1 + 53);
-  g4_std::string::Destroy(a1 + 52);
-  v1 = a1[50];
-  if ( v1 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16)));
-  v2 = a1[49];
-  if ( v2 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 16)));
-  v3 = a1[48];
-  if ( v3 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v3 + *(uint32_t *)(*v3 - 16)));
-  v4 = a1[47];
-  if ( v4 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 16)));
-  sub_5EDFE0(a1 + 46);
-  v5 = a1[45];
-  if ( v5 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 16)));
-  sub_5EDFE0(a1 + 44);
-  sub_5EDFE0(a1 + 43);
-  *a1 = &off_2048D88;
-  opDelete(a1);
+  auto *self = reinterpret_cast<DayTime *>(a1);
+  self->DayTime::~DayTime();
+  opDelete(self);
 }
 
 // ----------------------------------------------------------------------------

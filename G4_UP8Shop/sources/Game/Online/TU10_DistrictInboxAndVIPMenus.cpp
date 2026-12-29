@@ -3,6 +3,7 @@
 #include "Game/Online/FactionManager.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Online/ItemManager.h"
+#include "Game/Online/SystemSingletons.h"
 #include "TU10_DistrictInboxAndVIPMenus.h"
 
 #include <new>
@@ -3918,154 +3919,8 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int sub_77F060()
 {
-  int v0;
-  int v1;
-  int v2;
-  int v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef char _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t *_g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v7)) > _g4_s2 ? (16u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v8)) > _g4_s3 ? (20u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v9)) > _g4_s4 ? (24u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v10)) > _g4_s5 ? (28u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v11)) > _g4_s6 ? (32u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v12)) > _g4_s7 ? (36u + sizeof(_g4_t_v12)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v13)) > _g4_s8 ? (40u + sizeof(_g4_t_v13)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v14)) > _g4_s9 ? (44u + sizeof(_g4_t_v14)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v15)) > _g4_s10 ? (48u + sizeof(_g4_t_v15)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v16)) > _g4_s11 ? (52u + sizeof(_g4_t_v16)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v17)) > _g4_s12 ? (56u + sizeof(_g4_t_v17)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v18)) > _g4_s13 ? (60u + sizeof(_g4_t_v18)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v19)) > _g4_s14 ? (64u + sizeof(_g4_t_v19)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-
-  dword_20D41E0 = (int)(uintptr_t)(&off_2049580);
-  byte_20D41E4 = 0;
-  dword_20D41E8 = 0;
-  dword_20D41EC = 0;
-  dword_20D41F0 = 0;
-  dword_20D41F4 = 0;
-  dword_20D41F8 = 0;
-  dword_20D41FC = 0;
-  byte_20D4200 = 0;
-  glf::Mutex::Construct(&dword_20D4204, 0);
-  v0 = dword_20D41F0;
-  byte_20D420B = 1;
-  v12 = &dword_213B814;
-  v14 = &dword_213B814;
-  v1 = dword_20D41EC;
-  byte_20D420A = 1;
-  byte_20D4209 = 1;
-  byte_20D4208 = 1;
-  v10 = 0;
-  v11 = -1;
-  v13 = 0;
-  v15 = 0;
-  v16 = 0;
-  v17 = 0;
-  v18 = -1;
-  v19 = 0;
-  v7 = 1034590513;
-  v8 = 1065353216;
-  v9 = 0;
-  if ( dword_20D41EC == dword_20D41F0 )
-  {
-    sub_77E990(&dword_20D4204 - 7, (char *)dword_20D41F0, &v7);
-    v3 = dword_20D41EC;
-    v0 = dword_20D41F0;
-  }
-  else
-  {
-    if ( dword_20D41EC != 0 )
-    {
-      *(uint32_t *)dword_20D41EC = 1034590513;
-      *(uint32_t *)(v1 + 4) = v8;
-      *(uint8_t *)(v1 + 8) = v9;
-      *(uint32_t *)(v1 + 12) = v10;
-      *(uint32_t *)(v1 + 16) = v11;
-      v5 = v1;
-      g4_std::string::construct_copy(v1 + 20, &v12);
-      *(uint8_t *)(v5 + 24) = v13;
-      g4_std::string::construct_copy(v5 + 28, &v14);
-      *(uint32_t *)(v5 + 32) = v15;
-      *(uint8_t *)(v5 + 36) = v16;
-      *(uint32_t *)(v5 + 40) = v17;
-      *(uint32_t *)(v5 + 44) = v18;
-      *(uint32_t *)(v5 + 48) = v19;
-      v2 = dword_20D41EC;
-      v0 = dword_20D41F0;
-    }
-    else
-    {
-      v2 = 0;
-    }
-    v3 = v2 + 52;
-    dword_20D41EC = v3;
-  }
-  v7 = 1065353216;
-  v8 = 1103101952;
-  v9 = 0;
-  if ( v3 == v0 )
-  {
-    sub_77E990(&dword_20D41E8, (char *)v3, &v7);
-  }
-  else
-  {
-    if ( v3 != 0 )
-    {
-      *(uint32_t *)v3 = 1065353216;
-      *(uint32_t *)(v3 + 4) = v8;
-      *(uint8_t *)(v3 + 8) = v9;
-      *(uint32_t *)(v3 + 12) = v10;
-      *(uint32_t *)(v3 + 16) = v11;
-      v6 = v3;
-      g4_std::string::construct_copy(v3 + 20, &v12);
-      *(uint8_t *)(v6 + 24) = v13;
-      g4_std::string::construct_copy(v6 + 28, &v14);
-      *(uint32_t *)(v6 + 32) = v15;
-      *(uint8_t *)(v6 + 36) = v16;
-      *(uint32_t *)(v6 + 40) = v17;
-      *(uint32_t *)(v6 + 44) = v18;
-      *(uint32_t *)(v6 + 48) = v19;
-      v3 = dword_20D41EC;
-    }
-    dword_20D41EC = v3 + 52;
-  }
-  g4_std::string::Destroy(&v14);
-  return ((g4_std::string::Destroy(&v12)), (int)0);
+  new (&dword_20D41E0) LNService();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -33991,8 +33846,9 @@ uint32_t * sub_7B30D0(uint32_t *a1, int a2, int a3, uint32_t *a4, int a5, uint32
 // Function: sub_7B32E0  (binary VA: 0x7b32e0)
 // Original: sub_7B32E0
 // ----------------------------------------------------------------------------
-int sub_7B32E0(int a1)
+void g4_LNService_InitOwnFields(LNService *self)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
   int v1;
   int v2;
   int v3;
@@ -34044,25 +33900,11 @@ int sub_7B32E0(int a1)
   _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
   _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2049580);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint8_t *)(a1 + 32) = 0;
-  glf::Mutex::Construct(a1 + 36, 0);
   v1 = *(uint32_t *)(a1 + 12);
-  *(uint8_t *)(a1 + 43) = 1;
   v12 = &dword_213B814;
   v14 = &dword_213B814;
   v6 = a1 + 8;
   v2 = *(uint32_t *)(a1 + 16);
-  *(uint8_t *)(a1 + 42) = 1;
-  *(uint8_t *)(a1 + 41) = 1;
-  *(uint8_t *)(a1 + 40) = 1;
   v10 = 0;
   v11 = -1;
   v13 = 0;
@@ -34136,7 +33978,13 @@ int sub_7B32E0(int a1)
     *(uint32_t *)(a1 + 12) = v4 + 52;
   }
   g4_std::string::Destroy(&v14);
-  return ((g4_std::string::Destroy(&v12)), (int)0);
+  g4_std::string::Destroy(&v12);
+}
+
+int sub_7B32E0(int a1)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LNService();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
