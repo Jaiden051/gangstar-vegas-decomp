@@ -23,7 +23,7 @@ inline int *GetWantedManagerSingleton()
 inline void postProgressButtonEvent(uint32_t eventAction, int32_t buttonType, int32_t durationMs, int32_t extraParam)
 {
     uint32_t ev[8];
-    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B640)); // G4_PTR32
+    *reinterpret_cast<void **>(ev) = &off_205B640;
     ev[1] = 13u;
     ev[2] = eventAction;
     ev[3] = static_cast<uint32_t>(buttonType);
@@ -58,11 +58,9 @@ void WantedMeter::VerifyLayout()
 WantedMeter::WantedMeter(GraphicHUD *hud, const char *name)
     : HudElement(hud, name, true, nullptr, false, true)
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_warningGlowName)),
-        "WarningBloodyInnerGlow_mc",
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_warningGlowName),
+        const_cast<char *>("WarningBloodyInnerGlow_mc"));
     m_maxWantedLevel = dword_20D94A0;
 }
 

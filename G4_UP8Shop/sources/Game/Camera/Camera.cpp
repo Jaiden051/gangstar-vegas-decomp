@@ -104,7 +104,7 @@ Camera::Camera(LookAt *lookAt)
 // Legacy base constructor helper for un-migrated TU17 derived camera ctors (sub_9A59E0).
 void Camera::ConstructBase(Camera *self, LookAt *lookAt)
 {
-    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2066968)); // G4_PTR32
+    *reinterpret_cast<void **>(self) = &off_2066968;
     self->m_angleDeltaX = 0.0f;
     self->m_angleDeltaY = 0.0f;
     self->m_target.ptr = nullptr;
@@ -248,8 +248,8 @@ const char *Camera::getCameraPreset() const
 void Camera::setCameraPreset(const G4CowStringSlot &preset)
 {
     g4_std::string::assign_str(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_cameraPreset)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&preset))); // G4_PTR32
+        reinterpret_cast<size_t **>(&m_cameraPreset),
+        reinterpret_cast<size_t **>(const_cast<G4CowStringSlot *>(&preset)));
 }
 
 // Binary VA: 0xa03ba0

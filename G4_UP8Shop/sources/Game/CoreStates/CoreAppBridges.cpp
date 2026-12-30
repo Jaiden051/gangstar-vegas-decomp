@@ -57,7 +57,7 @@ void freeSwfMinimapVector(G4VectorRaw &vec)
     destroySwfMinimapEntries(vec);
     if (vec.m_start != nullptr)
     {
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(vec.m_start))); // G4_PTR32
+        opDelete(vec.m_start);
     }
 }
 
@@ -229,10 +229,10 @@ WorldPart::~WorldPart()
     }
     if (m_colladaFactoryVec.m_start != nullptr)
     {
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(m_colladaFactoryVec.m_start))); // G4_PTR32
+        opDeleteArray(m_colladaFactoryVec.m_start);
     }
 
-    m_colladaFactoryVptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20490A8)); // G4_PTR32
+    m_colladaFactoryVptr = &off_20490A8;
     glitch::collada::CColladaFactory::Destroy(
         reinterpret_cast<glitch::collada::CColladaFactory::Self *>(&m_colladaFactoryVptr));
 

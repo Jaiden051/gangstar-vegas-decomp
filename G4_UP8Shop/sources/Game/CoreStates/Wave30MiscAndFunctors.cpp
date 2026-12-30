@@ -72,8 +72,9 @@ OnlineAvatarProfile::~OnlineAvatarProfile() {
     g4_std::string::Destroy(a1 + 26);
     g4_std::string::Destroy(a1 + 25);
     g4_std::string::Destroy(a1 + 24);
-    auto *endPtr = reinterpret_cast<gaia::BaseJSONServiceResponse::Self *>(static_cast<uintptr_t>(a1[12])); // G4_PTR32
-    auto *curPtr = reinterpret_cast<gaia::BaseJSONServiceResponse::Self *>(static_cast<uintptr_t>(a1[11])); // G4_PTR32
+    void **slots = reinterpret_cast<void **>(a1);
+    auto *endPtr = static_cast<gaia::BaseJSONServiceResponse::Self *>(slots[12]);
+    auto *curPtr = static_cast<gaia::BaseJSONServiceResponse::Self *>(slots[11]);
     if (endPtr != curPtr) {
         do {
             auto *elem = curPtr;
@@ -81,7 +82,7 @@ OnlineAvatarProfile::~OnlineAvatarProfile() {
                 reinterpret_cast<char *>(curPtr) + 20);
             gaia::BaseJSONServiceResponse::Destroy(elem);
         } while (endPtr != curPtr);
-        curPtr = reinterpret_cast<gaia::BaseJSONServiceResponse::Self *>(static_cast<uintptr_t>(a1[11])); // G4_PTR32
+        curPtr = static_cast<gaia::BaseJSONServiceResponse::Self *>(slots[11]);
     }
     if (curPtr != nullptr) {
         opDelete(curPtr);

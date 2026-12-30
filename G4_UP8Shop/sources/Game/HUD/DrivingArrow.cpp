@@ -6,7 +6,7 @@ namespace {
 void postDrivingArrowEvent(void *vtablePtr, uint32_t eventId, bool isRight, float steerValue)
 {
     uint32_t ev[4];
-    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vtablePtr)); // G4_PTR32
+    *reinterpret_cast<void **>(ev) = vtablePtr;
     ev[1] = eventId;
     ev[2] = 0;
     *reinterpret_cast<uint8_t *>(&ev[2]) = isRight ? 1u : 0u;

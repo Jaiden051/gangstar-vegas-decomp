@@ -172,11 +172,9 @@ SpawnPoint::SpawnPoint(const char *className)
     , m_type(0)
     , m_spawnObjects{ nullptr }
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_spawnObjects)),
-        const_cast<char *>(reinterpret_cast<const char *>(&unk_1B15112)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_spawnObjects),
+        const_cast<char *>(reinterpret_cast<const char *>(&unk_1B15112)));
 }
 
 // Binary VA: 0x71e450
@@ -339,11 +337,9 @@ SpawnZone::SpawnZone(const char *className)
     , m_invTransform{}
     , m_isEnabled(true)
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_customPath)),
-        const_cast<char *>(reinterpret_cast<const char *>(&unk_1B15112)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_customPath),
+        const_cast<char *>(reinterpret_cast<const char *>(&unk_1B15112)));
 
     std::memset(&m_invTransform, 0, sizeof(m_invTransform));
     m_invTransform.m[0] = 1.0f;
@@ -353,7 +349,7 @@ SpawnZone::SpawnZone(const char *className)
 
     uint32_t *node = reinterpret_cast<uint32_t *>(opNew(0xCu));
     if (node != nullptr)
-        node[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
+        reinterpret_cast<void **>(node)[2] = this;
     sub_1901920(static_cast<int>(reinterpret_cast<uintptr_t>(node)), &dword_20D6200); // G4_PTR32
 }
 
@@ -403,7 +399,7 @@ SpawnZone::~SpawnZone()
     while (node != sentinel)
     {
         uint32_t *next = reinterpret_cast<uint32_t *>(node[0]);
-        if (node[2] == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))) // G4_PTR32
+        if (reinterpret_cast<void **>(node)[2] == this)
         {
             sub_1901940(node);
             opDelete(node);

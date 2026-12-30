@@ -50,11 +50,9 @@ DebugSwitches::SwitchData::SwitchData()
     , m_isDevOnly(true)
     , m_flag16(false)
 {
-    uint32_t allocTag = 0;
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_name)), // G4_PTR32
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_name),
+        reinterpret_cast<char *>(&unk_1B15112));
     sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
     SwitchData::DeclareProperties();
 }

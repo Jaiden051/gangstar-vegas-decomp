@@ -110,7 +110,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
         for (uint32_t *it = v58; it != v8; ++it)
             sub_5F7820(it, 0);
     }
-    arg0[624] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v58)); // G4_PTR32
+    reinterpret_cast<void **>(arg0)[624] = v58;
 
     // Slot [91] Vehicle::_cleanupSounds(true)
     self->Vehicle::_cleanupSounds(true);
@@ -305,7 +305,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
         v42 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arg0[321]));
     }
     if (v42 != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(v42))); // G4_PTR32
+        opDelete(v42);
 
     uint32_t *v43 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arg0[310]));
     uint32_t *v46 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arg0[311]));
@@ -316,8 +316,9 @@ static void DestroyVehicleOwnFields(Vehicle *self)
         {
             uint32_t *tmpSlot = nullptr;
             sub_866F00(reinterpret_cast<uint32_t *>(&tmpSlot), nullptr);
-            uint32_t *curNode = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(v44[5]));
-            v44[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmpSlot)); // G4_PTR32
+            void **v44Slots = reinterpret_cast<void **>(v44);
+            uint32_t *curNode = static_cast<uint32_t *>(v44Slots[5]);
+            v44Slots[5] = tmpSlot;
             tmpSlot = curNode;
             sub_5EDFE0(&tmpSlot);
             sub_5EDFE0(reinterpret_cast<uint32_t **>(v44 + 5));

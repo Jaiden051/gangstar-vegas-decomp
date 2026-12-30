@@ -31,7 +31,7 @@ GSInGameMenu::GSInGameMenu()
     , m_savedTimeLo(0)
     , m_savedTimeHi(0)
     , m_goToMainMenu(false)
-    , m_openedMenuName(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814))) // G4_PTR32
+    , m_openedMenuName(&dword_213B814)
     , m_menuParamsBegin(nullptr)
     , m_menuParamsEnd(nullptr)
     , m_menuParamsCap(nullptr)
@@ -74,7 +74,7 @@ GSInGameMenu::~GSInGameMenu()
     if (static_cast<uint8_t>(GameUtils_IsKeyboardVisible()) != 0)
         GameUtils_HideKeyboard();
     if (m_menuParamsBegin != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_menuParamsBegin))); // G4_PTR32
+        opDelete(m_menuParamsBegin);
     g4_std::string::Destroy(&m_openedMenuName);
 }
 
@@ -182,7 +182,7 @@ void GSInGameMenu::SetOpenedMenuName(const char *name, int p1, int p2, int p3)
 {
     size_t len = std::strlen(name);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_openedMenuName)), // G4_PTR32
+        &m_openedMenuName,
         const_cast<char *>(name),
         len);
     if (p1 >= 0)

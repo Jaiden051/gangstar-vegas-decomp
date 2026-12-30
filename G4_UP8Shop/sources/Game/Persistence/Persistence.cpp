@@ -303,7 +303,7 @@ void Persistence::BlockString::Read(DataStream *stream)
             stream->Read(buf, len);
         buf[len] = '\0';
         size_t strLen = std::strlen(buf);
-        g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(&m_value)), buf, strLen); // G4_PTR32
+        g4_std_compat::string_assign(&m_value, buf, strLen);
         opDelete(buf);
     }
 }

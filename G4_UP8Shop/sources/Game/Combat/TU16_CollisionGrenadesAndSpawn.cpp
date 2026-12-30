@@ -10996,7 +10996,7 @@ int sub_8ECB40(int a1)
 int sub_8ECB50(int a1)
 {
   Inventory *inv = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Inventory();
-  *reinterpret_cast<uint32_t *>(inv) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20643C8)); // G4_PTR32
+  *reinterpret_cast<void **>(inv) = &off_20643C8;
   return a1;
 }
 

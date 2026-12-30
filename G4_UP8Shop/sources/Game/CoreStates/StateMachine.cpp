@@ -37,7 +37,7 @@ StateMachine::StateMachine()
 StateMachine::~StateMachine()
 {
     if (m_statesBegin != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_statesBegin))); // G4_PTR32
+        opDelete(m_statesBegin);
 }
 
 // Binary VA: 0x4ef2d0
@@ -136,7 +136,7 @@ void StateMachine::_pushState(StateBase *state)
         newBuf[count] = state;
 
         if (m_statesBegin != nullptr)
-            sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_statesBegin))); // G4_PTR32
+            opDelete(m_statesBegin);
 
         m_statesBegin = newBuf;
         m_statesEnd = newBuf + count + 1u;

@@ -252,7 +252,7 @@ void SceneCamera::PostLoadProperties()
     LevelObject::PostLoadProperties();
     RioTransformation *rio = static_cast<RioTransformation *>(this);
     G4Vec3f pos;
-    (*reinterpret_cast<void (**)(G4Vec3f *, RioTransformation *)>(*reinterpret_cast<uint32_t *>(rio) + 52u))(&pos, rio); // G4_PTR32
+    (*reinterpret_cast<void (**)(G4Vec3f *, RioTransformation *)>(*reinterpret_cast<uint8_t **>(rio) + 52u))(&pos, rio);
     Camera::m_position = pos;
     m_lookAt = m_targetPosition;
 }

@@ -15419,9 +15419,8 @@ gameswf::RenderFX::Self * sub_733C70(int a1)
 int sub_733D70(uint32_t *a1, int a2)
 {
   BaseObject *obj = ::new (a1) BaseObject(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  *reinterpret_cast<uint32_t *>(obj) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059168)); // G4_PTR32
-  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(obj) + 12u) =
-      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20592DC)); // G4_PTR32
+  *reinterpret_cast<void **>(obj) = &off_2059168;
+  *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(obj) + 12u) = &off_20592DC;
   return 1;
 }
 

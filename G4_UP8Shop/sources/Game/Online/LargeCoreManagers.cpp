@@ -32,7 +32,7 @@ void FreeVecOfVecs(G4VectorRaw &vec)
         cur = static_cast<int *>(vec.m_start);
     }
     if (cur != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(cur))); // G4_PTR32
+        opDelete(cur);
 }
 
 void DestroySavedProfileDescription(ProfileManager::SavedProfileDescription &desc)
@@ -120,7 +120,7 @@ StoryManager::~StoryManager()
     FreeVecOfVecs(m_vec4C);
 
     if (m_vec40.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_vec40.m_start))); // G4_PTR32
+        opDelete(m_vec40.m_start);
 
     g4_std::Rb_tree_string_pair_string_const_352644::M_erase(
         static_cast<int>(reinterpret_cast<uintptr_t>(&m_map08)), // G4_PTR32
@@ -257,7 +257,7 @@ MenuMgr::~MenuMgr()
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat), 0xFFFFFFFF) == 1)
         {
             glitch::video::CMaterial::Destroy(mat);
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+            opDeleteArray(mat);
         }
     }
 

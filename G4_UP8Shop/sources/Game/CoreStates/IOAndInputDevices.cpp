@@ -273,7 +273,7 @@ void Accelerometer::VerifyLayout()
 Accelerometer::Accelerometer()
 {
     glf::Mutex::Construct(
-        static_cast<int>(reinterpret_cast<uintptr_t>(m_mutex)), 0); // G4_PTR32
+        reinterpret_cast<pthread_mutex_t **>(m_mutex), 0);
     m_flag5C = 0;
     m_flag5D = 0;
     dword_20D4314 = 2;

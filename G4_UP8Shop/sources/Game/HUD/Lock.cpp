@@ -54,7 +54,7 @@ void Lock::VerifyLayout()
 Lock::Lock(GraphicHUD *hud, const char *name)
     : HudElement(hud, name, true, nullptr, false, true)
 {
-    sub_9A6D10(static_cast<int>(reinterpret_cast<uintptr_t>(&m_targetInfo)), 0); // G4_PTR32
+    sub_9A6D10(reinterpret_cast<float *>(&m_targetInfo), 0);
     m_mode = 2;
     m_scale = 1.0f;
     m_targetMinScale = 1.0f;
@@ -137,11 +137,11 @@ void Lock::SetMode(int mode)
 {
     char *modeLabel = nullptr;
     if (mode == 0)
-        modeLabel = reinterpret_cast<char *>(static_cast<uintptr_t>(off_20BBBE0[0])); // G4_PTR32
+        modeLabel = *reinterpret_cast<char * const *>(off_20BBBE0);
     else if (mode == 2)
-        modeLabel = reinterpret_cast<char *>(static_cast<uintptr_t>(off_20BBBE8[0])); // G4_PTR32
+        modeLabel = *reinterpret_cast<char * const *>(off_20BBBE8);
     else
-        modeLabel = reinterpret_cast<char *>(static_cast<uintptr_t>(off_20BBBE4[0])); // G4_PTR32
+        modeLabel = *reinterpret_cast<char * const *>(off_20BBBE4);
 
     m_mode = mode;
     uint32_t ig = getIGraphicHud();

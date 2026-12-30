@@ -142,7 +142,7 @@ AbilityManager::~AbilityManager()
             if (ab != nullptr)
             {
                 *reinterpret_cast<uint32_t *>(ab + 12) = *reinterpret_cast<uint32_t *>(ab + 8);
-                g4_std::string::Destroy(static_cast<int>(reinterpret_cast<uintptr_t>(ab + 20))); // G4_PTR32
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(ab + 20));
                 void *innerBuf = *reinterpret_cast<void **>(ab + 8);
                 if (innerBuf != nullptr)
                     opDelete(innerBuf);
@@ -236,11 +236,11 @@ DistrictManager::~DistrictManager()
     m_propertyCount = 0;
     if (distBuf != nullptr)
     {
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(distBuf))); // G4_PTR32
+        opDelete(distBuf);
         propBuf = m_properties.m_start;
     }
     if (propBuf != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(propBuf))); // G4_PTR32
+        opDelete(propBuf);
 }
 
 DistrictManager *DistrictManager::GetInstance()
@@ -285,7 +285,7 @@ GameObjectManager::GameObjectManager()
     for (int i = 0; i < 4; ++i)
     {
         uint32_t *slot = raw + 1 + 6 * i;
-        slot[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2049A88)); // G4_PTR32
+        *reinterpret_cast<void **>(slot) = &off_2049A88;
         slot[1] = static_cast<uint32_t>(-1);
         slot[2] = 0u;
         slot[3] = 0u;
@@ -299,21 +299,21 @@ GameObjectManager::GameObjectManager()
 GameObjectManager::~GameObjectManager()
 {
     if (m_vec3C.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_vec3C.m_start))); // G4_PTR32
+        opDelete(m_vec3C.m_start);
     uint8_t *cur = reinterpret_cast<uint8_t *>(m_aliases.m_start);
     uint8_t *end = reinterpret_cast<uint8_t *>(m_aliases.m_finish);
     if (cur != end)
     {
         do
         {
-            g4_std::string::Destroy(static_cast<int>(reinterpret_cast<uintptr_t>(cur))); // G4_PTR32
+            g4_std::string::Destroy(reinterpret_cast<uint32_t *>(cur));
             cur += 8;
         }
         while (cur != end);
         cur = reinterpret_cast<uint8_t *>(m_aliases.m_start);
     }
     if (cur != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(cur))); // G4_PTR32
+        opDelete(cur);
 }
 
 // Binary VA: 0x5a7df0 (one-way delegation to TU03 body)
@@ -386,7 +386,7 @@ InboxManager::InboxManager()
       m_weeklyRewards{ nullptr, nullptr, nullptr }
 {
     InitEmptyRbTree(m_friendTimeEvents);
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutex44)), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutex44), 0);
     sub_548500();
 }
 
@@ -427,15 +427,15 @@ InboxManager::~InboxManager()
     if (m_uintVec68.m_start != nullptr)
         opDelete(m_uintVec68.m_start);
 
-    g4_std::string::Destroy(static_cast<int>(reinterpret_cast<uintptr_t>(&m_str50))); // G4_PTR32
-    g4_std::string::Destroy(static_cast<int>(reinterpret_cast<uintptr_t>(&m_str4C))); // G4_PTR32
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str50));
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str4C));
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutex44));
     g4_std::Rb_tree_unsigned_int_pair_unsign_0717e0::M_erase(
         static_cast<int>(reinterpret_cast<uintptr_t>(&m_friendTimeEvents)), // G4_PTR32
         m_friendTimeEvents.m_parent);
     if (m_messages.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_messages.m_start))); // G4_PTR32
-    g4_std::string::Destroy(static_cast<int>(reinterpret_cast<uintptr_t>(&m_str18))); // G4_PTR32
+        opDelete(m_messages.m_start);
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str18));
 }
 
 InboxManager *InboxManager::GetInstance()
@@ -518,12 +518,13 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     InitEmptyRbTree(self->m_stateManagers);
 
     uint32_t *matInfo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x24u))); // G4_PTR32
-    matInfo[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204D000)); // G4_PTR32
+    void **matSlots = reinterpret_cast<void **>(matInfo);
+    matSlots[0] = &off_204D000;
     matInfo[2] = 0;
     matInfo[3] = 0;
     matInfo[6] = 0;
-    matInfo[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(matInfo + 2)); // G4_PTR32
-    matInfo[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(matInfo + 2)); // G4_PTR32
+    matSlots[4] = matInfo + 2;
+    matSlots[5] = matInfo + 2;
     matInfo[7] = 0;
     matInfo[8] = 0;
     sub_67B940(matInfo);
@@ -534,8 +535,8 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     self->m_filterInfo = reinterpret_cast<PhysicsFilterInfo *>(filtInfo);
 
     const uintptr_t streamer = static_cast<uintptr_t>(opNew(0xA0u)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(streamer + 0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204DEC8)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(streamer + 4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+    *reinterpret_cast<void **>(streamer + 0) = &off_204DEC8;
+    *reinterpret_cast<void **>(streamer + 4) = self;
     *reinterpret_cast<uint32_t *>(streamer + 40) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 44) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 48) = 0;
@@ -875,7 +876,7 @@ StringManager::~StringManager()
                                         opDelete(reinterpret_cast<void *>(oldData - 12));
                                     }
                                     strData = reinterpret_cast<int *>(newRep + 12);
-                                    *reinterpret_cast<uint32_t *>(entryPtr + 4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(strData)); // G4_PTR32
+                                    *reinterpret_cast<void **>(entryPtr + 4) = strData;
                                 }
                                 if (strData - 3 != reinterpret_cast<int *>(reinterpret_cast<void *>(g4_empty_rep_ci)))
                                 {
@@ -911,60 +912,58 @@ cleanup_members:
     g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase(
         static_cast<int>(reinterpret_cast<uintptr_t>(&m_idMap)), // G4_PTR32
         m_idMap.m_parent);
-    g4_std::string::Destroy(static_cast<int>(reinterpret_cast<uintptr_t>(&m_str24))); // G4_PTR32
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str24));
 
     uint32_t *sheetCur = reinterpret_cast<uint32_t *>(m_sheets.m_start);
     uint32_t *sheetEnd = reinterpret_cast<uint32_t *>(m_sheets.m_finish);
     if (sheetCur != sheetEnd)
     {
-        int *endPtrSlot = reinterpret_cast<int *>(sheetCur + 3);
         do
         {
-            uintptr_t entriesBegin = static_cast<uintptr_t>(*(endPtrSlot - 1));
-            uintptr_t entriesEnd = static_cast<uintptr_t>(*endPtrSlot);
+            uint8_t *entriesBegin = *reinterpret_cast<uint8_t **>(sheetCur + 2);
+            uint8_t *entriesEnd = *reinterpret_cast<uint8_t **>(sheetCur + 3);
             if (entriesBegin != entriesEnd)
             {
-                uintptr_t entryCur = entriesBegin;
+                uint8_t *entryCur = entriesBegin;
                 do
                 {
-                    uintptr_t strPtr = *reinterpret_cast<uint32_t *>(entryCur + 4);
-                    if (reinterpret_cast<void *>(strPtr - 12) != reinterpret_cast<void *>(g4_empty_rep_ci) &&
+                    char *strPtr = *reinterpret_cast<char **>(entryCur + 4);
+                    if (strPtr - 12 != reinterpret_cast<char *>(g4_empty_rep_ci) &&
                         __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(strPtr - 4), -1) <= 0)
                     {
-                        opDelete(reinterpret_cast<void *>(strPtr - 12));
+                        opDelete(strPtr - 12);
                     }
-                    g4_std::string::Destroy(static_cast<int>(entryCur)); // G4_PTR32
+                    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(entryCur));
                     entryCur += 8;
                 }
                 while (entryCur != entriesEnd);
-                entriesBegin = static_cast<uintptr_t>(sheetCur[2]);
+                entriesBegin = *reinterpret_cast<uint8_t **>(sheetCur + 2);
             }
-            if (entriesBegin != 0)
-                sub_4EB870(static_cast<int>(entriesBegin)); // G4_PTR32
+            if (entriesBegin != nullptr)
+                opDelete(entriesBegin);
             g4_std::string::Destroy(sheetCur + 1);
             sheetCur += 5;
-            endPtrSlot += 5;
         }
         while (sheetCur != sheetEnd);
         sheetCur = reinterpret_cast<uint32_t *>(m_sheets.m_start);
     }
     if (sheetCur != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(sheetCur))); // G4_PTR32
+        opDelete(sheetCur);
 
-    uintptr_t packCur = reinterpret_cast<uintptr_t>(m_packNames.m_start);
-    uintptr_t packEnd = reinterpret_cast<uintptr_t>(m_packNames.m_finish);
+    uint32_t *packCur = static_cast<uint32_t *>(m_packNames.m_start);
+    uint32_t *packEnd = static_cast<uint32_t *>(m_packNames.m_finish);
     if (packCur != packEnd)
     {
         do
         {
-            g4_std::string::Destroy(static_cast<int>(packCur)); // G4_PTR32
-            packCur += 4;
+            g4_std::string::Destroy(packCur);
+            ++packCur;
         }
         while (packCur != packEnd);
-        packCur = reinterpret_cast<uintptr_t>(m_packNames.m_start);
+        packCur = static_cast<uint32_t *>(m_packNames.m_start);
     }
-    if (packCur != 0)
-        sub_4EB870(static_cast<int>(packCur)); // G4_PTR32
+    if (packCur != nullptr)
+        opDelete(packCur);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

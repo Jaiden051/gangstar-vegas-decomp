@@ -145,7 +145,7 @@ HudElement::~HudElement()
     }
     m_attachedObjects.m_finish = m_attachedObjects.m_start;
     if (m_attachedObjects.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_attachedObjects.m_start))); // G4_PTR32
+        opDelete(m_attachedObjects.m_start);
 }
 
 // Binary VA: 0x818760

@@ -72,7 +72,7 @@ SoundManager::SoundManager()
     m_field8C = emitterCount;
 
     uint32_t tmpEmitter[14];
-    tmpEmitter[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D8A8)); // G4_PTR32
+    *reinterpret_cast<void **>(tmpEmitter) = &off_208D8A8;
     tmpEmitter[1] = 0xffffffffu;
     tmpEmitter[2] = 0xffffffffu;
     std::memset(&tmpEmitter[3], 0, 29);

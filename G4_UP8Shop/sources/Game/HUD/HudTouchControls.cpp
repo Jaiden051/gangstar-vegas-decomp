@@ -394,12 +394,12 @@ void SlideControl::OnProcessTouchRelease(int touchId)
             return;
 
         uint32_t ev[4];
-        ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B668)); // G4_PTR32
+        *reinterpret_cast<void **>(ev) = &off_205B668;
         ev[1] = 10u;
         ev[2] = m_isLeft ? 1u : 0u;
         std::memcpy(&ev[3], &m_value, sizeof(ev[3]));
         sub_A736A0(GetEventManagerSingleton(), ev);
-        ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B178)); // G4_PTR32
+        *reinterpret_cast<void **>(ev) = &off_204B178;
     }
 
     if (m_mode == MODE_HORIZONTAL)

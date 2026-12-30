@@ -200,27 +200,28 @@ TCPClient::~TCPClient() {
     // x86-verified derived-only split of 0x125f670 (TCPClient::~TCPClient);
     // trailing IClient::~IClient() call stripped — C++ chains ~IClient() automatically.
     uint32_t *self = reinterpret_cast<uint32_t *>(this);
+    void **slots = reinterpret_cast<void **>(this);
     TCPClient::Stop(reinterpret_cast<TCPClient::Self *>(this));
-    if (self[93] != 0u) {
-        opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(self[93])));
+    if (slots[93] != nullptr) {
+        opDelete(slots[93]);
     }
-    self[59] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AAEC0)); // G4_PTR32
-    self[48] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AAEAC)); // G4_PTR32
-    self[49] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AADA8)); // G4_PTR32
+    slots[59] = &off_20AAEC0;
+    slots[48] = &off_20AAEAC;
+    slots[49] = &off_20AADA8;
     g4_std::string::Destroy(reinterpret_cast<char *>(this) + 232);
-    self[49] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AB2C8)); // G4_PTR32
+    slots[49] = &off_20AB2C8;
     sub_1902180(reinterpret_cast<volatile int32_t **>(reinterpret_cast<char *>(this) + 224));
-    self[48] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AAE6C)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(
+    slots[48] = &off_20AAE6C;
+    *reinterpret_cast<void **>(
         reinterpret_cast<char *>(*(&off_20AAE6C - 3)) + reinterpret_cast<uintptr_t>(this) + 192u) =
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AAE80)); // G4_PTR32
-    self[59] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AA2C0)); // G4_PTR32
+        &off_20AAE80;
+    slots[59] = &off_20AA2C0;
     sub_1900B90(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(this) + 236));
-    self[36] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20928A8)); // G4_PTR32
-    if (self[45] != 0u) {
-        opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(self[45])));
+    slots[36] = &off_20928A8;
+    if (slots[45] != nullptr) {
+        opDelete(slots[45]);
     }
-    self[36] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AB2C8)); // G4_PTR32
+    slots[36] = &off_20AB2C8;
     sub_1902180(reinterpret_cast<volatile int32_t **>(reinterpret_cast<char *>(this) + 172));
     self[34] = 0u;
     volatile int32_t *sc = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(self[35]));

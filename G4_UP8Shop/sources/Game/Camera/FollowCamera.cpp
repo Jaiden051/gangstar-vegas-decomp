@@ -182,7 +182,7 @@ void FollowCamera::goBehind(LevelObject *obj)
 
     G4Vec3f objPos = { 0.0f, 0.0f, 0.0f };
     (*reinterpret_cast<void (**)(G4Vec3f *, LevelObject *)>(
-        *reinterpret_cast<uint32_t *>(obj) + 52u))(&objPos, obj); // G4_PTR32
+        *reinterpret_cast<uint8_t **>(obj) + 52u))(&objPos, obj);
 
     float dx = objPos.x - lookPos1.x;
     float dy = objPos.y - lookPos1.y;

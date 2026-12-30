@@ -5404,9 +5404,8 @@ void * sub_C1A3E0(int a1, int a2)
 {
   LevelObject *lo = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelObject(
       reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  *reinterpret_cast<uint32_t *>(lo) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B548)); // G4_PTR32
-  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(lo) + 12u) =
-      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B6BC)); // G4_PTR32
+  *reinterpret_cast<void **>(lo) = &off_206B548;
+  *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(lo) + 12u) = &off_206B6BC;
   return lo;
 }
 

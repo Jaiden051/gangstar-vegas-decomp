@@ -180,7 +180,7 @@ TriggerZone::~TriggerZone()
         ++cur;
     }
     if (m_subMapMissions.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_subMapMissions.m_start))); // G4_PTR32
+        opDelete(m_subMapMissions.m_start);
 
     g4_std::string::Destroy(&m_onExit);
     g4_std::string::Destroy(&m_onEnter);
@@ -547,11 +547,9 @@ void MissionZone::VerifyLayout()
 MissionZone::MissionZone(const char *className)
     : TriggerZone(className)
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_mission)),
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_mission),
+        reinterpret_cast<char *>(&unk_1B15112));
     m_missionOid = -1;
     m_flag2D8 = false;
 }
@@ -588,8 +586,8 @@ void MissionZone::PostLoadProperties()
     }
     m_mapIconCategory = 2;
     uint32_t len = *reinterpret_cast<uint32_t *>(m_mission.data - 12);
-    g4_std::string::clear(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mission)), 0, len, 0); // G4_PTR32
-    sub_1939D80(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mission)), 0, 0); // G4_PTR32
+    g4_std::string::clear(reinterpret_cast<const void **>(&m_mission), 0, len, 0);
+    sub_1939D80(reinterpret_cast<size_t **>(&m_mission), 0, 0);
 }
 
 // [4] Binary VA: 0x7743e0

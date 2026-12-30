@@ -119,9 +119,9 @@ void BaseObject::enable()
     }
 
     using SetPosFn = void (*)(BaseObject *, G4Vec3f *);
-    SetPosFn setPosFn = *reinterpret_cast<SetPosFn *>(*reinterpret_cast<uint32_t *>(this) + 308u); // G4_PTR32
+    SetPosFn setPosFn = *reinterpret_cast<SetPosFn *>(*reinterpret_cast<uint8_t **>(this) + 308u);
     G4Vec3f pos;
-    (*reinterpret_cast<void (**)(G4Vec3f *, BaseObject *)>(*reinterpret_cast<uint32_t *>(this) + 52u))(&pos, this); // G4_PTR32
+    (*reinterpret_cast<void (**)(G4Vec3f *, BaseObject *)>(*reinterpret_cast<uint8_t **>(this) + 52u))(&pos, this);
     setPosFn(this, &pos);
 
     auto *sceneNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(this, 168);
@@ -132,7 +132,7 @@ void BaseObject::enable()
 void BaseObject::initSceneNode()
 {
     G4Vec3f pos;
-    (*reinterpret_cast<void (**)(G4Vec3f *, BaseObject *)>(*reinterpret_cast<uint32_t *>(this) + 52u))(&pos, this); // G4_PTR32
+    (*reinterpret_cast<void (**)(G4Vec3f *, BaseObject *)>(*reinterpret_cast<uint8_t **>(this) + 52u))(&pos, this);
     if (G4_VCALL<int>(this, 168) == 0)
         sub_C1BB90(reinterpret_cast<uint32_t *>(this));
     G4_VCALL<void>(this, 80, 0);

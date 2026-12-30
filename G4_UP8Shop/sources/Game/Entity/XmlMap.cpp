@@ -15,11 +15,9 @@ void XmlMap::VerifyLayout()
 int XmlMap::initFields(const char *className)
 {
     G4CowStringSlot tmp = { nullptr };
-    int allocTag = 0;
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&tmp)), // G4_PTR32
-        const_cast<char *>(className),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&tmp),
+        const_cast<char *>(className));
     GLFUtils::ToLowerCase(&tmp, 0, -1);
 
     const char *p = tmp.data;
@@ -48,7 +46,7 @@ XmlMap::XmlMap(const char *className)
 
 int XmlMap::ConstructBase(XmlMap *self, const char *className)
 {
-    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A768)); // G4_PTR32
+    *reinterpret_cast<void **>(self) = &off_204A768;
     return self->initFields(className);
 }
 

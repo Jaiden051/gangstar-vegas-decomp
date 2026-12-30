@@ -91,26 +91,28 @@ SimpleTypePropertyCoreImpl<G4CowStringSlot>::~SimpleTypePropertyCoreImpl()
 template <>
 SimpleTypePropertyCoreImpl<G4PropIntVec>::~SimpleTypePropertyCoreImpl()
 {
-    if (m_defaultValue.m_words[0] != 0)
-        sub_4EB870(static_cast<int>(m_defaultValue.m_words[0])); // G4_PTR32
+    void *buf = *reinterpret_cast<void **>(&m_defaultValue.m_words[0]);
+    if (buf != nullptr)
+        opDelete(buf);
 }
 
 // D1: 0x774e90, D0: 0x774e10
 template <>
 SimpleTypePropertyCoreImpl<G4PropStrVec>::~SimpleTypePropertyCoreImpl()
 {
-    uint32_t cur = m_defaultValue.m_words[0];
-    uint32_t end = m_defaultValue.m_words[1];
+    uint32_t **slots = reinterpret_cast<uint32_t **>(&m_defaultValue.m_words[0]);
+    uint32_t *cur = slots[0];
+    uint32_t *end = slots[1];
     if (end != cur) {
         do {
-            void *elem = reinterpret_cast<void *>(static_cast<uintptr_t>(cur)); // G4_PTR32
-            cur += 4;
+            uint32_t *elem = cur;
+            ++cur;
             g4_std::string::Destroy(elem);
         } while (end != cur);
-        cur = m_defaultValue.m_words[0];
+        cur = slots[0];
     }
-    if (cur != 0)
-        sub_4EB870(static_cast<int>(cur)); // G4_PTR32
+    if (cur != nullptr)
+        opDelete(cur);
 }
 
 // ============================================================================
@@ -493,8 +495,8 @@ Property *SimpleTypePropertyCoreImpl<G4PropIntVec>::Clone() const
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropIntVec>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
-    const uint32_t *srcBegin = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(m_defaultValue.m_words[0])); // G4_PTR32
-    const uint32_t *srcEnd = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(m_defaultValue.m_words[1])); // G4_PTR32
+    const uint32_t *srcBegin = *reinterpret_cast<const uint32_t * const *>(&m_defaultValue.m_words[0]);
+    const uint32_t *srcEnd = *reinterpret_cast<const uint32_t * const *>(&m_defaultValue.m_words[1]);
     const uint32_t count = static_cast<uint32_t>(srcEnd - srcBegin);
     if (count != 0) {
         const uint32_t byteSize = count * 4u;

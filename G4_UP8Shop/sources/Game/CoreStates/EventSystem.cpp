@@ -113,7 +113,7 @@ EventManager::~EventManager()
         for (;;)
         {
             uint32_t *v3 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*v2));
-            sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(v2))); // G4_PTR32
+            opDelete(v2);
             if (v3 == queuedSentinel)
                 break;
             v2 = v3;
@@ -129,7 +129,7 @@ EventManager::~EventManager()
         for (;;)
         {
             uint32_t *v5 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*v4));
-            sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(v4))); // G4_PTR32
+            opDelete(v4);
             if (v5 == pendingSentinel)
                 break;
             v4 = v5;
@@ -140,7 +140,7 @@ EventManager::~EventManager()
             for (;;)
             {
                 uint32_t *v7 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*v6));
-                sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(v6))); // G4_PTR32
+                opDelete(v6);
                 if (v7 == queuedSentinel)
                     break;
                 v6 = v7;

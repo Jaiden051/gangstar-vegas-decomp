@@ -333,11 +333,9 @@ Collectible::Collectible(const char *className)
     , m_collectibleID(-1)
     , m_name{ nullptr }
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_name)),
-        const_cast<char *>(reinterpret_cast<const char *>(&unk_1B15112)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_name),
+        const_cast<char *>(reinterpret_cast<const char *>(&unk_1B15112)));
 }
 
 // Binary VA: 0x71e170

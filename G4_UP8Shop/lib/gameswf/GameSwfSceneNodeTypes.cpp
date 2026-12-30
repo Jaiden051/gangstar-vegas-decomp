@@ -9,11 +9,9 @@
 #include <cstddef>
 #include <cstdint>
 
-int gll_operator_delete_arr(int ptr);
-
 extern "C" {
 // Shared dtor helpers (verified against live ARM32 libGangstar4.so)
-uint16_t g4s_mr_getParameterID(int32_t, int32_t, int32_t, char) __asm__("_ZN6glitch5video17CMaterialRenderer14getParameterIDEiiic");
+uint16_t g4s_mr_getParameterID(void *, int32_t, int32_t, char) __asm__("_ZN6glitch5video17CMaterialRenderer14getParameterIDEiiic");
 void g4s_mat_setParameter_tex(void *, uint16_t, uint32_t, int32_t *) __asm__("_ZN6glitch5video6detail51IMaterialParameters_video_CMaterial_ISharedM_2c225744setParameter_intrusive_ptr_video_ITex_4a91ceEPjtjPi");
 void g4r_e4b900(void *);
 void g4s_mat_removeFromRoot(void *) __asm__("_ZN6glitch5video9CMaterial23removeFromRootSceneNodeEPNS1_4SelfE");
@@ -36,11 +34,13 @@ struct NvTailProbe : public Base {
 };
 
 static inline void g4_release_swf_array(uint32_t *arrBase) {
+    void **arrSlots = reinterpret_cast<void **>(arrBase);
     int32_t n = static_cast<int32_t>(arrBase[1]);
     if (n < 0) {
+        uint8_t *basePtr = static_cast<uint8_t *>(arrSlots[0]);
         int32_t off = 4 * n;
         do {
-            uint32_t *p = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arrBase[0]) + static_cast<intptr_t>(off)); // G4_PTR32
+            uint32_t *p = reinterpret_cast<uint32_t *>(basePtr + off);
             if (p != nullptr) {
                 *p = 0u;
             }
@@ -51,18 +51,18 @@ static inline void g4_release_swf_array(uint32_t *arrBase) {
     uint32_t ext = arrBase[3];
     arrBase[1] = 0u;
     if (ext == 0u) {
-        void *buf = reinterpret_cast<void *>(static_cast<uintptr_t>(arrBase[0])); // G4_PTR32
+        void *buf = arrSlots[0];
         arrBase[2] = 0u;
         if (buf != nullptr) {
             g4s_swf_free_internal(buf);
         }
-        arrBase[0] = 0u;
+        arrSlots[0] = nullptr;
     }
 }
 
-static inline void g4_release_texture(uint32_t texAddr) {
-    if (texAddr == 0u) return;
-    uint8_t *tex = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(texAddr)); // G4_PTR32
+static inline void g4_release_texture(void *texPtr) {
+    if (texPtr == nullptr) return;
+    uint8_t *tex = static_cast<uint8_t *>(texPtr);
     volatile int32_t *rcPtr = reinterpret_cast<volatile int32_t *>(tex + 4);
     for (;;) {
         int32_t rc = *rcPtr;
@@ -88,7 +88,8 @@ namespace gameswf {
 // Derived-only cleanup matching x86 0x10d5330 (stops before ISceneNode::D2 — C++ chains ~ISceneNode()).
 SceneNode::~SceneNode() {
     uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *meshNode = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[65])); // G4_PTR32
+    void **slots = reinterpret_cast<void **>(this);
+    uint32_t *meshNode = static_cast<uint32_t *>(slots[65]);
 
     // Query mesh via virtual +288 (getMesh SRET) and material 0 via virtual +24 (getMaterial SRET)
     void *mesh = nullptr;
@@ -106,18 +107,18 @@ SceneNode::~SceneNode() {
 
     // Unbind texture parameter and release material renderer + material
     if (mat != nullptr) {
-        volatile int32_t *mr = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(mat[1])); // G4_PTR32
+        volatile int32_t *mr = *reinterpret_cast<volatile int32_t **>(mat + 1);
         if (mr != nullptr) {
             __sync_add_and_fetch(mr, 1);
         }
-        uint16_t paramId = g4s_mr_getParameterID(static_cast<int32_t>(reinterpret_cast<uintptr_t>(mr)), 2, 0, 0); // G4_PTR32
+        uint16_t paramId = g4s_mr_getParameterID(const_cast<int32_t *>(mr), 2, 0, 0);
         *reinterpret_cast<uint16_t *>(reinterpret_cast<uint8_t *>(this) + 276) = paramId;
         if (paramId != 0xFFFFu) {
             g4s_mat_setParameter_tex(mat, paramId, 0u, reinterpret_cast<int32_t *>(w + 67));
         }
         if (mr != nullptr && __sync_fetch_and_add(mr, -1) == 1) {
             g4r_e4b900(const_cast<int32_t *>(mr));
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mr))); // G4_PTR32
+            opDeleteArray(const_cast<int32_t *>(mr));
         }
         bool isTwo = (*mat == 2u);
         __sync_synchronize();
@@ -126,7 +127,7 @@ SceneNode::~SceneNode() {
         }
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat), -1) == 1) {
             g4s_mat_destroy(mat);
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+            opDeleteArray(mat);
         }
     }
 
@@ -135,7 +136,7 @@ SceneNode::~SceneNode() {
     g4_release_swf_array(w + 131);
 
     // Release intrusive_ptr at w[68]
-    uint32_t *p68 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[68])); // G4_PTR32
+    uint32_t *p68 = static_cast<uint32_t *>(slots[68]);
     if (p68 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(p68 + 1), -1) == 1) {
         uintptr_t vt = *reinterpret_cast<const uintptr_t *>(p68);
         (*(void (**)(void *))(vt + 8u))(p68);
@@ -143,13 +144,13 @@ SceneNode::~SceneNode() {
     }
 
     // Release ITexture intrusive_ptrs at w[67] and w[66]
-    g4_release_texture(w[67]);
-    g4_release_texture(w[66]);
+    g4_release_texture(slots[67]);
+    g4_release_texture(slots[66]);
 
     // Release mesh scene node at w[65] via virtual base IObject offset (-16)
-    uint32_t *p65 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[65])); // G4_PTR32
+    uint32_t *p65 = static_cast<uint32_t *>(slots[65]);
     if (p65 != nullptr) {
-        int32_t vbaseOff = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*p65) - 16u); // G4_PTR32
+        int32_t vbaseOff = *reinterpret_cast<const int32_t *>(*reinterpret_cast<const uint8_t * const *>(p65) - 16);
         uint32_t *vbase = reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(p65) + vbaseOff);
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(vbase + 1), -1) == 1) {
             uintptr_t vt = *reinterpret_cast<const uintptr_t *>(vbase);

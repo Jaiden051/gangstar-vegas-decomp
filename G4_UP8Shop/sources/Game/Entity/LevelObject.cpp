@@ -119,15 +119,12 @@ LevelObject::LevelObject(const char *className)
     m_hudOffsetMax = 0;
     m_lodDesc.data = reinterpret_cast<char *>(&dword_213B814);
 
-    char allocTmp[8];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_bdae)),
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp[0]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_bdae),
+        reinterpret_cast<char *>(&unk_1B15112));
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_bdaeLowRes)),
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp[1]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_bdaeLowRes),
+        reinterpret_cast<char *>(&unk_1B15112));
 
     m_bdaeScale = {1.0f, 1.0f, 1.0f};
     m_position = {0.0f, 0.0f, 0.0f};
@@ -940,11 +937,11 @@ void LevelObject::moveTo(GameObjectInterface *target)
 {
     using MoveToFn = void (*)(LevelObject *, const G4Vec3f *, const G4Quatf *);
     MoveToFn fn = *reinterpret_cast<MoveToFn *>(
-        *reinterpret_cast<uint32_t *>(this) + 320u); // G4_PTR32
+        *reinterpret_cast<uint8_t **>(this) + 320u);
     const G4Quatf *rot = G4_VCALL<const G4Quatf *>(target, 56);
     G4Vec3f pos;
     (*reinterpret_cast<void (**)(G4Vec3f *, GameObjectInterface *)>(
-        *reinterpret_cast<uint32_t *>(target) + 52u))(&pos, target); // G4_PTR32
+        *reinterpret_cast<uint8_t **>(target) + 52u))(&pos, target);
     fn(this, &pos, rot);
 }
 

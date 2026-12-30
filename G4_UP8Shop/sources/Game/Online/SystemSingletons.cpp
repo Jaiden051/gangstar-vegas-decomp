@@ -56,7 +56,7 @@ DebugConsole::DebugConsole()
 DebugConsole::~DebugConsole()
 {
     if (m_profiles.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_profiles.m_start))); // G4_PTR32
+        opDelete(m_profiles.m_start);
 }
 
 // ============================================================================
@@ -91,7 +91,7 @@ BanManager::BanManager()
     , m_banMessage{reinterpret_cast<char *>(&unk_213B814)}
     , m_field2C(0)
 {
-    sub_BDECE0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_banVersion)), 0); // G4_PTR32
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_banVersion), 0);
     sub_564040(reinterpret_cast<uint32_t *>(this));
 }
 
@@ -304,7 +304,7 @@ GameDataFilesMgr::~GameDataFilesMgr()
         }
     }
     if (cur != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(cur))); // G4_PTR32
+        opDelete(cur);
 }
 
 // ============================================================================
@@ -341,7 +341,7 @@ LNService::LNService()
     , m_mutex{nullptr}
     , m_flags28{true, true, true, true}
 {
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutex)), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutex), 0);
     g4_LNService_InitOwnFields(this);
 }
 
@@ -403,12 +403,10 @@ OpenGraphPoster::OpenGraphPoster()
     , m_gaiaLoaded(false)
     , m_url{nullptr}
 {
-    int allocDummy = 0;
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutex)), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutex), 0);
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_url)), // G4_PTR32
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_url),
+        reinterpret_cast<char *>(&unk_1B15112));
 }
 
 // Binary VA: 0x552870 (D1) / 0x552710 (D0)
@@ -592,19 +590,15 @@ ExecLog::ExecLog()
     , m_logStats{0, 0, nullptr, &m_logStats.m_headerColor, &m_logStats.m_headerColor, 0}
     , m_callstack{nullptr, nullptr, nullptr}
 {
-    uint8_t allocDummy[4] = {};
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_str10)), // G4_PTR32
-        "na",
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy[0]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_str10),
+        const_cast<char *>("na"));
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_str18)), // G4_PTR32
-        "na",
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy[1]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_str18),
+        const_cast<char *>("na"));
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_str1C)), // G4_PTR32
-        "na",
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy[2]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_str1C),
+        const_cast<char *>("na"));
 }
 
 // Binary VA: 0x53c5a0 (D1) / 0x53c700 (D0)

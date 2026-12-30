@@ -31,10 +31,11 @@ T *allocHudMapping()
 
 void freeIntrusiveList(uint32_t *sentinel)
 {
-    uint32_t *node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*sentinel)); // G4_PTR32
-    while (node != sentinel)
+    void **head = reinterpret_cast<void **>(sentinel);
+    void **node = static_cast<void **>(*head);
+    while (node != head)
     {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*node)); // G4_PTR32
+        void **next = static_cast<void **>(*node);
         opDelete(node);
         node = next;
     }
@@ -136,34 +137,33 @@ GamepadControllerManager::GamepadControllerManager()
 
     uint32_t *profile = reinterpret_cast<uint32_t *>(opNew(0xD4u));
     std::memset(profile, 0, 0xD4u);
-    profile[46] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(profile + 44)); // G4_PTR32
-    profile[47] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(profile + 44)); // G4_PTR32
+    void **profileSlots = reinterpret_cast<void **>(profile);
+    profileSlots[46] = profile + 44;
+    profileSlots[47] = profile + 44;
     m_profileData = profile;
     m_active = false;
 
-    int dev = opNew(0xA0u);
-    glf::InputDevice::Construct(reinterpret_cast<glf::InputDevice::Self *>(static_cast<uintptr_t>(dev))); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev)) =
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B708)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 80)) = 0;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 84)) = 0;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 88)) = 0;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 92)) = 0;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 96)) = 0;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 100)) = 0;
+    uint8_t *dev = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(opNew(0xA0u))); // G4_PTR32
+    glf::InputDevice::Construct(reinterpret_cast<glf::InputDevice::Self *>(dev));
+    *reinterpret_cast<void **>(dev) = &off_206B708;
+    *reinterpret_cast<uint32_t *>(dev + 80) = 0;
+    *reinterpret_cast<uint32_t *>(dev + 84) = 0;
+    *reinterpret_cast<uint32_t *>(dev + 88) = 0;
+    *reinterpret_cast<uint32_t *>(dev + 92) = 0;
+    *reinterpret_cast<uint32_t *>(dev + 96) = 0;
+    *reinterpret_cast<uint32_t *>(dev + 100) = 0;
     for (int off = 104; off < 152; off += 4)
         glf::SimpleButton::SimpleButton(
-            reinterpret_cast<glf::SimpleButton::Self *>(static_cast<uintptr_t>(dev + off)));
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 4)) = 12;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 12)) = 3;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 156)) =
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 8)) = static_cast<uint32_t>(dev + 104); // G4_PTR32
-    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(dev + 152)) = 1;
-    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(dev + 153)) = 0;
-    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dev + 16)) = static_cast<uint32_t>(dev + 80); // G4_PTR32
+            reinterpret_cast<glf::SimpleButton::Self *>(dev + off));
+    *reinterpret_cast<uint32_t *>(dev + 4) = 12;
+    *reinterpret_cast<uint32_t *>(dev + 12) = 3;
+    *reinterpret_cast<void **>(dev + 156) = &dword_213B814;
+    *reinterpret_cast<void **>(dev + 8) = dev + 104;
+    *(dev + 152) = 1;
+    *(dev + 153) = 0;
+    *reinterpret_cast<void **>(dev + 16) = dev + 80;
     g4_std_compat::string_assign(dev + 156, "Generic", 7u);
-    m_inputDevice = reinterpret_cast<void *>(static_cast<uintptr_t>(dev)); // G4_PTR32
+    m_inputDevice = dev;
 }
 
 int32_t GamepadControllerManager::vslot0_onEventA()
@@ -182,8 +182,9 @@ GamepadControllerManager::~GamepadControllerManager()
     uint32_t *profile = static_cast<uint32_t *>(m_profileData);
     if (profile != nullptr)
     {
-        auto *endStr = reinterpret_cast<gameswf::CharacterHandle::Self *>(static_cast<uintptr_t>(profile[51])); // G4_PTR32
-        auto *curStr = reinterpret_cast<gameswf::CharacterHandle::Self *>(static_cast<uintptr_t>(profile[50])); // G4_PTR32
+        void **profileSlots = reinterpret_cast<void **>(profile);
+        auto *endStr = static_cast<gameswf::CharacterHandle::Self *>(profileSlots[51]);
+        auto *curStr = static_cast<gameswf::CharacterHandle::Self *>(profileSlots[50]);
         if (endStr != curStr)
         {
             do
@@ -193,13 +194,13 @@ GamepadControllerManager::~GamepadControllerManager()
                 g4_std::string::Destroy(item);
             }
             while (endStr != curStr);
-            curStr = reinterpret_cast<gameswf::CharacterHandle::Self *>(static_cast<uintptr_t>(profile[50])); // G4_PTR32
+            curStr = static_cast<gameswf::CharacterHandle::Self *>(profileSlots[50]);
         }
         if (curStr != nullptr)
             opDelete(curStr);
         g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
             static_cast<int>(reinterpret_cast<uintptr_t>(profile + 43)), // G4_PTR32
-            reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(profile[45]))); // G4_PTR32
+            static_cast<uint32_t *>(profileSlots[45]));
         opDelete(profile);
     }
     m_profileData = nullptr;

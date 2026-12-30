@@ -299,11 +299,9 @@ DirectionIndicator::TargetInfo::TargetInfo(const char *mcName)
     , m_inRange(false)
     , m_isFree(true)
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_mcName)),
-        const_cast<char *>(mcName),
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_mcName),
+        const_cast<char *>(mcName));
     sub_5F76C0(&m_targetHandle, 0);
 }
 
@@ -368,9 +366,9 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
     {
         const char *s = reinterpret_cast<const char *>(sub_AC5E50(locMgr, 12784));
         g4_std_compat::string_assign(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D66B0)),
+            &dword_20D66B0,
             const_cast<char *>(s),
-            std::strlen(s)); // G4_PTR32
+            std::strlen(s));
     }
 }
 
@@ -383,7 +381,7 @@ DirectionIndicator::~DirectionIndicator()
         it->~TargetInfo();
     m_targets.m_finish = begin;
     if (begin != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(begin))); // G4_PTR32
+        opDelete(begin);
 }
 
 // Binary VA: 0x82ef10

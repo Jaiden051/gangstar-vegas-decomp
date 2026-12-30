@@ -146,7 +146,7 @@ CBlendingBuffer<core::SAllocator<uint8_t, 0>>::~CBlendingBuffer()
 {
     if (m_buffer != nullptr)
     {
-        gll_operator_delete_arr(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_buffer))); // G4_PTR32
+        opDeleteArray(m_buffer);
     }
 }
 
@@ -399,7 +399,7 @@ SCycle::~SCycle()
     }
     if (m_vec.m_start != nullptr)
     {
-        gll_operator_delete_arr(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_vec.m_start))); // G4_PTR32
+        opDeleteArray(m_vec.m_start);
     }
 }
 

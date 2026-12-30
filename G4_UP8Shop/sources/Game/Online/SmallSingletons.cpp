@@ -158,20 +158,17 @@ AdsCRMConfig::AdsCRMConfig()
     , m_secInt98{0, 0}
     , m_secIntA0{0, 0}
 {
-    uint8_t allocTag[2] = {};
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_configFilename)), // G4_PTR32
-        "crmGameConfig.json",
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag[1]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_configFilename),
+        const_cast<char *>("crmGameConfig.json"));
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_str1C)), // G4_PTR32
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag[0]))); // G4_PTR32
-    sub_BDECE0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_secInt5C)), 0); // G4_PTR32
-    sub_BDECE0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_secInt64)), 0); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_str1C),
+        reinterpret_cast<char *>(&unk_1B15112));
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secInt5C), 0);
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secInt64), 0);
     uint8_t flagVal = *reinterpret_cast<uint8_t *>(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1u;
-    sub_BDECE0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_secInt98)), flagVal); // G4_PTR32
-    sub_BDECE0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_secIntA0)), 1); // G4_PTR32
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secInt98), flagVal);
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secIntA0), 1);
     sub_5DE820(reinterpret_cast<char *>(this));
     sub_5BD9C0(reinterpret_cast<char *>(this));
     sub_5DA910(reinterpret_cast<char *>(this));
@@ -328,11 +325,9 @@ EnergyCRMManager::EnergyCRMManager()
     , m_energyToRunEvent(0)
     , m_field30(0)
 {
-    int allocTag[3] = {};
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_configFilename)), // G4_PTR32
-        "crmGameConfig.json",
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTag))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_configFilename),
+        const_cast<char *>("crmGameConfig.json"));
     sub_787280(reinterpret_cast<uint32_t *>(this));
 }
 

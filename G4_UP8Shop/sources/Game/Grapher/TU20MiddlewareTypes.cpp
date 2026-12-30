@@ -158,7 +158,7 @@ int32_t VSEventSound::Mix(void *buf, int32_t *out) {
 
 // D1: 0xbc2730 (frees +0x38 == m_eventFields[13] via VoxFreeInternal)
 VSEvent::~VSEvent() {
-    void *ptr = reinterpret_cast<void *>(static_cast<uintptr_t>(m_eventFields[13])); // G4_PTR32
+    void *ptr = *reinterpret_cast<void **>(&m_eventFields[13]);
     if (ptr != nullptr) {
         VoxFreeInternal(ptr);
         m_eventFields[13] = 0;

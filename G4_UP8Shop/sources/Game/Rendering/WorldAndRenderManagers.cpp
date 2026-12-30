@@ -46,10 +46,10 @@ static void DestroyRawDeque(G4DequeRaw &dq)
         void **end = dq.m_finish.m_node + 1;
         while (it < end)
         {
-            sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(*it))); // G4_PTR32
+            opDelete(*it);
             ++it;
         }
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(dq.m_map))); // G4_PTR32
+        opDelete(dq.m_map);
     }
 }
 
@@ -99,8 +99,9 @@ LightsManager::LightsManager()
     lz[20] = 0;
     lz[23] = 0;
     lz[24] = v1;
-    lz[21] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lz + 19)); // G4_PTR32
-    lz[22] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lz + 19)); // G4_PTR32
+    void **lzSlots = reinterpret_cast<void **>(lz);
+    lzSlots[21] = lz + 19;
+    lzSlots[22] = lz + 19;
     m_lightZones = lz;
 }
 
@@ -168,8 +169,8 @@ CLightmapTextureManager::CLightmapTextureManager()
     m_lightmapIdFlag = false;
     m_pendingList.m_next = &m_pendingList;
     m_pendingList.m_prev = &m_pendingList;
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutexA)), 1); // G4_PTR32
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutexB)), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutexA), 1);
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutexB), 0);
     m_textures = {nullptr, nullptr, nullptr};
     m_flag38 = false;
 }
@@ -178,7 +179,7 @@ CLightmapTextureManager::CLightmapTextureManager()
 CLightmapTextureManager::~CLightmapTextureManager()
 {
     if (m_textures.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_textures.m_start))); // G4_PTR32
+        opDelete(m_textures.m_start);
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutexB));
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutexA));
     G4ListRaw *cur = static_cast<G4ListRaw *>(m_pendingList.m_next);
@@ -285,7 +286,7 @@ World::World()
     m_worldParts = {nullptr, nullptr, nullptr};
     m_field44 = -1;
     m_field4C = 0;
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutex)), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutex), 0);
     InitRawDeque512(m_deque54);
     InitRawDeque512(m_deque7C);
     m_vecA4 = {nullptr, nullptr, nullptr};
@@ -340,7 +341,7 @@ World::~World()
     sub_5EDFE0(reinterpret_cast<uint32_t **>(&m_dynamicRootNode));
     sub_5EDFE0(reinterpret_cast<uint32_t **>(&m_worldRootNode));
     if (m_vecA4.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_vecA4.m_start))); // G4_PTR32
+        opDelete(m_vecA4.m_start);
     DestroyRawDeque(m_deque7C);
     DestroyRawDeque(m_deque54);
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutex));

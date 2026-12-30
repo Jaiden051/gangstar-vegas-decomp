@@ -51,13 +51,14 @@ NPC::NPC(const char *className)
     {
         uint32_t *inv = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(0x54u, 1)));
         std::memset(inv, 0, 0x54u);
-        inv[10] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(inv + 8)); // G4_PTR32
-        inv[11] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(inv + 8)); // G4_PTR32
+        void **invSlots = reinterpret_cast<void **>(inv);
+        invSlots[10] = inv + 8;
+        invSlots[11] = inv + 8;
         inv[15] = static_cast<uint32_t>(-1);
-        inv[18] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
+        invSlots[18] = &dword_213B814;
         inv[19] = static_cast<uint32_t>(-1);
         inv[20] = static_cast<uint32_t>(-1);
-        inv[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2064408)); // G4_PTR32
+        invSlots[0] = &off_2064408;
         m_inventory = reinterpret_cast<Inventory *>(inv);
         G4_VCALL<void>(inv, 8);
     }

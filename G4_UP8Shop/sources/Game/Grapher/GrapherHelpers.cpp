@@ -379,7 +379,7 @@ void HolderT<std::string>::From(const int &in)
     char s[44];
     std::sprintf(s, "%d", in);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_value)), // G4_PTR32
+        &m_value,
         s,
         std::strlen(s));
 }
@@ -397,7 +397,7 @@ void HolderT<std::string>::From(const float &in)
     char s[76];
     std::sprintf(s, "%f", in);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_value)), // G4_PTR32
+        &m_value,
         s,
         std::strlen(s));
 }
@@ -415,7 +415,7 @@ void HolderT<std::string>::From(const double &in)
     char s[76];
     std::sprintf(s, "%f", in);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_value)), // G4_PTR32
+        &m_value,
         s,
         std::strlen(s));
 }
@@ -432,7 +432,7 @@ void HolderT<std::string>::From(const bool &in)
 {
     const char *src = in ? "1" : &a0[2];
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_value)), // G4_PTR32
+        &m_value,
         const_cast<char *>(src),
         1u);
 }

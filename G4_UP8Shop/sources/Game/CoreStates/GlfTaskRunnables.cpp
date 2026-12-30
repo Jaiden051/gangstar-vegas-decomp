@@ -102,7 +102,7 @@ SForceCommitShader::~SForceCommitShader()
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat), -1) == 1)
         {
             glitch::video::CMaterial::Destroy(mat);
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+            opDeleteArray(mat);
         }
     }
 }

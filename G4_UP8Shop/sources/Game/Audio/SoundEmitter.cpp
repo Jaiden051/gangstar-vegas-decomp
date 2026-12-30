@@ -279,9 +279,9 @@ SplineSoundEmitter::~SplineSoundEmitter()
     g4_std::string::Destroy(&m_vxaLabel);
     g4_std::string::Destroy(&m_vxaNightLabel);
     if (m_segmentPoints.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_segmentPoints.m_start))); // G4_PTR32
+        opDelete(m_segmentPoints.m_start);
     if (m_waypoints.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_waypoints.m_start))); // G4_PTR32
+        opDelete(m_waypoints.m_start);
     g4_std::string::Destroy(&m_splineName);
 }
 

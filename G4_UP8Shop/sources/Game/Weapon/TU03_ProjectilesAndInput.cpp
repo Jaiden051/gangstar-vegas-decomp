@@ -14922,7 +14922,7 @@ int sub_5BFD40(uint32_t *a1, int a2)
 int sub_5BFE60(int a1)
 {
   ProjectileManager *pm = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ProjectileManager();
-  *reinterpret_cast<uint32_t *>(pm) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2049818)); // G4_PTR32
+  *reinterpret_cast<void **>(pm) = &off_2049818;
   return 0;
 }
 

@@ -109,7 +109,7 @@ Trail::~Trail()
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat), 0xFFFFFFFF) == 1)
         {
             glitch::video::CMaterial::Destroy(mat);
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+            opDeleteArray(mat);
         }
     }
 }
@@ -406,11 +406,9 @@ TweakerRangeTypeBool::TweakerRangeTypeBool()
     : m_name{reinterpret_cast<char *>(&dword_213B814)}
     , m_isOn(false)
 {
-    uint32_t allocTag = 0;
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_name)), // G4_PTR32
-        const_cast<char *>("unknown"),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_name),
+        const_cast<char *>("unknown"));
 }
 
 TweakerRangeTypeBool::~TweakerRangeTypeBool()

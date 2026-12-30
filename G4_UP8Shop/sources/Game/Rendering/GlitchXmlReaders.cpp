@@ -81,7 +81,7 @@ CXMLReaderImpl<T, Base>::~CXMLReaderImpl()
     }
     if (m_attributes.m_start != nullptr)
     {
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(m_attributes.m_start))); // G4_PTR32
+        opDeleteArray(m_attributes.m_start);
     }
 
     uint8_t *specCur = static_cast<uint8_t *>(m_specialCharacters.m_start);
@@ -93,7 +93,7 @@ CXMLReaderImpl<T, Base>::~CXMLReaderImpl()
     }
     if (m_specialCharacters.m_start != nullptr)
     {
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(m_specialCharacters.m_start))); // G4_PTR32
+        opDeleteArray(m_specialCharacters.m_start);
     }
 
     destroyGnuXmlString<T>(&m_emptyStringCow);

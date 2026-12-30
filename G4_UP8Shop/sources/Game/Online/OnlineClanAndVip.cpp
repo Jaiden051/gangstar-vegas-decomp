@@ -47,26 +47,25 @@ FormattedShareMessage::FormattedShareMessage(int32_t /*a2*/, int32_t a3, void **
         m_strings[i].m_data = emptyCowRep();
 
     uint32_t *self = reinterpret_cast<uint32_t *>(this);
-    g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(self + 4)), "NOT_LOCALIZED_SHAREDMSG_PICTURE_URL", 0x23u); // G4_PTR32
-    g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(self + 3)), "NOT_LOCALIZED_SHAREDMSG_TITLE", 0x1Du); // G4_PTR32
-    g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(self + 6)), "NOT_LOCALIZED_SHAREDMSG_ACTION", 0x1Eu); // G4_PTR32
+    g4_std_compat::string_assign(self + 4, "NOT_LOCALIZED_SHAREDMSG_PICTURE_URL", 0x23u);
+    g4_std_compat::string_assign(self + 3, "NOT_LOCALIZED_SHAREDMSG_TITLE", 0x1Du);
+    g4_std_compat::string_assign(self + 6, "NOT_LOCALIZED_SHAREDMSG_ACTION", 0x1Eu);
     uint32_t *postSlot = self + 1;
     if (a3 != 0)
-        g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(postSlot)), &unk_1B15112, 0); // G4_PTR32
+        g4_std_compat::string_assign(postSlot, &unk_1B15112, 0);
     else
-        g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(postSlot)), "NOT_LOCALIZED_SHAREDMSG_POST", 0x1Cu); // G4_PTR32
+        g4_std_compat::string_assign(postSlot, "NOT_LOCALIZED_SHAREDMSG_POST", 0x1Cu);
 
-    int allocTag = 0;
-    int tmpKey = 0;
+    char *tmpKey = nullptr;
     int tmpStr = 0;
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&tmpKey)), "#PLAYERNAME#", static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag))); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&tmpKey), const_cast<char *>("#PLAYERNAME#"));
     g4_std::string::construct_copy(&tmpStr, postSlot);
     while (true)
     {
-        int pos = g4_std_compat::string_find(&tmpStr, tmpKey, 0, *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(tmpKey - 12)));
+        int pos = g4_std_compat::string_find(&tmpStr, tmpKey, 0, *(reinterpret_cast<uint32_t *>(tmpKey) - 3));
         if (pos == -1)
             break;
-        sub_193A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(&tmpStr)), pos, *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(tmpKey - 12)), *a4, *(reinterpret_cast<uint32_t *>(*a4) - 3)); // G4_PTR32
+        sub_193A9B0(reinterpret_cast<const void **>(&tmpStr), pos, *(reinterpret_cast<uint32_t *>(tmpKey) - 3), static_cast<int *>(*a4), *(reinterpret_cast<uint32_t *>(*a4) - 3));
     }
     g4_std::string::assign_str(postSlot, &tmpStr);
     const char *url = "http://tinyurl.com/8a6z2dl";
@@ -74,22 +73,22 @@ FormattedShareMessage::FormattedShareMessage(int32_t /*a2*/, int32_t a3, void **
     g4_std::string::Destroy(&tmpKey);
     if (static_cast<uint8_t>(sub_B9E810()) == 0)
         url = "http://tinyurl.com/72ry86r";
-    g4_std_compat::string_assign(static_cast<int>(reinterpret_cast<uintptr_t>(self + 2)), url, 0x1Au); // G4_PTR32
+    g4_std_compat::string_assign(self + 2, url, 0x1Au);
 
     char buf[540];
     std::sprintf(buf, "<a href=\"%s\">%s</a>", url, "NOT_LOCALIZED_SHAREDMSG_POST");
     void *htmlStr = nullptr;
-    int key2 = 0;
+    char *key2 = nullptr;
     int tmpStr2 = 0;
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&htmlStr)), buf, static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag)) + 2); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&key2)), "#GAMELINK_GAMETITLE#", static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag)) + 1); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&htmlStr), buf);
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&key2), const_cast<char *>("#GAMELINK_GAMETITLE#"));
     g4_std::string::construct_copy(&tmpStr2, postSlot);
     while (true)
     {
-        int pos = g4_std_compat::string_find(&tmpStr2, key2, 0, *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(key2 - 12)));
+        int pos = g4_std_compat::string_find(&tmpStr2, key2, 0, *(reinterpret_cast<uint32_t *>(key2) - 3));
         if (pos == -1)
             break;
-        sub_193A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(&tmpStr2)), pos, *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(key2 - 12)), htmlStr, *(reinterpret_cast<uint32_t *>(htmlStr) - 3)); // G4_PTR32
+        sub_193A9B0(reinterpret_cast<const void **>(&tmpStr2), pos, *(reinterpret_cast<uint32_t *>(key2) - 3), static_cast<int *>(htmlStr), *(reinterpret_cast<uint32_t *>(htmlStr) - 3));
     }
     g4_std::string::assign_str(postSlot, &tmpStr2);
     g4_std::string::Destroy(&tmpStr2);
@@ -395,14 +394,14 @@ AvatarCacheManager::AvatarCacheManager()
     *reinterpret_cast<uint32_t *>(base + 168) = buf + 512;
     *reinterpret_cast<void **>(base + 200) = &unk_213B814;
     initRbTreeAt(base, 180);
-    glf::Mutex::Construct(static_cast<int>(base + 204), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(base + 204), 0);
 
     char *saveFolder = AndroidOS_GetSaveFolder();
     int tmp[8];
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(tmp) + 1), saveFolder, static_cast<int>(reinterpret_cast<uintptr_t>(tmp))); // G4_PTR32
-    g4_std::string::assign_str(static_cast<int>(base + 200), reinterpret_cast<char *>(tmp) + 1); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(tmp) + 1), saveFolder);
+    g4_std::string::assign_str(reinterpret_cast<size_t **>(base + 200), reinterpret_cast<size_t **>(reinterpret_cast<char *>(tmp) + 1));
     g4_std::string::Destroy(reinterpret_cast<char *>(tmp) + 1);
-    g4_std::string::append(static_cast<int>(base + 200), "/avatars", 8u); // G4_PTR32
+    g4_std::string::append(reinterpret_cast<size_t **>(base + 200), const_cast<char *>("/avatars"), 8u);
     const int exists = glf::fs::DoesFileExist(
         *reinterpret_cast<char **>(base + 200),
         reinterpret_cast<char *>(&reinterpret_cast<G4Elf32Sym *>(stru_6FF4)->st_info));
@@ -418,73 +417,73 @@ AvatarCacheManager::AvatarCacheManager()
 AvatarCacheManager::~AvatarCacheManager()
 {
     const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    uintptr_t vecEnd = *reinterpret_cast<uint32_t *>(base + 24);
-    uintptr_t vecBegin = *reinterpret_cast<uint32_t *>(base + 20);
-    if (((vecEnd - vecBegin) >> 2) != 0)
+    void **vecEnd = *reinterpret_cast<void ***>(base + 24);
+    void **vecBegin = *reinterpret_cast<void ***>(base + 20);
+    if (vecEnd != vecBegin)
     {
-        uint32_t idx = 0;
+        size_t idx = 0;
         while (true)
         {
-            const uintptr_t entry = *reinterpret_cast<uint32_t *>(vecBegin + 4 * idx);
-            if (entry != 0)
+            uint8_t *entry = static_cast<uint8_t *>(vecBegin[idx]);
+            if (entry != nullptr)
             {
-                uintptr_t aEnd = *reinterpret_cast<uint32_t *>(entry + 20);
-                uintptr_t aBegin = *reinterpret_cast<uint32_t *>(entry + 16);
-                if (((aEnd - aBegin) >> 2) != 0)
+                void **aEnd = *reinterpret_cast<void ***>(entry + 20);
+                void **aBegin = *reinterpret_cast<void ***>(entry + 16);
+                if (aEnd != aBegin)
                 {
-                    uint32_t j = 0;
+                    size_t j = 0;
                     while (true)
                     {
-                        uint32_t ptr = *reinterpret_cast<uint32_t *>(aBegin + 4 * j);
-                        if (ptr != 0)
+                        void *ptr = aBegin[j];
+                        if (ptr != nullptr)
                         {
                             G4_VCALL<void>(ptr, 4);
-                            aBegin = *reinterpret_cast<uint32_t *>(entry + 16);
-                            aEnd = *reinterpret_cast<uint32_t *>(entry + 20);
+                            aBegin = *reinterpret_cast<void ***>(entry + 16);
+                            aEnd = *reinterpret_cast<void ***>(entry + 20);
                         }
-                        if (++j >= ((aEnd - aBegin) >> 2))
+                        if (++j >= static_cast<size_t>(aEnd - aBegin))
                             break;
                     }
                 }
-                uintptr_t bEnd = *reinterpret_cast<uint32_t *>(entry + 32);
-                uintptr_t bBegin = *reinterpret_cast<uint32_t *>(entry + 28);
-                if (((bEnd - bBegin) >> 2) != 0)
+                void **bEnd = *reinterpret_cast<void ***>(entry + 32);
+                void **bBegin = *reinterpret_cast<void ***>(entry + 28);
+                if (bEnd != bBegin)
                 {
-                    uint32_t j = 0;
+                    size_t j = 0;
                     while (true)
                     {
-                        uint32_t ptr = *reinterpret_cast<uint32_t *>(bBegin + 4 * j);
-                        if (ptr != 0)
+                        void *ptr = bBegin[j];
+                        if (ptr != nullptr)
                         {
                             G4_VCALL<void>(ptr, 4);
-                            bBegin = *reinterpret_cast<uint32_t *>(entry + 28);
-                            bEnd = *reinterpret_cast<uint32_t *>(entry + 32);
+                            bBegin = *reinterpret_cast<void ***>(entry + 28);
+                            bEnd = *reinterpret_cast<void ***>(entry + 32);
                         }
-                        if (++j >= ((bEnd - bBegin) >> 2))
+                        if (++j >= static_cast<size_t>(bEnd - bBegin))
                             break;
                     }
-                    aBegin = *reinterpret_cast<uint32_t *>(entry + 16);
+                    aBegin = *reinterpret_cast<void ***>(entry + 16);
                 }
-                *reinterpret_cast<uint32_t *>(entry + 20) = static_cast<uint32_t>(aBegin); // G4_PTR32
-                *reinterpret_cast<uint32_t *>(entry + 32) = static_cast<uint32_t>(bBegin); // G4_PTR32
-                g4_std::string::Destroy(static_cast<int>(entry + 40)); // G4_PTR32
-                if (*reinterpret_cast<uint32_t *>(entry + 28) != 0)
+                *reinterpret_cast<void ***>(entry + 20) = aBegin;
+                *reinterpret_cast<void ***>(entry + 32) = bBegin;
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(entry + 40));
+                if (*reinterpret_cast<void **>(entry + 28) != nullptr)
                     opDelete(*reinterpret_cast<void **>(entry + 28));
-                if (*reinterpret_cast<uint32_t *>(entry + 16) != 0)
+                if (*reinterpret_cast<void **>(entry + 16) != nullptr)
                     opDelete(*reinterpret_cast<void **>(entry + 16));
-                g4_std::string::Destroy(static_cast<int>(entry + 12)); // G4_PTR32
-                g4_std::string::Destroy(static_cast<int>(entry + 8));  // G4_PTR32
-                g4_std::string::Destroy(static_cast<int>(entry + 4));  // G4_PTR32
-                g4_std::string::Destroy(static_cast<int>(entry));      // G4_PTR32
-                opDelete(reinterpret_cast<void *>(entry));
-                vecBegin = *reinterpret_cast<uint32_t *>(base + 20);
-                vecEnd = *reinterpret_cast<uint32_t *>(base + 24);
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(entry + 12));
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(entry + 8));
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(entry + 4));
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(entry));
+                opDelete(entry);
+                vecBegin = *reinterpret_cast<void ***>(base + 20);
+                vecEnd = *reinterpret_cast<void ***>(base + 24);
             }
-            if (++idx >= ((vecEnd - vecBegin) >> 2))
+            if (++idx >= static_cast<size_t>(vecEnd - vecBegin))
                 break;
         }
     }
-    *reinterpret_cast<uint32_t *>(base + 24) = static_cast<uint32_t>(vecBegin); // G4_PTR32
+    *reinterpret_cast<void ***>(base + 24) = vecBegin;
 
     void *subObj = *reinterpret_cast<void **>(base + 48);
     if (subObj != nullptr)
@@ -493,7 +492,7 @@ AvatarCacheManager::~AvatarCacheManager()
         opDelete(subObj);
     }
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(base + 204));
-    g4_std::string::Destroy(static_cast<int>(base + 200)); // G4_PTR32
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 200));
     g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
         static_cast<int>(base + 176),
         *reinterpret_cast<uint32_t **>(base + 184)); // G4_PTR32
@@ -512,9 +511,9 @@ AvatarCacheManager::~AvatarCacheManager()
         static_cast<int>(base + 104),
         *reinterpret_cast<void **>(base + 112)); // G4_PTR32
     Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(base + 88));
-    g4_std::string::Destroy(static_cast<int>(base + 64)); // G4_PTR32
-    g4_std::string::Destroy(static_cast<int>(base + 60)); // G4_PTR32
-    g4_std::string::Destroy(static_cast<int>(base + 56)); // G4_PTR32
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 64));
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 60));
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 56));
     if (*reinterpret_cast<uint32_t *>(base + 32) != 0)
         opDelete(*reinterpret_cast<void **>(base + 32));
     if (*reinterpret_cast<uint32_t *>(base + 20) != 0)
@@ -548,7 +547,6 @@ void ClanServiceManager::VerifyLayout()
 ClanServiceManager::ClanServiceManager()
 {
     const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    int allocTag[7];
     // 9 identical 120-byte service slots at base + 4 + 120*i (i = 0..8)
     for (int i = 0; i < 9; ++i)
     {
@@ -569,9 +567,8 @@ ClanServiceManager::ClanServiceManager()
         *reinterpret_cast<uint8_t *>(slot + 69) = 0;
         *reinterpret_cast<uint8_t *>(slot + 70) = 0;
         g4_std::string::construct_from_cstr(
-            static_cast<int>(slot + 72),
-            reinterpret_cast<char *>(&unk_1B15112),
-            static_cast<int>(reinterpret_cast<uintptr_t>(allocTag))); // G4_PTR32
+            reinterpret_cast<uint32_t *>(slot + 72),
+            reinterpret_cast<char *>(&unk_1B15112));
         *reinterpret_cast<uint8_t *>(slot + 76) = 0;
         *reinterpret_cast<uint32_t *>(slot + 80) = 0;
         *reinterpret_cast<uint32_t *>(slot + 84) = 0;
@@ -594,8 +591,8 @@ ClanServiceManager::ClanServiceManager()
     *reinterpret_cast<int32_t *>(base + 1096) = 4;
     *reinterpret_cast<int32_t *>(base + 1100) = -1;
     *reinterpret_cast<uint32_t *>(base + 1104) = 0;
-    glf::Mutex::Construct(static_cast<int>(base + 1108), 0); // G4_PTR32
-    glf::Mutex::Construct(static_cast<int>(base + 1112), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(base + 1108), 0);
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(base + 1112), 0);
 
     for (int i = 0; i < 9; ++i)
         *reinterpret_cast<void **>(base + 4u + 120u * static_cast<uint32_t>(i)) = this;
@@ -715,20 +712,18 @@ OnlinePlayerProfile::OnlinePlayerProfile()
     *reinterpret_cast<uint32_t *>(base + 60) = 0;
     *reinterpret_cast<uint32_t *>(base + 64) = 0;
 
-    int tag0 = 0;
-    int tag1 = 0;
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 68), reinterpret_cast<char *>(&unk_1B15112), static_cast<int>(reinterpret_cast<uintptr_t>(&tag0))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 72), reinterpret_cast<char *>(&unk_1B15112), static_cast<int>(reinterpret_cast<uintptr_t>(&tag0)) + 1); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 76), reinterpret_cast<char *>(&unk_1B15112), static_cast<int>(reinterpret_cast<uintptr_t>(&tag0)) + 2); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 80), "Fadecut", static_cast<int>(reinterpret_cast<uintptr_t>(&tag0)) + 3); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 84), "Torso_nude", static_cast<int>(reinterpret_cast<uintptr_t>(&tag1))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 88), "Legs_boxer", static_cast<int>(reinterpret_cast<uintptr_t>(&tag1)) + 1); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 92), reinterpret_cast<char *>(&unk_1B15112), static_cast<int>(reinterpret_cast<uintptr_t>(&tag1)) + 2); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 68), reinterpret_cast<char *>(&unk_1B15112));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 72), reinterpret_cast<char *>(&unk_1B15112));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 76), reinterpret_cast<char *>(&unk_1B15112));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 80), const_cast<char *>("Fadecut"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 84), const_cast<char *>("Torso_nude"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 88), const_cast<char *>("Legs_boxer"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 92), reinterpret_cast<char *>(&unk_1B15112));
     *reinterpret_cast<uint32_t *>(base + 96) = 0;
     *reinterpret_cast<int32_t *>(base + 100) = -1;
     *reinterpret_cast<int32_t *>(base + 104) = -1;
     *reinterpret_cast<int32_t *>(base + 108) = -1;
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 112), reinterpret_cast<char *>(&unk_1B15112), static_cast<int>(reinterpret_cast<uintptr_t>(&tag1)) + 3); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 112), reinterpret_cast<char *>(&unk_1B15112));
 }
 
 // Inlined copy constructor (TU02 sub_574790 / TU09 sub_71A460)
@@ -737,16 +732,16 @@ OnlinePlayerProfile::OnlinePlayerProfile(const OnlinePlayerProfile &other)
 {
     const uintptr_t dst = reinterpret_cast<uintptr_t>(this);
     const uintptr_t src = reinterpret_cast<uintptr_t>(&other);
-    g4_std::string::construct_copy(static_cast<int>(dst + 12), static_cast<int>(src + 12)); // G4_PTR32
-    g4_std::string::construct_copy(static_cast<int>(dst + 16), static_cast<int>(src + 16)); // G4_PTR32
+    g4_std::string::construct_copy(reinterpret_cast<size_t **>(dst + 12), reinterpret_cast<size_t **>(src + 12));
+    g4_std::string::construct_copy(reinterpret_cast<size_t **>(dst + 16), reinterpret_cast<size_t **>(src + 16));
     *reinterpret_cast<uint8_t *>(dst + 20) = *reinterpret_cast<const uint8_t *>(src + 20);
-    g4_std::string::construct_copy(static_cast<int>(dst + 24), static_cast<int>(src + 24)); // G4_PTR32
-    g4_std::string::construct_copy(static_cast<int>(dst + 28), static_cast<int>(src + 28)); // G4_PTR32
+    g4_std::string::construct_copy(reinterpret_cast<size_t **>(dst + 24), reinterpret_cast<size_t **>(src + 24));
+    g4_std::string::construct_copy(reinterpret_cast<size_t **>(dst + 28), reinterpret_cast<size_t **>(src + 28));
     *reinterpret_cast<uint32_t *>(dst + 32) = *reinterpret_cast<const uint32_t *>(src + 32);
     *reinterpret_cast<uint32_t *>(dst + 36) = *reinterpret_cast<const uint32_t *>(src + 36);
     *reinterpret_cast<uint32_t *>(dst + 40) = *reinterpret_cast<const uint32_t *>(src + 40);
     sub_59D040(static_cast<int>(dst + 44), static_cast<int>(src + 44)); // G4_PTR32
-    g4_std::string::assign_str(static_cast<int>(dst + 4), static_cast<int>(src + 4)); // G4_PTR32
+    g4_std::string::assign_str(reinterpret_cast<size_t **>(dst + 4), reinterpret_cast<size_t **>(src + 4));
 }
 
 // Binary VA: 0x59d130 (D1) / 0x59d1b0 (D0)
@@ -777,9 +772,8 @@ VipCrmManager::VipCrmManager()
     : Persistence()
 {
     const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    int tag[2];
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 8), "crmGameConfig.json", static_cast<int>(reinterpret_cast<uintptr_t>(tag))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(base + 12), "vipStatus.save", static_cast<int>(reinterpret_cast<uintptr_t>(tag)) + 1); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 8), const_cast<char *>("crmGameConfig.json"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 12), const_cast<char *>("vipStatus.save"));
 
     initRbTreeAt(base, 20);
     initRbTreeAt(base, 44);
@@ -836,7 +830,7 @@ VipCrmManager::~VipCrmManager()
     }
     while (base + 108 != pEnd);
 
-    g4_std::string::Destroy(static_cast<int>(base + 72)); // G4_PTR32
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 72));
     g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(static_cast<int>(base + 40), *reinterpret_cast<void **>(base + 48)); // G4_PTR32
     g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(static_cast<int>(base + 16), *reinterpret_cast<void **>(base + 24)); // G4_PTR32
     g4_std::string::Destroy(&m_saveFile);

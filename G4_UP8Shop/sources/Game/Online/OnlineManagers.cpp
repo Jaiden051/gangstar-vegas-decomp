@@ -144,12 +144,12 @@ OnlineServiceManager::OnlineServiceManager()
     , m_flagF8(false)
 {
     sub_A77410(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_hestiaExpiryTimer)), // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_hestiaExpiryTimer),
         0,
         0,
         const_cast<char *>("HestiaConfigExpiry"));
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_language)), // G4_PTR32
+        &m_language,
         "en",
         2u);
     if (dword_20DDDC0 != 0)
@@ -298,15 +298,12 @@ ClanEventsManager::ClanEventsManager()
     , m_mapB0{0, 0, nullptr, &m_mapB0.m_headerColor, &m_mapB0.m_headerColor, 0}
     , m_flagsC8{false, false, false, false}
 {
-    uint8_t allocTag[2] = {};
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_subObj3C.m_str08)), // G4_PTR32
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag[0]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_subObj3C.m_str08),
+        reinterpret_cast<char *>(&unk_1B15112));
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_subObj3C.m_str0C)), // G4_PTR32
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag[1]))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_subObj3C.m_str0C),
+        reinterpret_cast<char *>(&unk_1B15112));
 }
 
 // Binary VA: 0x5785f0 (D1) / 0x5787b0 (D0)

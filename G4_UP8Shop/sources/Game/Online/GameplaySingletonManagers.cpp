@@ -109,7 +109,7 @@ AchievementManager::Achievements::~Achievements()
     while (node != head)
     {
         void **next = static_cast<void **>(*node);
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(node))); // G4_PTR32
+        opDelete(node);
         node = next;
     }
 }
@@ -424,7 +424,7 @@ MenuEventManager::MenuEventManager()
     , m_mutex{nullptr}
     , m_pendingEvents{nullptr, nullptr, nullptr}
 {
-    glf::Mutex::Construct(static_cast<int>(reinterpret_cast<uintptr_t>(&m_mutex)), 0); // G4_PTR32
+    glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(&m_mutex), 0);
 }
 
 // Binary VA: 0x77d630 (D1) / 0x77e440 (D0)
@@ -564,11 +564,11 @@ StockManager::~StockManager()
         static_cast<int>(reinterpret_cast<uintptr_t>(&m_hashToOidMap)), // G4_PTR32
         m_hashToOidMap.m_parent);
     if (m_vec40.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_vec40.m_start))); // G4_PTR32
+        opDelete(m_vec40.m_start);
     if (m_vec34.m_start != nullptr)
         opDelete(m_vec34.m_start);
     if (m_items.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_items.m_start))); // G4_PTR32
+        opDelete(m_items.m_start);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

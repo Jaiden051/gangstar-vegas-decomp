@@ -49,9 +49,9 @@ GameObjectInterface::GameObjectInterface(const char *className)
 void GameObjectInterface::ConstructBase(GameObjectInterface *self, const char *className)
 {
     XmlMap::ConstructBase(self, className);
-    uint32_t *words = reinterpret_cast<uint32_t *>(self);
-    words[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059548)); // G4_PTR32
-    words[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205958C)); // G4_PTR32
+    void **words = reinterpret_cast<void **>(self);
+    words[0] = &off_2059548;
+    words[3] = &off_205958C;
     self->m_strongHandles = { nullptr, nullptr, nullptr };
     self->m_weakHandles = { nullptr, nullptr, nullptr };
     self->m_ownerList = nullptr;

@@ -93,7 +93,7 @@ DialogManager::~DialogManager()
 {
     ClearDialogs();
     if (m_dialogs.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_dialogs.m_start))); // G4_PTR32
+        opDelete(m_dialogs.m_start);
 }
 
 // Binary VA: 0x785aa0
@@ -109,21 +109,21 @@ void DialogManager::ClearDialogs()
         uint32_t *dlg = *cur;
         if (dlg != nullptr)
         {
-            uintptr_t itemEnd = dlg[8];
-            uintptr_t itemCur = dlg[7];
+            uint8_t *itemEnd = *reinterpret_cast<uint8_t **>(dlg + 8);
+            uint8_t *itemCur = *reinterpret_cast<uint8_t **>(dlg + 7);
             if (itemEnd != itemCur)
             {
                 do
                 {
                     gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(itemCur + 4));
-                    g4_std::string::Destroy(reinterpret_cast<void *>(itemCur));
+                    g4_std::string::Destroy(itemCur);
                     itemCur += 16;
                 }
                 while (itemEnd != itemCur);
-                itemCur = dlg[7];
+                itemCur = *reinterpret_cast<uint8_t **>(dlg + 7);
             }
-            if (itemCur != 0)
-                sub_4EB870(static_cast<int>(itemCur)); // G4_PTR32
+            if (itemCur != nullptr)
+                opDelete(itemCur);
             gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(dlg + 4));
             g4_std::string::Destroy(dlg + 3);
             g4_std::string::Destroy(dlg + 2);

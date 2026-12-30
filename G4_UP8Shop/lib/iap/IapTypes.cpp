@@ -376,7 +376,7 @@ AndroidBilling::~AndroidBilling() {
     }
 
     // Embedded CreationSettings (+0x0c..+0x37) destruction in exact x86 reverse order
-    selfU32[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2096378)); // G4_PTR32
+    *reinterpret_cast<void **>(selfU32 + 3) = &off_2096378;
     g4_destroy_cow_string_slot(selfU32 + 13);
     g4_destroy_cow_string_slot(selfU32 + 11);
     g4_destroy_cow_string_slot(selfU32 + 9);

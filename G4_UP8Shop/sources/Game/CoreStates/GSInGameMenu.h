@@ -36,7 +36,7 @@ private:
     uint32_t m_savedTimeLo;             // +0x0c (kept as two 32-bit words for x86/ARM32 4-byte alignment)
     uint32_t m_savedTimeHi;             // +0x10
     bool m_goToMainMenu;                // +0x14
-    uint32_t m_openedMenuName;          // +0x18 (libstdc++ COW std::string data pointer slot)
+    void    *m_openedMenuName;          // +0x18 (libstdc++ COW std::string data pointer slot)
     int32_t *m_menuParamsBegin;         // +0x1c
     int32_t *m_menuParamsEnd;           // +0x20
     int32_t *m_menuParamsCap;           // +0x24

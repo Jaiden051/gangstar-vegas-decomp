@@ -134,11 +134,9 @@ Weapon::Weapon(const char *className)
     m_soundData.m_reloadSound.data = reinterpret_cast<char *>(&dword_213B814);
     m_soundData.m_npcReloadSound.data = reinterpret_cast<char *>(&dword_213B814);
     m_soundData.m_npcShootSound.data = reinterpret_cast<char *>(&dword_213B814);
-    int allocTmp[7];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_soundData.m_drySound)),
-        "sfx_weapon_dry",
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_soundData.m_drySound),
+        const_cast<char *>("sfx_weapon_dry"));
     m_soundData.m_npcTailSound.data = reinterpret_cast<char *>(&dword_213B814);
     m_soundData.m_continuousShoot = false;
 
@@ -295,7 +293,7 @@ G4Vec3f Weapon::getWeaponShootStart() const
 {
     G4Vec3f out;
     (*reinterpret_cast<void (**)(G4Vec3f *, void *)>(
-        *reinterpret_cast<uint32_t *>(m_shootBehavior) + 28u))(&out, m_shootBehavior); // G4_PTR32
+        *reinterpret_cast<uint8_t **>(m_shootBehavior) + 28u))(&out, m_shootBehavior);
     return out;
 }
 

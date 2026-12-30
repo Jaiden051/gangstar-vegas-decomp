@@ -200,7 +200,7 @@ void hkProcessContext::operator delete(void *p, size_t nbytes) { hkRouterFree(p,
 
 // Migrated from havok_missing_init_array.inl:20-34 (was namespace hkDebugDisplay { static void Construct... })
 void hkDebugDisplay::Construct(hkDebugDisplay::Self *self) {
-    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20A8708)); // G4_PTR32
+    *reinterpret_cast<void **>(self) = &off_20A8708;
     *(reinterpret_cast<uint32_t *>(self) + 1) = static_cast<uint32_t>(-65535);
     *(reinterpret_cast<uint32_t *>(self) + 2) = 0;
     *(reinterpret_cast<uint32_t *>(self) + 3) = 0;

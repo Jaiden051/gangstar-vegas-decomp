@@ -183,7 +183,7 @@ CharacterAnimSet::~CharacterAnimSet()
     for (int i = 4; i >= 0; --i)
     {
         if (m_vecs[i].m_start != nullptr)
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(m_vecs[i].m_start))); // G4_PTR32
+            opDeleteArray(m_vecs[i].m_start);
     }
     if (m_animPackage != nullptr)
         sub_5459C0(m_animPackage);

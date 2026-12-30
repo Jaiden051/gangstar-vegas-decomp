@@ -111,7 +111,7 @@ struct WorldPart : public XmlMap, public glitch::scene::ILodChangeCallback {
     void                *m_vcall2C;                                     // +0x2c (vcall +4 drop)
     void                *m_vcall30;                                     // +0x30 (vcall +4 drop)
     uint32_t            *m_vbaseRef34;                                  // +0x34 (vbase -16 + sub_5459C0)
-    uint32_t             m_colladaFactoryVptr;                          // +0x38 (&off_205ED28 / &off_20490A8)
+    void                *m_colladaFactoryVptr;                          // +0x38 (&off_205ED28 / &off_20490A8)
     G4VectorRaw          m_colladaFactoryVec;                           // +0x3c..+0x47 (sub_5EDFE0 + gll_operator_delete_arr)
     OnBatchEventCallback m_batchCallback0;                              // +0x48..+0x53 (type 0)
     OnBatchEventCallback m_batchCallback1;                              // +0x54..+0x5f (type 1)

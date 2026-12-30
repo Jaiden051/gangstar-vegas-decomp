@@ -206,7 +206,7 @@ DistrictManager::District::~District()
     int *mgr = sub_70D580();
     sub_A3F930(mgr, reinterpret_cast<uint32_t *>(this));
     if (m_props.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_props.m_start))); // G4_PTR32
+        opDelete(m_props.m_start);
 }
 
 // Binary VA: 0x77a5b0 (nop)
@@ -231,7 +231,7 @@ DistrictManager::Property::Property(int32_t id)
       m_cost(0),
       m_encrypted{ 0, 0 }
 {
-    sub_BDECE0(static_cast<int>(reinterpret_cast<uintptr_t>(m_encrypted)), 0); // G4_PTR32
+    sub_BDECE0(reinterpret_cast<uint32_t *>(m_encrypted), 0);
     const uintptr_t rowPtr = static_cast<uintptr_t>(dword_20D9710 + 44 * m_id); // G4_PTR32
     const int costIdx = *reinterpret_cast<int *>(rowPtr + 32);
     const int rewardIdx = *reinterpret_cast<int *>(rowPtr + 24);
@@ -239,7 +239,7 @@ DistrictManager::Property::Property(int32_t id)
         static_cast<uintptr_t>(dword_20D9630 + 16 * costIdx + 8)); // G4_PTR32
     const int32_t rewardVal = *reinterpret_cast<int32_t *>(
         static_cast<uintptr_t>(dword_20D9690 + 16 * rewardIdx + 8)); // G4_PTR32
-    sub_BDEE30(static_cast<int>(reinterpret_cast<uintptr_t>(m_encrypted)), rewardVal); // G4_PTR32
+    sub_BDEE30(reinterpret_cast<uint32_t *>(m_encrypted), rewardVal);
 }
 
 // Binary VA: 0x77a5c0 (D1) / 0x77a700 (D0)
@@ -311,7 +311,7 @@ StatCounters::StatCounters()
 StatCounters::~StatCounters()
 {
     if (m_counters.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_counters.m_start))); // G4_PTR32
+        opDelete(m_counters.m_start);
 }
 
 void VirtualTexture::VerifyLayout()
@@ -327,7 +327,7 @@ VirtualTexture::~VirtualTexture()
     m_fields04[0] = 0;
     sub_5ED480(&old1);
 
-    auto *mat = reinterpret_cast<glitch::video::CMaterial::Self *>(static_cast<uintptr_t>(m_fields04[1])); // G4_PTR32
+    auto *mat = *reinterpret_cast<glitch::video::CMaterial::Self **>(&m_fields04[1]);
     m_fields04[1] = 0;
     if (mat != nullptr)
     {
@@ -338,9 +338,9 @@ VirtualTexture::~VirtualTexture()
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat), -1) == 1)
         {
             glitch::video::CMaterial::Destroy(mat);
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+            opDeleteArray(mat);
         }
-        auto *mat2 = reinterpret_cast<glitch::video::CMaterial::Self *>(static_cast<uintptr_t>(m_fields04[1])); // G4_PTR32
+        auto *mat2 = *reinterpret_cast<glitch::video::CMaterial::Self **>(&m_fields04[1]);
         if (mat2 != nullptr)
         {
             isTwo = (*reinterpret_cast<uint32_t *>(mat2) == 2u);
@@ -350,7 +350,7 @@ VirtualTexture::~VirtualTexture()
             if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat2), -1) == 1)
             {
                 glitch::video::CMaterial::Destroy(mat2);
-                gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat2))); // G4_PTR32
+                opDeleteArray(mat2);
             }
         }
     }
@@ -385,7 +385,7 @@ LevelObjectGroupTracker::~LevelObjectGroupTracker()
     sub_5F76C0(&m_handle24, 0);
     sub_5F76C0(&m_handle20, 0);
     if (m_extraVec.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_extraVec.m_start))); // G4_PTR32
+        opDelete(m_extraVec.m_start);
 
     int *cur = static_cast<int *>(m_groups.m_start);
     int *end = static_cast<int *>(m_groups.m_finish);
@@ -393,27 +393,27 @@ LevelObjectGroupTracker::~LevelObjectGroupTracker()
     {
         do
         {
-            uintptr_t subEnd = static_cast<uintptr_t>(cur[1]);   // G4_PTR32
-            uintptr_t subCur = static_cast<uintptr_t>(cur[0]);   // G4_PTR32
+            uint32_t *subEnd = reinterpret_cast<uint32_t **>(cur)[1];
+            uint32_t *subCur = reinterpret_cast<uint32_t **>(cur)[0];
             if (subEnd != subCur)
             {
                 do
                 {
-                    sub_5F76C0(reinterpret_cast<uint32_t *>(subCur), 0);
-                    subCur += 4;
+                    sub_5F76C0(subCur, 0);
+                    ++subCur;
                 }
                 while (subEnd != subCur);
-                subCur = static_cast<uintptr_t>(cur[0]);
+                subCur = reinterpret_cast<uint32_t **>(cur)[0];
             }
-            if (subCur != 0)
-                sub_4EB870(static_cast<int>(subCur)); // G4_PTR32
+            if (subCur != nullptr)
+                opDelete(subCur);
             cur += 3;
         }
         while (end != cur);
         cur = static_cast<int *>(m_groups.m_start);
     }
     if (cur != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(cur))); // G4_PTR32
+        opDelete(cur);
 }
 
 // ============================================================================
@@ -612,13 +612,13 @@ TimeBasedListenerList::TimeBasedListenerList()
 // Binary VA: 0xa23af0 (D1) / 0xa399b0 (D0)
 TimeBasedListenerList::~TimeBasedListenerList()
 {
-    uint32_t *items = static_cast<uint32_t *>(m_items.m_start);
+    void **items = static_cast<void **>(m_items.m_start);
     const int count = static_cast<int>(
         (reinterpret_cast<intptr_t>(m_items.m_finish) - reinterpret_cast<intptr_t>(items)) >> 2);
     for (int i = 0; i != count; ++i)
     {
-        opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(items[i]))); // G4_PTR32
-        items = static_cast<uint32_t *>(m_items.m_start);
+        opDelete(items[i]);
+        items = static_cast<void **>(m_items.m_start);
     }
     m_items.m_finish = items;
     if (items != nullptr)

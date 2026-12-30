@@ -142,7 +142,7 @@ DeliverySideMission::~DeliverySideMission()
 {
     m_burgerCheckpoints.m_finish = m_burgerCheckpoints.m_start;
     if (m_burgerCheckpoints.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_burgerCheckpoints.m_start))); // G4_PTR32
+        opDelete(m_burgerCheckpoints.m_start);
 }
 
 void DeliverySideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outTimeMs, float &outMoney)
@@ -216,7 +216,7 @@ AmbulanceSideMission::AmbulanceSideMission()
 AmbulanceSideMission::~AmbulanceSideMission()
 {
     if (m_hospitalCheckpoints.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_hospitalCheckpoints.m_start))); // G4_PTR32
+        opDelete(m_hospitalCheckpoints.m_start);
 }
 
 void AmbulanceSideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outTimeMs, float &outMoney)

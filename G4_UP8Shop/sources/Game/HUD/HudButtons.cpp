@@ -115,7 +115,7 @@ void LevelUpButton::OnShow()
     m_needsShow = false;
 
     uint32_t qtyStr[7];
-    qtyStr[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
+    *reinterpret_cast<void **>(qtyStr) = &dword_213B814;
 
     int skillPoints = sub_5B8020(static_cast<int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())), 1); // G4_PTR32
     sub_5B82B0(
@@ -324,11 +324,9 @@ StepSlider::StepSlider(GraphicHUD *hud, const char *name, EvVButton::ButtonType:
     , m_stageOffsetY(0.0f)
     , m_stageScaleY(0.0f)
 {
-    int allocTmp[3];
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_boundsName)),
-        "bounds",
-        static_cast<int>(reinterpret_cast<uintptr_t>(allocTmp))); // G4_PTR32
+        reinterpret_cast<uint32_t *>(&m_boundsName),
+        const_cast<char *>("bounds"));
 }
 
 // Binary VA: 0x80e2a0 (D1) / 0x80e360 (D0)
@@ -390,37 +388,37 @@ ThrowButton::ThrowButton(GraphicHUD *hud, const char *name, EvVButton::ButtonTyp
     uint32_t *raw = reinterpret_cast<uint32_t *>(sub_4EBC30(0x2Cu, 1));
     *raw = 10u;
     for (int i = 0; i < 10; ++i)
-        raw[1 + i] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
+        reinterpret_cast<void **>(raw)[1 + i] = &dword_213B814;
     m_throwableNames = reinterpret_cast<G4CowStringRaw *>(raw + 1);
 
-    const char *grenadeName = reinterpret_cast<const char *>(static_cast<uintptr_t>(off_20BBC10[0])); // G4_PTR32
+    const char *grenadeName = *reinterpret_cast<const char * const *>(off_20BBC10);
     const size_t grenadeLen = std::strlen(grenadeName);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_throwableNames[0])),
+        &m_throwableNames[0],
         const_cast<char *>(grenadeName),
-        grenadeLen); // G4_PTR32
+        grenadeLen);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_throwableNames[1])),
+        &m_throwableNames[1],
         const_cast<char *>(grenadeName),
-        grenadeLen); // G4_PTR32
+        grenadeLen);
 
-    const char *molotovName = reinterpret_cast<const char *>(static_cast<uintptr_t>(off_20BBC0C[0])); // G4_PTR32
+    const char *molotovName = *reinterpret_cast<const char * const *>(off_20BBC0C);
     const size_t molotovLen = std::strlen(molotovName);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_throwableNames[2])),
+        &m_throwableNames[2],
         const_cast<char *>(molotovName),
-        molotovLen); // G4_PTR32
+        molotovLen);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_throwableNames[5])),
+        &m_throwableNames[5],
         const_cast<char *>(molotovName),
-        molotovLen); // G4_PTR32
+        molotovLen);
 
-    const char *dynamiteName = reinterpret_cast<const char *>(static_cast<uintptr_t>(off_20BBC00[0])); // G4_PTR32
+    const char *dynamiteName = *reinterpret_cast<const char * const *>(off_20BBC00);
     const size_t dynamiteLen = std::strlen(dynamiteName);
     g4_std_compat::string_assign(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_throwableNames[3])),
+        &m_throwableNames[3],
         const_cast<char *>(dynamiteName),
-        dynamiteLen); // G4_PTR32
+        dynamiteLen);
 }
 
 // Binary VA: 0x80e220 (D1) / 0x80e490 (D0)

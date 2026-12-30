@@ -14,7 +14,6 @@ void g4_Car_InitOwnFields(uint32_t *self);
 void g4_Car_DestroyOwnFields(uint32_t *self);
 void g4_Hovercraft_DestroyOwnFields(uint32_t *self);
 void g4_Boat_DestroyOwnFields(uint32_t *self);
-int  sub_4EBE40(int a1);
 
 extern "C" {
 extern uint32_t dword_20D6ED0;
@@ -82,8 +81,8 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
     if (v33 != nullptr)
         __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(v33), 1);
 
-    uint32_t *oldMat = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(matSlot));
-    matSlot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v33)); // G4_PTR32
+    uint32_t *oldMat = *reinterpret_cast<uint32_t **>(&matSlot);
+    *reinterpret_cast<uint32_t **>(&matSlot) = v33;
     if (oldMat != nullptr)
     {
         bool was2 = (*oldMat == 2u);
@@ -94,7 +93,7 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(oldMat), -1) == 1)
         {
             g4r_e4c230(oldMat);
-            sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(oldMat))); // G4_PTR32
+            opDeleteArray(oldMat);
         }
     }
 
@@ -108,7 +107,7 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v33), -1) == 1)
         {
             g4r_e4c230(v33);
-            sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(v33))); // G4_PTR32
+            opDeleteArray(v33);
         }
     }
 
@@ -120,12 +119,12 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
     if (v40 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v40), -1) == 1)
         glitch::core::detail::SSharedStringHeapEntry::SData::release(reinterpret_cast<const char **>(v40));
 
-    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(matSlot) + 8u) = static_cast<uint8_t>(techId);
+    reinterpret_cast<uint8_t *>(*reinterpret_cast<uint32_t **>(&matSlot))[8] = static_cast<uint8_t>(techId);
 
     if (v34 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v34), -1) == 1)
     {
         g4r_e4b900(reinterpret_cast<char ****>(v34));
-        sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(v34))); // G4_PTR32
+        opDeleteArray(v34);
     }
 
     g4r_dac060(dbBuf);

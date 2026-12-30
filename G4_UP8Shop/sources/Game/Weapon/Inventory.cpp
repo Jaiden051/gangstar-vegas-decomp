@@ -200,7 +200,7 @@ bool Inventory::Equip(int32_t oid, bool select)
     if (slot < 0)
         return false;
 
-    uint32_t *weapons = static_cast<uint32_t *>(m_weapons.m_start);
+    uint8_t **weapons = static_cast<uint8_t **>(m_weapons.m_start);
     int32_t count = static_cast<int32_t>(
         (static_cast<uint8_t *>(m_weapons.m_finish) -
          static_cast<uint8_t *>(m_weapons.m_start)) >> 2);
@@ -210,8 +210,8 @@ bool Inventory::Equip(int32_t oid, bool select)
     bool found = false;
     for (uint32_t i = 0; i < static_cast<uint32_t>(count); ++i)
     {
-        uint32_t w = weapons[i];
-        if (w != 0 && oid == *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(w + 492))) // G4_PTR32
+        uint8_t *w = weapons[i];
+        if (w != nullptr && oid == *reinterpret_cast<int32_t *>(w + 492))
         {
             found = true;
             break;
@@ -252,12 +252,12 @@ Weapon *Inventory::GetCurrentWeapon()
 {
     if (m_currentWeaponIdx < 0)
         return nullptr;
-    uint32_t *weapons = static_cast<uint32_t *>(m_weapons.m_start);
+    Weapon **weapons = static_cast<Weapon **>(m_weapons.m_start);
     uint32_t count = static_cast<uint32_t>(
         (static_cast<uint8_t *>(m_weapons.m_finish) -
          static_cast<uint8_t *>(m_weapons.m_start)) >> 2);
     if (static_cast<uint32_t>(m_currentWeaponIdx) < count)
-        return reinterpret_cast<Weapon *>(static_cast<uintptr_t>(weapons[m_currentWeaponIdx])); // G4_PTR32
+        return weapons[m_currentWeaponIdx];
     return nullptr;
 }
 
@@ -287,11 +287,11 @@ void Inventory::SetGrenadeByOid(int32_t grenadeType, int32_t count)
         while (grenadeType <= static_cast<int32_t>(node[4]))
         {
             lb = node;
-            node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node[2])); // G4_PTR32
+            node = *reinterpret_cast<uint32_t **>(node + 2);
             if (node == nullptr)
                 goto done_search;
         }
-        node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node[3])); // G4_PTR32
+        node = *reinterpret_cast<uint32_t **>(node + 3);
     }
     while (node != nullptr);
 
@@ -300,9 +300,9 @@ done_search:
         return;
 
     int key = grenadeType;
-    int entry = static_cast<int>(reinterpret_cast<uintptr_t>(
+    uint32_t *entry = reinterpret_cast<uint32_t *>(
         g4_std::map_int_GrenadeDefinition_e33f47::opIndex(
-            reinterpret_cast<std::map<int, GrenadeDefinition> *>(&m_grenades), &key))); // G4_PTR32
+            reinterpret_cast<std::map<int, GrenadeDefinition> *>(&m_grenades), &key));
     sub_BDEE30(entry, count);
 
     if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
@@ -362,7 +362,7 @@ bool UnlimitedInventory::Equip(int32_t oid, bool select)
     if (slot < 0)
         return false;
 
-    uint32_t *weapons = static_cast<uint32_t *>(m_weapons.m_start);
+    uint8_t **weapons = static_cast<uint8_t **>(m_weapons.m_start);
     int32_t count = static_cast<int32_t>(
         (static_cast<uint8_t *>(m_weapons.m_finish) -
          static_cast<uint8_t *>(m_weapons.m_start)) >> 2);
@@ -372,8 +372,8 @@ bool UnlimitedInventory::Equip(int32_t oid, bool select)
     bool found = false;
     for (uint32_t i = 0; i < static_cast<uint32_t>(count); ++i)
     {
-        uint32_t w = weapons[i];
-        if (w != 0 && oid == *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(w + 492))) // G4_PTR32
+        uint8_t *w = weapons[i];
+        if (w != nullptr && oid == *reinterpret_cast<int32_t *>(w + 492))
         {
             found = true;
             break;
@@ -433,7 +433,7 @@ bool VehicleInventory::Equip(int32_t oid, bool select)
     if (slot < 0)
         return false;
 
-    uint32_t *weapons = static_cast<uint32_t *>(m_weapons.m_start);
+    uint8_t **weapons = static_cast<uint8_t **>(m_weapons.m_start);
     int32_t count = static_cast<int32_t>(
         (static_cast<uint8_t *>(m_weapons.m_finish) -
          static_cast<uint8_t *>(m_weapons.m_start)) >> 2);
@@ -443,8 +443,8 @@ bool VehicleInventory::Equip(int32_t oid, bool select)
     bool found = false;
     for (uint32_t i = 0; i < static_cast<uint32_t>(count); ++i)
     {
-        uint32_t w = weapons[i];
-        if (w != 0 && oid == *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(w + 492))) // G4_PTR32
+        uint8_t *w = weapons[i];
+        if (w != nullptr && oid == *reinterpret_cast<int32_t *>(w + 492))
         {
             found = true;
             break;

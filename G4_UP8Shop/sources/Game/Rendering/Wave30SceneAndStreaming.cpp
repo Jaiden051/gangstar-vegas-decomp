@@ -90,16 +90,16 @@ inline int g4_ptr32(const void *p) {
     return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
 }
 
-inline void g4_drop_vbase_ref(uint32_t rawPtr, uint32_t vbaseMinus) {
-    if (rawPtr == 0u) return;
-    uint32_t *obj = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rawPtr)); // G4_PTR32
-    int32_t off = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(obj[0]) - vbaseMinus);
-    sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(obj) + off));
+inline void g4_drop_vbase_ref(void *rawPtr, uint32_t vbaseMinus) {
+    if (rawPtr == nullptr) return;
+    const uint8_t *vtbl = *reinterpret_cast<const uint8_t * const *>(rawPtr);
+    int32_t off = *reinterpret_cast<const int32_t *>(vtbl - vbaseMinus);
+    sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uint8_t *>(rawPtr) + off));
 }
 
-inline void g4_drop_material_ptr(uint32_t rawPtr) {
-    if (rawPtr == 0u) return;
-    volatile int32_t *mat = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(rawPtr)); // G4_PTR32
+inline void g4_drop_material_ptr(void *rawPtr) {
+    if (rawPtr == nullptr) return;
+    volatile int32_t *mat = static_cast<volatile int32_t *>(rawPtr);
     bool wasTwo = (*mat == 2);
     __sync_synchronize();
     if (wasTwo) {
@@ -107,26 +107,26 @@ inline void g4_drop_material_ptr(uint32_t rawPtr) {
     }
     if (__sync_fetch_and_add(mat, -1) == 1) {
         g4r_e4c230(reinterpret_cast<uint32_t *>(const_cast<int32_t *>(mat)));
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+        opDeleteArray(const_cast<int32_t *>(mat));
     }
 }
 
-inline void g4_drop_vertex_streams_ptr(uint32_t rawPtr) {
-    if (rawPtr == 0u) return;
-    volatile int32_t *vs = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(rawPtr)); // G4_PTR32
+inline void g4_drop_vertex_streams_ptr(void *rawPtr) {
+    if (rawPtr == nullptr) return;
+    volatile int32_t *vs = static_cast<volatile int32_t *>(rawPtr);
     if (__sync_fetch_and_add(vs, -1) == 1) {
         g4_w30_CVertexStreams_Destroy(const_cast<int32_t *>(vs));
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(vs))); // G4_PTR32
+        opDeleteArray(const_cast<int32_t *>(vs));
     }
 }
 
-inline void g4_drop_sp_counted_base(uint32_t rawPtr) {
-    if (rawPtr == 0u) return;
-    uint32_t *sp = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rawPtr)); // G4_PTR32
+inline void g4_drop_sp_counted_base(void *rawPtr) {
+    if (rawPtr == nullptr) return;
+    uint32_t *sp = static_cast<uint32_t *>(rawPtr);
     if (sp[1]-- == 1u) {
-        (*(void (**)(int))(*reinterpret_cast<uint32_t *>(sp) + 8u))(g4_ptr32(sp));
+        (*(void (**)(void *))(*reinterpret_cast<uint8_t **>(sp) + 8u))(sp);
         if (sp[2]-- == 1u) {
-            (*(void (**)(int))(*reinterpret_cast<uint32_t *>(sp) + 12u))(g4_ptr32(sp));
+            (*(void (**)(void *))(*reinterpret_cast<uint8_t **>(sp) + 12u))(sp);
         }
     }
 }
@@ -607,7 +607,7 @@ int32_t CGameStreamingFactoryBase::v_slot17(int32_t a2) { return sub_8ADFC0(g4_p
 
 // 13. CGameStreamingFactory (0x2062328; SPLIT dtor drops m_ptr18 ONLY; chains base!)
 CGameStreamingFactory::~CGameStreamingFactory() {
-    g4_drop_vbase_ref(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_ptr18)), 16u); // G4_PTR32
+    g4_drop_vbase_ref(m_ptr18, 16u);
 }
 G4StreamingSret8 CGameStreamingFactory::v_createSlot16() {
     G4StreamingSret8 out; sub_8B7770(g4_ptr32(&out), g4_ptr32(this)); return out;
@@ -686,10 +686,10 @@ G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::v_implSlot44(int32_t a2) {
 
 // 15. CCustomGridStreamingManager (0x2062448; SPLIT dtor omits CBaseGridStreamingManager!)
 CCustomGridStreamingManager::~CCustomGridStreamingManager() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[58] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[58]))); // G4_PTR32 (+232)
-    if (w[56] != 0u) opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[56])));           // G4_PTR32 (+224)
-    if (w[52] != 0u) opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[52])));                // G4_PTR32 (+208)
+    void **slots = reinterpret_cast<void **>(this);
+    if (slots[58] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[58]));
+    if (slots[56] != nullptr) opDeleteArray(slots[56]);
+    if (slots[52] != nullptr) opDelete(slots[52]);
 }
 void CCustomGridStreamingManager::slot02_pure() {}
 void CCustomGridStreamingManager::slot03_pure() {
@@ -797,36 +797,37 @@ namespace {
 // CStreamingBatchMeshSceneNodeB (0x8b2d00): identical +260..+383 derived layout;
 // fixes Boost unordered_map bucket-sentinel loop at w[71] and omits ISceneNode::Destroy!
 inline void g4_batch_node_396_derived_dtor(uint32_t *w) {
-    uint32_t v1 = w[94];
-    w[94] = 0u;
-    if (v1 != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(v1))); // G4_PTR32
-    uint32_t v2 = w[93];
-    w[93] = 0u;
-    if (v2 != 0u) g4_w30_eeff50(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(v2))); // G4_PTR32
-    if (w[86] != 0u) gll_operator_delete_arr(static_cast<int>(w[86]));
-    if (w[82] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[82]))); // G4_PTR32
-    if (w[75] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[75]))); // G4_PTR32
-    if (w[74] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[74]))); // G4_PTR32
-    g4_drop_vbase_ref(w[72], 12u);
-    uint32_t *buckets = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[71])); // G4_PTR32
+    void **slots = reinterpret_cast<void **>(w);
+    void *v1 = slots[94];
+    slots[94] = nullptr;
+    if (v1 != nullptr) sub_5459C0(static_cast<volatile int32_t *>(v1));
+    void *v2 = slots[93];
+    slots[93] = nullptr;
+    if (v2 != nullptr) g4_w30_eeff50(static_cast<uint32_t *>(v2));
+    if (slots[86] != nullptr) opDeleteArray(slots[86]);
+    if (slots[82] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[82]));
+    if (slots[75] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[75]));
+    if (slots[74] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[74]));
+    g4_drop_vbase_ref(slots[72], 12u);
+    void **buckets = static_cast<void **>(slots[71]);
     if (buckets != nullptr) {
         if (w[68] != 0u) {
-            uint32_t *sentinel = &buckets[w[67]];
-            while (uint32_t cur = *sentinel) {
-                uint8_t *node = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(cur - 40u)); // G4_PTR32
-                *sentinel = *reinterpret_cast<uint32_t *>(node + 40u);
-                uint32_t inner = *reinterpret_cast<uint32_t *>(node + 28u);
-                if (inner != 0u) gll_operator_delete_arr(static_cast<int>(inner));
-                gll_operator_delete_arr(g4_ptr32(node));
+            void **sentinel = &buckets[w[67]];
+            while (void *cur = *sentinel) {
+                uint8_t *node = static_cast<uint8_t *>(cur) - 40u;
+                *sentinel = *reinterpret_cast<void **>(node + 40u);
+                void *inner = *reinterpret_cast<void **>(node + 28u);
+                if (inner != nullptr) opDeleteArray(inner);
+                opDeleteArray(node);
                 --w[68];
             }
-            buckets = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[71])); // G4_PTR32
+            buckets = static_cast<void **>(slots[71]);
         }
-        gll_operator_delete_arr(g4_ptr32(buckets));
-        w[71] = 0u;
+        opDeleteArray(buckets);
+        slots[71] = nullptr;
         w[70] = 0u;
     }
-    if (w[65] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[65]))); // G4_PTR32
+    if (slots[65] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[65]));
 }
 
 } // namespace
@@ -874,8 +875,8 @@ void CHiResBatchMeshSceneNode::v_batchSlot73() {}
 
 // 20. CGameBillboardSceneNodeBase (0x205f910; SPLIT VTT dtor drops w[115] ONLY!)
 CGameBillboardSceneNodeBase::~CGameBillboardSceneNodeBase() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[115] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[115]))); // G4_PTR32 (+460)
+    void **slots = reinterpret_cast<void **>(this);
+    if (slots[115] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[115]));
 }
 void CGameBillboardSceneNodeBase::renderInternal(void *ctx) {
     sub_868F20(g4_ptr32(this), reinterpret_cast<volatile int32_t *>(ctx));
@@ -883,7 +884,7 @@ void CGameBillboardSceneNodeBase::renderInternal(void *ctx) {
 
 // 21. CGameBillboardSceneNodeSubA (0x205d4d0; SPLIT VTT dtor drops CMaterial w[121] ONLY!)
 CGameBillboardSceneNodeSubA::~CGameBillboardSceneNodeSubA() {
-    g4_drop_material_ptr(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_extraMaterial))); // G4_PTR32 (+484)
+    g4_drop_material_ptr(m_extraMaterial);
 }
 void CGameBillboardSceneNodeSubA::onRegisterSceneNodeInternal(const void *ctx) {
     sub_84C670(g4_ptr32(this), g4_ptr32(ctx));
@@ -895,28 +896,29 @@ CGameBillboardSceneNodeSubB::~CGameBillboardSceneNodeSubB() = default;
 // 23. CGameSceneManagerMain (0x205f030; SPLIT VTT dtor omits CSceneManager::Destroy!)
 CGameSceneManagerMain::~CGameSceneManagerMain() {
     uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[135] != 0u) {
-        volatile int32_t *v1 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[135])); // G4_PTR32
+    void **slots = reinterpret_cast<void **>(this);
+    if (slots[135] != nullptr) {
+        volatile int32_t *v1 = static_cast<volatile int32_t *>(slots[135]);
         if (__sync_fetch_and_add(v1, -1) == 1) {
             g4r_e4b900(reinterpret_cast<char ****>(const_cast<int32_t *>(v1)));
-            gll_operator_delete_arr(g4_ptr32(const_cast<int32_t *>(v1)));
+            opDeleteArray(const_cast<int32_t *>(v1));
         }
     }
     g4_w30_sub_5ED4F0(w + 134);
-    g4_drop_vbase_ref(w[132], 16u);
-    g4_drop_vbase_ref(w[131], 16u);
-    g4_drop_vbase_ref(w[130], 16u);
-    g4_drop_sp_counted_base(w[129]);
-    g4_drop_sp_counted_base(w[127]);
-    g4_drop_sp_counted_base(w[125]);
-    g4_drop_sp_counted_base(w[123]);
-    g4_drop_sp_counted_base(w[121]);
+    g4_drop_vbase_ref(slots[132], 16u);
+    g4_drop_vbase_ref(slots[131], 16u);
+    g4_drop_vbase_ref(slots[130], 16u);
+    g4_drop_sp_counted_base(slots[129]);
+    g4_drop_sp_counted_base(slots[127]);
+    g4_drop_sp_counted_base(slots[125]);
+    g4_drop_sp_counted_base(slots[123]);
+    g4_drop_sp_counted_base(slots[121]);
     for (int i = 117; i >= 90; i -= 3) {
-        if (w[i] != 0u) gll_operator_delete_arr(static_cast<int>(w[i]));
+        if (slots[i] != nullptr) opDeleteArray(slots[i]);
     }
-    g4_drop_vbase_ref(w[89], 16u);
+    g4_drop_vbase_ref(slots[89], 16u);
     g4r_5edfe0(reinterpret_cast<uint32_t **>(w + 88));
-    g4_drop_vbase_ref(w[87], 16u);
+    g4_drop_vbase_ref(slots[87], 16u);
 }
 uint32_t CGameSceneManagerMain::registerNode(void *node, const void *geometry, const void *material,
                                              void *meshBuffer, int32_t pass, const void *pos, int32_t param) {
@@ -932,9 +934,9 @@ void CGameSceneManagerMain::drawAll(const void *rootNode, bool, bool, int32_t) {
 
 // 24. CGameSceneManagerMini (0x205f290; SPLIT VTT dtor drops w[85] & w[84]; omits CSceneManager::Destroy!)
 CGameSceneManagerMini::~CGameSceneManagerMini() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    g4_drop_vbase_ref(w[85], 16u);
-    g4_drop_sp_counted_base(w[84]);
+    void **slots = reinterpret_cast<void **>(this);
+    g4_drop_vbase_ref(slots[85], 16u);
+    g4_drop_sp_counted_base(slots[84]);
 }
 void CGameSceneManagerMini::drawAll(const void *rootNode, bool, bool, int32_t) {
     g4r_8aa060(this, rootNode);
@@ -951,50 +953,51 @@ void *CGameNamedEmptySceneNode::getUID() {
 // 26. CSkySceneNode (0x2061810; SPLIT VTT dtor omits ISceneNode::Destroy!)
 CSkySceneNode::~CSkySceneNode() {
     uint32_t *w = reinterpret_cast<uint32_t *>(this);
+    void **slots = reinterpret_cast<void **>(this);
     g4_w30_ISceneNode_removeChild_ii(g4_ptr32(w), g4_ptr32(w + 98));
     uint32_t *v19 = nullptr;
     sub_866F00(reinterpret_cast<uint32_t *>(&v19), nullptr);
-    uint32_t *old98 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[98])); // G4_PTR32
-    w[98] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v19));               // G4_PTR32
+    uint32_t *old98 = static_cast<uint32_t *>(slots[98]);
+    slots[98] = v19;
     v19 = old98;
     g4r_5edfe0(&v19);
     for (int i = 67; i <= 74; ++i) {
-        int *p = reinterpret_cast<int *>(static_cast<uintptr_t>(w[i])); // G4_PTR32
+        void **p = static_cast<void **>(slots[i]);
         if (p != nullptr) {
-            if (*p != 0) sub_4EB870(*p);
+            if (*p != nullptr) opDelete(*p);
             opDelete(p);
         }
-        w[i] = 0u;
+        slots[i] = nullptr;
     }
     for (int i = 65; i <= 66; ++i) {
-        uint32_t obj = w[i];
-        if (obj != 0u) {
-            uint32_t inner = obj + 4u;
-            (*(void (**)(int))(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(inner)) + 132u))(static_cast<int>(inner));
-            uint32_t cur = w[i];
-            w[i] = 0u;
+        uint8_t *obj = static_cast<uint8_t *>(slots[i]);
+        if (obj != nullptr) {
+            uint8_t *inner = obj + 4u;
+            (*(void (**)(void *))(*reinterpret_cast<uint8_t **>(inner) + 132u))(inner);
+            void *cur = slots[i];
+            slots[i] = nullptr;
             g4_drop_vbase_ref(cur, 16u);
         }
     }
-    w[92] = w[91];
-    w[106] = w[105];
+    slots[92] = slots[91];
+    slots[106] = slots[105];
     uint32_t v20 = w[84];
     w[84] = 0u;
     g4_w30_sub_5ED4F0(&v20);
     uint32_t v21 = w[85];
     w[85] = 0u;
     g4_w30_sub_5ED4F0(&v21);
-    if (w[105] != 0u) opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[105]))); // G4_PTR32
+    if (slots[105] != nullptr) opDelete(slots[105]);
     g4_w30_g4std_string_Destroy(w + 103);
     g4r_5edfe0(reinterpret_cast<uint32_t **>(w + 98));
-    if (w[94] != 0u) opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[94]))); // G4_PTR32
-    if (w[91] != 0u) opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[91]))); // G4_PTR32
-    if (w[88] != 0u) opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[88]))); // G4_PTR32
+    if (slots[94] != nullptr) opDelete(slots[94]);
+    if (slots[91] != nullptr) opDelete(slots[91]);
+    if (slots[88] != nullptr) opDelete(slots[88]);
     g4_w30_sub_5ED4F0(w + 85);
     g4_w30_sub_5ED4F0(w + 84);
-    if (w[75] != 0u) sub_4EB870(static_cast<int>(w[75]));
-    g4_drop_vbase_ref(w[66], 16u);
-    g4_drop_vbase_ref(w[65], 16u);
+    if (slots[75] != nullptr) opDelete(slots[75]);
+    g4_drop_vbase_ref(slots[66], 16u);
+    g4_drop_vbase_ref(slots[65], 16u);
 }
 const glitch::core::aabbox3d<float> &CSkySceneNode::getBoundingBox() const {
     return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_85BC90(g4_ptr32(this))));
@@ -1020,12 +1023,12 @@ CGameSynchronizedBlenderAnimator::~CGameSynchronizedBlenderAnimator() = default;
 
 // 28. CStreamingGridSceneNode (0x2062650; SPLIT VTT dtor omits ISceneNode::Destroy!)
 CStreamingGridSceneNode::~CStreamingGridSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[83] != 0u) opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[83]))); // G4_PTR32
-    if (w[75] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[75]))); // G4_PTR32
-    if (w[74] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[74]))); // G4_PTR32
-    if (w[68] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[68]))); // G4_PTR32
-    g4_drop_vertex_streams_ptr(w[67]);
+    void **slots = reinterpret_cast<void **>(this);
+    if (slots[83] != nullptr) opDeleteArray(slots[83]);
+    if (slots[75] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[75]));
+    if (slots[74] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[74]));
+    if (slots[68] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[68]));
+    g4_drop_vertex_streams_ptr(slots[67]);
 }
 void CStreamingGridSceneNode::renderInternal(void *) { g4r_8ba900(g4_ptr32(this)); }
 void CStreamingGridSceneNode::onRegisterSceneNodeInternal(const void *ctx) {
@@ -1044,29 +1047,29 @@ G4GlitchIntrusivePtrSret CStreamingGridSceneNode::clone() const {
 
 // 29. CStreamingBatchMeshSceneNodeA (0x20629d0; SPLIT VTT dtor omits ISceneNode::Destroy!)
 CStreamingBatchMeshSceneNodeA::~CStreamingBatchMeshSceneNodeA() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t v1 = w[91];
-    w[91] = 0u;
-    if (v1 != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(v1))); // G4_PTR32
-    uint32_t v2 = w[90];
-    w[90] = 0u;
-    if (v2 != 0u) g4_w30_eeff50(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(v2))); // G4_PTR32
-    if (w[83] != 0u) gll_operator_delete_arr(static_cast<int>(w[83]));
-    if (w[79] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[79]))); // G4_PTR32
-    if (w[72] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[72]))); // G4_PTR32
-    if (w[71] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[71]))); // G4_PTR32
-    g4_drop_vbase_ref(w[69], 12u);
-    if (w[68] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[68]))); // G4_PTR32
-    uint32_t endAddr = w[66];
-    uint32_t curAddr = w[65];
+    void **slots = reinterpret_cast<void **>(this);
+    void *v1 = slots[91];
+    slots[91] = nullptr;
+    if (v1 != nullptr) sub_5459C0(static_cast<volatile int32_t *>(v1));
+    void *v2 = slots[90];
+    slots[90] = nullptr;
+    if (v2 != nullptr) g4_w30_eeff50(static_cast<uint32_t *>(v2));
+    if (slots[83] != nullptr) opDeleteArray(slots[83]);
+    if (slots[79] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[79]));
+    if (slots[72] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[72]));
+    if (slots[71] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[71]));
+    g4_drop_vbase_ref(slots[69], 12u);
+    if (slots[68] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[68]));
+    uint8_t *endAddr = static_cast<uint8_t *>(slots[66]);
+    uint8_t *curAddr = static_cast<uint8_t *>(slots[65]);
     if (endAddr != curAddr) {
-        for (uint32_t p = curAddr; p != endAddr; p += 36u) {
-            uint32_t inner = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(p + 24u)); // G4_PTR32
-            if (inner != 0u) gll_operator_delete_arr(static_cast<int>(inner));
+        for (uint8_t *p = curAddr; p != endAddr; p += 36u) {
+            void *inner = *reinterpret_cast<void **>(p + 24u);
+            if (inner != nullptr) opDeleteArray(inner);
         }
-        curAddr = w[65];
+        curAddr = static_cast<uint8_t *>(slots[65]);
     }
-    if (curAddr != 0u) gll_operator_delete_arr(static_cast<int>(curAddr));
+    if (curAddr != nullptr) opDeleteArray(curAddr);
 }
 void CStreamingBatchMeshSceneNodeA::renderInternal(void *ctx) { sub_8CA440(g4_ptr32(this), g4_ptr32(ctx)); }
 void CStreamingBatchMeshSceneNodeA::onRegisterSceneNodeInternal(const void *ctx) { sub_8B6E40(g4_ptr32(this), g4_ptr32(ctx)); }
@@ -1147,11 +1150,11 @@ void CStreamingBatchMeshSceneNodeB::v_batchSlot73() {}
 
 // 31. CGameCustomSceneNodeTU17 (0x2067410; SPLIT VTT dtor omits ISceneNode::Destroy!)
 CGameCustomSceneNodeTU17::~CGameCustomSceneNodeTU17() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[71] != 0u) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[71]))); // G4_PTR32
-    g4_drop_vertex_streams_ptr(w[70]);
-    g4_drop_material_ptr(w[69]);
-    if (w[65] != 0u) opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[65]))); // G4_PTR32
+    void **slots = reinterpret_cast<void **>(this);
+    if (slots[71] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[71]));
+    g4_drop_vertex_streams_ptr(slots[70]);
+    g4_drop_material_ptr(slots[69]);
+    if (slots[65] != nullptr) opDelete(slots[65]);
 }
 void CGameCustomSceneNodeTU17::onAnimate(float) { sub_9AF7A0(reinterpret_cast<uint32_t *>(this)); }
 const glitch::core::aabbox3d<float> &CGameCustomSceneNodeTU17::getBoundingBox() const {

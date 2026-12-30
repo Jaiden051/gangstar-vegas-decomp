@@ -58,11 +58,10 @@ AnalogStick::AnalogStick(GraphicHUD *hud, const char *name, const char *hitAreaN
     , m_touchDelta{ 0, 0 }
     , m_prevDelta{ 0, 0 }
 {
-    uint8_t allocScratch[4] = {};
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_hitAreaName)), const_cast<char *>(hitAreaName), static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[0]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_stickName)), "Stick_mc", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[1]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_highlightName)), "Stick_mc.hl", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[2]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_stickKnobName)), "Stick_mc.stick", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[3]))); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_hitAreaName), const_cast<char *>(hitAreaName));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_stickName), const_cast<char *>("Stick_mc"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_highlightName), const_cast<char *>("Stick_mc.hl"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_stickKnobName), const_cast<char *>("Stick_mc.stick"));
 
     sub_801C50(static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)),
                static_cast<int>(reinterpret_cast<uintptr_t>(m_name)), 0, 0); // G4_PTR32
@@ -170,12 +169,12 @@ void AnalogStick::update(int /*dt*/)
     }
 
     uint32_t ev[4];
-    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C570)); // G4_PTR32
+    *reinterpret_cast<void **>(ev) = &off_205C570;
     ev[1] = 7u;
     ev[2] = COERCE_UNSIGNED_INT(angle);
     ev[3] = COERCE_UNSIGNED_INT(m_intensity);
     sub_A736A0(getEventManagerForStick(), ev);
-    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B178)); // G4_PTR32
+    *reinterpret_cast<void **>(ev) = &off_204B178;
 
     if (m_graphicHud != nullptr)
     {
@@ -230,12 +229,12 @@ void AnalogStick::OnProcessTouchRelease(int /*touchId*/)
     if ((m_flags & FLAG_VISIBLE) != 0)
     {
         uint32_t ev[4];
-        ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C558)); // G4_PTR32
+        *reinterpret_cast<void **>(ev) = &off_205C558;
         ev[1] = 8u;
         ev[2] = COERCE_UNSIGNED_INT(m_angle);
         ev[3] = COERCE_UNSIGNED_INT(m_intensity);
         sub_A736A0(getEventManagerForStick(), ev);
-        ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B178)); // G4_PTR32
+        *reinterpret_cast<void **>(ev) = &off_204B178;
 
         if (m_graphicHud != nullptr)
         {

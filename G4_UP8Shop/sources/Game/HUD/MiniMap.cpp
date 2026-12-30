@@ -65,12 +65,11 @@ MiniMap::MiniMap(GraphicHUD *hud, const char *name, const char *imgContainer)
 {
     sub_5F76C0(&m_mapTargetHandle, 0);
 
-    uint8_t allocScratch[5] = {};
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_angleMcName)), "Angle_mc", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[0]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_positionMcName)), "Angle_mc.Position_mc", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[1]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_imageContainerName)), const_cast<char *>(imgContainer), static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[2]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_northMcName)), "North_mc", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[3]))); // G4_PTR32
-    g4_std::string::construct_from_cstr(static_cast<int>(reinterpret_cast<uintptr_t>(&m_playerMcName)), "player_mc", static_cast<int>(reinterpret_cast<uintptr_t>(&allocScratch[4]))); // G4_PTR32
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_angleMcName), const_cast<char *>("Angle_mc"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_positionMcName), const_cast<char *>("Angle_mc.Position_mc"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_imageContainerName), const_cast<char *>(imgContainer));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_northMcName), const_cast<char *>("North_mc"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_playerMcName), const_cast<char *>("player_mc"));
 
     uint32_t igHud = getIGraphicHud();
     auto *swfMinimap = reinterpret_cast<gameswf::Self *>(static_cast<uintptr_t>(sub_4EBBF0(0x94u, 1)));

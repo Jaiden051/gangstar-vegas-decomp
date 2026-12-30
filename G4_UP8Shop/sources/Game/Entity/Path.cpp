@@ -50,13 +50,13 @@ Path::~Path()
     m_waypointLengths.m_finish = lengthsStart;
     if (lengthsStart != nullptr)
     {
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(lengthsStart))); // G4_PTR32
+        opDelete(lengthsStart);
         waypointsStart = m_waypoints.m_start;
     }
     if (waypointsStart != nullptr)
         opDelete(waypointsStart);
     if (m_rawWaypoints.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_rawWaypoints.m_start))); // G4_PTR32
+        opDelete(m_rawWaypoints.m_start);
 }
 
 // [4] Binary VA: 0x95e970

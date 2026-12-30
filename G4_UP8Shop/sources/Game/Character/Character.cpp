@@ -98,7 +98,7 @@ CharacterAnimator::~CharacterAnimator()
     }
     m_ownerHandleA.ptr = nullptr;
     if (m_vec04.m_start != nullptr)
-        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_vec04.m_start))); // G4_PTR32
+        opDelete(m_vec04.m_start);
 }
 
 // ============================================================================
