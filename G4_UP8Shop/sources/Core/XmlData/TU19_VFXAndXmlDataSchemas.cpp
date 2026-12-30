@@ -8234,7 +8234,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 void g4_ProfileManager_InitOwnFields(ProfileManager *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
 
   *(uint32_t *)(a1 + 8) = 0;
   *(uint32_t *)(a1 + 12) = 0;
@@ -25145,14 +25145,14 @@ uint32_t * sub_ACCBA0(int a1)
 // ----------------------------------------------------------------------------
 void g4_MenuDebug_InitOwnFields(MenuDebug *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
-  int v1;
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
+  uint8_t *v1;
   uint32_t *v2;
   char *v3;
   uint32_t *v4;
   bool v5;
   char *v6;
-  int v7;
+  uint8_t *v7;
   uint16_t *v8;
   unsigned int v9;
   uint16_t *v10;
@@ -25160,9 +25160,9 @@ void g4_MenuDebug_InitOwnFields(MenuDebug *self)
   typedef uint32_t *_g4_t_v13;
   typedef uint32_t *_g4_t_v14;
   typedef uint32_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
+  typedef uint8_t *_g4_t_v16;
+  typedef uint8_t *_g4_t_v17;
+  typedef uint8_t *_g4_t_v18;
   typedef int _g4_t_v19;
   typedef uint8_t _g4_t_v20[7];
   typedef uint8_t _g4_t_v21[4];
@@ -25345,12 +25345,12 @@ void g4_MenuDebug_InitOwnFields(MenuDebug *self)
   *(uint32_t *)(a1 + 1572) = 0;
   *(uint8_t *)(a1 + 1616) = 0;
   v9 = 32;
-  if ( ((a1 + 1584) & 1) != 0 )
+  if ( (reinterpret_cast<uintptr_t>(a1 + 1584) & 1u) != 0 )
   {
     v8 = (uint16_t *)(a1 + 1585);
     *(uint8_t *)(a1 + 1584) = 0;
     v9 = 31;
-    if ( ((a1 + 1585) & 2) == 0 )
+    if ( (reinterpret_cast<uintptr_t>(a1 + 1585) & 2u) == 0 )
       goto LABEL_11;
   }
   else if ( ((uint8_t)(uintptr_t)(v8) & 2) == 0 )

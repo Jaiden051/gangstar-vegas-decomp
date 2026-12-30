@@ -36098,7 +36098,6 @@ g4_m128_lane<int32_t>(v457, 3) =g4_m128_lane<int32_t>(v457, 2);
           if ( *(int *)(v203 + 4) < 0 )
           {
             *(float *)(v203 + 4) = v363;
-            v367 = COERCE_FLOAT((uint32_t)(uintptr_t)v458); // G4_PTR32
             G4_VCALL<void>(v369, 12,g4_m128_lane<int32_t>(v457, LODWORD(v202)), v458);
             v241 = v358;
             v242 = v358[28];

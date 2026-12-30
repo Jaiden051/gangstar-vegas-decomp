@@ -1112,26 +1112,27 @@ LABEL_41:
         v29 = v96 + *(float *)(v87 + 8);
         v30 = v94 + *(float *)v87;
         v31 = (float)(v95 + *(float *)(v87 + 4)) * 0.33333334f;
-        v98 = COERCE_FLOAT((uint32_t)(uintptr_t)v101); // G4_PTR32
-        v100 = -2147483520;
+        struct { char *data; int size; int cap; char buf[144]; } strBuf;
+        strBuf.data = strBuf.buf;
+        strBuf.cap = -2147483520;
         v95 = v31;
-        v99 = 1;
+        strBuf.size = 1;
         v94 = v30 * 0.33333334f;
-        LOBYTE(v101[0]) = 0;
+        strBuf.buf[0] = 0;
         v96 = v29 * 0.33333334f;
         v97 = (float)(v28 + v97) * 0.33333334f;
-        hkStringBuf::printf((hkStringBuf::Self *)&v98, "%d", v89, v73, v74, v75, v76);
+        hkStringBuf::printf((hkStringBuf::Self *)&strBuf, "%d", v89, v73, v74, v75, v76);
         v74 = 0;
         v75 = hkDebugDisplayProcess::m_tag;
         v73 = *(uint32_t *)(a2 + 12);
         hkDebugDisplay::display3dText(hkSingleton<hkDebugDisplay::Self>::s_instance);
-        *(float *)&v99 = 0.0;
-        if ( v100 >= 0 )
+        strBuf.size = 0;
+        if ( strBuf.cap >= 0 )
         {
-          (*(void (**)(uint32_t *, float, int, int, uint32_t, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
+          (*(void (**)(uint32_t *, void *, int, int, uint32_t, int))(hkContainerTempAllocator::s_alloc[0] + 20))(
             (uint32_t *)(hkContainerTempAllocator::s_alloc),
-            COERCE_FLOAT(LODWORD(v98)),
-            v100 & 0x3FFFFFFF,
+            strBuf.data,
+            strBuf.cap & 0x3FFFFFFF,
             v73,
             0,
             v75);

@@ -43,8 +43,7 @@ ValueAllocator::~ValueAllocator() = default;
 DefaultValueAllocator::~DefaultValueAllocator() = default;
 
 char *DefaultValueAllocator::makeMemberName(const char *memberName) {
-    return reinterpret_cast<char *>(static_cast<uintptr_t>(
-        DefaultValueAllocator::makeMemberName(reinterpret_cast<Self *>(this), memberName))); // G4_PTR32
+    return DefaultValueAllocator::makeMemberName(reinterpret_cast<Self *>(this), memberName);
 }
 
 void DefaultValueAllocator::releaseMemberName(char *memberName) {

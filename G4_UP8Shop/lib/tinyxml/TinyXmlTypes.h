@@ -222,7 +222,7 @@ public:
     static void Destroy(TiXmlComment::Self *self);
     static void Destroy_ea105ff00(TiXmlComment::Self *self);
     static int CopyTo(TiXmlComment::Self *self, TiXmlComment::Self *a2);
-    static int Clone(TiXmlComment::Self *self);
+    static TiXmlComment::Self * Clone(TiXmlComment::Self *self);
     static int opAssign(TiXmlComment::Self *self, const TiXmlComment::Self *a2);
     static void Construct(TiXmlComment::Self *self, const TiXmlComment::Self *a2, bool a3);
     static TiXmlComment::Self * ToComment(TiXmlComment::Self *self);
@@ -253,7 +253,7 @@ public:
     static void Destroy_ea105fe60(TiXmlDeclaration::Self *self);
     static void Construct(TiXmlDeclaration::Self *self, char *s, char *a3, char *a4, bool a5);
     static int CopyTo(size_t **self, TiXmlDeclaration::Self *a2);
-    static int Clone(size_t **self);
+    static TiXmlDeclaration::Self * Clone(size_t **self);
     static int opAssign(TiXmlDeclaration::Self *self, size_t **a2);
     static void Construct(TiXmlDeclaration::Self *self, size_t **a2, bool a3);
     static int Print(int a1, int a2, int a3);
@@ -374,7 +374,7 @@ public:
     static int Accept(TiXmlText::Self *self, TiXmlVisitor::Self *a2);
     static void Print(int a1, FILE *stream, int a3);
     static int CopyTo(TiXmlText::Self *self, TiXmlText::Self *a2);
-    static int Clone(TiXmlText::Self *self);
+    static TiXmlText::Self * Clone(TiXmlText::Self *self);
     static TiXmlText::Self * ToText(TiXmlText::Self *self);
     static TiXmlText::Self * ToText_ea1063090(TiXmlText::Self *self);
     static void Destroy(TiXmlText::Self *self);

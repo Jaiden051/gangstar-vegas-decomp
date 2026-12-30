@@ -56,7 +56,7 @@ public:
 
     // Legacy static members
     static void Destroy(Json::DefaultValueAllocator::Self *self);
-    static int makeMemberName(Json::DefaultValueAllocator::Self *self, const char *a2);
+    static char *makeMemberName(Json::DefaultValueAllocator::Self *self, const char *a2);
     static int releaseMemberName(Json::DefaultValueAllocator::Self *self, char *a2);
     static void releaseStringValue(Json::DefaultValueAllocator::Self *self, char *ptr);
     static void * duplicateStringValue(Json::DefaultValueAllocator::Self *self, char *s, size_t a3);

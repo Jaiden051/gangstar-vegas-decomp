@@ -2197,18 +2197,6 @@ int sub_65A0D0(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_65A100  (binary VA: 0x65a100)
-// Original: sub_65A100
-// ----------------------------------------------------------------------------
-extern "C" int g4_sub_65A100_vthunk(int a1, float a2)
-{
-  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
-  int32_t bits;
-  memcpy(&bits, &a2, sizeof(bits));
-  return reinterpret_cast<int32_t (*)(float *, int32_t)>(&g4r_65a110)((float *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x24)), bits);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_65A110  (binary VA: 0x65a110)
 // Original: sub_65A110
 // ----------------------------------------------------------------------------
@@ -2228,16 +2216,6 @@ int sub_65A930(int a1)
   if ( *(uint32_t *)(a1 + 32) == 0 )
     (*(void (**)(uint8_t *, int))(**(uint32_t **)(a1 + 40) + 52))(v2, (int)(uintptr_t)(*(uint32_t **)(a1 + 40)));
   return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_65A960  (binary VA: 0x65a960)
-// Original: sub_65A960
-// ----------------------------------------------------------------------------
-extern "C" int g4_sub_65A960_vthunk(int a1, float a2)
-{
-  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
-  return reinterpret_cast<int32_t (*)(float *, float)>(&g4r_65a970)((float *)(uintptr_t)(a1 + *(int32_t *)(vtbl - 0x24)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5530,16 +5508,6 @@ LABEL_16:
     *(uint32_t *)(result + 48) = 0;
   }
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_65FBE0  (binary VA: 0x65fbe0)
-// Original: sub_65FBE0
-// ----------------------------------------------------------------------------
-extern "C" void g4_sub_65FBE0_vthunk(int a1, int a2)
-{
-  uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
-  reinterpret_cast<void (*)(int32_t, int32_t)>(&g4r_65fbf0)(a1 + *(int32_t *)(vtbl - 0x24), a2);
 }
 
 // ----------------------------------------------------------------------------

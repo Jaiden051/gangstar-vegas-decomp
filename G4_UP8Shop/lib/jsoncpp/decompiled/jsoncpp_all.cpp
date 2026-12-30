@@ -6213,9 +6213,9 @@ void Json::DefaultValueAllocator::Destroy(Json::DefaultValueAllocator::Self *sel
 // Function: Json::DefaultValueAllocator::makeMemberName  (binary VA: 0x11a4b00)
 // Original: Json::DefaultValueAllocator::makeMemberName
 // ----------------------------------------------------------------------------
-int Json::DefaultValueAllocator::makeMemberName(Json::DefaultValueAllocator::Self *self, const char *a2)
+char * Json::DefaultValueAllocator::makeMemberName(Json::DefaultValueAllocator::Self *self, const char *a2)
 {
-  return G4_VCALL<int>(self, 16, a2, -1);
+  return G4_VCALL<char *>(self, 16, a2, -1);
 }
 
 // ----------------------------------------------------------------------------

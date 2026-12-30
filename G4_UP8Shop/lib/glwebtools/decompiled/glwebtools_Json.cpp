@@ -8197,9 +8197,9 @@ void glwebtools::Json::DefaultValueAllocator::Destroy(glwebtools::Json::DefaultV
 // Function: glwebtools::Json::DefaultValueAllocator::makeMemberName  (binary VA: 0x14006d0)
 // Original: glwebtools::Json::DefaultValueAllocator::makeMemberName
 // ----------------------------------------------------------------------------
-int glwebtools::Json::DefaultValueAllocator::makeMemberName(glwebtools::Json::DefaultValueAllocator::Self *self, const char *a2)
+char * glwebtools::Json::DefaultValueAllocator::makeMemberName(glwebtools::Json::DefaultValueAllocator::Self *self, const char *a2)
 {
-  return G4_VCALL<int>(self, 16, a2, -1);
+  return G4_VCALL<char *>(self, 16, a2, -1);
 }
 
 // ----------------------------------------------------------------------------

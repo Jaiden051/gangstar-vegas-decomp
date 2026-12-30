@@ -28569,7 +28569,7 @@ int sub_527090(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void g4_ConnectStatusLogger_InitOwnFields(ConnectStatusLogger *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v1;
   int v2;
   int v3;
@@ -28719,8 +28719,8 @@ void g4_ConnectStatusLogger_InitOwnFields(ConnectStatusLogger *self)
   _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 120u);
   _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 124u);
 
-  *(uint32_t *)(a1 + 8) = a1 + 8;
-  *(uint32_t *)(a1 + 12) = a1 + 8;
+  *(void **)(a1 + 8) = a1 + 8;
+  *(void **)(a1 + 12) = a1 + 8;
   g4_std::string::construct_from_cstr(a1 + 16, "logConnectStatus", (int)(uintptr_t)(&v50));
   g4_std::string::construct_from_cstr(a1 + 20, (char *)&unk_1B15112, (int)(uintptr_t)(&v50) + 1);
   g4_std::string::construct_from_cstr(a1 + 24, (char *)&unk_1B15112, (int)(uintptr_t)(&v50) + 2);

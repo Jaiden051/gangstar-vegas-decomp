@@ -129,7 +129,7 @@ int TiXmlComment::ToComment() { return g4_ptr32(this); }
 
 TiXmlNode *TiXmlComment::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
-        static_cast<uintptr_t>(TiXmlComment::Clone(reinterpret_cast<TiXmlComment::Self *>(const_cast<TiXmlComment *>(this))))); // G4_PTR32
+        TiXmlComment::Clone(reinterpret_cast<TiXmlComment::Self *>(const_cast<TiXmlComment *>(this))));
 }
 
 bool TiXmlComment::Accept(TiXmlVisitor *visitor) const {
@@ -173,7 +173,7 @@ int TiXmlDeclaration::ToDeclaration() { return g4_ptr32(this); }
 
 TiXmlNode *TiXmlDeclaration::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
-        static_cast<uintptr_t>(TiXmlDeclaration::Clone(reinterpret_cast<size_t **>(const_cast<TiXmlDeclaration *>(this))))); // G4_PTR32
+        TiXmlDeclaration::Clone(reinterpret_cast<size_t **>(const_cast<TiXmlDeclaration *>(this))));
 }
 
 bool TiXmlDeclaration::Accept(TiXmlVisitor *visitor) const {
@@ -271,7 +271,7 @@ int TiXmlText::ToText() { return g4_ptr32(this); }
 
 TiXmlNode *TiXmlText::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
-        static_cast<uintptr_t>(TiXmlText::Clone(reinterpret_cast<TiXmlText::Self *>(const_cast<TiXmlText *>(this))))); // G4_PTR32
+        TiXmlText::Clone(reinterpret_cast<TiXmlText::Self *>(const_cast<TiXmlText *>(this))));
 }
 
 bool TiXmlText::Accept(TiXmlVisitor *visitor) const {

@@ -2025,7 +2025,7 @@ int TiXmlComment::CopyTo(TiXmlComment::Self *self, TiXmlComment::Self *a2)
 // Function: TiXmlComment::Clone  (binary VA: 0x1061bf0)
 // Original: TiXmlComment::Clone
 // ----------------------------------------------------------------------------
-int TiXmlComment::Clone(TiXmlComment::Self *self)
+TiXmlComment::Self * TiXmlComment::Clone(TiXmlComment::Self *self)
 {
   int v1;
   char v2; // bp
@@ -2036,7 +2036,7 @@ int TiXmlComment::Clone(TiXmlComment::Self *self)
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_208DDE8);
   *(uint8_t *)(v1 + 44) = v2;
   TiXmlComment::CopyTo(self, (TiXmlComment::Self *)v1);
-  return v1;
+  return (TiXmlComment::Self *)(uintptr_t)v1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2080,7 +2080,7 @@ int TiXmlText::CopyTo(TiXmlText::Self *self, TiXmlText::Self *a2)
 // Function: TiXmlText::Clone  (binary VA: 0x1061d80)
 // Original: TiXmlText::Clone
 // ----------------------------------------------------------------------------
-int TiXmlText::Clone(TiXmlText::Self *self)
+TiXmlText::Self * TiXmlText::Clone(TiXmlText::Self *self)
 {
   int v1;
 
@@ -2091,7 +2091,7 @@ int TiXmlText::Clone(TiXmlText::Self *self)
   *(uint8_t *)(v1 + 44) = 0;
   *(uint8_t *)(v1 + 45) = 0;
   TiXmlText::CopyTo(self, (TiXmlText::Self *)v1);
-  return v1;
+  return (TiXmlText::Self *)(uintptr_t)v1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2134,7 +2134,7 @@ int TiXmlDeclaration::CopyTo(size_t **self, TiXmlDeclaration::Self *a2)
 // Function: TiXmlDeclaration::Clone  (binary VA: 0x1061f80)
 // Original: TiXmlDeclaration::Clone
 // ----------------------------------------------------------------------------
-int TiXmlDeclaration::Clone(size_t **self)
+TiXmlDeclaration::Self * TiXmlDeclaration::Clone(size_t **self)
 {
   int v1;
 
@@ -2146,7 +2146,7 @@ int TiXmlDeclaration::Clone(size_t **self)
   *(uint32_t *)(v1 + 48) = (uint32_t)(uintptr_t)(TiXmlString::nullrep_);
   *(uint32_t *)(v1 + 52) = (uint32_t)(uintptr_t)(TiXmlString::nullrep_);
   TiXmlDeclaration::CopyTo(self, (TiXmlDeclaration::Self *)v1);
-  return v1;
+  return (TiXmlDeclaration::Self *)(uintptr_t)v1;
 }
 
 // ----------------------------------------------------------------------------
