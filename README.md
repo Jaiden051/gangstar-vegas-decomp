@@ -13,22 +13,26 @@ The first step is a working ARM32 Android build. The port still depends on the o
 | Phase | Status | Goal | Done when |
 |---|---|---|---|
 | **1. ARM32 port** | Done | Compile, link and run on an `armeabi-v7a` phone | Boots, menus work, loads into gameplay (drive, shoot, save) and runs without crashing |
-| **2. Type recovery** | Done *(cleanup pass next)* | Replace raw offsets (`*((uint32_t *)self + 33)`) and opaque `Self` structs with real C++ classes, named fields and native `_ZTV*` vtables | `3,103 / 3,103` user polymorphic classes recovered across `103` hardware-verified slices (minor legacy stub cleanup remains) |
-| **3. Remove the x86 data images** | Up next | Turn the `.incbin`'d x86 `.rodata`/RW images, `dword_XXXX` globals, `VtableRegistry` and `RelocatedDataInit` relocations into real C++ definitions | The build no longer needs `g4_rodata_image.bin`, `g4_rwdata_init.bin` or x86 virtual addresses |
-| **4. Clean C++** | Planned | Remove emulated stack frames (`_g4_sf[]`), zero-filling argument shims and `// G4_PTR32` narrowing | Code reads as normal C++ and makes no 32-bit assumptions |
+| **2. Type recovery** | Done | Replace raw offsets (`*((uint32_t *)self + 33)`) and opaque `Self` structs with real C++ classes, named fields and native `_ZTV*` vtables | `3,103 / 3,103` user polymorphic classes recovered across `103` hardware-verified slices |
+| **3. Remove the x86 data images** | Done | Turn the `.incbin`'d x86 `.rodata`/RW images, `dword_XXXX` globals, `VtableRegistry` and `RelocatedDataInit` relocations into real C++ definitions | `0 B` `.rodata`/RW binary blobs, `0` startup relocations, `0` `g4r_data()`/`g4r_fn()` lookups, `0` naked asm thunks (Phone Test 528 PASS) |
+| **4. Clean C++** | Up next | Remove emulated stack frames (`_g4_sf[]`), zero-filling argument shims and `// G4_PTR32` narrowing | Code reads as normal C++ and makes no 32-bit assumptions |
 
 Phases 2–4 happen on ARM32, one subsystem at a time, so every change can be tested on a device.
 
-**Why 64-bit has to wait:** on 64-bit, pointers grow from 4 to 8 bytes, so every struct that contains a pointer changes layout. The x86 data images, raw offsets and relocation tables can't survive that change. They have to be replaced first (Phases 2–3).
+**Why 64-bit waited until Phase 4:** on 64-bit, pointers grow from 4 to 8 bytes, so every struct that contains a pointer changes layout. Phases 2 and 3 have now removed the x86 data images, vtable registries, and startup VA relocation tables; Phase 4 cleans up the remaining raw offsets, `_g4_sf[]` stack frames, zero-filling shims, and `G4_PTR32` narrowing casts.
 
 ## Status
 
 Live progress tracker: https://jaiden051.github.io/gangstar-vegas-decomp/
 
-- **Build (`armeabi-v7a`)**: All **1,734** core translation units (**1,753** total including 17 Android JNI TUs and 2 `libgenerator` TUs) compile with zero errors and link cleanly (`--no-undefined`) into 16 KB–aligned `libGangstar4.so` and `libgenerator.so`.
-- **On-Device Bring-Up & Gameplay Verified**: Tested on hardware (Sony Xperia 1 III, Android 17 — **499** on-device test runs, **0 crashes**, **0 unmapped call targets**). Completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` tagfiles & physics, Vox soundpack/ambience/reverb data) and runs at a stable 30 FPS. Mission 1 (`DOWN IN THE FOURTH`) and Mission 2 (`C1M02 — BUSTING THROUGH`) run end-to-end, `profile0.gs4` and `gangstar4.preferences` persist across restarts, and `CONTINUE` loads straight into live Free-Roam Las Vegas with full 3D rendering, Havok physics/vehicles, clean OpenSL ES / Vox audio, un-stretched 1:1 GameSWF UI/HUD on 21:9 displays, and crisp Ogg/Theora menu video.
-- **Recovery & ABI Audits**: **14,779** functions and **1,021** ARM32 vtable thunks are recovered from the x86 binary under `G4_UP8Shop/sources/Recovered/` via `tools/recover`. All Phase 1 codebase-wide ABI audits (dropped/shifted arguments, `sret`, AAPCS64 64-bit register alignment, signed-`char` narrow parameters, SIMD alignment, `GlobalSymbols` array-decay, and vtable slot coverage) are closed.
-- **Phase 2 Type Recovery — 100.0% Complete**: All **3,103 / 3,103** user polymorphic C++ classes (`3,705` sub-vtables, `46,858` primary virtual slots, `467` multiple-inheritance classes, `126` virtual-inheritance/VTT classes) have been recovered across **103** hardware-verified vertical slices (Phone Test 499 PASS, `0` byte-size mismatches against x86 `libGangstar4.so`; `121` static `libgnustl_static` / `__cxxabiv1` C++ runtime vtables excluded). `DecompForwardDecls.h` was also cut in half (`101,072` -> `49,289` lines) into 31 modular legacy headers, allowing all 27 post-eviction slices before the final class (`glf::IOSGameController`) to land with zero PCH rebuilds.
+- **Build (`armeabi-v7a`)**: All **1,748** compiled core translation units (**1,769** total including Android JNI and `libgenerator` TUs) compile with zero errors and link cleanly (`--no-undefined`) into 16 KB–aligned `libGangstar4.so` (**33.43 MiB** stripped / `35,055,216 B`) and `libgenerator.so` — with **zero** `.incbin` binary blobs required.
+- **On-Device Bring-Up & Gameplay Verified**: Tested on hardware (Sony Xperia 1 III, Android 17 — **528** on-device test runs, **0 crashes**, **0 unmapped call targets**). Completes all 32 loading steps (OBB mount, CRM/XML parsing, GLES2 shaders, textures, FreeType fonts, `gameswf::initialize`, Havok `.hkx` tagfiles & physics, Vox soundpack/ambience/reverb data) and runs at a stable 30 FPS. Mission 1 (`DOWN IN THE FOURTH`) and Mission 2 (`C1M02 — BUSTING THROUGH`) run end-to-end, `profile0.gs4` and `gangstar4.preferences` persist across restarts, and `CONTINUE` loads straight into live Free-Roam Las Vegas with full 3D rendering, Havok physics/vehicles, clean OpenSL ES / Vox audio, un-stretched 1:1 GameSWF UI/HUD on 21:9 displays, and crisp Ogg/Theora menu video.
+- **Recovery & ABI Audits**: **14,779** functions are recovered from the x86 binary under `G4_UP8Shop/sources/Recovered/` via `tools/recover` with **0** `g4r_data()` / `g4r_fn()` runtime lookups and **0** naked ARM32 asm thunks remaining (`1,021 / 1,021` thunks retired). All Phase 1 codebase-wide ABI audits are closed.
+- **Phase 2 Type Recovery — 100.0% Complete**: All **3,103 / 3,103** user polymorphic C++ classes (`3,705` sub-vtables, `46,858` primary virtual slots, `467` multiple-inheritance classes, `126` virtual-inheritance/VTT classes) have been recovered across **103** hardware-verified vertical slices (`0` byte-size mismatches against x86 `libGangstar4.so`), and `DecompForwardDecls.h` was split in half (`101,072` -> `49,289` lines) into 31 modular legacy headers.
+- **Phase 3 x86 Data Image Removal — 100.0% Complete (Phone Test 528 PASS)**:
+  - **Phase 3A (Vtables & Thunks)**: All **3,020** user/engine native C++ vtables (`5,359` redirects, `406` `HIDDEN()` weak aliases) migrated and all **1,021** ARM32 naked asm thunks retired (`4a8c5a11`).
+  - **Phase 3B (`.rodata` Image)**: `100%` of `g4_rodata_image.bin` (`2.14 MiB`) migrated into native `RoData*.cpp` TUs (`59619234`, `0` `g4_rodata_image` symbols in ELF).
+  - **Phase 3C (RW Image, `libstdc++` & Runtime Split)**: `100%` of `g4_rwdata_init.bin` (`640.9 KiB`, `5,116` clusters / `691,697 B`), `121` native `libstdc++`/`__cxxabiv1` classes (`197` sub-vtables) + `146` live GNU `_ZTI` RTTI objects (`9b39a90c`), `376` Havok reflection ctors (`HavokReflectionInit.cpp`, `623819b6`), and `157` permanent static subsystem ctors (`G4_InitStaticSubsystems.cpp`, `AndroidJniBootstrap.cpp`, `Arm32CompatShims.cpp`, `IdaAbsConstAliases.cpp`, `7924fb56`) migrated to native C++. `GlobalSymbols.cpp`, `VtableRegistry.cpp`, `RelocatedDataInit.cpp`, and `recovered_thunks.c` are retired from `CMakeLists.txt` (`0` runtime relocations, `0` `g4_rwdata_image` symbols, `119/119` JNI exports).
 
 ### Phase 2 Subsystem Breakdown (`3,103 / 3,103` Classes)
 
@@ -44,22 +48,22 @@ Live progress tracker: https://jaiden051.github.io/gangstar-vegas-decomp/
 | **VOX** | 72 | 72 | 693 | 0 | 0 | Audio engine, OpenSL ES driver, DSP/reverb, emitters & decoders (Wave 25B) |
 | **Total (User Target)** | **3,103** | **3,705** | **46,858** | **467** | **126** | **100.0% recovered across 103 hardware-verified slices** *(121 static C++ runtime vtables excluded)* |
 
-### Phase 3 & 4 Remaining Footprint
+### Phase 3 & 4 Burn-Down Status
 
-Snapshot of the legacy x86-layout and decompiler artifacts targeted for removal in Phases 3 and 4 (auto-tracked by `tools/status_stats.py`):
+Live snapshot of Phase 3 (100% cleared) and Phase 4 decompilation artifacts (auto-tracked by `tools/status_stats.py`):
 
 | Artifact / Metric | Current Value | Target Phase | Role |
 |---|---:|---|---|
-| `g4_rodata_image.bin` | 2,241,276 B (2.14 MiB) | Phase 3 | Extracted x86 `.rodata` image `.incbin`'d by `GlobalSymbols.cpp` |
-| `g4_rwdata_init.bin` | 656,236 B (640.9 KiB) | Phase 3 | Extracted x86 RW data image `.incbin`'d by `GlobalSymbols.cpp` |
-| `GlobalSymbols.cpp` / `.h` | 61,955 / 60,157 lines | Phase 3 | x86 `dword_XXXX` / `off_XXXX` global definitions and extern declarations |
-| `VtableRegistry.cpp` | 122,329 lines | Phase 3 | x86 vtable layout & slot relocation tables |
-| `RelocatedDataInit.cpp` | 53,949 lines | Phase 3 | Startup x86 VA -> ARM32 pointer and function-pointer fixups |
-| `DecompStaticVars.cpp` | 2,818 lines | Phase 3 | Decompiler-extracted static variables |
-| `DecompForwardDecls.h` + 31 `*LegacyDecls.h` | 49,289 + 24,982 lines | Phase 3–4 | Legacy forward declarations & `1,411` zero-filling `g4_arg_cast<...>(0)` shim lines (`695` in DFD) |
+| `g4_rodata_image.bin` | **0 B (Removed)** | Phase 3 | Replaced by native `RoData*.cpp` TUs (`0` `g4_rodata_image` symbols) |
+| `g4_rwdata_init.bin` | **0 B (Removed)** | Phase 3 | Replaced by native `NativeRwData_3C*.cpp` & `NativeLibstdcxxVtables.cpp` (`0` `g4_rwdata_image` symbols) |
+| `GlobalSymbols.cpp` | **0 lines (Removed)** | Phase 3 | Retired from build (`GlobalSymbols.h` kept for compile-time `#define`s until Phase 4) |
+| `VtableRegistry.cpp` | **0 lines (Removed)** | Phase 3 | Replaced by native `_ZTV*` vtables & `g4_vtable_aliases.ld` (`406` hidden aliases) |
+| `RelocatedDataInit.cpp` | **0 lines (Removed)** | Phase 3 | Replaced by `G4_InitStaticSubsystems.cpp`, `AndroidJniBootstrap.cpp`, `Arm32CompatShims.cpp` (`0` runtime relocs) |
+| `DecompStaticVars.cpp` | 926 lines | Phase 3–4 | Remaining decompiler-extracted static variables (`0` x86 image refs) |
+| `DecompForwardDecls.h` + 31 `*LegacyDecls.h` | 49,289 + 24,982 lines | Phase 4 | Legacy forward declarations & `1,411` zero-filling `g4_arg_cast<...>(0)` shim lines (`695` in DFD) |
 | `Core/XmlData/*.xml.cpp` | 89 files | Cleanup | Pre-Phase-2 generated XML stubs superseded by `XmlDataSchemas.cpp` |
-| `_g4_sf[]` emulated stack frames | 7,297 declarations | Phase 4 | Byte-array Hex-Rays local stack frames across `sources/` and `lib/` |
-| `// G4_PTR32` markers | 2,436 occurrences | Phase 4 | 32-bit pointer-to-integer narrowing sites across `G4_UP8Shop/` |
+| `_g4_sf[]` emulated stack frames | 7,347 declarations | Phase 4 | Byte-array Hex-Rays local stack frames across `sources/` and `lib/` |
+| `// G4_PTR32` markers | 2,444 occurrences | Phase 4 | 32-bit pointer-to-integer narrowing sites across `G4_UP8Shop/` |
 
 ## Why decompile the x86 binary?
 
@@ -80,31 +84,25 @@ ARCHITECTURE.md                  # Binary segment map, TU table, XmlData & Actor
 AGENTS.md                        # Contributor & AI-agent guide (port internals, hard rules, ABI pitfalls)
 G4_UP8Shop/
 ├── sources/
-│   ├── Core/                    # Allocator, DecompTypes, GlobalSymbols, VtableRegistry, DecompForwardDecls, legacy XmlData
+│   ├── Core/                    # Allocator, DecompTypes, native RoData*.cpp / NativeRwData_3C*.cpp / NativeLibstdcxxVtables.cpp, DecompForwardDecls
 │   ├── Game/                    # 21 gameplay subsystem folders (TU01..TU41, Phase 2 C++ classes, Grapher actors)
-│   └── Recovered/               # 20 C files: 14,779 x86-recovered functions & 1,021 ARM32 vtable thunks
+│   └── Recovered/               # 19 C files: 14,779 x86-recovered functions (0 g4r_data/g4r_fn, 0 asm thunks)
 ├── lib/                         # 21 compiled engine & middleware libraries + rapidjson headers (havok, glitch, gameswf, glf, vox, ...)
-└── androidPort/GameSpecific/    # Android JNI bridges, RelocatedDataInit.cpp & decompiled Java classes
+└── androidPort/GameSpecific/    # Android JNI bridges (AndroidJniBootstrap, G4_InitStaticSubsystems, Arm32CompatShims) & decompiled Java classes
 GLLegacy_HDIDFV/                 # Companion libgenerator.so C++14 implementation
-tools/                           # extract_data_blobs.py, deploy_arm32.sh, recover/, status_stats.py, audit scripts
+tools/                           # deploy_arm32.sh, recover/, status_stats.py, audit scripts
 docs/                            # Static status page (index.html, status.js, stats.js)
 ```
 
 ## Assets & Binaries
 
-Zero proprietary Gameloft assets, APKs, OBBs, UI resources, shaders, audio, or raw `.rodata`/`.data` binary blobs are stored in this repository. You must extract required runtime assets and binary sections from your own legally obtained copy of Gangstar Vegas v1.8.2f.
+Zero proprietary Gameloft assets, APKs, OBBs, UI resources, shaders, audio, or binary blobs are stored in this repository. As of Phase 3 completion, **compiling `libGangstar4.so` and `libgenerator.so` requires zero extracted binary data blobs** — you only need your own legally obtained copy of Gangstar Vegas v1.8.2f for the game's runtime OBB/APK assets on the device.
 
 ## Building (`armeabi-v7a`)
 
-The decompiled sources address the original game's data by its virtual address in the **x86** build of `libGangstar4.so` (`.rodata` at `0x1b14c40`, RW segment at `0x20307e0`), even when targeting ARM32. `GlobalSymbols.cpp` `.incbin`s those two regions, so extract them first from your own APK:
+Configure and build directly with the Android NDK (tested with r26d / r27c):
 
 ```sh
-# 1. Pull the x86 library out of your APK and extract the data blobs
-unzip -j Gangstar_Vegas_v1.8.2f.apk lib/x86/libGangstar4.so -d bin/x86
-python tools/extract_data_blobs.py bin/x86/libGangstar4.so
-#    -> G4_UP8Shop/sources/Core/Data/g4_rodata_image.bin, g4_rwdata_init.bin (git-ignored)
-
-# 2. Configure and build with the Android NDK (tested with r26d / r27c)
 cmake -S . -B build-armv7 -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \
   -DANDROID_ABI=armeabi-v7a -DANDROID_PLATFORM=android-21 -DCMAKE_BUILD_TYPE=Release

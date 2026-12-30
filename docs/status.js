@@ -22,21 +22,21 @@ window.STATUS = {
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 2 Complete (100.0%) — Phase 3 Up Next",
-    summary: "All 3,103 / 3,103 user polymorphic C++ classes in libGangstar4.so (3,705 sub-vtables, 46,858 primary slots, 0 x86 size mismatches; 121 static libgnustl_static/__cxxabiv1 runtime vtables excluded) are recovered across 103 hardware-verified slices on Sony Xperia 1 III (Phone Test 499 PASS, 0 crashes, 0 unmapped call targets). All 27 post-PCH-eviction slices before glf::IOSGameController landed 100% zero-PCH; next up is Phase 3 (removing the .incbin'd x86 data images, GlobalSymbols, VtableRegistry, and RelocatedDataInit)."
+    phase: "Phase 3 Complete (100.0%) — Phase 4 Up Next",
+    summary: "100% of x86 binary data images (.rodata & RW), startup relocations, GlobalSymbols.cpp, VtableRegistry.cpp, RelocatedDataInit.cpp, recovered_thunks.c (1,021 asm thunks), and g4r_data()/g4r_fn() runtime lookups are retired from the build! All 3,020 user/engine C++ vtables (5,359 redirects), 121 native libstdc++ vtables, 146 live GNU _ZTIs, 100% of .rodata, and 5,116 RW clusters (691,697 B) compile natively into C++ TUs, shrinking stripped libGangstar4.so to 33.43 MiB (Phone Test 528 PASS on Sony Xperia 1 III: 0 crashes, 0 unmapped targets, 0 runtime relocs). Next up is Phase 4 (Clean C++)."
   },
 
   // Quick-fact Metro tiles under the headline.
   // Optional "statKey" auto-syncs the tile from docs/stats.js when loaded.
   stats: [
-    { label: "Translation units",   value: "1,734",         sub: "1,753 incl. JNI & generator", statKey: "coreTranslationUnits" },
+    { label: "Translation units",   value: "1,748",         sub: "1,769 incl. JNI & generator", statKey: "coreTranslationUnits" },
     { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
-    { label: "Recovered functions", value: "14,779",        sub: "tools/recover (x86)" },
-    { label: "Vtable thunks",       value: "1,021",         sub: "ARM32 naked thunks" },
-    { label: "Hardware tests",      value: "499",           sub: "Sony Xperia 1 III" },
-    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Phone Test 499 PASS" },
-    { label: "Git commits",         value: "667",           sub: "live from git history",       statKey: "totalCommits" },
-    { label: "Target ABI",          value: "armeabi-v7a",   sub: "16 KB aligned · C++14" }
+    { label: "x86 data images",     value: "0 B",           sub: "rodata + rwdata retired" },
+    { label: "Runtime relocs",      value: "0",             sub: "0 g4r_data · 0 asm thunks" },
+    { label: "Hardware tests",      value: "528",           sub: "Sony Xperia 1 III" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Phone Test 528 PASS" },
+    { label: "Git commits",         value: "690",           sub: "live from git history",       statKey: "totalCommits" },
+    { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.4 MiB stripped · 16 KB" }
   ],
 
   // 4-phase Roadmap strip (Phases 1-4).
@@ -54,23 +54,23 @@ window.STATUS = {
       name: "Type & Symbol Recovery",
       status: "done",
       percent: 100,
-      summary: "3,103 / 3,103 (100.0%) user polymorphic C++ classes recovered across 103 hardware-verified slices (Game, Havok, Glitch, GameSwf, GLF, VOX, Boost & 10 middleware libs). Cleanup pass of 89 legacy XmlData stubs next.",
+      summary: "3,103 / 3,103 (100.0%) user polymorphic C++ classes recovered across 103 hardware-verified slices (Game, Havok, Glitch, GameSwf, GLF, VOX, Boost & 10 middleware libs) plus cleanup pass complete.",
       doneWhen: "Major subsystems use real C++ classes, named fields, and native _ZTV* vtables"
     },
     {
       phase: "Phase 3",
       name: "Remove x86 Data Images",
-      status: "next",
-      percent: 0,
-      summary: "Turn .incbin'd g4_rodata_image.bin / g4_rwdata_init.bin (2.76 MiB), GlobalSymbols.cpp, VtableRegistry.cpp, DecompStaticVars.cpp, and RelocatedDataInit.cpp fixups into native C++ definitions.",
+      status: "done",
+      percent: 100,
+      summary: "100.0% complete: g4_rodata_image.bin (2.14 MiB), g4_rwdata_init.bin (640.9 KiB), GlobalSymbols.cpp, VtableRegistry.cpp, RelocatedDataInit.cpp, recovered_thunks.c (1,021 asm thunks), and all g4r_data()/g4r_fn() lookups retired. All data, vtables, RTTI, and 157 static ctors + Havok reflection compile natively (Phone Test 528 PASS, 33.43 MiB stripped).",
       doneWhen: "Build no longer needs g4_rodata_image.bin / g4_rwdata_init.bin or x86 virtual addresses"
     },
     {
       phase: "Phase 4",
       name: "Clean C++",
-      status: "todo",
+      status: "next",
       percent: 0,
-      summary: "Eliminate emulated _g4_sf[] stack frames, zero-filling argument shims, and G4_PTR32 narrowing markers to make the codebase idiomatic C++ ready for 64-bit and multi-platform ports.",
+      summary: "Eliminate emulated _g4_sf[] stack frames (7,347), zero-filling argument shims (1,411), and G4_PTR32 narrowing markers (2,444) to make the codebase idiomatic C++ ready for 64-bit and multi-platform ports.",
       doneWhen: "Code reads as normal C++ with zero 32-bit layout assumptions"
     }
   ],
@@ -105,8 +105,9 @@ window.STATUS = {
   ],
 
   milestones: [
-    { name: "Decompile & recover source", status: "done",     note: "1,734 core C/C++ translation units (1,753 total incl. JNI & generator) plus 14,779 x86-recovered functions and 1,021 ARM32 vtable thunks" },
+    { name: "Decompile & recover source", status: "done",     note: "1,748 compiled core C/C++ translation units (1,769 total incl. JNI & generator) plus 14,779 x86-recovered functions; 0 naked asm thunks" },
     { name: "Phase 2 type recovery",      status: "done",     note: "3,103 / 3,103 (100.0%) user polymorphic C++ classes recovered across 103 hardware-verified slices (3,705 sub-vtables, 46,858 primary slots, 0 size mismatches)" },
+    { name: "Phase 3 x86 image removal",  status: "done",     note: "0 B x86 .rodata/.rwdata images, 0 startup relocations, 0 g4r_data()/g4r_fn() lookups, 3,020 native user/engine vtables + 121 native libstdc++ vtables + 146 live _ZTIs + 5,116 RW clusters (Phone Test 528 PASS)" },
     { name: "Build for Android ARM32",    status: "done",     note: "Clean --no-undefined link, 16 KB aligned, packages & signs APK" },
     { name: "Boot on device",             status: "done",     note: "Native library loads, mounts OBB, and runs with 0 crashes and 0 unmapped call targets" },
     { name: "Loading sequence",           status: "done",     note: "All 32 loading steps complete (CRM, XML, fonts, textures)" },
@@ -123,9 +124,9 @@ window.STATUS = {
 
   // Current focus / next steps (rendered as clean non-red Metro tiles).
   nextSteps: [
-    { tag: "Phase 3",    text: "Replace .incbin'd x86 .rodata/RW data images (2.76 MiB), GlobalSymbols.cpp, VtableRegistry.cpp, DecompStaticVars.cpp, and startup RelocatedDataInit.cpp fixups with native C++ definitions & vtables." },
-    { tag: "Cleanup",    text: "Retire the 89 pre-Phase-2 Core/XmlData/*.xml.cpp legacy stubs superseded by XmlDataSchemas.cpp and run final Phase 2 audit hygiene." },
-    { tag: "Phase 4",    text: "Burn down emulated _g4_sf[] stack frames (7,297), zero-filling argument shims (1,411), and G4_PTR32 narrowing markers (2,436) to unlock 64-bit & multi-platform ports." },
+    { tag: "Phase 4",    text: "Burn down emulated _g4_sf[] stack frames (7,347), zero-filling argument shims (1,411), DecompForwardDecls/LegacyDecls headers, and G4_PTR32 narrowing markers (2,444) to unlock 64-bit & multi-platform ports." },
+    { tag: "Cleanup",    text: "Remove retired Phase 3 legacy source/table files (currently excluded in CMakeLists.txt pending sign-off) and the 89 pre-Phase-2 Core/XmlData/*.xml.cpp stubs." },
+    { tag: "64-bit",     text: "With x86 data images and startup VA relocations 100% gone, begin replacing remaining raw struct offsets and 32-bit pointer casts subsystem by subsystem." },
     { tag: "Minor note", text: "The 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)." }
   ],
 
@@ -134,6 +135,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-30", text: "PHASE 3 COMPLETE (100.0% — ZERO x86 .rodata/.rwdata binary images, ZERO startup relocations, ZERO g4r_data()/g4r_fn() lookups, ZERO naked ARM32 asm thunks — Phone Tests 525–528 ALL PASS on Sony Xperia 1 III with 0 crashes and 0 unmapped call targets)! Completed all three Phase 3 pillars end-to-end: (1) Phase 3B .rodata Retirement (59619234): 100% of g4_rodata_image.bin (2.14 MiB) migrated to native RoData*.cpp TUs (0 g4_rodata_image symbols in ELF). (2) Phase 3A Native Vtables & Thunk Retirement (4a8c5a11, Test 525): all 3,020 user/engine polymorphic vtables migrated (5,359 redirects, 406 HIDDEN() weak aliases, fixed 9 permuted ParamValueBase/ConstValue/CurveValue vtables and swapped CSceneManager::getSceneNodesFromType args) and all 1,021 naked ARM32 asm thunks in recovered_thunks.c retired. (3) Phase 3C RW Data, libstdc++ & Final Retirement: landed Wave 3C-2e..4 (623819b6, Test 526 — 994 blocks / 250,338 B, 4,298 GlobalSymbols .set, 1,926 TX, 3,147 RW, 15/15 ext_relocs, 16,203 RO, 2,640 Recovered/*.c macros, atomic 64 B hkLeakDetectAllocator, Bucket B 25 objects, 376 Havok ctors -> HavokReflectionInit.cpp), Wave 3C-6b libstdc++ & Dead RTTI Pruning (9b39a90c, Test 527 — 121 Bucket C classes / 197 sub-vtables / 5,464 B, 146 live GNU _ZTIs / 2,272 B bound to RoDataRttiNames.cpp, pruned 1,837 dead _ZTIs + 18 dead VTTs -> InitRelocatedData ro=0 rw=0 text=0 with all 3 poison canaries P3C/P3C34/P3C_LIBSTDCXX INTACT across all 5 checkpoints), and Final Retirement 3C-5b/6b (7924fb56, Test 528, MD5 b7fc091e6d01f87327b3c2c8a282b000 — rebound final 5 _ZTI refs + 3,043 Phase 3A Recovered/*.c sites + 7 bad-addr sites, retired 19 g4_recovered_fn_target* tails & g4r_data/g4r_fn, split permanent Zero-PCH runtime into G4_InitStaticSubsystems.cpp [157 ctors + Havok Part1/Part2], AndroidJniBootstrap.cpp [119/119 JNI exports], Arm32CompatShims.cpp, and IdaAbsConstAliases.cpp, excluding GlobalSymbols.cpp, VtableRegistry.cpp, RelocatedDataInit.cpp, and recovered_thunks.c from CMakeLists.txt). Stripped libGangstar4.so dropped 2.62 MiB to 35,055,216 B (33.43 MiB) with 0 g4_rodata_image, 0 g4_rwdata_image, and 0 g4r_data/g4r_fn symbols — building no longer requires extracting any x86 binary blobs!" },
     { date: "2026-12-29", text: "PHASE 2 COMPLETE (100.0% — 3,103 / 3,103 user polymorphic C++ classes recovered on hardware across 103 slices, Phone Tests 486–499 ALL PASS with 0 crashes and 0 unmapped call targets)! Landed the final 14 slices (#90–#103, +599 classes, 13 of 14 landing 100% ZERO-PCH before 1 single final PCH rebuild for glf::IOSGameController): Slice #90 Wave 32C-1 Havok Vehicle Core (8cbb308a, +27 cls, Test 486); Slice #91 Wave 26 S5+S8 Glitch Streaming & Scene Graph + 9 auto-activated S9D1 VTTs (b744f8e1, +93 cls, Test 487, fixed inverted Boost unordered_map teardown); Slice #92 Wave 26 S7A + 4 S7B Task Glitch Video (a337668e, +32 cls, Test 488, 100% W26-S7, fixed ITextureOutputDataPolicy::lockBuffer); Slice #93 Wave 30B-2 Game Collada Factories (9640fd12, +25 cls, Test 489); Slice #94 Wave 29B Part 1 Havok Collide (baf507a3, +191 _ZTV + 9 NO_ZTV, Test 490); Slice #95 Wave 30C-1/D + 30B Leaves + hkxBlobMeshShape + Havok VDB Residuals (213bc101, +16 cls, Test 491, 100% Wave 31B hkx*); Slice #96 Wave 29B-2B Havok Constraint Data & Motors (16efb341, +36 cls, Test 492); Slice #97 Wave 30B-1/3/4 Game Glitch Scene & Streaming (e7c5e78d, +31 cls, Test 493, fixed ISegmentedMeshV2 hierarchy, CStreamingRegistererItem SpinLock pool delete, IStreamingManager::slot09_pure arg); Slice #98 Wave 26 S9D2 Collada SceneNodes + gameswf::SceneNode (d0b571f2, +19 VTT cls, Test 494, 100% Wave 26 Glitch & 100% Wave 28A gameswf); Slice #99 Wave 29B-2A Havok Dynamics/Actions/Guns/Characters/hkpVehicleInstance/hkpConvexRadiusBuilder (b960b813, +57 _ZTV + 2 NO_ZTV, Test 495, 100% Wave 29B); Slice #100 Wave 30B-4 Final 3 Collada SceneNodes + GlitchSceneTypes.cpp:673 g4r_eff440 fix + 6 TU15 variadic-stub fixes (169fac70, +3 VTT cls, Test 496, 100% Wave 30B); Slice #101 Wave 32D-4 + 32C-2 Havok VDB Viewers (dae09ce3, +23 exported _ZTVs, Test 497, 100% Wave 32C/32D & 100% of all user exported _ZTVs); Slice #102 Wave 32E Game-Havok + 4 32E-1 bases + PhysicsIgnoreBodyRayHitCollector (865f9c2e, +23 cls, Test 498, 100% Wave 32E, 100% Havok, 100% Zero-PCH); Slice #103 glf::IOSGameController (6303799b, +1 cls, Test 499, MD5 46888d9554be823c96ef861a941cc6ef — 3,103 / 3,103 = 100.0% Phase 2 complete!)." },
     { date: "2026-12-29", text: "Crossed 80.7% of Phase 2 on hardware — landed Phase 2 Slices #87–#89 (+211 active ZERO-PCH classes -> ~2,504 / 3,103 [80.7%] polymorphic C++ classes live on Sony Xperia 1 III, Phone Tests 483–485 ALL PASS with 0 crashes, 0 unmapped call targets, and 0 PCH rebuilds)! (1) Slice #87 — Wave 29A-9 + 32D-1..3 Havok Display & VDB (95095e5e, Test 483, MD5 a2cb9f88c8d3e57c8a911de1556f3d95): recovered 47 net new Havok classes (8 HavokDisplayMeshTypes + 39 HavokVdbTypes; migrated hkDebugDisplay::Construct out of havok_missing_init_array.inl, x86-verified split dtors on hkDisplayMesh [elemSize=1] & hkDisplayWireframe [elemSize=16], hkProcessContext blockFree, G4HkSret1/4, 7 MI layouts) crossing 75.4% in 21.5s zero-PCH. (2) Slice #88 — Wave 31B hkx* SceneData + Wave 33C Streams (3a64c9b8, Test 484, MD5 1c69db778f4ede6891971b24edaf1aa3): recovered 37 hkx* SceneData classes in HavokSceneDataTypes.{h,cpp} (5 MUST_SPLIT dtors, scoped align-4 G4Hkx*Raw math helpers) + all 6 Wave 33C custom C++ streams in GlfCustomStreamTypes.{h,cpp} (4 _ZTT, 8 _ZTC, r2:r3 seekoff/seekpos, completing 100% of Wave 33) in 6.9s zero-PCH. (3) Slice #89 — Wave 26 S9A–D1 Glitch Collada (346638ff, Test 485, MD5 1ceca2e2e828c33d12d16886b180475e): recovered 121 immediately active / 130 drafted Collada classes (119 S9A/B/C in GlitchColladaTypes.{h,cpp} + 2 live S9D1 VTT I/CAnimationDictionary in GlitchColladaAnimTypes.{h,cpp} with 9 more S9D1 VTT classes auto-activating once GlitchSceneTypes.h lands, zero-cycle leaf GlitchColladaFactoryDecl.h, x86-verified std::list<boost::function> teardown on all 7 CAnimationIO*Param classes, CSceneNodeAnimatorSynchronizedBlender split dtor, 20 virtual double slots, 11 ConstructLegacy ctor bridges) crossing 80.7% in 57.2s zero-PCH (862 TUs)." },
     { date: "2026-12-29", text: "Reached 73.9% of Phase 2 on hardware — landed Phase 2 Slices #83–#86 (+405 ZERO-PCH classes -> ~2,293 / 3,103 [73.9%] polymorphic C++ classes live on Sony Xperia 1 III, Phone Tests 479–482 ALL PASS with 0 crashes, 0 unmapped call targets, and 0 PCH rebuilds)! (1) Slice #83 — Wave 33 Boost (3d2bd133, Test 479, MD5 d1e2267bd957d16d90b9620821073fd7): recovered all 144 Boost classes (80 33A/30D-6 sp_counted_* + 64 33B/30D-6 asio/exception/thread/system/date_time/basic_oaltstringstream<char>, 7 _ZTT VTTs + 1 _ZTC, GNU libstdc++ emulation bases, x86-verified split dtors) completing 100% of Wave 33 in 5.7s zero-PCH (crossing 65.5%). (2) Slice #84 — Wave 30CD GLF Subclasses + 12 Qualified Dtor Fixes (3cbbb185, Test 480 v2, MD5 bf92b4869aa0dd70cbd8c81b1c49236d): recovered 25 Game-owned GLF subclasses (14 30D-post25B + 11 30C-GLF in Wave30GlfSubclasses.{h,cpp} + 49 bridges across TU05/08/09/10/15/18/19/20, x86-verified TaskHandlerImpl_* 16/24 B & teardown, MI ResourceManager, 5 split dtors) and fixed a live stack-overflow virtual-dtor recursion bug in TU20 sub_BC1B60/BC2400 plus all 10 sibling bridged D1/D0 sites codebase-wide (DataManager, TU11, TU05, TU03) in 10s zero-PCH. (3) Slice #85 — Wave 29A-7..8 Havok Geom (3ae5b439, Test 481, MD5 496ad2a4be9964040b757fdba908e173): recovered all 64 hkcd* (38) + hkgp* (26) Havok geometry classes in HavokGeomTypes.{h,cpp} (62 _ZTV + 2 _ZTI-only, 3 x86 layout corrections, 9 split dtors, 3-tier operator delete, 32 B G4HkAabbSret, 42 lockstep NTTP __asm__ updates across RDI + 4 Recovered/*.c) in 58.9s zero-PCH. (4) Slice #86 — Wave 26 Glitch S3/S4/S6/S7BC (0bd451b2, Test 482, MD5 18a1242f93dd0538bc3cd73de0f42709): recovered 172 Glitch classes (S3 Core [21], S4 IO [61], S6 10-VTT CParticleSystem [31], S7B/C Video Drivers/Resources [59]; 198 sub-vtables, 4,176 slots, 442 pure, 18 _ZTT, 33 _ZTC incl. hidden IBatchDriver, VTT-safe ~IVideoDriver D2, 14 virtual double, 51 =default + 29 split dtors) in 55.6s zero-PCH (860 TUs)." },

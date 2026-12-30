@@ -46,14 +46,32 @@ def modules(root):
         yield "Game code", "Recovered", "G4_UP8Shop/sources/Recovered"
 
 
-def scan(root, rel):
+def cmake_excluded_files(root):
+    """Return set of normalized relative paths excluded via list(REMOVE_ITEM ...) in CMakeLists.txt."""
+    cm = os.path.join(root, "CMakeLists.txt")
+    excluded = set()
+    if not os.path.isfile(cm):
+        return excluded
+    with open(cm, "r", encoding="utf-8", errors="ignore") as f:
+        text = f.read()
+    for block in re.findall(r"list\s*\(\s*REMOVE_ITEM\b([^)]*)\)", text, re.S):
+        for rel in re.findall(r'"\$\{CMAKE_CURRENT_SOURCE_DIR\}/([^"]+)"', block):
+            excluded.add(rel.replace("\\", "/"))
+    return excluded
+
+
+def scan(root, rel, excluded=()):
     files = lines = funcs = 0
     for dp, _, fns in os.walk(os.path.join(root, rel)):
         for fn in fns:
             if not fn.endswith(EXTS):
                 continue
+            p = os.path.join(dp, fn)
+            rel_p = os.path.relpath(p, root).replace("\\", "/")
+            if rel_p in excluded:
+                continue
             files += 1
-            with open(os.path.join(dp, fn), "r", encoding="utf-8", errors="ignore") as f:
+            with open(p, "r", encoding="utf-8", errors="ignore") as f:
                 for line in f:
                     lines += 1
                     if line.startswith("{"):
@@ -94,43 +112,66 @@ def file_lines(root, rel):
         return sum(1 for _ in f)
 
 
-def count_files_with_exts(root, rel, exts, recursive=True):
+def count_files_with_exts(root, rel, exts, recursive=True, excluded=()):
     base = os.path.join(root, rel)
     if not os.path.isdir(base):
         return 0
     if not recursive:
-        return sum(1 for fn in os.listdir(base)
-                   if fn.endswith(exts) and os.path.isfile(os.path.join(base, fn)))
+        total = 0
+        for fn in os.listdir(base):
+            p = os.path.join(base, fn)
+            if fn.endswith(exts) and os.path.isfile(p):
+                if os.path.relpath(p, root).replace("\\", "/") not in excluded:
+                    total += 1
+        return total
     total = 0
-    for _, _, fns in os.walk(base):
+    for dp, _, fns in os.walk(base):
         for fn in fns:
             if fn.endswith(exts):
-                total += 1
+                p = os.path.join(dp, fn)
+                if os.path.relpath(p, root).replace("\\", "/") not in excluded:
+                    total += 1
     return total
 
 
-def compute_burndown(root):
+def compute_burndown(root, excluded=()):
     """Compute exact live Phase 3 & Phase 4 decompilation burn-down metrics."""
-    rodata_bytes = file_size(root, "G4_UP8Shop/sources/Core/Data/g4_rodata_image.bin")
-    rwdata_bytes = file_size(root, "G4_UP8Shop/sources/Core/Data/g4_rwdata_init.bin")
-    global_symbols_lines = file_lines(root, "G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp")
+    gs_rel = "G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
+    vr_rel = "G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp"
+    rdi_rel = "G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp"
+
+    global_symbols_lines = 0 if gs_rel in excluded else file_lines(root, gs_rel)
     global_symbols_hdr_lines = file_lines(root, "G4_UP8Shop/sources/Core/Data/GlobalSymbols.h")
-    vtable_registry_lines = file_lines(root, "G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp")
-    relocated_data_init_lines = file_lines(root, "G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp")
+    vtable_registry_lines = 0 if vr_rel in excluded else file_lines(root, vr_rel)
+    relocated_data_init_lines = 0 if rdi_rel in excluded else file_lines(root, rdi_rel)
+
+    # Report .incbin blob bytes only while GlobalSymbols.cpp is actively compiled & references them
+    gs_active_txt = ""
+    if global_symbols_lines > 0 and os.path.isfile(os.path.join(root, gs_rel)):
+        with open(os.path.join(root, gs_rel), "r", encoding="utf-8", errors="ignore") as f:
+            gs_active_txt = re.sub(r"//[^\n]*", "", f.read())
+    rodata_bytes = (
+        file_size(root, "G4_UP8Shop/sources/Core/Data/g4_rodata_image.bin")
+        if "g4_rodata_image.bin" in gs_active_txt else 0
+    )
+    rwdata_bytes = (
+        file_size(root, "G4_UP8Shop/sources/Core/Data/g4_rwdata_init.bin")
+        if "g4_rwdata_init.bin" in gs_active_txt else 0
+    )
     dfd_rel = "G4_UP8Shop/sources/Core/Decls/DecompForwardDecls.h"
     dfd_lines = file_lines(root, dfd_rel)
     static_vars_lines = file_lines(root, "G4_UP8Shop/sources/Core/Data/DecompStaticVars.cpp")
 
     # Exact compiled TU counts matching CMakeLists.txt
     core_tus = (
-        count_files_with_exts(root, "G4_UP8Shop/sources/Core", (".cpp",), recursive=True)
-        + count_files_with_exts(root, "G4_UP8Shop/sources/Game", (".cpp",), recursive=True)
-        + count_files_with_exts(root, "G4_UP8Shop/lib", (".cpp", ".c"), recursive=True)
-        + count_files_with_exts(root, "G4_UP8Shop/sources/Recovered", (".c",), recursive=False)
+        count_files_with_exts(root, "G4_UP8Shop/sources/Core", (".cpp",), recursive=True, excluded=excluded)
+        + count_files_with_exts(root, "G4_UP8Shop/sources/Game", (".cpp",), recursive=True, excluded=excluded)
+        + count_files_with_exts(root, "G4_UP8Shop/lib", (".cpp", ".c"), recursive=True, excluded=excluded)
+        + count_files_with_exts(root, "G4_UP8Shop/sources/Recovered", (".c",), recursive=False, excluded=excluded)
     )
     extra_tus = (
-        count_files_with_exts(root, "G4_UP8Shop/androidPort/GameSpecific/jni", (".cpp",), recursive=True)
-        + count_files_with_exts(root, "GLLegacy_HDIDFV/jni", (".cpp",), recursive=True)
+        count_files_with_exts(root, "G4_UP8Shop/androidPort/GameSpecific/jni", (".cpp",), recursive=True, excluded=excluded)
+        + count_files_with_exts(root, "GLLegacy_HDIDFV/jni", (".cpp",), recursive=True, excluded=excluded)
     )
     total_tus = core_tus + extra_tus
 
@@ -162,6 +203,8 @@ def compute_burndown(root):
                 if not fn.endswith(SCAN_EXTS):
                     continue
                 p = os.path.join(dp, fn)
+                if os.path.relpath(p, root).replace("\\", "/") in excluded:
+                    continue
                 is_header = fn.endswith((".h", ".hpp"))
                 is_legacy_hdr = is_header and "LegacyDecls" in fn
                 is_dfd = os.path.normcase(os.path.normpath(p)) == dfd_abs
@@ -212,11 +255,12 @@ def main():
     root = os.path.abspath(args.root)
     out_path = os.path.abspath(args.out) if args.out else os.path.join(root, "docs", "stats.js")
 
+    excluded = cmake_excluded_files(root)
     mods = list(modules(root))
     commits = commits_per_module(root, mods)
     groups = collections.OrderedDict()
     for g, name, rel in mods:
-        files, lines, funcs = scan(root, rel)
+        files, lines, funcs = scan(root, rel, excluded=excluded)
         if files == 0:
             continue
         groups.setdefault(g, []).append(
@@ -227,7 +271,7 @@ def main():
         ["git", "rev-list", "--count", "HEAD"],
         cwd=root, capture_output=True, text=True
     ).stdout.strip()
-    burndown = compute_burndown(root)
+    burndown = compute_burndown(root, excluded=excluded)
 
     data = {
         "generated": datetime.date.today().isoformat(),
