@@ -8,8 +8,12 @@
 #include <cstddef>
 #include <cstdint>
 
-extern "C" uint8_t g4_rwdata_image[];
-static inline void *g4r_data(uint32_t va) { return g4_rwdata_image + (va - 0x20307E0u); }
+// [P3C34-DRW-ORIG] extern "C" uint8_t g4_rwdata_image[];
+extern "C" uint8_t g4_p3c_20df7c0[] __asm__("_ZN6glitch4core14IdentityMatrixE"); // [P3C34-DRW-ADD]
+extern "C" uint8_t g4_p3c_20df800[] __asm__("_ZN6glitch4core15Matrix4PoolLockE"); // [P3C34-DRW-ADD]
+extern "C" uint8_t g4_p3c_20df8e0[] __asm__("_ZN6glitch6memory11Matrix4PoolE"); // [P3C34-DRW-ADD]
+// [P3C34-DRW-ORIG] static inline void *g4r_data(uint32_t va) { return g4_rwdata_image + (va - 0x20307E0u); }
+// g4r_data retired by Phase 3C-2e (direct native symbols used below) // [P3C34-DRW-ADD]
 extern "C" {
   void g4r_5e9570(uint32_t * g4p_a1);
   void g4r_85a6e0(uint32_t * g4p_a1);
@@ -1071,15 +1075,19 @@ CLightSceneNode::~CLightSceneNode()
             if (*(reinterpret_cast<uint8_t *>(v3) + 4) != 0) {
                 uint32_t *v5 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*v3)); // G4_PTR32
                 *(reinterpret_cast<uint8_t *>(v3) + 4) = 0;
-                void *spinLock = g4r_data(0x20df800u);
-                void **poolBegin = reinterpret_cast<void **>(g4r_data(0x20df8e0u));
-                uint32_t **poolCur = reinterpret_cast<uint32_t **>(g4r_data(0x20df8e4u));
+                // [P3C34-DRW-ORIG] void *spinLock = g4r_data(0x20df800u);
+                void *spinLock = g4_p3c_20df800; // [P3C34-DRW-ADD]
+                // [P3C34-DRW-ORIG] void **poolBegin = reinterpret_cast<void **>(g4r_data(0x20df8e0u));
+                void **poolBegin = reinterpret_cast<void **>(g4_p3c_20df8e0); // [P3C34-DRW-ADD]
+                // [P3C34-DRW-ORIG] uint32_t **poolCur = reinterpret_cast<uint32_t **>(g4r_data(0x20df8e4u));
+                uint32_t **poolCur = reinterpret_cast<uint32_t **>(g4_p3c_20df8e0 + 4u); // [P3C34-DRW-ADD]
                 g4r_c80160(spinLock);
                 uint32_t *v7 = (*poolCur == *poolBegin)
                     ? reinterpret_cast<uint32_t *>(g4_SExternallyLinkedPool_mallocNeedsResize(poolBegin))
                     : reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*--(*poolCur))); // G4_PTR32
                 g4_SpinLock_Unlock(spinLock);
-                uint32_t *v8 = (v5 != nullptr) ? v5 : reinterpret_cast<uint32_t *>(g4r_data(0x20df7c0u));
+                // [P3C34-DRW-ORIG] uint32_t *v8 = (v5 != nullptr) ? v5 : reinterpret_cast<uint32_t *>(g4r_data(0x20df7c0u));
+                uint32_t *v8 = (v5 != nullptr) ? v5 : reinterpret_cast<uint32_t *>(g4_p3c_20df7c0); // [P3C34-DRW-ADD]
                 sub_F59BC0(v7, v8);
                 *v3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v7)); // G4_PTR32
             }

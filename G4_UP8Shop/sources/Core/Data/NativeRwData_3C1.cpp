@@ -8625,7 +8625,8 @@ struct alignas(16) G4RwWrap_02121410 { uint8_t data[16]; };
 G4RwWrap_02121410 g4_rw_02121410;
 struct alignas(16) G4RwWrap_021214a0 { uint8_t data[32]; };
 G4RwWrap_021214a0 g4_rw_021214a0;
-struct alignas(16) G4RwWrap_021214c0 { uint8_t data[32]; };
+// [P3C34-HKLEAK-ORIG] struct alignas(16) G4RwWrap_021214c0 { uint8_t data[32]; };
+struct alignas(16) G4RwWrap_021214c0 { uint8_t data[64]; }; // [P3C34-HKLEAK-ADD] atomic hkLeakDetectAllocator (0x21214c0..0x2121500)
 G4RwWrap_021214c0 g4_rw_021214c0;
 struct alignas(16) G4RwWrap_02121500 { uint8_t data[32]; };
 G4RwWrap_02121500 g4_rw_02121500;

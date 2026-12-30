@@ -285,8 +285,8 @@ extern const uint8_t g4_p3b4_1cd65fc[] __asm__("unk_1CD65FC");
 #define G4D_1cd646c (*(int32_t *)((void *)(uintptr_t)g4_p3b4_1cd646c))
 #define G4D_1cd6474 (*(int32_t *)((void *)(uintptr_t)g4_p3b4_1cd6474))
 #define G4D_1cd65fc (*(int32_t *)((void *)(uintptr_t)g4_p3b4_1cd65fc))
-#define G4D_2033f40 ((__typeof__(int32_t (*)(int32_t, int32_t)) *)g4r_data(0x2033f40u))
-#define G4D_2034760 (*(char * *)g4r_data(0x2034760u))
+#define G4D_2033f40 ((__typeof__(int32_t (*)(int32_t, int32_t)) *)((void *)(g4_rw_02033ee0 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2033f40u) */
+#define G4D_2034760 (*(char * *)((void *)(g4_rw_02034760 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2034760u) */
 #define G4V_11aa890 ((void *)g4rx_11aa890)
 #define G4V_11aa8e0 ((void *)g4rx_11aa8e0)
 #define G4V_11aab80 ((void *)g4rx_11aab80)

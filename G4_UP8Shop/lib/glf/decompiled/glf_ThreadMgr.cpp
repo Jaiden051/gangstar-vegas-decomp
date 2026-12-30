@@ -430,7 +430,9 @@ glf::Thread::Self * glf::ThreadMgr::GetCurrent(glf::ThreadMgr::Self *self)
 // glf::Thread::Impl members declared in GlfTypes.h
 
 // RW data image (see GlobalSymbols.cpp / tools/extract_data_blobs.py)
-extern uint8_t g4_rwdata_image[1125064];
+// [P3C34-DRW-ORIG] extern uint8_t g4_rwdata_image[1125064];
+extern "C" uint8_t g4_p3c_20ded54[] __asm__("_ZN3glf11PropertyMap5sThisE"); // [P3C34-DRW-ADD]
+extern "C" uint8_t g4_rw_020ded80[]; // [P3C34-DRW-ADD]
 
 // glf::Thread members declared in GlfTypes.h
 
@@ -457,19 +459,22 @@ void glf::Thread::Run(glf::Thread::Self *self)
 
 bool glf::Thread::IsMinStackSizeSet()
 {
-  return *(uint32_t *)(g4_rwdata_image + (0x20ded60u - 0x20307e0u)) != 0;
+  // [P3C34-DRW-ORIG] return *(uint32_t *)(g4_rwdata_image + (0x20ded60u - 0x20307e0u)) != 0;
+  return *reinterpret_cast<uint32_t *>(g4_p3c_20ded54 + 12u) != 0; // [P3C34-DRW-ADD]
 }
 
 uint32_t *glf::Thread::SetMinStackSize(int a1)
 {
-  uint32_t *p = (uint32_t *)(g4_rwdata_image + (0x20ded60u - 0x20307e0u));
+  // [P3C34-DRW-ORIG] uint32_t *p = (uint32_t *)(g4_rwdata_image + (0x20ded60u - 0x20307e0u));
+  uint32_t *p = reinterpret_cast<uint32_t *>(g4_p3c_20ded54 + 12u); // [P3C34-DRW-ADD]
   *p = (uint32_t)a1;
   return p;
 }
 
 char glf::Thread::Init(glf::Thread::Self *self)
 {
-  uint32_t minSz = *(uint32_t *)(g4_rwdata_image + (0x20ded60u - 0x20307e0u));
+  // [P3C34-DRW-ORIG] uint32_t minSz = *(uint32_t *)(g4_rwdata_image + (0x20ded60u - 0x20307e0u));
+  uint32_t minSz = *reinterpret_cast<uint32_t *>(g4_p3c_20ded54 + 12u); // [P3C34-DRW-ADD]
   if ( minSz != 0 )
   {
     if ( *((uint32_t *)self + 2) < minSz )
@@ -631,7 +636,8 @@ uint32_t *glf::Thread::OnStart()
 {
   glf::ThreadMgr::Self *v0 = glf::ThreadMgr::Get();
   glf::ThreadMgr::OnStartThread(v0);
-  glf::TlsNode::Self *tlsNode = (glf::TlsNode::Self *)(g4_rwdata_image + (0x20ded80u - 0x20307e0u));
+  // [P3C34-DRW-ORIG] glf::TlsNode::Self *tlsNode = (glf::TlsNode::Self *)(g4_rwdata_image + (0x20ded80u - 0x20307e0u));
+  glf::TlsNode::Self *tlsNode = reinterpret_cast<glf::TlsNode::Self *>(g4_rw_020ded80); // [P3C34-DRW-ADD]
   uint32_t *result = nullptr;
   if ( *((uint32_t *)tlsNode + 2) != 0 )
   {

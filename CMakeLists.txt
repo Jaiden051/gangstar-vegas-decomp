@@ -113,6 +113,13 @@ target_precompile_headers(Gangstar4Core PRIVATE
 # Exclude GlobalSymbols.cpp from PCH or ensure clean compile even with large static data tables
 set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
+    # [P3C34-SKIP-PCH-BEGIN]
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C2e.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C3a.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C3b.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C3c.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C4.cpp"
+    # [P3C34-SKIP-PCH-END]
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataScalars.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataRttiNames.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataStrings.cpp"

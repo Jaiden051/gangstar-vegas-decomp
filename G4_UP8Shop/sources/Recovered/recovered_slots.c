@@ -10415,44 +10415,44 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_1d36320 (*(char (*)[1])((void *)(uintptr_t)g4_p3b3_1d36320))
 #define G4D_1d373cc (*(char (*)[27])((void *)(uintptr_t)g4_p3b5_1d373cc))
 #define G4D_2031fb0 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x2031fb0u))
-#define G4D_20350e0 (*(char * *)g4r_data(0x20350e0u))
-#define G4D_2035104 (*(char * *)g4r_data(0x2035104u))
-#define G4D_2035dc0 (*(int32_t *)g4r_data(0x2035dc0u))
-#define G4D_2036360 (*(int32_t *)g4r_data(0x2036360u))
-#define G4D_20363a0 (*(int32_t *)g4r_data(0x20363a0u))
-#define G4D_2037d48 (*(__typeof__(int32_t (*)(int32_t, int32_t)) (*)[4])g4r_data(0x2037d48u))
-#define G4D_2037d58 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t, int32_t)) (*)[3])g4r_data(0x2037d58u))
-#define G4D_20386b4 (*(char * *)g4r_data(0x20386b4u))
-#define G4D_203bc20 (*(char * *)g4r_data(0x203bc20u))
-#define G4D_203bc80 (*(char * *)g4r_data(0x203bc80u))
+#define G4D_20350e0 (*(char * *)((void *)(g4_rw_02034760 + 2432u))) /* P3C34-MIGRATED:g4r_data(0x20350e0u) */
+#define G4D_2035104 (*(char * *)((void *)(g4_rw_02034760 + 2468u))) /* P3C34-MIGRATED:g4r_data(0x2035104u) */
+#define G4D_2035dc0 (*(int32_t *)((void *)(g4_rw_02034760 + 5728u))) /* P3C34-MIGRATED:g4r_data(0x2035dc0u) */
+#define G4D_2036360 (*(int32_t *)((void *)(g4_rw_02036330 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2036360u) */
+#define G4D_20363a0 (*(int32_t *)((void *)(g4_rw_020363a0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20363a0u) */
+#define G4D_2037d48 (*(__typeof__(int32_t (*)(int32_t, int32_t)) (*)[4])((void *)(g4_rw_02037ca0 + 168u))) /* P3C34-MIGRATED:g4r_data(0x2037d48u) */
+#define G4D_2037d58 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t, int32_t)) (*)[3])((void *)(g4_rw_02037ca0 + 184u))) /* P3C34-MIGRATED:g4r_data(0x2037d58u) */
+#define G4D_20386b4 (*(char * *)((void *)(g4_rw_02038400 + 692u))) /* P3C34-MIGRATED:g4r_data(0x20386b4u) */
+#define G4D_203bc20 (*(char * *)((void *)(g4_rw_0203b840 + 992u))) /* P3C34-MIGRATED:g4r_data(0x203bc20u) */
+#define G4D_203bc80 (*(char * *)((void *)(g4_rw_0203b840 + 1088u))) /* P3C34-MIGRATED:g4r_data(0x203bc80u) */
 #define G4D_203c2f0 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x203c2f0u))
-#define G4D_203c300 (*(char * *)g4r_data(0x203c300u))
-#define G4D_203c360 (*(char * *)g4r_data(0x203c360u))
-#define G4D_203c3c0 (*(char * *)g4r_data(0x203c3c0u))
-#define G4D_203c540 (*(char * *)g4r_data(0x203c540u))
-#define G4D_203c5a0 (*(char * *)g4r_data(0x203c5a0u))
-#define G4D_203c6a0 (*(int32_t *)g4r_data(0x203c6a0u))
-#define G4D_203c6e0 (*(char * *)g4r_data(0x203c6e0u))
-#define G4D_203c820 (*(char * *)g4r_data(0x203c820u))
-#define G4D_203c880 (*(char * *)g4r_data(0x203c880u))
-#define G4D_203cbe0 (*(char * *)g4r_data(0x203cbe0u))
+#define G4D_203c300 (*(char * *)((void *)(g4_rw_0203c300 + 0u))) /* P3C34-MIGRATED:g4r_data(0x203c300u) */
+#define G4D_203c360 (*(char * *)((void *)(g4_rw_0203c300 + 96u))) /* P3C34-MIGRATED:g4r_data(0x203c360u) */
+#define G4D_203c3c0 (*(char * *)((void *)(g4_rw_0203c300 + 192u))) /* P3C34-MIGRATED:g4r_data(0x203c3c0u) */
+#define G4D_203c540 (*(char * *)((void *)(g4_rw_0203c300 + 576u))) /* P3C34-MIGRATED:g4r_data(0x203c540u) */
+#define G4D_203c5a0 (*(char * *)((void *)(g4_rw_0203c300 + 672u))) /* P3C34-MIGRATED:g4r_data(0x203c5a0u) */
+#define G4D_203c6a0 (*(int32_t *)((void *)(g4_rw_0203c300 + 928u))) /* P3C34-MIGRATED:g4r_data(0x203c6a0u) */
+#define G4D_203c6e0 (*(char * *)((void *)(g4_rw_0203c300 + 992u))) /* P3C34-MIGRATED:g4r_data(0x203c6e0u) */
+#define G4D_203c820 (*(char * *)((void *)(g4_rw_0203c300 + 1312u))) /* P3C34-MIGRATED:g4r_data(0x203c820u) */
+#define G4D_203c880 (*(char * *)((void *)(g4_rw_0203c300 + 1408u))) /* P3C34-MIGRATED:g4r_data(0x203c880u) */
+#define G4D_203cbe0 (*(char * *)((void *)(g4_rw_0203c300 + 2272u))) /* P3C34-MIGRATED:g4r_data(0x203cbe0u) */
 #define G4D_203cd48 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x203cd48u))
-#define G4D_203d500 (*(char * *)g4r_data(0x203d500u))
-#define G4D_203d540 (*(char * *)g4r_data(0x203d540u))
-#define G4D_203d9e0 (*(char * *)g4r_data(0x203d9e0u))
-#define G4D_203da60 (*(char * *)g4r_data(0x203da60u))
-#define G4D_203db4c (*(int32_t *)g4r_data(0x203db4cu))
-#define G4D_203dcc0 (*(char * *)g4r_data(0x203dcc0u))
-#define G4D_203dd20 (*(char * *)g4r_data(0x203dd20u))
-#define G4D_203e380 (*(char * *)g4r_data(0x203e380u))
-#define G4D_203e4e8 (*(char * *)g4r_data(0x203e4e8u))
-#define G4D_203e4fc (*(char * *)g4r_data(0x203e4fcu))
-#define G4D_203e510 (*(char * *)g4r_data(0x203e510u))
-#define G4D_203e524 (*(char * *)g4r_data(0x203e524u))
-#define G4D_203e538 (*(char * *)g4r_data(0x203e538u))
-#define G4D_203e54c (*(char * *)g4r_data(0x203e54cu))
-#define G4D_203e560 (*(char * *)g4r_data(0x203e560u))
-#define G4D_2046780 (*(char * *)g4r_data(0x2046780u))
+#define G4D_203d500 (*(char * *)((void *)(g4_rw_0203cd54 + 1968u))) /* P3C34-MIGRATED:g4r_data(0x203d500u) */
+#define G4D_203d540 (*(char * *)((void *)(g4_rw_0203cd54 + 2032u))) /* P3C34-MIGRATED:g4r_data(0x203d540u) */
+#define G4D_203d9e0 (*(char * *)((void *)(g4_rw_0203cd54 + 3216u))) /* P3C34-MIGRATED:g4r_data(0x203d9e0u) */
+#define G4D_203da60 (*(char * *)((void *)(g4_rw_0203cd54 + 3344u))) /* P3C34-MIGRATED:g4r_data(0x203da60u) */
+#define G4D_203db4c (*(int32_t *)((void *)(g4_rw_0203cd54 + 3580u))) /* P3C34-MIGRATED:g4r_data(0x203db4cu) */
+#define G4D_203dcc0 (*(char * *)((void *)(g4_rw_0203cd54 + 3952u))) /* P3C34-MIGRATED:g4r_data(0x203dcc0u) */
+#define G4D_203dd20 (*(char * *)((void *)(g4_rw_0203cd54 + 4048u))) /* P3C34-MIGRATED:g4r_data(0x203dd20u) */
+#define G4D_203e380 (*(char * *)((void *)(g4_rw_0203e380 + 0u))) /* P3C34-MIGRATED:g4r_data(0x203e380u) */
+#define G4D_203e4e8 (*(char * *)((void *)(g4_rw_0203e4e8 + 8u))) /* P3C34-MIGRATED:g4r_data(0x203e4e8u) */
+#define G4D_203e4fc (*(char * *)((void *)(g4_rw_0203e4e8 + 28u))) /* P3C34-MIGRATED:g4r_data(0x203e4fcu) */
+#define G4D_203e510 (*(char * *)((void *)(g4_rw_0203e510 + 0u))) /* P3C34-MIGRATED:g4r_data(0x203e510u) */
+#define G4D_203e524 (*(char * *)((void *)(g4_rw_0203e510 + 20u))) /* P3C34-MIGRATED:g4r_data(0x203e524u) */
+#define G4D_203e538 (*(char * *)((void *)(g4_rw_0203e510 + 40u))) /* P3C34-MIGRATED:g4r_data(0x203e538u) */
+#define G4D_203e54c (*(char * *)((void *)(g4_rw_0203e510 + 60u))) /* P3C34-MIGRATED:g4r_data(0x203e54cu) */
+#define G4D_203e560 (*(char * *)((void *)(g4_rw_0203e510 + 80u))) /* P3C34-MIGRATED:g4r_data(0x203e560u) */
+#define G4D_2046780 (*(char * *)((void *)(g4_rw_02046780 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2046780u) */
 #define G4D_2047eb8 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x2047eb8u))
 #define G4D_20483c0 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x20483c0u))
 #define G4D_2048428 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2048428u))
@@ -10613,14 +10613,14 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_2079508 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2079508u))
 #define G4D_2079520 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2079520u))
 #define G4D_20795a0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20795a0u))
-#define G4D_207986c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x207986cu))
-#define G4D_2079874 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x2079874u))
-#define G4D_207987c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x207987cu))
-#define G4D_2079884 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x2079884u))
-#define G4D_207988c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x207988cu))
-#define G4D_2079894 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x2079894u))
-#define G4D_207989c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x207989cu))
-#define G4D_20798a4 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x20798a4u))
+#define G4D_207986c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 12u))) /* P3C34-MIGRATED:g4r_data(0x207986cu) */
+#define G4D_2079874 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 20u))) /* P3C34-MIGRATED:g4r_data(0x2079874u) */
+#define G4D_207987c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 28u))) /* P3C34-MIGRATED:g4r_data(0x207987cu) */
+#define G4D_2079884 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 36u))) /* P3C34-MIGRATED:g4r_data(0x2079884u) */
+#define G4D_207988c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 44u))) /* P3C34-MIGRATED:g4r_data(0x207988cu) */
+#define G4D_2079894 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 52u))) /* P3C34-MIGRATED:g4r_data(0x2079894u) */
+#define G4D_207989c (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 60u))) /* P3C34-MIGRATED:g4r_data(0x207989cu) */
+#define G4D_20798a4 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_0207986c + 68u))) /* P3C34-MIGRATED:g4r_data(0x20798a4u) */
 #define G4D_2080518 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2080518u))
 #define G4D_208150c ((__typeof__(int32_t (*)(void)) *)g4r_data(0x208150cu))
 #define G4D_208156c ((__typeof__(int32_t (*)(void)) *)g4r_data(0x208156cu))
@@ -10650,9 +10650,9 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_208d888 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x208d888u))
 #define G4D_208d8a8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x208d8a8u))
 #define G4D_208efe0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x208efe0u))
-#define G4D_2091e00 (*(int32_t * *)g4r_data(0x2091e00u))
-#define G4D_2091ec0 (*(int32_t * *)g4r_data(0x2091ec0u))
-#define G4D_2091f14 (*(int32_t * *)g4r_data(0x2091f14u))
+#define G4D_2091e00 (*(int32_t * *)((void *)(g4_rw_02091e00 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2091e00u) */
+#define G4D_2091ec0 (*(int32_t * *)((void *)(g4_rw_02091e00 + 192u))) /* P3C34-MIGRATED:g4r_data(0x2091ec0u) */
+#define G4D_2091f14 (*(int32_t * *)((void *)(g4_rw_02091e00 + 276u))) /* P3C34-MIGRATED:g4r_data(0x2091f14u) */
 #define G4D_20920e8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20920e8u))
 #define G4D_2092128 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2092128u))
 #define G4D_2092268 (*(__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2092268u))
@@ -10660,11 +10660,11 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_2092308 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2092308u))
 #define G4D_2092388 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2092388u))
 #define G4D_20923a8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20923a8u))
-#define G4D_20923c0 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x20923c0u))
-#define G4D_20923c8 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)g4r_data(0x20923c8u))
+#define G4D_20923c0 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_020923c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20923c0u) */
+#define G4D_20923c8 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) *)((void *)(g4_rw_020923c0 + 8u))) /* P3C34-MIGRATED:g4r_data(0x20923c8u) */
 #define G4D_2092890 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2092890u))
 #define G4D_20928a8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20928a8u))
-#define G4D_2092900 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) (*)[5])g4r_data(0x2092900u))
+#define G4D_2092900 (*(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) (*)[5])((void *)(g4_rw_02092900 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2092900u) */
 #define G4D_2092928 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2092928u))
 #define G4D_2093808 ((__typeof__(void (*)(void)) *)g4r_data(0x2093808u))
 #define G4D_2097368 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2097368u))
@@ -10684,10 +10684,10 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_209b2a8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x209b2a8u))
 #define G4D_209fda8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x209fda8u))
 #define G4D_209ffa8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x209ffa8u))
-#define G4D_20a0260 (*(char * *)g4r_data(0x20a0260u))
+#define G4D_20a0260 (*(char * *)((void *)(g4_rw_020a0260 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20a0260u) */
 #define G4D_20a0b48 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a0b48u))
 #define G4D_20a11d8 (*(__typeof__(int32_t (*)(int32_t *, uint32_t)) *)g4r_data(0x20a11d8u))
-#define G4D_20a18d0 (*(char * *)g4r_data(0x20a18d0u))
+#define G4D_20a18d0 (*(char * *)((void *)(g4_rw_020a1860 + 112u))) /* P3C34-MIGRATED:g4r_data(0x20a18d0u) */
 #define G4D_20a1908 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a1908u))
 #define G4D_20a1948 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a1948u))
 #define G4D_20a1ac8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a1ac8u))
@@ -10702,20 +10702,20 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_20a4208 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a4208u))
 #define G4D_20a42c8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a42c8u))
 #define G4D_20a44e8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a44e8u))
-#define G4D_20a56a0 (*(char * *)g4r_data(0x20a56a0u))
+#define G4D_20a56a0 (*(char * *)((void *)(g4_rw_020a56a0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20a56a0u) */
 #define G4D_20a5700 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5700u))
 #define G4D_20a5768 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5768u))
 #define G4D_20a5860 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5860u))
 #define G4D_20a58d8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a58d8u))
-#define G4D_20a5aa0 (*(char * *)g4r_data(0x20a5aa0u))
+#define G4D_20a5aa0 (*(char * *)((void *)(g4_rw_020a5aa0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20a5aa0u) */
 #define G4D_20a5ae8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5ae8u))
 #define G4D_20a5bc0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5bc0u))
 #define G4D_20a5c38 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5c38u))
 #define G4D_20a5d00 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5d00u))
-#define G4D_20a5d20 (*(char * *)g4r_data(0x20a5d20u))
+#define G4D_20a5d20 (*(char * *)((void *)(g4_rw_020a5d20 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20a5d20u) */
 #define G4D_20a5d68 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a5d68u))
-#define G4D_20a5de0 (*(char * *)g4r_data(0x20a5de0u))
-#define G4D_20a5ec0 (*(char * *)g4r_data(0x20a5ec0u))
+#define G4D_20a5de0 (*(char * *)((void *)(g4_rw_020a5dbc + 48u))) /* P3C34-MIGRATED:g4r_data(0x20a5de0u) */
+#define G4D_20a5ec0 (*(char * *)((void *)(g4_rw_020a5dbc + 272u))) /* P3C34-MIGRATED:g4r_data(0x20a5ec0u) */
 #define G4D_20a6100 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a6100u))
 #define G4D_20a61f8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a61f8u))
 #define G4D_20a6350 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a6350u))
@@ -10769,8 +10769,8 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_20ab014 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x20ab014u))
 #define G4D_20ab2c8 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x20ab2c8u))
 #define G4D_20ab970 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x20ab970u))
-#define G4D_20b0d78 ((char * * *)g4r_data(0x20b0d78u))
-#define G4D_20b0de0 (*(char * *)g4r_data(0x20b0de0u))
+#define G4D_20b0d78 ((char * * *)((void *)(g4_rw_020b0d78 + 8u))) /* P3C34-MIGRATED:g4r_data(0x20b0d78u) */
+#define G4D_20b0de0 (*(char * *)((void *)(g4_rw_020b0d78 + 112u))) /* P3C34-MIGRATED:g4r_data(0x20b0de0u) */
 #define G4D_20b1b88 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20b1b88u))
 #define G4D_20b2548 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20b2548u))
 #define G4D_20babfc (*(uint32_t (*)[5])((void *)(g4_rw_020babfc + 12u))) /* P3C-MIGRATED:g4r_data(0x20babfcu) */
@@ -10786,18 +10786,18 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_20baddc (*(char *)((void *)(g4_rw_020baddc + 12u))) /* P3C-MIGRATED:g4r_data(0x20baddcu) */
 #define G4D_20bade5 (*(char *)((void *)(g4_rw_020bade5 + 5u))) /* P3C-MIGRATED:g4r_data(0x20bade5u) */
 #define G4D_20bae00 (*(int32_t *)((void *)(g4_rw_020bae00 + 0u))) /* P3C-MIGRATED:g4r_data(0x20bae00u) */
-#define G4D_20baeac (*(char * (*)[6])g4r_data(0x20baeacu))
+#define G4D_20baeac (*(char * (*)[6])((void *)(g4_rw_020bae40 + 108u))) /* P3C34-MIGRATED:g4r_data(0x20baeacu) */
 #define G4D_20bb030 (*(int32_t *)((void *)(g4_rw_020bb030 + 0u))) /* P3C-MIGRATED:g4r_data(0x20bb030u) */
 #define G4D_20bb034 (*(int32_t *)((void *)(g4_rw_020bb034 + 4u))) /* P3C-MIGRATED:g4r_data(0x20bb034u) */
 #define G4D_20bb040 (*(int32_t *)((void *)(g4_rw_020bb040 + 0u))) /* P3C-MIGRATED:g4r_data(0x20bb040u) */
-#define G4D_20bb2b0 (*(char * (*)[2])g4r_data(0x20bb2b0u))
-#define G4D_20bb2c0 (*(char * (*)[2])g4r_data(0x20bb2c0u))
-#define G4D_20bb300 (*(char * (*)[18])g4r_data(0x20bb300u))
-#define G4D_20bb3f0 (*(char * (*)[5])g4r_data(0x20bb3f0u))
-#define G4D_20bb520 (*(char * (*)[14])g4r_data(0x20bb520u))
-#define G4D_20bb5a0 (*(char * (*)[26])g4r_data(0x20bb5a0u))
-#define G4D_20bb640 (*(char * (*)[6])g4r_data(0x20bb640u))
-#define G4D_20bb660 (*(char * (*)[407])g4r_data(0x20bb660u))
+#define G4D_20bb2b0 (*(char * (*)[2])((void *)(g4_rw_020bb054 + 608u))) /* P3C34-MIGRATED:g4r_data(0x20bb2b0u) */
+#define G4D_20bb2c0 (*(char * (*)[2])((void *)(g4_rw_020bb054 + 624u))) /* P3C34-MIGRATED:g4r_data(0x20bb2c0u) */
+#define G4D_20bb300 (*(char * (*)[18])((void *)(g4_rw_020bb054 + 688u))) /* P3C34-MIGRATED:g4r_data(0x20bb300u) */
+#define G4D_20bb3f0 (*(char * (*)[5])((void *)(g4_rw_020bb054 + 928u))) /* P3C34-MIGRATED:g4r_data(0x20bb3f0u) */
+#define G4D_20bb520 (*(char * (*)[14])((void *)(g4_rw_020bb054 + 1232u))) /* P3C34-MIGRATED:g4r_data(0x20bb520u) */
+#define G4D_20bb5a0 (*(char * (*)[26])((void *)(g4_rw_020bb054 + 1360u))) /* P3C34-MIGRATED:g4r_data(0x20bb5a0u) */
+#define G4D_20bb640 (*(char * (*)[6])((void *)(g4_rw_020bb054 + 1520u))) /* P3C34-MIGRATED:g4r_data(0x20bb640u) */
+#define G4D_20bb660 (*(char * (*)[407])((void *)(g4_rw_020bb054 + 1552u))) /* P3C34-MIGRATED:g4r_data(0x20bb660u) */
 #define G4D_20bcbb4 (*(char *)((void *)(g4_rw_020bcbb4 + 4u))) /* P3C-MIGRATED:g4r_data(0x20bcbb4u) */
 #define G4D_20bcbb5 (*(char *)((void *)(g4_rw_020bcbb5 + 5u))) /* P3C-MIGRATED:g4r_data(0x20bcbb5u) */
 #define G4D_20bcbb6 (*(char *)((void *)(g4_rw_020bcbb6 + 6u))) /* P3C-MIGRATED:g4r_data(0x20bcbb6u) */
@@ -10817,17 +10817,17 @@ extern const uint8_t g4_p3b5_1d373cc[] __asm__("byte_1D373CC");
 #define G4D_20c17f8 (*(uint8_t *)((void *)(g4_rw_020c17f8 + 8u))) /* P3C-MIGRATED:g4r_data(0x20c17f8u) */
 #define G4D_20c17fa (*(uint8_t *)((void *)(g4_rw_020c17fa + 10u))) /* P3C-MIGRATED:g4r_data(0x20c17fau) */
 #define G4D_20c1830 (*(int32_t *)((void *)(g4_rw_020c1830 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c1830u) */
-#define G4D_20c1b40 (*(__typeof__(int32_t (*)(void *)) *)g4r_data(0x20c1b40u))
-#define G4D_20c1b54 (*(char * (*)[4])g4r_data(0x20c1b54u))
-#define G4D_20c1b58 (*(char * (*)[3])g4r_data(0x20c1b58u))
-#define G4D_20c1c04 (*(char * *)g4r_data(0x20c1c04u))
-#define G4D_20c2364 (*(char * (*)[6])g4r_data(0x20c2364u))
-#define G4D_20c2368 (*(char * (*)[5])g4r_data(0x20c2368u))
-#define G4D_20c236c (*(char * (*)[4])g4r_data(0x20c236cu))
-#define G4D_20c2370 (*(char * (*)[3])g4r_data(0x20c2370u))
-#define G4D_20c2374 (*(char * (*)[2])g4r_data(0x20c2374u))
-#define G4D_20c2378 (*(char * *)g4r_data(0x20c2378u))
-#define G4D_20c23a0 (*(char * *)g4r_data(0x20c23a0u))
+#define G4D_20c1b40 (*(__typeof__(int32_t (*)(void *)) *)((void *)(g4_rw_020c1b14 + 48u))) /* P3C34-MIGRATED:g4r_data(0x20c1b40u) */
+#define G4D_20c1b54 (*(char * (*)[4])((void *)(g4_rw_020c1b54 + 4u))) /* P3C34-MIGRATED:g4r_data(0x20c1b54u) */
+#define G4D_20c1b58 (*(char * (*)[3])((void *)(g4_rw_020c1b54 + 8u))) /* P3C34-MIGRATED:g4r_data(0x20c1b58u) */
+#define G4D_20c1c04 (*(char * *)((void *)(g4_rw_020c1c04 + 4u))) /* P3C34-MIGRATED:g4r_data(0x20c1c04u) */
+#define G4D_20c2364 (*(char * (*)[6])((void *)(g4_rw_020c2364 + 4u))) /* P3C34-MIGRATED:g4r_data(0x20c2364u) */
+#define G4D_20c2368 (*(char * (*)[5])((void *)(g4_rw_020c2364 + 8u))) /* P3C34-MIGRATED:g4r_data(0x20c2368u) */
+#define G4D_20c236c (*(char * (*)[4])((void *)(g4_rw_020c2364 + 12u))) /* P3C34-MIGRATED:g4r_data(0x20c236cu) */
+#define G4D_20c2370 (*(char * (*)[3])((void *)(g4_rw_020c2364 + 16u))) /* P3C34-MIGRATED:g4r_data(0x20c2370u) */
+#define G4D_20c2374 (*(char * (*)[2])((void *)(g4_rw_020c2364 + 20u))) /* P3C34-MIGRATED:g4r_data(0x20c2374u) */
+#define G4D_20c2378 (*(char * *)((void *)(g4_rw_020c2364 + 24u))) /* P3C34-MIGRATED:g4r_data(0x20c2378u) */
+#define G4D_20c23a0 (*(char * *)((void *)(g4_rw_020c23a0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c23a0u) */
 #define G4D_20c28f4 ((char *)((void *)(g4_rw_020c28f4 + 4u))) /* P3C-MIGRATED:g4r_data(0x20c28f4u) */
 extern uint32_t g4sym_20c6d48[4] __asm__("g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE");
 #define G4D_20c6d48 g4sym_20c6d48
@@ -10838,138 +10838,138 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_20c7924 (*(float *)((void *)(g4_rw_020c7920 + 4u))) /* P3C-MIGRATED:g4r_data(0x20c7924u) */
 #define G4D_20c7928 (*(float *)((void *)(g4_rw_020c7920 + 8u))) /* P3C-MIGRATED:g4r_data(0x20c7928u) */
 #define G4D_20c792c (*(float *)((void *)(g4_rw_020c7920 + 12u))) /* P3C-MIGRATED:g4r_data(0x20c792cu) */
-#define G4D_20c81e0 (*(char * *)g4r_data(0x20c81e0u))
-#define G4D_20c8248 (*(uint32_t *)g4r_data(0x20c8248u))
-#define G4D_20c8278 (*(uint32_t *)g4r_data(0x20c8278u))
-#define G4D_20c8300 (*(char * * (*)[5])g4r_data(0x20c8300u))
-#define G4D_20c8310 (*(char * * *)g4r_data(0x20c8310u))
+#define G4D_20c81e0 (*(char * *)((void *)(g4_rw_020c81e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c81e0u) */
+#define G4D_20c8248 (*(uint32_t *)((void *)(g4_rw_020c81e0 + 104u))) /* P3C34-MIGRATED:g4r_data(0x20c8248u) */
+#define G4D_20c8278 (*(uint32_t *)((void *)(g4_rw_020c81e0 + 152u))) /* P3C34-MIGRATED:g4r_data(0x20c8278u) */
+#define G4D_20c8300 (*(char * * (*)[5])((void *)(g4_rw_020c81e0 + 288u))) /* P3C34-MIGRATED:g4r_data(0x20c8300u) */
+#define G4D_20c8310 (*(char * * *)((void *)(g4_rw_020c81e0 + 304u))) /* P3C34-MIGRATED:g4r_data(0x20c8310u) */
 #define G4D_20c89b0 (*(float *)((void *)(g4_rw_020c89b0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c89b0u) */
 #define G4D_20c89b4 (*(float *)((void *)(g4_rw_020c89b0 + 4u))) /* P3C-MIGRATED:g4r_data(0x20c89b4u) */
 #define G4D_20c89b8 (*(float *)((void *)(g4_rw_020c89b0 + 8u))) /* P3C-MIGRATED:g4r_data(0x20c89b8u) */
 #define G4D_20c89bc (*(float *)((void *)(g4_rw_020c89b0 + 12u))) /* P3C-MIGRATED:g4r_data(0x20c89bcu) */
 #define G4D_20c89e0 (*(float *)((void *)(g4_rw_020c89e0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c89e0u) */
 #define G4D_20c89f0 (*(float *)((void *)(g4_rw_020c89f0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c89f0u) */
-#define G4D_20c8b70 (*(char *)g4r_data(0x20c8b70u))
-#define G4D_20c8b71 (*(char *)g4r_data(0x20c8b71u))
-#define G4D_20c8b72 (*(char *)g4r_data(0x20c8b72u))
+#define G4D_20c8b70 (*(char *)((void *)(g4_rw_020c8b70 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8b70u) */
+#define G4D_20c8b71 (*(char *)((void *)(g4_rw_020c8b70 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8b71u) */
+#define G4D_20c8b72 (*(char *)((void *)(g4_rw_020c8b70 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8b72u) */
 #define G4D_20c8b80 (*(char *)((void *)(g4_rw_020c8b80 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8b80u) */
 #define G4D_20c8b81 (*(char *)((void *)(g4_rw_020c8b80 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8b81u) */
 #define G4D_20c8b82 (*(char *)((void *)(g4_rw_020c8b80 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8b82u) */
-#define G4D_20c8b90 (*(char *)g4r_data(0x20c8b90u))
-#define G4D_20c8b91 (*(char *)g4r_data(0x20c8b91u))
-#define G4D_20c8b92 (*(char *)g4r_data(0x20c8b92u))
+#define G4D_20c8b90 (*(char *)((void *)(g4_rw_020c8b90 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8b90u) */
+#define G4D_20c8b91 (*(char *)((void *)(g4_rw_020c8b90 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8b91u) */
+#define G4D_20c8b92 (*(char *)((void *)(g4_rw_020c8b90 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8b92u) */
 #define G4D_20c8ba0 (*(char *)((void *)(g4_rw_020c8ba0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8ba0u) */
 #define G4D_20c8ba1 (*(char *)((void *)(g4_rw_020c8ba0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8ba1u) */
 #define G4D_20c8ba2 (*(char *)((void *)(g4_rw_020c8ba0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8ba2u) */
-#define G4D_20c8bb0 (*(char *)g4r_data(0x20c8bb0u))
-#define G4D_20c8bb1 (*(char *)g4r_data(0x20c8bb1u))
-#define G4D_20c8bb2 (*(char *)g4r_data(0x20c8bb2u))
+#define G4D_20c8bb0 (*(char *)((void *)(g4_rw_020c8bb0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8bb0u) */
+#define G4D_20c8bb1 (*(char *)((void *)(g4_rw_020c8bb0 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8bb1u) */
+#define G4D_20c8bb2 (*(char *)((void *)(g4_rw_020c8bb0 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8bb2u) */
 #define G4D_20c8bc0 (*(char *)((void *)(g4_rw_020c8bc0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8bc0u) */
 #define G4D_20c8bc1 (*(char *)((void *)(g4_rw_020c8bc0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8bc1u) */
 #define G4D_20c8bc2 (*(char *)((void *)(g4_rw_020c8bc0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8bc2u) */
-#define G4D_20c8bd0 (*(char *)g4r_data(0x20c8bd0u))
-#define G4D_20c8bd1 (*(char *)g4r_data(0x20c8bd1u))
-#define G4D_20c8bd2 (*(char *)g4r_data(0x20c8bd2u))
+#define G4D_20c8bd0 (*(char *)((void *)(g4_rw_020c8bd0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8bd0u) */
+#define G4D_20c8bd1 (*(char *)((void *)(g4_rw_020c8bd0 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8bd1u) */
+#define G4D_20c8bd2 (*(char *)((void *)(g4_rw_020c8bd0 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8bd2u) */
 #define G4D_20c8be0 (*(char *)((void *)(g4_rw_020c8be0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8be0u) */
 #define G4D_20c8be1 (*(char *)((void *)(g4_rw_020c8be0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8be1u) */
 #define G4D_20c8be2 (*(char *)((void *)(g4_rw_020c8be0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8be2u) */
-#define G4D_20c8bf0 (*(char *)g4r_data(0x20c8bf0u))
-#define G4D_20c8bf1 (*(char *)g4r_data(0x20c8bf1u))
-#define G4D_20c8bf2 (*(char *)g4r_data(0x20c8bf2u))
+#define G4D_20c8bf0 (*(char *)((void *)(g4_rw_020c8bf0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8bf0u) */
+#define G4D_20c8bf1 (*(char *)((void *)(g4_rw_020c8bf0 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8bf1u) */
+#define G4D_20c8bf2 (*(char *)((void *)(g4_rw_020c8bf0 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8bf2u) */
 #define G4D_20c8c00 (*(char *)((void *)(g4_rw_020c8c00 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8c00u) */
 #define G4D_20c8c01 (*(char *)((void *)(g4_rw_020c8c00 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8c01u) */
 #define G4D_20c8c02 (*(char *)((void *)(g4_rw_020c8c00 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8c02u) */
-#define G4D_20c8c10 (*(char *)g4r_data(0x20c8c10u))
-#define G4D_20c8c11 (*(char *)g4r_data(0x20c8c11u))
-#define G4D_20c8c12 (*(char *)g4r_data(0x20c8c12u))
+#define G4D_20c8c10 (*(char *)((void *)(g4_rw_020c8c10 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8c10u) */
+#define G4D_20c8c11 (*(char *)((void *)(g4_rw_020c8c10 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8c11u) */
+#define G4D_20c8c12 (*(char *)((void *)(g4_rw_020c8c10 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8c12u) */
 #define G4D_20c8c20 (*(char *)((void *)(g4_rw_020c8c20 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8c20u) */
 #define G4D_20c8c21 (*(char *)((void *)(g4_rw_020c8c20 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8c21u) */
 #define G4D_20c8c22 (*(char *)((void *)(g4_rw_020c8c20 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8c22u) */
-#define G4D_20c8c30 (*(char *)g4r_data(0x20c8c30u))
-#define G4D_20c8c31 (*(char *)g4r_data(0x20c8c31u))
-#define G4D_20c8c32 (*(char *)g4r_data(0x20c8c32u))
+#define G4D_20c8c30 (*(char *)((void *)(g4_rw_020c8c30 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8c30u) */
+#define G4D_20c8c31 (*(char *)((void *)(g4_rw_020c8c30 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8c31u) */
+#define G4D_20c8c32 (*(char *)((void *)(g4_rw_020c8c30 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8c32u) */
 #define G4D_20c8c40 (*(char *)((void *)(g4_rw_020c8c40 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8c40u) */
 #define G4D_20c8c41 (*(char *)((void *)(g4_rw_020c8c40 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8c41u) */
 #define G4D_20c8c42 (*(char *)((void *)(g4_rw_020c8c40 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8c42u) */
-#define G4D_20c8c60 (*(char * *)g4r_data(0x20c8c60u))
-#define G4D_20c8c98 (*(int32_t *)g4r_data(0x20c8c98u))
-#define G4D_20c8cc0 (*(char *)g4r_data(0x20c8cc0u))
-#define G4D_20c8cc1 (*(char *)g4r_data(0x20c8cc1u))
-#define G4D_20c8cc2 (*(char *)g4r_data(0x20c8cc2u))
+#define G4D_20c8c60 (*(char * *)((void *)(g4_rw_020c8c60 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8c60u) */
+#define G4D_20c8c98 (*(int32_t *)((void *)(g4_rw_020c8c60 + 56u))) /* P3C34-MIGRATED:g4r_data(0x20c8c98u) */
+#define G4D_20c8cc0 (*(char *)((void *)(g4_rw_020c8c60 + 96u))) /* P3C34-MIGRATED:g4r_data(0x20c8cc0u) */
+#define G4D_20c8cc1 (*(char *)((void *)(g4_rw_020c8c60 + 97u))) /* P3C34-MIGRATED:g4r_data(0x20c8cc1u) */
+#define G4D_20c8cc2 (*(char *)((void *)(g4_rw_020c8c60 + 98u))) /* P3C34-MIGRATED:g4r_data(0x20c8cc2u) */
 #define G4D_20c8cd0 (*(char *)((void *)(g4_rw_020c8cd0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8cd0u) */
 #define G4D_20c8cd1 (*(char *)((void *)(g4_rw_020c8cd0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8cd1u) */
 #define G4D_20c8cd2 (*(char *)((void *)(g4_rw_020c8cd0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8cd2u) */
-#define G4D_20c8ce0 (*(char *)g4r_data(0x20c8ce0u))
-#define G4D_20c8ce1 (*(char *)g4r_data(0x20c8ce1u))
-#define G4D_20c8ce2 (*(char *)g4r_data(0x20c8ce2u))
+#define G4D_20c8ce0 (*(char *)((void *)(g4_rw_020c8ce0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8ce0u) */
+#define G4D_20c8ce1 (*(char *)((void *)(g4_rw_020c8ce0 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8ce1u) */
+#define G4D_20c8ce2 (*(char *)((void *)(g4_rw_020c8ce0 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8ce2u) */
 #define G4D_20c8cf0 (*(char *)((void *)(g4_rw_020c8cf0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8cf0u) */
 #define G4D_20c8cf1 (*(char *)((void *)(g4_rw_020c8cf0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8cf1u) */
 #define G4D_20c8cf2 (*(char *)((void *)(g4_rw_020c8cf0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8cf2u) */
-#define G4D_20c8d00 (*(char * * (*)[2])g4r_data(0x20c8d00u))
-#define G4D_20c8d10 (*(char *)g4r_data(0x20c8d10u))
-#define G4D_20c8d11 (*(char *)g4r_data(0x20c8d11u))
-#define G4D_20c8d12 (*(char *)g4r_data(0x20c8d12u))
+#define G4D_20c8d00 (*(char * * (*)[2])((void *)(g4_rw_020c8d00 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8d00u) */
+#define G4D_20c8d10 (*(char *)((void *)(g4_rw_020c8d00 + 16u))) /* P3C34-MIGRATED:g4r_data(0x20c8d10u) */
+#define G4D_20c8d11 (*(char *)((void *)(g4_rw_020c8d00 + 17u))) /* P3C34-MIGRATED:g4r_data(0x20c8d11u) */
+#define G4D_20c8d12 (*(char *)((void *)(g4_rw_020c8d00 + 18u))) /* P3C34-MIGRATED:g4r_data(0x20c8d12u) */
 #define G4D_20c8d20 (*(char *)((void *)(g4_rw_020c8d20 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8d20u) */
 #define G4D_20c8d21 (*(char *)((void *)(g4_rw_020c8d20 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8d21u) */
 #define G4D_20c8d22 (*(char *)((void *)(g4_rw_020c8d20 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8d22u) */
-#define G4D_20c8d30 (*(char *)g4r_data(0x20c8d30u))
-#define G4D_20c8d31 (*(char *)g4r_data(0x20c8d31u))
-#define G4D_20c8d32 (*(char *)g4r_data(0x20c8d32u))
+#define G4D_20c8d30 (*(char *)((void *)(g4_rw_020c8d30 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8d30u) */
+#define G4D_20c8d31 (*(char *)((void *)(g4_rw_020c8d30 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8d31u) */
+#define G4D_20c8d32 (*(char *)((void *)(g4_rw_020c8d30 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8d32u) */
 #define G4D_20c8d40 (*(char *)((void *)(g4_rw_020c8d40 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8d40u) */
 #define G4D_20c8d41 (*(char *)((void *)(g4_rw_020c8d40 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8d41u) */
 #define G4D_20c8d42 (*(char *)((void *)(g4_rw_020c8d40 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8d42u) */
-#define G4D_20c8d50 (*(char *)g4r_data(0x20c8d50u))
-#define G4D_20c8d51 (*(char *)g4r_data(0x20c8d51u))
-#define G4D_20c8d52 (*(char *)g4r_data(0x20c8d52u))
+#define G4D_20c8d50 (*(char *)((void *)(g4_rw_020c8d50 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8d50u) */
+#define G4D_20c8d51 (*(char *)((void *)(g4_rw_020c8d50 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8d51u) */
+#define G4D_20c8d52 (*(char *)((void *)(g4_rw_020c8d50 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8d52u) */
 #define G4D_20c8d60 (*(char *)((void *)(g4_rw_020c8d60 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8d60u) */
 #define G4D_20c8d61 (*(char *)((void *)(g4_rw_020c8d60 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8d61u) */
 #define G4D_20c8d62 (*(char *)((void *)(g4_rw_020c8d60 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8d62u) */
-#define G4D_20c8d70 (*(char *)g4r_data(0x20c8d70u))
-#define G4D_20c8d71 (*(char *)g4r_data(0x20c8d71u))
-#define G4D_20c8d72 (*(char *)g4r_data(0x20c8d72u))
+#define G4D_20c8d70 (*(char *)((void *)(g4_rw_020c8d70 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8d70u) */
+#define G4D_20c8d71 (*(char *)((void *)(g4_rw_020c8d70 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8d71u) */
+#define G4D_20c8d72 (*(char *)((void *)(g4_rw_020c8d70 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8d72u) */
 #define G4D_20c8d80 (*(char *)((void *)(g4_rw_020c8d80 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8d80u) */
 #define G4D_20c8d81 (*(char *)((void *)(g4_rw_020c8d80 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8d81u) */
 #define G4D_20c8d82 (*(char *)((void *)(g4_rw_020c8d80 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8d82u) */
-#define G4D_20c8d90 (*(char *)g4r_data(0x20c8d90u))
-#define G4D_20c8d91 (*(char *)g4r_data(0x20c8d91u))
-#define G4D_20c8d92 (*(char *)g4r_data(0x20c8d92u))
+#define G4D_20c8d90 (*(char *)((void *)(g4_rw_020c8d90 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8d90u) */
+#define G4D_20c8d91 (*(char *)((void *)(g4_rw_020c8d90 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8d91u) */
+#define G4D_20c8d92 (*(char *)((void *)(g4_rw_020c8d90 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8d92u) */
 #define G4D_20c8da0 (*(char *)((void *)(g4_rw_020c8da0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8da0u) */
 #define G4D_20c8da1 (*(char *)((void *)(g4_rw_020c8da0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8da1u) */
 #define G4D_20c8da2 (*(char *)((void *)(g4_rw_020c8da0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8da2u) */
-#define G4D_20c8db0 (*(char *)g4r_data(0x20c8db0u))
-#define G4D_20c8db1 (*(char *)g4r_data(0x20c8db1u))
-#define G4D_20c8db2 (*(char *)g4r_data(0x20c8db2u))
+#define G4D_20c8db0 (*(char *)((void *)(g4_rw_020c8db0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c8db0u) */
+#define G4D_20c8db1 (*(char *)((void *)(g4_rw_020c8db0 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c8db1u) */
+#define G4D_20c8db2 (*(char *)((void *)(g4_rw_020c8db0 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c8db2u) */
 #define G4D_20c8dc0 (*(char *)((void *)(g4_rw_020c8dc0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c8dc0u) */
 #define G4D_20c8dc1 (*(char *)((void *)(g4_rw_020c8dc0 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c8dc1u) */
 #define G4D_20c8dc2 (*(char *)((void *)(g4_rw_020c8dc0 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c8dc2u) */
-#define G4D_20c9000 (*(char *)g4r_data(0x20c9000u))
-#define G4D_20c9001 (*(char *)g4r_data(0x20c9001u))
-#define G4D_20c9002 (*(char *)g4r_data(0x20c9002u))
+#define G4D_20c9000 (*(char *)((void *)(g4_rw_020c9000 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c9000u) */
+#define G4D_20c9001 (*(char *)((void *)(g4_rw_020c9000 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c9001u) */
+#define G4D_20c9002 (*(char *)((void *)(g4_rw_020c9000 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c9002u) */
 #define G4D_20c9010 (*(char *)((void *)(g4_rw_020c9010 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c9010u) */
 #define G4D_20c9011 (*(char *)((void *)(g4_rw_020c9010 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c9011u) */
 #define G4D_20c9012 (*(char *)((void *)(g4_rw_020c9010 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c9012u) */
-#define G4D_20c9020 (*(char *)g4r_data(0x20c9020u))
-#define G4D_20c9021 (*(char *)g4r_data(0x20c9021u))
-#define G4D_20c9022 (*(char *)g4r_data(0x20c9022u))
+#define G4D_20c9020 (*(char *)((void *)(g4_rw_020c9020 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c9020u) */
+#define G4D_20c9021 (*(char *)((void *)(g4_rw_020c9020 + 1u))) /* P3C34-MIGRATED:g4r_data(0x20c9021u) */
+#define G4D_20c9022 (*(char *)((void *)(g4_rw_020c9020 + 2u))) /* P3C34-MIGRATED:g4r_data(0x20c9022u) */
 #define G4D_20c9030 (*(char *)((void *)(g4_rw_020c9030 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c9030u) */
 #define G4D_20c9031 (*(char *)((void *)(g4_rw_020c9030 + 1u))) /* P3C-MIGRATED:g4r_data(0x20c9031u) */
 #define G4D_20c9032 (*(char *)((void *)(g4_rw_020c9030 + 2u))) /* P3C-MIGRATED:g4r_data(0x20c9032u) */
-#define G4D_20c91c0 (*(char * *)g4r_data(0x20c91c0u))
-#define G4D_20c92d0 (*(uint32_t *)g4r_data(0x20c92d0u))
-#define G4D_20c9318 (*(uint32_t *)g4r_data(0x20c9318u))
-#define G4D_20c9360 (*(char * *)g4r_data(0x20c9360u))
-#define G4D_20c9380 (*(int32_t *)g4r_data(0x20c9380u))
-#define G4D_20c93b0 (*(char * * (*)[3])g4r_data(0x20c93b0u))
-#define G4D_20c93b4 (*(char * * (*)[2])g4r_data(0x20c93b4u))
-#define G4D_20c93c0 (*(char * * *)g4r_data(0x20c93c0u))
-#define G4D_20c9540 (*(char * *)g4r_data(0x20c9540u))
-#define G4D_20c9560 (*(int32_t *)g4r_data(0x20c9560u))
-#define G4D_20c9590 (*(char * * *)g4r_data(0x20c9590u))
+#define G4D_20c91c0 (*(char * *)((void *)(g4_rw_020c91a0 + 32u))) /* P3C34-MIGRATED:g4r_data(0x20c91c0u) */
+#define G4D_20c92d0 (*(uint32_t *)((void *)(g4_rw_020c91a0 + 304u))) /* P3C34-MIGRATED:g4r_data(0x20c92d0u) */
+#define G4D_20c9318 (*(uint32_t *)((void *)(g4_rw_020c91a0 + 376u))) /* P3C34-MIGRATED:g4r_data(0x20c9318u) */
+#define G4D_20c9360 (*(char * *)((void *)(g4_rw_020c91a0 + 448u))) /* P3C34-MIGRATED:g4r_data(0x20c9360u) */
+#define G4D_20c9380 (*(int32_t *)((void *)(g4_rw_020c91a0 + 480u))) /* P3C34-MIGRATED:g4r_data(0x20c9380u) */
+#define G4D_20c93b0 (*(char * * (*)[3])((void *)(g4_rw_020c91a0 + 528u))) /* P3C34-MIGRATED:g4r_data(0x20c93b0u) */
+#define G4D_20c93b4 (*(char * * (*)[2])((void *)(g4_rw_020c91a0 + 532u))) /* P3C34-MIGRATED:g4r_data(0x20c93b4u) */
+#define G4D_20c93c0 (*(char * * *)((void *)(g4_rw_020c91a0 + 544u))) /* P3C34-MIGRATED:g4r_data(0x20c93c0u) */
+#define G4D_20c9540 (*(char * *)((void *)(g4_rw_020c9540 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20c9540u) */
+#define G4D_20c9560 (*(int32_t *)((void *)(g4_rw_020c9540 + 32u))) /* P3C34-MIGRATED:g4r_data(0x20c9560u) */
+#define G4D_20c9590 (*(char * * *)((void *)(g4_rw_020c9540 + 80u))) /* P3C34-MIGRATED:g4r_data(0x20c9590u) */
 #define G4D_20c98b0 (*(int32_t * *)((void *)(g4_rw_020c98b0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20c98b0u) */
-#define G4D_20d0108 (*(__typeof__(void * (*)(uint32_t, uint32_t)) *)g4r_data(0x20d0108u))
-#define G4D_20d010c (*(__typeof__(char * (*)(char *)) *)g4r_data(0x20d010cu))
-#define G4D_20d0114 (*(__typeof__(void (*)(void *)) *)g4r_data(0x20d0114u))
-#define G4D_20d0118 (*(__typeof__(void * (*)(uint32_t)) *)g4r_data(0x20d0118u))
+#define G4D_20d0108 (*(__typeof__(void * (*)(uint32_t, uint32_t)) *)((void *)(g4_rw_020d0108 + 8u))) /* P3C34-MIGRATED:g4r_data(0x20d0108u) */
+#define G4D_20d010c (*(__typeof__(char * (*)(char *)) *)((void *)(g4_rw_020d0108 + 12u))) /* P3C34-MIGRATED:g4r_data(0x20d010cu) */
+#define G4D_20d0114 (*(__typeof__(void (*)(void *)) *)((void *)(g4_rw_020d0108 + 20u))) /* P3C34-MIGRATED:g4r_data(0x20d0114u) */
+#define G4D_20d0118 (*(__typeof__(void * (*)(uint32_t)) *)((void *)(g4_rw_020d0108 + 24u))) /* P3C34-MIGRATED:g4r_data(0x20d0118u) */
 #define G4D_20d0ae0 (*(uint8_t (*)[64])((void *)(g4_rw_020d0ae0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20d0ae0u) */
 #define G4D_20d1210 (*(int32_t (*)[4])((void *)(g4_rw_020d1210 + 0u))) /* P3C-MIGRATED:g4r_data(0x20d1210u) */
 #define G4D_20d1280 (*(int32_t *)((void *)(g4_rw_020d1280 + 0u))) /* P3C-MIGRATED:g4r_data(0x20d1280u) */
@@ -11646,7 +11646,7 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_20de620 (*(int32_t *)((void *)(g4_rw_020de620 + 0u))) /* P3C-MIGRATED:g4r_data(0x20de620u) */
 #define G4D_20de650 (*(int32_t *)((void *)(g4_rw_020de650 + 0u))) /* P3C-MIGRATED:g4r_data(0x20de650u) */
 #define G4D_20de798 (*(int32_t *)((void *)(g4_rw_020de798 + 8u))) /* P3C-MIGRATED:g4r_data(0x20de798u) */
-#define G4D_20ded54 (*(uint32_t *)g4r_data(0x20ded54u))
+#define G4D_20ded54 (*(uint32_t *)((void *)(g4_rw_020ded54 + 4u))) /* P3C34-MIGRATED:g4r_data(0x20ded54u) */
 #define G4D_20df284 (*(uint8_t (*)[12])((void *)(g4_rw_020df284 + 4u))) /* P3C-MIGRATED:g4r_data(0x20df284u) */
 #define G4D_20df300 (*(int32_t (*)[8])((void *)(g4_rw_020df300 + 0u))) /* P3C-MIGRATED:g4r_data(0x20df300u) */
 #define G4D_20df320 (*(int32_t *)((void *)(g4_rw_020df320 + 0u))) /* P3C-MIGRATED:g4r_data(0x20df320u) */
@@ -11659,10 +11659,10 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_20df5b4 (*(uint32_t (*)[3])((void *)(g4_rw_020df5b4 + 4u))) /* P3C-MIGRATED:g4r_data(0x20df5b4u) */
 #define G4D_20df620 (*(int32_t *)((void *)(g4_rw_020df608 + 32u))) /* P3C-MIGRATED:g4r_data(0x20df620u) */
 #define G4D_20df7a4 (*(uint32_t *)((void *)(g4_rw_020df7a4 + 4u))) /* P3C-MIGRATED:g4r_data(0x20df7a4u) */
-#define G4D_20df7c0 (*(uint32_t (*)[16])g4r_data(0x20df7c0u))
-#define G4D_20df800 (*(int32_t *)g4r_data(0x20df800u))
+#define G4D_20df7c0 (*(uint32_t (*)[16])((void *)(g4_rw_020df7c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20df7c0u) */
+#define G4D_20df800 (*(int32_t *)((void *)(g4_rw_020df7c0 + 64u))) /* P3C34-MIGRATED:g4r_data(0x20df800u) */
 #define G4D_20df8c0 (*(uint32_t (*)[8])((void *)(g4_rw_020df8c0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20df8c0u) */
-#define G4D_20df8e0 (*(int32_t (*)[8])g4r_data(0x20df8e0u))
+#define G4D_20df8e0 (*(int32_t (*)[8])((void *)(g4_rw_020df8e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20df8e0u) */
 #define G4D_20df954 (*(int32_t (*)[2])((void *)(g4_rw_020df954 + 4u))) /* P3C-MIGRATED:g4r_data(0x20df954u) */
 #define G4D_20df960 (*(int32_t *)((void *)(g4_rw_020df954 + 16u))) /* P3C-MIGRATED:g4r_data(0x20df960u) */
 #define G4D_20dfcf0 (*(uint32_t *)((void *)(g4_rw_020dfcf0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20dfcf0u) */
@@ -11672,7 +11672,7 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_20e0eb4 (*(uint32_t *)((void *)(g4_rw_020e0eb0 + 4u))) /* P3C-MIGRATED:g4r_data(0x20e0eb4u) */
 #define G4D_20e0eb8 (*(uint32_t *)((void *)(g4_rw_020e0eb0 + 8u))) /* P3C-MIGRATED:g4r_data(0x20e0eb8u) */
 #define G4D_20e0ebc (*(uint32_t (*)[5])((void *)(g4_rw_020e0eb0 + 12u))) /* P3C-MIGRATED:g4r_data(0x20e0ebcu) */
-#define G4D_20e0f04 (*(uint32_t *)g4r_data(0x20e0f04u))
+#define G4D_20e0f04 (*(uint32_t *)((void *)(g4_rw_020e0f04 + 4u))) /* P3C34-MIGRATED:g4r_data(0x20e0f04u) */
 #define G4D_20e0f98 (*(uint8_t *)((void *)(g4_rw_020e0f98 + 8u))) /* P3C-MIGRATED:g4r_data(0x20e0f98u) */
 #define G4D_20e0fa0 (*(uint32_t (*)[256])((void *)(g4_rw_020e0fa0 + 0u))) /* P3C-MIGRATED:g4r_data(0x20e0fa0u) */
 #define G4D_20e189c (*(int32_t * *)((void *)(g4_rw_020e189c + 12u))) /* P3C-MIGRATED:g4r_data(0x20e189cu) */
@@ -11710,14 +11710,14 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_2119738 (*(uint8_t *)((void *)(g4_rw_02119738 + 8u))) /* P3C-MIGRATED:g4r_data(0x2119738u) */
 #define G4D_21197d0 (*(int32_t *)((void *)(g4_rw_021197d0 + 0u))) /* P3C-MIGRATED:g4r_data(0x21197d0u) */
 #define G4D_21203c0 (*(uint32_t (*)[4])((void *)(g4_rw_021203c0 + 0u))) /* P3C-MIGRATED:g4r_data(0x21203c0u) */
-#define G4D_21204e0 (*(int32_t *)g4r_data(0x21204e0u))
+#define G4D_21204e0 (*(int32_t *)((void *)(g4_rw_021204e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21204e0u) */
 #define G4D_2120930 (*(uint32_t (*)[4])((void *)(g4_rw_02120930 + 0u))) /* P3C-MIGRATED:g4r_data(0x2120930u) */
 #define G4D_2120c10 (*(uint32_t *)((void *)(g4_rw_02120c10 + 0u))) /* P3C-MIGRATED:g4r_data(0x2120c10u) */
 #define G4D_2120c14 (*(uint32_t (*)[3])((void *)(g4_rw_02120c14 + 4u))) /* P3C-MIGRATED:g4r_data(0x2120c14u) */
 #define G4D_2120c20 (*(uint32_t (*)[8])((void *)(g4_rw_02120c20 + 0u))) /* P3C-MIGRATED:g4r_data(0x2120c20u) */
-#define G4D_2120da0 (*(int32_t *)g4r_data(0x2120da0u))
-#define G4D_21213c0 (*(uint32_t (*)[8])g4r_data(0x21213c0u))
-#define G4D_21213e0 (*(int32_t *)g4r_data(0x21213e0u))
+#define G4D_2120da0 (*(int32_t *)((void *)(g4_rw_02120da0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2120da0u) */
+#define G4D_21213c0 (*(uint32_t (*)[8])((void *)(g4_rw_021213c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21213c0u) */
+#define G4D_21213e0 (*(int32_t *)((void *)(g4_rw_021213e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21213e0u) */
 #define G4D_2123d00 (*(uint32_t *)((void *)(g4_rw_02123cf0 + 16u))) /* P3C-MIGRATED:g4r_data(0x2123d00u) */
 #define G4D_2123d04 (*(uint32_t (*)[3])((void *)(g4_rw_02123cf0 + 20u))) /* P3C-MIGRATED:g4r_data(0x2123d04u) */
 #define G4D_2123d10 (*(int32_t (*)[4])((void *)(g4_rw_02123d10 + 0u))) /* P3C-MIGRATED:g4r_data(0x2123d10u) */
@@ -11729,60 +11729,60 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_2123d50 (*(int32_t (*)[4])((void *)(g4_rw_02123d50 + 0u))) /* P3C-MIGRATED:g4r_data(0x2123d50u) */
 #define G4D_2126930 (*(uint8_t (*)[16])((void *)(g4_rw_02126930 + 0u))) /* P3C-MIGRATED:g4r_data(0x2126930u) */
 #define G4D_2126940 (*(uint8_t *)((void *)(g4_rw_02126940 + 0u))) /* P3C-MIGRATED:g4r_data(0x2126940u) */
-#define G4D_2128f60 (*(int32_t *)g4r_data(0x2128f60u))
-#define G4D_2129260 (*(int32_t *)g4r_data(0x2129260u))
-#define G4D_2129440 (*(int32_t *)g4r_data(0x2129440u))
-#define G4D_2129b00 (*(uint32_t (*)[8])g4r_data(0x2129b00u))
-#define G4D_2129b20 (*(int32_t *)g4r_data(0x2129b20u))
-#define G4D_2129b50 (*(uint32_t *)g4r_data(0x2129b50u))
-#define G4D_2129b54 (*(uint32_t *)g4r_data(0x2129b54u))
-#define G4D_2129b58 (*(uint32_t *)g4r_data(0x2129b58u))
-#define G4D_2129b5c (*(uint32_t *)g4r_data(0x2129b5cu))
-#define G4D_2129b60 (*(uint32_t *)g4r_data(0x2129b60u))
-#define G4D_2129b64 (*(uint32_t *)g4r_data(0x2129b64u))
-#define G4D_2129b80 (*(int32_t *)g4r_data(0x2129b80u))
-#define G4D_2129f60 (*(uint32_t (*)[8])g4r_data(0x2129f60u))
-#define G4D_2129f80 (*(int32_t *)g4r_data(0x2129f80u))
+#define G4D_2128f60 (*(int32_t *)((void *)(g4_rw_02128f60 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2128f60u) */
+#define G4D_2129260 (*(int32_t *)((void *)(g4_rw_02129260 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2129260u) */
+#define G4D_2129440 (*(int32_t *)((void *)(g4_rw_02129440 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2129440u) */
+#define G4D_2129b00 (*(uint32_t (*)[8])((void *)(g4_rw_02129b00 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2129b00u) */
+#define G4D_2129b20 (*(int32_t *)((void *)(g4_rw_02129b20 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2129b20u) */
+#define G4D_2129b50 (*(uint32_t *)((void *)(g4_rw_02129b20 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2129b50u) */
+#define G4D_2129b54 (*(uint32_t *)((void *)(g4_rw_02129b20 + 52u))) /* P3C34-MIGRATED:g4r_data(0x2129b54u) */
+#define G4D_2129b58 (*(uint32_t *)((void *)(g4_rw_02129b20 + 56u))) /* P3C34-MIGRATED:g4r_data(0x2129b58u) */
+#define G4D_2129b5c (*(uint32_t *)((void *)(g4_rw_02129b20 + 60u))) /* P3C34-MIGRATED:g4r_data(0x2129b5cu) */
+#define G4D_2129b60 (*(uint32_t *)((void *)(g4_rw_02129b20 + 64u))) /* P3C34-MIGRATED:g4r_data(0x2129b60u) */
+#define G4D_2129b64 (*(uint32_t *)((void *)(g4_rw_02129b20 + 68u))) /* P3C34-MIGRATED:g4r_data(0x2129b64u) */
+#define G4D_2129b80 (*(int32_t *)((void *)(g4_rw_02129b20 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2129b80u) */
+#define G4D_2129f60 (*(uint32_t (*)[8])((void *)(g4_rw_02129f60 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2129f60u) */
+#define G4D_2129f80 (*(int32_t *)((void *)(g4_rw_02129f80 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2129f80u) */
 #define G4D_212a2d0 (*(uint8_t (*)[16])((void *)(g4_rw_0212a2d0 + 0u))) /* P3C-MIGRATED:g4r_data(0x212a2d0u) */
-#define G4D_2136860 (*(uint32_t (*)[8])g4r_data(0x2136860u))
-#define G4D_2136880 (*(int32_t *)g4r_data(0x2136880u))
-#define G4D_2136920 (*(uint32_t (*)[8])g4r_data(0x2136920u))
-#define G4D_2136940 (*(int32_t *)g4r_data(0x2136940u))
+#define G4D_2136860 (*(uint32_t (*)[8])((void *)(g4_rw_02136860 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136860u) */
+#define G4D_2136880 (*(int32_t *)((void *)(g4_rw_02136880 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136880u) */
+#define G4D_2136920 (*(uint32_t (*)[8])((void *)(g4_rw_02136920 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136920u) */
+#define G4D_2136940 (*(int32_t *)((void *)(g4_rw_02136940 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136940u) */
 #define G4D_2136970 (*(int32_t *)((void *)(g4_rw_02136970 + 0u))) /* P3C-MIGRATED:g4r_data(0x2136970u) */
-#define G4D_21369e0 (*(uint32_t (*)[8])g4r_data(0x21369e0u))
-#define G4D_2136a00 (*(int32_t *)g4r_data(0x2136a00u))
-#define G4D_2136bc0 (*(uint32_t (*)[8])g4r_data(0x2136bc0u))
-#define G4D_2136be0 (*(int32_t *)g4r_data(0x2136be0u))
-#define G4D_2136c20 (*(uint32_t (*)[8])g4r_data(0x2136c20u))
-#define G4D_2136c40 (*(int32_t *)g4r_data(0x2136c40u))
-#define G4D_2136c80 (*(uint32_t (*)[8])g4r_data(0x2136c80u))
-#define G4D_2136ca0 (*(int32_t *)g4r_data(0x2136ca0u))
-#define G4D_2136cd0 (*(_OWORD *)g4r_data(0x2136cd0u))
-#define G4D_2136ce0 (*(_OWORD *)g4r_data(0x2136ce0u))
-#define G4D_2136cf0 (*(char *)g4r_data(0x2136cf0u))
-#define G4D_2136d00 (*(_OWORD *)g4r_data(0x2136d00u))
-#define G4D_2136d10 (*(char *)g4r_data(0x2136d10u))
-#define G4D_2136d20 (*(_OWORD *)g4r_data(0x2136d20u))
-#define G4D_2136d30 (*(char *)g4r_data(0x2136d30u))
-#define G4D_2136d40 (*(_OWORD *)g4r_data(0x2136d40u))
-#define G4D_2136d60 (*(uint32_t (*)[8])g4r_data(0x2136d60u))
-#define G4D_2136d80 (*(int32_t *)g4r_data(0x2136d80u))
-#define G4D_2136e80 (*(uint32_t (*)[8])g4r_data(0x2136e80u))
-#define G4D_2136ea0 (*(int32_t *)g4r_data(0x2136ea0u))
-#define G4D_2136ee0 (*(uint32_t (*)[8])g4r_data(0x2136ee0u))
-#define G4D_2136f00 (*(int32_t *)g4r_data(0x2136f00u))
-#define G4D_2136f30 (*(char *)g4r_data(0x2136f30u))
-#define G4D_2136f40 (*(_OWORD *)g4r_data(0x2136f40u))
-#define G4D_2136f50 (*(_OWORD *)g4r_data(0x2136f50u))
-#define G4D_2136f60 (*(_OWORD *)g4r_data(0x2136f60u))
-#define G4D_2136f70 (*(_OWORD *)g4r_data(0x2136f70u))
-#define G4D_2136f80 (*(_OWORD *)g4r_data(0x2136f80u))
-#define G4D_2136f90 (*(char *)g4r_data(0x2136f90u))
-#define G4D_2136fa0 (*(_OWORD *)g4r_data(0x2136fa0u))
-#define G4D_2137460 (*(uint32_t (*)[8])g4r_data(0x2137460u))
-#define G4D_2137480 (*(int32_t *)g4r_data(0x2137480u))
-#define G4D_21374b0 (*(_OWORD *)g4r_data(0x21374b0u))
-#define G4D_21374c0 (*(_OWORD *)g4r_data(0x21374c0u))
+#define G4D_21369e0 (*(uint32_t (*)[8])((void *)(g4_rw_021369e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21369e0u) */
+#define G4D_2136a00 (*(int32_t *)((void *)(g4_rw_02136a00 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136a00u) */
+#define G4D_2136bc0 (*(uint32_t (*)[8])((void *)(g4_rw_02136bc0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136bc0u) */
+#define G4D_2136be0 (*(int32_t *)((void *)(g4_rw_02136be0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136be0u) */
+#define G4D_2136c20 (*(uint32_t (*)[8])((void *)(g4_rw_02136c20 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136c20u) */
+#define G4D_2136c40 (*(int32_t *)((void *)(g4_rw_02136c40 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136c40u) */
+#define G4D_2136c80 (*(uint32_t (*)[8])((void *)(g4_rw_02136c80 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136c80u) */
+#define G4D_2136ca0 (*(int32_t *)((void *)(g4_rw_02136ca0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136ca0u) */
+#define G4D_2136cd0 (*(_OWORD *)((void *)(g4_rw_02136ca0 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2136cd0u) */
+#define G4D_2136ce0 (*(_OWORD *)((void *)(g4_rw_02136ca0 + 64u))) /* P3C34-MIGRATED:g4r_data(0x2136ce0u) */
+#define G4D_2136cf0 (*(char *)((void *)(g4_rw_02136ca0 + 80u))) /* P3C34-MIGRATED:g4r_data(0x2136cf0u) */
+#define G4D_2136d00 (*(_OWORD *)((void *)(g4_rw_02136ca0 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2136d00u) */
+#define G4D_2136d10 (*(char *)((void *)(g4_rw_02136ca0 + 112u))) /* P3C34-MIGRATED:g4r_data(0x2136d10u) */
+#define G4D_2136d20 (*(_OWORD *)((void *)(g4_rw_02136ca0 + 128u))) /* P3C34-MIGRATED:g4r_data(0x2136d20u) */
+#define G4D_2136d30 (*(char *)((void *)(g4_rw_02136ca0 + 144u))) /* P3C34-MIGRATED:g4r_data(0x2136d30u) */
+#define G4D_2136d40 (*(_OWORD *)((void *)(g4_rw_02136ca0 + 160u))) /* P3C34-MIGRATED:g4r_data(0x2136d40u) */
+#define G4D_2136d60 (*(uint32_t (*)[8])((void *)(g4_rw_02136ca0 + 192u))) /* P3C34-MIGRATED:g4r_data(0x2136d60u) */
+#define G4D_2136d80 (*(int32_t *)((void *)(g4_rw_02136d80 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136d80u) */
+#define G4D_2136e80 (*(uint32_t (*)[8])((void *)(g4_rw_02136e80 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136e80u) */
+#define G4D_2136ea0 (*(int32_t *)((void *)(g4_rw_02136ea0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136ea0u) */
+#define G4D_2136ee0 (*(uint32_t (*)[8])((void *)(g4_rw_02136ee0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136ee0u) */
+#define G4D_2136f00 (*(int32_t *)((void *)(g4_rw_02136f00 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2136f00u) */
+#define G4D_2136f30 (*(char *)((void *)(g4_rw_02136f00 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2136f30u) */
+#define G4D_2136f40 (*(_OWORD *)((void *)(g4_rw_02136f00 + 64u))) /* P3C34-MIGRATED:g4r_data(0x2136f40u) */
+#define G4D_2136f50 (*(_OWORD *)((void *)(g4_rw_02136f00 + 80u))) /* P3C34-MIGRATED:g4r_data(0x2136f50u) */
+#define G4D_2136f60 (*(_OWORD *)((void *)(g4_rw_02136f00 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2136f60u) */
+#define G4D_2136f70 (*(_OWORD *)((void *)(g4_rw_02136f00 + 112u))) /* P3C34-MIGRATED:g4r_data(0x2136f70u) */
+#define G4D_2136f80 (*(_OWORD *)((void *)(g4_rw_02136f00 + 128u))) /* P3C34-MIGRATED:g4r_data(0x2136f80u) */
+#define G4D_2136f90 (*(char *)((void *)(g4_rw_02136f00 + 144u))) /* P3C34-MIGRATED:g4r_data(0x2136f90u) */
+#define G4D_2136fa0 (*(_OWORD *)((void *)(g4_rw_02136f00 + 160u))) /* P3C34-MIGRATED:g4r_data(0x2136fa0u) */
+#define G4D_2137460 (*(uint32_t (*)[8])((void *)(g4_rw_02137360 + 256u))) /* P3C34-MIGRATED:g4r_data(0x2137460u) */
+#define G4D_2137480 (*(int32_t *)((void *)(g4_rw_02137480 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2137480u) */
+#define G4D_21374b0 (*(_OWORD *)((void *)(g4_rw_02137480 + 48u))) /* P3C34-MIGRATED:g4r_data(0x21374b0u) */
+#define G4D_21374c0 (*(_OWORD *)((void *)(g4_rw_02137480 + 64u))) /* P3C34-MIGRATED:g4r_data(0x21374c0u) */
 #define G4D_2137654 (*(int32_t *)((void *)(g4_rw_02137654 + 4u))) /* P3C-MIGRATED:g4r_data(0x2137654u) */
 #define G4D_2137658 (*(int32_t *)((void *)(g4_rw_02137654 + 8u))) /* P3C-MIGRATED:g4r_data(0x2137658u) */
 #define G4D_213766c (*(uint32_t *)((void *)(g4_rw_0213766c + 12u))) /* P3C-MIGRATED:g4r_data(0x213766cu) */
@@ -11795,53 +11795,53 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_21377b0 (*(int32_t *)((void *)(g4_rw_021377b0 + 0u))) /* P3C-MIGRATED:g4r_data(0x21377b0u) */
 #define G4D_21377d4 (*(int32_t *)((void *)(g4_rw_021377d4 + 4u))) /* P3C-MIGRATED:g4r_data(0x21377d4u) */
 #define G4D_21377d8 (*(int32_t *)((void *)(g4_rw_021377d4 + 8u))) /* P3C-MIGRATED:g4r_data(0x21377d8u) */
-#define G4D_21386e0 (*(uint32_t (*)[8])g4r_data(0x21386e0u))
-#define G4D_2138700 (*(int32_t *)g4r_data(0x2138700u))
-#define G4D_2138800 (*(uint32_t (*)[8])g4r_data(0x2138800u))
-#define G4D_2138820 (*(int32_t *)g4r_data(0x2138820u))
-#define G4D_2138850 (*(uint32_t *)g4r_data(0x2138850u))
-#define G4D_2138854 (*(uint32_t *)g4r_data(0x2138854u))
-#define G4D_2138858 (*(uint32_t *)g4r_data(0x2138858u))
-#define G4D_213885c (*(uint32_t *)g4r_data(0x213885cu))
-#define G4D_2138860 (*(uint32_t *)g4r_data(0x2138860u))
-#define G4D_2138864 (*(uint32_t *)g4r_data(0x2138864u))
-#define G4D_2138880 (*(int32_t *)g4r_data(0x2138880u))
-#define G4D_21388b0 (*(uint32_t *)g4r_data(0x21388b0u))
-#define G4D_21388b4 (*(uint32_t *)g4r_data(0x21388b4u))
-#define G4D_21388b8 (*(uint32_t *)g4r_data(0x21388b8u))
-#define G4D_21388bc (*(uint32_t *)g4r_data(0x21388bcu))
-#define G4D_21388c0 (*(uint32_t *)g4r_data(0x21388c0u))
-#define G4D_21388c4 (*(uint32_t *)g4r_data(0x21388c4u))
-#define G4D_21388e0 (*(int32_t *)g4r_data(0x21388e0u))
-#define G4D_2138ec0 (*(uint32_t (*)[8])g4r_data(0x2138ec0u))
-#define G4D_2138ee0 (*(int32_t *)g4r_data(0x2138ee0u))
-#define G4D_2138f10 (*(uint32_t *)g4r_data(0x2138f10u))
-#define G4D_2138f14 (*(uint32_t *)g4r_data(0x2138f14u))
-#define G4D_2138f18 (*(uint32_t *)g4r_data(0x2138f18u))
-#define G4D_2138f1c (*(uint32_t *)g4r_data(0x2138f1cu))
-#define G4D_2138f20 (*(uint32_t *)g4r_data(0x2138f20u))
-#define G4D_2138f24 (*(uint32_t *)g4r_data(0x2138f24u))
-#define G4D_2138f40 (*(int32_t *)g4r_data(0x2138f40u))
-#define G4D_21390a0 (*(uint32_t (*)[8])g4r_data(0x21390a0u))
-#define G4D_21390c0 (*(int32_t *)g4r_data(0x21390c0u))
-#define G4D_2139280 (*(uint32_t (*)[8])g4r_data(0x2139280u))
-#define G4D_21392a0 (*(int32_t *)g4r_data(0x21392a0u))
-#define G4D_21392e0 (*(uint32_t (*)[8])g4r_data(0x21392e0u))
-#define G4D_2139300 (*(int32_t *)g4r_data(0x2139300u))
-#define G4D_21393c0 (*(int32_t *)g4r_data(0x21393c0u))
-#define G4D_2139400 (*(uint32_t (*)[8])g4r_data(0x2139400u))
-#define G4D_2139420 (*(int32_t *)g4r_data(0x2139420u))
-#define G4D_2139450 (*(uint32_t *)g4r_data(0x2139450u))
-#define G4D_2139454 (*(uint32_t *)g4r_data(0x2139454u))
-#define G4D_2139458 (*(uint32_t *)g4r_data(0x2139458u))
-#define G4D_213945c (*(uint32_t *)g4r_data(0x213945cu))
-#define G4D_2139460 (*(uint32_t *)g4r_data(0x2139460u))
-#define G4D_2139464 (*(uint32_t *)g4r_data(0x2139464u))
-#define G4D_2139480 (*(int32_t *)g4r_data(0x2139480u))
-#define G4D_21394c0 (*(uint32_t (*)[8])g4r_data(0x21394c0u))
-#define G4D_21394e0 (*(int32_t *)g4r_data(0x21394e0u))
-#define G4D_2139a20 (*(int32_t *)g4r_data(0x2139a20u))
-#define G4D_2139a80 (*(int32_t *)g4r_data(0x2139a80u))
+#define G4D_21386e0 (*(uint32_t (*)[8])((void *)(g4_rw_021386e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21386e0u) */
+#define G4D_2138700 (*(int32_t *)((void *)(g4_rw_02138700 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2138700u) */
+#define G4D_2138800 (*(uint32_t (*)[8])((void *)(g4_rw_02138800 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2138800u) */
+#define G4D_2138820 (*(int32_t *)((void *)(g4_rw_02138820 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2138820u) */
+#define G4D_2138850 (*(uint32_t *)((void *)(g4_rw_02138820 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2138850u) */
+#define G4D_2138854 (*(uint32_t *)((void *)(g4_rw_02138820 + 52u))) /* P3C34-MIGRATED:g4r_data(0x2138854u) */
+#define G4D_2138858 (*(uint32_t *)((void *)(g4_rw_02138820 + 56u))) /* P3C34-MIGRATED:g4r_data(0x2138858u) */
+#define G4D_213885c (*(uint32_t *)((void *)(g4_rw_02138820 + 60u))) /* P3C34-MIGRATED:g4r_data(0x213885cu) */
+#define G4D_2138860 (*(uint32_t *)((void *)(g4_rw_02138820 + 64u))) /* P3C34-MIGRATED:g4r_data(0x2138860u) */
+#define G4D_2138864 (*(uint32_t *)((void *)(g4_rw_02138820 + 68u))) /* P3C34-MIGRATED:g4r_data(0x2138864u) */
+#define G4D_2138880 (*(int32_t *)((void *)(g4_rw_02138820 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2138880u) */
+#define G4D_21388b0 (*(uint32_t *)((void *)(g4_rw_02138820 + 144u))) /* P3C34-MIGRATED:g4r_data(0x21388b0u) */
+#define G4D_21388b4 (*(uint32_t *)((void *)(g4_rw_02138820 + 148u))) /* P3C34-MIGRATED:g4r_data(0x21388b4u) */
+#define G4D_21388b8 (*(uint32_t *)((void *)(g4_rw_02138820 + 152u))) /* P3C34-MIGRATED:g4r_data(0x21388b8u) */
+#define G4D_21388bc (*(uint32_t *)((void *)(g4_rw_02138820 + 156u))) /* P3C34-MIGRATED:g4r_data(0x21388bcu) */
+#define G4D_21388c0 (*(uint32_t *)((void *)(g4_rw_02138820 + 160u))) /* P3C34-MIGRATED:g4r_data(0x21388c0u) */
+#define G4D_21388c4 (*(uint32_t *)((void *)(g4_rw_02138820 + 164u))) /* P3C34-MIGRATED:g4r_data(0x21388c4u) */
+#define G4D_21388e0 (*(int32_t *)((void *)(g4_rw_02138820 + 192u))) /* P3C34-MIGRATED:g4r_data(0x21388e0u) */
+#define G4D_2138ec0 (*(uint32_t (*)[8])((void *)(g4_rw_02138ec0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2138ec0u) */
+#define G4D_2138ee0 (*(int32_t *)((void *)(g4_rw_02138ee0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2138ee0u) */
+#define G4D_2138f10 (*(uint32_t *)((void *)(g4_rw_02138ee0 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2138f10u) */
+#define G4D_2138f14 (*(uint32_t *)((void *)(g4_rw_02138ee0 + 52u))) /* P3C34-MIGRATED:g4r_data(0x2138f14u) */
+#define G4D_2138f18 (*(uint32_t *)((void *)(g4_rw_02138ee0 + 56u))) /* P3C34-MIGRATED:g4r_data(0x2138f18u) */
+#define G4D_2138f1c (*(uint32_t *)((void *)(g4_rw_02138ee0 + 60u))) /* P3C34-MIGRATED:g4r_data(0x2138f1cu) */
+#define G4D_2138f20 (*(uint32_t *)((void *)(g4_rw_02138ee0 + 64u))) /* P3C34-MIGRATED:g4r_data(0x2138f20u) */
+#define G4D_2138f24 (*(uint32_t *)((void *)(g4_rw_02138ee0 + 68u))) /* P3C34-MIGRATED:g4r_data(0x2138f24u) */
+#define G4D_2138f40 (*(int32_t *)((void *)(g4_rw_02138ee0 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2138f40u) */
+#define G4D_21390a0 (*(uint32_t (*)[8])((void *)(g4_rw_021390a0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21390a0u) */
+#define G4D_21390c0 (*(int32_t *)((void *)(g4_rw_021390c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21390c0u) */
+#define G4D_2139280 (*(uint32_t (*)[8])((void *)(g4_rw_02139280 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2139280u) */
+#define G4D_21392a0 (*(int32_t *)((void *)(g4_rw_021392a0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21392a0u) */
+#define G4D_21392e0 (*(uint32_t (*)[8])((void *)(g4_rw_021392e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21392e0u) */
+#define G4D_2139300 (*(int32_t *)((void *)(g4_rw_02139300 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2139300u) */
+#define G4D_21393c0 (*(int32_t *)((void *)(g4_rw_021393c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21393c0u) */
+#define G4D_2139400 (*(uint32_t (*)[8])((void *)(g4_rw_02139400 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2139400u) */
+#define G4D_2139420 (*(int32_t *)((void *)(g4_rw_02139420 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2139420u) */
+#define G4D_2139450 (*(uint32_t *)((void *)(g4_rw_02139420 + 48u))) /* P3C34-MIGRATED:g4r_data(0x2139450u) */
+#define G4D_2139454 (*(uint32_t *)((void *)(g4_rw_02139420 + 52u))) /* P3C34-MIGRATED:g4r_data(0x2139454u) */
+#define G4D_2139458 (*(uint32_t *)((void *)(g4_rw_02139420 + 56u))) /* P3C34-MIGRATED:g4r_data(0x2139458u) */
+#define G4D_213945c (*(uint32_t *)((void *)(g4_rw_02139420 + 60u))) /* P3C34-MIGRATED:g4r_data(0x213945cu) */
+#define G4D_2139460 (*(uint32_t *)((void *)(g4_rw_02139420 + 64u))) /* P3C34-MIGRATED:g4r_data(0x2139460u) */
+#define G4D_2139464 (*(uint32_t *)((void *)(g4_rw_02139420 + 68u))) /* P3C34-MIGRATED:g4r_data(0x2139464u) */
+#define G4D_2139480 (*(int32_t *)((void *)(g4_rw_02139420 + 96u))) /* P3C34-MIGRATED:g4r_data(0x2139480u) */
+#define G4D_21394c0 (*(uint32_t (*)[8])((void *)(g4_rw_021394c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21394c0u) */
+#define G4D_21394e0 (*(int32_t *)((void *)(g4_rw_021394e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x21394e0u) */
+#define G4D_2139a20 (*(int32_t *)((void *)(g4_rw_02139a20 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2139a20u) */
+#define G4D_2139a80 (*(int32_t *)((void *)(g4_rw_02139a80 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2139a80u) */
 #define G4D_2139ab4 (*(uint32_t * *)((void *)(g4_rw_02139ab4 + 4u))) /* P3C-MIGRATED:g4r_data(0x2139ab4u) */
 #define G4D_2139d80 (*(int32_t * * *)((void *)(g4_rw_02139d80 + 0u))) /* P3C-MIGRATED:g4r_data(0x2139d80u) */
 #define G4D_2139da0 (*(int32_t (*)[4])((void *)(g4_rw_02139da0 + 0u))) /* P3C-MIGRATED:g4r_data(0x2139da0u) */
@@ -11849,7 +11849,7 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_2139e40 (*(int32_t *)((void *)(g4_rw_02139e40 + 0u))) /* P3C-MIGRATED:g4r_data(0x2139e40u) */
 #define G4D_213b808 (*(uint32_t (*)[3])((void *)(g4_rw_0213b808 + 8u))) /* P3C-MIGRATED:g4r_data(0x213b808u) */
 #define G4D_213b814 (*(uint32_t *)((void *)(g4_rw_0213b808 + 20u))) /* P3C-MIGRATED:g4r_data(0x213b814u) */
-#define G4D_213b834 (*(int32_t *)g4r_data(0x213b834u))
+#define G4D_213b834 (*(int32_t *)((void *)(g4_rw_0213b818 + 36u))) /* P3C34-MIGRATED:g4r_data(0x213b834u) */
 #define G4D_213b8a8 (*(int32_t *)((void *)(g4_rw_0213b8a8 + 8u))) /* P3C-MIGRATED:g4r_data(0x213b8a8u) */
 #define G4D_2140420 (*(int32_t *)((void *)(g4_rw_02140420 + 0u))) /* P3C-MIGRATED:g4r_data(0x2140420u) */
 #define G4D_2140600 (*(int32_t *)((void *)(g4_rw_02140600 + 0u))) /* P3C-MIGRATED:g4r_data(0x2140600u) */
@@ -11865,9 +11865,9 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_2141eec ((char *)((void *)(g4_rw_02141eec + 12u))) /* P3C-MIGRATED:g4r_data(0x2141eecu) */
 #define G4D_2141f00 (*(int32_t *)((void *)(g4_rw_02141f00 + 0u))) /* P3C-MIGRATED:g4r_data(0x2141f00u) */
 #define G4D_2141f20 (*(char (*)[1044])((void *)(g4_rw_02141f20 + 0u))) /* P3C-MIGRATED:g4r_data(0x2141f20u) */
-#define G4D_2142780 (*(int32_t *)g4r_data(0x2142780u))
+#define G4D_2142780 (*(int32_t *)((void *)(g4_rw_02142780 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2142780u) */
 #define G4D_21428d0 (*(uint32_t (*)[4])((void *)(g4_rw_021428d0 + 0u))) /* P3C-MIGRATED:g4r_data(0x21428d0u) */
-#define G4D_2142a60 (*(int32_t *)g4r_data(0x2142a60u))
+#define G4D_2142a60 (*(int32_t *)((void *)(g4_rw_02142a60 + 0u))) /* P3C34-MIGRATED:g4r_data(0x2142a60u) */
 #define G4V_10168c0 ((void *)g4sym_10168c0)
 #define G4V_1016910 ((void *)g4sym_1016910)
 #define G4V_1016a80 ((void *)g4sym_1016a80)

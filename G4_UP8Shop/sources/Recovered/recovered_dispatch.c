@@ -216,9 +216,9 @@ extern const uint8_t g4_p3b4_1cbd960[] __asm__("unk_1CBD960");
 #define G4D_1cbd960 (*(int32_t *)((void *)(uintptr_t)g4_p3b4_1cbd960))
 #define G4D_1cbf215 ((char *)((void *)(uintptr_t)g4_p3b2_1cbf215))
 #define G4D_1cbf224 ((char *)((void *)(uintptr_t)g4_p3b2_1cbf224))
-#define G4D_2037ca8 (*(__typeof__(int32_t (*)(int32_t * *, int32_t)) (*)[3])g4r_data(0x2037ca8u))
-#define G4D_2037d30 (*(char * (*)[5])g4r_data(0x2037d30u))
-#define G4D_2037d3c (*(char * (*)[2])g4r_data(0x2037d3cu))
+#define G4D_2037ca8 (*(__typeof__(int32_t (*)(int32_t * *, int32_t)) (*)[3])((void *)(g4_rw_02037ca0 + 8u))) /* P3C34-MIGRATED:g4r_data(0x2037ca8u) */
+#define G4D_2037d30 (*(char * (*)[5])((void *)(g4_rw_02037ca0 + 144u))) /* P3C34-MIGRATED:g4r_data(0x2037d30u) */
+#define G4D_2037d3c (*(char * (*)[2])((void *)(g4_rw_02037ca0 + 156u))) /* P3C34-MIGRATED:g4r_data(0x2037d3cu) */
 #define G4D_2047eb8 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x2047eb8u))
 #define G4D_2054cb8 ((__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x2054cb8u))
 #define G4D_20795a0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20795a0u))

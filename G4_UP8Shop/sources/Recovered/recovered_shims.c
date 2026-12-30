@@ -750,9 +750,9 @@ extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instanc
 #define G4D_20d6d40 (*(int32_t *)((void *)(g4_rw_020d6d30 + 16u))) /* P3C-MIGRATED:g4r_data(0x20d6d40u) */
 #define G4D_20d6d44 (*(int32_t *)((void *)(g4_rw_020d6d30 + 20u))) /* P3C-MIGRATED:g4r_data(0x20d6d44u) */
 #define G4D_20d6d48 (*(int32_t *)((void *)(g4_rw_020d6d30 + 24u))) /* P3C-MIGRATED:g4r_data(0x20d6d48u) */
-#define G4D_20df7c0 (*(uint32_t (*)[16])g4r_data(0x20df7c0u))
-#define G4D_20df800 (*(int32_t *)g4r_data(0x20df800u))
-#define G4D_20df8e0 (*(int32_t (*)[8])g4r_data(0x20df8e0u))
+#define G4D_20df7c0 (*(uint32_t (*)[16])((void *)(g4_rw_020df7c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20df7c0u) */
+#define G4D_20df800 (*(int32_t *)((void *)(g4_rw_020df7c0 + 64u))) /* P3C34-MIGRATED:g4r_data(0x20df800u) */
+#define G4D_20df8e0 (*(int32_t (*)[8])((void *)(g4_rw_020df8e0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20df8e0u) */
 #define G4D_20dfa20 (*(uint32_t (*)[12])((void *)(g4_rw_020dfa20 + 0u))) /* P3C-MIGRATED:g4r_data(0x20dfa20u) */
 #define G4D_20dfa50 (*(uint32_t (*)[1])((void *)(g4_rw_020dfa50 + 0u))) /* P3C-MIGRATED:g4r_data(0x20dfa50u) */
 #define G4D_20e1890 (*(uint32_t *)((void *)(g4_rw_020e1890 + 0u))) /* P3C-MIGRATED:g4r_data(0x20e1890u) */

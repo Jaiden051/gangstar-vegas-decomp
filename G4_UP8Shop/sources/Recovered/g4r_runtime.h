@@ -260,6 +260,15 @@ void g4r_trace_enter(uint32_t va);
 void g4r_rw_canary_check(uint32_t va, const void *caller_pc);
 #endif
 // [P3C-CANARY-END]
+// [P3C34-CANARY-BEGIN]
+#include "g4r_native_rw_decls_3c34.h"
+#ifndef G4_RW_MIGRATION_CANARY
+#define G4_RW_MIGRATION_CANARY 1
+#endif
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+void g4r_rw_canary_check_3c34(uint32_t va, const void *caller_pc);
+#endif
+// [P3C34-CANARY-END]
 static inline void *g4r_data_slow(uint32_t va)
 {
   if (va - G4R_RWDATA_VA < G4R_VTABLE_RANGE_SIZE) {
@@ -272,6 +281,12 @@ static inline void *g4r_data_slow(uint32_t va)
     g4r_rw_canary_check(va, __builtin_return_address(0));
 #endif
 // [P3C-CANARY-END]
+// [P3C34-CANARY-BEGIN]
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+  if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
+    g4r_rw_canary_check_3c34(va, __builtin_return_address(0));
+#endif
+// [P3C34-CANARY-END]
   if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
     return g4_rwdata_image + (va - G4R_RWDATA_VA);
   return g4r_data_bad(va);

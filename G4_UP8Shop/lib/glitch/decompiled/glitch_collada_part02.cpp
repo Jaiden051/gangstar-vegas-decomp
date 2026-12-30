@@ -2923,13 +2923,16 @@ LABEL_13:
 // ============================================================================
 // Hex-Rays failed on this function, so it is hand-ported from the x86 asm.
 // x86 stack order: (sret, this, db, driver, effect, name, techName, root).
-extern "C" uint8_t g4_rwdata_image[];
+// [P3C34-DRW-ORIG] extern "C" uint8_t g4_rwdata_image[];
+extern "C" uint8_t g4_rw_020e0f04[]; // [P3C34-DRW-ADD]
 namespace {
-inline uint32_t g4cmr_rw(uint32_t va) { return (uint32_t)(uintptr_t)(g4_rwdata_image + (va - 0x20307e0u)); }
+// [P3C34-DRW-ORIG] inline uint32_t g4cmr_rw(uint32_t va) { return (uint32_t)(uintptr_t)(g4_rwdata_image + (va - 0x20307e0u)); }
+// g4cmr_rw retired by Phase 3C-2e // [P3C34-DRW-ADD]
 typedef glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> g4cmr_coll;
 // mgr->collection entry for id, or SIDedCollection::Invalid (x86 0x20e0f04)
 uint32_t g4cmr_lookup(uint32_t mgr, unsigned id) {
-  uint32_t p = g4cmr_rw(0x20e0f04u);
+  // [P3C34-DRW-ORIG] uint32_t p = g4cmr_rw(0x20e0f04u);
+  uint32_t p = (uint32_t)(uintptr_t)(g4_rw_020e0f04 + 4u); // [P3C34-DRW-ADD]
   uint32_t arr = *(uint32_t *)(uintptr_t)(mgr + 0x14);
   if (id < ((*(uint32_t *)(uintptr_t)(mgr + 0x18) - arr) >> 2)) {
     uint32_t e = *(uint32_t *)(uintptr_t)(arr + 4 * id);

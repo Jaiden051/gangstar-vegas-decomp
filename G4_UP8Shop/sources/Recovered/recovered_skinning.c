@@ -67,7 +67,7 @@ extern const uint8_t g4_p3b2_1b1ed39[] __asm__("aVectorReserve");
 #define G4D_1c7c2e0 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C2E0))
 #define G4D_20717c8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20717c8u))
 #define G4D_2071808 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2071808u))
-#define G4D_20df7c0 (*(uint32_t (*)[16])g4r_data(0x20df7c0u))
+#define G4D_20df7c0 (*(uint32_t (*)[16])((void *)(g4_rw_020df7c0 + 0u))) /* P3C34-MIGRATED:g4r_data(0x20df7c0u) */
 #define G4D_20df9d8 (*(uint32_t (*)[2])((void *)(g4_rw_020df9d8 + 8u))) /* P3C-MIGRATED:g4r_data(0x20df9d8u) */
 #define G4V_1900180 ((void *)g4sym_1900180)
 #define G4V_19048f0 ((void *)g4sym_19048f0)

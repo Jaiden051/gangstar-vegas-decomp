@@ -174,9 +174,14 @@ LABEL_3:
   return strcpy(dest, &src);
 }
 
-extern "C" uint8_t g4_rwdata_image[];
+// [P3C34-DRW-ORIG] extern "C" uint8_t g4_rwdata_image[];
+extern "C" uint8_t g4_rw_020ded80[]; // [P3C34-DRW-ADD]
+extern "C" uint8_t g4_p3c_20dedc0[] __asm__("_ZN3glf14gThisGlfThreadE"); // [P3C34-DRW-ADD]
+extern "C" uint8_t g4_p3c_20df280[] __asm__("_ZN3glf14FunctionalTest14TakeScreenshot15sTakeScreenshotE"); // [P3C34-DRW-ADD]
+extern "C" uint8_t g4_p3c_20df4a4[] __asm__("_ZN3glf17IOSGameController5sRttiE"); // [P3C34-DRW-ADD]
 #include "Core/Data/RoDataScalars.h"
-#define G4_RW_PTR(ea) (reinterpret_cast<uint32_t *>(g4_rwdata_image + ((ea) - 0x20307e0u)))
+// [P3C34-DRW-ORIG] #define G4_RW_PTR(ea) (reinterpret_cast<uint32_t *>(g4_rwdata_image + ((ea) - 0x20307e0u)))
+#define G4_RTTI_PTR(ea) (reinterpret_cast<uint32_t *>(g4_p3c_20df4a4 + ((ea) - 0x20df4a4u))) // [P3C34-DRW-ADD]
 
 static uint32_t *g4_cc0c70(uint32_t *a1)
 {
@@ -223,7 +228,8 @@ extern "C" void g4_init_c7ce50()
 
 extern "C" void g4_init_c826f0()
 {
-  uint32_t *t1 = G4_RW_PTR(0x20dedc0u);
+  // [P3C34-DRW-ORIG] uint32_t *t1 = G4_RW_PTR(0x20dedc0u);
+  uint32_t *t1 = reinterpret_cast<uint32_t *>(g4_p3c_20dedc0); // [P3C34-DRW-ADD]
   t1[0] = *(uint32_t *)glf::TlsNode::GetHead();
   t1[1] = 4;
   t1[2] = 0;
@@ -236,7 +242,8 @@ extern "C" void g4_init_c826f0()
   glf::TlsNode::Init((glf::TlsNode::Self *)t1);
   *(uint32_t *)glf::TlsNode::GetHead() = (uint32_t)(uintptr_t)t1;
 
-  uint32_t *t2 = G4_RW_PTR(0x20ded80u);
+  // [P3C34-DRW-ORIG] uint32_t *t2 = G4_RW_PTR(0x20ded80u);
+  uint32_t *t2 = reinterpret_cast<uint32_t *>(g4_rw_020ded80); // [P3C34-DRW-ADD]
   t2[0] = *(uint32_t *)glf::TlsNode::GetHead();
   t2[1] = 4;
   t2[2] = 0;
@@ -252,7 +259,8 @@ extern "C" void g4_init_c826f0()
 
 extern "C" void g4_init_c90c50()
 {
-  *G4_RW_PTR(0x20df280u) = (uint32_t)(uintptr_t)(&off_206DA98);
+  // [P3C34-DRW-ORIG] *G4_RW_PTR(0x20df280u) = (uint32_t)(uintptr_t)(&off_206DA98);
+  *reinterpret_cast<uint32_t *>(g4_p3c_20df280) = (uint32_t)(uintptr_t)(&off_206DA98); // [P3C34-DRW-ADD]
 }
 
 extern "C" void g4_init_ca2e40()
@@ -281,9 +289,11 @@ extern "C" void g4_init_cb2b20()
 extern "C" void g4_init_cb4790()
 {
   auto set_rtti = [](uint32_t ea, uint32_t parent_ea, const char *name) {
-    uint32_t *r = G4_RW_PTR(ea);
+    // [P3C34-DRW-ORIG] uint32_t *r = G4_RW_PTR(ea);
+    uint32_t *r = G4_RTTI_PTR(ea); // [P3C34-DRW-ADD]
     r[0] = 1920234601u;
-    r[1] = parent_ea ? (uint32_t)(uintptr_t)G4_RW_PTR(parent_ea) : 0u;
+    // [P3C34-DRW-ORIG] r[1] = parent_ea ? (uint32_t)(uintptr_t)G4_RW_PTR(parent_ea) : 0u;
+    r[1] = parent_ea ? (uint32_t)(uintptr_t)G4_RTTI_PTR(parent_ea) : 0u; // [P3C34-DRW-ADD]
     r[2] = (uint32_t)(uintptr_t)name;
   };
   set_rtti(0x20df5a0u, 0u,          "InputDevice");
@@ -410,7 +420,8 @@ extern "C" void g4_init_cc5720()
   *(uint32_t *)glf::TlsNode::GetHead() = (uint32_t)(uintptr_t)(&dword_20DF6E0);
 }
 
-#undef G4_RW_PTR
+// [P3C34-DRW-ORIG] #undef G4_RW_PTR
+#undef G4_RTTI_PTR // [P3C34-DRW-ADD]
 
 // ----------------------------------------------------------------------------
 // Function: sub_C721D0  (binary VA: 0xc721d0)

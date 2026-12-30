@@ -4510,7 +4510,7 @@ hkcdBspImpl::MatPoly::Self * sub_15C2AB0(hkAlgorithm::Self *a1, int a2)
   return (hkcdBspImpl::MatPoly::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_15c2ab0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
-#include "havok_missing_init_array.inl"
+// [P3C34-MOVED-TO-HavokReflectionInit.cpp] #include "havok_missing_init_array.inl"
 
 
 
