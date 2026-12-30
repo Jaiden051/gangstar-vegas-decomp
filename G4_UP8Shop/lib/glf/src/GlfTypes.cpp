@@ -301,7 +301,7 @@ TaskThreadImpl::~TaskThreadImpl() = default;
 // [26] glf::thread::ImplBase (off_206D928 [14])
 namespace thread {
 ImplBase::~ImplBase() {
-    ImplBase::Destroy(reinterpret_cast<ImplBase::Self *>(this));
+    ImplBase::Destroy_eac82470(reinterpret_cast<ImplBase::Self *>(this)); // D1 (0xc82470); Destroy is D0 (0xc82390)
 }
 int ImplBase::SetName(const char *name) {
     return ImplBase::SetName(reinterpret_cast<ImplBase::Self *>(this), const_cast<char *>(name));
@@ -1036,7 +1036,7 @@ void LogCatStream::Print(const void * /*p*/) {
 }
 
 MultiStream::~MultiStream() {
-    MultiStream::Destroy(reinterpret_cast<MultiStream::Self *>(this));
+    MultiStream::Destroy_eac93130(reinterpret_cast<MultiStream::Self *>(this)); // D1 (0xc93130); Destroy is D0 (0xc93070)
 }
 void MultiStream::Print(const void *p) {
     MultiStream::Print(reinterpret_cast<MultiStream::Self *>(this), reinterpret_cast<const glf::PrintParams::Self *>(p));
