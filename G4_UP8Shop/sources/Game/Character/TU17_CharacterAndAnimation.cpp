@@ -31725,16 +31725,11 @@ int sub_9ACE60(int a1, char a2, char a3)
 // ----------------------------------------------------------------------------
 void g4_CControlManager_InitOwnFields(CControlManager *self)
 {
-  self->m_handlers[0] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
-      static_cast<uint32_t>(sub_4EBBF0(sizeof(OnFootControlHandler), 1))))) OnFootControlHandler(); // G4_PTR32
-  self->m_handlers[1] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
-      static_cast<uint32_t>(sub_4EBBF0(sizeof(DrivingControlHandler), 1))))) DrivingControlHandler(); // G4_PTR32
-  self->m_handlers[2] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
-      static_cast<uint32_t>(sub_4EBBF0(sizeof(FlyingControlHandler), 1))))) FlyingControlHandler(); // G4_PTR32
-  self->m_handlers[3] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
-      static_cast<uint32_t>(sub_4EBBF0(sizeof(SniperControlHandler), 1))))) SniperControlHandler(); // G4_PTR32
-  self->m_handlers[4] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(
-      static_cast<uint32_t>(sub_4EBBF0(sizeof(TurretControlHandler), 1))))) TurretControlHandler(); // G4_PTR32
+  self->m_handlers[0] = new (Core::Memory::AllocateTracked(sizeof(OnFootControlHandler), 0, 0, 1)) OnFootControlHandler();
+  self->m_handlers[1] = new (Core::Memory::AllocateTracked(sizeof(DrivingControlHandler), 0, 0, 1)) DrivingControlHandler();
+  self->m_handlers[2] = new (Core::Memory::AllocateTracked(sizeof(FlyingControlHandler), 0, 0, 1)) FlyingControlHandler();
+  self->m_handlers[3] = new (Core::Memory::AllocateTracked(sizeof(SniperControlHandler), 0, 0, 1)) SniperControlHandler();
+  self->m_handlers[4] = new (Core::Memory::AllocateTracked(sizeof(TurretControlHandler), 0, 0, 1)) TurretControlHandler();
   self->m_handlers[0]->setTarget(reinterpret_cast<LevelObject *>(
       static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())))); // G4_PTR32
   self->m_handlers[3]->setTarget(reinterpret_cast<LevelObject *>(

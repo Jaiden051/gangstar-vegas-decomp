@@ -28,23 +28,23 @@ void g4r_160b9f0(void *);
 void g4r_1625ce0(void *);
 uint32_t g4r_1654570(void *, const void *, void *);
 uint8_t g4r_16547a0(void *, const void *, const void *, float);
-void * g4r_1654920(void *, int32_t);
-void * g4r_1654960(void *, int32_t);
+void * g4r_1654920(void *, const void *);
+void * g4r_1654960(void *, const void *);
 void g4r_1654fa0(void *);
 void g4r_16552b0(void *);
 void g4r_1655580(void *);
-void * g4r_16558a0(int32_t, const void *, const void *, int32_t, const void *, int32_t, void *, void *);
+int32_t g4r_16558a0(const void *, const void *, const void *, const void *, const void *, const void *, void *, void *);
 double g4r_1661e90(void *, const void *, const void *, uint8_t);
 void g4r_1666d40(void *);
 int32_t g4r_166c850(void);
 int32_t g4r_1670760(void *);
 int32_t g4r_1689090(void *);
-int32_t g4r_1689630(int32_t, int32_t);
+int32_t g4r_1689630(const void *, const void *);
 void g4r_17c4590(void *, const void *, int32_t, void *);
 int32_t g4r_17e1f00(void *, int32_t, void *);
 void g4r_17e2980(void *);
-void * g4r_1a9f2f0(int32_t, const void *, const void *, int32_t, int32_t, void *, void *, void *);
-int32_t g4r_1aa1170(int32_t, const void *, const void *, const void *, const void *, void *, int32_t, void *);
+int32_t g4r_1a9f2f0(const void *, const void *, const void *, const void *, const void *, void *, void *, void *);
+int32_t g4r_1aa1170(const void *, const void *, const void *, const void *, const void *, void *, const void *, void *);
 
 // Decompiled kFnMap targets (including post-NTTP-fix Li28E / Li11ELi21E and missing-proto g4_hkgp* symbols)
 void g4_kfn_1591d00(void *) __asm__("_ZN28hkcdPlanarGeometryPrimitives20Collection_28_8c884a7DestroyEPNS_10CollectionILi28EEE");
@@ -69,15 +69,15 @@ int32_t g4_kfn_1655060(void *) __asm__("_ZN23g4_hkgpAbstractMesh_Tri5resetEPS_")
 int32_t g4_kfn_16553e0(void *) __asm__("_ZN28g4_hkgpAbstractMesh_MeshBase5resetEPS_");
 int32_t g4_kfn_1658c90(void *) __asm__("_ZN8hkgpMesh5resetEPNS_4SelfE");
 void g4_kfn_1685220(void) __asm__("_ZN18g4_hkgpCgoInternal9ICollapse12removeVertexEv");
-int32_t g4_kfn_16894f0(int32_t, const void *) __asm__("_ZN18g4_hkgpCgoInternal9ICollapse16validTriangleSetEiPj");
-uint32_t g4_kfn_16898b0(int32_t, int32_t, int32_t, int32_t, int32_t) __asm__("_ZN18g4_hkgpCgoInternal9ICollapse4bindEiiiii");
+int32_t g4_kfn_16894f0(const void *, const void *) __asm__("_ZN18g4_hkgpCgoInternal9ICollapse16validTriangleSetEiPj");
+uint32_t g4_kfn_16898b0(const void *, int32_t, int32_t, int32_t, int32_t) __asm__("_ZN18g4_hkgpCgoInternal9ICollapse4bindEiiiii");
 int32_t g4_kfn_17b7f40(void) __asm__("_ZN50hkcdStaticMeshTree_hkcdStaticMeshTreeCommon_161c5a23CustomGeometryConverter22isKeyConvertionAllowedEv");
 int32_t g4_kfn_17e1ef0(void) __asm__("_ZN15hkGeometryUtils9IVertices16isWeldingAllowedEv");
 int32_t g4_kfn_17e1f30(void *) __asm__("_ZN50hkcdStaticMeshTree_hkcdStaticMeshTreeCommon_161c5a53BuildGeometryProvider_hkpBvCompressedMeshShape_55a60014getNumVerticesEPN18hkcdStaticMeshTreeI30hkcdStaticMeshTreeCommonConfigIjyLi11ELi21EEN35hkpBvCompressedMeshShapeTreeDataRun4SelfEE21BuildGeometryProviderIN34hkpBvCompressedMeshShape_Internals16GeometryProviderEEE");
 }
 
 namespace {
-inline int32_t g4_ptr32(const void *p) { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
+// g4_ptr32 removed: all file-local extern "C" decls accept pointers directly
 
 void hkRouterFree(void *ptr, int32_t size) {
     if (ptr == nullptr) return;
@@ -286,11 +286,11 @@ using G4RayCastShapeIf = hkcdGskBase::RayCastShapeInterface<hkcdGsk_Vector4Shape
 template <> void G4RayCastShapeIf::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 template <> G4RayCastShapeIf::~RayCastShapeInterface() = default;
 template <> int32_t G4RayCastShapeIf::vslot_02_getSupportingVertices(const void *a0, const hkVector4f &a1, const void *a2, const void *a3, void *a4, void *a5, hkVector4f *a6) const {
-    return g4_ptr32(g4r_1a9f2f0(g4_ptr32(this), a0, &a1, g4_ptr32(a2), g4_ptr32(a3), a4, a5, a6));
+    return g4r_1a9f2f0(this, a0, &a1, a2, a3, a4, a5, a6);
 }
 hkcdGsk_Vector4ShapeInterface::~hkcdGsk_Vector4ShapeInterface() = default;
 int32_t hkcdGsk_Vector4ShapeInterface::vslot_02_getSupportingVertices(const void *a0, const hkVector4f &a1, const void *a2, const void *a3, void *a4, void *a5, hkVector4f *a6) const {
-    return g4r_1aa1170(g4_ptr32(this), a0, &a1, a2, a3, a4, g4_ptr32(a5), a6);
+    return g4r_1aa1170(this, a0, &a1, a2, a3, a4, a5, a6);
 }
 
 // 34 & 35. hkcdStaticMeshTree<...>::{{BuildGeometryProvider, CustomGeometryConverter}}
@@ -393,12 +393,12 @@ uint32_t hkgpIndexedMeshInternals::DefaultEdgeCollapseInterface::vslot_05_bind(G
 // 47. hkgpCgoInternal::ICollapse
 hkgpCgoInternal::ICollapse::~ICollapse() = default;
 void hkgpCgoInternal::ICollapse::vslot_02_removeVertex(hkgpIndexedMeshDefinitions::Vertex *) { g4_kfn_1685220(); }
-void hkgpCgoInternal::ICollapse::vslot_03_removeTriangle(hkgpIndexedMeshDefinitions::Triangle *a0) { g4r_1689630(g4_ptr32(this), g4_ptr32(a0)); }
+void hkgpCgoInternal::ICollapse::vslot_03_removeTriangle(hkgpIndexedMeshDefinitions::Triangle *a0) { g4r_1689630(this, a0); }
 int32_t hkgpCgoInternal::ICollapse::vslot_04_validTriangleSet(const void *a0, const hkgpIndexedMeshDefinitions::Vertex *, const hkgpIndexedMeshDefinitions::Vertex *) {
-    return g4_kfn_16894f0(g4_ptr32(this), a0);
+    return g4_kfn_16894f0(this, a0);
 }
 uint32_t hkgpCgoInternal::ICollapse::vslot_05_bind(G4HkEdgeArg a0, G4HkEdgeArg a1) {
-    return g4_kfn_16898b0(g4_ptr32(this), static_cast<int32_t>(a0.w0), static_cast<int32_t>(a0.w1), static_cast<int32_t>(a1.w0), static_cast<int32_t>(a1.w1));
+    return g4_kfn_16898b0(this, static_cast<int32_t>(a0.w0), static_cast<int32_t>(a0.w1), static_cast<int32_t>(a1.w0), static_cast<int32_t>(a1.w1));
 }
 
 // 58..62. hkgpMesh (MUST_SPLIT #9) & nested IConvexOverlap/IConvexShape/ExternShape/TriangleShape
@@ -413,7 +413,7 @@ int32_t hkgpMesh::ExternShape::vslot_03_getSupportingVertex(const hkVector4f &a0
 }
 G4HkAabbSret hkgpMesh::ExternShape::vslot_04_getBoundingBox() const {
     G4HkAabbSret out;
-    g4r_1654920(&out, g4_ptr32(this));
+    g4r_1654920(&out, this);
     return out;
 }
 
@@ -424,7 +424,7 @@ int32_t hkgpMesh::TriangleShape::vslot_03_getSupportingVertex(const hkVector4f &
 }
 G4HkAabbSret hkgpMesh::TriangleShape::vslot_04_getBoundingBox() const {
     G4HkAabbSret out;
-    g4r_1654960(&out, g4_ptr32(this));
+    g4r_1654960(&out, this);
     return out;
 }
 
@@ -445,7 +445,7 @@ int32_t hkgpMesh::vslot_05_reset() { return g4_kfn_1658c90(this); }
 // 39 & 40. IConvexOverlapImpl & ShapeInterface
 IConvexOverlapImpl::ShapeInterface::~ShapeInterface() = default;
 int32_t IConvexOverlapImpl::ShapeInterface::vslot_02_getSupportingVertices(const void *a0, const hkVector4f &a1, const void *a2, const void *a3, void *a4, void *a5, hkVector4f *a6) const {
-    return g4_ptr32(g4r_16558a0(g4_ptr32(this), a0, &a1, g4_ptr32(a2), a3, g4_ptr32(a4), a5, a6));
+    return g4r_16558a0(this, a0, &a1, a2, a3, a4, a5, a6);
 }
 IConvexOverlapImpl::~IConvexOverlapImpl() = default;
 double IConvexOverlapImpl::vslot_02_distance(const hkgpMesh::IConvexOverlap::IConvexShape *a0, const hkgpMesh::IConvexOverlap::IConvexShape *a1, bool a2) const {

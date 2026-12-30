@@ -20,9 +20,7 @@ int32_t *g4r_8689a0(uint32_t *g4p_a1, char *g4p_a2);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
+// g4_ptr32 removed: unused helper (0 callers)
 
 template <typename Base>
 struct NvTailProbe : Base {

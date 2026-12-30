@@ -14,7 +14,7 @@ void      g4r_8036c0(void *g4p_a1, char *g4p_a2, uint32_t *g4p_a3, int32_t *g4p_
 int32_t   g4r_80b250(float *g4p_a1, float *g4p_a2, const void *g4p_a3, int32_t g4p_a4, void *g4p_a5);
 
 // DFD declares sub_1904890 variadically; bind exact TU-defined symbol _Z11sub_1904890i.
-int g4_sub_1904890(int node) __asm__("_Z11sub_1904890i");
+uint8_t *g4_sub_1904890(void *node) __asm__("_Z11sub_1904890i");
 }
 
 // Missing from DFD; defined in TU10 / TU11.
@@ -206,19 +206,19 @@ void SwfHud::GetViewport(G4Rectf &outRect) {
 // C++ base chaining runs ~MenuFlashBase() -> ~FlashFX() -> ~RenderFX() + ~EventListener() + ~IGraphicHUD() ONCE.
 SwfHud::~SwfHud() {
     auto *const self = reinterpret_cast<uint8_t *>(this);
-    const int sentinel = g4_ptr32(self + 404);
-    for (int node = *reinterpret_cast<int *>(self + 412); node != sentinel; node = g4_sub_1904890(node)) {
-        auto *const handle = *reinterpret_cast<gameswf::CharacterHandle::Self **>(static_cast<uintptr_t>(node) + 20u);
+    uint8_t *const sentinel = self + 404;
+    for (uint8_t *node = *reinterpret_cast<uint8_t **>(self + 412); node != sentinel; node = g4_sub_1904890(node)) {
+        auto *const handle = *reinterpret_cast<gameswf::CharacterHandle::Self **>(node + 20u);
         if (handle != nullptr) {
             gameswf::CharacterHandle::Destroy(handle);
             opDelete(handle);
         }
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node) + 20u) = 0u;
+        *reinterpret_cast<void **>(node + 20u) = nullptr;
     }
     g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
         g4_ptr32(self + 400), *reinterpret_cast<uint32_t **>(self + 408));
-    *reinterpret_cast<int *>(self + 412) = sentinel;
-    *reinterpret_cast<int *>(self + 416) = sentinel;
+    *reinterpret_cast<uint8_t **>(self + 412) = sentinel;
+    *reinterpret_cast<uint8_t **>(self + 416) = sentinel;
     *reinterpret_cast<uint32_t *>(self + 408) = 0u;
     *reinterpret_cast<uint32_t *>(self + 420) = 0u;
     g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(

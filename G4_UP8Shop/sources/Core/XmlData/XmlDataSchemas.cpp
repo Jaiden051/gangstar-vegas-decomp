@@ -3,21 +3,21 @@
 #include "Core/Utils/DecompTypes.h"
 
 extern "C" {
-int32_t g4r_a18a70(int32_t g4p_a1);
-int32_t g4r_a1e6b0(int32_t g4p_a1);
-int32_t g4r_a1ed00(int32_t g4p_a1);
-int32_t g4r_a1f680(int32_t g4p_a1);
-int32_t g4r_a1f760(int32_t g4p_a1);
-int32_t g4r_a1fbe0(int32_t g4p_a1);
-int32_t g4r_a1fe50(int32_t g4p_a1);
-int32_t g4r_a20580(int32_t g4p_a1);
-int32_t g4r_a207f0(int32_t g4p_a1);
-int32_t g4r_a209e0(int32_t g4p_a1);
-int32_t g4r_a20cc0(int32_t g4p_a1);
-int32_t g4r_a21680(int32_t g4p_a1);
-int32_t g4r_a22a40(int32_t g4p_a1);
-int32_t g4r_a231c0(int32_t g4p_a1);
-int32_t g4r_a23300(int32_t g4p_a1);
+int32_t g4r_a18a70(const void *g4p_a1);
+int32_t g4r_a1e6b0(const void *g4p_a1);
+int32_t g4r_a1ed00(const void *g4p_a1);
+int32_t g4r_a1f680(const void *g4p_a1);
+int32_t g4r_a1f760(const void *g4p_a1);
+int32_t g4r_a1fbe0(const void *g4p_a1);
+int32_t g4r_a1fe50(const void *g4p_a1);
+int32_t g4r_a20580(const void *g4p_a1);
+int32_t g4r_a207f0(const void *g4p_a1);
+int32_t g4r_a209e0(const void *g4p_a1);
+int32_t g4r_a20cc0(const void *g4p_a1);
+int32_t g4r_a21680(const void *g4p_a1);
+int32_t g4r_a22a40(const void *g4p_a1);
+int32_t g4r_a231c0(const void *g4p_a1);
+int32_t g4r_a23300(const void *g4p_a1);
 }
 
 namespace {
@@ -43,7 +43,7 @@ void base_struct::Unload() { m_isLoaded = false; }
 namespace structures {
 
 void AnimationSet::Init() {
-    g4r_a18a70(g4_ptr32(this));
+    g4r_a18a70(this);
 }
 void AnimationSet::Load(StreamBase *stream) {
     sub_A1A070(reinterpret_cast<uint8_t *>(this), stream);
@@ -133,7 +133,7 @@ void CheatSettingsSchema::Unload() {
 }
 
 void Anim_ID::Init() {
-    g4r_a1e6b0(g4_ptr32(this));
+    g4r_a1e6b0(this);
 }
 void Anim_ID::Load(StreamBase *stream) {
     sub_A1E6D0(reinterpret_cast<uint8_t *>(this), stream);
@@ -283,7 +283,7 @@ void AbilityModel::Unload() {
 }
 
 void AiProperties::Init() {
-    g4r_a1ed00(g4_ptr32(this));
+    g4r_a1ed00(this);
 }
 void AiProperties::Load(StreamBase *stream) {
     sub_A1EDB0(reinterpret_cast<uint8_t *>(this), stream);
@@ -463,7 +463,7 @@ void LootTable::Unload() {
 }
 
 void GivLootExtraSchema::Init() {
-    g4r_a1f680(g4_ptr32(this));
+    g4r_a1f680(this);
 }
 void GivLootExtraSchema::Load(StreamBase *stream) {
     sub_A1F6A0(reinterpret_cast<uint8_t *>(this), stream);
@@ -493,7 +493,7 @@ void CrateLoot::Unload() {
 }
 
 void GivLoyaltyPrizesSchema0::Init() {
-    g4r_a1f760(g4_ptr32(this));
+    g4r_a1f760(this);
 }
 void GivLoyaltyPrizesSchema0::Load(StreamBase *stream) {
     sub_A1F780(reinterpret_cast<uint8_t *>(this), stream);
@@ -563,7 +563,7 @@ void HudFeatureEnability::Unload() {
 }
 
 void MenuFeatureEnability::Init() {
-    g4r_a1fbe0(g4_ptr32(this));
+    g4r_a1fbe0(this);
 }
 void MenuFeatureEnability::Load(StreamBase *stream) {
     sub_A1FBF0(reinterpret_cast<uint8_t *>(this), stream);
@@ -653,7 +653,7 @@ void RepeatableMissionGroups::Unload() {
 }
 
 void MissionSections::Init() {
-    g4r_a1fe50(g4_ptr32(this));
+    g4r_a1fe50(this);
 }
 void MissionSections::Load(StreamBase *stream) {
     (void)stream;
@@ -804,7 +804,7 @@ void InAppConstant::Unload() {
 }
 
 void HelpMenuCategories::Init() {
-    g4r_a20580(g4_ptr32(this));
+    g4r_a20580(this);
 }
 void HelpMenuCategories::Load(StreamBase *stream) {
     sub_A205A0(reinterpret_cast<uint8_t *>(this), stream);
@@ -894,7 +894,7 @@ void Districts::Unload() {
 }
 
 void GivRealEstateExtraSchema::Init() {
-    g4r_a207f0(g4_ptr32(this));
+    g4r_a207f0(this);
 }
 void GivRealEstateExtraSchema::Load(StreamBase *stream) {
     sub_A20810(reinterpret_cast<uint8_t *>(this), stream);
@@ -954,7 +954,7 @@ void PropertySizes::Unload() {
 }
 
 void LevelUpRewards::Init() {
-    g4r_a209e0(g4_ptr32(this));
+    g4r_a209e0(this);
 }
 void LevelUpRewards::Load(StreamBase *stream) {
     sub_A20A00(reinterpret_cast<uint8_t *>(this), stream);
@@ -1020,7 +1020,7 @@ void SpawnInfo::Unload() {
 }
 
 void StatCounter::Init() {
-    g4r_a20cc0(g4_ptr32(this));
+    g4r_a20cc0(this);
 }
 void StatCounter::Load(StreamBase *stream) {
     (void)stream;
@@ -1101,7 +1101,7 @@ void VFXInfo::Unload() {
 }
 
 void WantedLevel::Init() {
-    g4r_a21680(g4_ptr32(this));
+    g4r_a21680(this);
 }
 void WantedLevel::Load(StreamBase *stream) {
     sub_A216F0(reinterpret_cast<uint8_t *>(this), stream);
@@ -1421,7 +1421,7 @@ void physicsObject::Unload() {
 }
 
 void PhysicRef::Init() {
-    g4r_a22a40(g4_ptr32(this));
+    g4r_a22a40(this);
 }
 void PhysicRef::Load(StreamBase *stream) {
     sub_A22A60(reinterpret_cast<uint8_t *>(this), stream);
@@ -1581,7 +1581,7 @@ void StockSection::Unload() {
 }
 
 void StocksExtraSchema::Init() {
-    g4r_a231c0(g4_ptr32(this));
+    g4r_a231c0(this);
 }
 void StocksExtraSchema::Load(StreamBase *stream) {
     sub_A231E0(reinterpret_cast<uint8_t *>(this), stream);
@@ -1601,7 +1601,7 @@ void TargetFactor::Unload() {
 }
 
 void ThreatFactor::Init() {
-    g4r_a23300(g4_ptr32(this));
+    g4r_a23300(this);
 }
 void ThreatFactor::Load(StreamBase *stream) {
     sub_A23380(reinterpret_cast<uint8_t *>(this), stream);

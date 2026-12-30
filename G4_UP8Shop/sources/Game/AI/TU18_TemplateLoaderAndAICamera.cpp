@@ -45386,7 +45386,7 @@ int sub_A72660(int a1)
 // ----------------------------------------------------------------------------
 size_t g4_DebugConsole_InitOwnFields(DebugConsole *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v1;
   int *v2;
   bool v3;

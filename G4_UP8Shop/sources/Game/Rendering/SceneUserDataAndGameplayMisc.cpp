@@ -289,21 +289,21 @@ StatCounters::StatCounters()
     sub_BDF780(tmp);
     fillVal[0] = tmp[0];
     fillVal[1] = tmp[1];
-    const uintptr_t begin = reinterpret_cast<uintptr_t>(m_counters.m_start);
-    const uintptr_t end = reinterpret_cast<uintptr_t>(m_counters.m_finish);
-    const uint32_t count = static_cast<uint32_t>(static_cast<intptr_t>(end - begin) >> 3);
+    auto *const begin = static_cast<uint8_t *>(m_counters.m_start);
+    auto *const end = static_cast<uint8_t *>(m_counters.m_finish);
+    const uint32_t count = static_cast<uint32_t>((end - begin) >> 3);
     const uint32_t target = static_cast<uint32_t>(dword_20D95C0);
     if (target > count)
     {
         g4_std::vector_ProtectedUnsignedInt_Gam_3ceb25::M_fill_insert(
-            reinterpret_cast<uint32_t *>(&m_counters),
-            static_cast<int>(end), // G4_PTR32
+            reinterpret_cast<int *>(&m_counters),
+            reinterpret_cast<char *>(end),
             target - count,
             fillVal);
     }
     else if (target < count)
     {
-        m_counters.m_finish = reinterpret_cast<void *>(begin + 8u * target);
+        m_counters.m_finish = begin + 8u * target;
     }
 }
 

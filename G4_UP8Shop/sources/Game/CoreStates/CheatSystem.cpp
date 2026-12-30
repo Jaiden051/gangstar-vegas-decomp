@@ -41,8 +41,7 @@ Cheat::Cheat(const char *name, bool sorted)
     : m_sorted(sorted),
       m_items{nullptr, nullptr, nullptr},
       m_filter{reinterpret_cast<char *>(&dword_213B814)} {
-    int allocDummy = 0;
-    g4_std::string::construct_from_cstr(g4_ptr32(&m_name), const_cast<char *>(name), g4_ptr32(&allocDummy));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_name), const_cast<char *>(name));
 }
 
 Cheat::~Cheat() {
@@ -215,8 +214,7 @@ void CheatScript::VerifyLayout() {
 // ============================================================================
 
 CheatSpawn::CheatSpawn(const char *category, const char *name) : Cheat(name, true) {
-    int allocDummy = 0;
-    g4_std::string::construct_from_cstr(g4_ptr32(&m_category), const_cast<char *>(category), g4_ptr32(&allocDummy));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_category), const_cast<char *>(category));
 }
 
 CheatSpawn::~CheatSpawn() {
@@ -305,9 +303,9 @@ CheatMenu::CheatMenu()
       m_isOpen(false) {
     uint32_t nullSlot = 0;
     g4_std::vector_Cheat_GameAllocator_Chea_10c78e::M_fill_insert(
-        g4_ptr32(&m_cheats), nullptr, 8, g4_ptr32(&nullSlot));
+        reinterpret_cast<int *>(&m_cheats), nullptr, 8, &nullSlot);
     g4_std::vector_Cheat_GameAllocator_Chea_10c78e::M_fill_insert(
-        g4_ptr32(&m_scriptCheats), nullptr, 1, g4_ptr32(&nullSlot));
+        reinterpret_cast<int *>(&m_scriptCheats), nullptr, 1, &nullSlot);
 
     Cheat **cheats = reinterpret_cast<Cheat **>(m_cheats.m_start);
     cheats[0] = new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(CheatGrapher), 1))))

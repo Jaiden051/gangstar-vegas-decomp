@@ -817,23 +817,23 @@ void LevelObject::setAttacker(Character *attacker)
     if (handleableAddr != 0u)
     {
         m_attacker.ptr = reinterpret_cast<Character *>(handleableAddr - 12u);
-        int slotAddr = static_cast<int>(reinterpret_cast<uintptr_t>(&m_attacker)); // G4_PTR32
+        void *slotAddr = &m_attacker;
         uintptr_t target = (handleableAddr != 12u) ? handleableAddr : 0u;
         char *finish = *reinterpret_cast<char **>(target + 8u);
         if (finish == *reinterpret_cast<char **>(target + 12u))
         {
             g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(
-                static_cast<int>(target + 4u), finish, &slotAddr); // G4_PTR32
+                static_cast<int>(target + 4u), finish, reinterpret_cast<int *>(&slotAddr)); // G4_PTR32
         }
         else
         {
-            uint32_t nextFinish = 0;
+            char *nextFinish = nullptr;
             if (finish != nullptr)
             {
-                *reinterpret_cast<uint32_t *>(finish) = static_cast<uint32_t>(slotAddr);
-                nextFinish = *reinterpret_cast<uint32_t *>(target + 8u);
+                *reinterpret_cast<void **>(finish) = slotAddr;
+                nextFinish = *reinterpret_cast<char **>(target + 8u);
             }
-            *reinterpret_cast<uint32_t *>(target + 8u) = nextFinish + 4u;
+            *reinterpret_cast<char **>(target + 8u) = nextFinish + 4u;
         }
     }
     else

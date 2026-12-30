@@ -81,11 +81,11 @@ Pickupable::Pickupable(const char *className, int32_t pickupType)
         Pickupable **finish = static_cast<Pickupable **>(vec->m_finish);
         if (finish == static_cast<Pickupable **>(vec->m_endOfStorage))
         {
-            uint32_t selfPtr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
+            Pickupable *selfPtr = this;
             g4_std::vector_Pickupable_55f798::M_insert_aux(
-                static_cast<int>(reinterpret_cast<uintptr_t>(vec)),
-                reinterpret_cast<uint32_t *>(finish),
-                static_cast<int>(reinterpret_cast<uintptr_t>(&selfPtr))); // G4_PTR32
+                static_cast<int>(reinterpret_cast<uintptr_t>(vec)), // G4_PTR32
+                reinterpret_cast<char *>(finish),
+                reinterpret_cast<int *>(&selfPtr));
         }
         else
         {

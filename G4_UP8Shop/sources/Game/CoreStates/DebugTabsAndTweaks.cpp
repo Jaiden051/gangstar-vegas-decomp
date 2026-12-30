@@ -291,7 +291,7 @@ CubeMapTweaks::CubeMapTweaks() {
 
 CubeMapTweaks::CubeMapTweaks(void *debugger)
     : CTweakable(debugger) {
-    g4_std_compat::string_assign(g4_ptr32(&m_instanceName), "Cube Map", 8u);
+    g4_std_compat::string_assign(&m_instanceName, "Cube Map", 8u);
 }
 
 CubeMapTweaks::~CubeMapTweaks() {

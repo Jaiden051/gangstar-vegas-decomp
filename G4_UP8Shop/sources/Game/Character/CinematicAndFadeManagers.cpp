@@ -69,10 +69,10 @@ FadeManager::FadeManager()
     uint8_t zeroCtx[36];
     std::memset(zeroCtx, 0, sizeof(zeroCtx));
     g4_std::vector_FadeContext_eec450::M_fill_insert(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_contexts)), // G4_PTR32
-        0,
+        reinterpret_cast<int *>(&m_contexts),
+        nullptr,
         2,
-        reinterpret_cast<uint32_t *>(zeroCtx));
+        reinterpret_cast<int *>(zeroCtx));
 }
 
 // Binary VA: 0x9657f0 (D1) / 0x967150 (D0)

@@ -395,12 +395,12 @@ VirtualRenderTargetManager::VirtualRenderTargetManager()
     m_targetMap = {0, 0, nullptr, &m_targetMap.m_headerColor, &m_targetMap.m_headerColor, 0};
     m_pixelFormats = {nullptr, nullptr, nullptr};
 
-    int zero = 0;
+    unsigned int zero = 0;
     g4_std::vector_video_E_PIXEL_FORMAT_a27594::M_fill_insert(
         static_cast<int>(reinterpret_cast<uintptr_t>(&m_pixelFormats)), // G4_PTR32
         nullptr,
         33,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&zero))); // G4_PTR32
+        &zero);
 
     uint32_t *pf = static_cast<uint32_t *>(m_pixelFormats.m_start);
     for (uint32_t i = 0; i <= 17; ++i)

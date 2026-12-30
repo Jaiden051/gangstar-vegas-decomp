@@ -247,7 +247,7 @@ CrmManager::~CrmManager() {
     CrmManager::SerializeActions(0.0L, reinterpret_cast<CrmManager::Self *>(this));
     CrmManager::ClearActionList(reinterpret_cast<CrmManager::Self *>(this));
     CrmManager::s_IsInitialized[0] = 0;
-    g4_std_compat::string_assign(g4_ptr32(self + 16), &unk_1B15112, 0);
+    g4_std_compat::string_assign(self + 16, &unk_1B15112, 0);
     g4_std::Rb_tree_string_pair_string_const_7bd88c::M_erase(g4_ptr32(self + 30), self[32]);
     Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(self + 26));
 

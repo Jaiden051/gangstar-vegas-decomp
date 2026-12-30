@@ -13,13 +13,13 @@
 extern "C" {
 // Active G4R_ACTIVE vtable slot bindings (exact Recovered/*.c prototypes)
 int32_t  g4r_4f7c00(void *g4p_a1, float *g4p_a2, float *g4p_a3, int32_t g4p_a4);
-int32_t  g4r_5e8cb0(int32_t g4p_a1, int32_t g4p_a2, char g4p_a3);
+int32_t  g4r_5e8cb0(const void *g4p_a1, int32_t g4p_a2, char g4p_a3);
 void     g4r_5ea6e0(void *g4p_a1);
 int32_t  g4r_614700(void *g4p_arg0, int32_t g4p_a2, int32_t g4p_a3);
 int32_t  g4r_614ab0(uint32_t *g4p_arg0);
 int32_t  g4r_6194a0(void *g4p_a1, int32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
-int32_t  g4r_61a310(int32_t g4p_arg0, int32_t g4p_a2);
-int32_t  g4r_867280(int32_t g4p_a1);
+int32_t  g4r_61a310(const void *g4p_arg0, int32_t g4p_a2);
+int32_t  g4r_867280(const void *g4p_a1);
 char     g4r_869aa0(float *g4p_a1, void *g4p_a2, const void *g4p_a3, int32_t *g4p_a4, void *g4p_a5, int32_t g4p_a6, float *g4p_a7, int32_t g4p_a8);
 int32_t *g4r_879340(int16_t *g4p_arg0);
 int32_t  g4r_8a8c40(void *g4p_a1, const void *g4p_a2);
@@ -28,23 +28,23 @@ uint32_t *g4r_8abb40(uint32_t *g4p_a1, void *g4p_a2, uint32_t **g4p_a3);
 int32_t  g4r_8b1300(uint32_t *g4p_a1);
 void     g4r_8b1570(uint32_t *g4p_a1, void *g4p_a2);
 int32_t  g4r_8b1d90(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, uint32_t *g4p_a6, uint32_t *g4p_a7, int32_t g4p_a8);
-int32_t *g4r_8b2090(int32_t g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t **g4r_8b2f50(int32_t **g4p_a1, int32_t g4p_a2);
+int32_t *g4r_8b2090(const void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
+int32_t **g4r_8b2f50(int32_t **g4p_a1, const void *g4p_a2);
 void     g4r_8b5870(uint32_t *g4p__A4, uint32_t *g4p_arg4, uint32_t *g4p_a3);
-int32_t  g4r_8b62d0(int32_t g4p_arg0, int32_t *g4p_a2);
-int32_t  g4r_8ba900(int32_t g4p_a1);
+int32_t  g4r_8b62d0(const void *g4p_arg0, int32_t *g4p_a2);
+int32_t  g4r_8ba900(const void *g4p_a1);
 uint32_t *g4r_8be200(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 uint32_t *g4r_8c2d30(uint32_t *g4p_a1, void *g4p_arg4, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 int32_t  g4r_8c4360(void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
-void    *g4r_8c44c0(int32_t g4p_a1, int32_t g4p_arg4, uint32_t *g4p_a3, int32_t g4p_a4);
+void    *g4r_8c44c0(const void *g4p_a1, int32_t g4p_arg4, uint32_t *g4p_a3, int32_t g4p_a4);
 int32_t  g4r_8c5b00(char *g4p_arg0, char *g4p_arg4, uint32_t *g4p_a3, char *g4p_a4, char *g4p_a5);
 int32_t  g4r_8cae60(void *g4p_a1, int32_t g4p_a2);
 int32_t  g4r_8cbc70(void *g4p_a1, int32_t g4p_a2);
-void     g4r_8cc950(int32_t g4p_arg0, char *g4p_arg4, uint32_t *g4p_arg8, int32_t g4p_argC, char *g4p_a5);
+void     g4r_8cc950(const void *g4p_arg0, char *g4p_arg4, uint32_t *g4p_arg8, const void *g4p_argC, char *g4p_a5);
 int32_t  g4r_8d3fe0(int32_t *g4p_arg0, uint32_t **g4p_arg4, uint32_t g4p_a3, int32_t g4p_argC, int32_t g4p_a5);
 void     g4r_8d62e0(uint32_t *g4p_a1);
 int32_t  g4r_8d7d60(void *g4p_a1, int32_t *g4p_a2);
-int32_t  g4r_8da3c0(uint32_t *g4p_a1, int32_t g4p_a2);
+int32_t  g4r_8da3c0(uint32_t *g4p_a1, const void *g4p_a2);
 
 // Active G4R_ACTIVE helpers used by split destructors & custom pool delete
 uint32_t  g4r_c80160(void *p);
@@ -60,7 +60,7 @@ void g4_w30_destroy_glitch_str(void *p)
     __asm__("_ZN6g4_std44basic_string_char_char_traits_char_SA_77cf597DestroyEPNSt6__ndk112basic_stringIcNS1_11char_traitsIcEEN6glitch4core10SAllocatorIcLy0EEEEE");
 void g4_w30_g4std_string_Destroy(uint32_t *p)
     __asm__("_ZN6g4_std6string7DestroyEPj");
-void g4_w30_ISceneNode_removeChild_ii(int a1, int a2)
+void g4_w30_ISceneNode_removeChild_ii(const void *a1, const void *a2)
     __asm__("_ZN6glitch5scene10ISceneNode11removeChildEii");
 void g4_w30_CVertexStreams_Destroy(void *p)
     __asm__("_ZN6glitch5video14CVertexStreams7DestroyEPNS1_4SelfE");
@@ -376,7 +376,7 @@ void CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot03(uint32_t
 }
 template <>
 int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot04(int32_t *a2) {
-    return g4r_8b62d0(g4_ptr32(this), a2);
+    return g4r_8b62d0(this, a2);
 }
 template <>
 void CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot05() {}
@@ -386,7 +386,7 @@ void CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot06(char *a2
 }
 template <>
 int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot07(int32_t a2, uint32_t *a3, int32_t a4) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4r_8c44c0(g4_ptr32(this), a2, a3, a4))); // G4_PTR32
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4r_8c44c0(this, a2, a3, a4))); // G4_PTR32
 }
 template <>
 int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot08(int32_t a2, int32_t a3, uint32_t *a4) {
@@ -395,7 +395,7 @@ int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot08(int32
 }
 template <>
 int32_t *CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot09(int32_t a2, uint32_t *a3, int32_t a4, int32_t a5) {
-    return g4r_8b2090(g4_ptr32(this), a2, a3, a4, a5);
+    return g4r_8b2090(this, a2, a3, a4, a5);
 }
 template <>
 int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot10(int32_t a2, uint32_t *a3, int32_t a4) {
@@ -406,7 +406,7 @@ void CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot11() {}
 template <>
 G4StreamingSret24 CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_createSlot12() {
     G4StreamingSret24 out;
-    g4r_8b2f50(reinterpret_cast<int32_t **>(&out), g4_ptr32(this));
+    g4r_8b2f50(reinterpret_cast<int32_t **>(&out), this);
     return out;
 }
 template <>
@@ -541,10 +541,10 @@ int32_t CHiResStreamingMesh::getSegmentSlot29() { return sub_5E7250(); }
 int32_t CHiResStreamingMesh::getSegmentSlot30(int32_t, int32_t, int32_t, int32_t, uint32_t *, uint32_t *, int32_t) { return 0; }
 int32_t CHiResStreamingMesh::getSegmentSlot31(uint32_t **, uint32_t, int32_t, int32_t) { return 0; }
 int32_t CHiResStreamingMesh::getSegmentSlot32(int32_t a2) { return sub_5E7280(this, a2); }
-int32_t CHiResStreamingMesh::v_hiresSlot33(int32_t a2, char a3) { return g4r_5e8cb0(g4_ptr32(this), a2, a3); }
+int32_t CHiResStreamingMesh::v_hiresSlot33(int32_t a2, char a3) { return g4r_5e8cb0(this, a2, a3); }
 int32_t CHiResStreamingMesh::v_extSlot02() { return sub_5EAD20(g4_ptr32(this)); }
 void    CHiResStreamingMesh::v_extSlot03() { g4r_5ea6e0(this); }
-int32_t CHiResStreamingMesh::v_extSlot04(int32_t a2) { return g4r_61a310(g4_ptr32(this), a2); }
+int32_t CHiResStreamingMesh::v_extSlot04(int32_t a2) { return g4r_61a310(this, a2); }
 int32_t CHiResStreamingMesh::v_extSlot05() { return sub_5E72B0(); }
 int32_t CHiResStreamingMesh::v_extSlot06(int32_t *a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) {
     return g4r_6194a0(this, a2, a3, a4, a5, a6);
@@ -594,7 +594,7 @@ G4GlitchIntrusivePtrSret CustomTexturePolicy::v_customSubstitute(const void *) c
 // 12. CGameStreamingFactoryBase (0x20622c8; D1 identical to CDefaultStreamingFactory -> = default)
 CGameStreamingFactoryBase::~CGameStreamingFactoryBase() = default;
 void CGameStreamingFactoryBase::v_slot06(char *a2, uint32_t *a3, char *a4, char *a5) {
-    g4r_8cc950(g4_ptr32(this), a2, a3, g4_ptr32(a4), a5);
+    g4r_8cc950(this, a2, a3, a4, a5);
 }
 int32_t CGameStreamingFactoryBase::v_slot07(int32_t a2, uint32_t *a3, int32_t a4) {
     return g4r_8c4360(this, a2, a3, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a4))); // G4_PTR32
@@ -784,7 +784,7 @@ void CGridStreamingManagerSimple::slot03_pure() {}
 void CGridStreamingManagerSimple::slot04_pure() {}
 void CGridStreamingManagerSimple::slot09_pure(const void *) {}
 void CGridStreamingManagerSimple::setStreamingPackage(void *pkg) {
-    g4r_8da3c0(reinterpret_cast<uint32_t *>(this), g4_ptr32(pkg));
+    g4r_8da3c0(reinterpret_cast<uint32_t *>(this), pkg);
 }
 
 // ============================================================================
@@ -954,7 +954,7 @@ void *CGameNamedEmptySceneNode::getUID() {
 CSkySceneNode::~CSkySceneNode() {
     uint32_t *w = reinterpret_cast<uint32_t *>(this);
     void **slots = reinterpret_cast<void **>(this);
-    g4_w30_ISceneNode_removeChild_ii(g4_ptr32(w), g4_ptr32(w + 98));
+    g4_w30_ISceneNode_removeChild_ii(w, w + 98);
     uint32_t *v19 = nullptr;
     sub_866F00(reinterpret_cast<uint32_t *>(&v19), nullptr);
     uint32_t *old98 = static_cast<uint32_t *>(slots[98]);
@@ -1014,7 +1014,7 @@ G4GlitchIntrusivePtrSret CSkySceneNode::clone() const {
     return out;
 }
 int32_t *CSkySceneNode::v_skySlot71() { return g4r_879340(reinterpret_cast<int16_t *>(this)); }
-int32_t  CSkySceneNode::v_skySlot72() { return g4r_867280(g4_ptr32(this)); }
+int32_t  CSkySceneNode::v_skySlot72() { return g4r_867280(this); }
 int32_t  CSkySceneNode::v_skySlot73() { return sub_85BC80(); }
 int32_t  CSkySceneNode::v_skySlot74(int32_t a2) { return sub_85BCD0(g4_ptr32(this), a2); }
 
@@ -1030,7 +1030,7 @@ CStreamingGridSceneNode::~CStreamingGridSceneNode() {
     if (slots[68] != nullptr) sub_5459C0(static_cast<volatile int32_t *>(slots[68]));
     g4_drop_vertex_streams_ptr(slots[67]);
 }
-void CStreamingGridSceneNode::renderInternal(void *) { g4r_8ba900(g4_ptr32(this)); }
+void CStreamingGridSceneNode::renderInternal(void *) { g4r_8ba900(this); }
 void CStreamingGridSceneNode::onRegisterSceneNodeInternal(const void *ctx) {
     sub_8B6C70(g4_ptr32(this), g4_ptr32(ctx));
 }

@@ -5,350 +5,348 @@
 #include <cstring>
 
 extern "C" {
-int32_t g4_rec_1690bc0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1690bc0");
-int32_t g4_rec_1690c30(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1690c30");
-int32_t g4_rec_1690cc0(uint32_t, uint32_t) __asm__("g4r_1690cc0");
-void g4_rec_1690e00(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1690e00");
-void g4_rec_1691410(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1691410");
-int32_t g4_rec_1692f70(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1692f70");
-int32_t g4_rec_1693c90(uint32_t, uint32_t) __asm__("g4r_1693c90");
-int32_t g4_rec_1693d30(uint32_t, uint32_t) __asm__("g4r_1693d30");
-int32_t g4_rec_1694390(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1694390");
-int32_t g4_rec_16945c0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16945c0");
-int32_t g4_rec_1694da0(uint32_t, uint32_t, uint32_t) __asm__("g4r_1694da0");
-void g4_rec_1695bb0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1695bb0");
-int32_t g4_rec_1697060(uint32_t) __asm__("g4r_1697060");
-void g4_rec_1697100(uint32_t) __asm__("g4r_1697100");
-void g4_rec_1697550(uint32_t) __asm__("g4r_1697550");
-int32_t g4_rec_16977a0(uint32_t, uint32_t) __asm__("g4r_16977a0");
-int32_t g4_rec_1697820(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1697820");
-int32_t g4_rec_1697890(uint32_t, uint32_t) __asm__("g4r_1697890");
-int32_t g4_rec_1697950(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1697950");
-int32_t g4_rec_1697bb0(uint32_t, uint32_t, uint32_t) __asm__("g4r_1697bb0");
-void g4_rec_1697ff0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1697ff0");
-double g4_rec_16990e0(uint32_t, uint32_t) __asm__("g4r_16990e0");
-void g4_rec_1699340(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1699340");
-int32_t g4_rec_169fbc0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_169fbc0");
-int32_t g4_rec_169fd10(uint32_t, uint32_t) __asm__("g4r_169fd10");
-double g4_rec_169fdc0(uint32_t, uint32_t) __asm__("g4r_169fdc0");
-void g4_rec_169ff50(uint32_t) __asm__("g4r_169ff50");
+int32_t g4_rec_1690bc0(const void *, const void *, uint32_t, const void *) __asm__("g4r_1690bc0");
+int32_t g4_rec_1690c30(const void *, const void *, uint32_t, const void *) __asm__("g4r_1690c30");
+int32_t g4_rec_1690cc0(const void *, const void *) __asm__("g4r_1690cc0");
+void g4_rec_1690e00(const void *, const void *, const void *, const void *) __asm__("g4r_1690e00");
+void g4_rec_1691410(const void *, const void *, const void *, const void *, const void *) __asm__("g4r_1691410");
+int32_t g4_rec_1692f70(const void *, const void *, const void *, const void *) __asm__("g4r_1692f70");
+int32_t g4_rec_1693c90(const void *, const void *) __asm__("g4r_1693c90");
+int32_t g4_rec_1693d30(const void *, const void *) __asm__("g4r_1693d30");
+int32_t g4_rec_1694390(const void *, const void *, uint32_t, const void *) __asm__("g4r_1694390");
+int32_t g4_rec_16945c0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16945c0");
+int32_t g4_rec_1694da0(const void *, const void *, const void *) __asm__("g4r_1694da0");
+void g4_rec_1695bb0(const void *, const void *, const void *, const void *) __asm__("g4r_1695bb0");
+int32_t g4_rec_1697060(const void *) __asm__("g4r_1697060");
+void g4_rec_1697100(const void *) __asm__("g4r_1697100");
+void g4_rec_1697550(const void *) __asm__("g4r_1697550");
+int32_t g4_rec_16977a0(const void *, const void *) __asm__("g4r_16977a0");
+int32_t g4_rec_1697820(const void *, const void *, uint32_t, const void *) __asm__("g4r_1697820");
+int32_t g4_rec_1697890(const void *, const void *) __asm__("g4r_1697890");
+int32_t g4_rec_1697950(const void *, const void *, uint32_t, const void *) __asm__("g4r_1697950");
+int32_t g4_rec_1697bb0(const void *, const void *, const void *) __asm__("g4r_1697bb0");
+void g4_rec_1697ff0(const void *, const void *, const void *, const void *) __asm__("g4r_1697ff0");
+double g4_rec_16990e0(const void *, const void *) __asm__("g4r_16990e0");
+void g4_rec_1699340(const void *, const void *, const void *, const void *, const void *) __asm__("g4r_1699340");
+int32_t g4_rec_169fbc0(const void *, const void *, const void *, const void *) __asm__("g4r_169fbc0");
+int32_t g4_rec_169fd10(const void *, const void *) __asm__("g4r_169fd10");
+double g4_rec_169fdc0(const void *, const void *) __asm__("g4r_169fdc0");
+void g4_rec_169ff50(const void *) __asm__("g4r_169ff50");
 int32_t g4_rec_16a0180(void) __asm__("g4r_16a0180");
-int32_t g4_rec_16a3a40(uint32_t, uint32_t) __asm__("g4r_16a3a40");
-int32_t g4_rec_16a3af0(uint32_t, uint32_t) __asm__("g4r_16a3af0");
-void g4_rec_16a3b70(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16a3b70");
-int32_t g4_rec_16a3ed0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16a3ed0");
-int32_t g4_rec_16a4080(uint32_t) __asm__("g4r_16a4080");
-void g4_rec_16a40f0(uint32_t) __asm__("g4r_16a40f0");
-int32_t g4_rec_16a4610(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16a4610");
-void g4_rec_16b9440(uint32_t) __asm__("g4r_16b9440");
-void g4_rec_16b9650(uint32_t) __asm__("g4r_16b9650");
-int32_t g4_rec_16b9af0(uint32_t, uint32_t) __asm__("g4r_16b9af0");
-int32_t g4_rec_16ba4f0(uint32_t, uint32_t) __asm__("g4r_16ba4f0");
-int32_t g4_rec_16c2210(uint32_t, uint32_t) __asm__("g4r_16c2210");
-void g4_rec_16c25d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c25d0");
-int32_t g4_rec_16c27d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c27d0");
-int32_t g4_rec_16c2ad0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c2ad0");
-int32_t g4_rec_16c57d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c57d0");
-int32_t g4_rec_16c58c0(uint32_t, uint32_t) __asm__("g4r_16c58c0");
-int32_t g4_rec_16c5970(uint32_t, uint32_t) __asm__("g4r_16c5970");
-int32_t g4_rec_16c5ab0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c5ab0");
-void g4_rec_16c5d60(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c5d60");
-int32_t g4_rec_16c6240(uint32_t, uint32_t, uint32_t) __asm__("g4r_16c6240");
-void g4_rec_16c63b0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c63b0");
-int32_t g4_rec_16c6b30(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c6b30");
-int32_t g4_rec_16c7760(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c7760");
-double g4_rec_16c7890(uint32_t, uint32_t) __asm__("g4r_16c7890");
-int32_t g4_rec_16c7900(uint32_t, uint32_t, uint32_t) __asm__("g4r_16c7900");
-int32_t g4_rec_16c7970(uint32_t, uint32_t, uint32_t) __asm__("g4r_16c7970");
-int32_t g4_rec_16c79d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c79d0");
-int32_t g4_rec_16c7a50(uint32_t, uint32_t) __asm__("g4r_16c7a50");
-int32_t g4_rec_16c7ab0(uint32_t, uint32_t) __asm__("g4r_16c7ab0");
-int32_t g4_rec_16c7b10(uint32_t, uint32_t) __asm__("g4r_16c7b10");
-int32_t g4_rec_16c7e30(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c7e30");
-void g4_rec_16c8020(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c8020");
-int32_t g4_rec_16c93d0(uint32_t, uint32_t, uint32_t) __asm__("g4r_16c93d0");
-int32_t g4_rec_16c94d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c94d0");
-int32_t g4_rec_16c9590(uint32_t) __asm__("g4r_16c9590");
-int32_t g4_rec_16c95e0(uint32_t, uint32_t) __asm__("g4r_16c95e0");
-int32_t g4_rec_16c9700(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c9700");
-int32_t g4_rec_16c9ae0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c9ae0");
-void g4_rec_16c9be0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16c9be0");
-void g4_rec_16c9d80(uint32_t) __asm__("g4r_16c9d80");
-int32_t g4_rec_16d2470(uint32_t, uint32_t) __asm__("g4r_16d2470");
-int32_t g4_rec_16d24a0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d24a0");
-int32_t g4_rec_16d26c0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d26c0");
-int32_t g4_rec_16d2770(uint32_t, uint32_t) __asm__("g4r_16d2770");
-int32_t g4_rec_16d2a50(uint32_t, uint32_t, uint32_t) __asm__("g4r_16d2a50");
-void g4_rec_16d2d40(uint32_t) __asm__("g4r_16d2d40");
-void g4_rec_16d3cc0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d3cc0");
-int32_t g4_rec_16d5a00(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5a00");
-int32_t g4_rec_16d5a40(uint32_t, uint32_t) __asm__("g4r_16d5a40");
-int32_t g4_rec_16d5a90(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5a90");
-int32_t g4_rec_16d5af0(uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5af0");
-int32_t g4_rec_16d5bd0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5bd0");
-int32_t g4_rec_16d5d40(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5d40");
-void g4_rec_16d5e50(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5e50");
-void g4_rec_16d5f90(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d5f90");
-int32_t g4_rec_16d65c0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d65c0");
-void g4_rec_16d6990(uint32_t) __asm__("g4r_16d6990");
-int32_t g4_rec_16d7a00(uint32_t, uint32_t, uint32_t) __asm__("g4r_16d7a00");
-int32_t g4_rec_16d7a70(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d7a70");
-int32_t g4_rec_16d7cc0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d7cc0");
-int32_t g4_rec_16d80d0(uint32_t, uint32_t, uint32_t) __asm__("g4r_16d80d0");
-void g4_rec_16d84a0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d84a0");
-int32_t g4_rec_16d8c30(uint32_t, uint32_t) __asm__("g4r_16d8c30");
-int32_t g4_rec_16d8e80(uint32_t, uint32_t) __asm__("g4r_16d8e80");
-int32_t g4_rec_16d90d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16d90d0");
-int32_t g4_rec_16d92a0(uint32_t, uint32_t) __asm__("g4r_16d92a0");
-int32_t g4_rec_16da380(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16da380");
-int32_t g4_rec_16da500(uint32_t, uint32_t, uint32_t) __asm__("g4r_16da500");
-int32_t g4_rec_16da690(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16da690");
-int32_t g4_rec_16da730(uint32_t, uint32_t) __asm__("g4r_16da730");
-void g4_rec_16dafa0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16dafa0");
-double g4_rec_16de6d0(uint32_t, uint32_t) __asm__("g4r_16de6d0");
-int32_t g4_rec_16de7d0(uint32_t, uint32_t, uint32_t) __asm__("g4r_16de7d0");
-int32_t g4_rec_16de840(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16de840");
-void g4_rec_16de8a0(uint32_t) __asm__("g4r_16de8a0");
-void g4_rec_16dea00(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16dea00");
-int32_t g4_rec_16decf0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16decf0");
-int32_t g4_rec_16e4b90(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16e4b90");
-int32_t g4_rec_16e4db0(uint32_t, uint32_t) __asm__("g4r_16e4db0");
-int32_t g4_rec_16e4e70(uint32_t) __asm__("g4r_16e4e70");
-int32_t g4_rec_16e4ec0(uint32_t) __asm__("g4r_16e4ec0");
-int32_t g4_rec_16e4f80(uint32_t, uint32_t) __asm__("g4r_16e4f80");
-int32_t g4_rec_16e5120(uint32_t, uint32_t, uint32_t) __asm__("g4r_16e5120");
-int32_t g4_rec_16e52c0(uint32_t, uint32_t) __asm__("g4r_16e52c0");
-int32_t g4_rec_16e5470(uint32_t, uint32_t, uint32_t) __asm__("g4r_16e5470");
-int32_t g4_rec_16e61f0(uint32_t, uint32_t) __asm__("g4r_16e61f0");
-void g4_rec_16e7d60(uint32_t) __asm__("g4r_16e7d60");
-void g4_rec_16e7e30(uint32_t) __asm__("g4r_16e7e30");
-int32_t g4_rec_16e80f0(uint32_t, uint32_t) __asm__("g4r_16e80f0");
-int32_t g4_rec_16e8500(uint32_t, uint32_t) __asm__("g4r_16e8500");
-void g4_rec_16ec6f0(uint32_t) __asm__("g4r_16ec6f0");
-int32_t g4_rec_16eee30(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16eee30");
-double g4_rec_16ef0b0(uint32_t, uint32_t, uint32_t) __asm__("g4r_16ef0b0");
-int32_t g4_rec_16ef1e0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16ef1e0");
-void g4_rec_16ef3e0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16ef3e0");
-int32_t g4_rec_16f47a0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16f47a0");
-int32_t g4_rec_16f47f0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16f47f0");
-void g4_rec_16f48a0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16f48a0");
-void g4_rec_16f4960(uint32_t) __asm__("g4r_16f4960");
-int32_t g4_rec_16ffa50(uint32_t, uint32_t, uint32_t) __asm__("g4r_16ffa50");
-int32_t g4_rec_16ffab0(uint32_t, uint32_t) __asm__("g4r_16ffab0");
-int32_t g4_rec_16ffbb0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_16ffbb0");
-void g4_rec_16ffe50(uint32_t) __asm__("g4r_16ffe50");
-int32_t g4_rec_1700bf0(uint32_t, uint32_t) __asm__("g4r_1700bf0");
-int32_t g4_rec_1701080(uint32_t, uint32_t, uint32_t) __asm__("g4r_1701080");
-int32_t g4_rec_1702ae0(uint32_t, uint32_t) __asm__("g4r_1702ae0");
-int32_t g4_rec_172d020(uint32_t, uint32_t) __asm__("g4r_172d020");
-void g4_rec_172d060(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_172d060");
-int32_t g4_rec_172d0e0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_172d0e0");
-int32_t g4_rec_172d1d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_172d1d0");
-int32_t g4_rec_172d600(uint32_t) __asm__("g4r_172d600");
-void g4_rec_1753120(uint32_t) __asm__("g4r_1753120");
-int32_t g4_rec_1775420(uint32_t, uint32_t, uint32_t) __asm__("g4r_1775420");
-int32_t g4_rec_1775470(uint32_t, uint32_t, uint32_t) __asm__("g4r_1775470");
-int32_t g4_rec_1775500(uint32_t, uint32_t) __asm__("g4r_1775500");
-int32_t g4_rec_1775550(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1775550");
-int32_t g4_rec_17755d0(uint32_t, uint32_t) __asm__("g4r_17755d0");
-int32_t g4_rec_17756f0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17756f0");
-int32_t g4_rec_1775b60(uint32_t) __asm__("g4r_1775b60");
-int32_t g4_rec_17841d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17841d0");
-int32_t g4_rec_1784280(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1784280");
-int32_t g4_rec_17846c0(uint32_t) __asm__("g4r_17846c0");
-void g4_rec_1795890(uint32_t) __asm__("g4r_1795890");
-void g4_rec_1795bd0(uint32_t) __asm__("g4r_1795bd0");
-int32_t g4_rec_17b7fd0(uint32_t, uint32_t) __asm__("g4r_17b7fd0");
-int32_t g4_rec_17b8510(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17b8510");
-int32_t g4_rec_17b8590(uint32_t) __asm__("g4r_17b8590");
-int32_t g4_rec_17b8750(uint32_t, uint32_t) __asm__("g4r_17b8750");
-int32_t g4_rec_17b8fe0(uint32_t, uint32_t) __asm__("g4r_17b8fe0");
-int32_t g4_rec_17bc4d0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17bc4d0");
-int32_t g4_rec_17bd9f0(uint32_t, uint32_t, uint32_t) __asm__("g4r_17bd9f0");
-int32_t g4_rec_17bea10(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17bea10");
-void g4_rec_17c2250(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17c2250");
-int32_t g4_rec_17c2b30(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17c2b30");
-int32_t g4_rec_17c31c0(uint32_t, uint32_t, uint32_t) __asm__("g4r_17c31c0");
-void g4_rec_17c4a60(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_17c4a60");
-void g4_rec_17e2ff0(uint32_t) __asm__("g4r_17e2ff0");
-int32_t g4_rec_180cf60(uint32_t) __asm__("g4r_180cf60");
-int32_t g4_rec_180cff0(uint32_t, uint32_t) __asm__("g4r_180cff0");
-int32_t g4_rec_180d0e0(uint32_t, uint32_t) __asm__("g4r_180d0e0");
-int32_t g4_rec_180d1a0(uint32_t) __asm__("g4r_180d1a0");
-double g4_rec_180d2f0(uint32_t, uint32_t) __asm__("g4r_180d2f0");
-void g4_rec_180d3f0(uint32_t) __asm__("g4r_180d3f0");
-int32_t g4_rec_180d640(uint32_t, uint32_t) __asm__("g4r_180d640");
-int32_t g4_rec_180d720(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_180d720");
-int32_t g4_rec_180f930(uint32_t, uint32_t, uint32_t) __asm__("g4r_180f930");
-int32_t g4_rec_1810aa0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1810aa0");
-int32_t g4_rec_1812740(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1812740");
-void g4_rec_1814270(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1814270");
-int32_t g4_rec_1814e50(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1814e50");
-int32_t g4_rec_1816910(uint32_t, uint32_t, uint32_t) __asm__("g4r_1816910");
-int32_t g4_rec_1818b40(uint32_t, uint32_t, uint32_t) __asm__("g4r_1818b40");
-int32_t g4_rec_1818bd0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1818bd0");
-int32_t g4_rec_1818c60(uint32_t, uint32_t, uint32_t) __asm__("g4r_1818c60");
-int32_t g4_rec_1818ca0(uint32_t, uint32_t, uint32_t) __asm__("g4r_1818ca0");
-void g4_rec_1818d30(uint32_t) __asm__("g4r_1818d30");
-void g4_rec_181b890(uint32_t) __asm__("g4r_181b890");
-void g4_rec_184edf0(uint32_t) __asm__("g4r_184edf0");
-void g4_rec_1854630(uint32_t) __asm__("g4r_1854630");
-int32_t g4_rec_1ad4060(uint32_t, uint32_t, uint32_t) __asm__("g4r_1ad4060");
-int32_t g4_rec_1ad40f0(uint32_t, uint32_t) __asm__("g4r_1ad40f0");
-void g4_rec_1ad4150(uint32_t) __asm__("g4r_1ad4150");
-int32_t g4_rec_1ad43b0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1ad43b0");
-int32_t g4_rec_1ad44f0(uint32_t, uint32_t, uint32_t) __asm__("g4r_1ad44f0");
-int32_t g4_rec_1ad4780(uint32_t, uint32_t) __asm__("g4r_1ad4780");
-int32_t g4_rec_1ad48d0(uint32_t, uint32_t, uint32_t) __asm__("g4r_1ad48d0");
-double g4_rec_1ae5ab0(uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae5ab0");
-void g4_rec_1ae5b20(uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae5b20");
-int32_t g4_rec_1ae67f0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae67f0");
-int32_t g4_rec_1ae6b60(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae6b60");
-void g4_rec_1ae6c40(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae6c40");
-int32_t g4_rec_1ae6cd0(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae6cd0");
-int32_t g4_rec_1ae6d40(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1ae6d40");
-void g4_rec_1ae6f10(uint32_t) __asm__("g4r_1ae6f10");
+int32_t g4_rec_16a3a40(const void *, const void *) __asm__("g4r_16a3a40");
+int32_t g4_rec_16a3af0(const void *, uint32_t) __asm__("g4r_16a3af0");
+void g4_rec_16a3b70(const void *, const void *, const void *, const void *) __asm__("g4r_16a3b70");
+int32_t g4_rec_16a3ed0(const void *, const void *, const void *, const void *) __asm__("g4r_16a3ed0");
+int32_t g4_rec_16a4080(const void *) __asm__("g4r_16a4080");
+void g4_rec_16a40f0(const void *) __asm__("g4r_16a40f0");
+int32_t g4_rec_16a4610(const void *, const void *, uint32_t, const void *) __asm__("g4r_16a4610");
+void g4_rec_16b9440(const void *) __asm__("g4r_16b9440");
+void g4_rec_16b9650(const void *) __asm__("g4r_16b9650");
+int32_t g4_rec_16b9af0(const void *, const void *) __asm__("g4r_16b9af0");
+int32_t g4_rec_16ba4f0(const void *, const void *) __asm__("g4r_16ba4f0");
+int32_t g4_rec_16c2210(const void *, const void *) __asm__("g4r_16c2210");
+void g4_rec_16c25d0(const void *, const void *, const void *, const void *) __asm__("g4r_16c25d0");
+int32_t g4_rec_16c27d0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c27d0");
+int32_t g4_rec_16c2ad0(const void *, const void *, const void *, const void *) __asm__("g4r_16c2ad0");
+int32_t g4_rec_16c57d0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c57d0");
+int32_t g4_rec_16c58c0(const void *, const void *) __asm__("g4r_16c58c0");
+int32_t g4_rec_16c5970(const void *, const void *) __asm__("g4r_16c5970");
+int32_t g4_rec_16c5ab0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c5ab0");
+void g4_rec_16c5d60(const void *, const void *, const void *, const void *, const void *) __asm__("g4r_16c5d60");
+int32_t g4_rec_16c6240(const void *, const void *, const void *) __asm__("g4r_16c6240");
+void g4_rec_16c63b0(const void *, const void *, const void *, const void *) __asm__("g4r_16c63b0");
+int32_t g4_rec_16c6b30(const void *, const void *, const void *, const void *, const void *, const void *, const void *, const void *) __asm__("g4r_16c6b30");
+int32_t g4_rec_16c7760(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c7760");
+double g4_rec_16c7890(const void *, const void *) __asm__("g4r_16c7890");
+int32_t g4_rec_16c7900(const void *, const void *, uint32_t) __asm__("g4r_16c7900");
+int32_t g4_rec_16c7970(const void *, const void *, const void *) __asm__("g4r_16c7970");
+int32_t g4_rec_16c79d0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c79d0");
+int32_t g4_rec_16c7a50(const void *, const void *) __asm__("g4r_16c7a50");
+int32_t g4_rec_16c7ab0(const void *, const void *) __asm__("g4r_16c7ab0");
+int32_t g4_rec_16c7b10(const void *, const void *) __asm__("g4r_16c7b10");
+int32_t g4_rec_16c7e30(const void *, const void *, const void *, const void *) __asm__("g4r_16c7e30");
+void g4_rec_16c8020(const void *, const void *, const void *, const void *) __asm__("g4r_16c8020");
+int32_t g4_rec_16c93d0(const void *, const void *, const void *) __asm__("g4r_16c93d0");
+int32_t g4_rec_16c94d0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c94d0");
+int32_t g4_rec_16c9590(const void *) __asm__("g4r_16c9590");
+int32_t g4_rec_16c95e0(const void *, const void *) __asm__("g4r_16c95e0");
+int32_t g4_rec_16c9700(const void *, const void *, uint32_t, const void *) __asm__("g4r_16c9700");
+int32_t g4_rec_16c9ae0(const void *, const void *, const void *, const void *) __asm__("g4r_16c9ae0");
+void g4_rec_16c9be0(const void *, const void *, const void *, const void *) __asm__("g4r_16c9be0");
+void g4_rec_16c9d80(const void *) __asm__("g4r_16c9d80");
+int32_t g4_rec_16d2470(const void *, const void *) __asm__("g4r_16d2470");
+int32_t g4_rec_16d24a0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16d24a0");
+int32_t g4_rec_16d26c0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16d26c0");
+int32_t g4_rec_16d2770(const void *, const void *) __asm__("g4r_16d2770");
+int32_t g4_rec_16d2a50(const void *, const void *, const void *) __asm__("g4r_16d2a50");
+void g4_rec_16d2d40(const void *) __asm__("g4r_16d2d40");
+void g4_rec_16d3cc0(const void *, const void *, const void *, const void *) __asm__("g4r_16d3cc0");
+int32_t g4_rec_16d5a00(const void *, const void *, uint32_t, const void *) __asm__("g4r_16d5a00");
+int32_t g4_rec_16d5a40(const void *, const void *) __asm__("g4r_16d5a40");
+int32_t g4_rec_16d5a90(const void *, const void *, const void *, uint32_t, const void *) __asm__("g4r_16d5a90");
+int32_t g4_rec_16d5af0(const void *, const void *, const void *) __asm__("g4r_16d5af0");
+int32_t g4_rec_16d5bd0(const void *, const void *, const void *, uint32_t) __asm__("g4r_16d5bd0");
+int32_t g4_rec_16d5d40(const void *, const void *, const void *, const void *) __asm__("g4r_16d5d40");
+void g4_rec_16d5e50(const void *, const void *, const void *, const void *, const void *) __asm__("g4r_16d5e50");
+void g4_rec_16d5f90(const void *, const void *, const void *, const void *) __asm__("g4r_16d5f90");
+int32_t g4_rec_16d65c0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16d65c0");
+void g4_rec_16d6990(const void *) __asm__("g4r_16d6990");
+int32_t g4_rec_16d7a00(const void *, const void *, uint32_t) __asm__("g4r_16d7a00");
+int32_t g4_rec_16d7a70(const void *, const void *, const void *, const void *) __asm__("g4r_16d7a70");
+int32_t g4_rec_16d7cc0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16d7cc0");
+int32_t g4_rec_16d80d0(const void *, const void *, const void *) __asm__("g4r_16d80d0");
+void g4_rec_16d84a0(const void *, const void *, const void *, const void *) __asm__("g4r_16d84a0");
+int32_t g4_rec_16d8c30(const void *, const void *) __asm__("g4r_16d8c30");
+int32_t g4_rec_16d8e80(const void *, const void *) __asm__("g4r_16d8e80");
+int32_t g4_rec_16d90d0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16d90d0");
+int32_t g4_rec_16d92a0(const void *, const void *) __asm__("g4r_16d92a0");
+int32_t g4_rec_16da380(const void *, const void *, uint32_t, const void *) __asm__("g4r_16da380");
+int32_t g4_rec_16da500(const void *, const void *, const void *) __asm__("g4r_16da500");
+int32_t g4_rec_16da690(const void *, const void *, uint32_t, const void *) __asm__("g4r_16da690");
+int32_t g4_rec_16da730(const void *, const void *) __asm__("g4r_16da730");
+void g4_rec_16dafa0(const void *, const void *, const void *, const void *) __asm__("g4r_16dafa0");
+double g4_rec_16de6d0(const void *, const void *) __asm__("g4r_16de6d0");
+int32_t g4_rec_16de7d0(const void *, const void *, uint32_t) __asm__("g4r_16de7d0");
+int32_t g4_rec_16de840(const void *, const void *, uint32_t, const void *) __asm__("g4r_16de840");
+void g4_rec_16de8a0(const void *) __asm__("g4r_16de8a0");
+void g4_rec_16dea00(const void *, const void *, const void *, const void *) __asm__("g4r_16dea00");
+int32_t g4_rec_16decf0(const void *, const void *, const void *, const void *) __asm__("g4r_16decf0");
+int32_t g4_rec_16e4b90(const void *, const void *, uint32_t, const void *) __asm__("g4r_16e4b90");
+int32_t g4_rec_16e4db0(const void *, const void *) __asm__("g4r_16e4db0");
+int32_t g4_rec_16e4e70(const void *) __asm__("g4r_16e4e70");
+int32_t g4_rec_16e4ec0(const void *) __asm__("g4r_16e4ec0");
+int32_t g4_rec_16e4f80(const void *, uint32_t) __asm__("g4r_16e4f80");
+int32_t g4_rec_16e5120(const void *, uint32_t, uint32_t) __asm__("g4r_16e5120");
+int32_t g4_rec_16e52c0(const void *, uint32_t) __asm__("g4r_16e52c0");
+int32_t g4_rec_16e5470(const void *, uint32_t, const void *) __asm__("g4r_16e5470");
+int32_t g4_rec_16e61f0(const void *, uint32_t) __asm__("g4r_16e61f0");
+void g4_rec_16e7d60(const void *) __asm__("g4r_16e7d60");
+void g4_rec_16e7e30(const void *) __asm__("g4r_16e7e30");
+int32_t g4_rec_16e80f0(const void *, const void *) __asm__("g4r_16e80f0");
+int32_t g4_rec_16e8500(const void *, const void *) __asm__("g4r_16e8500");
+void g4_rec_16ec6f0(const void *) __asm__("g4r_16ec6f0");
+int32_t g4_rec_16eee30(const void *, const void *, const void *, const void *) __asm__("g4r_16eee30");
+double g4_rec_16ef0b0(const void *, const void *, uint32_t) __asm__("g4r_16ef0b0");
+int32_t g4_rec_16ef1e0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16ef1e0");
+void g4_rec_16ef3e0(const void *, const void *, const void *, const void *) __asm__("g4r_16ef3e0");
+int32_t g4_rec_16f47a0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16f47a0");
+int32_t g4_rec_16f47f0(const void *, const void *, const void *, const void *) __asm__("g4r_16f47f0");
+void g4_rec_16f48a0(const void *, const void *, const void *, const void *) __asm__("g4r_16f48a0");
+void g4_rec_16f4960(const void *) __asm__("g4r_16f4960");
+int32_t g4_rec_16ffa50(const void *, uint32_t, uint32_t) __asm__("g4r_16ffa50");
+int32_t g4_rec_16ffab0(const void *, uint32_t) __asm__("g4r_16ffab0");
+int32_t g4_rec_16ffbb0(const void *, const void *, uint32_t, const void *) __asm__("g4r_16ffbb0");
+void g4_rec_16ffe50(const void *) __asm__("g4r_16ffe50");
+int32_t g4_rec_1700bf0(const void *, uint32_t) __asm__("g4r_1700bf0");
+int32_t g4_rec_1701080(const void *, uint32_t, const void *) __asm__("g4r_1701080");
+int32_t g4_rec_1702ae0(const void *, uint32_t) __asm__("g4r_1702ae0");
+int32_t g4_rec_172d020(const void *, const void *) __asm__("g4r_172d020");
+void g4_rec_172d060(const void *, const void *, const void *, uint32_t) __asm__("g4r_172d060");
+int32_t g4_rec_172d0e0(const void *, const void *, const void *, uint32_t, const void *) __asm__("g4r_172d0e0");
+int32_t g4_rec_172d1d0(const void *, const void *, const void *, const void *) __asm__("g4r_172d1d0");
+int32_t g4_rec_172d600(const void *) __asm__("g4r_172d600");
+void g4_rec_1753120(const void *) __asm__("g4r_1753120");
+int32_t g4_rec_1775420(const void *, const void *, uint32_t) __asm__("g4r_1775420");
+int32_t g4_rec_1775470(const void *, const void *, uint32_t) __asm__("g4r_1775470");
+int32_t g4_rec_1775500(const void *, const void *) __asm__("g4r_1775500");
+int32_t g4_rec_1775550(const void *, const void *, const void *, uint32_t, const void *) __asm__("g4r_1775550");
+int32_t g4_rec_17755d0(const void *, const void *) __asm__("g4r_17755d0");
+int32_t g4_rec_17756f0(const void *, const void *, const void *, const void *) __asm__("g4r_17756f0");
+int32_t g4_rec_1775b60(const void *) __asm__("g4r_1775b60");
+int32_t g4_rec_17841d0(const void *, const void *, const void *, uint32_t) __asm__("g4r_17841d0");
+int32_t g4_rec_1784280(const void *, const void *, const void *, const void *) __asm__("g4r_1784280");
+int32_t g4_rec_17846c0(const void *) __asm__("g4r_17846c0");
+void g4_rec_1795890(const void *) __asm__("g4r_1795890");
+void g4_rec_1795bd0(const void *) __asm__("g4r_1795bd0");
+int32_t g4_rec_17b7fd0(const void *, uint32_t) __asm__("g4r_17b7fd0");
+int32_t g4_rec_17b8510(const void *, const void *, uint32_t, const void *) __asm__("g4r_17b8510");
+int32_t g4_rec_17b8590(const void *) __asm__("g4r_17b8590");
+int32_t g4_rec_17b8750(const void *, uint32_t) __asm__("g4r_17b8750");
+int32_t g4_rec_17b8fe0(const void *, uint32_t) __asm__("g4r_17b8fe0");
+int32_t g4_rec_17bc4d0(const void *, const void *, const void *, const void *) __asm__("g4r_17bc4d0");
+int32_t g4_rec_17bd9f0(const void *, const void *, const void *) __asm__("g4r_17bd9f0");
+int32_t g4_rec_17bea10(const void *, const void *, const void *, uint32_t) __asm__("g4r_17bea10");
+void g4_rec_17c2250(const void *, const void *, const void *, const void *) __asm__("g4r_17c2250");
+int32_t g4_rec_17c2b30(const void *, const void *, const void *, const void *) __asm__("g4r_17c2b30");
+int32_t g4_rec_17c31c0(const void *, uint32_t, const void *) __asm__("g4r_17c31c0");
+void g4_rec_17c4a60(const void *, const void *, uint32_t, const void *) __asm__("g4r_17c4a60");
+void g4_rec_17e2ff0(const void *) __asm__("g4r_17e2ff0");
+int32_t g4_rec_180cf60(const void *) __asm__("g4r_180cf60");
+int32_t g4_rec_180cff0(const void *, uint32_t) __asm__("g4r_180cff0");
+int32_t g4_rec_180d0e0(const void *, const void *) __asm__("g4r_180d0e0");
+int32_t g4_rec_180d1a0(const void *) __asm__("g4r_180d1a0");
+double g4_rec_180d2f0(const void *, const void *) __asm__("g4r_180d2f0");
+void g4_rec_180d3f0(const void *) __asm__("g4r_180d3f0");
+int32_t g4_rec_180d640(const void *, uint32_t) __asm__("g4r_180d640");
+int32_t g4_rec_180d720(const void *, const void *, uint32_t, const void *) __asm__("g4r_180d720");
+int32_t g4_rec_180f930(const void *, const void *, const void *) __asm__("g4r_180f930");
+int32_t g4_rec_1810aa0(const void *, const void *, const void *, uint32_t) __asm__("g4r_1810aa0");
+int32_t g4_rec_1812740(const void *, const void *, const void *, const void *) __asm__("g4r_1812740");
+void g4_rec_1814270(const void *, const void *, const void *, const void *) __asm__("g4r_1814270");
+int32_t g4_rec_1814e50(const void *, const void *, const void *, const void *) __asm__("g4r_1814e50");
+int32_t g4_rec_1816910(const void *, uint32_t, const void *) __asm__("g4r_1816910");
+int32_t g4_rec_1818b40(const void *, uint32_t, const void *) __asm__("g4r_1818b40");
+int32_t g4_rec_1818bd0(const void *, uint32_t, const void *, const void *) __asm__("g4r_1818bd0");
+int32_t g4_rec_1818c60(const void *, uint32_t, const void *) __asm__("g4r_1818c60");
+int32_t g4_rec_1818ca0(const void *, uint32_t, const void *) __asm__("g4r_1818ca0");
+void g4_rec_1818d30(const void *) __asm__("g4r_1818d30");
+void g4_rec_181b890(const void *) __asm__("g4r_181b890");
+void g4_rec_184edf0(const void *) __asm__("g4r_184edf0");
+void g4_rec_1854630(const void *) __asm__("g4r_1854630");
+int32_t g4_rec_1ad4060(const void *, const void *, uint32_t) __asm__("g4r_1ad4060");
+int32_t g4_rec_1ad40f0(const void *, uint32_t) __asm__("g4r_1ad40f0");
+void g4_rec_1ad4150(const void *) __asm__("g4r_1ad4150");
+int32_t g4_rec_1ad43b0(const void *, const void *, uint32_t, const void *) __asm__("g4r_1ad43b0");
+int32_t g4_rec_1ad44f0(const void *, uint32_t, const void *) __asm__("g4r_1ad44f0");
+int32_t g4_rec_1ad4780(const void *, uint32_t) __asm__("g4r_1ad4780");
+int32_t g4_rec_1ad48d0(const void *, uint32_t, uint32_t) __asm__("g4r_1ad48d0");
+double g4_rec_1ae5ab0(const void *, uint32_t, uint32_t) __asm__("g4r_1ae5ab0");
+void g4_rec_1ae5b20(const void *, const void *, const void *) __asm__("g4r_1ae5b20");
+int32_t g4_rec_1ae67f0(const void *, const void *, uint32_t, const void *) __asm__("g4r_1ae67f0");
+int32_t g4_rec_1ae6b60(const void *, uint32_t, uint32_t, uint32_t, const void *, const void *) __asm__("g4r_1ae6b60");
+void g4_rec_1ae6c40(const void *, const void *, const void *, const void *) __asm__("g4r_1ae6c40");
+int32_t g4_rec_1ae6cd0(const void *, const void *, const void *, const void *) __asm__("g4r_1ae6cd0");
+int32_t g4_rec_1ae6d40(const void *, const void *, const void *, const void *) __asm__("g4r_1ae6d40");
+void g4_rec_1ae6f10(const void *) __asm__("g4r_1ae6f10");
 void g4_rec_1ae78b0(void) __asm__("g4r_1ae78b0");
 double g4_rec_1ae7930(void) __asm__("g4r_1ae7930");
-void g4_rec_1ae79b0(uint32_t) __asm__("g4r_1ae79b0");
-int32_t g4_rec_1ae91b0(uint32_t, uint32_t) __asm__("g4r_1ae91b0");
-void g4_rec_1ae99f0(uint32_t) __asm__("g4r_1ae99f0");
-int32_t g4_rec_1aeb750(uint32_t, uint32_t, uint32_t) __asm__("g4r_1aeb750");
-int32_t g4_rec_1aeb790(uint32_t, uint32_t, uint32_t) __asm__("g4r_1aeb790");
-int32_t g4_rec_1aeb9c0(uint32_t, uint32_t) __asm__("g4r_1aeb9c0");
-int32_t g4_rec_1aeba30(uint32_t, uint32_t) __asm__("g4r_1aeba30");
-int32_t g4_rec_1aebbb0(uint32_t, uint32_t) __asm__("g4r_1aebbb0");
-int32_t g4_rec_1aebcc0(uint32_t, uint32_t) __asm__("g4r_1aebcc0");
-int32_t g4_rec_1aebdf0(uint32_t) __asm__("g4r_1aebdf0");
-void g4_rec_1aebea0(uint32_t) __asm__("g4r_1aebea0");
-int32_t g4_rec_1aec080(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1aec080");
-int32_t g4_rec_1aec850(uint32_t, uint32_t) __asm__("g4r_1aec850");
-int32_t g4_rec_1aec890(uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1aec890");
-int32_t g4_rec_1aecb60(uint32_t, uint32_t, uint32_t) __asm__("g4r_1aecb60");
-void g4_rec_1aecc60(uint32_t) __asm__("g4r_1aecc60");
-int32_t g4_rec_1aecd60(uint32_t) __asm__("g4r_1aecd60");
-int32_t g4_rec_1aece20(uint32_t, uint32_t) __asm__("g4r_1aece20");
-int32_t g4_rec_1b05c90(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1b05c90");
-int32_t g4_rec_1b05d10(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("g4r_1b05d10");
-int32_t g4_rec_1b05d80(uint32_t, uint32_t) __asm__("g4r_1b05d80");
-void g4_rec_1b05e20(uint32_t) __asm__("g4r_1b05e20");
-int32_t g4_rec_1b06180(uint32_t, uint32_t, uint32_t) __asm__("g4r_1b06180");
+void g4_rec_1ae79b0(const void *) __asm__("g4r_1ae79b0");
+int32_t g4_rec_1ae91b0(const void *, const void *) __asm__("g4r_1ae91b0");
+void g4_rec_1ae99f0(const void *) __asm__("g4r_1ae99f0");
+int32_t g4_rec_1aeb750(const void *, uint32_t, uint32_t) __asm__("g4r_1aeb750");
+int32_t g4_rec_1aeb790(const void *, uint32_t, const void *) __asm__("g4r_1aeb790");
+int32_t g4_rec_1aeb9c0(const void *, uint32_t) __asm__("g4r_1aeb9c0");
+int32_t g4_rec_1aeba30(const void *, uint32_t) __asm__("g4r_1aeba30");
+int32_t g4_rec_1aebbb0(const void *, uint32_t) __asm__("g4r_1aebbb0");
+int32_t g4_rec_1aebcc0(const void *, const void *) __asm__("g4r_1aebcc0");
+int32_t g4_rec_1aebdf0(const void *) __asm__("g4r_1aebdf0");
+void g4_rec_1aebea0(const void *) __asm__("g4r_1aebea0");
+int32_t g4_rec_1aec080(const void *, const void *, uint32_t, const void *) __asm__("g4r_1aec080");
+int32_t g4_rec_1aec850(const void *, uint32_t) __asm__("g4r_1aec850");
+int32_t g4_rec_1aec890(const void *, const void *, uint32_t, const void *) __asm__("g4r_1aec890");
+int32_t g4_rec_1aecb60(const void *, uint32_t, const void *) __asm__("g4r_1aecb60");
+void g4_rec_1aecc60(const void *) __asm__("g4r_1aecc60");
+int32_t g4_rec_1aecd60(const void *) __asm__("g4r_1aecd60");
+int32_t g4_rec_1aece20(const void *, uint32_t) __asm__("g4r_1aece20");
+int32_t g4_rec_1b05c90(const void *, const void *, uint32_t, const void *, uint32_t, const void *, const void *) __asm__("g4r_1b05c90");
+int32_t g4_rec_1b05d10(const void *, const void *, uint32_t, const void *, uint32_t, const void *, const void *) __asm__("g4r_1b05d10");
+int32_t g4_rec_1b05d80(const void *, const void *) __asm__("g4r_1b05d80");
+void g4_rec_1b05e20(const void *) __asm__("g4r_1b05e20");
+int32_t g4_rec_1b06180(const void *, const void *, uint32_t) __asm__("g4r_1b06180");
 int32_t g4_kfn_1690b80(void) __asm__("_ZN14hkpConvexShape8isConvexEv");
 int32_t g4_kfn_1690b90(void) __asm__("_ZN14hkpSphereShape7getSizeEv");
 int32_t g4_kfn_1690ba0(void) __asm__("_ZN14hkpSphereShape14calcSizeForSpuEv");
-int32_t g4_kfn_1690bb0(uint32_t, uint32_t, uint32_t) __asm__("_ZN14hkpSphereShape19getSupportingVertexEiiP11g4_int128_t");
-int32_t g4_kfn_1690c10(uint32_t, uint32_t) __asm__("_ZN14hkpSphereShape9getCentreEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_1690bb0(const void *, const void *, const void *) __asm__("_ZN14hkpSphereShape19getSupportingVertexEiiP11g4_int128_t");
+int32_t g4_kfn_1690c10(const void *, const void *) __asm__("_ZN14hkpSphereShape9getCentreEPNS_4SelfEPN10hkVector4f4SelfE");
 int32_t g4_kfn_1690c20(void) __asm__("_ZN14hkpSphereShape22getNumCollisionSpheresEv");
-int32_t g4_kfn_1690d10(uint32_t, uint32_t) __asm__("_ZN14hkpSphereShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_1690d10(const void *, const void *) __asm__("_ZN14hkpSphereShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
 int32_t g4_kfn_1693c60(void) __asm__("_ZN16hkpCylinderShape7getSizeEv");
 int32_t g4_kfn_1693c70(void) __asm__("_ZN16hkpCylinderShape14calcSizeForSpuEv");
 int32_t g4_kfn_1693c80(void) __asm__("_ZN16hkpCylinderShape22getNumCollisionSpheresEv");
-int32_t g4_kfn_1693d10(uint32_t, uint32_t) __asm__("_ZN16hkpCylinderShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_1693d10(const void *, const void *) __asm__("_ZN16hkpCylinderShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
 int32_t g4_kfn_1697010(void) __asm__("_ZN17hkpShapeContainer16isWeldingEnabledEv");
 int32_t g4_kfn_1697020(void) __asm__("_ZN23hkpSingleShapeContainer17getNumChildShapesEv");
 int32_t g4_kfn_1697030(void) __asm__("_ZN23hkpSingleShapeContainer11getFirstKeyEv");
 int32_t g4_kfn_1697040(void) __asm__("_ZN23hkpSingleShapeContainer10getNextKeyEv");
 int32_t g4_kfn_1697050(void) __asm__("_ZN17hkpShapeContainer22getCollisionFilterInfoEv");
-int32_t g4_kfn_16970a0(uint32_t) __asm__("_ZN23hkpSingleShapeContainer13getChildShapeEi");
+int32_t g4_kfn_16970a0(const void *) __asm__("_ZN23hkpSingleShapeContainer13getChildShapeEi");
 int32_t g4_kfn_1697770(void) __asm__("_ZN15hkpCapsuleShape7getSizeEv");
 int32_t g4_kfn_1697780(void) __asm__("_ZN15hkpCapsuleShape14calcSizeForSpuEv");
 int32_t g4_kfn_1697790(void) __asm__("_ZN15hkpCapsuleShape22getNumCollisionSpheresEv");
-int32_t g4_kfn_1697870(uint32_t, uint32_t) __asm__("_ZN15hkpCapsuleShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_1697870(const void *, const void *) __asm__("_ZN15hkpCapsuleShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
 int32_t g4_kfn_16992b0(void) __asm__("_ZN8hkpShape14calcSizeForSpuEv");
 int32_t g4_kfn_169fd00(void) __asm__("_ZN14hkpConvexShape16weldContactPointEv");
-int32_t g4_kfn_16a39a0(uint32_t) __asm__("_ZN18hkpShapeCollection16isWeldingEnabledEPNS_4SelfE");
-int32_t g4_kfn_16a39c0(uint32_t) __asm__("_ZN12hkpListShape17getNumChildShapesEPNS_4SelfE");
-int32_t g4_kfn_16a39e0(uint32_t, uint32_t) __asm__("_ZN12hkpListShape13getChildShapeEii");
-int32_t g4_kfn_16a3a10(uint32_t, uint32_t) __asm__("_ZN12hkpListShape22getCollisionFilterInfoEPNS_4SelfEj");
+int32_t g4_kfn_16a39a0(const void *) __asm__("_ZN18hkpShapeCollection16isWeldingEnabledEPNS_4SelfE");
+int32_t g4_kfn_16a39c0(const void *) __asm__("_ZN12hkpListShape17getNumChildShapesEPNS_4SelfE");
+int32_t g4_kfn_16a39e0(const void *, uint32_t) __asm__("_ZN12hkpListShape13getChildShapeEii");
+int32_t g4_kfn_16a3a10(const void *, uint32_t) __asm__("_ZN12hkpListShape22getCollisionFilterInfoEPNS_4SelfEj");
 int32_t g4_kfn_16bbd20(void) __asm__("_ZN12hkpShapeBase7getAabbEv");
-void g4_kfn_16bbd30(uint32_t) __asm__("_ZN12hkpShapeBase7castRayEPh");
+void g4_kfn_16bbd30(const void *) __asm__("_ZN12hkpShapeBase7castRayEPh");
 int32_t g4_kfn_16bbd40(void) __asm__("_ZN12hkpShapeBase20castRayWithCollectorEv");
-void g4_kfn_16bbd50(uint32_t) __asm__("_ZN12hkpShapeBase13castRayBundleEPj");
+void g4_kfn_16bbd50(const void *) __asm__("_ZN12hkpShapeBase13castRayBundleEPj");
 int32_t g4_kfn_16bbd60(void) __asm__("_ZN12hkpShapeBase19getSupportingVertexEv");
 int32_t g4_kfn_16bbd70(void) __asm__("_ZN12hkpShapeBase26convertVertexIdsToVerticesEv");
 int32_t g4_kfn_16bbd80(void) __asm__("_ZN12hkpShapeBase9getCentreEv");
 int32_t g4_kfn_16bbd90(void) __asm__("_ZN12hkpShapeBase22getNumCollisionSpheresEv");
 int32_t g4_kfn_16bbda0(void) __asm__("_ZN12hkpShapeBase19getCollisionSpheresEv");
 int32_t g4_kfn_16bbdb0(void) __asm__("_ZN12hkpShapeBase16weldContactPointEv");
-int32_t g4_kfn_16c2200(uint32_t) __asm__("_ZN19hkpMultiSphereShape22getNumCollisionSpheresEPNS_4SelfE");
+int32_t g4_kfn_16c2200(const void *) __asm__("_ZN19hkpMultiSphereShape22getNumCollisionSpheresEPNS_4SelfE");
 int32_t g4_kfn_16c5780(void) __asm__("_ZN16hkpTriangleShape7getSizeEv");
 int32_t g4_kfn_16c5790(void) __asm__("_ZN16hkpTriangleShape14calcSizeForSpuEv");
-int32_t g4_kfn_16c57a0(uint32_t) __asm__("_ZN16hkpTriangleShape22getNumCollisionSpheresEPNS_4SelfE");
-int32_t g4_kfn_16c57b0(uint32_t, uint32_t) __asm__("_ZN16hkpTriangleShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
-int32_t g4_kfn_16c7740(uint32_t) __asm__("_ZN23hkpConvexTranslateShape22getNumCollisionSpheresEPNS_4SelfE");
-int32_t g4_kfn_16c7e20(uint32_t) __asm__("_ZN23hkpConvexTranslateShape12getContainerEPNS_4SelfE");
-int32_t g4_kfn_16c9560(uint32_t, uint32_t) __asm__("_ZN18hkpConvexListShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
-int32_t g4_kfn_16c9640(uint32_t) __asm__("_ZN18hkpConvexListShape17getNumChildShapesEPNS_4SelfE");
+int32_t g4_kfn_16c57a0(const void *) __asm__("_ZN16hkpTriangleShape22getNumCollisionSpheresEPNS_4SelfE");
+int32_t g4_kfn_16c57b0(const void *, const void *) __asm__("_ZN16hkpTriangleShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_16c7740(const void *) __asm__("_ZN23hkpConvexTranslateShape22getNumCollisionSpheresEPNS_4SelfE");
+int32_t g4_kfn_16c7e20(const void *) __asm__("_ZN23hkpConvexTranslateShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_16c9560(const void *, const void *) __asm__("_ZN18hkpConvexListShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_16c9640(const void *) __asm__("_ZN18hkpConvexListShape17getNumChildShapesEPNS_4SelfE");
 int32_t g4_kfn_16c9660(void) __asm__("_ZN18hkpConvexListShape11getFirstKeyEv");
-int32_t g4_kfn_16c9680(uint32_t, uint32_t) __asm__("_ZN18hkpConvexListShape10getNextKeyEPNS_4SelfEj");
-int32_t g4_kfn_16c96b0(uint32_t, uint32_t) __asm__("_ZN18hkpConvexListShape13getChildShapeEii");
+int32_t g4_kfn_16c9680(const void *, uint32_t) __asm__("_ZN18hkpConvexListShape10getNextKeyEPNS_4SelfEj");
+int32_t g4_kfn_16c96b0(const void *, uint32_t) __asm__("_ZN18hkpConvexListShape13getChildShapeEii");
 int32_t g4_kfn_16c96d0(void) __asm__("_ZN18hkpConvexListShape22getCollisionFilterInfoEv");
-int32_t g4_kfn_16c96f0(uint32_t) __asm__("_ZN18hkpConvexListShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_16c96f0(const void *) __asm__("_ZN18hkpConvexListShape12getContainerEPNS_4SelfE");
 int32_t g4_kfn_16d2440(void) __asm__("_ZN22hkpConvexVerticesShape7getSizeEv");
 int32_t g4_kfn_16d2450(void) __asm__("_ZN22hkpConvexVerticesShape14calcSizeForSpuEv");
-int32_t g4_kfn_16d2460(uint32_t) __asm__("_ZN22hkpConvexVerticesShape22getNumCollisionSpheresEPNS_4SelfE");
-int32_t g4_kfn_16d2750(uint32_t, uint32_t) __asm__("_ZN22hkpConvexVerticesShape9getCentreEPNS_4SelfEPN10hkVector4f4SelfE");
-int32_t g4_kfn_16d59e0(uint32_t) __asm__("_ZN18hkpMoppBvTreeShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_16d2460(const void *) __asm__("_ZN22hkpConvexVerticesShape22getNumCollisionSpheresEPNS_4SelfE");
+int32_t g4_kfn_16d2750(const void *, const void *) __asm__("_ZN22hkpConvexVerticesShape9getCentreEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_16d59e0(const void *) __asm__("_ZN18hkpMoppBvTreeShape12getContainerEPNS_4SelfE");
 int32_t g4_kfn_16d65a0(void) __asm__("_ZN16hkpMultiRayShape20castRayWithCollectorEv");
-void g4_kfn_16d65b0(uint32_t) __asm__("_ZN16hkpMultiRayShape7castRayEPh");
-int32_t g4_kfn_16d79d0(uint32_t) __asm__("_ZN23hkpConvexTransformShape22getNumCollisionSpheresEPNS_4SelfE");
-int32_t g4_kfn_16d79f0(uint32_t) __asm__("_ZN23hkpConvexTransformShape12getContainerEPNS_4SelfE");
+void g4_kfn_16d65b0(const void *) __asm__("_ZN16hkpMultiRayShape7castRayEPh");
+int32_t g4_kfn_16d79d0(const void *) __asm__("_ZN23hkpConvexTransformShape22getNumCollisionSpheresEPNS_4SelfE");
+int32_t g4_kfn_16d79f0(const void *) __asm__("_ZN23hkpConvexTransformShape12getContainerEPNS_4SelfE");
 int32_t g4_kfn_16da310(void) __asm__("_ZN11hkpBoxShape7getSizeEv");
 int32_t g4_kfn_16da320(void) __asm__("_ZN11hkpBoxShape14calcSizeForSpuEv");
 int32_t g4_kfn_16da330(void) __asm__("_ZN11hkpBoxShape22getNumCollisionSpheresEv");
-int32_t g4_kfn_16da360(uint32_t, uint32_t) __asm__("_ZN11hkpBoxShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
-int32_t g4_kfn_16da620(uint32_t, uint32_t) __asm__("_ZN11hkpBoxShape9getCentreEPNS_4SelfEPN10hkVector4f4SelfE");
-int32_t g4_kfn_16de7c0(uint32_t) __asm__("_ZN17hkpTransformShape12getContainerEPNS_4SelfE");
-int32_t g4_kfn_16ec6d0(uint32_t) __asm__("_ZN29hkpConvexVerticesConnectivity5clearEPNS_4SelfE");
-int32_t g4_kfn_16eee00(uint32_t) __asm__("_ZN18hkpShapeCollection12getContainerEPNS_4SelfE");
+int32_t g4_kfn_16da360(const void *, const void *) __asm__("_ZN11hkpBoxShape14getFirstVertexEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_16da620(const void *, const void *) __asm__("_ZN11hkpBoxShape9getCentreEPNS_4SelfEPN10hkVector4f4SelfE");
+int32_t g4_kfn_16de7c0(const void *) __asm__("_ZN17hkpTransformShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_16ec6d0(const void *) __asm__("_ZN29hkpConvexVerticesConnectivity5clearEPNS_4SelfE");
+int32_t g4_kfn_16eee00(const void *) __asm__("_ZN18hkpShapeCollection12getContainerEPNS_4SelfE");
 int32_t g4_kfn_16eee10(void) __asm__("_ZN18hkpShapeCollection14setWeldingInfoEv");
 int32_t g4_kfn_16eee20(void) __asm__("_ZN18hkpShapeCollection15initWeldingInfoEv");
-int32_t g4_kfn_16f47e0(uint32_t) __asm__("_ZN10hkpBvShape12getContainerEPNS_4SelfE");
-int32_t g4_kfn_16ffa10(uint32_t) __asm__("_ZN22hkpCompressedMeshShape11getFirstKeyEPNS_4SelfE");
+int32_t g4_kfn_16f47e0(const void *) __asm__("_ZN10hkpBvShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_16ffa10(const void *) __asm__("_ZN22hkpCompressedMeshShape11getFirstKeyEPNS_4SelfE");
 int32_t g4_kfn_16ffa40(void) __asm__("_ZN22hkpCompressedMeshShape14calcSizeForSpuEv");
 int32_t g4_kfn_172cfb0(void) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial12getClassTypeEv");
-int32_t g4_kfn_172cfd0(uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
-int32_t g4_kfn_172cfe0(uint32_t, uint32_t, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial24getSubShapeMaterialIndexEPNS_4SelfEPKN9hkcdShape4SelfEj");
-int32_t g4_kfn_172cff0(uint32_t, uint32_t, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial19getShapeKeyMaterialEPNS_4SelfEPKN9hkcdShape4SelfEj");
-int32_t g4_kfn_172d010(uint32_t, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial27convertShapeKeyToSubShapeIdEPNS_4SelfEj");
+int32_t g4_kfn_172cfd0(const void *) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
+int32_t g4_kfn_172cfe0(const void *, const void *, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial24getSubShapeMaterialIndexEPNS_4SelfEPKN9hkcdShape4SelfEj");
+int32_t g4_kfn_172cff0(const void *, const void *, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial19getShapeKeyMaterialEPNS_4SelfEPKN9hkcdShape4SelfEj");
+int32_t g4_kfn_172d010(const void *, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial27convertShapeKeyToSubShapeIdEPNS_4SelfEj");
 int32_t g4_kfn_17753f0(void) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial12getClassTypeEv");
-int32_t g4_kfn_1775410(uint32_t) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
-int32_t g4_kfn_17754e0(uint32_t, uint32_t) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial27convertShapeKeyToSubShapeIdEPNS_4SelfEj");
+int32_t g4_kfn_1775410(const void *) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
+int32_t g4_kfn_17754e0(const void *, uint32_t) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial27convertShapeKeyToSubShapeIdEPNS_4SelfEj");
 int32_t g4_kfn_1784120(void) __asm__("_ZN29hkpListShapeBreakableMaterial12getClassTypeEv");
-int32_t g4_kfn_1784140(uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
-int32_t g4_kfn_1784150(uint32_t, uint32_t, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial24getSubShapeMaterialIndexEPNS_4SelfEPPKN9hkcdShape4SelfEj");
-int32_t g4_kfn_1784170(uint32_t, uint32_t, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial19getShapeKeyMaterialEPNS_4SelfEPPKN9hkcdShape4SelfEj");
-int32_t g4_kfn_17841a0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial24getShapeKeysForSubShapesEPNS_4SelfEPKN9hkcdShape4SelfEPKjiPN20hkpBreakableMaterial17ShapeKeyCollector4SelfE");
+int32_t g4_kfn_1784140(const void *) __asm__("_ZN29hkpListShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
+int32_t g4_kfn_1784150(const void *, const void *, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial24getSubShapeMaterialIndexEPNS_4SelfEPPKN9hkcdShape4SelfEj");
+int32_t g4_kfn_1784170(const void *, const void *, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial19getShapeKeyMaterialEPNS_4SelfEPPKN9hkcdShape4SelfEj");
+int32_t g4_kfn_17841a0(const void *, const void *, const void *, uint32_t, const void *) __asm__("_ZN29hkpListShapeBreakableMaterial24getShapeKeysForSubShapesEPNS_4SelfEPKN9hkcdShape4SelfEPKjiPN20hkpBreakableMaterial17ShapeKeyCollector4SelfE");
 int32_t g4_kfn_17b8560(void) __asm__("_ZN24hkpBvCompressedMeshShape14calcSizeForSpuEv");
-int32_t g4_kfn_17b8570(uint32_t) __asm__("_ZN24hkpBvCompressedMeshShape17getNumChildShapesEPNS_4SelfE");
-int32_t g4_kfn_17e1ec0(uint32_t) __asm__("_ZN24hkpBvCompressedMeshShape12getContainerEPNS_4SelfE");
-int32_t g4_kfn_180cf50(uint32_t) __asm__("_ZN22hkpStaticCompoundShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_17b8570(const void *) __asm__("_ZN24hkpBvCompressedMeshShape17getNumChildShapesEPNS_4SelfE");
+int32_t g4_kfn_17e1ec0(const void *) __asm__("_ZN24hkpBvCompressedMeshShape12getContainerEPNS_4SelfE");
+int32_t g4_kfn_180cf50(const void *) __asm__("_ZN22hkpStaticCompoundShape12getContainerEPNS_4SelfE");
 int32_t g4_kfn_1818ac0(void) __asm__("_ZN29hkpBvCompressedMeshShapeCinfo30getTriangleCollisionFilterInfoEv");
 int32_t g4_kfn_1818ad0(void) __asm__("_ZN29hkpBvCompressedMeshShapeCinfo19getTriangleUserDataEv");
 int32_t g4_kfn_1818ae0(void) __asm__("_ZN29hkpBvCompressedMeshShapeCinfo33getConvexShapeCollisionFilterInfoEv");
 int32_t g4_kfn_1818af0(void) __asm__("_ZN29hkpBvCompressedMeshShapeCinfo22getConvexShapeUserDataEv");
-int32_t g4_kfn_1818b00(uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo14getNumVerticesEPNS_4SelfE");
-int32_t g4_kfn_1818b20(uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo15getNumTrianglesEPNS_4SelfE");
-int32_t g4_kfn_1818b70(uint32_t, uint32_t, uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo10getIndicesEPNS_4SelfEiPi");
-int32_t g4_kfn_1818ba0(uint32_t, uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo19getTriangleUserDataEPNS_4SelfEi");
-int32_t g4_kfn_1818bc0(uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo18getNumConvexShapesEPNS_4SelfE");
-int32_t g4_kfn_1818c40(uint32_t, uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo22getConvexShapeUserDataEPNS_4SelfEi");
+int32_t g4_kfn_1818b00(const void *) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo14getNumVerticesEPNS_4SelfE");
+int32_t g4_kfn_1818b20(const void *) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo15getNumTrianglesEPNS_4SelfE");
+int32_t g4_kfn_1818b70(const void *, uint32_t, const void *) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo10getIndicesEPNS_4SelfEiPi");
+int32_t g4_kfn_1818ba0(const void *, uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo19getTriangleUserDataEPNS_4SelfEi");
+int32_t g4_kfn_1818bc0(const void *) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo18getNumConvexShapesEPNS_4SelfE");
+int32_t g4_kfn_1818c40(const void *, uint32_t) __asm__("_ZN36hkpDefaultBvCompressedMeshShapeCinfo22getConvexShapeUserDataEPNS_4SelfEi");
 int32_t g4_kfn_1ad4040(void) __asm__("_ZN34hkpTriSampledHeightFieldCollection11getFirstKeyEv");
 int32_t g4_kfn_1ad40d0(void) __asm__("_ZN34hkpTriSampledHeightFieldCollection22getCollisionFilterInfoEv");
-void g4_kfn_1ae5ae0(uint32_t, uint32_t) __asm__("_ZN33hkpStorageSampledHeightFieldShape19getTriangleFlipImplEPNS_4SelfEi");
-int32_t g4_kfn_1ae5b00(uint32_t, uint32_t, uint32_t) __asm__("_ZN33hkpStorageSampledHeightFieldShape14calcSizeForSpuEiii");
-int32_t g4_kfn_1aec830(uint32_t, uint32_t, uint32_t) __asm__("_ZN18hkpSimpleMeshShape14setWeldingInfoEPNS_4SelfEjs");
-int32_t g4_kfn_1b05c70(uint32_t, uint32_t, uint32_t) __asm__("_ZN26hkpMoppCachedShapeMediator22getPrimitivePropertiesEiiPj");
-int32_t g4_kfn_1b05de0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("_ZN26hkpMoppCachedShapeMediator14splitPrimitiveEiPjiiiS0_");
-int32_t g4_kfn_1b05e10(uint32_t) __asm__("_ZN26hkpMoppCachedShapeMediator16getNumPrimitivesEPNS_4SelfE");
+void g4_kfn_1ae5ae0(const void *, const void *) __asm__("_ZN33hkpStorageSampledHeightFieldShape19getTriangleFlipImplEPNS_4SelfEi");
+int32_t g4_kfn_1ae5b00(const void *, const void *, uint32_t) __asm__("_ZN33hkpStorageSampledHeightFieldShape14calcSizeForSpuEiii");
+int32_t g4_kfn_1aec830(const void *, uint32_t, uint32_t) __asm__("_ZN18hkpSimpleMeshShape14setWeldingInfoEPNS_4SelfEjs");
+int32_t g4_kfn_1b05c70(const void *, const void *, const void *) __asm__("_ZN26hkpMoppCachedShapeMediator22getPrimitivePropertiesEiiPj");
+int32_t g4_kfn_1b05de0(const void *, const void *, const void *, uint32_t, uint32_t, const void *) __asm__("_ZN26hkpMoppCachedShapeMediator14splitPrimitiveEiPjiiiS0_");
+int32_t g4_kfn_1b05e10(const void *) __asm__("_ZN26hkpMoppCachedShapeMediator16getNumPrimitivesEPNS_4SelfE");
 int32_t g4_kfn_6b0c60(void) __asm__("_Z10sub_6B0C60v");
 int32_t g4_kfn_6b0c70(void) __asm__("_Z10sub_6B0C70v");
 }
 
 namespace {
-__attribute__((unused)) inline uint32_t g4_u32(const void *p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
-__attribute__((unused)) inline uint32_t g4_u32(uint32_t v) { return v; }
-__attribute__((unused)) inline uint32_t g4_u32(int32_t v) { return static_cast<uint32_t>(v); }
+// g4_u32 removed: all file-local extern "C" decls accept pointers directly
 __attribute__((unused)) inline uint32_t g4_f2u(float f) { uint32_t u = 0; std::memcpy(&u, &f, sizeof(u)); return u; }
 
 __attribute__((unused)) void hkRouterFree(void *ptr, int32_t size) {
@@ -398,9 +396,9 @@ __attribute__((unused)) void hkRefPtrRelease(void **slot) {
 hkpShapeBase::~hkpShapeBase() = default;
 int32_t hkpShapeBase::vslot_05_isConvex() const { return g4_kfn_6b0c60(); } // [5] 0x6b0c60
 int32_t hkpShapeBase::vslot_06_getAabb(const void *, float, void *) const { return g4_kfn_16bbd20(); } // [6] 0x16bbd20
-G4HkBoolSret hkpShapeBase::vslot_07_castRay(const void *, void *) const { G4HkBoolSret ret; g4_kfn_16bbd30(g4_u32(&ret)); return ret; } // [7] 0x16bbd30
+G4HkBoolSret hkpShapeBase::vslot_07_castRay(const void *, void *) const { G4HkBoolSret ret; g4_kfn_16bbd30(&ret); return ret; } // [7] 0x16bbd30
 int32_t hkpShapeBase::vslot_08_castRayWithCollector(const void *, const void *, void *) const { return g4_kfn_16bbd40(); } // [8] 0x16bbd40
-G4HkResultSret hkpShapeBase::vslot_09_castRayBundle(const void *, void *, const void *) const { G4HkResultSret ret; g4_kfn_16bbd50(g4_u32(&ret)); return ret; } // [9] 0x16bbd50
+G4HkResultSret hkpShapeBase::vslot_09_castRayBundle(const void *, void *, const void *) const { G4HkResultSret ret; g4_kfn_16bbd50(&ret); return ret; } // [9] 0x16bbd50
 int32_t hkpShapeBase::vslot_10_getSupportingVertex(const void *, void *) const { return g4_kfn_16bbd60(); } // [10] 0x16bbd60
 int32_t hkpShapeBase::vslot_11_convertVertexIdsToVertices(const void *, int32_t, void *) const { return g4_kfn_16bbd70(); } // [11] 0x16bbd70
 int32_t hkpShapeBase::vslot_12_getCentre(void *) const { return g4_kfn_16bbd80(); } // [12] 0x16bbd80
@@ -410,398 +408,398 @@ int32_t hkpShapeBase::vslot_15_weldContactPoint(void *, void *, void *, const vo
 
 // --- hkpShape (_ZTV8hkpShape @ 0x20996a0) ---
 hkpShape::~hkpShape() = default;
-G4HkResultSret hkpShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_1699340(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); return ret; } // [9] 0x1699340
+G4HkResultSret hkpShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_1699340(&ret, this, a0, a1, a2); return ret; } // [9] 0x1699340
 int32_t hkpShape::vslot_16_getContainer() const { return g4_kfn_6b0c70(); } // [16] 0x6b0c70
-double hkpShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16990e0(g4_u32(this), g4_u32(a0)); } // [17] 0x16990e0
+double hkpShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16990e0(this, a0); } // [17] 0x16990e0
 int32_t hkpShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_16992b0(); } // [18] 0x16992b0
 
 // --- hkpBvTreeShape (_ZTV14hkpBvTreeShape @ 0x2099240) ---
 hkpSphereRepShape::~hkpSphereRepShape() = default; // [0..1] 0x6b0e30 / 0x6b2770 (3A-12b Blocker #2)
 hkpBvTreeShape::~hkpBvTreeShape() = default;
-int32_t hkpBvTreeShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_1692f70(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [20] 0x1692f70
+int32_t hkpBvTreeShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_1692f70(this, a0, a1, a2); } // [20] 0x1692f70
 
 // --- hkMoppBvTreeShapeBase (_ZTV21hkMoppBvTreeShapeBase @ 0x209b0e0) ---
 hkMoppBvTreeShapeBase::~hkMoppBvTreeShapeBase() { hkRefPtrRelease(const_cast<void **>(&m_code)); }
-int32_t hkMoppBvTreeShapeBase::vslot_19_queryAabb(const void *a0, void *a1) const { return g4_rec_16d5af0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [19] 0x16d5af0
-int32_t hkMoppBvTreeShapeBase::vslot_21_queryAabbImpl(const void *a0, void *a1, int32_t a2) const { return g4_rec_16d5bd0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [21] 0x16d5bd0
-int32_t hkMoppBvTreeShapeBase::vslot_22_queryObb(const void *a0, const void *a1, float a2, void *a3) const { return g4_rec_16d5a90(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_f2u(a2), g4_u32(a3)); } // [22] 0x16d5a90
+int32_t hkMoppBvTreeShapeBase::vslot_19_queryAabb(const void *a0, void *a1) const { return g4_rec_16d5af0(this, a0, a1); } // [19] 0x16d5af0
+int32_t hkMoppBvTreeShapeBase::vslot_21_queryAabbImpl(const void *a0, void *a1, int32_t a2) const { return g4_rec_16d5bd0(this, a0, a1, static_cast<uint32_t>(a2)); } // [21] 0x16d5bd0
+int32_t hkMoppBvTreeShapeBase::vslot_22_queryObb(const void *a0, const void *a1, float a2, void *a3) const { return g4_rec_16d5a90(this, a0, a1, g4_f2u(a2), a3); } // [22] 0x16d5a90
 
 // --- hkpConvexShape (_ZTV14hkpConvexShape @ 0x2099de0) ---
 hkpConvexShape::~hkpConvexShape() = default;
 int32_t hkpConvexShape::vslot_05_isConvex() const { return g4_kfn_1690b80(); } // [5] 0x1690b80
-int32_t hkpConvexShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_169fbc0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x169fbc0
-int32_t hkpConvexShape::vslot_12_getCentre(void *a0) const { return g4_rec_169fd10(g4_u32(this), g4_u32(a0)); } // [12] 0x169fd10
+int32_t hkpConvexShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_169fbc0(this, a0, a1, a2); } // [8] 0x169fbc0
+int32_t hkpConvexShape::vslot_12_getCentre(void *a0) const { return g4_rec_169fd10(this, a0); } // [12] 0x169fd10
 int32_t hkpConvexShape::vslot_15_weldContactPoint(void *, void *, void *, const void *, const void *, const void *, void *) const { return g4_kfn_169fd00(); } // [15] 0x169fd00
-double hkpConvexShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_169fdc0(g4_u32(this), g4_u32(a0)); } // [17] 0x169fdc0
+double hkpConvexShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_169fdc0(this, a0); } // [17] 0x169fdc0
 int32_t hkpConvexShape::vslot_20_getSize() const { return g4_rec_16a0180(); } // [20] 0x16a0180
 
 // --- hkpBoxShape (_ZTV11hkpBoxShape @ 0x209b320) ---
 hkpBoxShape::~hkpBoxShape() = default;
-int32_t hkpBoxShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16da380(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16da380
-G4HkBoolSret hkpBoxShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16dafa0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16dafa0
-int32_t hkpBoxShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16da500(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x16da500
-int32_t hkpBoxShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16da690(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x16da690
-int32_t hkpBoxShape::vslot_12_getCentre(void *a0) const { return g4_kfn_16da620(g4_u32(this), g4_u32(a0)); } // [12] 0x16da620
+int32_t hkpBoxShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16da380(this, a0, g4_f2u(a1), a2); } // [6] 0x16da380
+G4HkBoolSret hkpBoxShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16dafa0(&ret, this, a0, a1); return ret; } // [7] 0x16dafa0
+int32_t hkpBoxShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16da500(this, a0, a1); } // [10] 0x16da500
+int32_t hkpBoxShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16da690(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x16da690
+int32_t hkpBoxShape::vslot_12_getCentre(void *a0) const { return g4_kfn_16da620(this, a0); } // [12] 0x16da620
 int32_t hkpBoxShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16da330(); } // [13] 0x16da330
-int32_t hkpBoxShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16da730(g4_u32(this), g4_u32(a0)); } // [14] 0x16da730
+int32_t hkpBoxShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16da730(this, a0); } // [14] 0x16da730
 int32_t hkpBoxShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_16da320(); } // [18] 0x16da320
-int32_t hkpBoxShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_16da360(g4_u32(this), g4_u32(a0)); } // [19] 0x16da360
+int32_t hkpBoxShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_16da360(this, a0); } // [19] 0x16da360
 int32_t hkpBoxShape::vslot_20_getSize() const { return g4_kfn_16da310(); } // [20] 0x16da310
 
 // --- hkpBreakableShape (_ZTV17hkpBreakableShape @ 0x209fa58) ---
-hkpBreakableShape::~hkpBreakableShape() { g4_rec_1753120(g4_u32(this)); }
+hkpBreakableShape::~hkpBreakableShape() { g4_rec_1753120(this); }
 
 // --- hkpShapeContainer (_ZTV17hkpShapeContainer @ 0x20994a0) ---
 void hkpShapeContainer::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 hkpShapeContainer::~hkpShapeContainer() = default;
-int32_t hkpShapeContainer::vslot_sc_getNumChildShapes() const { return g4_rec_1697060(g4_u32(this)); } // [2] 0x1697060
+int32_t hkpShapeContainer::vslot_sc_getNumChildShapes() const { return g4_rec_1697060(this); } // [2] 0x1697060
 int32_t hkpShapeContainer::vslot_sc_getCollisionFilterInfo(uint32_t) const { return g4_kfn_1697050(); } // [5] 0x1697050
 int32_t hkpShapeContainer::vslot_sc_isWeldingEnabled() const { return g4_kfn_1697010(); } // [7] 0x1697010
 
 // --- hkpConvexVerticesConnectivity (_ZTV29hkpConvexVerticesConnectivity @ 0x209b880) ---
-hkpConvexVerticesConnectivity::~hkpConvexVerticesConnectivity() { g4_rec_16ec6f0(g4_u32(this)); }
-int32_t hkpConvexVerticesConnectivity::vslot_05_clear() { return g4_kfn_16ec6d0(g4_u32(this)); } // [5] 0x16ec6d0
+hkpConvexVerticesConnectivity::~hkpConvexVerticesConnectivity() { g4_rec_16ec6f0(this); }
+int32_t hkpConvexVerticesConnectivity::vslot_05_clear() { return g4_kfn_16ec6d0(this); } // [5] 0x16ec6d0
 
 // --- hkpConvexVerticesShape (_ZTV22hkpConvexVerticesShape @ 0x209b060) ---
-hkpConvexVerticesShape::~hkpConvexVerticesShape() { g4_rec_16d2d40(g4_u32(this)); }
-int32_t hkpConvexVerticesShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d24a0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16d24a0
-G4HkBoolSret hkpConvexVerticesShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16d3cc0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16d3cc0
-int32_t hkpConvexVerticesShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16d2a50(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x16d2a50
-int32_t hkpConvexVerticesShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16d26c0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x16d26c0
-int32_t hkpConvexVerticesShape::vslot_12_getCentre(void *a0) const { return g4_kfn_16d2750(g4_u32(this), g4_u32(a0)); } // [12] 0x16d2750
-int32_t hkpConvexVerticesShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16d2460(g4_u32(this)); } // [13] 0x16d2460
-int32_t hkpConvexVerticesShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16d2770(g4_u32(this), g4_u32(a0)); } // [14] 0x16d2770
+hkpConvexVerticesShape::~hkpConvexVerticesShape() { g4_rec_16d2d40(this); }
+int32_t hkpConvexVerticesShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d24a0(this, a0, g4_f2u(a1), a2); } // [6] 0x16d24a0
+G4HkBoolSret hkpConvexVerticesShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16d3cc0(&ret, this, a0, a1); return ret; } // [7] 0x16d3cc0
+int32_t hkpConvexVerticesShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16d2a50(this, a0, a1); } // [10] 0x16d2a50
+int32_t hkpConvexVerticesShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16d26c0(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x16d26c0
+int32_t hkpConvexVerticesShape::vslot_12_getCentre(void *a0) const { return g4_kfn_16d2750(this, a0); } // [12] 0x16d2750
+int32_t hkpConvexVerticesShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16d2460(this); } // [13] 0x16d2460
+int32_t hkpConvexVerticesShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16d2770(this, a0); } // [14] 0x16d2770
 int32_t hkpConvexVerticesShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_16d2450(); } // [18] 0x16d2450
-int32_t hkpConvexVerticesShape::vslot_19_getFirstVertex(void *a0) const { return g4_rec_16d2470(g4_u32(this), g4_u32(a0)); } // [19] 0x16d2470
+int32_t hkpConvexVerticesShape::vslot_19_getFirstVertex(void *a0) const { return g4_rec_16d2470(this, a0); } // [19] 0x16d2470
 int32_t hkpConvexVerticesShape::vslot_20_getSize() const { return g4_kfn_16d2440(); } // [20] 0x16d2440
 
 // --- hkpBvCompressedMeshShape (_ZTV24hkpBvCompressedMeshShape @ 0x20a0ec0) ---
-hkpBvCompressedMeshShape::~hkpBvCompressedMeshShape() { g4_rec_17e2ff0(g4_u32(this)); }
-int32_t hkpBvCompressedMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_17b8510(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x17b8510
-G4HkBoolSret hkpBvCompressedMeshShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_17c2250(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x17c2250
-int32_t hkpBvCompressedMeshShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_17c2b30(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x17c2b30
-int32_t hkpBvCompressedMeshShape::vslot_16_getContainer() const { return g4_kfn_17e1ec0(g4_u32(this)); } // [16] 0x17e1ec0
+hkpBvCompressedMeshShape::~hkpBvCompressedMeshShape() { g4_rec_17e2ff0(this); }
+int32_t hkpBvCompressedMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_17b8510(this, a0, g4_f2u(a1), a2); } // [6] 0x17b8510
+G4HkBoolSret hkpBvCompressedMeshShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_17c2250(&ret, this, a0, a1); return ret; } // [7] 0x17c2250
+int32_t hkpBvCompressedMeshShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_17c2b30(this, a0, a1, a2); } // [8] 0x17c2b30
+int32_t hkpBvCompressedMeshShape::vslot_16_getContainer() const { return g4_kfn_17e1ec0(this); } // [16] 0x17e1ec0
 int32_t hkpBvCompressedMeshShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_17b8560(); } // [18] 0x17b8560
-int32_t hkpBvCompressedMeshShape::vslot_19_queryAabb(const void *a0, void *a1) const { return g4_rec_17bd9f0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [19] 0x17bd9f0
-int32_t hkpBvCompressedMeshShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_17bc4d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [20] 0x17bc4d0
-int32_t hkpBvCompressedMeshShape::vslot_21_queryAabbImpl(const void *a0, void *a1, int32_t a2) const { return g4_rec_17bea10(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [21] 0x17bea10
-int32_t hkpBvCompressedMeshShape::vslot_sc_getNumChildShapes() const { return g4_kfn_17b8570(g4_u32(this)); } // [22] 0x17b8570
-int32_t hkpBvCompressedMeshShape::vslot_sc_getFirstKey() const { return g4_rec_17b8590(g4_u32(this)); } // [23] 0x17b8590
-int32_t hkpBvCompressedMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_17b8750(g4_u32(this), g4_u32(a0)); } // [24] 0x17b8750
-int32_t hkpBvCompressedMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_17c31c0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [25] 0x17c31c0
-int32_t hkpBvCompressedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_17b8fe0(g4_u32(this), g4_u32(a0)); } // [26] 0x17b8fe0
+int32_t hkpBvCompressedMeshShape::vslot_19_queryAabb(const void *a0, void *a1) const { return g4_rec_17bd9f0(this, a0, a1); } // [19] 0x17bd9f0
+int32_t hkpBvCompressedMeshShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_17bc4d0(this, a0, a1, a2); } // [20] 0x17bc4d0
+int32_t hkpBvCompressedMeshShape::vslot_21_queryAabbImpl(const void *a0, void *a1, int32_t a2) const { return g4_rec_17bea10(this, a0, a1, static_cast<uint32_t>(a2)); } // [21] 0x17bea10
+int32_t hkpBvCompressedMeshShape::vslot_sc_getNumChildShapes() const { return g4_kfn_17b8570(this); } // [22] 0x17b8570
+int32_t hkpBvCompressedMeshShape::vslot_sc_getFirstKey() const { return g4_rec_17b8590(this); } // [23] 0x17b8590
+int32_t hkpBvCompressedMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_17b8750(this, static_cast<uint32_t>(a0)); } // [24] 0x17b8750
+int32_t hkpBvCompressedMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_17c31c0(this, static_cast<uint32_t>(a0), a1); } // [25] 0x17c31c0
+int32_t hkpBvCompressedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_17b8fe0(this, static_cast<uint32_t>(a0)); } // [26] 0x17b8fe0
 
 // --- hkpBvCompressedMeshShapeCinfo (_ZTV29hkpBvCompressedMeshShapeCinfo @ 0x20a12c0) ---
 void hkpBvCompressedMeshShapeCinfo::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 hkpBvCompressedMeshShapeCinfo::~hkpBvCompressedMeshShapeCinfo() = default;
 int32_t hkpBvCompressedMeshShapeCinfo::vslot_06_getTriangleCollisionFilterInfo(int32_t) const { return g4_kfn_1818ac0(); } // [6] 0x1818ac0
 int32_t hkpBvCompressedMeshShapeCinfo::vslot_07_getTriangleUserData(int32_t) const { return g4_kfn_1818ad0(); } // [7] 0x1818ad0
-int32_t hkpBvCompressedMeshShapeCinfo::vslot_08_getTriangleUserString(int32_t a0, void *a1) const { return g4_rec_1818c60(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [8] 0x1818c60
+int32_t hkpBvCompressedMeshShapeCinfo::vslot_08_getTriangleUserString(int32_t a0, void *a1) const { return g4_rec_1818c60(this, static_cast<uint32_t>(a0), a1); } // [8] 0x1818c60
 int32_t hkpBvCompressedMeshShapeCinfo::vslot_11_getConvexShapeCollisionFilterInfo(int32_t) const { return g4_kfn_1818ae0(); } // [11] 0x1818ae0
 int32_t hkpBvCompressedMeshShapeCinfo::vslot_12_getConvexShapeUserData(int32_t) const { return g4_kfn_1818af0(); } // [12] 0x1818af0
-int32_t hkpBvCompressedMeshShapeCinfo::vslot_13_getConvexShapeUserString(int32_t a0, void *a1) const { return g4_rec_1818ca0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [13] 0x1818ca0
+int32_t hkpBvCompressedMeshShapeCinfo::vslot_13_getConvexShapeUserString(int32_t a0, void *a1) const { return g4_rec_1818ca0(this, static_cast<uint32_t>(a0), a1); } // [13] 0x1818ca0
 
 // --- hkpBvCompressedMeshShapeGc (_ZTV26hkpBvCompressedMeshShapeGc @ 0x20a0c58) ---
 hkpBvCompressedMeshShapeGc::~hkpBvCompressedMeshShapeGc() = default;
-int32_t hkpBvCompressedMeshShapeGc::vslot_02_isKeyConvertionAllowed(uint32_t a0) const { return g4_rec_17b7fd0(g4_u32(this), g4_u32(a0)); } // [2] 0x17b7fd0
-void hkpBvCompressedMeshShapeGc::vslot_03_appendCustomPrimitiveToGeometry(const void *a0, int32_t a1, hkGeometry &a2) const { g4_rec_17c4a60(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(&a2)); } // [3] 0x17c4a60
+int32_t hkpBvCompressedMeshShapeGc::vslot_02_isKeyConvertionAllowed(uint32_t a0) const { return g4_rec_17b7fd0(this, static_cast<uint32_t>(a0)); } // [2] 0x17b7fd0
+void hkpBvCompressedMeshShapeGc::vslot_03_appendCustomPrimitiveToGeometry(const void *a0, int32_t a1, hkGeometry &a2) const { g4_rec_17c4a60(this, a0, static_cast<uint32_t>(a1), &a2); } // [3] 0x17c4a60
 
 // --- hkpSingleShapeContainer (_ZTV23hkpSingleShapeContainer @ 0x20994e0) ---
-hkpSingleShapeContainer::~hkpSingleShapeContainer() { g4_rec_1697100(g4_u32(this)); }
+hkpSingleShapeContainer::~hkpSingleShapeContainer() { g4_rec_1697100(this); }
 int32_t hkpSingleShapeContainer::vslot_sc_getNumChildShapes() const { return g4_kfn_1697020(); } // [2] 0x1697020
 int32_t hkpSingleShapeContainer::vslot_sc_getFirstKey() const { return g4_kfn_1697030(); } // [3] 0x1697030
 int32_t hkpSingleShapeContainer::vslot_sc_getNextKey(uint32_t) const { return g4_kfn_1697040(); } // [4] 0x1697040
-int32_t hkpSingleShapeContainer::vslot_sc_getChildShape(uint32_t, void *) const { return g4_kfn_16970a0(g4_u32(this)); } // [6] 0x16970a0
+int32_t hkpSingleShapeContainer::vslot_sc_getChildShape(uint32_t, void *) const { return g4_kfn_16970a0(this); } // [6] 0x16970a0
 
 // --- hkpBvShape (_ZTV10hkpBvShape @ 0x209bba0) ---
-hkpBvShape::~hkpBvShape() { g4_rec_16f4960(g4_u32(this)); }
-int32_t hkpBvShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16f47a0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16f47a0
-G4HkBoolSret hkpBvShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16f48a0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16f48a0
-int32_t hkpBvShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16f47f0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16f47f0
-int32_t hkpBvShape::vslot_16_getContainer() const { return g4_kfn_16f47e0(g4_u32(this)); } // [16] 0x16f47e0
+hkpBvShape::~hkpBvShape() { g4_rec_16f4960(this); }
+int32_t hkpBvShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16f47a0(this, a0, g4_f2u(a1), a2); } // [6] 0x16f47a0
+G4HkBoolSret hkpBvShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16f48a0(&ret, this, a0, a1); return ret; } // [7] 0x16f48a0
+int32_t hkpBvShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16f47f0(this, a0, a1, a2); } // [8] 0x16f47f0
+int32_t hkpBvShape::vslot_16_getContainer() const { return g4_kfn_16f47e0(this); } // [16] 0x16f47e0
 
 // --- hkpCapsuleShape (_ZTV15hkpCapsuleShape @ 0x2099620) ---
 hkpCapsuleShape::~hkpCapsuleShape() = default;
-int32_t hkpCapsuleShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1697950(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x1697950
-G4HkBoolSret hkpCapsuleShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1697ff0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x1697ff0
-int32_t hkpCapsuleShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_1697bb0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x1697bb0
-int32_t hkpCapsuleShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_1697820(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x1697820
-int32_t hkpCapsuleShape::vslot_12_getCentre(void *a0) const { return g4_rec_16977a0(g4_u32(this), g4_u32(a0)); } // [12] 0x16977a0
+int32_t hkpCapsuleShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1697950(this, a0, g4_f2u(a1), a2); } // [6] 0x1697950
+G4HkBoolSret hkpCapsuleShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1697ff0(&ret, this, a0, a1); return ret; } // [7] 0x1697ff0
+int32_t hkpCapsuleShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_1697bb0(this, a0, a1); } // [10] 0x1697bb0
+int32_t hkpCapsuleShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_1697820(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x1697820
+int32_t hkpCapsuleShape::vslot_12_getCentre(void *a0) const { return g4_rec_16977a0(this, a0); } // [12] 0x16977a0
 int32_t hkpCapsuleShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_1697790(); } // [13] 0x1697790
-int32_t hkpCapsuleShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_1697890(g4_u32(this), g4_u32(a0)); } // [14] 0x1697890
+int32_t hkpCapsuleShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_1697890(this, a0); } // [14] 0x1697890
 int32_t hkpCapsuleShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_1697780(); } // [18] 0x1697780
-int32_t hkpCapsuleShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_1697870(g4_u32(this), g4_u32(a0)); } // [19] 0x1697870
+int32_t hkpCapsuleShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_1697870(this, a0); } // [19] 0x1697870
 int32_t hkpCapsuleShape::vslot_20_getSize() const { return g4_kfn_1697770(); } // [20] 0x1697770
 
 // --- hkpShapeCollection (_ZTV18hkpShapeCollection @ 0x209b9a0) ---
 hkpShapeCollection::~hkpShapeCollection() = default;
-int32_t hkpShapeCollection::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16ef1e0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16ef1e0
-G4HkBoolSret hkpShapeCollection::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16ef3e0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16ef3e0
-int32_t hkpShapeCollection::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16eee30(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16eee30
-int32_t hkpShapeCollection::vslot_16_getContainer() const { return g4_kfn_16eee00(g4_u32(this)); } // [16] 0x16eee00
-double hkpShapeCollection::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16ef0b0(g4_u32(this), g4_u32(a0), 0u); } // [17] 0x16ef0b0
-int32_t hkpShapeCollection::vslot_sc_isWeldingEnabled() const { return g4_kfn_16a39a0(g4_u32(this)); } // [19] 0x16a39a0
+int32_t hkpShapeCollection::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16ef1e0(this, a0, g4_f2u(a1), a2); } // [6] 0x16ef1e0
+G4HkBoolSret hkpShapeCollection::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16ef3e0(&ret, this, a0, a1); return ret; } // [7] 0x16ef3e0
+int32_t hkpShapeCollection::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16eee30(this, a0, a1, a2); } // [8] 0x16eee30
+int32_t hkpShapeCollection::vslot_16_getContainer() const { return g4_kfn_16eee00(this); } // [16] 0x16eee00
+double hkpShapeCollection::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16ef0b0(this, a0, 0u); } // [17] 0x16ef0b0
+int32_t hkpShapeCollection::vslot_sc_isWeldingEnabled() const { return g4_kfn_16a39a0(this); } // [19] 0x16a39a0
 int32_t hkpShapeCollection::vslot_20_initWeldingInfo(int32_t) { return g4_kfn_16eee20(); } // [20] 0x16eee20
 int32_t hkpShapeCollection::vslot_21_setWeldingInfo(uint32_t, int32_t) { return g4_kfn_16eee10(); } // [21] 0x16eee10
 
 // --- hkpCompressedMeshShape (_ZTV22hkpCompressedMeshShape @ 0x209bc60) ---
-hkpCompressedMeshShape::~hkpCompressedMeshShape() { g4_rec_16ffe50(g4_u32(this)); }
-int32_t hkpCompressedMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16ffbb0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16ffbb0
+hkpCompressedMeshShape::~hkpCompressedMeshShape() { g4_rec_16ffe50(this); }
+int32_t hkpCompressedMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16ffbb0(this, a0, g4_f2u(a1), a2); } // [6] 0x16ffbb0
 int32_t hkpCompressedMeshShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_16ffa40(); } // [18] 0x16ffa40
-int32_t hkpCompressedMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_16ffab0(g4_u32(this), g4_u32(a0)); } // [20] 0x16ffab0
-int32_t hkpCompressedMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_16ffa50(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [21] 0x16ffa50
-int32_t hkpCompressedMeshShape::vslot_sc_getFirstKey() const { return g4_kfn_16ffa10(g4_u32(this)); } // [22] 0x16ffa10
-int32_t hkpCompressedMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1700bf0(g4_u32(this), g4_u32(a0)); } // [23] 0x1700bf0
-int32_t hkpCompressedMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1701080(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [24] 0x1701080
-int32_t hkpCompressedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_1702ae0(g4_u32(this), g4_u32(a0)); } // [25] 0x1702ae0
+int32_t hkpCompressedMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_16ffab0(this, static_cast<uint32_t>(a0)); } // [20] 0x16ffab0
+int32_t hkpCompressedMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_16ffa50(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1)); } // [21] 0x16ffa50
+int32_t hkpCompressedMeshShape::vslot_sc_getFirstKey() const { return g4_kfn_16ffa10(this); } // [22] 0x16ffa10
+int32_t hkpCompressedMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1700bf0(this, static_cast<uint32_t>(a0)); } // [23] 0x1700bf0
+int32_t hkpCompressedMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1701080(this, static_cast<uint32_t>(a0), a1); } // [24] 0x1701080
+int32_t hkpCompressedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_1702ae0(this, static_cast<uint32_t>(a0)); } // [25] 0x1702ae0
 
 // --- hkpConvexListShape (_ZTV18hkpConvexListShape @ 0x209aba0) ---
-hkpConvexListShape::~hkpConvexListShape() { g4_rec_16c9d80(g4_u32(this)); }
-int32_t hkpConvexListShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c9700(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16c9700
-G4HkBoolSret hkpConvexListShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c9be0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16c9be0
-int32_t hkpConvexListShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16c9ae0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16c9ae0
-int32_t hkpConvexListShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16c93d0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x16c93d0
-int32_t hkpConvexListShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16c94d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x16c94d0
-int32_t hkpConvexListShape::vslot_13_getNumCollisionSpheres() const { return g4_rec_16c9590(g4_u32(this)); } // [13] 0x16c9590
-int32_t hkpConvexListShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c95e0(g4_u32(this), g4_u32(a0)); } // [14] 0x16c95e0
-int32_t hkpConvexListShape::vslot_16_getContainer() const { return g4_kfn_16c96f0(g4_u32(this)); } // [16] 0x16c96f0
-int32_t hkpConvexListShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_16c9560(g4_u32(this), g4_u32(a0)); } // [19] 0x16c9560
-int32_t hkpConvexListShape::vslot_sc_getNumChildShapes() const { return g4_kfn_16c9640(g4_u32(this)); } // [21] 0x16c9640
+hkpConvexListShape::~hkpConvexListShape() { g4_rec_16c9d80(this); }
+int32_t hkpConvexListShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c9700(this, a0, g4_f2u(a1), a2); } // [6] 0x16c9700
+G4HkBoolSret hkpConvexListShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c9be0(&ret, this, a0, a1); return ret; } // [7] 0x16c9be0
+int32_t hkpConvexListShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16c9ae0(this, a0, a1, a2); } // [8] 0x16c9ae0
+int32_t hkpConvexListShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16c93d0(this, a0, a1); } // [10] 0x16c93d0
+int32_t hkpConvexListShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16c94d0(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x16c94d0
+int32_t hkpConvexListShape::vslot_13_getNumCollisionSpheres() const { return g4_rec_16c9590(this); } // [13] 0x16c9590
+int32_t hkpConvexListShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c95e0(this, a0); } // [14] 0x16c95e0
+int32_t hkpConvexListShape::vslot_16_getContainer() const { return g4_kfn_16c96f0(this); } // [16] 0x16c96f0
+int32_t hkpConvexListShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_16c9560(this, a0); } // [19] 0x16c9560
+int32_t hkpConvexListShape::vslot_sc_getNumChildShapes() const { return g4_kfn_16c9640(this); } // [21] 0x16c9640
 int32_t hkpConvexListShape::vslot_sc_getFirstKey() const { return g4_kfn_16c9660(); } // [22] 0x16c9660
-int32_t hkpConvexListShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_kfn_16c9680(g4_u32(this), g4_u32(a0)); } // [23] 0x16c9680
+int32_t hkpConvexListShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_kfn_16c9680(this, static_cast<uint32_t>(a0)); } // [23] 0x16c9680
 int32_t hkpConvexListShape::vslot_sc_getCollisionFilterInfo(uint32_t) const { return g4_kfn_16c96d0(); } // [24] 0x16c96d0
-int32_t hkpConvexListShape::vslot_sc_getChildShape(uint32_t a0, void *) const { return g4_kfn_16c96b0(g4_u32(this), g4_u32(a0)); } // [25] 0x16c96b0
+int32_t hkpConvexListShape::vslot_sc_getChildShape(uint32_t a0, void *) const { return g4_kfn_16c96b0(this, static_cast<uint32_t>(a0)); } // [25] 0x16c96b0
 
 // --- hkpConvexPieceStreamData (_ZTV24hkpConvexPieceStreamData @ 0x20a0c10) ---
-hkpConvexPieceStreamData::~hkpConvexPieceStreamData() { g4_rec_1795bd0(g4_u32(this)); }
+hkpConvexPieceStreamData::~hkpConvexPieceStreamData() { g4_rec_1795bd0(this); }
 
 // --- hkpConvexTransformShapeBase (_ZTV27hkpConvexTransformShapeBase @ 0x2099d80) ---
-hkpConvexTransformShapeBase::~hkpConvexTransformShapeBase() { g4_rec_169ff50(g4_u32(this)); }
+hkpConvexTransformShapeBase::~hkpConvexTransformShapeBase() { g4_rec_169ff50(this); }
 
 // --- hkpConvexTransformShape (_ZTV23hkpConvexTransformShape @ 0x209b2a0) ---
 hkpConvexTransformShape::~hkpConvexTransformShape() = default; // inlined/chained base -> zero double-free
-int32_t hkpConvexTransformShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d7cc0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16d7cc0
-G4HkBoolSret hkpConvexTransformShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16d84a0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16d84a0
-int32_t hkpConvexTransformShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16d7a70(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16d7a70
-int32_t hkpConvexTransformShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16d80d0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x16d80d0
-int32_t hkpConvexTransformShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16d90d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x16d90d0
-int32_t hkpConvexTransformShape::vslot_12_getCentre(void *a0) const { return g4_rec_16d8c30(g4_u32(this), g4_u32(a0)); } // [12] 0x16d8c30
-int32_t hkpConvexTransformShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16d79d0(g4_u32(this)); } // [13] 0x16d79d0
-int32_t hkpConvexTransformShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16d92a0(g4_u32(this), g4_u32(a0)); } // [14] 0x16d92a0
-int32_t hkpConvexTransformShape::vslot_16_getContainer() const { return g4_kfn_16d79f0(g4_u32(this)); } // [16] 0x16d79f0
-int32_t hkpConvexTransformShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_16d7a00(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [18] 0x16d7a00
-int32_t hkpConvexTransformShape::vslot_19_getFirstVertex(void *a0) const { return g4_rec_16d8e80(g4_u32(this), g4_u32(a0)); } // [19] 0x16d8e80
+int32_t hkpConvexTransformShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d7cc0(this, a0, g4_f2u(a1), a2); } // [6] 0x16d7cc0
+G4HkBoolSret hkpConvexTransformShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16d84a0(&ret, this, a0, a1); return ret; } // [7] 0x16d84a0
+int32_t hkpConvexTransformShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16d7a70(this, a0, a1, a2); } // [8] 0x16d7a70
+int32_t hkpConvexTransformShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16d80d0(this, a0, a1); } // [10] 0x16d80d0
+int32_t hkpConvexTransformShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16d90d0(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x16d90d0
+int32_t hkpConvexTransformShape::vslot_12_getCentre(void *a0) const { return g4_rec_16d8c30(this, a0); } // [12] 0x16d8c30
+int32_t hkpConvexTransformShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16d79d0(this); } // [13] 0x16d79d0
+int32_t hkpConvexTransformShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16d92a0(this, a0); } // [14] 0x16d92a0
+int32_t hkpConvexTransformShape::vslot_16_getContainer() const { return g4_kfn_16d79f0(this); } // [16] 0x16d79f0
+int32_t hkpConvexTransformShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_16d7a00(this, a0, static_cast<uint32_t>(a1)); } // [18] 0x16d7a00
+int32_t hkpConvexTransformShape::vslot_19_getFirstVertex(void *a0) const { return g4_rec_16d8e80(this, a0); } // [19] 0x16d8e80
 
 // --- hkpConvexTranslateShape (_ZTV23hkpConvexTranslateShape @ 0x209a940) ---
 hkpConvexTranslateShape::~hkpConvexTranslateShape() = default; // inlined/chained base -> zero double-free
-int32_t hkpConvexTranslateShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c7760(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16c7760
-G4HkBoolSret hkpConvexTranslateShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c8020(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16c8020
-int32_t hkpConvexTranslateShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16c7e30(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16c7e30
-int32_t hkpConvexTranslateShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16c7970(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x16c7970
-int32_t hkpConvexTranslateShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16c79d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x16c79d0
-int32_t hkpConvexTranslateShape::vslot_12_getCentre(void *a0) const { return g4_rec_16c7a50(g4_u32(this), g4_u32(a0)); } // [12] 0x16c7a50
-int32_t hkpConvexTranslateShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16c7740(g4_u32(this)); } // [13] 0x16c7740
-int32_t hkpConvexTranslateShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c7b10(g4_u32(this), g4_u32(a0)); } // [14] 0x16c7b10
-int32_t hkpConvexTranslateShape::vslot_16_getContainer() const { return g4_kfn_16c7e20(g4_u32(this)); } // [16] 0x16c7e20
-double hkpConvexTranslateShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16c7890(g4_u32(this), g4_u32(a0)); } // [17] 0x16c7890
-int32_t hkpConvexTranslateShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_16c7900(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [18] 0x16c7900
-int32_t hkpConvexTranslateShape::vslot_19_getFirstVertex(void *a0) const { return g4_rec_16c7ab0(g4_u32(this), g4_u32(a0)); } // [19] 0x16c7ab0
+int32_t hkpConvexTranslateShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c7760(this, a0, g4_f2u(a1), a2); } // [6] 0x16c7760
+G4HkBoolSret hkpConvexTranslateShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c8020(&ret, this, a0, a1); return ret; } // [7] 0x16c8020
+int32_t hkpConvexTranslateShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16c7e30(this, a0, a1, a2); } // [8] 0x16c7e30
+int32_t hkpConvexTranslateShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16c7970(this, a0, a1); } // [10] 0x16c7970
+int32_t hkpConvexTranslateShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16c79d0(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x16c79d0
+int32_t hkpConvexTranslateShape::vslot_12_getCentre(void *a0) const { return g4_rec_16c7a50(this, a0); } // [12] 0x16c7a50
+int32_t hkpConvexTranslateShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16c7740(this); } // [13] 0x16c7740
+int32_t hkpConvexTranslateShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c7b10(this, a0); } // [14] 0x16c7b10
+int32_t hkpConvexTranslateShape::vslot_16_getContainer() const { return g4_kfn_16c7e20(this); } // [16] 0x16c7e20
+double hkpConvexTranslateShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16c7890(this, a0); } // [17] 0x16c7890
+int32_t hkpConvexTranslateShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_16c7900(this, a0, static_cast<uint32_t>(a1)); } // [18] 0x16c7900
+int32_t hkpConvexTranslateShape::vslot_19_getFirstVertex(void *a0) const { return g4_rec_16c7ab0(this, a0); } // [19] 0x16c7ab0
 
 // --- hkpCylinderShape (_ZTV16hkpCylinderShape @ 0x2099420) ---
 hkpCylinderShape::~hkpCylinderShape() = default;
-int32_t hkpCylinderShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16945c0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16945c0
-G4HkBoolSret hkpCylinderShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1695bb0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x1695bb0
-int32_t hkpCylinderShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_1694da0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x1694da0
-int32_t hkpCylinderShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_1694390(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x1694390
-int32_t hkpCylinderShape::vslot_12_getCentre(void *a0) const { return g4_rec_1693c90(g4_u32(this), g4_u32(a0)); } // [12] 0x1693c90
+int32_t hkpCylinderShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16945c0(this, a0, g4_f2u(a1), a2); } // [6] 0x16945c0
+G4HkBoolSret hkpCylinderShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1695bb0(&ret, this, a0, a1); return ret; } // [7] 0x1695bb0
+int32_t hkpCylinderShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_1694da0(this, a0, a1); } // [10] 0x1694da0
+int32_t hkpCylinderShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_1694390(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x1694390
+int32_t hkpCylinderShape::vslot_12_getCentre(void *a0) const { return g4_rec_1693c90(this, a0); } // [12] 0x1693c90
 int32_t hkpCylinderShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_1693c80(); } // [13] 0x1693c80
-int32_t hkpCylinderShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_1693d30(g4_u32(this), g4_u32(a0)); } // [14] 0x1693d30
+int32_t hkpCylinderShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_1693d30(this, a0); } // [14] 0x1693d30
 int32_t hkpCylinderShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_1693c70(); } // [18] 0x1693c70
-int32_t hkpCylinderShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_1693d10(g4_u32(this), g4_u32(a0)); } // [19] 0x1693d10
+int32_t hkpCylinderShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_1693d10(this, a0); } // [19] 0x1693d10
 int32_t hkpCylinderShape::vslot_20_getSize() const { return g4_kfn_1693c60(); } // [20] 0x1693c60
 
 // --- hkpDefaultBvCompressedMeshShapeCinfo (_ZTV36hkpDefaultBvCompressedMeshShapeCinfo @ 0x20a1300) ---
-hkpDefaultBvCompressedMeshShapeCinfo::~hkpDefaultBvCompressedMeshShapeCinfo() { g4_rec_1818d30(g4_u32(this)); }
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_02_getNumVertices() const { return g4_kfn_1818b00(g4_u32(this)); } // [2] 0x1818b00
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_03_getNumTriangles() const { return g4_kfn_1818b20(g4_u32(this)); } // [3] 0x1818b20
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_04_getVertex(int32_t a0, void *a1) const { return g4_rec_1818b40(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [4] 0x1818b40
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_05_getIndices(int32_t a0, void *a1) const { return g4_kfn_1818b70(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [5] 0x1818b70
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_07_getTriangleUserData(int32_t a0) const { return g4_kfn_1818ba0(g4_u32(this), g4_u32(a0)); } // [7] 0x1818ba0
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_09_getNumConvexShapes() const { return g4_kfn_1818bc0(g4_u32(this)); } // [9] 0x1818bc0
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_10_getConvexShape(int32_t a0, const void *a1, void *a2) const { return g4_rec_1818bd0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [10] 0x1818bd0
-int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_12_getConvexShapeUserData(int32_t a0) const { return g4_kfn_1818c40(g4_u32(this), g4_u32(a0)); } // [12] 0x1818c40
+hkpDefaultBvCompressedMeshShapeCinfo::~hkpDefaultBvCompressedMeshShapeCinfo() { g4_rec_1818d30(this); }
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_02_getNumVertices() const { return g4_kfn_1818b00(this); } // [2] 0x1818b00
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_03_getNumTriangles() const { return g4_kfn_1818b20(this); } // [3] 0x1818b20
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_04_getVertex(int32_t a0, void *a1) const { return g4_rec_1818b40(this, static_cast<uint32_t>(a0), a1); } // [4] 0x1818b40
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_05_getIndices(int32_t a0, void *a1) const { return g4_kfn_1818b70(this, static_cast<uint32_t>(a0), a1); } // [5] 0x1818b70
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_07_getTriangleUserData(int32_t a0) const { return g4_kfn_1818ba0(this, static_cast<uint32_t>(a0)); } // [7] 0x1818ba0
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_09_getNumConvexShapes() const { return g4_kfn_1818bc0(this); } // [9] 0x1818bc0
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_10_getConvexShape(int32_t a0, const void *a1, void *a2) const { return g4_rec_1818bd0(this, static_cast<uint32_t>(a0), a1, a2); } // [10] 0x1818bd0
+int32_t hkpDefaultBvCompressedMeshShapeCinfo::vslot_12_getConvexShapeUserData(int32_t a0) const { return g4_kfn_1818c40(this, static_cast<uint32_t>(a0)); } // [12] 0x1818c40
 
 // --- hkpMeshShape (_ZTV12hkpMeshShape @ 0x20b1da0) ---
-hkpMeshShape::~hkpMeshShape() { g4_rec_1aebea0(g4_u32(this)); }
-int32_t hkpMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1aec080(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x1aec080
-int32_t hkpMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_1aeba30(g4_u32(this), g4_u32(a0)); } // [20] 0x1aeba30
-int32_t hkpMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_1aeb750(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [21] 0x1aeb750
-int32_t hkpMeshShape::vslot_22_addSubpart(const void *a0) { return g4_rec_1aebcc0(g4_u32(this), g4_u32(a0)); } // [22] 0x1aebcc0
-int32_t hkpMeshShape::vslot_sc_getFirstKey() const { return g4_rec_1aebdf0(g4_u32(this)); } // [23] 0x1aebdf0
-int32_t hkpMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1aebbb0(g4_u32(this), g4_u32(a0)); } // [24] 0x1aebbb0
-int32_t hkpMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1aeb790(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [25] 0x1aeb790
-int32_t hkpMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_1aeb9c0(g4_u32(this), g4_u32(a0)); } // [26] 0x1aeb9c0
+hkpMeshShape::~hkpMeshShape() { g4_rec_1aebea0(this); }
+int32_t hkpMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1aec080(this, a0, g4_f2u(a1), a2); } // [6] 0x1aec080
+int32_t hkpMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_1aeba30(this, static_cast<uint32_t>(a0)); } // [20] 0x1aeba30
+int32_t hkpMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_1aeb750(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1)); } // [21] 0x1aeb750
+int32_t hkpMeshShape::vslot_22_addSubpart(const void *a0) { return g4_rec_1aebcc0(this, a0); } // [22] 0x1aebcc0
+int32_t hkpMeshShape::vslot_sc_getFirstKey() const { return g4_rec_1aebdf0(this); } // [23] 0x1aebdf0
+int32_t hkpMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1aebbb0(this, static_cast<uint32_t>(a0)); } // [24] 0x1aebbb0
+int32_t hkpMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1aeb790(this, static_cast<uint32_t>(a0), a1); } // [25] 0x1aeb790
+int32_t hkpMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_1aeb9c0(this, static_cast<uint32_t>(a0)); } // [26] 0x1aeb9c0
 
 // --- hkpExtendedMeshShape (_ZTV20hkpExtendedMeshShape @ 0x209b580) ---
-hkpExtendedMeshShape::~hkpExtendedMeshShape() { g4_rec_16e7e30(g4_u32(this)); }
-int32_t hkpExtendedMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16e4b90(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16e4b90
-int32_t hkpExtendedMeshShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_16e4db0(g4_u32(this), g4_u32(a0)); } // [18] 0x16e4db0
-int32_t hkpExtendedMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_16e52c0(g4_u32(this), g4_u32(a0)); } // [20] 0x16e52c0
-int32_t hkpExtendedMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_16e5120(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [21] 0x16e5120
-int32_t hkpExtendedMeshShape::vslot_22_addTrianglesSubpart(const void *a0) { return g4_rec_16e80f0(g4_u32(this), g4_u32(a0)); } // [22] 0x16e80f0
-int32_t hkpExtendedMeshShape::vslot_23_addShapesSubpart(const void *a0) { return g4_rec_16e8500(g4_u32(this), g4_u32(a0)); } // [23] 0x16e8500
-int32_t hkpExtendedMeshShape::vslot_sc_getNumChildShapes() const { return g4_rec_16e4e70(g4_u32(this)); } // [24] 0x16e4e70
-int32_t hkpExtendedMeshShape::vslot_sc_getFirstKey() const { return g4_rec_16e4ec0(g4_u32(this)); } // [25] 0x16e4ec0
-int32_t hkpExtendedMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_16e4f80(g4_u32(this), g4_u32(a0)); } // [26] 0x16e4f80
-int32_t hkpExtendedMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_16e5470(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [27] 0x16e5470
-int32_t hkpExtendedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_16e61f0(g4_u32(this), g4_u32(a0)); } // [28] 0x16e61f0
+hkpExtendedMeshShape::~hkpExtendedMeshShape() { g4_rec_16e7e30(this); }
+int32_t hkpExtendedMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16e4b90(this, a0, g4_f2u(a1), a2); } // [6] 0x16e4b90
+int32_t hkpExtendedMeshShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_16e4db0(this, a0); } // [18] 0x16e4db0
+int32_t hkpExtendedMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_16e52c0(this, static_cast<uint32_t>(a0)); } // [20] 0x16e52c0
+int32_t hkpExtendedMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_16e5120(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1)); } // [21] 0x16e5120
+int32_t hkpExtendedMeshShape::vslot_22_addTrianglesSubpart(const void *a0) { return g4_rec_16e80f0(this, a0); } // [22] 0x16e80f0
+int32_t hkpExtendedMeshShape::vslot_23_addShapesSubpart(const void *a0) { return g4_rec_16e8500(this, a0); } // [23] 0x16e8500
+int32_t hkpExtendedMeshShape::vslot_sc_getNumChildShapes() const { return g4_rec_16e4e70(this); } // [24] 0x16e4e70
+int32_t hkpExtendedMeshShape::vslot_sc_getFirstKey() const { return g4_rec_16e4ec0(this); } // [25] 0x16e4ec0
+int32_t hkpExtendedMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_16e4f80(this, static_cast<uint32_t>(a0)); } // [26] 0x16e4f80
+int32_t hkpExtendedMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_16e5470(this, static_cast<uint32_t>(a0), a1); } // [27] 0x16e5470
+int32_t hkpExtendedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_16e61f0(this, static_cast<uint32_t>(a0)); } // [28] 0x16e61f0
 
 // --- hkpExtendedMeshShapeBreakableMaterial (_ZTV37hkpExtendedMeshShapeBreakableMaterial @ 0x20a0640) ---
 hkpExtendedMeshShapeBreakableMaterial::~hkpExtendedMeshShapeBreakableMaterial() = default; // inlined/chained base -> zero double-free
 int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_17753f0(); } // [3] 0x17753f0
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_05_createInverseMapping(const void *a0) { return g4_rec_17755d0(g4_u32(this), g4_u32(a0)); } // [5] 0x17755d0
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_1775b60(g4_u32(this)); } // [6] 0x1775b60
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_1775410(g4_u32(this)); } // [7] 0x1775410
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_rec_1775420(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [8] 0x1775420
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const { return g4_rec_1775470(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [9] 0x1775470
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_10_convertShapeKeyToSubShapeId(uint32_t a0) const { return g4_kfn_17754e0(g4_u32(this), g4_u32(a0)); } // [10] 0x17754e0
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_11_convertShapeKeysToSubShapeIds(void *a0) const { return g4_rec_1775500(g4_u32(this), g4_u32(a0)); } // [11] 0x1775500
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_14_getShapeKeysForSubShapes(const void *a0, const void *a1, int32_t a2, void *a3) const { return g4_rec_1775550(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3)); } // [14] 0x1775550
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_15_getSubShapeMaterialIndices(const void *a0, const void *a1, void *a2) const { return g4_rec_17756f0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [15] 0x17756f0
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_05_createInverseMapping(const void *a0) { return g4_rec_17755d0(this, a0); } // [5] 0x17755d0
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_1775b60(this); } // [6] 0x1775b60
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_1775410(this); } // [7] 0x1775410
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_rec_1775420(this, a0, static_cast<uint32_t>(a1)); } // [8] 0x1775420
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const { return g4_rec_1775470(this, a0, static_cast<uint32_t>(a1)); } // [9] 0x1775470
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_10_convertShapeKeyToSubShapeId(uint32_t a0) const { return g4_kfn_17754e0(this, static_cast<uint32_t>(a0)); } // [10] 0x17754e0
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_11_convertShapeKeysToSubShapeIds(void *a0) const { return g4_rec_1775500(this, a0); } // [11] 0x1775500
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_14_getShapeKeysForSubShapes(const void *a0, const void *a1, int32_t a2, void *a3) const { return g4_rec_1775550(this, a0, a1, static_cast<uint32_t>(a2), a3); } // [14] 0x1775550
+int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_15_getSubShapeMaterialIndices(const void *a0, const void *a1, void *a2) const { return g4_rec_17756f0(this, a0, a1, a2); } // [15] 0x17756f0
 
 // --- hkpHeightFieldShape (_ZTV19hkpHeightFieldShape @ 0x20b1b20) ---
 hkpHeightFieldShape::~hkpHeightFieldShape() = default;
 
 // --- hkpListShape (_ZTV12hkpListShape @ 0x2099f80) ---
-hkpListShape::~hkpListShape() { g4_rec_16a40f0(g4_u32(this)); }
-int32_t hkpListShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16a4610(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16a4610
-G4HkBoolSret hkpListShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16a3b70(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16a3b70
-int32_t hkpListShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16a3ed0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16a3ed0
-int32_t hkpListShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_16a3a40(g4_u32(this), g4_u32(a0)); } // [18] 0x16a3a40
-int32_t hkpListShape::vslot_sc_getChildShape(uint32_t a0, void *) const { return g4_kfn_16a39e0(g4_u32(this), g4_u32(a0)); } // [22] 0x16a39e0
-int32_t hkpListShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_kfn_16a3a10(g4_u32(this), g4_u32(a0)); } // [23] 0x16a3a10
-int32_t hkpListShape::vslot_sc_getNumChildShapes() const { return g4_kfn_16a39c0(g4_u32(this)); } // [24] 0x16a39c0
-int32_t hkpListShape::vslot_sc_getFirstKey() const { return g4_rec_16a4080(g4_u32(this)); } // [25] 0x16a4080
-int32_t hkpListShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_16a3af0(g4_u32(this), g4_u32(a0)); } // [26] 0x16a3af0
+hkpListShape::~hkpListShape() { g4_rec_16a40f0(this); }
+int32_t hkpListShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16a4610(this, a0, g4_f2u(a1), a2); } // [6] 0x16a4610
+G4HkBoolSret hkpListShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16a3b70(&ret, this, a0, a1); return ret; } // [7] 0x16a3b70
+int32_t hkpListShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16a3ed0(this, a0, a1, a2); } // [8] 0x16a3ed0
+int32_t hkpListShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_16a3a40(this, a0); } // [18] 0x16a3a40
+int32_t hkpListShape::vslot_sc_getChildShape(uint32_t a0, void *) const { return g4_kfn_16a39e0(this, static_cast<uint32_t>(a0)); } // [22] 0x16a39e0
+int32_t hkpListShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_kfn_16a3a10(this, static_cast<uint32_t>(a0)); } // [23] 0x16a3a10
+int32_t hkpListShape::vslot_sc_getNumChildShapes() const { return g4_kfn_16a39c0(this); } // [24] 0x16a39c0
+int32_t hkpListShape::vslot_sc_getFirstKey() const { return g4_rec_16a4080(this); } // [25] 0x16a4080
+int32_t hkpListShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_16a3af0(this, static_cast<uint32_t>(a0)); } // [26] 0x16a3af0
 
 // --- hkpListShapeBreakableMaterial (_ZTV29hkpListShapeBreakableMaterial @ 0x20a0ae0) ---
 hkpListShapeBreakableMaterial::~hkpListShapeBreakableMaterial() = default; // inlined/chained base -> zero double-free
 int32_t hkpListShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_1784120(); } // [3] 0x1784120
-int32_t hkpListShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_17846c0(g4_u32(this)); } // [6] 0x17846c0
-int32_t hkpListShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_1784140(g4_u32(this)); } // [7] 0x1784140
-int32_t hkpListShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_kfn_1784150(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [8] 0x1784150
-int32_t hkpListShapeBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const { return g4_kfn_1784170(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [9] 0x1784170
-int32_t hkpListShapeBreakableMaterial::vslot_12_disableSubShapes(void *a0, const void *a1, int32_t a2) { return g4_rec_17841d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [12] 0x17841d0
-int32_t hkpListShapeBreakableMaterial::vslot_14_getShapeKeysForSubShapes(const void *a0, const void *a1, int32_t a2, void *a3) const { return g4_kfn_17841a0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3)); } // [14] 0x17841a0
-int32_t hkpListShapeBreakableMaterial::vslot_15_getSubShapeMaterialIndices(const void *a0, const void *a1, void *a2) const { return g4_rec_1784280(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [15] 0x1784280
+int32_t hkpListShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_17846c0(this); } // [6] 0x17846c0
+int32_t hkpListShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_1784140(this); } // [7] 0x1784140
+int32_t hkpListShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_kfn_1784150(this, a0, static_cast<uint32_t>(a1)); } // [8] 0x1784150
+int32_t hkpListShapeBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const { return g4_kfn_1784170(this, a0, static_cast<uint32_t>(a1)); } // [9] 0x1784170
+int32_t hkpListShapeBreakableMaterial::vslot_12_disableSubShapes(void *a0, const void *a1, int32_t a2) { return g4_rec_17841d0(this, a0, a1, static_cast<uint32_t>(a2)); } // [12] 0x17841d0
+int32_t hkpListShapeBreakableMaterial::vslot_14_getShapeKeysForSubShapes(const void *a0, const void *a1, int32_t a2, void *a3) const { return g4_kfn_17841a0(this, a0, a1, static_cast<uint32_t>(a2), a3); } // [14] 0x17841a0
+int32_t hkpListShapeBreakableMaterial::vslot_15_getSubShapeMaterialIndices(const void *a0, const void *a1, void *a2) const { return g4_rec_1784280(this, a0, a1, a2); } // [15] 0x1784280
 
 // --- hkpMoppCode (_ZTV11hkpMoppCode @ 0x20a0be8) ---
-hkpMoppCode::~hkpMoppCode() { g4_rec_1795890(g4_u32(this)); }
+hkpMoppCode::~hkpMoppCode() { g4_rec_1795890(this); }
 
 // --- hkpMoppBvTreeShape (_ZTV18hkpMoppBvTreeShape @ 0x209b160) ---
 hkpMoppBvTreeShape::~hkpMoppBvTreeShape() { // MUST_SPLIT derived-only cleanup
     hkRefPtrRelease(&m_childShape);
 }
-int32_t hkpMoppBvTreeShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d5a00(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16d5a00
-G4HkBoolSret hkpMoppBvTreeShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16d5f90(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16d5f90
-int32_t hkpMoppBvTreeShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16d5d40(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16d5d40
-G4HkResultSret hkpMoppBvTreeShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_16d5e50(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); return ret; } // [9] 0x16d5e50
-int32_t hkpMoppBvTreeShape::vslot_16_getContainer() const { return g4_kfn_16d59e0(g4_u32(this)); } // [16] 0x16d59e0
-int32_t hkpMoppBvTreeShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_16d5a40(g4_u32(this), g4_u32(a0)); } // [18] 0x16d5a40
+int32_t hkpMoppBvTreeShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d5a00(this, a0, g4_f2u(a1), a2); } // [6] 0x16d5a00
+G4HkBoolSret hkpMoppBvTreeShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16d5f90(&ret, this, a0, a1); return ret; } // [7] 0x16d5f90
+int32_t hkpMoppBvTreeShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16d5d40(this, a0, a1, a2); } // [8] 0x16d5d40
+G4HkResultSret hkpMoppBvTreeShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_16d5e50(&ret, this, a0, a1, a2); return ret; } // [9] 0x16d5e50
+int32_t hkpMoppBvTreeShape::vslot_16_getContainer() const { return g4_kfn_16d59e0(this); } // [16] 0x16d59e0
+int32_t hkpMoppBvTreeShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_16d5a40(this, a0); } // [18] 0x16d5a40
 
 // --- hkpMoppCachedShapeMediator (_ZTV26hkpMoppCachedShapeMediator @ 0x20b2320) ---
-hkpMoppCachedShapeMediator::~hkpMoppCachedShapeMediator() { g4_rec_1b05e20(g4_u32(this)); }
-int32_t hkpMoppCachedShapeMediator::vslot_05_setSplittingPlaneDirections(const void *a0, int32_t a1) { return g4_rec_1b06180(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [5] 0x1b06180
-int32_t hkpMoppCachedShapeMediator::vslot_06_getNumPrimitives() { return g4_kfn_1b05e10(g4_u32(this)); } // [6] 0x1b05e10
-int32_t hkpMoppCachedShapeMediator::vslot_07_getPrimitives(void *a0) { return g4_rec_1b05d80(g4_u32(this), g4_u32(a0)); } // [7] 0x1b05d80
-int32_t hkpMoppCachedShapeMediator::vslot_08_projectPrimitives(const void *a0, int32_t a1, void *a2, int32_t a3, void *a4, void *a5) { return g4_rec_1b05c90(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3), g4_u32(a4), g4_u32(a5)); } // [8] 0x1b05c90
-int32_t hkpMoppCachedShapeMediator::vslot_09_findExtents(const void *a0, int32_t a1, const void *a2, int32_t a3, void *a4, void *a5) { return g4_rec_1b05d10(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3), g4_u32(a4), g4_u32(a5)); } // [9] 0x1b05d10
-int32_t hkpMoppCachedShapeMediator::vslot_10_splitPrimitive(const void *a0, const void *a1, float a2, int32_t a3, void *a4) { return g4_kfn_1b05de0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_f2u(a2), g4_u32(a3), g4_u32(a4)); } // [10] 0x1b05de0
-int32_t hkpMoppCachedShapeMediator::vslot_11_getPrimitiveProperties(const void *a0, void *a1) { return g4_kfn_1b05c70(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [11] 0x1b05c70
+hkpMoppCachedShapeMediator::~hkpMoppCachedShapeMediator() { g4_rec_1b05e20(this); }
+int32_t hkpMoppCachedShapeMediator::vslot_05_setSplittingPlaneDirections(const void *a0, int32_t a1) { return g4_rec_1b06180(this, a0, static_cast<uint32_t>(a1)); } // [5] 0x1b06180
+int32_t hkpMoppCachedShapeMediator::vslot_06_getNumPrimitives() { return g4_kfn_1b05e10(this); } // [6] 0x1b05e10
+int32_t hkpMoppCachedShapeMediator::vslot_07_getPrimitives(void *a0) { return g4_rec_1b05d80(this, a0); } // [7] 0x1b05d80
+int32_t hkpMoppCachedShapeMediator::vslot_08_projectPrimitives(const void *a0, int32_t a1, void *a2, int32_t a3, void *a4, void *a5) { return g4_rec_1b05c90(this, a0, static_cast<uint32_t>(a1), a2, static_cast<uint32_t>(a3), a4, a5); } // [8] 0x1b05c90
+int32_t hkpMoppCachedShapeMediator::vslot_09_findExtents(const void *a0, int32_t a1, const void *a2, int32_t a3, void *a4, void *a5) { return g4_rec_1b05d10(this, a0, static_cast<uint32_t>(a1), a2, static_cast<uint32_t>(a3), a4, a5); } // [9] 0x1b05d10
+int32_t hkpMoppCachedShapeMediator::vslot_10_splitPrimitive(const void *a0, const void *a1, float a2, int32_t a3, void *a4) { return g4_kfn_1b05de0(this, a0, a1, g4_f2u(a2), static_cast<uint32_t>(a3), a4); } // [10] 0x1b05de0
+int32_t hkpMoppCachedShapeMediator::vslot_11_getPrimitiveProperties(const void *a0, void *a1) { return g4_kfn_1b05c70(this, a0, a1); } // [11] 0x1b05c70
 
 // --- hkpMultiRayShape (_ZTV16hkpMultiRayShape @ 0x209b1e0) ---
-hkpMultiRayShape::~hkpMultiRayShape() { g4_rec_16d6990(g4_u32(this)); }
-int32_t hkpMultiRayShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d65c0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16d65c0
-G4HkBoolSret hkpMultiRayShape::vslot_07_castRay(const void *, void *) const { G4HkBoolSret ret; g4_kfn_16d65b0(g4_u32(&ret)); return ret; } // [7] 0x16d65b0
+hkpMultiRayShape::~hkpMultiRayShape() { g4_rec_16d6990(this); }
+int32_t hkpMultiRayShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16d65c0(this, a0, g4_f2u(a1), a2); } // [6] 0x16d65c0
+G4HkBoolSret hkpMultiRayShape::vslot_07_castRay(const void *, void *) const { G4HkBoolSret ret; g4_kfn_16d65b0(&ret); return ret; } // [7] 0x16d65b0
 int32_t hkpMultiRayShape::vslot_08_castRayWithCollector(const void *, const void *, void *) const { return g4_kfn_16d65a0(); } // [8] 0x16d65a0
 
 // --- hkpMultiSphereShape (_ZTV19hkpMultiSphereShape @ 0x209a7e0) ---
 hkpMultiSphereShape::~hkpMultiSphereShape() = default;
-int32_t hkpMultiSphereShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c27d0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16c27d0
-G4HkBoolSret hkpMultiSphereShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c25d0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16c25d0
-int32_t hkpMultiSphereShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16c2ad0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16c2ad0
-int32_t hkpMultiSphereShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16c2200(g4_u32(this)); } // [13] 0x16c2200
-int32_t hkpMultiSphereShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c2210(g4_u32(this), g4_u32(a0)); } // [14] 0x16c2210
+int32_t hkpMultiSphereShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c27d0(this, a0, g4_f2u(a1), a2); } // [6] 0x16c27d0
+G4HkBoolSret hkpMultiSphereShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c25d0(&ret, this, a0, a1); return ret; } // [7] 0x16c25d0
+int32_t hkpMultiSphereShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16c2ad0(this, a0, a1, a2); } // [8] 0x16c2ad0
+int32_t hkpMultiSphereShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16c2200(this); } // [13] 0x16c2200
+int32_t hkpMultiSphereShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c2210(this, a0); } // [14] 0x16c2210
 
 // --- hkpSampledHeightFieldShape (_ZTV26hkpSampledHeightFieldShape @ 0x20b1c20) ---
-hkpSampledHeightFieldShape::~hkpSampledHeightFieldShape() { g4_rec_1ae6f10(g4_u32(this)); }
-int32_t hkpSampledHeightFieldShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1ae67f0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x1ae67f0
-G4HkBoolSret hkpSampledHeightFieldShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1ae6c40(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x1ae6c40
-int32_t hkpSampledHeightFieldShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_1ae6cd0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x1ae6cd0
+hkpSampledHeightFieldShape::~hkpSampledHeightFieldShape() { g4_rec_1ae6f10(this); }
+int32_t hkpSampledHeightFieldShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1ae67f0(this, a0, g4_f2u(a1), a2); } // [6] 0x1ae67f0
+G4HkBoolSret hkpSampledHeightFieldShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1ae6c40(&ret, this, a0, a1); return ret; } // [7] 0x1ae6c40
+int32_t hkpSampledHeightFieldShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_1ae6cd0(this, a0, a1, a2); } // [8] 0x1ae6cd0
 int32_t hkpSampledHeightFieldShape::vslot_19_collideSpheres(const void *, void *) const { g4_rec_1ae78b0(); return 0; } // [19] 0x1ae78b0
-int32_t hkpSampledHeightFieldShape::vslot_20_castSphere(const void *a0, const void *a1, void *a2) const { return g4_rec_1ae6d40(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [20] 0x1ae6d40
-int32_t hkpSampledHeightFieldShape::vslot_21_getCoarseMinMax(int32_t a0, int32_t a1, int32_t a2, void *a3, void *a4) const { return g4_rec_1ae6b60(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3), g4_u32(a4)); } // [21] 0x1ae6b60
+int32_t hkpSampledHeightFieldShape::vslot_20_castSphere(const void *a0, const void *a1, void *a2) const { return g4_rec_1ae6d40(this, a0, a1, a2); } // [20] 0x1ae6d40
+int32_t hkpSampledHeightFieldShape::vslot_21_getCoarseMinMax(int32_t a0, int32_t a1, int32_t a2, void *a3, void *a4) const { return g4_rec_1ae6b60(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1), static_cast<uint32_t>(a2), a3, a4); } // [21] 0x1ae6b60
 double hkpSampledHeightFieldShape::vslot_22_getHeightAtImpl(int32_t, int32_t) const { return g4_rec_1ae7930(); } // [22] 0x1ae7930
-G4HkBoolSret hkpSampledHeightFieldShape::vslot_23_getTriangleFlipImpl() const { G4HkBoolSret ret; g4_rec_1ae79b0(g4_u32(&ret)); return ret; } // [23] 0x1ae79b0
+G4HkBoolSret hkpSampledHeightFieldShape::vslot_23_getTriangleFlipImpl() const { G4HkBoolSret ret; g4_rec_1ae79b0(&ret); return ret; } // [23] 0x1ae79b0
 
 // --- hkpShapeContinueData (_ZTV20hkpShapeContinueData @ 0x20a13e8) ---
-hkpShapeContinueData::~hkpShapeContinueData() { g4_rec_181b890(g4_u32(this)); }
+hkpShapeContinueData::~hkpShapeContinueData() { g4_rec_181b890(this); }
 
 // --- hkpShapeInfo (_ZTV12hkpShapeInfo @ 0x20995e0) ---
-hkpShapeInfo::~hkpShapeInfo() { g4_rec_1697550(g4_u32(this)); }
+hkpShapeInfo::~hkpShapeInfo() { g4_rec_1697550(this); }
 
 // --- hkpSimpleMeshShape (_ZTV18hkpSimpleMeshShape @ 0x20b1e60) ---
-hkpSimpleMeshShape::~hkpSimpleMeshShape() { g4_rec_1aecc60(g4_u32(this)); }
-int32_t hkpSimpleMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1aec890(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x1aec890
-int32_t hkpSimpleMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_1aec850(g4_u32(this), g4_u32(a0)); } // [20] 0x1aec850
-int32_t hkpSimpleMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_kfn_1aec830(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [21] 0x1aec830
-int32_t hkpSimpleMeshShape::vslot_sc_getFirstKey() const { return g4_rec_1aecd60(g4_u32(this)); } // [22] 0x1aecd60
-int32_t hkpSimpleMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1aece20(g4_u32(this), g4_u32(a0)); } // [23] 0x1aece20
-int32_t hkpSimpleMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1aecb60(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [24] 0x1aecb60
+hkpSimpleMeshShape::~hkpSimpleMeshShape() { g4_rec_1aecc60(this); }
+int32_t hkpSimpleMeshShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1aec890(this, a0, g4_f2u(a1), a2); } // [6] 0x1aec890
+int32_t hkpSimpleMeshShape::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_1aec850(this, static_cast<uint32_t>(a0)); } // [20] 0x1aec850
+int32_t hkpSimpleMeshShape::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_kfn_1aec830(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1)); } // [21] 0x1aec830
+int32_t hkpSimpleMeshShape::vslot_sc_getFirstKey() const { return g4_rec_1aecd60(this); } // [22] 0x1aecd60
+int32_t hkpSimpleMeshShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1aece20(this, static_cast<uint32_t>(a0)); } // [23] 0x1aece20
+int32_t hkpSimpleMeshShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1aecb60(this, static_cast<uint32_t>(a0), a1); } // [24] 0x1aecb60
 
 // --- hkpSphereShape (_ZTV14hkpSphereShape @ 0x2099120) ---
 hkpSphereShape::~hkpSphereShape() = default;
-int32_t hkpSphereShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1690c30(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x1690c30
-G4HkBoolSret hkpSphereShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1690e00(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x1690e00
-G4HkResultSret hkpSphereShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_1691410(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); return ret; } // [9] 0x1691410
-int32_t hkpSphereShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_kfn_1690bb0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x1690bb0
-int32_t hkpSphereShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_1690bc0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x1690bc0
-int32_t hkpSphereShape::vslot_12_getCentre(void *a0) const { return g4_kfn_1690c10(g4_u32(this), g4_u32(a0)); } // [12] 0x1690c10
+int32_t hkpSphereShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1690c30(this, a0, g4_f2u(a1), a2); } // [6] 0x1690c30
+G4HkBoolSret hkpSphereShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1690e00(&ret, this, a0, a1); return ret; } // [7] 0x1690e00
+G4HkResultSret hkpSphereShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_1691410(&ret, this, a0, a1, a2); return ret; } // [9] 0x1691410
+int32_t hkpSphereShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_kfn_1690bb0(this, a0, a1); } // [10] 0x1690bb0
+int32_t hkpSphereShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_1690bc0(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x1690bc0
+int32_t hkpSphereShape::vslot_12_getCentre(void *a0) const { return g4_kfn_1690c10(this, a0); } // [12] 0x1690c10
 int32_t hkpSphereShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_1690c20(); } // [13] 0x1690c20
-int32_t hkpSphereShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_1690cc0(g4_u32(this), g4_u32(a0)); } // [14] 0x1690cc0
+int32_t hkpSphereShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_1690cc0(this, a0); } // [14] 0x1690cc0
 int32_t hkpSphereShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_1690ba0(); } // [18] 0x1690ba0
-int32_t hkpSphereShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_1690d10(g4_u32(this), g4_u32(a0)); } // [19] 0x1690d10
+int32_t hkpSphereShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_1690d10(this, a0); } // [19] 0x1690d10
 int32_t hkpSphereShape::vslot_20_getSize() const { return g4_kfn_1690b90(); } // [20] 0x1690b90
 
 // --- hkpStaticCompoundShape (_ZTV22hkpStaticCompoundShape @ 0x20a1200) ---
-hkpStaticCompoundShape::~hkpStaticCompoundShape() { g4_rec_180d3f0(g4_u32(this)); }
-int32_t hkpStaticCompoundShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_180d720(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x180d720
-G4HkBoolSret hkpStaticCompoundShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1814270(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x1814270
-int32_t hkpStaticCompoundShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_1814e50(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x1814e50
-int32_t hkpStaticCompoundShape::vslot_16_getContainer() const { return g4_kfn_180cf50(g4_u32(this)); } // [16] 0x180cf50
-double hkpStaticCompoundShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_180d2f0(g4_u32(this), g4_u32(a0)); } // [17] 0x180d2f0
-int32_t hkpStaticCompoundShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_180d0e0(g4_u32(this), g4_u32(a0)); } // [18] 0x180d0e0
-int32_t hkpStaticCompoundShape::vslot_19_queryAabb(const void *a0, void *a1) const { return g4_rec_180f930(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [19] 0x180f930
-int32_t hkpStaticCompoundShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_1812740(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [20] 0x1812740
-int32_t hkpStaticCompoundShape::vslot_21_queryAabbImpl(const void *a0, void *a1, int32_t a2) const { return g4_rec_1810aa0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [21] 0x1810aa0
-int32_t hkpStaticCompoundShape::vslot_sc_getNumChildShapes() const { return g4_rec_180d1a0(g4_u32(this)); } // [22] 0x180d1a0
-int32_t hkpStaticCompoundShape::vslot_sc_getFirstKey() const { return g4_rec_180cf60(g4_u32(this)); } // [23] 0x180cf60
-int32_t hkpStaticCompoundShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_180cff0(g4_u32(this), g4_u32(a0)); } // [24] 0x180cff0
-int32_t hkpStaticCompoundShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1816910(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [25] 0x1816910
-int32_t hkpStaticCompoundShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_180d640(g4_u32(this), g4_u32(a0)); } // [26] 0x180d640
+hkpStaticCompoundShape::~hkpStaticCompoundShape() { g4_rec_180d3f0(this); }
+int32_t hkpStaticCompoundShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_180d720(this, a0, g4_f2u(a1), a2); } // [6] 0x180d720
+G4HkBoolSret hkpStaticCompoundShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_1814270(&ret, this, a0, a1); return ret; } // [7] 0x1814270
+int32_t hkpStaticCompoundShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_1814e50(this, a0, a1, a2); } // [8] 0x1814e50
+int32_t hkpStaticCompoundShape::vslot_16_getContainer() const { return g4_kfn_180cf50(this); } // [16] 0x180cf50
+double hkpStaticCompoundShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_180d2f0(this, a0); } // [17] 0x180d2f0
+int32_t hkpStaticCompoundShape::vslot_18_calcSizeForSpu(const void *a0, int32_t) const { return g4_rec_180d0e0(this, a0); } // [18] 0x180d0e0
+int32_t hkpStaticCompoundShape::vslot_19_queryAabb(const void *a0, void *a1) const { return g4_rec_180f930(this, a0, a1); } // [19] 0x180f930
+int32_t hkpStaticCompoundShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_1812740(this, a0, a1, a2); } // [20] 0x1812740
+int32_t hkpStaticCompoundShape::vslot_21_queryAabbImpl(const void *a0, void *a1, int32_t a2) const { return g4_rec_1810aa0(this, a0, a1, static_cast<uint32_t>(a2)); } // [21] 0x1810aa0
+int32_t hkpStaticCompoundShape::vslot_sc_getNumChildShapes() const { return g4_rec_180d1a0(this); } // [22] 0x180d1a0
+int32_t hkpStaticCompoundShape::vslot_sc_getFirstKey() const { return g4_rec_180cf60(this); } // [23] 0x180cf60
+int32_t hkpStaticCompoundShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_180cff0(this, static_cast<uint32_t>(a0)); } // [24] 0x180cff0
+int32_t hkpStaticCompoundShape::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1816910(this, static_cast<uint32_t>(a0), a1); } // [25] 0x1816910
+int32_t hkpStaticCompoundShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const { return g4_rec_180d640(this, static_cast<uint32_t>(a0)); } // [26] 0x180d640
 
 // --- hkpStaticCompoundShapeBreakableMaterial (_ZTV39hkpStaticCompoundShapeBreakableMaterial @ 0x209e9a0) ---
 hkpStaticCompoundShapeBreakableMaterial::~hkpStaticCompoundShapeBreakableMaterial() = default; // inlined/chained base -> zero double-free
 int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_172cfb0(); } // [3] 0x172cfb0
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_172d600(g4_u32(this)); } // [6] 0x172d600
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_172cfd0(g4_u32(this)); } // [7] 0x172cfd0
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_kfn_172cfe0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [8] 0x172cfe0
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const { return g4_kfn_172cff0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [9] 0x172cff0
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_10_convertShapeKeyToSubShapeId(uint32_t a0) const { return g4_kfn_172d010(g4_u32(this), g4_u32(a0)); } // [10] 0x172d010
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_11_convertShapeKeysToSubShapeIds(void *a0) const { return g4_rec_172d020(g4_u32(this), g4_u32(a0)); } // [11] 0x172d020
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_12_disableSubShapes(void *a0, const void *a1, int32_t a2) { g4_rec_172d060(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); return 0; } // [12] 0x172d060
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_14_getShapeKeysForSubShapes(const void *a0, const void *a1, int32_t a2, void *a3) const { return g4_rec_172d0e0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3)); } // [14] 0x172d0e0
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_15_getSubShapeMaterialIndices(const void *a0, const void *a1, void *a2) const { return g4_rec_172d1d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [15] 0x172d1d0
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_172d600(this); } // [6] 0x172d600
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_172cfd0(this); } // [7] 0x172cfd0
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_kfn_172cfe0(this, a0, static_cast<uint32_t>(a1)); } // [8] 0x172cfe0
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const { return g4_kfn_172cff0(this, a0, static_cast<uint32_t>(a1)); } // [9] 0x172cff0
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_10_convertShapeKeyToSubShapeId(uint32_t a0) const { return g4_kfn_172d010(this, static_cast<uint32_t>(a0)); } // [10] 0x172d010
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_11_convertShapeKeysToSubShapeIds(void *a0) const { return g4_rec_172d020(this, a0); } // [11] 0x172d020
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_12_disableSubShapes(void *a0, const void *a1, int32_t a2) { g4_rec_172d060(this, a0, a1, static_cast<uint32_t>(a2)); return 0; } // [12] 0x172d060
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_14_getShapeKeysForSubShapes(const void *a0, const void *a1, int32_t a2, void *a3) const { return g4_rec_172d0e0(this, a0, a1, static_cast<uint32_t>(a2), a3); } // [14] 0x172d0e0
+int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_15_getSubShapeMaterialIndices(const void *a0, const void *a1, void *a2) const { return g4_rec_172d1d0(this, a0, a1, a2); } // [15] 0x172d1d0
 
 // --- hkpStorageExtendedMeshShape (_ZTV27hkpStorageExtendedMeshShape @ 0x209a500) ---
 hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape() { // MUST_SPLIT derived-only cleanup
@@ -813,7 +811,7 @@ hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape() { // MUST_SPLIT deri
     int32_t &numShapesSubparts = *reinterpret_cast<int32_t *>(base + 0xc8);
     uint8_t *const subpartsBase = *reinterpret_cast<uint8_t **>(base + 0xc4);
     for (int32_t i = numShapesSubparts - 1; i >= 0; --i) {
-        g4_rec_16e7d60(g4_u32(subpartsBase + i * 0x40));
+        g4_rec_16e7d60(subpartsBase + i * 0x40);
     }
     numShapesSubparts = 0;
     for (int32_t i = 0; i < m_shapestorage.m_size; ++i) {
@@ -825,14 +823,14 @@ hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape() { // MUST_SPLIT deri
     hkHeapArrayDestroy(&m_shapestorage, 4);
     hkHeapArrayDestroy(&m_meshstorage, 4);
 }
-int32_t hkpStorageExtendedMeshShape::vslot_22_addTrianglesSubpart(const void *a0) { return g4_rec_16ba4f0(g4_u32(this), g4_u32(a0)); } // [22] 0x16ba4f0
-int32_t hkpStorageExtendedMeshShape::vslot_23_addShapesSubpart(const void *a0) { return g4_rec_16b9af0(g4_u32(this), g4_u32(a0)); } // [23] 0x16b9af0
+int32_t hkpStorageExtendedMeshShape::vslot_22_addTrianglesSubpart(const void *a0) { return g4_rec_16ba4f0(this, a0); } // [22] 0x16ba4f0
+int32_t hkpStorageExtendedMeshShape::vslot_23_addShapesSubpart(const void *a0) { return g4_rec_16b9af0(this, a0); } // [23] 0x16b9af0
 
 // --- hkpStorageExtendedMeshShape::MeshSubpartStorage (_ZTVN27hkpStorageExtendedMeshShape18MeshSubpartStorageE @ 0x209a4b8) ---
-hkpStorageExtendedMeshShape::MeshSubpartStorage::~MeshSubpartStorage() { g4_rec_16b9650(g4_u32(this)); }
+hkpStorageExtendedMeshShape::MeshSubpartStorage::~MeshSubpartStorage() { g4_rec_16b9650(this); }
 
 // --- hkpStorageExtendedMeshShape::ShapeSubpartStorage (_ZTVN27hkpStorageExtendedMeshShape19ShapeSubpartStorageE @ 0x209a4d8) ---
-hkpStorageExtendedMeshShape::ShapeSubpartStorage::~ShapeSubpartStorage() { g4_rec_16b9440(g4_u32(this)); }
+hkpStorageExtendedMeshShape::ShapeSubpartStorage::~ShapeSubpartStorage() { g4_rec_16b9440(this); }
 
 // --- hkpStorageMeshShape (_ZTV19hkpStorageMeshShape @ 0x20b1cc0) ---
 hkpStorageMeshShape::~hkpStorageMeshShape() { // MUST_SPLIT derived-only cleanup
@@ -842,60 +840,60 @@ hkpStorageMeshShape::~hkpStorageMeshShape() { // MUST_SPLIT derived-only cleanup
     }
     hkHeapArrayDestroy(&m_storage, 4);
 }
-int32_t hkpStorageMeshShape::vslot_22_addSubpart(const void *a0) { return g4_rec_1ae91b0(g4_u32(this), g4_u32(a0)); } // [22] 0x1ae91b0
+int32_t hkpStorageMeshShape::vslot_22_addSubpart(const void *a0) { return g4_rec_1ae91b0(this, a0); } // [22] 0x1ae91b0
 
 // --- hkpStorageMeshShape::SubpartStorage (_ZTVN19hkpStorageMeshShape14SubpartStorageE @ 0x20b1ca0) ---
-hkpStorageMeshShape::SubpartStorage::~SubpartStorage() { g4_rec_1ae99f0(g4_u32(this)); }
+hkpStorageMeshShape::SubpartStorage::~SubpartStorage() { g4_rec_1ae99f0(this); }
 
 // --- hkpStorageSampledHeightFieldShape (_ZTV33hkpStorageSampledHeightFieldShape @ 0x20b1b80) ---
 hkpStorageSampledHeightFieldShape::~hkpStorageSampledHeightFieldShape() { // MUST_SPLIT derived-only cleanup
     hkHeapArrayDestroy(&m_storage, 4);
 }
-int32_t hkpStorageSampledHeightFieldShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_kfn_1ae5b00(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [18] 0x1ae5b00
-int32_t hkpStorageSampledHeightFieldShape::vslot_19_collideSpheres(const void *a0, void *a1) const { g4_rec_1ae5b20(g4_u32(this), g4_u32(a0), g4_u32(a1)); return 0; } // [19] 0x1ae5b20
-double hkpStorageSampledHeightFieldShape::vslot_22_getHeightAtImpl(int32_t a0, int32_t a1) const { return g4_rec_1ae5ab0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [22] 0x1ae5ab0
-G4HkBoolSret hkpStorageSampledHeightFieldShape::vslot_23_getTriangleFlipImpl() const { G4HkBoolSret ret; g4_kfn_1ae5ae0(g4_u32(&ret), g4_u32(this)); return ret; } // [23] 0x1ae5ae0
+int32_t hkpStorageSampledHeightFieldShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_kfn_1ae5b00(this, a0, static_cast<uint32_t>(a1)); } // [18] 0x1ae5b00
+int32_t hkpStorageSampledHeightFieldShape::vslot_19_collideSpheres(const void *a0, void *a1) const { g4_rec_1ae5b20(this, a0, a1); return 0; } // [19] 0x1ae5b20
+double hkpStorageSampledHeightFieldShape::vslot_22_getHeightAtImpl(int32_t a0, int32_t a1) const { return g4_rec_1ae5ab0(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1)); } // [22] 0x1ae5ab0
+G4HkBoolSret hkpStorageSampledHeightFieldShape::vslot_23_getTriangleFlipImpl() const { G4HkBoolSret ret; g4_kfn_1ae5ae0(&ret, this); return ret; } // [23] 0x1ae5ae0
 
 // --- hkpTransformShape (_ZTV17hkpTransformShape @ 0x209b4c0) ---
-hkpTransformShape::~hkpTransformShape() { g4_rec_16de8a0(g4_u32(this)); }
-int32_t hkpTransformShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16de840(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16de840
-G4HkBoolSret hkpTransformShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16dea00(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16dea00
-int32_t hkpTransformShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16decf0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [8] 0x16decf0
-int32_t hkpTransformShape::vslot_16_getContainer() const { return g4_kfn_16de7c0(g4_u32(this)); } // [16] 0x16de7c0
-double hkpTransformShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16de6d0(g4_u32(this), g4_u32(a0)); } // [17] 0x16de6d0
-int32_t hkpTransformShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_16de7d0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [18] 0x16de7d0
+hkpTransformShape::~hkpTransformShape() { g4_rec_16de8a0(this); }
+int32_t hkpTransformShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16de840(this, a0, g4_f2u(a1), a2); } // [6] 0x16de840
+G4HkBoolSret hkpTransformShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16dea00(&ret, this, a0, a1); return ret; } // [7] 0x16dea00
+int32_t hkpTransformShape::vslot_08_castRayWithCollector(const void *a0, const void *a1, void *a2) const { return g4_rec_16decf0(this, a0, a1, a2); } // [8] 0x16decf0
+int32_t hkpTransformShape::vslot_16_getContainer() const { return g4_kfn_16de7c0(this); } // [16] 0x16de7c0
+double hkpTransformShape::vslot_17_getMaximumProjection(const void *a0) const { return g4_rec_16de6d0(this, a0); } // [17] 0x16de6d0
+int32_t hkpTransformShape::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_16de7d0(this, a0, static_cast<uint32_t>(a1)); } // [18] 0x16de7d0
 
 // --- hkpTriSampledHeightFieldCollection (_ZTV34hkpTriSampledHeightFieldCollection @ 0x20b1a60) ---
-hkpTriSampledHeightFieldCollection::~hkpTriSampledHeightFieldCollection() { g4_rec_1ad4150(g4_u32(this)); }
-int32_t hkpTriSampledHeightFieldCollection::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1ad43b0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x1ad43b0
-int32_t hkpTriSampledHeightFieldCollection::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_1ad4060(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [18] 0x1ad4060
-int32_t hkpTriSampledHeightFieldCollection::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_1ad4780(g4_u32(this), g4_u32(a0)); } // [20] 0x1ad4780
-int32_t hkpTriSampledHeightFieldCollection::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_1ad48d0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [21] 0x1ad48d0
+hkpTriSampledHeightFieldCollection::~hkpTriSampledHeightFieldCollection() { g4_rec_1ad4150(this); }
+int32_t hkpTriSampledHeightFieldCollection::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_1ad43b0(this, a0, g4_f2u(a1), a2); } // [6] 0x1ad43b0
+int32_t hkpTriSampledHeightFieldCollection::vslot_18_calcSizeForSpu(const void *a0, int32_t a1) const { return g4_rec_1ad4060(this, a0, static_cast<uint32_t>(a1)); } // [18] 0x1ad4060
+int32_t hkpTriSampledHeightFieldCollection::vslot_20_initWeldingInfo(int32_t a0) { return g4_rec_1ad4780(this, static_cast<uint32_t>(a0)); } // [20] 0x1ad4780
+int32_t hkpTriSampledHeightFieldCollection::vslot_21_setWeldingInfo(uint32_t a0, int32_t a1) { return g4_rec_1ad48d0(this, static_cast<uint32_t>(a0), static_cast<uint32_t>(a1)); } // [21] 0x1ad48d0
 int32_t hkpTriSampledHeightFieldCollection::vslot_sc_getFirstKey() const { return g4_kfn_1ad4040(); } // [22] 0x1ad4040
-int32_t hkpTriSampledHeightFieldCollection::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1ad40f0(g4_u32(this), g4_u32(a0)); } // [23] 0x1ad40f0
-int32_t hkpTriSampledHeightFieldCollection::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1ad44f0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [24] 0x1ad44f0
+int32_t hkpTriSampledHeightFieldCollection::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_1ad40f0(this, static_cast<uint32_t>(a0)); } // [23] 0x1ad40f0
+int32_t hkpTriSampledHeightFieldCollection::vslot_sc_getChildShape(uint32_t a0, void *a1) const { return g4_rec_1ad44f0(this, static_cast<uint32_t>(a0), a1); } // [24] 0x1ad44f0
 int32_t hkpTriSampledHeightFieldCollection::vslot_sc_getCollisionFilterInfo(uint32_t) const { return g4_kfn_1ad40d0(); } // [25] 0x1ad40d0
 
 // --- hkpTriangleShape (_ZTV16hkpTriangleShape @ 0x209a8c0) ---
 hkpTriangleShape::~hkpTriangleShape() = default;
-int32_t hkpTriangleShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c5ab0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2)); } // [6] 0x16c5ab0
-G4HkBoolSret hkpTriangleShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c63b0(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1)); return ret; } // [7] 0x16c63b0
-G4HkResultSret hkpTriangleShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_16c5d60(g4_u32(&ret), g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); return ret; } // [9] 0x16c5d60
-int32_t hkpTriangleShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16c6240(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [10] 0x16c6240
-int32_t hkpTriangleShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16c57d0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [11] 0x16c57d0
-int32_t hkpTriangleShape::vslot_12_getCentre(void *a0) const { return g4_rec_16c58c0(g4_u32(this), g4_u32(a0)); } // [12] 0x16c58c0
-int32_t hkpTriangleShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16c57a0(g4_u32(this)); } // [13] 0x16c57a0
-int32_t hkpTriangleShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c5970(g4_u32(this), g4_u32(a0)); } // [14] 0x16c5970
-int32_t hkpTriangleShape::vslot_15_weldContactPoint(void *a0, void *a1, void *a2, const void *a3, const void *a4, const void *a5, void *a6) const { return g4_rec_16c6b30(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3), g4_u32(a4), g4_u32(a5), g4_u32(a6)); } // [15] 0x16c6b30
+int32_t hkpTriangleShape::vslot_06_getAabb(const void *a0, float a1, void *a2) const { return g4_rec_16c5ab0(this, a0, g4_f2u(a1), a2); } // [6] 0x16c5ab0
+G4HkBoolSret hkpTriangleShape::vslot_07_castRay(const void *a0, void *a1) const { G4HkBoolSret ret; g4_rec_16c63b0(&ret, this, a0, a1); return ret; } // [7] 0x16c63b0
+G4HkResultSret hkpTriangleShape::vslot_09_castRayBundle(const void *a0, void *a1, const void *a2) const { G4HkResultSret ret; g4_rec_16c5d60(&ret, this, a0, a1, a2); return ret; } // [9] 0x16c5d60
+int32_t hkpTriangleShape::vslot_10_getSupportingVertex(const void *a0, void *a1) const { return g4_rec_16c6240(this, a0, a1); } // [10] 0x16c6240
+int32_t hkpTriangleShape::vslot_11_convertVertexIdsToVertices(const void *a0, int32_t a1, void *a2) const { return g4_rec_16c57d0(this, a0, static_cast<uint32_t>(a1), a2); } // [11] 0x16c57d0
+int32_t hkpTriangleShape::vslot_12_getCentre(void *a0) const { return g4_rec_16c58c0(this, a0); } // [12] 0x16c58c0
+int32_t hkpTriangleShape::vslot_13_getNumCollisionSpheres() const { return g4_kfn_16c57a0(this); } // [13] 0x16c57a0
+int32_t hkpTriangleShape::vslot_14_getCollisionSpheres(void *a0) const { return g4_rec_16c5970(this, a0); } // [14] 0x16c5970
+int32_t hkpTriangleShape::vslot_15_weldContactPoint(void *a0, void *a1, void *a2, const void *a3, const void *a4, const void *a5, void *a6) const { return g4_rec_16c6b30(this, a0, a1, a2, a3, a4, a5, a6); } // [15] 0x16c6b30
 int32_t hkpTriangleShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_16c5790(); } // [18] 0x16c5790
-int32_t hkpTriangleShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_16c57b0(g4_u32(this), g4_u32(a0)); } // [19] 0x16c57b0
+int32_t hkpTriangleShape::vslot_19_getFirstVertex(void *a0) const { return g4_kfn_16c57b0(this, a0); } // [19] 0x16c57b0
 int32_t hkpTriangleShape::vslot_20_getSize() const { return g4_kfn_16c5780(); } // [20] 0x16c5780
 
 // --- hkpUserConvexRadiusBuilder (_ZTV26hkpUserConvexRadiusBuilder @ 0x20a43e0) ---
-hkpUserConvexRadiusBuilder::~hkpUserConvexRadiusBuilder() { g4_rec_1854630(g4_u32(this)); }
+hkpUserConvexRadiusBuilder::~hkpUserConvexRadiusBuilder() { g4_rec_1854630(this); }
 
 // --- hkpUserShapeHashUtil (_ZTV20hkpUserShapeHashUtil @ 0x20a4280) ---
-hkpUserShapeHashUtil::~hkpUserShapeHashUtil() { g4_rec_184edf0(g4_u32(this)); }
+hkpUserShapeHashUtil::~hkpUserShapeHashUtil() { g4_rec_184edf0(this); }
 
 namespace {
 template <typename Base, size_t N> struct TailProbe : public Base { uint8_t tail[N]; };

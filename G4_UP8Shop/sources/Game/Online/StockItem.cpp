@@ -155,16 +155,13 @@ CustomItem::CustomItem(int32_t itemIdx)
       m_customStrDC{nullptr},
       m_customSlotId(0)
 {
-    uint8_t allocTags[4] = {};
     const uintptr_t row = static_cast<uintptr_t>(dword_20D7E90) + 276u * static_cast<uint32_t>(itemIdx);
     g4_std::string::construct_from_cstr(
-        g4_ptr32(&m_customStrD8),
-        *reinterpret_cast<char *const *>(row + 104u),
-        g4_ptr32(&allocTags[0]));
+        reinterpret_cast<uint32_t *>(&m_customStrD8),
+        *reinterpret_cast<char *const *>(row + 104u));
     g4_std::string::construct_from_cstr(
-        g4_ptr32(&m_customStrDC),
-        *reinterpret_cast<char *const *>(row + 76u),
-        g4_ptr32(&allocTags[1]));
+        reinterpret_cast<uint32_t *>(&m_customStrDC),
+        *reinterpret_cast<char *const *>(row + 76u));
     m_customSlotId = *reinterpret_cast<const int32_t *>(row + 72u);
 }
 
@@ -202,12 +199,10 @@ ExoskeletonItem::ExoskeletonItem(int32_t itemIdx)
     : CustomItem(itemIdx),
       m_exoAssetName{nullptr}
 {
-    uint8_t allocTag = 0;
     const uintptr_t row = static_cast<uintptr_t>(dword_20D7E90) + 276u * static_cast<uint32_t>(itemIdx);
     g4_std::string::construct_from_cstr(
-        g4_ptr32(&m_exoAssetName),
-        *reinterpret_cast<char *const *>(row + 108u),
-        g4_ptr32(&allocTag));
+        reinterpret_cast<uint32_t *>(&m_exoAssetName),
+        *reinterpret_cast<char *const *>(row + 108u));
 }
 
 ExoskeletonItem::~ExoskeletonItem()

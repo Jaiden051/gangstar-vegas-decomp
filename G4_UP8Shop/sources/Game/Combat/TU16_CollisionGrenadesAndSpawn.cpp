@@ -42075,7 +42075,7 @@ int sub_936490(int a1)
 // ----------------------------------------------------------------------------
 void g4_Boat_DestroyOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   vox::EmitterHandle::Self *v1;
   vox::EmitterHandle::Self *v2;
   void **v3;
@@ -42098,7 +42098,7 @@ void g4_Boat_DestroyOwnFields(uint32_t *self)
   }
   if ( v2 != nullptr )
     opDelete(v2);
-  g4_std::string::Destroy(a1 + 4912);
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(a1 + 4912));
   *(uint32_t *)(a1 + 4796) = (uint32_t)(uintptr_t)(&off_204A200);
   if ( *(uint32_t *)(a1 + 4844) != 0 )
     opDelete(*(void **)(a1 + 4844));
@@ -42121,8 +42121,8 @@ void g4_Boat_DestroyOwnFields(uint32_t *self)
   }
   if ( v4 != nullptr )
     opDelete(v4);
-  g4_std::string::Destroy(a1 + 2724);
-  g4_std::string::Destroy(a1 + 2720);
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(a1 + 2724));
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(a1 + 2720));
   sub_86AAD0((uint32_t *)(a1 + 2644));
   sub_86AAD0((uint32_t *)(a1 + 2580));
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)(a1 + 2548));
@@ -42591,7 +42591,7 @@ int sub_939190(int a1)
 // ----------------------------------------------------------------------------
 void g4_Jetpack_DestroyOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   uint32_t *v1;
   void **v2;
   uint32_t *v3;
@@ -42616,8 +42616,8 @@ void g4_Jetpack_DestroyOwnFields(uint32_t *self)
   sub_5F7820((uint32_t *)(a1 + 8028), 0);
   sub_5F7820((uint32_t *)(a1 + 8004), 0);
   sub_5F7820((uint32_t *)(a1 + 7988), 0);
-  g4_std::string::Destroy(a1 + 7984);
-  g4_std::string::Destroy(a1 + 7980);
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(a1 + 7984));
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(a1 + 7980));
   v3 = *(uint32_t **)(a1 + 5500);
   *(uint32_t *)(a1 + 5484) = (uint32_t)(uintptr_t)(&off_204A1F0);
   v4 = *(uint32_t **)(a1 + 5504);

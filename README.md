@@ -94,7 +94,7 @@ G4_UP8Shop/
 ├── lib/                         # 21 compiled engine & middleware libraries + rapidjson headers (havok, glitch, gameswf, glf, vox, ...)
 └── androidPort/GameSpecific/    # Android JNI bridges (AndroidJniBootstrap, G4_InitStaticSubsystems, Arm32CompatShims) & decompiled Java classes
 GLLegacy_HDIDFV/                 # Companion libgenerator.so C++14 implementation
-tools/                           # archive.py (list, view, extract, create game archives), archive_gui.py (window for it), deploy_arm32.sh, recover/, status_stats.py, audit scripts
+tools/                           # archive.py (list, view, extract, create game archives), archive_gui.py (window for it), shader_viewer.py (WebGL page for shaders/src), deploy_arm32.sh, recover/, status_stats.py, audit scripts
 docs/                            # Static status page (index.html, status.js, stats.js)
 ```
 

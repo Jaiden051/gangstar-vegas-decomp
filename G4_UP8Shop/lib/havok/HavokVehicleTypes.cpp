@@ -19,88 +19,88 @@ void g4r_186f760(uint32_t *g4p_this); // hkpVehicleRayCastWheelCollide::~
 void g4r_186fc00(uint32_t *g4p_this); // hkpVehicleDefaultBrake::~
 
 // Recovered (g4r_*) virtual slot targets (all verified against x86 libGangstar4.so & Recovered/*.c)
-int32_t    g4r_185cd00(uint32_t *a1, uint32_t a2_lo, const void *a2_hi, int32_t a3, uint32_t *a4);
-int32_t    g4r_185cd80(int32_t a1, int32_t a2, int32_t a3, int32_t a4, float *a5);
+int32_t    g4r_185cd00(uint32_t *a1, uint32_t a2_lo, const void *a2_hi, const void *a3, uint32_t *a4);
+int32_t    g4r_185cd80(const void *a1, int32_t a2, const void *a3, const void *a4, float *a5);
 void       g4r_18607b0(uint32_t *self, uint32_t *a2);
 uint32_t * g4r_1860d80(uint32_t *self);
-int32_t    g4r_18636a0(int32_t a1, uint32_t *a2, float *a3, int32_t a4, uint32_t *a5);
-double     g4r_1863e30(int32_t a1, int32_t a2, int32_t a3);
-int32_t    g4r_1863e90(uint32_t *a1, uint32_t a2_lo, const void *a2_hi, int32_t a3);
-double     g4r_1863f60(uint32_t *a1, int32_t a2, int32_t a3);
-double     g4r_1864030(int32_t a1, int32_t a2, int32_t a3);
-int32_t    g4r_18640c0(int32_t a1, float a2, int32_t a3, int32_t a4);
-int32_t    g4r_1864e20(int32_t a1, int32_t a2, int32_t a3);
-uint32_t   g4r_1865270(int32_t a1, int32_t a2, int32_t a3);
-int32_t    g4r_18653c0(int32_t a1, int32_t a2, int32_t a3, int32_t a4, uint32_t *a5, int32_t a6, int32_t a7, uint32_t *a8);
-int32_t    g4r_18655e0(int32_t a1, int32_t a2, int32_t a3, int32_t a4, uint32_t *a5);
+int32_t    g4r_18636a0(const void *a1, uint32_t *a2, float *a3, const void *a4, uint32_t *a5);
+double     g4r_1863e30(const void *a1, const void *a2, const void *a3);
+int32_t    g4r_1863e90(uint32_t *a1, uint32_t a2_lo, const void *a2_hi, const void *a3);
+double     g4r_1863f60(uint32_t *a1, const void *a2, const void *a3);
+double     g4r_1864030(const void *a1, const void *a2, const void *a3);
+int32_t    g4r_18640c0(const void *a1, float a2, const void *a3, const void *a4);
+int32_t    g4r_1864e20(const void *a1, const void *a2, const void *a3);
+uint32_t   g4r_1865270(const void *a1, int32_t a2, const void *a3);
+int32_t    g4r_18653c0(const void *a1, const void *a2, int32_t a3, int32_t a4, uint32_t *a5, const void *a6, const void *a7, uint32_t *a8);
+int32_t    g4r_18655e0(const void *a1, const void *a2, int32_t a3, const void *a4, uint32_t *a5);
 int32_t    g4r_1865940(uint32_t *self, uint32_t *a2);
 int32_t    g4r_1865b00(uint32_t *self, uint32_t *a2);
-int32_t    g4r_1866230(uint32_t *a1, int32_t a2);
-double     g4r_1866470(int32_t a1, int32_t a2, int32_t a3, int32_t a4);
-double     g4r_1866500(int32_t a1, int32_t a2, int32_t a3, int32_t a4);
-double     g4r_1866560(float *a1, int32_t a2, int32_t a3, int32_t a4);
-int32_t    g4r_1866640(int32_t a1, uint32_t a2_lo, const void *a2_hi, int32_t a3, int32_t a4);
+int32_t    g4r_1866230(uint32_t *a1, const void *a2);
+double     g4r_1866470(const void *a1, int32_t a2, const void *a3, const void *a4);
+double     g4r_1866500(const void *a1, int32_t a2, const void *a3, const void *a4);
+double     g4r_1866560(float *a1, int32_t a2, const void *a3, const void *a4);
+int32_t    g4r_1866640(const void *a1, uint32_t a2_lo, const void *a2_hi, const void *a3, const void *a4);
 int32_t    g4r_18667b0(uint32_t *self);
-uint8_t *  g4r_1866950(uint8_t *a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5);
-int32_t    g4r_1866f90(int32_t a1, int32_t a2, uint32_t *a3);
-int32_t    g4r_1867060(int32_t a1, int32_t a2, int32_t a3, int32_t a4, uint32_t *a5, int32_t a6, int32_t a7, uint32_t *a8);
-int32_t    g4r_18672a0(int32_t a1, int32_t a2, int32_t a3, int32_t a4, uint32_t *a5);
-int32_t    g4r_1867f20(int32_t a1, int32_t a2, int32_t a3, const void *a4, int32_t a5);
+uint8_t *  g4r_1866950(uint8_t *a1, const void *a2, int32_t a3, const void *a4, const void *a5);
+int32_t    g4r_1866f90(const void *a1, int32_t a2, uint32_t *a3);
+int32_t    g4r_1867060(const void *a1, const void *a2, int32_t a3, int32_t a4, uint32_t *a5, const void *a6, const void *a7, uint32_t *a8);
+int32_t    g4r_18672a0(const void *a1, const void *a2, int32_t a3, const void *a4, uint32_t *a5);
+int32_t    g4r_1867f20(const void *a1, int32_t a2, const void *a3, const void *a4, const void *a5);
 double     g4r_1868260(uint32_t *self, float a2);
 double     g4r_18682b0(uint32_t *self, float a2);
-void       g4r_1868380(float *a1, int32_t a2, int32_t a3, int32_t a4);
-float *    g4r_18686d0(float *a1, int32_t a2, int32_t a3, float *a4, float *a5, float *a6);
+void       g4r_1868380(float *a1, int32_t a2, const void *a3, const void *a4);
+float *    g4r_18686d0(float *a1, int32_t a2, const void *a3, float *a4, float *a5, float *a6);
 int32_t    g4r_1868d00(uint32_t *self, float a2, uint32_t *a3);
-int32_t    g4r_1869f00(int32_t *a1, int32_t a2, int32_t a3, int32_t a4);
+int32_t    g4r_1869f00(int32_t *a1, int32_t a2, const void *a3, const void *a4);
 int32_t    g4r_1869ff0(uint32_t *self);
 int32_t    g4r_186a040(uint32_t *self, int32_t a2);
-int32_t    g4r_186a070(int32_t a1, uint8_t a2, int32_t a3);
-int32_t    g4r_186a0e0(int32_t a1, int32_t a2, uint8_t a3, int32_t a4);
+int32_t    g4r_186a070(const void *a1, uint8_t a2, const void *a3);
+int32_t    g4r_186a0e0(const void *a1, const void *a2, uint8_t a3, const void *a4);
 int32_t    g4r_186a1a0(uint32_t *self, uint32_t a2);
-int32_t    g4r_186a1e0(int32_t a1, int32_t a2, int32_t a3, int32_t a4, char *a5, int32_t a6);
-char *     g4r_186a3d0(char *a1, int32_t a2, int32_t a3, uint8_t a4, uint32_t *a5);
-int32_t    g4r_186a5d0(int32_t a1, uint32_t *a2);
+int32_t    g4r_186a1e0(const void *a1, const void *a2, const void *a3, const void *a4, char *a5, const void *a6);
+char *     g4r_186a3d0(char *a1, const void *a2, const void *a3, uint8_t a4, uint32_t *a5);
+int32_t    g4r_186a5d0(const void *a1, uint32_t *a2);
 uint32_t * g4r_186a670(uint32_t *self, uint32_t *a2);
 int32_t    g4r_186a6c0(uint32_t *self);
-int32_t    g4r_186a710(int32_t a1, uint32_t *a2, uint8_t a3, float *a4, int32_t a5);
-int32_t    g4r_186acc0(int32_t a1, int32_t a2, uint32_t *a3);
+int32_t    g4r_186a710(const void *a1, uint32_t *a2, uint8_t a3, float *a4, const void *a5);
+int32_t    g4r_186acc0(const void *a1, const void *a2, uint32_t *a3);
 int32_t    g4r_186b5c0(uint32_t *self, uint32_t *a2);
 uint32_t   g4r_186b660(uint32_t *self, uint32_t *a2);
-int32_t    g4r_186b8f0(int32_t a1, int32_t a2, int32_t a3, uint32_t *a4);
-int32_t    g4r_186ba60(int32_t a1, uint32_t *a2);
-uint32_t * g4r_186bb60(int32_t a1, uint32_t *a2, int32_t a3, int32_t a4, uint32_t *a5, int32_t a6, int32_t a7);
+int32_t    g4r_186b8f0(const void *a1, const void *a2, int32_t a3, uint32_t *a4);
+int32_t    g4r_186ba60(const void *a1, uint32_t *a2);
+uint32_t * g4r_186bb60(const void *a1, uint32_t *a2, const void *a3, const void *a4, uint32_t *a5, int32_t a6, const void *a7);
 int32_t    g4r_186bd90(uint32_t *self, uint32_t *a2);
 int32_t    g4r_186bdd0(uint32_t *self, uint32_t *a2);
 int32_t    g4r_186c3c0(uint32_t *self, uint32_t *a2);
 uint32_t * g4r_186c3f0(uint32_t *self, uint32_t *a2);
 uint32_t * g4r_186c820(uint32_t *self, uint32_t *a2);
 uint32_t * g4r_186cd30(uint32_t *self);
-uint32_t * g4r_186d540(uint32_t *a1, int32_t a2, int32_t a3, float **a4);
+int32_t g4r_186d540(uint32_t *a1, const void *a2, const void *a3, float **a4);
 float *    g4r_186d6d0(uint32_t *self, uint32_t *a2);
-int32_t    g4r_186e340(int32_t a1, uint32_t a2_lo, const void *a2_hi, int32_t a3, float *a4);
+int32_t    g4r_186e340(const void *a1, uint32_t a2_lo, const void *a2_hi, const void *a3, float *a4);
 int32_t    g4r_186ec00(uint32_t *self, uint32_t *a2, uint32_t *a3);
-int32_t    g4r_186ed60(int32_t *a1, int32_t a2, int32_t a3, int32_t a4);
-int32_t    g4r_186ee90(int32_t a1, int32_t a2, uint8_t a3, int32_t a4);
-int32_t    g4r_186ef50(int32_t a1, int32_t a2, int32_t a3, int32_t a4, uint32_t *a5, int32_t a6);
-uint32_t   g4r_186f0e0(int32_t a1, uint32_t *a2);
+int32_t    g4r_186ed60(int32_t *a1, int32_t a2, const void *a3, const void *a4);
+int32_t    g4r_186ee90(const void *a1, const void *a2, uint8_t a3, const void *a4);
+int32_t    g4r_186ef50(const void *a1, const void *a2, const void *a3, int32_t a4, uint32_t *a5, const void *a6);
+uint32_t   g4r_186f0e0(const void *a1, uint32_t *a2);
 int32_t    g4r_186f140(uint32_t *self, uint32_t *a2);
-int32_t    g4r_186f190(int32_t a1, uint32_t *a2, uint32_t *a3);
+int32_t    g4r_186f190(const void *a1, uint32_t *a2, uint32_t *a3);
 uint32_t * g4r_186f220(uint32_t *self, uint32_t *a2);
 int32_t    g4r_186f250(uint32_t *self);
 int32_t    g4r_186f280(uint32_t *self, uint32_t *a2);
-int32_t    g4r_186f320(int32_t a1, uint32_t *a2, uint8_t a3, int32_t a4, int32_t a5);
-int32_t    g4r_186f8c0(int32_t a1, int32_t a2, int32_t **a3);
-int32_t    g4r_186f980(int32_t a1, float a2, int32_t a3, int32_t a4, int32_t a5);
+int32_t    g4r_186f320(const void *a1, uint32_t *a2, uint8_t a3, const void *a4, const void *a5);
+int32_t    g4r_186f8c0(const void *a1, const void *a2, int32_t **a3);
+int32_t    g4r_186f980(const void *a1, float a2, const void *a3, const void *a4, const void *a5);
 
 // Direct RDI_KFNMAP slot targets (exact decompiled symbols in havok_physics_hkpVehicle.cpp)
-uint8_t *  g4_kfn_1864090(uint8_t *sretOut, int32_t self, int32_t vehicle, int32_t transOut)
+uint8_t *  g4_kfn_1864090(uint8_t *sretOut, const void *self, const void *vehicle, const void *transOut)
     __asm__("_ZN29hkpVehicleDefaultTransmission15calcIsReversingEPbiii");
 int32_t    g4_kfn_186f0c0(void *self, uint32_t filterInfo)
     __asm__("_ZN29hkpVehicleRayCastWheelCollide22setCollisionFilterInfoEPNS_4SelfEj");
 } // extern "C"
 
 namespace {
-inline int32_t g4_ptr32(const void *p) { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
+// g4_ptr32 removed: all file-local extern "C" decls accept pointers directly
 inline uint32_t g4_f32_to_u32(float f) { uint32_t u = 0; std::memcpy(&u, &f, sizeof(u)); return u; }
 inline int32_t g4_f32_to_i32(float f) { int32_t i = 0; std::memcpy(&i, &f, sizeof(i)); return i; }
 
@@ -140,7 +140,7 @@ int32_t hkpVehicleManager::vslot_06_removeVehicle(void *a0) {
     return g4r_1865b00(reinterpret_cast<uint32_t *>(this), static_cast<uint32_t *>(a0));
 }
 int32_t hkpVehicleManager::vslot_07_stepVehicles(const void *a0) {
-    return g4r_1866230(reinterpret_cast<uint32_t *>(this), g4_ptr32(a0));
+    return g4r_1866230(reinterpret_cast<uint32_t *>(this), a0);
 }
 
 hkpVehicleCastBatchingManager::~hkpVehicleCastBatchingManager() = default;
@@ -152,39 +152,39 @@ int32_t hkpVehicleCastBatchingManager::vslot_06_removeVehicle(void *a0) {
 }
 void * hkpVehicleCastBatchingManager::vslot_08_stepVehiclesSynchronously(
     void *a0, const void *a1, void *a2, void *a3, int32_t a4, void *a5) {
-    return g4r_186bb60(g4_ptr32(this), static_cast<uint32_t *>(a0), g4_ptr32(a1),
-                       g4_ptr32(a2), static_cast<uint32_t *>(a3), a4, g4_ptr32(a5));
+    return g4r_186bb60(this, static_cast<uint32_t *>(a0), a1,
+                       a2, static_cast<uint32_t *>(a3), a4, a5);
 }
 int32_t hkpVehicleCastBatchingManager::vslot_09_updateBeforeCollisionDetection(void *a0) {
-    return g4r_186ba60(g4_ptr32(this), static_cast<uint32_t *>(a0));
+    return g4r_186ba60(this, static_cast<uint32_t *>(a0));
 }
 
 hkpVehicleRayCastBatchingManager::~hkpVehicleRayCastBatchingManager() = default;
 int32_t hkpVehicleRayCastBatchingManager::vslot_10_getBufferSize(int32_t a0, void *a1) {
-    return static_cast<int32_t>(g4r_1865270(g4_ptr32(this), a0, g4_ptr32(a1)));
+    return static_cast<int32_t>(g4r_1865270(this, a0, a1));
 }
 int32_t hkpVehicleRayCastBatchingManager::vslot_11_buildAndAddCastJobs(
     const void *a0, int32_t a1, int32_t a2, void *a3, void *a4, void *a5, void *a6) {
-    return g4r_18653c0(g4_ptr32(this), g4_ptr32(a0), a1, a2,
-                       static_cast<uint32_t *>(a3), g4_ptr32(a4), g4_ptr32(a5), static_cast<uint32_t *>(a6));
+    return g4r_18653c0(this, a0, a1, a2,
+                       static_cast<uint32_t *>(a3), a4, a5, static_cast<uint32_t *>(a6));
 }
 int32_t hkpVehicleRayCastBatchingManager::vslot_12_stepVehiclesUsingCastResults(
     const void *a0, int32_t a1, void *a2, void *a3) {
-    return g4r_18655e0(g4_ptr32(this), g4_ptr32(a0), a1, g4_ptr32(a2), static_cast<uint32_t *>(a3));
+    return g4r_18655e0(this, a0, a1, a2, static_cast<uint32_t *>(a3));
 }
 
 hkpVehicleLinearCastBatchingManager::~hkpVehicleLinearCastBatchingManager() = default;
 int32_t hkpVehicleLinearCastBatchingManager::vslot_10_getBufferSize(int32_t a0, void *a1) {
-    return g4r_1866f90(g4_ptr32(this), a0, static_cast<uint32_t *>(a1));
+    return g4r_1866f90(this, a0, static_cast<uint32_t *>(a1));
 }
 int32_t hkpVehicleLinearCastBatchingManager::vslot_11_buildAndAddCastJobs(
     const void *a0, int32_t a1, int32_t a2, void *a3, void *a4, void *a5, void *a6) {
-    return g4r_1867060(g4_ptr32(this), g4_ptr32(a0), a1, a2,
-                       static_cast<uint32_t *>(a3), g4_ptr32(a4), g4_ptr32(a5), static_cast<uint32_t *>(a6));
+    return g4r_1867060(this, a0, a1, a2,
+                       static_cast<uint32_t *>(a3), a4, a5, static_cast<uint32_t *>(a6));
 }
 int32_t hkpVehicleLinearCastBatchingManager::vslot_12_stepVehiclesUsingCastResults(
     const void *a0, int32_t a1, void *a2, void *a3) {
-    return g4r_18672a0(g4_ptr32(this), g4_ptr32(a0), a1, g4_ptr32(a2), static_cast<uint32_t *>(a3));
+    return g4r_18672a0(this, a0, a1, a2, static_cast<uint32_t *>(a3));
 }
 
 // ============================================================================
@@ -192,7 +192,7 @@ int32_t hkpVehicleLinearCastBatchingManager::vslot_12_stepVehiclesUsingCastResul
 // ============================================================================
 hkpVehicleData::~hkpVehicleData() { g4r_1864d50(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehicleData::vslot_05_init(const void *a0, void *a1) {
-    return g4r_1864e20(g4_ptr32(this), g4_ptr32(a0), g4_ptr32(a1));
+    return g4r_1864e20(this, a0, a1);
 }
 
 hkpVehicleFrictionDescription::~hkpVehicleFrictionDescription() = default;
@@ -201,7 +201,7 @@ hkpVehicleAerodynamics::~hkpVehicleAerodynamics() = default;
 
 hkpVehicleDefaultAerodynamics::~hkpVehicleDefaultAerodynamics() = default;
 void hkpVehicleDefaultAerodynamics::vslot_05_calcAerodynamics(float a0, const void *a1, void *a2) {
-    g4r_1868380(reinterpret_cast<float *>(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+    g4r_1868380(reinterpret_cast<float *>(this), g4_f32_to_i32(a0), a1, a2);
 }
 double hkpVehicleDefaultAerodynamics::vslot_06_calcAerodynamicDrag(float a0) const {
     return g4r_1868260(reinterpret_cast<uint32_t *>(const_cast<hkpVehicleDefaultAerodynamics *>(this)), a0);
@@ -212,29 +212,29 @@ double hkpVehicleDefaultAerodynamics::vslot_07_calcAerodynamicLift(float a0) con
 
 hkpVehicleDefaultBrake::~hkpVehicleDefaultBrake() { g4r_186fc00(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehicleDefaultBrake::vslot_05_calcBreakingInfo(float a0, const void *a1, const void *a2, void *a3) {
-    return g4r_186f980(g4_ptr32(this), a0, g4_ptr32(a1), g4_ptr32(a2), g4_ptr32(a3));
+    return g4r_186f980(this, a0, a1, a2, a3);
 }
 
 hkpVehicleDriverInput::~hkpVehicleDriverInput() = default;
 
 hkpVehicleDefaultAnalogDriverInput::~hkpVehicleDefaultAnalogDriverInput() = default;
 int32_t hkpVehicleDefaultAnalogDriverInput::vslot_05_calcDriverInput(float a0, const void *a1, const void *a2, void *a3) {
-    return g4r_1866640(g4_ptr32(this), g4_f32_to_u32(a0), a1, g4_ptr32(a2), g4_ptr32(a3));
+    return g4r_1866640(this, g4_f32_to_u32(a0), a1, a2, a3);
 }
 double hkpVehicleDefaultAnalogDriverInput::vslot_06_calcAcceleratorInput(float a0, const void *a1, const void *a2, void *) const {
-    return g4r_1866470(g4_ptr32(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+    return g4r_1866470(this, g4_f32_to_i32(a0), a1, a2);
 }
 double hkpVehicleDefaultAnalogDriverInput::vslot_07_calcBrakeInput(float a0, const void *a1, const void *a2, void *) const {
-    return g4r_1866500(g4_ptr32(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+    return g4r_1866500(this, g4_f32_to_i32(a0), a1, a2);
 }
 G4HkVehicleSret1 hkpVehicleDefaultAnalogDriverInput::vslot_08_calcTryingToReverse(float a0, const void *a1, const void *a2, void *) {
     G4HkVehicleSret1 out;
-    g4r_1866950(&out.m_raw, g4_ptr32(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+    g4r_1866950(&out.m_raw, this, g4_f32_to_i32(a0), a1, a2);
     return out;
 }
 double hkpVehicleDefaultAnalogDriverInput::vslot_09_calcSteeringInput(float a0, const void *a1, const void *a2, void *) const {
     return g4r_1866560(reinterpret_cast<float *>(const_cast<hkpVehicleDefaultAnalogDriverInput *>(this)),
-                       g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+                       g4_f32_to_i32(a0), a1, a2);
 }
 
 hkpVehicleDriverInputAnalogStatus::~hkpVehicleDriverInputAnalogStatus() = default;
@@ -248,7 +248,7 @@ int32_t hkpVehicleDriverInputAnalogStatus::vslot_05_clone() const {
 hkpVehicleEngine::~hkpVehicleEngine() = default;
 hkpVehicleDefaultEngine::~hkpVehicleDefaultEngine() = default;
 float * hkpVehicleDefaultEngine::vslot_05_calcEngineInfo(float a0, const void *a1, const void *a2, const void *a3, void *a4) {
-    return g4r_18686d0(reinterpret_cast<float *>(this), g4_f32_to_i32(a0), g4_ptr32(a1),
+    return g4r_18686d0(reinterpret_cast<float *>(this), g4_f32_to_i32(a0), a1,
                        const_cast<float *>(static_cast<const float *>(a2)),
                        const_cast<float *>(static_cast<const float *>(a3)), static_cast<float *>(a4));
 }
@@ -264,8 +264,8 @@ void * hkpVehicleDefaultSimulation::vslot_05_init(void *a0) {
 }
 void * hkpVehicleDefaultSimulation::vslot_06_clone(void *) { return g4r_1860d80(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehicleDefaultSimulation::vslot_09_simulateVehicle(void *a0, const void *a1, const void *a2, void *a3) {
-    return g4r_18636a0(g4_ptr32(this), static_cast<uint32_t *>(a0),
-                       const_cast<float *>(static_cast<const float *>(a1)), g4_ptr32(a2), static_cast<uint32_t *>(a3));
+    return g4r_18636a0(this, static_cast<uint32_t *>(a0),
+                       const_cast<float *>(static_cast<const float *>(a1)), a2, static_cast<uint32_t *>(a3));
 }
 
 hkpVehiclePerWheelSimulation::~hkpVehiclePerWheelSimulation() { g4r_186cdb0(reinterpret_cast<uint32_t *>(this)); }
@@ -274,8 +274,8 @@ void * hkpVehiclePerWheelSimulation::vslot_06_clone(void *a0) { return g4r_186c8
 int32_t hkpVehiclePerWheelSimulation::vslot_07_addToWorld(void *a0) { return g4r_186c3c0(reinterpret_cast<uint32_t *>(this), static_cast<uint32_t *>(a0)); }
 void * hkpVehiclePerWheelSimulation::vslot_08_removeFromWorld() { return g4r_186cd30(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehiclePerWheelSimulation::vslot_09_simulateVehicle(void *a0, const void *a1, const void *a2, void *) {
-    return g4_ptr32(g4r_186d540(reinterpret_cast<uint32_t *>(this), g4_ptr32(a0), g4_ptr32(a1),
-                                const_cast<float **>(static_cast<float *const *>(a2))));
+    return g4r_186d540(reinterpret_cast<uint32_t *>(this), a0, a1,
+                                const_cast<float **>(static_cast<float *const *>(a2)));
 }
 float * hkpVehiclePerWheelSimulation::vslot_10_postSimulationCallback(void *a0) {
     return g4r_186d6d0(reinterpret_cast<uint32_t *>(this), static_cast<uint32_t *>(a0));
@@ -284,15 +284,15 @@ float * hkpVehiclePerWheelSimulation::vslot_10_postSimulationCallback(void *a0) 
 hkpVehicleSteering::~hkpVehicleSteering() = default;
 hkpVehicleDefaultSteering::~hkpVehicleDefaultSteering() { g4r_185cfb0(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehicleDefaultSteering::vslot_05_calcSteering(float a0, const void *a1, const void *a2, void *a3) {
-    return g4r_185cd00(reinterpret_cast<uint32_t *>(this), g4_f32_to_u32(a0), a1, g4_ptr32(a2), static_cast<uint32_t *>(a3));
+    return g4r_185cd00(reinterpret_cast<uint32_t *>(this), g4_f32_to_u32(a0), a1, a2, static_cast<uint32_t *>(a3));
 }
 int32_t hkpVehicleDefaultSteering::vslot_06_calcMainSteeringAngle(float a0, const void *a1, const void *a2, void *a3) {
-    return g4r_185cd80(g4_ptr32(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2), static_cast<float *>(a3));
+    return g4r_185cd80(this, g4_f32_to_i32(a0), a1, a2, static_cast<float *>(a3));
 }
 
 hkpVehicleSteeringAckerman::~hkpVehicleSteeringAckerman() { g4r_186ded0(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehicleSteeringAckerman::vslot_05_calcSteering(float a0, const void *a1, const void *a2, void *a3) {
-    return g4r_186e340(g4_ptr32(this), g4_f32_to_u32(a0), a1, g4_ptr32(a2), static_cast<float *>(a3));
+    return g4r_186e340(this, g4_f32_to_u32(a0), a1, a2, static_cast<float *>(a3));
 }
 
 // MUST_SPLIT derived-only (x86 0x18680f0..0x1868154): frees m_wheelSpringParams (elemSize=12);
@@ -301,30 +301,30 @@ hkpVehicleDefaultSuspension::~hkpVehicleDefaultSuspension() {
     hkHeapArrayDestroy(&m_wheelSpringParams, 12);
 }
 int32_t hkpVehicleDefaultSuspension::vslot_05_calcSuspension(float a0, const void *a1, const void *a2, float *a3) {
-    return g4r_1867f20(g4_ptr32(this), g4_f32_to_i32(a0), g4_ptr32(a1), a2, g4_ptr32(a3));
+    return g4r_1867f20(this, g4_f32_to_i32(a0), a1, a2, a3);
 }
 
 hkpVehicleTransmission::~hkpVehicleTransmission() = default;
 hkpVehicleDefaultTransmission::~hkpVehicleDefaultTransmission() { g4r_18641c0(reinterpret_cast<uint32_t *>(this)); }
 int32_t hkpVehicleDefaultTransmission::vslot_05_calcTransmission(float a0, const void *a1, void *a2) {
-    return g4r_1863e90(reinterpret_cast<uint32_t *>(this), g4_f32_to_u32(a0), a1, g4_ptr32(a2));
+    return g4r_1863e90(reinterpret_cast<uint32_t *>(this), g4_f32_to_u32(a0), a1, a2);
 }
 double hkpVehicleDefaultTransmission::vslot_06_calcMainTransmittedTorque(const void *a0, void *a1) const {
-    return g4r_1864030(g4_ptr32(this), g4_ptr32(a0), g4_ptr32(a1));
+    return g4r_1864030(this, a0, a1);
 }
 double hkpVehicleDefaultTransmission::vslot_07_calcTransmissionRPM(const void *a0, void *a1) const {
-    return g4r_1863f60(reinterpret_cast<uint32_t *>(const_cast<hkpVehicleDefaultTransmission *>(this)), g4_ptr32(a0), g4_ptr32(a1));
+    return g4r_1863f60(reinterpret_cast<uint32_t *>(const_cast<hkpVehicleDefaultTransmission *>(this)), a0, a1);
 }
 G4HkVehicleSret1 hkpVehicleDefaultTransmission::vslot_08_calcIsReversing(const void *a0, void *a1) const {
     G4HkVehicleSret1 out;
-    g4_kfn_1864090(&out.m_raw, g4_ptr32(this), g4_ptr32(a0), g4_ptr32(a1));
+    g4_kfn_1864090(&out.m_raw, this, a0, a1);
     return out;
 }
 int32_t hkpVehicleDefaultTransmission::vslot_09_updateCurrentGear(float a0, const void *a1, void *a2) {
-    return g4r_18640c0(g4_ptr32(this), a0, g4_ptr32(a1), g4_ptr32(a2));
+    return g4r_18640c0(this, a0, a1, a2);
 }
 double hkpVehicleDefaultTransmission::vslot_10_getCurrentRatio(const void *a0, void *a1) const {
-    return g4r_1863e30(g4_ptr32(this), g4_ptr32(a0), g4_ptr32(a1));
+    return g4r_1863e30(this, a0, a1);
 }
 
 hkpVehicleVelocityDamper::~hkpVehicleVelocityDamper() = default;
@@ -341,16 +341,16 @@ int32_t hkpVehicleRayCastWheelCollide::vslot_05_init(const void *a0) {
     return g4r_186f280(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)));
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_06_collideWheels(float a0, const void *a1, void *a2) {
-    return g4r_186ed60(reinterpret_cast<int32_t *>(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+    return g4r_186ed60(reinterpret_cast<int32_t *>(this), g4_f32_to_i32(a0), a1, a2);
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_07_getPhantoms(void *a0) {
-    return static_cast<int32_t>(g4r_186f0e0(g4_ptr32(this), static_cast<uint32_t *>(a0)));
+    return static_cast<int32_t>(g4r_186f0e0(this, static_cast<uint32_t *>(a0)));
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_08_updateBeforeCollisionDetection(const void *a0) {
     return g4r_186f140(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)));
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_09_clone(const void *a0, const void *a1) const {
-    return g4r_186f8c0(g4_ptr32(this), g4_ptr32(a0), const_cast<int32_t **>(static_cast<int32_t *const *>(a1)));
+    return g4r_186f8c0(this, a0, const_cast<int32_t **>(static_cast<int32_t *const *>(a1)));
 }
 void * hkpVehicleRayCastWheelCollide::vslot_10_addToWorld(void *a0) {
     return g4r_186f220(reinterpret_cast<uint32_t *>(this), static_cast<uint32_t *>(a0));
@@ -362,20 +362,20 @@ int32_t hkpVehicleRayCastWheelCollide::vslot_12_setCollisionFilterInfo(uint32_t 
     return g4_kfn_186f0c0(this, a0);
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_14_buildRayCastCommands(const void *a0, const void *a1, int32_t a2, void *a3, void *a4) const {
-    return g4r_186ef50(g4_ptr32(this), g4_ptr32(a0), g4_ptr32(a1), a2, static_cast<uint32_t *>(a3), g4_ptr32(a4));
+    return g4r_186ef50(this, a0, a1, a2, static_cast<uint32_t *>(a3), a4);
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_15_calcWheelsAABB(const void *a0, void *a1) const {
     return g4r_186ec00(reinterpret_cast<uint32_t *>(const_cast<hkpVehicleRayCastWheelCollide *>(this)),
                        const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)), static_cast<uint32_t *>(a1));
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_16_castSingleWheel(const void *a0, void *a1) const {
-    return g4r_186f190(g4_ptr32(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)), static_cast<uint32_t *>(a1));
+    return g4r_186f190(this, const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)), static_cast<uint32_t *>(a1));
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_17_getCollisionOutputFromCastResult(const void *a0, uint8_t a1, const void *a2, void *a3) const {
-    return g4r_186f320(g4_ptr32(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)), a1, g4_ptr32(a2), g4_ptr32(a3));
+    return g4r_186f320(this, const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)), a1, a2, a3);
 }
 int32_t hkpVehicleRayCastWheelCollide::vslot_18_getCollisionOutputWithoutHit(const void *a0, uint8_t a1, void *a2) const {
-    return g4r_186ee90(g4_ptr32(this), g4_ptr32(a0), a1, g4_ptr32(a2));
+    return g4r_186ee90(this, a0, a1, a2);
 }
 
 hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide() { g4r_186aa90(reinterpret_cast<uint32_t *>(this)); }
@@ -383,16 +383,16 @@ int32_t hkpVehicleLinearCastWheelCollide::vslot_05_init(const void *a0) {
     return static_cast<int32_t>(g4r_186b660(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0))));
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_06_collideWheels(float a0, const void *a1, void *a2) {
-    return g4r_1869f00(reinterpret_cast<int32_t *>(this), g4_f32_to_i32(a0), g4_ptr32(a1), g4_ptr32(a2));
+    return g4r_1869f00(reinterpret_cast<int32_t *>(this), g4_f32_to_i32(a0), a1, a2);
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_07_getPhantoms(void *a0) {
-    return g4r_186a5d0(g4_ptr32(this), static_cast<uint32_t *>(a0));
+    return g4r_186a5d0(this, static_cast<uint32_t *>(a0));
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_08_updateBeforeCollisionDetection(const void *a0) {
     return g4r_186b5c0(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)));
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_09_clone(const void *a0, const void *a1) const {
-    return g4r_186acc0(g4_ptr32(this), g4_ptr32(a0), const_cast<uint32_t *>(static_cast<const uint32_t *>(a1)));
+    return g4r_186acc0(this, a0, const_cast<uint32_t *>(static_cast<const uint32_t *>(a1)));
 }
 void * hkpVehicleLinearCastWheelCollide::vslot_10_addToWorld(void *a0) {
     return g4r_186a670(reinterpret_cast<uint32_t *>(this), static_cast<uint32_t *>(a0));
@@ -404,7 +404,7 @@ int32_t hkpVehicleLinearCastWheelCollide::vslot_12_setCollisionFilterInfo(uint32
     return g4r_186a1a0(reinterpret_cast<uint32_t *>(this), a0);
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_13_wheelCollideCallback(const void *a0, uint8_t a1, void *a2) {
-    return g4r_186b8f0(g4_ptr32(this), g4_ptr32(a0), static_cast<int32_t>(a1), static_cast<uint32_t *>(a2));
+    return g4r_186b8f0(this, a0, static_cast<int32_t>(a1), static_cast<uint32_t *>(a2));
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_14_getTotalNumCommands() const {
     return g4r_1869ff0(reinterpret_cast<uint32_t *>(const_cast<hkpVehicleLinearCastWheelCollide *>(this)));
@@ -413,22 +413,22 @@ int32_t hkpVehicleLinearCastWheelCollide::vslot_15_getNumCommands(uint8_t a0) co
     return g4r_186a040(reinterpret_cast<uint32_t *>(const_cast<hkpVehicleLinearCastWheelCollide *>(this)), static_cast<int32_t>(a0));
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_16_buildLinearCastCommands(const void *a0, const void *a1, void *a2, void *a3, void *a4) const {
-    return g4r_186a1e0(g4_ptr32(this), g4_ptr32(a0), g4_ptr32(a1), g4_ptr32(a2), static_cast<char *>(a3), g4_ptr32(a4));
+    return g4r_186a1e0(this, a0, a1, a2, static_cast<char *>(a3), a4);
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_17_determineNearestHit(uint8_t a0, const void *a1) const {
-    return g4r_186a070(g4_ptr32(this), a0, g4_ptr32(a1));
+    return g4r_186a070(this, a0, a1);
 }
 G4HkVehicleSret1 hkpVehicleLinearCastWheelCollide::vslot_18_castSingleWheel(const void *a0, uint8_t a1, void *a2) const {
     G4HkVehicleSret1 out;
-    g4r_186a3d0(reinterpret_cast<char *>(&out.m_raw), g4_ptr32(this), g4_ptr32(a0), a1, static_cast<uint32_t *>(a2));
+    g4r_186a3d0(reinterpret_cast<char *>(&out.m_raw), this, a0, a1, static_cast<uint32_t *>(a2));
     return out;
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_19_getCollisionOutputFromCastResult(const void *a0, uint8_t a1, const void *a2, void *a3) const {
-    return g4r_186a710(g4_ptr32(this), const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)),
-                       a1, const_cast<float *>(static_cast<const float *>(a2)), g4_ptr32(a3));
+    return g4r_186a710(this, const_cast<uint32_t *>(static_cast<const uint32_t *>(a0)),
+                       a1, const_cast<float *>(static_cast<const float *>(a2)), a3);
 }
 int32_t hkpVehicleLinearCastWheelCollide::vslot_20_getCollisionOutputWithoutHit(const void *a0, uint8_t a1, void *a2) const {
-    return g4r_186a0e0(g4_ptr32(this), g4_ptr32(a0), a1, g4_ptr32(a2));
+    return g4r_186a0e0(this, a0, a1, a2);
 }
 
 // ============================================================================

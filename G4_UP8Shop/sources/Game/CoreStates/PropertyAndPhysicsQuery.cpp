@@ -36,11 +36,9 @@ Property::Property()
 Property::Property(uint32_t offset, const char *label)
     : m_offset(offset), m_name{nullptr}
 {
-    char allocTag = 0;
     g4_std::string::construct_from_cstr(
-        g4_ptr32(&m_name),
-        const_cast<char *>(label),
-        g4_ptr32(&allocTag));
+        reinterpret_cast<uint32_t *>(&m_name),
+        const_cast<char *>(label));
 }
 
 // D1: 0x5e6c70, D0: 0x5e9990

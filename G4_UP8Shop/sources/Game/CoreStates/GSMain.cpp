@@ -316,8 +316,8 @@ void GSMain::draw2d(const StateMachine * /*sm*/)
 // Binary VA: 0xc0fff0
 void GSMain::GetAvailablePopups(void *listHead)
 {
-    uint32_t appSub = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 864u); // G4_PTR32
-    if (*reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(appSub) + 32u) == 0) // G4_PTR32
+    uint8_t *appSub = *reinterpret_cast<uint8_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 864u); // G4_PTR32
+    if (appSub[32] == 0)
         appendPopupNode(listHead, 1);
 
     uint8_t *flow = getMainMenuFlowSingleton();

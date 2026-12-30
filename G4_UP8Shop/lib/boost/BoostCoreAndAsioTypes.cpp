@@ -20,7 +20,7 @@ class SSLSocket;
 // External Recovered/*.c (G4R_ACTIVE) & exact RDI_KFN symbols (__asm__-verified)
 // ============================================================================
 extern "C" {
-int32_t   g4r_18f5e60(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+int32_t   g4r_18f5e60(const void *g4p_a1, const void *g4p_a2, int32_t g4p_a3);
 char     *g4r_1951420();
 uint32_t *g4r_a92c00(uint32_t *g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3,
                      int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6, int32_t g4p_a7, char **g4p_a8);
@@ -51,37 +51,37 @@ int         g4_kfn_1900b90(uint32_t *a1) __asm__("_Z11sub_1900B90Pj");
 void        g4_kfn_1902180(volatile int32_t **a1) __asm__("_Z11sub_1902180PPVi");
 void        g4_kfn_1903d80(void *a1) __asm__("_Z11sub_1903D80PSt9exception");
 void        g4_kfn_1903f50(void *a1) __asm__("_Z11sub_1903F50PSt9exception");
-int         g4_kfn_1903d60(int a1) __asm__("_Z11sub_1903D60i");
-int         g4_kfn_1903d70(int a1) __asm__("_Z11sub_1903D70i");
+int         g4_kfn_1903d60(const void *a1) __asm__("_Z11sub_1903D60i");
+int         g4_kfn_1903d70(const void *a1) __asm__("_Z11sub_1903D70i");
 const char *g4_kfn_1950670() __asm__("_ZN6g4_std9bad_alloc4whatEv");
 void        g4_kfn_1938b70(uint32_t *a1) __asm__("_ZN6g4_std6string7DestroyEPj");
 
 // GNU basic_streambuf<char> virtuals
 void        g4_kfn_19365c0() __asm__("_Z11sub_19365C0v");
-int         g4_kfn_19365d0(int a1) __asm__("_Z11sub_19365D0i");
+int         g4_kfn_19365d0(const void *a1) __asm__("_Z11sub_19365D0i");
 uint32_t   *g4_kfn_19365e0(uint32_t *sret) __asm__("_Z11sub_19365E0Pj");
 uint32_t   *g4_kfn_1936600(uint32_t *sret) __asm__("_Z11sub_1936600Pj");
 int         g4_kfn_1936620() __asm__("_Z11sub_1936620v");
 int         g4_kfn_1936630() __asm__("_Z11sub_1936630v");
-int         g4_kfn_1936980(int self, char *dest, int n) __asm__("_Z11sub_1936980iPci");
+int         g4_kfn_1936980(const void *self, char *dest, int n) __asm__("_Z11sub_1936980iPci");
 int         g4_kfn_1936650(uint32_t *self) __asm__("_Z11sub_1936650Pj");
 int         g4_kfn_1936680() __asm__("_Z11sub_1936680v");
 int         g4_kfn_19368f0(uint32_t *self, const uint8_t *src, int n) __asm__("_Z11sub_19368F0PjPhi");
 
 // error_category & categories
-uint32_t   *g4_kfn_541960(uint32_t *sret, int self, int ev) __asm__("_Z10sub_541960Pjii");
-bool        g4_kfn_541980(int self, int code, const uint32_t *cond) __asm__("_Z10sub_541980iiPj");
-bool        g4_kfn_5419f0(int self, const uint32_t *code, int cond) __asm__("_Z10sub_5419F0iPji");
+uint32_t   *g4_kfn_541960(uint32_t *sret, const void *self, int ev) __asm__("_Z10sub_541960Pjii");
+bool        g4_kfn_541980(const void *self, int code, const uint32_t *cond) __asm__("_Z10sub_541980iiPj");
+bool        g4_kfn_5419f0(const void *self, const uint32_t *code, int cond) __asm__("_Z10sub_5419F0iPji");
 const char *g4_kfn_541a60() __asm__("_Z10sub_541A60v");
 const char *g4_kfn_541aa0() __asm__("_Z10sub_541AA0v");
 const char *g4_kfn_541ae0() __asm__("_Z10sub_541AE0v");
-int         g4_kfn_542360(int sret, int self, int ev) __asm__("_Z10sub_542360iii");
-int         g4_kfn_5422c0(int sret, int self, int ev) __asm__("_Z10sub_5422C0iii");
-int         g4_kfn_5421d0(int sret, int self, int ev) __asm__("_Z10sub_5421D0iii");
+int         g4_kfn_542360(const void *sret, const void *self, int ev) __asm__("_Z10sub_542360iii");
+int         g4_kfn_5422c0(const void *sret, const void *self, int ev) __asm__("_Z10sub_5422C0iii");
+int         g4_kfn_5421d0(const void *sret, const void *self, int ev) __asm__("_Z10sub_5421D0iii");
 const char *g4_kfn_18f5c50() __asm__("_Z11sub_18F5C50v");
 const char *g4_kfn_18f5c70() __asm__("_Z11sub_18F5C70v");
-int         g4_kfn_18f5d60(int sret, int self, int ev) __asm__("_Z11sub_18F5D60iii");
-uint32_t   *g4_kfn_18f5f00(uint32_t *sret, int self, int ev) __asm__("_Z11sub_18F5F00Pjii");
+int         g4_kfn_18f5d60(const void *sret, const void *self, int ev) __asm__("_Z11sub_18F5D60iii");
+uint32_t   *g4_kfn_18f5f00(uint32_t *sret, const void *self, int ev) __asm__("_Z11sub_18F5F00Pjii");
 
 // clone_impl::clone & clone_impl::rethrow
 void       *g4_kfn_18fcea0(uint32_t *self) __asm__("_Z11sub_18FCEA0Pj");
@@ -94,30 +94,30 @@ void       *g4_kfn_18fcae0(uint32_t *self) __asm__("_Z11sub_18FCAE0Pj");
 void        g4_kfn_18fa230(uint32_t *self) __asm__("_Z11sub_18FA230Pj");
 void       *g4_kfn_18fc9e0(uint32_t *self) __asm__("_Z11sub_18FC9E0Pj");
 void        g4_kfn_18fa340(uint32_t *self) __asm__("_Z11sub_18FA340Pj");
-void       *g4_kfn_1b10cf0(int self) __asm__("_Z11sub_1B10CF0i");
-void        g4_kfn_1b104d0(int self) __asm__("_Z11sub_1B104D0i");
+void       *g4_kfn_1b10cf0(const void *self) __asm__("_Z11sub_1B10CF0i");
+void        g4_kfn_1b104d0(const void *self) __asm__("_Z11sub_1B104D0i");
 
 // thread_data_base / thread_data / externally_launched_thread
-int         g4_kfn_1236840(int self, int cv, int mtx) __asm__("_Z11sub_1236840iii");
+int         g4_kfn_1236840(const void *self, const void *cv, const void *mtx) __asm__("_Z11sub_1236840iii");
 int         g4_kfn_1235760(void *self) __asm__("_ZN5boost6detail24sp_counted_ChatLibEngine3runEPv");
 void        g4_kfn_18f8370() __asm__("_Z11sub_18F8370v");
 void        g4_kfn_18f8380() __asm__("_Z11sub_18F8380v");
 
 // date_facet / time_facet / basic_altstringbuf
 int         g4_kfn_a88030(uint32_t *self) __asm__("_Z10sub_A88030Pj");
-int         g4_kfn_a87ed0(int self) __asm__("_Z10sub_A87ED0i");
-int         g4_kfn_a87e80(int self) __asm__("_Z10sub_A87E80i");
-int         g4_kfn_a87f70(int self) __asm__("_Z10sub_A87F70i");
-int         g4_kfn_a87f20(int self) __asm__("_Z10sub_A87F20i");
-uint32_t   *g4_kfn_a86590(uint32_t *sret, int self, uint32_t *sbuf, bool failed,
+int         g4_kfn_a87ed0(const void *self) __asm__("_Z10sub_A87ED0i");
+int         g4_kfn_a87e80(const void *self) __asm__("_Z10sub_A87E80i");
+int         g4_kfn_a87f70(const void *self) __asm__("_Z10sub_A87F70i");
+int         g4_kfn_a87f20(const void *self) __asm__("_Z10sub_A87F20i");
+uint32_t   *g4_kfn_a86590(uint32_t *sret, const void *self, uint32_t *sbuf, bool failed,
                           int a5, int a6, unsigned int a7) __asm__("_Z10sub_A86590PjiS_biij");
 uint32_t   *g4_kfn_af99a0(uint32_t *sret, uint32_t *self, int64_t off, int way, char mode)
             __asm__("_Z10sub_AF99A0PjS_xic");
 uint32_t   *g4_kfn_af9b30(uint32_t *sret, uint32_t *self, int64_t off, int state, char mode)
             __asm__("_Z10sub_AF9B30PjS_xic");
-int         g4_kfn_af94d0(int self) __asm__("_Z10sub_AF94D0i");
-int         g4_kfn_af5890(int self, int c) __asm__("_Z10sub_AF5890ii");
-int         g4_kfn_afa510(int self, int c) __asm__("_Z10sub_AFA510ii");
+int         g4_kfn_af94d0(const void *self) __asm__("_Z10sub_AF94D0i");
+int         g4_kfn_af5890(const void *self, int c) __asm__("_Z10sub_AF5890ii");
+int         g4_kfn_afa510(const void *self, int c) __asm__("_Z10sub_AFA510ii");
 } // extern "C"
 
 namespace {
@@ -154,12 +154,12 @@ const char *G4GnuBadException::what() const noexcept { return g4r_1951420(); }
 
 G4GnuRuntimeError::~G4GnuRuntimeError() noexcept { g4_kfn_1903d80(this); }
 const char *G4GnuRuntimeError::what() const noexcept {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4_kfn_1903d70(g4_ptr32(this))));
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4_kfn_1903d70(this)));
 }
 
 G4GnuLogicError::~G4GnuLogicError() noexcept { g4_kfn_1903f50(this); }
 const char *G4GnuLogicError::what() const noexcept {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4_kfn_1903d60(g4_ptr32(this))));
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4_kfn_1903d60(this)));
 }
 
 G4GnuBasicStreambufChar::~G4GnuBasicStreambufChar() {
@@ -168,7 +168,7 @@ G4GnuBasicStreambufChar::~G4GnuBasicStreambufChar() {
 void G4GnuBasicStreambufChar::imbue(const void *) { g4_kfn_19365c0(); }
 G4GnuBasicStreambufChar *G4GnuBasicStreambufChar::setbuf(char *, int32_t) {
     return reinterpret_cast<G4GnuBasicStreambufChar *>(
-        static_cast<uintptr_t>(g4_kfn_19365d0(g4_ptr32(this))));
+        static_cast<uintptr_t>(g4_kfn_19365d0(this)));
 }
 G4GnuStreampos G4GnuBasicStreambufChar::seekoff(int64_t, int, int) {
     G4GnuStreampos ret;
@@ -183,7 +183,7 @@ G4GnuStreampos G4GnuBasicStreambufChar::seekpos(int64_t, int, int) {
 int G4GnuBasicStreambufChar::sync() { return g4_kfn_1936620(); }
 int32_t G4GnuBasicStreambufChar::showmanyc() { return g4_kfn_1936630(); }
 int32_t G4GnuBasicStreambufChar::xsgetn(char *dest, int32_t n) {
-    return g4_kfn_1936980(g4_ptr32(this), dest, n);
+    return g4_kfn_1936980(this, dest, n);
 }
 int G4GnuBasicStreambufChar::underflow() { return -1; }
 int G4GnuBasicStreambufChar::uflow() {
@@ -210,14 +210,14 @@ namespace system {
 
 error_condition error_category::default_error_condition(int ev) const {
     error_condition ret;
-    g4_kfn_541960(reinterpret_cast<uint32_t *>(&ret), g4_ptr32(this), ev);
+    g4_kfn_541960(reinterpret_cast<uint32_t *>(&ret), this, ev);
     return ret;
 }
 bool error_category::equivalent(int code, const error_condition &cond) const {
-    return g4_kfn_541980(g4_ptr32(this), code, reinterpret_cast<const uint32_t *>(&cond));
+    return g4_kfn_541980(this, code, reinterpret_cast<const uint32_t *>(&cond));
 }
 bool error_category::equivalent(const void *code, int cond) const {
-    return g4_kfn_5419f0(g4_ptr32(this), reinterpret_cast<const uint32_t *>(code), cond);
+    return g4_kfn_5419f0(this, reinterpret_cast<const uint32_t *>(code), cond);
 }
 
 system_error::~system_error() noexcept {
@@ -237,7 +237,7 @@ public:
     const char *name() const override { return g4_kfn_18f5c50(); }
     g4_gnu::G4GnuStringSret message(int ev) const override {
         g4_gnu::G4GnuStringSret ret;
-        g4_kfn_18f5d60(g4_ptr32(&ret), g4_ptr32(this), ev);
+        g4_kfn_18f5d60(&ret, this, ev);
         return ret;
     }
 };
@@ -249,12 +249,12 @@ public:
     g4_gnu::G4GnuStringSret message(int ev) const override {
         // CRITICAL G4R_ACTIVE: 3-arg g4r_18f5e60(sret, this, ev), NOT shadowed 1-arg sub_18F5E60!
         g4_gnu::G4GnuStringSret ret;
-        g4r_18f5e60(g4_ptr32(&ret), g4_ptr32(this), ev);
+        g4r_18f5e60(&ret, this, ev);
         return ret;
     }
     error_condition default_error_condition(int ev) const override {
         error_condition ret;
-        g4_kfn_18f5f00(reinterpret_cast<uint32_t *>(&ret), g4_ptr32(this), ev);
+        g4_kfn_18f5f00(reinterpret_cast<uint32_t *>(&ret), this, ev);
         return ret;
     }
 };
@@ -280,21 +280,21 @@ g4_gnu::G4GnuStringSret ssl_category::message(int ev) const {
 const char *netdb_category::name() const { return g4_kfn_541a60(); }
 g4_gnu::G4GnuStringSret netdb_category::message(int ev) const {
     g4_gnu::G4GnuStringSret ret;
-    g4_kfn_542360(g4_ptr32(&ret), g4_ptr32(this), ev);
+    g4_kfn_542360(&ret, this, ev);
     return ret;
 }
 
 const char *addrinfo_category::name() const { return g4_kfn_541aa0(); }
 g4_gnu::G4GnuStringSret addrinfo_category::message(int ev) const {
     g4_gnu::G4GnuStringSret ret;
-    g4_kfn_5422c0(g4_ptr32(&ret), g4_ptr32(this), ev);
+    g4_kfn_5422c0(&ret, this, ev);
     return ret;
 }
 
 const char *misc_category::name() const { return g4_kfn_541ae0(); }
 g4_gnu::G4GnuStringSret misc_category::message(int ev) const {
     g4_gnu::G4GnuStringSret ret;
-    g4_kfn_5421d0(g4_ptr32(&ret), g4_ptr32(this), ev);
+    g4_kfn_5421d0(&ret, this, ev);
     return ret;
 }
 
@@ -370,11 +370,11 @@ void clone_impl<bad_exception_>::rethrow() const {
 
 template <>
 const clone_base *clone_impl<error_info_injector<system::system_error>>::clone() const {
-    return reinterpret_cast<const clone_base *>(g4_kfn_1b10cf0(g4_ptr32(this)));
+    return reinterpret_cast<const clone_base *>(g4_kfn_1b10cf0(this));
 }
 template <>
 void clone_impl<error_info_injector<system::system_error>>::rethrow() const {
-    g4_kfn_1b104d0(g4_ptr32(this));
+    g4_kfn_1b104d0(this);
 }
 
 template class error_info_injector<std::runtime_error>;
@@ -403,7 +403,7 @@ thread_data_base::~thread_data_base() {
     thread_data_base::Destroy(reinterpret_cast<thread_data_base::Self *>(this));
 }
 void thread_data_base::notify_all_at_thread_exit(void *cv, void *mtx) {
-    g4_kfn_1236840(g4_ptr32(this), g4_ptr32(cv), g4_ptr32(mtx));
+    g4_kfn_1236840(this, cv, mtx);
 }
 
 using G4ThreadBindChatLib = boost::_bi::bind_t<
@@ -625,14 +625,14 @@ G4DateFacet::~date_facet() {
     g4_kfn_a88030(reinterpret_cast<uint32_t *>(this));
 }
 template <>
-int G4DateFacet::set_iso_format() { return g4_kfn_a87ed0(g4_ptr32(this)); }
+int G4DateFacet::set_iso_format() { return g4_kfn_a87ed0(this); }
 template <>
-int G4DateFacet::set_iso_extended_format() { return g4_kfn_a87e80(g4_ptr32(this)); }
+int G4DateFacet::set_iso_extended_format() { return g4_kfn_a87e80(this); }
 template <>
 g4_gnu::G4GnuOstreambufIterator G4DateFacet::do_put_special(
     void *sbuf, bool failed, int a5, int a6, unsigned int a7) const {
     g4_gnu::G4GnuOstreambufIterator ret;
-    g4_kfn_a86590(reinterpret_cast<uint32_t *>(&ret), g4_ptr32(this),
+    g4_kfn_a86590(reinterpret_cast<uint32_t *>(&ret), this,
                   reinterpret_cast<uint32_t *>(sbuf), failed, a5, a6, a7);
     return ret;
 }
@@ -653,9 +653,9 @@ G4TimeFacet::~time_facet() {
     g4_kfn_1938b70(reinterpret_cast<uint32_t *>(&m_timeFormat));
 }
 template <>
-int G4TimeFacet::set_iso_format() { return g4_kfn_a87f70(g4_ptr32(this)); }
+int G4TimeFacet::set_iso_format() { return g4_kfn_a87f70(this); }
 template <>
-int G4TimeFacet::set_iso_extended_format() { return g4_kfn_a87f20(g4_ptr32(this)); }
+int G4TimeFacet::set_iso_extended_format() { return g4_kfn_a87f20(this); }
 template class time_facet<posix_time::ptime, char, g4_gnu::G4GnuOstreambufIterator>;
 
 } // namespace date_time
@@ -695,11 +695,11 @@ g4_gnu::G4GnuStreampos G4AltStringBufChar::seekpos(int64_t off, int state, int m
     return ret;
 }
 template <>
-int G4AltStringBufChar::underflow() { return g4_kfn_af94d0(g4_ptr32(this)); }
+int G4AltStringBufChar::underflow() { return g4_kfn_af94d0(this); }
 template <>
-int G4AltStringBufChar::pbackfail(int c) { return g4_kfn_af5890(g4_ptr32(this), c); }
+int G4AltStringBufChar::pbackfail(int c) { return g4_kfn_af5890(this, c); }
 template <>
-int G4AltStringBufChar::overflow(int c) { return g4_kfn_afa510(g4_ptr32(this), c); }
+int G4AltStringBufChar::overflow(int c) { return g4_kfn_afa510(this, c); }
 template class basic_altstringbuf<char, std::char_traits<char>, std::allocator<char>>;
 
 template <>

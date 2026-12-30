@@ -374,10 +374,9 @@ void TweakerValue<T>::SetDescription(const char *desc, bool flag) {
     zeroVector(savedPath);
     sub_7AA4E0(reinterpret_cast<int *>(&savedPath), g4_ptr32(m_owner->m_currentGroup));
     sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&m_groupPath));
-    uint8_t allocScratch = 0;
     G4CowStringSlot keyStr;
     keyStr.data = g4_empty_cow_str();
-    g4_std::string::construct_from_cstr(g4_ptr32(&keyStr), m_name.data, g4_ptr32(&allocScratch));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&keyStr), m_name.data);
     uint32_t foundNode = 0;
     int curGroup = g4_ptr32(m_owner->m_currentGroup);
     sub_77F6F0(&foundNode, curGroup + 4, reinterpret_cast<void **>(&keyStr));
@@ -515,7 +514,7 @@ Tweakable::Tweakable()
 
 Tweakable::Tweakable(const char *instanceName)
     : m_flag55(false) {
-    g4_std_compat::string_assign(g4_ptr32(&m_instanceName), instanceName, std::strlen(instanceName));
+    g4_std_compat::string_assign(&m_instanceName, instanceName, std::strlen(instanceName));
 }
 
 Tweakable::~Tweakable() {
@@ -662,21 +661,21 @@ DataManagerTweakers::~DataManagerTweakers() {
 
 void DataManagerTweakers::OnSetValue(const void *nameStr) {
     Tweakable::OnSetValue(nameStr);
-    int nameAddr = g4_ptr32(nameStr);
+    const void **nameSlot = reinterpret_cast<const void **>(const_cast<void *>(nameStr));
     glf::debugger::Tweakable::Self *self = reinterpret_cast<glf::debugger::Tweakable::Self *>(this);
-    if (g4_std::string::compare(nameAddr, "Arrays") == 0 && m_ptrsA4[3] != nullptr && m_ptrsA4[4] != nullptr) {
+    if (g4_std::string::compare(nameSlot, const_cast<char *>("Arrays")) == 0 && m_ptrsA4[3] != nullptr && m_ptrsA4[4] != nullptr) {
         sub_AFF0C0(self);
         return;
     }
-    if (g4_std::string::compare(nameAddr, "Entries") == 0 && m_ptrsA4[3] != nullptr && m_ptrsA4[4] != nullptr && m_ptrsA4[1] != nullptr) {
+    if (g4_std::string::compare(nameSlot, const_cast<char *>("Entries")) == 0 && m_ptrsA4[3] != nullptr && m_ptrsA4[4] != nullptr && m_ptrsA4[1] != nullptr) {
         sub_AFED20(self);
         return;
     }
-    if (g4_std::string::compare(nameAddr, "Cst") == 0 && m_ptrsA4[2] != nullptr) {
+    if (g4_std::string::compare(nameSlot, const_cast<char *>("Cst")) == 0 && m_ptrsA4[2] != nullptr) {
         sub_AFEB60(self);
         return;
     }
-    if (g4_std::string::compare(nameAddr, "Struct") == 0 && m_ptrsA4[5] != nullptr) {
+    if (g4_std::string::compare(nameSlot, const_cast<char *>("Struct")) == 0 && m_ptrsA4[5] != nullptr) {
         sub_AFEF20(self);
     }
 }
