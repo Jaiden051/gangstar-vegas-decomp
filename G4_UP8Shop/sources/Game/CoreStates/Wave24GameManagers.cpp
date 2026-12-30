@@ -5,7 +5,7 @@
 
 extern "C" {
 void g4r_7bd090(void *g4p_a1);
-void g4r_65b680(void *g4p_a1, char *g4p_s, int32_t g4p_a3);
+void g4r_65b680(void *g4p_a1, char *g4p_s, void *g4p_a3);
 int32_t g4r_6752c0(void *g4p_a1);
 }
 
@@ -103,7 +103,7 @@ AbilityManager::AbilityManager()
         uint32_t idx = 0;
         do
         {
-            uint8_t *def = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_4EBBF0(0x10u, 1))); // G4_PTR32
+            uint8_t *def = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
             *reinterpret_cast<uint32_t *>(def + 0) = idx;
             *reinterpret_cast<uint32_t *>(def + 8) = 1065353216u;
             *reinterpret_cast<uint32_t *>(def + 4) = 0u;
@@ -280,7 +280,7 @@ GameObjectManager::GameObjectManager()
       m_flag39(false),
       m_vec3C{ nullptr, nullptr, nullptr }
 {
-    uint32_t *raw = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBC30(0x64u, 1))); // G4_PTR32
+    uint32_t *raw = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x64u, 0, 0, 1));
     raw[0] = 4u;
     for (int i = 0; i < 4; ++i)
     {
@@ -517,7 +517,7 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     self->m_vec88 = { nullptr, nullptr, nullptr };
     InitEmptyRbTree(self->m_stateManagers);
 
-    uint32_t *matInfo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x24u))); // G4_PTR32
+    uint32_t *matInfo = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x24u, 0, 0, 0));
     void **matSlots = reinterpret_cast<void **>(matInfo);
     matSlots[0] = &off_204D000;
     matInfo[2] = 0;
@@ -530,23 +530,23 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     sub_67B940(matInfo);
     self->m_materialInfo = reinterpret_cast<PhysicsMaterialInfo *>(matInfo);
 
-    uint32_t *filtInfo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x88u))); // G4_PTR32
+    uint32_t *filtInfo = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x88u, 0, 0, 0));
     sub_65DD50(filtInfo);
     self->m_filterInfo = reinterpret_cast<PhysicsFilterInfo *>(filtInfo);
 
-    const uintptr_t streamer = static_cast<uintptr_t>(opNew(0xA0u)); // G4_PTR32
+    uint8_t *const streamer = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, 0, 0, 0));
     *reinterpret_cast<void **>(streamer + 0) = &off_204DEC8;
     *reinterpret_cast<void **>(streamer + 4) = self;
     *reinterpret_cast<uint32_t *>(streamer + 40) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 44) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 48) = 0;
-    *reinterpret_cast<uint32_t *>(streamer + 32) = static_cast<uint32_t>(streamer + 32);
-    *reinterpret_cast<uint32_t *>(streamer + 36) = static_cast<uint32_t>(streamer + 32);
+    *reinterpret_cast<void **>(streamer + 32) = streamer + 32;
+    *reinterpret_cast<void **>(streamer + 36) = streamer + 32;
     *reinterpret_cast<uint32_t *>(streamer + 52) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 56) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 60) = 0;
-    *reinterpret_cast<uint32_t *>(streamer + 108) = static_cast<uint32_t>(streamer + 100);
-    *reinterpret_cast<uint32_t *>(streamer + 112) = static_cast<uint32_t>(streamer + 100);
+    *reinterpret_cast<void **>(streamer + 108) = streamer + 100;
+    *reinterpret_cast<void **>(streamer + 112) = streamer + 100;
     *reinterpret_cast<uint32_t *>(streamer + 8) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 12) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 16) = 0;
@@ -568,8 +568,8 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     *reinterpret_cast<uint32_t *>(streamer + 136) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 140) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 152) = 0;
-    *reinterpret_cast<uint32_t *>(streamer + 144) = static_cast<uint32_t>(streamer + 136);
-    *reinterpret_cast<uint32_t *>(streamer + 148) = static_cast<uint32_t>(streamer + 136);
+    *reinterpret_cast<void **>(streamer + 144) = streamer + 136;
+    *reinterpret_cast<void **>(streamer + 148) = streamer + 136;
     *reinterpret_cast<uint8_t *>(streamer + 156) = 1;
     *reinterpret_cast<uint32_t *>(streamer + 68) = 0;
     *reinterpret_cast<uint32_t *>(streamer + 64) = 0;
@@ -777,7 +777,7 @@ void PhysicsWorld::AddStateManager(const char *name, PhysicsStateManager *mgr)
     g4r_65b680(
         this,
         const_cast<char *>(name),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(mgr))); // G4_PTR32
+        mgr);
 }
 
 // Binary VA: 0x6752c0 (non-circular delegation to g4r_6752c0)
@@ -866,14 +866,14 @@ StringManager::~StringManager()
                             {
                                 if (*(strData - 1) > 0)
                                 {
-                                    uintptr_t newRep = static_cast<uintptr_t>(opNew(0xDu)); // G4_PTR32
+                                    uint8_t *newRep = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xDu, 0, 0, 0));
                                     *reinterpret_cast<uint32_t *>(newRep + 4) = 0;
                                     *reinterpret_cast<uint32_t *>(newRep + 8) = 0;
-                                    uintptr_t oldData = *reinterpret_cast<uint32_t *>(entryPtr + 4);
-                                    if (reinterpret_cast<void *>(oldData - 12) != reinterpret_cast<void *>(g4_empty_rep_ci) &&
+                                    uint8_t *oldData = *reinterpret_cast<uint8_t **>(entryPtr + 4);
+                                    if (oldData - 12 != reinterpret_cast<uint8_t *>(g4_empty_rep_ci) &&
                                         __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(oldData - 4), -1) <= 0)
                                     {
-                                        opDelete(reinterpret_cast<void *>(oldData - 12));
+                                        opDelete(oldData - 12);
                                     }
                                     strData = reinterpret_cast<int *>(newRep + 12);
                                     *reinterpret_cast<void **>(entryPtr + 4) = strData;

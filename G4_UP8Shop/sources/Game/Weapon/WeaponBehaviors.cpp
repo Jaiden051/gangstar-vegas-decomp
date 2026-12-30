@@ -6,8 +6,8 @@
 #include <cstring>
 
 extern "C" {
-int32_t g4r_5dae10(uint32_t *g4p_a1);
-void *g4r_639620(int32_t g4p_arg0);
+uint32_t *g4r_5dae10(uint32_t *g4p_a1);
+void *g4r_639620(void *g4p_arg0);
 char *g4r_625580(void *g4p_a1);
 uint32_t g4r_621960(void *g4p_a1);
 int32_t g4r_625220(uint32_t *g4p_arg0, int32_t g4p_a2);
@@ -17,7 +17,7 @@ uint32_t g4r_5d2d90(void *g4p_a1, int32_t g4p_a2);
 int32_t g4r_5c84f0(void *g4p_a1, int32_t g4p_a2);
 char g4r_622ab0(float *g4p_a1, int32_t g4p_a2);
 int32_t g4r_645150(void *g4p_arg0, int32_t g4p_arg4, float *g4p_a3, float *g4p_argC);
-void g4r_5d10b0(int32_t g4p_a1, int32_t *g4p_a2, float *g4p_a3, float *g4p_a4);
+void g4r_5d10b0(void *g4p_a1, int32_t *g4p_a2, float *g4p_a3, float *g4p_a4);
 float *g4r_6425e0(void *g4p_arg0, int32_t g4p_a2);
 void g4r_644ed0(uint32_t *g4p_a1, int32_t g4p_a2);
 uint32_t *g4r_6448a0(void *g4p_arg0);
@@ -254,8 +254,7 @@ WeaponShootBehaviorBeam::~WeaponShootBehaviorBeam()
 
 uint32_t *WeaponShootBehaviorBeam::vslot3_fire()
 {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_5dae10(reinterpret_cast<uint32_t *>(this)))); // G4_PTR32
+    return g4r_5dae10(reinterpret_cast<uint32_t *>(this));
 }
 
 void WeaponShootBehaviorType5::VerifyLayout()
@@ -306,8 +305,7 @@ WeaponShootBehaviorType5::~WeaponShootBehaviorType5()
 
 uint32_t *WeaponShootBehaviorType5::vslot3_fire()
 {
-    return reinterpret_cast<uint32_t *>(
-        g4r_639620(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return reinterpret_cast<uint32_t *>(g4r_639620(this));
 }
 
 uint32_t *WeaponShootBehaviorType5::vslot5_stop()
@@ -806,7 +804,7 @@ WeaponAimBehaviorPreset36::~WeaponAimBehaviorPreset36() = default;
 int32_t WeaponAimBehaviorPreset36::vslot6_applyAim(int32_t a2, void *a3, void *a4, void * /*a5*/)
 {
     g4r_5d10b0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a2)), // G4_PTR32
         static_cast<float *>(a3),
         static_cast<float *>(a4));

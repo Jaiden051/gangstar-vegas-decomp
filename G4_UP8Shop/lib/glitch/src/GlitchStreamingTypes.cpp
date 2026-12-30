@@ -7,7 +7,7 @@
 
 // Recovered x86 virtual slot implementations (not declared in DecompForwardDecls.h).
 extern "C" {
-void *g4r_8b5180(int32_t g4p_a1);
+void *g4r_8b5180(void *g4p_a1);
 void g4r_cd1b90(uint32_t *g4p_this);
 void g4r_cdce30(uint32_t *g4p_this);
 int32_t g4r_cdd4d0(uint32_t *g4p_this);
@@ -17,22 +17,22 @@ void g4r_cddc80(uint32_t *g4p_arg0_2, void *g4p_a2, void *g4p_a3, const void *g4
 int32_t *g4r_cdddf0(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, char *g4p_a4, uint32_t *g4p_a5);
 int32_t *g4r_cdded0(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, char *g4p_a4, uint32_t *g4p_a5);
 int32_t *g4r_cddfb0(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, char *g4p_a4, uint32_t *g4p_a5);
-int32_t g4r_cde220(uint32_t *g4p_this, void *g4p_a2, uint32_t *g4p_a3, void *g4p_a4, uint32_t *g4p_a5);
-int32_t g4r_cde270(uint32_t *g4p_this, void *g4p_a2, uint32_t *g4p_a3, void *g4p_a4, uint32_t *g4p_a5);
+int32_t g4r_cde220(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, void *g4p_a4, uint32_t *g4p_a5);
+int32_t g4r_cde270(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, void *g4p_a4, uint32_t *g4p_a5);
 void g4r_cde2c0(const void *g4p_var28, void *g4p_a2, void *g4p_a3, int32_t **g4p_a4);
 void g4r_cde3b0(const void *g4p_var28, void *g4p_a2, void *g4p_a3, int32_t **g4p_a4);
 int32_t g4r_cde4a0(const void *g4p_a1, int32_t *g4p_a2, int32_t *g4p_a3, uint8_t g4p_a4);
 int32_t g4r_ce0870(uint32_t *g4p_this);
-void g4r_ce08a0(uint32_t *g4p_a1, const void *g4p_a2, uint32_t g4p_a3, const void *g4p_a4, int32_t *g4p_a5);
-void g4r_ce0b80(uint32_t *g4p_a1, const void *g4p_a2, uint32_t g4p_a3, const void *g4p_a4, const void *g4p_a5);
+void g4r_ce08a0(uint32_t *g4p_a1, const void *g4p_a2, const void *g4p_a3, const void *g4p_a4, int32_t *g4p_a5);
+void g4r_ce0b80(uint32_t *g4p_a1, const void *g4p_a2, const void *g4p_a3, const void *g4p_a4, const void *g4p_a5);
 uint32_t g4r_ce11b0(uint32_t *g4p_this, uint32_t *g4p_a2);
-int32_t g4r_ce2d50(int32_t g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
+int32_t g4r_ce2d50(void *g4p_a1, uint32_t g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
 int32_t g4r_ce2de0(const void *g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
 uint8_t **g4r_ce34c0(const void *g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, const void *g4p_a4);
 int32_t g4r_ce3530(const void *g4p_a1, const void *g4p_a2, const void *g4p_a3, const void *g4p_a4);
 int32_t g4r_ce47e0(uint32_t *g4p_a1, uint32_t g4p_a2, void *g4p_a3);
 int32_t g4r_ce4870(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
-uint32_t *g4r_ce4cb0(int32_t g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, int32_t g4p_a4);
+uint32_t *g4r_ce4cb0(void *g4p_a1, uint32_t g4p_a2, uint32_t *g4p_a3, const void *g4p_a4);
 int32_t g4r_ce4d50(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
 uint32_t *g4r_ce5920(uint32_t *g4p_this);
 int32_t g4r_ce5e00(uint32_t *g4p_a1, uint32_t g4p_a2, void *g4p_a3);
@@ -43,7 +43,7 @@ uint8_t **g4r_ce64b0(const void *g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, con
 int32_t *g4r_ce6520(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
 int32_t g4r_ce7590(uint32_t *g4p_this);
 void g4r_ce92f0(uint32_t *g4p_this);
-void g4r_ce9b20(const void *g4p_arg0, const void *g4p_a2, int32_t g4p_a3, const void *g4p_a4, const void *g4p_a5);
+void g4r_ce9b20(const void *g4p_arg0, const void *g4p_a2, const void *g4p_a3, const void *g4p_a4, const void *g4p_a5);
 uint32_t g4r_cea5b0(uint32_t *g4p_a1, const void *g4p_a2);
 void g4r_cea7e0(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
 void g4r_cea940(const void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
@@ -55,7 +55,7 @@ uint32_t g4r_ceedd0(uint32_t *g4p_a1, const void *g4p_a2);
 uint32_t *g4r_ceee70(uint32_t *g4p_a1, const void *g4p_a2, int32_t *g4p_a3, int32_t *g4p_a4);
 int32_t g4r_cef100(void);
 int32_t g4r_cef120(const void *g4p_a1, const void *g4p_a2);
-int32_t g4r_cef150(uint32_t *g4p_this);
+void *g4r_cef150(const void *g4p_this);
 int32_t g4r_cef620(uint32_t *g4p_a1, const void *g4p_a2, int32_t g4p_a3, const void *g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
 void g4r_cf0890(uint32_t *g4p_this);
 void g4r_cf08e0(uint32_t *g4p_this);
@@ -253,9 +253,7 @@ void CLodCache::setCamera(const void *camera)
 }
 const void *CLodCache::getCamera() const
 {
-    return reinterpret_cast<const void *>(
-        static_cast<uintptr_t>(static_cast<uint32_t>(
-            g4r_cef150(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)))))); // G4_PTR32
+    return g4r_cef150(this);
 }
 
 // ============================================================================
@@ -286,16 +284,16 @@ void CLodPreloadStreamingModule::removeObjects(const void *begin, const void *en
 }
 void CLodPreloadStreamingModule::removeObjects(uint32_t id, const void *data, const void *reg)
 {
-    g4r_ce4cb0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(id)), // G4_PTR32
+    g4r_ce4cb0(this,
+               id,
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(data)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(reg))); // G4_PTR32
+               reg);
 }
 void CLodPreloadStreamingModule::decodeObjects(uint32_t a, uint32_t b, const void *data, void *out)
 {
     g4r_cde270(reinterpret_cast<uint32_t *>(this),
-               reinterpret_cast<void *>(static_cast<uintptr_t>(a)),     // G4_PTR32
-               reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(b)), // G4_PTR32
+               a,
+               b,
                const_cast<void *>(data),
                reinterpret_cast<uint32_t *>(out));
 }
@@ -345,8 +343,8 @@ void CLodStreamingModule::update()
 void CLodStreamingModule::decodeObjects(uint32_t a, uint32_t b, const void *data, void *out)
 {
     g4r_cde220(reinterpret_cast<uint32_t *>(this),
-               reinterpret_cast<void *>(static_cast<uintptr_t>(a)),     // G4_PTR32
-               reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(b)), // G4_PTR32
+               a,
+               b,
                const_cast<void *>(data),
                reinterpret_cast<uint32_t *>(out));
 }
@@ -371,8 +369,8 @@ void CLodStreamingModule::postProcess()
 }
 void CLodStreamingModule::extractGeometricInformation(uint32_t id, const void *data, void *out)
 {
-    g4r_ce2d50(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(id)), // G4_PTR32
+    g4r_ce2d50(this,
+               id,
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(data)),
                reinterpret_cast<uint32_t *>(out));
 }
@@ -601,7 +599,7 @@ void CStaticSegmentStreamingModule::extractGeometricInformation(uint32_t id, con
 // ============================================================================
 CBaseStreamingManager::~CBaseStreamingManager()
 {
-    g4r_8b5180(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_8b5180(this);
 }
 void CBaseStreamingManager::add(const void *begin, const void *end, const void *reg)
 {
@@ -710,7 +708,7 @@ void CCommandEmitter::emit(void *receiver, const void *data, void *stringPool, v
 {
     g4r_ce9b20(this,
                receiver,
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(data)),       // G4_PTR32
+               data,
                stringPool,
                outDeps);
 }
@@ -748,7 +746,7 @@ void CLodEmitter::emit(void *receiver, const void *data, void *stringPool, void 
 {
     g4r_ce0b80(reinterpret_cast<uint32_t *>(this),
                receiver,
-               static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data)),      // G4_PTR32
+               data,
                stringPool,
                outDeps);
 }
@@ -802,7 +800,7 @@ void CModifierEmitterBase::emit(void *receiver, const void *data, void *stringPo
 {
     g4r_ce08a0(reinterpret_cast<uint32_t *>(this),
                receiver,
-               static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data)),      // G4_PTR32
+               data,
                stringPool,
                reinterpret_cast<int32_t *>(outDeps));
 }

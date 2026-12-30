@@ -8,7 +8,7 @@ extern "C" {
 // Recovered g4r_* virtual slot targets (verified against x86 libGangstar4.so & Recovered/*.c)
 int32_t  g4_rec_6871e0(uint8_t *, float, uint32_t *, int32_t) __asm__("g4r_6871e0");
 int32_t  g4_rec_687b80(uint32_t, uint32_t) __asm__("g4r_687b80");
-uint32_t g4_rec_69dbc0(uint32_t, uint32_t, uint32_t, uint32_t, int32_t, int32_t) __asm__("g4r_69dbc0");
+void *   g4_rec_69dbc0(void *, void *, void *, float *, int32_t, int32_t) __asm__("g4r_69dbc0");
 int32_t  g4_rec_6b2c00(uint32_t, uint32_t) __asm__("g4r_6b2c00");
 void     g4_rec_6b43c0(uint32_t, uint32_t, int32_t, uint32_t) __asm__("g4r_6b43c0");
 void     g4_rec_6b5320(uint32_t, uint32_t) __asm__("g4r_6b5320");
@@ -37,7 +37,7 @@ int32_t  g4_kfn_6b1480(void) __asm__("_Z10sub_6B1480v");
 int32_t  g4_kfn_69b250(uint32_t, uint32_t, uint32_t) __asm__("_Z10sub_69B250iii");
 int32_t  g4_kfn_682d70(uint32_t, uint32_t) __asm__("_Z10sub_682D70ii");
 int32_t  g4_kfn_685ee0(uint32_t) __asm__("_Z10sub_685EE0Pj");
-int32_t  g4_kfn_683000(uint32_t, uint32_t) __asm__("_Z10sub_683000ii");
+void *   g4_kfn_683000(uint32_t, uint32_t) __asm__("_Z10sub_683000ii");
 int32_t  g4_kfn_683010(uint32_t) __asm__("_Z10sub_683010i");
 int32_t  g4_kfn_683020(uint32_t, uint32_t) __asm__("_Z10sub_683020ii");
 int32_t  g4_kfn_682d90(uint32_t, float, int8_t) __asm__("_Z10sub_682D90ifc");
@@ -52,7 +52,7 @@ uint32_t g4_kfn_685b60(uint32_t, uint32_t) __asm__("_Z10sub_685B60Pji");
 int32_t  g4_kfn_683d30(uint32_t, uint32_t) __asm__("_Z10sub_683D30iPN17hkMemoryAllocator4SelfE");
 int32_t  g4_kfn_6855b0(uint32_t, uint32_t) __asm__("_Z10sub_6855B0ii");
 int32_t  g4_kfn_68b2e0(uint32_t, uint32_t, uint32_t) __asm__("_Z10sub_68B2E0Pjii");
-int32_t  g4_kfn_683d00(uint32_t, uint32_t) __asm__("_Z10sub_683D00iPN8hkpWorld4SelfE");
+void *   g4_kfn_683d00(uint32_t, uint32_t) __asm__("_Z10sub_683D00iPN8hkpWorld4SelfE");
 int32_t  g4_kfn_683cc0(uint32_t) __asm__("_Z10sub_683CC0i");
 int32_t  g4_kfn_683230(uint32_t, uint32_t) __asm__("_Z10sub_683230ii");
 float *  g4_kfn_683050(uint32_t, int32_t, float *) __asm__("_Z10sub_683050iiPf");
@@ -93,7 +93,7 @@ int32_t  g4_rec_6aefa0(void *, int32_t, int32_t, int32_t, char *, int32_t *) __a
 int32_t  g4_rec_6ad560(uint32_t, const void *, void *) __asm__("g4r_6ad560");
 int32_t  g4_rec_69d260(uint32_t, uint32_t) __asm__("g4r_69d260");
 int32_t  g4_rec_689a70(uint32_t, char *, float *) __asm__("g4r_689a70");
-int32_t  g4_rec_6a1020(void *, const void *) __asm__("g4r_6a1020");
+void *   g4_rec_6a1020(void *, const void *) __asm__("g4r_6a1020");
 int32_t  g4_rec_6b0540(uint32_t, void *, int32_t, void **) __asm__("g4r_6b0540");
 void *   g4_rec_6a32f0(void *, int32_t) __asm__("g4r_6a32f0");
 void *   g4_rec_68a2b0(void *) __asm__("g4r_68a2b0");
@@ -111,7 +111,7 @@ int32_t  g4_kfn_68e600(uint32_t, uint32_t) __asm__("_Z10sub_68E600iPN8hkString4S
 int32_t  g4_kfn_684090(uint32_t, uint32_t) __asm__("_Z10sub_684090jPi");
 int32_t  g4_kfn_68b120(uint32_t, int32_t, int32_t) __asm__("_Z10sub_68B120iii");
 void *   g4_kfn_687090(uint32_t, uint32_t) __asm__("_Z10sub_687090ii");
-int32_t  g4_kfn_6882d0(uint32_t, uint32_t) __asm__("_Z10sub_6882D0Pji");
+void *   g4_kfn_6882d0(uint32_t, uint32_t) __asm__("_Z10sub_6882D0Pji");
 int32_t  g4_kfn_684020(uint32_t) __asm__("_Z10sub_684020Pj");
 int32_t  g4_kfn_68ded0(uint32_t, int32_t, int32_t, uint8_t, int32_t) __asm__("_Z10sub_68DED0iiihi");
 uint32_t g4_kfn_69c140(uint32_t, const char *, uint32_t, uint32_t, uint8_t) __asm__("g4_sub_69C140");
@@ -301,11 +301,11 @@ int32_t PhysicsVehicleWheelCollideBase::vslot_06_collideWheels(float, const void
 int32_t PhysicsVehicleWheelCollideBase::vslot_07_getPhantoms(void *) { return 0; }
 int32_t PhysicsVehicleWheelCollideBase::vslot_08_updateBeforeCollisionDetection(const void *) { return 0; }
 int32_t PhysicsVehicleWheelCollideBase::vslot_09_clone(const void *, const void *) const { return g4_kfn_685ee0(g4_u32(this)); }
-void * PhysicsVehicleWheelCollideBase::vslot_10_addToWorld(void *a0) { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4_kfn_683000(g4_u32(this), g4_u32(a0))))); } // G4_PTR32
+void * PhysicsVehicleWheelCollideBase::vslot_10_addToWorld(void *a0) { return g4_kfn_683000(g4_u32(this), g4_u32(a0)); }
 int32_t PhysicsVehicleWheelCollideBase::vslot_11_removeFromWorld() { return g4_kfn_683010(g4_u32(this)); }
 int32_t PhysicsVehicleWheelCollideBase::vslot_12_setCollisionFilterInfo(uint32_t a0) { return g4_kfn_683020(g4_u32(this), a0); }
 void * PhysicsVehicleWheelCollideBase::vslot_14(void *a0, void *a1, float *a2, int32_t a3, int8_t a4) {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(g4_rec_69dbc0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), a3, static_cast<int32_t>(a4)))); // G4_PTR32
+    return g4_rec_69dbc0(this, a0, a1, a2, a3, static_cast<int32_t>(a4));
 }
 int32_t PhysicsVehicleWheelCollideBase::vslot_15(float a0, int8_t a1) { return g4_kfn_682d90(g4_u32(this), a0, a1); }
 void PhysicsVehicleWheelCollideBase::vslot_16() { g4_kfn_682ef0(g4_u32(this)); }
@@ -336,7 +336,7 @@ int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_06_collideWheels(float a
 int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_07_getPhantoms(void *a0) { return g4_kfn_683d30(g4_u32(this), g4_u32(a0)); }
 int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_08_updateBeforeCollisionDetection(const void *a0) { return g4_kfn_6855b0(g4_u32(this), g4_u32(a0)); }
 int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_09_clone(const void *a0, const void *a1) const { return g4_kfn_68b2e0(g4_u32(this), g4_u32(a0), g4_u32(a1)); }
-void * PhysicsVehicleLinearCastWheelCollideBase::vslot_10_addToWorld(void *a0) { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4_kfn_683d00(g4_u32(this), g4_u32(a0))))); } // G4_PTR32
+void * PhysicsVehicleLinearCastWheelCollideBase::vslot_10_addToWorld(void *a0) { return g4_kfn_683d00(g4_u32(this), g4_u32(a0)); }
 int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_11_removeFromWorld() { return g4_kfn_683cc0(g4_u32(this)); }
 int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_12_setCollisionFilterInfo(uint32_t a0) { return g4_kfn_683230(g4_u32(this), a0); }
 float * PhysicsVehicleLinearCastWheelCollideBase::vslot_20(int32_t a0, float *a1) { return g4_kfn_683050(g4_u32(this), a0, a1); }
@@ -575,10 +575,10 @@ void PhysicsHavokWorld::MarkPieceBreakable(const BreakablePieceInfo &info) {
 void PhysicsHavokWorld::UnmarkPieceBreakable(int32_t a, int32_t b) { g4_kfn_68b120(g4_u32(this), a, b); }
 void *PhysicsHavokWorld::CreateRagdoll(PhysicsRagdollCInfo &info) { return g4_kfn_687090(g4_u32(this), g4_u32(&info)); }
 PhysicsExplosion *PhysicsHavokWorld::CreateExplosion(const PhysicsExplosionCInfo &info) {
-    return reinterpret_cast<PhysicsExplosion *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4_kfn_6882d0(g4_u32(this), g4_u32(&info))))); // G4_PTR32
+    return static_cast<PhysicsExplosion *>(g4_kfn_6882d0(g4_u32(this), g4_u32(&info)));
 }
 PhysicsBody *PhysicsHavokWorld::CreateBodyImpl(const PhysicsBodyCInfo &info) {
-    return reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4_rec_6a1020(this, &info)))); // G4_PTR32
+    return static_cast<PhysicsBody *>(g4_rec_6a1020(this, &info));
 }
 void PhysicsHavokWorld::ProcessCollision() { g4_kfn_684020(g4_u32(this)); }
 int32_t PhysicsHavokWorld::vslot_38(void *a1, int8_t a2, void **a3) {

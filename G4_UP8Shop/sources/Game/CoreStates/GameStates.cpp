@@ -14,7 +14,7 @@ int32_t g4r_64c7e0(void);
 void g4r_650260(void *);
 int32_t g4r_64c890(void *);
 int32_t g4r_621a80(void *);
-void g4r_64fd00(int32_t, int32_t, int32_t);
+void g4r_64fd00(void *, int32_t, int32_t);
 int32_t g4r_63bd40(void *);
 void *g4r_6385b0(void *);
 }
@@ -436,7 +436,7 @@ void GSFailure::draw2d(const StateMachine *)
 void GSFailure::OnMenuEvent(int32_t eventId, int32_t param)
 {
     g4r_64fd00(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         eventId,
         param);
 }

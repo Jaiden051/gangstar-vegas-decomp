@@ -5,9 +5,9 @@
 #include <cstring>
 
 // Recovered bodies (sources/Recovered/recovered_havok.c & recovered_slots.c)
-extern "C" void g4r_bfbb80(void);
-extern "C" void g4r_bfbeb0(void);
-extern "C" void g4r_bfede0(void);
+extern "C" int32_t g4r_bfbb80(void *g4p_a1, int32_t g4p_a2);
+extern "C" int32_t g4r_bfbeb0(void *g4p_a1, void *g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+extern "C" int32_t g4r_bfede0(void *g4p_a1, int32_t g4p_a2);
 
 void FollowCamera::VerifyLayout()
 {
@@ -87,9 +87,7 @@ void FollowCamera::init(LevelObject *target, int dir, bool snap)
 // Binary VA: 0xbfede0
 void FollowCamera::update(float dt)
 {
-    reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_bfede0)(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(COERCE_UNSIGNED_INT(dt)));
+    g4r_bfede0(this, static_cast<int32_t>(COERCE_UNSIGNED_INT(dt)));
 }
 
 // Binary VA: 0xbfa820
@@ -129,11 +127,11 @@ bool FollowCamera::hasCollisions() const
     if (target != nullptr)
     {
         uint8_t *targetBytes = reinterpret_cast<uint8_t *>(target);
-        uint32_t namePtr = *reinterpret_cast<uint32_t *>(targetBytes + 408); // G4_PTR32
-        if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(namePtr) - 12u) != 0) // G4_PTR32
+        uint8_t *namePtr = *reinterpret_cast<uint8_t **>(targetBytes + 408);
+        if (*reinterpret_cast<uint32_t *>(namePtr - 12) != 0)
         {
-            uint32_t subObj = *reinterpret_cast<uint32_t *>(targetBytes + 404); // G4_PTR32
-            if (subObj != 0 && (G4_VCALL<int>(subObj, 32) & 2) != 0)
+            void *subObj = *reinterpret_cast<void **>(targetBytes + 404);
+            if (subObj != nullptr && (G4_VCALL<int>(subObj, 32) & 2) != 0)
                 return *reinterpret_cast<uint32_t *>(targetBytes + 2180) != 2;
         }
     }
@@ -217,19 +215,13 @@ void FollowCamera::setClimbingMode(bool climbing)
 // Binary VA: 0xbfbb80
 void FollowCamera::setGlobals(eFollowMode mode)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_bfbb80)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(mode));
+    g4r_bfbb80(this, static_cast<int32_t>(mode));
 }
 
 // Binary VA: 0xbfbeb0
 void FollowCamera::_init(LevelObject *target, eCamDirection dir, bool snap)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_bfbeb0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)), // G4_PTR32
-        static_cast<uint32_t>(dir),
-        static_cast<uint32_t>(snap ? 1 : 0));
+    g4r_bfbeb0(this, target, static_cast<int32_t>(dir), snap ? 1 : 0);
 }
 
 // Binary VA: 0xbfc860

@@ -24,14 +24,13 @@ namespace {
 template <typename T>
 T *allocHudMapping()
 {
-    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(
-        sub_4EBBF0(static_cast<uint32_t>(sizeof(T)), 1))); // G4_PTR32
+    void *mem = Core::Memory::AllocateTracked(sizeof(T), 0, 0, 1);
     return new (mem) T();
 }
 
-void freeIntrusiveList(uint32_t *sentinel)
+void freeIntrusiveList(void **sentinel)
 {
-    void **head = reinterpret_cast<void **>(sentinel);
+    void **head = sentinel;
     void **node = static_cast<void **>(*head);
     while (node != head)
     {
@@ -143,7 +142,7 @@ GamepadControllerManager::GamepadControllerManager()
     m_profileData = profile;
     m_active = false;
 
-    uint8_t *dev = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(opNew(0xA0u))); // G4_PTR32
+    uint8_t *dev = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, 0, 0, 0));
     glf::InputDevice::Construct(reinterpret_cast<glf::InputDevice::Self *>(dev));
     *reinterpret_cast<void **>(dev) = &off_206B708;
     *reinterpret_cast<uint32_t *>(dev + 80) = 0;
@@ -229,10 +228,10 @@ GamepadControllerManager::~GamepadControllerManager()
 }
 
 // Binary VA: 0xc20520
-int32_t GamepadControllerManager::vslot4_setEnabled(char enabled)
+void *GamepadControllerManager::vslot4_setEnabled(char enabled)
 {
     m_flag20 = (enabled != 0);
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
+    return this;
 }
 
 void HudGamepadController::VerifyLayout()
@@ -303,15 +302,12 @@ void HudButtonMappingBase::VerifyLayout()
 
 void HudButtonMappingBase::initBaseFields()
 {
-    const uint32_t addr04 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&m_list04[0])); // G4_PTR32
-    const uint32_t addr0C = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&m_list0C[0])); // G4_PTR32
-    const uint32_t addr14 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&m_list14[0])); // G4_PTR32
-    m_list04[0] = addr04;
-    m_list04[1] = addr04;
-    m_list0C[0] = addr0C;
-    m_list0C[1] = addr0C;
-    m_list14[0] = addr14;
-    m_list14[1] = addr14;
+    m_list04[0] = &m_list04[0];
+    m_list04[1] = &m_list04[0];
+    m_list0C[0] = &m_list0C[0];
+    m_list0C[1] = &m_list0C[0];
+    m_list14[0] = &m_list14[0];
+    m_list14[1] = &m_list14[0];
     m_ids1C[0] = -1;
     m_ids1C[1] = -1;
     m_ids1C[2] = -1;

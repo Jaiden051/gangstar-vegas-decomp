@@ -5,7 +5,7 @@
 #include <cstring>
 
 extern "C" {
-char g4r_80c490(int32_t g4p_a1);
+char g4r_80c490(void *g4p_a1);
 uint32_t *g4r_8003f0(uint8_t *g4p_a1, const void *g4p_a2);
 int32_t g4r_808f10(void);
 int16_t *g4r_7f3d70(void *g4p_a1, int32_t g4p_a2);
@@ -149,7 +149,7 @@ HudScreen::~HudScreen()
 void HudScreen::update(int dt)
 {
     (void)dt;
-    g4r_80c490(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_80c490(this);
 }
 
 // Binary VA: 0x7f5dd0

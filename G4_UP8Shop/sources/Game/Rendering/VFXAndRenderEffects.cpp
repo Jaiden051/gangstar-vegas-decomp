@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" uint32_t g4r_7b3590(uint32_t g4p_a1);
+extern "C" uint32_t *g4r_7b3590(void *g4p_a1);
 extern "C" uint32_t g4r_79c1b0(void *g4p_a1, uint32_t g4p_a2);
 
 namespace {
@@ -145,7 +145,7 @@ VFXManager::VFXManager()
     uint32_t *words = reinterpret_cast<uint32_t *>(this);
     uint32_t savedPriVptr = words[0];
     uint32_t savedSecVptr = words[2];
-    g4r_7b3590(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7b3590(this);
     words[0] = savedPriVptr;
     words[2] = savedSecVptr;
 }
@@ -269,8 +269,7 @@ MapTileTextureLoader::~MapTileTextureLoader()
 {
     void *prev = m_texture;
     m_texture = nullptr;
-    int tmp = static_cast<int>(reinterpret_cast<uintptr_t>(prev)); // G4_PTR32
-    sub_5ED480(&tmp);
+    sub_5ED480(&prev);
     sub_5ED480(&m_texture);
 }
 

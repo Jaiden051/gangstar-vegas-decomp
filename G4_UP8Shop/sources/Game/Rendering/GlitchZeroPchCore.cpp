@@ -10,7 +10,7 @@
 extern "C" void g4r_dad290(uint32_t *g4p_this);
 extern "C" void g4r_eb2850(uint32_t *g4p_this);
 extern "C" void g4r_ed1090(uint32_t *g4p_this);
-extern "C" void g4r_ede810(int32_t g4p_arg0, uint32_t **g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4, int32_t g4p_a5);
+extern "C" void g4r_ede810(const void *g4p_arg0, uint32_t **g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4, int32_t g4p_a5);
 extern "C" int32_t g4r_eff310(void *g4p_a1, int32_t *g4p_a2, const void *g4p_a3);
 extern "C" int32_t g4r_eff790(void *g4p_a1, int32_t *g4p_a2, const void *g4p_a3);
 extern "C" char g4r_ea34b0(void *g4p_a1, uint32_t **g4p_a2, const void *g4p_a3);
@@ -271,7 +271,7 @@ CDefaultAtlasRules::~CDefaultAtlasRules()
 void CDefaultAtlasRules::getTextureArrays(void *a, void *b, void *c, int32_t d)
 {
     g4r_ede810(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<uint32_t **>(a),
         static_cast<uint32_t *>(b),
         static_cast<uint32_t *>(c),

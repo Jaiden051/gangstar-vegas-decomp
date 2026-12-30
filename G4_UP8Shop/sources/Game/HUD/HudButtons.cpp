@@ -9,9 +9,9 @@ void g4r_7f7d70(uint32_t *g4p_a1);
 uint32_t *g4r_7fa7b0(void *g4p_a1);
 uint32_t *g4r_7fa610(void *g4p_a1);
 uint32_t g4r_7fcee0(uint32_t *g4p_a1);
-uint32_t *g4r_7fa710(int32_t g4p_a1);
+uint32_t *g4r_7fa710(void *g4p_a1);
 void g4r_7f7aa0(uint32_t *g4p_a1);
-uint32_t *g4r_7ff870(int32_t g4p_a1);
+uint32_t *g4r_7ff870(void *g4p_a1);
 int32_t g4r_7f4950(void *g4p_a1);
 int32_t g4r_7f7340(void *g4p_a1, int32_t g4p_a2);
 int32_t g4r_80f040(uint32_t *g4p_a1, int32_t g4p_a2);
@@ -24,7 +24,7 @@ int32_t g4r_7f5f10(void *g4p_a1);
 uint8_t *g4r_7fce70(uint32_t *g4p_a1);
 int32_t g4r_7f89c0(void *g4p_a1);
 void g4r_801a50(void *g4p_a1);
-uint32_t *g4r_7fa880(int32_t g4p_a1, int32_t g4p_a2);
+uint32_t *g4r_7fa880(void *g4p_a1, void *g4p_a2);
 int32_t g4r_8016c0(void *g4p_a1, void *g4p_a2);
 }
 
@@ -206,7 +206,7 @@ void ParachuteButton::CheckShowOnHUDChange()
 // Binary VA: 0x7fa710 (g4r_7fa710)
 void ParachuteButton::updateFont()
 {
-    g4r_7fa710(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7fa710(this);
 }
 
 // Binary VA: 0x7f7aa0 (g4r_7f7aa0)
@@ -219,7 +219,7 @@ void ParachuteButton::OnProcessTouchRelease(int touchId)
 // Binary VA: 0x7ff870 (g4r_7ff870)
 void ParachuteButton::UpdateQty()
 {
-    g4r_7ff870(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7ff870(this);
 }
 
 // ============================================================================
@@ -589,8 +589,7 @@ void WeaponSelector::OnProcessTouchRelease(int touchId)
 // Binary VA: 0x7fa880 (g4r_7fa880)
 void WeaponSelector::UpdateAmmoText()
 {
-    int32_t self = static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
-    g4r_7fa880(self, self);
+    g4r_7fa880(this, this);
 }
 
 // Binary VA: 0x8016c0 (g4r_8016c0)

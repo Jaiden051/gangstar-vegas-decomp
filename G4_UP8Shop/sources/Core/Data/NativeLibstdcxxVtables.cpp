@@ -206,12 +206,12 @@ extern const char g4_bc_zts_145[] __asm__("g4_ro_zts_1d37e00");
 // ----------------------------------------------------------------------------
 // 3. Bucket C vtable function targets (877 external ARM32 syms + local thunk)
 // ----------------------------------------------------------------------------
-extern int g4_bc_thunk_target_190af80(int a1) __asm__("_Z11sub_190AF80i");
+extern int g4_bc_thunk_target_190af80(void *a1) __asm__("_Z11sub_190AF80i");
 // Exact x86 0x0190af70: std::basic_ofstream<char> virtual-base D1 destructor thunk
 // Reads vcall_offset (-108) from *(vptr - 12) at 0x020a9eb4 and tail-calls sub_190AF80.
 static int g4_thunk_190af70(char *self) {
   int32_t vbase_off = *reinterpret_cast<const int32_t *>(*reinterpret_cast<const uintptr_t *>(self) - 12u);
-  return g4_bc_thunk_target_190af80(static_cast<int>(reinterpret_cast<uintptr_t>(self + vbase_off))); // G4_PTR32
+  return g4_bc_thunk_target_190af80(self + vbase_off);
 }
 
 extern void g4_bc_fn_018fdda0(void) __asm__("_Z11sub_18FDDA0Pj");

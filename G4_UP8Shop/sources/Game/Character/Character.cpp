@@ -9,7 +9,7 @@ uint32_t *g4r_9fc930(uint32_t *g4p_var8, int32_t g4p_var174_1);
 uint16_t *g4r_98d1d0(float *g4p_a1);
 uint32_t *g4r_a02540(uint32_t *g4p_a1);
 uint32_t *g4r_9e54b0(void *g4p_a1);
-int32_t   g4r_99e870(int32_t g4p_a1, int32_t g4p_a2);
+int32_t   g4r_99e870(const void *g4p_a1, int32_t g4p_a2);
 void      g4r_9b7d50(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t   g4r_9e28d0(int32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_arg8, int32_t g4p_a4, int32_t *g4p_a5);
 void      g4r_9652b0(uint32_t *g4p_a1);
@@ -30,7 +30,7 @@ int32_t   g4r_9ace60(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t   g4r_a01190(int32_t *g4p_a1);
 int32_t   g4r_997090(uint32_t *g4p_a1, uint32_t *g4p_a2);
 void      g4r_95a810(void *g4p_a1);
-int32_t   g4r_959350(int32_t g4p_a1, int32_t g4p_a2);
+int32_t   g4r_959350(void *g4p_a1, int32_t g4p_a2);
 }
 
 namespace {
@@ -268,7 +268,7 @@ void Character::show(bool flag)
 // [29] Binary VA: 0x99e870 (g4r_99e870)
 int32_t Character::getProperty(int32_t propId) const
 {
-    return g4r_99e870(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), propId); // G4_PTR32
+    return g4r_99e870(this, propId);
 }
 
 // [30] Binary VA: 0x9b7d50 (g4r_9b7d50)
@@ -1051,7 +1051,7 @@ void Character::pollForCover()
 // [179] Binary VA: 0x959350 (g4r_959350)
 void Character::takeCover(bool flag)
 {
-    g4r_959350(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    g4r_959350(this, flag ? 1 : 0);
 }
 
 // [180] Binary VA: 0x9595c0

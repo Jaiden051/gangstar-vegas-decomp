@@ -6,8 +6,8 @@
 #include <cstring>
 
 extern "C" {
-void g4r_8e48e0(void);
-void g4r_8e47e0(void);
+float *g4r_8e48e0(float *g4p_a1, const void *g4p_a2);
+float *g4r_8e47e0(float *g4p_a1, const void *g4p_a2);
 int32_t g4r_643bb0(void *g4p_g4x0, int32_t g4p_a2);
 }
 
@@ -187,9 +187,7 @@ const G4Quatf &CoverObject::GetRotation() const
 G4Vec3f CoverObject::GetRight() const
 {
     G4Vec3f out{0.0f, 0.0f, 0.0f};
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8e48e0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_8e48e0(&out.x, this);
     return out;
 }
 
@@ -197,9 +195,7 @@ G4Vec3f CoverObject::GetRight() const
 G4Vec3f CoverObject::GetFront() const
 {
     G4Vec3f out{0.0f, 0.0f, 0.0f};
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8e47e0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_8e47e0(&out.x, this);
     return out;
 }
 

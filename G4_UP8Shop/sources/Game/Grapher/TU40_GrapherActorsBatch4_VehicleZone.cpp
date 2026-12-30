@@ -8488,7 +8488,7 @@ int sub_C52BD0_eac52b00(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
   if ( *((uint8_t *)a2 + 56) != (uint8_t)result )
   {
     v9 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 2);
-    v10 = sub_837730((int)(uintptr_t)(a2), v9, nullptr);
+    v10 = sub_837730(a2, v9, nullptr);
     if ( v8 != 0 )
     {
       v19 = v10;
@@ -8666,7 +8666,7 @@ LABEL_7:
     sub_C4F650((int)(uintptr_t)(a1), (const void **)(v38 + 44), (int)(uintptr_t)(v6));
     sub_C4F650((int)(uintptr_t)(a1), (const void **)(v38 + 48), (int)(uintptr_t)(v6));
     v9 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-    if ( (uint8_t)sub_837730((int)(uintptr_t)(a1), v9, a3) != 0 )
+    if ( (uint8_t)sub_837730(a1, v9, a3) != 0 )
     {
       if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
       {
@@ -8936,7 +8936,7 @@ LABEL_42:
   if ( (uint8_t)(uintptr_t)(result) != 0 )
   {
     Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)v4, 4);
-    if ( (uint8_t)sub_837730((int)(uintptr_t)(v4), Variable, (grapher::ActorContext::Self *)v3) != 0 )
+    if ( (uint8_t)sub_837730(v4, Variable, (grapher::ActorContext::Self *)v3) != 0 )
     {
       v15 = v4[13] - (uint32_t)(uintptr_t)(v43);
       v16 = v4[14] - v15;
@@ -9191,7 +9191,7 @@ LABEL_42:
   else
   {
     Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 2);
-    if ( (uint8_t)sub_837730((int)(uintptr_t)(a1), Variable, a3) != 0
+    if ( (uint8_t)sub_837730(a1, Variable, a3) != 0
       || *((uint8_t *)a1 + 64) == 0 )
     {
       v9 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 0);

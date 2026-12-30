@@ -8,10 +8,10 @@
 extern "C" {
 uint32_t *g4r_79c460(uint32_t *g4p_a1, void *g4p_a2, char *g4p_haystack);
 uint32_t *g4r_79c7d0(uint32_t *g4p_a1, void *g4p_a2, char *g4p_a3);
-void      g4r_809a10(int32_t g4p_a1);
+void      g4r_809a10(void *g4p_a1);
 int32_t   g4r_813200(void *g4p_a1);
 void      g4r_8036c0(void *g4p_a1, char *g4p_a2, uint32_t *g4p_a3, int32_t *g4p_a4, char *g4p_a5, const void *g4p_a6);
-int32_t   g4r_80b250(float *g4p_a1, float *g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
+int32_t   g4r_80b250(float *g4p_a1, float *g4p_a2, const void *g4p_a3, int32_t g4p_a4, void *g4p_a5);
 
 // DFD declares sub_1904890 variadically; bind exact TU-defined symbol _Z11sub_1904890i.
 int g4_sub_1904890(int node) __asm__("_Z11sub_1904890i");
@@ -113,7 +113,7 @@ void MenuFlashBase::v_onClassInitialized(void *cls) {
 // 3. Game::SwfHud
 // ============================================================================
 void SwfHud::Initialize() {
-    g4r_809a10(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_809a10(this);
 }
 
 void SwfHud::Finalize() {
@@ -193,9 +193,9 @@ bool SwfHud::SetWorldToScreenPosition(const G4Vec3f &pos, const char *name,
                                       bool clamp, void *smoothVal) {
     return g4r_80b250(reinterpret_cast<float *>(this),
                       reinterpret_cast<float *>(const_cast<G4Vec3f *>(&pos)),
-                      static_cast<int32_t>(reinterpret_cast<uintptr_t>(name)), // G4_PTR32
+                      name,
                       static_cast<int32_t>(clamp),
-                      static_cast<int32_t>(reinterpret_cast<uintptr_t>(smoothVal))) != 0; // G4_PTR32
+                      smoothVal) != 0;
 }
 
 void SwfHud::GetViewport(G4Rectf &outRect) {

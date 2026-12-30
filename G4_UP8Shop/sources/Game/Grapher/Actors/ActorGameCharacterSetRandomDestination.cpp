@@ -255,9 +255,9 @@ LABEL_8:
   v25 = 0;
 LABEL_15:
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 2);
-  v24 = sub_837730((int)(uintptr_t)(v3), Variable, v26); // G4_PTR32
+  v24 = sub_837730(v3, Variable, v26);
   v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(v3, 3);
-  v23 = sub_837730((int)(uintptr_t)(v3), v10, v26); // G4_PTR32
+  v23 = sub_837730(v3, v10, v26);
   if ( v5 != 0
     && (uint8_t)sub_986060(v5) == 0
     && ((unsigned int)(*(uint32_t *)(v5 + 4296) - 2) <= 2

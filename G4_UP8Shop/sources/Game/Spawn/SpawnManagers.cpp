@@ -69,10 +69,10 @@ PickupableManager::PickupableManager()
     , m_field3C(nullptr)
     , m_rootNode(nullptr)
 {
-    uint32_t sceneMgr = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_B97E00() + 16)); // G4_PTR32
-    using AddSceneNodeFn = void (*)(uint32_t **, uint32_t, const char *, uint32_t);
+    void *sceneMgr = *reinterpret_cast<void **>(static_cast<uintptr_t>(sub_B97E00() + 16)); // G4_PTR32
+    using AddSceneNodeFn = void (*)(uint32_t **, void *, const char *, uint32_t);
     AddSceneNodeFn addFn = *reinterpret_cast<AddSceneNodeFn *>(
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sceneMgr)) + 96); // G4_PTR32
+        *reinterpret_cast<uint8_t **>(sceneMgr) + 96);
 
     if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
     {

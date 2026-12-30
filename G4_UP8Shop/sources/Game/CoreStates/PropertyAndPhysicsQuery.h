@@ -56,7 +56,9 @@ struct G4PropGlitchQuat {
 };
 
 struct G4PropIntVec {
-    uint32_t m_words[3];
+    uint32_t *m_start;
+    uint32_t *m_finish;
+    uint32_t *m_endOfStorage;
 };
 
 struct G4PropStrVec {

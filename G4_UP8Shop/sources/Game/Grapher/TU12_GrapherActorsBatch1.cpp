@@ -9516,10 +9516,10 @@ grapher::ActorContext::Self * sub_837200(int a1, grapher::ActorVariable::Self *a
 // Function: sub_837730  (binary VA: 0x837730)
 // Original: sub_837730
 // ----------------------------------------------------------------------------
-int sub_837730(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3)
+int sub_837730(void *a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_837730)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_837730)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
 }
 
 // ----------------------------------------------------------------------------

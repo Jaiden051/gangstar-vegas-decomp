@@ -7,7 +7,8 @@
 // Recovered bodies (sources/Recovered/recovered_havok.c & recovered_slots.c)
 extern "C" void g4r_c0cac0(void);
 extern "C" void g4r_c0e430(void);
-extern "C" void g4r_c0ecc0(void);
+extern "C" char *g4r_c0ecc0(void *g4p_a1);
+extern "C" void g4r_7a32e0(void *g4p_a1, const void *g4p_a2, int32_t g4p_a3);
 
 void GSInGameMenu::VerifyLayout()
 {
@@ -53,7 +54,7 @@ GSInGameMenu::GSInGameMenu()
     }
 
     void *menuMgr = (byte_20D2B9C == 0) ? static_cast<void *>(unk_20D2B98) : nullptr;
-    sub_7A32E0(static_cast<int>(reinterpret_cast<uintptr_t>(menuMgr)), menuObj, 1); // G4_PTR32
+    g4r_7a32e0(menuMgr, menuObj, 1);
 
     byte_20D186A = 1;
     if (unk_20D596F[0] != 0)
@@ -154,8 +155,7 @@ void GSInGameMenu::dtor(const StateMachine * /*sm*/)
 // Binary VA: 0xc0ecc0
 void GSInGameMenu::update(StateMachine * /*sm*/)
 {
-    reinterpret_cast<char *(*)(int32_t)>(&g4r_c0ecc0)(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c0ecc0(this);
 }
 
 // Binary VA: 0xc0f270

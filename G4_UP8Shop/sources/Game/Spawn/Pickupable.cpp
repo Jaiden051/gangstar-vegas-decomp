@@ -7,6 +7,8 @@
 #include "Game/Spawn/SpawnManagers.h"
 #include <new>
 
+extern "C" int32_t g4r_765480(void *g4p_a1, void *g4p_a2, uint32_t g4p_a3);
+
 extern "C" {
 void g4r_75d940(void *g4p_a1);
 void g4r_75dd20(void *g4p_a1);
@@ -305,10 +307,7 @@ void ItemDrop::OnCollect()
 
     const uint32_t itemExtra = *reinterpret_cast<const uint32_t *>(
         static_cast<uintptr_t>(dword_20D7E90) + 276u * static_cast<uint32_t>(m_shopItemOid) + 164u);
-    sub_765480(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
-        reinterpret_cast<gameswf::Self **>(&m_str90),
-        itemExtra); // G4_PTR32
+    g4r_765480(this, &m_str90, itemExtra);
 
     PickupableManager *mgr = PickupableManager::GetInstance();
     mgr->m_field08 = m_shopItemOid;

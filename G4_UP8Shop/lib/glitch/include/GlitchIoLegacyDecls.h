@@ -55,11 +55,11 @@ namespace glitch {
       int getSourceFormat(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self);
       int getParserFormat(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self);
       long double getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, int a2);
-      int getAttributeValue(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2);
+      const char *getAttributeValue(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2);
       void Destroy(void **self);
       void Destroy_eaf03a00(void **self);
       long double getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2);
-      int getAttributeValueSafe(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2);
+      const char *getAttributeValueSafe(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2);
       void convertTextData_unsigned_long_ed2d4b(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, unsigned int *a2, char *a3, int a4);
       void convertTextData_unsigned_short_1a3424(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, uint16_t *a2, char *a3, int a4);
       int readFile(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, glitch::io::IFileReadCallBack::Self *a2);
@@ -163,10 +163,10 @@ namespace glitch {
       int isEmptyElement(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self);
       int getSourceFormat(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self);
       int getParserFormat(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self);
-      int getAttributeValueSafe(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2);
+      const wchar_t *getAttributeValueSafe(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2);
       void Destroy(void **self);
       void Destroy_eaf00540(void **self);
-      int getAttributeValue(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2);
+      const wchar_t *getAttributeValue(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2);
       long double getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2);
       long double getAttributeValueAsFloat(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, glitch::core::Self *a17, float a18, char *a19);
       void convertTextData_unsigned_long_ed2d4b(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, unsigned int *a2, char *a3, int a4);

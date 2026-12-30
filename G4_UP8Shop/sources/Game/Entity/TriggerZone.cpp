@@ -9,8 +9,8 @@ extern "C" {
 int32_t g4r_720380(float *g4p_a1);
 int32_t g4r_717de0(void *g4p_a1);
 void g4r_7189a0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_71b880(int32_t *g4p_a1, int32_t g4p_a2);
-void g4r_739fa0(void *g4p_a1, int32_t g4p_a2);
+int32_t g4r_71b880(int32_t *g4p_a1, void *g4p_a2);
+void g4r_739fa0(void *g4p_a1, void *g4p_a2);
 void g4r_7455c0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 void g4r_71b530(uint8_t *g4p_a1);
 int32_t g4r_717d20(void *g4p_a1);
@@ -291,11 +291,11 @@ void TriggerZone::PopulateSubMapIds(G4ListRaw *out, const TriggerZone *self)
                 int *mgr = reinterpret_cast<int *>(sub_655F30());
                 uint8_t flag = static_cast<uint8_t>(
                     sub_63D5E0(static_cast<int>(reinterpret_cast<uintptr_t>(mgr)), missionId)); // G4_PTR32
-                int node = sub_4EB830(0x10u);
-                if (node != -8)
+                auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
+                if (node != nullptr)
                 {
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 8)) = static_cast<uint32_t>(missionId); // G4_PTR32
-                    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(node + 12)) = flag; // G4_PTR32
+                    *reinterpret_cast<uint32_t *>(node + 8) = static_cast<uint32_t>(missionId);
+                    *(node + 12) = flag;
                 }
                 sub_1901920(node, reinterpret_cast<uint32_t *>(out));
             }
@@ -332,7 +332,7 @@ void TriggerZone::moveTo(LevelObject *target)
 {
     g4r_71b880(
         reinterpret_cast<int32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 // [94] Binary VA: 0x774320
@@ -354,7 +354,7 @@ void TriggerZone::JustEntered(LevelObject *obj)
 {
     g4r_739fa0(
         this,
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj))); // G4_PTR32
+        obj);
 }
 
 // [97] Binary VA: 0x73eb80

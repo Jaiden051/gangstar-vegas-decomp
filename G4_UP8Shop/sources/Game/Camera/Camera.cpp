@@ -4,8 +4,8 @@
 #include <cstring>
 
 // Recovered bodies (sources/Recovered/recovered_havok.c & recovered_flagged.c)
-extern "C" void g4r_965b70(void);
-extern "C" void g4r_98a020(void);
+extern "C" int32_t g4r_965b70(void *g4p_a1, float g4p_a2, float g4p_a3);
+extern "C" float *g4r_98a020(float *g4p_a1, const void *g4p_a2);
 
 void Camera::VerifyLayout()
 {
@@ -162,19 +162,14 @@ void Camera::exit()
 G4Vec3f Camera::getFacing() const
 {
     G4Vec3f out = { 0.0f, 0.0f, 0.0f };
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_98a020)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_98a020(&out.x, this);
     return out;
 }
 
 // Binary VA: 0x965b70
 void Camera::updateAngles(float dx, float dy)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_965b70)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        COERCE_UNSIGNED_INT(dx),
-        COERCE_UNSIGNED_INT(dy));
+    g4r_965b70(this, dx, dy);
 }
 
 // Binary VA: 0xa03b40

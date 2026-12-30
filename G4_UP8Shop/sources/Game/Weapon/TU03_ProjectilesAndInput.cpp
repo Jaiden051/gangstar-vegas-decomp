@@ -19998,8 +19998,8 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int sub_5D10B0(int a1, int a2, float *a3, float *a4)
 {
-  extern void g4r_5d10b0(int32_t, int32_t *, float *, float *) __asm__("g4r_5d10b0");
-  g4r_5d10b0((int32_t)a1, (int32_t *)(uintptr_t)a2, a3, a4);
+  extern void g4r_5d10b0(void *, int32_t *, float *, float *) __asm__("g4r_5d10b0");
+  g4r_5d10b0((void *)(uintptr_t)a1, (int32_t *)(uintptr_t)a2, a3, a4);
   return 0;
 }
 

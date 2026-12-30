@@ -5437,7 +5437,7 @@ int sub_C68010_eac67f20(int a1, int a2, int a3, grapher::ActorBase::Self *a4, in
         }
       }
       Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a4, 2);
-      *(uint8_t *)(v8 + 1945) = sub_837730((int)(uintptr_t)(a4), Variable, a6);
+      *(uint8_t *)(v8 + 1945) = sub_837730(a4, Variable, a6);
     }
     else
     {

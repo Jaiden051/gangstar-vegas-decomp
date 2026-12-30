@@ -4,8 +4,8 @@
 #include <cstring>
 
 // Recovered bodies (sources/Recovered/recovered_gameplay.c)
-extern "C" void g4r_80d500(void);
-extern "C" void g4r_80edd0(void);
+extern "C" void g4r_80d500(void *g4p_a1, void *g4p_a2);
+extern "C" int32_t g4r_80edd0(void *g4p_a1, void *g4p_a2);
 
 namespace {
 
@@ -473,17 +473,13 @@ const char *HudElement::DBG_GetVisibilitySource() const
 // Binary VA: 0x80d500
 void HudElement::DetachObject(LevelObject *obj)
 {
-    reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_80d500)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj))); // G4_PTR32
+    g4r_80d500(this, obj);
 }
 
 // Binary VA: 0x80edd0
 void HudElement::AttachObject(LevelObject *obj)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_80edd0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj))); // G4_PTR32
+    g4r_80edd0(this, obj);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

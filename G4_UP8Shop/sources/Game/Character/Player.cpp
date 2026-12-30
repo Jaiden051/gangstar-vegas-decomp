@@ -12,7 +12,7 @@ int32_t   g4r_925030(void *g4p_arg0);
 int32_t   g4r_8df580(void *g4p_a1, int32_t g4p_a2);
 char      g4r_9073c0(char *g4p_arg0, int32_t g4p_a2, int32_t g4p_a3);
 void      g4r_95a8e0(void *g4p_a1);
-int32_t   g4r_9593c0(int32_t g4p_a1, int32_t g4p_a2);
+int32_t   g4r_9593c0(void *g4p_a1, int32_t g4p_a2);
 uint32_t *g4r_959870(void *g4p_a1, int32_t g4p_a2);
 }
 
@@ -511,7 +511,7 @@ void Player::pollForCover()
 // [179] Binary VA: 0x9593c0 (g4r_9593c0)
 void Player::takeCover(bool flag)
 {
-    g4r_9593c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    g4r_9593c0(this, flag ? 1 : 0);
 }
 
 // [180] Binary VA: 0x959870 (g4r_959870)

@@ -22298,8 +22298,8 @@ LABEL_40:
 // ----------------------------------------------------------------------------
 int sub_B8DAB0(vox::VoxThread::Self *a1, uint32_t *a2, int a3, int a4)
 {
-  extern void *g4r_b8dab0(uint32_t *, uint32_t *, int32_t, int32_t) __asm__("g4r_b8dab0");
-  return (int)(uintptr_t)g4r_b8dab0((uint32_t *)a1, a2, (int32_t)a3, (int32_t)a4);
+  extern int32_t g4r_b8dab0(uint32_t *, uint32_t *, int32_t, int32_t) __asm__("g4r_b8dab0");
+  return (int)g4r_b8dab0((uint32_t *)a1, a2, (int32_t)a3, (int32_t)a4);
 }
 
 // ----------------------------------------------------------------------------

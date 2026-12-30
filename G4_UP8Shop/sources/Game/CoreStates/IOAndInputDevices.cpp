@@ -176,8 +176,7 @@ FileSystemBase::FileSystemBase()
 
 void FileSystemBase::ConstructBase(FileSystemBase *self)
 {
-    *reinterpret_cast<uint32_t *>(self) =
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2049EE8)); // G4_PTR32
+    *reinterpret_cast<void **>(self) = &off_2049EE8;
     dword_20D42D4 = static_cast<int>(reinterpret_cast<uintptr_t>(self));  // G4_PTR32
 }
 
@@ -332,8 +331,7 @@ TouchScreenBase::TouchScreenBase()
 
 void TouchScreenBase::ConstructBase(TouchScreenBase *self)
 {
-    *reinterpret_cast<uint32_t *>(self) =
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2049F88)); // G4_PTR32
+    *reinterpret_cast<void **>(self) = &off_2049F88;
     initTouchSlots(self);
 }
 

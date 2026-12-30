@@ -6230,7 +6230,7 @@ char ** glitch::io::IAttribute::getString(glitch::io::IAttribute::Self *self, in
 // Function: glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueSafe  (binary VA: 0xf00390)
 // Original: glitch::io::CXMLReaderImpl<wchar_t,glitch::IReferenceCounted>::getAttributeValueSafe
 // ----------------------------------------------------------------------------
-int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueSafe(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2)
+const wchar_t * glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueSafe(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2)
 {
   int v2;
   int v3;
@@ -6269,10 +6269,10 @@ LABEL_11:
       v7 = *((uint32_t *)self + 15) + 8 * v3;
       g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)s2);
       if ( v7 != 0 )
-        return *(uint32_t *)(v7 + 4);
+        return *(const wchar_t **)(v7 + 4);
     }
   }
-  return *((uint32_t *)self + 10);
+  return *((const wchar_t **)self + 10);
 }
 
 // ----------------------------------------------------------------------------
@@ -6298,9 +6298,9 @@ void glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::Destroy_eaf0054
 // Function: glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValue  (binary VA: 0xf00610)
 // Original: glitch::io::CXMLReaderImpl<wchar_t,glitch::IReferenceCounted>::getAttributeValue
 // ----------------------------------------------------------------------------
-int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValue(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2)
+const wchar_t * glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValue(glitch::io::CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *self, const wchar_t *a2)
 {
-  int result;
+  const wchar_t *result;
   int v3;
   int v4;
   size_t v5;
@@ -6309,7 +6309,7 @@ int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValu
   int v8;
   wchar_t *s2[8];
 
-  result = 0;
+  result = nullptr;
   if ( a2 != nullptr )
   {
     sub_EA31B0(s2, a2);
@@ -6318,7 +6318,7 @@ int glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValu
     {
 LABEL_12:
       g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)s2);
-      return 0;
+      return nullptr;
     }
     else
     {
@@ -6340,9 +6340,9 @@ LABEL_12:
       v8 = *((uint32_t *)self + 15) + 8 * v4;
       g4_std::basic_string_wchar_t_char_traits_wcha_cc728b::Destroy((std::basic_string<wchar_t, std::char_traits<wchar_t>, glitch::core::SAllocator<wchar_t, (glitch::memory::E_MEMORY_HINT)0>> *)s2);
       if ( v8 != 0 )
-        return *(uint32_t *)(v8 + 4);
+        return *(const wchar_t **)(v8 + 4);
       else
-        return 0;
+        return nullptr;
     }
   }
   return result;
@@ -8145,9 +8145,9 @@ LABEL_17:
 // Function: glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue  (binary VA: 0xf02e70)
 // Original: glitch::io::CXMLReaderImpl<char,glitch::IReferenceCounted>::getAttributeValue
 // ----------------------------------------------------------------------------
-int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2)
+const char * glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2)
 {
-  int result;
+  const char *result;
   int v3;
   int v4;
   size_t v5;
@@ -8158,7 +8158,7 @@ int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(
   size_t v10;
   alignas(16) char *v11[7];
 
-  result = 0;
+  result = nullptr;
   if ( a2 != nullptr )
   {
     sub_EA19F0(v11, a2);
@@ -8168,7 +8168,7 @@ int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(
     {
 LABEL_12:
       g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v11);
-      return 0;
+      return nullptr;
     }
     else
     {
@@ -8191,9 +8191,9 @@ LABEL_12:
       }
       g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v11);
       if ( v3 != 0 )
-        return *(uint32_t *)(v3 + 4);
+        return *(const char **)(v3 + 4);
       else
-        return 0;
+        return nullptr;
     }
   }
   return result;
@@ -8661,7 +8661,7 @@ LABEL_12:
 // Function: glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueSafe  (binary VA: 0xf03b70)
 // Original: glitch::io::CXMLReaderImpl<char,glitch::IReferenceCounted>::getAttributeValueSafe
 // ----------------------------------------------------------------------------
-int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueSafe(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2)
+const char * glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueSafe(glitch::io::CXMLReaderImpl<char, glitch::IReferenceCounted> *self, const char *a2)
 {
   int v2;
   int v3;
@@ -8704,10 +8704,10 @@ LABEL_11:
       }
       g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy((std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v11);
       if ( v2 != 0 )
-        return *(uint32_t *)(v2 + 4);
+        return *(const char **)(v2 + 4);
     }
   }
-  return *((uint32_t *)self + 10);
+  return *((const char **)self + 10);
 }
 
 // ----------------------------------------------------------------------------

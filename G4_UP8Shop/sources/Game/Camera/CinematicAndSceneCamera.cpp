@@ -131,9 +131,9 @@ SceneCamera::SceneCamera(const char *className)
 {
     g4r_9a5c10(reinterpret_cast<float *>(this), nullptr);
 
-    auto *lookAt = reinterpret_cast<Camera::LookAt *>(static_cast<uintptr_t>(sub_4EBBF0(0x10u, 1))); // G4_PTR32
-    auto *lookAtNode = reinterpret_cast<glitch::scene::CEmptySceneNode::Self *>(
-        static_cast<uintptr_t>(sub_4EBBF0(0x128u, 1))); // G4_PTR32
+    auto *lookAt = static_cast<Camera::LookAt *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
+    auto *lookAtNode = static_cast<glitch::scene::CEmptySceneNode::Self *>(
+        Core::Memory::AllocateTracked(0x128u, 0, 0, 1));
     glitch::scene::CEmptySceneNode::Construct(lookAtNode, 0);
     lookAt->m_object = reinterpret_cast<LevelObject *>(lookAtNode);
     if (lookAtNode != nullptr)
@@ -146,8 +146,8 @@ SceneCamera::SceneCamera(const char *className)
     lookAt->m_offset = { 0.0f, 0.0f, 0.0f };
     m_lookAtObj = lookAt;
 
-    auto *camNode = reinterpret_cast<glitch::scene::CEmptySceneNode::Self *>(
-        static_cast<uintptr_t>(sub_4EBBF0(0x128u, 1))); // G4_PTR32
+    auto *camNode = static_cast<glitch::scene::CEmptySceneNode::Self *>(
+        Core::Memory::AllocateTracked(0x128u, 0, 0, 1));
     glitch::scene::CEmptySceneNode::Construct(camNode, 0);
     void *newNode = nullptr;
     if (camNode != nullptr)

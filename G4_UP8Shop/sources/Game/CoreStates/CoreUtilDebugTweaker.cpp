@@ -64,8 +64,7 @@ Trail::~Trail()
 {
     if (m_sceneNode != nullptr)
     {
-        uint32_t p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_sceneNode)); // G4_PTR32
-        (*reinterpret_cast<void (**)(uint32_t)>(*reinterpret_cast<uint32_t *>(m_sceneNode) + 132))(p);
+        G4_VCALL<void>(m_sceneNode, 132);
     }
     if (m_mesh != nullptr)
     {
@@ -185,26 +184,26 @@ ServerTimer::~ServerTimer()
     TimeBasedManager *tbm = TimeBasedManager::GetInstance();
     if (tbm != nullptr)
     {
-        unsigned int selfAddr = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
-        int *node = reinterpret_cast<int *>(dword_20D131C);
+        const uintptr_t selfAddr = reinterpret_cast<uintptr_t>(this);
+        void **node = reinterpret_cast<void **>(dword_20D131C);
         if (node != nullptr)
         {
-            int *best = reinterpret_cast<int *>(&dword_20D1318);
+            void **best = reinterpret_cast<void **>(&dword_20D1318);
             do
             {
-                while (selfAddr <= static_cast<unsigned int>(node[4]))
+                while (selfAddr <= reinterpret_cast<uintptr_t>(node[4]))
                 {
                     best = node;
-                    node = reinterpret_cast<int *>(static_cast<uintptr_t>(static_cast<uint32_t>(node[2])));
+                    node = static_cast<void **>(node[2]);
                     if (node == nullptr)
                         goto done_search;
                 }
-                node = reinterpret_cast<int *>(static_cast<uintptr_t>(static_cast<uint32_t>(node[3])));
+                node = static_cast<void **>(node[3]);
             }
             while (node != nullptr);
 done_search:
-            if (best != reinterpret_cast<int *>(&dword_20D1318) &&
-                selfAddr >= static_cast<unsigned int>(best[4]))
+            if (best != reinterpret_cast<void **>(&dword_20D1318) &&
+                selfAddr >= reinterpret_cast<uintptr_t>(best[4]))
             {
                 void *erased = reinterpret_cast<void *>(static_cast<uintptr_t>(
                     static_cast<uint32_t>(sub_1904AE0(best, &dword_20D1318))));

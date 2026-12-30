@@ -342,7 +342,7 @@ G4_BIND_VTABLE(off_20692B0, _ZTV9MenuDebug, 8); // [ZTV] 0x20692b0
 
 // === P3A14_TAIL_BEGIN (Slice 3A-14: StoryManager sub-objects 0x204df08 & 0x204df20) ===
 #include "Game/Entity/TriggerZone.h"
-extern "C" void g4r_6778d0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+extern "C" void g4r_6778d0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 
 // 144-byte StoryManager::m_subObj34 polymorphic sub-object (TU05, off_204DF08 [4 slots],
 // C++ base: menu::menuEventMgr::MenuEventHandler [NO virtual dtor -> D1/D0 at slots 2/3], sizeof == 144, align == 4).
@@ -360,7 +360,7 @@ static_assert(sizeof(StoryManagerMenuEventSubObj) == 0x90 && alignof(StoryManage
 // Binary VA: 0x6778d0 -> g4r_6778d0(this, eventId, param) [void; exact x86 stack args]
 void StoryManagerMenuEventSubObj::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_6778d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), eventId, param); // G4_PTR32
+    g4r_6778d0(this, eventId, param);
 }
 // Binary VA: 0x6788a0 (D1) / 0x6788e0 (D0, standard operator delete)
 StoryManagerMenuEventSubObj::~StoryManagerMenuEventSubObj()

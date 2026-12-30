@@ -19,10 +19,10 @@ ProjectileManager::ProjectileManager()
     , m_isClearing(false)
     , m_rootSceneNode(nullptr)
 {
-    uint32_t sceneMgr = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_B97E00() + 16)); // G4_PTR32
-    using AddSceneNodeFn = void *(*)(uint32_t **, uint32_t, const char *, uint32_t);
+    void *sceneMgr = *reinterpret_cast<void **>(static_cast<uintptr_t>(sub_B97E00() + 16)); // G4_PTR32
+    using AddSceneNodeFn = void *(*)(uint32_t **, void *, const char *, void *);
     AddSceneNodeFn addFn = *reinterpret_cast<AddSceneNodeFn *>(
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sceneMgr)) + 96); // G4_PTR32
+        *reinterpret_cast<uint8_t **>(sceneMgr) + 96);
 
     if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
     {
@@ -31,10 +31,10 @@ ProjectileManager::ProjectileManager()
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5BEE10),
                      &unk_20D4D80, &unk_20D1280);
     }
-    uint32_t worldObj = (reinterpret_cast<uint8_t *>(&unk_20D4D80)[4] == 0)
-                            ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_20D4D80))
-                            : 0u; // G4_PTR32
-    uint32_t parentNode = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(worldObj + 176)); // G4_PTR32
+    uint8_t *worldObj = (reinterpret_cast<uint8_t *>(&unk_20D4D80)[4] == 0)
+                            ? reinterpret_cast<uint8_t *>(&unk_20D4D80)
+                            : nullptr;
+    void *parentNode = *reinterpret_cast<void **>(worldObj + 176);
 
     uint32_t *createdNode = nullptr;
     addFn(&createdNode, sceneMgr, "empty", parentNode);
@@ -120,8 +120,7 @@ void ProjectileManager::Clear()
         G4_VCALL<void>(m_rootSceneNode, 132);
         uint32_t *oldNode = static_cast<uint32_t *>(m_rootSceneNode);
         m_rootSceneNode = nullptr;
-        uint32_t releaseSlot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(oldNode)); // G4_PTR32
-        sub_5EDFE0(&releaseSlot);
+        sub_5EDFE0(&oldNode);
     }
 }
 

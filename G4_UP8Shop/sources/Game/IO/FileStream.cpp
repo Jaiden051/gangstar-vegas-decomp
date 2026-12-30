@@ -19,8 +19,7 @@ inline glf::FileStreamImpl::Self *AsGlfFile(const uint8_t *storage)
 
 inline void SetGlfFileVptr(uint8_t *storage)
 {
-    *reinterpret_cast<uint32_t *>(storage) =
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28)); // G4_PTR32
+    *reinterpret_cast<void **>(storage) = &off_2048D28;
 }
 
 inline bool IsGlfWritablePath(const char *path, bool includeIrd)

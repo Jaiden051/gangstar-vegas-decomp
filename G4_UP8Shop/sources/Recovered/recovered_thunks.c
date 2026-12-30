@@ -6,13 +6,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
-extern int g4_thunk_target_190af80(int a1) __asm__("_Z11sub_190AF80i");
+extern int g4_thunk_target_190af80(void *a1) __asm__("_Z11sub_190AF80i");
 extern void g4_thunk_target_12062f0(void) __asm__("_Z11sub_12062F0iiPj");
 
 // x86 VA 0x0190af70: mov eax,[esp+4]; mov ecx,[eax]; add eax,[ecx-12]; jmp sub_190AF80
 static int g4_thunk_190af70(char *self) {
   int32_t vbase_off = *(const int32_t *)(*(const uintptr_t *)self - 12u);
-  return g4_thunk_target_190af80((int)(uintptr_t)(self + vbase_off)); // G4_PTR32
+  return g4_thunk_target_190af80(self + vbase_off);
 }
 
 const void *g4_recovered_thunk_target(uint32_t va) {

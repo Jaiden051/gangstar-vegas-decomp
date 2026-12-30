@@ -8,11 +8,11 @@
 #include <cstring>
 
 // Recovered bodies (sources/Recovered/recovered_gameplay.c, recovered_slots.c, recovered_flagged.c)
-extern "C" void g4r_9cf9e0(void);
-extern "C" void g4r_9ce8e0(void);
-extern "C" void g4r_98e880(void);
-extern "C" void g4r_9c9240(void);
-extern "C" void g4r_9a6530(void);
+extern "C" float *g4r_9cf9e0(void *g4p_arg0, float g4p_a2);
+extern "C" void g4r_9ce8e0(void *g4p_arg0, float g4p_a2);
+extern "C" int32_t g4r_98e880(void *g4p_a1);
+extern "C" int32_t g4r_9c9240(void *g4p_a1);
+extern "C" uint32_t *g4r_9a6530(void *g4p_a1, void *g4p_a2);
 
 namespace {
 
@@ -169,9 +169,7 @@ void VehicleCamera::init(LevelObject *target, int dir, bool snap)
 // Binary VA: 0x9cf9e0
 void VehicleCamera::update(float dt)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_9cf9e0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        COERCE_UNSIGNED_INT(dt));
+    g4r_9cf9e0(this, dt);
 }
 
 // Binary VA: 0x966200
@@ -292,9 +290,7 @@ void FlyingCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
 // Binary VA: 0x9ce8e0
 void FlyingCamera::update(float dt)
 {
-    reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_9ce8e0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        COERCE_UNSIGNED_INT(dt));
+    g4r_9ce8e0(this, dt);
 }
 
 // Binary VA: 0x9661b0
@@ -404,15 +400,13 @@ void FPSCamera::update(float dt)
 // Binary VA: 0x98e880
 void FPSCamera::enter()
 {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_98e880)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_98e880(this);
 }
 
 // Binary VA: 0x9c9240
 void FPSCamera::exit()
 {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9c9240)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9c9240(this);
 }
 
 // Binary VA: 0x964f20
@@ -636,9 +630,7 @@ DebugCamera::~DebugCamera()
 // Binary VA: 0x9a6530
 void DebugCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_9a6530)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+    g4r_9a6530(this, target);
 }
 
 // Binary VA: 0x9c9ba0

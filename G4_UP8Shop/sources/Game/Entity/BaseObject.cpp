@@ -45,7 +45,7 @@ void BaseObject::DeclareProperties()
     G4CowStringSlot tmpCopy = { nullptr };
     g4_std::string::construct_copy(&tmpCopy, &defaultVal);
     const char *label = m_alwaysNeedSymbols ? "name" : "NonEmptyString";
-    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4CowStringSlot>)))); // G4_PTR32
+    void *mem = Core::Memory::AllocateTracked(sizeof(SimpleTypeProperty<G4CowStringSlot>), 0, 0, 0);
     auto *prop = ::new (mem) SimpleTypeProperty<G4CowStringSlot>(
         static_cast<uint32_t>(offsetof(LevelObject, m_id)), label, tmpCopy, defaultVal);
     g4_std::string::Destroy(&tmpCopy);
@@ -93,10 +93,6 @@ void BaseObject::enable()
 
     void *worldMgr = GetWorldManagerSingleton();
     int rootContainer = sub_5B9810(static_cast<int>(reinterpret_cast<uintptr_t>(worldMgr))); // G4_PTR32
-    using AttachFn = void (*)(int, uint32_t **);
-    AttachFn attachFn = *reinterpret_cast<AttachFn *>(
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rootContainer)) + 104u); // G4_PTR32
-
     uint32_t *nodePtr = G4_VCALL<uint32_t *>(this, 168);
     uint32_t *nodeRef = nodePtr;
     if (nodePtr != nullptr)
@@ -106,7 +102,7 @@ void BaseObject::enable()
                 reinterpret_cast<char *>(nodePtr) + *reinterpret_cast<uint32_t *>(*nodePtr - 16) + 4),
             1u);
     }
-    attachFn(rootContainer, &nodeRef);
+    G4_VCALL<void>(rootContainer, 104, &nodeRef);
     if (nodeRef != nullptr)
     {
         volatile int32_t *refCtrl = reinterpret_cast<volatile int32_t *>(
@@ -139,19 +135,12 @@ void BaseObject::initSceneNode()
     if (G4_VCALL<int>(this, 168) == 0)
         return;
 
-    int node = G4_VCALL<int>(this, 168);
-    using SetVisibleFn = void (*)(int, uint32_t);
-    SetVisibleFn setVis = *reinterpret_cast<SetVisibleFn *>(
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node)) + 76u); // G4_PTR32
+    void *node = G4_VCALL<void *>(this, 168);
     uint8_t vis = sub_C170A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
-    setVis(node, vis);
+    G4_VCALL<void>(node, 76, static_cast<uint32_t>(vis));
 
     void *worldMgr = GetWorldManagerSingleton();
     int rootContainer = sub_5B9810(static_cast<int>(reinterpret_cast<uintptr_t>(worldMgr))); // G4_PTR32
-    using AttachFn = void (*)(int, uint32_t **);
-    AttachFn attachFn = *reinterpret_cast<AttachFn *>(
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rootContainer)) + 104u); // G4_PTR32
-
     uint32_t *nodePtr = G4_VCALL<uint32_t *>(this, 168);
     uint32_t *nodeRef = nodePtr;
     if (nodePtr != nullptr)
@@ -161,7 +150,7 @@ void BaseObject::initSceneNode()
                 reinterpret_cast<char *>(nodePtr) + *reinterpret_cast<uint32_t *>(*nodePtr - 16) + 4),
             1u);
     }
-    attachFn(rootContainer, &nodeRef);
+    G4_VCALL<void>(rootContainer, 104, &nodeRef);
     if (nodeRef != nullptr)
     {
         volatile int32_t *refCtrl = reinterpret_cast<volatile int32_t *>(

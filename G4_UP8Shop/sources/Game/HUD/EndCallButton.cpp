@@ -48,7 +48,8 @@ EndCallButton::~EndCallButton()
 void EndCallButton::update(int /*dt*/)
 {
     int *missionMgr = getMissionManager();
-    int32_t missionIdx = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(missionMgr[13]) + 36u); // G4_PTR32
+    uint8_t *curMission = *reinterpret_cast<uint8_t **>(missionMgr + 13);
+    int32_t missionIdx = *reinterpret_cast<int32_t *>(curMission + 36);
     if (missionIdx < 0 || static_cast<uint32_t>(missionIdx) >= static_cast<uint32_t>(dword_20D9980))
     {
         hide();

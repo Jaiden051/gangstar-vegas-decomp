@@ -5,9 +5,9 @@
 #include <cstdlib>
 
 // Recovered bodies (sources/Recovered)
-extern "C" void g4r_821740(void);
-extern "C" void g4r_81fde0(void);
-extern "C" void g4r_81f660(void);
+extern "C" void *g4r_821740(void *g4p_a1);
+extern "C" int16_t g4r_81fde0(void *g4p_a1, int32_t g4p_a2);
+extern "C" int32_t *g4r_81f660(void *g4p_a1, const void *g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 
 namespace {
 
@@ -189,8 +189,7 @@ void AnalogStick::update(int /*dt*/)
 // Binary VA: 0x821740
 void AnalogStick::Poke()
 {
-    reinterpret_cast<void (*)(uint32_t)>(&g4r_821740)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_821740(this);
 }
 
 // Binary VA: 0x81f900
@@ -218,9 +217,7 @@ const char *AnalogStick::GetTargetName() const
 // Binary VA: 0x81fde0
 void AnalogStick::OnProcessTouch(int touchId)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_81fde0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(touchId));
+    g4r_81fde0(this, touchId);
 }
 
 // Binary VA: 0x820e90
@@ -273,11 +270,7 @@ void AnalogStick::OnHide()
 G4Vector2i AnalogStick::OnGetCurrentPosition(int x, int y) const
 {
     G4Vector2i out{ 0, 0 };
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_81f660)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)),  // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)),  // G4_PTR32
-        static_cast<uint32_t>(x),
-        static_cast<uint32_t>(y));
+    g4r_81f660(&out, this, x, y);
     return out;
 }
 

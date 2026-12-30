@@ -47,11 +47,10 @@ bool ActorGameBase::GetObjectsFunctor::operator()(LevelObject *obj, void *userDa
     (void)userData;
     if (m_predicate != nullptr && m_predicate(obj))
     {
-        int node = opNew(0xCu);
-        if (node != -8)
-            *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 8)) =
-                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)); // G4_PTR32
-        sub_1901920(node, static_cast<int>(reinterpret_cast<uintptr_t>(m_outList))); // G4_PTR32
+        auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xCu, 0, 0, 0));
+        if (node != nullptr)
+            *reinterpret_cast<GameObjectInterface **>(node + 8) = obj;
+        sub_1901920(node, m_outList);
     }
     return true;
 }

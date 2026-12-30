@@ -26990,7 +26990,7 @@ const char ** sub_A47800(const char **a1, int a2)
 // Function: sub_A47850  (binary VA: 0xa47850)
 // Original: sub_A47850
 // ----------------------------------------------------------------------------
-static int g4_VersionUpdater_InitKeychain(int a1)
+static int g4_VersionUpdater_InitKeychain(VersionUpdater *a1)
 {
   char v1; // di
   const char *Instance;
@@ -27092,7 +27092,7 @@ LABEL_37:
       if ( v16 >= 0 )
       {
 LABEL_24:
-        *(uint32_t *)(a1 + 8) = v13;
+        reinterpret_cast<uint32_t *>(a1)[2] = v13;
         return ((g4_std::string::Destroy(v21)), (int)0);
       }
     }
@@ -27109,7 +27109,7 @@ LABEL_28:
 
 void g4_VersionUpdater_InitOwnFields(VersionUpdater *self)
 {
-  g4_VersionUpdater_InitKeychain(static_cast<int>(reinterpret_cast<uintptr_t>(self))); // G4_PTR32
+  g4_VersionUpdater_InitKeychain(self);
 }
 
 int sub_A47850(int a1)

@@ -12,12 +12,12 @@ namespace {
 
 inline Weapon *ResolveLevelObjectOwner(Weapon *self)
 {
-    const uint32_t *rtti = reinterpret_cast<const uint32_t *>(self->GetRtti());
+    const void *const *rtti = reinterpret_cast<const void *const *>(self->GetRtti());
     while (rtti != nullptr)
     {
-        if (rtti == reinterpret_cast<const uint32_t *>(&dword_20DE814))
+        if (rtti == reinterpret_cast<const void *const *>(&dword_20DE814))
             return self;
-        rtti = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(rtti[1])); // G4_PTR32
+        rtti = static_cast<const void *const *>(rtti[1]);
     }
     return nullptr;
 }

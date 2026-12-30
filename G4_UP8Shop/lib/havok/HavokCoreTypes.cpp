@@ -156,7 +156,7 @@ void * g4r_1a9cd10(int32_t, void *, int32_t, void *, void *, void *);
 }
 
 namespace {
-inline int32_t g4_ptr32(const void *p) { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
+// g4_ptr32 removed: all local __asm__ decls accept pointers directly
 inline uint32_t g4_f32_to_bits(float f) { uint32_t u = 0; std::memcpy(&u, &f, 4); return u; }
 inline float g4_bits_to_f32(uint32_t u) { float f = 0.0f; std::memcpy(&f, &u, 4); return f; }
 void hkRouterFree(void *ptr, int32_t size) {
@@ -353,7 +353,7 @@ int32_t g4_kfn_1a9c680(void *, void *, void *) __asm__("_ZN27hkTrackerFlagsLayou
 int32_t g4_kfn_1a9c710(void) __asm__("_ZN31hkTrackerStringMapLayoutHandler7getSizeEv");
 int32_t g4_kfn_1a9cb70(void) __asm__("_ZN30hkTrackerJobQueueLayoutHandler7getSizeEv");
 int32_t g4_kfn_1a9cb80(void) __asm__("_ZN41hkTrackerJobQueueDynamicDataLayoutHandler7getSizeEv");
-int32_t g4_kfn_6b1450(int32_t) __asm__("_Z10sub_6B1450i");
+int32_t g4_kfn_6b1450(const void *) __asm__("_Z10sub_6B1450i");
 void g4_kfn_6b1e30(void *) __asm__("_Z10sub_6B1E30PN17hkMemoryAllocator4SelfE");
 }
 
@@ -370,7 +370,7 @@ void hkContainerTempAllocator::Allocator::operator delete(void *p, size_t nbytes
 // --- Out-of-line Havok core base dtors (3A-12a Blocker #2: emit native _ZTVs) ---
 hkBaseObject::~hkBaseObject() = default; // [0..1] 0x6b0bf0 / 0x6b0c10 (NONHEAP_NO_FREE_D0)
 hkSeekableStreamReader::~hkSeekableStreamReader() = default; // [0..1] 0x6b1460 / 0x6b2480
-int32_t hkSeekableStreamReader::vslot_09_isSeekTellSupported() { return g4_kfn_6b1450(g4_ptr32(this)); } // [9] 0x6b1450
+int32_t hkSeekableStreamReader::vslot_09_isSeekTellSupported() { return g4_kfn_6b1450(this); } // [9] 0x6b1450
 hkFileSystem::~hkFileSystem() = default; // [0..1] 0x6b1430 / 0x6b24f0
 
 // --- hkMemoryAllocator::ExtendedInterface ---
@@ -673,7 +673,7 @@ G4HkSret4 hkMemoryStreamReader::isOk() const { G4HkSret4 ret; g4_kfn_1a88d50(&re
 int32_t hkMemoryStreamReader::read(void *a0, int32_t a1) { return static_cast<int32_t>(g4_kfn_1a88df0(const_cast<void *>(static_cast<const void *>(this)), const_cast<void *>(static_cast<const void *>(a0)), static_cast<int32_t>(a1))); } // RDI_KFNMAP 0x1a88df0
 int32_t hkMemoryStreamReader::skip(int32_t a0) { return static_cast<int32_t>(g4_kfn_1a88d20(const_cast<void *>(static_cast<const void *>(this)), static_cast<int32_t>(a0))); } // RDI_KFNMAP 0x1a88d20
 int32_t hkMemoryStreamReader::peek(void *a0, int32_t a1) { return static_cast<int32_t>(g4_kfn_1a88e50(const_cast<void *>(static_cast<const void *>(this)), const_cast<void *>(static_cast<const void *>(a0)), static_cast<int32_t>(a1))); } // RDI_KFNMAP 0x1a88e50
-int32_t hkMemoryStreamReader::vslot_09_isSeekTellSupported() { return static_cast<int32_t>(g4_kfn_6b1450(static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))))); } // RDI_KFNMAP 0x6b1450
+int32_t hkMemoryStreamReader::vslot_09_isSeekTellSupported() { return static_cast<int32_t>(g4_kfn_6b1450(this)); } // RDI_KFNMAP 0x6b1450
 G4HkSret4 hkMemoryStreamReader::seek(int32_t a0, int32_t a1) { G4HkSret4 ret; g4_kfn_1a88d70(&ret, static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))), static_cast<int32_t>(a0), static_cast<int32_t>(a1)); return ret; } // RDI_KFNMAP 0x1a88d70
 int32_t hkMemoryStreamReader::tell() const { return static_cast<int32_t>(g4_kfn_1a88de0(const_cast<void *>(static_cast<const void *>(this)))); } // RDI_KFNMAP 0x1a88de0
 
@@ -929,7 +929,7 @@ AAReader::~AAReader() { g4_kfn_15464a0(reinterpret_cast<void *>(this)); } // D1 
 G4HkSret4 AAReader::isOk() const { G4HkSret4 ret; g4_kfn_15462c0(&ret, static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this))))); return ret; } // RDI_KFNMAP 0x15462c0
 int32_t AAReader::read(void *a0, int32_t a1) { return static_cast<int32_t>(g4r_1546440(static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(a0)))), static_cast<int32_t>(a1))); } // G4R_RECOVERED 0x1546440
 int32_t AAReader::peek(void *a0, int32_t a1) { return static_cast<int32_t>(g4r_15463d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(a0)))), static_cast<int32_t>(a1))); } // G4R_RECOVERED 0x15463d0
-int32_t AAReader::vslot_09_isSeekTellSupported() { return static_cast<int32_t>(g4_kfn_6b1450(static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))))); } // RDI_KFNMAP 0x6b1450
+int32_t AAReader::vslot_09_isSeekTellSupported() { return static_cast<int32_t>(g4_kfn_6b1450(this)); } // RDI_KFNMAP 0x6b1450
 G4HkSret4 AAReader::seek(int32_t a0, int32_t a1) { G4HkSret4 ret; g4r_1546380(&ret, static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))), static_cast<int32_t>(a0), static_cast<int32_t>(a1)); return ret; } // G4R_RECOVERED 0x1546380
 int32_t AAReader::tell() const { return static_cast<int32_t>(g4r_1546340(static_cast<int32_t>(reinterpret_cast<uintptr_t>(const_cast<void *>(static_cast<const void *>(this)))))); } // G4R_RECOVERED 0x1546340
 

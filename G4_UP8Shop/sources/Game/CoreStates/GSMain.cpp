@@ -56,10 +56,10 @@ int *getVoxListenerSingleton()
 
 void appendPopupNode(void *listHead, int32_t popupId)
 {
-    int node = sub_4EB830(0xCu);
-    if (node != -8)
-        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node) + 8u) = static_cast<uint32_t>(popupId); // G4_PTR32
-    sub_1901920(node, static_cast<int>(reinterpret_cast<uintptr_t>(listHead))); // G4_PTR32
+    auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xCu, 0, 0, 1));
+    if (node != nullptr)
+        *reinterpret_cast<uint32_t *>(node + 8) = static_cast<uint32_t>(popupId);
+    sub_1901920(node, listHead);
 }
 
 } // namespace

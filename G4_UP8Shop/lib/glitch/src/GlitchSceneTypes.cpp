@@ -71,7 +71,7 @@ extern "C" {
   uint32_t * g4r_ea4e40(uint32_t * g4p_this, const void *g4p_a2, uint32_t g4p_a3);
   int32_t g4r_ea5830(uint32_t * g4p_this, uint32_t * g4p_a2);
   int32_t g4r_ea5a10(uint32_t * g4p_this, uint32_t * g4p_a2);
-  uint32_t * g4r_ea5c20(int32_t g4p_a1, uint32_t * * g4p_a2);
+  uint32_t * g4r_ea5c20(void * g4p_a1, uint32_t * * g4p_a2);
   void g4r_ea5f40(uint32_t * g4p_this);
   void g4r_ea5fe0(uint32_t * g4p_this);
   void g4r_ea67f0(void * * g4p_this);
@@ -98,7 +98,7 @@ extern "C" {
   uint32_t * g4r_ec19e0(uint32_t * g4p_a1, const void *g4p_a2, const void *g4p_a3, int32_t g4p_a4, uint8_t g4p_a5, uint32_t * g4p_a6);
   uint32_t * g4r_ec1ad0(uint32_t * g4p_a1, const void *g4p_a2, float * g4p_a3, int32_t * g4p_a4);
   void g4r_ec5c00(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3);
-  void g4r_ecdc40(int32_t g4p_a1, int32_t * * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t * * g4p_a5);
+  void g4r_ecdc40(void * g4p_a1, int32_t * * g4p_a2, const void * g4p_a3, void * g4p_a4, int32_t * * g4p_a5);
   int32_t g4r_ed3600(const void *g4p_var128, float * g4p_a2, int32_t * g4p_a3, float * g4p_a4, uint32_t * g4p_a5);
   uint32_t * g4r_ed4b00(uint32_t * g4p_a1, const void *g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4, float * g4p_a5, const void *g4p_a6, const void *g4p_a7, const void *g4p_a8, int32_t g4p_a9, const void *g4p_a10);
   uint32_t g4r_ede540(uint32_t * g4p_this);
@@ -131,7 +131,7 @@ extern "C" {
   void g4r_efdd60(uint32_t * g4p_this);
   int32_t g4r_efde10(uint32_t * g4p_arg0_1, const void *g4p_a2, uint32_t * * g4p_a3);
   void g4r_efdf80(uint32_t * g4p_this);
-  int32_t g4r_eff440(uint32_t * g4p_arg0_1, int32_t g4p_a2, uint32_t * * g4p_a3);
+  int32_t g4r_eff440(uint32_t * g4p_arg0_1, void * g4p_a2, uint32_t * * g4p_a3);
   void g4r_f019e0(uint32_t * g4p_this);
   void g4r_f01a50(uint32_t * g4p_this);
   void g4r_f03650(uint32_t * g4p_this);
@@ -151,12 +151,12 @@ extern "C" {
   int32_t g4r_f4a260(const void *g4p_a1, uint32_t * g4p_a2, const void *g4p_a3);
   uint32_t * g4r_f4ab50(int32_t * g4p_a1, const void *g4p_a2);
   int32_t g4r_f518d0(uint32_t * g4p_this, void * g4p_a2);
-  void g4r_f51cb0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+  void g4r_f51cb0(uint32_t * g4p_a1, void * g4p_a2, uint32_t * g4p_a3);
   int32_t g4r_f52250(const void *g4p_a1, const void *g4p_a2, const void *g4p_a3);
   int32_t g4r_f522a0(uint32_t * g4p_a1, char * g4p_a2, uint32_t * g4p_a3);
   void g4r_f52330(const void *g4p_a1, const void *g4p_a2, uint32_t * g4p_a3);
   int32_t g4r_f524a0(const void *g4p_a1, const void *g4p_a2, uint32_t * g4p_a3);
-  uint32_t * g4r_f525a0(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+  uint32_t * g4r_f525a0(void * g4p_a1, void * g4p_a2, uint32_t * g4p_a3);
   uint32_t * g4r_f52c00(uint32_t * g4p_this, const void *g4p_a2);
   uint32_t * g4r_f52d20(uint32_t * g4p_this, uint32_t * g4p_a2);
   uint32_t * g4r_f52e00(uint32_t * g4p_this, const void *g4p_a2);
@@ -698,7 +698,7 @@ template <> CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::
 template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::start(CSceneManager *smgr, const void *rootNode)
 {
     g4r_eff440(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(rootNode)));
 }
 template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::start(CSceneManager *smgr, const void *nodeList, int32_t)
@@ -789,7 +789,7 @@ void ISceneNodeAnimator::setAnimationClip(const char *name) { g4r_e9d240(reinter
 int32_t ISceneNodeAnimator::getAnimationClipIndex(const char *name) { return g4_recovered_call<int32_t, 2>(&g4r_e9d260, this, name); }
 void ISceneNodeAnimator::setTimelineCtrl(const void *ctrl)
 {
-    g4r_ea5c20(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ea5c20(this,
                const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(ctrl)));
 }
 ITimelineController *ISceneNodeAnimator::getTimelineCtrl() const
@@ -907,7 +907,7 @@ void ISceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *
 void ISceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options)
 {
     g4r_f51cb0(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)), // G4_PTR32
+               in,
                reinterpret_cast<uint32_t *>(options));
 }
 void ISceneNode::setCameraOffset(float offset) { ISceneNode::setCameraOffset(reinterpret_cast<Self *>(this), offset); }
@@ -1312,9 +1312,9 @@ void CTerrainSceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOp
 }
 void CTerrainSceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options)
 {
-    g4r_f525a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)),
-               reinterpret_cast<uint32_t *>(options)); // G4_PTR32
+    g4r_f525a0(this,
+               in,
+               reinterpret_cast<uint32_t *>(options));
 }
 G4GlitchIntrusivePtrSret CTerrainSceneNode::clone() const
 {
@@ -2077,10 +2077,10 @@ SDrawCompiler::~SDrawCompiler()
 }
 void SDrawCompiler::v_draw(const void *vs, const void *ps, video::CDriverBinding **b, const void *mb)
 {
-    g4r_ecdc40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ecdc40(this,
                const_cast<int32_t **>(reinterpret_cast<int32_t *const *>(vs)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(ps)),   // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(b)),    // G4_PTR32
+               ps,
+               b,
                const_cast<int32_t **>(reinterpret_cast<int32_t *const *>(mb)));
 }
 void SDrawCompiler::flushImpl(uint32_t flags) { g4r_e9d540(reinterpret_cast<uint32_t *>(this), static_cast<char>(flags)); }

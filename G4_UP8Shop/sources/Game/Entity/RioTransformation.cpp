@@ -3,7 +3,7 @@
 
 extern "C" {
 uint32_t *g4r_8dd290(void *g4p_a1, int32_t g4p_a2);
-void      g4r_8e34e0(int32_t g4p_a1, float *g4p_a2);
+void      g4r_8e34e0(void *g4p_a1, float *g4p_a2);
 }
 
 void RioTransformation::VerifyLayout()
@@ -112,8 +112,7 @@ void RioTransformation::SetPosition(const G4Vec3f &pos)
 // [78] Binary VA: 0x8e34e0 (g4r-backed)
 void RioTransformation::SetRotation(const G4Vec3f &euler)
 {
-    g4r_8e34e0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-               const_cast<float *>(&euler.x)); // G4_PTR32
+    g4r_8e34e0(this, const_cast<float *>(&euler.x));
 }
 
 // [79] Binary VA: 0x8db9f0

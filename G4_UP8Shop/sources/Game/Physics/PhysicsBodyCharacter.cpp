@@ -29,7 +29,7 @@ extern "C" uint32_t *g4r_6843f0(int32_t *g4p_a1, float *g4p_a2);
 extern "C" uint32_t *g4r_684690(int32_t *g4p_a1, uint32_t *g4p_a2);
 extern "C" float *g4r_68af20(float *g4p_a1, const void *g4p_a2, char g4p_a3);
 extern "C" float *g4r_68ba50(float *g4p_a1, const void *g4p_a2);
-extern "C" float *g4r_68ca60(float *g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4);
+extern "C" float *g4r_68ca60(float *g4p_a1, const void *g4p_a2, uint32_t g4p_a3, int32_t g4p_a4);
 extern "C" int32_t g4r_684490(int32_t *g4p_a1, float *g4p_a2);
 extern "C" float *g4r_687120(float *g4p_a1, const void *g4p_a2);
 extern "C" int32_t g4r_6861a0(void *g4p_a1, const void *g4p_a2);
@@ -721,7 +721,7 @@ G4AABBox3Df PhysicsHavokRigidBody::getShapeAabb(uint32_t shapeKey, bool flag) co
     G4AABBox3Df out{};
     g4r_68ca60(
         reinterpret_cast<float *>(&out),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         shapeKey,
         flag ? 1 : 0);
     return out;

@@ -2,10 +2,10 @@
 #include "Game/HUD/HudGauges.h"
 
 // Recovered bodies (sources/Recovered)
-extern "C" void g4r_7f7620(void);
-extern "C" void g4r_7fcf90(void);
-extern "C" void g4r_7f8810(void);
-extern "C" void g4r_7f6710(void);
+extern "C" int32_t g4r_7f7620(void *g4p_a1);
+extern "C" int32_t g4r_7fcf90(void *g4p_a1);
+extern "C" int32_t g4r_7f8810(void *g4p_a1);
+extern "C" int32_t g4r_7f6710(void *g4p_a1);
 
 // ============================================================================
 // HealthBar
@@ -39,8 +39,7 @@ void HealthBar::update(int dt)
 // Binary VA: 0x7f7620
 void HealthBar::Poke()
 {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f7620)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f7620(this);
 }
 
 // ============================================================================
@@ -72,15 +71,13 @@ void ArmorBar::update(int dt)
 // Binary VA: 0x7fcf90
 void ArmorBar::Poke()
 {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fcf90)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7fcf90(this);
 }
 
 // Binary VA: 0x7f8810
 void ArmorBar::OnShow()
 {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f8810)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f8810(this);
 }
 
 // ============================================================================
@@ -112,8 +109,7 @@ void RespectBar::update(int dt)
 // Binary VA: 0x7f6710
 void RespectBar::Poke()
 {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f6710)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f6710(this);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

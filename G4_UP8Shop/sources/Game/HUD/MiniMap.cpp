@@ -5,7 +5,7 @@
 #include <cmath>
 
 // Recovered body (sources/Recovered)
-extern "C" void g4r_8113f0(void);
+extern "C" int32_t g4r_8113f0(void *g4p_a1, int32_t g4p_a2);
 
 void MiniMap::VerifyLayout()
 {
@@ -125,9 +125,7 @@ MiniMap::~MiniMap()
 // Binary VA: 0x8113f0
 void MiniMap::update(int dt)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8113f0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(dt));
+    g4r_8113f0(this, dt);
 }
 
 // Binary VA: 0x7f3c40
@@ -209,15 +207,15 @@ void MiniMap::OnDetachObject(int index)
     {
         char flags = sub_C163D0(static_cast<int>(obj));
         auto *hudBytes = reinterpret_cast<uint8_t *>(m_swfMinimapHud);
-        uint32_t *iconVec = reinterpret_cast<uint32_t *>(hudBytes + ((flags & 0x10) != 0 ? 4 : 56));
+        uint8_t **iconVec = reinterpret_cast<uint8_t **>(hudBytes + ((flags & 0x10) != 0 ? 4 : 56));
         int32_t iconIdx = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(obj) + 148u); // G4_PTR32
         uint32_t vecCount = static_cast<uint32_t>(-991146299 * (static_cast<int32_t>(iconVec[1] - iconVec[0]) >> 2));
         if (iconIdx >= 0 && static_cast<uint32_t>(iconIdx) < vecCount)
         {
-            uintptr_t iconAddr = static_cast<uintptr_t>(iconVec[0]) + 52u * static_cast<uint32_t>(iconIdx); // G4_PTR32
+            uint8_t *iconAddr = iconVec[0] + 52u * static_cast<uint32_t>(iconIdx);
             gameswf::CharacterHandle::setVisible(reinterpret_cast<gameswf::CharacterHandle::Self *>(iconAddr), false);
-            *reinterpret_cast<uint8_t *>(iconAddr + 36u) = 1;
-            sub_5F76C0(reinterpret_cast<uint32_t *>(iconAddr + 40u), 0);
+            iconAddr[36] = 1;
+            sub_5F76C0(reinterpret_cast<uint32_t *>(iconAddr + 40), 0);
             sub_C167D0(static_cast<int>(obj), -1);
         }
         passObj = entries[2 * index];

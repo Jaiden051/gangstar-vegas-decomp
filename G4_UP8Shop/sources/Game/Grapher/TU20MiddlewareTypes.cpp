@@ -7,13 +7,13 @@ int32_t g4r_b679f0(void *g4p_a1);
 int32_t g4r_b8e9f0(void *g4p_a1);
 void   *g4r_b8f5d0(uint32_t *g4p_a1);
 void   *g4r_b8f050(void *g4p_a1);
-void   *g4r_b8dab0(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_v7);
-int32_t g4r_b67970(uint32_t *g4p_a1, uint32_t *g4p_a2);
-int32_t g4r_b678d0(uint32_t *g4p_a1, uint32_t *g4p_a2);
-int32_t g4r_b67840(uint32_t *g4p_a1, uint32_t *g4p_a2);
-int32_t g4r_b677c0(uint32_t *g4p_a1, uint32_t *g4p_a2);
-int32_t g4r_b67720(uint32_t *g4p_a1, uint32_t *g4p_a2);
-int32_t g4r_b67690(uint32_t *g4p_a1, uint32_t *g4p_a2);
+int32_t   g4r_b8dab0(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_v7);
+uint32_t *g4r_b67970(uint32_t *g4p_a1, uint32_t *g4p_a2);
+uint32_t *g4r_b678d0(uint32_t *g4p_a1, uint32_t *g4p_a2);
+uint32_t *g4r_b67840(uint32_t *g4p_a1, uint32_t *g4p_a2);
+uint32_t *g4r_b677c0(uint32_t *g4p_a1, uint32_t *g4p_a2);
+uint32_t *g4r_b67720(uint32_t *g4p_a1, uint32_t *g4p_a2);
+uint32_t *g4r_b67690(uint32_t *g4p_a1, uint32_t *g4p_a2);
 }
 
 int (**sub_B8EC50(int a1))(int);
@@ -258,38 +258,31 @@ VehicleSoundsInternal::~VehicleSoundsInternal() {
 }
 
 int VehicleSoundsInternal::GetData(int *buf, int nbSamples, int flags) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(
-        g4r_b8dab0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(buf), nbSamples, flags))); // G4_PTR32
+    return g4r_b8dab0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(buf), nbSamples, flags);
 }
 
 uint32_t *VehicleSoundsInternal::Get3DEmitterParameters(uint32_t *out) {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_b67970(reinterpret_cast<uint32_t *>(this), out))); // G4_PTR32
+    return g4r_b67970(reinterpret_cast<uint32_t *>(this), out);
 }
 
 uint32_t *VehicleSoundsInternal::Get3DPositionState(uint32_t *out) {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_b678d0(reinterpret_cast<uint32_t *>(this), out))); // G4_PTR32
+    return g4r_b678d0(reinterpret_cast<uint32_t *>(this), out);
 }
 
 uint32_t *VehicleSoundsInternal::Get3DVelocityState(uint32_t *out) {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_b67840(reinterpret_cast<uint32_t *>(this), out))); // G4_PTR32
+    return g4r_b67840(reinterpret_cast<uint32_t *>(this), out);
 }
 
 uint32_t *VehicleSoundsInternal::Set3DEmitterParameters(uint32_t *in) {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_b677c0(reinterpret_cast<uint32_t *>(this), in))); // G4_PTR32
+    return g4r_b677c0(reinterpret_cast<uint32_t *>(this), in);
 }
 
 uint32_t *VehicleSoundsInternal::Set3DPositionState(uint32_t *in) {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_b67720(reinterpret_cast<uint32_t *>(this), in))); // G4_PTR32
+    return g4r_b67720(reinterpret_cast<uint32_t *>(this), in);
 }
 
 uint32_t *VehicleSoundsInternal::Set3DVelocityState(uint32_t *in) {
-    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        g4r_b67690(reinterpret_cast<uint32_t *>(this), in))); // G4_PTR32
+    return g4r_b67690(reinterpret_cast<uint32_t *>(this), in);
 }
 
 // D1: 0xb66ab0 -> one-way call to sub_B66AB0 (base MinibusDataGeneratorInterface dtor is trivial)

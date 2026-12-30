@@ -4,8 +4,8 @@
 #include <cstring>
 
 // Recovered libstdc++ COW std::string readers (sources/Recovered/recovered_flagged.c)
-extern "C" void g4r_c21700(void);
-extern "C" void g4r_c217e0(void);
+extern "C" int32_t g4r_c21700(void *g4p_a1, void *g4p_a2);
+extern "C" uint32_t g4r_c217e0(void *g4p_a1, void *g4p_a2);
 
 namespace {
 inline uint16_t Swap16(uint16_t v)
@@ -174,21 +174,13 @@ char *DataStream::ReadString(char *outBuf, int /*maxLen*/)
 // Binary VA: 0xc21700
 int DataStream::ReadStringShortSize(void *outStdString)
 {
-    return static_cast<int>(
-        reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c21700)(
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)),         // G4_PTR32
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(outStdString))) // G4_PTR32
-    );
+    return static_cast<int>(g4r_c21700(this, outStdString));
 }
 
 // Binary VA: 0xc217e0
 size_t DataStream::ReadString(void *outStdString)
 {
-    return static_cast<size_t>(
-        reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c217e0)(
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)),         // G4_PTR32
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(outStdString))) // G4_PTR32
-    );
+    return static_cast<size_t>(g4r_c217e0(this, outStdString));
 }
 
 // Binary VA: 0xc218b0

@@ -5,16 +5,16 @@
 #include <cstddef>
 #include <cstdint>
 
-extern "C" uint32_t g4r_e94750(uint32_t g4p_this, uint32_t g4p_name);
-extern "C" uint32_t g4r_e94780(uint32_t g4p_this, uint32_t g4p_idx);
-extern "C" uint32_t g4r_e94600(uint32_t g4p_this, uint32_t g4p_name);
-extern "C" uint32_t g4r_e94630(uint32_t g4p_this, uint32_t g4p_idx);
-extern "C" uint32_t g4r_e944b0(uint32_t g4p_this, uint32_t g4p_name);
-extern "C" uint32_t g4r_e944e0(uint32_t g4p_this, uint32_t g4p_idx);
-extern "C" uint32_t g4r_efacc0(uint32_t g4p_this, uint32_t g4p_name);
-extern "C" uint32_t g4r_efacf0(uint32_t g4p_this, uint32_t g4p_idx);
-extern "C" uint32_t g4r_efab70(uint32_t g4p_this, uint32_t g4p_name);
-extern "C" uint32_t g4r_efaba0(uint32_t g4p_this, uint32_t g4p_idx);
+extern "C" int32_t g4r_e94750(const void *g4p_this, const char *g4p_name);
+extern "C" int32_t g4r_e94780(const void *g4p_this, int32_t g4p_idx);
+extern "C" int32_t g4r_e94600(const void *g4p_this, const unsigned short *g4p_name);
+extern "C" int32_t g4r_e94630(const void *g4p_this, int32_t g4p_idx);
+extern "C" int32_t g4r_e944b0(const void *g4p_this, const unsigned long *g4p_name);
+extern "C" int32_t g4r_e944e0(const void *g4p_this, int32_t g4p_idx);
+extern "C" int32_t g4r_efacc0(const void *g4p_this, const wchar_t *g4p_name);
+extern "C" int32_t g4r_efacf0(const void *g4p_this, int32_t g4p_idx);
+extern "C" int32_t g4r_efab70(const void *g4p_this, const char *g4p_name);
+extern "C" int32_t g4r_efaba0(const void *g4p_this, int32_t g4p_idx);
 
 extern "C" double g4r_e94db0(uint32_t *g4p_this, int32_t g4p_a2);
 extern "C" double g4r_e95040(uint32_t *g4p_this, int32_t g4p_a2);
@@ -206,17 +206,13 @@ const char *CXMLReaderImpl<char, IXMLBase>::getAttributeValueSafe(const char *na
 template <>
 int32_t CXMLReaderImpl<char, IXMLBase>::getAttributeValueAsInt(const char *name) const
 {
-    return static_cast<int32_t>(g4r_e94750(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)))); // G4_PTR32
+    return g4r_e94750(this, name);
 }
 
 template <>
 int32_t CXMLReaderImpl<char, IXMLBase>::getAttributeValueAsInt(int32_t idx) const
 {
-    return static_cast<int32_t>(g4r_e94780(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(idx)));
+    return g4r_e94780(this, idx);
 }
 
 template <>
@@ -272,17 +268,13 @@ const unsigned short *CXMLReaderImpl<unsigned short, IXMLBase>::getAttributeValu
 template <>
 int32_t CXMLReaderImpl<unsigned short, IXMLBase>::getAttributeValueAsInt(const unsigned short *name) const
 {
-    return static_cast<int32_t>(g4r_e94600(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)))); // G4_PTR32
+    return g4r_e94600(this, name);
 }
 
 template <>
 int32_t CXMLReaderImpl<unsigned short, IXMLBase>::getAttributeValueAsInt(int32_t idx) const
 {
-    return static_cast<int32_t>(g4r_e94630(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(idx)));
+    return g4r_e94630(this, idx);
 }
 
 template <>
@@ -339,17 +331,13 @@ const unsigned long *CXMLReaderImpl<unsigned long, IXMLBase>::getAttributeValueS
 template <>
 int32_t CXMLReaderImpl<unsigned long, IXMLBase>::getAttributeValueAsInt(const unsigned long *name) const
 {
-    return static_cast<int32_t>(g4r_e944b0(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)))); // G4_PTR32
+    return g4r_e944b0(this, name);
 }
 
 template <>
 int32_t CXMLReaderImpl<unsigned long, IXMLBase>::getAttributeValueAsInt(int32_t idx) const
 {
-    return static_cast<int32_t>(g4r_e944e0(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(idx)));
+    return g4r_e944e0(this, idx);
 }
 
 template <>
@@ -388,35 +376,27 @@ bool CXMLReaderImpl<wchar_t, glitch::IReferenceCounted>::readToNextElement()
 template <>
 const wchar_t *CXMLReaderImpl<wchar_t, glitch::IReferenceCounted>::getAttributeValue(const wchar_t *name) const
 {
-    return reinterpret_cast<const wchar_t *>(static_cast<uintptr_t>(
-        CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValue(
-            const_cast<CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *>(this),
-            name))); // G4_PTR32
+    return CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValue(
+        const_cast<CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *>(this), name);
 }
 
 template <>
 const wchar_t *CXMLReaderImpl<wchar_t, glitch::IReferenceCounted>::getAttributeValueSafe(const wchar_t *name) const
 {
-    return reinterpret_cast<const wchar_t *>(static_cast<uintptr_t>(
-        CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueSafe(
-            const_cast<CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *>(this),
-            name))); // G4_PTR32
+    return CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttributeValueSafe(
+        const_cast<CXMLReaderImpl<wchar_t, glitch::IReferenceCounted> *>(this), name);
 }
 
 template <>
 int32_t CXMLReaderImpl<wchar_t, glitch::IReferenceCounted>::getAttributeValueAsInt(const wchar_t *name) const
 {
-    return static_cast<int32_t>(g4r_efacc0(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)))); // G4_PTR32
+    return g4r_efacc0(this, name);
 }
 
 template <>
 int32_t CXMLReaderImpl<wchar_t, glitch::IReferenceCounted>::getAttributeValueAsInt(int32_t idx) const
 {
-    return static_cast<int32_t>(g4r_efacf0(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(idx)));
+    return g4r_efacf0(this, idx);
 }
 
 template <>
@@ -455,35 +435,27 @@ bool CXMLReaderImpl<char, glitch::IReferenceCounted>::readToNextElement()
 template <>
 const char *CXMLReaderImpl<char, glitch::IReferenceCounted>::getAttributeValue(const char *name) const
 {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(
-        CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(
-            const_cast<CXMLReaderImpl<char, glitch::IReferenceCounted> *>(this),
-            name))); // G4_PTR32
+    return CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(
+        const_cast<CXMLReaderImpl<char, glitch::IReferenceCounted> *>(this), name);
 }
 
 template <>
 const char *CXMLReaderImpl<char, glitch::IReferenceCounted>::getAttributeValueSafe(const char *name) const
 {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(
-        CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueSafe(
-            const_cast<CXMLReaderImpl<char, glitch::IReferenceCounted> *>(this),
-            name))); // G4_PTR32
+    return CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueSafe(
+        const_cast<CXMLReaderImpl<char, glitch::IReferenceCounted> *>(this), name);
 }
 
 template <>
 int32_t CXMLReaderImpl<char, glitch::IReferenceCounted>::getAttributeValueAsInt(const char *name) const
 {
-    return static_cast<int32_t>(g4r_efab70(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)))); // G4_PTR32
+    return g4r_efab70(this, name);
 }
 
 template <>
 int32_t CXMLReaderImpl<char, glitch::IReferenceCounted>::getAttributeValueAsInt(int32_t idx) const
 {
-    return static_cast<int32_t>(g4r_efaba0(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(idx)));
+    return g4r_efaba0(this, idx);
 }
 
 template <>

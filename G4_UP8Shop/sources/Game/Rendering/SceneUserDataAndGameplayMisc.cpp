@@ -188,8 +188,8 @@ DistrictManager::District::District(int32_t id)
                 uint32_t val = 0;
                 if (tier < entry[9])
                 {
-                    const uintptr_t arr2 = static_cast<uintptr_t>(entry[8]); // G4_PTR32
-                    val = *reinterpret_cast<uint32_t *>(arr2 + 4 * tier);
+                    uint32_t *arr2 = *reinterpret_cast<uint32_t **>(entry + 8);
+                    val = arr2[tier];
                 }
                 m_field2C = val;
             }

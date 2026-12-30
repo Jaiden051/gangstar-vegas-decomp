@@ -50,7 +50,7 @@ public:
     int32_t vslot0_onEventA() override;                                     // [0]    0xc1c960 [g4r]
     int32_t vslot1_onEventB(int32_t arg) override;                          // [1]    0xc1c730
     ~GamepadControllerManager() override;                                   // [2..3] D1: 0xc20180, D0: 0xc20330
-    virtual int32_t vslot4_setEnabled(char enabled);                        // [4]    0xc20520 (5 slots!)
+    virtual void    *vslot4_setEnabled(char enabled);                       // [4]    0xc20520 (5 slots!)
 
     static void VerifyLayout();
 
@@ -111,9 +111,9 @@ public:
     static void ConstructBase(HudButtonMappingBase *self);
     static void VerifyLayout();
 
-    uint32_t m_list04[2];                                                   // +0x04..+0x0b (std::list head)
-    uint32_t m_list0C[2];                                                   // +0x0c..+0x13 (mouseDown list head)
-    uint32_t m_list14[2];                                                   // +0x14..+0x1b (mouseUp list head)
+    void    *m_list04[2];                                                   // +0x04..+0x0b (std::list head)
+    void    *m_list0C[2];                                                   // +0x0c..+0x13 (mouseDown list head)
+    void    *m_list14[2];                                                   // +0x14..+0x1b (mouseUp list head)
     int32_t  m_ids1C[4];                                                    // +0x1c..+0x2b (-1)
     bool     m_flags2C[4];                                                  // +0x2c..+0x2f (false)
 

@@ -311,22 +311,19 @@ const char *LevelObject::GetName() const
 G4Vec3f LevelObject::GetPosition() const
 {
     G4Vec3f out;
-    int node = G4_VCALL<int>(this, 168);
-    if (node != 0)
+    auto *node = G4_VCALL<uint8_t *>(this, 168);
+    if (node != nullptr)
     {
-        uint32_t vtbl = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node)); // G4_PTR32
-        if ((*reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(node + 245)) & 8u) != 0)
+        if ((node[245] & 8u) != 0)
         {
-            float *box = reinterpret_cast<float *>(
-                (*reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(vtbl + 64)))(node)); // G4_PTR32
+            float *box = G4_VCALL<float *>(node, 64);
             out.x = (box[3] + box[0]) * 0.5f;
             out.y = (box[4] + box[1]) * 0.5f;
             out.z = (box[5] + box[2]) * 0.5f;
         }
         else
         {
-            float *mat = reinterpret_cast<float *>(
-                (*reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(vtbl + 72)))(node)); // G4_PTR32
+            float *mat = G4_VCALL<float *>(node, 72);
             out.x = mat[12];
             out.y = mat[13];
             out.z = mat[14];
@@ -491,32 +488,32 @@ void LevelObject::setProperty(int32_t /*propId*/, int32_t /*value*/)
 // [31] Binary VA: 0xc11080
 void LevelObject::notifyLevelObjectOfDespawn()
 {
-    uint32_t *lists = *reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(m_objManager) + 32);
-    LevelObject *cur = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(lists[4])); // G4_PTR32
+    LevelObject **lists = *reinterpret_cast<LevelObject ***>(static_cast<uint8_t *>(m_objManager) + 32);
+    LevelObject *cur = lists[4];
     while (cur != nullptr)
     {
         G4_VCALL<void>(cur, 136, this);
         cur = cur->m_loNext;
     }
 
-    lists = *reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(m_objManager) + 32);
-    cur = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(lists[22])); // G4_PTR32
+    lists = *reinterpret_cast<LevelObject ***>(static_cast<uint8_t *>(m_objManager) + 32);
+    cur = lists[22];
     while (cur != nullptr)
     {
         G4_VCALL<void>(cur, 136, this);
         cur = cur->m_loNext;
     }
 
-    lists = *reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(m_objManager) + 32);
-    cur = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(lists[16])); // G4_PTR32
+    lists = *reinterpret_cast<LevelObject ***>(static_cast<uint8_t *>(m_objManager) + 32);
+    cur = lists[16];
     while (cur != nullptr)
     {
         G4_VCALL<void>(cur, 136, this);
         cur = cur->m_loNext;
     }
 
-    lists = *reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(m_objManager) + 32);
-    cur = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(lists[10])); // G4_PTR32
+    lists = *reinterpret_cast<LevelObject ***>(static_cast<uint8_t *>(m_objManager) + 32);
+    cur = lists[10];
     while (cur != nullptr)
     {
         G4_VCALL<void>(cur, 136, this);

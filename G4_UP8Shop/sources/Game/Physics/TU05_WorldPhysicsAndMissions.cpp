@@ -14570,11 +14570,11 @@ int sub_677820(int a1)
 // Function: sub_6778D0  (binary VA: 0x6778d0)
 // Original: sub_6778D0
 // ----------------------------------------------------------------------------
-extern "C" void g4r_6778d0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+extern "C" void g4r_6778d0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 void * sub_6778D0(int a1, long double a2, int a3, int a4, int a5)
 {
   (void)a1; (void)a2;
-  g4r_6778d0((int32_t)a3, (int32_t)a4, (int32_t)a5);
+  g4r_6778d0((void *)(uintptr_t)a3, (int32_t)a4, (int32_t)a5);
   return nullptr;
 }
 

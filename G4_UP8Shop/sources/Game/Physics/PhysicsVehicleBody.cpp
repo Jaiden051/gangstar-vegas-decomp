@@ -17,7 +17,7 @@ extern "C" int32_t g4r_6bc160(float *g4p_a1, float g4p_a2);
 extern "C" int32_t g4r_6c1100(uint32_t *g4p_a1, const void *g4p_a2);
 extern "C" int32_t g4r_6b3b30(void *g4p_a1, int32_t g4p_arg4, const void *g4p_a2);
 extern "C" int32_t g4r_6b2dc0(void *g4p_a1, void *g4p_a2);
-extern "C" int32_t g4r_688c50(int32_t g4p_a1);
+extern "C" int32_t g4r_688c50(const void *g4p_a1);
 
 // Direct typed declaration resolving to `_Z10sub_6C13B0Pji` in Core/RecoveredDecompFuncs.inl
 // (bypasses DFD's variadic `int sub_6C13B0(...)` declaration).
@@ -275,9 +275,9 @@ PhysicsBoatBody::PhysicsBoatBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "BOAT");
     if (mgr != 0)
     {
-        const int ctx = sub_4EBBF0(0x14u, 1);
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
         sub_6EF440(ctx, mgr, 24);
-        m_context = reinterpret_cast<PhysicsBoatContext *>(static_cast<uintptr_t>(ctx)); // G4_PTR32
+        m_context = reinterpret_cast<PhysicsBoatContext *>(ctx);
     }
 }
 
@@ -399,9 +399,9 @@ PhysicsHelicopterBody::PhysicsHelicopterBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "HELICOPTER");
     if (mgr != 0)
     {
-        const int ctx = sub_4EBBF0(0x14u, 1);
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
         sub_6C4330(ctx, mgr, 13);
-        m_context = reinterpret_cast<PhysicsHelicopterContext *>(static_cast<uintptr_t>(ctx)); // G4_PTR32
+        m_context = reinterpret_cast<PhysicsHelicopterContext *>(ctx);
     }
 }
 
@@ -553,9 +553,9 @@ PhysicsJetpackBody::PhysicsJetpackBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "JETPACK");
     if (mgr != 0)
     {
-        const int ctx = sub_4EBBF0(0x14u, 1);
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
         sub_6C4880(ctx, mgr, 16);
-        m_context = reinterpret_cast<PhysicsJetpackContext *>(static_cast<uintptr_t>(ctx)); // G4_PTR32
+        m_context = reinterpret_cast<PhysicsJetpackContext *>(ctx);
     }
 }
 
@@ -706,9 +706,9 @@ PhysicsAirplaneBody::PhysicsAirplaneBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "AIRPLANE");
     if (mgr != 0)
     {
-        const int ctx = sub_4EBBF0(0x14u, 1);
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
         sub_6EEA00(ctx, mgr, 10);
-        m_context = reinterpret_cast<PhysicsAirplaneContext *>(static_cast<uintptr_t>(ctx)); // G4_PTR32
+        m_context = reinterpret_cast<PhysicsAirplaneContext *>(ctx);
     }
 }
 
@@ -916,9 +916,9 @@ PhysicsMotoBody::PhysicsMotoBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "BIKE");
     if (mgr != 0)
     {
-        const int ctx = sub_4EBBF0(0x14u, 1);
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
         sub_6EEEE0(ctx, mgr, 18);
-        m_context = reinterpret_cast<PhysicsBikeContext *>(static_cast<uintptr_t>(ctx)); // G4_PTR32
+        m_context = reinterpret_cast<PhysicsBikeContext *>(ctx);
     }
 }
 
@@ -1041,9 +1041,9 @@ PhysicsVTOLBody::PhysicsVTOLBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "VTOL");
     if (mgr != 0)
     {
-        const int ctx = sub_4EBBF0(0x14u, 1);
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
         sub_6C4EA0(ctx, mgr, 13);
-        m_context = reinterpret_cast<PhysicsVTOLContext *>(static_cast<uintptr_t>(ctx)); // G4_PTR32
+        m_context = reinterpret_cast<PhysicsVTOLContext *>(ctx);
     }
     m_vtolFields40[0] = 1;
 }
@@ -2043,8 +2043,7 @@ bool PhysicsHavokVTOLBody::Create(const PhysicsBodyCInfo &info)
 // Binary VA: 0x688c50 [g4r]
 bool PhysicsHavokVTOLBody::isChassisTouchingGround() const
 {
-    return static_cast<uint8_t>(g4r_688c50(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))) != 0; // G4_PTR32
+    return static_cast<uint8_t>(g4r_688c50(this)) != 0;
 }
 
 // Binary VA: 0x68d7f0

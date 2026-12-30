@@ -4,7 +4,7 @@
 #include <cstring>
 
 // Recovered body (sources/Recovered)
-extern "C" void g4r_82e9f0(void);
+extern "C" void g4r_82e9f0(void *g4p_a1);
 
 void CHudManager::VerifyLayout()
 {
@@ -70,9 +70,8 @@ CHudManager::~CHudManager()
 // Binary VA: 0x82e9f0
 void CHudManager::update(int dt)
 {
-    reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82e9f0)(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<uint32_t>(dt));
+    (void)dt;
+    g4r_82e9f0(this);
 }
 
 // Binary VA: 0x82aab0

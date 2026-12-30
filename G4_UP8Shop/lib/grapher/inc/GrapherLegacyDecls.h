@@ -639,7 +639,7 @@ int sub_836150(grapher::ActorBase::Self *a1);
 void sub_836B20(grapher::ActorBase::Self *a1);
 void sub_836F40(grapher::ActorBase::Self *a1, int a2, int a3, grapher::ActorContext::Self *obj);
 grapher::ActorContext::Self * sub_837200(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext::Self *a12);
-int sub_837730(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3);
+int sub_837730(void *a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_837C70(uint32_t *a1, int a2, grapher::ActorVariable::Self *a3, grapher::ActorContext::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 long double sub_838060(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext::Self *a12);
 int sub_838970_ea838970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);

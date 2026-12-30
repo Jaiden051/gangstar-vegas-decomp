@@ -9,8 +9,8 @@
 extern "C" uint8_t g4r_5e6550(const void *g4p_a1);
 extern "C" void g4r_6586b0(const void *g4p_a1, const void *g4p_a2, void *g4p_a3);
 extern "C" int32_t g4r_672250(uint32_t *g4p_a1, void *g4p_a2);
-extern "C" void g4r_68a550(int32_t g4p_a1);
-extern "C" int32_t g4r_68b640(int32_t g4p_a1, int32_t g4p_a2);
+extern "C" void g4r_68a550(void *g4p_a1);
+extern "C" int32_t g4r_68b640(void *g4p_a1, const void *g4p_a2);
 extern "C" int32_t g4r_6aa960(uint32_t **g4p_a1);
 
 namespace {
@@ -304,7 +304,7 @@ void PhysicsCollision::PreUpdate()
 // Binary VA: 0x68a550 [g4r]
 void PhysicsCollision::ProcessCollision()
 {
-    g4r_68a550(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_68a550(this);
 }
 
 // Binary VA: 0x683610
@@ -747,9 +747,9 @@ PhysicsHavokExplosion::~PhysicsHavokExplosion()
     m_hkArraySize7C = 0;
     if (m_hkArrayCap80 >= 0)
     {
-        (*(void (**)(uint32_t *, uint32_t, int))(hkContainerHeapAllocator::s_alloc + 20))(
+        (*(void (**)(uint32_t *, void *, int))(hkContainerHeapAllocator::s_alloc + 20))(
             reinterpret_cast<uint32_t *>(&hkContainerHeapAllocator::s_alloc),
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_hkArrayData78)), // G4_PTR32
+            m_hkArrayData78,
             4 * m_hkArrayCap80);
     }
     m_hkArrayData78 = nullptr;
@@ -761,9 +761,7 @@ PhysicsHavokExplosion::~PhysicsHavokExplosion()
 // Binary VA: 0x68b640 [g4r]
 bool PhysicsHavokExplosion::Create(const PhysicsExplosionCInfo &info)
 {
-    return g4r_68b640(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+    return g4r_68b640(this, &info) != 0;
 }
 
 // Binary VA: 0x68dba0

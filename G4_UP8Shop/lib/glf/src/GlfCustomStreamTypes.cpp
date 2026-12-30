@@ -30,9 +30,9 @@ int       g4_kfn_c7b130(void *self, const char *src, int n)
           __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b6xsputnEPNS_13basic_filebufIcNSt6__ndk111char_traitsIcEEEEPKci");
 int       g4_kfn_c7b170()
           __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b8overflowEv");
-int       g4_kfn_c7b370(int sret, int self, int off_lo, int off_hi, int way)
+int       g4_kfn_c7b370(void *sret, void *self, int off_lo, int off_hi, int way)
           __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b7seekoffEiiiii");
-uint32_t *g4_kfn_c7b420(uint32_t *sret, int self, int off_lo, int off_hi, int state)
+uint32_t *g4_kfn_c7b420(uint32_t *sret, void *self, int off_lo, int off_hi, int state)
           __asm__("_ZN3glf42basic_filebuf_char_char_traits_char_ad9e6b7seekposEPjiiii");
 
 // Exact RDI_KFN symbols for std::basic_stringbuf<char, std::char_traits<char>, SAllocator<char, 0>>
@@ -48,15 +48,13 @@ uint32_t *g4_kfn_653b00(uint32_t *sret, uint32_t *self, int64_t off, int way, in
           __asm__("_ZN6g4_std47basic_stringbuf_char_char_traits_char_SA_69cbb07seekoffEPjS1_xii");
 
 // SAllocator COW string deallocator (x86 0x4ebe40) & empty _Rep sentinel (x86 0x20d3e6c)
-void      g4_kfn_4ebe40(int ptr) __asm__("_Z23gll_operator_delete_arri");
+void      g4_kfn_4ebe40(void *ptr) __asm__("_Z23gll_operator_delete_arri");
 extern uint8_t unk_20D3E6C[];
 } // extern "C"
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
+// g4_ptr32 removed: all local __asm__ decls accept pointers directly
 
 // Exact x86 glf::basic_filebuf intrusive refcount release (0xc7b554..0xc7b608).
 inline void glfFilebufReleasePtr(void *&slot) {
@@ -108,7 +106,7 @@ G4GnuBasicStringbufSAlloc::~G4GnuBasicStringbufSAlloc() {
         if (rep != unk_20D3E6C) {
             volatile int32_t *refPtr = reinterpret_cast<volatile int32_t *>(strData - 4);
             if (__sync_fetch_and_add(refPtr, -1) <= 0) {
-                g4_kfn_4ebe40(g4_ptr32(rep));
+                g4_kfn_4ebe40(rep);
             }
         }
     }
@@ -166,7 +164,7 @@ boost::g4_gnu::G4GnuStreampos G4GlfFilebufChar::seekoff(int64_t off, int way, in
     const uint64_t uoff = static_cast<uint64_t>(off);
     const int offLo = static_cast<int>(static_cast<uint32_t>(uoff & 0xffffffffu));
     const int offHi = static_cast<int>(static_cast<uint32_t>(uoff >> 32));
-    g4_kfn_c7b370(g4_ptr32(&ret), g4_ptr32(this), offLo, offHi, way);
+    g4_kfn_c7b370(&ret, this, offLo, offHi, way);
     return ret;
 }
 
@@ -176,7 +174,7 @@ boost::g4_gnu::G4GnuStreampos G4GlfFilebufChar::seekpos(int64_t off, int state, 
     const uint64_t uoff = static_cast<uint64_t>(off);
     const int offLo = static_cast<int>(static_cast<uint32_t>(uoff & 0xffffffffu));
     const int offHi = static_cast<int>(static_cast<uint32_t>(uoff >> 32));
-    g4_kfn_c7b420(reinterpret_cast<uint32_t *>(&ret), g4_ptr32(this), offLo, offHi, state);
+    g4_kfn_c7b420(reinterpret_cast<uint32_t *>(&ret), this, offLo, offHi, state);
     return ret;
 }
 

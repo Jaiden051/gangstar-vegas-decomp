@@ -23,7 +23,7 @@ void g4s_mat_setRootSceneNode(void *, void *) __asm__("_ZN6glitch5video9CMateria
 void g4s_mat_removeFromRoot(void *) __asm__("_ZN6glitch5video9CMaterial23removeFromRootSceneNodeEPNS1_4SelfE");
 void g4s_mat_destroy(void *) __asm__("_ZN6glitch5video9CMaterial7DestroyEPNS1_4SelfE");
 void g4s_sdata_release(void *) __asm__("_ZN6glitch4core6detail22SSharedStringHeapEntry5SData7releaseEPPKc");
-void g4s_rbtree_lod_erase(int32_t, void *) __asm__("_ZN6g4_std39Rb_tree_char_const_pair_char_con_38ba9c7M_eraseEiPv");
+void g4s_rbtree_lod_erase(void *, void *) __asm__("_ZN6g4_std39Rb_tree_char_const_pair_char_con_38ba9c7M_eraseEiPv");
 void g4s_scoped_meshvec_destroy(void *) __asm__("_ZN5boost44scoped_array_vector_intrusive_ptr_col_98b3467DestroyEPNS_12scoped_arrayINSt6__ndk16vectorINS_13intrusive_ptrIN6glitch7collada5IMesh4SelfEEENS5_4core10SAllocatorIS9_Ly0EEEEEEE");
 void g4s_vstreams_destroy(void *) __asm__("_ZN6glitch5video14CVertexStreams7DestroyEPNS1_4SelfE");
 void g4s_psmgr_construct(void *) __asm__("_ZN6glitch7collada2ps22CParticleSystemManager9ConstructEPNS2_4SelfE");
@@ -37,8 +37,8 @@ void g4r_d3fa70(uint32_t *g4p_a1, const void *g4p_a2, uint32_t *g4p_a3);
 int32_t g4r_d46f10(uint32_t *g4p_this, const void *g4p_a2);
 int32_t g4r_d47af0(uint32_t *g4p_this, void *g4p_a2);
 int32_t *g4r_d473e0(uint32_t *g4p_this, int32_t g4p_a2);
-int32_t g4r_d73650(int32_t g4p_arg0, uint32_t g4p_a2);
-int32_t *g4r_d735b0(int32_t g4p_a1, uint32_t g4p_a2);
+int32_t g4r_d73650(void *g4p_arg0, void *g4p_a2);
+int32_t *g4r_d735b0(void *g4p_a1, void *g4p_a2);
 int32_t g4r_d47140(uint32_t *g4p_this, const void *g4p_a2);
 int32_t g4r_d43f60(uint32_t *g4p_this, const void *g4p_a2);
 int32_t g4r_d81d30(int32_t *g4p_this, int32_t *g4p_thisa);
@@ -262,8 +262,7 @@ CRootSceneNode::~CRootSceneNode() {
     }
 
     g4_free_list_nodes(&m_list101);
-    g4s_rbtree_lod_erase(static_cast<int32_t>(reinterpret_cast<uintptr_t>(m_rbTreeHead91)), // G4_PTR32
-                         m_rbTreeRoot93);
+    g4s_rbtree_lod_erase(m_rbTreeHead91, m_rbTreeRoot93);
 
     if (m_ptr90 != nullptr) {
         ptrdiff_t vbaseOff = g4_read_vbase_offset(m_ptr90, 3u);
@@ -384,10 +383,10 @@ CLODMeshSceneNode::~CLODMeshSceneNode() {
     }
 }
 void CLODMeshSceneNode::renderInternal(void *ctx) {
-    g4r_d73650(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
+    g4r_d73650(this, ctx);
 }
 void CLODMeshSceneNode::renderCompileInternal(void *ctx) {
-    g4r_d735b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
+    g4r_d735b0(this, ctx);
 }
 void CLODMeshSceneNode::onRegisterSceneNodeInternal(const void *ctx) {
     g4r_d47140(reinterpret_cast<uint32_t *>(this), ctx);

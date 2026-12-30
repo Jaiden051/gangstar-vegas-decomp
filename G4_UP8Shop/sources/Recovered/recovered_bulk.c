@@ -8184,7 +8184,7 @@ extern char g4rx_4daa80[] __asm__("g4r_4daa80");
 #define G4C_4ebe70 ((int32_t (*)())((void *)g4sym_4ebe70))
 #define G4C_4ebee0 ((int32_t (*)())((void *)g4sym_4ebee0))
 extern char g4rx_4ecf40[] __asm__("g4r_4ecf40");
-#define G4C_4ecf40 ((uint32_t (*)(int32_t, uint32_t, char *))((void *)g4rx_4ecf40))
+#define G4C_4ecf40 ((void (*)(void *, uint32_t, char *))((void *)g4rx_4ecf40))
 #define G4C_4eeb30 ((uint32_t * * (*)(int32_t, char * *))((void *)g4sym_4eeb30))
 #define G4C_4ef400 ((uint32_t * * (*)(uint32_t * *, char *, uint32_t *))((void *)g4sym_4ef400))
 #define G4C_4ef530 ((int32_t * (*)(int32_t * *, int32_t * *))((void *)g4sym_4ef530))
@@ -21254,7 +21254,7 @@ void g4r_196d120(int32_t g4p_a1);
 int32_t g4r_1972fd0(int32_t g4p_a1, uint32_t * g4p_a2, int32_t * g4p_a3, int32_t g4p_a4, uint32_t g4p_a5);
 __typeof__(int32_t (*)(char *, int32_t, uint32_t, uint32_t)) g4r_1a4dc00(int32_t g4p_a1, int32_t g4p_a2, char * g4p_s, uint32_t g4p_a4);
 void g4r_4daa80(int32_t g4p_a1, uint32_t * g4p_a2);
-void g4r_4ecf40(int32_t g4p_a1, uint32_t * * g4p_a2, uint32_t * * g4p_a3);
+void g4r_4ecf40(void * g4p_a1, uint32_t * * g4p_a2, uint32_t * * g4p_a3);
 void g4r_541a50();
 void g4r_566230(int32_t g4p_a1);
 void g4r_584f40(int32_t g4p_a1);
@@ -25020,7 +25020,7 @@ LABEL_24:
                   if ( v19 == *(_DWORD *)(v37 + 68) )
                   {
                     G4C_4ecf40(
-                      v37 + 60,
+                      (void *)(uintptr_t)(v37 + 60),
                       *(_DWORD *)(v37 + 64),
                       v52);
                     v18 = v26;
@@ -25054,7 +25054,7 @@ LABEL_24:
                   if ( v24 == *(_DWORD *)(v37 + 68) )
                   {
                     G4C_4ecf40(
-                      v37 + 60,
+                      (void *)(uintptr_t)(v37 + 60),
                       *(_DWORD *)(v37 + 64),
                       v54);
                   }
@@ -233984,7 +233984,7 @@ void g4r_4daa80(int32_t g4p_a1, uint32_t * g4p_a2)
 #undef v42
 
 // x86 VA 0x4ecf40  _ZNSt6vectorISt4pairISsSsESaIS1_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS1_S3_EERKS1_  (sp fixes: )
-void g4r_4ecf40(int32_t g4p_a1, uint32_t * * g4p_a2, uint32_t * * g4p_a3)
+void g4r_4ecf40(void * g4p_a1, uint32_t * * g4p_a2, uint32_t * * g4p_a3)
 {
   unsigned char _g4sf[96] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -234017,7 +234017,7 @@ void g4r_4ecf40(int32_t g4p_a1, uint32_t * * g4p_a2, uint32_t * * g4p_a3)
 #define v25 (*(int32_t *)(_g4sf + 28))
 #define v26 (*(uint32_t * *)(_g4sf + 40))
 #define v27 (*(uint32_t * (*)[8])(_g4sf + 44))
-  a1 = g4p_a1;
+  a1 = (int32_t)(uintptr_t)g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
   v3 = a1;

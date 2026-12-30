@@ -75,8 +75,8 @@ uint32_t *zip_error_set(uint32_t *a1, int a2, int a3);
 template <typename P, typename C, typename S,
           typename std::enable_if<!(std::is_same<P, uint32_t *>::value && std::is_convertible<C, int>::value && std::is_convertible<S, int>::value), int>::type = 0>
 static inline uint32_t *zip_error_set(P p, C code, S sys) { return ::zip_error_set((uint32_t *)(uintptr_t)p, (int)(uintptr_t)code, (int)(uintptr_t)sys); }
-extern "C" void g4r_4ecf40(int32_t g4p_a1, uint32_t **g4p_a2, uint32_t **g4p_a3);
-static inline int _g4_pair_vec_insert_aux(int *vec, int pos, void *item) { g4r_4ecf40((int32_t)(uintptr_t)vec, (uint32_t **)(uintptr_t)(uint32_t)pos, (uint32_t **)item); return 0; } // G4_PTR32
+extern "C" void g4r_4ecf40(void *g4p_a1, uint32_t **g4p_a2, uint32_t **g4p_a3);
+static inline int _g4_pair_vec_insert_aux(int *vec, void *pos, void *item) { g4r_4ecf40(vec, static_cast<uint32_t **>(pos), static_cast<uint32_t **>(item)); return 0; }
 
 // ----------------------------------------------------------------------------
 // Function: JNIEnv::NewObject  (binary VA: 0x4bde90)
@@ -14869,7 +14869,7 @@ int sub_4ECB20(int *a1)
   v3 = a1[1];
   if ( v3 == a1[2] )
   {
-    _g4_pair_vec_insert_aux(a1, a1[1], v11);
+    _g4_pair_vec_insert_aux(a1, reinterpret_cast<void **>(a1)[1], v11);
   }
   else
   {
