@@ -9,7 +9,7 @@
 #include <cstring>
 #include <new>
 
-extern "C" uint32_t g4r_85aa00(uint32_t g4p_a1, void *g4p_a2);
+extern "C" uint32_t g4r_85aa00(void *g4p_a1, void *g4p_a2);
 
 namespace {
 
@@ -68,8 +68,7 @@ void ActorGameBase::GetObjectsFactionFunctor::VerifyLayout()
 bool ActorGameBase::GetObjectsFactionFunctor::operator()(LevelObject *obj, void *userData)
 {
     (void)userData;
-    return g4r_85aa00(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), obj) != 0u;
+    return g4r_85aa00(this, obj) != 0u;
 }
 
 // ============================================================================

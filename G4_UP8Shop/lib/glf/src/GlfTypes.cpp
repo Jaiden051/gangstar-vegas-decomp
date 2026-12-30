@@ -21,19 +21,19 @@ int32_t    g4r_c99ae0(uint32_t *g4p_this);
 int32_t    g4r_c99b20(uint32_t *g4p_this);
 int32_t    g4r_c99b60(uint32_t *g4p_this);
 int32_t    g4r_c99ba0(uint32_t *g4p_this);
-int32_t    g4r_c99be0(uint32_t *g4p_a1);
+void      *g4r_c99be0(uint32_t *g4p_a1);
 uint32_t * g4r_c99c20(uint32_t *g4p_this, uint32_t *g4p_a2);
 uint32_t * g4r_c99cd0(uint32_t *g4p_a1, uint32_t *g4p_a2);
-int32_t ** g4r_ca0ca0(int32_t **g4p_this, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+int32_t ** g4r_ca0ca0(int32_t **g4p_this, uint32_t *g4p_a2, const void *g4p_a3, int32_t g4p_a4);
 int32_t    g4r_ca35b0(uint32_t *g4p_this, uint32_t *g4p_a2);
 uint32_t * g4r_ca3890(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3);
 int32_t    g4r_ca3fc0(uint32_t *g4p_this, uint32_t *g4p_a2, int32_t g4p_a3);
-int32_t    g4r_ca4c40(uint32_t *g4p_this, uint32_t *g4p_a2);
+int32_t    g4r_ca4c40(uint32_t *g4p_this, int32_t g4p_a2);
 void       g4r_cb91d0(void);
 int32_t    g4r_cb9af0(void *g4p_a1, char *g4p_a2, int32_t g4p_a3);
-int32_t    g4r_cbfb40(uint32_t *g4p_a1, int64_t g4p_a2, int64_t g4p_a3, int32_t g4p_a4);
+void      *g4r_cbfb40(uint32_t *g4p_a1, int64_t g4p_a2, int64_t g4p_a3, int32_t g4p_a4);
 int64_t    g4r_cc00e0(uint32_t *g4p_this, void *g4p_a2, int64_t g4p_a3);
-int32_t    g4r_cc0b70(void **g4p_a1, char *g4p_file, void *g4p_a3);
+int32_t    g4r_cc0b70(void **g4p_a1, char *g4p_file, int32_t g4p_a3);
 void       g4r_cc1a30(uint32_t *g4p_this);
 int32_t    g4r_cc9ec0(uint32_t *g4p_this);
 uint32_t * g4r_ccd8a0(uint32_t *g4p_this, uint32_t *g4p_a2);
@@ -605,8 +605,7 @@ FileDevice::~FileDevice() {
 int FileDevice::Close() { return FileDevice::Close(reinterpret_cast<FileDevice::Self *>(this)); }
 int FileDevice::Open(const void * /*path*/, int /*mode*/) { return FileDevice::Open(); }
 void *FileDevice::Map(int64_t offset, int64_t len, int32_t mode) {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(
-        g4r_cbfb40(reinterpret_cast<uint32_t *>(this), offset, len, mode)));
+    return g4r_cbfb40(reinterpret_cast<uint32_t *>(this), offset, len, mode);
 }
 G4GlfSret8 FileDevice::GetAbsolutePath() const {
     G4GlfSret8 ret;
@@ -660,7 +659,7 @@ bool FilePosix::IsClosedTemporarily() const {
     return FilePosix::IsClosedTemporarily(reinterpret_cast<FilePosix::Self *>(const_cast<FilePosix *>(this)));
 }
 int FilePosix::Open(const char *path, int mode) {
-    return g4r_cc0b70(reinterpret_cast<void **>(this), const_cast<char *>(path), reinterpret_cast<void *>(static_cast<uintptr_t>(mode)));
+    return g4r_cc0b70(reinterpret_cast<void **>(this), const_cast<char *>(path), static_cast<int32_t>(mode));
 }
 int FilePosix::CloseTemporarily() {
     return FilePosix::CloseTemporarily(reinterpret_cast<FilePosix::Self *>(this));
@@ -693,7 +692,7 @@ G4GlfFileStatus52 FileSystem::GetStatusV(const void * /*path*/) {
     return ret;
 }
 void *FileSystem::OpenV(const void * /*path*/, int /*mode*/) {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_c99be0(reinterpret_cast<uint32_t *>(this))));
+    return g4r_c99be0(reinterpret_cast<uint32_t *>(this));
 }
 G4GlfSret4 FileSystem::OpenDirV(const void * /*path*/, int /*filter*/, int /*scanDir*/) {
     G4GlfSret4 ret;
@@ -722,7 +721,7 @@ G4GlfSret4 FileSystem::Index(const void *path, int flags) {
     g4r_ca0ca0(
         reinterpret_cast<int32_t **>(&ret),
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(path)),
+        path,
         flags);
     return ret;
 }
@@ -842,7 +841,7 @@ G4GlfSret4 SystemErrorCategoryPosix::GetMsg(int err, const char *ctx) const {
 int SystemErrorCategoryPosix::GetSystemError(int err) const {
     return g4r_ca4c40(
         reinterpret_cast<uint32_t *>(const_cast<SystemErrorCategoryPosix *>(this)),
-        reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(err))));
+        static_cast<int32_t>(err));
 }
 
 // [59] glf::fs2::Dir (1112 B verified)

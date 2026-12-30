@@ -29,7 +29,7 @@ void     g4r_aa0a20(uint32_t *, void *);
 int32_t  g4r_aa0af0(uint32_t *, int32_t *);
 int32_t  g4r_aa1450(uint32_t *, char *);
 int32_t  g4r_abb5a0(void *, void *);
-int32_t  g4r_abb800(void *, char *, char *, char *, char *);
+void    *g4r_abb800(void *, char *, char *, char *, char *);
 int32_t  g4r_abe2a0(void **, void *);
 int32_t  g4r_abf070(uint32_t *, void *);
 void     g4r_abf830(uint32_t *, void *, uint32_t **);
@@ -40,11 +40,11 @@ int32_t  g4r_acaee0(void *, void *);
 int32_t  g4r_acb020(uint32_t *, void *);
 int32_t  g4r_acb460(uint32_t *, void *);
 int32_t  g4r_ad53a0(void *, void *);
-int32_t  g4r_adc100(void *, char *, char *, char *);
+void    *g4r_adc100(void *, char *, char *, char *);
 int32_t  g4r_adc530(void *, void *);
-int32_t  g4r_adcdd0(void *, uint32_t *);
+void    *g4r_adcdd0(void *, uint32_t *);
 int32_t  g4r_af4a40(void *, void *);
-int32_t  g4r_af4a50(const void *);
+const char *g4r_af4a50(const void *);
 void     g4r_af5650(void *, const void *);
 }
 
@@ -329,13 +329,13 @@ const char *DataManager::Structure::GetTagName() const {
 }
 
 DataManager::Structure::Field *DataManager::Structure::AddField(const char *t, const char *n, const char *v, const char *d) {
-    return reinterpret_cast<Field *>(static_cast<uintptr_t>(
-        g4r_abb800(this, const_cast<char *>(t), const_cast<char *>(n), const_cast<char *>(v), const_cast<char *>(d))));
+    return static_cast<Field *>(
+        g4r_abb800(this, const_cast<char *>(t), const_cast<char *>(n), const_cast<char *>(v), const_cast<char *>(d)));
 }
 
 DataManager::Structure::Field *DataManager::Structure::AddField(void *paramMap) {
-    return reinterpret_cast<Field *>(static_cast<uintptr_t>(
-        g4r_adcdd0(this, reinterpret_cast<uint32_t *>(paramMap))));
+    return static_cast<Field *>(
+        g4r_adcdd0(this, reinterpret_cast<uint32_t *>(paramMap)));
 }
 
 const char *DataManager::Structure::GetTweakerRangeName() const {
@@ -430,8 +430,8 @@ void DataManager::Array::Clear() {
 }
 
 DataManager::Array::Entry *DataManager::Array::AddEntry(const char *a, const char *b, const char *c) {
-    return reinterpret_cast<Entry *>(static_cast<uintptr_t>(
-        g4r_adc100(this, const_cast<char *>(a), const_cast<char *>(b), const_cast<char *>(c))));
+    return static_cast<Entry *>(
+        g4r_adc100(this, const_cast<char *>(a), const_cast<char *>(b), const_cast<char *>(c)));
 }
 
 const char *DataManager::Array::GetTweakerRangeName() const {
@@ -547,7 +547,7 @@ DataManager::Constant::Value::Value()
       m_kvPairs{nullptr, nullptr, nullptr} {}
 
 const char *DataManager::Constant::Value::GetTweakerRangeName() const {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4r_af4a50(this)));
+    return g4r_af4a50(this);
 }
 
 double DataManager::Constant::Value::TweakerGetValue() const {
@@ -1037,15 +1037,14 @@ DataManager::Structure::ListField::ListField()
       m_templateField(nullptr) {}
 
 DataManager::Structure::ListField::~ListField() {
-    uint32_t *base = reinterpret_cast<uint32_t *>(m_elements.m_start);
-    int32_t count = static_cast<int32_t>(
-        reinterpret_cast<uintptr_t>(m_elements.m_finish) - reinterpret_cast<uintptr_t>(base)) >> 2;
+    void **base = static_cast<void **>(m_elements.m_start);
+    int32_t count = static_cast<int32_t>(static_cast<void **>(m_elements.m_finish) - base);
     if (count != 0) {
         for (int32_t i = 0; i != count; ++i) {
-            uint32_t elem = base[i];
-            if (elem != 0) {
+            void *elem = base[i];
+            if (elem != nullptr) {
                 G4_VCALL<void>(elem, 4);
-                base = reinterpret_cast<uint32_t *>(m_elements.m_start);
+                base = static_cast<void **>(m_elements.m_start);
             }
         }
     }

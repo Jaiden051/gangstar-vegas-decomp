@@ -21,12 +21,12 @@ int32_t g4r_1008b30(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_1008ca0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 int32_t g4r_1008da0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 int32_t g4r_1008e60(uint32_t * g4p_this);
-int32_t g4r_1008ef0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+int32_t g4r_1008ef0(void * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_1008f90(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 int32_t g4r_1009050(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3, char * * g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
 int32_t g4r_1009130(uint32_t * g4p_this, char * g4p_a2);
 int32_t g4r_10091d0(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_1009260(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+void * g4r_1009260(uint32_t * g4p_a1, const char * g4p_a2, int32_t g4p_a3);
 int32_t g4r_1009300(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_10093c0(uint32_t * g4p_this, char * g4p_s1, uint32_t * g4p_a3);
 int32_t g4r_10094c0(uint32_t * g4p_this);
@@ -90,31 +90,31 @@ int32_t g4r_ff2c20(uint32_t * g4p_this);
 void g4r_ff4dd0(uint32_t * g4p_this);
 void g4r_ff8270(uint32_t * g4p_this);
 void g4r_ff8330(uint32_t * g4p_this);
-void g4r_ff90e0(int32_t g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ff9340(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
+void g4r_ff90e0(void * g4p_a1, uint32_t * g4p_a2);
+int32_t g4r_ff9340(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
 int32_t g4r_ff9640(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-void g4r_ff9a70(int32_t g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ff9b30(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+void g4r_ff9a70(void * g4p_a1, uint32_t * g4p_a2);
+int32_t g4r_ff9b30(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_ff9d90(uint32_t * g4p_this, int32_t g4p_a2);
 void g4r_ffa250(uint32_t * g4p_this);
 int32_t g4r_ffa2b0(uint32_t * g4p_this, int32_t g4p_a2);
 int32_t g4r_ffa4a0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffb140(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffb210(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
+int32_t g4r_ffb140(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+int32_t g4r_ffb210(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
 int32_t g4r_ffb460(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
 void g4r_ffb6e0(uint32_t * g4p_this);
 void g4r_ffbe80(uint32_t * g4p_this);
 void g4r_ffbf40(uint32_t * g4p_this);
-void g4r_ffc750(int32_t g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ffc850(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffc9d0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+void g4r_ffc750(void * g4p_a1, uint32_t * g4p_a2);
+int32_t g4r_ffc850(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+int32_t g4r_ffc9d0(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
 int32_t g4r_ffccd0(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-void g4r_ffd0f0(int32_t g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ffd1c0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+void g4r_ffd0f0(void * g4p_a1, uint32_t * g4p_a2);
+int32_t g4r_ffd1c0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_ffd420(uint32_t * g4p_this, int32_t g4p_a2);
-int32_t g4r_ffd930(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+int32_t g4r_ffd930(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_ffda20(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-int32_t g4r_ffdcf0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
+int32_t g4r_ffdcf0(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
 int32_t g4r_ffdf70(uint32_t * g4p_this, int32_t g4p_a2);
 int32_t g4r_ffe220(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
 void g4r_ffe4a0(uint32_t * g4p_this);
@@ -130,7 +130,7 @@ void g4r_fff410(uint32_t * g4p_this, float g4p_a2);
 double g4r_fff510(uint32_t * g4p_this);
 double g4r_fff5b0(uint32_t * g4p_this);
 int32_t g4r_fff650(uint32_t * g4p_this);
-void g4r_fff6d0(uint32_t * g4p_this, uint32_t * g4p_a2);
+void g4r_fff6d0(uint32_t * g4p_this, int32_t g4p_a2);
 void g4r_fff760(uint32_t * g4p_this, int32_t g4p_a2, char * g4p_s1);
 void g4r_fff830(uint32_t * g4p_this, float g4p_a2);
 void g4r_fff8b0(uint32_t * g4p_this, int32_t g4p_a2, void * g4p_a3);
@@ -371,7 +371,7 @@ int FileInterface::Read(void *buf, int size, int count) {
 
 // [3] 0x1008ef0 -> direct G4R_ACTIVE g4r_1008ef0
 int FileInterface::Seek(int offset, int origin) {
-    return static_cast<int>(g4r_1008ef0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
+    return static_cast<int>(g4r_1008ef0(this, static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
 }
 
 // [4] 0x1008e60 -> direct G4R_ACTIVE g4r_1008e60
@@ -453,7 +453,7 @@ FileSystemInterface::~FileSystemInterface() {
 
 // [2] 0x1009260 -> direct G4R_ACTIVE g4r_1009260
 void * FileSystemInterface::OpenFile(const char *path, int mode) {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_1009260(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(path)), static_cast<int32_t>(mode))));
+    return g4r_1009260(reinterpret_cast<uint32_t *>(this), path, static_cast<int32_t>(mode));
 }
 
 // [3] 0x10091d0 -> direct G4R_ACTIVE g4r_10091d0
@@ -1415,7 +1415,7 @@ int VoxNativeSubDecoderPCM::DecodeCurrentSegmentWithOffset(void *buf, int size) 
 
 // [6] 0xffdcf0 -> direct G4R_ACTIVE g4r_ffdcf0
 int VoxNativeSubDecoderPCM::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffdcf0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(buf)), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(g4r_ffdcf0(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [8] 0xffe6d0 -> RDI / native
@@ -1426,7 +1426,7 @@ void VoxNativeSubDecoderPCM::ReleaseDecodingBuffer(int bufIdx) {
 
 // [9] 0xffd930 -> direct G4R_ACTIVE g4r_ffd930
 int VoxNativeSubDecoderPCM::Seek(int samplePos, uint32_t *segState) {
-    return static_cast<int>(g4r_ffd930(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(samplePos), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(g4r_ffd930(this, static_cast<int32_t>(samplePos), segState));
 }
 
 // [10] 0xffd860 -> one-way legacy RDI VoxNativeSubDecoderPCM::SetCurrentSegmentInitialPosition
@@ -1476,7 +1476,7 @@ int VoxNativeSubDecoderIMAADPCM::DecodeCurrentSegmentWithOffset(void *buf, int s
 
 // [6] 0xff9340 -> direct G4R_ACTIVE g4r_ff9340
 int VoxNativeSubDecoderIMAADPCM::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ff9340(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(buf)), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(g4r_ff9340(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [7] 0xff8210 -> one-way legacy RDI VoxNativeSubDecoderIMAADPCM::GetDecodingBuffer
@@ -1501,7 +1501,7 @@ unsigned int VoxNativeSubDecoderIMAADPCM::SetCurrentSegmentInitialPosition(unsig
 
 // [11] 0xff90e0 -> direct G4R_ACTIVE g4r_ff90e0
 void VoxNativeSubDecoderIMAADPCM::SetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ff90e0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(segState));
+    g4r_ff90e0(this, segState);
 }
 
 // [12] 0xff9d90 -> direct G4R_ACTIVE g4r_ff9d90
@@ -1511,12 +1511,12 @@ int VoxNativeSubDecoderIMAADPCM::EmulateDecodeCurrentSegmentWithOffset(int size)
 
 // [13] 0xff9b30 -> direct G4R_ACTIVE g4r_ff9b30
 int VoxNativeSubDecoderIMAADPCM::EmulateDecodeSegment(int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ff9b30(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size), static_cast<int32_t>(reinterpret_cast<uintptr_t>(segState))));
+    return static_cast<int>(g4r_ff9b30(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(size), segState));
 }
 
 // [14] 0xff9a70 -> direct G4R_ACTIVE g4r_ff9a70
 void VoxNativeSubDecoderIMAADPCM::EmulateSetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ff9a70(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(segState));
+    g4r_ff9a70(this, segState);
 }
 
 // ============================================================================
@@ -1545,7 +1545,7 @@ int VoxNativeSubDecoderMSADPCM::DecodeCurrentSegmentWithOffset(void *buf, int si
 
 // [6] 0xffc9d0 -> direct G4R_ACTIVE g4r_ffc9d0
 int VoxNativeSubDecoderMSADPCM::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffc9d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(buf)), static_cast<int32_t>(size), static_cast<int32_t>(reinterpret_cast<uintptr_t>(segState))));
+    return static_cast<int>(g4r_ffc9d0(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [7] 0xffbe20 -> one-way legacy RDI VoxNativeSubDecoderMSADPCM::GetDecodingBuffer
@@ -1560,7 +1560,7 @@ void VoxNativeSubDecoderMSADPCM::ReleaseDecodingBuffer(int bufIdx) {
 
 // [9] 0xffc850 -> direct G4R_ACTIVE g4r_ffc850
 int VoxNativeSubDecoderMSADPCM::Seek(int samplePos, uint32_t *segState) {
-    return static_cast<int>(g4r_ffc850(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(samplePos), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(g4r_ffc850(this, static_cast<int32_t>(samplePos), segState));
 }
 
 // [10] 0xffbd80 -> one-way legacy RDI VoxNativeSubDecoderMSADPCM::SetCurrentSegmentInitialPosition
@@ -1570,7 +1570,7 @@ unsigned int VoxNativeSubDecoderMSADPCM::SetCurrentSegmentInitialPosition(unsign
 
 // [11] 0xffc750 -> direct G4R_ACTIVE g4r_ffc750
 void VoxNativeSubDecoderMSADPCM::SetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ffc750(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(segState));
+    g4r_ffc750(this, segState);
 }
 
 // [12] 0xffd420 -> direct G4R_ACTIVE g4r_ffd420
@@ -1580,12 +1580,12 @@ int VoxNativeSubDecoderMSADPCM::EmulateDecodeCurrentSegmentWithOffset(int size) 
 
 // [13] 0xffd1c0 -> direct G4R_ACTIVE g4r_ffd1c0
 int VoxNativeSubDecoderMSADPCM::EmulateDecodeSegment(int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffd1c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size), static_cast<int32_t>(reinterpret_cast<uintptr_t>(segState))));
+    return static_cast<int>(g4r_ffd1c0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(size), segState));
 }
 
 // [14] 0xffd0f0 -> direct G4R_ACTIVE g4r_ffd0f0
 void VoxNativeSubDecoderMSADPCM::EmulateSetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ffd0f0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(segState));
+    g4r_ffd0f0(this, segState);
 }
 
 // ============================================================================
@@ -1614,7 +1614,7 @@ int VoxNativeSubDecoderMPC::DecodeCurrentSegmentWithOffset(void *buf, int size) 
 
 // [6] 0xffb210 -> direct G4R_ACTIVE g4r_ffb210
 int VoxNativeSubDecoderMPC::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffb210(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(reinterpret_cast<uintptr_t>(buf)), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(g4r_ffb210(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [8] 0xffbb80 -> RDI / native
@@ -1625,7 +1625,7 @@ void VoxNativeSubDecoderMPC::ReleaseDecodingBuffer(int bufIdx) {
 
 // [9] 0xffb140 -> direct G4R_ACTIVE g4r_ffb140
 int VoxNativeSubDecoderMPC::Seek(int samplePos, uint32_t *segState) {
-    return static_cast<int>(g4r_ffb140(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(samplePos), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(g4r_ffb140(this, static_cast<int32_t>(samplePos), segState));
 }
 
 // [10] 0xffa1b0 -> one-way legacy RDI VoxNativeSubDecoderMPC::SetCurrentSegmentInitialPosition
@@ -1896,7 +1896,7 @@ int DriverCallbackSourceInterface::GetByteOffset() {
 
 // [9] 0xfff6d0 -> direct G4R_ACTIVE g4r_fff6d0
 void DriverCallbackSourceInterface::SetByteOffset(int offset) {
-    g4r_fff6d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(offset)));
+    g4r_fff6d0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(offset));
 }
 
 // [10] 0xfff0b0 -> direct G4R_ACTIVE g4r_fff0b0

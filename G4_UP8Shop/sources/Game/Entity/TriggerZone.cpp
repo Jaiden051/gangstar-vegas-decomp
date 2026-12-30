@@ -15,7 +15,7 @@ void g4r_7455c0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 void g4r_71b530(uint8_t *g4p_a1);
 int32_t g4r_717d20(void *g4p_a1);
 int32_t g4r_745e00(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_73d480(int32_t g4p_a1, void *g4p_a2);
+int32_t g4r_73d480(void *g4p_a1, void *g4p_a2);
 uint8_t g4r_715050(void *g4p_a1, void *g4p_a2);
 }
 
@@ -643,7 +643,7 @@ void MissionZone::OnMenuEvent(int32_t eventId, int32_t param)
 bool MissionZone::Entered(LevelObject *obj)
 {
     return g4r_73d480(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
+        this,
         obj) != 0;
 }
 

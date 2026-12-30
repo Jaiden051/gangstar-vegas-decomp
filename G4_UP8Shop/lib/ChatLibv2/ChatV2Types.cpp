@@ -18,19 +18,19 @@ typedef int32_t (*G4ChatFnU32)(uint32_t *, uint32_t *, int32_t);
 
 // Active g4r_* recovered implementations for ChatLibv2 (g4r_12733c0 already in PCH)
 void        g4r_1238ce0(uint32_t *g4p_this);
-int32_t     g4r_123b450(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
-uint32_t   *g4r_123b5e0(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-uint32_t   *g4r_123b280(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-uint32_t   *g4r_123b360(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t    *g4r_123dcb0(int32_t *g4p_a1, int32_t g4p_a2, void **g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t    *g4r_123e050(int32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_a4, uint32_t *g4p_a5, int32_t g4p_a6, int32_t g4p_a7, int32_t g4p_a8);
+void       *g4r_123b450(void *g4p_a1, void *g4p_a2, const void *g4p_a3, const void *g4p_a4, const void *g4p_a5, int32_t g4p_a6);
+uint32_t   *g4r_123b5e0(uint32_t *g4p_a1, void *g4p_a2, const void *g4p_a3, int32_t g4p_a4, const void *g4p_a5);
+uint32_t   *g4r_123b280(uint32_t *g4p_a1, void *g4p_a2, const void *g4p_a3);
+uint32_t   *g4r_123b360(uint32_t *g4p_a1, void *g4p_a2, const void *g4p_a3, int32_t g4p_a4);
+int32_t    *g4r_123dcb0(int32_t *g4p_a1, void *g4p_a2, void **g4p_a3, int32_t g4p_a4, const void *g4p_a5);
+int32_t    *g4r_123e050(int32_t *g4p_a1, uint32_t *g4p_a2, const void *g4p_a3, int32_t g4p_a4, uint32_t *g4p_a5, int32_t g4p_a6, const void *g4p_a7, const void *g4p_a8);
 void        g4r_123c4c0(uint32_t *g4p_this);
 int32_t     g4r_1245f20(uint32_t *g4p_this);
 void        g4r_1246160(uint32_t *g4p_this);
 void        g4r_1245b60(uint32_t *g4p_this);
 int32_t     g4r_12482e0(uint32_t *g4p_this);
-uint32_t   *g4r_1247aa0(uint32_t *g4p_this, int32_t g4p_a2);
-uint32_t   *g4r_1249460(uint32_t *g4p_this, int32_t g4p_a2);
+uint32_t   *g4r_1247aa0(uint32_t *g4p_this, void *g4p_a2);
+uint32_t   *g4r_1249460(uint32_t *g4p_this, void *g4p_a2);
 uint32_t   *g4r_124c6c0(uint32_t *g4p_this, uint32_t *g4p_a2);
 int32_t     g4r_1254110(uint32_t *g4p_this);
 int32_t     g4r_1254bc0(uint32_t *g4p_this);
@@ -40,7 +40,7 @@ void        g4r_1262410(uint32_t *g4p_a1, uint32_t *g4p_a2);
 G4ChatFnU32 g4r_12600f0(uint32_t *g4p_a1, char **g4p_a2);
 int32_t     g4r_125f8f0(char **g4p_this, uint32_t *g4p_a2, uint32_t g4p_a3);
 G4ChatFnI32 g4r_125ff00(uint32_t *g4p_this);
-uint32_t   *g4r_126ae80(uint32_t *g4p_this, int32_t g4p_a2);
+uint32_t   *g4r_126ae80(uint32_t *g4p_this, void *g4p_a2);
 int32_t     g4r_126f0a0(uint32_t *g4p_this);
 int32_t     g4r_126fc80(uint32_t *g4p_this);
 void        g4r_1270410(uint32_t *g4p_this);
@@ -49,11 +49,11 @@ int32_t     g4r_1272270(uint32_t *g4p_this);
 char       *g4r_1271300(uint32_t *g4p_this);
 G4ChatFnI32 g4r_1274100(uint32_t *g4p_this);
 void        g4r_1277840(int32_t **g4p_a1, int32_t *g4p_a2);
-G4ChatFnU32 g4r_127bde0(int32_t g4p_a1, int32_t g4p_a2, G4ChatFnU32 *g4p_a3, int32_t *g4p_a4);
-void        g4r_1282c80(int32_t g4p_a1, int32_t *g4p_a2);
-G4ChatFnU32 g4r_1282eb0(int32_t g4p_a1, int32_t g4p_a2, G4ChatFnU32 *g4p_a3, uint32_t *g4p_a4);
-void        g4r_1283200(int32_t g4p_a1, int32_t g4p_a2, uint32_t **g4p_a3, uint32_t *g4p_a4);
-void        g4r_1283930(int32_t g4p_a1, int32_t *g4p_a2, uint32_t *g4p_a3);
+G4ChatFnU32 g4r_127bde0(void *g4p_a1, void *g4p_a2, G4ChatFnU32 *g4p_a3, int32_t *g4p_a4);
+void        g4r_1282c80(void *g4p_a1, int32_t *g4p_a2);
+G4ChatFnU32 g4r_1282eb0(void *g4p_a1, void *g4p_a2, G4ChatFnU32 *g4p_a3, uint32_t *g4p_a4);
+void        g4r_1283200(void *g4p_a1, void *g4p_a2, uint32_t **g4p_a3, uint32_t *g4p_a4);
+void        g4r_1283930(void *g4p_a1, int32_t *g4p_a2, uint32_t *g4p_a3);
 void        g4r_1285650(uint32_t *g4p_this);
 
 } // extern "C"
@@ -118,7 +118,7 @@ void SimpleSocket::VerifyConnection(g4_mw_abi::BoostFunctionAbi cb) {
 }
 
 void SimpleSocket::AsyncRead(void *buf, g4_mw_abi::BoostFunctionAbi cond, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)g4r_127bde0(g4_ptr32(this), g4_ptr32(buf), reinterpret_cast<G4ChatFnU32 *>(&cond), reinterpret_cast<int32_t *>(&cb));
+    (void)g4r_127bde0(this, buf, reinterpret_cast<G4ChatFnU32 *>(&cond), reinterpret_cast<int32_t *>(&cb));
 }
 
 void SimpleSocket::AsyncReadUntil(void *buf, const g4_mw_abi::CowStringSlot &delim, g4_mw_abi::BoostFunctionAbi cb) {
@@ -143,19 +143,19 @@ SimpleSocket::~SimpleSocket() {
 
 // 5. chatv2::Connectivity::SSLSocket
 void SSLSocket::VerifyConnection(g4_mw_abi::BoostFunctionAbi cb) {
-    g4r_1282c80(g4_ptr32(this), reinterpret_cast<int32_t *>(&cb));
+    g4r_1282c80(this, reinterpret_cast<int32_t *>(&cb));
 }
 
 void SSLSocket::AsyncRead(void *buf, g4_mw_abi::BoostFunctionAbi cond, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)g4r_1282eb0(g4_ptr32(this), g4_ptr32(buf), reinterpret_cast<G4ChatFnU32 *>(&cond), reinterpret_cast<uint32_t *>(&cb));
+    (void)g4r_1282eb0(this, buf, reinterpret_cast<G4ChatFnU32 *>(&cond), reinterpret_cast<uint32_t *>(&cb));
 }
 
 void SSLSocket::AsyncReadUntil(void *buf, const g4_mw_abi::CowStringSlot &delim, g4_mw_abi::BoostFunctionAbi cb) {
-    g4r_1283200(g4_ptr32(this), g4_ptr32(buf), reinterpret_cast<uint32_t **>(const_cast<g4_mw_abi::CowStringSlot *>(&delim)), reinterpret_cast<uint32_t *>(&cb));
+    g4r_1283200(this, buf, reinterpret_cast<uint32_t **>(const_cast<g4_mw_abi::CowStringSlot *>(&delim)), reinterpret_cast<uint32_t *>(&cb));
 }
 
 void SSLSocket::AsyncWrite(g4_mw_abi::VectorRaw &buf, g4_mw_abi::BoostFunctionAbi cb) {
-    g4r_1283930(g4_ptr32(this), reinterpret_cast<int32_t *>(&buf), reinterpret_cast<uint32_t *>(&cb));
+    g4r_1283930(this, reinterpret_cast<int32_t *>(&buf), reinterpret_cast<uint32_t *>(&cb));
 }
 
 void SSLSocket::AsyncConnect(g4_mw_abi::ResolverIterAbi it, g4_mw_abi::BoostFunctionAbi cb) {
@@ -223,9 +223,9 @@ TCPClient::~TCPClient() {
     }
     slots[36] = &off_20AB2C8;
     sub_1902180(reinterpret_cast<volatile int32_t **>(reinterpret_cast<char *>(this) + 172));
-    self[34] = 0u;
-    volatile int32_t *sc = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(self[35]));
-    self[35] = 0u;
+    slots[34] = nullptr;
+    volatile int32_t *sc = static_cast<volatile int32_t *>(slots[35]);
+    slots[35] = nullptr;
     boost::detail::shared_count::Destroy(&sc);
     boost::detail::shared_count::Destroy(reinterpret_cast<volatile int32_t **>(self + 35));
     boost::detail::shared_count::Destroy(reinterpret_cast<volatile int32_t **>(self + 32));
@@ -272,15 +272,16 @@ HTTPClient::~HTTPClient() {
     iterBeg[2] = static_cast<int>(self[101]);
     iterBeg[3] = static_cast<int>(self[102]);
     sub_1273C00(iterBeg, iterEnd);
-    void *mapBuf = reinterpret_cast<void *>(static_cast<uintptr_t>(self[97]));
+    void **slots = reinterpret_cast<void **>(this);
+    void *mapBuf = slots[97];
     if (mapBuf != nullptr) {
-        void **nodeIt = reinterpret_cast<void **>(static_cast<uintptr_t>(self[102]));
-        uintptr_t nodeEnd = static_cast<uintptr_t>(self[106]) + 4u;
-        if (nodeEnd > reinterpret_cast<uintptr_t>(nodeIt)) {
+        void **nodeIt = static_cast<void **>(slots[102]);
+        void **nodeEnd = static_cast<void **>(slots[106]) + 1;
+        if (nodeEnd > nodeIt) {
             do {
                 opDelete(*nodeIt++);
-            } while (nodeEnd > reinterpret_cast<uintptr_t>(nodeIt));
-            mapBuf = reinterpret_cast<void *>(static_cast<uintptr_t>(self[97]));
+            } while (nodeEnd > nodeIt);
+            mapBuf = slots[97];
         }
         opDelete(mapBuf);
     }
@@ -409,7 +410,7 @@ Connectivity::HTTPClient *ReportUserRequest::GetClient() {
 
 g4_mw_abi::SharedPtrAbi ReportUserRequest::ToHTTPRequest() {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_126ae80(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this));
+    (void)g4r_126ae80(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
@@ -437,7 +438,7 @@ Connectivity::HTTPClient *SendInviteRequest::GetClient() {
 
 g4_mw_abi::SharedPtrAbi SendInviteRequest::ToHTTPRequest() {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_1247aa0(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this));
+    (void)g4r_1247aa0(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
@@ -462,7 +463,7 @@ Connectivity::HTTPClient *SendMessageArionRequest::GetClient() {
 
 g4_mw_abi::SharedPtrAbi SendMessageArionRequest::ToHTTPRequest() {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_1249460(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this));
+    (void)g4r_1249460(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
@@ -509,7 +510,7 @@ g4_mw_abi::SharedPtrAbi ArionRequestFactory::CreateSubscribeRequest(
         const g4_mw_abi::CowStringSlot &a3,
         Core::ChannelType chanType) {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_123b450(g4_ptr32(&out), g4_ptr32(this), g4_ptr32(&a1), g4_ptr32(&a2), g4_ptr32(&a3), static_cast<int32_t>(chanType));
+    (void)g4r_123b450(&out, this, &a1, &a2, &a3, static_cast<int32_t>(chanType));
     return out;
 }
 
@@ -518,13 +519,13 @@ g4_mw_abi::SharedPtrAbi ArionRequestFactory::CreateSendMessageRequest(
         Core::ChannelType chanType,
         const g4_mw_abi::CowStringSlot &a3) {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_123b5e0(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), g4_ptr32(&a1), static_cast<int32_t>(chanType), g4_ptr32(&a3));
+    (void)g4r_123b5e0(reinterpret_cast<uint32_t *>(&out), this, &a1, static_cast<int32_t>(chanType), &a3);
     return out;
 }
 
 g4_mw_abi::SharedPtrAbi ArionRequestFactory::CreateChangeNicknameRequest(const g4_mw_abi::CowStringSlot &a1) {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_123b280(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), g4_ptr32(&a1));
+    (void)g4r_123b280(reinterpret_cast<uint32_t *>(&out), this, &a1);
     return out;
 }
 
@@ -532,7 +533,7 @@ g4_mw_abi::SharedPtrAbi ArionRequestFactory::CreateLeaveChannelRequest(
         const g4_mw_abi::CowStringSlot &a1,
         Core::ChannelType chanType) {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_123b360(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), g4_ptr32(&a1), static_cast<int32_t>(chanType));
+    (void)g4r_123b360(reinterpret_cast<uint32_t *>(&out), this, &a1, static_cast<int32_t>(chanType));
     return out;
 }
 
@@ -541,7 +542,7 @@ g4_mw_abi::SharedPtrAbi ArionRequestFactory::CreateSendInviteRequest(
         Core::ChannelType chanType,
         const g4_mw_abi::CowStringSlot &a3) {
     g4_mw_abi::SharedPtrAbi out;
-    (void)g4r_123dcb0(reinterpret_cast<int32_t *>(&out), g4_ptr32(this), reinterpret_cast<void **>(const_cast<g4_mw_abi::CowStringSlot *>(&a1)), static_cast<int32_t>(chanType), g4_ptr32(&a3));
+    (void)g4r_123dcb0(reinterpret_cast<int32_t *>(&out), this, reinterpret_cast<void **>(const_cast<g4_mw_abi::CowStringSlot *>(&a1)), static_cast<int32_t>(chanType), &a3);
     return out;
 }
 
@@ -556,12 +557,12 @@ g4_mw_abi::SharedPtrAbi ArionRequestFactory::CreateReportRequest(
     (void)g4r_123e050(
         reinterpret_cast<int32_t *>(&out),
         reinterpret_cast<uint32_t *>(this),
-        g4_ptr32(&a1),
+        &a1,
         static_cast<int32_t>(chanType),
         reinterpret_cast<uint32_t *>(const_cast<Core::ArionUser::Self *>(&user)),
         static_cast<int32_t>(repType),
-        g4_ptr32(&msg),
-        g4_ptr32(&history));
+        &msg,
+        &history);
     return out;
 }
 

@@ -276,8 +276,8 @@ const G4Vec3f &WaypointPathFindingEdge::GetPosition() const { return *m_startPos
 int32_t WaypointPathFindingEdge::GetNumNeighbors(bool) const
 {
     return static_cast<int32_t>(
-        reinterpret_cast<uintptr_t>(m_neighbors.m_finish) -
-        reinterpret_cast<uintptr_t>(m_neighbors.m_start)) >> 3;
+        static_cast<const uint8_t *>(m_neighbors.m_finish) -
+        static_cast<const uint8_t *>(m_neighbors.m_start)) >> 3;
 }
 
 PathFindingNode *WaypointPathFindingEdge::GetNeighbor(int32_t idx, bool) const
@@ -496,15 +496,15 @@ WaypointPathFinding::~WaypointPathFinding()
     uint32_t i = 0u;
     for (;;)
     {
-        const uintptr_t startAddr = reinterpret_cast<uintptr_t>(m_nodes.m_start);
-        const uintptr_t endAddr = reinterpret_cast<uintptr_t>(m_nodes.m_finish);
-        const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(endAddr - startAddr) >> 2);
+        void **start = static_cast<void **>(m_nodes.m_start);
+        void **end = static_cast<void **>(m_nodes.m_finish);
+        const uint32_t count = static_cast<uint32_t>(end - start);
         if (i >= count)
             break;
-        uint32_t *slot = reinterpret_cast<uint32_t *>(startAddr + 4u * i);
-        if (*slot != 0u)
+        void **slot = start + i;
+        if (*slot != nullptr)
             G4_VCALL<void>(*slot, 4);
-        *slot = 0u;
+        *slot = nullptr;
         ++i;
     }
 }

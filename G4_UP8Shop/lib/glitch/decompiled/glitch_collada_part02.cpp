@@ -20398,12 +20398,12 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
   size_t v6;
   size_t v7;
   int v8;
-  int Effect;
+  void *Effect;
   uint32_t *v10;
   int v11;
   bool v12;
   void *v13;
-  int v14;
+  void *v14;
   int i;
   int v17;
   uint32_t *v18;
@@ -20441,7 +20441,7 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
   typedef char *_g4_t_v50;
   typedef const char *_g4_t_v51;
   typedef size_t _g4_t_v52;
-  typedef int _g4_t_v53;
+  typedef void *_g4_t_v53;
   typedef uint32_t *_g4_t_v54;
   typedef int _g4_t_v55;
   typedef uint32_t *_g4_t_v56;
@@ -20474,7 +20474,7 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
   typedef int _g4_t_v83;
   typedef int _g4_t_v84;
   typedef int _g4_t_v85;
-  typedef int _g4_t_v86;
+  typedef void *_g4_t_v86;
   typedef int _g4_t_v87;
   typedef void *_g4_t_v88;
   typedef int _g4_t_v89;
@@ -20673,8 +20673,8 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
   }
   if ( v70 != nullptr )
   {
-    Effect = (int)(uintptr_t)glitch::collada::CColladaDatabase::getEffect((glitch::collada::CColladaDatabase::Self *)&v73, v70); // G4_PTR32: pointer narrowed to int (32-bit only)
-    if ( Effect != 0 )
+    Effect = glitch::collada::CColladaDatabase::getEffect((glitch::collada::CColladaDatabase::Self *)&v73, v70);
+    if ( Effect != nullptr )
     {
       v81 = v73;
       if ( v73 != 0 )
@@ -20706,7 +20706,7 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
         v10[5] = 0;
         v14 = v86;
         v10[6] = 0;
-        v10[7] = v14;
+        *reinterpret_cast<void **>(&v10[7]) = v14;
       }
       sub_1901920(v10, self);
       glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)&v81);

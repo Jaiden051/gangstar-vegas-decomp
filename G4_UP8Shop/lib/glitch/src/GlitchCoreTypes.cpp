@@ -8,10 +8,10 @@ extern "C" {
 uint32_t *g4r_cef480(void);
 uint8_t   g4r_cef4a0(void);
 double    g4r_cef4c0(void);
-uint32_t *g4r_cef4e0(uint32_t *g4p_this, uint32_t *g4p_a2);
+uint32_t *g4r_cef4e0(uint32_t *g4p_this, uint32_t g4p_a2);
 char      g4r_cef510(void);
 uint32_t *g4r_cef530(void);
-uint64_t  g4r_cef550(uint32_t *g4p_this, uint32_t *g4p_a2);
+uint64_t  g4r_cef550(uint32_t *g4p_this, uint32_t g4p_a2);
 int32_t   g4r_cef580(void);
 uint64_t  g4r_cef5a0(void);
 } // extern "C"
@@ -130,14 +130,14 @@ CTimer::~CTimer() = default;
 uint64_t CTimer::v_getRealTime() const { return g4r_cef5a0(); }
 uint32_t CTimer::v_getTime() const { return static_cast<uint32_t>(g4r_cef580()); }
 void CTimer::setTime(uint32_t time) {
-    g4r_cef550(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(time)));
+    g4r_cef550(reinterpret_cast<uint32_t *>(this), time);
 }
 void CTimer::v_stop() { g4r_cef530(); }
 void CTimer::v_start() { g4r_cef510(); }
 void CTimer::setSpeed(float speed) {
     uint32_t bits = 0;
     __builtin_memcpy(&bits, &speed, sizeof(bits));
-    g4r_cef4e0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(bits)));
+    g4r_cef4e0(reinterpret_cast<uint32_t *>(this), bits);
 }
 double CTimer::v_getSpeed() const { return g4r_cef4c0(); }
 bool CTimer::v_isStopped() const { return g4r_cef4a0() != 0; }

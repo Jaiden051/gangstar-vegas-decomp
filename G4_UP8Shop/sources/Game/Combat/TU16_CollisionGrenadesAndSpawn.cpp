@@ -41692,7 +41692,7 @@ int sub_936360(int a1)
 // ----------------------------------------------------------------------------
 void g4_Hovercraft_DestroyOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   vox::EmitterHandle::Self *v1;
   vox::EmitterHandle::Self *v2;
   vox::EmitterHandle::Self *v3;

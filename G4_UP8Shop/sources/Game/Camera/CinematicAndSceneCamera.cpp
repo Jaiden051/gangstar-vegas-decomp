@@ -213,14 +213,13 @@ const void *SceneCamera::GetRttiStatic()
 void SceneCamera::DeclareProperties()
 {
     RioTransformation *rio = static_cast<RioTransformation *>(this);
-    const int rioAddr = static_cast<int>(reinterpret_cast<uintptr_t>(rio)); // G4_PTR32
     LevelObject::DeclareProperties();
 
     auto addFloatProp = [&](const char *name, uint32_t offset) {
         const char *label = rio->m_alwaysNeedSymbols ? name : "NonEmptyString";
         auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<float>)))))
             SimpleTypeProperty<float>(offset, label, 0.0f);
-        sub_A7A910(rioAddr, const_cast<char *>(name), prop);
+        sub_A7A910(rio, const_cast<char *>(name), prop);
     };
 
     // "targetPosition" (Vector3f, offset 488 relative to RioTransformation)
@@ -228,7 +227,7 @@ void SceneCamera::DeclareProperties()
         const char *label = rio->m_alwaysNeedSymbols ? "targetPosition" : "NonEmptyString";
         auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropVec3>)))))
             SimpleTypeProperty<G4PropVec3>(488u, label, G4PropVec3{0.0f, 0.0f, 0.0f});
-        sub_A7A910(rioAddr, "targetPosition", prop);
+        sub_A7A910(rio, "targetPosition", prop);
     }
 
     addFloatProp("fov", 524u);
@@ -242,7 +241,7 @@ void SceneCamera::DeclareProperties()
         const char *label = rio->m_alwaysNeedSymbols ? "hasCollision" : "NonEmptyString";
         auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<bool>)))))
             SimpleTypeProperty<bool>(604u, label, false);
-        sub_A7A910(rioAddr, "hasCollision", prop);
+        sub_A7A910(rio, "hasCollision", prop);
     }
 }
 

@@ -29,7 +29,7 @@ int32_t   g4r_12676b0(uint32_t *g4p_this, int32_t g4p_a2);
 void     *g4r_12640b0(uint32_t *g4p_this);
 void      g4r_1263cc0(uint32_t *g4p_this);
 int32_t   g4r_1263eb0(uint32_t *g4p_this);
-int32_t  *g4r_1263970(int32_t g4p_a1, int32_t g4p_a2);
+int32_t  *g4r_1263970(void *g4p_a1, int32_t g4p_a2);
 void      g4r_127d550(uint32_t *g4p_this);
 void      g4r_1283c20(uint32_t *g4p_this);
 uint8_t   g4r_1283a50(uint32_t *g4p_this);
@@ -44,21 +44,21 @@ int32_t   g4r_1285d30(int64_t **g4p_this, int32_t g4p_a2);
 int32_t   g4r_1285e90(uint32_t *g4p_a1, uint32_t *g4p_a2);
 int32_t   g4r_12842b0(uint32_t *g4p_a1, uint32_t *g4p_a2);
 void      g4r_12841f0(uint32_t *g4p_this);
-int32_t   g4r_1283b10(uint32_t *g4p_a1, uint8_t g4p_a2, int32_t g4p_a3);
+int32_t   g4r_1283b10(uint32_t *g4p_a1, uint8_t g4p_a2, void *g4p_a3);
 
 // Exact GNU libstdc++ & RDI_KFN symbols (mangled names verified against RelocatedDataInit / cxx_stl_runtime)
 int         g4_kfn_1900b90(uint32_t *a1) __asm__("_Z11sub_1900B90Pj");
 void        g4_kfn_1902180(volatile int32_t **a1) __asm__("_Z11sub_1902180PPVi");
 void        g4_kfn_1903d80(void *a1) __asm__("_Z11sub_1903D80PSt9exception");
 void        g4_kfn_1903f50(void *a1) __asm__("_Z11sub_1903F50PSt9exception");
-int         g4_kfn_1903d60(const void *a1) __asm__("_Z11sub_1903D60i");
-int         g4_kfn_1903d70(const void *a1) __asm__("_Z11sub_1903D70i");
+const char *g4_kfn_1903d60(const void *a1) __asm__("_Z11sub_1903D60i");
+const char *g4_kfn_1903d70(const void *a1) __asm__("_Z11sub_1903D70i");
 const char *g4_kfn_1950670() __asm__("_ZN6g4_std9bad_alloc4whatEv");
 void        g4_kfn_1938b70(uint32_t *a1) __asm__("_ZN6g4_std6string7DestroyEPj");
 
 // GNU basic_streambuf<char> virtuals
 void        g4_kfn_19365c0() __asm__("_Z11sub_19365C0v");
-int         g4_kfn_19365d0(const void *a1) __asm__("_Z11sub_19365D0i");
+void       *g4_kfn_19365d0(const void *a1) __asm__("_Z11sub_19365D0i");
 uint32_t   *g4_kfn_19365e0(uint32_t *sret) __asm__("_Z11sub_19365E0Pj");
 uint32_t   *g4_kfn_1936600(uint32_t *sret) __asm__("_Z11sub_1936600Pj");
 int         g4_kfn_1936620() __asm__("_Z11sub_1936620v");
@@ -154,12 +154,12 @@ const char *G4GnuBadException::what() const noexcept { return g4r_1951420(); }
 
 G4GnuRuntimeError::~G4GnuRuntimeError() noexcept { g4_kfn_1903d80(this); }
 const char *G4GnuRuntimeError::what() const noexcept {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4_kfn_1903d70(this)));
+    return g4_kfn_1903d70(this);
 }
 
 G4GnuLogicError::~G4GnuLogicError() noexcept { g4_kfn_1903f50(this); }
 const char *G4GnuLogicError::what() const noexcept {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(g4_kfn_1903d60(this)));
+    return g4_kfn_1903d60(this);
 }
 
 G4GnuBasicStreambufChar::~G4GnuBasicStreambufChar() {
@@ -167,8 +167,7 @@ G4GnuBasicStreambufChar::~G4GnuBasicStreambufChar() {
 }
 void G4GnuBasicStreambufChar::imbue(const void *) { g4_kfn_19365c0(); }
 G4GnuBasicStreambufChar *G4GnuBasicStreambufChar::setbuf(char *, int32_t) {
-    return reinterpret_cast<G4GnuBasicStreambufChar *>(
-        static_cast<uintptr_t>(g4_kfn_19365d0(this)));
+    return static_cast<G4GnuBasicStreambufChar *>(g4_kfn_19365d0(this));
 }
 G4GnuStreampos G4GnuBasicStreambufChar::seekoff(int64_t, int, int) {
     G4GnuStreampos ret;
@@ -567,7 +566,7 @@ template <>
 void resolver_service<tcp>::shutdown_service() { g4r_1263eb0(reinterpret_cast<uint32_t *>(this)); }
 template <>
 void resolver_service<tcp>::fork_service(io_service::fork_event ev) {
-    g4r_1263970(g4_ptr32(this), static_cast<int32_t>(ev));
+    g4r_1263970(this, static_cast<int32_t>(ev));
 }
 template class resolver_service<tcp>;
 
@@ -602,7 +601,7 @@ using G4SslVerifyBind = boost::_bi::bind_t<
 
 template <>
 bool verify_callback<G4SslVerifyBind>::call(bool preverified, class verify_context &ctx) {
-    return g4r_1283b10(reinterpret_cast<uint32_t *>(this), preverified ? 1 : 0, g4_ptr32(&ctx)) != 0;
+    return g4r_1283b10(reinterpret_cast<uint32_t *>(this), preverified ? 1 : 0, &ctx) != 0;
 }
 template class verify_callback<G4SslVerifyBind>;
 

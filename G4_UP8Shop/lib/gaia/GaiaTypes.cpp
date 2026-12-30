@@ -182,7 +182,8 @@ bool Gaia::CanDelete() {
 Gaia_Hestia::~Gaia_Hestia() {
     // x86-verified derived-only split of 0x1453090 (trailing GaiaSimpleEventDispatcher<std::string>::~ stripped).
     uint32_t *self = reinterpret_cast<uint32_t *>(this);
-    defaultCRMConfig::Self *cfg = reinterpret_cast<defaultCRMConfig::Self *>(static_cast<uintptr_t>(self[32]));
+    void **slots = reinterpret_cast<void **>(this);
+    defaultCRMConfig::Self *cfg = static_cast<defaultCRMConfig::Self *>(slots[32]);
     if (cfg != nullptr) {
         defaultCRMConfig::Destroy(cfg);
         opDelete(cfg);
@@ -200,8 +201,8 @@ Gaia_Hestia::~Gaia_Hestia() {
 // 17. gaia::CrmAction
 CrmAction::~CrmAction() {
     // x86-verified derived-only split of 0x14e1c80 (trailing GaiaSimpleEventDispatcher<Json::Value>::~ stripped).
-    uint32_t *self = reinterpret_cast<uint32_t *>(this);
-    uint32_t *sp = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(self[41]));
+    void **slots = reinterpret_cast<void **>(this);
+    uint32_t *sp = static_cast<uint32_t *>(slots[41]);
     if (sp != nullptr) {
         if (sp[1]-- == 1u) {
             G4_VCALL<void>(sp, 8);
@@ -211,20 +212,20 @@ CrmAction::~CrmAction() {
         }
     }
     g4_std::string::Destroy(reinterpret_cast<char *>(this) + 156);
-    void *mapBuf = reinterpret_cast<void *>(static_cast<uintptr_t>(self[25]));
+    void *mapBuf = slots[25];
     if (mapBuf != nullptr) {
-        void **nodeIt = reinterpret_cast<void **>(static_cast<uintptr_t>(self[30]));
-        uintptr_t nodeEnd = static_cast<uintptr_t>(self[34]) + 4u;
-        if (nodeEnd > reinterpret_cast<uintptr_t>(nodeIt)) {
+        void **nodeIt = static_cast<void **>(slots[30]);
+        void **nodeEnd = static_cast<void **>(slots[34]) + 1;
+        if (nodeEnd > nodeIt) {
             do {
                 opDelete(*nodeIt++);
-            } while (nodeEnd > reinterpret_cast<uintptr_t>(nodeIt));
-            mapBuf = reinterpret_cast<void *>(static_cast<uintptr_t>(self[25]));
+            } while (nodeEnd > nodeIt);
+            mapBuf = slots[25];
         }
         opDelete(mapBuf);
     }
-    if (self[22] != 0u) {
-        opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(self[22])));
+    if (slots[22] != nullptr) {
+        opDelete(slots[22]);
     }
     Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(reinterpret_cast<char *>(this) + 68));
     Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(reinterpret_cast<char *>(this) + 52));

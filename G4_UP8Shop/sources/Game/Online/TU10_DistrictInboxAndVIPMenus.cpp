@@ -48589,7 +48589,7 @@ LABEL_18:
 // ----------------------------------------------------------------------------
 void g4_MenuMgr_InitOwnFields(MenuMgr *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   uint32_t *v1;
   int v2;
   unsigned int v3;
@@ -48598,7 +48598,6 @@ void g4_MenuMgr_InitOwnFields(MenuMgr *self)
   int v6;
   uint32_t *v7;
   uint32_t *v8;
-  char *v9;
   char (**v10)[8];
   uint32_t *v11;
   gameswf::Self *v12;
@@ -48688,15 +48687,14 @@ void g4_MenuMgr_InitOwnFields(MenuMgr *self)
   v8 = (uint32_t *)(a1 + 164);
   do
   {
-    v9 = (char *)v8 - a1 - 164;
     *v8 = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)&v9[a1 + 168] = (uint32_t)(uintptr_t)(&dword_213B814);
-    *(uint32_t *)&v9[a1 + 172] = (uint32_t)(uintptr_t)(&dword_213B814);
+    v8[1] = (uint32_t)(uintptr_t)(&dword_213B814);
+    v8[2] = (uint32_t)(uintptr_t)(&dword_213B814);
     v8[3] = 0;
     v8[4] = -1;
     v8[5] = 0;
+    v8[6] = (uint32_t)(uintptr_t)(&dword_213B814);
     v8 += 7;
-    *(uint32_t *)&v9[a1 + 188] = (uint32_t)(uintptr_t)(&dword_213B814);
   }
   while ( v8 != (uint32_t *)(a1 + 1116) );
   v10 = (char (**)[8])(uintptr_t)(&off_20BB064);

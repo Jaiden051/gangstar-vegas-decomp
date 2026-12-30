@@ -46,8 +46,9 @@ inline void g4_destroy_cow_string_slot(uint32_t *slot) {
 }
 
 inline void g4_destroy_string_pair_vec(uint32_t *self, size_t begIdx, size_t endIdx) {
-    uint32_t *beg = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(self[begIdx]));
-    uint32_t *end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(self[endIdx]));
+    void **slots = reinterpret_cast<void **>(self);
+    uint32_t *beg = static_cast<uint32_t *>(slots[begIdx]);
+    uint32_t *end = static_cast<uint32_t *>(slots[endIdx]);
     if (end != beg) {
         uint32_t *it = beg;
         do {
@@ -55,7 +56,7 @@ inline void g4_destroy_string_pair_vec(uint32_t *self, size_t begIdx, size_t end
             g4_destroy_cow_string_slot(it);
             it += 2;
         } while (it != end);
-        beg = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(self[begIdx]));
+        beg = static_cast<uint32_t *>(slots[begIdx]);
     }
     if (beg != nullptr) {
         opDelete(beg);

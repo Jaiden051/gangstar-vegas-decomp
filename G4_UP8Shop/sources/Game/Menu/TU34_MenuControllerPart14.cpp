@@ -157,7 +157,7 @@ size_t sub_C210C0(int a1, uint32_t *a2)
 {
   char *str = nullptr;
   int res = reinterpret_cast<BufferStream *>(a1)->ReadString(&str);
-  *a2 = (uint32_t)(uintptr_t)str; // G4_PTR32
+  *reinterpret_cast<char **>(a2) = str;
   return (size_t)res;
 }
 

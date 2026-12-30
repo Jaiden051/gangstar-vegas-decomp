@@ -6,7 +6,7 @@
 #include <new>
 
 extern "C" {
-int32_t g4r_5e8fb0(uint32_t *g4p_a1, int32_t g4p_a2, int32_t *g4p_a3);
+int32_t g4r_5e8fb0(uint32_t *g4p_a1, void *g4p_a2, int32_t *g4p_a3);
 }
 
 namespace {
@@ -684,7 +684,7 @@ void SimpleTypePropertyNumericImpl<uint32_t>::FromVariant(void *obj, const void 
 {
     g4r_5e8fb0(
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)),
-        g4_ptr32(obj),
+        obj,
         const_cast<int32_t *>(reinterpret_cast<const int32_t *>(val)));
 }
 

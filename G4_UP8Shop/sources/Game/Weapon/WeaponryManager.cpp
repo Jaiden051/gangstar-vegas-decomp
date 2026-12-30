@@ -43,14 +43,7 @@ WeaponryManager *WeaponryManager::GetInstance()
 {
     if (byte_20D5130 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5130)) != 0)
     {
-        byte_20D5144 = 0;
-        dword_20D5140 = static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A6C0)); // G4_PTR32
-        dword_20D5148 = 0;
-        dword_20D514C = 0;
-        dword_20D5150 = 0;
-        dword_20D5154 = 0;
-        dword_20D5158 = 0;
-        dword_20D515C = 0;
+        new (&dword_20D5140) WeaponryManager();
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5130));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5E79C0), &dword_20D5140, &unk_20D1280);
     }

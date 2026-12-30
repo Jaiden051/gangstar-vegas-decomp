@@ -594,8 +594,8 @@ bool PhysicsBikeContextInput::isValid() const
         {
             const float brake = m_bikeIn90[1];
             const int32_t byteSpan = static_cast<int32_t>(
-                reinterpret_cast<uintptr_t>(m_wheelContacts.m_finish)
-                - reinterpret_cast<uintptr_t>(m_wheelContacts.m_start));
+                static_cast<const uint8_t *>(m_wheelContacts.m_finish)
+                - static_cast<const uint8_t *>(m_wheelContacts.m_start));
             if (brake > -0.000001f
                 && brake < 1.000001f
                 && (byteSpan >> 3) == 2

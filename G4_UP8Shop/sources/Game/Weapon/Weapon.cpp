@@ -4,7 +4,7 @@
 #include <cstring>
 
 extern "C" {
-int32_t g4r_5ac530(int64_t g4p_a1);
+int32_t g4r_5ac530(void *g4p_this, int32_t g4p_dt);
 int32_t g4r_5be440(void *g4p_a1, void *g4p_a2, int32_t g4p_a3);
 }
 
@@ -260,13 +260,10 @@ void Weapon::vslot91_updateAim(float *params)
     sub_5CF420(reinterpret_cast<int *>(this), params);
 }
 
-// [92] Binary VA: 0x5ac530 (g4r-backed, packed int64_t: LODWORD=this, HIDWORD=dt)
+// [92] Binary VA: 0x5ac530 (g4r-backed; ARM32 AAPCS passes (r0=this, r1=dt) matching int64_t pair)
 void Weapon::update(int32_t dt)
 {
-    const uint64_t packed =
-        static_cast<uint64_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))) |
-        (static_cast<uint64_t>(static_cast<uint32_t>(dt)) << 32); // G4_PTR32
-    g4r_5ac530(static_cast<int64_t>(packed));
+    g4r_5ac530(this, dt);
 }
 
 // [93] Binary VA: 0x5e6760

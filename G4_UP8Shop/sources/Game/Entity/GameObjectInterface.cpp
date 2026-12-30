@@ -144,21 +144,19 @@ Transformation::Transformation(const char *className)
 // Binary VA: 0x716cc0
 void Transformation::DeclareProperties()
 {
-    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
-
     // Property 1: "position" (Vector3f at offset 60)
     const char *posLabel = m_alwaysNeedSymbols ? "position" : "NonEmptyString";
     auto *posDesc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropVec3>)))))
         SimpleTypeProperty<G4PropVec3>(
             static_cast<uint32_t>(offsetof(Transformation, m_position)), posLabel, G4PropVec3{0.0f, 0.0f, 0.0f});
-    sub_A7A910(selfAddr, const_cast<char *>("position"), posDesc);
+    sub_A7A910(this, const_cast<char *>("position"), posDesc);
 
     // Property 2: "rotation" (Quaternion at offset 72, default (0, 0, 0, 1))
     const char *rotLabel = m_alwaysNeedSymbols ? "rotation" : "NonEmptyString";
     auto *rotDesc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropGlitchQuat>)))))
         SimpleTypeProperty<G4PropGlitchQuat>(
             static_cast<uint32_t>(offsetof(Transformation, m_rotation)), rotLabel, G4PropGlitchQuat{0.0f, 0.0f, 0.0f, 1.0f});
-    sub_A7A910(selfAddr, const_cast<char *>("rotation"), rotDesc);
+    sub_A7A910(this, const_cast<char *>("rotation"), rotDesc);
 }
 
 // Binary VA: 0x714b70

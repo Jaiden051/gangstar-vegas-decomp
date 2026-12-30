@@ -627,16 +627,16 @@ ClanServiceManager::~ClanServiceManager()
         g4_std::string::Destroy(slotEnd - 48);
         g4_std::string::Destroy(slotEnd - 68);
 
-        uintptr_t itemEnd = *reinterpret_cast<uint32_t *>(slotEnd - 76);
-        for (uintptr_t j = *reinterpret_cast<uint32_t *>(slotEnd - 80); itemEnd != j; j += 120)
+        char *itemEnd = *reinterpret_cast<char **>(slotEnd - 76);
+        for (char *j = *reinterpret_cast<char **>(slotEnd - 80); itemEnd != j; j += 120)
         {
-            sub_545FA0(static_cast<int>(j + 48)); // G4_PTR32
-            g4_std::string::Destroy(static_cast<int>(j + 44));
-            g4_std::string::Destroy(static_cast<int>(j + 40));
-            g4_std::string::Destroy(static_cast<int>(j + 28));
-            g4_std::string::Destroy(static_cast<int>(j + 24));
-            g4_std::string::Destroy(static_cast<int>(j + 20));
-            g4_std::string::Destroy(static_cast<int>(j + 16));
+            sub_545FA0(j + 48);
+            g4_std::string::Destroy(j + 44);
+            g4_std::string::Destroy(j + 40);
+            g4_std::string::Destroy(j + 28);
+            g4_std::string::Destroy(j + 24);
+            g4_std::string::Destroy(j + 20);
+            g4_std::string::Destroy(j + 16);
         }
         if (*reinterpret_cast<uint32_t *>(slotEnd - 80) != 0)
             sub_4EB870(*reinterpret_cast<uint32_t *>(slotEnd - 80));

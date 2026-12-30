@@ -43,14 +43,14 @@ double     g4r_8610e0(const void *g4p_a1);
 double     g4r_88a490(int32_t *g4p_a1);
 double     g4r_864c40(const void *g4p_arg0, int32_t g4p_arg4);
 double     g4r_85c800(float *g4p_a1, float g4p_a2, float g4p_a3, float g4p_a4);
-uint8_t    g4r_8ad250(int32_t g4p_a1);
+uint8_t    g4r_8ad250(const void *g4p_a1);
 void       g4r_89afd0(int32_t *g4p_a5, int32_t g4p_a2, int32_t g4p_arg8, int32_t g4p_argC);
 int32_t    g4r_897f60(void *g4p_arg0, int32_t g4p_a2);
 double     g4r_8c1150(char **g4p_a1);
 double     g4r_8c10c0(char **g4p_a1);
 void       g4r_89cfa0(void *g4p_arg0, int32_t g4p_a2);
 int32_t    g4r_85c980(uint8_t *g4p_a1);
-uint32_t  *g4r_8a10e0(int32_t g4p_arg0);
+uint32_t  *g4r_8a10e0(void *g4p_arg0);
 uint32_t  *g4r_87c730(uint32_t *g4p_arg0);
 // TurretPlatform
 int32_t    g4r_87d080(void *g4p_arg0);
@@ -61,7 +61,7 @@ int32_t    g4r_864630(const void *g4p_a1, int32_t g4p_a2);
 int32_t    g4r_894dc0(float *g4p_arg0);
 uint32_t  *g4r_86a190(uint32_t *g4p_a1, int32_t g4p_a2);
 int32_t    g4r_864860(void *g4p_a1, int32_t g4p_a2);
-float     *g4r_895a80(float *g4p_a1, void *g4p_a2, int32_t g4p_a3);
+float     *g4r_895a80(float *g4p_a1, void *g4p_a2, const void *g4p_a3);
 }
 
 namespace {
@@ -694,7 +694,7 @@ bool Vehicle::vslot153_v182_added(int32_t a2) const { return sub_85BA20(static_c
 // [154] Binary VA: 0x8ad240
 bool Vehicle::vslot154_v182_added() const { return (static_cast<uint32_t>(sub_8AD240()) & 0xFFu) != 0; }
 // [155] Binary VA: 0x8ad250 [g4r]
-bool Vehicle::vslot155_v182_added() const { return g4r_8ad250(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))) != 0; }
+bool Vehicle::vslot155_v182_added() const { return g4r_8ad250(this) != 0; }
 // [156] Binary VA: 0x8ad2a0
 bool Vehicle::vslot156_v182_added() const { return (static_cast<uint32_t>(sub_8AD2A0()) & 0xFFu) != 0; }
 // [157] Binary VA: 0x8673d0
@@ -799,7 +799,7 @@ void Vehicle::UpdateMaxTorque(bool flag) { sub_861310(static_cast<int>(reinterpr
 // [205] Binary VA: 0x87c510
 void Vehicle::SetupSceneNodeHierarchy() { sub_87C510(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
 // [206] Binary VA: 0x8a10e0 [g4r]
-void Vehicle::SetupLightSceneNode() { g4r_8a10e0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::SetupLightSceneNode() { g4r_8a10e0(this); }
 // [207] Binary VA: 0x87c730 [g4r]
 void Vehicle::SetupLightSceneNodeTransform() { g4r_87c730(reinterpret_cast<uint32_t *>(this)); }
 // [208] Binary VA: 0x8ad390
@@ -938,7 +938,7 @@ void Moto::toppleVehicle() { sub_85B360(static_cast<int>(reinterpret_cast<uintpt
 G4Vec3f Moto::getClosestPickupPosition(const Character *ch)
 {
     G4Vec3f out = {0.0f, 0.0f, 0.0f};
-    g4r_895a80(reinterpret_cast<float *>(&out), this, static_cast<int32_t>(reinterpret_cast<uintptr_t>(ch)));
+    g4r_895a80(reinterpret_cast<float *>(&out), this, ch);
     return out;
 }
 // [198] Binary VA: 0x85b280
