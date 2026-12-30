@@ -22165,7 +22165,7 @@ uint32_t * sub_70A0B0(uint32_t *a1)
 // Function: sub_70A0E0  (binary VA: 0x70a0e0)
 // Original: sub_70A0E0
 // ----------------------------------------------------------------------------
-void sub_70A0E0(glf::MemoryStream::Self *a1)
+void sub_70A0E0(glf::MemoryStream::Self *a1)
 {
   reinterpret_cast<CBufferedFileMemoryStream *>(a1)->CBufferedFileMemoryStream::~CBufferedFileMemoryStream();
 }
@@ -22363,7 +22363,7 @@ void sub_70A5C0(void **a1)
 // Function: sub_70A620  (binary VA: 0x70a620)
 // Original: sub_70A620
 // ----------------------------------------------------------------------------
-void sub_70A620(glf::MemoryStream::Self *a1)
+void sub_70A620(glf::MemoryStream::Self *a1)
 {
   reinterpret_cast<CBufferedFileMemoryStream *>(a1)->CBufferedFileMemoryStream::~CBufferedFileMemoryStream();
   opDelete(a1);
