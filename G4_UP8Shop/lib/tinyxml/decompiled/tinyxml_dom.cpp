@@ -641,16 +641,8 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, unsigned int **a2)
 void TiXmlText::Print(int a1, FILE *stream, int a3)
 {
   int i;
-  typedef size_t _g4_t_n;
-  typedef void *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_n)) > _g4_s0 ? (8u + sizeof(_g4_t_n)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v5)) > _g4_s1 ? (44u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  size_t n;
+  void *v5;
 
   if ( stream == nullptr )
     __assert2(
@@ -1838,16 +1830,8 @@ void TiXmlAttribute::Print(int a1, FILE *stream, int a3, TiXmlString::Self *a4)
   int v6;
   int v7;
   char v8;
-  typedef char *_g4_t_v9;
-  typedef char *_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  char *v9;
+  char *v10;
 
   v9 = (char *)TiXmlString::nullrep_;
   v10 = (char *)TiXmlString::nullrep_;
@@ -4222,19 +4206,9 @@ char * TiXmlAttribute::Parse(uint32_t *a1, uint8_t *a2, int *a3, int a4)
   uint8_t v14;
   uint8_t v15;
   int v16;
-  typedef size_t _g4_t_v18;
-  typedef uint8_t _g4_t_v19;
-  typedef char _g4_t_v20[13];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v18)) > _g4_s0 ? (8u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v19)) > _g4_s1 ? (40u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (63u + sizeof(_g4_t_v20)) > _g4_s2 ? (63u + sizeof(_g4_t_v20)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 63u);
+  size_t v18;
+  uint8_t v19;
+  char v20[13];
 
   v4 = a3;
   v5 = TiXmlBase::SkipWhiteSpace(a2, a4);

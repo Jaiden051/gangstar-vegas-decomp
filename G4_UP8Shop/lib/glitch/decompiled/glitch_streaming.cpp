@@ -2692,13 +2692,7 @@ LABEL_10:
 int glitch::streaming::CStreamingPackage::addImpl(glitch::streaming::CStreamingPackage::Self *self, const char *a2, const glitch::streaming::SCommandAndRegisterer::Self *a3, const glitch::streaming::SCommandAndRegisterer::Self *a4)
 {
   int result;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   sub_CD10D0(&v5, (uint32_t *)self + 2, (unsigned int)(uintptr_t)(a2));
   result = 0;
@@ -2720,13 +2714,7 @@ int glitch::streaming::CStreamingPackage::addImpl(glitch::streaming::CStreamingP
 int glitch::streaming::CStreamingPackage::addImpl(int a1, unsigned int a2, int a3, int a4, int a5)
 {
   int result;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   sub_CD10D0(&v6, (uint32_t *)(a1 + 8), a2);
   result = 0;
@@ -2745,13 +2733,7 @@ int glitch::streaming::CStreamingPackage::addImpl(int a1, unsigned int a2, int a
 int glitch::streaming::CStreamingPackage::removeImpl(glitch::streaming::CStreamingPackage::Self *self, const char *a2, const glitch::streaming::SCommandAndRegisterer::Self *a3, const glitch::streaming::SCommandAndRegisterer::Self *a4)
 {
   int result;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   sub_CD10D0(&v5, (uint32_t *)self + 2, (unsigned int)(uintptr_t)(a2));
   result = 0;
@@ -2773,13 +2755,7 @@ int glitch::streaming::CStreamingPackage::removeImpl(glitch::streaming::CStreami
 int glitch::streaming::CStreamingPackage::removeImpl(int a1, unsigned int a2, int a3, int a4, int a5)
 {
   int result;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   sub_CD10D0(&v6, (uint32_t *)(a1 + 8), a2);
   result = 0;
@@ -2798,13 +2774,7 @@ int glitch::streaming::CStreamingPackage::removeImpl(int a1, unsigned int a2, in
 int glitch::streaming::CStreamingPackage::decodeImpl(glitch::streaming::CStreamingPackage::Self *self, const char *a2, unsigned int a3, unsigned int a4, const void *a5, std::vector<glitch::streaming::SCommandAndRegisterer::Self, glitch::core::SAllocator<glitch::streaming::SCommandAndRegisterer::Self, (glitch::memory::E_MEMORY_HINT)0>> *a6)
 {
   int result;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v7;
 
   sub_CD10D0(&v7, (uint32_t *)self + 2, (unsigned int)(uintptr_t)(a2));
   result = v7;
@@ -2825,13 +2795,7 @@ int glitch::streaming::CStreamingPackage::decodeImpl(glitch::streaming::CStreami
 int glitch::streaming::CStreamingPackage::setEnableImpl(int a1, unsigned int a2, int a3, int a4)
 {
   int result;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   sub_CD10D0(&v5, (uint32_t *)(a1 + 8), a2);
   result = 0;
@@ -2850,13 +2814,7 @@ int glitch::streaming::CStreamingPackage::setEnableImpl(int a1, unsigned int a2,
 int glitch::streaming::CStreamingPackage::getGeometricInfoImpl(glitch::streaming::CStreamingPackage::Self *self, const char *a2, const glitch::streaming::SCommandAndRegisterer::Self *a3, const glitch::streaming::SCommandAndRegisterer::Self *a4, std::vector<glitch::streaming::SGeometricInfo, glitch::core::SAllocator<glitch::streaming::SGeometricInfo, (glitch::memory::E_MEMORY_HINT)0>> *a5)
 {
   int result;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   sub_CD10D0(&v6, (uint32_t *)self + 2, (unsigned int)(uintptr_t)(a2));
   result = v6;

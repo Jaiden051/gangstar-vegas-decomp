@@ -725,22 +725,10 @@ void boost::asio::detail::completion_handler_bi_bind_t_void_mfi_mf0_v_db8eb8::do
   int v2;
   uint32_t *v3;
   void (*v4)(int);
-  typedef void (*_g4_t_v5)(int);
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef volatile int32_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v8)) > _g4_s3 ? (16u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  void (*v5)(int);
+  int v6;
+  int v7;
+  volatile int32_t *v8;
 
   v5 = *((void (**)(int))a2 + 3);
   v7 = *((uint32_t *)a2 + 5);
@@ -780,22 +768,10 @@ void boost::asio::detail::wait_handler_bi_bind_t_void_mfi_mf0_v_375cbe::do_compl
   int v3;
   uint32_t *v4;
   void (*v5)(int);
-  typedef void (*_g4_t_v6)(int);
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef volatile int32_t *_g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v8)) > _g4_s2 ? (12u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v9)) > _g4_s3 ? (16u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  void (*v6)(int);
+  int v7;
+  int v8;
+  volatile int32_t *v9[7];
 
   v6 = *((void (**)(int))a2 + 5);
   v8 = *((uint32_t *)a2 + 7);
@@ -1117,19 +1093,9 @@ char * boost::algorithm::replace_first_string_char_8_char_1_5ed2d6(uint32_t *a1,
   char *v10;
   uint8_t *v11;
   char v12;
-  typedef char *_g4_t_v13;
-  typedef size_t _g4_t_v14;
-  typedef uint8_t _g4_t_v15[32];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
+  char *v13;
+  size_t v14;
+  uint8_t v15[32];
 
   v14 = strlen(s);
   v3 = strlen(a2);
@@ -13451,28 +13417,12 @@ void __noreturn boost::exception_detail::throw_exception_<std::invalid_argument>
         int a3,
         int a4)
 {
-  typedef uint8_t _g4_t_v4[4];
-  typedef void (**_g4_t_v5)(boost::exception_detail::error_info_injector<std::invalid_argument> *__hidden);
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v6)) > _g4_s2 ? (16u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v7)) > _g4_s3 ? (20u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v8)) > _g4_s4 ? (24u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v9)) > _g4_s5 ? (28u + sizeof(_g4_t_v9)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  uint8_t v4[4];
+  void (**v5)(boost::exception_detail::error_info_injector<std::invalid_argument> *__hidden);
+  int v6;
+  int v7;
+  int v8;
+  int v9;
 
   g4_std_compat::string_construct_copy(v4, a1 + 4);
   v6 = 0;

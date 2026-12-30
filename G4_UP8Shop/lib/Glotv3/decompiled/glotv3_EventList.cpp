@@ -780,16 +780,8 @@ glotv3::EventList::Self * glotv3::EventList::getUUID(glotv3::EventList::Self *se
   const char *v4;
   rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *v5;
   char **v6;
-  typedef char *_g4_t_v7;
-  typedef int _g4_t_v8[3];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v8)) > _g4_s1 ? (31u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 31u);
+  char *v7;
+  int v8[3];
 
   if ( glotv3::EventList::hasRootPair(a2, (uint8_t **)(&glotv3::EventList::keyUuid))
     && (v7 = (char *)(uintptr_t)(glotv3::EventList::keyUuid),

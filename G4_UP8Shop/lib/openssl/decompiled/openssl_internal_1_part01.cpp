@@ -20255,16 +20255,8 @@ uint32_t * cms_DigestAlgorithm_init_bio(uint32_t *a1)
   int v4;
   uint8_t *v5;
   uint32_t *v6;
-  typedef uint32_t *_g4_t_v8;
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v9)) > _g4_s1 ? (44u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
+  uint32_t *v8;
+  int v9[4];
 
   X509_ALGOR_get0(v9, nullptr, nullptr, a1);
   v1 = OBJ_obj2nid(v9[0]);
@@ -24148,13 +24140,7 @@ int sub_1A1E3A0(int a1, int a2, int a3)
 {
   void **v3;
   int result;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v3 = *(void ***)(a1 + 32);
   result = 0;

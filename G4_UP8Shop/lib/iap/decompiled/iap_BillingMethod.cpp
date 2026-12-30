@@ -72,28 +72,12 @@ int iap::BillingMethod::Clear(iap::BillingMethod::Self *self)
   uint32_t *v4;
   uint32_t *v5;
   uint32_t *v6;
-  typedef uint32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11;
-  typedef uint32_t *_g4_t_v12;
-  typedef uint32_t *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v10)) > _g4_s2 ? (32u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v11)) > _g4_s3 ? (48u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v12)) > _g4_s4 ? (64u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v13)) > _g4_s5 ? (80u + sizeof(_g4_t_v13)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 48u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 64u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 80u);
+  uint32_t *v8;
+  uint32_t *v9;
+  uint32_t *v10;
+  uint32_t *v11;
+  uint32_t *v12;
+  uint32_t *v13;
 
   v9 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v9);

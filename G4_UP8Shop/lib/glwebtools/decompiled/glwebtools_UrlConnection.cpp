@@ -139,13 +139,7 @@ struct glwebtools::UrlConnection::Self *glwebtools::UrlConnection::Construct(glw
 glwebtools::UrlConnection::Self * glwebtools::UrlConnection::Construct(glwebtools::UrlConnection::Self *self, const glwebtools::UrlConnection::Self *a2)
 {
   glwebtools::UrlConnection::Self *result;
-  typedef void *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  void *v3;
 
   *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094D80);
@@ -168,13 +162,7 @@ glwebtools::UrlConnection::Self * glwebtools::UrlConnection::Construct(glwebtool
 glwebtools::UrlConnection::Self * glwebtools::UrlConnection::Construct(glwebtools::UrlConnection::Self *self, unsigned int a2)
 {
   glwebtools::UrlConnection::Self *result;
-  typedef void *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  void *v3;
 
   *((uint32_t *)self + 1) = a2;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094D80);
@@ -198,13 +186,7 @@ int glwebtools::UrlConnection::Release(glwebtools::UrlConnection::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   void *v2;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v4 = nullptr;
@@ -257,13 +239,7 @@ void glwebtools::UrlConnection::Destroy_ea13f20e0(glwebtools::UrlConnection::Sel
 glwebtools::UrlConnection::Self * glwebtools::UrlConnection::opAssign(glwebtools::UrlConnection::Self *self, const glwebtools::UrlConnection::Self *a2)
 {
   glwebtools::HandleManager::Self *Instance;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( self != a2 )
   {
@@ -289,13 +265,7 @@ int glwebtools::UrlConnection::GetState(glwebtools::UrlConnection::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlConnectionCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlConnectionCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v2 = 0;
@@ -356,13 +326,7 @@ int glwebtools::UrlConnection::CancelRequest(glwebtools::UrlConnection::Self *se
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlConnectionCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlConnectionCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v4 = nullptr;
@@ -384,13 +348,7 @@ int glwebtools::UrlConnection::IsHandleValid(glwebtools::UrlConnection::Self *se
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v2 = 0;
@@ -454,13 +412,7 @@ int glwebtools::UrlConnection::GetLastError(glwebtools::UrlConnection::Self *sel
   int result;
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v4;
-  typedef void *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  void *v5;
 
   IsHandleValid = glwebtools::UrlConnection::IsHandleValid(self);
   result = -2147483647;
@@ -487,13 +439,7 @@ int glwebtools::UrlConnection::GetDownloadedBytes(glwebtools::UrlConnection::Sel
 {
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v3;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( (uint8_t)glwebtools::UrlConnection::IsHandleValid(self) == 0 )
     return 0;
@@ -516,13 +462,7 @@ int glwebtools::UrlConnection::SupportServerSideEvent(glwebtools::UrlConnection:
 {
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v3;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( (uint8_t)glwebtools::UrlConnection::IsHandleValid(self) == 0 )
     return 0;
@@ -545,13 +485,7 @@ int glwebtools::UrlConnection::HasServerSideEvent(glwebtools::UrlConnection::Sel
 {
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v3;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( (uint8_t)glwebtools::UrlConnection::IsHandleValid(self) == 0 )
     return 0;
@@ -576,13 +510,7 @@ int glwebtools::UrlConnection::PopServerSideEvent(glwebtools::UrlConnection::Sel
   int result;
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v5;
-  typedef void *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v6;
 
   IsHandleValid = glwebtools::UrlConnection::IsHandleValid(self);
   result = -2147483647;
@@ -609,13 +537,7 @@ int glwebtools::UrlConnection::SupportDataPacketQueue(glwebtools::UrlConnection:
 {
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v3;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( (uint8_t)glwebtools::UrlConnection::IsHandleValid(self) == 0 )
     return 0;
@@ -638,13 +560,7 @@ int glwebtools::UrlConnection::HasDataPacket(glwebtools::UrlConnection::Self *se
 {
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v3;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( (uint8_t)glwebtools::UrlConnection::IsHandleValid(self) == 0 )
     return 0;
@@ -669,13 +585,7 @@ int glwebtools::UrlConnection::PopDataPacket(glwebtools::UrlConnection::Self *se
   int result;
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v5;
-  typedef void *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v6;
 
   IsHandleValid = glwebtools::UrlConnection::IsHandleValid(self);
   result = -2147483647;
@@ -704,13 +614,7 @@ int glwebtools::UrlConnection::GetCreationSettings(glwebtools::UrlConnection::Se
   int result;
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v5;
-  typedef void *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v6;
 
   IsHandleValid = glwebtools::UrlConnection::IsHandleValid(self);
   result = -2147483647;
@@ -740,13 +644,7 @@ int glwebtools::UrlConnection::GetOutputDebugString(glwebtools::HandleManager::S
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlConnectionCore::Self *v5;
   char *OutputDebugString;
-  typedef void *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  void *v8;
 
   IsHandleValid = glwebtools::UrlConnection::IsHandleValid(a1);
   v3 = -2147483647;

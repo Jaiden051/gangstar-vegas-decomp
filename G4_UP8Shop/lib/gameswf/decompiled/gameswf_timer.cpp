@@ -9,13 +9,7 @@
 // ----------------------------------------------------------------------------
 int64_t gameswf::timer::getSysTime()
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   time(&timer);
   return timer;
@@ -27,13 +21,7 @@ int64_t gameswf::timer::getSysTime()
 // ----------------------------------------------------------------------------
 int gameswf::timer::getDate(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_mday;
@@ -45,13 +33,7 @@ int gameswf::timer::getDate(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::timer::getDay(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_wday;
@@ -63,13 +45,7 @@ int gameswf::timer::getDay(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::timer::getHours(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_hour;
@@ -81,13 +57,7 @@ int gameswf::timer::getHours(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::timer::getFullYear(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_year + 1900;
@@ -108,13 +78,7 @@ int gameswf::timer::getMilli()
 // ----------------------------------------------------------------------------
 int gameswf::timer::getMonth(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_mon;
@@ -126,13 +90,7 @@ int gameswf::timer::getMonth(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::timer::getMinutes(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_min;
@@ -144,13 +102,7 @@ int gameswf::timer::getMinutes(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::timer::getSeconds(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_sec;
@@ -162,13 +114,7 @@ int gameswf::timer::getSeconds(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 int gameswf::timer::getYear(gameswf::timer::Self *self)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   return localtime(&timer)->tm_year;
@@ -180,13 +126,7 @@ int gameswf::timer::getYear(gameswf::timer::Self *self)
 // ----------------------------------------------------------------------------
 uint64_t gameswf::timer::getTime(gameswf::timer::Self *self, uint64_t a2)
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = (time_t)self;
   localtime(&timer);

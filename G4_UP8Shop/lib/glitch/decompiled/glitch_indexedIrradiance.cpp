@@ -1803,19 +1803,9 @@ glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * glitch::indexedIrradi
   float v21; // xmm0_4
   float v22; // xmm4_4
   float v23; // xmm0_4
-  typedef int _g4_t_v25;
-  typedef int _g4_t_i;
-  typedef float _g4_t_v27[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v25)) > _g4_s0 ? (4u + sizeof(_g4_t_v25)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_i)) > _g4_s1 ? (8u + sizeof(_g4_t_i)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v27)) > _g4_s2 ? (16u + sizeof(_g4_t_v27)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 4u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 8u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 16u);
+  int v25;
+  int i;
+  float v27[7];
 
   glitch::indexedIrradiance::CIndexedIrradiancePoint::Construct(self);
   v3 = a3;
@@ -1917,19 +1907,9 @@ glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * glitch::indexedIrradi
   float v22; // xmm0_4
   float v23; // xmm4_4
   float v24; // xmm0_4
-  typedef int _g4_t_v26;
-  typedef int _g4_t_i;
-  typedef float _g4_t_v28[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v26)) > _g4_s0 ? (4u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_i)) > _g4_s1 ? (8u + sizeof(_g4_t_i)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v28)) > _g4_s2 ? (16u + sizeof(_g4_t_v28)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 4u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 16u);
+  int v26;
+  int i;
+  float v28[7];
 
   glitch::indexedIrradiance::CIndexedIrradiancePoint::Construct(self);
   v3 = a3;

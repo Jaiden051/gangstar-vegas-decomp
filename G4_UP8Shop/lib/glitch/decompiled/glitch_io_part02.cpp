@@ -6138,13 +6138,7 @@ int glitch::io::CTextureAttribute::setTexture(glitch::io::CTextureAttribute::Sel
   int v2;
   int v3;
   int v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
+  int v6;
 
   v2 = 0;
   v3 = *(uint32_t *)a2;
@@ -7172,28 +7166,12 @@ bool glitch::io::CStringAttribute::getBool(const char **self)
   __m128i v21;
   char *v22;
   int v23;
-  typedef bool _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int *_g4_t_v26;
-  typedef unsigned int _g4_t_v27;
-  typedef unsigned int _g4_t_v28;
-  typedef const char *_g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v24)) > _g4_s0 ? (8u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v25)) > _g4_s1 ? (16u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v26)) > _g4_s2 ? (20u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v27)) > _g4_s3 ? (24u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v28)) > _g4_s4 ? (28u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v29)) > _g4_s5 ? (48u + sizeof(_g4_t_v29)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
+  bool v24;
+  int v25;
+  int *v26;
+  unsigned int v27;
+  unsigned int v28;
+  const char *v29;
 
   if ( *((uint8_t *)self + 13) == 0 )
     return strcasecmp(*(self + 4), "true") == 0;
@@ -7293,31 +7271,13 @@ long double glitch::io::CStringAttribute::getFloat(glitch::core::Self **self)
   __m128i v21;
   uint8_t *v22;
   int v23;
-  typedef float _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int *_g4_t_v26;
-  typedef unsigned int _g4_t_v27;
-  typedef unsigned int _g4_t_v28;
-  typedef float _g4_t_v29;
-  typedef glitch::core::Self *_g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v24)) > _g4_s0 ? (8u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v25)) > _g4_s1 ? (36u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v26)) > _g4_s2 ? (40u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v27)) > _g4_s3 ? (44u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v28)) > _g4_s4 ? (48u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v29)) > _g4_s5 ? (64u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v30)) > _g4_s6 ? (68u + sizeof(_g4_t_v30)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
+  float v24;
+  int v25;
+  int *v26;
+  unsigned int v27;
+  unsigned int v28;
+  float v29;
+  glitch::core::Self *v30;
 
   if ( *((uint8_t *)self + 13) == 0 )
   {
@@ -7421,28 +7381,12 @@ int glitch::io::CStringAttribute::getInt(const char **self)
   __m128i v21;
   char *v22;
   int v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int *_g4_t_v26;
-  typedef unsigned int _g4_t_v27;
-  typedef unsigned int _g4_t_v28;
-  typedef const char *_g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v24)) > _g4_s0 ? (8u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v25)) > _g4_s1 ? (16u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v26)) > _g4_s2 ? (20u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v27)) > _g4_s3 ? (24u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v28)) > _g4_s4 ? (28u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v29)) > _g4_s5 ? (48u + sizeof(_g4_t_v29)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
+  int v24;
+  int v25;
+  int *v26;
+  unsigned int v27;
+  unsigned int v28;
+  const char *v29;
 
   if ( *((uint8_t *)self + 13) == 0 )
     return atoi(*(self + 4));

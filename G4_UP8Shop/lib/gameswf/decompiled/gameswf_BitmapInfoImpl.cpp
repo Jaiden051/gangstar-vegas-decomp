@@ -826,13 +826,7 @@ int gameswf::BitmapInfoImpl::unlayout(gameswf::BitmapInfoImpl::Self *self)
   int result;
   volatile int32_t *v2;
   gameswf::Self *v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   result = *((uint32_t *)self + 17);
   if ( result != 0 )
@@ -892,16 +886,8 @@ int gameswf::BitmapInfoImpl::setTexture(gameswf::BitmapInfoImpl::Self *self, con
   int v5;
   int v6;
   int v7;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  int v9;
+  int v10;
 
   v2 = *((uint32_t *)self + 17);
   if ( v2 != 0 )

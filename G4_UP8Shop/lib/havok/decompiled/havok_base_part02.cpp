@@ -1651,16 +1651,8 @@ void hkThread::Destroy(pthread_t *self)
 hkThread::Self * hkThread::startThread(hkThread::Self *self, void *(*a2)(void *), void *(*start_routine)(void *), char *arg, int a5)
 {
   int v5;
-  typedef pthread_t _g4_t_newthread[2];
-  typedef pthread_attr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_newthread)) > _g4_s0 ? (0u + sizeof(_g4_t_newthread)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_attr)) > _g4_s1 ? (8u + sizeof(_g4_t_attr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_newthread &newthread = *reinterpret_cast<_g4_t_newthread *>(_g4_sf + 0u);
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 8u);
+  pthread_t newthread[2];
+  pthread_attr_t attr;
 
   pthread_attr_init(&attr);
   pthread_attr_setdetachstate(&attr, 0);
@@ -2331,13 +2323,7 @@ bool hkQsTransformf::set(hkQsTransformf::Self *self, const hkMatrix4f::Self *a2)
 struct hkCriticalSection *hkCriticalSection::Construct(pthread_mutex_t *mutex, unsigned int a2)
 {
   struct hkCriticalSection *result;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_attr)) > _g4_s0 ? (0u + sizeof(_g4_t_attr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 0u);
+  pthread_mutexattr_t attr;
 
   ((int32_t *)(mutex))[1] = a2;
   if ( pthread_mutexattr_init(&attr) != 0 )
@@ -2646,13 +2632,7 @@ hkCachedHashMap<hkStringMapOperations, extContainerAllocator> * hkCachedHashMap_
 {
   int Key;
   int Value;
-  typedef bool _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
+  bool v7;
 
   Key = hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::findKey(a2, a3);
   hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::isValid(&v7, (int)(uintptr_t)(a2), Key);
@@ -2765,13 +2745,7 @@ unsigned int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::remove(int *a1, un
 hkCachedHashMap<hkStringMapOperations, extContainerAllocator> * hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::remove(hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *self, hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *a2, hkString::Self *a3)
 {
   int Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  bool v5;
 
   Key = hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::findKey(a2, a3);
   hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::isValid(&v5, (int)(uintptr_t)(a2), Key);
@@ -3004,13 +2978,7 @@ LABEL_14:
 int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::getOrInsert(hkCachedHashMap<hkStringMapOperations, extContainerAllocator> *self, hkString::Self *a2, unsigned int a3)
 {
   int Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  bool v5;
 
   Key = hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::findKey(self, a2);
   hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::isValid(&v5, (int)(uintptr_t)(self), Key);
@@ -3392,22 +3360,10 @@ int hkStringBuf::printf(hkStringBuf::Self *self, char *a2, ...)
   int v16;
   int result;
   va_list va;
-  typedef char *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v21)) > _g4_s3 ? (24u + sizeof(_g4_t_v21)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
+  char *v18;
+  int v19;
+  int v20;
+  uint8_t v21[28];
 
   va_start(va, a2);
   while ( 1 )

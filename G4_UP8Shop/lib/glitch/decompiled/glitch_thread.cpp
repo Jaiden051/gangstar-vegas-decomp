@@ -79,16 +79,8 @@ bool glitch::thread::CCondition::broadcast(glitch::thread::CCondition::Self *sel
 bool glitch::thread::CCondition::wait(glitch::thread::CCondition::Self *self, unsigned int a2)
 {
   pthread_mutex_t *mutex;
-  typedef struct timeval _g4_t_tv;
-  typedef struct timespec _g4_t_abstime;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_tv)) > _g4_s0 ? (0u + sizeof(_g4_t_tv)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_abstime)) > _g4_s1 ? (8u + sizeof(_g4_t_abstime)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 0u);
-  _g4_t_abstime &abstime = *reinterpret_cast<_g4_t_abstime *>(_g4_sf + 8u);
+  struct timeval tv;
+  struct timespec abstime;
 
   if ( a2 == 0 )
     return pthread_cond_wait((pthread_cond_t *)((char *)self + 4), (pthread_mutex_t *)(*(uint32_t *)self + 4)) == 0;

@@ -28,13 +28,7 @@ extern "C" void g4r_1456370(void);
 gaia::Gaia_GlobalDeviceID::Self * gaia::Gaia_GlobalDeviceID::Construct(gaia::Gaia_GlobalDeviceID::Self *self)
 {
   gaia::Gaia_GlobalDeviceID::Self *result;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   glwebtools::Mutex::Construct(self);
   *((uint32_t *)self + 2) = 0;

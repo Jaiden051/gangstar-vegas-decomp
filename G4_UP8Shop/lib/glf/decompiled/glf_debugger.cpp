@@ -1680,22 +1680,10 @@ int glf::debugger::JsonWriter::Write(glf::debugger::JsonWriter::Self *self, char
   void *v3;
   void *v4;
   void *v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  typedef int _g4_t_v9[3];
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v9)) > _g4_s2 ? (20u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v10)) > _g4_s3 ? (32u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
+  int v7;
+  int v8[4];
+  int v9[3];
+  int v10[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "\"", (int)(uintptr_t)(&v7));
   g4_std::string::construct_copy(v9, v8);
@@ -1912,13 +1900,7 @@ void glf::debugger::Tweakable::SaveXML(glf::debugger::Tweakable::Self *self, con
 glf::debugger::Tweakable::Self * glf::debugger::Tweakable::GetPersistentName(glf::debugger::Tweakable::Self *self, int a2)
 {
   char *v2;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v2 = (char *)G4_VCALL<int>(a2, 8);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), v2, (int)(uintptr_t)(&v4));

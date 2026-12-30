@@ -16,16 +16,8 @@ extern "C" void g4r_1334a80(void);
 // ----------------------------------------------------------------------------
 long double glotv3::Utils::RetrieveMonotonicTime()
 {
-  typedef struct timespec _g4_t_tp;
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_tp)) > _g4_s0 ? (0u + sizeof(_g4_t_tp)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_tv)) > _g4_s1 ? (8u + sizeof(_g4_t_tv)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 0u);
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  struct timespec tp;
+  struct timeval tv;
 
   if ( clock_gettime(4, &tp) != -1 )
     return (double)tp.tv_nsec * 0.000000001 + (double)tp.tv_sec;

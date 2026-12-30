@@ -3076,16 +3076,8 @@ int gameswf::SpriteInstance::gotoFrame(gameswf::SpriteInstance::Self *self, cons
   double *v2;
   bool v3;
   int v4;
-  typedef const char *_g4_t_v6;
-  typedef double _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  const char *v6;
+  double v7;
 
   v2 = (double *)((char *)a2 + 1);
   if ( *(uint8_t *)a2 == 0xFF )

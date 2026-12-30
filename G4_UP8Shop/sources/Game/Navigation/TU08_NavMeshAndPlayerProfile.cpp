@@ -9877,13 +9877,7 @@ int sub_6E7360(int a1, char *haystack)
 // ----------------------------------------------------------------------------
 int sub_6E74A0()
 {
-  typedef uint32_t *_g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  uint32_t *v1;
 
   v1 = &dword_213B814;
   return ((g4_std::string::Destroy(&v1)), (int)0);
@@ -9901,34 +9895,14 @@ int sub_6E74F0(int a1)
   int v4;
   char v5;
   char v6;
-  typedef char *_g4_t_v7;
-  typedef char _g4_t_v8[4];
-  typedef char _g4_t_v9[4];
-  typedef char _g4_t_v10[4];
-  typedef int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v10)) > _g4_s3 ? (36u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v11)) > _g4_s4 ? (40u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v12)) > _g4_s5 ? (44u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (45u + sizeof(_g4_t_v13)) > _g4_s6 ? (45u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (46u + sizeof(_g4_t_v14)) > _g4_s7 ? (46u + sizeof(_g4_t_v14)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 45u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 46u);
+  char *v7;
+  char v8[4];
+  char v9[4];
+  char v10[4];
+  int v11;
+  char v12;
+  char v13;
+  char v14;
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
@@ -10774,13 +10748,7 @@ LABEL_20:
 // ----------------------------------------------------------------------------
 int sub_6ECDF0(int a1)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr(a1, ".", (int)(uintptr_t)(&v2));
   return a1;
@@ -22197,7 +22165,7 @@ uint32_t * sub_70A0B0(uint32_t *a1)
 // Function: sub_70A0E0  (binary VA: 0x70a0e0)
 // Original: sub_70A0E0
 // ----------------------------------------------------------------------------
-void sub_70A0E0(glf::MemoryStream::Self *a1)
+void sub_70A0E0(glf::MemoryStream::Self *a1)
 {
   reinterpret_cast<CBufferedFileMemoryStream *>(a1)->CBufferedFileMemoryStream::~CBufferedFileMemoryStream();
 }
@@ -22395,7 +22363,7 @@ void sub_70A5C0(void **a1)
 // Function: sub_70A620  (binary VA: 0x70a620)
 // Original: sub_70A620
 // ----------------------------------------------------------------------------
-void sub_70A620(glf::MemoryStream::Self *a1)
+void sub_70A620(glf::MemoryStream::Self *a1)
 {
   reinterpret_cast<CBufferedFileMemoryStream *>(a1)->CBufferedFileMemoryStream::~CBufferedFileMemoryStream();
   opDelete(a1);

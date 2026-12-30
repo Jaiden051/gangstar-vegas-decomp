@@ -2771,16 +2771,8 @@ hkGeometryProcessing::Self * hkGeometryProcessing::tetrahedronVolume6(hkGeometry
   float v10; // xmm3_4
   float v11; // xmm2_4
   float v12; // xmm1_4
-  typedef hkGeometryProcessing::Self *_g4_t_v14;
-  typedef float _g4_t_v15[18];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
+  hkGeometryProcessing::Self *v14;
+  float v15[18];
 
   LODWORD(v15[14]) = (uint32_t)(uintptr_t)(&self);
   v5 = *(float *)a2;
@@ -6026,19 +6018,9 @@ hkStringMap<unsigned int, hkContainerHeapAllocator::Self> * hkStringMap_unsigned
 {
   hkStringMap<unsigned int, hkContainerHeapAllocator::Self> *v4;
   int v5;
-  typedef uint32_t *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
+  uint32_t *v7;
+  int v8;
+  int v9[10];
 
   v9[6] = (int)(uintptr_t)(&self);
   v4 = self;

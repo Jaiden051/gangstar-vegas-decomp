@@ -15,16 +15,8 @@ int gameswf::ASNumber::parseFloat(int a1)
   char *v5;
   double *v6;
   int v7;
-  typedef const char *_g4_t_lpdso_handle_4;
-  typedef double _g4_t_v9[2];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_lpdso_handle_4)) > _g4_s0 ? (8u + sizeof(_g4_t_lpdso_handle_4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v9)) > _g4_s1 ? (24u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_lpdso_handle_4 &lpdso_handle_4 = *reinterpret_cast<_g4_t_lpdso_handle_4 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
+  const char *lpdso_handle_4;
+  double v9[2];
 
   if ( *(uint32_t *)(a1 + 16) != 1 )
     goto LABEL_2;

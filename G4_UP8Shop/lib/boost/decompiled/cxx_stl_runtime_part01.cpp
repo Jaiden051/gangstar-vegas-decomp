@@ -8745,13 +8745,7 @@ uint32_t *sub_1904530(uint32_t *a1)
 int sub_1904550(int a1, int a2, int errnum)
 {
   char *v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v3 = strerror(errnum);
   g4_std::string::construct_from_cstr(a1, v3, (int)(uintptr_t)(&v5));
@@ -8767,13 +8761,7 @@ int sub_1904550(int a1, int a2, int errnum)
 int sub_19045A0(int a1, int a2, int errnum)
 {
   char *v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v3 = strerror(errnum);
   g4_std::string::construct_from_cstr(a1, v3, (int)(uintptr_t)(&v5));
@@ -12123,16 +12111,8 @@ static void g4_compat_def_23(char *nptr, float *a2, uint32_t *a3)
   char *v7;
   bool v8;
   int v9;
-  typedef void *_g4_t_v10;
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_endptr)) > _g4_s1 ? (16u + sizeof(_g4_t_endptr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 16u);
+  void *v10;
+  char *endptr;
 
   v3 = setlocale(6, nullptr);
   v4 = v3;
@@ -12192,16 +12172,8 @@ static void g4_compat_def_24(char *nptr, double *a2, uint32_t *a3)
   char *v7;
   bool v8;
   int64_t v9; // xmm0_8
-  typedef char *_g4_t_locale;
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_locale)) > _g4_s0 ? (12u + sizeof(_g4_t_locale)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_endptr)) > _g4_s1 ? (28u + sizeof(_g4_t_endptr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_locale &locale = *reinterpret_cast<_g4_t_locale *>(_g4_sf + 12u);
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 28u);
+  char *locale;
+  char *endptr;
 
   v3 = setlocale(6, nullptr);
   v4 = v3;

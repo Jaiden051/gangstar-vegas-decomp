@@ -1619,28 +1619,12 @@ int grapher::ActorBase::GetDebugName(grapher::ActorBase::Self *self)
   void *v8;
   void *v9;
   void *v10;
-  typedef int _g4_t_Name;
-  typedef uint32_t _g4_t_v12[4];
-  typedef int _g4_t_v13[4];
-  typedef int _g4_t_v14[2];
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_Name)) > _g4_s0 ? (12u + sizeof(_g4_t_Name)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v12)) > _g4_s1 ? (32u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v13)) > _g4_s2 ? (48u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v14)) > _g4_s3 ? (64u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (72u + sizeof(_g4_t_v15)) > _g4_s4 ? (72u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v16)) > _g4_s5 ? (76u + sizeof(_g4_t_v16)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_Name &Name = *reinterpret_cast<_g4_t_Name *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 72u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 76u);
+  int Name;
+  uint32_t v12[4];
+  int v13[4];
+  int v14[2];
+  int v15;
+  int v16;
 
   v1 = *((uint32_t *)self + 12);
   if ( v1 == 0 )
@@ -1717,13 +1701,7 @@ int grapher::ActorBase::VerifyPin(grapher::ActorBase::Self *self, const grapher:
   int v3;
   int *Name;
   void *v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v7;
 
   v2 = 0;
   if ( *((uint32_t *)self + 12) != 0 )

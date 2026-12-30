@@ -1327,19 +1327,9 @@ void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *self, uns
   int v3;
   int v4;
   void *v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef const char *_g4_t_v8[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v8)) > _g4_s2 ? (24u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
+  int v6;
+  int v7;
+  const char *v8[9];
 
   if ( *((uint8_t *)self + 8) == 0 )
     return &glwebtools::Json::Value::null_value;
@@ -1709,13 +1699,7 @@ glwebtools::Json::PathArgument::Self * glwebtools::Json::PathArgument::Construct
 glwebtools::Json::PathArgument::Self * glwebtools::Json::PathArgument::Construct(glwebtools::Json::PathArgument::Self *self, char *a2)
 {
   glwebtools::Json::PathArgument::Self *result;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   result = (glwebtools::Json::PathArgument::Self *)g4_std::string::construct_from_cstr((int)(uintptr_t)(self), a2, (int)(uintptr_t)(&v3));
   *((uint32_t *)self + 2) = 2;
@@ -2214,13 +2198,7 @@ LABEL_14:
 glwebtools::Json::Self * glwebtools::Json::valueToString(glwebtools::Json::Self *self, bool a2)
 {
   char *v2;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v2 = "true";
   if ( !a2 )
@@ -4241,37 +4219,15 @@ int glwebtools::Json::Value::resize(glwebtools::Json::Value::Self *self, unsigne
   uint32_t *v5;
   uint32_t *v6;
   uint32_t *v7;
-  typedef uint32_t *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef unsigned int _g4_t_i;
-  typedef unsigned int _g4_t_v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef uint8_t _g4_t_v15[8];
-  typedef uint8_t _g4_t_v16[44];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v11)) > _g4_s3 ? (16u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_i)) > _g4_s4 ? (20u + sizeof(_g4_t_i)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v13)) > _g4_s5 ? (24u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v14)) > _g4_s6 ? (28u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v15)) > _g4_s7 ? (40u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v16)) > _g4_s8 ? (48u + sizeof(_g4_t_v16)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
+  uint32_t *v8;
+  int v9;
+  uint32_t *v10;
+  int v11;
+  unsigned int i;
+  unsigned int v13;
+  uint32_t *v14;
+  uint8_t v15[8];
+  uint8_t v16[44];
 
   if ( *((uint8_t *)self + 8) == 0 )
   {

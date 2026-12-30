@@ -60,16 +60,8 @@ bool glf::Condition::Wait(pthread_mutex_t ****self, unsigned int a2)
   pthread_mutex_t **v3;
   pthread_mutex_t *mutex;
   int v5;
-  typedef struct timespec _g4_t_abstime;
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_abstime)) > _g4_s0 ? (0u + sizeof(_g4_t_abstime)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_tv)) > _g4_s1 ? (8u + sizeof(_g4_t_tv)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_abstime &abstime = *reinterpret_cast<_g4_t_abstime *>(_g4_sf + 0u);
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  struct timespec abstime;
+  struct timeval tv;
 
   v2 = *self;
   v3 = **self;

@@ -6961,13 +6961,7 @@ long double GetTimeDT(double a1, double a2)
 // ----------------------------------------------------------------------------
 long double GetTime()
 {
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_tv)) > _g4_s0 ? (8u + sizeof(_g4_t_tv)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  struct timeval tv;
 
   gettimeofday(&tv, nullptr);
   return (double)tv.tv_usec * 0.000001 + (double)tv.tv_sec;

@@ -228,13 +228,7 @@ boost::intrusive_ptr<glitch::video::ITexture::Self> * boost::intrusive_ptr_video
   int v2;
   int v3;
   int v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
+  int v6;
 
   v2 = *(uint32_t *)a2;
   v3 = 0;

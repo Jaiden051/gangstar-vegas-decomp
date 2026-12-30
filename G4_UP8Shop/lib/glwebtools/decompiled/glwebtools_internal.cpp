@@ -9703,13 +9703,7 @@ uint64_t XP_API_GET_TIME()
 {
   bool v0;
   uint64_t result; // rax
-  typedef struct timespec _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
+  struct timespec v2;
 
   v0 = clock_gettime(0, &v2) == -1;
   result = -1;

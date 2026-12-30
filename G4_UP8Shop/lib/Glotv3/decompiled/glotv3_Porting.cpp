@@ -252,16 +252,8 @@ bool glotv3::Porting::SetThreadPriority(glotv3::Porting::Self *self)
 {
   pthread_t target_thread;
   pthread_t v2;
-  typedef struct sched_param _g4_t_param;
-  typedef int _g4_t_policy;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_param)) > _g4_s0 ? (8u + sizeof(_g4_t_param)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_policy)) > _g4_s1 ? (12u + sizeof(_g4_t_policy)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_param &param = *reinterpret_cast<_g4_t_param *>(_g4_sf + 8u);
-  _g4_t_policy &policy = *reinterpret_cast<_g4_t_policy *>(_g4_sf + 12u);
+  struct sched_param param;
+  int policy;
 
   target_thread = boost::thread::native_handle((boost::thread::Self *)self);
   pthread_getschedparam(target_thread, &policy, &param);

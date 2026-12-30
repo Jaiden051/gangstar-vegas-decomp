@@ -88,13 +88,7 @@ void chatv2::Requests::IRequest::Destroy_ea123a540(chatv2::Requests::IRequest::S
 // ----------------------------------------------------------------------------
 bool chatv2::Requests::IRequest::CanExecute(chatv2::Requests::IRequest::Self *self)
 {
-  typedef struct timespec _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_tp)) > _g4_s0 ? (0u + sizeof(_g4_t_tp)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 0u);
+  struct timespec tp;
 
   if ( clock_gettime(1, &tp) != 0 )
     __assert2(
@@ -166,13 +160,7 @@ int chatv2::Requests::IRequest::SetNextExecutionTime(chatv2::Requests::IRequest:
 // ----------------------------------------------------------------------------
 chatv2::Requests::ArionRequestFactory::Self * chatv2::Requests::ArionRequestFactory::GetChatServiceName(chatv2::Requests::ArionRequestFactory::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "groupchat", (int)(uintptr_t)(&v2));
   return self;

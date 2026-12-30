@@ -622,16 +622,8 @@ glf::remote::Canvas::Self * glf::remote::Canvas::ConvertLength2Size(glf::remote:
   int v4;
   int v5;
   float v7; // xmm0_4
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  int v8;
+  int v9[4];
 
   Instance = (glf::App::Self *)glf::App::GetInstance();
   glf::App::GetWindowSize(Instance, &v8, v9);

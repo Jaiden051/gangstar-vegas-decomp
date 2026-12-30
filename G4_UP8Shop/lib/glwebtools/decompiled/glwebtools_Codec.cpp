@@ -17,16 +17,8 @@ int glwebtools::Codec::EncodeBase64(int a1, unsigned int a2, uint32_t *a3, unsig
   int v12;
   int v13;
   char v14;
-  typedef uint8_t *_g4_t_v15;
-  typedef uint32_t _g4_t_v16[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v16)) > _g4_s1 ? (28u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
+  uint8_t *v15;
+  uint32_t v16[8];
 
   if ( a2 != 0 && a1 != 0 )
   {
@@ -881,16 +873,8 @@ int glwebtools::Codec::DecodeUrl(int *a1, int a2)
   unsigned int v3;
   unsigned int i;
   glwebtools::Codec::Self *v5;
-  typedef char *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[29];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v8)) > _g4_s1 ? (31u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 31u);
+  char *v7;
+  uint8_t v8[29];
 
   v2 = *a1;
   v3 = *(uint32_t *)(*a1 - 12);
@@ -1146,16 +1130,8 @@ int glwebtools::Codec::EncodeBase64Custom(int a1, unsigned int a2, int a3, int a
   int v9;
   int v10;
   int v11;
-  typedef unsigned int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  unsigned int v12;
+  uint32_t v13[8];
 
   if ( a2 == 0 || a1 == 0 )
     return 0;

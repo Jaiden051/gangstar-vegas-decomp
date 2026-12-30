@@ -883,13 +883,7 @@ int sociallib::SNSRequestState::writeBoolParam(sociallib::SNSRequestState::Self 
 sociallib::SNSRequestState::Self * sociallib::SNSRequestState::static_initSNSRequestTypeNames(sociallib::SNSRequestState::Self *self)
 {
   uint32_t *v1;
-  typedef uint32_t *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  uint32_t *v3;
 
   v3 = &dword_213B814;
   *(uint32_t *)self = 0;
@@ -972,13 +966,7 @@ sociallib::SNSRequestState::Self * sociallib::SNSRequestState::static_initSNSReq
 sociallib::SNSRequestState::Self * sociallib::SNSRequestState::static_initSNSNames(sociallib::SNSRequestState::Self *self)
 {
   uint32_t *v1;
-  typedef uint32_t *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  uint32_t *v3;
 
   v3 = &dword_213B814;
   *(uint32_t *)self = 0;

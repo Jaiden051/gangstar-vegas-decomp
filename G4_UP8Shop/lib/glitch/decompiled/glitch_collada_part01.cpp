@@ -10436,13 +10436,7 @@ volatile int32_t **glitch::collada::CColladaFactory::createMorph(
         uint32_t *a6)
 {
   volatile int32_t *v6;
-  typedef uint32_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
+  uint32_t *v8;
 
   v8 = a6;
   if ( a6 != nullptr )

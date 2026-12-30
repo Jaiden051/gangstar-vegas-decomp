@@ -4014,16 +4014,8 @@ int sub_C16AC0(uint32_t *a1)
   int i;
   int v4;
   int v5;
-  typedef int16_t _g4_t_v6;
-  typedef int _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  int16_t v6;
+  int v7[8];
 
   *a1 = 1065353216;
   a1[3] = 1065353216;

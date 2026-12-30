@@ -345,16 +345,8 @@ int glwebtools::UrlRequestCore::SetHeaders(glwebtools::UrlRequestCore::Self *sel
   uint32_t *v3;
   int v4;
   void *v5;
-  typedef char *_g4_t_v7;
-  typedef int _g4_t_v8[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v7;
+  int v8[8];
 
   glwebtools::Mutex::Lock((glwebtools::UrlRequestCore::Self *)((char *)self + 32));
   if ( *((uint32_t *)self + 6) == 3 )

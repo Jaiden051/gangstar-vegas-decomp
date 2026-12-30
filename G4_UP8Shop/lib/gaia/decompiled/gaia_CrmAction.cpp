@@ -20,16 +20,8 @@ __time_t gaia::CrmAction::GetUNIXSeconds()
 {
   int v0;
   __time_t tv_sec;
-  typedef struct timespec _g4_t_tp;
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_tp)) > _g4_s0 ? (0u + sizeof(_g4_t_tp)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_tv)) > _g4_s1 ? (8u + sizeof(_g4_t_tv)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 0u);
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  struct timespec tp;
+  struct timeval tv;
 
   v0 = clock_gettime(0, &tp);
   tv_sec = tp.tv_sec;

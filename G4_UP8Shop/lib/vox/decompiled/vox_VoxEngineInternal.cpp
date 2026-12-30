@@ -1534,25 +1534,11 @@ long double vox::VoxEngineInternal::GetEmitterAttenuation(pthread_mutex_t **self
   float v12; // xmm2_4
   float v13; // xmm3_4
   float v14; // xmm2_4
-  typedef float _g4_t_v15;
-  typedef float _g4_t_v16[4];
-  typedef float _g4_t_v17[4];
-  typedef float _g4_t_v18[3];
-  typedef int _g4_t_v19[5];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v16)) > _g4_s1 ? (16u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v17)) > _g4_s2 ? (32u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v18)) > _g4_s3 ? (48u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v19)) > _g4_s4 ? (60u + sizeof(_g4_t_v19)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
+  float v15;
+  float v16[4];
+  float v17[4];
+  float v18[3];
+  int v19[5];
 
   v2 = 0.0;
   v3 = 0.0;
@@ -2629,16 +2615,8 @@ int vox::VoxEngineInternal::ReleaseDatasourceGroup(long double a1, pthread_mutex
   int v7;
   int v8;
   vox::DataObj::Self *v9;
-  typedef unsigned int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
+  unsigned int v11;
+  uint32_t v12[8];
 
   v3 = a3;
   vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 19));
@@ -3483,16 +3461,8 @@ int vox::VoxEngineInternal::ResumeGroup(long double a1, vox::VoxEngineInternal::
   int v7;
   int v8;
   vox::EmitterObj::Self *v9;
-  typedef unsigned int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
+  unsigned int v11;
+  uint32_t v12[8];
 
   v3 = a3;
   vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
@@ -3562,16 +3532,8 @@ int vox::VoxEngineInternal::ResumeGroup(long double a1, vox::VoxEngineInternal::
   int v8;
   int v9;
   vox::EmitterObj::Self *v10;
-  typedef unsigned int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
+  unsigned int v12;
+  uint32_t v13[8];
 
   v4 = a3;
   vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
@@ -3641,16 +3603,8 @@ int vox::VoxEngineInternal::PauseGroup(long double a1, vox::VoxEngineInternal::S
   int v7;
   int v8;
   vox::EmitterObj::Self *v9;
-  typedef unsigned int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
+  unsigned int v11;
+  uint32_t v12[8];
 
   v3 = a3;
   vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
@@ -3720,16 +3674,8 @@ int vox::VoxEngineInternal::PauseGroup(long double a1, vox::VoxEngineInternal::S
   int v8;
   int v9;
   vox::EmitterObj::Self *v10;
-  typedef unsigned int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
+  unsigned int v12;
+  uint32_t v13[8];
 
   v4 = a3;
   vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
@@ -3799,16 +3745,8 @@ int vox::VoxEngineInternal::StopGroup(long double a1, vox::PriorityBankManager::
   int v7;
   int v8;
   vox::EmitterObj::Self *v9;
-  typedef unsigned int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
+  unsigned int v11;
+  uint32_t v12[8];
 
   v3 = a3;
   vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
@@ -3878,16 +3816,8 @@ int vox::VoxEngineInternal::StopGroup(long double a1, vox::PriorityBankManager::
   int v8;
   int v9;
   vox::EmitterObj::Self *v10;
-  typedef unsigned int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
+  unsigned int v12;
+  uint32_t v13[8];
 
   v4 = a3;
   vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
@@ -4150,16 +4080,8 @@ int vox::VoxEngineInternal::PlayGroup(long double a1, vox::PriorityBankManager::
   int v9;
   vox::EmitterObj::Self *v10;
   char v11;
-  typedef unsigned int _g4_t_v13;
-  typedef uint32_t _g4_t_v14[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
+  unsigned int v13;
+  uint32_t v14[8];
 
   v3 = a3;
   vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
@@ -4233,16 +4155,8 @@ int vox::VoxEngineInternal::PlayGroup(long double a1, vox::PriorityBankManager::
   int v10;
   vox::EmitterObj::Self *v11;
   char v12;
-  typedef unsigned int _g4_t_v14;
-  typedef uint32_t _g4_t_v15[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
+  unsigned int v14;
+  uint32_t v15[8];
 
   v4 = a3;
   vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
@@ -5898,22 +5812,10 @@ int vox::VoxEngineInternal::PrintDebug(pthread_mutex_t **self)
   int *v3;
   int *j;
   pthread_mutex_t **v5;
-  typedef int _g4_t_v7;
-  typedef pthread_mutex_t **_g4_t_v8;
-  typedef int _g4_t_i;
-  typedef uint32_t _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_i)) > _g4_s2 ? (16u + sizeof(_g4_t_i)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v7;
+  pthread_mutex_t **v8;
+  int i;
+  uint32_t v10[8];
 
   v8 = self + 55;
   vox::Mutex::Lock(self + 55);

@@ -1153,16 +1153,8 @@ int sub_C40500(int a1, char *a2, int a3, int a4, int a5, gameswf::ASValue::Self 
   int v11;
   int v12;
   int v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v15)) > _g4_s1 ? (31u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 31u);
+  int v14;
+  int v15[7];
 
   if ( a2 == nullptr )
     a2 = "null";
@@ -10220,16 +10212,8 @@ uint32_t * sub_C5A720(uint32_t *a1, uint8_t *a2)
   uint32_t *v3;
   uint32_t *result;
   int v5;
-  typedef int _g4_t_v6;
-  typedef void *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  int v6;
+  void *v7;
 
   v7 = a2;
   v2 = (uint32_t *)a1[3];

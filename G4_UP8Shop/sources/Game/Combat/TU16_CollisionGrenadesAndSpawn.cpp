@@ -19136,16 +19136,8 @@ void sub_8FA8F0(int *a1)
 int sub_8FA980()
 {
   int result;
-  typedef int *_g4_t_v1;
-  typedef int _g4_t_v2[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v2)) > _g4_s1 ? (31u + sizeof(_g4_t_v2)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 31u);
+  int *v1;
+  int v2[3];
 
   result = dword_20D70D0;
   if ( dword_20D70D0 == 0 )
@@ -37306,13 +37298,7 @@ uint32_t * sub_924140(int a1, uint32_t **a2, int a3)
   uint32_t *v10;
   uint32_t *v11;
   uint32_t *v12;
-  typedef uint32_t *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
+  uint32_t *v13;
 
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
@@ -43439,22 +43425,10 @@ LABEL_9:
 void g4_Jetpack_InitOwnFields(uint32_t *self)
 {
   int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v6)) > _g4_s2 ? (8u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v7)) > _g4_s3 ? (12u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v4;
+  int v5;
+  int v6;
+  int v7[8];
 
   sub_8B4140(a1 + 5484);
   *(uint32_t *)(a1 + 5484) = (uint32_t)(uintptr_t)(&off_204E040);

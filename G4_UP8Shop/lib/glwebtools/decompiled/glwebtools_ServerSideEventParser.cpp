@@ -13,16 +13,8 @@ int glwebtools::ServerSideEventParser::Field::Parse(int a1, uint32_t *a2)
   unsigned int v5;
   void *v6;
   int result;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  int v8;
+  uint32_t v9[4];
 
   if ( *(uint32_t *)(*a2 - 12) == 0 )
     return -2147483646;
@@ -82,16 +74,8 @@ int glwebtools::ServerSideEventParser::Field::ToString(int a1, int a2)
 {
   void *v2;
   void *v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v5;
+  int v6;
 
   g4_std::string::construct_copy(&v5, a1);
   g4_std::string::append((int)(uintptr_t)(&v5), ":", 1u);

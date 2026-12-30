@@ -3090,13 +3090,7 @@ void chatv2::Connectivity::TCPClient::Destroy(chatv2::Connectivity::TCPClient::S
   volatile int32_t *v1;
   int v2;
   int v3;
-  typedef volatile int32_t *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  volatile int32_t *v4;
 
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_20927C8);
   chatv2::Connectivity::TCPClient::Stop(self);

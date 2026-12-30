@@ -100,13 +100,7 @@ int i2d_ASN1_BOOLEAN(char a1, uint8_t **a2)
 {
   int v2;
   uint8_t *v3;
-  typedef uint8_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  uint8_t *v5;
 
   v2 = ASN1_object_size(0, 1, 1);
   if ( a2 != nullptr )
@@ -1573,13 +1567,7 @@ void ** ASN1_item_pack(int a1, int a2, void ***a3)
 int ASN1_item_unpack(int *a1, int a2)
 {
   int result;
-  typedef char *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  char *v3;
 
   v3 = (char *)a1[2];
   result = ASN1_item_d2i(nullptr, &v3, *a1, a2);
@@ -4652,13 +4640,7 @@ bool ENGINE_ctrl_cmd_string(int a1, char *a2, char *nptr, int a4)
   signed int v6;
   unsigned int v8;
   signed int v9;
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_endptr)) > _g4_s0 ? (12u + sizeof(_g4_t_endptr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 12u);
+  char *endptr;
 
   if ( a2 == nullptr || a1 == 0 )
   {

@@ -513,22 +513,10 @@ int glitch::video::IVideoDriver::SApplyRenderState::result_video_CCommonGLDriver
   glf::App::Self *Instance;
   glf::App::Self *v15;
   glf::App::Self *v16;
-  typedef GLint _g4_t_x;
-  typedef GLint _g4_t_y;
-  typedef GLsizei _g4_t_width;
-  typedef GLsizei _g4_t_height[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_x)) > _g4_s0 ? (0u + sizeof(_g4_t_x)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_y)) > _g4_s1 ? (4u + sizeof(_g4_t_y)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_width)) > _g4_s2 ? (8u + sizeof(_g4_t_width)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_height)) > _g4_s3 ? (12u + sizeof(_g4_t_height)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_x &x = *reinterpret_cast<_g4_t_x *>(_g4_sf + 0u);
-  _g4_t_y &y = *reinterpret_cast<_g4_t_y *>(_g4_sf + 4u);
-  _g4_t_width &width = *reinterpret_cast<_g4_t_width *>(_g4_sf + 8u);
-  _g4_t_height &height = *reinterpret_cast<_g4_t_height *>(_g4_sf + 12u);
+  GLint x;
+  GLint y;
+  GLsizei width;
+  GLsizei height[8];
 
   v2 = *((float *)a2 + 2);
   if ( v2 != *(float *)(a1 + 716) || *(float *)(a1 + 720) != *((float *)a2 + 3) )
@@ -22208,19 +22196,9 @@ LABEL_27:
 int glitch::video::ITexture::removeFromTextureManager(glitch::video::ITexture::Self *self)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v5)) > _g4_s2 ? (32u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 32u);
+  int v3;
+  int v4;
+  int v5;
 
   v3 = *((uint32_t *)self + 2);
   if ( v3 != 0 )
@@ -22892,13 +22870,7 @@ int * glitch::video::CLookupTableManager::getLookupTable(int *a1, uint32_t *a2, 
 // ----------------------------------------------------------------------------
 void glitch::video::IMultipleRenderTarget::SAttachment::Destroy(volatile int32_t **self)
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   if ( *(self + 1) != nullptr )
   {
@@ -23041,13 +23013,7 @@ unsigned int glitch::video::CTextureManager::removeTexture(glitch::video::CTextu
   unsigned int v2;
   unsigned int v3;
   int v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   v2 = 0;
   if ( *(uint32_t *)a2 != 0 )

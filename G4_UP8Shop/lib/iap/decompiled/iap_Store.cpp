@@ -941,16 +941,8 @@ int iap::Store::RefreshStore(iap::Store::Self *self)
   uint32_t *v3;
   unsigned int v4;
   uint32_t *v5;
-  typedef int _g4_t_v6[3];
-  typedef unsigned int _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  int v6[3];
+  unsigned int v7[5];
 
   v1 = -2147483645;
   if ( *((uint8_t *)self + 177) != 0 && *(uint32_t *)self != 0 )
@@ -1011,16 +1003,8 @@ int iap::Store::RefreshCRMStore(int a1, const char **a2, int a3)
   uint32_t *v7;
   unsigned int v8;
   uint32_t *v9;
-  typedef int _g4_t_v10[3];
-  typedef unsigned int _g4_t_v11[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v11)) > _g4_s1 ? (24u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
+  int v10[3];
+  unsigned int v11[5];
 
   v3 = -2147483645;
   if ( *(uint8_t *)(a1 + 177) != 0 )
@@ -1085,16 +1069,8 @@ int iap::Store::RestoreCompletedTransaction(iap::Store::Self *self)
   uint32_t *v3;
   unsigned int v4;
   uint32_t *v5;
-  typedef int _g4_t_v6[3];
-  typedef unsigned int _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  int v6[3];
+  unsigned int v7[5];
 
   v1 = -2147483645;
   if ( *((uint8_t *)self + 177) != 0 && *(uint32_t *)self != 0 )
@@ -2703,13 +2679,7 @@ char * iap::Store::GetEcommerceReceiptID(iap::Store::Self *self)
 // ----------------------------------------------------------------------------
 int iap::Store::GetItemByEntryId(int a1)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
   return a1;
@@ -2721,13 +2691,7 @@ int iap::Store::GetItemByEntryId(int a1)
 // ----------------------------------------------------------------------------
 iap::Store::Self * iap::Store::GetPromoEndDate(iap::Store::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
   return self;

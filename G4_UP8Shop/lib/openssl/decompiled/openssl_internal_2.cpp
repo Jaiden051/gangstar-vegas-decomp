@@ -5190,16 +5190,8 @@ int sub_1A709F0(int a1, int a2, int a3)
 // ============================================================================
 struct timeval *curlx_tvnow(struct timeval *a1)
 {
-  typedef struct timeval _g4_t_tv;
-  typedef struct timespec _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_tv)) > _g4_s0 ? (0u + sizeof(_g4_t_tv)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_tp)) > _g4_s1 ? (8u + sizeof(_g4_t_tp)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 0u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 8u);
+  struct timeval tv;
+  struct timespec tp;
 
   if ( clock_gettime(1, &tp) != 0 )
   {
@@ -6481,22 +6473,10 @@ int sub_1A963C0(int a1, int *a2, hkMemoryAllocator::Self *a3)
   int v9;
   int v10;
   int result;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint8_t _g4_t_v16[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v14)) > _g4_s2 ? (20u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v16)) > _g4_s3 ? (24u + sizeof(_g4_t_v16)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  int v12;
+  int v13;
+  int v14;
+  uint8_t v16[28];
 
   v3 = a1;
   v5 = a2[1];

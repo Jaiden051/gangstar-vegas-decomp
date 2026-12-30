@@ -58,13 +58,7 @@ bool gameswf::ASString::toNumber(gameswf::ASString::Self *self, double *nptr)
   long double v2; // fst7
   double *v3;
   bool result;
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_endptr)) > _g4_s0 ? (12u + sizeof(_g4_t_endptr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 12u);
+  char *endptr;
 
   endptr = nullptr;
   v2 = strtod((const char *)nptr, &endptr);
@@ -83,13 +77,7 @@ bool gameswf::ASString::toNumber(gameswf::ASString::Self *self, double *nptr)
 bool gameswf::ASString::toNumber(gameswf::ASString::Self *self, char *nptr)
 {
   bool result;
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_endptr)) > _g4_s0 ? (12u + sizeof(_g4_t_endptr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 12u);
+  char *endptr;
 
   endptr = nullptr;
   *(uint32_t *)self = strtol(nptr, &endptr, 10);

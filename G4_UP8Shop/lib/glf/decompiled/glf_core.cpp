@@ -1931,13 +1931,7 @@ int glf::ToLowerCase(int *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int64_t glf::GetTicks()
 {
-  typedef struct timespec _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_tp)) > _g4_s0 ? (8u + sizeof(_g4_t_tp)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 8u);
+  struct timespec tp;
 
   clock_gettime(1, &tp);
   return (int64_t)((int64_t)((double)tp.tv_nsec * 0.001 + (double)tp.tv_sec * 1000000.0));
@@ -2090,13 +2084,7 @@ int glf::GetCalendar(int *a1)
 {
   struct tm *v1;
   int result;
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   timer = time(nullptr);
   v1 = localtime(&timer);
@@ -2140,19 +2128,9 @@ int glf::core::CZipReader::extractFilename(int a1, int a2)
   size_t v11;
   void *v12;
   size_t v13;
-  typedef char _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v16)) > _g4_s2 ? (28u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
+  char v14;
+  int v15;
+  uint32_t v16[8];
 
   result = *(int16_t *)(a2 + 42);
   v15 = result;

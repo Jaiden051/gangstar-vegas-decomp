@@ -109,31 +109,13 @@ void grapher::DebugConstants::Export(int a1, const char **a2)
   char *v6;
   void *v7;
   void *v8;
-  typedef int _g4_t_v9;
-  typedef FILE *_g4_t_v10;
-  typedef int _g4_t_v11[4];
-  typedef uint32_t _g4_t_v12[4];
-  typedef char *_g4_t_v13;
-  typedef uint32_t _g4_t_v14[3];
-  typedef int _g4_t_v15[4];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v11)) > _g4_s2 ? (32u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v12)) > _g4_s3 ? (48u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v13)) > _g4_s4 ? (64u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v14)) > _g4_s5 ? (80u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v15)) > _g4_s6 ? (92u + sizeof(_g4_t_v15)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 64u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 80u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 92u);
+  int v9;
+  FILE *v10;
+  int v11[4];
+  uint32_t v12[4];
+  char *v13;
+  uint32_t v14[3];
+  int v15[4];
 
   if ( byte_20D5B50 != 0 || _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) == 0 )
   {

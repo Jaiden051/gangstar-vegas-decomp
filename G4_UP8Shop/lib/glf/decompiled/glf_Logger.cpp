@@ -260,16 +260,8 @@ int glf::Logger::PushLogTag(glf::Logger::Self *self, char *s)
   int result;
   void *v6;
   size_t v7;
-  typedef uint32_t _g4_t_v8[3];
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  uint32_t v8[3];
+  int v9;
 
   Value = (uint32_t *)(glf::TlsNode::GetValue((glf::Logger::Self *)((char *)self + 40), true));
   if ( *(uint32_t *)(*Value - 12) != 0 )
@@ -312,13 +304,7 @@ int glf::Logger::PopLogTag(glf::Logger::Self *self)
   int v2;
   int result;
   void *v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   Value = (uint32_t *)(glf::TlsNode::GetValue((glf::Logger::Self *)((char *)self + 40), true));
   v2 = sub_1937F30((int)(uintptr_t)(Value), "/", -1, 1u);

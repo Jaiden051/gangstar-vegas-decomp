@@ -505,25 +505,11 @@ uint16_t * glf::App::ConvertPosDeviceToScreen(uint16_t *a1, glf::App::Self *a2, 
   float v4; // xmm0_4
   float v5; // xmm1_4
   float v6; // xmm0_4
-  typedef int16_t _g4_t_v8;
-  typedef int _g4_t_Orientation;
-  typedef int16_t _g4_t_v10;
-  typedef int _g4_t_v11[4];
-  typedef int _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (10u + sizeof(_g4_t_v8)) > _g4_s0 ? (10u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_Orientation)) > _g4_s1 ? (24u + sizeof(_g4_t_Orientation)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v11)) > _g4_s3 ? (32u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v12)) > _g4_s4 ? (48u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 10u);
-  _g4_t_Orientation &Orientation = *reinterpret_cast<_g4_t_Orientation *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
+  int16_t v8;
+  int Orientation;
+  int16_t v10;
+  int v11[4];
+  int v12[4];
 
   Orientation = glf::App::GetOrientation(a2);
   v4 = *((float *)glf::App::GetAppSettings(a2) + 3);
@@ -569,19 +555,9 @@ float * glf::App::ConvertPosScreenToDevice(float *a1, glf::App::Self *a2, int16_
   float v7; // xmm1_4
   int v9;
   int v10;
-  typedef int _g4_t_Orientation;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_Orientation)) > _g4_s0 ? (12u + sizeof(_g4_t_Orientation)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v12)) > _g4_s1 ? (24u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_Orientation &Orientation = *reinterpret_cast<_g4_t_Orientation *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  int Orientation;
+  int v12;
+  int v13[4];
 
   Orientation = glf::App::GetOrientation(a2);
   v4 = 1.0 / *((float *)glf::App::GetAppSettings(a2) + 3);
@@ -623,19 +599,9 @@ float * glf::App::ConvertPosScreenToDevice(float *a1, glf::App::Self *a2, int16_
 float * glf::App::ConvertPosScreenToNormalizedDevice(float *a1, glf::App::Self *a2, int16_t *a3, char a4)
 {
   float v4; // xmm1_4
-  typedef float _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  float v6;
+  int v7;
+  int v8;
 
   glf::App::ConvertPosScreenToDevice(a1, a2, a3, a4);
   v6 = 1.0 / *((float *)glf::App::GetAppSettings(a2) + 3);
@@ -702,16 +668,8 @@ int * glf::App::GetScreenSize(glf::App::Self *self, int *a2, int *a3, int a4)
 float * glf::App::ConvertPosScreenToNormalizedScreen(float *a1, glf::App::Self *a2, int16_t *a3)
 {
   float v4; // xmm1_4
-  typedef int _g4_t_v5[3];
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v5[3];
+  int v6;
 
   glf::App::GetScreenSize(a2, &v6, v5, 0);
   if ( v6 != 0 && v5[0] != 0 )
@@ -735,16 +693,8 @@ float * glf::App::ConvertPosScreenToNormalizedScreen(float *a1, glf::App::Self *
 uint16_t * glf::App::ConvertPosNormalizedScreenToScreen(uint16_t *a1, glf::App::Self *a2, float *a3)
 {
   float v3; // xmm0_4
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v5;
+  int v6;
 
   glf::App::GetScreenSize(a2, &v5, &v6, 0);
   v3 = (float)v5 * *a3;

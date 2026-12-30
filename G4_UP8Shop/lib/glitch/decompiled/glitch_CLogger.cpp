@@ -30,13 +30,7 @@ int glitch::CLogger::log(uint32_t *a1, wchar_t *a2, int a3)
 {
   int result;
   int v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   if ( a3 >= (int32_t)a1[2] )
   {
@@ -73,19 +67,9 @@ int glitch::CLogger::log(int a1, const wchar_t *a2, wchar_t *a3, int a4)
   int result;
   int v7;
   int v8;
-  typedef wchar_t *_g4_t_v9;
-  typedef int _g4_t_v10[3];
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  wchar_t *v9;
+  int v10[3];
+  uint32_t v11[4];
 
   v11[3] = (uint32_t)(uintptr_t)(&a1);
   v4 = a1;

@@ -7,13 +7,7 @@
 // ----------------------------------------------------------------------------
 time_t glwebtools::Time::GetCurrentTimestamp()
 {
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   time(&timer);
   return timer;

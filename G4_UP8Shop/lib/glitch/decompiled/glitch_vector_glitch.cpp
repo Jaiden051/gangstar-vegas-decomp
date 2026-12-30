@@ -12960,34 +12960,14 @@ std::vector<glitch::core::triangle3d<float>, glitch::core::SAllocator<glitch::co
   uint32_t *v60;
   int v61;
   unsigned int v62;
-  typedef __m128 _g4_t_v63;
-  typedef unsigned int _g4_t_v64;
-  typedef __m128 _g4_t_v65;
-  typedef __m128 _g4_t_v66;
-  typedef unsigned int _g4_t_v67;
-  typedef unsigned int _g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef int _g4_t_v70;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v63)) > _g4_s0 ? (0u + sizeof(_g4_t_v63)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v64)) > _g4_s1 ? (28u + sizeof(_g4_t_v64)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v65)) > _g4_s2 ? (32u + sizeof(_g4_t_v65)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v66)) > _g4_s3 ? (48u + sizeof(_g4_t_v66)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v67)) > _g4_s4 ? (64u + sizeof(_g4_t_v67)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v68)) > _g4_s5 ? (68u + sizeof(_g4_t_v68)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v69)) > _g4_s6 ? (72u + sizeof(_g4_t_v69)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v70)) > _g4_s7 ? (76u + sizeof(_g4_t_v70)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 0u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 28u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 32u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 48u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 64u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 68u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 72u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 76u);
+  __m128 v63;
+  unsigned int v64;
+  __m128 v65;
+  __m128 v66;
+  unsigned int v67;
+  unsigned int v68;
+  int v69;
+  int v70;
 
   result = self;
   if ( a2 != self )

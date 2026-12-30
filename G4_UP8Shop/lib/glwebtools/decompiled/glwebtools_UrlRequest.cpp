@@ -33,13 +33,7 @@ struct glwebtools::UrlRequest::Self *glwebtools::UrlRequest::Construct(glwebtool
 glwebtools::UrlRequest::Self * glwebtools::UrlRequest::Construct(glwebtools::UrlRequest::Self *self, const glwebtools::UrlRequest::Self *a2)
 {
   glwebtools::UrlRequest::Self *result;
-  typedef void *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  void *v3;
 
   *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094D90);
@@ -62,13 +56,7 @@ glwebtools::UrlRequest::Self * glwebtools::UrlRequest::Construct(glwebtools::Url
 glwebtools::UrlRequest::Self * glwebtools::UrlRequest::Construct(glwebtools::UrlRequest::Self *self, unsigned int a2)
 {
   glwebtools::UrlRequest::Self *result;
-  typedef void *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  void *v3;
 
   *((uint32_t *)self + 1) = a2;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094D90);
@@ -92,13 +80,7 @@ int glwebtools::UrlRequest::Release(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   void *v2;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v4 = nullptr;
@@ -151,13 +133,7 @@ void glwebtools::UrlRequest::Destroy_ea13f2af0(glwebtools::UrlRequest::Self *sel
 glwebtools::UrlRequest::Self * glwebtools::UrlRequest::opAssign(glwebtools::UrlRequest::Self *self, const glwebtools::UrlRequest::Self *a2)
 {
   glwebtools::HandleManager::Self *Instance;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   if ( self != a2 )
   {
@@ -183,13 +159,7 @@ int glwebtools::UrlRequest::GetMethod(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v2 = 0;
@@ -211,13 +181,7 @@ int glwebtools::UrlRequest::GetState(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v2 = 0;
@@ -239,13 +203,7 @@ int glwebtools::UrlRequest::Reset(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v4 = nullptr;
@@ -294,13 +252,7 @@ int glwebtools::UrlRequest::SetUrl(glwebtools::UrlRequest::Self *self, const cha
 {
   int v3;
   glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v6;
 
   v3 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -331,13 +283,7 @@ int glwebtools::UrlRequest::SetUrl(int a1, int a2, char *a3, char *a4, int a5)
 {
   int v5;
   glwebtools::HandleManager::Self *Instance;
-  typedef void *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  void *v8;
 
   v5 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -404,13 +350,7 @@ int glwebtools::UrlRequest::SetHeaders(glwebtools::UrlRequest::Self *self, const
 {
   int v2;
   glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v5;
 
   v2 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -432,13 +372,7 @@ int glwebtools::UrlRequest::ClearHeaders(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v4 = nullptr;
@@ -460,13 +394,7 @@ int glwebtools::UrlRequest::SetMethod(int a1, int a2)
 {
   int v2;
   glwebtools::HandleManager::Self *Instance;
-  typedef void *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  void *v5;
 
   v2 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -488,13 +416,7 @@ int glwebtools::UrlRequest::SetData(int a1, int a2)
 {
   int v2;
   glwebtools::HandleManager::Self *Instance;
-  typedef void *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  void *v5;
 
   v2 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -516,13 +438,7 @@ int glwebtools::UrlRequest::SetData(glwebtools::UrlRequest::Self *self, const st
 {
   int v2;
   glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v5;
 
   v2 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -544,13 +460,7 @@ int glwebtools::UrlRequest::SetData(glwebtools::UrlRequest::Self *self, const vo
 {
   int v3;
   glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v6;
 
   v3 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -572,13 +482,7 @@ int glwebtools::UrlRequest::AddData(glwebtools::UrlRequest::Self *self, const st
 {
   int v2;
   glwebtools::HandleManager::Self *Instance;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v5;
 
   v2 = -2147483647;
   Instance = glwebtools::HandleManager::GetInstance();
@@ -627,13 +531,7 @@ int glwebtools::UrlRequest::ClearData(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   int v2;
-  typedef glwebtools::UrlRequestCore::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glwebtools::UrlRequestCore::Self *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v4 = nullptr;
@@ -655,13 +553,7 @@ void * glwebtools::UrlRequest::IsHandleValid(glwebtools::UrlRequest::Self *self)
 {
   glwebtools::HandleManager::Self *Instance;
   void *v2;
-  typedef void *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  void *v4;
 
   Instance = glwebtools::HandleManager::GetInstance();
   v2 = nullptr;
@@ -728,13 +620,7 @@ int glwebtools::UrlRequest::GetCreationSettings(glwebtools::UrlRequest::Self *se
   int result;
   glwebtools::HandleManager::Self *Instance;
   glwebtools::UrlRequestCore::Self *v5;
-  typedef void *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v6;
 
   v2 = (uint8_t)(uintptr_t)glwebtools::UrlRequest::IsHandleValid(self);
   result = -2147483647;

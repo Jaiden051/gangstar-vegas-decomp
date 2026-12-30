@@ -71,13 +71,7 @@ glwebtools::CustomArgument::Self * glwebtools::CustomArgument::Construct(glwebto
 {
   char *v2;
   glwebtools::CustomArgument::Self *result;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v2 = (char *)&unk_1B15112;
   if ( a2 != nullptr )

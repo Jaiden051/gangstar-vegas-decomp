@@ -6296,13 +6296,7 @@ int X509_time_adj_ex(int a1, int a2, int a3, time_t *a4)
 {
   time_t v4;
   int v5;
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   if ( a4 != nullptr )
   {
@@ -11148,13 +11142,7 @@ int ASN1_item_digest(int a1, uint32_t *a2, int a3, int a4, uint32_t *a5)
 {
   int v5;
   int v6;
-  typedef void *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  void *v8;
 
   v8 = nullptr;
   v5 = ASN1_item_i2d(a3, &v8, a1);
@@ -11220,16 +11208,8 @@ int ASN1_item_dup(int a1, int a2)
 {
   int v2;
   int v3;
-  typedef void *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v5;
+  char *v6;
 
   v2 = 0;
   v5 = nullptr;
@@ -11662,13 +11642,7 @@ size_t * ASN1_GENERALIZEDTIME_adj(size_t *a1, time_t a2, int a3, int a4)
   int v5;
   uint32_t *v6;
   uint8_t *s;
-  typedef struct tm _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
+  struct tm v9;
 
   v4 = a1;
   v5 = a4;
@@ -11806,13 +11780,7 @@ int ASN1_item_i2d_bio(int a1, uint32_t *a2, int a3)
   void *v5;
   int v6;
   int v8;
-  typedef void *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  void *v9;
 
   v3 = 0;
   v9 = nullptr;
@@ -11879,13 +11847,7 @@ int ASN1_item_i2d_fp(int a1, int a2, int a3)
 int i2d_ASN1_OBJECT(int a1, void **a2)
 {
   int v2;
-  typedef void *_g4_t_dest;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_dest)) > _g4_s0 ? (12u + sizeof(_g4_t_dest)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 12u);
+  void *dest;
 
   v2 = 0;
   if ( a1 != 0 && *(uint32_t *)(a1 + 16) != 0 )
@@ -12432,13 +12394,7 @@ int ASN1_STRING_set_default_mask_asc(const char *a1)
   int v1;
   int v3;
   unsigned int v4;
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_endptr)) > _g4_s0 ? (12u + sizeof(_g4_t_endptr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 12u);
+  char *endptr;
 
   if ( memcmp(a1, "MASK:", 5u) == 0 )
   {
@@ -12653,13 +12609,7 @@ size_t * ASN1_TIME_adj(size_t *a1, time_t a2, int a3, int a4)
   int v7;
   size_t *result;
   int v9;
-  typedef struct tm _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
+  struct tm v10;
 
   v4 = a3;
   v5 = a4;
@@ -13011,13 +12961,7 @@ size_t * ASN1_UTCTIME_adj(size_t *a1, time_t a2, int a3, int a4)
   uint32_t *v6;
   int v7;
   uint8_t *s;
-  typedef struct tm _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
+  struct tm v10;
 
   v4 = a1;
   v5 = a4;
@@ -13085,13 +13029,7 @@ bool ASN1_UTCTIME_cmp_time_t(int a1, time_t a2)
   int v13;
   int v14;
   int v15;
-  typedef struct tm _g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
+  struct tm v17;
 
   v2 = 0;
   v3 = *(uint8_t **)(a1 + 8);

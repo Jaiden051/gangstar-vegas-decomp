@@ -1137,34 +1137,14 @@ void g4_std::unguarded_linear_insert_video_SShaderVertexAttri_3ac1b6(glitch::vid
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v9;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v10;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v11;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v12;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v13;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v14;
-  typedef uint8_t _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef int16_t _g4_t_v17;
-  typedef int16_t _g4_t_v18;
-  typedef int16_t _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v14)) > _g4_s2 ? (32u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v15)) > _g4_s3 ? (36u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (37u + sizeof(_g4_t_v16)) > _g4_s4 ? (37u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (38u + sizeof(_g4_t_v17)) > _g4_s5 ? (38u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v18)) > _g4_s6 ? (40u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (42u + sizeof(_g4_t_v19)) > _g4_s7 ? (42u + sizeof(_g4_t_v19)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 37u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 38u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 42u);
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v12;
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v13;
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v14;
+  uint8_t v15;
+  char v16;
+  int16_t v17;
+  int16_t v18;
+  int16_t v19;
 
   v1 = a1;
   v2 = *(glitch::core::detail::SSharedStringHeapEntry::SData::Self **)a1;

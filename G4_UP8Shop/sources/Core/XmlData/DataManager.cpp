@@ -1445,13 +1445,7 @@ int sub_AA69C0(int a1, int a2)
 {
   char *s;
   size_t v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   g4_std::string::construct_from_cstr(a1, off_20C17BC[0], (int)(uintptr_t)(&v5));
   s = *(char **)(a2 + 64);
@@ -3436,13 +3430,7 @@ int sub_AB7120(int a1, int a2, uint32_t *a3)
   time_t v4;
   struct tm *v5;
   time_t v6;
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   time(&timer);
   v3 = localtime(&timer);
@@ -6316,16 +6304,8 @@ int sub_AC18F0(int a1, float a2)
   char v9;
   int *v11;
   int v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v14)) > _g4_s1 ? (16u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
+  int v13;
+  int v14[7];
 
   v14[0] = (int)(uintptr_t)(&unk_213B814);
   v2 = *(uint32_t *)(a1 + 40);

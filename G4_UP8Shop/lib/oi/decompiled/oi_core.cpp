@@ -630,13 +630,7 @@ int oi::ItemPrice::Clear(oi::ItemPrice::Self *self)
 {
   int result;
   uint32_t *v2;
-  typedef uint32_t *_g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
+  uint32_t *v3;
 
   v3 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v3);
@@ -1318,16 +1312,8 @@ int oi::PromotionOI::Clear(oi::PromotionOI::Self *self)
   uint32_t *v1;
   int result;
   uint32_t *v3;
-  typedef uint32_t *_g4_t_v4;
-  typedef uint32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  uint32_t *v4;
+  uint32_t *v5;
 
   v4 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v4);
@@ -1775,16 +1761,8 @@ uint32_t * oi::StoreOfflineItem::Clear(oi::StoreOfflineItem::Self *self)
   uint32_t *v3;
   uint32_t *v4;
   uint32_t *v5;
-  typedef uint32_t *_g4_t_v7;
-  typedef uint32_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v8)) > _g4_s1 ? (32u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
+  uint32_t *v7;
+  uint32_t *v8;
 
   v8 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v8);
@@ -3553,16 +3531,8 @@ uint32_t * oi::BillingMethod::Clear(oi::BillingMethod::Self *self)
 {
   uint32_t *v1;
   uint32_t *v2;
-  typedef uint32_t *_g4_t_v4;
-  typedef uint32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  uint32_t *v4;
+  uint32_t *v5;
 
   v4 = &dword_213B814;
   g4_std::string::assign_str((char *)self + 4, &v4);
@@ -3677,43 +3647,17 @@ unsigned int oi::BillingMethod::Print(oi::BillingMethod::Self *self)
   oi::ItemPriceArray::Self *v15;
   oi::ItemPrice::Self *v16;
   unsigned int result;
-  typedef unsigned int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[4];
-  typedef uint32_t _g4_t_v20[4];
-  typedef uint32_t _g4_t_v21[4];
-  typedef uint32_t _g4_t_v22[4];
-  typedef uint32_t _g4_t_v23[4];
-  typedef uint32_t _g4_t_v24[4];
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef uint32_t _g4_t_v28[4];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (4u + sizeof(_g4_t_v18)) > _g4_s0 ? (4u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_v19)) > _g4_s1 ? (48u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v20)) > _g4_s2 ? (64u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (80u + sizeof(_g4_t_v21)) > _g4_s3 ? (80u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (96u + sizeof(_g4_t_v22)) > _g4_s4 ? (96u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (112u + sizeof(_g4_t_v23)) > _g4_s5 ? (112u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (128u + sizeof(_g4_t_v24)) > _g4_s6 ? (128u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (144u + sizeof(_g4_t_v25)) > _g4_s7 ? (144u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (148u + sizeof(_g4_t_v26)) > _g4_s8 ? (148u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (152u + sizeof(_g4_t_v27)) > _g4_s9 ? (152u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (156u + sizeof(_g4_t_v28)) > _g4_s10 ? (156u + sizeof(_g4_t_v28)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 48u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 64u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 80u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 96u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 112u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 128u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 144u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 148u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 152u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 156u);
+  unsigned int v18;
+  uint32_t v19[4];
+  uint32_t v20[4];
+  uint32_t v21[4];
+  uint32_t v22[4];
+  uint32_t v23[4];
+  uint32_t v24[4];
+  int v25;
+  int v26;
+  int v27;
+  uint32_t v28[4];
 
   glwebtools::Console::Print();
   if ( *((uint8_t *)self + 18) != 0 && *(uint32_t *)(*((uint32_t *)self + 3) - 12) != 0 )

@@ -9,13 +9,7 @@ pthread_mutex_t ** glf::Mutex::Construct(pthread_mutex_t **a1, int a2)
 {
   pthread_mutex_t *mutex;
   pthread_mutex_t *v3;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_attr)) > _g4_s0 ? (12u + sizeof(_g4_t_attr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 12u);
+  pthread_mutexattr_t attr;
 
   mutex = (pthread_mutex_t *)sub_4EBD10(4u, 1);
   v3 = mutex;

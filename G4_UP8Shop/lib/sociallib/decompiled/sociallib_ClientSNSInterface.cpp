@@ -19,13 +19,7 @@ uint64_t sociallib::ClientSNSInterface::getTime()
 {
   bool v0;
   uint64_t result; // rax
-  typedef struct timespec _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
+  struct timespec v2;
 
   v0 = clock_gettime(0, &v2) == -1;
   result = -1;
@@ -519,13 +513,7 @@ int sociallib::ClientSNSInterface::checkGlotInitAndTrackFacebook()
 sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveRequestStringData(sociallib::ClientSNSInterface::Self *self, sociallib::ClientSNSInterface::Self *a2)
 {
   int CurrentActiveRequestState;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   CurrentActiveRequestState = sociallib::ClientSNSInterface::getCurrentActiveRequestState(a2);
   if ( CurrentActiveRequestState != 0 )
@@ -932,13 +920,7 @@ int sociallib::ClientSNSInterface::retrieveLostPasswordData(sociallib::ClientSNS
 sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveUploadPhotoResponse(sociallib::ClientSNSInterface::Self *self, sociallib::ClientSNSInterface::Self *a2)
 {
   int CurrentActiveRequestState;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   CurrentActiveRequestState = sociallib::ClientSNSInterface::getCurrentActiveRequestState(a2);
   if ( CurrentActiveRequestState != 0 )

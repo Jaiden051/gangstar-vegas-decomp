@@ -2562,13 +2562,7 @@ identifiers::Self * identifiers::GetCurrentHDIDFV(identifiers::Self *self)
 // ----------------------------------------------------------------------------
 identifiers::Self * identifiers::GetHDIDFVGeneratorVersion(identifiers::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "v1.0.0", (int)(uintptr_t)(&v2));
   return self;

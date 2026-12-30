@@ -166,16 +166,8 @@ const char * gameswf::ASObject::toString(gameswf::ASObject::Self *self)
 long double gameswf::ASObject::toNumber(gameswf::ASObject::Self *self)
 {
   double *v1;
-  typedef const char *_g4_t_v3;
-  typedef double _g4_t_v4[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v4)) > _g4_s1 ? (24u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 24u);
+  const char *v3;
+  double v4[2];
 
   v1 = (double *)G4_VCALL<int>(self, 12);
   v4[0] = 0.0;

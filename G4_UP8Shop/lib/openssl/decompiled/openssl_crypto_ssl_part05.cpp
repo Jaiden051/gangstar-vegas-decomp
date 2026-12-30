@@ -568,16 +568,8 @@ int d2i_RSA_PUBKEY(void **a1, char **a2, int a3)
 {
   char *v3;
   int result;
-  typedef int _g4_t_v5;
-  typedef char *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  char *v6;
 
   v6 = *a2;
   v3 = d2i_PUBKEY(nullptr, &v6, a3);
@@ -638,16 +630,8 @@ int d2i_DSA_PUBKEY(void **a1, char **a2, int a3)
 {
   char *v3;
   int result;
-  typedef int _g4_t_v5;
-  typedef char *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  char *v6;
 
   v6 = *a2;
   v3 = d2i_PUBKEY(nullptr, &v6, a3);
@@ -708,16 +692,8 @@ int d2i_EC_PUBKEY(char **a1, char **a2, int a3)
 {
   char *v3;
   int result;
-  typedef int _g4_t_v5;
-  typedef char *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  char *v6;
 
   v6 = *a2;
   v3 = d2i_PUBKEY(nullptr, &v6, a3);
@@ -17476,13 +17452,7 @@ int PKCS7_get_smimecap(int a1)
   uint32_t *signed_attribute;
   int result;
   int *v3;
-  typedef char *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  char *v4;
 
   signed_attribute = (uint32_t *)PKCS7_get_signed_attribute(a1, 0xA7u);
   result = 0;
@@ -17794,13 +17764,7 @@ char ** PKCS12_item_i2d_encrypt(int *a1, int a2, char *a3, size_t a4, int a5, in
 {
   char **v6;
   size_t v7;
-  typedef void *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  void *v9;
 
   v9 = nullptr;
   v6 = (char **)ASN1_STRING_type_new(4);
@@ -19959,13 +19923,7 @@ int X509_REQ_get_extensions(uint32_t *a1)
   uint32_t *v7;
   int *v8;
   int v9;
-  typedef char *_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  char *v10;
 
   if ( a1 == nullptr )
     return 0;

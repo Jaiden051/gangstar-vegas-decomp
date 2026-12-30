@@ -25,16 +25,8 @@ grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *sel
 {
   grapher::PinInfo::Self *result;
   int v2;
-  typedef char *_g4_t_v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v4)) > _g4_s1 ? (31u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 31u);
+  char *v3;
+  int v4;
 
   *(uint32_t *)self = -1;
   *((uint32_t *)self + 1) = 0;
@@ -94,16 +86,8 @@ grapher::PinInfo::Self * grapher::PinInfo::opAssign(grapher::PinInfo::Self *self
 grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2)
 {
   int v2;
-  typedef grapher::PinInfo::Self *_g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v5)) > _g4_s1 ? (31u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 31u);
+  grapher::PinInfo::Self *v4;
+  int v5;
 
   if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(v4)) != 0 )
   {

@@ -141,13 +141,7 @@ void gaia::Pandora::setFinalServicesUrls(gaia::Pandora::Self *self, char *a2, ga
 // ----------------------------------------------------------------------------
 gaia::Pandora::Self * gaia::Pandora::GetVersionUpdateStatus(gaia::Pandora::Self *self, int a2)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   if ( *(uint32_t *)(*(uint32_t *)(a2 + 184) - 12) != 0 )
     g4_std::string::construct_copy(self, a2 + 184);

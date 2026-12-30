@@ -38,13 +38,7 @@ int glwebtools::Thread::Start(uint32_t *arg)
   int result;
   pthread_t *v2;
   int v3;
-  typedef pthread_attr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_attr)) > _g4_s0 ? (8u + sizeof(_g4_t_attr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 8u);
+  pthread_attr_t attr;
 
   result = arg[5];
   if ( result != 0 )

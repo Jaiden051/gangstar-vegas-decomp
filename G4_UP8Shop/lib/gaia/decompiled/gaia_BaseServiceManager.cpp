@@ -41,13 +41,7 @@ void gaia::BaseServiceManager::ProcessServerSideEvent()
 // ----------------------------------------------------------------------------
 gaia::BaseServiceManager::Self * gaia::BaseServiceManager::getServerDate(gaia::BaseServiceManager::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
   return self;
@@ -705,13 +699,7 @@ gaia::BaseServiceManager::Self * gaia::BaseServiceManager::ForceRefreshLink(gaia
 // ----------------------------------------------------------------------------
 __time_t gaia::BaseServiceManager::GetTimeStamp()
 {
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_tv)) > _g4_s0 ? (8u + sizeof(_g4_t_tv)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  struct timeval tv;
 
   gettimeofday(&tv, nullptr);
   return tv.tv_sec;

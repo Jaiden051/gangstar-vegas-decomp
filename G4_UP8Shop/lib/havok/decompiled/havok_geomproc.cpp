@@ -6730,16 +6730,8 @@ int hkgpMesh::fetchPositions(hkgpMesh::Self *self, hkArray<hkVector4f::Self, hkC
   int v5;
   int v6;
   uint32_t *i;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
+  int v9;
+  uint8_t v10[28];
 
   v2 = *((uint32_t *)a2 + 1);
   v3 = *((uint32_t *)a2 + 2) & 0x3FFFFFFF;
@@ -8014,19 +8006,9 @@ hkMatrix3f::Self *hkgpMesh::tetrahedronVolume6(hkMatrix3f::Self *a1, int a2, int
   float v11; // xmm1_4
   float v12; // xmm0_4
   hkMatrix3f::Self *result;
-  typedef int _g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  typedef float _g4_t_v16[18];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v16)) > _g4_s2 ? (12u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
+  int v14;
+  unsigned int v15;
+  float v16[18];
 
   LODWORD(v16[14]) = (uint32_t)(uintptr_t)(&a1);
   v3 = a1;
@@ -11859,16 +11841,8 @@ int hkgpMesh::fetchAreaSortedTriangles(
   int v8;
   int v9;
   int result;
-  typedef bool _g4_t_v11;
-  typedef uint32_t _g4_t_v12[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v12)) > _g4_s1 ? (4u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
+  bool v11;
+  uint32_t v12[7];
 
   v12[3] = (uint32_t)(uintptr_t)(&self);
   v3 = (int *)a2;

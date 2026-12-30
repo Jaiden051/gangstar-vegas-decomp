@@ -951,19 +951,9 @@ int hkcdPlanarGeometryPrimitives::Collection_28_8c884a::clear(hkcdPlanarGeometry
   uint16_t *v15;
   uint16_t *v16;
   unsigned int v17;
-  typedef hkcdPlanarGeometryPrimitives::Collection<28> *_g4_t_v18;
-  typedef uint8_t *_g4_t_v19;
-  typedef uint32_t _g4_t_v20[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v18)) > _g4_s0 ? (0u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v19)) > _g4_s1 ? (4u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v20)) > _g4_s2 ? (8u + sizeof(_g4_t_v20)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
+  hkcdPlanarGeometryPrimitives::Collection<28> *v18;
+  uint8_t *v19;
+  uint32_t v20[7];
 
   v20[3] = (uint32_t)(uintptr_t)(&self);
   v1 = self;
@@ -15411,16 +15401,8 @@ void hkcdPlanarGeometryPolygonCollection::Construct(hkcdPlanarGeometryPolygonCol
   uint16_t *v7;
   uint16_t *v8;
   unsigned int v9;
-  typedef uint8_t *_g4_t_v10;
-  typedef char _g4_t_v11[28];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v11)) > _g4_s1 ? (4u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
+  uint8_t *v10;
+  char v11[28];
 
   *((uint32_t *)self + 1) = -65535;
   *((uint32_t *)self + 2) = 0;
@@ -15508,22 +15490,10 @@ void hkcdPlanarGeometryPolygonCollection::Construct(hkcdPlanarGeometryPolygonCol
   unsigned int v13;
   int v14;
   int i;
-  typedef const hkcdPlanarGeometryPolygonCollection::Self *_g4_t_v16;
-  typedef int *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v19)) > _g4_s3 ? (16u + sizeof(_g4_t_v19)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
+  const hkcdPlanarGeometryPolygonCollection::Self *v16;
+  int *v17;
+  int v18;
+  uint32_t v19[7];
 
   v19[3] = (uint32_t)(uintptr_t)(&self);
   v17 = (int *)self;
@@ -17615,13 +17585,7 @@ hkcdPlanarGeometryPrimitives::Plane::Self * hkcdPlanarGeometryPlanesCollection::
   char *v6;
   int v7;
   hkcdPlanarGeometryPrimitives::Plane::Self *v8;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_attr)) > _g4_s0 ? (0u + sizeof(_g4_t_attr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 0u);
+  pthread_mutexattr_t attr;
 
   result = (hkcdPlanarGeometryPrimitives::Plane::Self *)((uint32_t)(uintptr_t)&off_2098160);
   *a1 = ((uint32_t)(uintptr_t)&off_2098160);
@@ -17713,40 +17677,16 @@ void hkcdPlanarGeometryPlanesCollection::Construct(hkcdPlanarGeometryPlanesColle
   int address;
   int v2;
   pthread_mutex_t *v13;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v5)) > _g4_s2 ? (16u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v6)) > _g4_s3 ? (20u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v7)) > _g4_s4 ? (24u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v8)) > _g4_s5 ? (28u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_attr)) > _g4_s6 ? (32u + sizeof(_g4_t_attr)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v10)) > _g4_s7 ? (36u + sizeof(_g4_t_v10)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v11)) > _g4_s8 ? (40u + sizeof(_g4_t_v11)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v12)) > _g4_s9 ? (44u + sizeof(_g4_t_v12)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  pthread_mutexattr_t attr;
+  int v10;
+  int v11;
+  int v12;
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2098160);
   *((uint32_t *)self + 1) = -65535;
@@ -19284,16 +19224,8 @@ void hkcdPlanarGeometryPlanesCollection::Construct(hkcdPlanarGeometryPlanesColle
 {
   int address;
   int v3;
-  typedef pthread_mutex_t *_g4_t_mutex;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_mutex)) > _g4_s0 ? (12u + sizeof(_g4_t_mutex)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_attr)) > _g4_s1 ? (28u + sizeof(_g4_t_attr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_mutex &mutex = *reinterpret_cast<_g4_t_mutex *>(_g4_sf + 12u);
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 28u);
+  pthread_mutex_t *mutex;
+  pthread_mutexattr_t attr;
 
   *((uint32_t *)self + 1) = -65535;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2098160);
@@ -20820,28 +20752,12 @@ hkcdPlanarGeometry::Self * hkcdPlanarGeometry::setPlanesCollection(hkcdPlanarGeo
   hkcdPlanarGeometryPlanesCollection::Self *i;
   int32_t v17;
   int v18;
-  typedef unsigned int _g4_t_j;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef unsigned int _g4_t_v22;
-  typedef uint8_t _g4_t_v23[64];
-  typedef uint8_t _g4_t_v24[76];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (8u + sizeof(_g4_t_j)) > _g4_s0 ? (8u + sizeof(_g4_t_j)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v20)) > _g4_s1 ? (12u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v21)) > _g4_s2 ? (16u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v22)) > _g4_s3 ? (24u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v23)) > _g4_s4 ? (32u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (96u + sizeof(_g4_t_v24)) > _g4_s5 ? (96u + sizeof(_g4_t_v24)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 96u);
+  unsigned int j;
+  int v20;
+  int v21;
+  unsigned int v22;
+  uint8_t v23[64];
+  uint8_t v24[76];
 
   v3 = *((hkcdPlanarGeometryPlanesCollection::Self **)self + 3);
   if ( v3 == nullptr || a2 == nullptr || a3 == nullptr )

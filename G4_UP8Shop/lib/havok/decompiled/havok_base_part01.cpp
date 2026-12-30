@@ -2064,19 +2064,9 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 bool hkClass::hasDefault(hkClass::Self *self, const void **a2)
 {
-  typedef uint32_t _g4_t_v3[3];
-  typedef const hkClassMember::Self *_g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v5)) > _g4_s2 ? (16u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  uint32_t v3[3];
+  const hkClassMember::Self *v4;
+  int v5;
 
   hkClass::retrieveMember((hkClass::Self *)v3, self, a2, &v4, (uint32_t *)(&v5));
   return v3[0] == 0;
@@ -2101,19 +2091,9 @@ bool hkClass::hasDeclaredDefault(hkClass::Self *self, int a2)
 const hkClassMember::Self * hkClass::getDefault(hkClass::Self *self, const void **a2)
 {
   const hkClassMember::Self *result;
-  typedef int _g4_t_v3;
-  typedef const hkClassMember::Self *_g4_t_v4;
-  typedef uint32_t _g4_t_v5[10];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v5)) > _g4_s2 ? (20u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
+  int v3;
+  const hkClassMember::Self *v4;
+  uint32_t v5[10];
 
   v5[7] = (uint32_t)(uintptr_t)(&self);
   v4 = nullptr;
@@ -2134,19 +2114,9 @@ hkClass::Self * hkClass::getDefault(hkClass::Self *self, hkClass::Self *a2, cons
   hkClass::Self *v4;
   int v5;
   int SizeInBytes;
-  typedef void (*_g4_t_v8)(int, const hkClassMember::Self *, int);
-  typedef const hkClassMember::Self *_g4_t_v9;
-  typedef hkClassMember::Self *_g4_t_v10[10];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v9)) > _g4_s1 ? (4u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
+  void (*v8)(int, const hkClassMember::Self *, int);
+  const hkClassMember::Self *v9;
+  hkClassMember::Self *v10[10];
 
   v10[6] = (hkClassMember::Self *)&self;
   v4 = self;
@@ -3272,13 +3242,7 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * hkCache
 {
   int Key;
   int Value;
-  typedef bool _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
+  bool v7;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(a2, a3);
   hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v7, (int)(uintptr_t)(a2), Key);
@@ -3301,16 +3265,8 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * hkCache
 // ----------------------------------------------------------------------------
 int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getWithDefault(hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *self, hkString::Self *a2, int a3)
 {
-  typedef uint8_t _g4_t_v4[4];
-  typedef int _g4_t_v5[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
+  uint8_t v4[4];
+  int v5[10];
 
   v5[7] = (int)(uintptr_t)(&self);
   v5[0] = a3;
@@ -3391,13 +3347,7 @@ unsigned int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::remove(int *a1, un
 hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * hkCachedHashMap_hkStringMapOperations_hk_b9db0c::remove(hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *self, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *a2, hkString::Self *a3)
 {
   int Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  bool v5;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(a2, a3);
   hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v5, (int)(uintptr_t)(a2), Key);
@@ -3665,13 +3615,7 @@ LABEL_14:
 int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getOrInsert(hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *self, hkString::Self *a2, unsigned int a3)
 {
   int Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  bool v5;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(self, a2);
   hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(&v5, (int)(uintptr_t)(self), Key);
@@ -6353,13 +6297,7 @@ uint8_t * hkOArchive::write32u(hkOArchive::Self *self, ...)
 // ----------------------------------------------------------------------------
 uint8_t * hkOArchive::write64(hkOArchive::Self *self, int64_t a2)
 {
-  typedef int64_t _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
+  int64_t v3;
 
   v3 = a2;
   return hkOArchive::writeArrayGeneric(self, (char *)&v3, 8, 1);
@@ -6371,13 +6309,7 @@ uint8_t * hkOArchive::write64(hkOArchive::Self *self, int64_t a2)
 // ----------------------------------------------------------------------------
 uint8_t * hkOArchive::write64u(hkOArchive::Self *self, uint64_t a2)
 {
-  typedef uint64_t _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
+  uint64_t v3;
 
   v3 = a2;
   return hkOArchive::writeArrayGeneric(self, (char *)&v3, 8, 1);
@@ -7896,31 +7828,13 @@ hkMonitorStreamAnalyzer::Self * hkMonitorStreamAnalyzer::resetNumThreads(hkMonit
   int v11;
   uint32_t *v12;
   uint32_t *v13;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef hkMonitorStreamAnalyzer::Self *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v17)) > _g4_s2 ? (8u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v18)) > _g4_s3 ? (12u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v19)) > _g4_s4 ? (20u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v20)) > _g4_s5 ? (24u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v21)) > _g4_s6 ? (28u + sizeof(_g4_t_v21)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
+  int v15;
+  int v16;
+  hkMonitorStreamAnalyzer::Self *v17;
+  int v18;
+  int v19;
+  int v20;
+  uint32_t v21[7];
 
   v21[3] = (uint32_t)(uintptr_t)(&self);
   v17 = self;
@@ -8007,16 +7921,8 @@ void hkMonitorStreamAnalyzer::Construct(hkMonitorStreamAnalyzer::Self *self, int
   int v5;
   int v6;
   int v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v9)) > _g4_s1 ? (4u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
+  int v8;
+  uint32_t v9[7];
 
   v9[3] = (uint32_t)(uintptr_t)(&self);
   v4 = self;
@@ -8251,28 +8157,12 @@ const hkMonitorStreamFrameInfo::Self * hkMonitorStreamAnalyzer::Node::createSelf
   int v14;
   int v15;
   int v16;
-  typedef const char *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef char _g4_t_v22[28];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v17)) > _g4_s0 ? (12u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v18)) > _g4_s1 ? (32u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v19)) > _g4_s2 ? (36u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v20)) > _g4_s3 ? (40u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v21)) > _g4_s4 ? (44u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v22)) > _g4_s5 ? (48u + sizeof(_g4_t_v22)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 48u);
+  const char *v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  char v22[28];
 
   result = a2;
   v3 = *((uint32_t *)a2 + 1);
@@ -9665,19 +9555,9 @@ int hkStackTracer::CallTree::getTraces(hkStackTracer::CallTree::Self *self, hkAr
   int v9;
   int v10;
   uint32_t *v11;
-  typedef hkStackTracer::CallTree::Self *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint32_t _g4_t_v14[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v14)) > _g4_s2 ? (16u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
+  hkStackTracer::CallTree::Self *v12;
+  int v13;
+  uint32_t v14[7];
 
   v14[3] = (uint32_t)(uintptr_t)(&self);
   v3 = a2;
@@ -9789,16 +9669,8 @@ hkStackTracer::CallTree::Self * hkStackTracer::CallTree::Construct(hkStackTracer
   int v7;
   int v8;
   int v9;
-  typedef int _g4_t_v10;
-  typedef uint8_t _g4_t_v11[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
+  int v10;
+  uint8_t v11[28];
 
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = 0;
@@ -9855,22 +9727,10 @@ int hkStackTracer::CallTree::opAssign(hkStackTracer::CallTree::Self *self, const
   int v9;
   int v10;
   int result;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint8_t _g4_t_v15[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v13)) > _g4_s1 ? (4u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v14)) > _g4_s2 ? (8u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
+  int v12;
+  int v13;
+  int v14;
+  uint8_t v15[28];
 
   v2 = *((uint32_t *)self + 2);
   v3 = *((uint32_t *)self + 3);

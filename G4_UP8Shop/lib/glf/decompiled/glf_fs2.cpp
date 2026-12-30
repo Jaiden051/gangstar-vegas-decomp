@@ -4276,19 +4276,9 @@ glf::fs2::FileSystemPosix::Self * glf::fs2::FileSystemPosix::GetStatusV(glf::fs2
   uint64_t v30; // xmm0_8
   uint64_t v31; // xmm0_8
   struct stat buf;
-  typedef volatile int32_t *_g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint8_t _g4_t_v34[8];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v32)) > _g4_s0 ? (8u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v33)) > _g4_s1 ? (16u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v34)) > _g4_s2 ? (32u + sizeof(_g4_t_v34)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 32u);
+  volatile int32_t *v32;
+  int v33;
+  uint8_t v34[8];
 
   if ( (uint8_t)glf::fs2::Path::Empty(a3) != 0 )
   {
@@ -4419,13 +4409,7 @@ glf::fs2::FileSystemPosix::Self * glf::fs2::FileSystemPosix::GetStatusV(glf::fs2
 // ----------------------------------------------------------------------------
 glf::fs2::apple::Self * glf::fs2::apple::GetSandboxDirectory(glf::fs2::apple::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "..", (int)(uintptr_t)(&v2));
   *((uint32_t *)self + 1) = 0;
@@ -4439,13 +4423,7 @@ glf::fs2::apple::Self * glf::fs2::apple::GetSandboxDirectory(glf::fs2::apple::Se
 // ----------------------------------------------------------------------------
 glf::fs2::apple::Self * glf::fs2::apple::GetDocumentsDirectory(glf::fs2::apple::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "../Documents", (int)(uintptr_t)(&v2));
   *((uint32_t *)self + 1) = 0;
@@ -4459,13 +4437,7 @@ glf::fs2::apple::Self * glf::fs2::apple::GetDocumentsDirectory(glf::fs2::apple::
 // ----------------------------------------------------------------------------
 glf::fs2::apple::Self * glf::fs2::apple::GetLibraryDirectory(glf::fs2::apple::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "../Library", (int)(uintptr_t)(&v2));
   *((uint32_t *)self + 1) = 0;
@@ -4479,13 +4451,7 @@ glf::fs2::apple::Self * glf::fs2::apple::GetLibraryDirectory(glf::fs2::apple::Se
 // ----------------------------------------------------------------------------
 glf::fs2::apple::Self * glf::fs2::apple::GetLibraryCachesDirectory(glf::fs2::apple::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "../Library/Caches", (int)(uintptr_t)(&v2));
   *((uint32_t *)self + 1) = 0;
@@ -4529,13 +4495,7 @@ glf::fs2::apple::Self * glf::fs2::apple::GetExecutable(glf::fs2::apple::Self *se
 // ----------------------------------------------------------------------------
 glf::fs2::apple::Self * glf::fs2::apple::GetTempDirectory(glf::fs2::apple::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), "../tmp", (int)(uintptr_t)(&v2));
   *((uint32_t *)self + 1) = 0;
@@ -9999,22 +9959,10 @@ glf::fs2::Path::Self * glf::fs2::Path::RemovePrefix(glf::fs2::Path::Self *self, 
   unsigned int v10;
   void *v11;
   void *v12;
-  typedef const void *_g4_t_v13;
-  typedef const void **_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v15)) > _g4_s2 ? (24u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v16)) > _g4_s3 ? (28u + sizeof(_g4_t_v16)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
+  const void *v13;
+  const void **v14;
+  int v15;
+  uint32_t v16[4];
 
   v14 = (const void **)glf::fs2::Path::String(a3);
   v3 = (const void **)glf::fs2::Path::String(a2);
@@ -10086,19 +10034,9 @@ glf::fs2::Path::Self * glf::fs2::Path::Filename(glf::fs2::Path::Self *self, uint
   int v4;
   int v5;
   unsigned int v6;
-  typedef int _g4_t_v8;
-  typedef char _g4_t_v9;
-  typedef int _g4_t_v10[3];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (46u + sizeof(_g4_t_v9)) > _g4_s1 ? (46u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (47u + sizeof(_g4_t_v10)) > _g4_s2 ? (47u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 46u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 47u);
+  int v8;
+  char v9;
+  int v10[3];
 
   v2 = (uint8_t *)*a2;
   v3 = *(uint32_t *)(*a2 - 12);

@@ -550,28 +550,12 @@ signed int hkTrackerScanSnapshot::setTraceText(hkTrackerScanSnapshot::Self *self
   int v7;
   int v8;
   int v9;
-  typedef size_t _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *_g4_t_v13;
-  typedef hkString::Self *_g4_t_v14;
-  typedef uint32_t _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v12)) > _g4_s2 ? (12u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v13)) > _g4_s3 ? (16u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v14)) > _g4_s4 ? (20u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v15)) > _g4_s5 ? (24u + sizeof(_g4_t_v15)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
+  size_t v10;
+  int v11;
+  unsigned int v12;
+  hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *v13;
+  hkString::Self *v14;
+  uint32_t v15[7];
 
   v15[3] = (uint32_t)(uintptr_t)(&self);
   v3 = (int *)self;
@@ -4525,13 +4509,7 @@ int hkDefaultMemoryTracker::getTypeDefinitions(int a1, int *a2)
   int i;
   int Value;
   int *v5;
-  typedef bool _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
+  bool v7;
 
   if ( a2 != nullptr )
   {
@@ -4635,13 +4613,7 @@ hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> * hkCach
 {
   int Key;
   int Value;
-  typedef bool _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
+  bool v7;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_f0f344::findKey(a2, a3);
   hkCachedHashMap_hkStringMapOperations_hk_f0f344::isValid(&v7, (int)(uintptr_t)(a2), Key);
@@ -4797,13 +4769,7 @@ unsigned int hkCachedHashMap_hkStringMapOperations_hk_f0f344::remove(int *a1, un
 hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> * hkCachedHashMap_hkStringMapOperations_hk_f0f344::remove(hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> *self, hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> *a2, hkString::Self *a3)
 {
   int Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  bool v5;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_f0f344::findKey(a2, a3);
   hkCachedHashMap_hkStringMapOperations_hk_f0f344::isValid(&v5, (int)(uintptr_t)(a2), Key);
@@ -5182,13 +5148,7 @@ LABEL_11:
 void hkDefaultMemoryTracker::Construct(hkDefaultMemoryTracker::Self *self, hkMemoryAllocator::Self *a2)
 {
   hkString::Self **v2;
-  typedef pthread_mutexattr_t _g4_t_attr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_attr)) > _g4_s0 ? (0u + sizeof(_g4_t_attr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_attr &attr = *reinterpret_cast<_g4_t_attr *>(_g4_sf + 0u);
+  pthread_mutexattr_t attr;
 
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_20B1268);
   *((uint32_t *)self + 2) = 0;
@@ -5261,13 +5221,7 @@ void hkDefaultMemoryTracker::Construct(hkDefaultMemoryTracker::Self *self, hkMem
 int hkCachedHashMap_hkStringMapOperations_hk_f0f344::getOrInsert(hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> *self, hkString::Self *a2, unsigned int a3)
 {
   int Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  bool v5;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_f0f344::findKey(self, a2);
   hkCachedHashMap_hkStringMapOperations_hk_f0f344::isValid(&v5, (int)(uintptr_t)(self), Key);
@@ -5703,19 +5657,9 @@ hkTrackerLayoutCalculator::Self * hkTrackerLayoutCalculator::isDerived(hkTracker
 {
   int i;
   char *v6;
-  typedef hkMemoryTracker::Self *_g4_t_v7;
-  typedef hkMemoryTracker::Self *_g4_t_Instance;
-  typedef uint8_t _g4_t_v9[25];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_Instance)) > _g4_s1 ? (32u + sizeof(_g4_t_Instance)) : _g4_s1,
-    _g4_s3 = (39u + sizeof(_g4_t_v9)) > _g4_s2 ? (39u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 39u);
+  hkMemoryTracker::Self *v7;
+  hkMemoryTracker::Self *Instance;
+  uint8_t v9[25];
 
   hkSubString::opEq((hkSubString::Self *)v9, a3, (int)(uintptr_t)(a4));
   if ( v9[0] != 0 )
@@ -5767,19 +5711,9 @@ int hkTrackerLayoutCalculator::clear(hkTrackerLayoutCalculator::Self *self)
   int32_t v17;
   int32_t v18; // ett
   int v19;
-  typedef hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef bool _g4_t_v22[25];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v20)) > _g4_s0 ? (0u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v21)) > _g4_s1 ? (8u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v22)) > _g4_s2 ? (15u + sizeof(_g4_t_v22)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 15u);
+  hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *v20;
+  int v21;
+  bool v22[25];
 
   v1 = (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)((hkTrackerLayoutCalculator::Self *)((char *)self + 36));
   for ( i = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getIterator((hkTrackerLayoutCalculator::Self *)((char *)self + 36));
@@ -5882,13 +5816,7 @@ void hkTrackerLayoutCalculator::Destroy(hkTrackerLayoutCalculator::Self *self)
   int32_t v6; // kr00_4
   int32_t v7;
   int32_t v8; // ett
-  typedef bool _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
+  bool v9;
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1310);
   hkTrackerLayoutCalculator::clear(self);
@@ -7242,13 +7170,7 @@ void hkTrackerTypeTreeCache::Destroy_ea1a99700(hkTrackerTypeTreeCache::Self *sel
   hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *v1;
   int i;
   hkString::Self *Key;
-  typedef bool _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
+  bool v4;
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20B1458);
   hkCachedHashMap_hkStringMapOperations_hk_b9db0c::Destroy((hkTrackerTypeTreeCache::Self *)((char *)self + 180));
@@ -7277,16 +7199,8 @@ void hkTrackerTypeTreeCache::Destroy_ea1a99700(hkTrackerTypeTreeCache::Self *sel
 hkTrackerTypeTreeCache::Self * hkTrackerTypeTreeCache::getTypeExpressionTree(hkTrackerTypeTreeCache::Self *self, const char *a2, const hkTrackerTypeTreeNode::Self **a3, int *a4)
 {
   int Value;
-  typedef int _g4_t_Key;
-  typedef bool _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_Key)) > _g4_s0 ? (0u + sizeof(_g4_t_Key)) : _g4_s0,
-    _g4_s2 = (7u + sizeof(_g4_t_v7)) > _g4_s1 ? (7u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_Key &Key = *reinterpret_cast<_g4_t_Key *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 7u);
+  int Key;
+  bool v7;
 
   Key = hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(
           (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)(a2 + 180),
@@ -7564,13 +7478,7 @@ int hkTrackerTypeTreeCache::clear(hkTrackerTypeTreeCache::Self *self)
   hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *v1;
   int i;
   hkString::Self *Key;
-  typedef bool _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
+  bool v5;
 
   hkFreeList::freeAllMemory((hkTrackerTypeTreeCache::Self *)((char *)self + 92));
   v1 = (hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *)((hkTrackerTypeTreeCache::Self *)((char *)self + 148));
@@ -10545,19 +10453,9 @@ unsigned int * hkGeomConvexHullBuilder::weldXsortedVertices(hkGeomConvexHullBuil
   int v17;
   int v18;
   int v19;
-  typedef hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *_g4_t_v21;
-  typedef unsigned int *_g4_t_v22;
-  typedef uint32_t _g4_t_v23[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v21)) > _g4_s0 ? (0u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v22)) > _g4_s1 ? (8u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v23)) > _g4_s2 ? (24u + sizeof(_g4_t_v23)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
+  hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *v21;
+  unsigned int *v22;
+  uint32_t v23[7];
 
   v23[3] = (uint32_t)(uintptr_t)(&self);
   v22 = (unsigned int *)a2;
@@ -11337,25 +11235,11 @@ const hkVector4f::Self * hkGeomConvexHullBuilder::createBevelPlane(hkGeomConvexH
   float v32; // xmm0_4
   float v33; // xmm2_4
   float v34; // xmm1_4
-  typedef const hkVector4f::Self *_g4_t_v35;
-  typedef float *_g4_t_v36;
-  typedef float *_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef uint32_t _g4_t_v39[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v35)) > _g4_s0 ? (0u + sizeof(_g4_t_v35)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v36)) > _g4_s1 ? (4u + sizeof(_g4_t_v36)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v37)) > _g4_s2 ? (8u + sizeof(_g4_t_v37)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v38)) > _g4_s3 ? (12u + sizeof(_g4_t_v38)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v39)) > _g4_s4 ? (16u + sizeof(_g4_t_v39)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 4u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 8u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 12u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 16u);
+  const hkVector4f::Self *v35;
+  float *v36;
+  float *v37;
+  int v38;
+  uint32_t v39[7];
 
   v39[3] = (uint32_t)(uintptr_t)(&self);
   v36 = (float *)a4;
@@ -15073,28 +14957,12 @@ int hkGeomConvexHullBuilder::findWeightedNeighbours(int a1, int *a2, float *a3, 
   int v15;
   float *v16;
   int v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef float _g4_t_AngleBetweenVertexAndPlane;
-  typedef uint16_t *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint8_t _g4_t_v23[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v18)) > _g4_s0 ? (0u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v19)) > _g4_s1 ? (4u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_AngleBetweenVertexAndPlane)) > _g4_s2 ? (8u + sizeof(_g4_t_AngleBetweenVertexAndPlane)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v21)) > _g4_s3 ? (12u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v22)) > _g4_s4 ? (16u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v23)) > _g4_s5 ? (24u + sizeof(_g4_t_v23)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_AngleBetweenVertexAndPlane &AngleBetweenVertexAndPlane = *reinterpret_cast<_g4_t_AngleBetweenVertexAndPlane *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
+  int v18;
+  int v19;
+  float AngleBetweenVertexAndPlane;
+  uint16_t *v21;
+  int v22;
+  uint8_t v23[28];
 
   result = (int)(uintptr_t)(a2);
   if ( a2[2] != 1 )

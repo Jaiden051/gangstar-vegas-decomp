@@ -2231,13 +2231,7 @@ uint32_t * sub_1B106D0(uint32_t *a1)
   int64_t v1; // rax
   int v2;
   bool v3;
-  typedef struct timespec _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_tp)) > _g4_s0 ? (8u + sizeof(_g4_t_tp)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 8u);
+  struct timespec tp;
 
   clock_gettime(0, &tp);
   v1 = 1000000000LL * tp.tv_sec;
@@ -2266,13 +2260,7 @@ uint32_t * sub_1B10790(uint32_t *a1)
   int64_t v1; // rax
   int v2;
   bool v3;
-  typedef struct timespec _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_tp)) > _g4_s0 ? (8u + sizeof(_g4_t_tp)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 8u);
+  struct timespec tp;
 
   clock_gettime(1, &tp);
   v1 = 1000000000LL * tp.tv_sec;

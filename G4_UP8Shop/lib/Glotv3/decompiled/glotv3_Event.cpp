@@ -1715,16 +1715,8 @@ glotv3::Event::Self * glotv3::Event::getUUID(glotv3::Event::Self *self, uint32_t
   const char *v8;
   rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *v9;
   char **v10;
-  typedef const char *_g4_t_s2;
-  typedef int _g4_t_v13[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_s2)) > _g4_s0 ? (12u + sizeof(_g4_t_s2)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v13)) > _g4_s1 ? (31u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 31u);
+  const char *s2;
+  int v13[7];
 
   s2 = (const char *)(uintptr_t)(glotv3::Event::keyEventRoot);
   if ( glotv3::Event::keyEventRoot == 0 )

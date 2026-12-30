@@ -1083,28 +1083,12 @@ long double vox::EmitterObj::GetAttenuation(long double a1, vox::EmitterObj::Sel
   float v13; // xmm2_4
   float v14; // xmm3_4
   float v15; // xmm2_4
-  typedef pthread_mutex_t **_g4_t_v16;
-  typedef float _g4_t_v17;
-  typedef float _g4_t_v18[4];
-  typedef float _g4_t_v19[4];
-  typedef float _g4_t_v20[3];
-  typedef int _g4_t_v21[3];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v18)) > _g4_s2 ? (16u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v19)) > _g4_s3 ? (32u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v20)) > _g4_s4 ? (48u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v21)) > _g4_s5 ? (60u + sizeof(_g4_t_v21)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
+  pthread_mutex_t **v16;
+  float v17;
+  float v18[4];
+  float v19[4];
+  float v20[3];
+  int v21[3];
 
   VoxEngineInternal = (pthread_mutex_t **)vox::VoxEngineInternal::GetVoxEngineInternal(a1);
   v3 = 0.0;
