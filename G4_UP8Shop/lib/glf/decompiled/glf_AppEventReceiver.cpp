@@ -53,46 +53,29 @@ int glf::AppEventReceiver::Increment(glf::AppEventReceiver::Self *self, const ch
   uint32_t *v6;
   int result;
   void *v8;
-  typedef uint64_t _g4_t_v9;
-  typedef glf::PropertyMap::Self *_g4_t_v10;
-  typedef int64_t _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[4];
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15[2];
-  typedef int64_t _g4_t_v16 __attribute__((aligned(1)));
-  typedef uint32_t *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[5];
-  typedef int _g4_t_v19;
-  typedef glf::AppEventReceiver::Self **_g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (42u + sizeof(_g4_t_v12)) > _g4_s3 ? (42u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v13)) > _g4_s4 ? (48u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v14)) > _g4_s5 ? (64u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v15)) > _g4_s6 ? (68u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v16)) > _g4_s7 ? (76u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v17)) > _g4_s8 ? (84u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (88u + sizeof(_g4_t_v18)) > _g4_s9 ? (88u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (108u + sizeof(_g4_t_v19)) > _g4_s10 ? (108u + sizeof(_g4_t_v19)) : _g4_s10,
-    _g4_s12 = (120u + sizeof(_g4_t_v20)) > _g4_s11 ? (120u + sizeof(_g4_t_v20)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 42u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 64u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 68u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 76u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 84u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 88u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 108u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 120u);
+  uint64_t v9;
+  glf::PropertyMap::Self *v10;
+  int64_t v11;
+  int v12;
+  alignas(16) int v13[4];
+  alignas(16) int v14;
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    int _m0[2];
+    struct { uint8_t _p[8]; uint8_t _m[8]; } _s1;
+    struct { uint8_t _p[16]; uint32_t *_m; } _s2;
+  } _g4_u0;
+  int (&v15)[2] = _g4_u0._m0;
+  typedef int64_t _g4_ua_v16 __attribute__((aligned(1))); _g4_ua_v16 &v16 = *reinterpret_cast<_g4_ua_v16 *>(_g4_u0._s1._m);
+  uint32_t *&v17 = _g4_u0._s2._m;
+  union {
+    alignas(8) uint8_t _g4_raw[24];
+    uint32_t _m0[5];
+    struct { uint8_t _p[20]; int _m; } _s1;
+  } _g4_u1;
+  uint32_t (&v18)[5] = _g4_u1._m0;
+  int &v19 = _g4_u1._s1._m;
+  glf::AppEventReceiver::Self **v20;
 
   v20 = &self;
   v9 = __PAIR64__(a3, (unsigned int)(uintptr_t)(a2));

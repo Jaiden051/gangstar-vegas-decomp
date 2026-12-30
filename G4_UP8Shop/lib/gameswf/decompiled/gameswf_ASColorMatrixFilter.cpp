@@ -169,34 +169,26 @@ int gameswf::ASColorMatrixFilter::getMatrix(gameswf::ASColorMatrixFilter::Self *
   float v26; // xmm0_4
   int v28;
   uint8_t *v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef char _g4_t_v32;
-  typedef char _g4_t_v33;
-  typedef double _g4_t_v34 __attribute__((aligned(1)));
-  typedef char _g4_t_v35;
-  typedef char _g4_t_v36;
-  typedef double _g4_t_v37;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v30)) > _g4_s0 ? (8u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v31)) > _g4_s1 ? (12u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v32)) > _g4_s2 ? (24u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (25u + sizeof(_g4_t_v33)) > _g4_s3 ? (25u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v34)) > _g4_s4 ? (28u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v35)) > _g4_s5 ? (36u + sizeof(_g4_t_v35)) : _g4_s5,
-    _g4_s7 = (37u + sizeof(_g4_t_v36)) > _g4_s6 ? (37u + sizeof(_g4_t_v36)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v37)) > _g4_s7 ? (40u + sizeof(_g4_t_v37)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 12u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 24u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 25u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 28u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 36u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 37u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 40u);
+  int v30;
+  int v31;
+  union {
+    alignas(8) uint8_t _g4_raw[12];
+    char _m0;
+    struct { uint8_t _p[1]; char _m; } _s1;
+    struct { uint8_t _p[4]; uint8_t _m[8]; } _s2;
+  } _g4_u0;
+  char &v32 = _g4_u0._m0;
+  char &v33 = _g4_u0._s1._m;
+  typedef double _g4_ua_v34 __attribute__((aligned(1))); _g4_ua_v34 &v34 = *reinterpret_cast<_g4_ua_v34 *>(_g4_u0._s2._m);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    struct { uint8_t _p[4]; char _m; } _s0;
+    struct { uint8_t _p[5]; char _m; } _s1;
+    struct { uint8_t _p[8]; double _m; } _s2;
+  } _g4_u1;
+  char &v35 = _g4_u1._s0._m;
+  char &v36 = _g4_u1._s1._m;
+  double &v37 = _g4_u1._s2._m;
 
   v2 = *((uint32_t *)a2 + 16);
   if ( v2 <= 0 )
