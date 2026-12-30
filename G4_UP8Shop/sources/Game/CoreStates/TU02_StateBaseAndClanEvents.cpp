@@ -15757,7 +15757,7 @@ void g4_InAppManager_InitOwnFields(
     const char *a4,
     const char *a5)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   uint16_t *v5;
 
   *(uint32_t *)(a1 + 4) = 0;
@@ -15790,10 +15790,10 @@ void g4_InAppManager_InitOwnFields(
   *(uint32_t *)(a1 + 152) = 0;
   *(uint32_t *)(a1 + 156) = 0;
   *(uint8_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 120) = a1 + 112;
-  *(uint32_t *)(a1 + 124) = a1 + 112;
-  *(uint32_t *)(a1 + 144) = a1 + 136;
-  *(uint32_t *)(a1 + 148) = a1 + 136;
+  *(void **)(a1 + 120) = a1 + 112;
+  *(void **)(a1 + 124) = a1 + 112;
+  *(void **)(a1 + 144) = a1 + 136;
+  *(void **)(a1 + 148) = a1 + 136;
   sub_A77410(a1 + 164, 1, 1, "InAppTimer");
   *(uint32_t *)(a1 + 240) = 0;
   *(uint32_t *)(a1 + 244) = (uint32_t)(uintptr_t)(&unk_213B814);
@@ -15806,7 +15806,7 @@ void g4_InAppManager_InitOwnFields(
   v5 = (uint16_t *)sub_4EBC30(2u, 1);
   *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(v5);
   *v5 = 0;
-  sub_56A090(a1, a2, a3, a4, a5);
+  sub_56A090((int)(uintptr_t)a1, a2, a3, a4, a5);
 }
 
 void sub_56AB30(int a1, const char *a2, const char *a3, const char *a4, const char *a5)
@@ -19987,7 +19987,7 @@ int sub_578520(uint32_t *a1)
 // ============================================================================
 void g4_ClanEventsManager_DestroyOwnFields(ClanEventsManager *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   char *v2;
   char *v3;
   uint32_t *v4;
@@ -20004,7 +20004,7 @@ void g4_ClanEventsManager_DestroyOwnFields(ClanEventsManager *self)
   void (***v16)(void *);
   char *v17;
 
-  sub_578390(a1);
+  sub_578390((int)(uintptr_t)a1);
   g4_std::Rb_tree_unsigned_int_pair_unsign_a51397::M_erase(
     a1 + 176,
     *(void **)(a1 + 184));
@@ -20752,7 +20752,7 @@ void sub_579A20(int a1)
 // ============================================================================
 void g4_FederationService_DestroyOwnFields(FederationService *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v1;
   int v2;
   uint32_t *v3;
@@ -20840,7 +20840,7 @@ void g4_FederationService_DestroyOwnFields(FederationService *self)
   glf::Mutex::Self *v86;
 
   v1 = *(uint32_t *)(a1 + 480);
-  v2 = a1 + 472;
+  v2 = (int)(uintptr_t)(a1 + 472);
   for ( ; v2 != v1; v1 = sub_1904890(v1) )
   {
     if ( *(uint32_t *)(v1 + 20) != 0 )

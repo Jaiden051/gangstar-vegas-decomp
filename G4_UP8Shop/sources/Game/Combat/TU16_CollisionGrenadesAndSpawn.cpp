@@ -17501,7 +17501,7 @@ int sub_8F82C0(int a1)
 // ----------------------------------------------------------------------------
 void g4_Airplane_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   *(uint32_t *)(a1 + 2540) = -1;
   *(uint32_t *)(a1 + 2536) = ((uint32_t)(uintptr_t)&off_208D8A8);
   *(uint32_t *)(a1 + 2568) = ((uint32_t)(uintptr_t)&off_208D8A8);
@@ -17572,10 +17572,10 @@ void g4_Airplane_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 2812) = 2;
   sub_8B4140(a1 + 2816);
   *(uint32_t *)(a1 + 2816) = (uint32_t)(uintptr_t)(&off_2055348);
-  sub_661BA0(a1 + 4800);
+  sub_661BA0((int)(uintptr_t)(a1 + 4800));
   sub_661F00((double *)(a1 + 4996));
   *(uint32_t *)(a1 + 5636) = (uint32_t)(uintptr_t)(&off_2058B70);
-  sub_6EE930(a1 + 5636);
+  sub_6EE930((int)(uintptr_t)(a1 + 5636));
   *(uint32_t *)(a1 + 5872) = 0;
   *(uint32_t *)(a1 + 5876) = 0;
   *(uint32_t *)(a1 + 5752) = (uint32_t)(uintptr_t)(&off_2058BD0);
@@ -17754,7 +17754,7 @@ int sub_8F8BE0(int a1, int a2)
 // ----------------------------------------------------------------------------
 void g4_Car_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
@@ -17957,15 +17957,15 @@ void g4_Car_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 6784) = 0;
   *(uint32_t *)(a1 + 6788) = 0;
   *(uint8_t *)(a1 + 864) = 1;
-  if ( ((a1 + 6644) & 1) != 0 )
+  if ( (((uintptr_t)(a1 + 6644)) & 1) != 0 )
   {
     v10 = (uint16_t *)(a1 + 6645);
     *(uint8_t *)(a1 + 6644) = 0;
     LOBYTE(v11) = 31;
-    if ( ((a1 + 6645) & 2) == 0 )
+    if ( (((uintptr_t)(a1 + 6645)) & 2) == 0 )
       goto LABEL_11;
   }
-  else if ( (((uint8_t)a1 - 12) & 2) == 0 )
+  else if ( ((((uint8_t)(uintptr_t)a1) - 12) & 2) == 0 )
   {
     goto LABEL_11;
   }
@@ -17981,12 +17981,12 @@ LABEL_11:
     *(uint8_t *)v12 = 0;
   v13 = (uint16_t *)(a1 + 6676);
   v14 = 32;
-  if ( ((a1 + 6676) & 1) != 0 )
+  if ( (((uintptr_t)(a1 + 6676)) & 1) != 0 )
   {
     v13 = (uint16_t *)(a1 + 6677);
     *(uint8_t *)(a1 + 6676) = 0;
     LOBYTE(v14) = 31;
-    if ( ((a1 + 6677) & 2) == 0 )
+    if ( (((uintptr_t)(a1 + 6677)) & 2) == 0 )
       goto LABEL_17;
   }
   else if ( ((uint8_t)(uintptr_t)(v13) & 2) == 0 )
@@ -39970,7 +39970,7 @@ void sub_930A40(int a1, int a2)
 // ----------------------------------------------------------------------------
 void g4_Helicopter_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   *(uint32_t *)(a1 + 2540) = -1;
   *(uint32_t *)(a1 + 2536) = ((uint32_t)(uintptr_t)&off_208D8A8);
   *(uint32_t *)(a1 + 2544) = -1;
@@ -39983,10 +39983,10 @@ void g4_Helicopter_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 2564) = 0;
   sub_86AA60((const void *)(uintptr_t)(a1 + 2576), (const void *)(uintptr_t)(a1));
   sub_86AA60((const void *)(uintptr_t)(a1 + 2640), (const void *)(uintptr_t)(a1));
-  sub_86AC00(a1 + 2704, a1);
+  sub_86AC00((int)(uintptr_t)(a1 + 2704), (int)(uintptr_t)a1);
   sub_8B4140(a1 + 2732);
   *(uint32_t *)(a1 + 2732) = (uint32_t)(uintptr_t)(&off_204E020);
-  sub_661BA0(a1 + 4716);
+  sub_661BA0((int)(uintptr_t)(a1 + 4716));
   *(uint32_t *)(a1 + 5156) = 0;
   *(uint32_t *)(a1 + 4912) = (uint32_t)(uintptr_t)(&off_2055630);
   *(uint32_t *)(a1 + 5160) = 0;
@@ -41980,7 +41980,7 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void g4_Jetpack_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v4;
   int v5;
   int v6;
@@ -41988,7 +41988,7 @@ void g4_Jetpack_InitOwnFields(uint32_t *self)
 
   sub_8B4140(a1 + 5484);
   *(uint32_t *)(a1 + 5484) = (uint32_t)(uintptr_t)(&off_204E040);
-  sub_661BA0(a1 + 7468);
+  sub_661BA0((int)(uintptr_t)(a1 + 7468));
   v6 = 0;
   *(uint32_t *)(a1 + 7668) = (uint32_t)(uintptr_t)(&off_2055750);
   *(uint32_t *)(a1 + 7812) = (uint32_t)(uintptr_t)(&off_20557B0);

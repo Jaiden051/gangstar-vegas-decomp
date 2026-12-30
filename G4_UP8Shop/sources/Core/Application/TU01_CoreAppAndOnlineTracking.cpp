@@ -26260,7 +26260,7 @@ void sub_52A440(void *a1)
 // ----------------------------------------------------------------------------
 void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkManager *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v1;
   int v2;
   int *v3;
@@ -26352,8 +26352,8 @@ void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkM
 
   g4_std::string::construct_from_cstr(a1 + 8, "fbanswers_v2.save", (int)(uintptr_t)(&v35));
   *(uint8_t *)(a1 + 14) = 0;
-  *(uint32_t *)(a1 + 40) = a1 + 32;
-  *(uint32_t *)(a1 + 44) = a1 + 32;
+  *(void **)(a1 + 40) = a1 + 32;
+  *(void **)(a1 + 44) = a1 + 32;
   *(uint32_t *)(a1 + 16) = 0;
   *(uint32_t *)(a1 + 20) = 0;
   *(uint32_t *)(a1 + 24) = 0;
@@ -26442,8 +26442,8 @@ void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkM
   *(uint32_t *)(a1 + 288) = 0;
   *(uint32_t *)(a1 + 292) = 0;
   *(uint32_t *)(a1 + 304) = 0;
-  *(uint32_t *)(a1 + 296) = a1 + 288;
-  *(uint32_t *)(a1 + 300) = a1 + 288;
+  *(void **)(a1 + 296) = a1 + 288;
+  *(void **)(a1 + 300) = a1 + 288;
   *(uint32_t *)(a1 + 308) = 0;
   *(uint32_t *)(a1 + 312) = 0;
   *(uint8_t *)(a1 + 316) = 0;
@@ -26478,12 +26478,12 @@ void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkM
   *(uint32_t *)(a1 + 380) = 0;
   *(uint32_t *)(a1 + 352) = v11 + 512;
   *(uint32_t *)(a1 + 384) = 0;
-  *(uint32_t *)(a1 + 388) = a1 + 380;
-  *(uint32_t *)(a1 + 392) = a1 + 380;
+  *(void **)(a1 + 388) = a1 + 380;
+  *(void **)(a1 + 392) = a1 + 380;
   *(uint32_t *)(a1 + 396) = 0;
   *(uint8_t *)(a1 + 400) = 0;
-  *(uint32_t *)(a1 + 424) = a1 + 416;
-  *(uint32_t *)(a1 + 428) = a1 + 416;
+  *(void **)(a1 + 424) = a1 + 416;
+  *(void **)(a1 + 428) = a1 + 416;
   *(uint32_t *)(a1 + 404) = -1;
   *(uint32_t *)(a1 + 416) = 0;
   *(uint32_t *)(a1 + 420) = 0;
@@ -26519,17 +26519,17 @@ void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkM
   *(uint32_t *)(a1 + 504) = 0;
   *(uint32_t *)(a1 + 508) = (uint32_t)(uintptr_t)(&unk_213B814);
   *(uint32_t *)(a1 + 476) = v15 + 512;
-  *(uint32_t *)(a1 + 496) = a1 + 488;
-  *(uint32_t *)(a1 + 500) = a1 + 488;
+  *(void **)(a1 + 496) = a1 + 488;
+  *(void **)(a1 + 500) = a1 + 488;
   glf::Mutex::Construct(a1 + 512, 0);
   *(uint32_t *)(a1 + 524) = 0;
-  *(uint32_t *)(a1 + 532) = a1 + 524;
-  *(uint32_t *)(a1 + 536) = a1 + 524;
+  *(void **)(a1 + 532) = a1 + 524;
+  *(void **)(a1 + 536) = a1 + 524;
   *(uint32_t *)(a1 + 528) = 0;
   *(uint32_t *)(a1 + 540) = 0;
   sub_561C90(&v36);
   v16 = *(uint32_t *)(a1 + 20);
-  v34 = a1 + 16;
+  v34 = (int)(uintptr_t)(a1 + 16);
   v17 = *(uint32_t *)(a1 + 24);
   v37 = 4;
   v44 = 1;
@@ -26635,7 +26635,7 @@ void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkM
       sociallib::ClientSNSInterface::initSNS(v23, 5, 0);
     }
   }
-  sub_55D5B0(a1 + 412);
+  sub_55D5B0((int)(uintptr_t)(a1 + 412));
   sub_501770((int *)a1);
   g4_std::string::Destroy(v45);
   g4_std::string::Destroy(&v43);
@@ -32436,7 +32436,7 @@ void sub_53BBA0(int a1, char a2, int a3)
 // ============================================================================
 void g4_ExecLog_DestroyOwnFields(ExecLog *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v1;
   int v2;
   uint32_t *v3;
@@ -32449,10 +32449,10 @@ void g4_ExecLog_DestroyOwnFields(ExecLog *self)
   uint32_t *v11;
   int v12;
 
-  v1 = a1 + 60;
+  v1 = (int)(uintptr_t)(a1 + 60);
   v2 = *(uint32_t *)(a1 + 68);
   v12 = v2;
-  if ( v2 != a1 + 60 )
+  if ( v2 != (int)(uintptr_t)(a1 + 60) )
   {
     do
     {

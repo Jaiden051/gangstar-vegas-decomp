@@ -25765,7 +25765,7 @@ void sub_8961A0(int a1)
 // ============================================================================
 void g4_VTOL_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   uint32_t *v3;
   int v4;
   int v5;
@@ -25776,7 +25776,7 @@ void g4_VTOL_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 6368) = 1065353216;
   *(uint32_t *)(a1 + 6372) = 0;
   *(uint32_t *)(a1 + 6376) = 0;
-  *(uint32_t *)(a1 + 6360) = a1;
+  *(void **)(a1 + 6360) = a1;
   *(uint32_t *)(a1 + 6364) = 0;
   *(uint8_t *)(a1 + 6380) = 0;
   v6 = 0;
@@ -25805,10 +25805,10 @@ void g4_VTOL_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 6408) = -1;
   sub_8B4140(a1 + 6424);
   *(uint32_t *)(a1 + 6424) = (uint32_t)(uintptr_t)(&off_204E050);
-  sub_661BA0(a1 + 8408);
+  sub_661BA0((int)(uintptr_t)(a1 + 8408));
   sub_661F00((double *)(a1 + 8604));
   *(uint32_t *)(a1 + 9244) = (uint32_t)(uintptr_t)(&off_2058B70);
-  sub_6EE930(a1 + 9244);
+  sub_6EE930((int)(uintptr_t)(a1 + 9244));
   *(uint32_t *)(a1 + 9580) = 1084227584;
   *(uint32_t *)(a1 + 9584) = 2;
   *(uint32_t *)(a1 + 9360) = (uint32_t)(uintptr_t)(&off_2058BD0);
@@ -25873,7 +25873,7 @@ void (**sub_896420(int a1))(vox::EmitterHandle::Self * self)
 // ============================================================================
 void g4_Vehicle_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   *(uint32_t *)(a1 + 480) = 0;
   *(uint32_t *)(a1 + 484) = 0;
   *(uint32_t *)(a1 + 488) = 0;
@@ -25884,7 +25884,7 @@ void g4_Vehicle_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 468) = 0;
   *(uint32_t *)(a1 + 472) = 0;
   *(uint32_t *)(a1 + 476) = 0;
-  sub_8EFBD0(a1 + 508);
+  sub_8EFBD0((int)(uintptr_t)(a1 + 508));
   *(uint32_t *)(a1 + 668) = 0;
   *(uint32_t *)(a1 + 640) = -1;
   *(uint32_t *)(a1 + 652) = 1125515264;
@@ -26327,7 +26327,7 @@ uint32_t * sub_897330(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void g4_Moto_InitOwnFields(uint32_t *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
@@ -26490,12 +26490,12 @@ void g4_Moto_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 6692) = 0;
   *(uint8_t *)(a1 + 1310) = 1;
   v11 = 64;
-  if ( ((a1 + 5688) & 1) != 0 )
+  if ( (((uintptr_t)(a1 + 5688)) & 1) != 0 )
   {
     v10 = (uint16_t *)(a1 + 5689);
     *(uint8_t *)(a1 + 5688) = 0;
     LOBYTE(v11) = 63;
-    if ( ((a1 + 5689) & 2) == 0 )
+    if ( (((uintptr_t)(a1 + 5689)) & 2) == 0 )
       goto LABEL_11;
   }
   else if ( ((uint8_t)(uintptr_t)(v10) & 2) == 0 )
@@ -26514,15 +26514,15 @@ LABEL_11:
     *(uint8_t *)v12 = 0;
   v13 = (uint16_t *)(a1 + 6548);
   v14 = 64;
-  if ( ((a1 + 6548) & 1) != 0 )
+  if ( (((uintptr_t)(a1 + 6548)) & 1) != 0 )
   {
     v13 = (uint16_t *)(a1 + 6549);
     *(uint8_t *)(a1 + 6548) = 0;
     LOBYTE(v14) = 63;
-    if ( ((a1 + 6549) & 2) == 0 )
+    if ( (((uintptr_t)(a1 + 6549)) & 2) == 0 )
       goto LABEL_17;
   }
-  else if ( (((uint8_t)a1 - 108) & 2) == 0 )
+  else if ( ((((uint8_t)(uintptr_t)a1) - 108) & 2) == 0 )
   {
     goto LABEL_17;
   }
