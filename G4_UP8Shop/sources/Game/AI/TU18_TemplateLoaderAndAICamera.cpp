@@ -46233,8 +46233,9 @@ void sub_A735D0(char *a1)
 // Function: sub_A736A0  (binary VA: 0xa736a0)
 // Original: sub_A736A0
 // ----------------------------------------------------------------------------
-int sub_A736A0(uint32_t *a1, int a2)
+int sub_A736A0(uint32_t *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_a736a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
@@ -47851,8 +47852,9 @@ int sub_A7A840(int a1)
 // Function: sub_A7A910  (binary VA: 0xa7a910)
 // Original: sub_A7A910
 // ----------------------------------------------------------------------------
-int sub_A7A910(const void *a1_raw, char *a2, int a3)
+int sub_A7A910(const void *a1_raw, char *a2, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   char *v3;
   size_t v4;

@@ -22,7 +22,7 @@ static void RegisterIntXmlProperty(XmlMap *xmlMap, const char *propName, uint32_
     sub_A7A910(
         xmlMap,
         const_cast<char *>(propName),
-        static_cast<int>(reinterpret_cast<uintptr_t>(prop))); // G4_PTR32
+        prop);
 }
 
 static void DestroyStringVector(G4VectorRaw &vec)

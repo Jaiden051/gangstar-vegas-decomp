@@ -438,7 +438,7 @@ G4ListRaw TouchScreenBase::getTouchIDList() const
     G4ListRaw out;
     sub_5C8360(
         reinterpret_cast<std::list<long, GameAllocator<long>> *>(&out),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        this);
     return out;
 }
 

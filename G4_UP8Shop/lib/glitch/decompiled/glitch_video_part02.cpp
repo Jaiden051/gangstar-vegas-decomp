@@ -14870,7 +14870,7 @@ static int g4_IImageLoader_loadData(void *reader_p, const uint32_t *desc, void *
   };
   auto unmapTex = [&]() {
     if ( isDeferredNoCtx() )
-      sub_E025B0((int)(uintptr_t)tex);
+      sub_E025B0(tex);
     else
       glitch::video::ITexture::unmap((glitch::video::ITexture::Self *)tex);
   };

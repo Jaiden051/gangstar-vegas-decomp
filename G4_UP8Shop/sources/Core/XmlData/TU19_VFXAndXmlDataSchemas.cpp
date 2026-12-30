@@ -1625,7 +1625,7 @@ int sub_A96D50(const char **a1, const char **a2)
     }
     v5 = glf::Fs::CopyFile(glf::Fs::sFs, *a1, 4099, *v8, 4099);
   }
-  sub_6D4BF0((int)(uintptr_t)(v10));
+  sub_6D4BF0(v10);
   return v5;
 }
 
@@ -8458,7 +8458,7 @@ int sub_AACC50(int a1, const char **a2, const char **a3)
       sub_6EC7E0((int16_t)(uintptr_t)(v7), *a3);
     v5 = glf::Fs::CopyFile(glf::Fs::sFs, *a2, 4099, *a3, 4099);
   }
-  sub_6D4BF0((int)(uintptr_t)(v7));
+  sub_6D4BF0(v7);
   return v5;
 }
 
@@ -8712,7 +8712,7 @@ LABEL_6:
     }
     g4_std::string::Destroy(&v4[1]);
   }
-  sub_6D4BF0((int)(uintptr_t)(v7));
+  sub_6D4BF0(v7);
   return v2;
 }
 
@@ -8789,7 +8789,7 @@ int sub_AAD690(int a1, unsigned int a2, unsigned int a3)
       sub_6EC7E0((int16_t)(uintptr_t)(v15), HIDWORD(v6));
   }
   g4_std::string::Destroy((char *)&v6 + 4);
-  sub_6D4BF0((int)(uintptr_t)(v15));
+  sub_6D4BF0(v15);
   return v4;
 }
 
@@ -8844,7 +8844,7 @@ int sub_AAD8E0(int a1, unsigned int a2)
   if ( (int)(a2 + 1) > 2 )
   {
 LABEL_8:
-    sub_6D4BF0((int)(uintptr_t)(v14));
+    sub_6D4BF0(v14);
     sub_6E55D0(v13);
 LABEL_9:
     v3 = sub_6EC7E0((int16_t)(uintptr_t)(v13), v7);
@@ -8865,7 +8865,7 @@ LABEL_9:
       goto LABEL_8;
   }
   g4_std::string::Destroy(&v10);
-  sub_6D4BF0((int)(uintptr_t)(v14));
+  sub_6D4BF0(v14);
   sub_6E55D0(v13);
   if ( v2 == -1 )
     goto LABEL_9;
@@ -8881,7 +8881,7 @@ LABEL_9:
     }
   }
 LABEL_7:
-  sub_6D4BF0((int)(uintptr_t)(v13));
+  sub_6D4BF0(v13);
   g4_std::string::Destroy(&v7);
   return v3;
 }
@@ -27410,7 +27410,7 @@ uint32_t * sub_AD5A50(uint32_t *a1)
     g4_std::string::Destroy(&v12);
   }
   while ( v1 != 3 );
-  sub_6D4BF0((int)(uintptr_t)(v11));
+  sub_6D4BF0(v11);
   return v7;
 }
 

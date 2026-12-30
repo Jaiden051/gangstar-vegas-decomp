@@ -45204,8 +45204,9 @@ int sub_9E1580(int a1, int a2)
 // Function: sub_9E17E0  (binary VA: 0x9e17e0)
 // Original: sub_9E17E0
 // ----------------------------------------------------------------------------
-int sub_9E17E0(int a1, char a2, ...)
+int sub_9E17E0(const void *a1_ptr, char a2, ...)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int *v3;
   bool v4;

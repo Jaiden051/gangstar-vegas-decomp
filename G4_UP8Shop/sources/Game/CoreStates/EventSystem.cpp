@@ -165,7 +165,7 @@ void EventManager::raise(const IEvent *ev)
 {
     sub_A736A0(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(ev))); // G4_PTR32
+        ev);
 }
 
 // Binary VA: 0xa76d90

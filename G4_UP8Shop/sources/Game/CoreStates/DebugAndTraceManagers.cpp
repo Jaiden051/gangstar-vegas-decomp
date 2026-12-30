@@ -23,7 +23,7 @@ static void RegisterBoolXmlProperty(XmlMap *xmlMap, const char *propName, uint32
     sub_A7A910(
         xmlMap,
         const_cast<char *>(propName),
-        static_cast<int>(reinterpret_cast<uintptr_t>(prop))); // G4_PTR32
+        prop);
 }
 
 } // namespace

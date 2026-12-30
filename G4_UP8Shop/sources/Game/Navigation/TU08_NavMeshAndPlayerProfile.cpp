@@ -1248,8 +1248,9 @@ int sub_6D4BE0(int a1)
 // Symbol:    sub_6D4BF0
 // Demangled: SaveGame::~SaveGame() [D1]
 // ============================================================================
-int (**sub_6D4BF0(int a1))(int)
+int (**sub_6D4BF0(const void *a1_ptr))(int)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   reinterpret_cast<SaveGame *>(static_cast<uintptr_t>(a1))->SaveGame::~SaveGame();
   return nullptr;
 }
@@ -9030,7 +9031,7 @@ void sub_6E5690(int a1)
     {
       sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_6D4BF0), &dword_20D2D00, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(const void *))(int))sub_6D4BF0), &dword_20D2D00, &unk_20D1280);
     }
     v1 = nullptr;
     if ( byte_20D2D0C == 0 )

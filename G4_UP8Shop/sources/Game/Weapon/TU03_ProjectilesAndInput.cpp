@@ -1808,8 +1808,11 @@ int sub_5A9910(int a1, int a2, int a3)
 // Function: sub_5A9A00  (binary VA: 0x5a9a00)
 // Original: sub_5A9A00
 // ----------------------------------------------------------------------------
-int sub_5A9A00(int a1, char *a2, int a3, int a4)
+int sub_5A9A00(const void *a1_ptr, char *a2, const void *a3_ptr, const void *a4_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
+  int a4 = (int)(uintptr_t)a4_ptr;
   uint32_t *v6;
   char *v7;
   union { uint32_t *v10; uint32_t *v9; };
@@ -15396,10 +15399,10 @@ int sub_5C1B80(const void *a1_ptr)
   uint32_t v28[4];
 
   HIDWORD(v25) = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(a1, "name", a1 + 60, (int)(uintptr_t)(&v25) + 4);
+  sub_5A9A00((const void *)(uintptr_t)(a1), "name", (const void *)(uintptr_t)(a1 + 60), (const void *)((uintptr_t)(&v25) + 4));
   g4_std::string::Destroy((char *)&v25 + 4);
   v26 = &dword_213B814;
-  sub_5A9A00(a1, "label", a1 + 64, (int)(uintptr_t)(&v26));
+  sub_5A9A00((const void *)(uintptr_t)(a1), "label", (const void *)(uintptr_t)(a1 + 64), (const void *)(uintptr_t)(&v26));
   g4_std::string::Destroy(&v26);
   v1 = (uint32_t *)opNew(0x18u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
@@ -15472,10 +15475,10 @@ int sub_5C1B80(const void *a1_ptr)
   sub_5F1C10(a1, "idleAmbientVFX", a1 + 96, -1);
   sub_5F1C10(a1, "movingAmbientVFX", a1 + 100, -1);
   v27 = &dword_213B814;
-  sub_5A9A00(a1, "cubemapVFX", a1 + 104, (int)(uintptr_t)(&v27));
+  sub_5A9A00((const void *)(uintptr_t)(a1), "cubemapVFX", (const void *)(uintptr_t)(a1 + 104), (const void *)(uintptr_t)(&v27));
   g4_std::string::Destroy(&v27);
   v28[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(a1, "ambienceSwitchSuffix", a1 + 108, (int)(uintptr_t)(v28));
+  sub_5A9A00((const void *)(uintptr_t)(a1), "ambienceSwitchSuffix", (const void *)(uintptr_t)(a1 + 108), (const void *)(uintptr_t)(v28));
   g4_std::string::Destroy(v28);
   v14 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
@@ -15538,7 +15541,7 @@ int sub_5C2100(uint32_t *a1)
   sub_5C1B80(a1) + *(uint32_t *)(*a1 - 12);
   v2 = (int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12);
   v4 = &dword_213B814;
-  sub_5A9A00(v2, "reverbPreset", (int)(uintptr_t)(a1 + 1), (int)(uintptr_t)(&v4));
+  sub_5A9A00((const void *)(uintptr_t)(v2), "reverbPreset", (const void *)(uintptr_t)(a1 + 1), (const void *)(uintptr_t)(&v4));
   g4_std::string::Destroy(&v4);
   return sub_5F1C10((char *)a1 + *(uint32_t *)(*a1 - 12), "reverbPresetAux", a1 + 2, 0);
 }
@@ -15593,7 +15596,7 @@ int sub_5C21B0(uint32_t *a1)
   sub_A7A910(v1, "waypoints", v11);
   v4 = (int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12);
   v15[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(v4, "splineName", (int)(uintptr_t)(a1 + 1), (int)(uintptr_t)(v15));
+  sub_5A9A00((const void *)(uintptr_t)(v4), "splineName", (const void *)(uintptr_t)(a1 + 1), (const void *)(uintptr_t)(v15));
   g4_std::string::Destroy(v15);
   v5 = (char *)a1 + *(uint32_t *)(*a1 - 12);
   v6 = (uint32_t *)opNew(0x10u);
@@ -15611,11 +15614,11 @@ int sub_5C21B0(uint32_t *a1)
   sub_A7A910(v5, "range", v12);
   v7 = (int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12);
   v16 = &dword_213B814;
-  sub_5A9A00(v7, "vxaLabel", (int)(uintptr_t)(a1 + 12), (int)(uintptr_t)(&v16));
+  sub_5A9A00((const void *)(uintptr_t)(v7), "vxaLabel", (const void *)(uintptr_t)(a1 + 12), (const void *)(uintptr_t)(&v16));
   g4_std::string::Destroy(&v16);
   v8 = (int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12);
   v17[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(v8, "reverbPreset", (int)(uintptr_t)(a1 + 13), (int)(uintptr_t)(v17));
+  sub_5A9A00((const void *)(uintptr_t)(v8), "reverbPreset", (const void *)(uintptr_t)(a1 + 13), (const void *)(uintptr_t)(v17));
   g4_std::string::Destroy(v17);
   return sub_5F1C10((char *)a1 + *(uint32_t *)(*a1 - 12), "reverbPresetAux", a1 + 14, 0);
 }
@@ -15949,31 +15952,31 @@ int sub_5C23F0(const void *a1_ptr)
   sub_A7A910(v47, "trailVFXDefaultLength", v65);
   v49 = *(uint32_t *)(a1 + 808);
   HIDWORD(v73) = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(v49, "shootSound", a1 + 812, (int)(uintptr_t)(&v73) + 4);
+  sub_5A9A00((const void *)(uintptr_t)(v49), "shootSound", (const void *)(uintptr_t)(a1 + 812), (const void *)((uintptr_t)(&v73) + 4));
   g4_std::string::Destroy((char *)&v73 + 4);
   v50 = *(uint32_t *)(a1 + 808);
   v74 = &dword_213B814;
-  sub_5A9A00(v50, "tailSound", a1 + 816, (int)(uintptr_t)(&v74));
+  sub_5A9A00((const void *)(uintptr_t)(v50), "tailSound", (const void *)(uintptr_t)(a1 + 816), (const void *)(uintptr_t)(&v74));
   g4_std::string::Destroy(&v74);
   v51 = *(uint32_t *)(a1 + 808);
   v75 = &dword_213B814;
-  sub_5A9A00(v51, "reloadSound", a1 + 820, (int)(uintptr_t)(&v75));
+  sub_5A9A00((const void *)(uintptr_t)(v51), "reloadSound", (const void *)(uintptr_t)(a1 + 820), (const void *)(uintptr_t)(&v75));
   g4_std::string::Destroy(&v75);
   v52 = *(uint32_t *)(a1 + 808);
   v76 = &dword_213B814;
-  sub_5A9A00(v52, "npcReloadSound", a1 + 824, (int)(uintptr_t)(&v76));
+  sub_5A9A00((const void *)(uintptr_t)(v52), "npcReloadSound", (const void *)(uintptr_t)(a1 + 824), (const void *)(uintptr_t)(&v76));
   g4_std::string::Destroy(&v76);
   v53 = *(uint32_t *)(a1 + 808);
   v77 = &dword_213B814;
-  sub_5A9A00(v53, "drySound", a1 + 832, (int)(uintptr_t)(&v77));
+  sub_5A9A00((const void *)(uintptr_t)(v53), "drySound", (const void *)(uintptr_t)(a1 + 832), (const void *)(uintptr_t)(&v77));
   g4_std::string::Destroy(&v77);
   v54 = *(uint32_t *)(a1 + 808);
   v78 = &dword_213B814;
-  sub_5A9A00(v54, "npcShootSound", a1 + 828, (int)(uintptr_t)(&v78));
+  sub_5A9A00((const void *)(uintptr_t)(v54), "npcShootSound", (const void *)(uintptr_t)(a1 + 828), (const void *)(uintptr_t)(&v78));
   g4_std::string::Destroy(&v78);
   v55 = *(uint32_t *)(a1 + 808);
   v79 = &dword_213B814;
-  sub_5A9A00(v55, "npcTailSound", a1 + 836, (int)(uintptr_t)(&v79));
+  sub_5A9A00((const void *)(uintptr_t)(v55), "npcTailSound", (const void *)(uintptr_t)(a1 + 836), (const void *)(uintptr_t)(&v79));
   g4_std::string::Destroy(&v79);
   v56 = *(uint32_t *)(a1 + 808);
   v57 = (uint32_t *)opNew(0x10u);
@@ -15990,7 +15993,7 @@ int sub_5C23F0(const void *a1_ptr)
   *((uint8_t *)v66 + 12) = 0;
   sub_A7A910(v56, "continuousShoot", v66);
   v80[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00(*(uint32_t *)(a1 + 848), "projectilePrimitive", a1 + 852, (int)(uintptr_t)(v80));
+  sub_5A9A00((const void *)(uintptr_t)(*(uint32_t *)(a1 + 848)), "projectilePrimitive", (const void *)(uintptr_t)(a1 + 852), (const void *)(uintptr_t)(v80));
   g4_std::string::Destroy(v80);
   sub_5F1C10(*(uint32_t *)(a1 + 848), "projectilePoolSize", a1 + 856, 100);
   v58 = *(uint32_t *)(a1 + 848);
@@ -18512,8 +18515,9 @@ int sub_5C6B50(int a1, glf::Gamepad::Self *a2, std::map<int,bool> *a3, std::map<
 // Function: sub_5C8360  (binary VA: 0x5c8360)
 // Original: sub_5C8360
 // ----------------------------------------------------------------------------
-std::list<long, GameAllocator<long>> * sub_5C8360(std::list<long, GameAllocator<long>> *a1, int a2)
+std::list<long, GameAllocator<long>> * sub_5C8360(std::list<long, GameAllocator<long>> *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *v2;
   int v4;
   int v5;

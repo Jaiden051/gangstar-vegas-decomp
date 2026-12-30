@@ -426,7 +426,7 @@ ITextureOutputDataPolicy::~ITextureOutputDataPolicy()
         }
         else
         {
-            sub_E025B0(static_cast<int>(reinterpret_cast<uintptr_t>(tex))); // G4_PTR32
+            sub_E025B0(tex);
         }
     }
 }

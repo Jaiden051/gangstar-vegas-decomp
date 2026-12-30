@@ -4939,8 +4939,9 @@ LABEL_3:
 // Function: sub_E025B0  (binary VA: 0xe025b0)
 // Original: sub_E025B0
 // ----------------------------------------------------------------------------
-void sub_E025B0(int a1)
+void sub_E025B0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int *EphemeralAllocation;
   glf::TaskManager::Self *v3;
   bool v4;
@@ -24269,7 +24270,7 @@ void sub_E33590(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24313,7 +24314,7 @@ int sub_E33630(int a1, int a2, uint8_t a3)
         return G4_VCALL<int>(v3, 52, 1, a2, v4);
       goto LABEL_6;
     }
-    sub_E025B0((int)(uintptr_t)(v3));
+    sub_E025B0(v3);
     v3 = *(glitch::video::ITexture::Self **)(a1 + 12);
     v4 = a3;
     v5 = *((uint32_t *)v3 + 4);
@@ -24381,7 +24382,7 @@ int sub_E33770(int a1, int a2, uint8_t a3)
         return G4_VCALL<int>(v3, 52, 1, a2, v4);
       goto LABEL_6;
     }
-    sub_E025B0((int)(uintptr_t)(v3));
+    sub_E025B0(v3);
     v3 = *(glitch::video::ITexture::Self **)(a1 + 12);
     v4 = a3;
     v5 = *((uint32_t *)v3 + 4);
@@ -24439,7 +24440,7 @@ void sub_E338B0(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24488,7 +24489,7 @@ void sub_E33A10(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24527,7 +24528,7 @@ void sub_E33AC0(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24566,7 +24567,7 @@ void sub_E33B70(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24605,7 +24606,7 @@ void sub_E33C20(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24644,7 +24645,7 @@ void sub_E33CD0(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);
@@ -24687,7 +24688,7 @@ void sub_E33D80(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
     }
     else
     {
-      sub_E025B0((int)(uintptr_t)(v1));
+      sub_E025B0(v1);
     }
   }
   glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(a1);

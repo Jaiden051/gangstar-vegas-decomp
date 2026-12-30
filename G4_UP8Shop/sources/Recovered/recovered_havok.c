@@ -3575,7 +3575,7 @@ extern char g4sym_6b7930[] __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const
 extern char g4sym_6c4e00[] __asm__("_Z10sub_6C4E00i");
 extern char g4sym_6cc6e0[] __asm__("_Z10sub_6CC6E0ii");
 extern char g4sym_6d4b90[] __asm__("_Z10sub_6D4B90Pj");
-extern char g4sym_6d4bf0[] __asm__("_Z10sub_6D4BF0i");
+extern char g4sym_6d4bf0[] __asm__("_Z10sub_6D4BF0PKv");
 extern char g4sym_6d5bb0[] __asm__("_Z10sub_6D5BB0iPcPi");
 extern char g4sym_6d5db0[] __asm__("_Z10sub_6D5DB0iPjPi");
 extern char g4sym_6dfaa0[] __asm__("_Z10sub_6DFAA0i");
@@ -4210,7 +4210,7 @@ extern char g4sym_a728f0[] __asm__("_Z10sub_A728F0PKv");
 extern char g4sym_a72a90[] __asm__("_Z10sub_A72A90v");
 extern char g4sym_a731a0[] __asm__("_Z10sub_A731A0i");
 extern char g4sym_a732e0[] __asm__("_Z10sub_A732E0i");
-extern char g4sym_a736a0[] __asm__("_Z10sub_A736A0Pji");
+extern char g4sym_a736a0[] __asm__("_Z10sub_A736A0PjPKv");
 extern char g4sym_a74000[] __asm__("_Z10sub_A74000i");
 extern char g4sym_a80210[] __asm__("_Z10sub_A80210PPcPhS1_iS_S_");
 extern char g4sym_a80dd0[] __asm__("_Z10sub_A80DD0PPcPhS1_iS_S_");

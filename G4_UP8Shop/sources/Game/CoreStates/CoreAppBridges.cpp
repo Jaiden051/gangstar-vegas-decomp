@@ -33,10 +33,10 @@ void registerXmlStringProp(WorldPart *self, const char *name, G4CowStringSlot &f
 {
     uint32_t *emptyStr = &dword_213B814;
     sub_5A9A00(
-        static_cast<int>(reinterpret_cast<uintptr_t>(self)), // G4_PTR32
+        self,
         const_cast<char *>(name),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&field)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&emptyStr))); // G4_PTR32
+        &field,
+        &emptyStr);
     g4_std::string::Destroy(&emptyStr);
 }
 

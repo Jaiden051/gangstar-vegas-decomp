@@ -122,7 +122,7 @@ void GSMain::LoadingMenu::update(GSMain * /*owner*/)
         sub_6E55D0(msg);
         sub_6E74A0();
         m_initialized = true;
-        sub_6D4BF0(static_cast<int>(reinterpret_cast<uintptr_t>(msg))); // G4_PTR32
+        sub_6D4BF0(msg);
     }
 }
 

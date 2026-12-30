@@ -557,7 +557,7 @@ void Character::snapToTarget()
 // [105] Binary VA: 0x9e17e0
 void Character::die(bool ragdoll, bool force)
 {
-    sub_9E17E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), ragdoll ? 1 : 0, force ? 1 : 0); // G4_PTR32
+    sub_9E17E0(this, ragdoll ? 1 : 0, force ? 1 : 0);
 }
 
 // [106] Binary VA: 0x965970
