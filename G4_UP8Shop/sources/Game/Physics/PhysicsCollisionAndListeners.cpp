@@ -946,3 +946,37 @@ PhysicsHavokVehicleBody::~PhysicsHavokVehicleBody()
     }
     g4_std::string::Destroy(&m_nameBC);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12d: Game Physics Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204A1F0, _ZTV16PhysicsBodyCInfo, 8); // [ZTV_PRIMARY] 0x204a1f0
+G4_BIND_VTABLE(off_204A200, _ZTV10PhysicsBox, 8); // [ZTV_PRIMARY] 0x204a200
+G4_BIND_VTABLE(off_204D000, _ZTV19PhysicsMaterialInfo, 8); // [ZTV_PRIMARY] 0x204d000
+G4_BIND_VTABLE(off_204D5A8, _ZTV14PhysicsRagdoll, 8); // [ZTV_PRIMARY] 0x204d5a8
+G4_BIND_VTABLE(off_204DDF8, _ZTV23PhysicsWaterEnvironment, 8); // [ZTV_PRIMARY] 0x204ddf8
+G4_BIND_VTABLE(off_204DEC8, _ZTV15PhysicsStreamer, 8); // [ZTV_PRIMARY] 0x204dec8
+G4_BIND_VTABLE(off_204E010, _ZTV17PhysicsFilterInfo, 8); // [ZTV_PRIMARY] 0x204e010
+G4_BIND_VTABLE(off_204E020, _ZTV26PhysicsHelicopterBodyCInfo, 8); // [ZTV_PRIMARY] 0x204e020
+G4_BIND_VTABLE(off_204E030, _ZTV23PhysicsVehicleBodyCInfo, 8); // [ZTV_PRIMARY] 0x204e030
+G4_BIND_VTABLE(off_204E040, _ZTV23PhysicsJetpackBodyCInfo, 8); // [ZTV_PRIMARY] 0x204e040
+G4_BIND_VTABLE(off_204E050, _ZTV20PhysicsVTOLBodyCInfo, 8); // [ZTV_PRIMARY] 0x204e050
+G4_BIND_VTABLE(off_204EAE8, _ZTV21PhysicsHavokExplosion, 8); // [ZTV_PRIMARY] 0x204eae8
+G4_BIND_VTABLE(off_204EB10, _ZTV21PhysicsHavokExplosion, 48); // [ZTV_MI_1] 0x204eb10
+G4_BIND_VTABLE(off_20511C8, _ZTV19PhysicsHavokRagdoll, 8); // [ZTV_PRIMARY] 0x20511c8
+G4_BIND_VTABLE(off_2051520, _ZTV23PhysicsHavokVehicleBody, 8); // [ZTV_PRIMARY] 0x2051520
+G4_BIND_VTABLE(off_2053708, _ZTV16PhysicsCollision, 8); // [ZTV_PRIMARY] 0x2053708
+G4_BIND_VTABLE(off_20539E8, _ZTV25PhysicsCharacterCollision, 8); // [ZTV_PRIMARY] 0x20539e8
+G4_BIND_VTABLE(off_2053A18, _ZTV16PhysicsExplosion, 8); // [ZTV_PRIMARY] 0x2053a18
+G4_BIND_VTABLE(off_2054DE8, _ZTV17hkpEntityListener, 8); // [ZTV_PRIMARY] 0x2054de8
+G4_BIND_VTABLE(off_2054FC8, _ZTV18hkpContactListener, 8); // [ZTV_PRIMARY] 0x2054fc8
+G4_BIND_VTABLE(off_2055008, _ZTV22PhysicsContactListener, 8); // [ZTV_PRIMARY] 0x2055008
+G4_BIND_VTABLE(off_20550E8, _ZTV37PhysicsHavokOneSidedCollisionListener, 8); // [ZTV_PRIMARY] 0x20550e8
+G4_BIND_VTABLE(off_2055118, _ZTV37PhysicsHavokOneSidedCollisionListener, 56); // [ZTV_MI_1] 0x2055118
+G4_BIND_VTABLE(off_2055308, _ZTV18CachedTriangleInfo, 8); // [ZTV_PRIMARY] 0x2055308
+G4_BIND_VTABLE(off_2055348, _ZTV24PhysicsAirplaneBodyCInfo, 8); // [ZTV_PRIMARY] 0x2055348
+G4_BIND_VTABLE(off_2055358, _ZTV25PhysicsCharacterBodyCInfo, 8); // [ZTV_PRIMARY] 0x2055358
+G4_BIND_VTABLE(off_2061998, _ZTV20PhysicsMotoBodyCInfo, 8); // [ZTV_PRIMARY] 0x2061998
+G4_BIND_VTABLE(off_2061A58, _ZTV19PhysicsCarBodyCInfo, 8); // [ZTV_PRIMARY] 0x2061a58
+G4_BIND_VTABLE(off_20668F8, _ZTV20PhysicsBoatBodyCInfo, 8); // [ZTV_PRIMARY] 0x20668f8
+// Bound 29 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

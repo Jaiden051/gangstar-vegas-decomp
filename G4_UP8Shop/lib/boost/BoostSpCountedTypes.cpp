@@ -1919,3 +1919,30 @@ G4_CHECK_LAYOUT(g4_chk33a_80, 20, 20, 4);
 
 #undef G4_CHECK_LAYOUT
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-13: Boost & GNU Stream Adapters) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2059EC8, _ZTVN5boost6detail15sp_counted_baseE, 8); // [ZTV_PRIMARY] 0x2059ec8
+G4_BIND_VTABLE(off_2059EE8, _ZTVN5boost6detail23sp_counted_impl_p_TU15AE, 8); // [ZTV_PRIMARY] 0x2059ee8
+G4_BIND_VTABLE(off_2061FC8, _ZTVN5boost6detail23sp_counted_impl_p_TU15BE, 8); // [ZTV_PRIMARY] 0x2061fc8
+G4_BIND_VTABLE(off_2061FE8, _ZTVN5boost6detail23sp_counted_impl_p_TU15CE, 8); // [ZTV_PRIMARY] 0x2061fe8
+G4_BIND_VTABLE(off_2062008, _ZTVN5boost6detail23sp_counted_impl_p_TU15DE, 8); // [ZTV_PRIMARY] 0x2062008
+G4_BIND_VTABLE(off_2062028, _ZTVN5boost6detail23sp_counted_impl_p_TU15EE, 8); // [ZTV_PRIMARY] 0x2062028
+G4_BIND_VTABLE(off_20668C8, _ZTVN5boost6detail35sp_counted_impl_pd_make_shared_TU16E, 8); // [ZTV_PRIMARY] 0x20668c8
+G4_BIND_VTABLE(off_206A648, _ZTVN5boost6detail30sp_counted_impl_p_altstringbufE, 8); // [ZTV_PRIMARY] 0x206a648
+G4_BIND_VTABLE(off_206A708, _ZTVN5boost6detail27sp_counted_impl_pd_nop_TU19E, 8); // [ZTV_PRIMARY] 0x206a708
+G4_BIND_VTABLE(off_2092348, _ZTVN5boost6detail17sp_counted_impl_pINS0_11thread_dataINS_3_bi6bind_tIjNS_4_mfi3mf0IjNS_4asio10io_serviceEEENS3_5list1INS3_5valueIPS8_EEEEEEEEEE, 8); // [ZTV_PRIMARY] 0x2092348
+G4_BIND_VTABLE(off_2092388, _ZTVN5boost6detail18sp_counted_impl_pdIPN6chatv29Responses14ClientResponse4SelfENS0_13sp_ms_deleterIS5_EEEE, 8); // [ZTV_PRIMARY] 0x2092388
+G4_BIND_VTABLE(off_20923A8, _ZTVN5boost6detail18sp_counted_impl_pdIPN6chatv24Core12ArionChannel4SelfENS0_13sp_ms_deleterIS5_EEEE, 8); // [ZTV_PRIMARY] 0x20923a8
+G4_BIND_VTABLE(off_2092528, _ZTVN5boost6detail18sp_counted_impl_pdIPN6chatv212Connectivity11HTTPRequest4SelfENS0_13sp_ms_deleterIS5_EEEE, 8); // [ZTV_PRIMARY] 0x2092528
+G4_BIND_VTABLE(off_2092588, _ZTVN5boost6detail18sp_counted_impl_pdIPN6chatv212Connectivity13HTTPParameter4SelfENS0_13sp_ms_deleterIS5_EEEE, 8); // [ZTV_PRIMARY] 0x2092588
+G4_BIND_VTABLE(off_2092748, _ZTVN5boost6detail18sp_counted_impl_pdIPN6chatv212Connectivity17HTTPHeaderOptions4SelfENS0_13sp_ms_deleterIS5_EEEE, 8); // [ZTV_PRIMARY] 0x2092748
+G4_BIND_VTABLE(off_2092828, _ZTVN5boost6detail18sp_counted_impl_pdIPvNS_4asio6detail10socket_ops12noop_deleterEEE, 8); // [ZTV_PRIMARY] 0x2092828
+G4_BIND_VTABLE(off_2092928, _ZTVN5boost6detail17sp_counted_impl_pINSt6__ndk16vectorINS_4asio2ip20basic_resolver_entryINS5_3tcpEEENS2_9allocatorIS8_EEEEEE, 8); // [ZTV_PRIMARY] 0x2092928
+G4_BIND_VTABLE(off_2092A68, _ZTVN5boost6detail18sp_counted_impl_pdIPN6chatv212Connectivity12HTTPResponse4SelfENS0_13sp_ms_deleterIS5_EEEE, 8); // [ZTV_PRIMARY] 0x2092a68
+G4_BIND_VTABLE(off_2093F28, _ZTVN5boost6detail18sp_counted_impl_pdIPN6glotv313TCPConnection4SelfENS0_13sp_ms_deleterIS4_EEEE, 8); // [ZTV_PRIMARY] 0x2093f28
+G4_BIND_VTABLE(off_2095B48, _ZTVN5boost6detail17sp_counted_impl_pINS_6random26lagged_fibonacci_01_engineIdLy48ELy44497ELy21034EEEEE, 8); // [ZTV_PRIMARY] 0x2095b48
+G4_BIND_VTABLE(off_2095F08, _ZTVN5boost6detail18sp_counted_impl_pdIPNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS0_13sp_ms_deleterIS8_EEEE, 8); // [ZTV_PRIMARY] 0x2095f08
+G4_BIND_VTABLE(off_2095F48, _ZTVN5boost6detail18sp_counted_impl_pdIPN4gaia15CrmFatigueGroup4SelfENS0_13sp_ms_deleterIS4_EEEE, 8); // [ZTV_PRIMARY] 0x2095f48
+// Bound 22 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

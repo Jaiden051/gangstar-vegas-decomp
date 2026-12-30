@@ -558,3 +558,42 @@ __attribute__((unused)) void VerifyHavokConstraintLayouts() {
     static_assert(offsetof(hkpConstraintChainInstance, m_chainedEntities) == 0x38 && offsetof(hkpConstraintChainInstance, m_action) == 0x44 && offsetof(hkpConstraintChainInstance, m_chainConnectedness) == 0x48, "hkpConstraintChainInstance offsets");
 }
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12c: Havok Dynamics / Constraints / Vehicles / VDB) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_209C2C8, _ZTV18hkpConstraintMotor, 8); // [ZTV_PRIMARY] 0x209c2c8
+G4_BIND_VTABLE(off_209C2E8, _ZTV30hkpLimitedForceConstraintMotor, 8); // [ZTV_PRIMARY] 0x209c2e8
+G4_BIND_VTABLE(off_209C7A8, _ZTV22hkpFixedConstraintData, 8); // [ZTV_PRIMARY] 0x209c7a8
+G4_BIND_VTABLE(off_209C828, _ZTV26hkpVelocityConstraintMotor, 8); // [ZTV_PRIMARY] 0x209c828
+G4_BIND_VTABLE(off_209CAC8, _ZTV28hkpStiffSpringConstraintData, 8); // [ZTV_PRIMARY] 0x209cac8
+G4_BIND_VTABLE(off_209CCE8, _ZTV22hkpHingeConstraintData, 8); // [ZTV_PRIMARY] 0x209cce8
+G4_BIND_VTABLE(off_209CD68, _ZTV24hkpLinearParametricCurve, 8); // [ZTV_PRIMARY] 0x209cd68
+G4_BIND_VTABLE(off_209D1E8, _ZTV26hkpPositionConstraintMotor, 8); // [ZTV_PRIMARY] 0x209d1e8
+G4_BIND_VTABLE(off_209D228, _ZTV23hkpPulleyConstraintData, 8); // [ZTV_PRIMARY] 0x209d228
+G4_BIND_VTABLE(off_209D428, _ZTV32hkpDeformableFixedConstraintData, 8); // [ZTV_PRIMARY] 0x209d428
+G4_BIND_VTABLE(off_209D528, _ZTV27hkpRotationalConstraintData, 8); // [ZTV_PRIMARY] 0x209d528
+G4_BIND_VTABLE(off_209D688, _ZTV32hkpLinearClearanceConstraintData, 8); // [ZTV_PRIMARY] 0x209d688
+G4_BIND_VTABLE(off_209D708, _ZTV30hkpSpringDamperConstraintMotor, 8); // [ZTV_PRIMARY] 0x209d708
+G4_BIND_VTABLE(off_209D748, _ZTV22hkpWheelConstraintData, 8); // [ZTV_PRIMARY] 0x209d748
+G4_BIND_VTABLE(off_209D7C8, _ZTV29hkpLimitedHingeConstraintData, 8); // [ZTV_PRIMARY] 0x209d7c8
+G4_BIND_VTABLE(off_209D848, _ZTV28hkpPointToPathConstraintData, 8); // [ZTV_PRIMARY] 0x209d848
+G4_BIND_VTABLE(off_209D8C8, _ZTV30hkpWheelFrictionConstraintData, 8); // [ZTV_PRIMARY] 0x209d8c8
+G4_BIND_VTABLE(off_209D948, _ZTV25hkpCogWheelConstraintData, 8); // [ZTV_PRIMARY] 0x209d948
+G4_BIND_VTABLE(off_209D9C8, _ZTV26hkpCallbackConstraintMotor, 8); // [ZTV_PRIMARY] 0x209d9c8
+G4_BIND_VTABLE(off_209DA08, _ZTV30hkpRackAndPinionConstraintData, 8); // [ZTV_PRIMARY] 0x209da08
+G4_BIND_VTABLE(off_209DA88, _ZTV29hkpPointToPlaneConstraintData, 8); // [ZTV_PRIMARY] 0x209da88
+G4_BIND_VTABLE(off_209DB08, _ZTV30hkpBallAndSocketConstraintData, 8); // [ZTV_PRIMARY] 0x209db08
+G4_BIND_VTABLE(off_209DB88, _ZTV24hkpRagdollConstraintData, 8); // [ZTV_PRIMARY] 0x209db88
+G4_BIND_VTABLE(off_209DC08, _ZTV26hkpPrismaticConstraintData, 8); // [ZTV_PRIMARY] 0x209dc08
+G4_BIND_VTABLE(off_209FDA8, _ZTV21hkpConstraintInstance, 8); // [ZTV_PRIMARY] 0x209fda8
+G4_BIND_VTABLE(off_20A0068, _ZTV26hkpBreakableConstraintData, 8); // [ZTV_PRIMARY] 0x20a0068
+G4_BIND_VTABLE(off_20A0388, _ZTV22hkpBallSocketChainData, 8); // [ZTV_PRIMARY] 0x20a0388
+G4_BIND_VTABLE(off_20A0528, _ZTV26hkpMalleableConstraintData, 8); // [ZTV_PRIMARY] 0x20a0528
+G4_BIND_VTABLE(off_20A05C8, _ZTV23hkpStiffSpringChainData, 8); // [ZTV_PRIMARY] 0x20a05c8
+G4_BIND_VTABLE(off_20A0A28, _ZTV24hkpGenericConstraintData, 8); // [ZTV_PRIMARY] 0x20a0a28
+G4_BIND_VTABLE(off_20A0B48, _ZTV26hkpConstraintChainInstance, 8); // [ZTV_PRIMARY] 0x20a0b48
+G4_BIND_VTABLE(off_20A3CA8, _ZTV21hkpPoweredChainMapper, 8); // [ZTV_PRIMARY] 0x20a3ca8
+G4_BIND_VTABLE(off_20B1F88, _ZTV24hkpWrappedConstraintData, 8); // [ZTV_PRIMARY] 0x20b1f88
+G4_BIND_VTABLE(off_20B21C8, _ZTV19hkpPoweredChainData, 8); // [ZTV_PRIMARY] 0x20b21c8
+// Bound 34 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

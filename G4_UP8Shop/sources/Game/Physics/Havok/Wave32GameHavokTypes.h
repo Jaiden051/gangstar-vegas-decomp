@@ -7,6 +7,7 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok/HavokVehicleLegacyDecls.h"
 #include "havok/HavokPhysicsListeners.h"
+#include "Game/CoreStates/Wave24GameManagers.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -279,4 +280,70 @@ public:
     ~PhysicsIgnoreBodyRayHitCollector() override; // [1..2] D1=0x6b1990 D0=0x6b1a50 (global _ZdlPv)
     alignas(16) uint8_t m_rayHitOutput[80]; // +0x10..+0x5f (hkpWorldRayCastOutput)
     const void *m_ignoreCollidable;         // +0x60 (dsize=100, padded to 112)
+};
+
+// 20. PhysicsHavokWorld (3A-12d Blocker #1: sizeof=372, dsize=372, align=4; _ZTV 0x2052240, 244B, 2 subs: ott=0 [54], ott=-172 [3])
+class PhysicsHavokWorld : public PhysicsWorld, public hkpWorldPostCollideListener {
+public:
+    struct Self { uint8_t opaque[512]; };
+    static void operator delete(void *p, size_t nbytes); // HK_MEMORY_ROUTER_BLOCKFREE (0x6ac070 -> blockFree(this, 372))
+    ~PhysicsHavokWorld() override; // [0..1] D1=0x6abd20 (split derived-only), D0=0x6ac070; Thn172 S[0]=0x6abd10 S[1]=0x6ac060
+    bool Init() override; // [2] 0x68e270 [g4r]
+    bool Init(const PhysicsWorldCInfo &info) override; // [3] 0x6840c0
+    void Terminate() override; // [4] 0x682d50 (nop)
+    bool Load(const G4CowStringSlot &path, const PhysicsBodyCInfo &info) override; // [5] 0x6a9490
+    void Unload() override; // [6] 0x6aba20
+    void UnloadArea(const G4CowStringSlot &area) override; // [7] 0x6a92e0 [g4r]
+    void Update(float dt, bool flag) override; // [8] 0x684dc0
+    void UpdateThreaded(float dt, bool flag) override; // [9] 0x685320 [g4r]
+    void WaitUpdate() override; // [10] 0x682d40 (nop)
+    double GetFixedTimestep() const override; // [11] 0x6b1320 (softfp double = 0.016f)
+    bool RayCast(const QueryCollideRay &ray, CollideOutput &out) override; // [12] 0x6a4530 [g4r]
+    bool RayCast(const QueryCollideRay &ray, G4VectorRaw &outList) override; // [13] 0x6afb10 [g4r]
+    bool RayGroupCast(int32_t a1, int32_t count, bool flag, char *a4, int32_t *a5) override; // [14] 0x6aefa0 [g4r] (6-word ABI)
+    bool Query(const QueryInput &input, G4VectorRaw &outList) override; // [15] 0x6ad560 [g4r]
+    int32_t CreateCache(const QueryCollideShape &shape) override; // [16] 0x69d260 [g4r]
+    void ReleaseCache(const char *name) override; // [17] 0x68e600
+    void SetCachePosition(const char *name, const G4Vec3f &pos) override; // [18] 0x689a70 [g4r]
+    void MarkPieceBreakable(const BreakablePieceInfo &info) override; // [19] 0x684090
+    void UnmarkPieceBreakable(int32_t a, int32_t b) override; // [20] 0x68b120
+    void *CreateRagdoll(PhysicsRagdollCInfo &info) override; // [21] 0x687090
+    PhysicsExplosion *CreateExplosion(const PhysicsExplosionCInfo &info) override; // [22] 0x6882d0
+    PhysicsBody *CreateBodyImpl(const PhysicsBodyCInfo &info) override; // [23] 0x6a1020 [g4r]
+    void ProcessCollision() override; // [28] 0x684020
+    virtual int32_t vslot_38(void *a1, int8_t a2, void **a3); // [38] 0x6b0540 [g4r]
+    virtual int32_t vslot_39(int32_t a1, int32_t a2, uint8_t a3, int32_t a4); // [39] 0x68ded0
+    virtual uint32_t vslot_40(const char *a1, uint32_t a2, uint32_t a3, uint8_t a4); // [40] 0x69c140 [g4_sub_69C140]
+    virtual int32_t vslot_41(int32_t a1); // [41] 0x684bd0
+    virtual int32_t vslot_42(void *a1); // [42] 0x685820
+    virtual bool vslot_43(int32_t a1, uint32_t a2); // [43] 0x68c200
+    virtual void *vslot_44(int32_t a1); // [44] 0x6a32f0 [g4r]
+    virtual int32_t vslot_45(int32_t a1, int32_t a2, uint8_t a3, int32_t a4); // [45] 0x68de00
+    virtual int32_t vslot_46(int32_t a1, int32_t a2, int32_t a3); // [46] 0x6ac0d0
+    virtual int32_t vslot_47(); // [47] 0x682d60 (-> 0)
+    virtual void *vslot_48(); // [48] 0x68a2b0 [g4r]
+    virtual void *vslot_49(int32_t a1); // [49] 0x6a4cf0
+    virtual void vslot_50(int32_t a1, float a2, float a3, int32_t a4); // [50] 0x689490
+    virtual int32_t vslot_51(); // [51] 0x68d740
+    virtual void vslot_52(); // [52] 0x6883f0 [g4r]
+    int32_t vslot_wpcl_postCollideCallback(void *a0, const void *a1) override; // [53] 0x693f60 (Thn172 S[2]=0x693f50)
+
+    uint32_t     m_havokData_b0[4];   // +0xb0..+0xbf
+    G4RbTreeRaw  m_areaBodyMap;       // +0xc0..+0xd7
+    G4RbTreeRaw  m_loadInPlaceMap;    // +0xd8..+0xef
+    void        *m_stringListNext;    // +0xf0
+    void        *m_stringListPrev;    // +0xf4
+    uint32_t     m_hashMap_f8[4];     // +0xf8..+0x107
+    uint32_t     m_hashMap_108[4];    // +0x108..+0x117
+    uint32_t     m_hashMap_118[4];    // +0x118..+0x127
+    uint32_t     m_field_128;         // +0x128
+    void        *m_physicsContext;    // +0x12c
+    G4HkArrayRaw m_arr_130;           // +0x130..+0x13b (elemSize=64)
+    G4HkArrayRaw m_extStrings_13c;    // +0x13c..+0x147 (elemSize=4)
+    G4HkArrayRaw m_ownedObjs_148;     // +0x148..+0x153 (elemSize=4)
+    void        *m_visualDebugger;    // +0x154
+    void        *m_ref_158;           // +0x158
+    uint32_t     m_data_15c[2];       // +0x15c..+0x163
+    G4HkArrayRaw m_arr_164;           // +0x164..+0x16f (elemSize=4)
+    void        *m_mutex_170;         // +0x170..+0x173
 };

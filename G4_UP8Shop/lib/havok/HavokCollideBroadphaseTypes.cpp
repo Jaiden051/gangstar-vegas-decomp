@@ -781,3 +781,94 @@ __attribute__((unused)) void VerifyHavokCollideBroadphaseLayouts() {
     static_assert(sizeof(TailProbe<hkpUserShapePhantomTypeIdentifier, 1>) == 24, "hkpUserShapePhantomTypeIdentifier no tail pad");
 }
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12b: Havok Collide / Shapes / Agents / Broadphase) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20992C8, _ZTV22hkpNullCollisionFilter, 8); // [ZTV_PRIMARY] 0x20992c8
+G4_BIND_VTABLE(off_2099300, _ZTV22hkpNullCollisionFilter, 64); // [ZTV_MI_1] 0x2099300
+G4_BIND_VTABLE(off_2099314, _ZTV22hkpNullCollisionFilter, 84); // [ZTV_MI_2] 0x2099314
+G4_BIND_VTABLE(off_2099330, _ZTV22hkpNullCollisionFilter, 112); // [ZTV_MI_3] 0x2099330
+G4_BIND_VTABLE(off_2099344, _ZTV22hkpNullCollisionFilter, 132); // [ZTV_MI_4] 0x2099344
+G4_BIND_VTABLE(off_2099988, _ZTV18hkpCollisionFilter, 8); // [ZTV_PRIMARY] 0x2099988
+G4_BIND_VTABLE(off_20999C0, _ZTV18hkpCollisionFilter, 64); // [ZTV_MI_1] 0x20999c0
+G4_BIND_VTABLE(off_20999D4, _ZTV18hkpCollisionFilter, 84); // [ZTV_MI_2] 0x20999d4
+G4_BIND_VTABLE(off_20999F0, _ZTV18hkpCollisionFilter, 112); // [ZTV_MI_3] 0x20999f0
+G4_BIND_VTABLE(off_2099A04, _ZTV18hkpCollisionFilter, 132); // [ZTV_MI_4] 0x2099a04
+G4_BIND_VTABLE(off_209A1A8, _ZTV14hkpGroupFilter, 8); // [ZTV_PRIMARY] 0x209a1a8
+G4_BIND_VTABLE(off_209A1E4, _ZTV14hkpGroupFilter, 68); // [ZTV_MI_1] 0x209a1e4
+G4_BIND_VTABLE(off_209A1F8, _ZTV14hkpGroupFilter, 88); // [ZTV_MI_2] 0x209a1f8
+G4_BIND_VTABLE(off_209A214, _ZTV14hkpGroupFilter, 116); // [ZTV_MI_3] 0x209a214
+G4_BIND_VTABLE(off_209A228, _ZTV14hkpGroupFilter, 136); // [ZTV_MI_4] 0x209a228
+G4_BIND_VTABLE(off_209A888, _ZTV22hkpCollisionDispatcher, 8); // [ZTV_PRIMARY] 0x209a888
+G4_BIND_VTABLE(off_209B6A8, _ZTV32hkpMapPointsToSubShapeContactMgr, 8); // [ZTV_PRIMARY] 0x209b6a8
+G4_BIND_VTABLE(off_209B8C8, _ZTV26hkpDefaultConvexListFilter, 8); // [ZTV_PRIMARY] 0x209b8c8
+G4_BIND_VTABLE(off_209BB08, _ZTV22hkpCollisionFilterList, 8); // [ZTV_PRIMARY] 0x209bb08
+G4_BIND_VTABLE(off_209BB40, _ZTV22hkpCollisionFilterList, 64); // [ZTV_MI_1] 0x209bb40
+G4_BIND_VTABLE(off_209BB54, _ZTV22hkpCollisionFilterList, 84); // [ZTV_MI_2] 0x209bb54
+G4_BIND_VTABLE(off_209BB70, _ZTV22hkpCollisionFilterList, 112); // [ZTV_MI_3] 0x209bb70
+G4_BIND_VTABLE(off_209BB84, _ZTV22hkpCollisionFilterList, 132); // [ZTV_MI_4] 0x209bb84
+G4_BIND_VTABLE(off_209BE88, _ZTV13hkpBroadPhase, 8); // [ZTV_PRIMARY] 0x209be88
+G4_BIND_VTABLE(off_209E838, _ZTV25hkpPhantomOverlapListener, 8); // [ZTV_PRIMARY] 0x209e838
+G4_BIND_VTABLE(off_209E888, _ZTV19hkpBroadPhaseBorder, 8); // [ZTV_PRIMARY] 0x209e888
+G4_BIND_VTABLE(off_209E8BC, _ZTV19hkpBroadPhaseBorder, 60); // [ZTV_MI_1] 0x209e8bc
+G4_BIND_VTABLE(off_209E8D4, _ZTV19hkpBroadPhaseBorder, 84); // [ZTV_MI_2] 0x209e8d4
+G4_BIND_VTABLE(off_209E8EC, _ZTV19hkpBroadPhaseBorder, 108); // [ZTV_MI_3] 0x209e8ec
+G4_BIND_VTABLE(off_209EAA8, _ZTV10hkpPhantom, 8); // [ZTV_PRIMARY] 0x209eaa8
+G4_BIND_VTABLE(off_209F0C8, _ZTV17hkpNullContactMgr, 8); // [ZTV_PRIMARY] 0x209f0c8
+G4_BIND_VTABLE(off_209F108, _ZTV24hkpNullContactMgrFactory, 8); // [ZTV_PRIMARY] 0x209f108
+G4_BIND_VTABLE(off_209F128, _ZTV21hkpBroadPhaseListener, 8); // [ZTV_PRIMARY] 0x209f128
+G4_BIND_VTABLE(off_209F4C8, _ZTV14hkpAabbPhantom, 8); // [ZTV_PRIMARY] 0x209f4c8
+G4_BIND_VTABLE(off_209F548, _ZTV28hkpConstraintCollisionFilter, 8); // [ZTV_PRIMARY] 0x209f548
+G4_BIND_VTABLE(off_209F590, _ZTV28hkpConstraintCollisionFilter, 80); // [ZTV_MI_1] 0x209f590
+G4_BIND_VTABLE(off_209F5A4, _ZTV28hkpConstraintCollisionFilter, 100); // [ZTV_MI_2] 0x209f5a4
+G4_BIND_VTABLE(off_209F5C0, _ZTV28hkpConstraintCollisionFilter, 128); // [ZTV_MI_3] 0x209f5c0
+G4_BIND_VTABLE(off_209F5D4, _ZTV28hkpConstraintCollisionFilter, 148); // [ZTV_MI_4] 0x209f5d4
+G4_BIND_VTABLE(off_209F5E8, _ZTV28hkpConstraintCollisionFilter, 168); // [ZTV_MI_5] 0x209f5e8
+G4_BIND_VTABLE(off_209FCE8, _ZTV33hkpEntityEntityBroadPhaseListener, 8); // [ZTV_PRIMARY] 0x209fce8
+G4_BIND_VTABLE(off_209FD0C, _ZTV33hkpEntityEntityBroadPhaseListener, 44); // [ZTV_MI_1] 0x209fd0c
+G4_BIND_VTABLE(off_209FD48, _ZTV27hkpBroadPhaseBorderListener, 8); // [ZTV_PRIMARY] 0x209fd48
+G4_BIND_VTABLE(off_209FD6C, _ZTV27hkpBroadPhaseBorderListener, 44); // [ZTV_MI_1] 0x209fd6c
+G4_BIND_VTABLE(off_209FDE8, _ZTV22hkpPairCollisionFilter, 8); // [ZTV_PRIMARY] 0x209fde8
+G4_BIND_VTABLE(off_209FE20, _ZTV22hkpPairCollisionFilter, 64); // [ZTV_MI_1] 0x209fe20
+G4_BIND_VTABLE(off_209FE34, _ZTV22hkpPairCollisionFilter, 84); // [ZTV_MI_2] 0x209fe34
+G4_BIND_VTABLE(off_209FE50, _ZTV22hkpPairCollisionFilter, 112); // [ZTV_MI_3] 0x209fe50
+G4_BIND_VTABLE(off_209FE64, _ZTV22hkpPairCollisionFilter, 132); // [ZTV_MI_4] 0x209fe64
+G4_BIND_VTABLE(off_209FEE8, _ZTV22hkpCachingShapePhantom, 8); // [ZTV_PRIMARY] 0x209fee8
+G4_BIND_VTABLE(off_209FFE8, _ZTV30hkpSimpleContactConstraintData, 8); // [ZTV_PRIMARY] 0x209ffe8
+G4_BIND_VTABLE(off_20A04A8, _ZTV21hkpSimpleShapePhantom, 8); // [ZTV_PRIMARY] 0x20a04a8
+G4_BIND_VTABLE(off_20A0768, _ZTV28hkpPhantomBroadPhaseListener, 8); // [ZTV_PRIMARY] 0x20a0768
+G4_BIND_VTABLE(off_20A078C, _ZTV28hkpPhantomBroadPhaseListener, 44); // [ZTV_MI_1] 0x20a078c
+G4_BIND_VTABLE(off_20A0828, _ZTV29hkpSimpleConstraintContactMgr, 8); // [ZTV_PRIMARY] 0x20a0828
+G4_BIND_VTABLE(off_20A0888, _ZTVN29hkpSimpleConstraintContactMgr7FactoryE, 8); // [ZTV_PRIMARY] 0x20a0888
+G4_BIND_VTABLE(off_20A08C8, _ZTV19hkpReportContactMgr, 8); // [ZTV_PRIMARY] 0x20a08c8
+G4_BIND_VTABLE(off_20A0928, _ZTVN19hkpReportContactMgr7FactoryE, 8); // [ZTV_PRIMARY] 0x20a0928
+G4_BIND_VTABLE(off_20A09C8, _ZTV24hkpCollisionCallbackUtil, 8); // [ZTV_PRIMARY] 0x20a09c8
+G4_BIND_VTABLE(off_20A09F4, _ZTV24hkpCollisionCallbackUtil, 52); // [ZTV_MI_1] 0x20a09f4
+G4_BIND_VTABLE(off_20A0B88, _ZTV15hkpShapePhantom, 8); // [ZTV_PRIMARY] 0x20a0b88
+G4_BIND_VTABLE(off_20A0C88, _ZTV17hkpTreeBroadPhase, 8); // [ZTV_PRIMARY] 0x20a0c88
+G4_BIND_VTABLE(off_20A1028, _ZTV19hkpTreeBroadPhase32, 8); // [ZTV_PRIMARY] 0x20a1028
+G4_BIND_VTABLE(off_20A14A8, _ZTV31hkpDisableEntityCollisionFilter, 8); // [ZTV_PRIMARY] 0x20a14a8
+G4_BIND_VTABLE(off_20A14E8, _ZTV31hkpDisableEntityCollisionFilter, 72); // [ZTV_MI_1] 0x20a14e8
+G4_BIND_VTABLE(off_20A14FC, _ZTV31hkpDisableEntityCollisionFilter, 92); // [ZTV_MI_2] 0x20a14fc
+G4_BIND_VTABLE(off_20A1518, _ZTV31hkpDisableEntityCollisionFilter, 120); // [ZTV_MI_3] 0x20a1518
+G4_BIND_VTABLE(off_20A152C, _ZTV31hkpDisableEntityCollisionFilter, 140); // [ZTV_MI_4] 0x20a152c
+G4_BIND_VTABLE(off_20A1540, _ZTV31hkpDisableEntityCollisionFilter, 160); // [ZTV_MI_5] 0x20a1540
+G4_BIND_VTABLE(off_20A1B48, _ZTV25hkpSerializedAgentNnEntry, 8); // [ZTV_PRIMARY] 0x20a1b48
+G4_BIND_VTABLE(off_20A1B88, _ZTV28hkpPhysicsSystemWithContacts, 8); // [ZTV_PRIMARY] 0x20a1b88
+G4_BIND_VTABLE(off_20A1C28, _ZTV18hkpPhantomListener, 8); // [ZTV_PRIMARY] 0x20a1c28
+G4_BIND_VTABLE(off_20A1F48, _ZTV23hkpGroupCollisionFilter, 8); // [ZTV_PRIMARY] 0x20a1f48
+G4_BIND_VTABLE(off_20A1F80, _ZTV23hkpGroupCollisionFilter, 64); // [ZTV_MI_1] 0x20a1f80
+G4_BIND_VTABLE(off_20A1F94, _ZTV23hkpGroupCollisionFilter, 84); // [ZTV_MI_2] 0x20a1f94
+G4_BIND_VTABLE(off_20A1FB0, _ZTV23hkpGroupCollisionFilter, 112); // [ZTV_MI_3] 0x20a1fb0
+G4_BIND_VTABLE(off_20A1FC4, _ZTV23hkpGroupCollisionFilter, 132); // [ZTV_MI_4] 0x20a1fc4
+G4_BIND_VTABLE(off_20A22E8, _ZTV26hkpConstrainedSystemFilter, 8); // [ZTV_PRIMARY] 0x20a22e8
+G4_BIND_VTABLE(off_20A2328, _ZTV26hkpConstrainedSystemFilter, 72); // [ZTV_MI_1] 0x20a2328
+G4_BIND_VTABLE(off_20A233C, _ZTV26hkpConstrainedSystemFilter, 92); // [ZTV_MI_2] 0x20a233c
+G4_BIND_VTABLE(off_20A2358, _ZTV26hkpConstrainedSystemFilter, 120); // [ZTV_MI_3] 0x20a2358
+G4_BIND_VTABLE(off_20A236C, _ZTV26hkpConstrainedSystemFilter, 140); // [ZTV_MI_4] 0x20a236c
+G4_BIND_VTABLE(off_20A2380, _ZTV26hkpConstrainedSystemFilter, 160); // [ZTV_MI_5] 0x20a2380
+G4_BIND_VTABLE(off_20A3D48, _ZTV33hkpUserShapePhantomTypeIdentifier, 8); // [ZTV_PRIMARY] 0x20a3d48
+G4_BIND_VTABLE(off_20B1F28, _ZTV25hkpNullBroadPhaseListener, 8); // [ZTV_PRIMARY] 0x20b1f28
+G4_BIND_VTABLE(off_20B1F4C, _ZTV25hkpNullBroadPhaseListener, 44); // [ZTV_MI_1] 0x20b1f4c
+// Bound 86 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

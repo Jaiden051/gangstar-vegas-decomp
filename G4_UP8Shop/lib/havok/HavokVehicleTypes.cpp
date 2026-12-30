@@ -126,6 +126,11 @@ void g4_hkpVehicleSuspension_destroyFields(G4HkArrayRaw *wheelParams) {
 // ============================================================================
 // 1..4. hkpVehicleManager & CastBatchingManager Hierarchy
 // ============================================================================
+// Out-of-line Havok vehicle base dtors (3A-12c Blocker #2: emit native _ZTVs)
+hkpVehicleBrake::~hkpVehicleBrake() = default;
+hkpVehicleDriverInputStatus::~hkpVehicleDriverInputStatus() = default;
+hkpVehicleWheelCollide::~hkpVehicleWheelCollide() = default;
+
 hkpVehicleManager::~hkpVehicleManager() {
     g4r_18659d0(reinterpret_cast<uint32_t *>(this));
 }
@@ -524,3 +529,30 @@ static_assert(offsetof(hkpVehicleLinearCastWheelCollide, m_wheelCollisionFilterI
               offsetof(hkpVehicleLinearCastWheelCollide, m_collectStartPointHits) == 52, "hkpVehicleLinearCastWheelCollide offsets");
 #pragma clang diagnostic pop
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12c: Havok Dynamics / Constraints / Vehicles / VDB) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2054F48, _ZTV22hkpVehicleWheelCollide, 8); // [ZTV_PRIMARY] 0x2054f48
+G4_BIND_VTABLE(off_209DD00, _ZTV29hkpVehicleFrictionDescription, 8); // [ZTV_PRIMARY] 0x209dd00
+G4_BIND_VTABLE(off_20A4468, _ZTV25hkpVehicleDefaultSteering, 8); // [ZTV_PRIMARY] 0x20a4468
+G4_BIND_VTABLE(off_20A4748, _ZTV27hkpVehicleDefaultSimulation, 8); // [ZTV_PRIMARY] 0x20a4748
+G4_BIND_VTABLE(off_20A47C8, _ZTV29hkpVehicleDefaultTransmission, 8); // [ZTV_PRIMARY] 0x20a47c8
+G4_BIND_VTABLE(off_20A4A08, _ZTV14hkpVehicleData, 8); // [ZTV_PRIMARY] 0x20a4a08
+G4_BIND_VTABLE(off_20A4A48, _ZTV32hkpVehicleRayCastBatchingManager, 8); // [ZTV_PRIMARY] 0x20a4a48
+G4_BIND_VTABLE(off_20A4AA8, _ZTV17hkpVehicleManager, 8); // [ZTV_PRIMARY] 0x20a4aa8
+G4_BIND_VTABLE(off_20A4B28, _ZTV33hkpVehicleDriverInputAnalogStatus, 8); // [ZTV_PRIMARY] 0x20a4b28
+G4_BIND_VTABLE(off_20A4B48, _ZTV34hkpVehicleDefaultAnalogDriverInput, 8); // [ZTV_PRIMARY] 0x20a4b48
+G4_BIND_VTABLE(off_20A4B88, _ZTV35hkpVehicleLinearCastBatchingManager, 8); // [ZTV_PRIMARY] 0x20a4b88
+G4_BIND_VTABLE(off_20A4D88, _ZTV27hkpVehicleDefaultSuspension, 8); // [ZTV_PRIMARY] 0x20a4d88
+G4_BIND_VTABLE(off_20A4DC8, _ZTV29hkpVehicleDefaultAerodynamics, 8); // [ZTV_PRIMARY] 0x20a4dc8
+G4_BIND_VTABLE(off_20A4E08, _ZTV23hkpVehicleDefaultEngine, 8); // [ZTV_PRIMARY] 0x20a4e08
+G4_BIND_VTABLE(off_20A4EA8, _ZTV31hkpVehicleDefaultVelocityDamper, 8); // [ZTV_PRIMARY] 0x20a4ea8
+G4_BIND_VTABLE(off_20A5428, _ZTV32hkpVehicleLinearCastWheelCollide, 8); // [ZTV_PRIMARY] 0x20a5428
+G4_BIND_VTABLE(off_20A54A8, _ZTV29hkpVehicleCastBatchingManager, 8); // [ZTV_PRIMARY] 0x20a54a8
+G4_BIND_VTABLE(off_20A5528, _ZTV28hkpVehiclePerWheelSimulation, 8); // [ZTV_PRIMARY] 0x20a5528
+G4_BIND_VTABLE(off_20A555C, _ZTV28hkpVehiclePerWheelSimulation, 60); // [ZTV_MI_1] 0x20a555c
+G4_BIND_VTABLE(off_20A55A8, _ZTV26hkpVehicleSteeringAckerman, 8); // [ZTV_PRIMARY] 0x20a55a8
+G4_BIND_VTABLE(off_20A5628, _ZTV29hkpVehicleRayCastWheelCollide, 8); // [ZTV_PRIMARY] 0x20a5628
+G4_BIND_VTABLE(off_20A5688, _ZTV22hkpVehicleDefaultBrake, 8); // [ZTV_PRIMARY] 0x20a5688
+// Bound 22 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

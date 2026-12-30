@@ -130,3 +130,14 @@ template <typename Base, size_t N> struct TailProbe : Base { uint8_t m_probe[N];
 }
 } // namespace
 
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12a: Havok Core / Serialize / Geom / SceneData / DisplayMesh) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20A6350, _ZTV25hkAlignSceneToNodeOptions, 8); // [ZTV_PRIMARY] 0x20a6350
+G4_BIND_VTABLE(off_20A8A38, _ZTV10hkDrawUtil, 8); // [ZTV_PRIMARY] 0x20a8a38
+G4_BIND_VTABLE(off_20A8D28, _ZTV20hkReplayStreamReader, 8); // [ZTV_PRIMARY] 0x20a8d28
+G4_BIND_VTABLE(off_20B11C8, _ZTV18hkVdbCommandWriter, 8); // [ZTV_PRIMARY] 0x20b11c8
+G4_BIND_VTABLE(off_20B1828, _ZTV16hkMemoryMeshBody, 8); // [ZTV_PRIMARY] 0x20b1828
+G4_BIND_VTABLE(off_20B1898, _ZTV21hkIndexedTransformSet, 8); // [ZTV_PRIMARY] 0x20b1898
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

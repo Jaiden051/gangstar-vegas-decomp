@@ -106,6 +106,16 @@ void hkpBroadPhaseCastCollector::operator delete(void *p, size_t nbytes) { hkRou
 void hkpCdBodyPairCollector::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 void hkpCdPointCollector::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 
+// Out-of-line Havok physics base dtors (3A-12b Blocker #2: emit native _ZTVs)
+hkpBroadPhaseCastCollector::~hkpBroadPhaseCastCollector() = default;
+hkpCdBodyPairCollector::~hkpCdBodyPairCollector() = default;
+hkpCdPointCollector::~hkpCdPointCollector() = default;
+hkpRayHitCollector::~hkpRayHitCollector() = default;
+hkpCollidableCollidableFilter::~hkpCollidableCollidableFilter() = default;
+hkpShapeCollectionFilter::~hkpShapeCollectionFilter() = default;
+hkpRayShapeCollectionFilter::~hkpRayShapeCollectionFilter() = default;
+hkpRayCollidableFilter::~hkpRayCollidableFilter() = default;
+
 // --- hkpAabbCastCollector (_ZTV20hkpAabbCastCollector @ 0x209b8f8) ---
 void hkpAabbCastCollector::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 hkpAabbCastCollector::~hkpAabbCastCollector() = default;
@@ -225,3 +235,27 @@ __attribute__((unused)) void VerifyHavokPhysicsBasesLayouts() {
     static_assert(sizeof(TailProbe<hkpAabbCastCollector, 1>) == 12, "hkpAabbCastCollector no tail pad");
 }
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12a: Havok Core / Serialize / Geom / SceneData / DisplayMesh) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2054D80, _ZTV22hkpRayCollidableFilter, 8); // [ZTV_PRIMARY] 0x2054d80
+G4_BIND_VTABLE(off_2054D98, _ZTV27hkpRayShapeCollectionFilter, 8); // [ZTV_PRIMARY] 0x2054d98
+G4_BIND_VTABLE(off_2054DB0, _ZTV24hkpShapeCollectionFilter, 8); // [ZTV_PRIMARY] 0x2054db0
+G4_BIND_VTABLE(off_2054DD0, _ZTV29hkpCollidableCollidableFilter, 8); // [ZTV_PRIMARY] 0x2054dd0
+G4_BIND_VTABLE(off_20551F0, _ZTV18hkpRayHitCollector, 8); // [ZTV_PRIMARY] 0x20551f0
+G4_BIND_VTABLE(off_2055238, _ZTV26hkpBroadPhaseCastCollector, 8); // [ZTV_PRIMARY] 0x2055238
+G4_BIND_VTABLE(off_2055250, _ZTV19hkpCdPointCollector, 8); // [ZTV_PRIMARY] 0x2055250
+G4_BIND_VTABLE(off_2055268, _ZTV22hkpCdBodyPairCollector, 8); // [ZTV_PRIMARY] 0x2055268
+G4_BIND_VTABLE(off_209B900, _ZTV20hkpAabbCastCollector, 8); // [ZTV_PRIMARY] 0x209b900
+G4_BIND_VTABLE(off_209D2A8, _ZTV17hkpConstraintData, 8); // [ZTV_PRIMARY] 0x209d2a8
+G4_BIND_VTABLE(off_209E850, _ZTV24hkpWorldDeletionListener, 8); // [ZTV_PRIMARY] 0x209e850
+G4_BIND_VTABLE(off_209E868, _ZTV30hkpWorldPostSimulationListener, 8); // [ZTV_PRIMARY] 0x209e868
+G4_BIND_VTABLE(off_209EBA8, _ZTV25hkpBreakableMultiMaterial, 8); // [ZTV_PRIMARY] 0x209eba8
+G4_BIND_VTABLE(off_209EC68, _ZTV21hkpConstraintListener, 8); // [ZTV_PRIMARY] 0x209ec68
+G4_BIND_VTABLE(off_209EDB0, _ZTVN20hkpBreakableMaterial17ShapeKeyCollectorE, 8); // [ZTV_PRIMARY] 0x209edb0
+G4_BIND_VTABLE(off_209EDE8, _ZTV20hkpBreakableMaterial, 8); // [ZTV_PRIMARY] 0x209ede8
+G4_BIND_VTABLE(off_209F3C8, _ZTV14hkpWorldObject, 8); // [ZTV_PRIMARY] 0x209f3c8
+G4_BIND_VTABLE(off_209FFA8, _ZTV16hkpPhysicsSystem, 8); // [ZTV_PRIMARY] 0x209ffa8
+G4_BIND_VTABLE(off_20A0988, _ZTV17hkpWorldExtension, 8); // [ZTV_PRIMARY] 0x20a0988
+// Bound 19 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

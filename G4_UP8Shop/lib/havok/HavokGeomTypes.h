@@ -53,7 +53,7 @@ public:
         struct Self { uint8_t opaque[256]; };
         static void * staticClass();
     };
-    ~hkGeometry() override {}
+    ~hkGeometry() override; // [0..1] D1=0x6d3550 (frees m_triangles & m_vertices) D0=0x6d36f0
     G4HkArrayRaw m_vertices;
     G4HkArrayRaw m_triangles;
     // Legacy decompiled static members & shims (zero-mangling-churn)
@@ -73,7 +73,7 @@ public:
 class hkcdShape : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkcdShape() override {}
+    ~hkcdShape() override; // [0..1] D1=0x6b0c40 D0=0x6b28c0
     uint32_t m_shapeFlags;
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void * staticClass();

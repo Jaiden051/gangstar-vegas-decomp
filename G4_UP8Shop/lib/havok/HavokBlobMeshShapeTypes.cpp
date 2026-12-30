@@ -56,3 +56,9 @@ void hkxBlobMeshShape::vslot_09_setName(const char *a0) {
     g4r_186fd70(reinterpret_cast<uint32_t *>(this),
                 reinterpret_cast<uint32_t *>(const_cast<char *>(a0)));
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12b: Havok Collide / Shapes / Agents / Broadphase) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20A5768, _ZTV16hkxBlobMeshShape, 8); // [ZTV_PRIMARY] 0x20a5768
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

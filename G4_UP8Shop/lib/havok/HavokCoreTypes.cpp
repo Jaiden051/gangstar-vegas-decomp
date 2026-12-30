@@ -367,6 +367,12 @@ void hkContainerDebugAllocator::Allocator::operator delete(void *p, size_t nbyte
 void hkContainerHeapAllocator::Allocator::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 void hkContainerTempAllocator::Allocator::operator delete(void *p, size_t nbytes) { hkRouterFree(p, static_cast<int32_t>(nbytes)); }
 
+// --- Out-of-line Havok core base dtors (3A-12a Blocker #2: emit native _ZTVs) ---
+hkBaseObject::~hkBaseObject() = default; // [0..1] 0x6b0bf0 / 0x6b0c10 (NONHEAP_NO_FREE_D0)
+hkSeekableStreamReader::~hkSeekableStreamReader() = default; // [0..1] 0x6b1460 / 0x6b2480
+int32_t hkSeekableStreamReader::vslot_09_isSeekTellSupported() { return g4_kfn_6b1450(g4_ptr32(this)); } // [9] 0x6b1450
+hkFileSystem::~hkFileSystem() = default; // [0..1] 0x6b1430 / 0x6b24f0
+
 // --- hkMemoryAllocator::ExtendedInterface ---
 hkMemoryAllocator::ExtendedInterface::~ExtendedInterface() = default; // trivial D1 (0x1547790)
 
@@ -1107,3 +1113,76 @@ void VerifyHavokCoreLayouts() {
 }
 } // namespace
 
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12a: Havok Core / Serialize / Geom / SceneData / DisplayMesh) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2054CB8, _ZTV12hkBaseObject, 8); // [ZTV_PRIMARY] 0x2054cb8
+G4_BIND_VTABLE(off_20968B0, _ZTV25hkMonitorStreamColorTable, 8); // [ZTV_PRIMARY] 0x20968b0
+G4_BIND_VTABLE(off_2096928, _ZTVN12_GLOBAL__N_18AAReaderE, 8); // [ZTV_PRIMARY] 0x2096928
+G4_BIND_VTABLE(off_2096968, _ZTVN12_GLOBAL__N_111AndroidIterE, 8); // [ZTV_PRIMARY] 0x2096968
+G4_BIND_VTABLE(off_2096A08, _ZTV31hkAndroidAssetManagerFileSystem, 8); // [ZTV_PRIMARY] 0x2096a08
+G4_BIND_VTABLE(off_2096A48, _ZTV11hkErrStream, 8); // [ZTV_PRIMARY] 0x2096a48
+G4_BIND_VTABLE(off_2096AE8, _ZTVN17hkMemoryAllocator17ExtendedInterfaceE, 8); // [ZTV_PRIMARY] 0x2096ae8
+G4_BIND_VTABLE(off_2096B28, _ZTV19hkFreeListAllocator, 8); // [ZTV_PRIMARY] 0x2096b28
+G4_BIND_VTABLE(off_2096B8C, _ZTV19hkFreeListAllocator, 108); // [ZTV_MI_1] 0x2096b8c
+G4_BIND_VTABLE(off_2096C88, _ZTV19hkCrc32StreamWriter, 8); // [ZTV_PRIMARY] 0x2096c88
+G4_BIND_VTABLE(off_2096CE8, _ZTV17hkMallocAllocator, 8); // [ZTV_PRIMARY] 0x2096ce8
+G4_BIND_VTABLE(off_2096D68, _ZTV18hkReferencedObject, 8); // [ZTV_PRIMARY] 0x2096d68
+G4_BIND_VTABLE(off_2096D88, _ZTV22hkReferencedObjectLock, 8); // [ZTV_PRIMARY] 0x2096d88
+G4_BIND_VTABLE(off_2096DC8, _ZTV14hkMemorySystem, 8); // [ZTV_PRIMARY] 0x2096dc8
+G4_BIND_VTABLE(off_2096EB0, _ZTV9hkOstream, 8); // [ZTV_PRIMARY] 0x2096eb0
+G4_BIND_VTABLE(off_2096F08, _ZTV17hkMemoryAllocator, 8); // [ZTV_PRIMARY] 0x2096f08
+G4_BIND_VTABLE(off_2096F68, _ZTV22hkBufferedStreamWriter, 8); // [ZTV_PRIMARY] 0x2096f68
+G4_BIND_VTABLE(off_2096FC8, _ZTV16hkDummySingleton, 8); // [ZTV_PRIMARY] 0x2096fc8
+G4_BIND_VTABLE(off_2097028, _ZTV10hkOArchive, 8); // [ZTV_PRIMARY] 0x2097028
+G4_BIND_VTABLE(off_2097068, _ZTVN24hkContainerTempAllocator9AllocatorE, 8); // [ZTV_PRIMARY] 0x2097068
+G4_BIND_VTABLE(off_20970A8, _ZTVN25hkContainerDebugAllocator9AllocatorE, 8); // [ZTV_PRIMARY] 0x20970a8
+G4_BIND_VTABLE(off_20970E8, _ZTVN24hkContainerHeapAllocator9AllocatorE, 8); // [ZTV_PRIMARY] 0x20970e8
+G4_BIND_VTABLE(off_20971C8, _ZTV14hkDefaultError, 8); // [ZTV_PRIMARY] 0x20971c8
+G4_BIND_VTABLE(off_2097228, _ZTV22hkFreeListMemorySystem, 8); // [ZTV_PRIMARY] 0x2097228
+G4_BIND_VTABLE(off_20972F0, _ZTV13hkStackTracer, 8); // [ZTV_PRIMARY] 0x20972f0
+G4_BIND_VTABLE(off_2097328, _ZTV27hkUuidPseudoRandomGenerator, 8); // [ZTV_PRIMARY] 0x2097328
+G4_BIND_VTABLE(off_2097368, _ZTV15hkLifoAllocator, 8); // [ZTV_PRIMARY] 0x2097368
+G4_BIND_VTABLE(off_20974A8, _ZTV14hkStringObject, 8); // [ZTV_PRIMARY] 0x20974a8
+G4_BIND_VTABLE(off_2097508, _ZTVN21hkLargeBlockAllocator22FixedMemoryBlockServerE, 8); // [ZTV_PRIMARY] 0x2097508
+G4_BIND_VTABLE(off_2097548, _ZTV21hkLargeBlockAllocator, 8); // [ZTV_PRIMARY] 0x2097548
+G4_BIND_VTABLE(off_20975A8, _ZTV21hkLargeBlockAllocator, 104); // [ZTV_MI_1] 0x20975a8
+G4_BIND_VTABLE(off_20975E8, _ZTV14hkThreadMemory, 8); // [ZTV_PRIMARY] 0x20975e8
+G4_BIND_VTABLE(off_2097648, _ZTV21hkLeakDetectAllocator, 8); // [ZTV_PRIMARY] 0x2097648
+G4_BIND_VTABLE(off_20976A8, _ZTV20hkFixedSizeAllocator, 8); // [ZTV_PRIMARY] 0x20976a8
+G4_BIND_VTABLE(off_2097748, _ZTV22hkBufferedStreamReader, 8); // [ZTV_PRIMARY] 0x2097748
+G4_BIND_VTABLE(off_2097850, _ZTV17hkLocalFrameGroup, 8); // [ZTV_PRIMARY] 0x2097850
+G4_BIND_VTABLE(off_2097988, _ZTV17hkRecallAllocator, 8); // [ZTV_PRIMARY] 0x2097988
+G4_BIND_VTABLE(off_20979E8, _ZTV17hkSolverAllocator, 8); // [ZTV_PRIMARY] 0x20979e8
+G4_BIND_VTABLE(off_2097A48, _ZTV25hkMemoryTrackStreamWriter, 8); // [ZTV_PRIMARY] 0x2097a48
+G4_BIND_VTABLE(off_2097A88, _ZTV19hkArrayStreamWriter, 8); // [ZTV_PRIMARY] 0x2097a88
+G4_BIND_VTABLE(off_2097AC8, _ZTV25hkMemoryTrackStreamReader, 8); // [ZTV_PRIMARY] 0x2097ac8
+G4_BIND_VTABLE(off_2097BC8, _ZTV18hkSimpleLocalFrame, 8); // [ZTV_PRIMARY] 0x2097bc8
+G4_BIND_VTABLE(off_20A32E8, _ZTV19hkCrc64StreamWriter, 8); // [ZTV_PRIMARY] 0x20a32e8
+G4_BIND_VTABLE(off_20A63E8, _ZTVN12_GLOBAL__N_116PeekStreamReaderE, 8); // [ZTV_PRIMARY] 0x20a63e8
+G4_BIND_VTABLE(off_20B0E68, _ZTV14hkHardwareInfo, 8); // [ZTV_PRIMARY] 0x20b0e68
+G4_BIND_VTABLE(off_20B1080, _ZTV21hkTrackerScanSnapshot, 8); // [ZTV_PRIMARY] 0x20b1080
+G4_BIND_VTABLE(off_20B10A8, _ZTV10hkIArchive, 8); // [ZTV_PRIMARY] 0x20b10a8
+G4_BIND_VTABLE(off_20B10E8, _ZTV24hkOffsetOnlyStreamWriter, 8); // [ZTV_PRIMARY] 0x20b10e8
+G4_BIND_VTABLE(off_20B1130, _ZTV9hkIstream, 8); // [ZTV_PRIMARY] 0x20b1130
+G4_BIND_VTABLE(off_20B1168, _ZTV20hkMemoryStreamReader, 8); // [ZTV_PRIMARY] 0x20b1168
+G4_BIND_VTABLE(off_20B1228, _ZTV15hkMemoryTracker, 8); // [ZTV_PRIMARY] 0x20b1228
+G4_BIND_VTABLE(off_20B1268, _ZTV22hkDefaultMemoryTracker, 8); // [ZTV_PRIMARY] 0x20b1268
+G4_BIND_VTABLE(off_20B12C8, _ZTV19hkTrackerTypeLayout, 8); // [ZTV_PRIMARY] 0x20b12c8
+G4_BIND_VTABLE(off_20B1310, _ZTV25hkTrackerLayoutCalculator, 8); // [ZTV_PRIMARY] 0x20b1310
+G4_BIND_VTABLE(off_20B1348, _ZTV28hkTrackerPadSpuLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1348
+G4_BIND_VTABLE(off_20B1388, _ZTV24hkDummyMemoryTrackerImpl, 8); // [ZTV_PRIMARY] 0x20b1388
+G4_BIND_VTABLE(off_20B13E8, _ZTV25hkTrackerSetLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b13e8
+G4_BIND_VTABLE(off_20B1428, _ZTV28hkTrackerRefPtrLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1428
+G4_BIND_VTABLE(off_20B1458, _ZTV22hkTrackerTypeTreeCache, 8); // [ZTV_PRIMARY] 0x20b1458
+G4_BIND_VTABLE(off_20B1488, _ZTV26hkTrackerEnumLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1488
+G4_BIND_VTABLE(off_20B14C8, _ZTV31hkTrackerStringPtrLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b14c8
+G4_BIND_VTABLE(off_20B1508, _ZTV27hkTrackerQueueLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1508
+G4_BIND_VTABLE(off_20B1548, _ZTV27hkTrackerArrayLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1548
+G4_BIND_VTABLE(off_20B1588, _ZTV32hkTrackerPointerMapLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1588
+G4_BIND_VTABLE(off_20B15C8, _ZTV27hkTrackerFlagsLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b15c8
+G4_BIND_VTABLE(off_20B1608, _ZTV31hkTrackerStringMapLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1608
+G4_BIND_VTABLE(off_20B1648, _ZTV30hkTrackerJobQueueLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1648
+G4_BIND_VTABLE(off_20B1688, _ZTV41hkTrackerJobQueueDynamicDataLayoutHandler, 8); // [ZTV_PRIMARY] 0x20b1688
+// Bound 68 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

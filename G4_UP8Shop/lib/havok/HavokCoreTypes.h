@@ -47,7 +47,7 @@ class hkBaseObject {
 public:
     struct Self { uint8_t opaque[256]; };
     static void operator delete(void *) noexcept {} // NONHEAP_NO_FREE_D0 (x86 verified)
-    virtual ~hkBaseObject() {}
+    virtual ~hkBaseObject(); // [0..1] D1=0x6b0bf0 D0=0x6b0c10 (NONHEAP_NO_FREE_D0)
     virtual void __first_virtual_table_function__() {}
 };
 
@@ -1039,7 +1039,8 @@ public:
 class hkSeekableStreamReader : public hkStreamReader {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkSeekableStreamReader() override {}
+    ~hkSeekableStreamReader() override; // [0..1] D1=0x6b1460 D0=0x6b2480
+    int32_t vslot_09_isSeekTellSupported() override; // [9] 0x6b1450 (returns this)
     virtual G4HkSret4 seek(int32_t a0, int32_t a1) = 0; // [10]
     virtual int32_t tell() const = 0; // [11]
 };
@@ -1256,7 +1257,7 @@ public:
             static void Destroy_ea1546850(hkFileSystem::Iterator::Impl::Self *self);
         };
     };
-    ~hkFileSystem() override {}
+    ~hkFileSystem() override; // [0..1] D1=0x6b1430 D0=0x6b24f0
     virtual G4HkSret4 openReader(const char *a0, int32_t a1) = 0; // [5]
     virtual G4HkSret4 openWriter(const char *a0, int32_t a1) = 0; // [6]
     virtual int32_t vslot_07() { return 2; } // [7]

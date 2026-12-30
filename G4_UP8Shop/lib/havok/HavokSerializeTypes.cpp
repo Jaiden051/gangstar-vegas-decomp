@@ -1513,3 +1513,63 @@ void VerifyHavokSerializeLayouts() {
 }
 } // namespace
 
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12a: Havok Core / Serialize / Geom / SceneData / DisplayMesh) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20A63C8, _ZTVN12_GLOBAL__N_126ForwardingPackfileListererE, 8); // [ZTV_PRIMARY] 0x20a63c8
+G4_BIND_VTABLE(off_20A64C8, _ZTV18hkTypeInfoRegistry, 8); // [ZTV_PRIMARY] 0x20a64c8
+G4_BIND_VTABLE(off_20A65A8, _ZTVN14LOCALNAMESPACE16hkNativeResourceE, 8); // [ZTV_PRIMARY] 0x20a65a8
+G4_BIND_VTABLE(off_20A66A8, _ZTV26hkDynamicClassNameRegistry, 8); // [ZTV_PRIMARY] 0x20a66a8
+G4_BIND_VTABLE(off_20A66E8, _ZTV26hkDefaultClassNameRegistry, 8); // [ZTV_PRIMARY] 0x20a66e8
+G4_BIND_VTABLE(off_20A6768, _ZTV28hkDefaultBuiltinTypeRegistry, 8); // [ZTV_PRIMARY] 0x20a6768
+G4_BIND_VTABLE(off_20A67A8, _ZTV21hkBinaryTagfileWriter, 8); // [ZTV_PRIMARY] 0x20a67a8
+G4_BIND_VTABLE(off_20A67D8, _ZTV13hkTypeManager, 8); // [ZTV_PRIMARY] 0x20a67d8
+G4_BIND_VTABLE(off_20A6818, _ZTV16hkXmlLexAnalyzer, 8); // [ZTV_PRIMARY] 0x20a6818
+G4_BIND_VTABLE(off_20A6838, _ZTV17hkXmlStreamParser, 8); // [ZTV_PRIMARY] 0x20a6838
+G4_BIND_VTABLE(off_20A6868, _ZTV18hkXmlTagfileReader, 8); // [ZTV_PRIMARY] 0x20a6868
+G4_BIND_VTABLE(off_20A69E8, _ZTV18hkXmlTagfileWriter, 8); // [ZTV_PRIMARY] 0x20a69e8
+G4_BIND_VTABLE(off_20A6A28, _ZTV25hkStaticClassNameRegistry, 8); // [ZTV_PRIMARY] 0x20a6a28
+G4_BIND_VTABLE(off_20A6AA8, _ZTV22hkBinaryPackfileWriter, 8); // [ZTV_PRIMARY] 0x20a6aa8
+G4_BIND_VTABLE(off_20A6B40, _ZTV16hkDataRefCounted, 8); // [ZTV_PRIMARY] 0x20a6b40
+G4_BIND_VTABLE(off_20A6D08, _ZTV17hkDataClassNative, 8); // [ZTV_PRIMARY] 0x20a6d08
+G4_BIND_VTABLE(off_20A6D48, _ZTV18hkDataObjectNative, 8); // [ZTV_PRIMARY] 0x20a6d48
+G4_BIND_VTABLE(off_20A6DE8, _ZTV17hkDataArrayNative, 8); // [ZTV_PRIMARY] 0x20a6de8
+G4_BIND_VTABLE(off_20A6EA8, _ZTV17hkDataWorldNative, 8); // [ZTV_PRIMARY] 0x20a6ea8
+G4_BIND_VTABLE(off_20A6F30, _ZTVN12_GLOBAL__N_124InternedStringRefCountedE, 8); // [ZTV_PRIMARY] 0x20a6f30
+G4_BIND_VTABLE(off_20A7048, _ZTV15hkDataClassDict, 8); // [ZTV_PRIMARY] 0x20a7048
+G4_BIND_VTABLE(off_20A7088, _ZTV16hkDataObjectDict, 8); // [ZTV_PRIMARY] 0x20a7088
+G4_BIND_VTABLE(off_20A7128, _ZTV30VariableIntArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a7128
+G4_BIND_VTABLE(off_20A72A8, _ZTV23ByteArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a72a8
+G4_BIND_VTABLE(off_20A7368, _ZTVN27ArrayOfTuplesImplementation4ViewE, 8); // [ZTV_PRIMARY] 0x20a7368
+G4_BIND_VTABLE(off_20A7428, _ZTV27ArrayOfTuplesImplementation, 8); // [ZTV_PRIMARY] 0x20a7428
+G4_BIND_VTABLE(off_20A75A8, _ZTV23RealArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a75a8
+G4_BIND_VTABLE(off_20A7668, _ZTV13RealArrayView, 8); // [ZTV_PRIMARY] 0x20a7668
+G4_BIND_VTABLE(off_20A7728, _ZTV22VecArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a7728
+G4_BIND_VTABLE(off_20A78A8, _ZTV26PointerArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a78a8
+G4_BIND_VTABLE(off_20A7A28, _ZTV26CstringArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a7a28
+G4_BIND_VTABLE(off_20A7BA8, _ZTV24ArrayArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a7ba8
+G4_BIND_VTABLE(off_20A7C68, _ZTVN25StructArrayImplementation6ObjectE, 8); // [ZTV_PRIMARY] 0x20a7c68
+G4_BIND_VTABLE(off_20A7D08, _ZTV25StructArrayImplementation, 8); // [ZTV_PRIMARY] 0x20a7d08
+G4_BIND_VTABLE(off_20A7DC8, _ZTV15hkDataWorldDict, 8); // [ZTV_PRIMARY] 0x20a7dc8
+G4_BIND_VTABLE(off_20A7E88, _ZTV21hkDefaultClassWrapper, 8); // [ZTV_PRIMARY] 0x20a7e88
+G4_BIND_VTABLE(off_20A7EA8, _ZTV21hkVersionPatchManager, 8); // [ZTV_PRIMARY] 0x20a7ea8
+G4_BIND_VTABLE(off_20A7F08, _ZTV21hkSerializeDeprecated, 8); // [ZTV_PRIMARY] 0x20a7f08
+G4_BIND_VTABLE(off_20A7F48, _ZTV14hkParserBuffer, 8); // [ZTV_PRIMARY] 0x20a7f48
+G4_BIND_VTABLE(off_20A7FB0, _ZTVN22hkPlatformObjectWriter5CacheE, 8); // [ZTV_PRIMARY] 0x20a7fb0
+G4_BIND_VTABLE(off_20A7FE8, _ZTV22hkPlatformObjectWriter, 8); // [ZTV_PRIMARY] 0x20a7fe8
+G4_BIND_VTABLE(off_20A8028, _ZTV16hkObjectResource, 8); // [ZTV_PRIMARY] 0x20a8028
+G4_BIND_VTABLE(off_20A8068, _ZTV21hkBinaryTagfileReader, 8); // [ZTV_PRIMARY] 0x20a8068
+G4_BIND_VTABLE(off_20A80A8, _ZTV16hkPackfileWriter, 8); // [ZTV_PRIMARY] 0x20a80a8
+G4_BIND_VTABLE(off_20A8108, _ZTV14hkPackfileData, 8); // [ZTV_PRIMARY] 0x20a8108
+G4_BIND_VTABLE(off_20A8230, _ZTV13hkResourceMap, 8); // [ZTV_PRIMARY] 0x20a8230
+G4_BIND_VTABLE(off_20A8248, _ZTV22hkMemoryResourceHandle, 8); // [ZTV_PRIMARY] 0x20a8248
+G4_BIND_VTABLE(off_20A8368, _ZTV25hkMemoryResourceContainer, 8); // [ZTV_PRIMARY] 0x20a8368
+G4_BIND_VTABLE(off_20A83B8, _ZTV22hkContainerResourceMap, 8); // [ZTV_PRIMARY] 0x20a83b8
+G4_BIND_VTABLE(off_20A8428, _ZTVN11hkXmlParser12StartElementE, 8); // [ZTV_PRIMARY] 0x20a8428
+G4_BIND_VTABLE(off_20A8448, _ZTVN11hkXmlParser10EndElementE, 8); // [ZTV_PRIMARY] 0x20a8448
+G4_BIND_VTABLE(off_20A8468, _ZTVN11hkXmlParser10CharactersE, 8); // [ZTV_PRIMARY] 0x20a8468
+G4_BIND_VTABLE(off_20A8488, _ZTV11hkXmlParser, 8); // [ZTV_PRIMARY] 0x20a8488
+G4_BIND_VTABLE(off_20A84C8, _ZTV14hkObjectCopier, 8); // [ZTV_PRIMARY] 0x20a84c8
+G4_BIND_VTABLE(off_20B0EC8, _ZTV21hkVtableClassRegistry, 8); // [ZTV_PRIMARY] 0x20b0ec8
+// Bound 55 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

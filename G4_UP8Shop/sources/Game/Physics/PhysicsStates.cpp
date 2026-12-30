@@ -612,3 +612,34 @@ void PhysicsBoatStateFalling::VerifyLayout() {
     static_assert(sizeof(PhysicsBoatStateFalling) == 4, "PhysicsBoatStateFalling size mismatch");
     static_assert(alignof(PhysicsBoatStateFalling) == 4, "PhysicsBoatStateFalling align mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12d: Game Physics Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20553E8, _ZTV28PhysicsCharacterStateJumping, 8); // [ZTV_PRIMARY] 0x20553e8
+G4_BIND_VTABLE(off_2055428, _ZTV29PhysicsCharacterStateOnGround, 8); // [ZTV_PRIMARY] 0x2055428
+G4_BIND_VTABLE(off_2055468, _ZTV28PhysicsCharacterStateInWater, 8); // [ZTV_PRIMARY] 0x2055468
+G4_BIND_VTABLE(off_20554C8, _ZTV30PhysicsCharacterStateParachute, 8); // [ZTV_PRIMARY] 0x20554c8
+G4_BIND_VTABLE(off_2055568, _ZTV30PhysicsCharacterStateSkydiving, 8); // [ZTV_PRIMARY] 0x2055568
+G4_BIND_VTABLE(off_20555C8, _ZTV29PhysicsHelicopterStateFalling, 8); // [ZTV_PRIMARY] 0x20555c8
+G4_BIND_VTABLE(off_2055608, _ZTV28PhysicsHelicopterStateFlying, 8); // [ZTV_PRIMARY] 0x2055608
+G4_BIND_VTABLE(off_2055668, _ZTV30PhysicsHelicopterStateOnGround, 8); // [ZTV_PRIMARY] 0x2055668
+G4_BIND_VTABLE(off_20556E8, _ZTV26PhysicsJetpackStateFalling, 8); // [ZTV_PRIMARY] 0x20556e8
+G4_BIND_VTABLE(off_2055728, _ZTV25PhysicsJetpackStateFlying, 8); // [ZTV_PRIMARY] 0x2055728
+G4_BIND_VTABLE(off_2055788, _ZTV27PhysicsJetpackStateOnGround, 8); // [ZTV_PRIMARY] 0x2055788
+G4_BIND_VTABLE(off_2055848, _ZTV12PhysicsState, 8); // [ZTV_PRIMARY] 0x2055848
+G4_BIND_VTABLE(off_2058B08, _ZTV27PhysicsAirplaneStateFalling, 8); // [ZTV_PRIMARY] 0x2058b08
+G4_BIND_VTABLE(off_2058B48, _ZTV26PhysicsAirplaneStateFlying, 8); // [ZTV_PRIMARY] 0x2058b48
+G4_BIND_VTABLE(off_2058BA8, _ZTV28PhysicsAirplaneStateOnGround, 8); // [ZTV_PRIMARY] 0x2058ba8
+G4_BIND_VTABLE(off_2058C48, _ZTV23PhysicsBikeStateFalling, 8); // [ZTV_PRIMARY] 0x2058c48
+G4_BIND_VTABLE(off_2058C88, _ZTV21PhysicsBikeStateInAir, 8); // [ZTV_PRIMARY] 0x2058c88
+G4_BIND_VTABLE(off_2058CE8, _ZTV24PhysicsBikeStateOnGround, 8); // [ZTV_PRIMARY] 0x2058ce8
+G4_BIND_VTABLE(off_2058D48, _ZTV22PhysicsBikeStateParked, 8); // [ZTV_PRIMARY] 0x2058d48
+G4_BIND_VTABLE(off_2058DC8, _ZTV23PhysicsBoatStateFalling, 8); // [ZTV_PRIMARY] 0x2058dc8
+G4_BIND_VTABLE(off_2058E08, _ZTV21PhysicsBoatStateInAir, 8); // [ZTV_PRIMARY] 0x2058e08
+G4_BIND_VTABLE(off_2058E68, _ZTV24PhysicsBoatStateOnGround, 8); // [ZTV_PRIMARY] 0x2058e68
+G4_BIND_VTABLE(off_2058EA8, _ZTV23PhysicsBoatStateOnWater, 8); // [ZTV_PRIMARY] 0x2058ea8
+G4_BIND_VTABLE(off_2058F48, _ZTV29PhysicsCharacterStateClimbing, 8); // [ZTV_PRIMARY] 0x2058f48
+G4_BIND_VTABLE(off_2058F88, _ZTV27PhysicsCharacterStateFlying, 8); // [ZTV_PRIMARY] 0x2058f88
+G4_BIND_VTABLE(off_2058FC8, _ZTV26PhysicsCharacterStateInAir, 8); // [ZTV_PRIMARY] 0x2058fc8
+// Bound 26 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

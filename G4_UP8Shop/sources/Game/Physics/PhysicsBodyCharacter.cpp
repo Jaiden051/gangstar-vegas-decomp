@@ -1079,3 +1079,22 @@ void PhysicsHavokCharacterBody::setPosition(const G4Vec3f &pos, bool flag)
         const_cast<float *>(&pos.x),
         flag ? 1 : 0);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12d: Game Physics Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204E10C, _ZTC25PhysicsHavokCharacterBody80_21PhysicsHavokRigidBody, 12); // [ZTC_SUB_0] 0x204e10c
+G4_BIND_VTABLE(off_204E42C, _ZTC25PhysicsHavokCharacterBody0_20PhysicsCharacterBody, 12); // [ZTC_SUB_0] 0x204e42c
+G4_BIND_VTABLE(off_204E590, _ZTC25PhysicsHavokCharacterBody0_20PhysicsCharacterBody, 368); // [ZTC_SUB_1] 0x204e590
+G4_BIND_VTABLE(off_204E6AC, _ZTT25PhysicsHavokCharacterBody, 4); // [ZTT_SUB_1] 0x204e6ac
+G4_BIND_VTABLE(off_204E6EC, _ZTV25PhysicsHavokCharacterBody, 12); // [ZTV_PRIMARY] 0x204e6ec
+G4_BIND_VTABLE(off_204E770, _ZTV25PhysicsHavokCharacterBody, 144); // [ZTV_MI_1] 0x204e770
+G4_BIND_VTABLE(off_204E964, _ZTV25PhysicsHavokCharacterBody, 644); // [ZTV_MI_2] 0x204e964
+G4_BIND_VTABLE(off_205120C, _ZTV21PhysicsHavokRigidBody, 12); // [ZTV_PRIMARY] 0x205120c
+G4_BIND_VTABLE(off_2051400, _ZTV21PhysicsHavokRigidBody, 512); // [ZTV_MI_1] 0x2051400
+G4_BIND_VTABLE(off_2052F68, _ZTV11PhysicsBody, 8); // [ZTV_PRIMARY] 0x2052f68
+G4_BIND_VTABLE(off_205374C, _ZTV20PhysicsCharacterBody, 12); // [ZTV_PRIMARY] 0x205374c
+G4_BIND_VTABLE(off_20538B0, _ZTV20PhysicsCharacterBody, 368); // [ZTV_MI_1] 0x20538b0
+G4_BIND_VTABLE(off_205750C, _ZTV16PhysicsHavokBody, 12); // [ZTV_PRIMARY] 0x205750c
+G4_BIND_VTABLE(off_205770C, _ZTV16PhysicsHavokBody, 524); // [ZTV_MI_1] 0x205770c
+// Bound 14 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

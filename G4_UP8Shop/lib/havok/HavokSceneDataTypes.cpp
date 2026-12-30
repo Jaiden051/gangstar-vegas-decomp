@@ -276,3 +276,45 @@ static_assert(offsetof(hkxSkinBinding, m_bindPose) == 24 && offsetof(hkxSkinBind
 static_assert(offsetof(hkxSparselyAnimatedEnum, m_enum) == 32, "hkxSparselyAnimatedEnum offsets");
 static_assert(offsetof(hkxVertexAnimation, m_vertDataOpaque) == 12 && offsetof(hkxVertexAnimation, m_vertexIndexMap) == 116 && offsetof(hkxVertexAnimation, m_componentMap) == 128, "hkxVertexAnimation offsets");
 static_assert(offsetof(hkxVertexBuffer, m_data) == 8 && offsetof(hkxVertexBuffer, m_desc) == 92, "hkxVertexBuffer offsets");
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12a: Havok Core / Serialize / Geom / SceneData / DisplayMesh) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20A5700, _ZTV7hkxBlob, 8); // [ZTV_PRIMARY] 0x20a5700
+G4_BIND_VTABLE(off_20A57E8, _ZTV9hkxSpline, 8); // [ZTV_PRIMARY] 0x20a57e8
+G4_BIND_VTABLE(off_20A5810, _ZTV17hkxAnimatedVector, 8); // [ZTV_PRIMARY] 0x20a5810
+G4_BIND_VTABLE(off_20A5838, _ZTV27hkxTriangleSelectionChannel, 8); // [ZTV_PRIMARY] 0x20a5838
+G4_BIND_VTABLE(off_20A5860, _ZTV11hkxMaterial, 8); // [ZTV_PRIMARY] 0x20a5860
+G4_BIND_VTABLE(off_20A5888, _ZTV26hkxVertexVectorDataChannel, 8); // [ZTV_PRIMARY] 0x20a5888
+G4_BIND_VTABLE(off_20A58B0, _ZTV25hkxSparselyAnimatedString, 8); // [ZTV_PRIMARY] 0x20a58b0
+G4_BIND_VTABLE(off_20A58D8, _ZTV14hkxTextureFile, 8); // [ZTV_PRIMARY] 0x20a58d8
+G4_BIND_VTABLE(off_20A5900, _ZTV25hkxVertexFloatDataChannel, 8); // [ZTV_PRIMARY] 0x20a5900
+G4_BIND_VTABLE(off_20A5968, _ZTV23hkxVertexIntDataChannel, 8); // [ZTV_PRIMARY] 0x20a5968
+G4_BIND_VTABLE(off_20A5990, _ZTV14hkxIndexBuffer, 8); // [ZTV_PRIMARY] 0x20a5990
+G4_BIND_VTABLE(off_20A59B8, _ZTV21hkxAnimatedQuaternion, 8); // [ZTV_PRIMARY] 0x20a59b8
+G4_BIND_VTABLE(off_20A59E0, _ZTV22hkxSparselyAnimatedInt, 8); // [ZTV_PRIMARY] 0x20a59e0
+G4_BIND_VTABLE(off_20A5A48, _ZTV23hkxEdgeSelectionChannel, 8); // [ZTV_PRIMARY] 0x20a5a48
+G4_BIND_VTABLE(off_20A5A70, _ZTV17hkxAnimatedMatrix, 8); // [ZTV_PRIMARY] 0x20a5a70
+G4_BIND_VTABLE(off_20A5AE8, _ZTVN7hkxMesh15UserChannelInfoE, 8); // [ZTV_PRIMARY] 0x20a5ae8
+G4_BIND_VTABLE(off_20A5B10, _ZTV18hkxAttributeHolder, 8); // [ZTV_PRIMARY] 0x20a5b10
+G4_BIND_VTABLE(off_20A5B78, _ZTV7hkxEnum, 8); // [ZTV_PRIMARY] 0x20a5b78
+G4_BIND_VTABLE(off_20A5B98, _ZTV23hkxSparselyAnimatedEnum, 8); // [ZTV_PRIMARY] 0x20a5b98
+G4_BIND_VTABLE(off_20A5BC0, _ZTV17hkxMaterialEffect, 8); // [ZTV_PRIMARY] 0x20a5bc0
+G4_BIND_VTABLE(off_20A5BE8, _ZTV15hkxVertexBuffer, 8); // [ZTV_PRIMARY] 0x20a5be8
+G4_BIND_VTABLE(off_20A5C10, _ZTV9hkxCamera, 8); // [ZTV_PRIMARY] 0x20a5c10
+G4_BIND_VTABLE(off_20A5C38, _ZTV17hkxMaterialShader, 8); // [ZTV_PRIMARY] 0x20a5c38
+G4_BIND_VTABLE(off_20A5CD8, _ZTV14hkxSkinBinding, 8); // [ZTV_PRIMARY] 0x20a5cd8
+G4_BIND_VTABLE(off_20A5D00, _ZTV17hkxTextureInplace, 8); // [ZTV_PRIMARY] 0x20a5d00
+G4_BIND_VTABLE(off_20A5D68, _ZTV19hkxNodeSelectionSet, 8); // [ZTV_PRIMARY] 0x20a5d68
+G4_BIND_VTABLE(off_20A5DA8, _ZTV20hkxMaterialShaderSet, 8); // [ZTV_PRIMARY] 0x20a5da8
+G4_BIND_VTABLE(off_20A6088, _ZTV16hkxAnimatedFloat, 8); // [ZTV_PRIMARY] 0x20a6088
+G4_BIND_VTABLE(off_20A60B0, _ZTV25hkxVertexSelectionChannel, 8); // [ZTV_PRIMARY] 0x20a60b0
+G4_BIND_VTABLE(off_20A60D8, _ZTV7hkxMesh, 8); // [ZTV_PRIMARY] 0x20a60d8
+G4_BIND_VTABLE(off_20A6100, _ZTV7hkxNode, 8); // [ZTV_PRIMARY] 0x20a6100
+G4_BIND_VTABLE(off_20A6128, _ZTV8hkxLight, 8); // [ZTV_PRIMARY] 0x20a6128
+G4_BIND_VTABLE(off_20A61B8, _ZTV18hkxVertexAnimation, 8); // [ZTV_PRIMARY] 0x20a61b8
+G4_BIND_VTABLE(off_20A61F8, _ZTV8hkxScene, 8); // [ZTV_PRIMARY] 0x20a61f8
+G4_BIND_VTABLE(off_20A6300, _ZTV14hkxMeshSection, 8); // [ZTV_PRIMARY] 0x20a6300
+G4_BIND_VTABLE(off_20A6328, _ZTV23hkxSparselyAnimatedBool, 8); // [ZTV_PRIMARY] 0x20a6328
+G4_BIND_VTABLE(off_20A6378, _ZTV14hkxEnvironment, 8); // [ZTV_PRIMARY] 0x20a6378
+// Bound 37 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

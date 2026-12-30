@@ -2058,3 +2058,70 @@ void *PhysicsHavokVTOLBody::getRigidbody() const
 {
     return *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(m_rigidBody) + 24);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12d: Game Physics Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204C50C, _ZTC21PhysicsHelicopterBody0_18PhysicsVehicleBody, 12); // [ZTC_SUB_0] 0x204c50c
+G4_BIND_VTABLE(off_204C680, _ZTC21PhysicsHelicopterBody0_18PhysicsVehicleBody, 384); // [ZTC_SUB_1] 0x204c680
+G4_BIND_VTABLE(off_204C7CC, _ZTV21PhysicsHelicopterBody, 12); // [ZTV_PRIMARY] 0x204c7cc
+G4_BIND_VTABLE(off_204C960, _ZTV21PhysicsHelicopterBody, 416); // [ZTV_MI_1] 0x204c960
+G4_BIND_VTABLE(off_204CA8C, _ZTC18PhysicsJetpackBody0_18PhysicsVehicleBody, 12); // [ZTC_SUB_0] 0x204ca8c
+G4_BIND_VTABLE(off_204CC00, _ZTC18PhysicsJetpackBody0_18PhysicsVehicleBody, 384); // [ZTC_SUB_1] 0x204cc00
+G4_BIND_VTABLE(off_204CD4C, _ZTV18PhysicsJetpackBody, 12); // [ZTV_PRIMARY] 0x204cd4c
+G4_BIND_VTABLE(off_204CEE0, _ZTV18PhysicsJetpackBody, 416); // [ZTV_MI_1] 0x204cee0
+G4_BIND_VTABLE(off_204D02C, _ZTC15PhysicsMotoBody0_18PhysicsVehicleBody, 12); // [ZTC_SUB_0] 0x204d02c
+G4_BIND_VTABLE(off_204D1A0, _ZTC15PhysicsMotoBody0_18PhysicsVehicleBody, 384); // [ZTC_SUB_1] 0x204d1a0
+G4_BIND_VTABLE(off_204D2EC, _ZTV15PhysicsMotoBody, 12); // [ZTV_PRIMARY] 0x204d2ec
+G4_BIND_VTABLE(off_204D470, _ZTV15PhysicsMotoBody, 400); // [ZTV_MI_1] 0x204d470
+G4_BIND_VTABLE(off_204D5EC, _ZTV18PhysicsVehicleBody, 12); // [ZTV_PRIMARY] 0x204d5ec
+G4_BIND_VTABLE(off_204D760, _ZTV18PhysicsVehicleBody, 384); // [ZTV_MI_1] 0x204d760
+G4_BIND_VTABLE(off_204D88C, _ZTC15PhysicsVTOLBody0_18PhysicsVehicleBody, 12); // [ZTC_SUB_0] 0x204d88c
+G4_BIND_VTABLE(off_204DA00, _ZTC15PhysicsVTOLBody0_18PhysicsVehicleBody, 384); // [ZTC_SUB_1] 0x204da00
+G4_BIND_VTABLE(off_204DB4C, _ZTV15PhysicsVTOLBody, 12); // [ZTV_PRIMARY] 0x204db4c
+G4_BIND_VTABLE(off_204DCDC, _ZTV15PhysicsVTOLBody, 412); // [ZTV_MI_1] 0x204dcdc
+G4_BIND_VTABLE(off_204EC4C, _ZTC26PhysicsHavokHelicopterBody96_21PhysicsHavokRigidBody, 12); // [ZTC_SUB_0] 0x204ec4c
+G4_BIND_VTABLE(off_204EE40, _ZTC26PhysicsHavokHelicopterBody96_21PhysicsHavokRigidBody, 512); // [ZTC_SUB_1] 0x204ee40
+G4_BIND_VTABLE(off_204F4C4, _ZTT26PhysicsHavokHelicopterBody, 4); // [ZTT_SUB_1] 0x204f4c4
+G4_BIND_VTABLE(off_204F50C, _ZTV26PhysicsHavokHelicopterBody, 12); // [ZTV_PRIMARY] 0x204f50c
+G4_BIND_VTABLE(off_204F5A0, _ZTV26PhysicsHavokHelicopterBody, 160); // [ZTV_MI_1] 0x204f5a0
+G4_BIND_VTABLE(off_204F794, _ZTV26PhysicsHavokHelicopterBody, 660); // [ZTV_MI_2] 0x204f794
+G4_BIND_VTABLE(off_204F8CC, _ZTC23PhysicsHavokJetpackBody100_21PhysicsHavokRigidBody, 12); // [ZTC_SUB_0] 0x204f8cc
+G4_BIND_VTABLE(off_204FAC0, _ZTC23PhysicsHavokJetpackBody100_21PhysicsHavokRigidBody, 512); // [ZTC_SUB_1] 0x204fac0
+G4_BIND_VTABLE(off_2050144, _ZTT23PhysicsHavokJetpackBody, 4); // [ZTT_SUB_1] 0x2050144
+G4_BIND_VTABLE(off_205018C, _ZTV23PhysicsHavokJetpackBody, 12); // [ZTV_PRIMARY] 0x205018c
+G4_BIND_VTABLE(off_2050220, _ZTV23PhysicsHavokJetpackBody, 160); // [ZTV_MI_1] 0x2050220
+G4_BIND_VTABLE(off_2050414, _ZTV23PhysicsHavokJetpackBody, 660); // [ZTV_MI_2] 0x2050414
+G4_BIND_VTABLE(off_205054C, _ZTC20PhysicsHavokMotoBody144_21PhysicsHavokRigidBody, 12); // [ZTC_SUB_0] 0x205054c
+G4_BIND_VTABLE(off_2050740, _ZTC20PhysicsHavokMotoBody144_21PhysicsHavokRigidBody, 512); // [ZTC_SUB_1] 0x2050740
+G4_BIND_VTABLE(off_2050DC4, _ZTT20PhysicsHavokMotoBody, 4); // [ZTT_SUB_1] 0x2050dc4
+G4_BIND_VTABLE(off_2050E0C, _ZTV20PhysicsHavokMotoBody, 12); // [ZTV_PRIMARY] 0x2050e0c
+G4_BIND_VTABLE(off_2050EA0, _ZTV20PhysicsHavokMotoBody, 160); // [ZTV_MI_1] 0x2050ea0
+G4_BIND_VTABLE(off_2051094, _ZTV20PhysicsHavokMotoBody, 660); // [ZTV_MI_2] 0x2051094
+G4_BIND_VTABLE(off_205154C, _ZTC20PhysicsHavokVTOLBody144_21PhysicsHavokRigidBody, 12); // [ZTC_SUB_0] 0x205154c
+G4_BIND_VTABLE(off_2051740, _ZTC20PhysicsHavokVTOLBody144_21PhysicsHavokRigidBody, 512); // [ZTC_SUB_1] 0x2051740
+G4_BIND_VTABLE(off_2051DC4, _ZTT20PhysicsHavokVTOLBody, 4); // [ZTT_SUB_1] 0x2051dc4
+G4_BIND_VTABLE(off_2051E0C, _ZTV20PhysicsHavokVTOLBody, 12); // [ZTV_PRIMARY] 0x2051e0c
+G4_BIND_VTABLE(off_2051E9C, _ZTV20PhysicsHavokVTOLBody, 156); // [ZTV_MI_1] 0x2051e9c
+G4_BIND_VTABLE(off_2052090, _ZTV20PhysicsHavokVTOLBody, 656); // [ZTV_MI_2] 0x2052090
+G4_BIND_VTABLE(off_20526FC, _ZTT19PhysicsAirplaneBody, 4); // [ZTT_SUB_1] 0x20526fc
+G4_BIND_VTABLE(off_205272C, _ZTV19PhysicsAirplaneBody, 12); // [ZTV_PRIMARY] 0x205272c
+G4_BIND_VTABLE(off_20528B8, _ZTV19PhysicsAirplaneBody, 408); // [ZTV_MI_1] 0x20528b8
+G4_BIND_VTABLE(off_2052C7C, _ZTT15PhysicsBoatBody, 4); // [ZTT_SUB_1] 0x2052c7c
+G4_BIND_VTABLE(off_2052CAC, _ZTV15PhysicsBoatBody, 12); // [ZTV_PRIMARY] 0x2052cac
+G4_BIND_VTABLE(off_2052E30, _ZTV15PhysicsBoatBody, 400); // [ZTV_MI_1] 0x2052e30
+G4_BIND_VTABLE(off_205343C, _ZTT14PhysicsCarBody, 4); // [ZTT_SUB_1] 0x205343c
+G4_BIND_VTABLE(off_205346C, _ZTV14PhysicsCarBody, 12); // [ZTV_PRIMARY] 0x205346c
+G4_BIND_VTABLE(off_20535E0, _ZTV14PhysicsCarBody, 384); // [ZTV_MI_1] 0x20535e0
+G4_BIND_VTABLE(off_20561CC, _ZTV24PhysicsHavokAirplaneBody, 12); // [ZTV_PRIMARY] 0x20561cc
+G4_BIND_VTABLE(off_2056258, _ZTV24PhysicsHavokAirplaneBody, 152); // [ZTV_MI_1] 0x2056258
+G4_BIND_VTABLE(off_205644C, _ZTV24PhysicsHavokAirplaneBody, 652); // [ZTV_MI_2] 0x205644c
+G4_BIND_VTABLE(off_2056E2C, _ZTV20PhysicsHavokBoatBody, 12); // [ZTV_PRIMARY] 0x2056e2c
+G4_BIND_VTABLE(off_2056EB0, _ZTV20PhysicsHavokBoatBody, 144); // [ZTV_MI_1] 0x2056eb0
+G4_BIND_VTABLE(off_20570A4, _ZTV20PhysicsHavokBoatBody, 644); // [ZTV_MI_2] 0x20570a4
+G4_BIND_VTABLE(off_2058284, _ZTT19PhysicsHavokCarBody, 4); // [ZTT_SUB_1] 0x2058284
+G4_BIND_VTABLE(off_2058294, _ZTT19PhysicsHavokCarBody, 20); // [ZTT_SUB_5] 0x2058294
+G4_BIND_VTABLE(off_20582CC, _ZTV19PhysicsHavokCarBody, 12); // [ZTV_PRIMARY] 0x20582cc
+G4_BIND_VTABLE(off_2058354, _ZTV19PhysicsHavokCarBody, 148); // [ZTV_MI_1] 0x2058354
+G4_BIND_VTABLE(off_2058548, _ZTV19PhysicsHavokCarBody, 648); // [ZTV_MI_2] 0x2058548
+// Bound 62 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

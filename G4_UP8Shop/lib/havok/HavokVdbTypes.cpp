@@ -570,3 +570,55 @@ template <typename Base, size_t N> struct TailProbe : Base { uint8_t m_probe[N];
 }
 } // namespace
 
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12c: Havok Dynamics / Constraints / Vehicles / VDB) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20A13D0, _ZTV26hkpUserShapeDisplayBuilder, 8); // [ZTV_PRIMARY] 0x20a13d0
+G4_BIND_VTABLE(off_20A1428, _ZTV22hkpShapeDisplayBuilder, 8); // [ZTV_PRIMARY] 0x20a1428
+G4_BIND_VTABLE(off_20A1658, _ZTVN21hkpDisplayBindingData9RigidBodyE, 8); // [ZTV_PRIMARY] 0x20a1658
+G4_BIND_VTABLE(off_20A1678, _ZTVN21hkpDisplayBindingData13PhysicsSystemE, 8); // [ZTV_PRIMARY] 0x20a1678
+G4_BIND_VTABLE(off_20A1698, _ZTV21hkpDisplayBindingData, 8); // [ZTV_PRIMARY] 0x20a1698
+G4_BIND_VTABLE(off_20A1840, _ZTV26hkpSerializedDisplayMarker, 8); // [ZTV_PRIMARY] 0x20a1840
+G4_BIND_VTABLE(off_20A2168, _ZTV32hkpSerializedDisplayRbTransforms, 8); // [ZTV_PRIMARY] 0x20a2168
+G4_BIND_VTABLE(off_20A3018, _ZTV30hkpSerializedDisplayMarkerList, 8); // [ZTV_PRIMARY] 0x20a3018
+G4_BIND_VTABLE(off_20A3A48, _ZTV9hkProcess, 8); // [ZTV_PRIMARY] 0x20a3a48
+G4_BIND_VTABLE(off_20A8508, _ZTV15hkDisplaySphere, 8); // [ZTV_PRIMARY] 0x20a8508
+G4_BIND_VTABLE(off_20A85B0, _ZTV15hkCommandRouter, 8); // [ZTV_PRIMARY] 0x20a85b0
+G4_BIND_VTABLE(off_20A85E8, _ZTV16hkProcessHandler, 8); // [ZTV_PRIMARY] 0x20a85e8
+G4_BIND_VTABLE(off_20A8628, _ZTV22hkServerProcessHandler, 8); // [ZTV_PRIMARY] 0x20a8628
+G4_BIND_VTABLE(off_20A8674, _ZTV22hkServerProcessHandler, 84); // [ZTV_MI_1] 0x20a8674
+G4_BIND_VTABLE(off_20A86A4, _ZTV22hkServerProcessHandler, 132); // [ZTV_MI_2] 0x20a86a4
+G4_BIND_VTABLE(off_20A8708, _ZTV14hkDebugDisplay, 8); // [ZTV_PRIMARY] 0x20a8708
+G4_BIND_VTABLE(off_20A8748, _ZTV17hkDisplayGeometry, 8); // [ZTV_PRIMARY] 0x20a8748
+G4_BIND_VTABLE(off_20A8788, _ZTV14hkDisplayPlane, 8); // [ZTV_PRIMARY] 0x20a8788
+G4_BIND_VTABLE(off_20A87C8, _ZTV17hkDisplayCylinder, 8); // [ZTV_PRIMARY] 0x20a87c8
+G4_BIND_VTABLE(off_20A8848, _ZTV27hkServerDebugDisplayHandler, 8); // [ZTV_PRIMARY] 0x20a8848
+G4_BIND_VTABLE(off_20A88F0, _ZTV27hkServerDebugDisplayHandler, 176); // [ZTV_MI_1] 0x20a88f0
+G4_BIND_VTABLE(off_20A891C, _ZTV27hkServerDebugDisplayHandler, 220); // [ZTV_MI_2] 0x20a891c
+G4_BIND_VTABLE(off_20A89E8, _ZTV16hkProcessFactory, 8); // [ZTV_PRIMARY] 0x20a89e8
+G4_BIND_VTABLE(off_20A8A10, _ZTV25hkDisplaySerializeIStream, 8); // [ZTV_PRIMARY] 0x20a8a10
+G4_BIND_VTABLE(off_20A8A68, _ZTV21hkDebugDisplayHandler, 8); // [ZTV_PRIMARY] 0x20a8a68
+G4_BIND_VTABLE(off_20A8B28, _ZTV21hkRemoteObjectProcess, 8); // [ZTV_PRIMARY] 0x20a8b28
+G4_BIND_VTABLE(off_20A8B54, _ZTV21hkRemoteObjectProcess, 52); // [ZTV_MI_1] 0x20a8b54
+G4_BIND_VTABLE(off_20A8BC8, _ZTV21hkDebugDisplayProcess, 8); // [ZTV_PRIMARY] 0x20a8bc8
+G4_BIND_VTABLE(off_20A8C4C, _ZTV21hkDebugDisplayProcess, 140); // [ZTV_MI_1] 0x20a8c4c
+G4_BIND_VTABLE(off_20A8C78, _ZTV21hkDebugDisplayProcess, 184); // [ZTV_MI_2] 0x20a8c78
+G4_BIND_VTABLE(off_20A8D68, _ZTV16hkDisplayCapsule, 8); // [ZTV_PRIMARY] 0x20a8d68
+G4_BIND_VTABLE(off_20A8DA8, _ZTV15hkDisplayConvex, 8); // [ZTV_PRIMARY] 0x20a8da8
+G4_BIND_VTABLE(off_20A8E08, _ZTV16hkInspectProcess, 8); // [ZTV_PRIMARY] 0x20a8e08
+G4_BIND_VTABLE(off_20A8E38, _ZTV16hkInspectProcess, 56); // [ZTV_MI_1] 0x20a8e38
+G4_BIND_VTABLE(off_20A8E88, _ZTV12hkDisplayBox, 8); // [ZTV_PRIMARY] 0x20a8e88
+G4_BIND_VTABLE(off_20A8EB8, _ZTV16hkProcessContext, 8); // [ZTV_PRIMARY] 0x20a8eb8
+G4_BIND_VTABLE(off_20A8EE8, _ZTV13hkDisplayAABB, 8); // [ZTV_PRIMARY] 0x20a8ee8
+G4_BIND_VTABLE(off_20A8F28, _ZTV19hkDisplaySemiCircle, 8); // [ZTV_PRIMARY] 0x20a8f28
+G4_BIND_VTABLE(off_20A8F68, _ZTV13hkDisplayCone, 8); // [ZTV_PRIMARY] 0x20a8f68
+G4_BIND_VTABLE(off_20A8FA8, _ZTV13hkDisplayMesh, 8); // [ZTV_PRIMARY] 0x20a8fa8
+G4_BIND_VTABLE(off_20A9020, _ZTV25hkDisplaySerializeOStream, 8); // [ZTV_PRIMARY] 0x20a9020
+G4_BIND_VTABLE(off_20A9068, _ZTV19hkStatisticsProcess, 8); // [ZTV_PRIMARY] 0x20a9068
+G4_BIND_VTABLE(off_20A908C, _ZTV19hkStatisticsProcess, 44); // [ZTV_MI_1] 0x20a908c
+G4_BIND_VTABLE(off_20A90C8, _ZTV23hkDisplayTaperedCapsule, 8); // [ZTV_PRIMARY] 0x20a90c8
+G4_BIND_VTABLE(off_20A9128, _ZTV23hkMemorySnapshotProcess, 8); // [ZTV_PRIMARY] 0x20a9128
+G4_BIND_VTABLE(off_20A914C, _ZTV23hkMemorySnapshotProcess, 44); // [ZTV_MI_1] 0x20a914c
+G4_BIND_VTABLE(off_20A9188, _ZTV18hkDisplayWireframe, 8); // [ZTV_PRIMARY] 0x20a9188
+// Bound 47 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

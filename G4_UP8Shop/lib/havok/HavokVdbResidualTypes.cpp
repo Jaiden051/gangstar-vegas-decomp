@@ -202,3 +202,13 @@ void hkVisualDebugger::vslot_05_step(float frameTimeInMs) {
 void hkVisualDebugger::vslot_06_pollForNewClients() {
     hkVisualDebugger::pollForNewClients(reinterpret_cast<hkVisualDebugger::Self *>(this));
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12c: Havok Dynamics / Constraints / Vehicles / VDB) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20978A8, _ZTVN8hkSocket13ReaderAdapterE, 8); // [ZTV_PRIMARY] 0x20978a8
+G4_BIND_VTABLE(off_20978E8, _ZTVN8hkSocket13WriterAdapterE, 8); // [ZTV_PRIMARY] 0x20978e8
+G4_BIND_VTABLE(off_2097928, _ZTV8hkSocket, 8); // [ZTV_PRIMARY] 0x2097928
+G4_BIND_VTABLE(off_2097C28, _ZTV11hkBsdSocket, 8); // [ZTV_PRIMARY] 0x2097c28
+G4_BIND_VTABLE(off_20A8548, _ZTV16hkVisualDebugger, 8); // [ZTV_PRIMARY] 0x20a8548
+// Bound 5 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

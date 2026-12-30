@@ -82,6 +82,56 @@ void *   g4_kfn_6bb330(uint32_t, uint32_t) __asm__("_ZN26PhysicsHavokBuoyancyAct
 int32_t  g4_kfn_6bceb0(uint32_t) __asm__("_ZN26PhysicsHavokBuoyancyAction15removeReferenceEi");
 void *   g4_glf_getFilename(void *) __asm__("_ZN3glf14FileStreamImpl11GetFilenameEPNS0_4SelfE");
 void     g4_hkpEntity_removeEntityListener(uint32_t, uint32_t) __asm__("_ZN9hkpEntity20removeEntityListenerEii");
+
+// Recovered g4r_* virtual slot targets & D1 helpers for PhysicsHavokWorld (0x2052248 / 0x2052328)
+int32_t  g4_rec_68e270(void *) __asm__("g4r_68e270");
+void     g4_rec_6a92e0(uint32_t, void **) __asm__("g4r_6a92e0");
+void     g4_rec_685320(void *, int32_t, int32_t) __asm__("g4r_685320");
+uint8_t  g4_rec_6a4530(void *, uint32_t, uint32_t) __asm__("g4r_6a4530");
+int32_t  g4_rec_6afb10(void *, uint32_t, void *) __asm__("g4r_6afb10");
+int32_t  g4_rec_6aefa0(void *, int32_t, int32_t, int32_t, char *, int32_t *) __asm__("g4r_6aefa0");
+int32_t  g4_rec_6ad560(uint32_t, const void *, void *) __asm__("g4r_6ad560");
+int32_t  g4_rec_69d260(uint32_t, uint32_t) __asm__("g4r_69d260");
+int32_t  g4_rec_689a70(uint32_t, char *, float *) __asm__("g4r_689a70");
+int32_t  g4_rec_6a1020(void *, const void *) __asm__("g4r_6a1020");
+int32_t  g4_rec_6b0540(uint32_t, void *, int32_t, void **) __asm__("g4r_6b0540");
+void *   g4_rec_6a32f0(void *, int32_t) __asm__("g4r_6a32f0");
+void *   g4_rec_68a2b0(void *) __asm__("g4r_68a2b0");
+void     g4_rec_6883f0(uint32_t) __asm__("g4r_6883f0");
+void     g4_rec_156cac0(void *) __asm__("g4r_156cac0");
+void     g4_rec_156dc00(void *) __asm__("g4r_156dc00");
+
+// Legacy TU06 / Havok / glf / std helpers for PhysicsHavokWorld
+int32_t  g4_kfn_6840c0(uint32_t, uint32_t) __asm__("_Z10sub_6840C0iPj");
+int32_t  g4_kfn_6a9490(uint32_t, uint32_t, uint32_t) __asm__("_Z10sub_6A9490Pjii");
+int32_t  g4_kfn_6aba20(uint32_t) __asm__("_Z10sub_6ABA20i");
+int32_t  g4_kfn_684dc0(uint32_t, uint32_t, uint8_t) __asm__("_Z10sub_684DC0Piih");
+long double g4_kfn_6b1320(void) __asm__("_Z10sub_6B1320v");
+int32_t  g4_kfn_68e600(uint32_t, uint32_t) __asm__("_Z10sub_68E600iPN8hkString4SelfE");
+int32_t  g4_kfn_684090(uint32_t, uint32_t) __asm__("_Z10sub_684090jPi");
+int32_t  g4_kfn_68b120(uint32_t, int32_t, int32_t) __asm__("_Z10sub_68B120iii");
+void *   g4_kfn_687090(uint32_t, uint32_t) __asm__("_Z10sub_687090ii");
+int32_t  g4_kfn_6882d0(uint32_t, uint32_t) __asm__("_Z10sub_6882D0Pji");
+int32_t  g4_kfn_684020(uint32_t) __asm__("_Z10sub_684020Pj");
+int32_t  g4_kfn_68ded0(uint32_t, int32_t, int32_t, uint8_t, int32_t) __asm__("_Z10sub_68DED0iiihi");
+uint32_t g4_kfn_69c140(uint32_t, const char *, uint32_t, uint32_t, uint8_t) __asm__("g4_sub_69C140");
+int32_t  g4_kfn_684bd0(uint32_t, int32_t) __asm__("_Z10sub_684BD0ii");
+int32_t  g4_kfn_685820(uint32_t, uint32_t) __asm__("_Z10sub_685820PjS_");
+bool     g4_kfn_68c200(uint32_t, int32_t, uint32_t) __asm__("_Z10sub_68C200iij");
+int32_t  g4_kfn_68de00(uint32_t, int32_t, int32_t, uint8_t, int32_t) __asm__("_Z10sub_68DE00iiihi");
+int32_t  g4_kfn_6ac0d0(uint32_t, int32_t, int32_t, int32_t) __asm__("_Z10sub_6AC0D0iiii");
+int32_t  g4_kfn_682d60(void) __asm__("_Z10sub_682D60v");
+void *   g4_kfn_6a4cf0(uint32_t, int32_t) __asm__("_Z10sub_6A4CF0Pji");
+void     g4_kfn_689490(uint32_t, int32_t, uint32_t, float, int32_t) __asm__("_Z10sub_689490Piijfi");
+int32_t  g4_kfn_68d740(uint32_t) __asm__("_Z10sub_68D740i");
+int32_t  g4_kfn_693f60(uint32_t, uint32_t, uint32_t) __asm__("_Z10sub_693F60Pjii");
+void     g4_kfn_18d80f0(void *) __asm__("_ZN16hkVisualDebugger8shutdownEPNS_4SelfE");
+void     g4_kfn_c7fae0(void *) __asm__("_ZN3glf5Mutex7DestroyEPP15pthread_mutex_t");
+void     g4_kfn_154d670(void *) __asm__("_ZN47hkCachedHashMap_hkStringMapOperations_hk_b9db0c7DestroyEP15hkCachedHashMapI21hkStringMapOperationsN24hkContainerHeapAllocator4SelfEE");
+void     g4_kfn_1938b70(void *) __asm__("_ZN6g4_std6string7DestroyEPj");
+void     g4_kfn_4ebb90(void *) __asm__("_Z8opDeletePv");
+void     g4_kfn_6b7930(uint32_t, void *) __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const_16ee797M_eraseEiPj");
+void     g4_kfn_6b74f0(uint32_t, void *) __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const_55a5347M_eraseEiPj");
 }
 
 namespace {
@@ -410,6 +460,159 @@ int32_t PhysicsIgnoreBodyRayHitCollector::vslot_00_addRayHit(const void *a0, con
 }
 PhysicsIgnoreBodyRayHitCollector::~PhysicsIgnoreBodyRayHitCollector() = default;
 
+// 20. PhysicsHavokWorld (_ZTV 0x2052240, 236B: primary 0x2052248 [54], secondary +0xac 0x2052328 [3])
+void PhysicsHavokWorld::operator delete(void *p, size_t nbytes) {
+    if (p == nullptr) return;
+    const uintptr_t addr = reinterpret_cast<uintptr_t>(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(addr) + 44);
+    G4_VCALL<void>(heap, 12, p, static_cast<int32_t>(nbytes));
+}
+PhysicsHavokWorld::~PhysicsHavokWorld() {
+    // Split derived-only teardown (x86 0x6abd20..0x6ac03c): C++ chains ~hkpWorldPostCollideListener and ~PhysicsWorld once
+    int32_t count = m_ownedObjs_148.m_size;
+    if (count > 0) {
+        for (int32_t i = 0; i < count; ++i) {
+            void *const elem = reinterpret_cast<void **>(m_ownedObjs_148.m_data)[i];
+            if (elem != nullptr) {
+                G4_VCALL<void>(elem, 4);
+                count = m_ownedObjs_148.m_size;
+            }
+        }
+    }
+    m_ownedObjs_148.m_size = 0;
+
+    int32_t extCount = m_extStrings_13c.m_size;
+    uint32_t *extBase = reinterpret_cast<uint32_t *>(m_extStrings_13c.m_data);
+    for (int32_t i = extCount - 1; i >= 0; --i) {
+        g4_rec_156dc00(&extBase[i]);
+    }
+    extCount = m_extStrings_13c.m_size;
+    extBase = reinterpret_cast<uint32_t *>(m_extStrings_13c.m_data);
+    if (-extCount > 0) {
+        for (int32_t i = 0; i < -extCount; ++i) {
+            g4_rec_156cac0(&extBase[extCount + i]);
+        }
+    }
+    m_extStrings_13c.m_size = 0;
+
+    if (m_visualDebugger != nullptr) {
+        g4_kfn_18d80f0(m_visualDebugger);
+        g4_kfn_6b4810(g4_u32(m_visualDebugger));
+        m_visualDebugger = nullptr;
+    }
+    if (m_ref_158 != nullptr) {
+        g4_kfn_6b4810(g4_u32(m_ref_158));
+        m_ref_158 = nullptr;
+    }
+    if (m_physicsContext != nullptr) {
+        g4_kfn_6b4810(g4_u32(m_physicsContext));
+        m_physicsContext = nullptr;
+    }
+    this->Unload();
+    g4_kfn_c7fae0(&m_mutex_170);
+    hkHeapArrayDestroy(&m_arr_164, 4);
+    hkHeapArrayDestroy(&m_ownedObjs_148, 4);
+    for (int32_t i = m_extStrings_13c.m_size - 1; i >= 0; --i) {
+        g4_rec_156dc00(&reinterpret_cast<uint32_t *>(m_extStrings_13c.m_data)[i]);
+    }
+    hkHeapArrayDestroy(&m_extStrings_13c, 4);
+    hkHeapArrayDestroy(&m_arr_130, 64);
+    g4_kfn_154d670(&m_hashMap_118);
+    g4_kfn_154d670(&m_hashMap_108);
+    g4_kfn_154d670(&m_hashMap_f8);
+
+    void **const sentinel = &m_stringListNext;
+    void **node = reinterpret_cast<void **>(m_stringListNext);
+    while (node != sentinel) {
+        void **const next = reinterpret_cast<void **>(node[0]);
+        g4_kfn_1938b70(&node[2]);
+        g4_kfn_4ebb90(node);
+        node = next;
+    }
+    g4_kfn_6b7930(g4_u32(&m_loadInPlaceMap), m_loadInPlaceMap.m_parent);
+    g4_kfn_6b74f0(g4_u32(&m_areaBodyMap), m_areaBodyMap.m_parent);
+}
+bool PhysicsHavokWorld::Init() { return g4_rec_68e270(this) != 0; }
+bool PhysicsHavokWorld::Init(const PhysicsWorldCInfo &info) { return g4_kfn_6840c0(g4_u32(this), g4_u32(&info)) != 0; }
+void PhysicsHavokWorld::Terminate() {}
+bool PhysicsHavokWorld::Load(const G4CowStringSlot &path, const PhysicsBodyCInfo &info) {
+    return g4_kfn_6a9490(g4_u32(this), g4_u32(&path), g4_u32(&info)) != 0;
+}
+void PhysicsHavokWorld::Unload() { g4_kfn_6aba20(g4_u32(this)); }
+void PhysicsHavokWorld::UnloadArea(const G4CowStringSlot &area) {
+    g4_rec_6a92e0(g4_u32(this), const_cast<void **>(reinterpret_cast<const void *const *>(&area)));
+}
+void PhysicsHavokWorld::Update(float dt, bool flag) {
+    g4_kfn_684dc0(g4_u32(this), g4_f2u(dt), flag ? 1u : 0u);
+}
+void PhysicsHavokWorld::UpdateThreaded(float dt, bool flag) {
+    g4_rec_685320(this, static_cast<int32_t>(g4_f2u(dt)), flag ? 1 : 0);
+}
+void PhysicsHavokWorld::WaitUpdate() {}
+double PhysicsHavokWorld::GetFixedTimestep() const { return static_cast<double>(g4_kfn_6b1320()); }
+bool PhysicsHavokWorld::RayCast(const QueryCollideRay &ray, CollideOutput &out) {
+    return g4_rec_6a4530(this, g4_u32(&ray), g4_u32(&out)) != 0;
+}
+bool PhysicsHavokWorld::RayCast(const QueryCollideRay &ray, G4VectorRaw &outList) {
+    return g4_rec_6afb10(this, g4_u32(&ray), &outList) != 0;
+}
+bool PhysicsHavokWorld::RayGroupCast(int32_t a1, int32_t count, bool flag, char *a4, int32_t *a5) {
+    return g4_rec_6aefa0(this, a1, count, flag ? 1 : 0, a4, a5) != 0;
+}
+bool PhysicsHavokWorld::Query(const QueryInput &input, G4VectorRaw &outList) {
+    return g4_rec_6ad560(g4_u32(this), &input, &outList) != 0;
+}
+int32_t PhysicsHavokWorld::CreateCache(const QueryCollideShape &shape) {
+    return g4_rec_69d260(g4_u32(this), g4_u32(&shape));
+}
+void PhysicsHavokWorld::ReleaseCache(const char *name) { g4_kfn_68e600(g4_u32(this), g4_u32(name)); }
+void PhysicsHavokWorld::SetCachePosition(const char *name, const G4Vec3f &pos) {
+    g4_rec_689a70(g4_u32(this), const_cast<char *>(name), const_cast<float *>(&pos.x));
+}
+void PhysicsHavokWorld::MarkPieceBreakable(const BreakablePieceInfo &info) {
+    g4_kfn_684090(g4_u32(this), g4_u32(&info));
+}
+void PhysicsHavokWorld::UnmarkPieceBreakable(int32_t a, int32_t b) { g4_kfn_68b120(g4_u32(this), a, b); }
+void *PhysicsHavokWorld::CreateRagdoll(PhysicsRagdollCInfo &info) { return g4_kfn_687090(g4_u32(this), g4_u32(&info)); }
+PhysicsExplosion *PhysicsHavokWorld::CreateExplosion(const PhysicsExplosionCInfo &info) {
+    return reinterpret_cast<PhysicsExplosion *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4_kfn_6882d0(g4_u32(this), g4_u32(&info))))); // G4_PTR32
+}
+PhysicsBody *PhysicsHavokWorld::CreateBodyImpl(const PhysicsBodyCInfo &info) {
+    return reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4_rec_6a1020(this, &info)))); // G4_PTR32
+}
+void PhysicsHavokWorld::ProcessCollision() { g4_kfn_684020(g4_u32(this)); }
+int32_t PhysicsHavokWorld::vslot_38(void *a1, int8_t a2, void **a3) {
+    return g4_rec_6b0540(g4_u32(this), a1, static_cast<int32_t>(a2), a3);
+}
+int32_t PhysicsHavokWorld::vslot_39(int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+    return g4_kfn_68ded0(g4_u32(this), a1, a2, a3, a4);
+}
+uint32_t PhysicsHavokWorld::vslot_40(const char *a1, uint32_t a2, uint32_t a3, uint8_t a4) {
+    return g4_kfn_69c140(g4_u32(this), a1, a2, a3, a4);
+}
+int32_t PhysicsHavokWorld::vslot_41(int32_t a1) { return g4_kfn_684bd0(g4_u32(this), a1); }
+int32_t PhysicsHavokWorld::vslot_42(void *a1) { return g4_kfn_685820(g4_u32(this), g4_u32(a1)); }
+bool PhysicsHavokWorld::vslot_43(int32_t a1, uint32_t a2) { return g4_kfn_68c200(g4_u32(this), a1, a2); }
+void *PhysicsHavokWorld::vslot_44(int32_t a1) { return g4_rec_6a32f0(this, a1); }
+int32_t PhysicsHavokWorld::vslot_45(int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+    return g4_kfn_68de00(g4_u32(this), a1, a2, a3, a4);
+}
+int32_t PhysicsHavokWorld::vslot_46(int32_t a1, int32_t a2, int32_t a3) {
+    return g4_kfn_6ac0d0(g4_u32(this), a1, a2, a3);
+}
+int32_t PhysicsHavokWorld::vslot_47() { return g4_kfn_682d60(); }
+void *PhysicsHavokWorld::vslot_48() { return g4_rec_68a2b0(this); }
+void *PhysicsHavokWorld::vslot_49(int32_t a1) { return g4_kfn_6a4cf0(g4_u32(this), a1); }
+void PhysicsHavokWorld::vslot_50(int32_t a1, float a2, float a3, int32_t a4) {
+    g4_kfn_689490(g4_u32(this), a1, g4_f2u(a2), a3, a4);
+}
+int32_t PhysicsHavokWorld::vslot_51() { return g4_kfn_68d740(g4_u32(this)); }
+void PhysicsHavokWorld::vslot_52() { g4_rec_6883f0(g4_u32(this)); }
+int32_t PhysicsHavokWorld::vslot_wpcl_postCollideCallback(void *a0, const void *a1) {
+    return g4_kfn_693f60(g4_u32(this), g4_u32(a0), g4_u32(a1));
+}
+
+
 // ============================================================================
 // Compile-time sizeof / dsize / alignof / field-offset static_asserts (ALL 23)
 // ============================================================================
@@ -445,6 +648,7 @@ static_assert(sizeof(PhysicsVehicleBrake) == 28 && alignof(PhysicsVehicleBrake) 
 static_assert(sizeof(PhysicsHavokBodyAction) == 36 && alignof(PhysicsHavokBodyAction) == 4 && sizeof(G4TailProbe<PhysicsHavokBodyAction, 1>) == 40, "PhysicsHavokBodyAction layout");
 static_assert(sizeof(PhysicsHavokBuoyancyAction) == 64 && alignof(PhysicsHavokBuoyancyAction) == 4 && sizeof(G4TailProbe<PhysicsHavokBuoyancyAction, 1>) == 68, "PhysicsHavokBuoyancyAction layout");
 static_assert(sizeof(PhysicsIgnoreBodyRayHitCollector) == 112 && alignof(PhysicsIgnoreBodyRayHitCollector) == 16 && sizeof(G4TailProbe<PhysicsIgnoreBodyRayHitCollector, 12>) == 112 && sizeof(G4TailProbe<PhysicsIgnoreBodyRayHitCollector, 13>) == 128, "PhysicsIgnoreBodyRayHitCollector dsize=100");
+static_assert(sizeof(PhysicsHavokWorld) == 372 && alignof(PhysicsHavokWorld) == 4 && sizeof(G4TailProbe<PhysicsHavokWorld, 1>) == 376, "PhysicsHavokWorld layout");
 
 #if defined(__clang__)
 #pragma clang diagnostic push
@@ -463,7 +667,50 @@ static_assert(offsetof(PhysicsVehicleBrake, m_minSpeedToBlock) == 0x18, "Physics
 static_assert(offsetof(PhysicsHavokBodyAction, m_bodyActionWord) == 0x20, "PhysicsHavokBodyAction::m_bodyActionWord");
 static_assert(offsetof(PhysicsHavokBuoyancyAction, m_arr_28) == 0x28 && offsetof(PhysicsHavokBuoyancyAction, m_arr_34) == 0x34, "PhysicsHavokBuoyancyAction arrays");
 static_assert(offsetof(PhysicsIgnoreBodyRayHitCollector, m_rayHitOutput) == 0x10 && offsetof(PhysicsIgnoreBodyRayHitCollector, m_ignoreCollidable) == 0x60, "PhysicsIgnoreBodyRayHitCollector offsets");
+static_assert(offsetof(PhysicsHavokWorld, m_havokData_b0) == 0xb0 && offsetof(PhysicsHavokWorld, m_areaBodyMap) == 0xc0 && offsetof(PhysicsHavokWorld, m_loadInPlaceMap) == 0xd8 && offsetof(PhysicsHavokWorld, m_stringListNext) == 0xf0 && offsetof(PhysicsHavokWorld, m_hashMap_f8) == 0xf8 && offsetof(PhysicsHavokWorld, m_physicsContext) == 0x12c && offsetof(PhysicsHavokWorld, m_arr_130) == 0x130 && offsetof(PhysicsHavokWorld, m_extStrings_13c) == 0x13c && offsetof(PhysicsHavokWorld, m_ownedObjs_148) == 0x148 && offsetof(PhysicsHavokWorld, m_visualDebugger) == 0x154 && offsetof(PhysicsHavokWorld, m_arr_164) == 0x164 && offsetof(PhysicsHavokWorld, m_mutex_170) == 0x170, "PhysicsHavokWorld offsets");
 #if defined(__clang__)
 #pragma clang diagnostic pop
 #endif
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12d: Game Physics Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204EB28, _ZTV16PhysicsHavokWind, 8); // [ZTV_PRIMARY] 0x204eb28
+G4_BIND_VTABLE(off_204EB68, _ZTV15GlfHkFileSystem, 8); // [ZTV_PRIMARY] 0x204eb68
+G4_BIND_VTABLE(off_204EBA8, _ZTV27PhysicsHavokCollisionFilter, 8); // [ZTV_PRIMARY] 0x204eba8
+G4_BIND_VTABLE(off_204EBE4, _ZTV27PhysicsHavokCollisionFilter, 68); // [ZTV_MI_1] 0x204ebe4
+G4_BIND_VTABLE(off_204EBF8, _ZTV27PhysicsHavokCollisionFilter, 88); // [ZTV_MI_2] 0x204ebf8
+G4_BIND_VTABLE(off_204EC14, _ZTV27PhysicsHavokCollisionFilter, 116); // [ZTV_MI_3] 0x204ec14
+G4_BIND_VTABLE(off_204EC28, _ZTV27PhysicsHavokCollisionFilter, 136); // [ZTV_MI_4] 0x204ec28
+G4_BIND_VTABLE(off_2052208, _ZTV13hkpWindRegion, 8); // [ZTV_PRIMARY] 0x2052208
+G4_BIND_VTABLE(off_2052228, _ZTV13hkpWindRegion, 40); // [ZTV_MI_1] 0x2052228
+G4_BIND_VTABLE(off_2052248, _ZTV17PhysicsHavokWorld, 8); // [ZTV_PRIMARY] 0x2052248
+G4_BIND_VTABLE(off_2052328, _ZTV17PhysicsHavokWorld, 232); // [ZTV_MI_SECONDARY] 0x2052328
+G4_BIND_VTABLE(off_2052348, _ZTV30PhysicsVehicleWheelCollideBase, 8); // [ZTV_PRIMARY] 0x2052348
+G4_BIND_VTABLE(off_20523A8, _ZTV33PhysicsVehicleRayCastWheelCollide, 8); // [ZTV_PRIMARY] 0x20523a8
+G4_BIND_VTABLE(off_2052408, _ZTV40PhysicsVehicleLinearCastWheelCollideBase, 8); // [ZTV_PRIMARY] 0x2052408
+G4_BIND_VTABLE(off_2054C68, _ZTV21GlfFileStreamHkReader, 8); // [ZTV_PRIMARY] 0x2054c68
+G4_BIND_VTABLE(off_2054CF0, _ZTV26hkpCharacterRigidBodyCinfo, 8); // [ZTV_PRIMARY] 0x2054cf0
+G4_BIND_VTABLE(off_2054D28, _ZTV27hkpWorldPostCollideListener, 8); // [ZTV_PRIMARY] 0x2054d28
+G4_BIND_VTABLE(off_2054E28, _ZTV22PhysicsVehicleInstance, 8); // [ZTV_PRIMARY] 0x2054e28
+G4_BIND_VTABLE(off_2054E7C, _ZTV22PhysicsVehicleInstance, 92); // [ZTV_MI_1] 0x2054e7c
+G4_BIND_VTABLE(off_2054EC8, _ZTV36PhysicsVehicleLinearCastWheelCollide, 8); // [ZTV_PRIMARY] 0x2054ec8
+G4_BIND_VTABLE(off_2055048, _ZTV23PhysicsHavokWorldBorder, 8); // [ZTV_PRIMARY] 0x2055048
+G4_BIND_VTABLE(off_205507C, _ZTV23PhysicsHavokWorldBorder, 60); // [ZTV_MI_1] 0x205507c
+G4_BIND_VTABLE(off_2055094, _ZTV23PhysicsHavokWorldBorder, 84); // [ZTV_MI_2] 0x2055094
+G4_BIND_VTABLE(off_20550AC, _ZTV23PhysicsHavokWorldBorder, 108); // [ZTV_MI_3] 0x20550ac
+G4_BIND_VTABLE(off_20550C8, _ZTV13hkpWorldCinfo, 8); // [ZTV_PRIMARY] 0x20550c8
+G4_BIND_VTABLE(off_2055148, _ZTV18WaterTriggerVolume, 8); // [ZTV_PRIMARY] 0x2055148
+G4_BIND_VTABLE(off_205518C, _ZTV18WaterTriggerVolume, 76); // [ZTV_MI_1] 0x205518c
+G4_BIND_VTABLE(off_20551B4, _ZTV18WaterTriggerVolume, 116); // [ZTV_MI_2] 0x20551b4
+G4_BIND_VTABLE(off_20551CC, _ZTV18WaterTriggerVolume, 140); // [ZTV_MI_3] 0x20551cc
+G4_BIND_VTABLE(off_2055208, _ZTV34PhysicsHavokClosestRayHitCollector, 8); // [ZTV_PRIMARY] 0x2055208
+G4_BIND_VTABLE(off_2055220, _ZTV27PhysicsHavokRayHitCollector, 8); // [ZTV_PRIMARY] 0x2055220
+G4_BIND_VTABLE(off_2055330, _ZTV32PhysicsIgnoreBodyRayHitCollector, 8); // [ZTV_PRIMARY] 0x2055330
+G4_BIND_VTABLE(off_20558E8, _ZTV19PhysicsVehicleBrake, 8); // [ZTV_PRIMARY] 0x20558e8
+G4_BIND_VTABLE(off_2057828, _ZTV22PhysicsHavokBodyAction, 8); // [ZTV_PRIMARY] 0x2057828
+G4_BIND_VTABLE(off_205786C, _ZTV22PhysicsHavokBodyAction, 76); // [ZTV_MI_1] 0x205786c
+G4_BIND_VTABLE(off_20578A8, _ZTV26PhysicsHavokBuoyancyAction, 8); // [ZTV_PRIMARY] 0x20578a8
+G4_BIND_VTABLE(off_20578E0, _ZTV26PhysicsHavokBuoyancyAction, 64); // [ZTV_MI_1] 0x20578e0
+// Bound 37 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

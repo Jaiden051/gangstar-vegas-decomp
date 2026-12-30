@@ -26,7 +26,7 @@ class hkpBroadPhaseCastCollector {
 public:
     struct Self { uint8_t opaque[256]; };
     static void operator delete(void *p, size_t nbytes); // HK_MEMORY_ROUTER_BLOCKFREE
-    virtual ~hkpBroadPhaseCastCollector() {}
+    virtual ~hkpBroadPhaseCastCollector(); // [0..1] D1=0x6b1900
     virtual double vslot_02_addBroadPhaseHandle(const void *a0, int32_t a1) = 0;
 };
 
@@ -34,7 +34,7 @@ class hkpCdBodyPairCollector {
 public:
     struct Self { uint8_t opaque[256]; };
     static void operator delete(void *p, size_t nbytes); // HK_MEMORY_ROUTER_BLOCKFREE
-    virtual ~hkpCdBodyPairCollector() {}
+    virtual ~hkpCdBodyPairCollector(); // [0..1] D1=0x6b0f50 D0=0x6b26b0
     virtual int32_t vslot_02_addCdBodyPair(const void *a0, const void *a1) = 0;
     virtual int32_t vslot_03_reset() { m_earlyOut = 0; return 0; } // x86 0x6b0f40
     uint8_t m_earlyOut;
@@ -45,7 +45,7 @@ class hkpCdPointCollector {
 public:
     struct Self { uint8_t opaque[256]; };
     static void operator delete(void *p, size_t nbytes); // HK_MEMORY_ROUTER_BLOCKFREE
-    virtual ~hkpCdPointCollector() {}
+    virtual ~hkpCdPointCollector(); // [0..1] D1=0x6b0f20 D0=0x6b2710
     virtual int32_t vslot_02_addCdPoint(const void *a0) = 0;
     virtual int32_t vslot_03_reset() { m_earlyOutDistanceBits = 0x7f7fffeeu; return 0; } // x86 0x6b0f10
     uint32_t m_earlyOutDistanceBits;
@@ -55,7 +55,7 @@ class hkpRayHitCollector {
 public:
     struct Self { uint8_t opaque[256]; };
     virtual int32_t vslot_00_addRayHit(const void *a0, const void *a1) = 0;
-    virtual ~hkpRayHitCollector() {} // [1..2]
+    virtual ~hkpRayHitCollector(); // [1..2] D1=0x6b0f70 D0=0x6b1b00
     uint32_t m_earlyOutHitFractionBits;
     static int shapeKeysFromCdBody(hkpRayHitCollector::Self *self, unsigned int *a2, int a3);
     template <typename A1, typename A2, typename A3, typename A4> static inline int shapeKeysFromCdBody(A1 a1, A2 a2, A3 a3, A4) { return hkpRayHitCollector::shapeKeysFromCdBody(g4_arg_cast<hkpRayHitCollector::Self *>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int>(a3)); }
@@ -64,7 +64,7 @@ public:
 class hkpCollidableCollidableFilter {
 public:
     struct Self { uint8_t opaque[256]; };
-    virtual ~hkpCollidableCollidableFilter() {}
+    virtual ~hkpCollidableCollidableFilter(); // [0..1] D1=0x6b0d30 D0=0x6b1c20
     virtual G4HkBoolSret vslot_ccf_isCollisionEnabled(const void *a0, const void *a1) const = 0;
     static void * staticClass();
 };
@@ -75,7 +75,7 @@ public:
     virtual G4HkBoolSret vslot_scf_isCollisionEnabled1(const void *a0, const void *a1, const void *a2, const void *a3, uint32_t a4) const = 0;
     virtual G4HkBoolSret vslot_scf_isCollisionEnabled2(const void *a0, const void *a1, const void *a2, const void *a3, const void *a4, uint32_t a5, uint32_t a6) const = 0;
     virtual int32_t vslot_scf_numShapeKeyHitsLimitBreached(const void *a0, const void *a1, const void *a2, const void *a3, void *a4, void *a5, int32_t a6) const = 0;
-    virtual ~hkpShapeCollectionFilter() {} // [3..4]
+    virtual ~hkpShapeCollectionFilter(); // [3..4] D1=0x6b0d70 D0=0x6b1bc0
     static void * staticClass();
 };
 
@@ -83,14 +83,14 @@ class hkpRayShapeCollectionFilter {
 public:
     struct Self { uint8_t opaque[256]; };
     virtual G4HkBoolSret vslot_rscf_isCollisionEnabled(const void *a0, const void *a1, uint32_t a2) const = 0;
-    virtual ~hkpRayShapeCollectionFilter() {} // [1..2]
+    virtual ~hkpRayShapeCollectionFilter(); // [1..2] D1=0x6b0d90 D0=0x6b1b90
     static void * staticClass();
 };
 
 class hkpRayCollidableFilter {
 public:
     struct Self { uint8_t opaque[256]; };
-    virtual ~hkpRayCollidableFilter() {}
+    virtual ~hkpRayCollidableFilter(); // [0..1] D1=0x6b0d50 D0=0x6b1bf0
     virtual G4HkBoolSret vslot_rcf_isCollisionEnabled(const void *a0, const void *a1) const = 0;
     static void * staticClass();
 };

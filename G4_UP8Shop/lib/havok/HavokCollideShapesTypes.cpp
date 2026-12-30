@@ -416,6 +416,7 @@ double hkpShape::vslot_17_getMaximumProjection(const void *a0) const { return g4
 int32_t hkpShape::vslot_18_calcSizeForSpu(const void *, int32_t) const { return g4_kfn_16992b0(); } // [18] 0x16992b0
 
 // --- hkpBvTreeShape (_ZTV14hkpBvTreeShape @ 0x2099240) ---
+hkpSphereRepShape::~hkpSphereRepShape() = default; // [0..1] 0x6b0e30 / 0x6b2770 (3A-12b Blocker #2)
 hkpBvTreeShape::~hkpBvTreeShape() = default;
 int32_t hkpBvTreeShape::vslot_20_castAabbImpl(const void *a0, const void *a1, void *a2) const { return g4_rec_1692f70(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2)); } // [20] 0x1692f70
 
@@ -989,3 +990,74 @@ __attribute__((unused)) void VerifyHavokCollideShapesLayouts() {
     static_assert(offsetof(hkMoppBvTreeShapeBase, m_code) == 0x14, "hkMoppBvTreeShapeBase::m_code");
 }
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12b: Havok Collide / Shapes / Agents / Broadphase) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20552A8, _ZTV17hkpSphereRepShape, 8); // [ZTV_PRIMARY] 0x20552a8
+G4_BIND_VTABLE(off_2099128, _ZTV14hkpSphereShape, 8); // [ZTV_PRIMARY] 0x2099128
+G4_BIND_VTABLE(off_2099248, _ZTV14hkpBvTreeShape, 8); // [ZTV_PRIMARY] 0x2099248
+G4_BIND_VTABLE(off_2099428, _ZTV16hkpCylinderShape, 8); // [ZTV_PRIMARY] 0x2099428
+G4_BIND_VTABLE(off_20994A8, _ZTV17hkpShapeContainer, 8); // [ZTV_PRIMARY] 0x20994a8
+G4_BIND_VTABLE(off_20994E8, _ZTV23hkpSingleShapeContainer, 8); // [ZTV_PRIMARY] 0x20994e8
+G4_BIND_VTABLE(off_20995E8, _ZTV12hkpShapeInfo, 8); // [ZTV_PRIMARY] 0x20995e8
+G4_BIND_VTABLE(off_2099628, _ZTV15hkpCapsuleShape, 8); // [ZTV_PRIMARY] 0x2099628
+G4_BIND_VTABLE(off_20996A8, _ZTV8hkpShape, 8); // [ZTV_PRIMARY] 0x20996a8
+G4_BIND_VTABLE(off_2099D88, _ZTV27hkpConvexTransformShapeBase, 8); // [ZTV_PRIMARY] 0x2099d88
+G4_BIND_VTABLE(off_2099DE8, _ZTV14hkpConvexShape, 8); // [ZTV_PRIMARY] 0x2099de8
+G4_BIND_VTABLE(off_2099F88, _ZTV12hkpListShape, 8); // [ZTV_PRIMARY] 0x2099f88
+G4_BIND_VTABLE(off_2099FFC, _ZTV12hkpListShape, 124); // [ZTV_MI_1] 0x2099ffc
+G4_BIND_VTABLE(off_209A4C0, _ZTVN27hkpStorageExtendedMeshShape18MeshSubpartStorageE, 8); // [ZTV_PRIMARY] 0x209a4c0
+G4_BIND_VTABLE(off_209A4E0, _ZTVN27hkpStorageExtendedMeshShape19ShapeSubpartStorageE, 8); // [ZTV_PRIMARY] 0x209a4e0
+G4_BIND_VTABLE(off_209A508, _ZTV27hkpStorageExtendedMeshShape, 8); // [ZTV_PRIMARY] 0x209a508
+G4_BIND_VTABLE(off_209A584, _ZTV27hkpStorageExtendedMeshShape, 132); // [ZTV_MI_1] 0x209a584
+G4_BIND_VTABLE(off_209A5C8, _ZTV12hkpShapeBase, 8); // [ZTV_PRIMARY] 0x209a5c8
+G4_BIND_VTABLE(off_209A7E8, _ZTV19hkpMultiSphereShape, 8); // [ZTV_PRIMARY] 0x209a7e8
+G4_BIND_VTABLE(off_209A8C8, _ZTV16hkpTriangleShape, 8); // [ZTV_PRIMARY] 0x209a8c8
+G4_BIND_VTABLE(off_209A948, _ZTV23hkpConvexTranslateShape, 8); // [ZTV_PRIMARY] 0x209a948
+G4_BIND_VTABLE(off_209ABA8, _ZTV18hkpConvexListShape, 8); // [ZTV_PRIMARY] 0x209aba8
+G4_BIND_VTABLE(off_209AC18, _ZTV18hkpConvexListShape, 120); // [ZTV_MI_1] 0x209ac18
+G4_BIND_VTABLE(off_209B068, _ZTV22hkpConvexVerticesShape, 8); // [ZTV_PRIMARY] 0x209b068
+G4_BIND_VTABLE(off_209B0E8, _ZTV21hkMoppBvTreeShapeBase, 8); // [ZTV_PRIMARY] 0x209b0e8
+G4_BIND_VTABLE(off_209B168, _ZTV18hkpMoppBvTreeShape, 8); // [ZTV_PRIMARY] 0x209b168
+G4_BIND_VTABLE(off_209B1E8, _ZTV16hkpMultiRayShape, 8); // [ZTV_PRIMARY] 0x209b1e8
+G4_BIND_VTABLE(off_209B2A8, _ZTV23hkpConvexTransformShape, 8); // [ZTV_PRIMARY] 0x209b2a8
+G4_BIND_VTABLE(off_209B328, _ZTV11hkpBoxShape, 8); // [ZTV_PRIMARY] 0x209b328
+G4_BIND_VTABLE(off_209B4C8, _ZTV17hkpTransformShape, 8); // [ZTV_PRIMARY] 0x209b4c8
+G4_BIND_VTABLE(off_209B588, _ZTV20hkpExtendedMeshShape, 8); // [ZTV_PRIMARY] 0x209b588
+G4_BIND_VTABLE(off_209B604, _ZTV20hkpExtendedMeshShape, 132); // [ZTV_MI_1] 0x209b604
+G4_BIND_VTABLE(off_209B888, _ZTV29hkpConvexVerticesConnectivity, 8); // [ZTV_PRIMARY] 0x209b888
+G4_BIND_VTABLE(off_209B9A8, _ZTV18hkpShapeCollection, 8); // [ZTV_PRIMARY] 0x209b9a8
+G4_BIND_VTABLE(off_209BA08, _ZTV18hkpShapeCollection, 104); // [ZTV_MI_1] 0x209ba08
+G4_BIND_VTABLE(off_209BBA8, _ZTV10hkpBvShape, 8); // [ZTV_PRIMARY] 0x209bba8
+G4_BIND_VTABLE(off_209BC68, _ZTV22hkpCompressedMeshShape, 8); // [ZTV_PRIMARY] 0x209bc68
+G4_BIND_VTABLE(off_209BCD8, _ZTV22hkpCompressedMeshShape, 120); // [ZTV_MI_1] 0x209bcd8
+G4_BIND_VTABLE(off_209E9A8, _ZTV39hkpStaticCompoundShapeBreakableMaterial, 8); // [ZTV_PRIMARY] 0x209e9a8
+G4_BIND_VTABLE(off_209FA60, _ZTV17hkpBreakableShape, 8); // [ZTV_PRIMARY] 0x209fa60
+G4_BIND_VTABLE(off_20A0648, _ZTV37hkpExtendedMeshShapeBreakableMaterial, 8); // [ZTV_PRIMARY] 0x20a0648
+G4_BIND_VTABLE(off_20A0AE8, _ZTV29hkpListShapeBreakableMaterial, 8); // [ZTV_PRIMARY] 0x20a0ae8
+G4_BIND_VTABLE(off_20A0BF0, _ZTV11hkpMoppCode, 8); // [ZTV_PRIMARY] 0x20a0bf0
+G4_BIND_VTABLE(off_20A0C18, _ZTV24hkpConvexPieceStreamData, 8); // [ZTV_PRIMARY] 0x20a0c18
+G4_BIND_VTABLE(off_20A0C60, _ZTV26hkpBvCompressedMeshShapeGc, 8); // [ZTV_PRIMARY] 0x20a0c60
+G4_BIND_VTABLE(off_20A0EC8, _ZTV24hkpBvCompressedMeshShape, 8); // [ZTV_PRIMARY] 0x20a0ec8
+G4_BIND_VTABLE(off_20A0F3C, _ZTV24hkpBvCompressedMeshShape, 124); // [ZTV_MI_1] 0x20a0f3c
+G4_BIND_VTABLE(off_20A1208, _ZTV22hkpStaticCompoundShape, 8); // [ZTV_PRIMARY] 0x20a1208
+G4_BIND_VTABLE(off_20A127C, _ZTV22hkpStaticCompoundShape, 124); // [ZTV_MI_1] 0x20a127c
+G4_BIND_VTABLE(off_20A12C8, _ZTV29hkpBvCompressedMeshShapeCinfo, 8); // [ZTV_PRIMARY] 0x20a12c8
+G4_BIND_VTABLE(off_20A1308, _ZTV36hkpDefaultBvCompressedMeshShapeCinfo, 8); // [ZTV_PRIMARY] 0x20a1308
+G4_BIND_VTABLE(off_20A13F0, _ZTV20hkpShapeContinueData, 8); // [ZTV_PRIMARY] 0x20a13f0
+G4_BIND_VTABLE(off_20A4288, _ZTV20hkpUserShapeHashUtil, 8); // [ZTV_PRIMARY] 0x20a4288
+G4_BIND_VTABLE(off_20A43E8, _ZTV26hkpUserConvexRadiusBuilder, 8); // [ZTV_PRIMARY] 0x20a43e8
+G4_BIND_VTABLE(off_20B1A68, _ZTV34hkpTriSampledHeightFieldCollection, 8); // [ZTV_PRIMARY] 0x20b1a68
+G4_BIND_VTABLE(off_20B1AD8, _ZTV34hkpTriSampledHeightFieldCollection, 120); // [ZTV_MI_1] 0x20b1ad8
+G4_BIND_VTABLE(off_20B1B88, _ZTV33hkpStorageSampledHeightFieldShape, 8); // [ZTV_PRIMARY] 0x20b1b88
+G4_BIND_VTABLE(off_20B1C28, _ZTV26hkpSampledHeightFieldShape, 8); // [ZTV_PRIMARY] 0x20b1c28
+G4_BIND_VTABLE(off_20B1CA8, _ZTVN19hkpStorageMeshShape14SubpartStorageE, 8); // [ZTV_PRIMARY] 0x20b1ca8
+G4_BIND_VTABLE(off_20B1CC8, _ZTV19hkpStorageMeshShape, 8); // [ZTV_PRIMARY] 0x20b1cc8
+G4_BIND_VTABLE(off_20B1D3C, _ZTV19hkpStorageMeshShape, 124); // [ZTV_MI_1] 0x20b1d3c
+G4_BIND_VTABLE(off_20B1DA8, _ZTV12hkpMeshShape, 8); // [ZTV_PRIMARY] 0x20b1da8
+G4_BIND_VTABLE(off_20B1E1C, _ZTV12hkpMeshShape, 124); // [ZTV_MI_1] 0x20b1e1c
+G4_BIND_VTABLE(off_20B1E68, _ZTV18hkpSimpleMeshShape, 8); // [ZTV_PRIMARY] 0x20b1e68
+G4_BIND_VTABLE(off_20B1ED4, _ZTV18hkpSimpleMeshShape, 116); // [ZTV_MI_1] 0x20b1ed4
+G4_BIND_VTABLE(off_20B2328, _ZTV26hkpMoppCachedShapeMediator, 8); // [ZTV_PRIMARY] 0x20b2328
+// Bound 66 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

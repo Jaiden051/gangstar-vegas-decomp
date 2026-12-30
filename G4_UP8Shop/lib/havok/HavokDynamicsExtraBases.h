@@ -14,7 +14,7 @@
 class hkpCharacterControllerCinfo : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkpCharacterControllerCinfo() override {}
+    ~hkpCharacterControllerCinfo() override; // [0..1] D1=0x6b1340 D0=0x6b2640
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void * staticClass();
 };

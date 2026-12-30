@@ -68,7 +68,7 @@ public:
 class hkpSphereRepShape : public hkpShape {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkpSphereRepShape() override {}
+    ~hkpSphereRepShape() override; // [0..1] D1=0x6b0e30 D0=0x6b2770
     static void * staticClass();
 };
 

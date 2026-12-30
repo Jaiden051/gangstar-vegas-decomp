@@ -232,7 +232,7 @@ public:
     virtual double GetFixedTimestep() const = 0;                                                 // [11] +0x2c (pure; Havok 0x6b1320; softfp double!)
     virtual bool RayCast(const QueryCollideRay &ray, CollideOutput &out) = 0;                    // [12] +0x30 (pure; Havok 0x6a4530)
     virtual bool RayCast(const QueryCollideRay &ray, G4VectorRaw &outList) = 0;                  // [13] +0x34 (pure; Havok 0x6afb10)
-    virtual bool RayGroupCast(const G4VectorRaw &rays, G4VectorRaw &outList, bool flag) = 0;     // [14] +0x38 (pure; Havok 0x6aefa0)
+    virtual bool RayGroupCast(int32_t a1, int32_t count, bool flag, char *a4, int32_t *a5) = 0;  // [14] +0x38 (pure; Havok 0x6aefa0; x86 6-word ABI)
     virtual bool Query(const QueryInput &input, G4VectorRaw &outList) = 0;                       // [15] +0x3c (pure; Havok 0x6ad560)
     virtual int32_t CreateCache(const QueryCollideShape &shape) = 0;                             // [16] +0x40 (pure; Havok 0x69d260)
     virtual void ReleaseCache(const char *name) = 0;                                             // [17] +0x44 (pure; Havok 0x68e600)

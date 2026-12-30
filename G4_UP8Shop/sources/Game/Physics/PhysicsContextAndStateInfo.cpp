@@ -1069,3 +1069,47 @@ void PhysicsBoatContext::VerifyLayout()
     static_assert(sizeof(PhysicsBoatContext) == 20, "PhysicsBoatContext size mismatch");
     static_assert(alignof(PhysicsBoatContext) == 4, "PhysicsBoatContext align mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-12d: Game Physics Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204E060, _ZTV30PhysicsHelicopterContextOutput, 8); // [ZTV_PRIMARY] 0x204e060
+G4_BIND_VTABLE(off_2055490, _ZTV32PhysicsCharacterStateInWaterInfo, 8); // [ZTV_PRIMARY] 0x2055490
+G4_BIND_VTABLE(off_20554F0, _ZTV34PhysicsCharacterStateParachuteInfo, 8); // [ZTV_PRIMARY] 0x20554f0
+G4_BIND_VTABLE(off_2055510, _ZTV23PhysicsCharacterContext, 8); // [ZTV_PRIMARY] 0x2055510
+G4_BIND_VTABLE(off_2055528, _ZTV28PhysicsCharacterContextInput, 8); // [ZTV_PRIMARY] 0x2055528
+G4_BIND_VTABLE(off_2055540, _ZTV29PhysicsCharacterContextOutput, 8); // [ZTV_PRIMARY] 0x2055540
+G4_BIND_VTABLE(off_2055590, _ZTV34PhysicsCharacterStateSkydivingInfo, 8); // [ZTV_PRIMARY] 0x2055590
+G4_BIND_VTABLE(off_2055630, _ZTV32PhysicsHelicopterStateFlyingInfo, 8); // [ZTV_PRIMARY] 0x2055630
+G4_BIND_VTABLE(off_2055690, _ZTV34PhysicsHelicopterStateOnGroundInfo, 8); // [ZTV_PRIMARY] 0x2055690
+G4_BIND_VTABLE(off_20556B0, _ZTV24PhysicsHelicopterContext, 8); // [ZTV_PRIMARY] 0x20556b0
+G4_BIND_VTABLE(off_20556C8, _ZTV29PhysicsHelicopterContextInput, 8); // [ZTV_PRIMARY] 0x20556c8
+G4_BIND_VTABLE(off_2055750, _ZTV29PhysicsJetpackStateFlyingInfo, 8); // [ZTV_PRIMARY] 0x2055750
+G4_BIND_VTABLE(off_20557B0, _ZTV31PhysicsJetpackStateOnGroundInfo, 8); // [ZTV_PRIMARY] 0x20557b0
+G4_BIND_VTABLE(off_20557D0, _ZTV21PhysicsJetpackContext, 8); // [ZTV_PRIMARY] 0x20557d0
+G4_BIND_VTABLE(off_20557E8, _ZTV26PhysicsJetpackContextInput, 8); // [ZTV_PRIMARY] 0x20557e8
+G4_BIND_VTABLE(off_2055800, _ZTV14PhysicsContext, 8); // [ZTV_PRIMARY] 0x2055800
+G4_BIND_VTABLE(off_2055818, _ZTV19PhysicsContextInput, 8); // [ZTV_PRIMARY] 0x2055818
+G4_BIND_VTABLE(off_2055830, _ZTV20PhysicsContextOutput, 8); // [ZTV_PRIMARY] 0x2055830
+G4_BIND_VTABLE(off_2055870, _ZTV16PhysicsStateInfo, 8); // [ZTV_PRIMARY] 0x2055870
+G4_BIND_VTABLE(off_20558A8, _ZTV18PhysicsVTOLContext, 8); // [ZTV_PRIMARY] 0x20558a8
+G4_BIND_VTABLE(off_20558C8, _ZTV23PhysicsVTOLContextInput, 8); // [ZTV_PRIMARY] 0x20558c8
+G4_BIND_VTABLE(off_2058688, _ZTV27PhysicsJetpackContextOutput, 8); // [ZTV_PRIMARY] 0x2058688
+G4_BIND_VTABLE(off_20586A0, _ZTV24PhysicsVTOLContextOutput, 8); // [ZTV_PRIMARY] 0x20586a0
+G4_BIND_VTABLE(off_2058B70, _ZTV30PhysicsAirplaneStateFlyingInfo, 8); // [ZTV_PRIMARY] 0x2058b70
+G4_BIND_VTABLE(off_2058BD0, _ZTV32PhysicsAirplaneStateOnGroundInfo, 8); // [ZTV_PRIMARY] 0x2058bd0
+G4_BIND_VTABLE(off_2058BF0, _ZTV22PhysicsAirplaneContext, 8); // [ZTV_PRIMARY] 0x2058bf0
+G4_BIND_VTABLE(off_2058C08, _ZTV27PhysicsAirplaneContextInput, 8); // [ZTV_PRIMARY] 0x2058c08
+G4_BIND_VTABLE(off_2058C20, _ZTV28PhysicsAirplaneContextOutput, 8); // [ZTV_PRIMARY] 0x2058c20
+G4_BIND_VTABLE(off_2058CB0, _ZTV25PhysicsBikeStateInAirInfo, 8); // [ZTV_PRIMARY] 0x2058cb0
+G4_BIND_VTABLE(off_2058D10, _ZTV28PhysicsBikeStateOnGroundInfo, 8); // [ZTV_PRIMARY] 0x2058d10
+G4_BIND_VTABLE(off_2058D70, _ZTV18PhysicsBikeContext, 8); // [ZTV_PRIMARY] 0x2058d70
+G4_BIND_VTABLE(off_2058D88, _ZTV23PhysicsBikeContextInput, 8); // [ZTV_PRIMARY] 0x2058d88
+G4_BIND_VTABLE(off_2058DA0, _ZTV24PhysicsBikeContextOutput, 8); // [ZTV_PRIMARY] 0x2058da0
+G4_BIND_VTABLE(off_2058E30, _ZTV25PhysicsBoatStateInAirInfo, 8); // [ZTV_PRIMARY] 0x2058e30
+G4_BIND_VTABLE(off_2058ED0, _ZTV27PhysicsBoatStateOnWaterInfo, 8); // [ZTV_PRIMARY] 0x2058ed0
+G4_BIND_VTABLE(off_2058EF0, _ZTV18PhysicsBoatContext, 8); // [ZTV_PRIMARY] 0x2058ef0
+G4_BIND_VTABLE(off_2058F08, _ZTV23PhysicsBoatContextInput, 8); // [ZTV_PRIMARY] 0x2058f08
+G4_BIND_VTABLE(off_2058F20, _ZTV24PhysicsBoatContextOutput, 8); // [ZTV_PRIMARY] 0x2058f20
+G4_BIND_VTABLE(off_2058FF0, _ZTV30PhysicsCharacterStateInAirInfo, 8); // [ZTV_PRIMARY] 0x2058ff0
+// Bound 39 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

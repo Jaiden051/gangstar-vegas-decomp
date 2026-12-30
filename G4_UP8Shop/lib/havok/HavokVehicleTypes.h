@@ -39,7 +39,7 @@ public:
 class hkpVehicleBrake : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkpVehicleBrake() override {}
+    ~hkpVehicleBrake() override; // [0..1] D1=0x6b0de0 D0=0x6b2850
     virtual int32_t vslot_05_calcBreakingInfo(float a0, const void *a1, const void *a2, void *a3) = 0; // [5] pure
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void * staticClass();
@@ -49,7 +49,7 @@ public:
 class hkpVehicleDriverInputStatus : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkpVehicleDriverInputStatus() override {}
+    ~hkpVehicleDriverInputStatus() override; // [0..1] D1=0x6d2480 D0=0x6d3360
     virtual int32_t vslot_05_clone() const = 0; // [5] pure
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void * staticClass();
@@ -74,7 +74,7 @@ public:
 class hkpVehicleWheelCollide : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
-    ~hkpVehicleWheelCollide() override {}
+    ~hkpVehicleWheelCollide() override; // [0..1] D1=0x6b0e10 D0=0x6b27e0
     virtual int32_t vslot_05_init(const void *a0) = 0; // [5] pure
     virtual int32_t vslot_06_collideWheels(float a0, const void *a1, void *a2) = 0; // [6] pure
     virtual int32_t vslot_07_getPhantoms(void *a0) = 0; // [7] pure

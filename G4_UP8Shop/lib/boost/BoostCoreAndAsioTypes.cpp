@@ -900,3 +900,40 @@ void G4_VerifyWave33BBoostLayouts() {
 }
 
 } // namespace boost
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-13: Boost & GNU Stream Adapters) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_203E2A0, _ZTVN5boost12_GLOBAL__N_126externally_launched_threadE, 8); // [ZTV_PRIMARY] 0x203e2a0
+G4_BIND_VTABLE(off_2048428, _ZTVN5boost6system12system_errorE, 8); // [ZTV_PRIMARY] 0x2048428
+G4_BIND_VTABLE(off_20492A8, _ZTVN5boost6system14error_categoryE, 8); // [ZTV_PRIMARY] 0x20492a8
+G4_BIND_VTABLE(off_20492E8, _ZTVN5boost4asio5error6detail14netdb_categoryE, 8); // [ZTV_PRIMARY] 0x20492e8
+G4_BIND_VTABLE(off_2049328, _ZTVN5boost4asio5error6detail17addrinfo_categoryE, 8); // [ZTV_PRIMARY] 0x2049328
+G4_BIND_VTABLE(off_2049368, _ZTVN5boost4asio5error6detail13misc_categoryE, 8); // [ZTV_PRIMARY] 0x2049368
+G4_BIND_VTABLE(off_2049550, _ZTVN5boost16thread_exceptionE, 8); // [ZTV_PRIMARY] 0x2049550
+G4_BIND_VTABLE(off_2049568, _ZTVN5boost21thread_resource_errorE, 8); // [ZTV_PRIMARY] 0x2049568
+G4_BIND_VTABLE(off_20495A8, _ZTVN5boost17bad_function_callE, 8); // [ZTV_PRIMARY] 0x20495a8
+G4_BIND_VTABLE(off_20495E0, _ZTVN5boost10lock_errorE, 8); // [ZTV_PRIMARY] 0x20495e0
+G4_BIND_VTABLE(off_2068D98, _ZTVN5boost9gregorian16bad_day_of_monthE, 8); // [ZTV_PRIMARY] 0x2068d98
+G4_BIND_VTABLE(off_2068DB0, _ZTVN5boost9gregorian9bad_monthE, 8); // [ZTV_PRIMARY] 0x2068db0
+G4_BIND_VTABLE(off_2068DC8, _ZTVN5boost9gregorian8bad_yearE, 8); // [ZTV_PRIMARY] 0x2068dc8
+G4_BIND_VTABLE(off_2068E28, _ZTVN5boost9gregorian11bad_weekdayE, 8); // [ZTV_PRIMARY] 0x2068e28
+G4_BIND_VTABLE(off_2068E40, _ZTVN5boost9gregorian15bad_day_of_yearE, 8); // [ZTV_PRIMARY] 0x2068e40
+G4_BIND_VTABLE(off_20920E8, _ZTVN5boost4asio5error6detail12ssl_categoryE, 8); // [ZTV_PRIMARY] 0x20920e8
+G4_BIND_VTABLE(off_20922D8, _ZTVN5boost4asio10io_service7serviceE, 8); // [ZTV_PRIMARY] 0x20922d8
+G4_BIND_VTABLE(off_2092308, _ZTVN5boost4asio6detail15task_io_serviceE, 8); // [ZTV_PRIMARY] 0x2092308
+G4_BIND_VTABLE(off_2092878, _ZTVN5boost4asio6detail12posix_thread9func_baseE, 8); // [ZTV_PRIMARY] 0x2092878
+G4_BIND_VTABLE(off_2092B58, _ZTVN5boost4asio6detail13epoll_reactorE, 8); // [ZTV_PRIMARY] 0x2092b58
+G4_BIND_VTABLE(off_2092BB8, _ZTVN5boost4asio3ssl6detail20verify_callback_baseE, 8); // [ZTV_PRIMARY] 0x2092bb8
+G4_BIND_VTABLE(off_2092C28, _ZTVN5boost4asio6detail16timer_queue_baseE, 8); // [ZTV_PRIMARY] 0x2092c28
+G4_BIND_VTABLE(off_2092C68, _ZTVN5boost4asio6detail11timer_queueINS0_11time_traitsINS_10posix_time5ptimeEEEEE, 8); // [ZTV_PRIMARY] 0x2092c68
+G4_BIND_VTABLE(off_2093D18, _ZTVN5boost15condition_errorE, 8); // [ZTV_PRIMARY] 0x2093d18
+G4_BIND_VTABLE(off_20A91C8, _ZTVN5boost6system12_GLOBAL__N_122generic_error_categoryE, 8); // [ZTV_PRIMARY] 0x20a91c8
+G4_BIND_VTABLE(off_20A9208, _ZTVN5boost6system12_GLOBAL__N_121system_error_categoryE, 8); // [ZTV_PRIMARY] 0x20a9208
+G4_BIND_VTABLE(off_20A93D0, _ZTVN5boost16exception_detail10clone_baseE, 8); // [ZTV_PRIMARY] 0x20a93d0
+G4_BIND_VTABLE(off_20A93E8, _ZTVN5boost16exception_detail10bad_alloc_E, 8); // [ZTV_PRIMARY] 0x20a93e8
+G4_BIND_VTABLE(off_20A93F8, _ZTVN5boost16exception_detail10bad_alloc_E, 24); // [ZTV_MI_1] 0x20a93f8
+G4_BIND_VTABLE(off_20A9428, _ZTVN5boost16exception_detail14bad_exception_E, 8); // [ZTV_PRIMARY] 0x20a9428
+G4_BIND_VTABLE(off_20A9438, _ZTVN5boost16exception_detail14bad_exception_E, 24); // [ZTV_MI_1] 0x20a9438
+G4_BIND_VTABLE(off_20A9450, _ZTVN5boost6detail16thread_data_baseE, 8); // [ZTV_PRIMARY] 0x20a9450
+// Bound 32 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===
