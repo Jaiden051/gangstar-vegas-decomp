@@ -269,16 +269,13 @@ gameswf::RenderFX::Self * gameswf::RenderFX::getRootHandle(gameswf::RenderFX::Se
 gameswf::RenderFX::Self * gameswf::RenderFX::getStage(gameswf::RenderFX::Self *self, int a2)
 {
   int v2;
-  typedef uint8_t _g4_t_v4[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
+  union {
+    alignas(16) uint8_t _g4_raw[36];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; gameswf::RefCounted::Self *_m; } _s1;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._m0;
+  gameswf::RefCounted::Self *&v5 = _g4_u0._s1._m;
 
   v2 = *(uint32_t *)(a2 + 36);
   v4[0] = 5;

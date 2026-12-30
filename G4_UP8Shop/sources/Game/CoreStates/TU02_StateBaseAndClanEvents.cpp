@@ -1077,22 +1077,10 @@ glwebtools::Self * sub_54FF30(glwebtools::JsonWriter::Self *a1, int a2)
   const glwebtools::Json::Value::Self *v8;
   glwebtools::Json::Value::Self *v9;
   glwebtools::Json::Value::Self *v10;
-  typedef glwebtools::Json::Value::Self *_g4_t_v11;
-  typedef int _g4_t_v12[2];
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[32];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v12)) > _g4_s1 ? (20u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v14)) > _g4_s3 ? (44u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
+  glwebtools::Json::Value::Self *v11;
+  int v12[2];
+  alignas(4) uint8_t v13[16];
+  alignas(4) uint8_t v14[32];
 
   g4_std::string::construct_copy(v12, a2);
   v4 = *(char ***)(a2 + 4);
@@ -1209,22 +1197,10 @@ glwebtools::Self * sub_5502D0(glwebtools::JsonWriter::Self *a1, int a2)
   const glwebtools::Json::Value::Self *v8;
   glwebtools::Json::Value::Self *v9;
   glwebtools::Json::Value::Self *v10;
-  typedef glwebtools::Json::Value::Self *_g4_t_v11;
-  typedef int _g4_t_v12[2];
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[32];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v12)) > _g4_s1 ? (20u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v14)) > _g4_s3 ? (44u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
+  glwebtools::Json::Value::Self *v11;
+  int v12[2];
+  alignas(4) uint8_t v13[16];
+  alignas(4) uint8_t v14[32];
 
   g4_std::string::construct_copy(v12, a2);
   v4 = *(uint32_t *)(a2 + 4);
@@ -10321,37 +10297,14 @@ int sub_55ECE0(int a1, int a2, Json::Value::Self *a3)
   int Instance;
   int result;
   int v5;
-  typedef time_t *_g4_t_timer;
-  typedef time_t _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[4];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[4];
-  typedef uint8_t _g4_t_v13[16];
-  typedef time_t _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_timer)) > _g4_s0 ? (0u + sizeof(_g4_t_timer)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v8)) > _g4_s2 ? (24u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v9)) > _g4_s3 ? (28u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v10)) > _g4_s4 ? (36u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v11)) > _g4_s5 ? (40u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v12)) > _g4_s6 ? (56u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v13)) > _g4_s7 ? (60u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v14)) > _g4_s8 ? (76u + sizeof(_g4_t_v14)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 56u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 60u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 76u);
+  time_t *timer;
+  union { time_t v7; int v8; };
+  int v9;
+  alignas(4) uint8_t v10[4];
+  alignas(8) uint8_t v11[16];
+  alignas(8) uint8_t v12[4];
+  alignas(4) uint8_t v13[16];
+  time_t v14;
 
   Instance = (int)(uintptr_t)(gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)timer));
   result = gaia::CrmManager::TriggerPointCut(Instance, a2, a3);
@@ -17441,22 +17394,10 @@ bool sub_56ED50(int a1, const char **a2)
   Json::Value::Self *v2;
   int Instance;
   int IsPointcutAvailable;
-  typedef gaia::CrmManager::Self *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
+  gaia::CrmManager::Self *v6;
+  alignas(16) uint8_t v7[16];
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[28];
 
   Json::Value::Construct(v7, 0);
   Json::Value::Construct((Json::Value::Self *)v8, *a2);
@@ -23227,16 +23168,13 @@ int sub_584230(int a1, int a2, Json::Value::Self *a3)
 {
   int v3;
   int v4;
-  typedef uint8_t _g4_t_v6[4];
-  typedef uint8_t _g4_t_v7[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  union {
+    alignas(4) uint8_t _g4_raw[32];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[28]; } _s1;
+  } _g4_u0;
+  uint8_t (&v6)[4] = _g4_u0._m0;
+  uint8_t (&v7)[28] = _g4_u0._s1._m;
 
   g4_std::string::construct_copy(v6, a2);
   Json::Value::Construct((Json::Value::Self *)v7, a3);
@@ -23271,40 +23209,25 @@ void sub_584300(int a1, int a2, char a3)
   int v5;
   const Json::Value::Self *v6;
   Json::Value::Self *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[16];
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[16];
-  typedef uint8_t _g4_t_v15[16];
-  typedef uint8_t _g4_t_v16[4];
-  typedef uint8_t _g4_t_v17[28];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v9)) > _g4_s1 ? (23u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v11)) > _g4_s3 ? (44u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v12)) > _g4_s4 ? (60u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v13)) > _g4_s5 ? (76u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v14)) > _g4_s6 ? (92u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (108u + sizeof(_g4_t_v15)) > _g4_s7 ? (108u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (124u + sizeof(_g4_t_v16)) > _g4_s8 ? (124u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (128u + sizeof(_g4_t_v17)) > _g4_s9 ? (128u + sizeof(_g4_t_v17)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 23u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 76u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 92u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 108u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 124u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 128u);
+  int v8;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v9)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v10[16];
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[16];
+  alignas(4) uint8_t v13[16];
+  alignas(4) uint8_t v14[16];
+  alignas(4) uint8_t v15[16];
+  union {
+    alignas(4) uint8_t _g4_raw[32];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[28]; } _s1;
+  } _g4_u1;
+  uint8_t (&v16)[4] = _g4_u1._m0;
+  uint8_t (&v17)[28] = _g4_u1._s1._m;
 
   Json::Value::Construct(v10, 0);
   if ( a3 != 0 )
@@ -23378,31 +23301,22 @@ void sub_584580(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -23604,28 +23518,17 @@ void sub_585420(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[4];
-  typedef uint8_t _g4_t_v11[28];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v8)) > _g4_s2 ? (44u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v9)) > _g4_s3 ? (60u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v10)) > _g4_s4 ? (76u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v11)) > _g4_s5 ? (80u + sizeof(_g4_t_v11)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 44u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 60u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 76u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 80u);
+  int v6;
+  alignas(4) uint8_t v7[16];
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  union {
+    alignas(4) uint8_t _g4_raw[32];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[28]; } _s1;
+  } _g4_u0;
+  uint8_t (&v10)[4] = _g4_u0._m0;
+  uint8_t (&v11)[28] = _g4_u0._s1._m;
 
   Json::Value::Construct(v7, 0);
   Json::Value::Construct((Json::Value::Self *)v8, *a2);
@@ -23669,31 +23572,22 @@ void sub_5855A0(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -23738,28 +23632,21 @@ void sub_585710()
   uint32_t *v0;
   int v1;
   int v2;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef uint8_t _g4_t_v5[16];
-  typedef uint8_t _g4_t_v6[16];
-  typedef uint8_t _g4_t_v7[4];
-  typedef uint8_t _g4_t_v8[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v4)) > _g4_s1 ? (23u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v6)) > _g4_s3 ? (44u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v7)) > _g4_s4 ? (60u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v8)) > _g4_s5 ? (64u + sizeof(_g4_t_v8)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 23u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 44u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 60u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 64u);
+  int v3;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v5[16];
+  alignas(4) uint8_t v6[16];
+  union {
+    alignas(4) uint8_t _g4_raw[32];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[28]; } _s1;
+  } _g4_u1;
+  uint8_t (&v7)[4] = _g4_u1._m0;
+  uint8_t (&v8)[28] = _g4_u1._s1._m;
 
   Json::Value::Construct(v5, 0);
   Json::Value::Construct((Json::Value::Self *)v6, (const Json::Value::Self *)v5);
@@ -23801,31 +23688,22 @@ void sub_585860(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -23874,37 +23752,24 @@ void sub_5859D0(int a1, const char **a2, int a3, char a4)
   uint32_t *v8;
   int v9;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[16];
-  typedef uint8_t _g4_t_v15[16];
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[16];
-  typedef uint8_t _g4_t_v18[4];
-  typedef uint8_t _g4_t_v19[44];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v12)) > _g4_s1 ? (23u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v14)) > _g4_s3 ? (44u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v15)) > _g4_s4 ? (60u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v16)) > _g4_s5 ? (76u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v17)) > _g4_s6 ? (92u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (108u + sizeof(_g4_t_v18)) > _g4_s7 ? (108u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (112u + sizeof(_g4_t_v19)) > _g4_s8 ? (112u + sizeof(_g4_t_v19)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 23u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 76u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 92u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 108u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 112u);
+  int v11;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v12)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v13[16];
+  alignas(4) uint8_t v14[16];
+  alignas(4) uint8_t v15[16];
+  alignas(4) uint8_t v16[16];
+  alignas(4) uint8_t v17[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v18)[4] = _g4_u1._m0;
+  uint8_t (&v19)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v13, 0);
   Json::Value::Construct((Json::Value::Self *)v14, *a2);
@@ -23961,31 +23826,22 @@ void sub_585BE0(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -24031,31 +23887,22 @@ void sub_585D50(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -24101,31 +23948,22 @@ void sub_585EC0(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -24172,34 +24010,23 @@ void sub_586030(int a1, const char **a2)
   uint32_t *v4;
   int v5;
   int v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[16];
-  typedef uint8_t _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[44];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v8)) > _g4_s1 ? (23u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v10)) > _g4_s3 ? (44u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v11)) > _g4_s4 ? (60u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v12)) > _g4_s5 ? (76u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v13)) > _g4_s6 ? (92u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v14)) > _g4_s7 ? (96u + sizeof(_g4_t_v14)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 23u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 60u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 76u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 92u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 96u);
+  int v7;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v8)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v13)[4] = _g4_u1._m0;
+  uint8_t (&v14)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v9, 0);
   Json::Value::Construct((Json::Value::Self *)v10, *a2);
@@ -24249,31 +24076,22 @@ void sub_5861E0(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -24320,34 +24138,23 @@ void sub_586350(int a1, const char **a2)
   uint32_t *v4;
   int v5;
   int v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[16];
-  typedef uint8_t _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[44];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v8)) > _g4_s1 ? (23u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v10)) > _g4_s3 ? (44u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v11)) > _g4_s4 ? (60u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v12)) > _g4_s5 ? (76u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v13)) > _g4_s6 ? (92u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v14)) > _g4_s7 ? (96u + sizeof(_g4_t_v14)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 23u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 60u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 76u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 92u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 96u);
+  int v7;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v8)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v13)[4] = _g4_u1._m0;
+  uint8_t (&v14)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v9, 0);
   Json::Value::Construct((Json::Value::Self *)v10, *a2);
@@ -24397,31 +24204,22 @@ void sub_586500(int a1, const char **a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, *a2);
@@ -24467,31 +24265,22 @@ void sub_586670(int a1, int a2)
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v7)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v8[16];
+  alignas(4) uint8_t v9[16];
+  alignas(4) uint8_t v10[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v11)[4] = _g4_u1._m0;
+  uint8_t (&v12)[44] = _g4_u1._s1._m;
 
   Json::Value::Construct(v8, 0);
   Json::Value::Construct((Json::Value::Self *)v9, a2);
@@ -25088,31 +24877,22 @@ int * sub_588A10(int a1)
   int v13;
   int v14;
   int *result;
-  typedef char *_g4_t_v16;
-  typedef uint8_t _g4_t_v17[5];
-  typedef uint8_t _g4_t_v18[16];
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[16];
-  typedef uint8_t _g4_t_v21[4];
-  typedef uint8_t _g4_t_v22[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v17)) > _g4_s1 ? (23u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v18)) > _g4_s2 ? (28u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v19)) > _g4_s3 ? (44u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v20)) > _g4_s4 ? (60u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v21)) > _g4_s5 ? (76u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v22)) > _g4_s6 ? (80u + sizeof(_g4_t_v22)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 23u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 76u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 80u);
+  char *v16;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v17)[5] = _g4_u0._s0._m;
+  alignas(4) uint8_t v18[16];
+  alignas(4) uint8_t v19[16];
+  alignas(4) uint8_t v20[16];
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[44]; } _s1;
+  } _g4_u1;
+  uint8_t (&v21)[4] = _g4_u1._m0;
+  uint8_t (&v22)[44] = _g4_u1._s1._m;
 
   v1 = *(int **)(a1 + 12);
   v2 = *(int **)(a1 + 16);
@@ -25222,40 +25002,25 @@ void sub_588D70(int a1, int a2, int a3)
   int v6;
   const Json::Value::Self *v7;
   Json::Value::Self *v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[16];
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[16];
-  typedef uint8_t _g4_t_v15[16];
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[4];
-  typedef uint8_t _g4_t_v18[28];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v10)) > _g4_s1 ? (23u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v12)) > _g4_s3 ? (44u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v13)) > _g4_s4 ? (60u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v14)) > _g4_s5 ? (76u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v15)) > _g4_s6 ? (92u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (108u + sizeof(_g4_t_v16)) > _g4_s7 ? (108u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (124u + sizeof(_g4_t_v17)) > _g4_s8 ? (124u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (128u + sizeof(_g4_t_v18)) > _g4_s9 ? (128u + sizeof(_g4_t_v18)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 23u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 60u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 76u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 92u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 108u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 124u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 128u);
+  int v9;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v10)[4] = _g4_u0._s0._m;
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[16];
+  alignas(4) uint8_t v13[16];
+  alignas(4) uint8_t v14[16];
+  alignas(4) uint8_t v15[16];
+  alignas(4) uint8_t v16[16];
+  union {
+    alignas(4) uint8_t _g4_raw[32];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[28]; } _s1;
+  } _g4_u1;
+  uint8_t (&v17)[4] = _g4_u1._m0;
+  uint8_t (&v18)[28] = _g4_u1._s1._m;
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
@@ -28324,22 +28089,10 @@ glwebtools::Self * sub_59DA40(glwebtools::JsonWriter::Self *a1, int a2)
   const glwebtools::Json::Value::Self *v6;
   glwebtools::Json::Value::Self *v7;
   glwebtools::Json::Value::Self *v8;
-  typedef glwebtools::Json::Value::Self *_g4_t_v9;
-  typedef int _g4_t_v10[2];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[32];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v12)) > _g4_s3 ? (44u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
+  glwebtools::Json::Value::Self *v9;
+  int v10[2];
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[32];
 
   g4_std::string::construct_copy(v10, a2);
   v2 = *(char **)(a2 + 4);

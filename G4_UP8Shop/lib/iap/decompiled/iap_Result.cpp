@@ -61,49 +61,19 @@ int iap::Result::read(iap::Result::Self *self, const glwebtools::JsonReader::Sel
   const glwebtools::Json::Value::Self *v8;
   const glwebtools::Json::Value::Self *v9;
   void *v10;
-  typedef glwebtools::Self *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14[4];
-  typedef int _g4_t_v15;
-  typedef int *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef uint8_t _g4_t_v23[28];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (33u + sizeof(_g4_t_v13)) > _g4_s2 ? (33u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v14)) > _g4_s3 ? (40u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v15)) > _g4_s4 ? (56u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v16)) > _g4_s5 ? (60u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v17)) > _g4_s6 ? (72u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v18)) > _g4_s7 ? (76u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (88u + sizeof(_g4_t_v19)) > _g4_s8 ? (88u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v20)) > _g4_s9 ? (92u + sizeof(_g4_t_v20)) : _g4_s9,
-    _g4_s11 = (104u + sizeof(_g4_t_v21)) > _g4_s10 ? (104u + sizeof(_g4_t_v21)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v22)) > _g4_s11 ? (108u + sizeof(_g4_t_v22)) : _g4_s11,
-    _g4_s13 = (120u + sizeof(_g4_t_v23)) > _g4_s12 ? (120u + sizeof(_g4_t_v23)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 33u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 56u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 72u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 76u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 88u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 92u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 104u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 108u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 120u);
+  glwebtools::Self *v11;
+  char *v12;
+  int v13;
+  alignas(8) int v14[4];
+  alignas(8) int v15;
+  int *v16;
+  alignas(8) int v17;
+  int *v18;
+  alignas(8) int v19;
+  char *v20;
+  alignas(8) int v21;
+  char *v22;
+  alignas(8) uint8_t v23[28];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "iap_error", (int)(uintptr_t)(&v13));
   v16 = (int *)((char *)self + 4);

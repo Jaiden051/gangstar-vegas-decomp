@@ -204,19 +204,9 @@ void chatv2::Requests::ArionRequestFactory::OnChannelCommandClientReadWriteFaile
   void *v4;
   chatv2::Core::ArionChannel::Self *v5;
   chatv2::Core::ArionChannel::Self *v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[3];
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  alignas(16) int v7;
+  int v8[3];
+  alignas(16) int v9;
 
   if ( *a2 != nullptr && (sub_18F81E0() != (int *)(intptr_t)(a3[1]) || *a3 != 125) )
   {
@@ -3683,19 +3673,9 @@ int chatv2::Requests::ChangeNicknameRequest::CheckFailure(chatv2::Requests::Chan
   int v2;
   void *v4;
   void *v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[3];
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v7)) > _g4_s1 ? (4u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  alignas(16) int v6;
+  int v7[3];
+  alignas(16) int v8;
 
   v1 = chatv2::Requests::IRequest::CheckFailure((chatv2::Requests::IRequest::Self *)(self));
   v2 = 1;

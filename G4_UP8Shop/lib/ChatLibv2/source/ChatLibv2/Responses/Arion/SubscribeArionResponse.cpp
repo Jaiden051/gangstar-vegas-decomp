@@ -74,100 +74,35 @@ int chatv2::Responses::SubscribeArionResponse::Parse(chatv2::Responses::Subscrib
   int v44;
   size_t v45;
   char v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef char _g4_t_v49;
-  typedef char _g4_t_v50;
-  typedef size_t _g4_t_v51;
-  typedef uint32_t *_g4_t_v52;
-  typedef const char *_g4_t_v53;
-  typedef const char *_g4_t_v54;
-  typedef const char *_g4_t_v55;
-  typedef uint32_t *_g4_t_v56;
-  typedef const char *_g4_t_v57;
-  typedef const char *_g4_t_v58;
-  typedef const char *_g4_t_v59;
-  typedef const char *_g4_t_v60;
-  typedef const char *_g4_t_v61;
-  typedef uint32_t *_g4_t_v62;
-  typedef uint32_t *_g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef size_t _g4_t_v65;
-  typedef size_t _g4_t_v66;
-  typedef uint8_t *_g4_t_v67;
-  typedef uint8_t *_g4_t_v68;
-  typedef size_t _g4_t_v69;
-  typedef int _g4_t_v70;
-  typedef size_t _g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef uint32_t _g4_t_v74[4];
-  typedef int _g4_t_v75[3];
-  typedef int _g4_t_v76[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v47)) > _g4_s0 ? (4u + sizeof(_g4_t_v47)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v48)) > _g4_s1 ? (4u + sizeof(_g4_t_v48)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v49)) > _g4_s2 ? (4u + sizeof(_g4_t_v49)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v50)) > _g4_s3 ? (4u + sizeof(_g4_t_v50)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v51)) > _g4_s4 ? (8u + sizeof(_g4_t_v51)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v52)) > _g4_s5 ? (8u + sizeof(_g4_t_v52)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v53)) > _g4_s6 ? (8u + sizeof(_g4_t_v53)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v54)) > _g4_s7 ? (8u + sizeof(_g4_t_v54)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v55)) > _g4_s8 ? (8u + sizeof(_g4_t_v55)) : _g4_s8,
-    _g4_s10 = (8u + sizeof(_g4_t_v56)) > _g4_s9 ? (8u + sizeof(_g4_t_v56)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v57)) > _g4_s10 ? (8u + sizeof(_g4_t_v57)) : _g4_s10,
-    _g4_s12 = (8u + sizeof(_g4_t_v58)) > _g4_s11 ? (8u + sizeof(_g4_t_v58)) : _g4_s11,
-    _g4_s13 = (8u + sizeof(_g4_t_v59)) > _g4_s12 ? (8u + sizeof(_g4_t_v59)) : _g4_s12,
-    _g4_s14 = (12u + sizeof(_g4_t_v60)) > _g4_s13 ? (12u + sizeof(_g4_t_v60)) : _g4_s13,
-    _g4_s15 = (12u + sizeof(_g4_t_v61)) > _g4_s14 ? (12u + sizeof(_g4_t_v61)) : _g4_s14,
-    _g4_s16 = (16u + sizeof(_g4_t_v62)) > _g4_s15 ? (16u + sizeof(_g4_t_v62)) : _g4_s15,
-    _g4_s17 = (20u + sizeof(_g4_t_v63)) > _g4_s16 ? (20u + sizeof(_g4_t_v63)) : _g4_s16,
-    _g4_s18 = (24u + sizeof(_g4_t_v64)) > _g4_s17 ? (24u + sizeof(_g4_t_v64)) : _g4_s17,
-    _g4_s19 = (28u + sizeof(_g4_t_v65)) > _g4_s18 ? (28u + sizeof(_g4_t_v65)) : _g4_s18,
-    _g4_s20 = (28u + sizeof(_g4_t_v66)) > _g4_s19 ? (28u + sizeof(_g4_t_v66)) : _g4_s19,
-    _g4_s21 = (32u + sizeof(_g4_t_v67)) > _g4_s20 ? (32u + sizeof(_g4_t_v67)) : _g4_s20,
-    _g4_s22 = (32u + sizeof(_g4_t_v68)) > _g4_s21 ? (32u + sizeof(_g4_t_v68)) : _g4_s21,
-    _g4_s23 = (32u + sizeof(_g4_t_v69)) > _g4_s22 ? (32u + sizeof(_g4_t_v69)) : _g4_s22,
-    _g4_s24 = (32u + sizeof(_g4_t_v70)) > _g4_s23 ? (32u + sizeof(_g4_t_v70)) : _g4_s23,
-    _g4_s25 = (32u + sizeof(_g4_t_v71)) > _g4_s24 ? (32u + sizeof(_g4_t_v71)) : _g4_s24,
-    _g4_s26 = (32u + sizeof(_g4_t_v72)) > _g4_s25 ? (32u + sizeof(_g4_t_v72)) : _g4_s25,
-    _g4_s27 = (48u + sizeof(_g4_t_v73)) > _g4_s26 ? (48u + sizeof(_g4_t_v73)) : _g4_s26,
-    _g4_s28 = (52u + sizeof(_g4_t_v74)) > _g4_s27 ? (52u + sizeof(_g4_t_v74)) : _g4_s27,
-    _g4_s29 = (68u + sizeof(_g4_t_v75)) > _g4_s28 ? (68u + sizeof(_g4_t_v75)) : _g4_s28,
-    _g4_s30 = (80u + sizeof(_g4_t_v76)) > _g4_s29 ? (80u + sizeof(_g4_t_v76)) : _g4_s29
+  union { int v47; int v48; char v49; char v50; };
+  union {
+    size_t v51;
+    uint32_t *v52;
+    const char *v53;
+    const char *v54;
+    const char *v55;
+    uint32_t *v56;
+    const char *v57;
+    const char *v58;
+    const char *v59;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s30];
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 4u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 4u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 4u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 4u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 8u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 8u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 8u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 8u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 8u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 8u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 8u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 8u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 8u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 12u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 12u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 16u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 20u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 24u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 28u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 28u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 32u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 32u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 32u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 32u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 32u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 32u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 48u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 52u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 68u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 80u);
+  union { const char *v60; const char *v61; };
+  uint32_t *v62;
+  uint32_t *v63;
+  int v64;
+  union { size_t v65; size_t v66; };
+  union {
+    uint8_t *v67;
+    uint8_t *v68;
+    size_t v69;
+    int v70;
+    size_t v71;
+    int v72;
+  };
+  alignas(16) int v73;
+  uint32_t v74[4];
+  int v75[3];
+  alignas(16) int v76[4];
 
   v67 = (uint8_t *)chatv2::Responses::CMD_URL;
   if ( chatv2::Responses::CMD_URL == 0 )

@@ -1244,58 +1244,22 @@ glwebtools::Self * iap::AndroidBilling::ResultABilling::read(iap::AndroidBilling
   const glwebtools::Json::Value::Self *v10;
   char *v11;
   int v12;
-  typedef glwebtools::Self *_g4_t_v13;
-  typedef char *_g4_t_v14;
-  typedef glwebtools::Self *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[3];
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef char *_g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef char *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef char *_g4_t_v27;
-  typedef uint8_t _g4_t_v28[16];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v14)) > _g4_s1 ? (4u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (33u + sizeof(_g4_t_v16)) > _g4_s3 ? (33u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (37u + sizeof(_g4_t_v17)) > _g4_s4 ? (37u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v18)) > _g4_s5 ? (40u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v19)) > _g4_s6 ? (52u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v20)) > _g4_s7 ? (56u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v21)) > _g4_s8 ? (60u + sizeof(_g4_t_v21)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v22)) > _g4_s9 ? (72u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v23)) > _g4_s10 ? (76u + sizeof(_g4_t_v23)) : _g4_s10,
-    _g4_s12 = (88u + sizeof(_g4_t_v24)) > _g4_s11 ? (88u + sizeof(_g4_t_v24)) : _g4_s11,
-    _g4_s13 = (92u + sizeof(_g4_t_v25)) > _g4_s12 ? (92u + sizeof(_g4_t_v25)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v26)) > _g4_s13 ? (104u + sizeof(_g4_t_v26)) : _g4_s13,
-    _g4_s15 = (108u + sizeof(_g4_t_v27)) > _g4_s14 ? (108u + sizeof(_g4_t_v27)) : _g4_s14,
-    _g4_s16 = (120u + sizeof(_g4_t_v28)) > _g4_s15 ? (120u + sizeof(_g4_t_v28)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 33u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 37u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 56u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 72u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 76u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 88u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 92u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 104u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 108u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 120u);
+  glwebtools::Self *v13;
+  char *v14;
+  glwebtools::Self *v15;
+  int v16;
+  int v17;
+  alignas(8) uint32_t v18[3];
+  int v19;
+  alignas(8) int v20;
+  char *v21;
+  alignas(8) int v22;
+  char *v23;
+  alignas(8) int v24;
+  char *v25;
+  alignas(8) int v26;
+  char *v27;
+  alignas(8) uint8_t v28[16];
 
   v2 = iap::Result::read(self, a2);
   if ( v2 != 0 )
