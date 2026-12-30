@@ -1455,9 +1455,6 @@ namespace hkcdRayCastTriangle {
 namespace hkGeomConvexHullBuilder {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> inline long double getAngleBetweenVertexAndPlane(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkGeomConvexHullBuilder::getAngleBetweenVertexAndPlane(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<float *>(a5)); }
 }
-namespace hkGeometryProcessingInternals {
-  template <typename A1, typename A2> inline bool generateRandomDistribution(A1 a1, A2 a2) { return hkGeometryProcessingInternals::generateRandomDistribution(g4_arg_cast<hkGeometryProcessingInternals::Self *>(a1), g4_arg_cast<const hkgpMesh::Self *>(a2), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
-}
 namespace hkcdDynamicTree { namespace DynamicStorage_0_hkcdDynamicTree_Aniso_52f605 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric::Self, hkcdDynamicTree::Codec32::Self> *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric::Self, hkcdDynamicTree::Codec32::Self> * reserveNodes(A1 a1, A2 a2, A3 a3) { return hkcdDynamicTree::DynamicStorage_0_hkcdDynamicTree_Aniso_52f605::reserveNodes(g4_arg_cast<hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric::Self, hkcdDynamicTree::Codec32::Self> *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 } }
@@ -1516,9 +1513,6 @@ namespace hkGeometryUtils {
 namespace hkcdPlanarGeometrySimplifier {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A2, const hkcdVertexGeometry::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, hkcdPlanarSolid::Self *>::value)), int>::type = 0> inline int buildSimplifyingSolidForPolygonGroup(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdPlanarGeometrySimplifier::buildSimplifyingSolidForPolygonGroup(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<const hkcdVertexGeometry::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<hkcdPlanarSolid::Self *>(a4)); }
 }
-namespace hkcdPlanarGeometryBooleanUtil {
-  template <typename A1, typename A2, typename A3> inline int addCoplanarPolygonsToMesh(A1 a1, A2 a2, A3 a3) { return hkcdPlanarGeometryBooleanUtil::addCoplanarPolygonsToMesh(g4_arg_cast<hkcdPlanarGeometry::Self *>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(0)); }
-}
 namespace hkGeometryUtils {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, hkGeometryUtils::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, float *>::value && g4_can_pass<A7, const hkTransformf::Self *>::value)), int>::type = 0> inline int createCapsuleGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkGeometryUtils::createCapsuleGeometry(g4_arg_cast<hkGeometryUtils::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<float *>(a6), g4_arg_cast<const hkTransformf::Self *>(a7)); }
 }
@@ -1535,9 +1529,6 @@ namespace hkcdPlanarGeometryWeldUtil {
 namespace hkcdPlanarGeometryPrimitives {
   // namespace Plane already exists
 }
-namespace hkGeometryUtils {
-  template <typename A1, typename A2, typename A3> inline int weldVertices(A1 a1, A2 a2, A3 a3) { return hkGeometryUtils::weldVertices(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int *>(0), g4_arg_cast<int *>(0)); }
-}
 namespace hkcdTriangleUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline const hkVector4f::Self * calcBarycentricCoordinates(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return hkcdTriangleUtil::calcBarycentricCoordinates(g4_arg_cast<hkcdTriangleUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4), g4_arg_cast<const hkVector4f::Self *>(a5)); }
 }
@@ -1545,7 +1536,6 @@ namespace hkcdWingedEdge {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline int findVisibleTriangles(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkcdWingedEdge::findVisibleTriangles(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5)); }
 }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, g4_int128_t *>::value)), int>::type = 0> inline int hkcdRayCastCylinder(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkcdRayCastCylinder(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<g4_int128_t *>(a6)); }
-template <typename A1> inline int * hkcdRayCastSphere(A1 a1) { return ::hkcdRayCastSphere(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<__m128 *>(0), g4_arg_cast<char>(0)); }
 namespace hkArrayBase_hkcdPlanarGeometryPrimit_dfeb7c {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkArrayBase<hkcdPlanarGeometryPrimitives::Plane::Self> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, const hkcdPlanarGeometryPrimitives::Plane::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int append(A1 a1, A2 a2, A3 a3, A4 a4) { return hkArrayBase_hkcdPlanarGeometryPrimit_dfeb7c::append(g4_arg_cast<hkArrayBase<hkcdPlanarGeometryPrimitives::Plane::Self> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3), g4_arg_cast<int>(a4)); }
 }
@@ -1553,17 +1543,8 @@ namespace hkArrayBase_hkcdSimdTree_Node_8e0891 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkArrayBase<hkcdSimdTree::Node::Self> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int expandBy(A1 a1, A2 a2, A3 a3) { return hkArrayBase_hkcdSimdTree_Node_8e0891::expandBy(g4_arg_cast<hkArrayBase<hkcdSimdTree::Node::Self> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace hkGeomConvexHullBuilder {
-  template <typename A1> inline int appendAndReindexEdges(A1 a1) { return hkGeomConvexHullBuilder::appendAndReindexEdges(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, const hkVector4f::Self **>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline uint8_t * buildPlaneEquations(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkGeomConvexHullBuilder::buildPlaneEquations(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<const hkVector4f::Self **>(a4), g4_arg_cast<int *>(a5)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, const hkVector4f::Self **>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, uint8_t *>::value && g4_can_pass<A7, int *>::value && g4_can_pass<A8, int *>::value)), int>::type = 0> inline uint8_t * buildPlaneEquations(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkGeomConvexHullBuilder::buildPlaneEquations(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<const hkVector4f::Self **>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<uint8_t *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<int *>(a8)); }
-  template <typename A1> inline uint32_t * findWrapping(A1 a1) { return hkGeomConvexHullBuilder::findWrapping(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
-  template <typename A1> inline int getCommonTangent(A1 a1) { return hkGeomConvexHullBuilder::getCommonTangent(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkVector4f::Self *>(0)); }
-  template <typename A1> inline uint32_t * mergeHulls(A1 a1) { return hkGeomConvexHullBuilder::mergeHulls(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<hkGeomHull::Self *>(0), g4_arg_cast<hkGeomHull::Self *>(0)); }
-  template <typename A1> inline int stitchHulls(A1 a1) { return hkGeomConvexHullBuilder::stitchHulls(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
-}
-namespace hkGeomConvexHullTester {
-  template <typename A1> inline uint8_t * findSameEdges(A1 a1) { return hkGeomConvexHullTester::findSameEdges(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint16_t **>(0), g4_arg_cast<uint8_t *>(0), g4_arg_cast<uint8_t *>(0), g4_arg_cast<uint8_t *>(0)); }
-  template <typename A1> inline bool * isValidHull(A1 a1) { return hkGeomConvexHullTester::isValidHull(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkGeomConvexHullBuilder::Self *>(0)); }
 }
 namespace hkGeometryProcessing {
   template <typename A1, typename A2, typename A3> inline void octahedronToNormal(A1 a1, A2 a2, A3) { hkGeometryProcessing::octahedronToNormal(g4_arg_cast<hkGeometryProcessing::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
@@ -1586,36 +1567,19 @@ namespace hkcdBspBooleanImpl {
 namespace hkcdConvexCellsTree_hkcdConvexCellsCollectio_d1c16d {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>::value && g4_can_pass<A2, const hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>::value)), int>::type = 0> inline __m128i * Construct(A1 a1, A2 a2) { return hkcdConvexCellsTree_hkcdConvexCellsCollectio_d1c16d::Construct(g4_arg_cast<hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>(a1), g4_arg_cast<const hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection::Self> *>(a2)); }
 }
-namespace hkcdConvexPenetrationUtil {
-  template <typename A1> inline uint32_t * builtTetrahedron(A1 a1) { return hkcdConvexPenetrationUtil::builtTetrahedron(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline hkcdConvexPenetrationUtil::Self * findBestProjection(A1 a1, A2 a2, A3 a3, A4 a4) { return hkcdConvexPenetrationUtil::findBestProjection(g4_arg_cast<hkcdConvexPenetrationUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<Vertex *>(a4), g4_arg_cast<Vertex *>(0)); }
-  template <typename A1> inline int getPointForSimplex(A1 a1) { return hkcdConvexPenetrationUtil::getPointForSimplex(g4_arg_cast<hkcdConvexPenetrationUtil::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(0), g4_arg_cast<Vertex *>(0)); }
-}
-namespace hkcdDynamicTree { namespace Tree_hkcdDynamicTree_DynamicS_192716 {
-  template <typename A1> inline uint32_t * rebuildBranchSAH(A1 a1) { return hkcdDynamicTree::Tree_hkcdDynamicTree_DynamicS_192716::rebuildBranchSAH(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
-} }
 namespace hkcdFourAabb {
-  template <typename A1> inline float * getCompoundAabb(A1 a1) { return hkcdFourAabb::getCompoundAabb(g4_arg_cast<hkcdFourAabb::Self *>(a1), g4_arg_cast<__m128 *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkcdFourAabb::Self *>::value && g4_can_pass<A2, __m128 *>::value)), int>::type = 0> inline float * getCompoundAabb(A1 a1, A2 a2) { return hkcdFourAabb::getCompoundAabb(g4_arg_cast<hkcdFourAabb::Self *>(a1), g4_arg_cast<__m128 *>(a2)); }
 }
 namespace hkcdGskBase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, __m128 *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int *>::value && g4_can_pass<A7, int *>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, uint32_t *>::value)), int>::type = 0> inline int handlePenetration(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return hkcdGskBase::handlePenetration(g4_arg_cast<__m128 *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<int>(a8), g4_arg_cast<uint32_t *>(a9)); }
 }
 namespace hkcdPlanarGeometryPredicates {
-  template <typename A1> inline double * approximateIntersectionFast(A1 a1) { return hkcdPlanarGeometryPredicates::approximateIntersectionFast(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<double *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4> inline int edgeOnPlane(A1 a1, A2 a2, A3 a3, A4) { return hkcdPlanarGeometryPredicates::edgeOnPlane(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int orientation(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkcdPlanarGeometryPredicates::orientation(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a4)); }
-  template <typename A1> inline int orientation_12_d58b2b(A1 a1) { return hkcdPlanarGeometryPredicates::orientation_12_d58b2b(g4_arg_cast<double *>(a1), g4_arg_cast<double *>(0), g4_arg_cast<double *>(0), g4_arg_cast<double *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
 }
-namespace hkcdPlanarGeometryPrimitives { namespace Collection_28_8c884a {
-  template <typename A1> inline int blockAlloc(A1 a1) { return hkcdPlanarGeometryPrimitives::Collection_28_8c884a::blockAlloc(g4_arg_cast<hkcdPlanarGeometryPrimitives::Collection<28> *>(a1), g4_arg_cast<unsigned int *>(0)); }
-} }
 namespace hkcdPlanarGeometryPrimitives { namespace Plane {
   template <typename A1> inline int64_t getExactOffset(A1 a1) { return hkcdPlanarGeometryPrimitives::Plane::getExactOffset(g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a1), g4_arg_cast<hkSimdInt<128> *>(0)); }
 } }
-namespace hkcdRayCastTriangle {
-  template <typename A1> inline int * safeUsingDynamicTolerance(A1 a1) { return hkcdRayCastTriangle::safeUsingDynamicTolerance(g4_arg_cast<int *>(a1), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0)); }
-}
 namespace hkcdStaticMeshTreeBase {
   template <typename A1, typename A2> inline void Construct(A1, A2) { hkcdStaticMeshTreeBase::Construct(); }
 }
@@ -1635,9 +1599,6 @@ namespace hkcdWingedEdge { namespace Triangle {
 } }
 namespace hkgpCgo {
   extern uintptr_t ClusterData;
-}
-namespace hkgpConvexHullImpl {
-  template <typename A1> inline hkgpConvexHullImpl::Self * transform(A1 a1) { return hkgpConvexHullImpl::transform(g4_arg_cast<hkgpConvexHullImpl::Self *>(a1), g4_arg_cast<const Vertex *>(0), g4_arg_cast<int *>(0)); }
 }
 namespace hkndPlanarSimplificationImpl { namespace Simplifier {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkndPlanarSimplificationImpl::Simplifier::Self *>::value && g4_can_pass<A2, hkcdPlanarGeometry::Self *>::value && g4_can_pass<A3, const hkcdVertexGeometry::Self *>::value)), int>::type = 0> inline hkndPlanarSimplificationImpl::Simplifier::Self * Construct(A1 a1, A2 a2, A3 a3) { return hkndPlanarSimplificationImpl::Simplifier::Construct(g4_arg_cast<hkndPlanarSimplificationImpl::Simplifier::Self *>(a1), g4_arg_cast<hkcdPlanarGeometry::Self *>(a2), g4_arg_cast<const hkcdVertexGeometry::Self *>(a3)); }
@@ -1704,8 +1665,6 @@ namespace hkAlgorithm {
   template <typename... Args> inline int quickSortRecursive_2b4e80(Args... a) { return g4_recovered_call<int, 4>(&g4r_1751910, a...); }
   template <typename... Args> inline int quickSortRecursive_4f25f5(Args... a) { return g4_recovered_call<int, 4>(&g4r_1779590, a...); }
   template <typename... Args> inline int quickSortRecursive_ced38a(Args... a) { return g4_recovered_call<int, 4>(&g4r_1779b90, a...); }
-  template <typename A1> inline int quickSortRecursive_32947a(A1 a1) { return hkAlgorithm::quickSortRecursive_32947a(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int (*)(int *, uint32_t *)>(0)); }
-  template <typename A1> inline int quickSortRecursive_5ae545(A1 a1) { return hkAlgorithm::quickSortRecursive_5ae545(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int quickSortRecursive_89cb11(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_89cb11(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkAlgorithm::Self *>::value && g4_can_pass<A2, hkcdBspImpl::MatPoly::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int (*)(int *, char *)>::value)), int>::type = 0> inline void quickSortRecursive_97b4cb(A1 a1, A2 a2, A3 a3, A4 a4) { hkAlgorithm::quickSortRecursive_97b4cb(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<hkcdBspImpl::MatPoly::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, char *)>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int (*)(int *, uint32_t *)>::value)), int>::type = 0> inline int quickSortRecursive_d98839(A1 a1, A2 a2, A3 a3, A4 a4) { return hkAlgorithm::quickSortRecursive_d98839(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, uint32_t *)>(a4)); }
@@ -1716,7 +1675,6 @@ namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int quickSortRecursive_c3373e(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_c3373e(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int quickSortRecursive_f41303(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_f41303(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
-template <typename A1> inline int * hkcdRayCastCapsule(A1 a1) { return ::hkcdRayCastCapsule(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<__m128 *>(0), g4_arg_cast<__m128 *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<__m128 *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<char>(0)); }
 namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int quickSortRecursive_8c20f3(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_8c20f3(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int (*)(int *, uint32_t *)>::value)), int>::type = 0> inline int quickSortRecursive_98ddf1(A1 a1, A2 a2, A3 a3, A4 a4) { return hkAlgorithm::quickSortRecursive_98ddf1(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, uint32_t *)>(a4)); }

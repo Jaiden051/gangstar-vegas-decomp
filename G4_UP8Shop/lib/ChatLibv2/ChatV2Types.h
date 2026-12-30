@@ -180,9 +180,7 @@ public:
     static chatv2::Core::ArionExecutor::Self * GetResponseFactory(chatv2::Core::ArionExecutor::Self *self, int a2);
     static char * GetUser(chatv2::Core::ArionExecutor::Self *self);
     static void OnHTTPResponseReceived(int a1, int a2, int a3);
-    template <typename A1> static inline chatv2::Core::ArionExecutor::Self * GetRequestFactory(A1 a1) { return chatv2::Core::ArionExecutor::GetRequestFactory(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1), g4_arg_cast<int>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline char * GetUser(A1 a1) { return chatv2::Core::ArionExecutor::GetUser(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
-    template <typename A1> static inline int SetClientID(A1 a1) { return chatv2::Core::ArionExecutor::SetClientID(g4_arg_cast<int>(a1), g4_arg_cast<int>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline void Start(A1 a1) { chatv2::Core::ArionExecutor::Start(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int SetClientID(A1 a1, A2 a2) { return chatv2::Core::ArionExecutor::SetClientID(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline chatv2::Core::ArionExecutor::Self * Construct(A1 a1) { return chatv2::Core::ArionExecutor::Construct(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
@@ -371,7 +369,6 @@ public:
     static int (**Construct(uint32_t *a1, int a2, int a3, int a4, uint8_t a5))(chatv2::Connectivity::IClient::Self *, int) __asm__("_ZN6chatv212Connectivity11HTTPSClient11HTTPSClientEPjiiih");
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Connectivity::HTTPSClient::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { chatv2::Connectivity::HTTPSClient::Destroy(g4_arg_cast<chatv2::Connectivity::HTTPSClient::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint8_t>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::chatv2::Connectivity::HTTPSClient::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return ::chatv2::Connectivity::HTTPSClient::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(0)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::chatv2::Connectivity::HTTPSClient::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(a5)); }
 };
 
@@ -659,9 +656,7 @@ public:
     static void StopChannel(int a1, const void **a2, int a3);
     static chatv2::Requests::ArionRequestFactory::Self * Construct(chatv2::Requests::ArionRequestFactory::Self *self);
     static chatv2::Core::ArionChannel::Self ** StartChannel(chatv2::Core::ArionChannel::Self **a1, uint32_t *a2, const void **a3, int a4, int a5, uint32_t *a6, boost::detail::shared_count::Self *a7);
-    template <typename A1> static inline chatv2::Core::ArionChannel::Self ** StartChannel(A1 a1) { return chatv2::Requests::ArionRequestFactory::StartChannel(g4_arg_cast<chatv2::Core::ArionChannel::Self **>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<const void **>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<boost::detail::shared_count::Self *>(0)); }
     static int (*SetHandlers( chatv2::Requests::ArionRequestFactory::Self **self))(uint32_t *, uint32_t *, int);
-    template <typename A1> static inline uint32_t * GetChannel(A1 a1) { return chatv2::Requests::ArionRequestFactory::GetChannel(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<const void **>(0), g4_arg_cast<int>(0)); }
 };
 
 } // namespace Requests

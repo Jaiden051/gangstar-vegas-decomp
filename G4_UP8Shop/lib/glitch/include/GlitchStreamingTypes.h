@@ -441,7 +441,6 @@ public:
     struct Self { uint8_t opaque[256]; };
 
     static Self *getData(Self *self, unsigned int a2, int a3);
-    template <typename A1, typename A2> static inline Self *getData(A1 a1, A2 a2) { return getData(g4_arg_cast<Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(0)); }
     static Self *Construct(Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2);
 
     CBaseGridStreamingManager() = default;

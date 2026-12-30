@@ -72,8 +72,6 @@ struct CSceneNodeAnimatorBlenderBase {
     static int checkBlendingPassThrought(float **a1, int a2, int a3);
     static Self *Construct( Self *self);
     // Legacy variadic/overload template shims
-    template <typename A1> static inline int applyBlendedValue(A1 a1) { return glitch::collada::CSceneNodeAnimatorBlenderBase::applyBlendedValue(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<int *>(0)); }
-    template <typename A1> static inline uint16_t * computeBlendedValue(A1 a1) { return glitch::collada::CSceneNodeAnimatorBlenderBase::computeBlendedValue(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CSceneNodeAnimatorBlenderBase::Self *>::value)), int>::type = 0> static inline signed int prepareWeightsTable(A1 a1) { return glitch::collada::CSceneNodeAnimatorBlenderBase::prepareWeightsTable(g4_arg_cast<glitch::collada::CSceneNodeAnimatorBlenderBase::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0> static inline Self * Construct(A1 a1) { return glitch::collada::CSceneNodeAnimatorBlenderBase::Construct(g4_arg_cast<Self *>(a1)); }
 };
@@ -144,7 +142,6 @@ public:
     // Legacy variadic/overload template shims
     template <typename... A> static inline void Destroy(A... a) { g4_recovered_call<void, 2>(&g4r_dac2f0, a...); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline auto setAnimationClips(A1 a1, A2 a2) { return ::glitch::collada::CTimelineController::setAnimationClips(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-    template <typename A1> static inline auto setAnimationClips(A1 a1) { return ::glitch::collada::CTimelineController::setAnimationClips(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto setAnimationClips(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CTimelineController::setAnimationClips(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 };
 
@@ -283,8 +280,6 @@ public:
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISceneNodeAnimator::Self *>::value && g4_can_pass<A2, int *>::value) || (g4_can_pass<A1, ::glitch::collada::ISceneNodeAnimator::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline auto ConstructLegacy(A1 a1, A2 a2) { return ::glitch::collada::ISceneNodeAnimator::ConstructLegacy(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<int *>(a2)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto ConstructLegacy(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::ISceneNodeAnimator::ConstructLegacy(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<int *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISceneNodeAnimator::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline auto updateTime(A1 a1, A2 a2) { return ::glitch::collada::ISceneNodeAnimator::updateTime(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<float>(a2)); }
-    template <typename Dummy = void> static inline auto updateTime() { return ::glitch::collada::ISceneNodeAnimator::updateTime(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(0), g4_arg_cast<float>(0)); }
-    template <typename A1> static inline auto updateTime(A1 a1) { return ::glitch::collada::ISceneNodeAnimator::updateTime(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<float>(0)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto updateTime(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::ISceneNodeAnimator::updateTime(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<float>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISceneNodeAnimator::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ::glitch::collada::ISceneNodeAnimator::Destroy(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1)); }
 };
@@ -325,7 +320,6 @@ public:
     static int getLength(Self *self);
     static unsigned int addAnimator( glitch::collada::CSceneNodeAnimatorBlender::Self *self, volatile int32_t **a2);
     // Legacy variadic/overload template shims
-    template <typename A1> static inline int prepareAnimationValues(A1 a1) { return glitch::collada::CSceneNodeAnimatorBlender::prepareAnimationValues(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int64_t>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CSceneNodeAnimatorBlender::Self *>::value) || (g4_can_pass<A1, ::glitch::collada::CSceneNodeAnimatorBlender::Self *>::value)), int>::type = 0> static inline auto ConstructLegacy(A1 a1) { return ::glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(g4_arg_cast<glitch::collada::CSceneNodeAnimatorBlender::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CSceneNodeAnimatorBlender::Self *>::value && g4_can_pass<A2, int *>::value) || (g4_can_pass<A1, ::glitch::collada::CSceneNodeAnimatorBlender::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline auto ConstructLegacy(A1 a1, A2 a2) { return ::glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(g4_arg_cast<glitch::collada::CSceneNodeAnimatorBlender::Self *>(a1), g4_arg_cast<int *>(a2)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto ConstructLegacy(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CSceneNodeAnimatorBlender::ConstructLegacy(g4_arg_cast<glitch::collada::CSceneNodeAnimatorBlender::Self *>(a1), g4_arg_cast<int *>(a2)); }
@@ -423,7 +417,6 @@ public:
     template <typename A1, typename A2, typename A3, typename A4> static inline int computeAnimationNoHandlingValuesEx(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationNoHandlingValuesEx(g4_arg_cast<int **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4> static inline volatile int32_t * computeAnimationValuesEx(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(g4_arg_cast<int **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> static inline auto onBindEx(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CSceneNodeAnimatorSet::onBindEx(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
-    template <typename A1, typename A2> static inline auto onBindEx(A1 a1, A2 a2) { return ::glitch::collada::CSceneNodeAnimatorSet::onBindEx(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(0)); }
     template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto onBindEx(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CSceneNodeAnimatorSet::onBindEx(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
 };
 
@@ -451,7 +444,6 @@ public:
     static volatile int32_t *onUnbindEx(int a1);
     static uint32_t *setInput(Self *self, const boost::intrusive_ptr<glitch::collada::ISceneNodeAnimator::Self> *a2);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2> static inline int computeAnimationValues(A1 a1, A2 a2) { return glitch::collada::CSceneNodeAnimatorSnapShot::computeAnimationValues(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(0), g4_arg_cast<uint32_t *>(0)); }
     template <typename A1> static inline int captureFrame(A1 a1) { return glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(g4_arg_cast<glitch::collada::CSceneNodeAnimatorSnapShot::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint32_t *>(0)); }
     template <typename A1, typename A2> static inline int Construct(A1 a1, A2 a2) { ::g4r_d7aa40((uint32_t *)(uintptr_t)a1, (int32_t)(uintptr_t)a2); return 0; }
     template <typename... Args> static inline int prepareForCapture(Args...) { return 0; }

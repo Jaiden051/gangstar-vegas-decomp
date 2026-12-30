@@ -224,9 +224,6 @@ namespace Json { namespace Value {
 namespace Json { namespace Value {
   Json::Value::Self * Construct(Json::Value::Self *self, int a2);
 } }
-namespace Json { namespace Value {
-  template <typename A1> inline Json::Value::Self * asString(A1 a1) { return Json::Value::asString(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
-} }
 namespace g4_std { namespace Deque_base_Json_Value_740ed4 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::_Deque_base<Json::Value::Self *> *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline int M_initialize_map(A1 a1, A2 a2) { return g4_std::Deque_base_Json_Value_740ed4::M_initialize_map(g4_arg_cast<std::_Deque_base<Json::Value::Self *> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
@@ -262,8 +259,6 @@ namespace g4_std { namespace deque_Json_Value_849cbf {
 } }
 namespace Json { namespace Value {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline bool isMember(A1 a1, A2 a2) { return Json::Value::isMember(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<char *>(a2)); }
-  template <typename A1> inline char opEq(A1 a1) { return Json::Value::opEq(g4_arg_cast<const char **>(a1), g4_arg_cast<const Json::Value::Self *>(0)); }
-  template <typename A1> inline char opLt(A1 a1) { return Json::Value::opLt(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<const char **>(0)); }
 } }
 namespace Json { namespace Value { namespace CommentInfo {
   // [Step 2: Json::Value::CommentInfo::CommentInfo wired at end of header]
@@ -275,17 +270,9 @@ namespace Json { namespace Value {
   template <typename A1> inline Json::Value::Self * end(A1 a1) { return Json::Value::end(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
 } }
 namespace Json { namespace Value {
-  template <typename A1> inline bool isValidIndex(A1 a1) { return Json::Value::isValidIndex(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<unsigned int>(0)); }
-} }
-namespace Json { namespace Value {
   template <typename A1, typename A2> inline int isArray(A1 a1, A2) { return Json::Value::isArray(g4_arg_cast<Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline bool isValidIndex(A1 a1, A2 a2) { return Json::Value::isValidIndex(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
-inline Json::Value::Self * sub_4EF530() { return ::sub_4EF530(g4_arg_cast<Json::Value::Self **>(0), g4_arg_cast<const Json::Value::Self **>(0)); }
-inline void sub_4EF6C0() { ::sub_4EF6C0(g4_arg_cast<int>(0), g4_arg_cast<Json::Value::Self *>(0)); }
-template <typename A1> inline Json::Value::Self * sub_545B70(A1 a1) { return ::sub_545B70(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int *>(0)); }
-inline void sub_550C80() { ::sub_550C80(g4_arg_cast<const Json::Value::Self **>(0), g4_arg_cast<const Json::Value::Self *>(0)); }
-inline void sub_550E60() { ::sub_550E60(g4_arg_cast<const Json::Value::Self **>(0), g4_arg_cast<const Json::Value::Self *>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, Json::Value::Self *>::value)), int>::type = 0> inline int sub_B9EAA0(A1 a1, A2 a2) { return ::sub_B9EAA0(g4_arg_cast<int>(a1), g4_arg_cast<Json::Value::Self *>(a2)); }
 namespace Json {
   namespace StyledStreamWriter {

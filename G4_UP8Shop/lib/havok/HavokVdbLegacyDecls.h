@@ -183,6 +183,3 @@ namespace hkpPrimitiveDrawer {
 namespace hkVdbStreamReportUtil {
   template <typename A1, typename A2, typename A3> inline void generateReport(A1 a1, A2 a2, A3) { hkVdbStreamReportUtil::generateReport(g4_arg_cast<hkVdbStreamReportUtil::Self *>(a1), g4_arg_cast<const hkTrackerScanSnapshot::Self *>(a2)); }
 }
-namespace hkpPointToPathDrawer {
-  template <typename A1, typename A2> inline int drawConstraint(A1 a1, A2 a2) { return hkpPointToPathDrawer::drawConstraint(g4_arg_cast<hkpPointToPathDrawer::Self *>(a1), g4_arg_cast<const hkpPointToPathConstraintData::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(0), g4_arg_cast<const hkTransformf::Self *>(0), g4_arg_cast<hkDebugDisplayHandler::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}

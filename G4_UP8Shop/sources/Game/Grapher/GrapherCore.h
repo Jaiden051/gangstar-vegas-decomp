@@ -741,8 +741,6 @@ public:
     static inline int LoadActorFiles(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return LoadActorFiles(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value && g4_can_pass<A2, char ***>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char *>::value), int>::type = 0>
     static inline int LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4) { return LoadActorsFromFilesList(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-    template <typename A1, typename A2, typename A3>
-    static inline int LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3) { return LoadActorsFromFilesList(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(0)); }
     template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest>
     static inline int LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return LoadActorsFromFilesList(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, bool>::value), int>::type = 0>

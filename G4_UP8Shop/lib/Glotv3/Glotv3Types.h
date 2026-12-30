@@ -205,7 +205,6 @@ public:
     static void Destroy_ea1347210(glotv3::EventOfError::Self *self);
     static int Construct(glotv3::Event::Self *a1, void *a2, uint8_t **a3);
     static glotv3::Event::Self ** s_OfType(glotv3::Event::Self **a1, void *a2, int a3);
-    template <typename A1> static inline glotv3::Event::Self ** s_OfType(A1 a1) { return glotv3::EventOfError::s_OfType(g4_arg_cast<glotv3::Event::Self **>(a1), g4_arg_cast<void *>(0), g4_arg_cast<int>(0)); }
 };
 // [27B-G05] glotv3::EventOfGameLaunchResume (0x20939d8, 16 B, 2 slots, sizeof=180)
 class EventOfGameLaunchResume : public Event {

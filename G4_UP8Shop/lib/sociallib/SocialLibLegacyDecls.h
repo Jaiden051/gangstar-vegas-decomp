@@ -30,7 +30,6 @@ namespace sociallib {
   } // namespace SNSUserData
 } // namespace sociallib
 namespace sociallib {
-  template <typename A1> inline sociallib::CDynamicMemoryStream::Self * urlToImageByteBuffer(A1 a1) { return sociallib::urlToImageByteBuffer(g4_arg_cast<sociallib::CDynamicMemoryStream::Self *>(a1), g4_arg_cast<uint32_t *>(0)); }
 } // namespace sociallib
 namespace sociallib {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, sociallib::CDynamicMemoryStream::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline sociallib::CDynamicMemoryStream::Self * urlToImageByteBuffer(A1 a1, A2 a2) { return sociallib::urlToImageByteBuffer(g4_arg_cast<sociallib::CDynamicMemoryStream::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }

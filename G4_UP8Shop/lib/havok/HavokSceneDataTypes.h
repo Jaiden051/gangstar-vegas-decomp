@@ -57,7 +57,6 @@ public:
         static hkArrayUtil::Self * setSize(hkxVertexBuffer::VertexData::Self *self, int a2);
         static int expandBy(hkxVertexBuffer::VertexData::Self *self, int a2);
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkxVertexBuffer::VertexData::Self *>::value)), int>::type = 0> static inline hkxVertexBuffer::VertexData::Self * clear(A1 a1) { return hkxVertexBuffer::VertexData::clear(g4_arg_cast<hkxVertexBuffer::VertexData::Self *>(a1)); }
-        template <typename A1> static inline int expandBy(A1 a1) { return hkxVertexBuffer::VertexData::expandBy(g4_arg_cast<hkxVertexBuffer::VertexData::Self *>(a1), g4_arg_cast<int>(0)); }
     };
     ~hkxVertexBuffer() override; // [0..1] D1=0x1874f10 D0=0x18750d0
     uint32_t m_data[21]; // +0x08 (VertexData, 84 B)
@@ -105,7 +104,6 @@ public:
     static hkxNode::Self * findVariantByObject(hkxNode::Self *self, const hkReferencedObject::Self *a2, int a3);
     static int replaceAllObjects(hkxNode::Self *self, const hkReferencedObject::Self *a2, const hkReferencedObject::Self *a3);
     static int getNumDescendants(hkxNode::Self *self);
-    template <typename A1> static inline int * getPathToNode(A1 a1) { return hkxNode::getPathToNode(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
 };
 
 // hkxAnimatedFloat (31B: sizeof=24, dsize=21, align=4; _ZTV 0x20a6080 (28B, 5 slots))
@@ -220,7 +218,6 @@ public:
     static void * staticClass();
     static hkxEnum::Self * getNameOfValue(hkxEnum::Self *self, int a2, const char **a3, unsigned int *a4);
     static hkxEnum::Self * getValueOfName(hkxEnum::Self *self, const char *a2, hkString::Self *a3, uint32_t *a4);
-    template <typename A1, typename A2, typename A3> static inline hkxEnum::Self * getNameOfValue(A1 a1, A2 a2, A3 a3) { return hkxEnum::getNameOfValue(g4_arg_cast<hkxEnum::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<unsigned int *>(0)); }
 };
 
 // hkxEnvironment (31B: sizeof=20, dsize=20, align=4; _ZTV 0x20a6370 (28B, 5 slots))
@@ -249,7 +246,6 @@ public:
     static unsigned int getVariableValue(hkxEnvironment::Self *self, int a2);
     static int convertToString(hkxEnvironment::Self *self, hkStringBuf::Self *a2);
     static hkxEnvironment::Self * interpretString(hkxEnvironment::Self *self, char *a2, hkString::Self *a3);
-    template <typename A1, typename A2, typename A3> static inline hkxEnvironment::Self * setVariable(A1 a1, A2 a2, A3 a3) { return hkxEnvironment::setVariable(g4_arg_cast<hkxEnvironment::Self *>(a1), g4_arg_cast<hkxEnvironment::Self *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<hkString::Self *>(0)); }
 };
 
 // hkxIndexBuffer (31B: sizeof=44, dsize=44, align=4; _ZTV 0x20a5988 (28B, 5 slots))

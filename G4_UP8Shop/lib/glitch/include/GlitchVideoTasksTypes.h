@@ -125,7 +125,6 @@ public:
     static void copyToScalingBoxFilter(uint32_t *a1, unsigned int *a2, int a3);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value) || (g4_can_pass<A1, glitch::video::CImage::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3) { return glitch::video::CImage::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, uint8_t *>::value)), int>::type = 0> static inline int setPixel(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::video::CImage::setPixel(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<uint8_t *>(a4)); }
-    template <typename A1> static inline unsigned int copyToWithBlockTwiddling(A1 a1) { return glitch::video::CImage::copyToWithBlockTwiddling(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
 };
 
 // [04..07] IImageLoader (0x2080920, 52 B _ZTV, 11 slots, 3 pure, sizeof == 8)

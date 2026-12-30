@@ -142,8 +142,6 @@ public:
     static long double getAngle(hkDisplayCone::Self *self);
     static int getNumSegments(hkDisplayCone::Self *self);
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkDisplayCone::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, const hkVector4f::Self *>::value && g4_can_pass<A6, const hkVector4f::Self *>::value)), int>::type = 0> static inline hkDisplayCone::Self * setParameters(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkDisplayCone::setParameters(g4_arg_cast<hkDisplayCone::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<int>(a4), g4_arg_cast<const hkVector4f::Self *>(a5), g4_arg_cast<const hkVector4f::Self *>(a6)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline hkDisplayCone::Self * setParameters(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkDisplayCone::setParameters(g4_arg_cast<hkDisplayCone::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<int>(a4), g4_arg_cast<const hkVector4f::Self *>(a5), g4_arg_cast<const hkVector4f::Self *>(0)); }
-    template <typename A1> static inline hkDisplayCone::Self * setParameters(A1 a1) { return hkDisplayCone::setParameters(g4_arg_cast<hkDisplayCone::Self *>(a1), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<const hkVector4f::Self *>(0), g4_arg_cast<const hkVector4f::Self *>(0)); }
 };
 
 // hkDisplayConvex (29A-9: sizeof=96, dsize=84, align=16; _ZTV 0x20a8da0 (36B, 7 slots))
@@ -351,7 +349,6 @@ public:
     static int readAabb(hkDisplaySerializeIStream::Self *self, hkAabb::Self *a2);
     template <typename A1> static inline int readVectorArray(A1 a1) { return hkDisplaySerializeIStream::readVectorArray(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkDisplaySerializeIStream::Self *>::value && std::is_same<A2, hkVector4f::Self *>::value), int>::type = 0> static inline int readQuadVector4(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readQuadVector4(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(a2)); }
-    template <typename A1> static inline int readQuadVector4(A1 a1) { return hkDisplaySerializeIStream::readQuadVector4(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeIStream::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> static inline int readVectorArray(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readVectorArray(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
 };
 
@@ -377,8 +374,6 @@ public:
     static uint8_t * writeAabb(hkDisplaySerializeOStream::Self *self, const hkAabb::Self *a2);
     static void (**Construct( uint32_t *a1, int a2))(Self * self);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeOStream::Self *>::value && g4_can_pass<A2, hkStreamWriter::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkDisplaySerializeOStream::Construct(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<hkStreamWriter::Self *>(a2)); }
-    template <typename A1> static inline uint8_t * writeQuadVector4(A1 a1) { return hkDisplaySerializeOStream::writeQuadVector4(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(0)); }
-    template <typename A1> static inline uint8_t * writeTransform(A1 a1) { return hkDisplaySerializeOStream::writeTransform(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(0)); }
     template <typename A1> static inline uint8_t * writeVectorArray(A1 a1) { return hkDisplaySerializeOStream::writeVectorArray(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<const hkArrayBase<hkVector4f::Self> *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeOStream::Self *>::value && g4_can_pass<A2, const hkArrayBase<hkVector4f::Self> *>::value)), int>::type = 0> static inline uint8_t * writeVectorArray(A1 a1, A2 a2) { return hkDisplaySerializeOStream::writeVectorArray(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<const hkArrayBase<hkVector4f::Self> *>(a2)); }
 };
@@ -489,7 +484,6 @@ public:
     static int registerProcess(hkCommandRouter::Self *self, hkProcess::Self *a2, int a3, int a4);
     static int * unregisterProcess(hkCommandRouter::Self *self, hkProcess::Self *a2);
     static hkCommandRouter::Self * consumeCommands(hkCommandRouter::Self *self, hkDisplaySerializeIStream::Self *a2, hkIArchive::Self *a3);
-    template <typename A1, typename A2> static inline hkCommandRouter::Self * consumeCommands(A1 a1, A2 a2) { return hkCommandRouter::consumeCommands(g4_arg_cast<hkCommandRouter::Self *>(a1), g4_arg_cast<hkDisplaySerializeIStream::Self *>(a2), g4_arg_cast<hkIArchive::Self *>(0)); }
 };
 
 // hkDebugDisplayProcess (32D-3: sizeof=36, dsize=36, align=4; _ZTV 0x20a8bc0 (336B, 78 slots, 3 subs))
@@ -591,7 +585,6 @@ public:
     static void thunk_consumeCommand(hkIArchive::Self **self, uint8_t a2);
     template <typename A1> static inline int registerProcess(A1) { return hkInspectProcess::registerProcess(); }
     static hkPlatformObjectWriter::Cache::Self *Construct(int a1, int *a2);
-    template <typename A1> static inline int writeObject(A1 a1) { return hkInspectProcess::writeObject(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<hkClass::Self *>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0)); }
 };
 
 // hkMemorySnapshotProcess (32D-3: sizeof=32, dsize=32, align=4; _ZTV 0x20a9120 (80B, 16 slots, 2 subs))
@@ -632,7 +625,6 @@ public:
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkProcessContext::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkProcessContext::Destroy(g4_arg_cast<hkProcessContext::Self *>(a1)); }
     template <typename A1, typename A2, typename A3> static inline void Destroy(A1 a1, A2, A3) { hkProcessContext::Destroy(g4_arg_cast<hkProcessContext::Self *>(a1)); }
     template <typename A1, typename A2, typename A3> static inline void Destroy_ea18eff10(A1 a1, A2, A3) { hkProcessContext::Destroy_ea18eff10(g4_arg_cast<hkProcessContext::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline int addThreadPoolTimers(A1 a1, A2 a2, A3 a3) { return hkProcessContext::addThreadPoolTimers(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename A3> static inline int syncTimers(A1 a1, A2 a2, A3) { return hkProcessContext::syncTimers(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3> static inline hkProcessContext::Self * setOwner(A1 a1, A2 a2, A3) { return hkProcessContext::setOwner(g4_arg_cast<hkProcessContext::Self *>(a1), g4_arg_cast<void *>(a2)); }
 };
@@ -936,8 +928,6 @@ public:
     template <typename... Args> static inline int buildShapeDisplay_Cylinder(Args...) { return 0; }
     template <typename... Args> static inline int buildShapeDisplay_Capsule(Args...) { return 0; }
     template <typename... Args> static inline int buildShapeDisplay_ShapeContainer(Args...) { return 0; }
-    template <typename A1> static inline uint8_t * buildPartialShapeDisplay(A1 a1) { return hkpShapeDisplayBuilder::buildPartialShapeDisplay(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<hkTransformf::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<int>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0), g4_arg_cast<__m128 *>(0)); }
-    template <typename A1> static inline uint8_t * buildPartialShapeDisplay_ShapeContainer(A1 a1) { return hkpShapeDisplayBuilder::buildPartialShapeDisplay_ShapeContainer(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<hkTransformf::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0), g4_arg_cast<__m128 *>(0)); }
 };
 
 // hkpUserShapeDisplayBuilder (32D-2: sizeof=20, dsize=20, align=4; _ZTV 0x20a13c8 (28B, 5 slots))

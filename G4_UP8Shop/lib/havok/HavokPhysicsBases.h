@@ -255,7 +255,6 @@ public:
     static void Destroy_ea171ba20(hkpConstraintData::Self *self);
     static uint32_t * Construct(uint32_t *a1);
     static uint32_t * getConstraintInfoUtil(unsigned int a1, int a2, uint32_t *a3);
-    template <typename A1, typename A2> static inline uint32_t * getConstraintInfoUtil(A1 a1, A2 a2) { return hkpConstraintData::getConstraintInfoUtil(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int getSolverResults(A1 a1, A2 a2) { return hkpConstraintData::getSolverResults(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpConstraintData::Construct(g4_arg_cast<uint32_t *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> static inline uint32_t * getConstraintInfoUtil(A1 a1, A2 a2, A3 a3) { return hkpConstraintData::getConstraintInfoUtil(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }

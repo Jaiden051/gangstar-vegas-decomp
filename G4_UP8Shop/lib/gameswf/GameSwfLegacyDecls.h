@@ -2257,9 +2257,6 @@ namespace gameswf { namespace array_gameswf_ASValue_3ea8a1 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::ASValue::Self> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int resize(A1 a1, A2 a2) { return gameswf::array_gameswf_ASValue_3ea8a1::resize(g4_arg_cast<gameswf::array<gameswf::ASValue::Self> *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::ASValue::Self> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline void * reserve(A1 a1, A2 a2) { return gameswf::array_gameswf_ASValue_3ea8a1::reserve(g4_arg_cast<gameswf::array<gameswf::ASValue::Self> *>(a1), g4_arg_cast<int>(a2)); }
 } }
-namespace gameswf { namespace CharacterHandle {
-  template <typename A1> inline gameswf::CharacterHandle::Self * getWorldPosition(A1 a1) { return gameswf::CharacterHandle::getWorldPosition(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(0)); }
-} }
 namespace gameswf { namespace array_gameswf_Point_c7983d {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::Point::Self> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int resize(A1 a1, A2 a2) { return gameswf::array_gameswf_Point_c7983d::resize(g4_arg_cast<gameswf::array<gameswf::Point::Self> *>(a1), g4_arg_cast<int>(a2)); }
 } }
@@ -2279,28 +2276,18 @@ namespace g4_std {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::ASValue::Self *>::value && std::is_same<A2, gameswf::ASValue::Self *>::value), int>::type = 0> inline gameswf::ASValue::Self * insertion_sort_gameswf_ASValue_gameswf_7f8acd(A1 a1, A2 a2) { return g4_std::insertion_sort_gameswf_ASValue_gameswf_7f8acd(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<gameswf::ASValue::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, gameswf::ASValue::Self *>::value && std::is_same<A3, int>::value), int>::type = 0> inline int introsort_loop_gameswf_ASValue_int_game_6cd4a4(A1 a1, A2 a2, A3 a3) { return g4_std::introsort_loop_gameswf_ASValue_int_game_6cd4a4(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<gameswf::ASValue::Self *>(a2), g4_arg_cast<int>(a3)); }
 } // namespace g4_std
-namespace gameswf { namespace weak_ptr_gameswf_Character_5ea15e {
-  inline void check_proxy() { gameswf::weak_ptr_gameswf_Character_5ea15e::check_proxy(g4_arg_cast<gameswf::Self **>(0)); }
-} }
 namespace gameswf { namespace array_gameswf_array_char_6ef230 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::array<char>> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int resize(A1 a1, A2 a2) { return gameswf::array_gameswf_array_char_6ef230::resize(g4_arg_cast<gameswf::array<gameswf::array<char>> *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace gameswf { namespace ASEnvironment {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, gameswf::ASEnvironment::Self *>::value && std::is_same<A2, gameswf::String::Self *>::value && std::is_same<A3, gameswf::ASValue::Self *>::value && std::is_same<A4, uint32_t *>::value), int>::type = 0> inline int setVariableRaw(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::ASEnvironment::setVariableRaw(g4_arg_cast<gameswf::ASEnvironment::Self *>(a1), g4_arg_cast<gameswf::String::Self *>(a2), g4_arg_cast<gameswf::ASValue::Self *>(a3), g4_arg_cast<uint32_t *>(a4)); }
-  template <typename A1> inline gameswf::ASValue::Self * getVariable(A1 a1) { return gameswf::ASEnvironment::getVariable(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<gameswf::ASEnvironment::Self *>(0), g4_arg_cast<gameswf::String::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, gameswf::ASValue::Self *>::value && std::is_same<A2, gameswf::ASEnvironment::Self *>::value && std::is_same<A3, gameswf::String::Self *>::value && std::is_same<A4, uint32_t *>::value && std::is_same<A5, int *>::value), int>::type = 0> inline gameswf::ASValue::Self * getVariable(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::ASEnvironment::getVariable(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<gameswf::ASEnvironment::Self *>(a2), g4_arg_cast<gameswf::String::Self *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
 } }
 namespace gameswf { namespace DisplayList {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::DisplayList::Self *>::value && std::is_same<A2, const gameswf::Character::Self *>::value), int>::type = 0> inline int getIndexOf(A1 a1, A2 a2) { return gameswf::DisplayList::getIndexOf(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<const gameswf::Character::Self *>(a2)); }
-  inline void construct() { gameswf::DisplayList::construct(g4_arg_cast<gameswf::DisplayList::Self *>(0)); }
-} }
-namespace gameswf { namespace Listener {
-  inline int size() { return gameswf::Listener::size(g4_arg_cast<gameswf::Listener::Self *>(0)); }
-  inline void alive() { gameswf::Listener::alive(g4_arg_cast<gameswf::Listener::Self *>(0)); }
 } }
 namespace gameswf {
   template <typename A1, typename A2> inline gameswf::String::Self * getStaticString(A1 a1, A2) { return gameswf::getStaticString(g4_arg_cast<gameswf::Self *>(a1)); }
-  inline char * removeHTML() { return gameswf::removeHTML(g4_arg_cast<gameswf::Self *>(0)); }
   template <typename A1, typename A2> inline gameswf::File::Self * getBufferedFile(A1 a1, A2) { return gameswf::getBufferedFile(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2> inline gameswf::ASObject::Self * arrayInit(A1 a1, A2) { return gameswf::arrayInit(g4_arg_cast<gameswf::Self *>(a1)); }
 // [Batch 9] removed ambiguous older template:   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>::value && std::is_same<A2, char *>::value), int>::type = 0> inline char * parseStyleSheetStyle(A1 a1, A2 a2) { return gameswf::parseStyleSheetStyle(g4_arg_cast<gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>(a1), g4_arg_cast<char *>(a2)); }
@@ -2309,23 +2296,14 @@ namespace gameswf {
 namespace gameswf { namespace ASValue {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::ASProperty::Self **>::value && std::is_same<A2, const gameswf::ASValue::Self *>::value), int>::type = 0> inline gameswf::Self * setProperty(A1 a1, A2 a2) { return gameswf::ASValue::setProperty(g4_arg_cast<gameswf::ASProperty::Self **>(a1), g4_arg_cast<const gameswf::ASValue::Self *>(a2)); }
 } }
-namespace gameswf { namespace ActionBuffer {
-  inline gameswf::ActionBuffer::Self * Construct() { return gameswf::ActionBuffer::Construct(g4_arg_cast<gameswf::ActionBuffer::Self *>(0)); }
-} }
 namespace gameswf { namespace Color {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, gameswf::Color::Self *>::value && std::is_same<A2, const gameswf::Color::Self *>::value && std::is_same<A3, const gameswf::Color::Self *>::value && std::is_same<A4, float>::value), int>::type = 0> inline int setLerp(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::Color::setLerp(g4_arg_cast<gameswf::Color::Self *>(a1), g4_arg_cast<const gameswf::Color::Self *>(a2), g4_arg_cast<const gameswf::Color::Self *>(a3), g4_arg_cast<float>(a4)); }
 } }
 namespace gameswf { namespace array_gameswf_Font_zone_record_26d2b5 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::Font::zone_record> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline void resize(A1 a1, A2 a2) { gameswf::array_gameswf_Font_zone_record_26d2b5::resize(g4_arg_cast<gameswf::array<gameswf::Font::zone_record> *>(a1), g4_arg_cast<int>(a2)); }
 } }
-namespace gameswf { namespace TextureCache {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline gameswf::TextureCache::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gameswf::TextureCache::Construct(g4_arg_cast<gameswf::TextureCache::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<gameswf::RefCounted::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<const char *>(a6), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<gameswf::Self *>(0), g4_arg_cast<int>(0)); }
-} }
 namespace gameswf { namespace zlib_adapter {
   template <typename A1, typename A2> inline gameswf::File::Self * make_inflater(A1 a1, A2) { return gameswf::zlib_adapter::make_inflater(g4_arg_cast<gameswf::zlib_adapter::Self *>(a1)); }
-} }
-namespace gameswf { namespace PermanentStringCache {
-  inline void Destroy() { gameswf::PermanentStringCache::Destroy(g4_arg_cast<gameswf::Self **>(0)); }
 } }
 namespace gameswf { namespace array_gameswf_smart_ptr_gamesw_b135e5 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::smart_ptr<gameswf::ASObject::Self>> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int resize(A1 a1, A2 a2) { return gameswf::array_gameswf_smart_ptr_gamesw_b135e5::resize(g4_arg_cast<gameswf::array<gameswf::smart_ptr<gameswf::ASObject::Self>> *>(a1), g4_arg_cast<int>(a2)); }
@@ -2335,7 +2313,6 @@ namespace gameswf { namespace timer {
 } }
 namespace gameswf { namespace LocalConnectionManager {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::LocalConnectionManager::Self *>::value && std::is_same<A2, gameswf::Player::Self *>::value), int>::type = 0> inline int update(A1 a1, A2 a2) { return gameswf::LocalConnectionManager::update(g4_arg_cast<gameswf::LocalConnectionManager::Self *>(a1), g4_arg_cast<gameswf::Player::Self *>(a2)); }
-  inline int alive() { return gameswf::LocalConnectionManager::alive(g4_arg_cast<gameswf::LocalConnectionManager::Self *>(0)); }
 } }
 namespace gameswf { namespace ASLoaderManager {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, pthread_mutex_t **>::value), int>::type = 0> inline int advance(A1 a1) { return gameswf::ASLoaderManager::advance(g4_arg_cast<pthread_mutex_t **>(a1)); }
@@ -2346,23 +2323,11 @@ namespace gameswf { namespace random {
 namespace gameswf { namespace array_gameswf_Character_c3efb8 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::Character::Self *> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline void * reserve(A1 a1, A2 a2) { return gameswf::array_gameswf_Character_c3efb8::reserve(g4_arg_cast<gameswf::array<gameswf::Character::Self *> *>(a1), g4_arg_cast<int>(a2)); }
 } }
-namespace gameswf { namespace Edge {
-  inline gameswf::Edge::Self * Construct() { return gameswf::Edge::Construct(g4_arg_cast<gameswf::Edge::Self *>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<unsigned int>(0)); }
-} }
 namespace gameswf { namespace array_gameswf_TextAttributes_8af716 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::array<gameswf::TextAttributes> *>::value && std::is_same<A2, int>::value), int>::type = 0> inline void resize(A1 a1, A2 a2) { gameswf::array_gameswf_TextAttributes_8af716::resize(g4_arg_cast<gameswf::array<gameswf::TextAttributes> *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace gameswf { namespace html_reader {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, uint32_t *>::value && std::is_same<A4, int>::value), int>::type = 0> inline gameswf::Self * bufferText(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::html_reader::bufferText(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-} }
-namespace gameswf { namespace CxForm {
-  inline gameswf::CxForm::Self * clamp() { return gameswf::CxForm::clamp(g4_arg_cast<gameswf::CxForm::Self *>(0)); }
-} }
-namespace gameswf { namespace TriangleIntersector {
-  inline void Destroy() { gameswf::TriangleIntersector::Destroy(g4_arg_cast<gameswf::TesselatorAccepter::Self **>(0)); }
-} }
-namespace gameswf { namespace BufferedRenderer {
-  inline int clearTextures() { return gameswf::BufferedRenderer::clearTextures(g4_arg_cast<gameswf::BufferedRenderer::Self *>(0)); }
 } }
 namespace g4_std {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, gameswf::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, gameswf::Self *>::value && g4_can_pass<A5, gameswf::Self *>::value)), int>::type = 0> inline gameswf::Self * merge_without_buffer_gameswf_ASEventDispatche_f5c12c(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return g4_std::merge_without_buffer_gameswf_ASEventDispatche_f5c12c(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::Self *>(a4), g4_arg_cast<gameswf::Self *>(a5)); }
@@ -2374,7 +2339,6 @@ namespace gameswf {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, uint32_t **>::value)), int>::type = 0> inline char * buffered_seek(A1 a1, A2 a2) { return gameswf::buffered_seek(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<uint32_t **>(a2)); }
   template <typename A1, typename A2> inline int buffered_write(A1, A2) { return gameswf::buffered_write(); }
   template <typename A1, typename A2, typename A3> inline int buffered_write(A1, A2, A3) { return gameswf::buffered_write(); }
-  template <typename A1> inline gameswf::Self * call_method(A1 a1) { return gameswf::call_method(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<gameswf::ASEnvironment::Self *>(0), g4_arg_cast<gameswf::ASObject::Self *>(0), g4_arg_cast<char *>(0), g4_arg_cast<const gameswf::ASValue::Self *>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, gameswf::Player::Self *>::value)), int>::type = 0> inline gameswf::ASMatrix::Self * createMatrix(A1 a1, A2 a2) { return gameswf::createMatrix(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<gameswf::Player::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int decodeNextUnicodeCharacter(A1 a1, A2, A3, A4, A5, A6, A7) { return gameswf::decodeNextUnicodeCharacter(g4_arg_cast<char **>(a1)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline unsigned int encodeUnicodeCharacter(A1 a1, A2 a2, A3 a3, A4, A5, A6) { return gameswf::encodeUnicodeCharacter(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3)); }
@@ -2383,7 +2347,6 @@ namespace gameswf {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value)), int>::type = 0> inline int log_disasm(A1 a1) { return gameswf::log_disasm(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2> inline gameswf::Self * makeNextMipLevel(A1 a1, A2) { return gameswf::makeNextMipLevel(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2> inline gameswf::Self * makeNextMipLevel_ea1174630(A1 a1, A2) { return gameswf::makeNextMipLevel_ea1174630(g4_arg_cast<gameswf::Self *>(a1)); }
-  template <typename A1, typename A2> inline int malloc_internal(A1 a1, A2 a2) { return gameswf::malloc_internal(g4_arg_cast<size_t>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2> inline int math_acos(A1 a1, A2) { return gameswf::math_acos(g4_arg_cast<int>(a1)); }
   template <typename A1, typename A2> inline int math_ceil(A1 a1, A2) { return gameswf::math_ceil(g4_arg_cast<int>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Stream::Self **>::value)), int>::type = 0> inline int movieDefLoader(A1 a1) { return gameswf::movieDefLoader(g4_arg_cast<gameswf::Stream::Self **>(a1)); }
@@ -2391,7 +2354,6 @@ namespace gameswf {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value)), int>::type = 0> inline gameswf::as_selection::Self * selection_init(A1 a1) { return gameswf::selection_init(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int setFilterEnabled(A1 a1, A2 a2) { return gameswf::setFilterEnabled(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
   template <typename A1, typename A2> inline uint32_t * setVideoBufferingMode(A1 a1, A2) { return gameswf::setVideoBufferingMode(g4_arg_cast<int>(a1)); }
-  template <typename A1> inline int start_sound_loader(A1 a1) { return gameswf::start_sound_loader(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(0), g4_arg_cast<uint32_t *>(0)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value)), int>::type = 0> inline gameswf::ASObject::Self * textFieldInit(A1 a1) { return gameswf::textFieldInit(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, gameswf::ASObject::Self *>::value) || (g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, gameswf::ASPoint::Self *>::value)), int>::type = 0> inline void transformPoint(A1 a1, A2 a2) { gameswf::transformPoint(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<gameswf::ASObject::Self *>(a2)); }
 }
@@ -2417,7 +2379,6 @@ namespace gameswf { namespace ASValue {
 } }
 namespace gameswf { namespace CharacterHandle {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline gameswf::CharacterHandle::Self * getLocalVariable(A1 a1, A2 a2, A3 a3) { return gameswf::CharacterHandle::getLocalVariable(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2), g4_arg_cast<char *>(a3)); }
-  template <typename A1, typename A2> inline int removeEventListener(A1 a1, A2 a2) { return gameswf::CharacterHandle::removeEventListener(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<void (*)(const gameswf::ASNativeEventState::Self *)>(0), g4_arg_cast<bool>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, __m128>::value && g4_can_pass<A2, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline gameswf::Character::Self * setCxForm(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::CharacterHandle::setCxForm(g4_arg_cast<__m128>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, const gameswf::String::Self *>::value)), int>::type = 0> inline int setHtml(A1 a1, A2 a2) { return gameswf::CharacterHandle::setHtml(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2)); }
 } }
@@ -2425,7 +2386,6 @@ namespace gameswf { namespace Color {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Color::Self *>::value)), int>::type = 0> inline int print(A1 a1) { return gameswf::Color::print(g4_arg_cast<gameswf::Color::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::Color::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int read(A1 a1, A2 a2, A3 a3) { return gameswf::Color::read(g4_arg_cast<gameswf::Color::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Color::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value)), int>::type = 0> inline int read_rgba(A1 a1, A2 a2) { return gameswf::Color::read_rgba(g4_arg_cast<gameswf::Color::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2)); }
-  template <typename A1> inline int setLerp(A1 a1) { return gameswf::Color::setLerp(g4_arg_cast<gameswf::Color::Self *>(a1), g4_arg_cast<const gameswf::Color::Self *>(0), g4_arg_cast<const gameswf::Color::Self *>(0), g4_arg_cast<float>(0)); }
 } }
 namespace gameswf { namespace CxForm {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, __m128>::value && g4_can_pass<A2, gameswf::CxForm::Self *>::value && g4_can_pass<A3, gameswf::Stream::Self *>::value)), int>::type = 0> inline int read_rgba(A1 a1, A2 a2, A3 a3) { return gameswf::CxForm::read_rgba(g4_arg_cast<__m128>(a1), g4_arg_cast<gameswf::CxForm::Self *>(a2), g4_arg_cast<gameswf::Stream::Self *>(a3)); }
@@ -2434,7 +2394,6 @@ namespace gameswf { namespace DisplayList {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int find_display_index(A1 a1, A2 a2) { return gameswf::DisplayList::find_display_index(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int getCharacterAtDepth(A1 a1, A2 a2) { return gameswf::DisplayList::getCharacterAtDepth(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value)), int>::type = 0> inline int getHighestDepth(A1 a1) { return gameswf::DisplayList::getHighestDepth(g4_arg_cast<gameswf::DisplayList::Self *>(a1)); }
-  template <typename A1> inline int get_display_index(A1 a1) { return gameswf::DisplayList::get_display_index(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, const gameswf::CxForm::Self *>::value && g4_can_pass<A4, const gameswf::Matrix::Self *>::value && g4_can_pass<A5, const gameswf::Effect::Self *>::value && g4_can_pass<A6, float>::value)), int>::type = 0> inline int moveDisplayObject(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gameswf::DisplayList::moveDisplayObject(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<const gameswf::CxForm::Self *>(a3), g4_arg_cast<const gameswf::Matrix::Self *>(a4), g4_arg_cast<const gameswf::Effect::Self *>(a5), g4_arg_cast<float>(a6)); }
 } }
 namespace gameswf { namespace FaceProvider {
@@ -2448,9 +2407,7 @@ namespace gameswf { namespace GlyphProvider {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::GlyphProvider::Self *>::value && g4_can_pass<A2, FT_Vector_ *>::value)), int>::type = 0> inline int moveToCallback(A1 a1, A2 a2) { return gameswf::GlyphProvider::moveToCallback(g4_arg_cast<gameswf::GlyphProvider::Self *>(a1), g4_arg_cast<FT_Vector_ *>(a2)); }
 } }
 namespace gameswf { namespace Listener {
-  template <typename A1> inline void notify(A1 a1) { gameswf::Listener::notify(g4_arg_cast<gameswf::Listener::Self *>(a1), g4_arg_cast<const gameswf::EventId::Self *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Listener::Self *>::value && g4_can_pass<A2, const gameswf::EventId::Self *>::value)), int>::type = 0> inline void notify(A1 a1, A2 a2) { gameswf::Listener::notify(g4_arg_cast<gameswf::Listener::Self *>(a1), g4_arg_cast<const gameswf::EventId::Self *>(a2)); }
-  template <typename A1> inline gameswf::Self * opIndex(A1 a1) { return gameswf::Listener::opIndex(g4_arg_cast<gameswf::Listener::Self *>(a1), g4_arg_cast<int>(0)); }
 } }
 namespace gameswf { namespace LocalConnectionManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int send(A1 a1, A2 a2) { return gameswf::LocalConnectionManager::send(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2)); }
@@ -2476,9 +2433,6 @@ namespace gameswf { namespace Stream {
 } }
 namespace gameswf { namespace StringI {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::StringI::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline bool opEq(A1 a1, A2 a2) { return gameswf::StringI::opEq(g4_arg_cast<gameswf::StringI::Self *>(a1), g4_arg_cast<char *>(a2)); }
-} }
-namespace gameswf { namespace Transform {
-  template <typename A1> inline float * postTranslate(A1 a1) { return gameswf::Transform::postTranslate(g4_arg_cast<gameswf::Transform::Self *>(a1), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0)); }
 } }
 namespace gameswf { namespace TriangleIntersector {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::TesselatorAccepter::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { gameswf::TriangleIntersector::Destroy(g4_arg_cast<gameswf::TesselatorAccepter::Self **>(a1)); }
@@ -2530,7 +2484,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, g
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::String::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline unsigned int sub_7763C0(A1 a1, A2 a2) { return ::sub_7763C0(g4_arg_cast<gameswf::String::Self *>(a1), g4_arg_cast<char *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, uint8_t>::value && g4_can_pass<A7, gameswf::ASValue::Self *>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int sub_7E2D40(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return ::sub_7E2D40(g4_arg_cast<int *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint8_t>(a6), g4_arg_cast<gameswf::ASValue::Self *>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline gameswf::CharacterHandle::Self * sub_C276B0(A1 a1) { return ::sub_C276B0(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int sub_C40500(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_C40500(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<gameswf::ASValue::Self *>(0), g4_arg_cast<int *>(0)); }
 namespace gameswf {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, gameswf::ASEnvironment::Self *>::value && g4_can_pass<A3, gameswf::ASObject::Self *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, const gameswf::ASValue::Self *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline gameswf::Self * call_method(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gameswf::call_method(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<gameswf::ASEnvironment::Self *>(a2), g4_arg_cast<gameswf::ASObject::Self *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<const gameswf::ASValue::Self *>(a5), g4_arg_cast<int>(a6)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, const gameswf::ASValue::Self *>::value && g4_can_pass<A3, gameswf::ASEnvironment::Self *>::value && g4_can_pass<A4, const gameswf::ASValue::Self *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, char *>::value)), int>::type = 0> inline gameswf::Self * call_method(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gameswf::call_method(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<const gameswf::ASValue::Self *>(a2), g4_arg_cast<gameswf::ASEnvironment::Self *>(a3), g4_arg_cast<const gameswf::ASValue::Self *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<char *>(a7)); }
@@ -2547,7 +2500,6 @@ namespace gameswf {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value)), int>::type = 0> inline int mediaInitPackage(A1 a1) { return gameswf::mediaInitPackage(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2> inline int netInitPackage(A1 a1, A2) { return gameswf::netInitPackage(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, __m128i>::value && g4_can_pass<A3, gameswf::Self *>::value && g4_can_pass<A4, gameswf::Stream::Self *>::value)), int>::type = 0> inline int readFilterList(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::readFilterList(g4_arg_cast<long double>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<gameswf::Self *>(a3), g4_arg_cast<gameswf::Stream::Self *>(a4)); }
-  template <typename A1> inline char readVU30(A1 a1) { return gameswf::readVU30(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<int *>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline void * realloc_internal(A1 a1, A2 a2, A3 a3) { return gameswf::realloc_internal(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<size_t>(a3)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value)), int>::type = 0> inline char * removeHTML(A1 a1) { return gameswf::removeHTML(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, gameswf::ImageBase::Self *>::value) || (g4_can_pass<A1, gameswf::Self *>::value && g4_can_pass<A2, const gameswf::ImageBase::Self *>::value)), int>::type = 0> inline int scanline(A1 a1, A2 a2) { return gameswf::scanline(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<gameswf::ImageBase::Self *>(a2)); }
@@ -2790,9 +2742,6 @@ namespace gameswf {
   template <typename A1, typename A2> inline gameswf::ASKey::Self * keyInit(A1 a1, A2) { return gameswf::keyInit(g4_arg_cast<gameswf::Self *>(a1)); }
   template <typename A1, typename A2, typename A3> inline char readVU30(A1 a1, A2 a2, A3) { return gameswf::readVU30(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<int *>(a2)); }
 }
-namespace gameswf { namespace ASClassHandle {
-  template <typename A1, typename A2, typename A3, typename A4> inline gameswf::ASClassHandle::Self * invokeStaticMethod(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::ASClassHandle::invokeStaticMethod(g4_arg_cast<gameswf::ASClassHandle::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4), g4_arg_cast<int>(0)); }
-} }
 namespace gameswf { namespace ASValue {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::ASValue::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value && g4_can_pass<A3, gameswf::ASValue::Self *>::value)), int>::type = 0> inline int getMember(A1 a1, A2 a2, A3 a3) { return gameswf::ASValue::getMember(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<gameswf::Self **>(a2), g4_arg_cast<gameswf::ASValue::Self *>(a3)); }
 } }
@@ -2805,9 +2754,6 @@ namespace gameswf { namespace Matrix {
 } }
 namespace gameswf { namespace Rect {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Rect::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value)), int>::type = 0> inline int read(A1 a1, A2 a2) { return gameswf::Rect::read(g4_arg_cast<gameswf::Rect::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2)); }
-} }
-namespace gameswf { namespace except_info {
-  template <typename A1> inline int read(A1 a1) { return gameswf::except_info::read(g4_arg_cast<gameswf::except_info::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(0)); }
 } }
 namespace gameswf { namespace gradientRecord {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::gradientRecord::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int read(A1 a1, A2 a2, A3 a3) { return gameswf::gradientRecord::read(g4_arg_cast<gameswf::gradientRecord::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3)); }
@@ -2829,9 +2775,6 @@ namespace gameswf { namespace smart_ptr_gameswf_CharacterDef_13bb5a {
 } }
 namespace gameswf { namespace timer {
   template <typename A1, typename A2> inline int getMilli(A1, A2) { return gameswf::timer::getMilli(); }
-} }
-namespace gameswf { namespace traits_info {
-  template <typename A1> inline char read(A1 a1) { return gameswf::traits_info::read(g4_arg_cast<gameswf::traits_info::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(0)); }
 } }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> *>::value && g4_can_pass<A2, const gameswf::String::Self *>::value)), int>::type = 0> inline int sub_1168270(A1 a1, A2 a2) { return ::sub_1168270(g4_arg_cast<gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, gameswf::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline void sub_7B84B0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { ::sub_7B84B0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<gameswf::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
@@ -2871,9 +2814,6 @@ namespace gameswf { namespace inst_info_avm2 {
 namespace gameswf { namespace traits_info {
   template <typename A1, typename A2, typename A3> inline char read(A1 a1, A2 a2, A3) { return gameswf::traits_info::read(g4_arg_cast<gameswf::traits_info::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2)); }
 } }
-namespace gameswf { namespace ASClassHandle {
-  template <typename A1, typename A2> inline gameswf::ASClassHandle::Self * getMember(A1 a1, A2 a2) { return gameswf::ASClassHandle::getMember(g4_arg_cast<gameswf::ASClassHandle::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<gameswf::String::Self *>(0)); }
-} }
 namespace gameswf { namespace DisplayList {
   int display(gameswf::DisplayList::Self *self, bool a3, bool a4); template <typename... A> inline int display(A&&... a) { return g4_adapt_call(static_cast<int (*)(gameswf::DisplayList::Self *, bool, bool)>(&display), a...); } // was a catch-all stub returning 0; real definition exists
   int clear(gameswf::DisplayList::Self *self); template <typename... A> inline int clear(A&&... a) { return g4_adapt_call(static_cast<int (*)(gameswf::DisplayList::Self *)>(&clear), a...); } // was a catch-all stub returning 0; real definition exists
@@ -2894,17 +2834,12 @@ namespace gameswf { namespace array_gameswf_ASValue_3ea8a1 {
 namespace gameswf { namespace gradientRecord {
   // [Step 2: gameswf::gradientRecord::gradientRecord wired at end of header]
 } }
-namespace gameswf { namespace hash_gameswf_StringIPointer_g_5eef2f {
-} }
 namespace gameswf { namespace hash_gameswf_StringI_gameswf_a0f678 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>::value && g4_can_pass<A2, const gameswf::StringI::Self *>::value && g4_can_pass<A3, const gameswf::String::Self *>::value)), int>::type = 0> inline unsigned int add(A1 a1, A2 a2, A3 a3) { return gameswf::hash_gameswf_StringI_gameswf_a0f678::add(g4_arg_cast<gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>(a1), g4_arg_cast<const gameswf::StringI::Self *>(a2), g4_arg_cast<const gameswf::String::Self *>(a3)); }
 } }
 namespace gameswf { namespace timer {
   template <typename A1> inline int64_t getMilliseconds(A1) { return gameswf::timer::getMilliseconds(); }
 } }
-namespace gameswf {
-  template <typename A1, typename A2, typename A3, typename A4> inline void * realloc_internal(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::realloc_internal(g4_arg_cast<gameswf::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
 namespace gameswf { namespace ASValue {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::ASValue::Self *>::value && g4_can_pass<A2, double>::value)), int>::type = 0> inline int setDouble(A1 a1, A2 a2) { return gameswf::ASValue::setDouble(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<double>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::ASValue::Self *>::value)), int>::type = 0> inline long double toNumber(A1 a1) { return gameswf::ASValue::toNumber(g4_arg_cast<gameswf::ASValue::Self *>(a1)); }
@@ -2940,9 +2875,6 @@ namespace gameswf {
   template <typename A1> inline int standardMethodMapInit(A1) { return gameswf::standardMethodMapInit(); }
   template <typename A1> inline int standardPropertyMapInit(A1) { return gameswf::standardPropertyMapInit(); }
 }
-namespace gameswf { namespace CharacterHandle {
-  template <typename A1, typename A2, typename A3, typename A4> inline gameswf::CharacterHandle::Self * invokeMethod(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::CharacterHandle::invokeMethod(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4), g4_arg_cast<unsigned int>(0)); }
-} }
 namespace gameswf { namespace FaceProvider { namespace FaceEntry {
   template <typename A1> inline void Destroy(A1) { gameswf::FaceProvider::FaceEntry::Destroy(); }
 } } }
@@ -2964,7 +2896,6 @@ namespace gameswf { namespace Stream {
 } }
 namespace gameswf { namespace TesselatorAccepter {
   template <typename A1, typename A2> inline void callbackEndTris(A1 a1, A2) { gameswf::TesselatorAccepter::callbackEndTris(g4_arg_cast<gameswf::TesselatorAccepter::Self *>(a1)); }
-  template <typename A1, typename A2, typename A3> inline gameswf::TesselatorAccepter::Self * getEdgeOffset(A1 a1, A2 a2, A3 a3) { return gameswf::TesselatorAccepter::getEdgeOffset(g4_arg_cast<gameswf::TesselatorAccepter::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<bool *>(a3), g4_arg_cast<uint8_t *>(0)); }
 } }
 namespace gameswf { namespace hash_gameswf_String_gameswf_a_5510e3 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> **>::value && g4_can_pass<A2, const gameswf::String::Self *>::value && g4_can_pass<A3, const gameswf::array<gameswf::ASEventDispatcher::Entry> *>::value)), int>::type = 0> inline int add(A1 a1, A2 a2, A3 a3) { return gameswf::hash_gameswf_String_gameswf_a_5510e3::add(g4_arg_cast<gameswf::hash<gameswf::String::Self, gameswf::array<gameswf::ASEventDispatcher::Entry>, gameswf::string_hash_functor<gameswf::String::Self>> **>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<const gameswf::array<gameswf::ASEventDispatcher::Entry> *>(a3)); }
@@ -2976,7 +2907,6 @@ namespace gameswf { namespace hash_unsigned_short_short_gam_63649f {
 namespace gameswf { namespace html_reader {
   template <typename A1, typename A2> inline int parse(A1 a1, A2 a2) { return gameswf::html_reader::parse(0.0L, g4_arg_cast<gameswf::html_reader::Self *>(a1), g4_arg_cast<gameswf::EditTextCharacter::Self *>(a2)); }
 } }
-template <typename A1, typename A2> inline int sub_111D530(A1 a1, A2 a2) { return ::sub_111D530(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<const gameswf::ASValue::Self *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, gameswf::Self *>::value)), int>::type = 0> inline void sub_59CE90(A1 a1, A2 a2) { ::sub_59CE90(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::Self *>(a2)); }
 namespace gameswf {
   int (***sound_stream_head_loader( Self *self, gameswf::Stream::Self *a2, int a3))(uint32_t, uint32_t, uint32_t, uint32_t, int, int, bool);
@@ -2993,8 +2923,6 @@ namespace gameswf { namespace array_unsigned_short_f9a054 {
 namespace gameswf { namespace hash_gameswf_StringPointer_bo_ce8468 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int add(A1 a1, A2 a2, A3 a3) { return gameswf::hash_gameswf_StringPointer_bo_ce8468::add(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<char *>(a3)); }
 } }
-template <typename A1> inline int * sub_112C3A0(A1 a1) { return ::sub_112C3A0(g4_arg_cast<int **>(a1), g4_arg_cast<char **>(0), g4_arg_cast<gameswf::ASValue::Self *>(0)); }
-template <typename A1> inline int * sub_112F730(A1 a1) { return ::sub_112F730(g4_arg_cast<int **>(a1), g4_arg_cast<char **>(0), g4_arg_cast<gameswf::ASValue::Self *>(0)); }
 namespace gameswf { namespace Color {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Color::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value)), int>::type = 0> inline int read_rgb(A1 a1, A2 a2) { return gameswf::Color::read_rgb(g4_arg_cast<gameswf::Color::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2)); }
 } }
@@ -3022,7 +2950,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, gameswf::ASArray::Self *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline int sub_723050(A1 a1, A2 a2, A3 a3) { return ::sub_723050(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::ASArray::Self *>(a2), g4_arg_cast<float *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, gameswf::ASArray::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_741AF0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_741AF0(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::ASArray::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, gameswf::ASArray::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_741D60(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_741D60(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::ASArray::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-template <typename A1, typename A2, typename A3> inline int sub_7478F0(A1 a1, A2 a2, A3 a3) { return ::sub_7478F0(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::ASArray::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(0), g4_arg_cast<char>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, gameswf::ASArray::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline int sub_7478F0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_7478F0(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::ASArray::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, gameswf::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_776540(A1 a1, A2 a2, A3 a3) { return ::sub_776540(g4_arg_cast<int>(a1), g4_arg_cast<gameswf::Self *>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, gameswf::RefCounted::Self *>::value)), int>::type = 0> inline gameswf::Self ** sub_77F530(A1 a1, A2 a2) { return ::sub_77F530(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::RefCounted::Self *>(a2)); }
@@ -3035,8 +2962,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self 
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, gameswf::ASValue::Self *>::value && g4_can_pass<A7, int *>::value && g4_can_pass<A8, char>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> inline int sub_7E6000(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return ::sub_7E6000(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<gameswf::ASValue::Self *>(a6), g4_arg_cast<int *>(a7), g4_arg_cast<char>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::RenderFX::Self *>::value)), int>::type = 0> inline void sub_7E6270(A1 a1) { ::sub_7E6270(g4_arg_cast<gameswf::RenderFX::Self *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value)), int>::type = 0> inline gameswf::Self * sub_7E7620(A1 a1) { return ::sub_7E7620(g4_arg_cast<gameswf::Self **>(a1)); }
-inline void sub_80F630() { ::sub_80F630(g4_arg_cast<int>(0), g4_arg_cast<gameswf::CharacterHandle::Self *>(0), g4_arg_cast<int>(0)); }
-inline const gameswf::String::Self ** sub_A3BB70() { return ::sub_A3BB70(g4_arg_cast<int>(0)); }
 namespace g4_std { namespace vector_pair_string_gameswf_ASVa_e7213d {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_pair_string_gameswf_ASVa_e7213d::M_insert_aux(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 } }
@@ -3059,7 +2984,6 @@ namespace gameswf { namespace ASEventPhase {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::ASEventPhase::Self *>::value)), int>::type = 0> inline gameswf::Self ** createClass(A1 a1) { return gameswf::ASEventPhase::createClass(g4_arg_cast<gameswf::ASEventPhase::Self *>(a1)); }
 } }
 namespace gameswf { namespace ASValue {
-  template <typename A1, typename A2, typename A3, typename A4> inline gameswf::ASValue::Self * invokeMethod(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::ASValue::invokeMethod(g4_arg_cast<gameswf::ASValue::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4), g4_arg_cast<unsigned int>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::ASObject::Self **>::value && g4_can_pass<A2, const gameswf::String::Self *>::value && g4_can_pass<A3, const gameswf::ASValue::Self *>::value)), int>::type = 0> inline int setMember(A1 a1, A2 a2, A3 a3) { return gameswf::ASValue::setMember(g4_arg_cast<gameswf::ASObject::Self **>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3)); }
 } }
 namespace gameswf { namespace ASVideo {
@@ -3070,11 +2994,6 @@ namespace gameswf { namespace CharacterHandle {
   gameswf::Character::Self * getBound( gameswf::CharacterHandle::Self *self, gameswf::Rect::Self *a2); template <typename... A> inline gameswf::Character::Self * getBound(A&&... a) { return g4_adapt_call(static_cast<gameswf::Character::Self * (*)(gameswf::CharacterHandle::Self *, gameswf::Rect::Self *)>(&getBound), a...); } // was a catch-all stub returning 0; real definition exists
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::CharacterHandle::Self *>::value)), int>::type = 0> inline gameswf::ASDisplayObjectContainer::Self * addChild(A1 a1, A2 a2) { return gameswf::CharacterHandle::addChild(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value)), int>::type = 0> inline int getChildren(A1 a1, A2 a2) { return gameswf::CharacterHandle::getChildren(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::Self **>(a2)); }
-  template <typename A1, typename A2> inline gameswf::CharacterHandle::Self * getMember(A1 a1, A2 a2) { return gameswf::CharacterHandle::getMember(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<const gameswf::String::Self *>(a2), g4_arg_cast<gameswf::String::Self *>(0)); }
-  template <typename A1> inline gameswf::CharacterHandle::Self * getParent(A1 a1) { return gameswf::CharacterHandle::getParent(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(0)); }
-  template <typename A1> inline gameswf::CharacterHandle::Self * getPosition(A1 a1) { return gameswf::CharacterHandle::getPosition(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(0)); }
-  template <typename A1> inline gameswf::CharacterHandle::Self * getWorldMatrix(A1 a1) { return gameswf::CharacterHandle::getWorldMatrix(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(0)); }
-  template <typename A1> inline gameswf::CharacterHandle::Self * getWorldTransform(A1 a1) { return gameswf::CharacterHandle::getWorldTransform(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A3, const gameswf::ASValue::Self *>::value && g4_can_pass<A4, gameswf::ASValue::Self *>::value && g4_can_pass<A5, unsigned int>::value)), int>::type = 0> inline gameswf::CharacterHandle::Self * invokeMethod(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::CharacterHandle::invokeMethod(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<gameswf::CharacterHandle::Self *>(a2), g4_arg_cast<const gameswf::ASValue::Self *>(a3), g4_arg_cast<gameswf::ASValue::Self *>(a4), g4_arg_cast<unsigned int>(a5)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, const gameswf::CharacterHandle::Self *>::value) || (g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value && g4_can_pass<A2, const gameswf::Character::Self *>::value)), int>::type = 0> inline bool opEq(A1 a1, A2 a2) { return gameswf::CharacterHandle::opEq(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1), g4_arg_cast<const gameswf::CharacterHandle::Self *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterHandle::Self *>::value)), int>::type = 0> inline int preloadGlyphs(A1 a1) { return gameswf::CharacterHandle::preloadGlyphs(g4_arg_cast<gameswf::CharacterHandle::Self *>(a1)); }

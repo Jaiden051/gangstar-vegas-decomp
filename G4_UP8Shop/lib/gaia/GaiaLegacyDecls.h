@@ -314,7 +314,6 @@ namespace gaia {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::CrmAction::Self **>::value && g4_can_pass<A2, gaia::CrmAction::Self **>::value)), int>::type = 0> inline bool CrmActionPointerCompare(A1 a1, A2 a2) { return gaia::CrmActionPointerCompare(g4_arg_cast<gaia::CrmAction::Self **>(a1), g4_arg_cast<gaia::CrmAction::Self **>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const char **>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline int ExtractOptionalField_int_id_85ac4a(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::ExtractOptionalField_int_id_85ac4a(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<int *>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const char **>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int ExtractOptionalField_string_601e68(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::ExtractOptionalField_string_601e68(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<int>(a4)); }
-  template <typename A1> inline gaia::Self * GetAppsToCheckFor(A1 a1) { return gaia::GetAppsToCheckFor(g4_arg_cast<gaia::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(0)); }
 } // namespace gaia
 namespace gaia {
   namespace CrmPointcut {
@@ -324,7 +323,6 @@ namespace gaia {
 namespace gaia {
   namespace GaiaRequest {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value && g4_can_pass<A2, glwebtools::Mutex::Self **>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return gaia::GaiaRequest::Construct(g4_arg_cast<gaia::GaiaRequest::Self *>(a1), g4_arg_cast<glwebtools::Mutex::Self **>(a2)); }
-  template <typename A1, typename A2> inline int ValidateOptionalParam(A1 a1, A2 a2) { return gaia::GaiaRequest::ValidateOptionalParam(g4_arg_cast<Json::Value::Self **>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<int>(0)); }
   } // namespace GaiaRequest
 } // namespace gaia
 namespace gaia {
@@ -376,19 +374,16 @@ namespace gaia {
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Hermes {
-  template <typename A1> inline int GetAccessToken(A1 a1) { return gaia::Gaia_Hermes::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int UnSubscribeFromList(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Hermes::UnSubscribeFromList(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
   } // namespace Gaia_Hermes
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Iris {
-  template <typename A1> inline int GetAccessToken(A1 a1) { return gaia::Gaia_Iris::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int StartAndAuthorizeIris(A1 a1, A2 a2, A3 a3) { return gaia::Gaia_Iris::StartAndAuthorizeIris(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
   } // namespace Gaia_Iris
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Janus {
-  template <typename A1> inline int GetAccessToken(A1 a1) { return gaia::Gaia_Janus::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Mutex::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, Json::Value::Self *>::value)), int>::type = 0> inline int GetJanusApprovals(A1 a1, A2 a2, A3 a3) { return gaia::Gaia_Janus::GetJanusApprovals(g4_arg_cast<glwebtools::Mutex::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<Json::Value::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Mutex::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int GetJanusRefreshToken(A1 a1, A2 a2, A3 a3) { return gaia::Gaia_Janus::GetJanusRefreshToken(g4_arg_cast<glwebtools::Mutex::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   } // namespace Gaia_Janus
@@ -400,12 +395,10 @@ namespace gaia {
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Osiris {
-  template <typename A1> inline int GetAccessToken(A1 a1) { return gaia::Gaia_Osiris::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
   } // namespace Gaia_Osiris
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Seshat {
-  template <typename A1> inline int GetAccessToken(A1 a1) { return gaia::Gaia_Seshat::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
   } // namespace Gaia_Seshat
 } // namespace gaia
 namespace gaia {
@@ -512,7 +505,6 @@ namespace gaia {
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Janus {
-  template <typename A1> inline int GetJanusToken(A1 a1) { return gaia::Gaia_Janus::GetJanusToken(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Mutex::Self *>(0), 0); }
   } // namespace Gaia_Janus
 } // namespace gaia
 namespace gaia {

@@ -86,9 +86,6 @@ namespace g4_std { namespace vector_GameObjectManager_Alias_00b215 {
 namespace g4_std { namespace vector_PhysicsWorld_CollideOutp_39a418 {
   void Destroy(std::vector<PhysicsWorld::CollideOutput> *self);
 } }
-namespace g4_std { namespace map_gameswf_String_MenuModel_05b907 {
-  template <typename A1, typename A2> inline std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> * find(A1 a1, A2 a2) { return g4_std::map_gameswf_String_MenuModel_05b907::find(g4_arg_cast<std::map<gameswf::String::Self,MenuModelHandler::MenuModel *> *>(a1), g4_arg_cast<const String *>(a2), g4_arg_cast<char *>(0)); }
-} }
 namespace g4_std { namespace vector_DistrictManager_Property_cfc984 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int *>::value)), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_DistrictManager_Property_cfc984::M_fill_insert(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int *>(a4)); }
 } }

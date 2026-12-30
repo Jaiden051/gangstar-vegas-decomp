@@ -42,12 +42,9 @@ namespace TiXmlString {
 } // namespace TiXmlString
 namespace TiXmlAttributeSet {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, TiXmlAttributeSet::Self *>::value)), int>::type = 0> inline void Construct(A1 a1) { TiXmlAttributeSet::Construct(g4_arg_cast<TiXmlAttributeSet::Self *>(a1)); }
-  template <typename A1> inline TiXmlAttributeSet::Self * Find(A1 a1) { return TiXmlAttributeSet::Find(g4_arg_cast<TiXmlAttributeSet::Self *>(a1), g4_arg_cast<char *>(0)); }
 } // namespace TiXmlAttributeSet
 namespace TiXmlAttributeSet {
-  template <typename A1> inline int Add(A1 a1) { return TiXmlAttributeSet::Add(g4_arg_cast<TiXmlAttributeSet::Self *>(a1), g4_arg_cast<TiXmlAttribute::Self *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, TiXmlAttributeSet::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline TiXmlAttributeSet::Self * Find(A1 a1, A2 a2) { return TiXmlAttributeSet::Find(g4_arg_cast<TiXmlAttributeSet::Self *>(a1), g4_arg_cast<char *>(a2)); }
-  template <typename A1> inline TiXmlAttribute::Self * Remove(A1 a1) { return TiXmlAttributeSet::Remove(g4_arg_cast<TiXmlAttributeSet::Self *>(a1), g4_arg_cast<TiXmlAttribute::Self *>(0)); }
 } // namespace TiXmlAttributeSet
 namespace TiXmlAttributeSet {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, TiXmlAttributeSet::Self *>::value && g4_can_pass<A2, TiXmlAttribute::Self *>::value)), int>::type = 0> inline int Add(A1 a1, A2 a2) { return TiXmlAttributeSet::Add(g4_arg_cast<TiXmlAttributeSet::Self *>(a1), g4_arg_cast<TiXmlAttribute::Self *>(a2)); }

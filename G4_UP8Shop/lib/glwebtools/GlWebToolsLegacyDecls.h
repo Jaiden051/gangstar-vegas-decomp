@@ -278,29 +278,12 @@ namespace glwebtools {
     void * Construct(void *self);
   } } }
 } // namespace glwebtools
-namespace glwebtools { namespace ThreadPool {
-  inline bool IsInitialized() { return glwebtools::ThreadPool::IsInitialized(g4_arg_cast<glwebtools::ThreadPool::Self *>(0)); }
-  inline glwebtools::ThreadPool::Self * Construct() { return glwebtools::ThreadPool::Construct(g4_arg_cast<glwebtools::ThreadPool::Self *>(0)); }
-  inline void Terminate() { glwebtools::ThreadPool::Terminate(g4_arg_cast<glwebtools::ThreadPool::Self *>(0)); }
-  inline void Destroy() { glwebtools::ThreadPool::Destroy(g4_arg_cast<glwebtools::ThreadPool::Self *>(0)); }
-  inline int Idle() { return glwebtools::ThreadPool::Idle(g4_arg_cast<glwebtools::ThreadPool::Self *>(0)); }
-  inline int StartedThreadCount() { return glwebtools::ThreadPool::StartedThreadCount(g4_arg_cast<glwebtools::JobRunner::Self ***>(0)); }
-} }
 namespace glwebtools { namespace Json { namespace Value {
 // [Batch 9] removed ambiguous older template:   template <typename A1, typename std::enable_if<!(std::is_same<A1, glwebtools::Json::Value::Self *>::value), int>::type = 0> inline int asUInt(A1 a1) { return glwebtools::Json::Value::asUInt(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!(std::is_same<A1, glwebtools::Json::Value::Self *>::value), int>::type = 0> inline int asInt(A1 a1) { return glwebtools::Json::Value::asInt(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!(std::is_same<A1, glwebtools::Json::Value::Self *>::value), int>::type = 0> inline bool isString(A1 a1) { return glwebtools::Json::Value::isString(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
 // [Batch 9] removed ambiguous older template:   template <typename A1, typename std::enable_if<!(std::is_same<A1, glwebtools::Json::Value::Self *>::value), int>::type = 0> inline int isObject(A1 a1) { return glwebtools::Json::Value::isObject(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
 // [Batch 9] removed ambiguous older template:   template <typename A1, typename std::enable_if<!(std::is_same<A1, glwebtools::Json::Value::Self *>::value), int>::type = 0> inline int isArray(A1 a1) { return glwebtools::Json::Value::isArray(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1> inline glwebtools::Json::Value::Self * begin(A1 a1) { return glwebtools::Json::Value::begin(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<uint8_t *>(0)); }
-  template <typename A1> inline glwebtools::Json::Value::Self * end(A1 a1) { return glwebtools::Json::Value::end(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
-} } }
-namespace glwebtools { namespace TaskGroup {
-  inline pthread_mutex_t ** Construct() { return glwebtools::TaskGroup::Construct(g4_arg_cast<glwebtools::TaskGroup::Self *>(0)); }
-  inline int Terminate() { return glwebtools::TaskGroup::Terminate(g4_arg_cast<glwebtools::TaskGroup::Self *>(0)); }
-} }
-namespace glwebtools { namespace ThreadPool { namespace CreationSettings {
-  inline uint32_t * Construct() { return glwebtools::ThreadPool::CreationSettings::Construct(g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 } } }
 namespace glwebtools {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int opShr_63f692(A1 a1, A2 a2) { return glwebtools::opShr_63f692(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(a2)); }
@@ -372,7 +355,6 @@ namespace glwebtools { namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isNull(A1 a1) { return glwebtools::Json::Value::isNull(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isUInt(A1 a1) { return glwebtools::Json::Value::isUInt(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, unsigned int>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, const char **>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline void * opIndex(A1 a1, A2 a2) { return glwebtools::Json::Value::opIndex(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-  template <typename A1> inline glwebtools::Json::Value::Self * toStyledString(A1 a1) { return glwebtools::Json::Value::toStyledString(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
 } } }
 namespace glwebtools {
   namespace JsonReader {
@@ -436,8 +418,6 @@ namespace g4_std { namespace deque_glwebtools_Json_Value_766a9a {
 } }
 namespace glwebtools {
   namespace GlWebTools {
-  template <typename A1> inline glwebtools::GlWebTools::Self * CreateUrlConnection(A1 a1) { return glwebtools::GlWebTools::CreateUrlConnection(g4_arg_cast<glwebtools::GlWebTools::Self *>(a1), g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(0)); }
-  template <typename A1> inline glwebtools::GlWebTools::Self * CreateUrlRequest(A1 a1) { return glwebtools::GlWebTools::CreateUrlRequest(g4_arg_cast<glwebtools::GlWebTools::Self *>(a1), g4_arg_cast<glwebtools::UrlRequest::CreationSettings **>(0)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self **>::value)), int>::type = 0> inline int Update(A1 a1) { return glwebtools::GlWebTools::Update(g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(a1)); }
   } // namespace GlWebTools
 } // namespace glwebtools

@@ -136,7 +136,6 @@ public:
     static void Destroy(gameswf::CharacterDef::Self *self);
     static void Destroy_ea10a4570(gameswf::CharacterDef::Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterDef::Self *>::value)), int>::type = 0> static inline void Destroy_ea10a4570(A1 a1) { gameswf::CharacterDef::Destroy_ea10a4570(g4_arg_cast<gameswf::CharacterDef::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int createCharacterInstance(A1 a1, A2 a2) { return gameswf::CharacterDef::createCharacterInstance(g4_arg_cast<gameswf::CharacterDef::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline int instanciateRegisteredClass(A1 a1, A2 a2) { return gameswf::CharacterDef::instanciateRegisteredClass(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::CharacterDef::Self *>::value && g4_can_pass<A2, const gameswf::ASValue::Self *>::value)), int>::type = 0> static inline gameswf::Self * setRegisteredClassConstructor(A1 a1, A2 a2) { return gameswf::CharacterDef::setRegisteredClassConstructor(g4_arg_cast<gameswf::CharacterDef::Self *>(a1), g4_arg_cast<const gameswf::ASValue::Self *>(a2)); }
 
@@ -338,7 +337,6 @@ public:
     static gameswf::Matrix::Self * setLerp(gameswf::FillStyle::Self *self, const gameswf::FillStyle::Self *a2, const gameswf::FillStyle::Self *a3, float a4);
     static struct gameswf::FillStyle::Self * ConstructLegacy(gameswf::FillStyle::Self *self) __asm__("_ZN7gameswf9FillStyle9FillStyleEPNS0_4SelfE");
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::RefCounted::Self **>::value)), int>::type = 0> static inline void Destroy(A1 a1) { gameswf::FillStyle::Destroy(g4_arg_cast<gameswf::RefCounted::Self **>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline unsigned int read(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::FillStyle::read(g4_arg_cast<__m128>(a1), g4_arg_cast<gameswf::FillStyle::Self *>(a2), g4_arg_cast<gameswf::Stream::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::FillStyle::Self *>::value)), int>::type = 0> static inline auto ConstructLegacy(A1 a1) { return ::gameswf::FillStyle::ConstructLegacy(g4_arg_cast<gameswf::FillStyle::Self *>(a1)); }
     template <typename A1, typename Extra1, typename... ExtraRest> static inline auto ConstructLegacy(A1 a1, Extra1, ExtraRest...) { return ::gameswf::FillStyle::ConstructLegacy(g4_arg_cast<gameswf::FillStyle::Self *>(a1)); }
 
@@ -373,7 +371,6 @@ public:
     static gameswf::LineStyle::Self * Construct(gameswf::LineStyle::Self *self);
     static void Destroy(gameswf::RefCounted::Self **self);
     static void Destroy_ea10ef130(gameswf::RefCounted::Self **self);
-    static inline gameswf::LineStyle::Self * Construct() { return gameswf::LineStyle::Construct(g4_arg_cast<gameswf::LineStyle::Self *>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::LineStyle::Self *>::value)), int>::type = 0> static inline gameswf::LineStyle::Self * Construct(A1 a1) { return gameswf::LineStyle::Construct(g4_arg_cast<gameswf::LineStyle::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::RefCounted::Self **>::value)), int>::type = 0> static inline void Destroy(A1 a1) { gameswf::LineStyle::Destroy(g4_arg_cast<gameswf::RefCounted::Self **>(a1)); }
     template <typename A1, typename A2> static inline void Destroy_ea10ef130(A1 a1, A2) { gameswf::LineStyle::Destroy_ea10ef130(g4_arg_cast<gameswf::RefCounted::Self **>(a1)); }
@@ -395,7 +392,6 @@ public:
     static void Destroy(gameswf::ImageBase::Self *self);
     static void Destroy_ea11738c0(gameswf::ImageBase::Self *self);
     static uint32_t * Construct(uint32_t *a1, int a2, int a3, int a4, int a5, int a6);
-    template <typename A1> static inline uint32_t * Construct(A1 a1) { return gameswf::ImageBase::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gameswf::ImageBase::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::ImageBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { gameswf::ImageBase::Destroy(g4_arg_cast<gameswf::ImageBase::Self *>(a1)); }
 
@@ -446,8 +442,6 @@ public:
     static void Destroy_ea1173810(gameswf::ImageRGBA::Self *self);
     static gameswf::ImageRGBA::Self * Construct(gameswf::ImageRGBA::Self *self, int a2, int a3);
     static uint8_t * set_pixel(gameswf::ImageRGBA::Self *self, int a2, gameswf::ImageBase::Self *a3, uint8_t a4, uint8_t a5, uint8_t a6, uint8_t a7);
-    static inline void Destroy() { gameswf::ImageRGBA::Destroy(g4_arg_cast<gameswf::ImageRGBA::Self *>(0)); }
-    template <typename A1> static inline uint8_t * set_pixel(A1 a1) { return gameswf::ImageRGBA::set_pixel(g4_arg_cast<gameswf::ImageRGBA::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<gameswf::ImageBase::Self *>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint8_t>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::ImageRGBA::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { gameswf::ImageRGBA::Destroy(g4_arg_cast<gameswf::ImageRGBA::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gameswf::ImageRGBA::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, gameswf::ImageBase::Self *>::value && g4_can_pass<A4, uint8_t>::value && g4_can_pass<A5, uint8_t>::value && g4_can_pass<A6, uint8_t>::value && g4_can_pass<A7, uint8_t>::value)), int>::type = 0> static inline uint8_t * set_pixel(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gameswf::ImageRGBA::set_pixel(g4_arg_cast<gameswf::ImageRGBA::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<gameswf::ImageBase::Self *>(a3), g4_arg_cast<uint8_t>(a4), g4_arg_cast<uint8_t>(a5), g4_arg_cast<uint8_t>(a6), g4_arg_cast<uint8_t>(a7)); }
 };
@@ -552,7 +546,6 @@ public:
     static int getModel3DEvent(gameswf::AS3Engine::Self *self, gameswf::Self **a2);
     static int registerTopLevelPackage(gameswf::AS3Engine::Self *self, int a2, int a3, void *a4, int a5, gameswf::Self *a6, void *a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, unsigned int a38, int a39, int a40, unsigned int a41) __asm__("_ZN7gameswf9AS3Engine23registerTopLevelPackageEPNS0_4SelfEiiPNS_7ASClass4SelfEiPNS_4SelfEPNS_9ASPackage4SelfEiiiiiiiiiiiiiiiiiiiiiiiiiiiiiijiij");
     static gameswf::RefCounted::Self * init(gameswf::RefCounted::Self **self, void *a2) __asm__("_ZN7gameswf9AS3Engine4initEPPNS_10RefCounted4SelfEPNS_6Player4SelfE");
-    static inline void Destroy() { gameswf::AS3Engine::Destroy(g4_arg_cast<gameswf::AS3Engine::Self *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::AS3Engine::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value)), int>::type = 0> static inline int getFocusEvent(A1 a1, A2 a2) { return gameswf::AS3Engine::getFocusEvent(g4_arg_cast<gameswf::AS3Engine::Self *>(a1), g4_arg_cast<gameswf::Self **>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::AS3Engine::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { gameswf::AS3Engine::Destroy(g4_arg_cast<gameswf::AS3Engine::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::AS3Engine::Self *>::value && g4_can_pass<A2, gameswf::Self **>::value)), int>::type = 0> static inline int getEvent(A1 a1, A2 a2) { return gameswf::AS3Engine::getEvent(g4_arg_cast<gameswf::AS3Engine::Self *>(a1), g4_arg_cast<gameswf::Self **>(a2)); }
@@ -1192,7 +1185,6 @@ public:
     static void setFlashVars(gameswf::Root::Self *self, const gameswf::String::Self *a2);
     static int advance(gameswf::Root::Self *self, float a2, bool a3);
     static uint32_t * display(gameswf::Root::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int setDisplayBounds(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::Root::setDisplayBounds(g4_arg_cast<gameswf::Root::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(0)); }
     static int setStageSize(gameswf::Root::Self *self, int a2, int a3);
     template <typename... A> static inline int setStageSize(A&&... a) { return g4_adapt_call(static_cast<int (*)(gameswf::Root::Self *, int, int)>(&setStageSize), a...); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gameswf::Root::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline int setDisplayBounds(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gameswf::Root::setDisplayBounds(g4_arg_cast<gameswf::Root::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }

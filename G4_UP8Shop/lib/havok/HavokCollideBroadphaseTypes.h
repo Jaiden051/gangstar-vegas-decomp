@@ -1136,8 +1136,6 @@ public:
     static hkArrayUtil::Self * addObjectBatch(hkpTreeBroadPhase32::Self *a1, int a2, hkAabb::Self **a3, int a4);
     static void castRay(int a1, int a2, float a3, int a4);
     static void shiftBroadPhase(int a1, int a2, uint32_t *a3);
-    template <typename A1> static inline int removeHandlesStandalone(A1 a1) { return hkpTreeBroadPhase32::removeHandlesStandalone(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-    template <typename A1> static inline int updateHandlesStandalone(A1 a1) { return hkpTreeBroadPhase32::updateHandlesStandalone(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<__m128 *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 };
 
 // hkpUserShapePhantomTypeIdentifier (32A-2: sizeof=20, dsize=20, align=4; _ZTV33hkpUserShapePhantomTypeIdentifier @ 0x20a3d40, 28B, 5 slots)

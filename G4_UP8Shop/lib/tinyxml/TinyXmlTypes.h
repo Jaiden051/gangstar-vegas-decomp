@@ -67,10 +67,8 @@ public:
     static char * GetEntity(char *s2, uint8_t *a2, char *a3, int a4);
     static char StringEqual(uint8_t *a1, char *a2, char a3, int a4);
     static char * ReadText(char *a1, TiXmlString::Self *a2, char a3, char *s, char a5, int a6);
-    template <typename A1> static inline char * GetEntity(A1 a1) { return TiXmlBase::GetEntity(g4_arg_cast<char *>(a1), g4_arg_cast<uint8_t *>(0), g4_arg_cast<char *>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline char StringEqual(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlBase::StringEqual(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, char *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline char * GetEntity(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlBase::GetEntity(g4_arg_cast<char *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1> static inline char * ReadName(A1 a1) { return TiXmlBase::ReadName(g4_arg_cast<char *>(a1), g4_arg_cast<TiXmlString::Self *>(0)); }
 
     TiXmlCursor location; // +0x04..+0x0b
     void       *userData; // +0x0c -> sizeof == 16

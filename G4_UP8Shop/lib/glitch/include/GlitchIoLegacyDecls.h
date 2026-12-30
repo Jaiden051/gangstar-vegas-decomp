@@ -279,10 +279,6 @@ namespace glitch { namespace io { namespace CXMLReaderImpl_char_io_IXMLBase_c7aa
 namespace glitch { namespace io { namespace CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *>::value && g4_can_pass<A2, glitch::io::IFileReadCallBack::Self *>::value)), int>::type = 0> inline int readFile(A1 a1, A2 a2) { return glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::readFile(g4_arg_cast<glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *>(a1), g4_arg_cast<glitch::io::IFileReadCallBack::Self *>(a2)); }
 } } }
-namespace glitch { namespace io {
-  template <typename A1> inline glitch::io::Self * createWriteFile(A1 a1) { return glitch::io::createWriteFile(g4_arg_cast<glitch::io::Self *>(a1), g4_arg_cast<glf::CrcChecker::Self *>(0), g4_arg_cast<bool>(0), g4_arg_cast<bool>(0)); }
-  template <typename A1> inline glitch::video::CVertexStreams::Self ** loadHeadersAndSkipData(A1 a1) { return glitch::io::loadHeadersAndSkipData(g4_arg_cast<glitch::video::CVertexStreams::Self **>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0)); }
-} }
 
 namespace glitch { namespace io { namespace CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *>::value && g4_can_pass<A2, glitch::io::IFileReadCallBack::Self *>::value)), int>::type = 0> inline int readFile(A1 a1, A2 a2) { return glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::readFile(g4_arg_cast<glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *>(a1), g4_arg_cast<glitch::io::IFileReadCallBack::Self *>(a2)); }

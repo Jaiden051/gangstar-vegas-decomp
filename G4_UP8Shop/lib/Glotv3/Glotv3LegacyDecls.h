@@ -248,12 +248,10 @@ namespace boost { namespace detail { namespace sp_counted_impl_pda_glotv3_EventO
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline int get_deleter(A1 a1, A2 a2) { return boost::detail::sp_counted_impl_pda_glotv3_EventOfInstallRef_1ad983::get_deleter(g4_arg_cast<int>(a1), g4_arg_cast<void *>(a2)); }
 } } }
 namespace glotv3 { namespace Reader {
-  template <typename A1> inline int Construct(A1 a1) { return glotv3::Reader::Construct(g4_arg_cast<glotv3::Reader::Self *>(a1), g4_arg_cast<char **>(0)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value)), int>::type = 0> inline int64_t size(A1 a1) { return glotv3::Reader::size(g4_arg_cast<glotv3::Reader::Self *>(a1)); }
 } }
 namespace glotv3 {
   namespace SingletonMutexedProcessor {
-  template <typename A1> inline int SetAutomaticEventParameters(A1 a1) { return glotv3::SingletonMutexedProcessor::SetAutomaticEventParameters(g4_arg_cast<glotv3::TrackingManager::Self **>(a1), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2> inline void WriteToLibSpy(A1 a1, A2 a2) { glotv3::SingletonMutexedProcessor::WriteToLibSpy(0, 0, 0, g4_arg_cast<int>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
   } // namespace SingletonMutexedProcessor
 } // namespace glotv3
@@ -266,9 +264,6 @@ namespace glotv3 { namespace Reader {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return glotv3::Reader::Construct(g4_arg_cast<glotv3::Reader::Self *>(a1), g4_arg_cast<char **>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline int ReadNext(A1 a1, A2 a2) { return glotv3::Reader::ReadNext(g4_arg_cast<glotv3::Reader::Self *>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
 } }
-namespace glotv3 { namespace TrackingManager {
-  template <typename A1> inline glotv3::TrackingManager::Self * GetGameVersionString(A1 a1) { return glotv3::TrackingManager::GetGameVersionString(g4_arg_cast<glotv3::TrackingManager::Self *>(a1), g4_arg_cast<int>(0)); }
-} }
 namespace glotv3 {
   namespace Writer {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, const glotv3::EventList::Self *>::value) || (g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline int WriteNext(A1 a1, A2 a2) { return glotv3::Writer::WriteNext(g4_arg_cast<pthread_mutex_t *>(a1), g4_arg_cast<const glotv3::EventList::Self *>(a2)); }
@@ -279,7 +274,6 @@ namespace boost {
   glotv3::Event::Self **make_shared_ec64e5( glotv3::Event::Self **a1, char *a2, int a3);
 } // namespace boost
 namespace boost {
-  template <typename A1> inline glotv3::Event::Self ** make_shared_ec64e5(A1 a1) { return boost::make_shared_ec64e5(g4_arg_cast<glotv3::Event::Self **>(a1), g4_arg_cast<char *>(0), g4_arg_cast<int>(0)); }
 } // namespace boost
 namespace boost {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline glotv3::Event::Self ** make_shared_ec64e5(A1 a1, A2 a2, A3 a3) { return boost::make_shared_ec64e5(g4_arg_cast<glotv3::Event::Self **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }

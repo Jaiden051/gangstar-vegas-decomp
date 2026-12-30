@@ -624,7 +624,6 @@ public:
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpToiCountViewer::Self *) __asm__("_ZN17hkpToiCountViewer17hkpToiCountViewerEPji");
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpToiCountViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpToiCountViewer::registerViewer(); }
-    static inline int getDisplayPositionFromGravityVector() { return hkpToiCountViewer::getDisplayPositionFromGravityVector(g4_arg_cast<hkpToiCountViewer::Self *>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpToiCountViewer::Self *>::value)), int>::type = 0> static inline int getDisplayPositionFromGravityVector(A1 a1) { return hkpToiCountViewer::getDisplayPositionFromGravityVector(g4_arg_cast<hkpToiCountViewer::Self *>(a1)); }
 };
 

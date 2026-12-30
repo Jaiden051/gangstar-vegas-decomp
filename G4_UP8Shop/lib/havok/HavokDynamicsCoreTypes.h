@@ -133,10 +133,7 @@ public:
     static int calcAabbCache(uint32_t *a1, uint32_t *a2, int a3);
     static int calcAabbCache(hkp3AxisSweep::Self *self, const hkAabb::Self *a2, char *a3);
     static uint16_t * defragment(hkp3AxisSweep::Self *self);
-    template <typename A1> static inline int querySingleAabbAddObject(A1 a1) { return hkp3AxisSweep::querySingleAabbAddObject(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<unsigned int *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
-    template <typename A1> static inline unsigned int setBitsBasedOnXInterval(A1 a1) { return hkp3AxisSweep::setBitsBasedOnXInterval(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkMemoryAllocator::Self *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline int querySingleAabb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkp3AxisSweep::querySingleAabb(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6)); }
-    template <typename A1> static inline uint16_t * calcAabbCacheInternal(A1 a1) { return hkp3AxisSweep::calcAabbCacheInternal(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 };
 
 // hkpBinaryAction (32B-3: sizeof=32, dsize=32, align=4; _ZTV15hkpBinaryAction @ 0x20b2180, 48B, 10 slots)
@@ -514,7 +511,6 @@ public:
     static void processAgentCollideContinuous(uint32_t *a1, int a2, uint32_t *a3, float *a4);
     static hkLifoAllocator::Self * collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(uint32_t *a1, int a2, int a3, uint32_t *a4, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a5);
     static int processAgentNnEntries(uint32_t *a1, int a2, int a3, int *a4, int a5, int a6);
-    template <typename A1> static inline int collideIslandNarrowPhaseContinuous(A1 a1) { return hkpContinuousSimulation::collideIslandNarrowPhaseContinuous(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0)); }
 };
 
 // hkpDashpotAction (32B-3: sizeof=96, dsize=96, x86_align=16 (Phase2 align=4); _ZTV16hkpDashpotAction @ 0x20a3600, 48B, 10 slots)
@@ -688,7 +684,6 @@ public:
     static int fireContactPointEventsForCollision(uint32_t *a1, int (***a2)(uint32_t, uint32_t *), int a3);
     static int postSimulationCallback(hkpEndOfStepCallbackUtil::Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEndOfStepCallbackUtil::Self *>::value)), int>::type = 0> static inline int postSimulationCallback(A1 a1) { return hkpEndOfStepCallbackUtil::postSimulationCallback(g4_arg_cast<hkpEndOfStepCallbackUtil::Self *>(a1)); }
-    template <typename A1, typename A2> static inline uint32_t * unregisterCollision(A1 a1, A2 a2) { return hkpEndOfStepCallbackUtil::unregisterCollision(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 };
 
 // hkpFixedRigidMotion (32B-1: sizeof=288, dsize=288, x86_align=16 (Phase2 align=4); _ZTV19hkpFixedRigidMotion @ 0x20a06a0, 144B, 34 slots)

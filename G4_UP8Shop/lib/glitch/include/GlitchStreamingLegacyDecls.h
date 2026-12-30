@@ -119,7 +119,6 @@ namespace glitch {
         glitch::streaming::detail::SInPlaceMetaDataPolicy::Self * getFreeBlockInfo(glitch::streaming::detail::SInPlaceMetaDataPolicy::Self *self, glitch::streaming::detail::SInPlaceMetaDataPolicy::Self *a2, unsigned int a3, unsigned int a4);
         uint32_t * allocBlock(glitch::streaming::detail::SInPlaceMetaDataPolicy::Self *self, unsigned int a2, unsigned int a3, unsigned int a4);
         unsigned int deallocBlock(glitch::streaming::detail::SInPlaceMetaDataPolicy::Self *self, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
-        template <typename A1, typename A2, typename A3> inline glitch::streaming::detail::SInPlaceMetaDataPolicy::Self * getFreeBlockInfo(A1 a1, A2 a2, A3 a3) { return getFreeBlockInfo(g4_arg_cast<Self *>(a1), g4_arg_cast<Self *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(0)); }
         template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline char * init(A1 a1, A2 a2, A3 a3, A4 a4) { return init(g4_arg_cast<Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4)); }
       } // namespace SInPlaceMetaDataPolicy
       void fillBatchInfo(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, glitch::video::CMaterial::Self **a7);

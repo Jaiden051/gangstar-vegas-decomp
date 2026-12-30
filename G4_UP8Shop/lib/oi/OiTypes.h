@@ -187,7 +187,6 @@ public:
     static int read(long double a1, oi::ItemPriceArray::Self *self, const glwebtools::JsonReader::Self *a3);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::ItemPriceArray::Self *>::value)), int>::type = 0> static inline uint32_t * Clear(A1 a1) { return oi::ItemPriceArray::Clear(g4_arg_cast<oi::ItemPriceArray::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::ItemPriceArray::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { oi::ItemPriceArray::Destroy(g4_arg_cast<oi::ItemPriceArray::Self *>(a1)); }
-    template <typename A1> static inline unsigned int opIndex(A1 a1) { return oi::ItemPriceArray::opIndex(g4_arg_cast<oi::ItemPriceArray::Self *>(a1), g4_arg_cast<unsigned int>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::ItemPriceArray::Self *>::value)), int>::type = 0> static inline int totalSize(A1 a1) { return oi::ItemPriceArray::totalSize(g4_arg_cast<oi::ItemPriceArray::Self *>(a1)); }
 };
 
@@ -248,7 +247,6 @@ public:
     static int opIndex(oi::BillingMethodArray::Self *self, unsigned int a2);
     static int totalSize(oi::BillingMethodArray::Self *self);
     static int read(oi::BillingMethodArray::Self *self, const glwebtools::JsonReader::Self *a2);
-    static inline void Destroy() { oi::BillingMethodArray::Destroy(g4_arg_cast<oi::BillingMethodArray::Self *>(0)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::BillingMethodArray::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { oi::BillingMethodArray::Destroy(g4_arg_cast<oi::BillingMethodArray::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, oi::BillingMethodArray::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int GetBillingMethod(A1 a1, A2 a2) { return oi::BillingMethodArray::GetBillingMethod(g4_arg_cast<oi::BillingMethodArray::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value)), int>::type = 0> static inline int GetBillingMethod(A1 a1, A2 a2, A3 a3) { return oi::BillingMethodArray::GetBillingMethod(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }

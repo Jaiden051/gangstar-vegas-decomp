@@ -757,8 +757,6 @@ namespace g4_std { namespace vector_scene_SAtlasArray_SItem_a60e17 {
 namespace g4_std { namespace vector_scene_SDrawInfo_SAllocat_ddd42a {
   void Destroy(std::vector<glitch::scene::SDrawInfo::Self, glitch::core::SAllocator<glitch::scene::SDrawInfo::Self, (glitch::memory::E_MEMORY_HINT)0>> *self);
 } }
-namespace glitch { namespace scene {
-} }
 namespace g4_std { namespace vector_scene_SDrawInfo_SAllocat_ddd42a {
   inline void Destroy() { g4_std::vector_scene_SDrawInfo_SAllocat_ddd42a::Destroy(g4_arg_cast<std::vector<glitch::scene::SDrawInfo::Self, glitch::core::SAllocator<glitch::scene::SDrawInfo::Self, (glitch::memory::E_MEMORY_HINT)0>> *>(0)); }
 } }
@@ -775,12 +773,8 @@ namespace glitch { namespace scene { namespace STextureAtlasArray {
 namespace glitch { namespace scene { namespace STextureAtlasArray {
   template <typename... Args> inline int Destroy(Args... a) { return g4_recovered_call<int, 1>(&g4r_f06150, a...); }
 } } }
-namespace boost { namespace unordered { namespace detail { namespace table_unordered_map_allocator_8ad256 {
-} } } }
-template <typename A1, typename A2, typename A3> inline int sub_62A2A0(A1 a1, A2 a2, A3 a3) { return ::sub_62A2A0(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<char>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A4, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline int sub_8FBD90(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_8FBD90(g4_arg_cast<int>(a1), g4_arg_cast<float>(a2), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a3), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, glitch::video::CVertexStreams::Self *>::value)), int>::type = 0> inline uint32_t * sub_905760(A1 a1, A2 a2) { return ::sub_905760(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<glitch::video::CVertexStreams::Self *>(a2)); }
-inline uint32_t * sub_905A40() { return ::sub_905A40(g4_arg_cast<glitch::scene::ISceneNode::Self *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, glitch::scene::ISceneNode::Self **>::value && g4_can_pass<A4, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline uint32_t * sub_976070(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_976070(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<glitch::scene::ISceneNode::Self **>(a3), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self **>::value && g4_can_pass<A3, glitch::scene::ISceneNode::Self **>::value)), int>::type = 0> inline glitch::scene::ISceneNode::Self * sub_993010(A1 a1, A2 a2, A3 a3) { return ::sub_993010(g4_arg_cast<int>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self **>(a2), g4_arg_cast<glitch::scene::ISceneNode::Self **>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline glitch::scene::ISceneNode::Self * sub_998DC0(A1 a1) { return ::sub_998DC0(g4_arg_cast<int>(a1)); }
@@ -903,32 +897,21 @@ namespace glitch { namespace scene { namespace SSetAsAnimatedTraversal {
 namespace glitch { namespace scene { namespace SUpdateTimeTraversal {
   int traverse( Self *self, glitch::scene::ISceneNode::Self *a2);
 } } }
-namespace glitch { namespace scene {
-  template <typename A1, typename A2, typename A3, typename A4> inline volatile int32_t ** createFrustrumMesh(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::scene::createFrustrumMesh(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0)); }
-} }
-namespace glitch { namespace scene {
-} }
 namespace glitch {
-  namespace scene {
-  }
 } // namespace glitch
 namespace glitch { namespace scene { namespace SAnimateAndUpdateAbsolutePositionTraversal {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline auto traverse(A1 a1, A2 a2) { return ::glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
-  template <typename A1> inline auto traverse(A1 a1) { return ::glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(0)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto traverse(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
 } } }
 namespace glitch { namespace scene { namespace SGetShadowCasterTraversal {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::SGetShadowCasterTraversal::Self *>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline auto traverse(A1 a1, A2 a2) { return ::glitch::scene::SGetShadowCasterTraversal::traverse(g4_arg_cast<glitch::scene::SGetShadowCasterTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
-  template <typename A1> inline auto traverse(A1 a1) { return ::glitch::scene::SGetShadowCasterTraversal::traverse(g4_arg_cast<glitch::scene::SGetShadowCasterTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(0)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto traverse(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::scene::SGetShadowCasterTraversal::traverse(g4_arg_cast<glitch::scene::SGetShadowCasterTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
 } } }
 namespace glitch { namespace scene { namespace SSetAsShadowCasterTraversal {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::SSetAsShadowCasterTraversal::Self *>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline auto traverse(A1 a1, A2 a2) { return ::glitch::scene::SSetAsShadowCasterTraversal::traverse(g4_arg_cast<glitch::scene::SSetAsShadowCasterTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
-  template <typename A1> inline auto traverse(A1 a1) { return ::glitch::scene::SSetAsShadowCasterTraversal::traverse(g4_arg_cast<glitch::scene::SSetAsShadowCasterTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(0)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto traverse(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::scene::SSetAsShadowCasterTraversal::traverse(g4_arg_cast<glitch::scene::SSetAsShadowCasterTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
 } } }
 namespace glitch { namespace scene { namespace SUpdateAbsolutePositionTraversal {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::SUpdateAbsolutePositionTraversal::Self *>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline auto traverse(A1 a1, A2 a2) { return ::glitch::scene::SUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
-  template <typename A1> inline auto traverse(A1 a1) { return ::glitch::scene::SUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(0)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto traverse(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::scene::SUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
 } } }

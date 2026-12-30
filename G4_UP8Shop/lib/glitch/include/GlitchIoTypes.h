@@ -307,7 +307,6 @@ public:
     static glitch::io::CGlfWriteFile::Self * Construct(glitch::io::CGlfWriteFile::Self *self, const char *a2, bool a3);
     static void Destroy(glitch::io::CGlfWriteFile::Self *self);
     static void Destroy_eaeb4ce0(glitch::io::CGlfWriteFile::Self *self);
-    template <typename A1> static inline glitch::io::CGlfWriteFile::Self * Construct(A1 a1) { return glitch::io::CGlfWriteFile::Construct(g4_arg_cast<glitch::io::CGlfWriteFile::Self *>(a1), g4_arg_cast<const char *>(0), g4_arg_cast<bool>(0)); }
 };
 
 class CGlfWriteFileCRC : public CGlfWriteFile {
@@ -587,7 +586,6 @@ public:
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, glitch::io::CZipReader::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline glitch::io::CZipReader::Self * openFile(A1 a1, A2 a2, A3 a3) { return glitch::io::CZipReader::openFile(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline void scanCDHeaders(A1 a1, A2 a2) { glitch::io::CZipReader::scanCDHeaders(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, unsigned int>::value && g4_can_pass<A6, bool>::value && g4_can_pass<A7, bool>::value)), int>::type = 0> static inline glitch::io::CZipReader::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return glitch::io::CZipReader::Construct(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<const boost::intrusive_ptr<glitch::io::IReadFile> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<bool>(a6), g4_arg_cast<bool>(a7)); }
-    template <typename A1, typename A2> static inline glitch::io::CZipReader::Self * openFile(A1 a1, A2 a2) { return glitch::io::CZipReader::openFile(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(0)); }
 };
 
 class CUnZipReader : public CZipReader {
@@ -969,7 +967,6 @@ public:
     static int write(glitch::io::CBinaryAttributesWriter::Self *self, glitch::io::IAttributes::Self *a2);
     static void Destroy(glitch::io::CBinaryAttributesWriter::Self *self);
     static void Destroy_eaefadd0(glitch::io::CBinaryAttributesWriter::Self *self);
-    template <typename A1, typename A2> static inline void writeGroup(A1 a1, A2 a2) { glitch::io::CBinaryAttributesWriter::writeGroup(g4_arg_cast<glitch::io::CBinaryAttributesWriter::Self *>(a1), g4_arg_cast<glitch::io::IAttributes::Self *>(a2), g4_arg_cast<int>(0), g4_arg_cast<uint32_t>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t>(0)); }
     static int writeString_glitch(glitch::io::CBinaryAttributesWriter::Self *self, const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *a2);
 };
 
@@ -1009,7 +1006,6 @@ public:
     template <typename... Args> static inline int write(Args... a) { return g4_recovered_call<int, 2>(&g4r_ef6460, a...); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::io::CXMLAttributesWriter::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t **>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::io::CXMLAttributesWriter::Destroy(g4_arg_cast<volatile int32_t **>(a1)); }
-    template <typename A1, typename A2> static inline int writeGroup(A1 a1, A2 a2) { return glitch::io::CXMLAttributesWriter::writeGroup(g4_arg_cast<glitch::io::CXMLAttributesWriter::Self *>(a1), g4_arg_cast<glitch::io::IAttributes::Self *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
 };
 
 class CAttributes : public IAttributes {

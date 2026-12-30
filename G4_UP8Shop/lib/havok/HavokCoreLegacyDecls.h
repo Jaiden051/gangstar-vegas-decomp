@@ -2546,46 +2546,22 @@ hkMonitorStreamAnalyzer::Node::Self * sub_155ACB0(int a1, int a2, float a3, floa
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
   int getErrors(uint32_t *a1, hkMemoryAllocator::Self *a2);
-template <typename A1, typename A2, typename A3> inline hkClass::Self * sub_18D18E0(A1 a1, A2 a2, A3 a3) { return ::sub_18D18E0(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkClass::Self *>(a2), g4_arg_cast<hkClassMember::Self *>(a3), g4_arg_cast<const void **>(0), g4_arg_cast<int>(0)); }
 namespace hkStringPtr {
-  inline void Destroy() { hkStringPtr::Destroy(g4_arg_cast<hkStringPtr::Self *>(0)); }
   template <typename A1, typename std::enable_if<!(std::is_same<A1, hkStringPtr::Self *>::value), int>::type = 0> inline void Construct(A1 a1) { hkStringPtr::Construct(g4_arg_cast<hkStringPtr::Self *>(a1)); }
 }
 namespace hkString {
   template <typename A1, typename A2, typename A3> inline char * strCpy(A1 a1, A2 a2, A3) { return hkString::strCpy(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<char *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4> inline char * strNcpy(A1 a1, A2 a2, A3 a3, A4) { return hkString::strNcpy(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
 }
-namespace hkFreeList {
-  inline int freeAllMemory() { return hkFreeList::freeAllMemory(g4_arg_cast<hkFreeList::Self *>(0)); }
-  inline int addSpace() { return hkFreeList::addSpace(g4_arg_cast<hkFreeList::Self *>(0)); }
-  inline int freeAll() { return hkFreeList::freeAll(g4_arg_cast<hkFreeList::Self *>(0)); }
-}
 namespace hkMapBase_unsigned_long_unsigned_l_393416 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && std::is_same<A2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && std::is_same<A3, unsigned int>::value), int>::type = 0> inline hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * remove(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_unsigned_l_393416::remove(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<unsigned int>(a3)); }
   inline int clear() { return hkMapBase_unsigned_long_unsigned_l_393416::clear(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(0)); }
-}
-namespace hkMT19937RandomGenerator {
-  inline void Destroy() { hkMT19937RandomGenerator::Destroy(g4_arg_cast<hkMT19937RandomGenerator::Self *>(0)); }
 }
 namespace hkRefVariant {
   template <typename A1, typename A2, typename A3> inline int set(A1 a1, A2 a2, A3) { return hkRefVariant::set(g4_arg_cast<hkRefVariant::Self *>(a1), g4_arg_cast<int32_t *>(a2)); }
 }
 namespace hkSimdInt_128_cf2f01 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkSimdInt<128> *>::value && std::is_same<A2, const hkSimdInt<128> *>::value && std::is_same<A3, int>::value), int>::type = 0> inline int setShiftRight(A1 a1, A2 a2, A3 a3) { return hkSimdInt_128_cf2f01::setShiftRight(g4_arg_cast<hkSimdInt<128> *>(a1), g4_arg_cast<const hkSimdInt<128> *>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace hkMemorySnapshot {
-  template <typename A1> inline int swap(A1 a1) { return hkMemorySnapshot::swap(g4_arg_cast<hkMemorySnapshot::Self *>(a1), g4_arg_cast<hkMemorySnapshot::Self *>(0)); }
-  inline void Destroy() { hkMemorySnapshot::Destroy(g4_arg_cast<hkMemorySnapshot::Self *>(0)); }
-}
-namespace hkTrackerTypeTreeNode {
-  template <typename A1> inline hkTrackerTypeTreeNode::Self * isNamedType(A1 a1) { return hkTrackerTypeTreeNode::isNamedType(g4_arg_cast<hkTrackerTypeTreeNode::Self *>(a1), g4_arg_cast<uint32_t *>(0)); }
-}
-namespace hkMatrix3f {
-  template <typename A1, typename A2> inline hkMatrix3f::Self * setMulInverse(A1 a1, A2 a2) { return hkMatrix3f::setMulInverse(g4_arg_cast<hkMatrix3f::Self *>(a1), g4_arg_cast<const hkMatrix3f::Self *>(a2), g4_arg_cast<const hkRotationf::Self *>(0)); }
-  template <typename A1> inline hkMatrix3f::Self * changeBasis(A1 a1) { return hkMatrix3f::changeBasis(g4_arg_cast<hkMatrix3f::Self *>(a1), g4_arg_cast<const hkRotationf::Self *>(0)); }
-}
-namespace hkLineSegmentUtil {
-  template <typename A1> inline int * closestPointInfLineInfLine(A1 a1) { return hkLineSegmentUtil::closestPointInfLineInfLine(g4_arg_cast<int *>(a1), g4_arg_cast<float *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0)); }
 }
 namespace hkArrayUtil {
   template <typename A1, typename A2, typename A3> inline int reserveMore(A1 a1, A2 a2, A3 a3) { return hkArrayUtil::reserveMore(g4_arg_cast<hkArrayUtil::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0)); }
@@ -2595,9 +2571,6 @@ namespace hkMemUtil {
 }
 namespace hkVector4UtilImpl_float_id_0c2ad1 {
   inline int packQuaternionIntoInt32() { return hkVector4UtilImpl_float_id_0c2ad1::packQuaternionIntoInt32(g4_arg_cast<hkVector4UtilImpl<float> *>(0)); }
-}
-namespace hkUnionFind {
-  template <typename A1, typename A2> inline hkUnionFind::Self * assignGroups(A1 a1, A2 a2) { return hkUnionFind::assignGroups(g4_arg_cast<hkUnionFind::Self *>(a1), g4_arg_cast<hkArray<int, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<int *>(0)); }
 }
 namespace hkAabb16 {
   template <typename A1, typename A2, typename A3, typename A4> inline void * staticClass(A1, A2, A3, A4) { return hkAabb16::staticClass(); }
@@ -2614,15 +2587,11 @@ namespace hkFreeList {
 namespace hkGizmoAttribute {
   template <typename A1, typename A2, typename A3> inline void * staticClass(A1, A2, A3) { return hkGizmoAttribute::staticClass(); }
 }
-namespace hkJobQueue {
-  template <typename A1, typename A2, typename A3> inline void registerJobWithCpuThread(A1 a1, A2 a2, A3 a3) { hkJobQueue::registerJobWithCpuThread(g4_arg_cast<hkJobQueue::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(0)); }
-}
 namespace hkMapBase_unsigned_long_long_unsig_cbedf5 {
   template <typename A1, typename A2, typename A3> inline bool isPower2(A1 a1, A2, A3) { return hkMapBase_unsigned_long_long_unsig_cbedf5::isPower2(g4_arg_cast<hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long>> *>(a1)); }
 }
 namespace hkMapBase_unsigned_long_unsigned_l_393416 {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMapBase_Raw *>::value)), int>::type = 0> inline void Construct(A1 a1) { hkMapBase_unsigned_long_unsigned_l_393416::Construct(g4_arg_cast<hkMapBase_Raw *>(a1)); }
-  template <typename A1> inline unsigned int findKey(A1 a1) { return hkMapBase_unsigned_long_unsigned_l_393416::findKey(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<unsigned int>(0)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value)), int>::type = 0> inline int getMemSize(A1 a1) { return hkMapBase_unsigned_long_unsigned_l_393416::getMemSize(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * hasKey(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_unsigned_l_393416::hasKey(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<unsigned int>(a3)); }
 }
@@ -2638,7 +2607,6 @@ namespace hkMemUtil {
 namespace hkMemoryRouter {
   template <typename A1, typename A2> inline void Construct(A1 a1, A2) { hkMemoryRouter::Construct(g4_arg_cast<hkMemoryRouter::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryRouter::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline uint32_t * easyAlloc(A1 a1, A2 a2) { return hkMemoryRouter::easyAlloc(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
-  template <typename A1> inline char * getEasyAllocStartAddress(A1 a1) { return hkMemoryRouter::getEasyAllocStartAddress(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
 }
 namespace hkPseudoRandomGenerator {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkPseudoRandomGenerator::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, hkVector4f::Self *>::value)), int>::type = 0> inline const hkVector4f::Self * getRandomVectorRange(A1 a1, A2 a2, A3 a3, A4 a4) { return hkPseudoRandomGenerator::getRandomVectorRange(g4_arg_cast<hkPseudoRandomGenerator::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<hkVector4f::Self *>(a4)); }
@@ -2646,9 +2614,6 @@ namespace hkPseudoRandomGenerator {
 namespace hkQuaterniond {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkQuaterniond::Self *>::value && g4_can_pass<A2, const hkRotationd::Self *>::value)), int>::type = 0> inline hkQuaterniond::Self * set(A1 a1, A2 a2) { return hkQuaterniond::set(g4_arg_cast<hkQuaterniond::Self *>(a1), g4_arg_cast<const hkRotationd::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, double *>::value && g4_can_pass<A2, double *>::value && g4_can_pass<A3, double>::value) || (g4_can_pass<A1, double *>::value && g4_can_pass<A2, double *>::value && g4_can_pass<A3, double *>::value)), int>::type = 0> inline void setAxisAngle(A1 a1, A2 a2, A3 a3) { hkQuaterniond::setAxisAngle(g4_arg_cast<double *>(a1), g4_arg_cast<double *>(a2), g4_arg_cast<double>(a3)); }
-}
-namespace hkRotationf {
-  template <typename A1, typename A2> inline hkRotationf::Self * setAxisAngle(A1 a1, A2 a2) { return hkRotationf::setAxisAngle(g4_arg_cast<hkRotationf::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float>(0)); }
 }
 namespace hkString {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline unsigned int atoi(A1 a1, A2 a2) { return hkString::atoi(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
@@ -2668,7 +2633,6 @@ namespace hkTrackerTypeTreeParser {
   template <typename A1, typename A2, typename A3> inline int calcBuiltInType(A1 a1, A2, A3) { return hkTrackerTypeTreeParser::calcBuiltInType(g4_arg_cast<hkTrackerTypeTreeParser::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, hkTrackerTypeTreeParser::Self **>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline uint8_t * parseTokens(A1 a1, A2 a2, A3 a3) { return hkTrackerTypeTreeParser::parseTokens(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<hkTrackerTypeTreeParser::Self **>(a2), g4_arg_cast<uint32_t *>(a3)); }
 }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline const hkVector4f::Self * hkCollideCapsuleUtilClostestPointCapsVsCaps(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkCollideCapsuleUtilClostestPointCapsVsCaps(g4_arg_cast<const hkVector4f::Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const float *>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<hkContactPoint::Self *>(a6), g4_arg_cast<float *>(0)); }
 namespace hk1AxisSweep {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, uint32_t *>::value)), int>::type = 0> inline int collide(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hk1AxisSweep::collide(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<uint32_t *>(a7)); }
 }
@@ -2718,7 +2682,6 @@ namespace hkMapBase_unsigned_long_unsigned_l_393416 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline int clearAndDeallocate(A1 a1, A2 a2) { return hkMapBase_unsigned_long_unsigned_l_393416::clearAndDeallocate(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline unsigned int getWithDefault(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_unsigned_l_393416::getWithDefault(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline int insert(A1 a1, A2 a2, A3 a3, A4 a4) { return hkMapBase_unsigned_long_unsigned_l_393416::insert(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4)); }
-  template <typename A1, typename A2> inline hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * remove(A1 a1, A2 a2) { return hkMapBase_unsigned_long_unsigned_l_393416::remove(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<unsigned int>(0)); }
 }
 namespace hkMatrix3f {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMatrix3f::Self *>::value && g4_can_pass<A2, const hkRotationf::Self *>::value)), int>::type = 0> inline hkMatrix3f::Self * changeBasis(A1 a1, A2 a2) { return hkMatrix3f::changeBasis(g4_arg_cast<hkMatrix3f::Self *>(a1), g4_arg_cast<const hkRotationf::Self *>(a2)); }
@@ -2754,7 +2717,6 @@ namespace hkSemaphore {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkSemaphore::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, hkSemaphore::Self *>::value && g4_can_pass<A2, hkSemaphore::Self *>::value)), int>::type = 0> inline int release(A1 a1, A2 a2) { return hkSemaphore::release(g4_arg_cast<hkSemaphore::Self *>(a1), g4_arg_cast<int>(a2)); }
 }
 namespace hkString {
-  template <typename A1> inline uint64_t atoull(A1 a1) { return hkString::atoull(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline void * memMove(A1 a1, A2 a2, A3 a3) { return hkString::memMove(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline void * memSet(A1 a1, A2 a2, A3 a3) { return hkString::memSet(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3)); }
   template <typename A1, typename A2> inline size_t strLen(A1 a1, A2) { return hkString::strLen(g4_arg_cast<hkString::Self *>(a1)); }
@@ -2767,9 +2729,6 @@ namespace hkStringPtr {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStringPtr::Self *>::value && g4_can_pass<A2, hkString::Self *>::value) || (g4_can_pass<A1, hkStringPtr::Self *>::value && g4_can_pass<A2, const hkStringPtr::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2) { hkStringPtr::Construct(g4_arg_cast<hkStringPtr::Self *>(a1), g4_arg_cast<hkString::Self *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkStringPtr::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkStringPtr::Destroy(g4_arg_cast<hkStringPtr::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStringPtr::Self *>::value && g4_can_pass<A2, hkString::Self *>::value) || (g4_can_pass<A1, hkStringPtr::Self *>::value && g4_can_pass<A2, const hkStringPtr::Self *>::value)), int>::type = 0> inline hkStringPtr::Self * opAssign(A1 a1, A2 a2) { return hkStringPtr::opAssign(g4_arg_cast<hkStringPtr::Self *>(a1), g4_arg_cast<hkString::Self *>(a2)); }
-}
-namespace hkSubString {
-  template <typename A1, typename A2> inline hkSubString::Self * opEq(A1 a1, A2 a2) { return hkSubString::opEq(g4_arg_cast<hkSubString::Self *>(a1), g4_arg_cast<const hkSubString::Self *>(a2), g4_arg_cast<int>(0)); }
 }
 namespace hkTransformf {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkTransformf::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, const hkTransformf::Self *>::value) || (g4_can_pass<A1, hkTransformf::Self *>::value && g4_can_pass<A2, const hkQsTransformf::Self *>::value && g4_can_pass<A3, const hkTransformf::Self *>::value)), int>::type = 0> inline hkTransformf::Self * setMul(A1 a1, A2 a2, A3 a3) { return hkTransformf::setMul(g4_arg_cast<hkTransformf::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(a3)); }
@@ -2853,9 +2812,6 @@ namespace hkTrackerTypeTreeNode {
 }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, char>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, hkMatrix3f::Self *>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline uint32_t * hkPoweredChain_ComputeConstraintMatrixLuDecomposition_ForOneRow(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::hkPoweredChain_ComputeConstraintMatrixLuDecomposition_ForOneRow(g4_arg_cast<char>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<hkMatrix3f::Self *>(a4), g4_arg_cast<uint32_t *>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryAllocator::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline hkMemoryAllocator::Self * sub_1654D40(A1 a1, A2 a2) { return ::sub_1654D40(g4_arg_cast<hkMemoryAllocator::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4> inline int sub_18B6580(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_18B6580(g4_arg_cast<unsigned int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<hkMemoryAllocator::Self *>(0), g4_arg_cast<int>(0)); }
-template <typename A1, typename A2> inline int sub_18B7040(A1 a1, A2 a2) { return ::sub_18B7040(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int *>(0), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(0)); }
-template <typename A1, typename A2> inline uint32_t * sub_18BC720(A1 a1, A2 a2) { return ::sub_18BC720(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0), g4_arg_cast<hkIArchive::Self *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkIArchive::Self *>::value)), int>::type = 0> inline uint32_t * sub_18BC720(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_18BC720(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkIArchive::Self *>(a4)); }
 namespace hkColor {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkColor::Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline int rgbFromFloats(A1 a1, A2 a2, A3 a3, A4 a4) { return hkColor::rgbFromFloats(g4_arg_cast<hkColor::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3), g4_arg_cast<unsigned int>(a4)); }
@@ -2879,13 +2835,6 @@ namespace hkString {
 namespace hkColor {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int rgbFromChars(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkColor::rgbFromChars(g4_arg_cast<hkColor::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 }
-namespace hkDeepCopier {
-  template <typename A1, typename A2, typename A3> inline hkString::Self * deepCopy(A1 a1, A2 a2, A3 a3) { return hkDeepCopier::deepCopy(g4_arg_cast<unsigned int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
-namespace hkFreeList {
-  template <typename A1> inline hkFreeList::Self * checkFreeBlocks(A1 a1) { return hkFreeList::checkFreeBlocks(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<hkFreeList::Self *>(0)); }
-  template <typename A1, typename A2, typename A3> inline hkFreeList::Self * incrementalFindGarbage(A1 a1, A2 a2, A3 a3) { return hkFreeList::incrementalFindGarbage(g4_arg_cast<hkFreeList::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int **>(0)); }
-}
 namespace hkLineSegmentUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int capsuleCapsuleManifold(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return hkLineSegmentUtil::capsuleCapsuleManifold(g4_arg_cast<__m128 *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4), g4_arg_cast<float *>(a5)); }
 }
@@ -2897,13 +2846,6 @@ namespace hkString {
   template <typename A1, typename A2, typename A3> inline int strCasecmp(A1 a1, A2 a2, A3) { return hkString::strCasecmp(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
   template <typename A1, typename A2, typename A3> inline int strCmp(A1 a1, A2 a2, A3) { return hkString::strCmp(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<char *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int vsnprintf(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkString::vsnprintf(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<__gnuc_va_list>(a4)); }
-}
-namespace hkTrackerSnapshot {
-  template <typename A1, typename A2, typename A3> inline hkTrackerSnapshot::Self * init(A1 a1, A2 a2, A3 a3) { return hkTrackerSnapshot::init(g4_arg_cast<hkTrackerSnapshot::Self *>(a1), g4_arg_cast<hkMemorySystem::Self *>(a2), g4_arg_cast<hkDefaultMemoryTracker::Self *>(a3), g4_arg_cast<int>(0)); }
-}
-namespace hkUnionFind {
-  template <typename A1, typename A2> inline int moveBiggestGroupToIndexZero(A1 a1, A2 a2) { return hkUnionFind::moveBiggestGroupToIndexZero(g4_arg_cast<unsigned int>(a1), g4_arg_cast<hkArray<int, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<signed int>(0), g4_arg_cast<int>(0)); }
-  template <typename A1, typename A2, typename A3> inline int reindex(A1 a1, A2 a2, A3 a3) { return hkUnionFind::reindex(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(0)); }
 }
 namespace hkVersionUtil {
   template <typename A1> inline const char * getCurrentVersion(A1) { return hkVersionUtil::getCurrentVersion(); }
@@ -2936,7 +2878,6 @@ namespace hkString {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int strCmp(A1 a1, A2 a2) { return hkString::strCmp(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<char *>(a2)); }
 }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline hkTransformf::Self * hkAgent1nMachine_flipInput(A1 a1, A2 a2) { return ::hkAgent1nMachine_flipInput(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4> inline int sub_1579AC0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_1579AC0(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkStackTracer::Self *>(a4), g4_arg_cast<int *>(0), g4_arg_cast<uint32_t *>(0)); }
 namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int getKey(A1 a1, A2 a2) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getKey(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setValue(A1 a1, A2 a2, A3 a3) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::setValue(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -2948,21 +2889,14 @@ namespace hkClass {
 namespace hkClassEnum {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkString::Self **>::value && g4_can_pass<A2, hkStreamWriter::Self *>::value)), int>::type = 0> inline void writeSignature(A1 a1, A2 a2) { hkClassEnum::writeSignature(g4_arg_cast<hkString::Self **>(a1), g4_arg_cast<hkStreamWriter::Self *>(a2)); }
 }
-namespace hkMatrix3f {
-  template <typename A1, typename A2> inline hkMatrix3f::Self * invert(A1 a1, A2 a2) { return hkMatrix3f::invert(g4_arg_cast<hkMatrix3f::Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float>(0)); }
-}
 namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline unsigned int findKey(A1 a1, A2 a2) { return hkMultiMap_unsigned_long_unsigned_l_56398e::findKey(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace hkOptionalComponent {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkOptionalComponent::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, void **>::value && g4_can_pass<A4, void *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkOptionalComponent::Construct(g4_arg_cast<hkOptionalComponent::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<void **>(a3), g4_arg_cast<void *>(a4)); }
 }
-namespace hkUnionFind {
-  template <typename A1, typename A2, typename A3> inline hkUnionFind::Self * sortByGroupId(A1 a1, A2 a2, A3 a3) { return hkUnionFind::sortByGroupId(g4_arg_cast<hkUnionFind::Self *>(a1), g4_arg_cast<const hkArray<int, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<hkArray<int, hkContainerHeapAllocator::Self> *>(a3), g4_arg_cast<int *>(0)); }
-}
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline const hkTransformf::Self * hkAgent1nMachine_initInputAtTime(A1 a1, A2 a2, A3 a3) { return ::hkAgent1nMachine_initInputAtTime(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 namespace hkClass {
-  template <typename A1> inline hkClass::Self * hasVtable(A1 a1) { return hkClass::hasVtable(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkClass::Self *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value && g4_can_pass<A2, hkClass::Self *>::value)), int>::type = 0> inline hkClass::Self * hasVtable(A1 a1, A2 a2) { return hkClass::hasVtable(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkClass::Self *>(a2)); }
 }
 namespace hkMapBase_unsigned_long_unsigned_l_393416 {
@@ -2980,7 +2914,6 @@ namespace hkAlgorithm {
 }
 namespace hkClass {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value)), int>::type = 0> inline int getNumInterfaces(A1 a1) { return hkClass::getNumInterfaces(g4_arg_cast<hkClass::Self *>(a1)); }
-  template <typename A1, typename A2> inline hkClass::Self * isSuperClass(A1 a1, A2 a2) { return hkClass::isSuperClass(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<const hkClass::Self *>(a2), g4_arg_cast<hkClass::Self *>(0)); }
 }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int hkpCvxCvxDistByHeuristicSampling(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::hkpCvxCvxDistByHeuristicSampling(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkStackTracer::Self *>::value && g4_can_pass<A5, int *>::value && g4_can_pass<A6, uint32_t *>::value)), int>::type = 0> inline int sub_1579AC0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_1579AC0(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkStackTracer::Self *>(a4), g4_arg_cast<int *>(a5), g4_arg_cast<uint32_t *>(a6)); }
@@ -2988,19 +2921,13 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, h
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryAllocator::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline hkMemoryAllocator::Self * sub_16236B0(A1 a1, A2 a2) { return ::sub_16236B0(g4_arg_cast<hkMemoryAllocator::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryAllocator::Self *>::value && g4_can_pass<A2, uint16_t *>::value)), int>::type = 0> inline hkMemoryAllocator::Self * sub_17CEF00(A1 a1, A2 a2) { return ::sub_17CEF00(g4_arg_cast<hkMemoryAllocator::Self *>(a1), g4_arg_cast<uint16_t *>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkString::Self *>::value)), int>::type = 0> inline uint32_t * sub_18A83D0(A1 a1, A2 a2, A3 a3) { return ::sub_18A83D0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkString::Self *>(a3)); }
-template <typename A1, typename A2> inline hkLifoAllocator::Self * sub_18D15E0(A1 a1, A2 a2) { return ::sub_18D15E0(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(0), g4_arg_cast<char *>(0)); }
-inline hkLifoAllocator::Self * sub_18D17F0() { return ::sub_18D17F0(g4_arg_cast<int>(0)); }
-inline unsigned int sub_1A73210() { return ::sub_1A73210(g4_arg_cast<hkClass::Self *>(0), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(0)); }
-template <typename A1, typename A2> inline unsigned int sub_1A73350(A1 a1, A2 a2) { return ::sub_1A73350(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<int>(0), g4_arg_cast<void (*)(hkClassMember::Self *)>(0)); }
 namespace hk1AxisSweep {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkMemoryAllocator::Self *>::value)), int>::type = 0> inline uint32_t * collide(A1 a1, A2 a2, A3 a3) { return hk1AxisSweep::collide(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3)); }
-  template <typename A1, typename A2, typename A3> inline __m128i * sortAabbs(A1 a1, A2 a2, A3 a3) { return hk1AxisSweep::sortAabbs(g4_arg_cast<__m128i *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t **>(a3), g4_arg_cast<uint8_t **>(0)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, __m128i *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t **>::value && g4_can_pass<A4, uint8_t **>::value)), int>::type = 0> inline __m128i * sortAabbs(A1 a1, A2 a2, A3 a3, A4 a4) { return hk1AxisSweep::sortAabbs(g4_arg_cast<__m128i *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t **>(a3), g4_arg_cast<uint8_t **>(a4)); }
 }
 namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline int clear(A1 a1) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::clear(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkString::Self *>::value)), int>::type = 0> inline int findKey(A1 a1, A2 a2) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findKey(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkString::Self *>(a2)); }
-  template <typename A1> inline bool * isValid(A1 a1) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::isValid(g4_arg_cast<bool *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline unsigned int remove(A1 a1, A2 a2) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::remove(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2)); }
 }
 namespace hkClass {
@@ -3013,19 +2940,11 @@ namespace hkClassAccessor {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return hkClassAccessor::Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkClassAccessor::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, const hkClass::Self *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkClassAccessor::Construct(g4_arg_cast<hkClassAccessor::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<const hkClass::Self *>(a3)); }
 }
-namespace hkClassEnum {
-  template <typename A1> inline uint32_t * decomposeFlags(A1 a1) { return hkClassEnum::decomposeFlags(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0), g4_arg_cast<uint32_t *>(0)); }
-  template <typename A1, typename A2, typename A3> inline hkClassEnum::Self * getNameOfValue(A1 a1, A2 a2, A3 a3) { return hkClassEnum::getNameOfValue(g4_arg_cast<hkClassEnum::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<uint32_t *>(0)); }
-  template <typename A1, typename A2, typename A3> inline hkClassEnum::Self * getValueOfName(A1 a1, A2 a2, A3 a3) { return hkClassEnum::getValueOfName(g4_arg_cast<hkClassEnum::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<hkString::Self *>(a3), g4_arg_cast<uint32_t *>(0)); }
-}
 namespace hkClassMember {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkClassMember::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int getAttribute(A1 a1, A2 a2) { return hkClassMember::getAttribute(g4_arg_cast<hkClassMember::Self *>(a1), g4_arg_cast<char *>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkClassMember::Self *>::value)), int>::type = 0> inline int getClass(A1 a1) { return hkClassMember::getClass(g4_arg_cast<hkClassMember::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkClassMember::Self *>::value)), int>::type = 0> inline int getEnumClass(A1 a1) { return hkClassMember::getEnumClass(g4_arg_cast<hkClassMember::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkClassMember::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setEnumValue(A1 a1, A2 a2, A3 a3) { return hkClassMember::setEnumValue(g4_arg_cast<hkClassMember::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace hkCurrentFunctionUtil {
-  template <typename A1, typename A2, typename A3> inline char * getClassName(A1 a1, A2 a2, A3 a3) { return hkCurrentFunctionUtil::getClassName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0), g4_arg_cast<hkCurrentFunctionUtil::Self *>(0), g4_arg_cast<char *>(0)); }
 }
 namespace hkFloatParseUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkFloatParseUtil::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline hkFloatParseUtil::Self * parseFloat(A1 a1, A2 a2, A3 a3) { return hkFloatParseUtil::parseFloat(g4_arg_cast<hkFloatParseUtil::Self *>(a1), g4_arg_cast<const hkSubString::Self *>(a2), g4_arg_cast<float *>(a3)); }
@@ -3036,9 +2955,6 @@ namespace hkFreeList {
 namespace hkIntSpaceUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkIntSpaceUtil::Self *>::value && g4_can_pass<A2, const hkAabb16::Self *>::value && g4_can_pass<A3, hkAabb::Self *>::value)), int>::type = 0> inline int restoreAabb(A1 a1, A2 a2, A3 a3) { return hkIntSpaceUtil::restoreAabb(g4_arg_cast<hkIntSpaceUtil::Self *>(a1), g4_arg_cast<const hkAabb16::Self *>(a2), g4_arg_cast<hkAabb::Self *>(a3)); }
 }
-namespace hkJobQueue {
-  template <typename A1> inline int checkQueueAndReleaseOneWaitingThread(A1 a1) { return hkJobQueue::checkQueueAndReleaseOneWaitingThread(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
-}
 namespace hkMapBase_unsigned_long_hkLeakDete_b60829 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, hkLeakDetectAllocator::AllocInfo, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_hkLeakDete_b60829::Construct(g4_arg_cast<hkMapBase<unsigned long, hkLeakDetectAllocator::AllocInfo, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3)); }
 }
@@ -3048,7 +2964,6 @@ namespace hkMapBase_unsigned_long_long_unsig_cbedf5 {
 }
 namespace hkMapBase_unsigned_long_unsigned_l_393416 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMapBase_Raw *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkMapBase_unsigned_long_unsigned_l_393416::Construct(g4_arg_cast<hkMapBase_Raw *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<unsigned int>(a3)); }
-  template <typename A1, typename A2, typename A3> inline hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> * get(A1 a1, A2 a2, A3 a3) { return hkMapBase_unsigned_long_unsigned_l_393416::get(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<uint32_t *>(0)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value)), int>::type = 0> inline int getSizeInBytesFor(A1 a1) { return hkMapBase_unsigned_long_unsigned_l_393416::getSizeInBytesFor(g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a1)); }
 }
 namespace hkMatrix3f {
@@ -3074,7 +2989,6 @@ namespace hkMonitorStream {
 }
 namespace hkMonitorStreamAnalyzer {
   template <typename... Args> inline int makeStatisticsTreeForMultipleFrames(Args...) { return 0; }
-  template <typename A1> inline hkMemoryAllocator::Self * writeStatisticsDetailsToTga(A1 a1) { return hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<uint32_t **>(0), g4_arg_cast<hkOstream::Self *>(0), g4_arg_cast<float *>(0)); }
 }
 namespace hkMonitorStreamAnalyzer { namespace Node {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int setTimers(A1 a1, A2 a2, A3 a3) { return hkMonitorStreamAnalyzer::Node::setTimers(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
@@ -3086,7 +3000,6 @@ namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int insert(A1 a1, A2 a2, A3 a3) { return hkMultiMap_unsigned_long_unsigned_l_56398e::insert(g4_arg_cast<hkMultiMap<unsigned long, unsigned long, hkMultiMapOperations<unsigned long>, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3)); }
 }
 namespace hkPlaneEquationUtil {
-  template <typename A1> inline uint32_t * findTriPlaneIntersectionPoint(A1 a1) { return hkPlaneEquationUtil::findTriPlaneIntersectionPoint(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkPlaneEquationUtil::Self *>::value && g4_can_pass<A2, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A3, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkPlaneEquationUtil::Self * getConvexVerticesFromPlaneEquations(A1 a1, A2 a2, A3 a3) { return hkPlaneEquationUtil::getConvexVerticesFromPlaneEquations(g4_arg_cast<hkPlaneEquationUtil::Self *>(a1), g4_arg_cast<const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a3)); }
 }
 namespace hkProcessRegisterUtil {
@@ -3102,9 +3015,6 @@ namespace hkSemaphore {
   template <typename A1, typename A2> inline int acquire(A1 a1, A2) { return hkSemaphore::acquire(g4_arg_cast<hkSemaphore::Self *>(a1)); }
   template <typename A1, typename A2, typename A3> inline int release(A1 a1, A2 a2, A3) { return hkSemaphore::release(g4_arg_cast<hkSemaphore::Self *>(a1), g4_arg_cast<int>(a2)); }
 }
-namespace hkSimdInt_128_cf2f01 {
-  template <typename A1> inline int setShiftLeft(A1 a1) { return hkSimdInt_128_cf2f01::setShiftLeft(g4_arg_cast<hkSimdInt<128> *>(a1), g4_arg_cast<const hkSimdInt<128> *>(0), g4_arg_cast<int>(0)); }
-}
 namespace hkSimdInt_256_cd9042 {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkSimdInt<256> *>::value)), int>::type = 0> inline int countLeadingZeros(A1 a1) { return hkSimdInt_256_cd9042::countLeadingZeros(g4_arg_cast<hkSimdInt<256> *>(a1)); }
 }
@@ -3112,7 +3022,6 @@ namespace hkStopwatch {
   template <typename A1> inline int64_t getTickCounter(A1) { return hkStopwatch::getTickCounter(); }
 }
 namespace hkString {
-  template <typename A1> inline hkString::Self * endsWith(A1 a1) { return hkString::endsWith(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<hkString::Self *>(0), g4_arg_cast<hkString::Self *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline int lastIndexOf(A1 a1, A2 a2) { return hkString::lastIndexOf(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4> inline int memCmp(A1 a1, A2 a2, A3 a3, A4) { return hkString::memCmp(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkString::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline char * strChr(A1 a1, A2 a2) { return hkString::strChr(g4_arg_cast<hkString::Self *>(a1), g4_arg_cast<const char *>(a2)); }
@@ -3148,7 +3057,6 @@ namespace hkTrackerTypeTreeNode {
   template <typename A1, typename A2, typename A3> inline void dumpType(A1 a1, A2 a2, A3) { hkTrackerTypeTreeNode::dumpType(g4_arg_cast<hkTrackerTypeTreeNode::Self *>(a1), g4_arg_cast<hkOstream::Self *>(a2)); }
 }
 namespace hkTrackerTypeTreeParser {
-  template <typename A1> inline uint32_t * parseTerminalType(A1 a1) { return hkTrackerTypeTreeParser::parseTerminalType(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<hkTrackerTypeTreeCache::Self *>(0), g4_arg_cast<const hkStringBuf::Self *>(0)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, hkTrackerTypeTreeCache::Self *>::value) || (g4_can_pass<A1, const hkTrackerTypeTreeNode::Self **>::value && g4_can_pass<A2, const hkSubString::Self *>::value) || (g4_can_pass<A1, hkTrackerTypeTreeParser::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value)), int>::type = 0> inline uint32_t * parseType(A1 a1, A2 a2) { return hkTrackerTypeTreeParser::parseType(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a2)); }
   template <typename A1, typename A2, typename A3> inline uint32_t * parseType(A1 a1, A2 a2, A3) { return hkTrackerTypeTreeParser::parseType(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a2)); }
 }
@@ -3188,9 +3096,6 @@ namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A3, hkString::Self *>::value)), int>::type = 0> inline hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * remove(A1 a1, A2 a2, A3 a3) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::remove(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a2), g4_arg_cast<hkString::Self *>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int reserve(A1 a1, A2 a2) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::reserve(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> inline hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * swap(A1 a1, A2 a2) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::swap(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a2)); }
-}
-namespace hkPseudoRandomGenerator {
-  template <typename A1> inline void getRandomVector01(A1 a1) { hkPseudoRandomGenerator::getRandomVector01(g4_arg_cast<hkPseudoRandomGenerator::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(0)); }
 }
 namespace hkQuaternionf {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkQuaternionf::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> inline hkQuaternionf::Self * setFlippedRotation(A1 a1, A2 a2) { return hkQuaternionf::setFlippedRotation(g4_arg_cast<hkQuaternionf::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }

@@ -353,7 +353,6 @@ namespace VoxGroupsSnapshotsManager {
 } // namespace vox
 namespace vox {
 namespace PriorityBankManager {
-    template <typename A1, typename A2> inline int AddEmitter(A1 a1, A2 a2) { return vox::PriorityBankManager::AddEmitter(0.0L, g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<vox::EmitterObj::Self *>(0)); }
 } // namespace PriorityBankManager
 } // namespace vox
 namespace vox {
@@ -406,8 +405,6 @@ namespace VoxEngineInternal {
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, vox::DataHandle::Self *>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline vox::VoxEngineInternal::Self * ConvertToRawSource(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::ConvertToRawSource(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::DataHandle::Self *>(a2), g4_arg_cast<int *>(a3)); }
 } // namespace VoxEngineInternal
 } // namespace vox
-inline void sub_A98250() { ::sub_A98250(g4_arg_cast<int>(0), g4_arg_cast<vox::EmitterHandle::Self *>(0), g4_arg_cast<long double>(0), g4_arg_cast<float>(0)); }
-template <typename A1, typename A2> inline void sub_A9E890(A1 a1, A2 a2) { ::sub_A9E890(g4_arg_cast<vox::EmitterHandle::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<vox::EmitterHandle::Self *>(0)); }
 namespace g4_std {
 namespace vector_SoundManager_RadioStatio_d3fb6a {
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, vox::EmitterHandle::Self *>::value)), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_SoundManager_RadioStatio_d3fb6a::M_fill_insert(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<vox::EmitterHandle::Self *>(a4)); }

@@ -93,7 +93,6 @@ public:
     static void * Construct(void *self);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Json::FastWriter::Self *>::value && g4_can_pass<A2, const Json::Value::Self *>::value && g4_can_pass<A3, Json::Value::Self *>::value)), int>::type = 0> static inline Json::FastWriter::Self * write(A1 a1, A2 a2, A3 a3) { return Json::FastWriter::write(g4_arg_cast<Json::FastWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2), g4_arg_cast<Json::Value::Self *>(a3)); }
     static Self *Construct(Self *self);
-    template <typename A1, typename A2> static inline Json::FastWriter::Self * write(A1 a1, A2 a2) { return Json::FastWriter::write(g4_arg_cast<Json::FastWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2), g4_arg_cast<Json::Value::Self *>(0)); }
 
     G4CowStringSlot document_;                // +0x04
     bool            yamlCompatiblityEnabled_; // +0x08 -> dsize == 9, sizeof == 12
