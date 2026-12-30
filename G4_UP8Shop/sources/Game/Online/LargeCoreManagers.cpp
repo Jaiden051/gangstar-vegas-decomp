@@ -96,15 +96,9 @@ StoryManager::StoryManager()
 StoryManager::~StoryManager()
 {
     if (m_subObj34 != nullptr)
-    {
-        uint32_t p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_subObj34)); // G4_PTR32
-        (*reinterpret_cast<void (**)(uint32_t)>(*reinterpret_cast<uint32_t *>(m_subObj34) + 12))(p);
-    }
+        G4_VCALL<void>(m_subObj34, 12);
     if (m_subObj38 != nullptr)
-    {
-        uint32_t p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_subObj38)); // G4_PTR32
-        (*reinterpret_cast<void (**)(uint32_t)>(*reinterpret_cast<uint32_t *>(m_subObj38) + 4))(p);
-    }
+        G4_VCALL<void>(m_subObj38, 4);
     if (m_arrayPtr2C != nullptr)
         opDeleteArray(m_arrayPtr2C);
     m_arrayPtr2C = nullptr;
@@ -236,14 +230,11 @@ MenuMgr::MenuMgr()
 MenuMgr::~MenuMgr()
 {
     if (m_subObj6C != nullptr)
-    {
-        uint32_t p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_subObj6C)); // G4_PTR32
-        (*reinterpret_cast<void (**)(uint32_t)>(*reinterpret_cast<uint32_t *>(m_subObj6C) + 4))(p);
-    }
+        G4_VCALL<void>(m_subObj6C, 4);
     m_subObj6C = nullptr;
 
     if (m_subObj9C != nullptr)
-        G4_VCALL<void>(static_cast<int>(reinterpret_cast<uintptr_t>(m_subObj9C)), 4); // G4_PTR32
+        G4_VCALL<void>(m_subObj9C, 4);
     m_subObj9C = nullptr;
 
     for (int i = 33; i >= 0; --i)

@@ -67,7 +67,7 @@ struct hkStepInfo
   float m_invDeltaTime;
 };
 
-extern "C" void g4r_176d930(void);
+extern "C" uint32_t g4r_176d930(uint32_t *, float *);
 
 // ----------------------------------------------------------------------------
 // Function: hkpSimulation::staticClass  (binary VA: 0x172d9b0)
@@ -335,7 +335,7 @@ int hkpSimulation::applyActions(hkpSimulation::Self *self)
 int hkpSimulation::integrateInternal(hkpSimulation::Self *self, const hkStepInfo *stepInfo)
 {
   // the lift dropped this function: use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_176d930)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)stepInfo); // G4_PTR32
+  return (int)g4r_176d930(reinterpret_cast<uint32_t *>(self), const_cast<float *>(reinterpret_cast<const float *>(stepInfo)));
 }
 
 // ----------------------------------------------------------------------------

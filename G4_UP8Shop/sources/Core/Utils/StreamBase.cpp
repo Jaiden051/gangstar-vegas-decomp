@@ -121,7 +121,7 @@ uint32_t StreamGlfFile::Peek(void *buffer, uint32_t size)
     return static_cast<uint32_t>(G4_VCALL<int>(
         m_fileStream,
         68,
-        static_cast<int>(reinterpret_cast<uintptr_t>(buffer)), // G4_PTR32
+        buffer,
         static_cast<int>(size)));
 }
 
@@ -131,7 +131,7 @@ uint32_t StreamGlfFile::Read(void *buffer, uint32_t size)
     return static_cast<uint32_t>(G4_VCALL<int>(
         m_fileStream,
         12,
-        static_cast<int>(reinterpret_cast<uintptr_t>(buffer)), // G4_PTR32
+        buffer,
         static_cast<int>(size)));
 }
 

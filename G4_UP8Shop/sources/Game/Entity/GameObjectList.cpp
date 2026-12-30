@@ -221,16 +221,12 @@ LevelObject *GameObjectList::InsertAfterLo(LevelObject *lo, LevelObject *after)
 // Binary VA: 0x5b3400
 int GameObjectList::ForEach(ForEachFunction &fn) const
 {
-    using FnSlot0 = int (*)(uint32_t, int, uint32_t);
-    FnSlot0 *vtable = *reinterpret_cast<FnSlot0 **>(&fn);
-    const uint32_t fnAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&fn)); // G4_PTR32
-
     LevelObject *cur = m_loHead;
-    int result = static_cast<int>(reinterpret_cast<uintptr_t>(cur)); // G4_PTR32
+    int result = 0;
     while (cur != nullptr)
     {
         LevelObject *next = cur->m_loNext;
-        result = vtable[0](fnAddr, static_cast<int>(reinterpret_cast<uintptr_t>(cur)), 0u); // G4_PTR32
+        result = G4_VCALL<int>(&fn, 0, cur, 0u);
         if (static_cast<uint8_t>(result) == 0 || next == nullptr)
             break;
         cur = next;

@@ -133,7 +133,7 @@ int64_t IFileStreamGlf::read(uint8_t *buf, uint64_t count)
     return G4_VCALL<int>(
         m_glfStream,
         12,
-        static_cast<int>(reinterpret_cast<uintptr_t>(buf)), // G4_PTR32
+        buf,
         static_cast<int>(count));
 }
 
@@ -220,7 +220,7 @@ const char *FileSystemGlf::getSaveFilesPath() const
 // [5] Binary VA: 0x5a8030
 int32_t FileSystemGlf::closeFile(IFileStream **stream)
 {
-    int32_t result = static_cast<int32_t>(reinterpret_cast<uintptr_t>(*stream)); // G4_PTR32
+    int32_t result = 0;
     if (*stream != nullptr)
         result = G4_VCALL<int32_t>(*stream, 4);
     *stream = nullptr;

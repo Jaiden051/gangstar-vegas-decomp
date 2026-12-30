@@ -11383,7 +11383,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 void g4_TrailMgr_InitOwnFields(TrailMgr *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_204B618);
   *(uint32_t *)(a1 + 52) = 0;
   *(uint32_t *)(a1 + 56) = 0;

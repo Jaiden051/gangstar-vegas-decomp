@@ -17923,8 +17923,8 @@ glf::Mutex::Self * sub_56E4C0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void g4_FederationService_InitOwnFields(FederationService *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
-  int v1;
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
+  uint8_t *v1;
   Json::Value::Self **v2;
   Json::Value::Self *v3;
   Json::Value::Self *v4;
@@ -17982,10 +17982,10 @@ void g4_FederationService_InitOwnFields(FederationService *self)
   *(uint8_t *)(a1 + 5) = 0;
   *(uint8_t *)(a1 + 6) = 0;
   *(uint8_t *)(a1 + 7) = 0;
-  glf::Mutex::Construct(a1 + 12, 1);
-  glf::Mutex::Construct(a1 + 16, 0);
-  glf::Mutex::Construct(a1 + 20, 1);
-  glf::Mutex::Construct(a1 + 24, 1);
+  glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(a1 + 12), 1);
+  glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(a1 + 16), 0);
+  glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(a1 + 20), 1);
+  glf::Mutex::Construct(reinterpret_cast<pthread_mutex_t **>(a1 + 24), 1);
   *(uint32_t *)(a1 + 28) = 20;
   *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&unk_213B814);
   g4_std_compat::string_assign(a1 + 36, &unk_1B15112, 0);
@@ -18193,12 +18193,12 @@ LABEL_13:
   *(uint32_t *)(v1 + 504) = 6;
   *(uint32_t *)(v1 + 508) = 0;
   *(uint8_t *)(v1 + 512) = 0;
-  *(uint32_t *)(v1 + 452) = v1 + 444;
-  *(uint32_t *)(v1 + 456) = v1 + 444;
-  *(uint32_t *)(v1 + 480) = v1 + 472;
-  *(uint32_t *)(v1 + 484) = v1 + 472;
-  *(uint32_t *)(v1 + 492) = v1 + 492;
-  *(uint32_t *)(v1 + 496) = v1 + 492;
+  *(void **)(v1 + 452) = v1 + 444;
+  *(void **)(v1 + 456) = v1 + 444;
+  *(void **)(v1 + 480) = v1 + 472;
+  *(void **)(v1 + 484) = v1 + 472;
+  *(void **)(v1 + 492) = v1 + 492;
+  *(void **)(v1 + 496) = v1 + 492;
   *(uint32_t *)(v1 + 516) = (uint32_t)(uintptr_t)(&unk_213B814);
 }
 

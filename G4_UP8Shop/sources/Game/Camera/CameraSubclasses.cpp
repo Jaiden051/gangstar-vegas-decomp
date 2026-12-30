@@ -224,8 +224,7 @@ void VehicleCamera::lookAt(LevelObject *obj)
     G4_VCALL<void>(sceneNode, 104, m_lookAtObj);
     G4_VCALL<void>(m_lookAtObj->m_object, 76, 1);
 
-    auto *sceneNodeObj = reinterpret_cast<glitch::scene::ISceneNode::Self *>(
-        static_cast<uintptr_t>(G4_VCALL<int>(obj, 168))); // G4_PTR32
+    auto *sceneNodeObj = G4_VCALL<glitch::scene::ISceneNode::Self *>(obj, 168);
     glitch::scene::ISceneNode::updateAbsolutePosition(sceneNodeObj, true);
 
     float lookAtZ = 0.0f;

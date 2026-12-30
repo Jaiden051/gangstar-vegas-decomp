@@ -438,7 +438,6 @@ void g4r_1a7f980(void *);
 }
 
 namespace {
-inline int32_t g4_ptr32(const void *p) { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
 inline uint32_t g4_f32_to_bits(float f) { uint32_t u = 0; std::memcpy(&u, &f, 4); return u; }
 inline float g4_bits_to_f32(uint32_t u) { float f = 0.0f; std::memcpy(&f, &u, 4); return f; }
 void hkRouterFree(void *ptr, int32_t size) {

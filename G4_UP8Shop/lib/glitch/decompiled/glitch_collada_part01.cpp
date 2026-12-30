@@ -20145,15 +20145,13 @@ int glitch::collada::ps::CParticleSystemSizeModel::applyPSize(float *a1, int a2,
       v31[2] = 0;
       BYTE1(v31[3]) = 0;
       v5 = *(float *)(*(uint32_t *)(*(uint32_t *)((char *)a1 + *(uint32_t *)(LODWORD(v4) - 12) + 84) + 32) + 16);
-      v28 = v3;
-      v29 = v5;
-      v30 = COERCE_FLOAT((uint32_t)(uintptr_t)v31); // G4_PTR32
+      struct { float f0; float f1; uint32_t *p2; } evalCtx = { v3, v5, v31 };
       v21 = v3;
       v23 = 0;
-      v6 = sub_CFF380((int *)&v28);
-      (*(void (**)(uint32_t, float *, uint32_t, float *, int *, int))(**(uint32_t **)(LODWORD(v21) + 20) + 68))(
+      v6 = sub_CFF380(reinterpret_cast<int *>(&evalCtx));
+      (*(void (**)(uint32_t, void *, uint32_t, float *, int *, int))(**(uint32_t **)(LODWORD(v21) + 20) + 68))(
         *(uint32_t *)(LODWORD(v21) + 20),
-        &v28,
+        &evalCtx,
         COERCE_INT((float)((float)v6 * *(float *)((char *)a1 + *(uint32_t *)(LODWORD(v4) - 12) + 96))),
         &v24,
         &v23,

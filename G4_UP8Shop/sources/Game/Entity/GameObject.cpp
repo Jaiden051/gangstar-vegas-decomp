@@ -122,15 +122,13 @@ void GameObject::WarmUp()
     m_animator = nullptr;
     if (G4_VCALL<int>(this, 168) != 0)
     {
-        auto *node = reinterpret_cast<glitch::scene::ISceneNode::Self *>(
-            static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
+        auto *node = G4_VCALL<glitch::scene::ISceneNode::Self *>(this, 168);
         uint32_t *animList = reinterpret_cast<uint32_t *>(glitch::scene::ISceneNode::getAnimators(node));
         if (reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*animList)) != animList)
         {
             uint32_t firstNode = *animList;
             uint32_t animObj = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(firstNode) + 8u); // G4_PTR32
-            uint32_t *ctrlPtr = reinterpret_cast<uint32_t *>(
-                static_cast<uintptr_t>(G4_VCALL<int>(animObj, 68))); // G4_PTR32
+            uint32_t *ctrlPtr = G4_VCALL<uint32_t *>(animObj, 68);
             void *animator = reinterpret_cast<void *>(static_cast<uintptr_t>(*ctrlPtr)); // G4_PTR32
             m_animator = animator;
             G4_VCALL<void>(animator, 80, 1065353216);

@@ -33310,12 +33310,12 @@ uint32_t * sub_7B30D0(uint32_t *a1, int a2, int a3, uint32_t *a4, int a5, uint32
 // ----------------------------------------------------------------------------
 void g4_LNService_InitOwnFields(LNService *self)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self)); // G4_PTR32
+  uint8_t *a1 = reinterpret_cast<uint8_t *>(self);
   int v1;
   int v2;
   int v3;
   int v4;
-  typedef int _g4_t_v6;
+  typedef int *_g4_t_v6;
   typedef int _g4_t_v7;
   typedef int _g4_t_v8;
   typedef char _g4_t_v9;
@@ -33365,7 +33365,7 @@ void g4_LNService_InitOwnFields(LNService *self)
   v1 = *(uint32_t *)(a1 + 12);
   v12 = &dword_213B814;
   v14 = &dword_213B814;
-  v6 = a1 + 8;
+  v6 = reinterpret_cast<int *>(a1 + 8);
   v2 = *(uint32_t *)(a1 + 16);
   v10 = 0;
   v11 = -1;

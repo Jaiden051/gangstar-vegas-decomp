@@ -97,7 +97,7 @@ void BaseObject::enable()
     AttachFn attachFn = *reinterpret_cast<AttachFn *>(
         *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rootContainer)) + 104u); // G4_PTR32
 
-    uint32_t *nodePtr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
+    uint32_t *nodePtr = G4_VCALL<uint32_t *>(this, 168);
     uint32_t *nodeRef = nodePtr;
     if (nodePtr != nullptr)
     {
@@ -124,8 +124,7 @@ void BaseObject::enable()
     (*reinterpret_cast<void (**)(G4Vec3f *, BaseObject *)>(*reinterpret_cast<uint32_t *>(this) + 52u))(&pos, this); // G4_PTR32
     setPosFn(this, &pos);
 
-    auto *sceneNode = reinterpret_cast<glitch::scene::ISceneNode::Self *>(
-        static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
+    auto *sceneNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(this, 168);
     glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true);
 }
 
@@ -153,7 +152,7 @@ void BaseObject::initSceneNode()
     AttachFn attachFn = *reinterpret_cast<AttachFn *>(
         *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rootContainer)) + 104u); // G4_PTR32
 
-    uint32_t *nodePtr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
+    uint32_t *nodePtr = G4_VCALL<uint32_t *>(this, 168);
     uint32_t *nodeRef = nodePtr;
     if (nodePtr != nullptr)
     {
@@ -175,8 +174,7 @@ void BaseObject::initSceneNode()
     }
 
     G4_VCALL<void>(this, 308, &pos);
-    auto *sceneNode = reinterpret_cast<glitch::scene::ISceneNode::Self *>(
-        static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
+    auto *sceneNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(this, 168);
     glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true);
 }
 

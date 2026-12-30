@@ -1677,7 +1677,6 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
             {
               if ( byte_20D32F8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D32F8) != 0 )
               {
-                v286 = COERCE_FLOAT((uint32_t)(uintptr_t)&byte_20D3300); // G4_PTR32
                 sub_A728F0(&byte_20D3300);
                 _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
                 __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
@@ -1849,7 +1848,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
                       0x42C80000u,
                       v319,
                       v322,
-                      COERCE_FLOAT((uint32_t)(uintptr_t)v351), // G4_PTR32
+                      0.0f,
                       v325[0],
                       SLODWORD(v325[1]),
                       v325[2],

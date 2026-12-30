@@ -353,11 +353,11 @@ const G4Quatf &LevelObject::GetRotation() const
         dword_20DE834 = 1065353216; // 1.0f
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20DE820));
     }
-    int node = G4_VCALL<int>(this, 168);
-    if (node != 0)
+    void *node = G4_VCALL<void *>(this, 168);
+    if (node != nullptr)
     {
-        int node2 = G4_VCALL<int>(this, 168);
-        return *reinterpret_cast<const G4Quatf *>(static_cast<uintptr_t>(G4_VCALL<int>(node2, 172))); // G4_PTR32
+        void *node2 = G4_VCALL<void *>(this, 168);
+        return *G4_VCALL<const G4Quatf *>(node2, 172);
     }
     return m_cachedRotation;
 }
@@ -720,10 +720,10 @@ void *LevelObject::getSkinMesh()
 // [59] Binary VA: 0xc11730
 const G4AABBox3Df &LevelObject::getBoundingBox()
 {
-    if (G4_VCALL<int>(this, 168) != 0)
+    if (G4_VCALL<void *>(this, 168) != nullptr)
     {
-        int node = G4_VCALL<int>(this, 168);
-        return *reinterpret_cast<const G4AABBox3Df *>(static_cast<uintptr_t>(G4_VCALL<int>(node, 64))); // G4_PTR32
+        void *node = G4_VCALL<void *>(this, 168);
+        return *G4_VCALL<const G4AABBox3Df *>(node, 64);
     }
     if (byte_20DE840 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20DE840)) != 0)
     {
@@ -901,8 +901,7 @@ void LevelObject::SetPosition(const G4Vec3f &pos)
         G4_VCALL<void>(node1, 184, &pos);
         int node2 = G4_VCALL<int>(this, 168);
         G4_VCALL<void>(node2, 168, &m_bdaeScale);
-        auto *node3 = reinterpret_cast<glitch::scene::ISceneNode::Self *>(
-            static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
+        auto *node3 = G4_VCALL<glitch::scene::ISceneNode::Self *>(this, 168);
         glitch::scene::ISceneNode::updateAbsolutePosition(node3, false);
     }
     else
@@ -942,8 +941,7 @@ void LevelObject::moveTo(GameObjectInterface *target)
     using MoveToFn = void (*)(LevelObject *, const G4Vec3f *, const G4Quatf *);
     MoveToFn fn = *reinterpret_cast<MoveToFn *>(
         *reinterpret_cast<uint32_t *>(this) + 320u); // G4_PTR32
-    const G4Quatf *rot = reinterpret_cast<const G4Quatf *>(
-        static_cast<uintptr_t>(G4_VCALL<int>(target, 56))); // G4_PTR32
+    const G4Quatf *rot = G4_VCALL<const G4Quatf *>(target, 56);
     G4Vec3f pos;
     (*reinterpret_cast<void (**)(G4Vec3f *, GameObjectInterface *)>(
         *reinterpret_cast<uint32_t *>(target) + 52u))(&pos, target); // G4_PTR32
