@@ -10928,9 +10928,9 @@ int jcore::log::RemoveAllLoggers()
       v2 = *(uint32_t *)(v0 + 4 * v1++);
       G4_VCALL<void>(v2, 12);
       G4_VCALL<void>(v2, 4);
-      v0 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5CAE4)->st_size + (uint32_t)(uintptr_t)dword_20B9FF4);
+      v0 = dword_2116AE0;
     }
-    while ( v1 < (*(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_5CAE4)->st_info + (uint32_t)(uintptr_t)dword_20B9FF4) - v0) >> 2 );
+    while ( v1 < (dword_2116AE4 - v0) >> 2 );
   }
   dword_2116AE4 = v0;
   for ( i = (int *)dword_2116AFC; i != (int *)(&dword_2116AF4); i = (int *)sub_1904890(i) )

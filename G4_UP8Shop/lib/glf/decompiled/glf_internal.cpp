@@ -2527,10 +2527,10 @@ g4_m128_lane<int32_t>(s2, 3) = a1 + 8 * (v31 | (v130 >> ((v29) & 31) << (((2 * v
             {
               if ( v49 == 1 )
               {
-                v61 = dword_20B9FF4[*(uint32_t *)&v73[4 * v48 + 4] - 1068211]
-                    + dword_20B9FF4[*(uint32_t *)&v73[4 * v48 - 4] - 1068211]
-                    + dword_20B9FF4[*(uint32_t *)&v68[4 * v48] - 1068211]
-                    + dword_20B9FF4[*(uint32_t *)&v69[4 * v48] - 1068211];
+                v61 = dword_1CA6D28[*(uint32_t *)&v73[4 * v48 + 4]]
+                    + dword_1CA6D28[*(uint32_t *)&v73[4 * v48 - 4]]
+                    + dword_1CA6D28[*(uint32_t *)&v68[4 * v48]]
+                    + dword_1CA6D28[*(uint32_t *)&v69[4 * v48]];
                 v62 = v61 + 5;
                 v63 = v61 + 2;
                 if ( v63 >= 0 )
@@ -2543,13 +2543,13 @@ g4_m128_lane<int32_t>(s2, 3) = a1 + 8 * (v31 | (v130 >> ((v29) & 31) << (((2 * v
                 if ( v49 == 2 )
                 {
                   v58 = *(uint32_t *)&v73[4 * v48 - 4];
-                  v59 = (int *)(&dword_20B9FF4[-1068211]);
+                  v59 = (int *)dword_1CA6D28;
                   v60 = *(uint32_t *)&v73[4 * v48 + 4];
                 }
                 else
                 {
                   v58 = *(uint32_t *)&v69[4 * v48];
-                  v59 = (int *)(&dword_20B9FF4[-1068211]);
+                  v59 = (int *)dword_1CA6D28;
                   v60 = *(uint32_t *)&v68[4 * v48];
                 }
                 v50 = false;

@@ -9527,7 +9527,7 @@ int sub_86B640(int a1, uint8_t a2)
     for ( i = 0; i != v14; ++i )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), *(char **)(a1 + 736), (int)(uintptr_t)(&v15) + 1);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B114)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D5110 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5110) != 0 )
       {
         sub_8F71A0(&unk_20D5118);
@@ -9535,13 +9535,13 @@ int sub_86B640(int a1, uint8_t a2)
         __cxa_atexit((void (*)(void *))sub_8E88B0, &unk_20D5118, &unk_20D1280);
       }
       v6 = nullptr;
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B124)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D511C == 0 )
         v6 = &unk_20D5118;
       v7 = (int)(uintptr_t)(sub_8F7270(v6, &v17));
       v19 = *(uint32_t *)(v7 + 4);
       g4_std::string::construct_copy(v20, v7 + 8);
       g4_std::string::Destroy(&v17);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D4A50 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
         sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
@@ -9549,7 +9549,7 @@ int sub_86B640(int a1, uint8_t a2)
         __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
       }
       v8 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D4A64 == 0 )
         v8 = (int *)(&dword_20D4A60);
       v9 = sub_5C8C20((int)(uintptr_t)(v8), (int)(uintptr_t)(v18), a2);
       v10 = v9;
@@ -9674,7 +9674,7 @@ uint32_t * sub_86BA40(char **a1)
     while ( 1 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), a1[184], (int)(uintptr_t)(&v15) + 1);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B114)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D5110 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5110) != 0 )
       {
         sub_8F71A0(&unk_20D5118);
@@ -9682,13 +9682,13 @@ uint32_t * sub_86BA40(char **a1)
         __cxa_atexit((void (*)(void *))sub_8E88B0, &unk_20D5118, &unk_20D1280);
       }
       v4 = nullptr;
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B124)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D511C == 0 )
         v4 = &unk_20D5118;
       v5 = (int)(uintptr_t)(sub_8F7270(v4, &v17));
       v19 = *(uint32_t *)(v5 + 4);
       g4_std::string::construct_copy(v20, v5 + 8);
       g4_std::string::Destroy(&v17);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D4A50 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
         sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
@@ -9696,7 +9696,7 @@ uint32_t * sub_86BA40(char **a1)
         __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
       }
       v6 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D4A64 == 0 )
         v6 = (int *)(&dword_20D4A60);
       v7 = sub_5C8C20((int)(uintptr_t)(v6), (int)(uintptr_t)(v18), (uint8_t)(uintptr_t)(&dword_0) + 1);
       v8 = v7;
@@ -10398,7 +10398,7 @@ uint32_t * sub_86CAA0(int a1, int a2)
   v35 = &a1;
   v2 = a1;
   v28 = a2;
-  sub_862670(COERCE_FLOAT(&dword_20B9FF4), a1, a2);
+  sub_862670(0.0f, a1, a2);
   result = *(uint32_t **)(v2 + 1096);
   if ( (int)(uintptr_t)(result) <= 0 )
     return result;
@@ -16135,11 +16135,11 @@ unsigned int sub_876570(int *a1, char *src)
       v10 = 4 * i;
       if ( g4_std_compat::string_find((char *)v28 + 4 * i, v2, 0, v9) != -1 )
       {
-        v11 = (int *)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C894)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + v10);
+        v11 = (int *)(dword_20D6890 + v10);
         v12 = *v11;
         if ( *(int *)(*v11 - 4) >= 0 )
         {
-          v29 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C894)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + v10);
+          v29 = (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(dword_20D6890 + v10);
           sub_19397C0(v29);
           v12 = *(uint32_t *)v29;
         }
@@ -16168,7 +16168,7 @@ unsigned int sub_876570(int *a1, char *src)
           sub_875E40((int)(uintptr_t)(&s2), v2);
           sub_875E40(
             (int)(uintptr_t)(&v49),
-            *(char **)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C894)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 4 * i));
+            *(char **)(dword_20D6890 + 4 * i));
           n = *(v49 - 3);
           if ( n != *((uint32_t *)s2 - 3) || memcmp(v49, s2, n) != 0 )
           {
@@ -16187,7 +16187,7 @@ unsigned int sub_876570(int *a1, char *src)
         }
         g4_std::string::construct_from_cstr(
           (int)(uintptr_t)(&v55),
-          *(char **)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C894)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 4 * i),
+          *(char **)(dword_20D6890 + 4 * i),
           (int)(uintptr_t)(&v48) + 2);
         v6 = v39 == 47;
         v56 = v39 == 47;
@@ -16310,7 +16310,7 @@ unsigned int sub_876570(int *a1, char *src)
         g4_std::string::Destroy(&v55);
       }
 LABEL_13:
-      v3 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C894)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v3 = dword_20D6890;
       result = (dword_20D6894 - v3) >> 2;
     }
   }
@@ -49793,7 +49793,7 @@ char * sub_8C6BC0(uint32_t *a1)
         {
           byte_20D6CFC = 1;
           glf::SpinLock::Construct((glf::SpinLock::Self *)&unk_20D6D00);
-          *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_info)) = 0;
+          *(int *)(&dword_20D6D04) = 0;
           dword_20D6D08 = 0;
           dword_20D6D0C = 0;
           dword_20D6D10 = 16;
@@ -49802,9 +49802,9 @@ char * sub_8C6BC0(uint32_t *a1)
           dword_20D6D1C = 0;
         }
         glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
-        v10 = *(int **)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_info));
+        v10 = *(int * *)(&dword_20D6D04);
         if ( v10 != nullptr )
-          *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_info)) = *v10;
+          *(int *)(&dword_20D6D04) = *v10;
         else
           v10 = (int *)(sub_85DD00(&dword_20D6D04));
         v45 = v10;
@@ -49827,7 +49827,7 @@ LABEL_85:
             {
               byte_20D6CFC = 1;
               glf::SpinLock::Construct((glf::SpinLock::Self *)&unk_20D6D00);
-              *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_info)) = 0;
+              *(int *)(&dword_20D6D04) = 0;
               dword_20D6D08 = 0;
               dword_20D6D0C = 0;
               dword_20D6D10 = 16;
@@ -49836,10 +49836,10 @@ LABEL_85:
               dword_20D6D1C = 0;
             }
             glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
-            v13 = *(int **)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_info));
+            v13 = *(int * *)(&dword_20D6D04);
             v54 = v13;
             if ( v13 != nullptr )
-              *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_info)) = *v13;
+              *(int *)(&dword_20D6D04) = *v13;
             else
               v54 = (int *)(sub_85DD00(&dword_20D6D04));
             glf::SpinLock::Unlock((glf::SpinLock::Self *)&unk_20D6D00);
@@ -49880,7 +49880,7 @@ LABEL_85:
               {
                 byte_20D6CFC = 1;
                 glf::SpinLock::Construct((glf::SpinLock::Self *)&unk_20D6D00);
-                *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v15)) = 0;
+                *(int *)(&dword_20D6D04) = 0;
                 dword_20D6D08 = 0;
                 dword_20D6D0C = 0;
                 dword_20D6D10 = 16;
@@ -49889,8 +49889,8 @@ LABEL_85:
                 dword_20D6D1C = 0;
               }
               glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
-              *v16 = *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v15));
-              *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v15)) = (int)(uintptr_t)(v16);
+              *v16 = *(int *)(&dword_20D6D04);
+              *(int *)(&dword_20D6D04) = (int)(uintptr_t)(v16);
               glf::SpinLock::Unlock((glf::SpinLock::Self *)&unk_20D6D00);
               if ( v51 )
                 break;
@@ -49936,7 +49936,7 @@ LABEL_85:
             {
               byte_20D6CFC = 1;
               glf::SpinLock::Construct((glf::SpinLock::Self *)&unk_20D6D00);
-              *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v27)) = 0;
+              *(int *)(&dword_20D6D04) = 0;
               dword_20D6D08 = 0;
               dword_20D6D0C = 0;
               dword_20D6D10 = 16;
@@ -49945,8 +49945,8 @@ LABEL_85:
               dword_20D6D1C = 0;
             }
             glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
-            *i = *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v27));
-            *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v27)) = (int)(uintptr_t)(i);
+            *i = *(int *)(&dword_20D6D04);
+            *(int *)(&dword_20D6D04) = (int)(uintptr_t)(i);
             glf::SpinLock::Unlock((glf::SpinLock::Self *)&unk_20D6D00);
             if ( v55 )
               break;

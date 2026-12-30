@@ -11526,7 +11526,7 @@ LABEL_13:
     }
     else if ( v5 != nullptr && v4 != nullptr && v5 != v4 )
     {
-      std::memcpy(v4, v5, *(&reinterpret_cast<G4Elf32Sym *>(stru_86304)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4) + i));
+      std::memcpy(v4, v5, (&byte_2140304)[i]);
     }
   }
   if ( (*(uint8_t *)(a1 + 99) & 0x40) != 0 && *(uint8_t *)(a1 + 112) != 0 )

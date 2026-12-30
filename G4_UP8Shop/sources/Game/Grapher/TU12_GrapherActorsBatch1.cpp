@@ -5120,7 +5120,7 @@ int sub_829DB0(int *a1, int a2)
           v29 = 0.0;
           v30 = 0.0;
           v31 = 0;
-          if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_19C34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+          if ( byte_20D3C30 == 0
             && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
           {
             sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -5128,7 +5128,7 @@ int sub_829DB0(int *a1, int a2)
             __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
           }
           v7 = nullptr;
-          if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_19C44)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+          if ( byte_20D3C44 == 0 )
             v7 = (int *)(&dword_20D3C40);
           lpdso_handle = v6++;
           sub_66C590(v27, v7[14], (int)(uintptr_t)(lpdso_handle));

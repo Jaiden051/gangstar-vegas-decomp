@@ -7782,7 +7782,6 @@ extern const uint8_t xmmword_1D12FD0[];
 #define G4D_20b12c8 (*(__typeof__(int32_t (*)(int32_t *, int32_t, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t, int32_t, int32_t *)) *)g4r_data(0x20b12c8u))
 #define G4D_20b1ca8 (*(__typeof__(int32_t (*)(int32_t *, int32_t, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t, int32_t, int32_t *)) *)g4r_data(0x20b1ca8u))
 #define G4D_20b2548 ((__typeof__(int32_t (*)(int32_t *, int32_t, int32_t, int32_t, int16_t, int32_t, int32_t *, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t, int16_t, int32_t, int32_t, int32_t, int32_t, int32_t *)) *)g4r_data(0x20b2548u))
-#define G4D_20b9ff4 (*(int32_t *)g4r_data(0x20b9ff4u))
 #define G4D_20babfc (*(uint32_t (*)[5])g4r_data(0x20babfcu))
 #define G4D_20bad3f (*(char *)g4r_data(0x20bad3fu))
 #define G4D_20bad40 (*(char *)g4r_data(0x20bad40u))

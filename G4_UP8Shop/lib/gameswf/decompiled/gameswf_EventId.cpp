@@ -45,11 +45,11 @@ char * gameswf::EventId::get_function_name(gameswf::EventId::Self *self)
     while ( 1 )
     {
       v10 = v4 + 1;
-      v12 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_28D74)->st_name + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v12 = dword_20E2D68;
       if ( v4 + 1 > v12 && dword_20E2D6C == 0 )
       {
         v11 = v10 + (v10 >> 1);
-        *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_28D74)->st_name + (uint32_t)(uintptr_t)(dword_20B9FF4)) = v11;
+        dword_20E2D68 = v11;
         if ( v11 != 0 )
         {
           if ( v1 != nullptr )
@@ -57,14 +57,14 @@ char * gameswf::EventId::get_function_name(gameswf::EventId::Self *self)
           else
             v1 = (gameswf::Self *)gameswf::malloc_internal(20 * v11);
           dword_20E2D60 = (int)(uintptr_t)(v1);
-          v4 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_28D64)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+          v4 = dword_20E2D64;
         }
         else
         {
           if ( v1 != nullptr )
           {
             gameswf::free_internal(v1);
-            v4 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_28D64)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
+            v4 = dword_20E2D64;
           }
           dword_20E2D60 = 0;
           v1 = nullptr;
@@ -93,7 +93,7 @@ char * gameswf::EventId::get_function_name(gameswf::EventId::Self *self)
         v1 = (gameswf::Self *)dword_20E2D60;
       }
       ++v5;
-      *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_28D64)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4)) = v10;
+      dword_20E2D64 = v10;
       if ( v5 == (char **)algn_2033ECC )
         break;
       v4 = v10;

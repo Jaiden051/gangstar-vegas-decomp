@@ -679,8 +679,8 @@ LABEL_5:
       }
       *(uint32_t *)(v40 + 12) = v42;
       *v41 = 48;
-      v45 = (char *)&dword_20B9FF4 - 5567821;
-      v91 = *((uint8_t *)&dword_20B9FF4 + ((char)*a2 >> 4) - 5567821);
+      v45 = (char *)a0123456789abcd;
+      v91 = *((const uint8_t *)a0123456789abcd + ((char)*a2 >> 4));
       v46 = *a1;
       v47 = *(uint8_t **)(*a1 + 12);
       v48 = (int)(v47 + 1);
@@ -696,7 +696,7 @@ LABEL_5:
         *(uint32_t *)(v46 + 20) = v87;
         v47 = &v67[(uint32_t)v50];
         *(uint32_t *)(v46 + 16) = (char *)v50 + v87;
-        v45 = (char *)&dword_20B9FF4 - 5567821;
+        v45 = (char *)a0123456789abcd;
         v48 = (int)&v67[(uint32_t)v50 + 1];
       }
       *(uint32_t *)(v46 + 12) = v48;

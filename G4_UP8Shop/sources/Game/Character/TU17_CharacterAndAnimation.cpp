@@ -6839,14 +6839,14 @@ void sub_96EEC0(int a1, int a2)
 
   do
   {
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D5B50 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
     {
       grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
       __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
     }
-    ++*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1BBD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    ++dword_20D5BCC;
     v3 = *(int **)(a1 + 16);
     if ( v3 != nullptr )
     {
@@ -6869,14 +6869,14 @@ void sub_96EEC0(int a1, int a2)
         while ( v7 < -1431655765 * ((v8[1] - *v8) >> 2) );
       }
     }
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D5B50 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
     {
       grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
       __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
     }
-    --*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1BBD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    --dword_20D5BCC;
     a1 = *(uint32_t *)(a1 + 8);
   }
   while ( a1 != 0 );
@@ -6897,14 +6897,14 @@ void sub_96F030(int a1, int a2)
 
   do
   {
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D5B50 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
     {
       grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
       __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
     }
-    ++*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1BBD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    ++dword_20D5BCC;
     v3 = *(int **)(a1 + 24);
     if ( v3 != nullptr )
     {
@@ -6927,14 +6927,14 @@ void sub_96F030(int a1, int a2)
         while ( v7 < -1431655765 * ((v8[1] - *v8) >> 2) );
       }
     }
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D5B50 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
     {
       grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
       __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
     }
-    --*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1BBD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    --dword_20D5BCC;
     a1 = *(uint32_t *)(a1 + 8);
   }
   while ( a1 != 0 );
@@ -6955,14 +6955,14 @@ void sub_96F1A0(int a1, int a2)
 
   do
   {
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D5B50 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
     {
       grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
       __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
     }
-    ++*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1BBD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    ++dword_20D5BCC;
     v3 = *(int **)(a1 + 20);
     if ( v3 != nullptr )
     {
@@ -6985,14 +6985,14 @@ void sub_96F1A0(int a1, int a2)
         while ( v7 < -1431655765 * ((v8[1] - *v8) >> 2) );
       }
     }
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D5B50 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
     {
       grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
       __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
     }
-    --*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1BBD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    --dword_20D5BCC;
     a1 = *(uint32_t *)(a1 + 8);
   }
   while ( a1 != 0 );
@@ -15133,7 +15133,7 @@ LABEL_8:
         v19 = 0;
         do
         {
-          if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_19C34)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+          if ( byte_20D3C30 == 0
             && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
           {
             sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -15141,7 +15141,7 @@ LABEL_8:
             __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
           }
           v20 = nullptr;
-          if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_19C44)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+          if ( byte_20D3C44 == 0 )
             v20 = (int *)(&dword_20D3C40);
           sub_66C590(v27, v20[14], v19);
           x_4 = v19++;
@@ -24944,12 +24944,12 @@ int sub_997620(uint32_t *a1)
         G4_VCALL<void>(v4[5], 8, v4[4], 0);
       }
       v2 = ++v3;
-      v1 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D674)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-      v7 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1D674)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v1 = dword_20D7670;
+      v7 = dword_20D7674;
       v8 = -1227133513 * ((v7 - v1) >> 2);
     }
     while ( v3 < v8 );
-    v9 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D674)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    v9 = dword_20D7670;
     memset(v38, 0, sizeof(v38));
     v39 = 0;
     if ( v8 != 0 )
@@ -25408,9 +25408,9 @@ glitch::scene::ISceneNode::Self * sub_998DC0(int a1)
         sub_9771E0(a1, *(uint32_t *)v38, v32);
       }
       v3 = ++v39;
-      v2 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D674)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v2 = dword_20D7670;
     }
-    while ( v39 < -1227133513 * ((*(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1D674)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) - v2) >> 2) );
+    while ( v39 < -1227133513 * ((dword_20D7674 - v2) >> 2) );
   }
   result = *(glitch::scene::ISceneNode::Self **)(a1 + 60);
   if ( result != nullptr )
@@ -37467,7 +37467,7 @@ LABEL_34:
           goto LABEL_20;
       }
 LABEL_11:
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) != 0 )
+      if ( byte_20D4A50 != 0 )
         goto LABEL_12;
 LABEL_29:
       if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
@@ -37531,7 +37531,7 @@ LABEL_20:
     if ( v2 != nullptr )
       *(uint32_t *)v2 = v1;
     v2 += 4;
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+    if ( byte_20D4A50 == 0 )
       goto LABEL_29;
 LABEL_12:
     v1 = *(uint32_t *)(v1 + 444);

@@ -506,7 +506,7 @@ LABEL_10:
       if ( v11 >= 0 )
       {
         *((uint32_t *)v13 + 5) |= 1u;
-        glf::PropertyMap::SavePersistant((int)(uintptr_t)(&dword_20B9FF4), v10, v6, v9, a1);
+        glf::PropertyMap::SavePersistant(0, v10, v6, v9, a1);
       }
     }
   }

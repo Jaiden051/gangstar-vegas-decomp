@@ -436,7 +436,7 @@ LABEL_25:
         v10 = v18;
       }
       opDelete(v17);
-      --*(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C7C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      --dword_20D67C4;
       if ( v19 == v10 )
         break;
       v9 = v10;

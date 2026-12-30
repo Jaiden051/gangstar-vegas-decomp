@@ -899,7 +899,7 @@ void gameswf::clearStandardFNames()
       v6 = 20 * dword_20E2D64;
       do
       {
-        v4 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_28D64)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)) + v6;
+        v4 = dword_20E2D60 + v6;
         if ( v4 != 0 )
         {
           v5 = *(uint32_t *)(v4 + 16);
@@ -924,7 +924,7 @@ void gameswf::clearStandardFNames()
     {
       while ( 1 )
       {
-        v3 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_28D64)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)) + v1;
+        v3 = dword_20E2D60 + v1;
         if ( *(uint8_t *)v3 == 0xFF && (*(uint8_t *)(v3 + 19) & 1) != 0 )
           break;
         ++v2;
@@ -1741,7 +1741,7 @@ int gameswf::getAS3FunctionLocation(uint32_t *a1, uint32_t *a2, gameswf::Self **
   v33 = 0;
   while ( 1 )
   {
-    v4 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_2AF04)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+    v4 = dword_20E4F00;
     v36 = (const char *)*(uint8_t *)(*a1 + v33);
     v38 = 0;
     v39 = nullptr;
@@ -2012,7 +2012,7 @@ int gameswf::log_disasm_avm2(uint32_t *a1, uint32_t *a2)
   v2 = a1;
   do
   {
-    v3 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_2AF04)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+    v3 = dword_20E4F00;
     v23 = (const char *)*(uint8_t *)(*v2 + v22);
     v24 = 0;
     v25 = nullptr;
@@ -5975,7 +5975,7 @@ gameswf::Self * gameswf::clearStandardPropertyMap()
       v9 = 20 * dword_20E5354;
       do
       {
-        v7 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_2B354)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)) + v9;
+        v7 = dword_20E5350 + v9;
         if ( v7 != 0 )
         {
           v8 = *(uint32_t *)(v7 + 16);
@@ -6000,7 +6000,7 @@ gameswf::Self * gameswf::clearStandardPropertyMap()
     {
       ++v2;
       v10 = v1;
-      sub_59CE50(v1 + *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_2B354)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)));
+      sub_59CE50(v1 + dword_20E5350);
       v1 = v10 + 20;
     }
     while ( v2 != v0 );

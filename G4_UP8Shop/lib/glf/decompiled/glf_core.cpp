@@ -4590,7 +4590,7 @@ int glf::releaseEphemeralFreeMemory()
   int32_t v10;
 
 LABEL_1:
-  result = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_25694)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+  result = dword_20DF694;
   _mm_mfence();
   if ( result != 0 )
   {
@@ -4598,7 +4598,7 @@ LABEL_1:
     {
       while ( 1 )
       {
-        v1 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_25694)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        v1 = dword_20DF694;
         _mm_mfence();
         if ( v1 != 0 )
           break;
@@ -4702,12 +4702,12 @@ void glf::reserveEphemeralFreeMemory(glf::Self *self)
         *(uint32_t *)(v4 + 4) = 0;
         *(uint32_t *)(v4 + 8) = v9 - 12;
       }
-      v10 = *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_size))
+      v10 = *(int *)(&dword_20DF6A0)
           + 12
           * (__sync_add_and_fetch(&dword_20DF69C, 1)
            % (unsigned int)(-1431655765
-                          * ((*(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_256A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4))
-                            - *(int *)((char *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(p_st_size))) >> 2)));
+                          * ((dword_20DF6A4
+                            - *(int *)(&dword_20DF6A0)) >> 2)));
       v11 = v1;
       v12 = p_st_size;
       v5 = __sync_fetch_and_add((volatile int32_t *)v10, 1u);
@@ -4726,7 +4726,7 @@ void glf::reserveEphemeralFreeMemory(glf::Self *self)
       *(uint32_t *)(v10 + 8) = (uint32_t)(uintptr_t)(v8);
       __sync_add_and_fetch((volatile int32_t *)(v10 + 4), 1u);
       __sync_add_and_fetch(&dword_20DF694, 1u);
-      v2 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_25694)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v2 = dword_20DF690;
       v1 = (glf::Self *)((char *)v11 - v2);
     }
     while ( (int)((int)(uintptr_t)(v11) - v2) > 0 );

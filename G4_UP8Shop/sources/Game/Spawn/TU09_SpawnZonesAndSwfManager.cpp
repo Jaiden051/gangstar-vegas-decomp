@@ -5911,7 +5911,7 @@ int sub_721420(int a1)
     v35 = 0;
     while ( 1 )
     {
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C124)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D6120 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6120) != 0 )
       {
         sub_7BE4E0(&dword_20D6140);
@@ -5919,7 +5919,7 @@ int sub_721420(int a1)
         __cxa_atexit((void (*)(void *))sub_780640, &dword_20D6140, &unk_20D1280);
       }
       v8 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1C144)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D6144 == 0 )
         v8 = (int *)(&dword_20D6140);
       v9 = sub_786100(v8, v35);
       if ( v9 == 0 )
@@ -7262,7 +7262,7 @@ int sub_724200(int a1)
       sub_776540(v5, v12, v10);
       sub_59CE50((int)(uintptr_t)(v12));
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AD04)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D4D00 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
       {
         sub_8155A0(&unk_20D4D20);
@@ -7270,7 +7270,7 @@ int sub_724200(int a1)
         __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
       }
       v3 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AD24)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D4D24 == 0 )
         v3 = &unk_20D4D20;
       v4 = (const char *)sub_8053C0(v3, v2);
       v11[0] = 0;
@@ -7644,7 +7644,7 @@ uint32_t * sub_724C40(int a1)
     v2 = 0;
     do
     {
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BDC4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D5DC0 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DC0) != 0 )
       {
         sub_8078F0(&unk_20D5DC8);
@@ -7652,7 +7652,7 @@ uint32_t * sub_724C40(int a1)
         __cxa_atexit((void (*)(void *))sub_7F62A0, &unk_20D5DC8, &unk_20D1280);
       }
       v3 = nullptr;
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BDD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D5DCC == 0 )
         v3 = &unk_20D5DC8;
       v4 = sub_807D90(v3, 0, v2);
       v5 = sub_4EB830(0x10u);
@@ -28337,7 +28337,7 @@ LABEL_6:
       v30 = (gameswf::RefCounted::Self *)sub_4EBBF0(0x28u, 1);
       gameswf::ASObject::ConstructLegacy(v30, v6);
       g4_std::string::construct_copy(&s, *i + 12);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_173B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D13A8 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
       {
         sub_52A480((int)(uintptr_t)(&unk_20D13C0));
@@ -28345,14 +28345,14 @@ LABEL_6:
         __cxa_atexit((void (*)(void *))sub_529EE0, &unk_20D13C0, &unk_20D1280);
       }
       v7 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_173C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D13C4 == 0 )
         v7 = &unk_20D13C0;
       v8 = sub_4FAF90((int)(uintptr_t)(v7));
       v9 = 0;
       if ( v8 != 0 )
       {
         sub_52D7D0(&v37, (int)(uintptr_t)(&s));
-        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_173B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+        if ( byte_20D13A8 == 0
           && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
         {
           sub_52A480((int)(uintptr_t)(&unk_20D13C0));
@@ -28360,7 +28360,7 @@ LABEL_6:
           __cxa_atexit((void (*)(void *))sub_529EE0, &unk_20D13C0, &unk_20D1280);
         }
         v23 = nullptr;
-        if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_173C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+        if ( byte_20D13C4 == 0 )
           v23 = &unk_20D13C0;
         v25 = sub_4FC330((int)(uintptr_t)(v23), &v37);
         g4_std::string::Destroy(v38);
@@ -28442,7 +28442,7 @@ LABEL_21:
       sub_776540(v30, v55, v48);
       sub_59CE50((int)(uintptr_t)(v55));
       gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v48);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_173B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D13A8 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
       {
         sub_52A480((int)(uintptr_t)(&unk_20D13C0));
@@ -28450,7 +28450,7 @@ LABEL_21:
         __cxa_atexit((void (*)(void *))sub_529EE0, &unk_20D13C0, &unk_20D1280);
       }
       v21 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_173C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D13C4 == 0 )
         v21 = &unk_20D13C0;
       v49[4] = sub_4FC740((int)(uintptr_t)(v21), (int)(uintptr_t)(&s)) != 0;
       v49[0] = 1;
@@ -37239,7 +37239,7 @@ LABEL_33:
         if ( *((uint32_t *)v38 - 3) == 0 )
           v38 = nullptr;
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v62), v38, (int)(uintptr_t)(&v61));
-        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B114)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+        if ( byte_20D5110 == 0
           && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5110) != 0 )
         {
           sub_8F71A0(&unk_20D5118);
@@ -37247,7 +37247,7 @@ LABEL_33:
           __cxa_atexit((void (*)(void *))sub_8E88B0, &unk_20D5118, &unk_20D1280);
         }
         v26 = nullptr;
-        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B124)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+        if ( byte_20D511C == 0 )
           v26 = &unk_20D5118;
         v27 = (int)(uintptr_t)(sub_8F7270(v26, &v62));
         *(uint32_t *)(v1 + 60) = *(uint32_t *)(v27 + 4);

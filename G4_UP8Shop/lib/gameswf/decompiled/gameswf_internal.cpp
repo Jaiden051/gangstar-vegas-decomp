@@ -8084,13 +8084,13 @@ int sub_10F1A40(int a1, gameswf::MeshSet::Self *a2, uint32_t *a3)
           while ( 1 )
           {
             v23 = (float *)(*(uint32_t *)(v51 + 4) + 8 * i);
-            v24 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5B5C4)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+            v24 = dword_21155C0;
             v25 = *v23;
             v26 = (double *)((char *)&unk_20E55C0 + 24 * v24);
             v26[1] = v23[1];
             *((uint32_t *)v26 + 4) = 0;
             *((uint32_t *)v26 + 5) = 0;
-            *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5B5C4)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)) = v24 + 1;
+            dword_21155C0 = v24 + 1;
             *v26 = v25;
             if ( *((uint8_t *)v3 + 52) != 0 )
               break;

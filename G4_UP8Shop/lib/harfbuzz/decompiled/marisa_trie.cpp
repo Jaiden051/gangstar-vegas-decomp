@@ -1158,7 +1158,7 @@ char marisa::grimoire::io::Reader::read_data(marisa::grimoire::io::Reader::Self 
     {
       while ( 1 )
       {
-        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_5CAA4)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)) == 0 && _cxa_guard_acquire(((g4_cxa_guard_t *)(&dword_2116AA0))) != 0 )
+        if ( *(uint8_t *)(&dword_2116AA0) == 0 && _cxa_guard_acquire(((g4_cxa_guard_t *)(&dword_2116AA0))) != 0 )
         {
           dword_2116AA8 = 0x7FFFFFFF;
           _cxa_guard_release(((g4_cxa_guard_t *)(&dword_2116AA0)));
@@ -1436,7 +1436,7 @@ char marisa::grimoire::io::Writer::write_data(marisa::grimoire::io::Writer::Self
     {
       while ( 1 )
       {
-        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_5CAB4)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4)) == 0 && _cxa_guard_acquire(((g4_cxa_guard_t *)(&dword_2116AB0))) != 0 )
+        if ( *(uint8_t *)(&dword_2116AB0) == 0 && _cxa_guard_acquire(((g4_cxa_guard_t *)(&dword_2116AB0))) != 0 )
         {
           dword_2116AB8 = 0x7FFFFFFF;
           _cxa_guard_release(((g4_cxa_guard_t *)(&dword_2116AB0)));

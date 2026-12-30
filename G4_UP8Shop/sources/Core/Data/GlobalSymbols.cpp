@@ -21829,7 +21829,6 @@ __asm__(
   ".globl dword_2036D20\n  .set dword_2036D20, g4_rwdata_image + 25920\n"
   ".globl dword_203E644\n  .set dword_203E644, g4_rwdata_image + 56932\n"
   ".globl dword_203FC28\n  .set dword_203FC28, g4_rwdata_image + 62536\n"
-  ".globl dword_20B9FF4\n  .set dword_20B9FF4, g4_rwdata_image + 563220\n"
   ".globl dword_20BAD10\n  .set dword_20BAD10, g4_rwdata_image + 566576\n"
   ".globl dword_20BAD18\n  .set dword_20BAD18, g4_rwdata_image + 566584\n"
   ".globl dword_20BAD1C\n  .set dword_20BAD1C, g4_rwdata_image + 566588\n"

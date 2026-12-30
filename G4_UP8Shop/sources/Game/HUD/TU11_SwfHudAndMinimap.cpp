@@ -5009,7 +5009,7 @@ int sub_7FEFF0(int *a1, int a2)
   v28 = v2;
   do
   {
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C394)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D6390 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6390) != 0 )
     {
       sub_7ADD70((int)(uintptr_t)(&dword_20D63A0));
@@ -5017,7 +5017,7 @@ int sub_7FEFF0(int *a1, int a2)
       __cxa_atexit((void (*)(void *))sub_7ACFB0, &dword_20D63A0, &unk_20D1280);
     }
     v4 = nullptr;
-    if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1C3A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+    if ( byte_20D63A4 == 0 )
       v4 = (int *)(&dword_20D63A0);
     result = sub_787DC0((int)(uintptr_t)(v4), v27);
     v6 = (g4_cxa_guard_t *)result;
@@ -5042,7 +5042,7 @@ int sub_7FEFF0(int *a1, int a2)
         if ( v8 > 1499 )
         {
           v29[0] = 0xFFFFFFFF;
-          v22 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C394)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0;
+          v22 = byte_20D6390 == 0;
           v28[35] = 0;
           if ( v22 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6390) != 0 )
           {
@@ -5051,7 +5051,7 @@ int sub_7FEFF0(int *a1, int a2)
             __cxa_atexit((void (*)(void *))sub_7ACFB0, &dword_20D63A0, &unk_20D1280);
           }
           v23 = nullptr;
-          if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1C3A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+          if ( byte_20D63A4 == 0 )
             v23 = (int *)(&dword_20D63A0);
           if ( (uint8_t)sub_787B70((int)(uintptr_t)(v23), v27, 1u) != 0 )
             sub_7FED40((int)(uintptr_t)(v28), v27, v29, v33);
@@ -5113,7 +5113,7 @@ LABEL_13:
             *(float *)(v19 + 12) = v32;
           }
           sub_1901920(v19, v30);
-          if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C394)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+          if ( byte_20D6390 == 0
             && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6390) != 0 )
           {
             sub_7ADD70((int)(uintptr_t)(&dword_20D63A0));
@@ -5121,7 +5121,7 @@ LABEL_13:
             __cxa_atexit((void (*)(void *))sub_7ACFB0, &dword_20D63A0, &unk_20D1280);
           }
           v20 = nullptr;
-          if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1C3A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+          if ( byte_20D63A4 == 0 )
             v20 = (int *)(&dword_20D63A0);
           sub_787FC0((int)(uintptr_t)(v20), v27, v30);
           result = v30[0];

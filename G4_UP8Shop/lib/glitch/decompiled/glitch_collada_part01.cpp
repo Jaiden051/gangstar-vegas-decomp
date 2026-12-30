@@ -18303,10 +18303,10 @@ float * glitch::collada::ps::CParticleSystemMotionModel::initPMotion(int a1, flo
         if ( v25 < 0 )
           *((uint32_t *)v18 + 25) = v25 + 0x7FFFFFFF;
         v27 = (double)*((int *)v18 + 25) * 4.656612875245797e-10;
-        v28 = v26 - *(float *)(&reinterpret_cast<G4Elf32Sym *>(stru_25C04)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
-        v29 = v27 - *(float *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_25C04)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+        v28 = v26 - *(float *)(&dword_20DFC04);
+        v29 = v27 - *(float *)(&dword_20DFC00);
         v23 = (double)v21 * 4.656612875245797e-10;
-        v30 = v23 - *(float *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_25C14)->st_name + (uint32_t)(uintptr_t)(dword_20B9FF4));
+        v30 = v23 - *(float *)(&dword_20DFC08);
         v31 = (float)((float)(v28 * v28) + (float)(v29 * v29)) + (float)(v30 * v30);
         if ( v31 != 0.0 )
         {
@@ -18464,9 +18464,9 @@ float * glitch::collada::ps::CParticleSystemMotionModel::initPMotion(int a1, flo
       }
       v53 = *v16;
       v54 = (double)v50 * 4.656612875245797e-10;
-      v55 = v54 - *(float *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_25C04)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
-      v53[41] = v52 - *(float *)(&reinterpret_cast<G4Elf32Sym *>(stru_25C04)->st_info + (uint32_t)(uintptr_t)(dword_20B9FF4));
-      v56 = v51 - *(float *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_25C14)->st_name + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v55 = v54 - *(float *)(&dword_20DFC00);
+      v53[41] = v52 - *(float *)(&dword_20DFC04);
+      v56 = v51 - *(float *)(&dword_20DFC08);
       v53[40] = v55;
       v53[42] = v56;
       v57 = *v16;

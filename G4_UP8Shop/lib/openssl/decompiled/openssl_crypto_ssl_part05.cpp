@@ -6664,9 +6664,9 @@ uint8_t * BN_bn2hex(uint32_t *a1)
           v3 = 0;
           if ( v6 != 0 )
           {
-            *v8 = *((uint8_t *)&dword_20B9FF4[-928260] + ((int)(uint8_t)v5 >> 4));
+            *v8 = *((const uint8_t *)a0123456789abcd_3 + ((int)(uint8_t)v5 >> 4));
             v3 = 1;
-            v8[1] = *((uint8_t *)&dword_20B9FF4[-928260] + (v5 & 0xF));
+            v8[1] = *((const uint8_t *)a0123456789abcd_3 + (v5 & 0xF));
             v8 += 2;
           }
         }

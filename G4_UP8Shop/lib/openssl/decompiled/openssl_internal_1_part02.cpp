@@ -1453,89 +1453,89 @@ int whirlpool_block(int64_t *a1, int a2, int a3)
       v44 = 4 * (uint8_t)v189;
       v45 = dword_1D32440[v44] ^ v42;
       v46 = dword_1D32444[v44] ^ v43;
-      v141 = dword_20B9FF4[4 * (uint8_t)v191 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v194) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v196) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE1(v198) - 925421] + 3)
-           ^ dword_20B9FF4[4 * BYTE4(v199) - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE3(v200) - 925419] - 3)
+      v141 = dword_1D32440[4 * (uint8_t)v191]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v194)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v196)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v198)] + 3)
+           ^ dword_1D32440[4 * BYTE4(v199) + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE3(v200) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v189) + 1] + 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v188) + 1] + 2);
-      v47 = dword_20B9FF4[4 * (uint8_t)v191 - 925420]
-          ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v194) - 925420] + 1)
-          ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v196) - 925420] + 2)
-          ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE1(v198) - 925420] + 3)
-          ^ dword_20B9FF4[4 * BYTE4(v199) - 925419]
-          ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE3(v200) - 925418] - 3)
+      v47 = dword_1D32440[4 * (uint8_t)v191 + 1]
+          ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v194) + 1] + 1)
+          ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v196) + 1] + 2)
+          ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v198) + 1] + 3)
+          ^ dword_1D32440[4 * BYTE4(v199) + 2]
+          ^ *(int *)((char *)&dword_1D32440[4 * BYTE3(v200) + 3] - 3)
           ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v189) + 1] + 3)
-          ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v188) - 925418] - 2);
-      v128 = dword_20B9FF4[4 * (uint8_t)v193 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v196) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v198) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v199) - 925421] + 3)
-           ^ dword_20B9FF4[4 * BYTE4(v200) - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE3(v188) - 925419] - 3)
+          ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v188) + 3] - 2);
+      v128 = dword_1D32440[4 * (uint8_t)v193]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v196)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v198)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v199)] + 3)
+           ^ dword_1D32440[4 * BYTE4(v200) + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE3(v188) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v191) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v189) - 925419] - 2);
-      v143 = dword_20B9FF4[4 * (uint8_t)v193 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v196) - 925420] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v198) - 925420] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v199) - 925420] + 3)
-           ^ dword_20B9FF4[4 * BYTE4(v200) - 925419]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE3(v188) - 925418] - 3)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v189) + 2] - 2);
+      v143 = dword_1D32440[4 * (uint8_t)v193 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v196) + 1] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v198) + 1] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v199) + 1] + 3)
+           ^ dword_1D32440[4 * BYTE4(v200) + 2]
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE3(v188) + 3] - 3)
            ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v191) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v189) - 925418] - 2);
-      v130 = dword_20B9FF4[4 * (uint8_t)v195 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v198) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v199) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v200) - 925421] + 3)
-           ^ dword_20B9FF4[4 * BYTE4(v188) - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v189) - 925419] - 3)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v189) + 3] - 2);
+      v130 = dword_1D32440[4 * (uint8_t)v195]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v198)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v199)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v200)] + 3)
+           ^ dword_1D32440[4 * BYTE4(v188) + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v189) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v193) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v191) - 925419] - 2);
-      v145 = dword_20B9FF4[4 * (uint8_t)v195 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v198) - 925420] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v199) - 925420] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v200) - 925420] + 3)
-           ^ dword_20B9FF4[4 * BYTE4(v188) - 925419]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v189) - 925418] - 3)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v191) + 2] - 2);
+      v145 = dword_1D32440[4 * (uint8_t)v195 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v198) + 1] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v199) + 1] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v200) + 1] + 3)
+           ^ dword_1D32440[4 * BYTE4(v188) + 2]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v189) + 3] - 3)
            ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v193) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v191) - 925418] - 2);
-      v132 = dword_20B9FF4[4 * (uint8_t)v197 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v199) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v200) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v188) - 925421] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v190 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v191) - 925419] - 3)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v191) + 3] - 2);
+      v132 = dword_1D32440[4 * (uint8_t)v197]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v199)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v200)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v188)] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v190 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v191) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v195) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v193) - 925419] - 2);
-      v155 = dword_20B9FF4[4 * (uint8_t)v197 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v199) - 925420] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v200) - 925420] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v188) - 925420] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v190 - 925419]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v191) - 925418] - 3)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v193) + 2] - 2);
+      v155 = dword_1D32440[4 * (uint8_t)v197 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v199) + 1] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v200) + 1] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v188) + 1] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v190 + 2]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v191) + 3] - 3)
            ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v195) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v193) - 925418] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v193) + 3] - 2);
       LODWORD(v156) = *(int *)((char *)&dword_1D32440[4 * BYTE1(v197) + 1] + 3)
-                    ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v195) - 925419] - 2);
+                    ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v195) + 2] - 2);
       HIDWORD(v156) = *(int *)((char *)&dword_1D32444[4 * BYTE1(v197) + 1] + 3)
-                    ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v195) - 925418] - 2);
-      v157 = *(uint64_t *)&dword_20B9FF4[4 * (uint8_t)v199 - 925421]
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * HIBYTE(v200) - 925421] + 1)
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * BYTE6(v188) - 925421] + 2)
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * BYTE1(v190) - 925421] + 3)
-           ^ *(uint64_t *)&dword_20B9FF4[4 * (uint8_t)v192 - 925420]
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * HIBYTE(v193) - 925419] - 3)
+                    ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v195) + 3] - 2);
+      v157 = *(uint64_t *)&dword_1D32440[4 * (uint8_t)v199]
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * HIBYTE(v200)] + 1)
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * BYTE6(v188)] + 2)
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * BYTE1(v190)] + 3)
+           ^ *(uint64_t *)&dword_1D32440[4 * (uint8_t)v192 + 1]
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * HIBYTE(v193) + 2] - 3)
            ^ v156;
       LODWORD(v158) = *(int *)((char *)&dword_1D32440[4 * BYTE1(v199) + 1] + 3)
-                    ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v197) - 925419] - 2);
+                    ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v197) + 2] - 2);
       HIDWORD(v158) = *(int *)((char *)&dword_1D32444[4 * BYTE1(v199) + 1] + 3)
-                    ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v197) - 925418] - 2);
-      v159 = *(uint64_t *)((char *)&dword_20B9FF4[4 * BYTE2(v190) - 925421] + 2)
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * BYTE1(v192) - 925421] + 3)
-           ^ *(uint64_t *)&dword_20B9FF4[4 * (uint8_t)v194 - 925420]
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * HIBYTE(v195) - 925419] - 3)
+                    ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v197) + 3] - 2);
+      v159 = *(uint64_t *)((char *)&dword_1D32440[4 * BYTE2(v190)] + 2)
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * BYTE1(v192)] + 3)
+           ^ *(uint64_t *)&dword_1D32440[4 * (uint8_t)v194 + 1]
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * HIBYTE(v195) + 2] - 3)
            ^ v158;
       LODWORD(v188) = v24;
       v48 = 4 * HIBYTE(v188);
@@ -1551,22 +1551,22 @@ int whirlpool_block(int64_t *a1, int a2, int a3)
       v197 = v132;
       v198 = v155;
       v199 = v157;
-      v200 = *(uint64_t *)&dword_20B9FF4[4 * (uint8_t)v200 - 925421]
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[v48 - 925421] + 1)
+      v200 = *(uint64_t *)&dword_1D32440[4 * (uint8_t)v200]
+           ^ *(uint64_t *)((char *)&dword_1D32440[v48] + 1)
            ^ v159;
       LODWORD(v147) = *(int *)((char *)&dword_1D32440[4 * BYTE1(v187) + 1] + 3)
-                    ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v186) - 925419] - 2);
+                    ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v186) + 2] - 2);
       HIDWORD(v147) = *(int *)((char *)&dword_1D32444[4 * BYTE1(v187) + 1] + 3)
-                    ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v186) - 925418] - 2);
-      v148 = *(uint64_t *)((char *)&dword_20B9FF4[4 * HIBYTE(v177) - 925421] + 1)
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * BYTE2(v179) - 925421] + 2)
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * BYTE1(v181) - 925421] + 3)
-           ^ *(uint64_t *)&dword_20B9FF4[4 * (uint8_t)v183 - 925420]
-           ^ *(uint64_t *)((char *)&dword_20B9FF4[4 * HIBYTE(v184) - 925419] - 3)
+                    ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v186) + 3] - 2);
+      v148 = *(uint64_t *)((char *)&dword_1D32440[4 * HIBYTE(v177)] + 1)
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * BYTE2(v179)] + 2)
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * BYTE1(v181)] + 3)
+           ^ *(uint64_t *)&dword_1D32440[4 * (uint8_t)v183 + 1]
+           ^ *(uint64_t *)((char *)&dword_1D32440[4 * HIBYTE(v184) + 2] - 3)
            ^ v147;
-      LODWORD(v149) = v24 ^ dword_20B9FF4[4 * (uint8_t)v175 - 925421] ^ v148;
+      LODWORD(v149) = v24 ^ dword_1D32440[4 * (uint8_t)v175] ^ v148;
       v49 = 4 * BYTE2(v187);
-      HIDWORD(v149) = v25 ^ dword_20B9FF4[4 * (uint8_t)v175 - 925420] ^ HIDWORD(v148);
+      HIDWORD(v149) = v25 ^ dword_1D32440[4 * (uint8_t)v175 + 1] ^ HIDWORD(v148);
       v50 = 4 * BYTE1(v175);
       v134 = *(int *)((char *)&dword_1D32444[v50] + 3) ^ *(int *)((char *)&dword_1D32444[v49] + 2);
       v51 = *(int *)((char *)&dword_1D32448[v50] + 3);
@@ -1654,63 +1654,63 @@ int whirlpool_block(int64_t *a1, int a2, int a3)
       v122 = *(int *)((char *)&dword_1D32440[v121] + 1) ^ v119;
       v123 = *(int *)((char *)&dword_1D32444[v121] + 1) ^ v120;
       v124 = 4 * (uint8_t)v182;
-      v125 = v130 ^ dword_20B9FF4[v124 - 925421] ^ v122;
-      v126 = v145 ^ dword_20B9FF4[v124 - 925420] ^ v123;
+      v125 = v130 ^ dword_1D32440[v124] ^ v122;
+      v126 = v145 ^ dword_1D32440[v124 + 1] ^ v123;
       v142 = v132
-           ^ dword_20B9FF4[4 * (uint8_t)v184 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v186) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v187) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v175) - 925421] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v177 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v178) - 925419] - 3)
+           ^ dword_1D32440[4 * (uint8_t)v184]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v186)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v187)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v175)] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v177 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v178) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v182) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v180) - 925419] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v180) + 2] - 2);
       v129 = v155
-           ^ dword_20B9FF4[4 * (uint8_t)v184 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v186) - 925420] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v187) - 925420] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE5(v175) - 925420] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v177 - 925419]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v178) - 925418] - 3)
+           ^ dword_1D32440[4 * (uint8_t)v184 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v186) + 1] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v187) + 1] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE5(v175) + 1] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v177 + 2]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v178) + 3] - 3)
            ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v182) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v180) - 925418] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v180) + 3] - 2);
       v144 = v157
-           ^ dword_20B9FF4[4 * (uint8_t)v186 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v187) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v175) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE1(v177) - 925421] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v179 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v180) - 925419] - 3)
+           ^ dword_1D32440[4 * (uint8_t)v186]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v187)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v175)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v177)] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v179 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v180) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v184) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v182) - 925419] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v182) + 2] - 2);
       v131 = HIDWORD(v157)
-           ^ dword_20B9FF4[4 * (uint8_t)v186 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v187) - 925420] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE6(v175) - 925420] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE1(v177) - 925420] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v179 - 925419]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v180) - 925418] - 3)
+           ^ dword_1D32440[4 * (uint8_t)v186 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v187) + 1] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE6(v175) + 1] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v177) + 1] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v179 + 2]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v180) + 3] - 3)
            ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v184) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v182) - 925418] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v182) + 3] - 2);
       v178 = v81;
       v146 = v200
-           ^ dword_20B9FF4[4 * (uint8_t)v187 - 925421]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v175) - 925421] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v177) - 925421] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE1(v179) - 925421] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v181 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v182) - 925419] - 3)
+           ^ dword_1D32440[4 * (uint8_t)v187]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v175)] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v177)] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v179)] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v181 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v182) + 2] - 3)
            ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v186) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v184) - 925419] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v184) + 2] - 2);
       v133 = HIDWORD(v200)
-           ^ dword_20B9FF4[4 * (uint8_t)v187 - 925420]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v175) - 925420] + 1)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v177) - 925420] + 2)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE1(v179) - 925420] + 3)
-           ^ dword_20B9FF4[4 * (uint8_t)v181 - 925419]
-           ^ *(int *)((char *)&dword_20B9FF4[4 * HIBYTE(v182) - 925418] - 3)
+           ^ dword_1D32440[4 * (uint8_t)v187 + 1]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v175) + 1] + 1)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v177) + 1] + 2)
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE1(v179) + 1] + 3)
+           ^ dword_1D32440[4 * (uint8_t)v181 + 2]
+           ^ *(int *)((char *)&dword_1D32440[4 * HIBYTE(v182) + 3] - 3)
            ^ *(int *)((char *)&dword_1D32444[4 * BYTE1(v186) + 1] + 3)
-           ^ *(int *)((char *)&dword_20B9FF4[4 * BYTE2(v184) - 925418] - 2);
+           ^ *(int *)((char *)&dword_1D32440[4 * BYTE2(v184) + 3] - 2);
       v175 = v149;
       v176 = v140;
       v177 = v153;

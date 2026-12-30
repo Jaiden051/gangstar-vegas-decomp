@@ -7869,7 +7869,7 @@ uint8_t * EC_POINT_point2hex(int a1, uint32_t *a2, int a3, int a4)
             v10 = v9;
             v11 = v13-- == 1;
             LOBYTE(v9) = a0123456789abcd /* "0123456789ABCDEF" */[v9 & 0xF];
-            *v8 = *((uint8_t *)&dword_20B9FF4[-1391955] + (v10 >> 4) - 1);
+            *v8 = *((const uint8_t *)a0123456789abcd + (v10 >> 4));
             v8[1] = v9;
             v8 += 2;
           }

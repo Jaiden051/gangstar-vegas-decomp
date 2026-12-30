@@ -356,7 +356,7 @@ int sub_96E100(
         (*(void (**)(int, unsigned int *, int))(*(uint32_t *)v116 + 40))(v116, &a22, 4);
         (*(void (**)(int, size_t *, int))(*(uint32_t *)v116 + 40))(v116, &a23, 4);
         v42 = a22;
-        if ( *((uint8_t *)&stru_1BB54.st_size + (uint32_t)&dword_20B9FF4) == 0
+        if ( byte_20D5B50 == 0
           && _cxa_guard_acquire((__guard *)&byte_20D5B50) != 0 )
         {
           grapher::ActorManager::ActorManager((grapher::ActorManager::Self *)&unk_20D5B60);
@@ -834,7 +834,7 @@ void sub_96F440(int a1, int *a2)
               (*(void (**)(uint32_t *, unsigned int *, int))(v123[0] + 40))(v123, &v114, 4);
               (*(void (**)(uint32_t *, size_t *, int))(v123[0] + 40))(v123, &v115, 4);
               v18 = v114;
-              if ( *((uint8_t *)&stru_1BB54.st_size + (uint32_t)&dword_20B9FF4) == 0
+              if ( byte_20D5B50 == 0
                 && _cxa_guard_acquire((__guard *)&byte_20D5B50) != 0 )
               {
                 grapher::ActorManager::ActorManager((grapher::ActorManager::Self *)&unk_20D5B60);

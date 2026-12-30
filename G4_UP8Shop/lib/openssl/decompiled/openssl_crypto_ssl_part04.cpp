@@ -10389,7 +10389,7 @@ LABEL_7:
       v17 = v33;
       while ( 1 )
       {
-        v19 = dword_20B9FF4[v16 - 930981] ^ v4;
+        v19 = dword_1D2CD60[v16] ^ v4;
         ++v16;
         v20 = dword_1D2C160[BYTE1(v17)]
             & 0xFF0000
@@ -10428,7 +10428,7 @@ LABEL_7:
       v24 = v36;
       for ( j = v7; ; j = v24[3] )
       {
-        v28 = dword_20B9FF4[v8 - 930981] ^ v4;
+        v28 = dword_1D2CD60[v8] ^ v4;
         ++v8;
         v29 = dword_1D2C160[BYTE1(v34)]
             & 0xFF0000

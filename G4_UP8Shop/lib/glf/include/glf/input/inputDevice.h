@@ -482,7 +482,7 @@ LABEL_30:
       goto LABEL_19;
     }
 LABEL_16:
-    if ( *((uint8_t *)&stru_19304.st_name + (uint32_t)&dword_20B9FF4) == 0
+    if ( byte_20D32F8 == 0
       && _cxa_guard_acquire((__guard *)&byte_20D32F8) != 0 )
     {
       sub_A72A90();
@@ -619,7 +619,7 @@ LABEL_123:
       goto LABEL_41;
     }
 LABEL_38:
-    if ( *((uint8_t *)&stru_19304.st_name + (uint32_t)&dword_20B9FF4) == 0 )
+    if ( byte_20D32F8 == 0 )
     {
       v112 = v15;
       v79 = _cxa_guard_acquire((__guard *)&byte_20D32F8);
@@ -763,7 +763,7 @@ LABEL_130:
       goto LABEL_53;
     }
 LABEL_50:
-    if ( *((uint8_t *)&stru_19304.st_name + (uint32_t)&dword_20B9FF4) == 0 )
+    if ( byte_20D32F8 == 0 )
     {
       v113 = v20;
       v80 = _cxa_guard_acquire((__guard *)&byte_20D32F8);
@@ -914,7 +914,7 @@ LABEL_75:
       }
       break;
     }
-    if ( *((uint8_t *)&stru_19304.st_name + (uint32_t)&dword_20B9FF4) == 0 )
+    if ( byte_20D32F8 == 0 )
     {
       v110 = v24;
       v76 = _cxa_guard_acquire((__guard *)&byte_20D32F8);
@@ -997,7 +997,6 @@ LABEL_91:
         {
 LABEL_106:
           v44 = v40;
-          result = (unsigned int)&dword_20B9FF4 + (uint32_t)jpt_A761F6[v40];
           switch ( v44 )
           {
             case 0:
@@ -1082,7 +1081,7 @@ LABEL_106:
       }
       break;
     }
-    if ( *((uint8_t *)&stru_19304.st_name + (uint32_t)&dword_20B9FF4) == 0 )
+    if ( byte_20D32F8 == 0 )
     {
       v111 = v39;
       v78 = _cxa_guard_acquire((__guard *)&byte_20D32F8);

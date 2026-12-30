@@ -530,10 +530,10 @@ int glwebtools::Codec::EncodeBlob(int a1, unsigned int a2, int a3)
     v4 = (int)*(uint8_t *)(a1 + v3) >> 6;
     v12 = byte_1BDC7F8[*(uint8_t *)(a1 + v3) & 0x3F];
     v5 = *(uint8_t *)(a1 + v3 + 1) >> 4;
-    v13 = *((uint8_t *)&dword_20B9FF4[(*(uint8_t *)(a1 + v3 + 1) & 0xF) - 1275391] + v4);
+    v13 = byte_1BDC7F8[4 * (*(uint8_t *)(a1 + v3 + 1) & 0xF) + v4];
     LOBYTE(v4) = *(uint8_t *)(a1 + v3 + 2);
     v3 += 3;
-    v14 = *((uint8_t *)&dword_20B9FF4[4 * (v4 & 3) - 1275391] + v5);
+    v14 = byte_1BDC7F8[16 * (v4 & 3) + v5];
     v15 = byte_1BDC7F8[(uint8_t)v4 >> 2];
     g4_std::string::append(a3, &v12, 4u);
   }

@@ -4655,7 +4655,7 @@ int FT_Stream_ReadFields(int *a1, int a2, int a3)
     switch ( v6 )
     {
       case 4:
-        result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a1), *(uint16_t *)(v5 - 2), n, v26);
+        result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a1), *(uint16_t *)(v5 - 2), n, v26);
         if ( result == 0 )
         {
           src = (uint8_t *)a1[8];
@@ -4782,7 +4782,7 @@ int FT_Stream_ExtractFrame(int a1, unsigned int a2, uint32_t *a3)
   int v4;
   int v5;
 
-  result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), a1, a2, v4, v5);
+  result = FT_Stream_EnterFrame(0, a1, a2, v4, v5);
   if ( result == 0 )
   {
     *a3 = *(uint32_t *)(a1 + 32);

@@ -1118,7 +1118,7 @@ LABEL_1:
       *(uint8_t *)(v3 + 64) = 0;
     }
     sub_1901920(v3, &dword_20D67A0);
-    v4 = *(int **)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C7A4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    v4 = *(int * *)(&dword_20D67A0);
   }
   while ( v4 == (int *)(uintptr_t)(&dword_20D67A0) );
   while ( a2 != v4[2] )
@@ -6890,7 +6890,7 @@ LABEL_25:
         v10 = v18;
       }
       opDelete(v17);
-      --*(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C7C4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      --dword_20D67C4;
       if ( v19 == v10 )
         break;
       v9 = v10;

@@ -858,7 +858,7 @@ LABEL_4:
     v5 = 16 * *(uint32_t *)(v4 + v3 + 8);
     *(uint32_t *)(v21 + v5) = *(uint32_t *)(v4 + v3 + 8);
     v4 = dword_20DA210;
-    v21 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_24714)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    v21 = dword_20DE710;
     v6 = v21 + v5;
     v7 = dword_20DA210 + v3;
     v3 += 24;
@@ -1270,7 +1270,7 @@ LABEL_3:
     v3 = 0;
     for ( j = 571; ; j = *(uint32_t *)(a1 + 72) )
     {
-      v5 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_24704)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v5 = dword_20DE700;
       v47[0] = 0;
       v6 = (uint32_t *)(v5 + v3);
       v41 = (void *)v6[1];
@@ -1302,7 +1302,7 @@ LABEL_3:
       ++v7;
       sub_C02650(
         dword_20DA230 + 2292 * result,
-        *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_24704)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 12 * result);
+        dword_20DE700 + 12 * result);
       result = v7;
     }
     while ( v7 < dword_20DA240 );

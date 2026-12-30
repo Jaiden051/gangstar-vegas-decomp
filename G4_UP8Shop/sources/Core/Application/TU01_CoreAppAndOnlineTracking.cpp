@@ -312,7 +312,7 @@ bool sub_4EE5A0(int a1, int a2, int a3, float *a4, float *a5, float a6, float a7
     do
     {
       v11 = (float *)(*(uint32_t *)(a1 + 72) + 44 * *v9);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_19F14)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( *(uint8_t *)(&dword_20D3F10) == 0 )
       {
         v28 = a5;
         v27 = _cxa_guard_acquire(dword_20D3F10);
@@ -5641,7 +5641,7 @@ char * sub_4F7430()
       ptr = (void *)dword_20D19C0[v0++];
       free(ptr);
     }
-    while ( v0 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_179B4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v0 < dword_20D19AC );
   }
   dword_20D19AC = 0;
   dword_20D19B0 = 0;
@@ -5658,7 +5658,7 @@ char * sub_4F7430()
       v3 = (void *)dword_20D1A60[v2++];
       free(v3);
     }
-    while ( v2 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17A54)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v2 < dword_20D1A4C );
   }
   dword_20D1A4C = 0;
   dword_20D1A50 = 0;
@@ -5675,7 +5675,7 @@ char * sub_4F7430()
       v5 = (void *)dword_20D1B00[v4++];
       free(v5);
     }
-    while ( v4 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17AF4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v4 < dword_20D1AEC );
   }
   dword_20D1AEC = 0;
   dword_20D1AF0 = 0;
@@ -5692,7 +5692,7 @@ char * sub_4F7430()
       v7 = (void *)dword_20D1BA0[v6++];
       free(v7);
     }
-    while ( v6 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17B94)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v6 < dword_20D1B8C );
   }
   dword_20D1B8C = 0;
   dword_20D1B90 = 0;
@@ -5709,7 +5709,7 @@ char * sub_4F7430()
       v9 = (void *)dword_20D1C40[v8++];
       free(v9);
     }
-    while ( v8 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17C34)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v8 < dword_20D1C2C );
   }
   dword_20D1C2C = 0;
   dword_20D1C30 = 0;
@@ -5726,7 +5726,7 @@ char * sub_4F7430()
       v11 = (void *)dword_20D1CE0[v10++];
       free(v11);
     }
-    while ( v10 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17CD4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v10 < dword_20D1CCC );
   }
   dword_20D1CCC = 0;
   dword_20D1CD0 = 0;
@@ -5743,7 +5743,7 @@ char * sub_4F7430()
       v13 = (void *)dword_20D1D80[v12++];
       free(v13);
     }
-    while ( v12 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17D74)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v12 < dword_20D1D6C );
   }
   dword_20D1D6C = 0;
   dword_20D1D70 = 0;
@@ -5760,7 +5760,7 @@ char * sub_4F7430()
       v15 = (void *)dword_20D1E20[v14++];
       free(v15);
     }
-    while ( v14 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17E14)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v14 < dword_20D1E0C );
   }
   dword_20D1E0C = 0;
   dword_20D1E10 = 0;
@@ -5777,7 +5777,7 @@ char * sub_4F7430()
       v17 = (void *)dword_20D1EC0[v16++];
       free(v17);
     }
-    while ( v16 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17EB4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v16 < dword_20D1EAC );
   }
   dword_20D1EAC = 0;
   dword_20D1EB0 = 0;
@@ -5794,7 +5794,7 @@ char * sub_4F7430()
       v19 = (void *)dword_20D1F60[v18++];
       free(v19);
     }
-    while ( v18 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17F54)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v18 < dword_20D1F4C );
   }
   dword_20D1F4C = 0;
   dword_20D1F50 = 0;
@@ -5811,7 +5811,7 @@ char * sub_4F7430()
       v21 = (void *)dword_20D2000[v20++];
       free(v21);
     }
-    while ( v20 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17FF4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v20 < dword_20D1FEC );
   }
   dword_20D1FEC = 0;
   dword_20D1FF0 = 0;
@@ -5828,7 +5828,7 @@ char * sub_4F7430()
       v23 = (void *)dword_20D20A0[v22++];
       free(v23);
     }
-    while ( v22 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_18094)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v22 < dword_20D208C );
   }
   dword_20D208C = 0;
   dword_20D2090 = 0;
@@ -5845,7 +5845,7 @@ char * sub_4F7430()
       v25 = (void *)dword_20D2140[v24++];
       free(v25);
     }
-    while ( v24 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_18134)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v24 < dword_20D212C );
   }
   dword_20D212C = 0;
   dword_20D2130 = 0;
@@ -5862,7 +5862,7 @@ char * sub_4F7430()
       v27 = (void *)dword_20D21E0[v26++];
       free(v27);
     }
-    while ( v26 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_181D4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v26 < dword_20D21CC );
   }
   dword_20D21CC = 0;
   dword_20D21D0 = 0;
@@ -5879,7 +5879,7 @@ char * sub_4F7430()
       v29 = (void *)dword_20D2280[v28++];
       free(v29);
     }
-    while ( v28 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_18274)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v28 < dword_20D226C );
   }
   dword_20D226C = 0;
   dword_20D2270 = 0;
@@ -5896,7 +5896,7 @@ char * sub_4F7430()
       v31 = (void *)dword_20D2320[v30++];
       free(v31);
     }
-    while ( v30 < *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_18314)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) );
+    while ( v30 < dword_20D230C );
   }
   dword_20D230C = 0;
   dword_20D2310 = 0;
@@ -19572,14 +19572,14 @@ unsigned int sub_513F20()
       v10 = v5;
       g4_std::string::construct_copy(v13, v6 + 4);
       sub_4F0430(
-        *(uint32_t *)(*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17884)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + v10),
+        *(uint32_t *)(dword_20D1880 + v10),
         v13,
         v11,
         v12);
       g4_std::string::Destroy(v13);
-      v1 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_17884)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v1 = dword_20D1880;
       v3 = v4;
-      v0 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_17884)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v0 = dword_20D1884;
       result = (v0 - v1) >> 4;
     }
     while ( v4 < result );

@@ -10256,7 +10256,7 @@ int sub_11C0120(uint32_t *a1, int a2, int a3, uint32_t *a4)
       v7 = FT_Stream_Seek(v28, v10[3]);
       if ( v7 == 0 )
       {
-        v7 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v28), v10[2] * *((uint8_t *)v10 + 4), v25, v26);
+        v7 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v28), v10[2] * *((uint8_t *)v10 + 4), v25, v26);
         if ( v7 == 0 )
         {
           v30 = v10[2];
@@ -10982,7 +10982,7 @@ int sub_11C09E0(int *a1, uint32_t *a2, int a3)
   v132 = result;
   if ( result != 0 )
     return result;
-  result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a1), v119, v84, v86);
+  result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a1), v119, v84, v86);
   v132 = result;
   if ( result != 0 )
     return result;
@@ -11104,7 +11104,7 @@ LABEL_44:
   v131[0] = result;
   if ( result != 0 )
     return result;
-  result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a1), v117, v85, v87);
+  result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a1), v117, v85, v87);
   v131[0] = result;
   if ( result != 0 )
     return result;
@@ -28072,7 +28072,7 @@ int sub_11D7030(int a1, int *a2)
         v20[0] = result;
         if ( result == 0 )
         {
-          result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a2), 16 * *(uint16_t *)(a1 + 152), v11, v12);
+          result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a2), 16 * *(uint16_t *)(a1 + 152), v11, v12);
           v20[0] = result;
           if ( result == 0 )
           {
@@ -28139,7 +28139,7 @@ int sub_11D73A0(int a1, int *a2)
   v10[0] = result;
   if ( result == 0 )
   {
-    result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a2), 4u, (int)(uintptr_t)(a2), 0);
+    result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a2), 4u, (int)(uintptr_t)(a2), 0);
     v10[0] = result;
     if ( result == 0 )
     {
@@ -28153,7 +28153,7 @@ int sub_11D73A0(int a1, int *a2)
         result = v10[0];
         if ( v10[0] == 0 )
         {
-          result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a2), 4 * v8, v6, v7);
+          result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a2), 4 * v8, v6, v7);
           v10[0] = result;
           if ( result == 0 )
           {
@@ -28565,7 +28565,7 @@ int sub_11D7DD0(int a1, int *a2, int a3)
   if ( v38[0] != 0 )
     goto LABEL_37;
   v30 = 2 * v27;
-  v38[0] = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v3), 2 * v27, v25, v26);
+  v38[0] = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v3), 2 * v27, v25, v26);
   v33 = nullptr;
   if ( v38[0] != 0 )
     goto LABEL_37;
@@ -29814,7 +29814,7 @@ int sub_11DA1D0(int a1, unsigned int a2, int a3)
           v3 = FT_Stream_Seek(v16, v7 + ((v14 << 8) | v13 | (v15 << 16) | (v12 << 24)));
           if ( v3 == 0 )
           {
-            v3 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v16), 4u, (int)(uintptr_t)(v16), (int)(uintptr_t)(&v18));
+            v3 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v16), 4u, (int)(uintptr_t)(v16), (int)(uintptr_t)(&v18));
             if ( v3 == 0 )
             {
               UShort = FT_Stream_GetUShort((int)(uintptr_t)(v16));
@@ -30090,7 +30090,7 @@ LABEL_21:
         v32[0] = FT_Stream_Seek(v31, *(uint32_t *)(v10 + 12));
         v11 = (int)(uintptr_t)(v21);
         if ( v32[0] != 0
-          || (v32[0] = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v31), *(uint16_t *)(v10 + 8), v18, v19),
+          || (v32[0] = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v31), *(uint16_t *)(v10 + 8), v18, v19),
               v11 = (int)(uintptr_t)(v21),
               v32[0] != 0) )
         {
@@ -31954,7 +31954,7 @@ int sub_11DD350(int a1, int a2, unsigned int a3, int a4, int *a5, int a6, uint16
       v8 = FT_Stream_Seek(a5, v70 + 4 * a3);
       if ( v8 != 0 )
         return v8;
-      v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), 8u, (int)(uintptr_t)(a5), (int)(uintptr_t)(&v78));
+      v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), 8u, (int)(uintptr_t)(a5), (int)(uintptr_t)(&v78));
       if ( v8 != 0 )
         return v8;
       ULong = FT_Stream_GetULong((int)(uintptr_t)(a5));
@@ -31968,7 +31968,7 @@ int sub_11DD350(int a1, int a2, unsigned int a3, int a4, int *a5, int a6, uint16
         v8 = FT_Stream_Seek(a5, v72 + ULong);
         if ( v8 != 0 )
           return v8;
-        v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), v58, v38, v47);
+        v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), v58, v38, v47);
         if ( v8 != 0 )
           return v8;
         FT_Stream_GetUShort((int)(uintptr_t)(a5));
@@ -31993,7 +31993,7 @@ LABEL_31:
           v8 = FT_Stream_Seek(a5, v70 + 4 * UShort);
           if ( v8 != 0 )
             return v8;
-          v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), 8u, v39, v48);
+          v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), 8u, v39, v48);
           if ( v8 != 0 )
             return v8;
           v59 = FT_Stream_GetULong((int)(uintptr_t)(a5));
@@ -32008,7 +32008,7 @@ LABEL_31:
             v8 = FT_Stream_Seek(a5, v25);
             if ( v8 != 0 )
               return v8;
-            v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), v60, v40, v49);
+            v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), v60, v40, v49);
             if ( v8 != 0 )
               return v8;
             FT_Stream_GetUShort((int)(uintptr_t)(a5));
@@ -32027,7 +32027,7 @@ LABEL_31:
               v8 = FT_Stream_Seek(a5, v70 + 4 * v27);
               if ( v8 != 0 )
                 return v8;
-              v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), 8u, v41, v50);
+              v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), 8u, v41, v50);
               if ( v8 != 0 )
                 return v8;
               v61 = FT_Stream_GetULong((int)(uintptr_t)(a5));
@@ -32042,7 +32042,7 @@ LABEL_31:
                 v8 = FT_Stream_Seek(a5, v29);
                 if ( v8 != 0 )
                   return v8;
-                v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), v62, v42, v51);
+                v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), v62, v42, v51);
                 if ( v8 != 0 )
                   return v8;
                 FT_Stream_GetUShort((int)(uintptr_t)(a5));
@@ -32061,7 +32061,7 @@ LABEL_31:
                   v8 = FT_Stream_Seek(a5, v70 + 4 * v31);
                   if ( v8 != 0 )
                     return v8;
-                  v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), 8u, v43, v52);
+                  v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), 8u, v43, v52);
                   if ( v8 != 0 )
                     return v8;
                   v63 = FT_Stream_GetULong((int)(uintptr_t)(a5));
@@ -32076,7 +32076,7 @@ LABEL_31:
                       v8 = FT_Stream_Seek(a5, v33);
                       if ( v8 != 0 )
                         return v8;
-                      v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), v64, v44, v53);
+                      v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), v64, v44, v53);
                       if ( v8 != 0 )
                         return v8;
                       FT_Stream_GetUShort((int)(uintptr_t)(a5));
@@ -32099,7 +32099,7 @@ LABEL_31:
                         v8 = FT_Stream_Seek(a5, v70 + 4 * v65);
                         if ( v8 != 0 )
                           return v8;
-                        v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), 8u, v45, v54);
+                        v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), 8u, v45, v54);
                         if ( v8 != 0 )
                           return v8;
                         v66 = FT_Stream_GetULong((int)(uintptr_t)(a5));
@@ -32120,7 +32120,7 @@ LABEL_31:
                         v8 = FT_Stream_Seek(a5, v72 + v36);
                         if ( v8 != 0 )
                           return v8;
-                        v8 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(a5), v67, v46, v55);
+                        v8 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(a5), v67, v46, v55);
                         if ( v8 != 0 )
                           return v8;
                         FT_Stream_GetUShort((int)(uintptr_t)(a5));
@@ -34772,7 +34772,7 @@ int sub_11E3F10(uint32_t *a1, int a2, unsigned int a3, unsigned int a4)
   result = FT_Stream_Seek(v4, a3);
   if ( result == 0 )
   {
-    result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v4), a4, v6, v7);
+    result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v4), a4, v6, v7);
     if ( result == 0 )
     {
       a1[50] = v4[8];
@@ -36623,7 +36623,7 @@ int sub_11E71A0(int a1, int a2, uint32_t *src)
     v19 = *(uint32_t *)(v4 + 32);
     if ( (v57[3] & 0x10000) != 0 )
     {
-      result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v51), 4 * v19 + 4, v35, v38);
+      result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v51), 4 * v19 + 4, v35, v38);
       v55[0] = result;
       if ( result != 0 )
         return result;
@@ -36647,7 +36647,7 @@ int sub_11E71A0(int a1, int a2, uint32_t *src)
     }
     else
     {
-      result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v51), 2 * v19 + 2, v35, v38);
+      result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v51), 2 * v19 + 2, v35, v38);
       v55[0] = result;
       if ( result != 0 )
         return result;
@@ -36677,7 +36677,7 @@ int sub_11E71A0(int a1, int a2, uint32_t *src)
       v55[0] = result;
       if ( result != 0 )
         return result;
-      result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v51), LOWORD(v57[1]) * 2 * *(uint32_t *)(v4 + 24), v36, v39);
+      result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v51), LOWORD(v57[1]) * 2 * *(uint32_t *)(v4 + 24), v36, v39);
       v55[0] = result;
       if ( result != 0 )
         return result;
@@ -36765,7 +36765,7 @@ LABEL_17:
         *(uint32_t *)(a1 + 648) = (uint32_t)(uintptr_t)(v14);
         if ( v15 )
         {
-          v55[0] = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v11), 2 * *(uint32_t *)(a1 + 644), v34, v37);
+          v55[0] = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v11), 2 * *(uint32_t *)(a1 + 644), v34, v37);
           if ( v55[0] == 0 )
           {
             v16 = *(uint16_t **)(a1 + 648);
@@ -37135,7 +37135,7 @@ int sub_11E8E40(uint32_t *a1, int a2, int a3, int a4, int a5)
                     if ( v17 != 0
                       || (v98 = *(uint32_t *)(*(uint32_t *)(v79 + 156) + v119 + 12),
                           v109 = *(int **)(v79 + 104),
-                          v19 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v109), v98, v76, 0),
+                          v19 = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v109), v98, v76, 0),
                           v10 = v79,
                           v19 != 0) )
                     {
@@ -37389,7 +37389,7 @@ LABEL_45:
                   *(uint32_t *)(a2 + 648) = (uint32_t)(uintptr_t)(v51);
                   if ( !v52
                     || (v125[0] = FT_Stream_EnterFrame(
-                                    (int)(uintptr_t)(dword_20B9FF4),
+                                    0,
                                     (int)(uintptr_t)(v102),
                                     2 * *(uint32_t *)(a2 + 644),
                                     v77,
@@ -41280,7 +41280,7 @@ LABEL_9:
     v52[0] = result;
     if ( result == 0 )
     {
-      result = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v45), 2 * v19, v35, v36);
+      result = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v45), 2 * v19, v35, v36);
       v52[0] = result;
       if ( result == 0 )
       {
@@ -42318,7 +42318,7 @@ int sub_11FDCA0(int a1, int a2, int a3, int a4, int a5)
     v68 = v10;
     if ( v10 == 0 )
     {
-      v10 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), v8, 0x11u, 0, v6);
+      v10 = FT_Stream_EnterFrame(0, v8, 0x11u, 0, v6);
       v68 = v10;
       if ( v10 == 0 )
       {
@@ -43896,7 +43896,7 @@ LABEL_85:
   v73[0] = Fields;
   if ( Fields != 0 )
     goto LABEL_61;
-  Fields = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v5), v75[2] - v75[1], v47, v49);
+  Fields = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v5), v75[2] - v75[1], v47, v49);
   v73[0] = Fields;
   if ( Fields != 0 )
     goto LABEL_61;
@@ -43934,7 +43934,7 @@ LABEL_85:
       v73[0] = Fields;
       if ( Fields != 0 )
         goto LABEL_52;
-      Fields = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v5), 0xCu, v48, v50);
+      Fields = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v5), 0xCu, v48, v50);
       v73[0] = Fields;
       if ( Fields != 0 )
         goto LABEL_52;

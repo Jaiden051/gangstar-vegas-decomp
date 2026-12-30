@@ -12262,7 +12262,7 @@ int sub_122191B(int a1, char **a2, uint32_t *a3)
     if ( !v9
       || (v47[0] = FT_Stream_Seek(v5, *(uint32_t *)(a1 + 4) + 3), v7 = v29, v47[0] != 0)
       || (v31 = v41 * v36,
-          v47[0] = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), (int)(uintptr_t)(v5), v31, v27, v28),
+          v47[0] = FT_Stream_EnterFrame(0, (int)(uintptr_t)(v5), v31, v27, v28),
           v7 = v29,
           v47[0] != 0) )
     {
@@ -12693,7 +12693,7 @@ int sub_1221F13(int a1, int a2, unsigned int a3, int a4, int a5, int a6)
       v15 = FT_Stream_Seek((uint32_t *)a4, v14);
       if ( v15 != 0 )
         return v15;
-      v15 = FT_Stream_EnterFrame((int)(uintptr_t)(dword_20B9FF4), a4, *(uint32_t *)(a1 + 120), v19, v20);
+      v15 = FT_Stream_EnterFrame(0, a4, *(uint32_t *)(a1 + 120), v19, v20);
       if ( v15 != 0 )
         return v15;
       v16 = sub_1221CD2(v24, *(uint8_t **)(a4 + 32), *(uint32_t *)(a4 + 36));
@@ -19560,8 +19560,8 @@ LABEL_5:
       }
       *(uint32_t *)(v40 + 12) = v42;
       *v41 = 48;
-      v45 = (char *)&dword_20B9FF4 - 5567821;
-      v91 = *((uint8_t *)&dword_20B9FF4 + ((char)*a2 >> 4) - 5567821);
+      v45 = (char *)a0123456789abcd;
+      v91 = *((const uint8_t *)a0123456789abcd + ((char)*a2 >> 4));
       v46 = *a1;
       v47 = *(uint8_t **)(*a1 + 12);
       v48 = (int)(uintptr_t)(v47 + 1);
@@ -19577,7 +19577,7 @@ LABEL_5:
         *(uint32_t *)(v46 + 20) = v87;
         v47 = &v67[(uint32_t)(uintptr_t)(v50)];
         *(uint32_t *)(v46 + 16) = (uint32_t)(uintptr_t)((char *)v50 + v87);
-        v45 = (char *)&dword_20B9FF4 - 5567821;
+        v45 = (char *)a0123456789abcd;
         v48 = (int)(uintptr_t)(&v67[(uint32_t)(uintptr_t)(v50) + 1]);
       }
       *(uint32_t *)(v46 + 12) = v48;
@@ -29748,8 +29748,8 @@ LABEL_5:
       }
       *(uint32_t *)(v40 + 12) = v42;
       *v41 = 48;
-      v45 = (char *)&dword_20B9FF4[-1391956] + 3;
-      v91 = *((uint8_t *)&dword_20B9FF4[-1391956] + ((char)*a2 >> 4) + 3);
+      v45 = (char *)a0123456789abcd;
+      v91 = *((const uint8_t *)a0123456789abcd + ((char)*a2 >> 4));
       v46 = *a1;
       v47 = *(uint8_t **)(*a1 + 12);
       v48 = (int)(uintptr_t)(v47 + 1);
@@ -29765,7 +29765,7 @@ LABEL_5:
         *(uint32_t *)(v46 + 20) = v87;
         v47 = &v67[(uint32_t)(uintptr_t)(v50)];
         *(uint32_t *)(v46 + 16) = (uint32_t)(uintptr_t)((char *)v50 + v87);
-        v45 = (char *)&dword_20B9FF4[-1391956] + 3;
+        v45 = (char *)a0123456789abcd;
         v48 = (int)(uintptr_t)(&v67[(uint32_t)(uintptr_t)(v50) + 1]);
       }
       *(uint32_t *)(v46 + 12) = v48;

@@ -9431,7 +9431,7 @@ int glitch::collada::CModularSkinnedMesh::onPrepareBufferForRendering(
   v6 = *((uint32_t *)a3 + 10);
   if ( (v6 & 0x8000) != 0 )
   {
-    glitch::collada::CModularSkinnedMesh::updateBuffers((int)(uintptr_t)(dword_20B9FF4), a6, a1, (int)(uintptr_t)(a3), a2, a3, (v6 & 0x200) != 0);
+    glitch::collada::CModularSkinnedMesh::updateBuffers(0, a6, a1, (int)(uintptr_t)(a3), a2, a3, (v6 & 0x200) != 0);
     v6 = *((uint32_t *)a3 + 10);
   }
   result = 16;
@@ -9520,7 +9520,7 @@ int glitch::collada::CModularSkinnedMesh::updateMeshBuffersInternal(
       : 0);
   *((uint32_t *)self + 10) = v4;
   return glitch::collada::CModularSkinnedMesh::updateBuffers(
-           (int)(uintptr_t)(dword_20B9FF4),
+           0,
            a1,
            a2,
            (int)(uintptr_t)(self),
@@ -10657,7 +10657,7 @@ int glitch::collada::CModularSkinnedMesh::init(
   v8 = *((uint32_t *)a4 + 10);
   BYTE1(v8) &= ~2u;
   *((uint32_t *)a4 + 10) = (a6 != 0 ? 0x200 : 0) | v8 | 0x18000;
-  return glitch::collada::CModularSkinnedMesh::updateBuffers((int)(uintptr_t)(dword_20B9FF4), a1, a2, v7, a3, a4, a6);
+  return glitch::collada::CModularSkinnedMesh::updateBuffers(0, a1, a2, v7, a3, a4, a6);
 }
 
 

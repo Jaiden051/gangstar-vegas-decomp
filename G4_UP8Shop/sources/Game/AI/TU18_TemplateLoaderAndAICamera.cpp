@@ -45698,7 +45698,7 @@ LABEL_18:
     {
       sub_B81290(v28, v4);
       sub_B810E0(&v24);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B0F4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D50F0 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50F0) != 0 )
       {
         dword_20D5100 = 0;
@@ -45706,12 +45706,12 @@ LABEL_18:
         dword_20D5104 = 0;
         dword_20D5108 = 0;
         byte_20D510C = 0;
-        *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B104)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
+        byte_20D50FC = 0;
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D50F0);
         __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_A3A260), &dword_20D50F8, &unk_20D1280);
       }
       v5 = nullptr;
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1B104)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D50FC == 0 )
         v5 = (int *)(&dword_20D50F8);
       if ( (uint8_t)pugi::xml_node::empty(&v24) != 0 )
         goto LABEL_5;
@@ -45780,7 +45780,7 @@ LABEL_13:
           __cxa_atexit((void (*)(void *))sub_ADAF40, &dword_20D5080, &unk_20D1280);
         }
         v9 = nullptr;
-        if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1B084)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+        if ( byte_20D5084 == 0 )
           v9 = (int *)(&dword_20D5080);
         sub_AB7FF0((int)(uintptr_t)(v9), (const char **)&v25, (int)(uintptr_t)(v8));
         g4_std::string::Destroy(&v25);
@@ -49550,7 +49550,7 @@ int sub_A7C590(int a1, int a2)
     if ( (uint8_t)result != 0 )
     {
       strcpy((char *)(uintptr_t)&dword_20DA700, "***************************************\n");
-      G4_VCALL<void>(a2, 20, &dword_20DA700, strlen((const char *)&dword_20DA700) - (uint32_t)(uintptr_t)(&dword_20B9FF4 - 8579069));
+      G4_VCALL<void>(a2, 20, &dword_20DA700, strlen((const char *)&dword_20DA700));
       v9[0] = *(uint32_t *)(a1 + 8);
       if ( byte_20DCB00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DCB00) != 0 )
       {
@@ -49579,7 +49579,7 @@ int sub_A7C590(int a1, int a2)
             (*(void (**)(int *, int, int))(*(uint32_t *)v5 + 8))(&v8, (int)(uintptr_t)((uint32_t *)v5), (int)(uintptr_t)(a1));
             sprintf((char *)&dword_20DA700, "\t%s ==> %s\n", *(uint32_t *)(v6 + 8), v8);
             g4_std::string::Destroy(&v8);
-            G4_VCALL<void>(a2, 20, &dword_20DA700, strlen((const char *)&dword_20DA700) - (uint32_t)(uintptr_t)(&dword_20B9FF4 - 8579069));
+            G4_VCALL<void>(a2, 20, &dword_20DA700, strlen((const char *)&dword_20DA700));
           }
           result = sub_19048E0(v4);
           v4 = result;
@@ -55289,7 +55289,7 @@ LABEL_82:
             }
 LABEL_76:
             sub_985230((int)(uintptr_t)(v42), *(uint8_t *)(a1 + 100));
-            if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+            if ( byte_20D4A50 == 0
               && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
             {
               sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));

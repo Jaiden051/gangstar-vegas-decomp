@@ -17,7 +17,7 @@ glwebtools::Curl::Self * glwebtools::Curl::Construct()
 LABEL_3:
     while ( 1 )
     {
-      result = *(glwebtools::Curl::Self **)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5F804)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      result = *(glwebtools::Curl::Self * *)(&dword_2119800);
       _mm_mfence();
       if ( result != nullptr )
         break;
@@ -27,7 +27,7 @@ LABEL_3:
         if ( dword_2119804 != 0 )
           break;
 LABEL_5:
-        result = *(glwebtools::Curl::Self **)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5F804)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+        result = *(glwebtools::Curl::Self * *)(&dword_2119800);
         _mm_mfence();
         if ( result == nullptr )
           return result;
@@ -87,7 +87,7 @@ void glwebtools::Curl::Destroy()
 LABEL_8:
     while ( 1 )
     {
-      v1 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5F804)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+      v1 = dword_2119800;
       _mm_mfence();
       if ( v1 != 0 )
         break;
@@ -97,7 +97,7 @@ LABEL_8:
         if ( dword_2119804 != 0 )
           break;
 LABEL_10:
-        v2 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_5F804)->st_size + (uint32_t)(uintptr_t)(dword_20B9FF4));
+        v2 = dword_2119800;
         _mm_mfence();
         if ( v2 == 0 )
           return;

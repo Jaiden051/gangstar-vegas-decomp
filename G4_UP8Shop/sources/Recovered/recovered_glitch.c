@@ -1376,7 +1376,6 @@ extern const uint8_t xmmword_1C7C230[];
 #define G4D_20a0bf0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a0bf0u))
 #define G4D_20aa2c0 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x20aa2c0u))
 #define G4D_20ab2c8 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x20ab2c8u))
-#define G4D_20b9ff4 (*(int32_t (*)[1])g4r_data(0x20b9ff4u))
 extern uint32_t g4sym_20c6d48[4] __asm__("g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE");
 #define G4D_20c6d48 g4sym_20c6d48
 #define G4D_20d1280 (*(int32_t *)g4r_data(0x20d1280u))
@@ -27249,7 +27248,7 @@ uint32_t * g4r_1a95ae0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
             v10 = (unsigned int *)G4C_1564e30((int32_t *)v9, 128);
           v45 = v10;
           G4C_1a994d0(
-            (int)G4D_20b9ff4,
+            0,
             (int)&v72,
             v5,
             v7,

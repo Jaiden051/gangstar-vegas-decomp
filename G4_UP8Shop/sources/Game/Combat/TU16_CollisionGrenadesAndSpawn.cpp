@@ -26195,7 +26195,7 @@ int sub_90BF30(int a1, int a2)
     }
     v3(v2, v6);
   }
-  return sub_862670(COERCE_FLOAT(&dword_20B9FF4), a1, a2);
+  return sub_862670(0.0f, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -34766,7 +34766,7 @@ LABEL_35:
                       {
                         v17 = sub_59D770();
                         sub_5B6AA0(v17, v67);
-                        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_18454)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+                        if ( byte_20D2450 == 0
                           && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
                         {
                           sub_557B70((int)(uintptr_t)(&unk_20D2460));
@@ -34774,11 +34774,11 @@ LABEL_35:
                           __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
                         }
                         v15 = nullptr;
-                        if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_18464)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+                        if ( byte_20D2464 == 0 )
                           v15 = &unk_20D2460;
                         sub_558C50((int)(uintptr_t)(v73), (int)(uintptr_t)(v15), 0xFFFFFFFF, v67);
                         g4_std::string::construct_copy(&v74, v73);
-                        if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_18564)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+                        if ( byte_20D2560 == 0
                           && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
                         {
                           sub_56E5D0((int)(uintptr_t)(&unk_20D2580));
@@ -34786,7 +34786,7 @@ LABEL_35:
                           __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
                         }
                         v16 = nullptr;
-                        if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_18584)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+                        if ( byte_20D2584 == 0 )
                           v16 = &unk_20D2580;
                         ++v14;
                         sub_585D50((int)(uintptr_t)(v16), &v74);

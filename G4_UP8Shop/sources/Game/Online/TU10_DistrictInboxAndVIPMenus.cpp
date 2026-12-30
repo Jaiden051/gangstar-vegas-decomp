@@ -38567,7 +38567,7 @@ uint32_t * sub_7BE560(uint32_t *a1)
     while ( 1 )
     {
 LABEL_3:
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C124)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D6120 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6120) != 0 )
       {
         dword_20D6148 = 0;
@@ -38575,7 +38575,7 @@ LABEL_3:
         dword_20D614C = 0;
         dword_20D6150 = 0;
         dword_20D6154 = 0;
-        *(&reinterpret_cast<G4Elf32Sym *>(stru_1C144)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
+        byte_20D6144 = 0;
         dword_20D6158 = 0;
         dword_20D615C = 0;
         dword_20D6160 = 0;
@@ -38587,7 +38587,7 @@ LABEL_3:
         __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_780640), &dword_20D6140, &unk_20D1280);
       }
       v3 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1C144)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D6144 == 0 )
         v3 = (int *)(&dword_20D6140);
       if ( v2 >= 0 && v3[9] > (unsigned int)v2 )
       {
@@ -49483,28 +49483,28 @@ LABEL_7:
   v109 = 0.0;
   do
   {
-    *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-    *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-    *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size) + 1) = 0;
-    *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size) + 2) = 1;
+    byte_20D6490 = 0;
+    dword_20D648C = 0;
+    byte_20D6491 = 0;
+    byte_20D6492 = 1;
     do
     {
-      *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-      *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-      *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value) + 1) = 0;
-      *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value) + 2) = 1;
+      byte_20D649C = 0;
+      dword_20D6498 = 0;
+      byte_20D649D = 0;
+      byte_20D649E = 1;
       do
       {
-        *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-        *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-        *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name) + 1) = 0;
-        *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name) + 2) = 1;
+        byte_20D64A8 = 0;
+        dword_20D64A4 = 0;
+        byte_20D64A9 = 0;
+        byte_20D64AA = 1;
         while ( 2 )
         {
-          *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-          *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-          *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size) + 1) = 0;
-          *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size) + 2) = 1;
+          byte_20D64C0 = 0;
+          dword_20D64BC = 0;
+          byte_20D64C1 = 0;
+          byte_20D64C2 = 1;
           do
           {
             dword_20BB048 = LODWORD(v101);
@@ -49514,11 +49514,11 @@ LABEL_7:
               && (printf(
                     "[%4d]\t[T:%2d S:%2d R:%2d L:%2d I:%2d]\t",
                     v111,
-                    *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C484)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 1,
-                    *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 1,
-                    *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 1,
-                    *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 1,
-                    *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + 1),
+                    dword_20D6480 + 1,
+                    dword_20D648C + 1,
+                    dword_20D6498 + 1,
+                    dword_20D64A4 + 1,
+                    dword_20D64BC + 1),
                   *(uint8_t *)(a1 + 20) != 0) )
             {
               sub_789A10((int)(uintptr_t)(&v118), v5);
@@ -50017,60 +50017,60 @@ LABEL_48:
               g4_std::string::Destroy(&v117);
             }
 LABEL_50:
-            ++*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-            v18 = *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size) + 1);
-            *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size) + 1) = 0;
-            *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size) + 2) = v18;
-            if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4C4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) != 0 )
+            ++dword_20D64BC;
+            v18 = byte_20D64C1;
+            byte_20D64C1 = 0;
+            byte_20D64C2 = v18;
+            if ( byte_20D64C0 != 0 )
             {
-              v19 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-              v20 = *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name) + 1);
-              v21 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+              v19 = dword_20D64A4;
+              v20 = byte_20D64A9;
+              v21 = byte_20D64A8;
               goto LABEL_52;
             }
           }
           while ( v18 != 0 );
-          v19 = *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-          v20 = *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name) + 1);
-          v21 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+          v19 = dword_20D64A4;
+          v20 = byte_20D64A9;
+          v21 = byte_20D64A8;
 LABEL_52:
-          *(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = v19 + 1;
-          *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name) + 2) = v20;
-          *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4B4)->st_name) + 1) = 0;
+          dword_20D64A4 = v19 + 1;
+          byte_20D64AA = v20;
+          byte_20D64A9 = 0;
           if ( v21 == 0 )
           {
             if ( v20 == 0 )
             {
-              v23 = *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value) + 1);
-              v22 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-              v24 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+              v23 = byte_20D649D;
+              v22 = dword_20D6498;
+              v24 = byte_20D649C;
               goto LABEL_54;
             }
             continue;
           }
           break;
         }
-        v22 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-        v23 = *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value) + 1);
-        v24 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        v22 = dword_20D6498;
+        v23 = byte_20D649D;
+        v24 = byte_20D649C;
 LABEL_54:
-        *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_name + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = v22 + 1;
-        *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value) + 2) = v23;
-        *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C4A4)->st_value) + 1) = 0;
+        dword_20D6498 = v22 + 1;
+        byte_20D649E = v23;
+        byte_20D649D = 0;
       }
       while ( v24 == 0 && v23 != 0 );
-      v25 = *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size) + 1);
-      v26 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-      ++*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-      *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size) + 2) = v25;
-      *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(&reinterpret_cast<G4Elf32Sym *>(stru_1C494)->st_size) + 1) = 0;
+      v25 = byte_20D6491;
+      v26 = byte_20D6490;
+      ++dword_20D648C;
+      byte_20D6492 = v25;
+      byte_20D6491 = 0;
     }
     while ( v26 == 0 && v25 != 0 );
-    v27 = *(&reinterpret_cast<G4Elf32Sym *>(stru_1C484)->st_other + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-    ++*(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1C484)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-    v28 = *(&reinterpret_cast<G4Elf32Sym *>(stru_1C484)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
-    *(&reinterpret_cast<G4Elf32Sym *>(stru_1C484)->st_other + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
-    *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1C484)->st_shndx + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = v27;
+    v27 = byte_20D6485;
+    ++dword_20D6480;
+    v28 = byte_20D6484;
+    byte_20D6485 = 0;
+    byte_20D6486 = v27;
   }
   while ( v28 == 0 && v27 != 0 );
   v29 = fabs(1.0 - v109);

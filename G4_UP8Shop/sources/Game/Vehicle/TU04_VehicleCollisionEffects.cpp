@@ -4149,7 +4149,7 @@ int sub_6249C0(int a1, int a2)
       v8 = strlen(s);
       g4_std::string::append((int)(uintptr_t)(&v39[1]), s, v8);
       GLFUtils::ToLowerCase(&v39[1], 0, -1);
-      v9 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v9 = byte_20D4A50;
       if ( v9 == 0 )
       {
         if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
@@ -4158,10 +4158,10 @@ int sub_6249C0(int a1, int a2)
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
           __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
         }
-        v9 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        v9 = byte_20D4A50;
       }
       v10 = nullptr;
-      v11 = *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v11 = byte_20D4A64;
       v12 = *(char **)&v39[1];
       if ( v11 == 0 )
         v10 = (int *)(&dword_20D4A60);
@@ -4174,13 +4174,13 @@ int sub_6249C0(int a1, int a2)
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
           __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
         }
-        v11 = *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        v11 = byte_20D4A64;
       }
       v13 = nullptr;
       if ( v11 == 0 )
         v13 = (int *)(&dword_20D4A60);
       sub_5CC910(v13, v12, (int ***)v40);
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D4A50 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
         sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
@@ -4189,7 +4189,7 @@ int sub_6249C0(int a1, int a2)
       }
       v14 = nullptr;
       v15 = *(char **)&v39[1];
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D4A64 == 0 )
         v14 = (int *)(&dword_20D4A60);
       *((uint8_t *)v14 + 57) = 0;
       v17 = reinterpret_cast<int *>(LevelDesignXMLFileDB::GetInstance());
@@ -4249,7 +4249,7 @@ LABEL_30:
       g4_std::string::append((int)(uintptr_t)(v40), v24, v26);
       GLFUtils::ToLowerCase(v40, 0, -1);
       v27 = v40[0];
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1BB54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D5B50 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
       {
         grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
@@ -7538,10 +7538,10 @@ unsigned int sub_62E5F0(int a1)
         v13 = 0x8000;
         v14 = 0x10000;
       }
-      v17 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1B8A4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) + (v11 << 18);
+      v17 = dword_20D58A0 + (v11 << 18);
       v16 = v19 + (v11++ << 17);
       v18 = (int)(uintptr_t)(v10);
-      v15 = v12 + *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1B8B4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v15 = v12 + dword_20D58B0;
       v12 += 786432;
       G4_VCALL<void>(v10, 36, v15, v16, v17, v14, v13);
       v10 = (glitch::video::IVideoDriver::Self *)v18;
@@ -7549,7 +7549,7 @@ unsigned int sub_62E5F0(int a1)
         break;
       v19 = dword_20D5890;
     }
-    v2 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1B8A4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+    v2 = dword_20D58A0;
     v3 = (dword_20D58A4 - v2) >> 2;
   }
   if ( -1431655765 * ((dword_20D58B4 - dword_20D58B0) >> 2) != 0 )
@@ -7744,7 +7744,7 @@ int sub_62EE90()
 
   result = dword_20D90F0 + 540 * dword_20BAD70;
   if ( *(uint8_t *)(result + 158) == 0 )
-    return sub_622970((int)(uintptr_t)(&dword_20B9FF4));
+    return sub_622970(0);
   return result;
 }
 
@@ -8377,9 +8377,9 @@ unsigned int sub_630250()
         {
           ++v3;
           (*(void (**)(uint32_t, int))(**(uint32_t **)(v1 + 4 * v2) + 24))(*(uint32_t *)(v1 + 4 * v2), dword_20D58C4);
-          v1 = *(uint32_t *)((char *)&reinterpret_cast<G4Elf32Sym *>(stru_1B814)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+          v1 = dword_20D5810;
           v2 = v3;
-          result = (*(uint32_t *)(&reinterpret_cast<G4Elf32Sym *>(stru_1B814)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) - v1) >> 2;
+          result = (dword_20D5814 - v1) >> 2;
         }
         while ( v3 < result );
       }
@@ -8475,7 +8475,7 @@ LABEL_2:
     }
     do
     {
-      v11 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AE44)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v11 = byte_20D4E40;
       if ( v11 == 0 )
       {
         if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
@@ -8484,9 +8484,9 @@ LABEL_2:
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
           __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
         }
-        v11 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AE44)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        v11 = byte_20D4E40;
       }
-      v7 = *(&reinterpret_cast<G4Elf32Sym *>(stru_1AE64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+      v7 = byte_20D4E64;
       v8 = nullptr;
       if ( v7 == 0 )
         v8 = (uint8_t *)(&unk_20D4E60);
@@ -8502,7 +8502,7 @@ LABEL_2:
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
           __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
         }
-        v7 = *(&reinterpret_cast<G4Elf32Sym *>(stru_1AE64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4));
+        v7 = byte_20D4E64;
       }
       v10 = nullptr;
       if ( v7 == 0 )

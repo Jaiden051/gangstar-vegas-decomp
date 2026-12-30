@@ -11078,7 +11078,7 @@ int sub_66D0B0(int **a1, float *a2)
     {
       v17 = v7;
       v10 = v4[v7];
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AA54)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D4A50 == 0 )
       {
         v13 = v10;
         v11 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50);
@@ -11092,7 +11092,7 @@ int sub_66D0B0(int **a1, float *a2)
         }
       }
       v9 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AA64)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D4A64 == 0 )
         v9 = (int *)(&dword_20D4A60);
       sub_5B4BF0((int)(uintptr_t)(v9), v10);
       (*(void (**)(float *, int))(*(uint32_t *)(*a1)[v17] + 52))(&v24, (int)(uintptr_t)((uint32_t *)(*a1)[v17]));

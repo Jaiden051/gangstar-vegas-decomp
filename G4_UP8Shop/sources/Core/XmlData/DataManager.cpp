@@ -2792,7 +2792,7 @@ int sub_AA7F10(int a1)
   {
     do
     {
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_172E4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D12E0 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
       {
         sub_A3F880(&dword_20D1300);
@@ -2800,11 +2800,11 @@ int sub_AA7F10(int a1)
         __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
       }
       v3 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_17304)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D1304 == 0 )
         v3 = (int *)(&dword_20D1300);
       if ( (uint8_t)sub_A41690(v3) != 0 )
         *(uint8_t *)(v1 + 36) = 1;
-      if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_172E4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+      if ( byte_20D12E0 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
       {
         sub_A3F880(&dword_20D1300);
@@ -2812,10 +2812,10 @@ int sub_AA7F10(int a1)
         __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
       }
       v4 = nullptr;
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_17304)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+      if ( byte_20D1304 == 0 )
         v4 = (int *)(&dword_20D1300);
       v5 = sub_A41440(v4);
-      v6 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_172E4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0;
+      v6 = byte_20D12E0 == 0;
       *(uint32_t *)(v1 + 40) = v5;
       if ( v6 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
       {
@@ -2824,7 +2824,7 @@ int sub_AA7F10(int a1)
         __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
       }
       v7 = (int *)(&dword_20D1300);
-      if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_17304)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) != 0 )
+      if ( byte_20D1304 != 0 )
         v7 = nullptr;
       v8 = sub_A41350(v7);
       v9 = *(uint32_t *)(v1 + 40);

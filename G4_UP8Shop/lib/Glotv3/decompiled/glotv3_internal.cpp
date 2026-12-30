@@ -5013,10 +5013,10 @@ LABEL_5:
         rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>::Put(*v20, 48);
         rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>::Put(
           *v20,
-          *((uint8_t *)&dword_20B9FF4[-1391956] + (*a2 >> 4) + 3));
+          *((const uint8_t *)a0123456789abcd + (*a2 >> 4)));
         rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>::Put(
           *v20,
-          *((uint8_t *)&dword_20B9FF4[-1391956] + (*a2 & 0xF) + 3));
+          *((const uint8_t *)a0123456789abcd + (*a2 & 0xF)));
         v9 = v20;
       }
       ++a2;
@@ -13251,10 +13251,10 @@ LABEL_5:
         48);
       rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>::Put(
         *(rapidjson::GenericStringBuffer<rapidjson::UTF8<char>, rapidjson::CrtAllocator> **)a1,
-        *((uint8_t *)&dword_20B9FF4[-1391956] + (*a2 >> 4) + 3));
+        *((const uint8_t *)a0123456789abcd + (*a2 >> 4)));
       rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>::Put(
         *(rapidjson::GenericStringBuffer<rapidjson::UTF8<char>, rapidjson::CrtAllocator> **)a1,
-        *((uint8_t *)&dword_20B9FF4[-1391956] + (*a2 & 0xF) + 3));
+        *((const uint8_t *)a0123456789abcd + (*a2 & 0xF)));
     }
   }
 LABEL_13:

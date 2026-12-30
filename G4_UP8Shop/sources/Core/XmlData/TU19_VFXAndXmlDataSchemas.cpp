@@ -11829,7 +11829,7 @@ void sub_AB25D0(int a1, int a2)
         v14[4] = 1065353216;
         v14[5] = 1065353216;
         v15 = 0;
-        v4 = *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_1AAB4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0;
+        v4 = byte_20D4AB0 == 0;
         v16 = 0;
         v17 = 0;
         v18 = 0;
@@ -11842,7 +11842,7 @@ void sub_AB25D0(int a1, int a2)
           {
             dword_20D4AC8 = 0;
             dword_20D4AC0 = (int)(uintptr_t)(&off_206A000);
-            *(&reinterpret_cast<G4Elf32Sym *>(stru_1AAC4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) = 0;
+            byte_20D4AC4 = 0;
             vox::VoxSoundPackXML::Construct((vox::VoxSoundPackXML::Self *)&unk_20D4ACC);
             dword_20D4AD4 = 0;
             dword_20D4ADC = (int)(uintptr_t)(&dword_20D4AD4);
@@ -11883,7 +11883,7 @@ void sub_AB25D0(int a1, int a2)
           }
         }
         v3 = nullptr;
-        if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AAC4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+        if ( byte_20D4AC4 == 0 )
           v3 = (int *)(&dword_20D4AC0);
         v10 = v5;
         sub_AB1FF0((int)(uintptr_t)(v3), 2, v5, (int)(uintptr_t)(v14));
@@ -13057,7 +13057,7 @@ LABEL_37:
             (*(void (**)(uint8_t *, uint32_t))(**(uint32_t **)(*a4 + LODWORD(v75)) + 96))(
               v87,
               *(uint32_t *)(*a4 + LODWORD(v75)));
-            if ( *(&reinterpret_cast<G4Elf32Sym *>(stru_1AAC4)->st_info + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+            if ( byte_20D4AB0 == 0
               && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
             {
               sub_A9ED00();
@@ -13065,7 +13065,7 @@ LABEL_37:
               __cxa_atexit((void (*)(void *))&reinterpret_cast<G4Elf32Sym *>(stru_1AAB4)->st_size, &dword_20D4AC0, &unk_20D1280);
             }
             v48 = nullptr;
-            if ( *((uint8_t *)&dword_20B9FF4 + (uint32_t)(uintptr_t)(v78)) == 0 )
+            if ( byte_20D4AC4 == 0 )
               v48 = (int *)(&dword_20D4AC0);
             if ( *((uint8_t *)v48 + 72) != 0 )
               vox::VoxEngine::SetGain(
@@ -29054,7 +29054,7 @@ uint32_t * sub_AD5A50(uint32_t *a1)
     v42 = 0;
     v43 = 0;
     v44 = 0;
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_18CF4)->st_size + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0
+    if ( byte_20D2CF0 == 0
       && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
       sub_6E55D0(&dword_20D2D00);
@@ -29062,7 +29062,7 @@ uint32_t * sub_AD5A50(uint32_t *a1)
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
     v2 = nullptr;
-    if ( *((uint8_t *)&reinterpret_cast<G4Elf32Sym *>(stru_18D14)->st_value + (uint32_t)(uintptr_t)(&dword_20B9FF4)) == 0 )
+    if ( byte_20D2D0C == 0 )
       v2 = (int *)(&dword_20D2D00);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "profile%d.gs4", (int)(uintptr_t)(v8) + 1);
     sub_A441F0((int)(uintptr_t)(&v9), (char *)"profile%d.gs4", v1);
