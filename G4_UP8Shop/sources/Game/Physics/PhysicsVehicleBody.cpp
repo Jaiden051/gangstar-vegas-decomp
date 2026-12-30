@@ -722,7 +722,7 @@ PhysicsAirplaneBody::~PhysicsAirplaneBody()
     m_context = nullptr;
     if (m_airPtr3C != nullptr)
     {
-        sub_6724F0(static_cast<int>(reinterpret_cast<uintptr_t>(m_airPtr3C))); // G4_PTR32
+        sub_6724F0(m_airPtr3C);
         opDelete(m_airPtr3C);
     }
     m_airPtr3C = nullptr;
@@ -952,8 +952,8 @@ uint32_t PhysicsMotoBody::GetType() const
 void PhysicsMotoBody::UpdateDriverInput(const DriverInputInfo &in, float /*dt*/)
 {
     sub_659450(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&in))); // G4_PTR32
+        this,
+        &in);
 }
 
 // Binary VA: 0x658680
@@ -966,8 +966,8 @@ int32_t PhysicsMotoBody::getPhysicsState() const
 bool PhysicsMotoBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_6580F0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        this,
+        &info)) != 0;
 }
 
 // Binary VA: 0x65fbf0 [g4r]
@@ -1431,7 +1431,7 @@ void PhysicsHavokCarBody::setPosition(const G4Vec3f &pos, bool /*flag*/)
     if (m_vehicleBody != nullptr)
     {
         sub_693A80(
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), // G4_PTR32
+            m_vehicleBody,
             const_cast<float *>(&pos.x));
     }
 }
@@ -1985,7 +1985,7 @@ bool PhysicsHavokMotoBody::isFixed() const
 void PhysicsHavokMotoBody::enableCollision(bool enable)
 {
     sub_6B4520(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<char>(enable ? 1 : 0));
 }
 

@@ -294,9 +294,9 @@ void CinematicManager::onEvent(const IEvent *evt, const EventManager *)
             if (m_frameCounter <= 0)
             {
                 sub_99C580(
-                    static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+                    this,
                     0.0L,
-                    static_cast<int>(reinterpret_cast<uintptr_t>(evt))); // G4_PTR32
+                    evt);
             }
             m_isPlaying = false;
         }

@@ -1555,7 +1555,7 @@ int sub_6BBB20(long double a1, uint32_t *a2, int a3)
     v6 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                      *(uint32_t *)(*(uint32_t *)address + 44),
                      224);
-    sub_690B00((int)(uintptr_t)(v6));
+    sub_690B00(v6);
     a2[2] = (uint32_t)(uintptr_t)(v6);
     a2[3] = *(uint32_t *)(a3 + 1984);
     a2[4] = *(uint32_t *)(a3 + 1988);
@@ -9496,7 +9496,7 @@ int sub_6D30C0(int a1, float *a2)
 
   result = *(uint32_t *)(a1 + 8);
   if ( result != 0 )
-    return sub_693A80(*(uint32_t *)(a1 + 8), a2);
+    return sub_693A80((const void *)(uintptr_t)(*(uint32_t *)(a1 + 8)), a2);
   return result;
 }
 

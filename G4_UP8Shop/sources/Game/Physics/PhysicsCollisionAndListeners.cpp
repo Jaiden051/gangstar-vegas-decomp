@@ -451,8 +451,8 @@ PhysicsHavokOneSidedCollisionListener::~PhysicsHavokOneSidedCollisionListener()
 void PhysicsHavokOneSidedCollisionListener::entityDeletedCallback(void *entity)
 {
     sub_6B1F50(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(entity))); // G4_PTR32
+        this,
+        entity);
 }
 
 // Binary VA: 0x6b1980 (nop), Thn4: 0x6b1970
@@ -779,15 +779,15 @@ bool PhysicsHavokExplosion::IsActive() const
 // Binary VA: 0x6821d0, Thn36: 0x6821c0
 void PhysicsHavokExplosion::BeginPostSimulation(float dt)
 {
-    sub_6821D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_6821D0(this, dt);
 }
 
 // Binary VA: 0x682220, Thn36: 0x682210
 void PhysicsHavokExplosion::BreakOffParts(const BreakOffSubPartCInfo &info)
 {
     sub_682220(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        this,
+        &info);
 }
 
 // Binary VA: 0x682260 (nop), Thn36: 0x682250
@@ -913,7 +913,7 @@ PhysicsHavokVehicleBody::PhysicsHavokVehicleBody()
     uint32_t *const words = reinterpret_cast<uint32_t *>(this);
     const uint32_t savedVptr = words[0];
 
-    sub_690B00(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_690B00(this);
 
     words[0] = savedVptr;
 }

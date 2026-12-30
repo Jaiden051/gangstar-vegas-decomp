@@ -1159,7 +1159,7 @@ uint32_t * sub_8DBF40(const void *a1_ptr)
 unsigned int sub_8DBF70(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return sub_8A06B0(a1);
+  return sub_8A06B0((const void *)(uintptr_t)(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -1169,7 +1169,7 @@ unsigned int sub_8DBF70(const void *a1_ptr)
 int sub_8DBFA0(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return sub_87D260(a1);
+  return sub_87D260((const void *)(uintptr_t)(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -1189,7 +1189,7 @@ int sub_8DBFD0(const void *a1_ptr)
 int sub_8DC000(const void *a1_ptr, char a2, float a3)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return sub_8630B0(a1, a2, a3);
+  return sub_8630B0((const void *)(uintptr_t)(a1), a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1296,7 +1296,7 @@ char sub_8DC1B0(const void *a1_ptr)
 int sub_8DC1F0(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return sub_87C510(a1);
+  return sub_87C510((const void *)(uintptr_t)(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -1558,7 +1558,7 @@ int sub_8DC7E0(const void *a1_ptr, uint32_t *a2)
   int result;
   glitch::scene::ISceneNode::Self *v3;
 
-  sub_85CCF0(a1, a2);
+  sub_85CCF0((const void *)(uintptr_t)(a1), a2);
   result = G4_VCALL<int>(a1, 168);
   if ( result != 0 )
   {
@@ -1839,7 +1839,7 @@ int sub_8DCEE0(float *a1)
 int sub_8DCFA0(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return sub_85CDE0(a1);
+  return sub_85CDE0((const void *)(uintptr_t)(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -2128,7 +2128,7 @@ int sub_8DD680(const void *a1_ptr)
   int v1;
   int v2;
 
-  sub_9D7500(a1);
+  sub_9D7500((const void *)(uintptr_t)(a1));
   sub_982E60(a1, 0, 0);
   v1 = *(uint32_t *)(a1 + 284);
   *(uint32_t *)(a1 + 288) = *(uint32_t *)(a1 + 280);
@@ -2391,7 +2391,7 @@ int sub_8DDD30(const void *a1_ptr)
   if ( (uint8_t)result == 0 )
   {
     G4_VCALL<void>(a1, 152);
-    sub_9D7500(a1);
+    sub_9D7500((const void *)(uintptr_t)(a1));
     return G4_VCALL<int>(a1, 112, 0);
   }
   return result;
@@ -3333,7 +3333,7 @@ int sub_8DF0F0(const void *a1_ptr)
   int a1 = (int)(uintptr_t)a1_ptr;
   int result;
 
-  sub_9D5630(a1);
+  sub_9D5630((const void *)(uintptr_t)(a1));
   result = G4_VCALL<int>(a1, 456);
   if ( result != 0 )
     return sub_86F040(result);
@@ -3862,7 +3862,7 @@ int sub_8DFE50(long double a1, uint8_t *a2, uint8_t a3, uint8_t a4)
     v9 = nullptr;
     if ( byte_20D243C == 0 )
       v9 = (int *)(&dword_20D2438);
-    sub_7D5740(a1, (int)(uintptr_t)(v9), (int)(uintptr_t)(a2));
+    sub_7D5740(a1, v9, a2);
   }
   v5 = G4_VCALL<int>(a2, 160);
   v6 = sub_988160(a2);
@@ -6354,7 +6354,7 @@ int sub_8E5560(const void *a1_ptr)
   v23[0] = (uint32_t)(uintptr_t)(&dword_213B814);
   sub_8DF240(a1, "lowHealthSound", a1 + 5388, (int)(uintptr_t)(v23));
   g4_std::string::Destroy(v23);
-  return sub_99D0E0(a1);
+  return sub_99D0E0((const void *)(uintptr_t)(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -21191,7 +21191,7 @@ uint32_t * sub_900410(const void *a1_ptr)
     }
     while ( (int32_t)v3[331] > v2 );
   }
-  sub_87C510(a1);
+  sub_87C510((const void *)(uintptr_t)(a1));
   return sub_5EDFE0(&v18);
 }
 
@@ -27220,7 +27220,7 @@ void sub_90EAE0(const void *a1_ptr)
   int *v13;
   int *v14;
 
-  sub_8852D0(a1);
+  sub_8852D0((const void *)(uintptr_t)(a1));
   v1 = sub_5F28E0();
   sub_AB2FA0((int)(uintptr_t)(v1), 2, (vox::EmitterHandle::Self *)(a1 + 2536), 1082130432);
   v2 = sub_5F28E0();
@@ -27597,7 +27597,7 @@ void sub_90F4F0(const void *a1_ptr)
   char &v9 = _g4_u0._s4._m;
   int &v10 = _g4_u0._s5._m;
 
-  sub_8852D0(a1);
+  sub_8852D0((const void *)(uintptr_t)(a1));
   v1 = sub_5F28E0();
   sub_AB2FA0((int)(uintptr_t)(v1), 2, (vox::EmitterHandle::Self *)(a1 + 2540), 1045220557);
   v5[4] = 1065353216;
@@ -28323,7 +28323,7 @@ int sub_910AC0(const void *a1_ptr)
   int a1 = (int)(uintptr_t)a1_ptr;
   int *v1;
 
-  sub_965640(a1);
+  sub_965640((const void *)(uintptr_t)(a1));
   if ( *(int *)(a1 + 5096) >= 0 )
   {
     v1 = sub_5F28E0();
@@ -29201,8 +29201,9 @@ int sub_914430(const void *a1_ptr)
 // Function: sub_9145A0  (binary VA: 0x9145a0)
 // Original: sub_9145A0
 // ----------------------------------------------------------------------------
-int sub_9145A0(int a1)
+int sub_9145A0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   char *v3;
   uint32_t *v4;
@@ -29298,7 +29299,7 @@ int sub_9145A0(int a1)
   alignas(8) uint8_t v98[4];
   alignas(4) uint8_t v99[32];
 
-  sub_881310(a1);
+  sub_881310((const void *)(uintptr_t)(a1));
   sub_8B7B60(a1, "CollisionAbsorption", a1 + 2632, 1056964608);
   sub_8B7B60(a1, "CollisionRestitution", a1 + 2636, 1056964608);
   *(uint32_t *)(a1 + 6280) = 1;
@@ -29879,7 +29880,7 @@ int sub_916E60(const void *a1_ptr)
   union { uint32_t *v12; uint32_t *v13; uint32_t *v14; uint32_t *v15; };
   int v16;
 
-  sub_9145A0(a1);
+  sub_9145A0((const void *)(uintptr_t)(a1));
   sub_8B7B60(a1, "propellerStartupTime", a1 + 6872, 0x40000000);
   sub_8B7B60(a1, "propellerShutdownTime", a1 + 6876, 0x40000000);
   sub_8B7B60(a1, "propellerMinVelocity", a1 + 6860, 0x40000000);
@@ -29978,7 +29979,7 @@ int sub_9171F0(const void *a1_ptr)
   alignas(8) uint8_t v29[4];
   alignas(4) uint8_t v30[32];
 
-  sub_881310(a1);
+  sub_881310((const void *)(uintptr_t)(a1));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "boat.hkt", (int)(uintptr_t)(&v23));
   g4_std::string::construct_copy(v28, &v25);
   v16 = (uint32_t *)opNew(0x14u);
@@ -30142,8 +30143,9 @@ int sub_9171F0(const void *a1_ptr)
 // Function: sub_917D50  (binary VA: 0x917d50)
 // Original: sub_917D50
 // ----------------------------------------------------------------------------
-int sub_917D50(int a1)
+int sub_917D50(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   char *v2;
   uint32_t *v3;
@@ -30194,7 +30196,7 @@ int sub_917D50(int a1)
   alignas(8) uint8_t v50[4];
   alignas(4) uint8_t v51[32];
 
-  sub_881310(a1);
+  sub_881310((const void *)(uintptr_t)(a1));
   v46 = &dword_213B814;
   sub_8DF240(a1, (char *)"heliImpactEventLabel", a1 + 2568, (int)(uintptr_t)(&v46));
   g4_std::string::Destroy(&v46);
@@ -30480,7 +30482,7 @@ int sub_919050(const void *a1_ptr)
   alignas(8) uint32_t *v17;
   uint32_t v18[8];
 
-  sub_917D50(a1);
+  sub_917D50((const void *)(uintptr_t)(a1));
   sub_8B7B60(a1, "Mass", a1 + 5580, 1145569280);
   sub_8B7B60(a1, "torqueRollFactor", a1 + 5712, 1059061760);
   sub_8B7B60(a1, "torquePitchFactor", a1 + 5716, 1056964608);
@@ -30744,7 +30746,7 @@ int sub_919BA0(const void *a1_ptr)
   alignas(8) uint8_t v131[4];
   alignas(4) uint8_t v132[32];
 
-  sub_99D0E0(a1);
+  sub_99D0E0((const void *)(uintptr_t)(a1));
   HIDWORD(v118) = (uint32_t)(uintptr_t)(&dword_213B814);
   g4_std::string::construct_copy(v120, (char *)&v118 + 4);
   v97 = (uint32_t *)opNew(0x14u);
@@ -31269,8 +31271,9 @@ int sub_919BA0(const void *a1_ptr)
 // Function: sub_91B080  (binary VA: 0x91b080)
 // Original: sub_91B080
 // ----------------------------------------------------------------------------
-int sub_91B080(int a1)
+int sub_91B080(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   uint32_t *v3;
@@ -31582,8 +31585,9 @@ int sub_91B470(const void *a1_ptr)
 // Function: sub_91BB80  (binary VA: 0x91bb80)
 // Original: sub_91BB80
 // ----------------------------------------------------------------------------
-int sub_91BB80(int a1)
+int sub_91BB80(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   uint32_t *v3;
@@ -31631,7 +31635,7 @@ int sub_91BB80(int a1)
   alignas(8) uint8_t v44[4];
   alignas(4) uint8_t v45[32];
 
-  sub_881310(a1);
+  sub_881310((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   v3 = v1;
@@ -38020,7 +38024,7 @@ int sub_92BDB0(const void *a1_ptr)
   int a1 = (int)(uintptr_t)a1_ptr;
   int result;
 
-  sub_965550(a1);
+  sub_965550((const void *)(uintptr_t)(a1));
   result = *(uint32_t *)(a1 + 2296);
   if ( result != 0 )
   {
@@ -43308,7 +43312,7 @@ uint32_t * sub_9589F0(const void *a1_ptr)
   _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
   _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 27u);
 
-  sub_A014A0(a1);
+  sub_A014A0((const void *)(uintptr_t)(a1));
   v1 = G4_VCALL<int>(a1, 456);
   result = (uint32_t *)sub_97FD30(a1);
   if ( (uint8_t)(uintptr_t)(result) != 0 )

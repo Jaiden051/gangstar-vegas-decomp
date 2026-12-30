@@ -396,7 +396,7 @@ void LevelObject::dropSceneNode()
 // [22] Binary VA: 0xc15940 (kept intact in TU32)
 void LevelObject::DoOnSpawn(bool /*flag*/)
 {
-    sub_C15940(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C15940(this);
 }
 
 // [23] Binary VA: 0xc10f70
@@ -421,7 +421,7 @@ void LevelObject::OnDespawn()
 // [25] Binary VA: 0xc1bbf0 (kept intact in TU32)
 void LevelObject::enable()
 {
-    sub_C1BBF0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C1BBF0(this);
 }
 
 // [26] Binary VA: 0xc1aa10
@@ -550,7 +550,7 @@ void LevelObject::notifyTargeted(bool /*targeted*/, Character * /*by*/)
 // [33] Binary VA: 0xc11180 (kept intact in TU32)
 void LevelObject::onSetLod(uint8_t lod)
 {
-    sub_C11180(static_cast<int>(reinterpret_cast<uintptr_t>(this)), lod); // G4_PTR32
+    sub_C11180(this, lod);
 }
 
 // [34] Binary VA: 0x5e62c0

@@ -454,9 +454,9 @@ void Persistence::BlockHashMap::Read(DataStream *stream)
             if (pos == reinterpret_cast<uint32_t *>(m_map.m_left))
             {
                 sub_6D5AD0(&inserted,
-                           static_cast<int>(reinterpret_cast<uintptr_t>(treeBase)), // G4_PTR32
+                           treeBase,
                            pos,
-                           static_cast<int>(reinterpret_cast<uintptr_t>(pos)),      // G4_PTR32
+                           pos,
                            entry);
                 pos = inserted;
             }

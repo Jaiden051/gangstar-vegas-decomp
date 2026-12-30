@@ -15360,8 +15360,9 @@ int sub_5C1A50(int a1, uint8_t (***a2)(uint32_t, int, int), int a3, int a4, int 
 // Function: sub_5C1B80  (binary VA: 0x5c1b80)
 // Original: sub_5C1B80
 // ----------------------------------------------------------------------------
-int sub_5C1B80(int a1)
+int sub_5C1B80(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   uint32_t *v3;
@@ -15506,7 +15507,7 @@ int sub_5C1B80(int a1)
 int sub_5C2070(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  sub_91B080(a1);
+  sub_91B080((const void *)(uintptr_t)(a1));
   sub_5F1C10(a1, "projectileOID", a1 + 564, 0);
   return sub_5F1C10(a1, "damageFilterFlags", a1 + 568, 0);
 }
@@ -15529,7 +15530,7 @@ int sub_5C2100(uint32_t *a1)
   int v2;
   uint32_t *v4;
 
-  sub_5C1B80((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12));
+  sub_5C1B80(a1) + *(uint32_t *)(*a1 - 12);
   v2 = (int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12);
   v4 = &dword_213B814;
   sub_5A9A00(v2, "reverbPreset", (int)(uintptr_t)(a1 + 1), (int)(uintptr_t)(&v4));
@@ -15568,7 +15569,7 @@ int sub_5C21B0(uint32_t *a1)
   alignas(8) uint32_t *v16;
   uint32_t v17[4];
 
-  sub_5C1B80((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 12));
+  sub_5C1B80(a1) + *(uint32_t *)(*a1 - 12);
   v1 = (char *)a1 + *(uint32_t *)(*a1 - 12);
   v2 = (uint32_t *)opNew(0x18u);
   v3 = v1[4] == 0;
@@ -16018,8 +16019,9 @@ int sub_5C3460(uint32_t *a1)
 // Function: sub_5C3470  (binary VA: 0x5c3470)
 // Original: sub_5C3470
 // ----------------------------------------------------------------------------
-int sub_5C3470(int a1)
+int sub_5C3470(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
 
   v1 = (int)(uintptr_t)(sub_5F28E0());

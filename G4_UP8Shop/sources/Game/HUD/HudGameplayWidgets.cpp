@@ -335,8 +335,8 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
         {
             sub_82F0F0(
                 reinterpret_cast<int *>(&m_targets),
-                static_cast<int>(reinterpret_cast<uintptr_t>(finish)),
-                static_cast<int>(reinterpret_cast<uintptr_t>(&temp))); // G4_PTR32
+                finish,
+                &temp);
         }
         else
         {
@@ -449,9 +449,9 @@ void DirectionIndicator::UpdateValues(int dt, TargetInfo &info)
 void DirectionIndicator::InitTargetInfo(TargetInfo &info, LevelObject *obj)
 {
     sub_82D6C0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)),
-        reinterpret_cast<uint32_t *>(obj)); // G4_PTR32
+        this,
+        &info,
+        reinterpret_cast<uint32_t *>(obj));
 }
 
 // Binary VA: 0x82f080 (g4r_82f080)

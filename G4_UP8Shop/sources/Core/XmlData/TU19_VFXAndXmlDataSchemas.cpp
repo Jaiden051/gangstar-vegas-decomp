@@ -3014,15 +3014,16 @@ int sub_A98800(const void *a1_raw, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int sub_A988A0(int a1)
 {
-  return sub_A988B0(a1 - 4);
+  return sub_A988B0((const void *)(uintptr_t)(a1 - 4));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_A988B0  (binary VA: 0xa988b0)
 // Original: sub_A988B0
 // ----------------------------------------------------------------------------
-int sub_A988B0(int a1)
+int sub_A988B0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   char *v2;
   uint32_t *v3;
@@ -37362,15 +37363,16 @@ void sub_AFA9D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_AFAA50(int a1)
 {
-  return sub_AFAA60(a1 - 12);
+  return sub_AFAA60((const void *)(uintptr_t)(a1 - 12));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AFAA60  (binary VA: 0xafaa60)
 // Original: sub_AFAA60
 // ----------------------------------------------------------------------------
-int sub_AFAA60(int a1)
+int sub_AFAA60(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   char *v2;
   uint32_t *v3;

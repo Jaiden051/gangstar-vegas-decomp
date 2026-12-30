@@ -563,7 +563,7 @@ void Cannonball::Update(int32_t dt)
 // Binary VA: 0x64bf30
 void Cannonball::grabSceneNode(bool /*load*/)
 {
-    sub_64B050(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_64B050(this);
 }
 
 // Binary VA: 0x653210

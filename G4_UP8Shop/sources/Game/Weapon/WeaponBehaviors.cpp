@@ -672,7 +672,7 @@ WeaponAimBehaviorFlag4000::~WeaponAimBehaviorFlag4000() = default;
 int32_t WeaponAimBehaviorFlag4000::vslot2_init()
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(
-        sub_5A7C00(reinterpret_cast<uint32_t *>(this)))); // G4_PTR32
+        sub_5A7C00(reinterpret_cast<uint32_t *>(this))));
 }
 
 int32_t WeaponAimBehaviorFlag4000::vslot3_update(int32_t arg)
@@ -759,7 +759,7 @@ WeaponAimBehaviorDefault::~WeaponAimBehaviorDefault() = default;
 int32_t WeaponAimBehaviorDefault::vslot2_init()
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(
-        sub_61ED60(reinterpret_cast<float *>(this)))); // G4_PTR32
+        sub_61ED60(reinterpret_cast<float *>(this))));
 }
 
 int32_t WeaponAimBehaviorDefault::vslot3_update(int32_t arg)
@@ -848,7 +848,7 @@ WeaponAimBehaviorType5::~WeaponAimBehaviorType5() = default;
 int32_t WeaponAimBehaviorType5::vslot2_init()
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(
-        sub_621880(reinterpret_cast<uint32_t *>(this)))); // G4_PTR32
+        sub_621880(reinterpret_cast<uint32_t *>(this))));
 }
 
 int32_t WeaponAimBehaviorType5::vslot3_update(int32_t arg)

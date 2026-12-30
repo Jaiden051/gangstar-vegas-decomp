@@ -69,7 +69,7 @@ Helicopter::~Helicopter()
 
 void Helicopter::DeclareProperties()
 {
-    sub_917D50(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_917D50(this);
 }
 
 void Helicopter::PostLoadProperties()
@@ -498,7 +498,7 @@ Airplane::~Airplane()
 
 void Airplane::DeclareProperties()
 {
-    sub_91BB80(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_91BB80(this);
 }
 
 void Airplane::PostLoadProperties()

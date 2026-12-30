@@ -63,7 +63,7 @@ uint32_t HudElement::getIGraphicHud() const
 {
     if (m_graphicHud == nullptr)
         return 0;
-    return *reinterpret_cast<const uint32_t *>(reinterpret_cast<const uint8_t *>(m_graphicHud) + 4u); // G4_PTR32
+    return *reinterpret_cast<const uint32_t *>(reinterpret_cast<const uint8_t *>(m_graphicHud) + 4u);
 }
 
 // Binary VA: 0x7fc920 (and 0x7f60a0 constprop)

@@ -250,15 +250,17 @@ const char * sub_61E7D0()
 // ----------------------------------------------------------------------------
 int sub_61EB70(int a1, int a2)
 {
-  return sub_61EB80(a1 - 4, a2);
+  return sub_61EB80((const void *)(uintptr_t)(a1 - 4), (const void *)(uintptr_t)(a2));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_61EB80  (binary VA: 0x61eb80)
 // Original: sub_61EB80
 // ----------------------------------------------------------------------------
-int sub_61EB80(int a1, int a2)
+int sub_61EB80(const void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   return G4_VCALL<int>(a2, 8);
 }
 
@@ -16264,8 +16266,9 @@ int sub_64AB70(const void *a1_raw, int a2, const void *a3, float *a4)
 // Function: sub_64B050  (binary VA: 0x64b050)
 // Original: sub_64B050
 // ----------------------------------------------------------------------------
-int sub_64B050(int a1)
+int sub_64B050(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_64b050)((uint32_t)a1);
 }
 
@@ -16360,7 +16363,7 @@ int sub_64BF50(int a1, int a2)
   v11 = v3;
   sub_5EDFE0(&v11);
   sub_5EDFE0(&v9);
-  sub_64B050(a1);
+  sub_64B050((const void *)(uintptr_t)(a1));
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
     sub_5BEF40(&unk_20D4D80);

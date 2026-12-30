@@ -178,10 +178,10 @@ void AnalogStick::update(int /*dt*/)
 
     if (m_graphicHud != nullptr)
     {
-        sub_801E70(static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)), // G4_PTR32
+        sub_801E70(m_graphicHud,
                    COERCE_INT(static_cast<float>(dispX)),
                    COERCE_INT(static_cast<float>(dispY)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),       // G4_PTR32
+                   m_name,
                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_stickName.m_data))); // G4_PTR32
     }
 }
@@ -200,10 +200,10 @@ void AnalogStick::ResetPosition()
     m_intensity = 0.0f;
     if (m_graphicHud != nullptr)
     {
-        sub_801E70(static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)), // G4_PTR32
+        sub_801E70(m_graphicHud,
                    0,
                    0,
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),       // G4_PTR32
+                   m_name,
                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_stickName.m_data))); // G4_PTR32
     }
 }
@@ -235,10 +235,10 @@ void AnalogStick::OnProcessTouchRelease(int /*touchId*/)
 
         if (m_graphicHud != nullptr)
         {
-            sub_801E70(static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)), // G4_PTR32
+            sub_801E70(m_graphicHud,
                        0,
                        0,
-                       static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),       // G4_PTR32
+                       m_name,
                        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_stickName.m_data))); // G4_PTR32
         }
     }

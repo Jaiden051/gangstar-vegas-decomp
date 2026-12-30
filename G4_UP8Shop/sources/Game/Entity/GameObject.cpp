@@ -97,14 +97,14 @@ const void *GameObject::GetRttiStatic()
 // [0] Binary VA: 0x91b080 (kept intact in TU16)
 void GameObject::DeclareProperties()
 {
-    sub_91B080(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_91B080(this);
 }
 
 // [1] Binary VA: 0x8dd950
 void GameObject::PostLoadProperties()
 {
     LevelObject::PostLoadProperties();
-    sub_C180F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 3); // G4_PTR32
+    sub_C180F0(this, 3);
 }
 
 // [4] Binary VA: 0x95ece0
@@ -395,8 +395,8 @@ void GameObject::OnEvent(Event ev, void * /*data*/)
     }
     void *mgr = (byte_20D243C == 0) ? static_cast<void *>(&dword_20D2438) : nullptr;
     sub_7D5740(0.0L,
-               static_cast<int>(reinterpret_cast<uintptr_t>(mgr)),
-               static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+               mgr,
+               this);
 }
 
 // [96] Binary VA: 0x8db680

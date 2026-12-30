@@ -302,7 +302,7 @@ void ItemDrop::OnCollect()
     EventManager::GetInstance()->raise(&ev);
 
     sub_7E0DC0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(ItemManager::GetInstance())), // G4_PTR32
+        ItemManager::GetInstance(),
         reinterpret_cast<uint32_t *>(this));
 
     const uint32_t itemExtra = *reinterpret_cast<const uint32_t *>(

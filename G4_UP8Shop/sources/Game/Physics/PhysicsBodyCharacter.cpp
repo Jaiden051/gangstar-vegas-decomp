@@ -435,7 +435,7 @@ bool PhysicsCharacterBody::CreateCollision(const PhysicsBodyCInfo &info)
 {
     return sub_685960(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // ============================================================================

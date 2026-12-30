@@ -73,7 +73,7 @@ DebugSwitches::SwitchData::~SwitchData()
 // Binary VA: 0xb6b600; Thn4: 0xb6b5f0
 void DebugSwitches::SwitchData::DeclareProperties()
 {
-    sub_B6B600(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_B6B600(this);
 }
 
 // Binary VA: 0xbc1870 (NOP); Thn4: 0xbc1860 (NOP)
@@ -175,7 +175,7 @@ const char *Trace::ScopeData::GetTweakerRangeName() const
 // Binary VA: 0xa988b0; Thn4: 0xa988a0
 void Trace::ScopeData::DeclareProperties()
 {
-    sub_A988B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A988B0(this);
 }
 
 // Binary VA: 0xaf4720 (NOP); Thn4: 0xaf4710 (NOP)

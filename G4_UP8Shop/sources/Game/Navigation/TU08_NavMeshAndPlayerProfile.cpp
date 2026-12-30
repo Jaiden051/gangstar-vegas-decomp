@@ -1819,8 +1819,10 @@ int sub_6D5A00(int a1)
 // Function: sub_6D5AD0  (binary VA: 0x6d5ad0)
 // Original: sub_6D5AD0
 // ----------------------------------------------------------------------------
-uint32_t * sub_6D5AD0(uint32_t *a1, int a2, const void *a3, int a4, uint32_t *a5)
+uint32_t * sub_6D5AD0(uint32_t *a1, const void *a2_ptr, const void *a3, const void *a4_ptr, uint32_t *a5)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
+  int a4 = (int)(uintptr_t)a4_ptr;
   int v7;
   uint32_t *v8;
   int v9;

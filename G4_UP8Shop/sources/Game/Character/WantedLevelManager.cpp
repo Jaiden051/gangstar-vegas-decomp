@@ -79,7 +79,7 @@ WantedLevelManager::~WantedLevelManager()
 // Binary VA: 0x972300, thunk -8: 0x9722f0
 void WantedLevelManager::update(int dt)
 {
-    sub_972300(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_972300(this, dt);
 }
 
 WantedLevelManager *WantedLevelManager::GetInstance()

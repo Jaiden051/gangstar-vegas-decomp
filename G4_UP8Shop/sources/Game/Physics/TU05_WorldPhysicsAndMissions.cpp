@@ -500,8 +500,9 @@ int sub_657F10(const void *a1_raw, int a2)
 // Function: sub_657F50  (binary VA: 0x657f50)
 // Original: sub_657F50
 // ----------------------------------------------------------------------------
-int sub_657F50(int a1)
+int sub_657F50(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int *v2;
   int *i;
@@ -723,8 +724,10 @@ int sub_6580E0(uint32_t *a1, int a2)
 // Function: sub_6580F0  (binary VA: 0x6580f0)
 // Original: sub_6580F0
 // ----------------------------------------------------------------------------
-int sub_6580F0(int a1, int a2)
+int sub_6580F0(const void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   float v2; // xmm1_4
   float v3; // xmm0_4
 
@@ -1728,8 +1731,10 @@ int sub_6593B0(const void *a1_ptr, const void *a2_raw)
 // Function: sub_659450  (binary VA: 0x659450)
 // Original: sub_659450
 // ----------------------------------------------------------------------------
-int sub_659450(int a1, int a2)
+int sub_659450(const void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 4) = *(uint32_t *)a2;
   *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 4);
   *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 8);
@@ -12438,8 +12443,9 @@ int sub_672490(uint32_t *a1)
 // Function: sub_6724F0  (binary VA: 0x6724f0)
 // Original: sub_6724F0
 // ----------------------------------------------------------------------------
-int sub_6724F0(int a1)
+int sub_6724F0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void *v1;
   int result;
   int v3;
@@ -17378,8 +17384,9 @@ LABEL_38:
 // Function: sub_67D530  (binary VA: 0x67d530)
 // Original: sub_67D530
 // ----------------------------------------------------------------------------
-int sub_67D530(int a1, uint32_t *a2)
+int sub_67D530(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint32_t *)(a1 + 20) = *a2;
   *(uint32_t *)(a1 + 24) = a2[1];
   *(uint32_t *)(a1 + 4) = a2[2];

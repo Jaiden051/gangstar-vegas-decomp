@@ -295,7 +295,7 @@ Car::~Car()
 
 void Car::DeclareProperties()
 {
-    sub_9145A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9145A0(this);
 }
 
 void Car::PostLoadProperties()

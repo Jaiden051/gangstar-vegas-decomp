@@ -490,9 +490,9 @@ found_f:
     {
         if (a1[4] == node)
         {
-            sub_7F5630(&insertOut, static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1)),
+            sub_7F5630(&insertOut, a1 + 1,
                        static_cast<int>(node), static_cast<int>(node),
-                       static_cast<int>(reinterpret_cast<uintptr_t>(&kv.k)));
+                       &kv.k);
             node = static_cast<uint32_t>(insertOut);
         }
         else
@@ -516,9 +516,9 @@ found_f:
             }
             else
             {
-                sub_7F5630(&insertOut, static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1)),
+                sub_7F5630(&insertOut, a1 + 1,
                            0, static_cast<int>(dec),
-                           static_cast<int>(reinterpret_cast<uintptr_t>(&kv.k)));
+                           &kv.k);
                 node = static_cast<uint32_t>(insertOut);
             }
         }
@@ -613,9 +613,9 @@ found_v2:
     {
         if (a1[4] == node)
         {
-            sub_7F5560(&insertOut, static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1)),
+            sub_7F5560(&insertOut, a1 + 1,
                        static_cast<int>(node), static_cast<int>(node),
-                       static_cast<int>(reinterpret_cast<uintptr_t>(&kv.k)));
+                       &kv.k);
             node = static_cast<uint32_t>(insertOut);
         }
         else
@@ -640,9 +640,9 @@ found_v2:
             }
             else
             {
-                sub_7F5560(&insertOut, static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1)),
+                sub_7F5560(&insertOut, a1 + 1,
                            0, static_cast<int>(dec),
-                           static_cast<int>(reinterpret_cast<uintptr_t>(&kv.k)));
+                           &kv.k);
                 node = static_cast<uint32_t>(insertOut);
             }
         }
@@ -735,9 +735,9 @@ found_v3:
     {
         if (a1[4] == node)
         {
-            sub_7F5480(&insertOut, static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1)),
+            sub_7F5480(&insertOut, a1 + 1,
                        static_cast<int>(node), static_cast<int>(node),
-                       static_cast<int>(reinterpret_cast<uintptr_t>(&kv.k)));
+                       &kv.k);
             node = static_cast<uint32_t>(insertOut);
         }
         else
@@ -763,9 +763,9 @@ found_v3:
             }
             else
             {
-                sub_7F5480(&insertOut, static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1)),
+                sub_7F5480(&insertOut, a1 + 1,
                            0, static_cast<int>(dec),
-                           static_cast<int>(reinterpret_cast<uintptr_t>(&kv.k)));
+                           &kv.k);
                 node = static_cast<uint32_t>(insertOut);
             }
         }

@@ -147,7 +147,7 @@ Character::Character(const char *className)
 // [0] Binary VA: 0x99d0e0
 void Character::DeclareProperties()
 {
-    sub_99D0E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_99D0E0(this);
 }
 
 // [1] Binary VA: 0x96d020
@@ -220,7 +220,7 @@ void Character::Stop()
 // [20] Binary VA: 0x994260
 void Character::grabSceneNode(bool load)
 {
-    sub_994260(static_cast<int>(reinterpret_cast<uintptr_t>(this)), load ? 1u : 0u); // G4_PTR32
+    sub_994260(this, load ? 1u : 0u);
 }
 
 // [21] Binary VA: 0x9973d0
@@ -238,13 +238,13 @@ void Character::DoOnSpawn(bool flag)
 // [24] Binary VA: 0x965640
 void Character::OnDespawn()
 {
-    sub_965640(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_965640(this);
 }
 
 // [25] Binary VA: 0x9d7500
 void Character::enable()
 {
-    sub_9D7500(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D7500(this);
 }
 
 // [26] Binary VA: 0x992d70
@@ -433,8 +433,8 @@ void Character::moveTo(const G4Vec3f &pos, const G4Quatf &rot)
 void Character::moveTo(GameObjectInterface *target)
 {
     sub_9E9C10(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),    // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        this,
+        target);
 }
 
 // [82] Binary VA: 0x95ea80
@@ -606,7 +606,7 @@ void Character::updateState()
 // [113] Binary VA: 0x9ac350
 void Character::setVehicle(Vehicle *veh)
 {
-    sub_9AC350(reinterpret_cast<uint32_t *>(this), static_cast<int>(reinterpret_cast<uintptr_t>(veh))); // G4_PTR32
+    sub_9AC350(reinterpret_cast<uint32_t *>(this), veh);
 }
 
 // [114] Binary VA: 0x95ea70
@@ -639,7 +639,7 @@ void Character::leaveCombat(bool force)
 // [117] Binary VA: 0x9e0890
 void Character::vslot117_v182_added()
 {
-    sub_9E0890(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9E0890(this);
 }
 
 // [118] Binary VA: 0x9e0500
@@ -727,7 +727,7 @@ void Character::cleanPhysic()
 // [130] Binary VA: 0x965550
 void Character::onCombat()
 {
-    sub_965550(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_965550(this);
 }
 
 // [131] Binary VA: 0x9a8b80 (g4r_9a8b80)
@@ -818,7 +818,7 @@ bool Character::canDetect(LevelObject *obj)
 {
     return static_cast<uint8_t>(sub_99E420(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(obj)))) != 0; // G4_PTR32
+        obj)) != 0;
 }
 
 // [145] Binary VA: 0x971990 (softfp double)
@@ -876,7 +876,7 @@ bool Character::checkVehicleInteractionAndDistance(Vehicle *v, float &outDist) c
 // [153] Binary VA: 0x9ea430
 void Character::openVehicleDoor(Vehicle *v)
 {
-    sub_9EA430(this, reinterpret_cast<uint32_t *>(v)); // G4_PTR32
+    sub_9EA430(this, reinterpret_cast<uint32_t *>(v));
 }
 
 // [154] Binary VA: 0x9ea080
@@ -901,7 +901,7 @@ bool Character::triggerEnterVehicle(bool a, Vehicle *v, bool b)
 {
     (void)b;
     return sub_9ACD20(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a ? 1u : 0u,
         reinterpret_cast<uint8_t *>(v)) != 0;
 }
@@ -934,13 +934,13 @@ void Character::initializeEnterVehicle(bool flag)
 // [161] Binary VA: 0xa014a0
 void Character::startEnterVehicle()
 {
-    sub_A014A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A014A0(this);
 }
 
 // [162] Binary VA: 0x9d5630
 void Character::endEnterVehicle()
 {
-    sub_9D5630(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D5630(this);
 }
 
 // [163] Binary VA: 0x9ea830 (g4r_9ea830)
@@ -1000,7 +1000,7 @@ void Character::endExitVehicle()
 // [171] Binary VA: 0x9e9740
 void Character::startEjectVehicle()
 {
-    sub_9E9740(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9E9740(this);
 }
 
 // [172] Binary VA: 0x9655a0

@@ -26633,8 +26633,9 @@ void sub_7ACB50(int a1, int a2)
 // Function: sub_7ACC20  (binary VA: 0x7acc20)
 // Original: sub_7ACC20
 // ----------------------------------------------------------------------------
-int sub_7ACC20(int a1, int *a2)
+int sub_7ACC20(const void *a1_ptr, int *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   int v5;
   char *v6;
@@ -26880,7 +26881,7 @@ void sub_7AD090()
   *(double *)&v5[2] = (double)v2;
   gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v19, (const gameswf::ASValue::Self *)v5);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v5);
-  sub_7ACC20((int)(uintptr_t)(&dword_20D63A8), &v14);
+  sub_7ACC20(&dword_20D63A8, &v14);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v19);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v18);
   if ( v15 != nullptr )
@@ -26906,7 +26907,7 @@ void sub_7AD090()
   v7[0] = 2;
   gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v13, (const gameswf::ASValue::Self *)v7);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v7);
-  sub_7ACC20((int)(uintptr_t)(&dword_20D63D4), &v8);
+  sub_7ACC20(&dword_20D63D4, &v8);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v13);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v12);
   if ( v9 != nullptr )
@@ -47329,8 +47330,10 @@ LABEL_54:
 // Function: sub_7D5740  (binary VA: 0x7d5740)
 // Original: sub_7D5740
 // ----------------------------------------------------------------------------
-int sub_7D5740(long double a1, int a2, int a3)
+int sub_7D5740(long double a1, const void *a2_ptr, const void *a3_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7d5740)((uint32_t)a2, (uint32_t)a3);
 }
 
@@ -51639,8 +51642,9 @@ int sub_7E0BE0(int a1)
 // Function: sub_7E0DC0  (binary VA: 0x7e0dc0)
 // Original: sub_7E0DC0
 // ----------------------------------------------------------------------------
-void sub_7E0DC0(int a1, uint32_t *a2)
+void sub_7E0DC0(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_7e0dc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 

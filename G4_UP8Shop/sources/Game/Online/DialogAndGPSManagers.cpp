@@ -46,7 +46,7 @@ static void InitGpsTargetFromScreenPair(GPSManager::GPSTarget &dst, int32_t valA
     gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&asB));
 
     sub_7ACC20(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&dst)), // G4_PTR32
+        &dst,
         reinterpret_cast<int *>(&tmp));
 
     gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&tmp.m_asValue1C));

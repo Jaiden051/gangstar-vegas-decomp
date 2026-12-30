@@ -267,8 +267,9 @@ uint32_t ** sub_C11080(uint32_t *a1)
 // Function: sub_C11180  (binary VA: 0xc11180)
 // Original: sub_C11180
 // ----------------------------------------------------------------------------
-int sub_C11180(int a1, uint8_t a2)
+int sub_C11180(const void *a1_ptr, uint8_t a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   uint8_t v3; // di
   int *v4;
@@ -3183,8 +3184,9 @@ LABEL_58:
 // Function: sub_C15940  (binary VA: 0xc15940)
 // Original: sub_C15940
 // ----------------------------------------------------------------------------
-int sub_C15940(int a1)
+int sub_C15940(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void *v1;
   char v2; // di
   int v3;
@@ -3555,8 +3557,9 @@ int sub_C16350(uint32_t *a1, int a2)
 // Function: sub_C163A0  (binary VA: 0xc163a0)
 // Original: sub_C163A0
 // ----------------------------------------------------------------------------
-int sub_C163A0(int a1, int a2)
+int sub_C163A0(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint32_t *)(a1 + 192) = a2;
   return a1;
 }
@@ -4899,8 +4902,9 @@ uint32_t * sub_C180D0(uint32_t *a1)
 // Function: sub_C180F0  (binary VA: 0xc180f0)
 // Original: sub_C180F0
 // ----------------------------------------------------------------------------
-int sub_C180F0(int a1, char a2)
+int sub_C180F0(const void *a1_ptr, char a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c180f0)((uint32_t)a1, (uint32_t)a2);
 }
 
@@ -5889,8 +5893,9 @@ int sub_C1BB90(uint32_t *a1)
 // Function: sub_C1BBF0  (binary VA: 0xc1bbf0)
 // Original: sub_C1BBF0
 // ----------------------------------------------------------------------------
-int sub_C1BBF0(int a1)
+int sub_C1BBF0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int result;

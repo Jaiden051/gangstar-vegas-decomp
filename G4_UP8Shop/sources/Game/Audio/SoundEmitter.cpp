@@ -76,7 +76,7 @@ SoundEmitter::SoundEmitter(const char *className)
 // Binary VA: 0x5c1b80 (non-circular forwarder to TU03)
 void SoundEmitter::DeclareProperties()
 {
-    sub_5C1B80(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5C1B80(this);
 }
 
 // Binary VA: 0x5a7e40
@@ -416,7 +416,7 @@ void VoxAmbienceZone::SetMinMaxDistance()
 // Binary VA: 0x5c3470 (non-circular forwarder to TU03)
 void VoxAmbienceZone::RegisterEmitter()
 {
-    sub_5C3470(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5C3470(this);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

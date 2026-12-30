@@ -190,7 +190,7 @@ TriggerZone::~TriggerZone()
 // [0] Binary VA: 0x71edc0 (kept intact in TU09)
 void TriggerZone::DeclareProperties()
 {
-    sub_71EDC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_71EDC0(this);
 }
 
 // [1] Binary VA: 0x715080
@@ -578,7 +578,7 @@ void MissionZone::PostLoadProperties()
         {
             uint32_t off = static_cast<uint32_t>(32 * cat);
             sub_C163A0(
-                static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+                this,
                 *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dword_20D9A10 + off + 16))); // G4_PTR32
             if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dword_20D9A10 + off + 12)) == 0) // G4_PTR32
                 m_mapFlags |= 0x10u;

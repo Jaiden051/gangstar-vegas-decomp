@@ -164,8 +164,8 @@ bool GS3DStuff::isDrawable()
 void GS3DStuff::onEvent(const IEvent *evt, const EventManager *)
 {
     sub_61EB80(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(evt))); // G4_PTR32
+        this,
+        evt);
 }
 
 // Binary VA: 0x63a530

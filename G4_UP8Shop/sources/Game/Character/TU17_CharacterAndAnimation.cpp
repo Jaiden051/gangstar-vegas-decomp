@@ -1165,8 +1165,9 @@ int sub_965540()
 // Function: sub_965550  (binary VA: 0x965550)
 // Original: sub_965550
 // ----------------------------------------------------------------------------
-int sub_965550(int a1)
+int sub_965550(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint8_t *)(a1 + 1103) = 1;
   return a1;
 }
@@ -1255,8 +1256,9 @@ int sub_965610(int a1, char a2)
 // Function: sub_965640  (binary VA: 0x965640)
 // Original: sub_965640
 // ----------------------------------------------------------------------------
-int sub_965640(int a1)
+int sub_965640(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   sub_C12620(a1);
   G4_VCALL<void>(a1, 40, 2, 0);
   G4_VCALL<void>(a1, 68);
@@ -1270,7 +1272,7 @@ int sub_965640(int a1)
 int sub_9656A0(const void *a1_ptr, uint8_t a2)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return sub_C11180(a1, a2);
+  return sub_C11180((const void *)(uintptr_t)(a1), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5723,7 +5725,7 @@ void sub_96D020(int a1)
   v1 = *(uint32_t *)(a1 + 1900);
   if ( v1 < 0 || v1 >= (unsigned int)dword_20D95A0 )
     *(uint32_t *)(a1 + 1900) = 0;
-  sub_C180F0(a1, 1);
+  sub_C180F0((const void *)(uintptr_t)(a1), 1);
   v2 = *(uint32_t *)(a1 + 476);
   v3 = sub_A04BF0();
   v17 = sub_C01ED0(v3, v2);
@@ -8040,15 +8042,16 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 int sub_9722F0(int a1, int a2)
 {
-  return sub_972300(a1 - 8, a2);
+  return sub_972300((const void *)(uintptr_t)(a1 - 8), a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_972300  (binary VA: 0x972300)
 // Original: sub_972300
 // ----------------------------------------------------------------------------
-char sub_972300(int a1, int a2)
+char sub_972300(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
   int v4;
@@ -23684,8 +23687,9 @@ uint32_t * sub_993B70(int a1)
 // Function: sub_994260  (binary VA: 0x994260)
 // Original: sub_994260
 // ----------------------------------------------------------------------------
-int sub_994260(int a1, uint8_t a2)
+int sub_994260(const void *a1_ptr, uint8_t a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   glitch::scene::ISceneNode::Self *v3;
   glitch::scene::ISceneNode::Self *v4;
@@ -26056,8 +26060,10 @@ void sub_99C530(int a1)
 // Original: sub_99C580
 // ----------------------------------------------------------------------------
 extern "C" void g4r_99c580(void);
-int sub_99C580(int a1, long double a2, int a3)
+int sub_99C580(const void *a1_ptr, long double a2, const void *a3_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   (void)a2;
   return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_99c580)(a1, a3);
 }
@@ -26072,7 +26078,7 @@ int sub_99C9A0(long double a1, int a2)
 
   result = a2;
   if ( *(int *)(a2 + 20) <= 0 )
-    return sub_99C580(a2, a1, a2);
+    return sub_99C580((const void *)(uintptr_t)(a2), a1, (const void *)(uintptr_t)(a2));
   return result;
 }
 
@@ -26411,8 +26417,9 @@ int sub_99CEA0(int *a1)
 // Function: sub_99D0E0  (binary VA: 0x99d0e0)
 // Original: sub_99D0E0
 // ----------------------------------------------------------------------------
-int sub_99D0E0(int a1)
+int sub_99D0E0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   char *v2;
   uint32_t *v3;
@@ -27032,8 +27039,9 @@ int sub_99D0E0(int a1)
 // Function: sub_99E420  (binary VA: 0x99e420)
 // Original: sub_99E420
 // ----------------------------------------------------------------------------
-unsigned int sub_99E420(void *a1_raw, int a2)
+unsigned int sub_99E420(void *a1_raw, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int *v2;
   int v3;
@@ -31259,8 +31267,9 @@ void sub_9AC2F0(int a1)
 // Function: sub_9AC350  (binary VA: 0x9ac350)
 // Original: sub_9AC350
 // ----------------------------------------------------------------------------
-int sub_9AC350(uint32_t *a1, int a2)
+int sub_9AC350(uint32_t *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   int result;
   glitch::scene::ISceneNode::Self *v4;
@@ -31660,8 +31669,9 @@ void sub_9ACBD0(uint32_t *a1)
 // Function: sub_9ACD20  (binary VA: 0x9acd20)
 // Original: sub_9ACD20
 // ----------------------------------------------------------------------------
-int sub_9ACD20(int a1, uint8_t a2, uint8_t *a3)
+int sub_9ACD20(const void *a1_ptr, uint8_t a2, uint8_t *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint8_t *v3;
   int result;
   int v5;
@@ -41608,8 +41618,9 @@ void sub_9D5520(uint32_t *a1)
 // Function: sub_9D5630  (binary VA: 0x9d5630)
 // Original: sub_9D5630
 // ----------------------------------------------------------------------------
-int sub_9D5630(int a1)
+int sub_9D5630(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
 
@@ -42335,7 +42346,7 @@ int sub_9D73D0(uint32_t *a1, uint8_t a2)
 
   G4_VCALL<void>(a1, 60, 1);
   G4_VCALL<void>(a1, 40, 2, 1);
-  sub_C15940((int)(uintptr_t)(a1));
+  sub_C15940(a1);
   if ( a2 != 0 )
     return G4_VCALL<int>(a1, 64, a2);
   sub_9D4450((int)(uintptr_t)(a1), 156, 1065353216, 0, 0, 0);
@@ -42361,13 +42372,14 @@ int sub_9D73D0(uint32_t *a1, uint8_t a2)
 // Function: sub_9D7500  (binary VA: 0x9d7500)
 // Original: sub_9D7500
 // ----------------------------------------------------------------------------
-int sub_9D7500(int a1)
+int sub_9D7500(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int result;
 
   v1 = sub_C170A0(a1);
-  sub_C1BBF0(a1);
+  sub_C1BBF0((const void *)(uintptr_t)(a1));
   sub_982E60(a1, 0, 0);
   result = v1;
   *(uint8_t *)(a1 + 3377) = 1;
@@ -44723,8 +44735,9 @@ int sub_9E0500(uint32_t *a1)
 // Function: sub_9E0890  (binary VA: 0x9e0890)
 // Original: sub_9E0890
 // ----------------------------------------------------------------------------
-int sub_9E0890(int a1)
+int sub_9E0890(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v2;
   glitch::scene::ISceneNode::Self *v3;
@@ -45986,8 +45999,9 @@ int sub_9E7C40(int a1, int a2)
 // Function: sub_9E9740  (binary VA: 0x9e9740)
 // Original: sub_9E9740
 // ----------------------------------------------------------------------------
-int sub_9E9740(int a1)
+int sub_9E9740(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int v3;
@@ -46079,8 +46093,10 @@ void sub_9E99D0(int a1)
 // Function: sub_9E9C10  (binary VA: 0x9e9c10)
 // Original: sub_9E9C10
 // ----------------------------------------------------------------------------
-int sub_9E9C10(int a1, int a2)
+int sub_9E9C10(const void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   int *v2;
   int v3;
   bool v4;
@@ -49201,8 +49217,9 @@ int sub_A01190(int *a1)
 // Function: sub_A014A0  (binary VA: 0xa014a0)
 // Original: sub_A014A0
 // ----------------------------------------------------------------------------
-void sub_A014A0(int a1)
+void sub_A014A0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   int v2;
   uint32_t *v3;

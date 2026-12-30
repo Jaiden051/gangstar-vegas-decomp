@@ -1509,8 +1509,9 @@ uint32_t * sub_85CC90(const void *a1_ptr, const void *a2_ptr)
 // Function: sub_85CCF0  (binary VA: 0x85ccf0)
 // Original: sub_85CCF0
 // ----------------------------------------------------------------------------
-uint32_t * sub_85CCF0(int a1, uint32_t *a2)
+uint32_t * sub_85CCF0(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *result;
   uint32_t *v3;
   int v4;
@@ -1557,8 +1558,9 @@ uint32_t * sub_85CCF0(int a1, uint32_t *a2)
 // Function: sub_85CDE0  (binary VA: 0x85cde0)
 // Original: sub_85CDE0
 // ----------------------------------------------------------------------------
-int sub_85CDE0(int a1)
+int sub_85CDE0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return ((sub_C10F50(a1)), (int)0);
 }
 
@@ -1743,15 +1745,16 @@ int sub_85D1F0(const void *a1_ptr, int a2, char a3)
 // ----------------------------------------------------------------------------
 long double sub_85D210(int a1, int a2, int a3, int a4)
 {
-  return sub_85D220(a1 - 460, a2, a3, COERCE_FLOAT(a4));
+  return sub_85D220((const void *)(uintptr_t)(a1 - 460), a2, a3, COERCE_FLOAT(a4));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_85D220  (binary VA: 0x85d220)
 // Original: sub_85D220
 // ----------------------------------------------------------------------------
-long double sub_85D220(int a1, int a2, int a3, float a4)
+long double sub_85D220(const void *a1_ptr, int a2, int a3, float a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   float v4; // xmm0_4
   int v6;
 
@@ -6057,8 +6060,9 @@ uint32_t * sub_862FC0(uint32_t *a1)
 // Function: sub_8630B0  (binary VA: 0x8630b0)
 // Original: sub_8630B0
 // ----------------------------------------------------------------------------
-int sub_8630B0(int a1, char a2, float a3)
+int sub_8630B0(const void *a1_ptr, char a2, float a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char v3;
   float v4; // xmm2_4
   float v5; // xmm2_4
@@ -7594,15 +7598,16 @@ LABEL_25:
 // ----------------------------------------------------------------------------
 int sub_866E10(int a1)
 {
-  return sub_866E20(a1 - 464);
+  return sub_866E20((const void *)(uintptr_t)(a1 - 464));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_866E20  (binary VA: 0x866e20)
 // Original: sub_866E20
 // ----------------------------------------------------------------------------
-int sub_866E20(int a1)
+int sub_866E20(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v3;
   int v4;
@@ -18596,8 +18601,9 @@ int sub_87C3F0(int a1)
 // Function: sub_87C510  (binary VA: 0x87c510)
 // Original: sub_87C510
 // ----------------------------------------------------------------------------
-int sub_87C510(int a1)
+int sub_87C510(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
 
   result = *(uint32_t *)(a1 + 904);
@@ -19011,8 +19017,9 @@ int sub_87D080(int a1)
 // Function: sub_87D260  (binary VA: 0x87d260)
 // Original: sub_87D260
 // ----------------------------------------------------------------------------
-int sub_87D260(int a1)
+int sub_87D260(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char v1; // di
   int result;
   int v3;
@@ -19031,7 +19038,7 @@ int sub_87D260(int a1)
   _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
 
   v1 = sub_C170A0(a1);
-  sub_C1BBF0(a1);
+  sub_C1BBF0((const void *)(uintptr_t)(a1));
   *(uint32_t *)(a1 + 1016) &= ~0x10000000u;
   if ( v1 == 0 )
   {
@@ -19533,7 +19540,7 @@ int sub_880B60(const void *a1_ptr)
   alignas(8) int v13;
   int v14[8];
 
-  sub_91BB80(a1);
+  sub_91BB80((const void *)(uintptr_t)(a1));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v14), "VTOL", (int)(uintptr_t)(&v13));
   sub_8B7A30(a1, "vehicleName", a1 + 6272, v14);
   g4_std::string::Destroy(v14);
@@ -19623,8 +19630,9 @@ int sub_880B60(const void *a1_ptr)
 // Function: sub_881310  (binary VA: 0x881310)
 // Original: sub_881310
 // ----------------------------------------------------------------------------
-int sub_881310(int a1)
+int sub_881310(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   uint32_t *v3;
@@ -20064,7 +20072,7 @@ int sub_8828A0(const void *a1_ptr)
   int a1 = (int)(uintptr_t)a1_ptr;
   union { alignas(8) int v2; uint8_t _g4_pad_v2[5]; };
 
-  sub_881310(a1);
+  sub_881310((const void *)(uintptr_t)(a1));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v2) + 1, "car_taxi.hkt", (int)(uintptr_t)(&v2));
   sub_8B7A30(a1, "PhysicsFile", a1 + 2536, (char *)&v2 + 1);
   return ((g4_std::string::Destroy((char *)&v2 + 1)), (int)0);
@@ -20111,7 +20119,7 @@ int sub_882920(const void *a1_ptr)
   union { alignas(4) uint8_t v30[7]; uint8_t _g4_pad_v30[8]; };
   int v31[8];
 
-  sub_881310(a1);
+  sub_881310((const void *)(uintptr_t)(a1));
   sub_8B7B60(a1, "pickupOffsetUp", a1 + 6680, 1069547520);
   sub_8B7B60(a1, "pickupOffsetDown", a1 + 6684, 0);
   sub_8B7B60(a1, "CenterOfMassFallingOffset", a1 + 4652, 1053609165);
@@ -21062,8 +21070,9 @@ int sub_885230(int *a1)
 // Function: sub_8852D0  (binary VA: 0x8852d0)
 // Original: sub_8852D0
 // ----------------------------------------------------------------------------
-int sub_8852D0(int a1)
+int sub_8852D0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int v3;
@@ -23358,7 +23367,7 @@ int sub_88E9D0(uint32_t *a1, uint8_t a2)
       *((uint8_t *)a1 + 1002) = 0;
       (*(void (**)(uint32_t *, int, int))(v3 + 40))(a1, 2, 1);
       v8 = (glitch::core::CMatrix4<float> *)(&dword_0 + 1);
-      sub_C15940((int)(uintptr_t)(a1));
+      sub_C15940(a1);
 LABEL_5:
       G4_VCALL<void>(a1, 64, v8);
       goto LABEL_6;
@@ -23374,7 +23383,7 @@ LABEL_5:
     v6 = *a1;
     *((uint8_t *)a1 + 1002) = 0;
     (*(void (**)(uint32_t *, int, int))(v6 + 40))(a1, 2, 1);
-    sub_C15940((int)(uintptr_t)(a1));
+    sub_C15940(a1);
   }
   else
   {
@@ -23382,7 +23391,7 @@ LABEL_5:
     *((uint8_t *)a1 + 1002) = 0;
     (*(void (**)(uint32_t *, int, int))(v7 + 40))(a1, 2, 1);
     v8 = (glitch::core::CMatrix4<float> *)a2;
-    sub_C15940((int)(uintptr_t)(a1));
+    sub_C15940(a1);
     if ( a2 != 0 )
       goto LABEL_5;
   }
@@ -27590,7 +27599,7 @@ LABEL_15:
   G4_VCALL<void>(v1, 40, 256, 1);
   sub_891930(v1, *(uint32_t *)(v1 + 1092));
   sub_C166A0(v1);
-  sub_C180F0(v1, 2);
+  sub_C180F0((const void *)(uintptr_t)(v1), 2);
   v24 = *(uint32_t *)(v1 + 1064);
   *(uint8_t *)(v1 + 1004) = (*(uint8_t *)(v1 + 176) & 4) != 0;
   *(uint32_t *)(v1 + 1064) = v24 * v24;
@@ -28744,8 +28753,9 @@ uint32_t * sub_8A0290(int a1)
 // Function: sub_8A06B0  (binary VA: 0x8a06b0)
 // Original: sub_8A06B0
 // ----------------------------------------------------------------------------
-unsigned int sub_8A06B0(int a1)
+unsigned int sub_8A06B0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   g4_cxa_guard_t *v1;
   int v2;
   int v3;

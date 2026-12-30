@@ -121,7 +121,7 @@ const char *TemplateData::GetMetaValue(const char *key, bool inherit) const
     return reinterpret_cast<const char *>(static_cast<uintptr_t>(sub_A3DC80(
         reinterpret_cast<uint32_t *>(const_cast<TemplateData *>(this)),
         const_cast<char *>(key),
-        inherit ? 1 : 0))); // G4_PTR32
+        inherit ? 1 : 0)));
 }
 
 void TemplateData::PopulateProps() { sub_A7C810(reinterpret_cast<int *>(this)); }

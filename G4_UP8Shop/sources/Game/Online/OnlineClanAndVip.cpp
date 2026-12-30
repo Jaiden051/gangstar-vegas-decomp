@@ -334,10 +334,10 @@ SocialClanEvent::~SocialClanEvent()
     sub_A3C1F0(reinterpret_cast<void *>(base + 140));
     g4_std::Rb_tree_pair_int_RewardInfo_pair_604577::M_erase(
         static_cast<int>(base + 116),
-        *reinterpret_cast<void **>(base + 124)); // G4_PTR32
+        *reinterpret_cast<void **>(base + 124));
     g4_std::Rb_tree_pair_int_vector_RewardIn_8dc0e7::M_erase(
         static_cast<int>(base + 92),
-        *reinterpret_cast<void **>(base + 100)); // G4_PTR32
+        *reinterpret_cast<void **>(base + 100));
 }
 
 // ============================================================================
@@ -495,7 +495,7 @@ AvatarCacheManager::~AvatarCacheManager()
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 200));
     g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
         static_cast<int>(base + 176),
-        *reinterpret_cast<uint32_t **>(base + 184)); // G4_PTR32
+        *reinterpret_cast<uint32_t **>(base + 184));
 
     void *dequeMap = *reinterpret_cast<void **>(base + 136);
     if (dequeMap != nullptr)
@@ -509,7 +509,7 @@ AvatarCacheManager::~AvatarCacheManager()
 
     std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
         static_cast<int>(base + 104),
-        *reinterpret_cast<void **>(base + 112)); // G4_PTR32
+        *reinterpret_cast<void **>(base + 112));
     Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(base + 88));
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 64));
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 60));
@@ -643,7 +643,7 @@ ClanServiceManager::~ClanServiceManager()
 
         std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
             static_cast<int>(reinterpret_cast<uintptr_t>(slotEnd - 104)),
-            *reinterpret_cast<void **>(slotEnd - 96)); // G4_PTR32
+            *reinterpret_cast<void **>(slotEnd - 96));
 
         auto *reqEnd = *reinterpret_cast<glf::Mutex::Self **>(slotEnd - 112);
         for (auto *it = *reinterpret_cast<glf::Mutex::Self **>(slotEnd - 116); reqEnd != it; it = reinterpret_cast<glf::Mutex::Self *>(reinterpret_cast<char *>(it) + 20))

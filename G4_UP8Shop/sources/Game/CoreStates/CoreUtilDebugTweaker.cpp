@@ -439,7 +439,7 @@ TweakerRangeTypeBoolSaveable::TweakerRangeTypeBoolSaveable()
 // Binary VA: 0xafaa60; Thn12: 0xafaa50
 void TweakerRangeTypeBoolSaveable::DeclareProperties()
 {
-    sub_AFAA60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_AFAA60(this);
 }
 
 // Binary VA: 0xaf4770 (NOP); Thn12: 0xaf4760 (NOP)

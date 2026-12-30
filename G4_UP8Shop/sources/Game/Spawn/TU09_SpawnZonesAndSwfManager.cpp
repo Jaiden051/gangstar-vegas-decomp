@@ -4435,8 +4435,9 @@ int sub_71E730(int a1)
 // Function: sub_71EDC0  (binary VA: 0x71edc0)
 // Original: sub_71EDC0
 // ----------------------------------------------------------------------------
-int sub_71EDC0(int a1)
+int sub_71EDC0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   char *v2;
   uint32_t *v3;
@@ -4865,7 +4866,7 @@ int sub_71F9F0(const void *a1_ptr)
   union { uint32_t *v7; uint32_t *v8; };
   int v9[3];
 
-  sub_71EDC0(a1);
+  sub_71EDC0((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
@@ -4912,7 +4913,7 @@ int sub_71FB30(const void *a1_ptr)
   alignas(8) uint8_t v11[4];
   alignas(4) uint8_t v12[32];
 
-  sub_71EDC0(a1);
+  sub_71EDC0((const void *)(uintptr_t)(a1));
   *(uint32_t *)&v10[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   g4_std::string::construct_copy(v11, &v10[1]);
   v8 = (uint32_t *)opNew(0x14u);
@@ -4970,7 +4971,7 @@ int sub_71FD10(const void *a1_ptr)
   union { uint32_t *v7; uint32_t *v8; };
   int v9[3];
 
-  sub_71EDC0(a1);
+  sub_71EDC0((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);

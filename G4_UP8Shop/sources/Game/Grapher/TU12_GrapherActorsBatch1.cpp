@@ -5341,7 +5341,7 @@ int sub_82BD20(int a1, int a2, int a3, int a4)
   result = a1;
   v5 = *(uint32_t *)(a1 + 12);
   if ( v5 != 0 )
-    return sub_801E70(v5, COERCE_INT((float)a3), COERCE_INT((float)a4), a1 + 24, *(uint32_t *)(a1 + 128));
+    return sub_801E70((const void *)(uintptr_t)(v5), COERCE_INT((float)a3), COERCE_INT((float)a4), (const void *)(uintptr_t)(a1 + 24), *(uint32_t *)(a1 + 128));
   return result;
 }
 
@@ -5974,8 +5974,10 @@ int sub_82D640(int a1, char *a2)
 // Function: sub_82D6C0  (binary VA: 0x82d6c0)
 // Original: sub_82D6C0
 // ----------------------------------------------------------------------------
-void sub_82D6C0(int a1, int a2, uint32_t *a3)
+void sub_82D6C0(const void *a1_ptr, const void *a2_ptr, uint32_t *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v3;
   int v4;
   int v5;
@@ -6068,7 +6070,7 @@ void sub_82D9A0(int a1, uint32_t *a2)
       if ( v2 == v3 )
         return;
     }
-    sub_82D6C0(a1, v2, a2);
+    sub_82D6C0((const void *)(uintptr_t)(a1), (const void *)(uintptr_t)(v2), a2);
   }
 }
 
@@ -6339,8 +6341,10 @@ int sub_82F080(int a1, int a2)
 // Function: sub_82F0F0  (binary VA: 0x82f0f0)
 // Original: sub_82F0F0
 // ----------------------------------------------------------------------------
-int sub_82F0F0(int *a1, int a2, int a3)
+int sub_82F0F0(int *a1, const void *a2_ptr, const void *a3_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
   int v4;
   int v5;

@@ -450,7 +450,7 @@ Vehicle::Vehicle(const char *className)
 }
 
 // [0] Binary VA: 0x881310
-void Vehicle::DeclareProperties() { sub_881310(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::DeclareProperties() { sub_881310(this); }
 // [1] Binary VA: 0x89bcf0
 void Vehicle::PostLoadProperties() { sub_89BCF0(reinterpret_cast<uint32_t *>(this)); }
 // [2..3] Binary VA: 0x89f110 (D1) / 0x89fa40 (D0), -12 (0x89f100 / 0x89fa30)
@@ -459,7 +459,7 @@ Vehicle::~Vehicle() { DestroyVehicleOwnFields(this); }
 const void *Vehicle::GetRttiStatic() { return &dword_20D68D0; }
 const void *Vehicle::GetRtti() const { return GetRttiStatic(); }
 // [5] Binary VA: 0x85cde0
-void Vehicle::WarmUp() { sub_85CDE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::WarmUp() { sub_85CDE0(this); }
 // [6] Binary VA: 0x89abe0
 void Vehicle::Update(int32_t dt) { sub_89ABE0(reinterpret_cast<uint8_t *>(this), dt); }
 // [8] Binary VA: 0x861870
@@ -469,7 +469,7 @@ void Vehicle::loadSceneNode(bool async) { sub_85D180(this, async ? 1u : 0u); }
 // [16] Binary VA: 0x8a0290 [g4r]
 void Vehicle::init() { g4r_8a0290(this); }
 // [17] Binary VA: 0x8a06b0
-void Vehicle::clean() { sub_8A06B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::clean() { sub_8A06B0(this); }
 // [18] Binary VA: 0x885670 [g4r]
 void Vehicle::UpdateAmbient3dSound() { g4r_885670(this); }
 // [19] Binary VA: 0x862fc0
@@ -485,7 +485,7 @@ void Vehicle::DoOnPostSpawn() { sub_85BEC0(this); }
 // [24] Binary VA: 0x891760
 void Vehicle::OnDespawn() { sub_891760(reinterpret_cast<uint32_t *>(this)); }
 // [25] Binary VA: 0x87d260
-void Vehicle::enable() { sub_87D260(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::enable() { sub_87D260(this); }
 // [26] Binary VA: 0x89d5b0 [g4r]
 void Vehicle::disable() { g4r_89d5b0(reinterpret_cast<uint32_t *>(this)); }
 // [27] Binary VA: 0x861270
@@ -548,7 +548,7 @@ void Vehicle::AwardRespect() { g4r_8af910(this); }
 // [68] Binary VA: 0x85d0c0
 void Vehicle::tagForKill(bool tag) { sub_85D0C0(reinterpret_cast<int *>(this), tag ? 1 : 0); }
 // [77] Binary VA: 0x85ccf0
-void Vehicle::SetPosition(const G4Vec3f &pos) { sub_85CCF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&pos))); }
+void Vehicle::SetPosition(const G4Vec3f &pos) { sub_85CCF0(this, reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&pos))); }
 // [79] Binary VA: 0x85cc90
 void Vehicle::SetRotation(const G4Quatf &quat) { sub_85CC90(this, &quat); }
 // [82] Binary VA: 0x8acfa0
@@ -566,7 +566,7 @@ void Vehicle::removeFromDebugger() {}
 
 // --- Vehicle new virtual slots [91..209] ---
 // [91] Binary VA: 0x8852d0
-void Vehicle::_cleanupSounds(bool /*flag*/) { sub_8852D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::_cleanupSounds(bool /*flag*/) { sub_8852D0(this); }
 // [92] Binary VA: 0x886650 -> jmp 0x886200 [g4r]
 void Vehicle::InitSounds() { g4r_886200(this); }
 // [93] Binary VA: 0x8acea0 (nop)
@@ -590,7 +590,7 @@ void Vehicle::ResetLastDamageFilter() { sub_8ACF50(this); }
 // [102] Binary VA: 0x8acf80
 void Vehicle::SetWasAttackedThisFrame(bool value) { sub_8ACF80(this, value ? 1 : 0); }
 // [103] Binary VA: 0x85d220, -460 thunk 0x85d210 (softfp double)
-double Vehicle::WheelFrictionCallback(int32_t wheelIndex, int32_t materialType, float friction) { return static_cast<double>(sub_85D220(static_cast<int>(reinterpret_cast<uintptr_t>(this)), wheelIndex, materialType, friction)); }
+double Vehicle::WheelFrictionCallback(int32_t wheelIndex, int32_t materialType, float friction) { return static_cast<double>(sub_85D220(this, wheelIndex, materialType, friction)); }
 // [104] Binary VA: 0x8858f0 [g4r]
 void Vehicle::startDriving() { g4r_8858f0(this); }
 // [105] Binary VA: 0x885c50 [g4r]
@@ -608,7 +608,7 @@ void Vehicle::accelerate(float value) { sub_85CFA0(this, FloatBits(value)); }
 // [111] Binary VA: 0x85b3d0
 void Vehicle::brake(float value) { sub_85B3D0(this, FloatBits(value)); }
 // [112] Binary VA: 0x8630b0
-void Vehicle::turn(bool flag, float value) { sub_8630B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0, value); }
+void Vehicle::turn(bool flag, float value) { sub_8630B0(this, flag ? 1 : 0, value); }
 // [113] Binary VA: 0x8ad000
 void Vehicle::lift(float value) { sub_8AD000(this, FloatBits(value)); }
 // [114] Binary VA: 0x8ad020
@@ -700,7 +700,7 @@ bool Vehicle::vslot156_v182_added() const { return (static_cast<uint32_t>(sub_8A
 // [157] Binary VA: 0x8673d0
 void Vehicle::loadExplosion(const char *name) { sub_8673D0(this, name); }
 // [158] Binary VA: 0x866e20, -464 thunk 0x866e10 (LOBYTE return mask required!)
-bool Vehicle::PhysicsExplosionCallback(const PhysicsExplosionCInfo &/*info*/, const G4Vec3f &/*impulse*/, const G4Vec3f &/*pos*/, float /*factor*/) { return (static_cast<uint32_t>(sub_866E20(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::PhysicsExplosionCallback(const PhysicsExplosionCInfo &/*info*/, const G4Vec3f &/*impulse*/, const G4Vec3f &/*pos*/, float /*factor*/) { return (static_cast<uint32_t>(sub_866E20(this)) & 0xFFu) != 0; }
 // [159] Binary VA: 0x85b620
 bool Vehicle::isStopped() const { return (static_cast<uint32_t>(sub_85B620(this)) & 0xFFu) != 0; }
 // [160] Binary VA: 0x89afd0 [g4r]
@@ -797,7 +797,7 @@ void Vehicle::UpdateMaxSpeed(bool flag) { sub_861610(this, flag ? 1 : 0); }
 // [204] Binary VA: 0x861310
 void Vehicle::UpdateMaxTorque(bool flag) { sub_861310(this, flag ? 1 : 0); }
 // [205] Binary VA: 0x87c510
-void Vehicle::SetupSceneNodeHierarchy() { sub_87C510(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::SetupSceneNodeHierarchy() { sub_87C510(this); }
 // [206] Binary VA: 0x8a10e0 [g4r]
 void Vehicle::SetupLightSceneNode() { g4r_8a10e0(this); }
 // [207] Binary VA: 0x87c730 [g4r]
@@ -895,7 +895,7 @@ void Moto::Update(int32_t dt) { g4r_89ac80(this, dt); }
 // [16] Binary VA: 0x8a06a0 -> jmp 0x8a0290 [g4r]
 void Moto::init() { g4r_8a0290(this); }
 // [17] Binary VA: 0x8a0b00 -> jmp 0x8a06b0
-void Moto::clean() { sub_8A06B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::clean() { sub_8A06B0(this); }
 // [19] Binary VA: 0x85fad0
 void Moto::Stop() { sub_85FAD0(this); }
 // [20] Binary VA: 0x8a6700 (extern "C" in TU15)

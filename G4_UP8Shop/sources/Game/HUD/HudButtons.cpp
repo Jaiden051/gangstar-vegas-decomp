@@ -122,7 +122,7 @@ void LevelUpButton::OnShow()
         static_cast<int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())),
         static_cast<int>(reinterpret_cast<uintptr_t>(qtyStr)),
         1,
-        skillPoints); // G4_PTR32
+        skillPoints);
 
     int remaining = sub_5B8020(GetPlayerProfileSingleton(), 1);
     uint32_t ig = getIGraphicHud();
@@ -573,7 +573,7 @@ void WeaponSelector::OnProcessTouch(int touchId)
         (*reinterpret_cast<GetTouchDeltaFn *>(*reinterpret_cast<uint32_t *>(dword_20D42C0) + 68))(
             touchDelta,
             static_cast<int>(dword_20D42C0),
-            touchId); // G4_PTR32
+            touchId);
         if (touchDelta[0] != 0 || touchDelta[1] != 0)
             m_isTap = false;
     }
@@ -611,7 +611,7 @@ void WeaponSelector::OpenMenu(const char *menuName, int category)
         reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle),
         static_cast<int>(reinterpret_cast<uintptr_t>(GetSoundManagerSingleton())),
         reinterpret_cast<glf::Self *>(const_cast<char *>("menu_pause")),
-        1028443341); // G4_PTR32
+        1028443341);
     vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle));
 
     int itemCount = sub_5B5830(GetPlayerProfileSingleton(), category);

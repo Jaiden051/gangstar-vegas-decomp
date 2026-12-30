@@ -4559,15 +4559,16 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int sub_B6B5F0(int a1)
 {
-  return sub_B6B600(a1 - 4);
+  return sub_B6B600((const void *)(uintptr_t)(a1 - 4));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_B6B600  (binary VA: 0xb6b600)
 // Original: sub_B6B600
 // ----------------------------------------------------------------------------
-int sub_B6B600(int a1)
+int sub_B6B600(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   char *v2;
   uint32_t *v3;

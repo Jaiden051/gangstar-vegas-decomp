@@ -96,7 +96,7 @@ AbilityManager::AbilityManager()
 {
     const uint32_t defCount = static_cast<uint32_t>(dword_20D9F40);
     m_definitionCount = defCount;
-    sub_7F8FE0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_definitions)), defCount); // G4_PTR32
+    sub_7F8FE0(&m_definitions, defCount);
     if (m_definitionCount != 0)
     {
         int rowOff = 0;
@@ -668,7 +668,7 @@ PhysicsWorld::~PhysicsWorld()
 bool PhysicsWorld::Init(const PhysicsWorldCInfo &info)
 {
     return sub_67D530(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&info))) != 0;
 }
 
@@ -727,7 +727,7 @@ void PhysicsWorld::RemovePushControl(PhysicsBody *body)
 // Binary VA: 0x657f50 (one-way delegation to TU05)
 void PhysicsWorld::ProcessCollision()
 {
-    sub_657F50(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_657F50(this);
 }
 
 // Binary VA: 0x67d740 (softfp double return)
