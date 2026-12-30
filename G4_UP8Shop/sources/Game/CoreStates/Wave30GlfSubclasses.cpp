@@ -457,7 +457,7 @@ int Application::Update() {
 void Application::BeginProfilerEvent(const char * /*n*/) {}
 void Application::EndProfilerEvent() {}
 int  Application::IsUsingSingleThreadedPhysics() { return 0; }
-bool Application::CanAutoRotate() { return sub_B732F0() != 0; }
+bool Application::CanAutoRotate() { return static_cast<uint8_t>(sub_B732F0()) != 0; }
 int  Application::GetReservedFlag16() { return 0; }
 
 // [25] glf::task_detail::TRunnable<PhysicsUpdateTaskFunctor>

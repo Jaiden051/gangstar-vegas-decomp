@@ -613,3 +613,62 @@ static void VerifyGlitchColladaPsS6Layouts() {
 } // namespace ps
 } // namespace collada
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20701A4, _ZTTN6glitch7collada2ps15CParticleSystemE, 4); // [ZTT_SUB_VTT] 0x20701a4
+G4_BIND_VTABLE(off_20701AC, _ZTTN6glitch7collada2ps15CParticleSystemE, 12); // [ZTT_SUB_VTT] 0x20701ac
+G4_BIND_VTABLE(off_20701B4, _ZTTN6glitch7collada2ps15CParticleSystemE, 20); // [ZTT_SUB_VTT] 0x20701b4
+G4_BIND_VTABLE(off_20701BC, _ZTTN6glitch7collada2ps15CParticleSystemE, 28); // [ZTT_SUB_VTT] 0x20701bc
+G4_BIND_VTABLE(off_20701C4, _ZTTN6glitch7collada2ps15CParticleSystemE, 36); // [ZTT_SUB_VTT] 0x20701c4
+G4_BIND_VTABLE(off_20701CC, _ZTTN6glitch7collada2ps15CParticleSystemE, 44); // [ZTT_SUB_VTT] 0x20701cc
+G4_BIND_VTABLE(off_20701D4, _ZTTN6glitch7collada2ps15CParticleSystemE, 52); // [ZTT_SUB_VTT] 0x20701d4
+G4_BIND_VTABLE(off_20701DC, _ZTTN6glitch7collada2ps15CParticleSystemE, 60); // [ZTT_SUB_VTT] 0x20701dc
+G4_BIND_VTABLE(off_20701E4, _ZTTN6glitch7collada2ps15CParticleSystemE, 68); // [ZTT_SUB_VTT] 0x20701e4
+G4_BIND_VTABLE(off_207022C, _ZTVN6glitch7collada2ps15CParticleSystemE, 12); // [ZTV] 0x207022c
+G4_BIND_VTABLE(off_2070248, _ZTVN6glitch7collada2ps15CParticleSystemE, 40); // [ZTV] 0x2070248
+G4_BIND_VTABLE(off_207025C, _ZTVN6glitch7collada2ps15CParticleSystemE, 60); // [ZTV] 0x207025c
+G4_BIND_VTABLE(off_2070270, _ZTVN6glitch7collada2ps15CParticleSystemE, 80); // [ZTV] 0x2070270
+G4_BIND_VTABLE(off_2070284, _ZTVN6glitch7collada2ps15CParticleSystemE, 100); // [ZTV] 0x2070284
+G4_BIND_VTABLE(off_2070298, _ZTVN6glitch7collada2ps15CParticleSystemE, 120); // [ZTV] 0x2070298
+G4_BIND_VTABLE(off_20702B0, _ZTVN6glitch7collada2ps15CParticleSystemE, 144); // [ZTV] 0x20702b0
+G4_BIND_VTABLE(off_20702C4, _ZTVN6glitch7collada2ps15CParticleSystemE, 164); // [ZTV] 0x20702c4
+G4_BIND_VTABLE(off_20702D8, _ZTVN6glitch7collada2ps15CParticleSystemE, 184); // [ZTV] 0x20702d8
+G4_BIND_VTABLE(off_20702F4, _ZTVN6glitch7collada2ps15CParticleSystemE, 212); // [ZTV] 0x20702f4
+G4_BIND_VTABLE(off_2070310, _ZTVN6glitch7collada2ps16IParticleContextE, 8); // [ZTV] 0x2070310
+G4_BIND_VTABLE(off_2070328, _ZTVN6glitch7collada2ps22CParticleSystemBatcherE, 8); // [ZTV] 0x2070328
+G4_BIND_VTABLE(off_2070338, _ZTVN6glitch7collada2ps30CParticleSystemBatchingManagerE, 8); // [ZTV] 0x2070338
+G4_BIND_VTABLE(off_2070348, _ZTVN6glitch7collada2ps29CParticleSystemBillboardBakerE, 8); // [ZTV] 0x2070348
+G4_BIND_VTABLE(off_2070388, _ZTVN6glitch7collada2ps28CParticleSystemGeometryBakerE, 8); // [ZTV] 0x2070388
+G4_BIND_VTABLE(off_20703C8, _ZTVN6glitch7collada2ps25CParticleSystemStripBakerE, 8); // [ZTV] 0x20703c8
+G4_BIND_VTABLE(off_2070408, _ZTVN6glitch7collada2ps20IParticleSystemBakerE, 8); // [ZTV] 0x2070408
+G4_BIND_VTABLE(off_207044C, _ZTVN6glitch7collada2ps25CParticleSystemColorModelE, 12); // [ZTV] 0x207044c
+G4_BIND_VTABLE(off_2070468, _ZTVN6glitch7collada2ps25CParticleSystemColorModelE, 40); // [ZTV] 0x2070468
+G4_BIND_VTABLE(off_207048C, _ZTVN6glitch7collada2ps27CParticleSystemEmitterModelE, 12); // [ZTV] 0x207048c
+G4_BIND_VTABLE(off_20704A8, _ZTVN6glitch7collada2ps27CParticleSystemEmitterModelE, 40); // [ZTV] 0x20704a8
+G4_BIND_VTABLE(off_20704CC, _ZTVN6glitch7collada2ps26CParticleSystemForcesModelE, 12); // [ZTV] 0x20704cc
+G4_BIND_VTABLE(off_20704E8, _ZTVN6glitch7collada2ps26CParticleSystemForcesModelE, 40); // [ZTV] 0x20704e8
+G4_BIND_VTABLE(off_207050C, _ZTVN6glitch7collada2ps30CParticleSystemGenerationModelE, 12); // [ZTV] 0x207050c
+G4_BIND_VTABLE(off_2070528, _ZTVN6glitch7collada2ps30CParticleSystemGenerationModelE, 40); // [ZTV] 0x2070528
+G4_BIND_VTABLE(off_207054C, _ZTVN6glitch7collada2ps24CParticleSystemLifeModelE, 12); // [ZTV] 0x207054c
+G4_BIND_VTABLE(off_2070568, _ZTVN6glitch7collada2ps24CParticleSystemLifeModelE, 40); // [ZTV] 0x2070568
+G4_BIND_VTABLE(off_207058C, _ZTVN6glitch7collada2ps26CParticleSystemMotionModelE, 12); // [ZTV] 0x207058c
+G4_BIND_VTABLE(off_20705A8, _ZTVN6glitch7collada2ps26CParticleSystemMotionModelE, 40); // [ZTV] 0x20705a8
+G4_BIND_VTABLE(off_20705CC, _ZTVN6glitch7collada2ps30CParticleSystemRenderDataModelE, 12); // [ZTV] 0x20705cc
+G4_BIND_VTABLE(off_20705E8, _ZTVN6glitch7collada2ps30CParticleSystemRenderDataModelE, 40); // [ZTV] 0x20705e8
+G4_BIND_VTABLE(off_207060C, _ZTVN6glitch7collada2ps24CParticleSystemSizeModelE, 12); // [ZTV] 0x207060c
+G4_BIND_VTABLE(off_2070628, _ZTVN6glitch7collada2ps24CParticleSystemSizeModelE, 40); // [ZTV] 0x2070628
+G4_BIND_VTABLE(off_207064C, _ZTVN6glitch7collada2ps24CParticleSystemSpinModelE, 12); // [ZTV] 0x207064c
+G4_BIND_VTABLE(off_207066C, _ZTVN6glitch7collada2ps24CParticleSystemSpinModelE, 44); // [ZTV] 0x207066c
+G4_BIND_VTABLE(off_2070688, _ZTVN6glitch7collada2ps11CBlobDomainE, 8); // [ZTV] 0x2070688
+G4_BIND_VTABLE(off_20706C8, _ZTVN6glitch7collada2ps10CBoxDomainE, 8); // [ZTV] 0x20706c8
+G4_BIND_VTABLE(off_2070708, _ZTVN6glitch7collada2ps11CConeDomainE, 8); // [ZTV] 0x2070708
+G4_BIND_VTABLE(off_2070748, _ZTVN6glitch7collada2ps15CCylinderDomainE, 8); // [ZTV] 0x2070748
+G4_BIND_VTABLE(off_2070788, _ZTVN6glitch7collada2ps15CGeometryDomainE, 8); // [ZTV] 0x2070788
+G4_BIND_VTABLE(off_20707C8, _ZTVN6glitch7collada2ps11CLineDomainE, 8); // [ZTV] 0x20707c8
+G4_BIND_VTABLE(off_2070808, _ZTVN6glitch7collada2ps12CPointDomainE, 8); // [ZTV] 0x2070808
+G4_BIND_VTABLE(off_2070848, _ZTVN6glitch7collada2ps13CSphereDomainE, 8); // [ZTV] 0x2070848
+G4_BIND_VTABLE(off_2070968, _ZTVN6glitch7collada2ps15IEmissionDomainE, 8); // [ZTV] 0x2070968
+G4_BIND_VTABLE(off_2079330, _ZTVN6glitch7collada2ps6IForceE, 8); // [ZTV] 0x2079330
+// Bound 54 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

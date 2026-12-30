@@ -1746,3 +1746,63 @@ static void VerifyGlitchVideoS7BCLayouts() {
 
 } // namespace video
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204822C, _ZTVN6glitch5video12IBatchDriverE, 12); // [ZTV] 0x204822c
+G4_BIND_VTABLE(off_2048338, _ZTVN6glitch5video12IBatchDriverE, 280); // [ZTV] 0x2048338
+G4_BIND_VTABLE(off_207A54C, _ZTCN6glitch5video12CBatchDriverE0_NS0_12IBatchDriverE, 12); // [ZTC] 0x207a54c
+G4_BIND_VTABLE(off_207A658, _ZTCN6glitch5video12CBatchDriverE0_NS0_12IBatchDriverE, 280); // [ZTC] 0x207a658
+G4_BIND_VTABLE(off_207A688, _ZTTN6glitch5video12CBatchDriverE, 8); // [ZTT_SUB_VTT] 0x207a688
+G4_BIND_VTABLE(off_207A6CC, _ZTVN6glitch5video12CBatchDriverE, 12); // [ZTV] 0x207a6cc
+G4_BIND_VTABLE(off_207A7D8, _ZTVN6glitch5video12CBatchDriverE, 280); // [ZTV] 0x207a7d8
+G4_BIND_VTABLE(off_207A7F0, _ZTVN6glitch5video14CDriverBindingE, 8); // [ZTV] 0x207a7f0
+G4_BIND_VTABLE(off_207A808, _ZTVN6glitch5video14IDriverBindingE, 8); // [ZTV] 0x207a808
+G4_BIND_VTABLE(off_207A820, _ZTVN6glitch5video12IVideoDriver12ICompileDataE, 8); // [ZTV] 0x207a820
+G4_BIND_VTABLE(off_207A88C, _ZTCN6glitch5video12IVideoDriverE0_NS_2io26IAttributeExchangingObjectE, 12); // [ZTC] 0x207a88c
+G4_BIND_VTABLE(off_207A8EC, _ZTVN6glitch5video12IVideoDriverE, 12); // [ZTV] 0x207a8ec
+G4_BIND_VTABLE(off_207A9E0, _ZTVN6glitch5video12IVideoDriverE, 256); // [ZTV] 0x207a9e0
+G4_BIND_VTABLE(off_207AA08, _ZTVN6glitch5video11CNullDriver7CBufferE, 8); // [ZTV] 0x207aa08
+G4_BIND_VTABLE(off_207AA48, _ZTVN6glitch5video11CNullDriver8CTextureE, 8); // [ZTV] 0x207aa48
+G4_BIND_VTABLE(off_207AAC8, _ZTVN6glitch5video11CNullDriver12CFramebufferE, 8); // [ZTV] 0x207aac8
+G4_BIND_VTABLE(off_207AC54, _ZTTN6glitch5video11CNullDriverE, 4); // [ZTT_SUB_VTT] 0x207ac54
+G4_BIND_VTABLE(off_207AC8C, _ZTVN6glitch5video11CNullDriverE, 12); // [ZTV] 0x207ac8c
+G4_BIND_VTABLE(off_207AD84, _ZTVN6glitch5video11CNullDriverE, 260); // [ZTV] 0x207ad84
+G4_BIND_VTABLE(off_207ADA8, _ZTVN6glitch5video11CNullShaderE, 8); // [ZTV] 0x207ada8
+G4_BIND_VTABLE(off_207ADE8, _ZTVN6glitch5video18CNullShaderManagerE, 8); // [ZTV] 0x207ade8
+G4_BIND_VTABLE(off_207AE08, _ZTVN6glitch5video19CCommonGLDriverBase11CBufferBaseE, 8); // [ZTV] 0x207ae08
+G4_BIND_VTABLE(off_207AE48, _ZTVN6glitch5video19CCommonGLDriverBase12CTextureBaseE, 8); // [ZTV] 0x207ae48
+G4_BIND_VTABLE(off_207AEC8, _ZTVN6glitch5video19CCommonGLDriverBase16CFramebufferBaseE, 8); // [ZTV] 0x207aec8
+G4_BIND_VTABLE(off_207AEF0, _ZTVN6glitch5video19CCommonGLDriverBase10CQueryBaseE, 8); // [ZTV] 0x207aef0
+G4_BIND_VTABLE(off_207AF10, _ZTVN6glitch5video19CCommonGLDriverBase9CSyncBaseE, 8); // [ZTV] 0x207af10
+G4_BIND_VTABLE(off_207B074, _ZTTN6glitch5video19CCommonGLDriverBaseE, 4); // [ZTT_SUB_VTT] 0x207b074
+G4_BIND_VTABLE(off_207B0AC, _ZTVN6glitch5video19CCommonGLDriverBaseE, 12); // [ZTV] 0x207b0ac
+G4_BIND_VTABLE(off_207B1A0, _ZTVN6glitch5video19CCommonGLDriverBaseE, 256); // [ZTV] 0x207b1a0
+G4_BIND_VTABLE(off_207B1C8, _ZTVN6glitch5video11CGLSLShaderE, 8); // [ZTV] 0x207b1c8
+G4_BIND_VTABLE(off_207B1F0, _ZTVN6glitch5video15CGLSLShaderCodeE, 8); // [ZTV] 0x207b1f0
+G4_BIND_VTABLE(off_207B228, _ZTVN6glitch5video18CGLSLShaderManagerE, 8); // [ZTV] 0x207b228
+G4_BIND_VTABLE(off_207B704, _ZTTN6glitch5video16COpenGLES2DriverE, 4); // [ZTT_SUB_VTT] 0x207b704
+G4_BIND_VTABLE(off_207B74C, _ZTVN6glitch5video16COpenGLES2DriverE, 12); // [ZTV] 0x207b74c
+G4_BIND_VTABLE(off_207B844, _ZTVN6glitch5video16COpenGLES2DriverE, 260); // [ZTV] 0x207b844
+G4_BIND_VTABLE(off_207B868, _ZTVN6glitch5video13CGenericBakerE, 8); // [ZTV] 0x207b868
+G4_BIND_VTABLE(off_207C328, _ZTVN6glitch5video19CCommonGLDriverBase17CRenderTargetBaseE, 8); // [ZTV] 0x207c328
+G4_BIND_VTABLE(off_207C348, _ZTVN6glitch5video21IMultipleRenderTargetE, 8); // [ZTV] 0x207c348
+G4_BIND_VTABLE(off_207C388, _ZTVN6glitch5video13IRenderBufferE, 8); // [ZTV] 0x207c388
+G4_BIND_VTABLE(off_207C4B0, _ZTVN6glitch5video9C2DDriverE, 8); // [ZTV] 0x207c4b0
+G4_BIND_VTABLE(off_207C4D0, _ZTVN6glitch5video19CCommonGLDriverBase11CBufferBase16CSubDataImplTaskE, 8); // [ZTV] 0x207c4d0
+G4_BIND_VTABLE(off_2080248, _ZTVN6glitch5video7IBufferE, 8); // [ZTV] 0x2080248
+G4_BIND_VTABLE(off_2080288, _ZTVN6glitch5video6IQueryE, 8); // [ZTV] 0x2080288
+G4_BIND_VTABLE(off_20802A8, _ZTVN6glitch5video13IRenderTargetE, 8); // [ZTV] 0x20802a8
+G4_BIND_VTABLE(off_20802C8, _ZTVN6glitch5video5ISyncE, 8); // [ZTV] 0x20802c8
+G4_BIND_VTABLE(off_2080360, _ZTVN6glitch5video32CAttenautionLookupTableGeneratorE, 8); // [ZTV] 0x2080360
+G4_BIND_VTABLE(off_20803D0, _ZTVN6glitch5video22ITexturePolicySelectorE, 8); // [ZTV] 0x20803d0
+G4_BIND_VTABLE(off_20803E8, _ZTVN6glitch5video28CSimpleTexturePolicySelectorE, 8); // [ZTV] 0x20803e8
+G4_BIND_VTABLE(off_2080428, _ZTVN6glitch5video15CVirtualTextureE, 8); // [ZTV] 0x2080428
+G4_BIND_VTABLE(off_20804A8, _ZTVN6glitch5video8ITextureE, 8); // [ZTV] 0x20804a8
+G4_BIND_VTABLE(off_2080888, _ZTVN6glitch5video18ICodeShaderManagerE, 8); // [ZTV] 0x2080888
+G4_BIND_VTABLE(off_20808A8, _ZTVN6glitch5video7IShaderE, 8); // [ZTV] 0x20808a8
+G4_BIND_VTABLE(off_20808D0, _ZTVN6glitch5video11IShaderCodeE, 8); // [ZTV] 0x20808d0
+G4_BIND_VTABLE(off_2080908, _ZTVN6glitch5video14IShaderManagerE, 8); // [ZTV] 0x2080908
+G4_BIND_VTABLE(off_2080980, _ZTVN6glitch5video21ILookupTableGeneratorE, 8); // [ZTV] 0x2080980
+// Bound 55 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

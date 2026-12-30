@@ -218,3 +218,26 @@ static void VerifyGlitchCoreS3Layouts() {
 }
 
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048350, _ZTVN6glitch17indexedIrradiance25CIndexedIrradianceManagerE, 8); // [ZTV] 0x2048350
+G4_BIND_VTABLE(off_206EA48, _ZTVN6glitch7IDeviceE, 8); // [ZTV] 0x206ea48
+G4_BIND_VTABLE(off_206EAA8, _ZTVN6glitch11CIrrFactoryE, 8); // [ZTV] 0x206eaa8
+G4_BIND_VTABLE(off_206EAE8, _ZTVN6glitch7CLoggerE, 8); // [ZTV] 0x206eae8
+G4_BIND_VTABLE(off_206EB28, _ZTVN6glitch11COSOperatorE, 8); // [ZTV] 0x206eb28
+G4_BIND_VTABLE(off_206F1C8, _ZTVN6glitch6CTimerE, 8); // [ZTV] 0x206f1c8
+G4_BIND_VTABLE(off_2070888, _ZTVN6glitch10CGlfDeviceE, 8); // [ZTV] 0x2070888
+G4_BIND_VTABLE(off_20794C0, _ZTVN6glitch14IWeakReferenceE, 8); // [ZTV] 0x20794c0
+G4_BIND_VTABLE(off_207B8A0, _ZTVN6glitch10irradiance18IIrradianceManagerE, 8); // [ZTV] 0x207b8a0
+G4_BIND_VTABLE(off_207BB08, _ZTVN6glitch3res10FileReaderE, 8); // [ZTV] 0x207bb08
+G4_BIND_VTABLE(off_207FF78, _ZTVN6glitch3res14onDemandReaderE, 8); // [ZTV] 0x207ff78
+G4_BIND_VTABLE(off_2085A28, _ZTVN6glitch4core12CQuickHull2DE, 8); // [ZTV] 0x2085a28
+G4_BIND_VTABLE(off_2085A38, _ZTVN6glitch4core12CQuickHull3DE, 8); // [ZTV] 0x2085a38
+G4_BIND_VTABLE(off_2085A48, _ZTVN6glitch4core13CVertexMergerE, 8); // [ZTV] 0x2085a48
+G4_BIND_VTABLE(off_2085A68, _ZTVN6glitch4core13IStatic3DTreeE, 8); // [ZTV] 0x2085a68
+G4_BIND_VTABLE(off_2085A88, _ZTVN6glitch4core28SSAHStatic3DTreeCostFunctionE, 8); // [ZTV] 0x2085a88
+G4_BIND_VTABLE(off_208BB78, _ZTVN6glitch4core13IStatic3DTree13ICostFunctionE, 8); // [ZTV] 0x208bb78
+G4_BIND_VTABLE(off_208C2F0, _ZTVN6glitch4core13IStatic3DTree13CBuildOptionsE, 8); // [ZTV] 0x208c2f0
+// Bound 18 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

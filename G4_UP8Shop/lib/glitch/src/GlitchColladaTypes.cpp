@@ -6763,3 +6763,63 @@ static_assert(sizeof(G4TailProbe<glitch::collada::CAnimationIOParamTemplate<glit
 static_assert(sizeof(glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void>) == 140, "sizeof mismatch: glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode>, void>");
 static_assert(alignof(glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void>) == 4, "alignof mismatch: glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode>, void>");
 static_assert(sizeof(G4TailProbe<glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void>>) == 144, "dsize/tailpad mismatch: glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode>, void>");
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+// MECH-02: Hidden .globl base-table exports for STB_LOCAL anonymous-namespace tables
+G4_BIND_VTABLE(g4_local_tbl_2071160, _ZTVN6glitch7collada12_GLOBAL__N_121CDisableAllVBOFactoryE, 0); // [MECH-02 LOCAL ZTV] 0x2071160
+G4_BIND_VTABLE(off_2047EA0, _ZTVN6glitch7collada22CAnimationTrackWeightsE, 8); // [ZTV] 0x2047ea0
+G4_BIND_VTABLE(off_206F728, _ZTVN6glitch7collada31CCircularParametricController1dE, 8); // [ZTV] 0x206f728
+G4_BIND_VTABLE(off_206F768, _ZTVN6glitch7collada27CParametricController1DBaseE, 8); // [ZTV] 0x206f768
+G4_BIND_VTABLE(off_206F7A8, _ZTVN6glitch7collada27CParametricController2DBaseE, 8); // [ZTV] 0x206f7a8
+G4_BIND_VTABLE(off_206F7E8, _ZTVN6glitch7collada29CPlanarParametricController2dE, 8); // [ZTV] 0x206f7e8
+G4_BIND_VTABLE(off_206F828, _ZTVN6glitch7collada32CSphericalParametricController2dE, 8); // [ZTV] 0x206f828
+G4_BIND_VTABLE(off_206F868, _ZTVN6glitch7collada34CCylindricalParametricController3DE, 8); // [ZTV] 0x206f868
+G4_BIND_VTABLE(off_206F8A8, _ZTVN6glitch7collada23CParametricController3dE, 8); // [ZTV] 0x206f8a8
+G4_BIND_VTABLE(off_206F8E8, _ZTVN6glitch7collada15CColladaFactoryE, 8); // [ZTV] 0x206f8e8
+G4_BIND_VTABLE(off_206F9E8, _ZTVN6glitch7collada25CColladaFactoryChooseSkinE, 8); // [ZTV] 0x206f9e8
+G4_BIND_VTABLE(off_206FAE8, _ZTVN6glitch7collada26CColladaFactoryWrapperBaseE, 8); // [ZTV] 0x206fae8
+G4_BIND_VTABLE(off_206FBE8, _ZTVN6glitch7collada5CMeshE, 8); // [ZTV] 0x206fbe8
+G4_BIND_VTABLE(off_206FC68, _ZTVN6glitch7collada19CModularSkinnedMeshE, 8); // [ZTV] 0x206fc68
+G4_BIND_VTABLE(off_206FD28, _ZTVN6glitch7collada13CMorphingMeshE, 8); // [ZTV] 0x206fd28
+G4_BIND_VTABLE(off_206FDA8, _ZTVN6glitch7collada12CSkinnedMeshE, 8); // [ZTV] 0x206fda8
+G4_BIND_VTABLE(off_206FE48, _ZTVN6glitch7collada5IMeshE, 8); // [ZTV] 0x206fe48
+G4_BIND_VTABLE(off_206FEC8, _ZTVN6glitch7collada12ISkinnedMeshE, 8); // [ZTV] 0x206fec8
+G4_BIND_VTABLE(off_20708E8, _ZTVN6glitch7collada25CParametricControllerBaseE, 8); // [ZTV] 0x20708e8
+G4_BIND_VTABLE(off_2071048, _ZTVN6glitch7collada28CColladaFactoryCommonSkinnedE, 8); // [ZTV] 0x2071048
+G4_BIND_VTABLE(off_2071168, _ZTVN6glitch7collada12_GLOBAL__N_121CDisableAllVBOFactoryE, 8); // [ZTV] 0x2071168
+G4_BIND_VTABLE(off_20717C8, _ZTVN6glitch7collada6detail28CHardwareMatrixSkinTechniqueE, 8); // [ZTV] 0x20717c8
+G4_BIND_VTABLE(off_2071808, _ZTVN6glitch7collada6detail22CSoftwareSkinTechniqueE, 8); // [ZTV] 0x2071808
+G4_BIND_VTABLE(off_2071848, _ZTVN6glitch7collada6detail14ISkinTechniqueE, 8); // [ZTV] 0x2071848
+G4_BIND_VTABLE(off_2077D20, _ZTVN6glitch7collada20CAnimationFilterBaseE, 8); // [ZTV] 0x2077d20
+G4_BIND_VTABLE(off_2077D48, _ZTVN6glitch7collada13CAnimationSetE, 8); // [ZTV] 0x2077d48
+G4_BIND_VTABLE(off_2077D90, _ZTVN6glitch7collada35CAnimationSetTransformationTemplateE, 8); // [ZTV] 0x2077d90
+G4_BIND_VTABLE(off_2077DA8, _ZTVN6glitch7collada20CAnimationTreeCookieE, 8); // [ZTV] 0x2077da8
+G4_BIND_VTABLE(off_2077DC8, _ZTVN6glitch7collada20CDynamicAnimationSetE, 8); // [ZTV] 0x2077dc8
+G4_BIND_VTABLE(off_2077E10, _ZTVN6glitch7collada11CRootMotionE, 8); // [ZTV] 0x2077e10
+G4_BIND_VTABLE(off_2077E28, _ZTVN6glitch7collada21IAnimationSetTemplateE, 8); // [ZTV] 0x2077e28
+G4_BIND_VTABLE(off_2077E48, _ZTVN6glitch7collada17CAnimationTrackExE, 8); // [ZTV] 0x2077e48
+G4_BIND_VTABLE(off_2077EC8, _ZTVN6glitch7collada15animation_track19CTextureTransformExE, 8); // [ZTV] 0x2077ec8
+G4_BIND_VTABLE(off_20791A8, _ZTVN6glitch7collada17CAnimationPackageE, 8); // [ZTV] 0x20791a8
+G4_BIND_VTABLE(off_20791C0, _ZTVN6glitch7collada15CAnimationGraphE, 8); // [ZTV] 0x20791c0
+G4_BIND_VTABLE(off_20791D8, _ZTVN6glitch7collada12CAnimationIOE, 8); // [ZTV] 0x20791d8
+G4_BIND_VTABLE(off_2079208, _ZTVN6glitch7collada28CParametricControllerBlenderE, 8); // [ZTV] 0x2079208
+G4_BIND_VTABLE(off_2079248, _ZTVN6glitch7collada21IParametricControllerE, 8); // [ZTV] 0x2079248
+G4_BIND_VTABLE(off_20792A8, _ZTVN6glitch7collada17IAnimationTrackExE, 8); // [ZTV] 0x20792a8
+G4_BIND_VTABLE(off_2079470, _ZTVN6glitch7collada23CAnimationTrackHandlersE, 8); // [ZTV] 0x2079470
+G4_BIND_VTABLE(off_20794D8, _ZTVN6glitch7collada17CAnimationTargetsE, 8); // [ZTV] 0x20794d8
+G4_BIND_VTABLE(off_2079508, _ZTVN6glitch7collada15animation_track15CApplicatorInfoE, 8); // [ZTV] 0x2079508
+G4_BIND_VTABLE(off_2079520, _ZTVN6glitch7collada15animation_track23CMaterialApplicatorInfoE, 8); // [ZTV] 0x2079520
+G4_BIND_VTABLE(off_20798B8, _ZTVN6glitch7collada17CAnimationIOParamE, 8); // [ZTV] 0x20798b8
+G4_BIND_VTABLE(off_20798E0, _ZTVN6glitch7collada23CAnimationIOStringParamE, 8); // [ZTV] 0x20798e0
+G4_BIND_VTABLE(off_2079910, _ZTVN6glitch7collada21CAnimationIOClipParamE, 8); // [ZTV] 0x2079910
+G4_BIND_VTABLE(off_2079A08, _ZTVN6glitch7collada15animation_track8CFloatExE, 8); // [ZTV] 0x2079a08
+G4_BIND_VTABLE(off_2079A88, _ZTVN6glitch7collada15animation_track11CVector3dExE, 8); // [ZTV] 0x2079a88
+G4_BIND_VTABLE(off_2079B08, _ZTVN6glitch7collada15animation_track13CVisibilityExE, 8); // [ZTV] 0x2079b08
+G4_BIND_VTABLE(off_2079B88, _ZTVN6glitch7collada15animation_track9CWeightExE, 8); // [ZTV] 0x2079b88
+G4_BIND_VTABLE(off_207B8C8, _ZTVN6glitch7collada14CEventsManagerE, 8); // [ZTV] 0x207b8c8
+G4_BIND_VTABLE(off_207B8F0, _ZTVN6glitch7collada15COnDemandReaderE, 8); // [ZTV] 0x207b8f0
+G4_BIND_VTABLE(off_207B908, _ZTVN6glitch7collada14CResFileReaderE, 8); // [ZTV] 0x207b908
+G4_BIND_VTABLE(off_207B940, _ZTVN6glitch7collada15CResFileManagerE, 8); // [ZTV] 0x207b940
+// Bound 53 in-TU GlobalSymbols off_XXXX aliases + 1 MECH-02 STB_LOCAL exports
+// === P3A_VTABLE_BIND_END ===

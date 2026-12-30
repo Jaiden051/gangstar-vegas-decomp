@@ -794,3 +794,48 @@ static_assert(alignof(glitch::collada::CSceneNodeAnimatorSynchronizedBlender) ==
 static_assert(sizeof(G4VttNvProbe<glitch::collada::CSceneNodeAnimatorSynchronizedBlender>) == 116, "VTT nv_dsize mismatch: glitch::collada::CSceneNodeAnimatorSynchronizedBlender");
 
 #endif // G4_S9D1_ANIM_CLASSES_ACTIVE
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_207162C, _ZTCN6glitch7collada24CTimelineControllerCloneE0_NS_5scene15ITimeControllerE, 12); // [ZTC] 0x207162c
+G4_BIND_VTABLE(off_207172C, _ZTVN6glitch7collada24CTimelineControllerCloneE, 12); // [ZTV] 0x207172c
+G4_BIND_VTABLE(off_20717A0, _ZTVN6glitch7collada24CTimelineControllerCloneE, 128); // [ZTV] 0x20717a0
+G4_BIND_VTABLE(off_20780E4, _ZTTN6glitch7collada25CSceneNodeAnimatorBlenderE, 4); // [ZTT_SUB_VTT] 0x20780e4
+G4_BIND_VTABLE(off_207810C, _ZTVN6glitch7collada25CSceneNodeAnimatorBlenderE, 12); // [ZTV] 0x207810c
+G4_BIND_VTABLE(off_20781C0, _ZTVN6glitch7collada25CSceneNodeAnimatorBlenderE, 192); // [ZTV] 0x20781c0
+G4_BIND_VTABLE(off_20781DC, _ZTVN6glitch7collada25CSceneNodeAnimatorBlenderE, 220); // [ZTV] 0x20781dc
+G4_BIND_VTABLE(off_20783A4, _ZTTN6glitch7collada21CSceneNodeAnimatorSetE, 4); // [ZTT_SUB_VTT] 0x20783a4
+G4_BIND_VTABLE(off_20783CC, _ZTVN6glitch7collada21CSceneNodeAnimatorSetE, 12); // [ZTV] 0x20783cc
+G4_BIND_VTABLE(off_2078480, _ZTVN6glitch7collada21CSceneNodeAnimatorSetE, 192); // [ZTV] 0x2078480
+G4_BIND_VTABLE(off_207849C, _ZTVN6glitch7collada21CSceneNodeAnimatorSetE, 220); // [ZTV] 0x207849c
+G4_BIND_VTABLE(off_2078744, _ZTTN6glitch7collada26CSceneNodeAnimatorSnapShotE, 4); // [ZTT_SUB_VTT] 0x2078744
+G4_BIND_VTABLE(off_207878C, _ZTVN6glitch7collada26CSceneNodeAnimatorSnapShotE, 12); // [ZTV] 0x207878c
+G4_BIND_VTABLE(off_2078844, _ZTVN6glitch7collada26CSceneNodeAnimatorSnapShotE, 196); // [ZTV] 0x2078844
+G4_BIND_VTABLE(off_2078860, _ZTVN6glitch7collada26CSceneNodeAnimatorSnapShotE, 224); // [ZTV] 0x2078860
+G4_BIND_VTABLE(off_2078B04, _ZTTN6glitch7collada30CSceneNodeAnimatorTrackBlenderE, 4); // [ZTT_SUB_VTT] 0x2078b04
+G4_BIND_VTABLE(off_2078B4C, _ZTVN6glitch7collada30CSceneNodeAnimatorTrackBlenderE, 12); // [ZTV] 0x2078b4c
+G4_BIND_VTABLE(off_2078C00, _ZTVN6glitch7collada30CSceneNodeAnimatorTrackBlenderE, 192); // [ZTV] 0x2078c00
+G4_BIND_VTABLE(off_2078C1C, _ZTVN6glitch7collada30CSceneNodeAnimatorTrackBlenderE, 220); // [ZTV] 0x2078c1c
+G4_BIND_VTABLE(off_2078DE4, _ZTTN6glitch7collada37CSceneNodeAnimatorSynchronizedBlenderE, 4); // [ZTT_SUB_VTT] 0x2078de4
+G4_BIND_VTABLE(off_2078E0C, _ZTVN6glitch7collada37CSceneNodeAnimatorSynchronizedBlenderE, 12); // [ZTV] 0x2078e0c
+G4_BIND_VTABLE(off_2078EB8, _ZTVN6glitch7collada37CSceneNodeAnimatorSynchronizedBlenderE, 184); // [ZTV] 0x2078eb8
+G4_BIND_VTABLE(off_2078ED4, _ZTVN6glitch7collada37CSceneNodeAnimatorSynchronizedBlenderE, 212); // [ZTV] 0x2078ed4
+G4_BIND_VTABLE(off_2078EEC, _ZTCN6glitch7collada18ISceneNodeAnimatorE0_NS_2io26IAttributeExchangingObjectE, 12); // [ZTC] 0x2078eec
+G4_BIND_VTABLE(off_2078F0C, _ZTCN6glitch7collada18ISceneNodeAnimatorE0_NS_2io26IAttributeExchangingObjectE, 44); // [ZTC] 0x2078f0c
+G4_BIND_VTABLE(off_2078FA4, _ZTTN6glitch7collada18ISceneNodeAnimatorE, 4); // [ZTT_SUB_VTT] 0x2078fa4
+G4_BIND_VTABLE(off_2078FCC, _ZTVN6glitch7collada18ISceneNodeAnimatorE, 12); // [ZTV] 0x2078fcc
+G4_BIND_VTABLE(off_2079078, _ZTVN6glitch7collada18ISceneNodeAnimatorE, 184); // [ZTV] 0x2079078
+G4_BIND_VTABLE(off_2079094, _ZTVN6glitch7collada18ISceneNodeAnimatorE, 212); // [ZTV] 0x2079094
+G4_BIND_VTABLE(off_20790CC, _ZTVN6glitch7collada20IAnimationDictionaryE, 12); // [ZTV] 0x20790cc
+G4_BIND_VTABLE(off_20790F4, _ZTVN6glitch7collada20IAnimationDictionaryE, 52); // [ZTV] 0x20790f4
+G4_BIND_VTABLE(off_2079144, _ZTTN6glitch7collada20CAnimationDictionaryE, 4); // [ZTT_SUB_VTT] 0x2079144
+G4_BIND_VTABLE(off_207916C, _ZTVN6glitch7collada20CAnimationDictionaryE, 12); // [ZTV] 0x207916c
+G4_BIND_VTABLE(off_2079194, _ZTVN6glitch7collada20CAnimationDictionaryE, 52); // [ZTV] 0x2079194
+G4_BIND_VTABLE(off_20795C4, _ZTTN6glitch7collada21CNoTimelineControllerE, 4); // [ZTT_SUB_VTT] 0x20795c4
+G4_BIND_VTABLE(off_20795EC, _ZTVN6glitch7collada21CNoTimelineControllerE, 12); // [ZTV] 0x20795ec
+G4_BIND_VTABLE(off_2079660, _ZTVN6glitch7collada21CNoTimelineControllerE, 128); // [ZTV] 0x2079660
+G4_BIND_VTABLE(off_207B96C, _ZTCN6glitch7collada19CTimelineControllerE0_NS_5scene15ITimeControllerE, 12); // [ZTC] 0x207b96c
+G4_BIND_VTABLE(off_207BA6C, _ZTVN6glitch7collada19CTimelineControllerE, 12); // [ZTV] 0x207ba6c
+G4_BIND_VTABLE(off_207BAE0, _ZTVN6glitch7collada19CTimelineControllerE, 128); // [ZTV] 0x207bae0
+// Bound 40 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

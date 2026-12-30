@@ -215,7 +215,7 @@ bool PhysicsBody::isWater() const
 // Binary VA: 0x6b0fb0 [g4r]
 bool PhysicsBody::isInDeepWater() const
 {
-    return g4r_6b0fb0(reinterpret_cast<uint32_t *>(const_cast<PhysicsBody *>(this))) != 0;
+    return static_cast<uint8_t>(g4r_6b0fb0(reinterpret_cast<uint32_t *>(const_cast<PhysicsBody *>(this)))) != 0;
 }
 
 // Binary VA: 0x67d5d0

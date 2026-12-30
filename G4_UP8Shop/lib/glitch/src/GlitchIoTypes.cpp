@@ -194,7 +194,7 @@ void * g4_s4_eb3e50(void *, void *, void *) __asm__("_ZN6glitch2io11CAttributes8
 void * g4_s4_eb4340(void *, void *, void *, uint32_t, uint32_t) __asm__("_ZN6glitch2io14CGlfFileSystem18createAndWriteFileEPNS1_4SelfEPKcPcbb");
 void * g4_s4_eb45f0(void *, void *, void *, void *, void *, uint32_t) __asm__("_ZN6glitch2io14CGlfFileSystem20createMemoryReadFileEPNS1_4SelfEPvS4_PKcPcb");
 void g4_s4_eb4970(void *, void *, void *) __asm__("_ZN6glitch2io11CAttributes10getStringWEPNS1_4SelfEPcPw");
-void g4_s4_eb49f0(void) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEiPPKNSt6__ndk112basic_stringIwNS4_11char_traitsIwEENS_4core10SAllocatorIwLy0EEEEE");
+void g4_s4_eb49f0(void *, uint32_t, void *) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEiPPKNSt6__ndk112basic_stringIwNS4_11char_traitsIwEENS_4core10SAllocatorIwLy0EEEEE");
 void g4_s4_eb4b40(void *) __asm__("_ZN6glitch2io15CMemoryReadFile7DestroyEPNS1_4SelfE");
 void g4_s4_eb4c10(void *) __asm__("_ZN6glitch2io13CGlfWriteFile7DestroyEPNS1_4SelfE");
 void g4_s4_eb4d20(void *) __asm__("_ZN6glitch2io12CGlfReadFile7DestroyEPNS1_4SelfE");
@@ -212,7 +212,7 @@ void * g4_s4_eb68b0(void *, uint32_t) __asm__("_ZN6glitch2io12CGlfFileList15getF
 void * g4_s4_eb6a70(void *, uint32_t, uint32_t) __asm__("_ZN6glitch2io11CAttributes9getMatrixEPNS1_4SelfEij");
 void * g4_s4_eb6fe0(void *, void *, void *) __asm__("_ZN6glitch2io11CAttributes9getMatrixEPNS1_4SelfES3_Pc");
 void g4_s4_eb9d30(uint32_t, uint32_t, void *) __asm__("_ZN6glitch2io11CAttributes12setAttributeEijPPVi");
-void g4_s4_ec6ee0(void) __asm__("_ZN6glitch2io11CAttributes44getAttributeEnumerationLiteralsOfEnumerationEPNS1_4SelfEjPNSt6__ndk16vectorINS4_12basic_stringIcNS4_11char_traitsIcEENS_4core10SAllocatorIcLy0EEEEENSA_ISC_Ly0EEEEE");
+void g4_s4_ec6ee0(void *, uint32_t, void *) __asm__("_ZN6glitch2io11CAttributes44getAttributeEnumerationLiteralsOfEnumerationEPNS1_4SelfEjPNSt6__ndk16vectorINS4_12basic_stringIcNS4_11char_traitsIcEENS_4core10SAllocatorIcLy0EEEEENSA_ISC_Ly0EEEEE");
 void g4_s4_ec6f60(void *, void *, void *) __asm__("_ZN6glitch2io11CAttributes44getAttributeEnumerationLiteralsOfEnumerationEPNS1_4SelfEPcPNSt6__ndk16vectorINS5_12basic_stringIcNS5_11char_traitsIcEENS_4core10SAllocatorIcLy0EEEEENSB_ISD_Ly0EEEEE");
 uint32_t g4_s4_ee1380(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) __asm__("_ZN6glitch2io12CGlfReadFile9readAsyncEiiiiii");
 void g4_s4_ee42e0(void *, void *) __asm__("_ZN6glitch2io15CMemoryReadFile11setFileNameEPNS1_4SelfEPKc");
@@ -258,7 +258,7 @@ void g4_s4_ee80b0(void *, void *, void *, void *) __asm__("_ZN6glitch2io11CAttri
 void g4_s4_ee81d0(void *, void *, float) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEPcf");
 void g4_s4_ee82c0(void *, void *, uint32_t) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEPci");
 void g4_s4_ee83b0(void *, void *, uint32_t) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEPcb");
-void g4_s4_ee84b0(void) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEPcPPKNSt6__ndk112basic_stringIwNS5_11char_traitsIwEENS_4core10SAllocatorIwLy0EEEEE");
+void g4_s4_ee84b0(void *, void *, void *) __asm__("_ZN6glitch2io11CAttributes12setAttributeEPNS1_4SelfEPcPPKNSt6__ndk112basic_stringIwNS5_11char_traitsIwEENS_4core10SAllocatorIwLy0EEEEE");
 void g4_s4_ee8870(void *, void *, void *, uint32_t) __asm__("_ZN6glitch2io11CAttributes8addArrayEPNS1_4SelfEPKcPKNSt6__ndk16vectorINS6_12basic_stringIwNS6_11char_traitsIwEENS_4core10SAllocatorIwLy0EEEEENSC_ISE_Ly0EEEEEb");
 void * g4_s4_ee9310(void *) __asm__("_ZN6glitch2io14CGlfFileSystem14createFileListEPNS1_4SelfE");
 void g4_s4_eea5b0(void *, void *, void *, uint32_t) __asm__("_ZN6glitch2io11CAttributes17addStringAsBinaryEPNS1_4SelfEPKcPKwb");
@@ -1169,7 +1169,7 @@ void CAttributes::v_addArray(const char * name, const G4GlitchVecRaw & val, bool
     g4_s4_ee8870(reinterpret_cast<void *>(this), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(name))), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(&(val)))), static_cast<uint32_t>(ro));
 }
 void CAttributes::setAttribute(const char * name, const G4GlitchVecRaw & val) {
-    g4_s4_ee84b0();
+    g4_s4_ee84b0(reinterpret_cast<void *>(this), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(name))), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(&(val)))));
 }
 G4GlitchVecSret CAttributes::getArray(const char * name) {
     G4GlitchVecSret out{};
@@ -1182,7 +1182,7 @@ G4GlitchVecSret CAttributes::getArray(int32_t index) {
     return out;
 }
 void CAttributes::setAttribute(int32_t index, const G4GlitchVecRaw & val) {
-    g4_s4_eb49f0();
+    g4_s4_eb49f0(reinterpret_cast<void *>(this), static_cast<uint32_t>(index), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(&(val)))));
 }
 void CAttributes::addBool(const char * name, bool val, bool ro) {
     g4_s4_ee7ca0(reinterpret_cast<void *>(this), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(name))), static_cast<uint32_t>(val), static_cast<uint32_t>(ro));
@@ -1227,7 +1227,7 @@ void CAttributes::getAttributeEnumerationLiteralsOfEnumeration(const char * name
     g4_s4_ec6f60(reinterpret_cast<void *>(this), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(name))), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(&(out)))));
 }
 void CAttributes::getAttributeEnumerationLiteralsOfEnumeration(int32_t index, G4GlitchVecRaw & out) {
-    g4_s4_ec6ee0();
+    g4_s4_ec6ee0(reinterpret_cast<void *>(this), static_cast<uint32_t>(index), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(&(out)))));
 }
 void CAttributes::v_setAttribute(int32_t index, const char * val, const char *const * lits) {
     g4_s4_e9fc90(reinterpret_cast<void *>(this), static_cast<uint32_t>(index), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(val))), reinterpret_cast<void *>(const_cast<void *>(static_cast<const void *>(lits))));
@@ -2802,3 +2802,64 @@ static void VerifyGlitchIoS4Layouts() {
 
 } // namespace io
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2080BC8, _ZTVN6glitch2io10CXMLWriterE, 8); // [ZTV] 0x2080bc8
+G4_BIND_VTABLE(off_2080BF8, _ZTVN6glitch2io10CZipReaderE, 8); // [ZTV] 0x2080bf8
+G4_BIND_VTABLE(off_2080C10, _ZTVN6glitch2io12CUnZipReaderE, 8); // [ZTV] 0x2080c10
+G4_BIND_VTABLE(off_2080C28, _ZTVN6glitch2io10CZipWriterE, 8); // [ZTV] 0x2080c28
+G4_BIND_VTABLE(off_2080C88, _ZTVN6glitch2io16CZipPoolReadFileE, 8); // [ZTV] 0x2080c88
+G4_BIND_VTABLE(off_2080CE8, _ZTVN6glitch2io14CUnzipReadFileE, 8); // [ZTV] 0x2080ce8
+G4_BIND_VTABLE(off_2080D40, _ZTVN6glitch2io17IFileReadCallBackE, 8); // [ZTV] 0x2080d40
+G4_BIND_VTABLE(off_2080D58, _ZTVN6glitch2io17CFileReadCallBackE, 8); // [ZTV] 0x2080d58
+G4_BIND_VTABLE(off_2082078, _ZTVN6glitch2io11CAttributes8CContextE, 8); // [ZTV] 0x2082078
+G4_BIND_VTABLE(off_20820A8, _ZTVN6glitch2io11CAttributesE, 8); // [ZTV] 0x20820a8
+G4_BIND_VTABLE(off_20823C0, _ZTVN6glitch2io23CBinaryAttributesReaderE, 8); // [ZTV] 0x20823c0
+G4_BIND_VTABLE(off_20823D8, _ZTVN6glitch2io23CBinaryAttributesWriterE, 8); // [ZTV] 0x20823d8
+G4_BIND_VTABLE(off_2082408, _ZTVN6glitch2io12CGlfFileListE, 8); // [ZTV] 0x2082408
+G4_BIND_VTABLE(off_2082448, _ZTVN6glitch2io14CGlfFileSystemE, 8); // [ZTV] 0x2082448
+G4_BIND_VTABLE(off_20824C8, _ZTVN6glitch2io12CGlfReadFileE, 8); // [ZTV] 0x20824c8
+G4_BIND_VTABLE(off_2082528, _ZTVN6glitch2io13CGlfWriteFileE, 8); // [ZTV] 0x2082528
+G4_BIND_VTABLE(off_2082568, _ZTVN6glitch2io16CGlfWriteFileCRCE, 8); // [ZTV] 0x2082568
+G4_BIND_VTABLE(off_20825A8, _ZTVN6glitch2io14CLimitReadFileE, 8); // [ZTV] 0x20825a8
+G4_BIND_VTABLE(off_2082608, _ZTVN6glitch2io15CMemoryReadFileE, 8); // [ZTV] 0x2082608
+G4_BIND_VTABLE(off_2082668, _ZTVN6glitch2io16CMemoryWriteFileE, 8); // [ZTV] 0x2082668
+G4_BIND_VTABLE(off_2082698, _ZTVN6glitch2io10CPakReaderE, 8); // [ZTV] 0x2082698
+G4_BIND_VTABLE(off_20826B0, _ZTVN6glitch2io20CXMLAttributesReaderE, 8); // [ZTV] 0x20826b0
+G4_BIND_VTABLE(off_20826C8, _ZTVN6glitch2io20CXMLAttributesWriterE, 8); // [ZTV] 0x20826c8
+G4_BIND_VTABLE(off_2082720, _ZTVN6glitch2io17IAttributesWriterE, 8); // [ZTV] 0x2082720
+G4_BIND_VTABLE(off_2082740, _ZTVN6glitch2io17IAttributesReaderE, 8); // [ZTV] 0x2082740
+G4_BIND_VTABLE(off_2082D48, _ZTVN6glitch2io10IAttributeE, 8); // [ZTV] 0x2082d48
+G4_BIND_VTABLE(off_2082E68, _ZTVN6glitch2io16CStringAttributeE, 8); // [ZTV] 0x2082e68
+G4_BIND_VTABLE(off_2082FA8, _ZTVN6glitch2io22CStringWArrayAttributeE, 8); // [ZTV] 0x2082fa8
+G4_BIND_VTABLE(off_20830E8, _ZTVN6glitch2io14CBoolAttributeE, 8); // [ZTV] 0x20830e8
+G4_BIND_VTABLE(off_2083228, _ZTVN6glitch2io13CIntAttributeE, 8); // [ZTV] 0x2083228
+G4_BIND_VTABLE(off_2083368, _ZTVN6glitch2io15CFloatAttributeE, 8); // [ZTV] 0x2083368
+G4_BIND_VTABLE(off_20834A8, _ZTVN6glitch2io15CColorAttributeE, 8); // [ZTV] 0x20834a8
+G4_BIND_VTABLE(off_2083608, _ZTVN6glitch2io17CNumbersAttributeE, 8); // [ZTV] 0x2083608
+G4_BIND_VTABLE(off_2083748, _ZTVN6glitch2io16CColorfAttributeE, 8); // [ZTV] 0x2083748
+G4_BIND_VTABLE(off_20838A8, _ZTVN6glitch2io14CRectAttributeE, 8); // [ZTV] 0x20838a8
+G4_BIND_VTABLE(off_2083A08, _ZTVN6glitch2io18CVector2DAttributeE, 8); // [ZTV] 0x2083a08
+G4_BIND_VTABLE(off_2083B68, _ZTVN6glitch2io18CVector3DAttributeE, 8); // [ZTV] 0x2083b68
+G4_BIND_VTABLE(off_2083CC8, _ZTVN6glitch2io18CVector4DAttributeE, 8); // [ZTV] 0x2083cc8
+G4_BIND_VTABLE(off_2083E28, _ZTVN6glitch2io19CVector2DIAttributeE, 8); // [ZTV] 0x2083e28
+G4_BIND_VTABLE(off_2083F88, _ZTVN6glitch2io19CVector3DIAttributeE, 8); // [ZTV] 0x2083f88
+G4_BIND_VTABLE(off_20840E8, _ZTVN6glitch2io19CVector4DIAttributeE, 8); // [ZTV] 0x20840e8
+G4_BIND_VTABLE(off_2084248, _ZTVN6glitch2io16CBinaryAttributeE, 8); // [ZTV] 0x2084248
+G4_BIND_VTABLE(off_2084388, _ZTVN6glitch2io14CEnumAttributeE, 8); // [ZTV] 0x2084388
+G4_BIND_VTABLE(off_20844C8, _ZTVN6glitch2io17CTextureAttributeE, 8); // [ZTV] 0x20844c8
+G4_BIND_VTABLE(off_2084608, _ZTVN6glitch2io15CLightAttributeE, 8); // [ZTV] 0x2084608
+G4_BIND_VTABLE(off_2084748, _ZTVN6glitch2io17CMatrix2AttributeE, 8); // [ZTV] 0x2084748
+G4_BIND_VTABLE(off_20848A8, _ZTVN6glitch2io17CMatrix3AttributeE, 8); // [ZTV] 0x20848a8
+G4_BIND_VTABLE(off_2084A08, _ZTVN6glitch2io16CMatrixAttributeE, 8); // [ZTV] 0x2084a08
+G4_BIND_VTABLE(off_2084B68, _ZTVN6glitch2io20CQuaternionAttributeE, 8); // [ZTV] 0x2084b68
+G4_BIND_VTABLE(off_2084CC8, _ZTVN6glitch2io14CBBoxAttributeE, 8); // [ZTV] 0x2084cc8
+G4_BIND_VTABLE(off_2084E28, _ZTVN6glitch2io15CPlaneAttributeE, 8); // [ZTV] 0x2084e28
+G4_BIND_VTABLE(off_2084F88, _ZTVN6glitch2io18CTriangleAttributeE, 8); // [ZTV] 0x2084f88
+G4_BIND_VTABLE(off_20850E8, _ZTVN6glitch2io16CLine2dAttributeE, 8); // [ZTV] 0x20850e8
+G4_BIND_VTABLE(off_2085248, _ZTVN6glitch2io16CLine3dAttributeE, 8); // [ZTV] 0x2085248
+G4_BIND_VTABLE(off_20853A8, _ZTVN6glitch2io21CUserPointerAttributeE, 8); // [ZTV] 0x20853a8
+G4_BIND_VTABLE(off_2085598, _ZTVN6glitch2io23CIrrXMLFileReadCallBackE, 8); // [ZTV] 0x2085598
+// Bound 56 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

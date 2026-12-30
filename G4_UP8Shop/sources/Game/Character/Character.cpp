@@ -819,9 +819,9 @@ void Character::move(float speed, float angle)
 // [144] Binary VA: 0x99e420
 bool Character::canDetect(LevelObject *obj)
 {
-    return sub_99E420(
+    return static_cast<uint8_t>(sub_99E420(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(obj))) != 0; // G4_PTR32
+        static_cast<int>(reinterpret_cast<uintptr_t>(obj)))) != 0; // G4_PTR32
 }
 
 // [145] Binary VA: 0x971990 (softfp double)

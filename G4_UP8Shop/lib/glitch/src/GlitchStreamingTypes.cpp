@@ -872,3 +872,28 @@ void CStreamingStateCallback::remove(void *, uint32_t, void *, uint32_t)
 
 } // namespace streaming
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206EB68, _ZTVN6glitch9streaming25CBaseGridStreamingManagerE, 8); // [ZTV] 0x206eb68
+G4_BIND_VTABLE(off_206EBC8, _ZTVN6glitch9streaming21CBaseStreamingManagerE, 8); // [ZTV] 0x206ebc8
+G4_BIND_VTABLE(off_206EC28, _ZTVN6glitch9streaming21CBatchStreamingModuleE, 8); // [ZTV] 0x206ec28
+G4_BIND_VTABLE(off_206EC88, _ZTVN6glitch9streaming15CCommandEmitterE, 8); // [ZTV] 0x206ec88
+G4_BIND_VTABLE(off_206ECC8, _ZTVN6glitch9streaming15CLoadBDAEModuleE, 8); // [ZTV] 0x206ecc8
+G4_BIND_VTABLE(off_206ED28, _ZTVN6glitch9streaming9CLodCacheE, 8); // [ZTV] 0x206ed28
+G4_BIND_VTABLE(off_206ED44, _ZTVN6glitch9streaming9CLodCacheE, 36); // [ZTV] 0x206ed44
+G4_BIND_VTABLE(off_206ED68, _ZTVN6glitch9streaming11CLodEmitterE, 8); // [ZTV] 0x206ed68
+G4_BIND_VTABLE(off_206EDA8, _ZTVN6glitch9streaming26CLodPreloadStreamingModuleE, 8); // [ZTV] 0x206eda8
+G4_BIND_VTABLE(off_206EE08, _ZTVN6glitch9streaming19CLodStreamingModuleE, 8); // [ZTV] 0x206ee08
+G4_BIND_VTABLE(off_206EE68, _ZTVN6glitch9streaming20CModifierEmitterBaseE, 8); // [ZTV] 0x206ee68
+G4_BIND_VTABLE(off_206EEA8, _ZTVN6glitch9streaming24CModifierStreamingModuleE, 8); // [ZTV] 0x206eea8
+G4_BIND_VTABLE(off_206EF08, _ZTVN6glitch9streaming20CNullStreamingModuleE, 8); // [ZTV] 0x206ef08
+G4_BIND_VTABLE(off_206EF68, _ZTVN6glitch9streaming23CSegmentStreamingModuleE, 8); // [ZTV] 0x206ef68
+G4_BIND_VTABLE(off_206EFC8, _ZTVN6glitch9streaming27CStaticBatchStreamingModuleE, 8); // [ZTV] 0x206efc8
+G4_BIND_VTABLE(off_206F028, _ZTVN6glitch9streaming29CStaticSegmentStreamingModuleE, 8); // [ZTV] 0x206f028
+G4_BIND_VTABLE(off_206F078, _ZTVN6glitch9streaming17CStreamingPackageE, 8); // [ZTV] 0x206f078
+G4_BIND_VTABLE(off_206F090, _ZTVN6glitch9streaming17streaming_package11SStreamTaskE, 8); // [ZTV] 0x206f090
+G4_BIND_VTABLE(off_206F0E8, _ZTVN6glitch9streaming6detail11CU32IdCodecE, 8); // [ZTV] 0x206f0e8
+G4_BIND_VTABLE(off_206F3F8, _ZTVN6glitch9streaming9lod_cache23CStreamingStateCallbackE, 8); // [ZTV] 0x206f3f8
+// Bound 20 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -295,11 +295,11 @@ bool CImageLoaderJPG::CDataReader::v_readNextImageImpl(IOutputBufferPolicy &pol,
 CImageLoaderJPG::~CImageLoaderJPG() = default;
 
 bool CImageLoaderJPG::v_isALoadableFileExtension(const char *filename) const {
-    return g4_s7a_dfe6e0(const_cast<void *>(static_cast<const void *>(this)), filename) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe6e0(const_cast<void *>(static_cast<const void *>(this)), filename)) != 0;
 }
 
 bool CImageLoaderJPG::v_isALoadableFileFormat(void *file) const {
-    return g4_s7a_dfe0d0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), file) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe0d0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), file)) != 0;
 }
 
 G4GlitchIntrusivePtrSret CImageLoaderJPG::v_loadImage(void *file) const {
@@ -349,7 +349,7 @@ bool CImageLoaderKTX::v_isALoadableFileExtension(const char *filename) const {
 }
 
 bool CImageLoaderKTX::v_isALoadableFileFormat(void *file) const {
-    return g4_s7a_dfdac0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file))) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfdac0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file)))) != 0;
 }
 
 G4GlitchIntrusivePtrSret CImageLoaderKTX::v_loadImage(void *file) const {
@@ -383,7 +383,7 @@ bool CImageLoaderPVR::v_isALoadableFileExtension(const char *filename) const {
 }
 
 bool CImageLoaderPVR::v_isALoadableFileFormat(void *file) const {
-    return g4_s7a_dfd570(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file))) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfd570(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file)))) != 0;
 }
 
 G4GlitchIntrusivePtrSret CImageLoaderPVR::v_loadImage(void *file) const {
@@ -429,11 +429,11 @@ bool CImageLoaderPng::CDataReader::v_readNextImageImpl(IOutputBufferPolicy &pol,
 CImageLoaderPng::~CImageLoaderPng() = default;
 
 bool CImageLoaderPng::v_isALoadableFileExtension(const char *filename) const {
-    return g4_s7a_dfd9b0(const_cast<void *>(static_cast<const void *>(this)), filename) != nullptr;
+    return static_cast<uint8_t>(reinterpret_cast<uintptr_t>(g4_s7a_dfd9b0(const_cast<void *>(static_cast<const void *>(this)), filename))) != 0;
 }
 
 bool CImageLoaderPng::v_isALoadableFileFormat(void *file) const {
-    return g4_s7a_dfda40(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file))) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfda40(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file)))) != 0;
 }
 
 G4GlitchIntrusivePtrSret CImageLoaderPng::v_loadImage(void *file) const {
@@ -458,11 +458,11 @@ bool CImageLoaderPng::v_loadTextureData(void *file, const STextureDesc &desc, co
 CImageLoaderTGA::~CImageLoaderTGA() = default;
 
 bool CImageLoaderTGA::v_isALoadableFileExtension(const char *filename) const {
-    return g4_s7a_dfe670(const_cast<void *>(static_cast<const void *>(this)), filename) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe670(const_cast<void *>(static_cast<const void *>(this)), filename)) != 0;
 }
 
 bool CImageLoaderTGA::v_isALoadableFileFormat(void *file) const {
-    return g4_s7a_dfe3d0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file))) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe3d0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(file)))) != 0;
 }
 
 G4GlitchIntrusivePtrSret CImageLoaderTGA::v_loadImage(void *file) const {
@@ -487,7 +487,7 @@ bool CImageLoaderTGA::v_loadTextureData(void *file, const STextureDesc &desc, co
 CImageWriterDDS::~CImageWriterDDS() = default;
 
 bool CImageWriterDDS::isAWriteableFileExtension(const char *filename) const {
-    return g4_s7a_dfe600(const_cast<void *>(static_cast<const void *>(this)), filename) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe600(const_cast<void *>(static_cast<const void *>(this)), filename)) != 0;
 }
 
 bool CImageWriterDDS::v_writeTexture(void *file, const void *desc, const void *const *data, uint8_t a, uint32_t b) const {
@@ -499,7 +499,7 @@ bool CImageWriterDDS::v_writeTexture(void *file, const void *desc, const void *c
 CImageWriterJPG::~CImageWriterJPG() = default;
 
 bool CImageWriterJPG::isAWriteableFileExtension(const char *filename) const {
-    return g4_s7a_dfd900(const_cast<void *>(static_cast<const void *>(this)), filename) != nullptr;
+    return static_cast<uint8_t>(reinterpret_cast<uintptr_t>(g4_s7a_dfd900(const_cast<void *>(static_cast<const void *>(this)), filename))) != 0;
 }
 
 bool CImageWriterJPG::writeImage(void *file, const void *img, uint32_t param) const {
@@ -519,7 +519,7 @@ bool CImageWriterJPG::v_writeTexture(void *file, const void *desc, const void *c
 CImageWriterKTX::~CImageWriterKTX() = default;
 
 bool CImageWriterKTX::isAWriteableFileExtension(const char *filename) const {
-    return g4_s7a_dfe590(const_cast<void *>(static_cast<const void *>(this)), filename) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe590(const_cast<void *>(static_cast<const void *>(this)), filename)) != 0;
 }
 
 bool CImageWriterKTX::v_writeTexture(void *file, const void *desc, const void *const *data, uint8_t a, uint32_t b) const {
@@ -531,7 +531,7 @@ bool CImageWriterKTX::v_writeTexture(void *file, const void *desc, const void *c
 CImageWriterPNG::~CImageWriterPNG() = default;
 
 bool CImageWriterPNG::isAWriteableFileExtension(const char *filename) const {
-    return g4_s7a_dfe520(const_cast<void *>(static_cast<const void *>(this)), filename) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe520(const_cast<void *>(static_cast<const void *>(this)), filename)) != 0;
 }
 
 bool CImageWriterPNG::writeImage(void *file, const void *img, uint32_t param) const {
@@ -552,7 +552,7 @@ bool CImageWriterPNG::v_writeTexture(void *file, const void *desc, const void *c
 CImageWriterPVR::~CImageWriterPVR() = default;
 
 bool CImageWriterPVR::isAWriteableFileExtension(const char *filename) const {
-    return g4_s7a_dfe4b0(const_cast<void *>(static_cast<const void *>(this)), filename) != 0;
+    return static_cast<uint8_t>(g4_s7a_dfe4b0(const_cast<void *>(static_cast<const void *>(this)), filename)) != 0;
 }
 
 bool CImageWriterPVR::v_writeTexture(void *file, const void *desc, const void *const *data, uint8_t a, uint32_t b) const {
@@ -681,3 +681,34 @@ void *CIntermediateOutputBufferPolicy::lockBuffer(int32_t face, uint8_t mip) {
 
 } // namespace video
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-10: Glitch Engine) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20313A0, _ZTVN6glitch5video6detail20CGLDeleteTextureTaskE, 8); // [ZTV] 0x20313a0
+G4_BIND_VTABLE(off_2032468, _ZTVN6glitch5video6detail34CTextureMapWholeOutputBufferPolicyE, 8); // [ZTV] 0x2032468
+G4_BIND_VTABLE(off_20324A8, _ZTVN6glitch5video6detail29CTextureMapOutputBufferPolicyE, 8); // [ZTV] 0x20324a8
+G4_BIND_VTABLE(off_20324E8, _ZTVN6glitch5video6detail31CIntermediateOutputBufferPolicyE, 8); // [ZTV] 0x20324e8
+G4_BIND_VTABLE(off_2032500, _ZTVN6glitch5video6detail31CIntermediateOutputBufferPolicyE, 32); // [ZTV] 0x2032500
+G4_BIND_VTABLE(off_2080388, _ZTVN6glitch5video21CDefaultTexturePolicyE, 8); // [ZTV] 0x2080388
+G4_BIND_VTABLE(off_2080400, _ZTVN6glitch5video29CDefaultTexturePolicySelectorE, 8); // [ZTV] 0x2080400
+G4_BIND_VTABLE(off_2080518, _ZTVN6glitch5video6CImageE, 8); // [ZTV] 0x2080518
+G4_BIND_VTABLE(off_2080548, _ZTVN6glitch5video15CImageLoaderDDSE, 8); // [ZTV] 0x2080548
+G4_BIND_VTABLE(off_2080588, _ZTVN6glitch5video15CImageLoaderJPGE, 8); // [ZTV] 0x2080588
+G4_BIND_VTABLE(off_20805C8, _ZTVN6glitch5video15CImageLoaderKTXE, 8); // [ZTV] 0x20805c8
+G4_BIND_VTABLE(off_2080608, _ZTVN6glitch5video15CImageLoaderPngE, 8); // [ZTV] 0x2080608
+G4_BIND_VTABLE(off_2080648, _ZTVN6glitch5video15CImageLoaderPVRE, 8); // [ZTV] 0x2080648
+G4_BIND_VTABLE(off_2080688, _ZTVN6glitch5video15CImageLoaderTGAE, 8); // [ZTV] 0x2080688
+G4_BIND_VTABLE(off_20806C8, _ZTVN6glitch5video15CImageWriterDDSE, 8); // [ZTV] 0x20806c8
+G4_BIND_VTABLE(off_2080708, _ZTVN6glitch5video15CImageWriterJPGE, 8); // [ZTV] 0x2080708
+G4_BIND_VTABLE(off_2080748, _ZTVN6glitch5video15CImageWriterKTXE, 8); // [ZTV] 0x2080748
+G4_BIND_VTABLE(off_2080788, _ZTVN6glitch5video15CImageWriterPNGE, 8); // [ZTV] 0x2080788
+G4_BIND_VTABLE(off_20807C8, _ZTVN6glitch5video15CImageWriterPVRE, 8); // [ZTV] 0x20807c8
+G4_BIND_VTABLE(off_20807F0, _ZTVN6glitch5video12IImageLoader11IDataReader19IOutputBufferPolicyE, 8); // [ZTV] 0x20807f0
+G4_BIND_VTABLE(off_2080808, _ZTVN6glitch5video12IImageLoader11IDataReaderE, 8); // [ZTV] 0x2080808
+G4_BIND_VTABLE(off_2080828, _ZTVN6glitch5video12IImageLoader38CPackedContiguousMipmapChainDataReaderE, 8); // [ZTV] 0x2080828
+G4_BIND_VTABLE(off_20809E8, _ZTVN6glitch5video6detail23IOutputBufferPolicyBaseE, 8); // [ZTV] 0x20809e8
+G4_BIND_VTABLE(off_2080AE8, _ZTVN6glitch5video15CImageLoaderJPG11CDataReaderE, 8); // [ZTV] 0x2080ae8
+G4_BIND_VTABLE(off_2080B28, _ZTVN6glitch5video15CImageLoaderKTX11CDataReaderE, 8); // [ZTV] 0x2080b28
+G4_BIND_VTABLE(off_2080B68, _ZTVN6glitch5video15CImageLoaderPng11CDataReaderE, 8); // [ZTV] 0x2080b68
+// Bound 26 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

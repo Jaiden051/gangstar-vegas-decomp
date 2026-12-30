@@ -6,6 +6,7 @@
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "glitch_collada_part02.h"
+extern "C" uint32_t off_2073B04;
 extern "C" uint32_t off_2078FA4;
 extern "C" uint32_t off_20795C4;
 extern "C" void g4r_d44160(void);
@@ -24020,7 +24021,7 @@ int glitch::collada::CLightSceneNode::ConstructLegacy(glitch::scene::CLightScene
   *((uint32_t *)a1 + 83) = (uint32_t)(uintptr_t)(&off_20737EC);
   *((uint32_t *)a1 + 84) = 0;
   *((uint32_t *)a1 + 82) = ((uint32_t)(uintptr_t)&off_20737CC);
-  glitch::scene::CLightSceneNode::ConstructBase(a1, (const uint32_t *)((uintptr_t)&off_20737CC + (0x2073B00u - 0x20737CCu)) + 1); // VTT _ZTTN6glitch7collada15CLightSceneNodeE + 4
+  glitch::scene::CLightSceneNode::ConstructBase(a1, &off_2073B04); // VTT _ZTTN6glitch7collada15CLightSceneNodeE + 4
   v3 = *a2;
   v4 = *a2 == 0;
   *((uint32_t *)a1 + 76) = *a2;
