@@ -374,7 +374,7 @@ int32_t TouchScreenBase::onTouchUpDispatch(int32_t pos, int32_t touchId)
 // [10] Binary VA: 0x5a8180
 int32_t TouchScreenBase::onTouchUp(int32_t pos, int32_t touchId)
 {
-    return sub_5A8180(static_cast<int>(reinterpret_cast<uintptr_t>(this)), pos, touchId); // G4_PTR32
+    return sub_5A8180(this, pos, touchId);
 }
 
 // [11] Binary VA: 0x5a84a0

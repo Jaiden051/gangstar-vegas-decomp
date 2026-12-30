@@ -114,7 +114,7 @@ void Helicopter::dropSceneNode()
 
 int32_t Helicopter::getProperty(int32_t propId) const
 {
-    return sub_8DC120(static_cast<int>(reinterpret_cast<uintptr_t>(this)), propId); // G4_PTR32
+    return sub_8DC120(this, propId);
 }
 
 void Helicopter::InitSounds()
@@ -548,7 +548,7 @@ void Airplane::dropSceneNode()
 
 int32_t Airplane::getProperty(int32_t propId) const
 {
-    return sub_8DC180(static_cast<int>(reinterpret_cast<uintptr_t>(this)), propId); // G4_PTR32
+    return sub_8DC180(this, propId);
 }
 
 void Airplane::_cleanupSounds(bool /*flag*/)

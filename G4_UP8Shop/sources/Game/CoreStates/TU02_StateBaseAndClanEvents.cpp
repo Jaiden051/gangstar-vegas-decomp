@@ -14056,8 +14056,9 @@ void sub_566410(long double a1, int a2)
 // Function: sub_566610  (binary VA: 0x566610)
 // Original: sub_566610
 // ----------------------------------------------------------------------------
-int sub_566610(int a1)
+int sub_566610(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   const char *v2;
   int v3;

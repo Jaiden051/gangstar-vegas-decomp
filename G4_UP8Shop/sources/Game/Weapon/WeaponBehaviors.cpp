@@ -98,7 +98,7 @@ uint32_t *WeaponShootBehaviorDefault::vslot5_stop()
 
 int32_t WeaponShootBehaviorDefault::vslot6_canShoot()
 {
-    return sub_61F720(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_61F720(this);
 }
 
 G4Vec3f WeaponShootBehaviorDefault::vslot7_getMuzzlePos()
@@ -352,7 +352,7 @@ int32_t WeaponShootBehaviorProjectile::vslot2_init(uint8_t flag)
 
 uint32_t *WeaponShootBehaviorProjectile::vslot3_fire()
 {
-    return sub_625C20(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_625C20(this);
 }
 
 uint32_t *WeaponShootBehaviorProjectile::vslot4_update()
@@ -368,7 +368,7 @@ uint32_t *WeaponShootBehaviorProjectile::vslot5_stop()
 
 int32_t WeaponShootBehaviorProjectile::vslot6_canShoot()
 {
-    return sub_6212E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_6212E0(this);
 }
 
 G4Vec3f WeaponShootBehaviorProjectile::vslot8_getMuzzleDir()
@@ -390,7 +390,7 @@ int32_t WeaponShootBehaviorProjectile::vslot10_getSubState()
 
 int32_t WeaponShootBehaviorProjectile::vslot13_onReload()
 {
-    return sub_653390(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_653390(this);
 }
 
 void WeaponShootBehaviorFlag8::VerifyLayout()
@@ -764,7 +764,7 @@ int32_t WeaponAimBehaviorDefault::vslot2_init()
 
 int32_t WeaponAimBehaviorDefault::vslot3_update(int32_t arg)
 {
-    return sub_61FC70(static_cast<int>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return sub_61FC70(this, arg);
 }
 
 uint32_t WeaponAimBehaviorDefault::vslot4_aim(int32_t arg)
@@ -827,7 +827,7 @@ WeaponAimBehaviorPreset37::~WeaponAimBehaviorPreset37() = default;
 
 int32_t WeaponAimBehaviorPreset37::vslot6_applyAim(int32_t a2, void * /*a3*/, void * /*a4*/, void * /*a5*/)
 {
-    return sub_61F7C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a2); // G4_PTR32
+    return sub_61F7C0(this, a2);
 }
 
 void WeaponAimBehaviorType5::VerifyLayout()
@@ -914,7 +914,7 @@ int32_t WeaponAimBehaviorType9::vslot5_isReady()
 int32_t WeaponAimBehaviorType9::vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5)
 {
     return sub_61EDF0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a2,
         static_cast<uint32_t *>(a3),
         a4,

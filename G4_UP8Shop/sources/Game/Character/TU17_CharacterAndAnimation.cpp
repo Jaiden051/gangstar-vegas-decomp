@@ -1302,8 +1302,9 @@ int sub_9656D0(const void *a1_ptr)
 // Function: sub_965730  (binary VA: 0x965730)
 // Original: sub_965730
 // ----------------------------------------------------------------------------
-int sub_965730(int a1, int a2, uint8_t a3, int a4)
+int sub_965730(const void *a1_ptr, int a2, uint8_t a3, int a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
 
   result = G4_VCALL<int>(a1, 208);
@@ -1471,8 +1472,9 @@ int sub_965B70(int a1, float a2, float a3)
 // Function: sub_965C50  (binary VA: 0x965c50)
 // Original: sub_965C50
 // ----------------------------------------------------------------------------
-int sub_965C50(int a1, int a2)
+int sub_965C50(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
 
@@ -1710,8 +1712,9 @@ void sub_966060(uint32_t *a1)
 // Function: sub_9660F0  (binary VA: 0x9660f0)
 // Original: sub_9660F0
 // ----------------------------------------------------------------------------
-bool sub_9660F0(int a1)
+bool sub_9660F0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   bool result;
 
   if ( *(uint32_t *)(a1 + 168) != 22 )
@@ -50228,10 +50231,10 @@ int sub_A03C70()
 // Function: sub_A03C80  (binary VA: 0xa03c80)
 // Original: sub_A03C80
 // ----------------------------------------------------------------------------
-int sub_A03C80(int a1)
+const void *sub_A03C80(int a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const CinematicCamera *>(static_cast<uintptr_t>(a1) - 100u)->CinematicCamera::GetRtti())); // G4_PTR32
+  return 
+      reinterpret_cast<const CinematicCamera *>(static_cast<uintptr_t>(a1) - 100u)->CinematicCamera::GetRtti();
 }
 
 // ----------------------------------------------------------------------------

@@ -172,7 +172,7 @@ int32_t GamepadControllerManager::vslot0_onEventA()
 
 int32_t GamepadControllerManager::vslot1_onEventB(int32_t arg)
 {
-    return sub_C1C730(static_cast<int>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return sub_C1C730(this, arg);
 }
 
 // Binary VA: 0xc20180 (D1) / 0xc20330 (D0)
@@ -266,7 +266,7 @@ HudGamepadController::HudGamepadController()
 
 int32_t HudGamepadController::vslot0_onEventA()
 {
-    return sub_C285A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_C285A0(this);
 }
 
 int32_t HudGamepadController::vslot1_onEventB(int32_t arg)
@@ -379,7 +379,7 @@ void HudButtonMappingBase::vslot6_updateStick(int32_t a2, float a3)
 
 char HudButtonMappingBase::vslot7_handleButton(int32_t a2, char a3)
 {
-    return sub_C29C40(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a2, a3); // G4_PTR32
+    return sub_C29C40(this, a2, a3);
 }
 
 void HudButtonMappingOnFoot::VerifyLayout()

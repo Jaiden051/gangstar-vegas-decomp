@@ -242,7 +242,7 @@ bool PhysicsBody::CreateCollision(const PhysicsBodyCInfo &info)
 bool PhysicsBody::CreateWaterEnvironment(const PhysicsWaterCInfo &info)
 {
     return sub_683800(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         &info);
 }
 

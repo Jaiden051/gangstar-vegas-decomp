@@ -336,30 +336,30 @@ bool sub_714BA0(void *a1)
 // Function: sub_714BD0  (binary VA: 0x714bd0)
 // Original: sub_714BD0
 // ----------------------------------------------------------------------------
-int sub_714BD0(uint32_t *a1)
+const void *sub_714BD0(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Collectible *>(a1)->Collectible::GetCollectedVisualFilename())); // G4_PTR32
+  return 
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetCollectedVisualFilename();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714C20  (binary VA: 0x714c20)
 // Original: sub_714C20
 // ----------------------------------------------------------------------------
-int sub_714C20(uint32_t *a1)
+const void *sub_714C20(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Collectible *>(a1)->Collectible::GetIconNameFilename())); // G4_PTR32
+  return 
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetIconNameFilename();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714C70  (binary VA: 0x714c70)
 // Original: sub_714C70
 // ----------------------------------------------------------------------------
-int sub_714C70(uint32_t *a1)
+const void *sub_714C70(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Collectible *>(a1)->Collectible::GetPickedUpSoundLabel())); // G4_PTR32
+  return 
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetPickedUpSoundLabel();
 }
 
 // ----------------------------------------------------------------------------
@@ -431,10 +431,10 @@ int sub_714DF0(uint32_t *a1)
 // Function: sub_714E40  (binary VA: 0x714e40)
 // Original: sub_714E40
 // ----------------------------------------------------------------------------
-int sub_714E40(uint32_t *a1)
+const void *sub_714E40(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetPickedUpSoundLabel())); // G4_PTR32
+  return 
+      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetPickedUpSoundLabel();
 }
 
 // ----------------------------------------------------------------------------
@@ -665,10 +665,10 @@ int sub_715240(uint32_t *a1)
 // Function: sub_715280  (binary VA: 0x715280)
 // Original: sub_715280
 // ----------------------------------------------------------------------------
-int sub_715280(uint32_t *a1)
+const void *sub_715280(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetNormalVisualFilename())); // G4_PTR32
+  return 
+      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetNormalVisualFilename();
 }
 
 // ----------------------------------------------------------------------------
@@ -695,10 +695,10 @@ int sub_715360(uint32_t *a1)
 // Function: sub_7153B0  (binary VA: 0x7153b0)
 // Original: sub_7153B0
 // ----------------------------------------------------------------------------
-int sub_7153B0(uint32_t *a1)
+const void *sub_7153B0(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Collectible *>(a1)->Collectible::GetNormalVisualFilename())); // G4_PTR32
+  return 
+      reinterpret_cast<const Collectible *>(a1)->Collectible::GetNormalVisualFilename();
 }
 
 // ----------------------------------------------------------------------------

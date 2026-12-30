@@ -506,8 +506,9 @@ void nullsub_91()
 // Function: sub_61EDF0  (binary VA: 0x61edf0)
 // Original: sub_61EDF0
 // ----------------------------------------------------------------------------
-int sub_61EDF0(int a1, int a2, uint32_t *a3, const void *a4, uint32_t *a5)
+int sub_61EDF0(const void *a1_ptr, int a2, uint32_t *a3, const void *a4, uint32_t *a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint8_t *)(a1 + 34) = 1;
   *(uint8_t *)(a1 + 33) = 0;
   *(uint32_t *)(a1 + 64) = 0;
@@ -863,8 +864,9 @@ int sub_61F6C0(int a1)
 // Function: sub_61F720  (binary VA: 0x61f720)
 // Original: sub_61F720
 // ----------------------------------------------------------------------------
-int sub_61F720(int a1)
+int sub_61F720(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   sub_5B2F90(a1 + 4 - *(uint32_t *)(a1 + 4));
   return (*(int (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 12) + 76))(*(uint32_t *)(a1 + 12), 0);
 }
@@ -887,8 +889,9 @@ int sub_61F770(void *a1_raw, uint8_t a2)
 // Function: sub_61F7C0  (binary VA: 0x61f7c0)
 // Original: sub_61F7C0
 // ----------------------------------------------------------------------------
-int sub_61F7C0(int a1, int a2)
+int sub_61F7C0(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   int v3;
   void *v4;
@@ -1083,8 +1086,9 @@ bool sub_61FC50(void *a1_raw)
 // Function: sub_61FC70  (binary VA: 0x61fc70)
 // Original: sub_61FC70
 // ----------------------------------------------------------------------------
-int sub_61FC70(int a1, int a2)
+int sub_61FC70(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   bool v2;
   float v3; // xmm0_4
   int result;
@@ -2393,8 +2397,9 @@ void sub_621130(int a1, uint32_t *a2)
 // Function: sub_6212E0  (binary VA: 0x6212e0)
 // Original: sub_6212E0
 // ----------------------------------------------------------------------------
-int sub_6212E0(int a1)
+int sub_6212E0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   sub_5B2F90(a1 + 4 - *(uint32_t *)(a1 + 4));
   (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 12) + 76))(*(uint32_t *)(a1 + 12), 0);
   return (*(int (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 40) + 76))(*(uint32_t *)(a1 + 40), 0);
@@ -4526,8 +4531,9 @@ uint32_t * sub_625970(int a1)
 // Function: sub_625C20  (binary VA: 0x625c20)
 // Original: sub_625C20
 // ----------------------------------------------------------------------------
-uint32_t * sub_625C20(int a1)
+uint32_t * sub_625C20(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   uint32_t *result;
   const char *v3;
@@ -17509,8 +17515,9 @@ void nullsub_112()
 // Function: sub_653390  (binary VA: 0x653390)
 // Original: sub_653390
 // ----------------------------------------------------------------------------
-int sub_653390(int a1)
+int sub_653390(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint8_t *)(a1 + 36) ^= 1u;
   return a1;
 }

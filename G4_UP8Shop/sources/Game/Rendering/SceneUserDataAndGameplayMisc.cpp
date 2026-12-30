@@ -435,7 +435,7 @@ int32_t JetpackPhaseNode0::Evaluate(void *ctx)
 {
     return sub_8FD120(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
+        ctx);
 }
 
 void *JetpackPhaseNode0::CreateNextPhase()

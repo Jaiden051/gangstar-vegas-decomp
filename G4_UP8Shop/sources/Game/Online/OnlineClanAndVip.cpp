@@ -318,7 +318,7 @@ SocialClanEvent::SocialClanEvent()
 
 int32_t SocialClanEvent::vslot0_onTimer()
 {
-    return sub_566610(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_566610(this);
 }
 
 // Binary VA: 0x54ef80 (nop)

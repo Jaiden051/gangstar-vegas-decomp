@@ -603,7 +603,7 @@ void Boat::dropSceneNode()
 
 int32_t Boat::getProperty(int32_t propId) const
 {
-    return sub_8DC150(static_cast<int>(reinterpret_cast<uintptr_t>(this)), propId); // G4_PTR32
+    return sub_8DC150(this, propId);
 }
 
 void Boat::SpecialUpdateStatus(PhysicsVehicleStatus &st)

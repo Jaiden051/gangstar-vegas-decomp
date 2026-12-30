@@ -950,8 +950,9 @@ int sub_C27DD0(int a1, int a2)
 // Function: sub_C285A0  (binary VA: 0xc285a0)
 // Original: sub_C285A0
 // ----------------------------------------------------------------------------
-int sub_C285A0(int a1)
+int sub_C285A0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   glf::App::Self *Instance;
   glf::InputManager::Self *v2;
   int Gamepad;
@@ -1524,8 +1525,9 @@ LABEL_38:
 // Function: sub_C29C40  (binary VA: 0xc29c40)
 // Original: sub_C29C40
 // ----------------------------------------------------------------------------
-char sub_C29C40(int a1, int a2, char a3)
+char sub_C29C40(const void *a1_ptr, int a2, char a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   int *v4;
   int *v5;

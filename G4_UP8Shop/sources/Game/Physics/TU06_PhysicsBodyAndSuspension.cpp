@@ -1762,8 +1762,9 @@ int sub_6837E0(void *a1_raw, const void *a2_raw)
 // Function: sub_683800  (binary VA: 0x683800)
 // Original: sub_683800
 // ----------------------------------------------------------------------------
-bool sub_683800(int a1, const void *a2_raw)
+bool sub_683800(const void *a1_ptr, const void *a2_raw)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   uint32_t *v2;
 

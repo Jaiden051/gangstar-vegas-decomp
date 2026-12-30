@@ -136,7 +136,7 @@ void Player::show(bool flag)
 // [29] Binary VA: 0x8dded0
 int32_t Player::getProperty(int32_t propId) const
 {
-    return sub_8DDED0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), propId); // G4_PTR32
+    return sub_8DDED0(this, propId);
 }
 
 // [30] Binary VA: 0x8dc3d0
@@ -277,7 +277,7 @@ void Player::GenerateWaypointCostFactors()
 // [127] Binary VA: 0x8e7340
 int32_t Player::damageArmor(int32_t dmg)
 {
-    return sub_8E7340(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dmg); // G4_PTR32
+    return sub_8E7340(this, dmg);
 }
 
 // [128] Binary VA: 0x8e0370

@@ -61,8 +61,9 @@ int sub_C1C5F0()
 // Function: sub_C1C730  (binary VA: 0xc1c730)
 // Original: sub_C1C730
 // ----------------------------------------------------------------------------
-int sub_C1C730(int a1, int a2)
+int sub_C1C730(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v3;
 

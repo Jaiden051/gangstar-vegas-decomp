@@ -183,7 +183,7 @@ void NPC::notifyTargeted(bool targeted, Character *by)
 int32_t NPC::applyDamage(int32_t dmg, int32_t filter, int32_t info, Character *src)
 {
     return sub_913F10(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         dmg,
         filter,
         static_cast<g4_cxa_guard_t>(info),

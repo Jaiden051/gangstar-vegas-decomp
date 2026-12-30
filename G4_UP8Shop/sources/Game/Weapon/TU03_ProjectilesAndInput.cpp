@@ -810,8 +810,9 @@ int sub_5A80F0(const void *a1_raw, uint32_t *a2, int a3)
 // Function: sub_5A8180  (binary VA: 0x5a8180)
 // Original: sub_5A8180
 // ----------------------------------------------------------------------------
-int sub_5A8180(int a1, int a2, int a3)
+int sub_5A8180(const void *a1_ptr, int a2, int a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v4;
   int v5;
@@ -14866,11 +14867,11 @@ int sub_5C11D0(uint32_t *a1, uint32_t *a2)
 // Function: sub_5C1250  (binary VA: 0x5c1250)
 // Original: GameObjectList::Add(GameObjectInterface *, bool)
 // ----------------------------------------------------------------------------
-int sub_5C1250(uint32_t *a1, uint32_t *a2, uint8_t a3)
+const void *sub_5C1250(uint32_t *a1, uint32_t *a2, uint8_t a3)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
+  return 
       reinterpret_cast<GameObjectList *>(a1)->GameObjectList::Add(
-          reinterpret_cast<GameObjectInterface *>(a2), a3 != 0))); // G4_PTR32
+          reinterpret_cast<GameObjectInterface *>(a2), a3 != 0);
 }
 
 // ----------------------------------------------------------------------------

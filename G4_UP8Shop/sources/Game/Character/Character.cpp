@@ -411,7 +411,7 @@ void Character::AwardRespect()
 // [72] Binary VA: 0x965730
 int32_t Character::vslot72_v182_added(int32_t a2, bool a3, int32_t a4)
 {
-    return sub_965730(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a2, a3 ? 1u : 0u, a4); // G4_PTR32
+    return sub_965730(this, a2, a3 ? 1u : 0u, a4);
 }
 
 // [77] Binary VA: 0x96d9b0
@@ -453,7 +453,7 @@ void Character::vslot84_v182_added(int32_t a2, int32_t a3, uint32_t *a4)
 // [87] Binary VA: 0x95e9a0
 int32_t Character::getSunOcclusion()
 {
-    return sub_95E9A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_95E9A0(this);
 }
 
 // [88] Binary VA: 0x9927b0 (softfp double)
@@ -709,7 +709,7 @@ void Character::removeCollisions(bool flag)
 // [127] Binary VA: 0x965c50
 int32_t Character::damageArmor(int32_t dmg)
 {
-    return sub_965C50(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dmg); // G4_PTR32
+    return sub_965C50(this, dmg);
 }
 
 // [128] Binary VA: 0x9b1bb0 (g4r_9b1bb0)
@@ -1063,7 +1063,7 @@ void Character::leaveCover(bool flag)
 // [181] Binary VA: 0x9660f0
 bool Character::isCovered() const
 {
-    return sub_9660F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_9660F0(this);
 }
 
 // [182] Binary VA: 0x95eba0 (nop)

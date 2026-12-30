@@ -270,7 +270,7 @@ int32_t GameObject::applyDamage(int32_t dmg, int32_t filter, int32_t info, Chara
                       dmg,
                       filter,
                       info,
-                      static_cast<int>(reinterpret_cast<uintptr_t>(src))); // G4_PTR32
+                      src);
 }
 
 // [37] Binary VA: 0x8db790
