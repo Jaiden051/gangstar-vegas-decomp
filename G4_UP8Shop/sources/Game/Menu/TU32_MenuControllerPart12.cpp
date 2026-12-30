@@ -5912,16 +5912,8 @@ int sub_C1BBF0(const void *a1_ptr)
   int v12;
   uint32_t *v13;
   volatile int32_t *v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
+  alignas(8) uint32_t *v15;
+  uint32_t *v16;
 
   v1 = *(uint32_t *)(a1 + 176);
   v2 = v1;

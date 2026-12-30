@@ -6863,28 +6863,10 @@ int boost::asio::basic_deadline_timer<boost::posix_time::ptime,boost::asio::time
   int v20;
   int v21;
   int v22;
-  typedef pthread_mutex_t *_g4_t_v23;
-  typedef pthread_mutex_t *_g4_t_mutex;
-  typedef int _g4_t_v25;
-  typedef pthread_mutex_t *_g4_t_v26;
-  typedef int *_g4_t_v27;
-  typedef g4_x86_epoll_event _g4_t_event;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_mutex)) > _g4_s1 ? (4u + sizeof(_g4_t_mutex)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v25)) > _g4_s2 ? (8u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v26)) > _g4_s3 ? (12u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v27)) > _g4_s4 ? (12u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_event)) > _g4_s5 ? (20u + sizeof(_g4_t_event)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_mutex &mutex = *reinterpret_cast<_g4_t_mutex *>(_g4_sf + 4u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 12u);
-  _g4_t_event &event = *reinterpret_cast<_g4_t_event *>(_g4_sf + 20u);
+  union { pthread_mutex_t *v23; pthread_mutex_t *mutex; };
+  int v25;
+  union { pthread_mutex_t *v26; int *v27; };
+  g4_x86_epoll_event event;
 
   v2 = a2[1];
   v26 = a2[2];

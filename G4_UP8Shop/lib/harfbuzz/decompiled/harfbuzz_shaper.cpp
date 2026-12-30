@@ -13742,25 +13742,11 @@ unsigned int OT::ChainContextFormat2::closure(OT::ChainContextFormat2::Self *sel
   uint16_t v20;
   uint8_t *v21;
   unsigned int v22;
-  typedef unsigned int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef unsigned int _g4_t_v25;
-  typedef unsigned int _g4_t_v26;
-  typedef uint32_t _g4_t_v27[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v23)) > _g4_s0 ? (8u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v24)) > _g4_s1 ? (12u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v25)) > _g4_s2 ? (20u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v26)) > _g4_s3 ? (44u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v27)) > _g4_s4 ? (48u + sizeof(_g4_t_v27)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
+  unsigned int v23;
+  int v24;
+  unsigned int v25;
+  unsigned int v26;
+  alignas(16) uint32_t v27[7];
 
   v2 = (OT::Coverage::Self *)((OT::ChainContextFormat2::Self *)((char *)self
                                  + (uint16_t)(*((uint8_t *)self + 3)
@@ -22020,16 +22006,8 @@ int OT::ChainContext::dispatch_OT_hb_collect_glyphs_con_a8586d(OT::ChainContextF
   uint8_t *v9;
   uint16_t v10;
   uint8_t *v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[11];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v12;
+  alignas(16) uint32_t v13[11];
 
   v2 = *((uint8_t *)a1 + 1) + (*(uint8_t *)a1 << 8);
   switch ( v2 )
@@ -23813,28 +23791,12 @@ int OT::SubstLookup::dispatch_OT_hb_collect_glyphs_con_a8586d(uint8_t *a1, hb_se
   int v23;
   bool v24;
   int v25;
-  typedef int16_t _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef unsigned int _g4_t_v29;
-  typedef uint8_t _g4_t_v30;
-  typedef uint32_t _g4_t_v31[11];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (6u + sizeof(_g4_t_v26)) > _g4_s0 ? (6u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v27)) > _g4_s1 ? (8u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v28)) > _g4_s2 ? (12u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v29)) > _g4_s3 ? (24u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v30)) > _g4_s4 ? (28u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v31)) > _g4_s5 ? (32u + sizeof(_g4_t_v31)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 6u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 24u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 28u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 32u);
+  int16_t v26;
+  int v27;
+  int v28;
+  unsigned int v29;
+  uint8_t v30;
+  alignas(16) uint32_t v31[11];
 
   v2 = a1[5];
   v26 = (*a1 << 8) + a1[1];

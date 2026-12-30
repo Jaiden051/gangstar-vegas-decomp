@@ -12568,19 +12568,9 @@ glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::con
   glitch::collada::CColladaFactory::Self *v3;
   volatile int32_t *v4;
   volatile int32_t *v5;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v7;
-  typedef volatile int32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
+  glitch::collada::CColladaDatabase::Self *v7;
+  volatile int32_t *v8;
+  alignas(16) uint32_t *v9[11];
 
   v9[10] = (uint32_t *)(&self);
   v7 = self;
@@ -13163,19 +13153,9 @@ glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::con
   glitch::collada::CColladaFactory::Self *v4;
   volatile int32_t *v5;
   volatile int32_t *v6;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v8;
-  typedef volatile int32_t *_g4_t_v9;
-  typedef uint32_t *_g4_t_v10[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v9)) > _g4_s1 ? (28u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v10)) > _g4_s2 ? (32u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
+  glitch::collada::CColladaDatabase::Self *v8;
+  volatile int32_t *v9;
+  alignas(16) uint32_t *v10[11];
 
   v10[10] = (uint32_t *)(&self);
   v4 = a4;
@@ -13222,19 +13202,9 @@ glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::con
   glitch::collada::CColladaFactory::Self *v3;
   volatile int32_t *v4;
   volatile int32_t *v5;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v7;
-  typedef volatile int32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
+  glitch::collada::CColladaDatabase::Self *v7;
+  volatile int32_t *v8;
+  alignas(16) uint32_t *v9[11];
 
   v9[10] = (uint32_t *)(&self);
   v7 = self;
@@ -14168,22 +14138,10 @@ glitch::collada::CRootSceneNode::Self ** glitch::collada::CColladaDatabase::cons
   char *v7;
   volatile int32_t *v8;
   bool v9;
-  typedef volatile int32_t **_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef volatile int32_t *_g4_t_v13;
-  typedef volatile int32_t **_g4_t_v14[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v14)) > _g4_s3 ? (32u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
+  volatile int32_t **v11;
+  char *v12;
+  volatile int32_t *v13;
+  alignas(16) volatile int32_t **v14[11];
 
   v14[10] = (volatile int32_t **)&self;
   v12 = (char *)a2;
@@ -14229,25 +14187,11 @@ glitch::collada::CColladaDatabase::Self * glitch::collada::CColladaDatabase::con
 {
   volatile int32_t **v5;
   volatile int32_t *v6;
-  typedef char *_g4_t_v8;
-  typedef char *_g4_t_v9;
-  typedef glitch::collada::CColladaDatabase::Self *_g4_t_v10;
-  typedef volatile int32_t *_g4_t_v11;
-  typedef volatile int32_t **_g4_t_v12[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v12)) > _g4_s4 ? (32u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
+  char *v8;
+  char *v9;
+  glitch::collada::CColladaDatabase::Self *v10;
+  volatile int32_t *v11;
+  alignas(16) volatile int32_t **v12[11];
 
   v12[10] = (volatile int32_t **)&self;
   v10 = self;

@@ -1439,16 +1439,8 @@ int sub_BE7560(int a1, int a2)
   int v3;
   uint32_t *v4;
   int result = -1;
-  typedef uint8_t _g4_t_v6[36];
-  typedef uint8_t _g4_t_v7[48];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v7)) > _g4_s1 ? (44u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
+  alignas(8) uint8_t v6[36];
+  alignas(4) uint8_t v7[48];
 
   v2 = *(uint32_t *)(a1 + 20);
   v3 = sub_732CE0();
