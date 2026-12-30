@@ -133,7 +133,7 @@ void glitch::streaming::CCommandEmitter::getAdditionalFiles()
 // Function: glitch::streaming::CCommandEmitter::emitAll  (binary VA: 0xcd03e0)
 // Original: glitch::streaming::CCommandEmitter::emitAll
 // ----------------------------------------------------------------------------
-unsigned int glitch::streaming::CCommandEmitter::emitAll(uint32_t *a1, int a2, int a3, int a4)
+unsigned int glitch::streaming::CCommandEmitter::emitAll(uint32_t *a1, void *a2, void *a3, void *a4)
 {
   unsigned int result;
   unsigned int i;
@@ -196,7 +196,7 @@ void glitch::streaming::CLoadBDAEModule::deactivateObjects()
 // Function: glitch::streaming::CLodEmitter::emitAll  (binary VA: 0xcd04b0)
 // Original: glitch::streaming::CLodEmitter::emitAll
 // ----------------------------------------------------------------------------
-unsigned int glitch::streaming::CLodEmitter::emitAll(uint32_t *a1, int a2, int a3, int a4)
+unsigned int glitch::streaming::CLodEmitter::emitAll(uint32_t *a1, void *a2, void *a3, void *a4)
 {
   unsigned int result;
   unsigned int i;
@@ -286,7 +286,7 @@ void glitch::streaming::CLodStreamingModule::clear()
 // Function: glitch::streaming::CModifierEmitterBase::emitAll  (binary VA: 0xcd05b0)
 // Original: glitch::streaming::CModifierEmitterBase::emitAll
 // ----------------------------------------------------------------------------
-unsigned int glitch::streaming::CModifierEmitterBase::emitAll(uint32_t *a1, int a2, int a3, int a4)
+unsigned int glitch::streaming::CModifierEmitterBase::emitAll(uint32_t *a1, void *a2, void *a3, void *a4)
 {
   unsigned int result;
   unsigned int i;
@@ -322,7 +322,7 @@ glitch::streaming::CModifierEmitterBase::Self * glitch::streaming::CModifierEmit
 // Function: glitch::streaming::CModifierEmitterBase::addCompressor  (binary VA: 0xcd0640)
 // Original: glitch::streaming::CModifierEmitterBase::addCompressor
 // ----------------------------------------------------------------------------
-int glitch::streaming::CModifierEmitterBase::addCompressor(int a1, int a2)
+int glitch::streaming::CModifierEmitterBase::addCompressor(uint8_t *a1, void *a2)
 {
   return G4_VCALL<int>(a2, 12, a1 + 84, a1 + 96);
 }
@@ -412,9 +412,9 @@ void glitch::streaming::CNullStreamingModule::deactivateObjects()
 // Function: glitch::streaming::CSegmentStreamingModule::setEnable  (binary VA: 0xcd0700)
 // Original: glitch::streaming::CSegmentStreamingModule::setEnable
 // ----------------------------------------------------------------------------
-int glitch::streaming::CSegmentStreamingModule::setEnable(int a1, int a2, int a3)
+int glitch::streaming::CSegmentStreamingModule::setEnable(uint8_t *a1, const uint8_t *a2, const uint8_t *a3)
 {
-  int i;
+  const uint8_t *i;
   int v4;
   int result;
   int v6;
@@ -583,9 +583,9 @@ int glitch::streaming::CStaticSegmentStreamingModule::deactivateObjects(glitch::
 // Function: glitch::streaming::CStaticSegmentStreamingModule::setEnable  (binary VA: 0xcd08e0)
 // Original: glitch::streaming::CStaticSegmentStreamingModule::setEnable
 // ----------------------------------------------------------------------------
-int glitch::streaming::CStaticSegmentStreamingModule::setEnable(int a1, int a2, int a3)
+int glitch::streaming::CStaticSegmentStreamingModule::setEnable(uint8_t *a1, const uint8_t *a2, const uint8_t *a3)
 {
-  int i;
+  const uint8_t *i;
   int v4;
   int result;
   int v6;
@@ -737,7 +737,7 @@ int glitch::streaming::CModifierStreamingModule::postProcess(glitch::streaming::
 // Function: glitch::streaming::CModifierStreamingModule::getRegisterer  (binary VA: 0xcd3c00)
 // Original: glitch::streaming::CModifierStreamingModule::getRegisterer
 // ----------------------------------------------------------------------------
-int * glitch::streaming::CModifierStreamingModule::getRegisterer(int *a1, int a2, int a3, int *a4)
+int * glitch::streaming::CModifierStreamingModule::getRegisterer(int *a1, void *a2, const void *a3, int *a4)
 {
   int *result;
   int v5;
@@ -895,7 +895,7 @@ uint8_t ** glitch::streaming::CModifierStreamingModule::decodeObjects(glitch::st
 // Function: glitch::streaming::CStaticSegmentStreamingModule::removeObjects  (binary VA: 0xcd7d50)
 // Original: glitch::streaming::CStaticSegmentStreamingModule::removeObjects
 // ----------------------------------------------------------------------------
-uint8_t ** glitch::streaming::CStaticSegmentStreamingModule::removeObjects(int a1, int a2, uint8_t *a3, uint32_t *a4)
+uint8_t ** glitch::streaming::CStaticSegmentStreamingModule::removeObjects(uint8_t *a1, int a2, uint8_t *a3, uint32_t *a4)
 {
   uint8_t **result;
   int v5;
@@ -1004,7 +1004,7 @@ LABEL_9:
 // Function: glitch::streaming::CStaticSegmentStreamingModule::addObjects  (binary VA: 0xcd7fe0)
 // Original: glitch::streaming::CStaticSegmentStreamingModule::addObjects
 // ----------------------------------------------------------------------------
-uint8_t ** glitch::streaming::CStaticSegmentStreamingModule::addObjects(int a1, int a2, uint8_t *a3, uint32_t *a4)
+uint8_t ** glitch::streaming::CStaticSegmentStreamingModule::addObjects(uint8_t *a1, int a2, uint8_t *a3, uint32_t *a4)
 {
   uint8_t **result;
   int v5;
@@ -1114,7 +1114,7 @@ LABEL_9:
 // Function: glitch::streaming::CStaticBatchStreamingModule::removeObjects  (binary VA: 0xcd8270)
 // Original: glitch::streaming::CStaticBatchStreamingModule::removeObjects
 // ----------------------------------------------------------------------------
-uint8_t ** glitch::streaming::CStaticBatchStreamingModule::removeObjects(int a1, int a2, uint8_t *a3, uint32_t *a4)
+uint8_t ** glitch::streaming::CStaticBatchStreamingModule::removeObjects(void *a1, int a2, uint8_t *a3, uint32_t *a4)
 {
   uint8_t **result;
   int v5;
@@ -1223,7 +1223,7 @@ LABEL_9:
 // Function: glitch::streaming::CStaticBatchStreamingModule::addObjects  (binary VA: 0xcd8500)
 // Original: glitch::streaming::CStaticBatchStreamingModule::addObjects
 // ----------------------------------------------------------------------------
-uint8_t ** glitch::streaming::CStaticBatchStreamingModule::addObjects(int a1, int a2, uint8_t *a3, uint32_t *a4)
+uint8_t ** glitch::streaming::CStaticBatchStreamingModule::addObjects(void *a1, int a2, uint8_t *a3, uint32_t *a4)
 {
   uint8_t **result;
   int v5;

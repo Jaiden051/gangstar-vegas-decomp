@@ -75,6 +75,11 @@ template <typename Base>
 struct TailProbe : public Base {
     uint8_t tail;
 };
+struct G4GridBucketNode {
+    uint32_t          key;
+    volatile int32_t *value;
+    void             *next;
+};
 } // namespace
 
 namespace glitch {
@@ -141,7 +146,7 @@ void CStaticBatchStreamingModule::addObjects(const void *begin, const void *end)
 void CStaticBatchStreamingModule::addObjects(uint32_t id, const void *data, const void *reg)
 {
     CStaticBatchStreamingModule::addObjects(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(id),
         const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(reg)));
@@ -156,7 +161,7 @@ void CStaticBatchStreamingModule::removeObjects(const void *begin, const void *e
 void CStaticBatchStreamingModule::removeObjects(uint32_t id, const void *data, const void *reg)
 {
     CStaticBatchStreamingModule::removeObjects(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(id),
         const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(reg)));
@@ -439,8 +444,8 @@ G4GlitchIntrusivePtrSret CModifierStreamingModule::getRegisterer(const SObject *
     G4GlitchIntrusivePtrSret out;
     CModifierStreamingModule::getRegisterer(
         reinterpret_cast<int *>(&out.m_ptr),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(obj)),  // G4_PTR32
+        this,
+        obj,
         const_cast<int *>(reinterpret_cast<const int *>(defaultReg)));
     return out;
 }
@@ -498,9 +503,9 @@ void CSegmentStreamingModule::extractGeometricInformation(const void *, const vo
 void CSegmentStreamingModule::setEnable(const void *begin, const void *end)
 {
     CSegmentStreamingModule::setEnable(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),  // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(begin)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(end)));  // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
+        reinterpret_cast<const uint8_t *>(begin),
+        reinterpret_cast<const uint8_t *>(end));
 }
 void CSegmentStreamingModule::clear()
 {
@@ -529,7 +534,7 @@ void CStaticSegmentStreamingModule::addObjects(const void *begin, const void *en
 void CStaticSegmentStreamingModule::addObjects(uint32_t id, const void *data, const void *reg)
 {
     CStaticSegmentStreamingModule::addObjects(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
         static_cast<int>(id),
         const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(reg)));
@@ -544,7 +549,7 @@ void CStaticSegmentStreamingModule::removeObjects(const void *begin, const void 
 void CStaticSegmentStreamingModule::removeObjects(uint32_t id, const void *data, const void *reg)
 {
     CStaticSegmentStreamingModule::removeObjects(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
         static_cast<int>(id),
         const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(reg)));
@@ -565,9 +570,9 @@ void CStaticSegmentStreamingModule::extractGeometricInformation(const void *b, c
 void CStaticSegmentStreamingModule::setEnable(const void *begin, const void *end)
 {
     CStaticSegmentStreamingModule::setEnable(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),  // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(begin)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(end)));  // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
+        reinterpret_cast<const uint8_t *>(begin),
+        reinterpret_cast<const uint8_t *>(end));
 }
 void CStaticSegmentStreamingModule::activateObjects(const void *begin, const void *end)
 {
@@ -658,34 +663,34 @@ void CBaseStreamingManager::update()
 // Base ~CBaseStreamingManager() runs automatically via C++ (zero double-free!).
 CBaseGridStreamingManager::~CBaseGridStreamingManager()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *buckets = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[42])); // G4_PTR32 (+0xa8)
+    void **buckets = m_bucketsA8;
     if (buckets != nullptr) {
-        if (w[39] != 0) { // +0x9c size_
-            uint32_t *sentinel = &buckets[w[38]]; // +0x98 bucket_count_
-            while (uint32_t cur = *sentinel) {
-                uint32_t *node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur - 8u)); // G4_PTR32
-                *sentinel = node[2];
-                if (node[1] != 0) {
-                    sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(node[1]))); // G4_PTR32
+        if (m_size9c != 0) { // +0x9c size_
+            void **sentinel = &buckets[m_bucketCount98]; // +0x98 bucket_count_
+            while (void *cur = *sentinel) {
+                G4GridBucketNode *node = reinterpret_cast<G4GridBucketNode *>(
+                    reinterpret_cast<uint8_t *>(cur) - offsetof(G4GridBucketNode, next));
+                *sentinel = node->next;
+                if (node->value != nullptr) {
+                    sub_5459C0(node->value);
                 }
                 opDelete(node);
-                --w[39];
+                --m_size9c;
             }
-            buckets = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[42])); // G4_PTR32
+            buckets = m_bucketsA8;
         }
         opDelete(buckets);
-        w[42] = 0;
-        w[41] = 0;
+        m_bucketsA8 = nullptr;
+        m_gridStateA4 = 0;
     }
-    if (w[36] != 0) { // +0x90
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[36]))); // G4_PTR32
+    if (m_ref90 != nullptr) { // +0x90
+        sub_5459C0(m_ref90);
     }
-    if (w[35] != 0) { // +0x8c
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[35]))); // G4_PTR32
+    if (m_ref8c != nullptr) { // +0x8c
+        sub_5459C0(m_ref8c);
     }
-    if (w[34] != 0) { // +0x88
-        opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[34]))); // G4_PTR32
+    if (m_buf88 != nullptr) { // +0x88
+        opDeleteArray(m_buf88);
     }
 }
 void CBaseGridStreamingManager::extractGeometricInfos(void *outInfos)
@@ -713,9 +718,9 @@ void CCommandEmitter::emitAll(void *receiver, void *stringPool, void *outDeps)
 {
     CCommandEmitter::emitAll(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(receiver)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(stringPool)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(outDeps)));   // G4_PTR32
+        receiver,
+        stringPool,
+        outDeps);
 }
 glitch::core::aabbox3d<float> CCommandEmitter::getGlobalBoundingBox() const
 {
@@ -751,9 +756,9 @@ void CLodEmitter::emitAll(void *receiver, void *stringPool, void *outDeps)
 {
     CLodEmitter::emitAll(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(receiver)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(stringPool)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(outDeps)));   // G4_PTR32
+        receiver,
+        stringPool,
+        outDeps);
 }
 glitch::core::aabbox3d<float> CLodEmitter::getGlobalBoundingBox() const
 {
@@ -805,9 +810,9 @@ void CModifierEmitterBase::emitAll(void *receiver, void *stringPool, void *outDe
 {
     CModifierEmitterBase::emitAll(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(receiver)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(stringPool)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(outDeps)));   // G4_PTR32
+        receiver,
+        stringPool,
+        outDeps);
 }
 glitch::core::aabbox3d<float> CModifierEmitterBase::getGlobalBoundingBox() const
 {
@@ -820,8 +825,8 @@ glitch::core::aabbox3d<float> CModifierEmitterBase::getGlobalBoundingBox() const
 void CModifierEmitterBase::addCompressor(void *codec)
 {
     CModifierEmitterBase::addCompressor(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(codec))); // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
+        codec);
 }
 
 // ============================================================================

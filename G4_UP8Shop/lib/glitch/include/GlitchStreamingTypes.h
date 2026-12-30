@@ -140,9 +140,9 @@ public:
     static void extractGeometricInformation();
     static void extractGeometricInformation_eacd07f0();
     static void setEnable();
-    static uint8_t **removeObjects(int a1, int a2, uint8_t *a3, uint32_t *a4);
+    static uint8_t **removeObjects(void *a1, int a2, uint8_t *a3, uint32_t *a4);
     static void removeObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
-    static uint8_t **addObjects(int a1, int a2, uint8_t *a3, uint32_t *a4);
+    static uint8_t **addObjects(void *a1, int a2, uint8_t *a3, uint32_t *a4);
     static void addObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
 
     CStaticBatchStreamingModule() = default;
@@ -313,7 +313,7 @@ public:
     static void loadExtraData();
     static void unloadExtraData();
     static int postProcess(Self *self);
-    static int *getRegisterer(int *a1, int a2, int a3, int *a4);
+    static int *getRegisterer(int *a1, void *a2, const void *a3, int *a4);
     static uint8_t **decodeObjects(Self *self, unsigned int a2, unsigned int a3, uint8_t *a4);
     static int swapFrameInternal(Self *self);
     static uint8_t *extractGeometricInformationImpl(Self *self, unsigned int a2, std::vector<SGeometricInfo, glitch::core::SAllocator<SGeometricInfo, 0>> *a3);
@@ -347,7 +347,7 @@ public:
     struct SSegmentInfo;
     struct SUpdateInfo;
 
-    static int setEnable(int a1, int a2, int a3);
+    static int setEnable(uint8_t *a1, const uint8_t *a2, const uint8_t *a3);
     static int update(Self *self);
     static int swapFrame(Self *self);
     static void extractGeometricInformation();
@@ -383,10 +383,10 @@ public:
 
     static int activateObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
     static int deactivateObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
-    static int setEnable(int a1, int a2, int a3);
-    static uint8_t **removeObjects(int a1, int a2, uint8_t *a3, uint32_t *a4);
+    static int setEnable(uint8_t *a1, const uint8_t *a2, const uint8_t *a3);
+    static uint8_t **removeObjects(uint8_t *a1, int a2, uint8_t *a3, uint32_t *a4);
     static void removeObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
-    static uint8_t **addObjects(int a1, int a2, uint8_t *a3, uint32_t *a4);
+    static uint8_t **addObjects(uint8_t *a1, int a2, uint8_t *a3, uint32_t *a4);
     static void addObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
     static uint32_t *Construct(int a1, int *a2, int a3, int16_t a4, const char *a5);
 
@@ -447,7 +447,16 @@ public:
     ~CBaseGridStreamingManager() override;                  // [0..1] (derived-only split cleanup)
     void extractGeometricInfos(void *outInfos) override;    // [12]
 
-    uint32_t m_gridFields64[18]; // +0x64..+0xab (72 B -> sizeof == 172)
+    uint32_t          m_gridPad64[9];   // +0x64..+0x87 (w[25..33])
+    void             *m_buf88;          // +0x88 (w[34])
+    volatile int32_t *m_ref8c;          // +0x8c (w[35])
+    volatile int32_t *m_ref90;          // +0x90 (w[36])
+    uint32_t          m_gridPad94;      // +0x94 (w[37])
+    uint32_t          m_bucketCount98;  // +0x98 (w[38])
+    uint32_t          m_size9c;         // +0x9c (w[39])
+    uint32_t          m_gridPadA0;      // +0xa0 (w[40])
+    uint32_t          m_gridStateA4;    // +0xa4 (w[41])
+    void            **m_bucketsA8;      // +0xa8 (w[42], 72 B -> sizeof == 172)
 };
 
 // 14. CCommandEmitter: _ZTV 0x206ec80 (36 B, 7 slots), sizeof == 40, dsize == 40, align == 4.
@@ -456,7 +465,7 @@ public:
     struct Self { uint8_t opaque[256]; };
 
     static void getAdditionalFiles();
-    static unsigned int emitAll(uint32_t *a1, int a2, int a3, int a4);
+    static unsigned int emitAll(uint32_t *a1, void *a2, void *a3, void *a4);
     static Self *getGlobalBoundingBox(Self *self, uint32_t *a2);
     static void addCompressor();
     static Self *Construct(Self *self);
@@ -487,7 +496,7 @@ public:
         static Self *opAssign(const SStreamingItemDesc::Self ***self, const SStreamingItemDesc::Self ***a2);
     };
 
-    static unsigned int emitAll(uint32_t *a1, int a2, int a3, int a4);
+    static unsigned int emitAll(uint32_t *a1, void *a2, void *a3, void *a4);
     static Self *getGlobalBoundingBox(Self *self, uint32_t *a2);
     static void addCompressor();
     static volatile int32_t *Construct(uint32_t *a1, int *a2, int a3);
@@ -528,9 +537,9 @@ public:
         template <typename... A> static inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_cf0f40, a...); }
     };
 
-    static unsigned int emitAll(uint32_t *a1, int a2, int a3, int a4);
+    static unsigned int emitAll(uint32_t *a1, void *a2, void *a3, void *a4);
     static Self *getGlobalBoundingBox(Self *self, uint32_t *a2);
-    static int addCompressor(int a1, int a2);
+    static int addCompressor(uint8_t *a1, void *a2);
     static void Destroy(Self *self);
     static void Destroy_eacdba30(Self *self);
     static void (**Construct(int a1, int *a2, int *a3, int *a4, int a5))(detail::CU32IdCodec::Self *self);

@@ -46,6 +46,11 @@ struct IObject {
 namespace CColladaDatabase { struct Self; }
 struct CCameraSceneNode;
 
+struct G4ColladaListHead {
+    G4ColladaListHead *next;
+    G4ColladaListHead *prev;
+};
+
 // ============================================================================
 // PART 1: Core Collada SceneNodes (3 VTT classes: CSceneNode, CRootSceneNode, CMeshSceneNode)
 // ============================================================================
@@ -116,13 +121,28 @@ public:
     void serializeAttributes(void *out, glitch::io::SAttributeReadWriteOptions *options = nullptr) const override; // [54]
     void deserializeAttributes(void *in, glitch::io::SAttributeReadWriteOptions *options = nullptr) override;      // [55]
 
-    uint32_t m_rootFields[31]; // +0x138..+0x1b3 (124 B -> nvsize == 436, sizeof == 448)
+    G4ColladaListHead m_list78;        // +0x138..+0x13f (w[78..79])
+    G4ColladaListHead m_list80;        // +0x140..+0x147 (w[80..81])
+    G4ColladaListHead m_list82;        // +0x148..+0x14f (w[82..83])
+    G4ColladaListHead m_list84;        // +0x150..+0x157 (w[84..85])
+    G4ColladaListHead m_matList86;     // +0x158..+0x15f (w[86..87])
+    G4ColladaListHead m_list88;        // +0x160..+0x167 (w[88..89])
+    void             *m_ptr90;         // +0x168 (w[90])
+    uint32_t          m_rbTreeHead91[2]; // +0x16c..+0x173 (w[91..92])
+    void             *m_rbTreeRoot93;  // +0x174 (w[93])
+    uint32_t          m_pad94[7];      // +0x178..+0x193 (w[94..100])
+    G4ColladaListHead m_list101;       // +0x194..+0x19b (w[101..102])
+    void             *m_vecBegin103;   // +0x19c (w[103])
+    void             *m_vecEnd104;     // +0x1a0 (w[104])
+    uint32_t          m_vecCap105;     // +0x1a4 (w[105])
+    volatile int32_t *m_ref106;        // +0x1a8 (w[106])
+    G4ColladaListHead m_aliasList107;  // +0x1ac..+0x1b3 (w[107..108], 124 B -> nvsize == 436, sizeof == 448)
 
     // Legacy static methods
     static Self *Construct(Self *self, const glitch::collada::CColladaDatabase::Self *a2);
     static Self *Construct(Self *self, const glitch::collada::CColladaDatabase::Self *a2, uint32_t *a3);
     static void Destroy(void *self);
-    static int getUID(Self *self);
+    static void *getUID(Self *self);
     static int getMaterialCount(Self *self);
     static int getAutomaticCulling(Self *self);
     static int setAutomaticCulling(int a1, int a2, int a3);
@@ -227,7 +247,9 @@ public:
     void setMesh(const void *meshPtr) override;                                  // [71]
     G4GlitchIntrusivePtrSret getMesh() const override;                           // [72] SRET
 
-    uint32_t m_meshNodeFields[4]; // +0x104..+0x113 (16 B -> nvsize == 276, sizeof == 288)
+    uint32_t          m_meshNodeField65;       // +0x104 (w[65])
+    volatile int32_t *m_meshPtr66;             // +0x108 (w[66])
+    uint32_t          m_meshNodeFieldsRest[2]; // +0x10c..+0x113 (16 B -> nvsize == 276, sizeof == 288)
 
     // Legacy static methods
     static int Construct(glitch::IObject::Self *a1, int *a2, int *a3, int a4, int a5, int a6, int a7, int a8);
@@ -235,7 +257,7 @@ public:
     static void Destroy(Self *self);
     static void Destroy(volatile int32_t **self, volatile int32_t **a2);
     static void DestroyDeleting(Self *self);
-    static int getUID(Self *self);
+    static void *getUID(Self *self);
     static void setMesh();
     static int getBoundingBox(Self *self);
     static Self *getMaterial(Self *self, unsigned int a2);
@@ -323,7 +345,8 @@ public:
     ~CCommandSceneNode() override; // derived-only cleanup (2 SSharedStrings @ w[70], w[69])
     int getType() override;        // [53] (glitch_collada_part02.cpp)
 
-    uint32_t m_cmdFields[2]; // +0x114..+0x11b (8 B -> nvsize == 284, sizeof == 296)
+    volatile int32_t *m_cmdStr0; // +0x114 (w[69])
+    volatile int32_t *m_cmdStr1; // +0x118 (w[70], 8 B -> nvsize == 284, sizeof == 296)
 
     // Legacy static methods
     static void Destroy(Self *self);
@@ -352,7 +375,8 @@ public:
     G4GlitchIntrusivePtrSret clone() const override;                                 // [56] SRET
     void onVisibilityChange(bool visible) override;                                  // [69]
 
-    uint32_t m_lodFields[11]; // +0x114..+0x13f (44 B -> nvsize == 320, sizeof == 332)
+    volatile int32_t *m_lodMesh69;        // +0x114 (w[69])
+    uint32_t          m_lodFieldsRest[10]; // +0x118..+0x13f (44 B -> nvsize == 320, sizeof == 332)
 
     // Legacy static methods
     static void *getUID(Self *self);
@@ -466,7 +490,7 @@ struct CCameraSceneNode
     uint32_t m_camColladaField; // +0x360 (4 B -> nvsize == 868, sizeof == 880)
 
     // Legacy static methods
-    static int getUID(Self *self);
+    static void *getUID(Self *self);
     static int Construct(float **a1, float **a2, float **a3, float *a4);
     static int Construct(glitch::scene::CCameraSceneNode::Self *a1, uint32_t *a2, float *a3);
     static void Destroy(Self *self);
@@ -509,7 +533,7 @@ public:
 
     // Legacy static methods
     static int getLightID(Self *self);
-    static int getUID(Self *self);
+    static void *getUID(Self *self);
     static int ConstructLegacy(glitch::scene::CLightSceneNode::Self *a1, int *a2, int a3)
         __asm__("_ZN6glitch7collada15CLightSceneNode15CLightSceneNodeEPNS_5scene15CLightSceneNode4SelfEPii");
     static float *ConstructLegacy(float **a1, float **a2, uint32_t *a3, int a4)
@@ -541,7 +565,11 @@ public:
     G4GlitchIntrusivePtrSret clone() const override;                             // [56] SRET
     virtual void setSize(const G4GlitchDim2f &size);                             // [71]
 
-    uint32_t m_coronasFields[51]; // +0x104..+0x1cf (204 B -> nvsize == 464, sizeof == 476)
+    uint32_t  m_coronasPad65[12];  // +0x104..+0x133 (w[65..76])
+    uint32_t *m_material77;        // +0x134 (w[77])
+    uint32_t  m_coronasPad78[36];  // +0x138..+0x1c7 (w[78..113])
+    uint32_t *m_vstreams114;       // +0x1c8 (w[114])
+    uint32_t  m_coronasTail115;    // +0x1cc (w[115], 204 B -> nvsize == 464, sizeof == 476)
 
     // Legacy static methods
     static volatile int32_t *ConstructLegacy(glitch::IObject::Self *a1, int *a2, int *a3, int a4, int a5, int a6, uint32_t *a7, int a8)
@@ -602,7 +630,13 @@ public:
     G4GlitchIntrusivePtrSret clone() const override;                                 // [56] SRET
     void preRender(bool flag) override;                                              // [64]
 
-    uint32_t m_psEmitterFields[14]; // +0x11c..+0x153 (56 B -> nvsize == 340, sizeof == 352)
+    void             *m_ps71;       // +0x11c (w[71])
+    uint32_t          m_psPad72[2]; // +0x120..+0x127 (w[72..73])
+    uint32_t         *m_material74; // +0x128 (w[74])
+    uint32_t          m_psPad75;    // +0x12c (w[75])
+    void             *m_buf76;      // +0x130 (w[76])
+    uint32_t          m_psPad77[7]; // +0x134..+0x14f (w[77..83])
+    volatile int32_t *m_ref84;      // +0x150 (w[84], 56 B -> nvsize == 340, sizeof == 352)
 
     // Legacy static methods
     static int initParticleSystem(uint32_t *a1, int a2, int a3, g4_cxa_guard_t **a4);
@@ -611,7 +645,7 @@ public:
     static void Destroy(Self *self);
     static void Destroy(Self *self, int *a2);
     static void DestroyDeleting(Self *self);
-    static int getUID(Self *self);
+    static void *getUID(Self *self);
     static int renderCompileInternal(Self *self, void *a2);
     static int getCullingData(Self *self, glitch::scene::ICullingDataConsumer *a2);
     static int getTransformedBoundingBox(Self *self);
@@ -660,7 +694,7 @@ public:
     static int bind();
     static void renderInternal();
     static int *getBoundingBoxLegacy() __asm__("_ZN6glitch7collada15CForceSceneNode14getBoundingBoxEv");
-    static int getUID(Self *self);
+    static void *getUID(Self *self);
     static int serializeAttributes(int a1, int a2);
     static int deserializeAttributes(int a1, int a2);
     static Self *setAbsolute(Self *self, bool a2);

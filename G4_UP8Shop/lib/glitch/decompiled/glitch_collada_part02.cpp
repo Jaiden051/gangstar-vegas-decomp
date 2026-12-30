@@ -13553,9 +13553,9 @@ int glitch::collada::CCameraSceneNode::getType()
 // Symbol:    _ZNK6glitch7collada16CCameraSceneNode6getUIDEv
 // Demangled: glitch::collada::CCameraSceneNode::getUID(void)const
 // ============================================================================
-int glitch::collada::CCameraSceneNode::getUID(glitch::collada::CCameraSceneNode *self)
+void *glitch::collada::CCameraSceneNode::getUID(glitch::collada::CCameraSceneNode *self)
 {
-  return **((uint32_t **)self + 216);
+  return **((void ***)self + 216);
 }
 
 
@@ -13670,9 +13670,9 @@ int glitch::collada::CCoronasSceneNode::deserializeAttributes(int a1, int a2)
 // Symbol:    _ZNK6glitch7collada15CLightSceneNode6getUIDEv
 // Demangled: glitch::collada::CLightSceneNode::getUID(void)const
 // ============================================================================
-int glitch::collada::CLightSceneNode::getUID(glitch::collada::CLightSceneNode::Self *self)
+void *glitch::collada::CLightSceneNode::getUID(glitch::collada::CLightSceneNode::Self *self)
 {
-  return **((uint32_t **)self + 81);
+  return **((void ***)self + 81);
 }
 
 
@@ -13692,15 +13692,15 @@ int glitch::collada::CLODMeshSceneNode::getType()
 // Symbol:    _ZNK6glitch7collada14CMeshSceneNode6getUIDEv
 // Demangled: glitch::collada::CMeshSceneNode::getUID(void)const
 // ============================================================================
-int glitch::collada::CMeshSceneNode::getUID(glitch::collada::CMeshSceneNode::Self *self)
+void *glitch::collada::CMeshSceneNode::getUID(glitch::collada::CMeshSceneNode::Self *self)
 {
-  int v1;
+  void **v1;
 
-  v1 = *((uint32_t *)self + 65);
-  if ( v1 != 0 )
-    return *(uint32_t *)v1;
+  v1 = *((void ***)self + 65);
+  if ( v1 != nullptr )
+    return *v1;
   else
-    return *(uint32_t *)(*((uint32_t *)self + 66) + 8);
+    return *(void **)(*((uint8_t **)self + 66) + 8);
 }
 
 
@@ -13809,15 +13809,15 @@ int glitch::collada::CModularSkinnedMeshSceneNode::getType()
 // Symbol:    _ZNK6glitch7collada14CRootSceneNode6getUIDEv
 // Demangled: glitch::collada::CRootSceneNode::getUID(void)const
 // ============================================================================
-int glitch::collada::CRootSceneNode::getUID(glitch::collada::CRootSceneNode::Self *self)
+void *glitch::collada::CRootSceneNode::getUID(glitch::collada::CRootSceneNode::Self *self)
 {
-  int v1;
-  int result;
+  uint8_t *v1;
+  void *result;
 
-  v1 = *((uint32_t *)self + 72);
-  result = 0;
-  if ( v1 != 0 )
-    return *(uint32_t *)(v1 + 12);
+  v1 = *((uint8_t **)self + 72);
+  result = nullptr;
+  if ( v1 != nullptr )
+    return *(void **)(v1 + 12);
   return result;
 }
 
@@ -13983,10 +13983,10 @@ int glitch::collada::CSkinnedMeshSceneNode::getType()
 // Symbol:    _ZNK6glitch7collada31CParticleSystemEmitterSceneNode6getUIDEv
 // Demangled: glitch::collada::CParticleSystemEmitterSceneNode::getUID(void)const
 // ============================================================================
-int glitch::collada::CParticleSystemEmitterSceneNode::getUID(
+void *glitch::collada::CParticleSystemEmitterSceneNode::getUID(
         glitch::collada::CParticleSystemEmitterSceneNode::Self *self)
 {
-  return **((uint32_t **)self + 72);
+  return **((void ***)self + 72);
 }
 
 
@@ -14093,9 +14093,9 @@ int glitch::collada::CForceSceneNode::bind()
 // Symbol:    _ZNK6glitch7collada15CForceSceneNode6getUIDEv
 // Demangled: glitch::collada::CForceSceneNode::getUID(void)const
 // ============================================================================
-int glitch::collada::CForceSceneNode::getUID(glitch::collada::CForceSceneNode::Self *self)
+void *glitch::collada::CForceSceneNode::getUID(glitch::collada::CForceSceneNode::Self *self)
 {
-  return **((uint32_t **)self + 71);
+  return **((void ***)self + 71);
 }
 
 

@@ -67,7 +67,7 @@ void g4s_d43230(void *) __asm__("_ZN6glitch7collada19CBillboardSceneNode18comput
 void g4s_d40570(void *) __asm__("_ZN6glitch7collada14CRootSceneNode27onRegisterSceneNodeInternalEPNS1_4SelfE");
 void g4s_d46310(void *, float) __asm__("_ZN6glitch7collada14CRootSceneNode9onAnimateEPNS1_4SelfEf");
 void g4s_d40540(void *, void *) __asm__("_ZN6glitch7collada14CRootSceneNode14getCullingDataEPNS1_4SelfEPNS_5scene20ICullingDataConsumerE");
-int32_t g4s_d3ef80(void *) __asm__("_ZN6glitch7collada14CRootSceneNode6getUIDEPNS1_4SelfE");
+void *g4s_d3ef80(void *) __asm__("_ZN6glitch7collada14CRootSceneNode6getUIDEPNS1_4SelfE");
 void g4s_d45da0(void *, uintptr_t, int32_t) __asm__("_ZN6glitch7collada14CRootSceneNode11getMaterialEPNS1_4SelfEji");
 int32_t g4s_d3efa0(void *) __asm__("_ZN6glitch7collada14CRootSceneNode16getMaterialCountEPNS1_4SelfE");
 void g4s_d3eff0(uintptr_t, uintptr_t, int32_t) __asm__("_ZN6glitch7collada14CRootSceneNode19setAutomaticCullingEiii");
@@ -77,7 +77,7 @@ void g4s_d3f9e0(void *, uintptr_t, uintptr_t) __asm__("_ZN6glitch7collada14CRoot
 void g4s_d405c0(void *, float) __asm__("_ZN6glitch7collada14CMeshSceneNode9onAnimateEPNS1_4SelfEf");
 uintptr_t g4s_d3eec0(void *) __asm__("_ZN6glitch7collada14CMeshSceneNode14getBoundingBoxEPNS1_4SelfE");
 void *g4s_d476a0(void *) __asm__("_ZN6glitch7collada14CMeshSceneNode25getTransformedBoundingBoxEPNS1_4SelfE");
-int32_t g4s_d3ee70(void *) __asm__("_ZN6glitch7collada14CMeshSceneNode6getUIDEPNS1_4SelfE");
+void *g4s_d3ee70(void *) __asm__("_ZN6glitch7collada14CMeshSceneNode6getUIDEPNS1_4SelfE");
 void g4s_d3eee0(void *, uintptr_t, uint32_t) __asm__("_ZN6glitch7collada14CMeshSceneNode11getMaterialEPNS1_4SelfEjj");
 int32_t g4s_d3ef20(void *) __asm__("_ZN6glitch7collada14CMeshSceneNode16getMaterialCountEPNS1_4SelfE");
 void g4s_d3ef50(uintptr_t, uintptr_t, int32_t) __asm__("_ZN6glitch7collada14CMeshSceneNode19setAutomaticCullingEiii");
@@ -98,8 +98,8 @@ void *g4s_d3f890(void *) __asm__("_ZN6glitch7collada21CSkinnedMeshSceneNode25get
 void g4s_d4f7f0(void *, uintptr_t, uintptr_t) __asm__("_ZN6glitch7collada28CModularSkinnedMeshSceneNode19serializeAttributesEPNS1_4SelfEii");
 void g4s_d45a10(void *, const void *) __asm__("_ZN6glitch7collada28CModularSkinnedMeshSceneNode26onRegisterSceneNodeCompileEPNS1_4SelfEPKv");
 
-int32_t g4s_d3ec10(void *) __asm__("_ZN6glitch7collada16CCameraSceneNode6getUIDEPS1_");
-int32_t g4s_d3ee50(void *) __asm__("_ZN6glitch7collada15CLightSceneNode6getUIDEPNS1_4SelfE");
+void *g4s_d3ec10(void *) __asm__("_ZN6glitch7collada16CCameraSceneNode6getUIDEPS1_");
+void *g4s_d3ee50(void *) __asm__("_ZN6glitch7collada15CLightSceneNode6getUIDEPNS1_4SelfE");
 
 void g4s_d4e820(void *, const void *) __asm__("_ZN6glitch7collada17CCoronasSceneNode27onRegisterSceneNodeInternalEPNS1_4SelfEPKv");
 void *g4s_d3ec90(void *) __asm__("_ZN6glitch7collada17CCoronasSceneNode14getBoundingBoxEPNS1_4SelfE");
@@ -115,13 +115,13 @@ void g4s_d49020(void *, float) __asm__("_ZN6glitch7collada31CParticleSystemEmitt
 void *g4s_d40040(void *) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode14getBoundingBoxEPNS1_4SelfE");
 uintptr_t g4s_d3f140(void *) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode25getTransformedBoundingBoxEPNS1_4SelfE");
 void g4s_d3f0f0(void *, void *) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode14getCullingDataEPNS1_4SelfEPNS_5scene20ICullingDataConsumerE");
-int32_t g4s_d3f0e0(void *) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode6getUIDEPNS1_4SelfE");
+void *g4s_d3f0e0(void *) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode6getUIDEPNS1_4SelfE");
 void g4s_d45c80(void *, uintptr_t) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode11getMaterialEPNS1_4SelfEj");
 void g4s_d45e30(void *) __asm__("_ZN6glitch7collada31CParticleSystemEmitterSceneNode5cloneEPNS1_4SelfE");
 
 void g4s_d3f200(void) __asm__("_ZN6glitch7collada15CForceSceneNode14renderInternalEv");
 void *g4s_d40920(void) __asm__("_ZN6glitch7collada15CForceSceneNode14getBoundingBoxEv");
-int32_t g4s_d3f1e0(void *) __asm__("_ZN6glitch7collada15CForceSceneNode6getUIDEPNS1_4SelfE");
+void *g4s_d3f1e0(void *) __asm__("_ZN6glitch7collada15CForceSceneNode6getUIDEPNS1_4SelfE");
 void g4s_d3f220(uintptr_t, uintptr_t) __asm__("_ZN6glitch7collada15CForceSceneNode19serializeAttributesEii");
 void g4s_d3f280(uintptr_t, uintptr_t) __asm__("_ZN6glitch7collada15CForceSceneNode21deserializeAttributesEii");
 void g4s_d45e40(void *) __asm__("_ZN6glitch7collada15CForceSceneNode5cloneEPNS1_4SelfE");
@@ -144,11 +144,35 @@ struct NvTailProbe : public Base {
     uint8_t tail;
 };
 
-static inline void g4_free_list_nodes(uint32_t *sentinel) {
-    uint32_t *cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*sentinel)); // G4_PTR32
+struct G4MatListNode {
+    G4MatListNode *next;
+    G4MatListNode *prev;
+    uint32_t       pad2;
+    uint32_t      *material;
+};
+
+struct G4AliasListNode {
+    G4AliasListNode  *next;
+    G4AliasListNode  *prev;
+    volatile int32_t *strData;
+    void             *nodePtr;
+};
+
+struct G4RootPairEntry {
+    void             *p0;
+    volatile int32_t *p1;
+};
+
+static inline ptrdiff_t g4_read_vbase_offset(const void *obj, size_t negSlots) {
+    const uint8_t *vptr = *reinterpret_cast<const uint8_t *const *>(obj);
+    return *reinterpret_cast<const ptrdiff_t *>(vptr - negSlots * sizeof(void *));
+}
+
+static inline void g4_free_list_nodes(glitch::collada::G4ColladaListHead *sentinel) {
+    glitch::collada::G4ColladaListHead *cur = sentinel->next;
     while (cur != sentinel) {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[0])); // G4_PTR32
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(cur))); // G4_PTR32
+        glitch::collada::G4ColladaListHead *next = cur->next;
+        opDeleteArray(cur);
         cur = next;
     }
 }
@@ -162,7 +186,7 @@ static inline void g4_release_material(uint32_t *mat) {
     }
     if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(mat), -1) == 1) {
         g4s_mat_destroy(mat);
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(mat))); // G4_PTR32
+        opDeleteArray(mat);
     }
 }
 } // namespace
@@ -188,88 +212,85 @@ void CSceneNode::computeBoundingBox() { g4s_d42aa0(this); }
 //    C++ automatically chains ~CSceneNode() (CColladaDatabase) -> ~CEmptySceneNode() -> ~ISceneNode()
 // ============================================================================
 CRootSceneNode::~CRootSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
     g4s_isnode_removeAllBlocking(this);
     g4s_root_removeIKSolvers(this);
 
     // Clear root back-pointer on every material in list w+86
-    uint32_t *matSentinel = w + 86;
-    for (uint32_t *cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*matSentinel)); // G4_PTR32
+    G4MatListNode *matSentinel = reinterpret_cast<G4MatListNode *>(&m_matList86);
+    for (G4MatListNode *cur = matSentinel->next;
          cur != matSentinel;
-         cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[0]))) { // G4_PTR32
-        g4s_mat_setRootSceneNode(reinterpret_cast<void *>(static_cast<uintptr_t>(cur[3])), nullptr); // G4_PTR32
+         cur = cur->next) {
+        g4s_mat_setRootSceneNode(cur->material, nullptr);
     }
 
     // Alias list at w+107 (node[3] = ISceneNode* vbase -16, node[2] = SSharedString SData*)
-    uint32_t *aliasSentinel = w + 107;
-    uint32_t *curAlias = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*aliasSentinel)); // G4_PTR32
+    G4AliasListNode *aliasSentinel = reinterpret_cast<G4AliasListNode *>(&m_aliasList107);
+    G4AliasListNode *curAlias = aliasSentinel->next;
     while (curAlias != aliasSentinel) {
-        uint32_t *nextAlias = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(curAlias[0])); // G4_PTR32
-        uint32_t *nodePtr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(curAlias[3])); // G4_PTR32
+        G4AliasListNode *nextAlias = curAlias->next;
+        void *nodePtr = curAlias->nodePtr;
         if (nodePtr != nullptr) {
-            int32_t vbaseOff = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*nodePtr) - 16u); // G4_PTR32
+            ptrdiff_t vbaseOff = g4_read_vbase_offset(nodePtr, 4u);
             sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(nodePtr) + vbaseOff));
         }
-        volatile int32_t *strData = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(curAlias[2])); // G4_PTR32
+        volatile int32_t *strData = curAlias->strData;
         if (strData != nullptr && __sync_fetch_and_add(strData, -1) == 1) {
             g4s_sdata_release(const_cast<int32_t *>(strData));
         }
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(curAlias))); // G4_PTR32
+        opDeleteArray(curAlias);
         curAlias = nextAlias;
     }
 
-    if (w[106] != 0u) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[106]))); // G4_PTR32
+    if (m_ref106 != nullptr) {
+        sub_5459C0(m_ref106);
     }
 
     // Vector of 8-byte pairs at w[103]..w[104]
-    uint32_t *vecBegin = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[103])); // G4_PTR32
-    uint32_t *vecEnd = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[104])); // G4_PTR32
-    for (uint32_t *it = vecBegin; it != vecEnd; it += 2) {
-        if (it[1] != 0u) {
-            sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(it[1]))); // G4_PTR32
+    G4RootPairEntry *vecBegin = reinterpret_cast<G4RootPairEntry *>(m_vecBegin103);
+    G4RootPairEntry *vecEnd = reinterpret_cast<G4RootPairEntry *>(m_vecEnd104);
+    for (G4RootPairEntry *it = vecBegin; it != vecEnd; ++it) {
+        if (it->p1 != nullptr) {
+            sub_5459C0(it->p1);
         }
-        if (it[0] != 0u) {
-            uint32_t *p0 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(it[0])); // G4_PTR32
-            int32_t vbaseOff = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*p0) - 12u); // G4_PTR32
-            sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(p0) + vbaseOff));
+        if (it->p0 != nullptr) {
+            ptrdiff_t vbaseOff = g4_read_vbase_offset(it->p0, 3u);
+            sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(it->p0) + vbaseOff));
         }
     }
     if (vecBegin != nullptr) {
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(vecBegin))); // G4_PTR32
+        opDeleteArray(vecBegin);
     }
 
-    g4_free_list_nodes(w + 101);
-    g4s_rbtree_lod_erase(static_cast<int32_t>(reinterpret_cast<uintptr_t>(w + 91)), // G4_PTR32
-                         reinterpret_cast<void *>(static_cast<uintptr_t>(w[93]))); // G4_PTR32
+    g4_free_list_nodes(&m_list101);
+    g4s_rbtree_lod_erase(static_cast<int32_t>(reinterpret_cast<uintptr_t>(m_rbTreeHead91)), // G4_PTR32
+                         m_rbTreeRoot93);
 
-    if (w[90] != 0u) {
-        uint32_t *p90 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[90])); // G4_PTR32
-        int32_t vbaseOff = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*p90) - 12u); // G4_PTR32
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(p90) + vbaseOff));
+    if (m_ptr90 != nullptr) {
+        ptrdiff_t vbaseOff = g4_read_vbase_offset(m_ptr90, 3u);
+        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(m_ptr90) + vbaseOff));
     }
 
-    g4_free_list_nodes(w + 88);
+    g4_free_list_nodes(&m_list88);
 
     // Material list at w+86
-    uint32_t *curMat = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*matSentinel)); // G4_PTR32
+    G4MatListNode *curMat = matSentinel->next;
     while (curMat != matSentinel) {
-        uint32_t *nextMat = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(curMat[0])); // G4_PTR32
-        g4_release_material(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(curMat[3]))); // G4_PTR32
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(curMat))); // G4_PTR32
+        G4MatListNode *nextMat = curMat->next;
+        g4_release_material(curMat->material);
+        opDeleteArray(curMat);
         curMat = nextMat;
     }
 
-    g4_free_list_nodes(w + 84);
-    g4_free_list_nodes(w + 82);
-    g4_free_list_nodes(w + 80);
-    g4_free_list_nodes(w + 78);
+    g4_free_list_nodes(&m_list84);
+    g4_free_list_nodes(&m_list82);
+    g4_free_list_nodes(&m_list80);
+    g4_free_list_nodes(&m_list78);
 }
 
 void CRootSceneNode::onRegisterSceneNodeInternal(const void *) { g4s_d40570(this); }
 void CRootSceneNode::onAnimate(float dt) { g4s_d46310(this, dt); }
 void CRootSceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) { g4s_d40540(this, &consumer); }
-void *CRootSceneNode::getUID() { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4s_d3ef80(this)))); } // G4_PTR32
+void *CRootSceneNode::getUID() { return g4s_d3ef80(this); }
 G4GlitchIntrusivePtrSret CRootSceneNode::getMaterial(uint32_t num) const {
     G4GlitchIntrusivePtrSret ret{};
     g4s_d45da0(&ret, reinterpret_cast<uintptr_t>(this), static_cast<int32_t>(num));
@@ -291,9 +312,8 @@ void CRootSceneNode::deserializeAttributes(void *in, glitch::io::SAttributeReadW
 // 3. CMeshSceneNode (0x20746c0) — derived-only cleanup (x86 0xd46e00)
 // ============================================================================
 CMeshSceneNode::~CMeshSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[66] != 0u) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[66]))); // G4_PTR32
+    if (m_meshPtr66 != nullptr) {
+        sub_5459C0(m_meshPtr66);
     }
 }
 void CMeshSceneNode::renderInternal(void *ctx) { g4s_d73170(reinterpret_cast<uint32_t *>(this), reinterpret_cast<char *>(ctx)); }
@@ -306,7 +326,7 @@ const glitch::core::aabbox3d<float> &CMeshSceneNode::getBoundingBox() const {
 const glitch::core::aabbox3d<float> &CMeshSceneNode::getTransformedBoundingBox() const {
     return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(g4s_d476a0(const_cast<CMeshSceneNode *>(this)));
 }
-void *CMeshSceneNode::getUID() { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4s_d3ee70(this)))); } // G4_PTR32
+void *CMeshSceneNode::getUID() { return g4s_d3ee70(this); }
 G4GlitchIntrusivePtrSret CMeshSceneNode::getMaterial(uint32_t num) const {
     G4GlitchIntrusivePtrSret ret{};
     g4s_d3eee0(&ret, reinterpret_cast<uintptr_t>(this), num);
@@ -344,12 +364,11 @@ void CBillboardSceneNode::computeBoundingBox() { g4s_d43230(this); }
 // 5. CCommandSceneNode (0x2070a20) — derived-only cleanup (x86 0xd35b90)
 // ============================================================================
 CCommandSceneNode::~CCommandSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    volatile int32_t *s1 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[70])); // G4_PTR32
+    volatile int32_t *s1 = m_cmdStr1;
     if (s1 != nullptr && __sync_fetch_and_add(s1, -1) == 1) {
         g4s_sdata_release(const_cast<int32_t *>(s1));
     }
-    volatile int32_t *s0 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[69])); // G4_PTR32
+    volatile int32_t *s0 = m_cmdStr0;
     if (s0 != nullptr && __sync_fetch_and_add(s0, -1) == 1) {
         g4s_sdata_release(const_cast<int32_t *>(s0));
     }
@@ -359,10 +378,9 @@ CCommandSceneNode::~CCommandSceneNode() {
 // 6. CLODMeshSceneNode (0x20741c0) — derived-only cleanup (x86 0xd838b0)
 // ============================================================================
 CLODMeshSceneNode::~CLODMeshSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    g4s_scoped_meshvec_destroy(w + 79);
-    if (w[69] != 0u) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[69]))); // G4_PTR32
+    g4s_scoped_meshvec_destroy(&m_lodFieldsRest[9]);
+    if (m_lodMesh69 != nullptr) {
+        sub_5459C0(m_lodMesh69);
     }
 }
 void CLODMeshSceneNode::renderInternal(void *ctx) {
@@ -427,7 +445,7 @@ CCameraSceneNode::~CCameraSceneNode() {
     g4s_collada_db_destroy(reinterpret_cast<uint8_t *>(this) + 844);
 }
 void *CCameraSceneNode::getUID() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4s_d3ec10(this)))); // G4_PTR32
+    return g4s_d3ec10(this);
 }
 
 // ============================================================================
@@ -443,20 +461,19 @@ CLightSceneNode::~CLightSceneNode() {
     g4s_collada_db_destroy(reinterpret_cast<uint8_t *>(this) + 304);
 }
 void *CLightSceneNode::getUID() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4s_d3ee50(this)))); // G4_PTR32
+    return g4s_d3ee50(this);
 }
 
 // ============================================================================
 // 12. CCoronasSceneNode (0x2073640) — derived-only cleanup (x86 0xd44160)
 // ============================================================================
 CCoronasSceneNode::~CCoronasSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[114])); // G4_PTR32
+    uint32_t *v1 = m_vstreams114;
     if (v1 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v1), -1) == 1) {
         g4s_vstreams_destroy(v1);
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(v1))); // G4_PTR32
+        opDeleteArray(v1);
     }
-    g4_release_material(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[77]))); // G4_PTR32
+    g4_release_material(m_material77);
 }
 void CCoronasSceneNode::renderInternal(void *ctx) { g4r_d667d0(reinterpret_cast<uint32_t *>(this), ctx); }
 void CCoronasSceneNode::onRegisterSceneNodeInternal(const void *ctx) { g4s_d4e820(this, ctx); }
@@ -483,8 +500,7 @@ void CCoronasSceneNode::setSize(const G4GlitchDim2f &size) {
 // 13. CParticleSystemEmitterSceneNode (0x2076940) — derived-only cleanup (x86 0xd466a0)
 // ============================================================================
 CParticleSystemEmitterSceneNode::~CParticleSystemEmitterSceneNode() {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    void *ps = reinterpret_cast<void *>(static_cast<uintptr_t>(w[71])); // G4_PTR32
+    void *ps = m_ps71;
     if (ps != nullptr) {
         if ((g4_guard_2f7f3188ff[0] & 0xFF) == 0 && _cxa_guard_acquire(g4_guard_2f7f3188ff) != 0) {
             g4s_psmgr_construct(g4_fnstatic_aa14cdda2c);
@@ -492,18 +508,18 @@ CParticleSystemEmitterSceneNode::~CParticleSystemEmitterSceneNode() {
             __cxa_atexit(&g4s_psmgr_destroy, g4_fnstatic_aa14cdda2c, &unk_20D1280);
         }
         g4s_psmgr_deletePS(g4_fnstatic_aa14cdda2c, ps);
-        uint32_t *ps2 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[71])); // G4_PTR32
+        void *ps2 = m_ps71;
         if (ps2 != nullptr) {
             (*(void (**)(void *))(*reinterpret_cast<const uintptr_t *>(ps2) + 4u))(ps2);
         }
     }
-    if (w[84] != 0u) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[84]))); // G4_PTR32
+    if (m_ref84 != nullptr) {
+        sub_5459C0(m_ref84);
     }
-    if (w[76] != 0u) {
-        gll_operator_delete_arr(static_cast<int>(w[76])); // G4_PTR32
+    if (m_buf76 != nullptr) {
+        opDeleteArray(m_buf76);
     }
-    g4_release_material(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[74]))); // G4_PTR32
+    g4_release_material(m_material74);
     g4s_collada_db_destroy(reinterpret_cast<uint8_t *>(this) + 264);
 }
 void CParticleSystemEmitterSceneNode::renderInternal(void *) { g4r_d463c0(reinterpret_cast<uint32_t *>(this)); }
@@ -519,7 +535,7 @@ const glitch::core::aabbox3d<float> &CParticleSystemEmitterSceneNode::getTransfo
 }
 void CParticleSystemEmitterSceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) { g4s_d3f0f0(this, &consumer); }
 void *CParticleSystemEmitterSceneNode::getUID() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4s_d3f0e0(this)))); // G4_PTR32
+    return g4s_d3f0e0(this);
 }
 G4GlitchIntrusivePtrSret CParticleSystemEmitterSceneNode::getMaterial(uint32_t) const {
     G4GlitchIntrusivePtrSret ret{};
@@ -544,7 +560,7 @@ const glitch::core::aabbox3d<float> &CForceSceneNode::getBoundingBox() const {
     return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(g4s_d40920());
 }
 void *CForceSceneNode::getUID() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(g4s_d3f1e0(this)))); // G4_PTR32
+    return g4s_d3f1e0(this);
 }
 void CForceSceneNode::serializeAttributes(void *out, glitch::io::SAttributeReadWriteOptions *) const {
     g4s_d3f220(reinterpret_cast<uintptr_t>(this), reinterpret_cast<uintptr_t>(out));

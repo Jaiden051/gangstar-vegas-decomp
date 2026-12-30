@@ -85,9 +85,11 @@ public:
     CAppendMeshBuffer() = default;
     ~CAppendMeshBuffer() override; // [0..1] derived-only cleanup (base ~CMeshBuffer runs via C++)
 
-    uint32_t m_words2c[10]; // +0x2c..+0x53 (4B-aligned: does NOT pack into +0x2a!)
-    bool     m_flag54;      // +0x54 (+3 pad)
-    uint32_t m_field58;     // +0x58
+    uint32_t          m_words2c[8]; // +0x2c..+0x4b (4B-aligned: does NOT pack into +0x2a!)
+    volatile int32_t *m_ref4c;      // +0x4c (w[19])
+    volatile int32_t *m_ref50;      // +0x50 (w[20])
+    bool              m_flag54;     // +0x54 (+3 pad)
+    void             *m_buf58;      // +0x58 (w[22])
     uint32_t m_field5c;     // +0x5c
     uint32_t m_field60;     // +0x60 -> sizeof == 100, dsize == 100
 };
@@ -424,7 +426,7 @@ public:
 class CNodeRegistrationCounter : public INodeRegisterer {
 public:
     struct Self { uint8_t opaque[256]; };
-    static int registerNode(int a1, int a2, int a3, int a4, int a5, unsigned int a6);
+    static int registerNode(uint8_t *a1, void *a2, const void *a3, const void *a4, void *a5, unsigned int a6);
 
     CNodeRegistrationCounter() = default;
     ~CNodeRegistrationCounter() override;
@@ -436,7 +438,7 @@ public:
 class CRenderDataToCullingDataGatherer : public INodeRegisterer {
 public:
     struct Self { uint8_t opaque[256]; };
-    static int registerNode(int a1, int a2, int a3, int a4, int a5, unsigned int a6);
+    static int registerNode(uint8_t *a1, void *a2, const void *a3, const void *a4, void *a5, unsigned int a6);
     template <typename... A> static inline Self *Construct(A...) { return nullptr; }
     template <typename... A> static inline void Destroy(A...) {}
 
@@ -716,13 +718,13 @@ public:
     static void renderInternal();
     static int renderCompileInternal(Self *self, void *a2);
     static int getRenderVertexCount();
-    static int getName(Self *self);
-    static int getTransformedBoundingBox(int a1, int a2, uint32_t *a3);
+    static const char *getName(Self *self);
+    static int getTransformedBoundingBox(const uint8_t *a1, const void *a2, uint32_t *a3);
     static bool isVisible(Self *self);
     static void getCullingData();
     static int getID(Self *self);
     static int addChild(int a1, int a2);
-    static int addChildBlocking(int a1, int a2);
+    static int addChildBlocking(void *a1, const void *a2);
     static int removeChild(int a1, int a2);
     static void removeAllDeferred(Self *self);
     static int getAutomaticCulling(Self *self);
@@ -740,8 +742,8 @@ public:
     static unsigned int setName(Self *self, char *s);
     static int addAnimator(int a1, int *a2);
     static int removeChildInternal(int a1, int **a2);
-    static void removeAnimator(int a1, uint32_t *a2);
-    static int setTriangleSelector(int a1, int *a2);
+    static void removeAnimator(uint8_t *a1, uint32_t *a2);
+    static int setTriangleSelector(uint8_t *a1, int *a2);
     static void Destroy(Self *self);
     static void Destroy(volatile int32_t **self, volatile int32_t **a2);
     static void Destroy(void *self);
@@ -939,13 +941,13 @@ public:
     };
 
     // Preserved legacy static methods (deduplicated)
-    static int serializeAttributes(int a1, int a2);
-    static int registerSceneNodes(uint32_t *a1, int a2);
+    static int serializeAttributes(const uint8_t *a1, void *a2);
+    static int registerSceneNodes(uint32_t *a1, const void *a2);
     static void registerSceneNodes(Self *self, const std::vector<boost::intrusive_ptr<ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<ISceneNode::Self>, 0>> *a2);
-    static int registerSceneNodesCompile(int a1, int *a2);
+    static int registerSceneNodesCompile(const uint8_t *a1, int *a2);
     static int registerSceneNodesCompile(Self *self, const std::vector<boost::intrusive_ptr<ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<ISceneNode::Self>, 0>> *a2);
     static int drawAll(Self *self, const std::vector<boost::intrusive_ptr<ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<ISceneNode::Self>, 0>> *a2, bool a3, bool a4);
-    static int drawAll(uint32_t *a1, int a2, char a3, uint8_t a4);
+    static int drawAll(uint32_t *a1, const void *a2, char a3, uint8_t a4);
     static int setupCamera(Self *self);
     static int saveScene(uint32_t **a1, int a2, int a3);
     static int saveScene(int a1, uint32_t *a2, int a3);
@@ -988,15 +990,15 @@ public:
     static uint32_t *setAmbientLight(uint32_t *a1, uint32_t *a2);
     static Self *setRegisterTransparentPassAsSolid(Self *self, bool a2);
     static volatile int32_t **removeShadowReceiverTarget(int a1, volatile int32_t **a2);
-    static uint32_t *getSceneNodeFromId(uint32_t *a1, int a2, int a3, ISceneNode::Self **a4);
+    static uint32_t *getSceneNodeFromId(uint32_t *a1, const uint8_t *a2, int a3, ISceneNode::Self **a4);
     static ISceneNode::Self *getSceneNodeFromName(ISceneNode::Self *a1, int a2, int a3, ISceneNode::Self **a4);
     static ISceneNode::Self *getSceneNodeFromUID(ISceneNode::Self *a1, int a2, int a3, ISceneNode::Self **a4);
-    static uint32_t *getSceneNodeFromType(uint32_t *a1, int a2, int a3, ISceneNode::Self **a4);
+    static uint32_t *getSceneNodeFromType(uint32_t *a1, const uint8_t *a2, int a3, ISceneNode::Self **a4);
     static ISceneNode::Self *deserializeAttributes(int *a1, int a2);
 
     // Preserved legacy template shims
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
-    static inline int serializeAttributes(A1 a1, A2 a2) { return serializeAttributes(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const uint8_t *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0>
+    static inline int serializeAttributes(A1 a1, A2 a2) { return serializeAttributes(g4_arg_cast<const uint8_t *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, volatile int32_t **>::value)), int>::type = 0>
     static inline volatile int32_t *Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<volatile int32_t **>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, volatile int32_t **>::value)), int>::type = 0>
@@ -1087,8 +1089,8 @@ public:
     static void Destroy(Self *self);
     static void DestroyDeleting(Self *self);
     static int getType(Self *self);
-    static int serializeAttributes(int a1, int a2, int a3);
-    static int deserializeAttributes(int a1, int a2, int a3);
+    static int serializeAttributes(const uint8_t *a1, void *a2, void *a3);
+    static int deserializeAttributes(uint8_t *a1, void *a2, void *a3);
 
     CSceneManagerRootNode() = default;
     ~CSceneManagerRootNode() override;                                        // (= default)
@@ -1134,7 +1136,7 @@ public:
     struct Self { uint8_t opaque[256]; };
 
     static int getAutomaticCulling(Self *self);
-    static int setAutomaticCulling(int a1, int a2, int a3);
+    static uint8_t *setAutomaticCulling(uint8_t *a1, const void *a2, int a3);
     static int getCullingData(Self *self, ICullingDataConsumer *a2);
     static int renderInternal(Self *self);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
@@ -1148,8 +1150,8 @@ public:
     static char *getBoundingBox(Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int getAutomaticCulling(A1 a1) { return getAutomaticCulling(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
-    static inline int setAutomaticCulling(A1 a1, A2 a2, A3 a3) { return setAutomaticCulling(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
+    static inline uint8_t *setAutomaticCulling(A1 a1, A2 a2, A3 a3) { return setAutomaticCulling(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, ICullingDataConsumer *>::value)), int>::type = 0>
     static inline int getCullingData(A1 a1, A2 a2) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
 
@@ -1166,7 +1168,9 @@ public:
     void deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options = nullptr) override;      // [55]
     G4GlitchIntrusivePtrSret clone() const override;                          // [56]
 
-    uint32_t m_lightData[10]; // +0x104..+0x12b -> nvsize == 300, sizeof == 312
+    void    **m_matWrap65;   // +0x104 (w[65])
+    uint32_t *m_lightObj66;  // +0x108 (w[66])
+    uint32_t  m_lightRest[8]; // +0x10c..+0x12b -> nvsize == 300, sizeof == 312
 };
 
 // 34. CLODSceneNode (0x2087960, nvsize == 328, sizeof == 340)
@@ -1211,7 +1215,8 @@ public:
     int getType() override;                                                   // [53] (glitch_scene_part02.cpp)
     G4GlitchIntrusivePtrSret clone() const override;                          // [56]
 
-    uint32_t m_lodFields[17]; // +0x104..+0x147 -> nvsize == 328, sizeof == 340
+    volatile int32_t *m_lodRef65;    // +0x104 (w[65])
+    uint32_t          m_lodRest[16]; // +0x108..+0x147 -> nvsize == 328, sizeof == 340
 };
 
 // 35. CSkyBoxSceneNode (0x2089280, nv_dsize == 318 TAILPAD!, nvsize == 320, sizeof == 332)
@@ -1223,7 +1228,7 @@ public:
     template <typename... A> static inline void Destroy(A...) {}
     static char *getBoundingBox(Self *self);
     static int getCullingData(Self *self, ICullingDataConsumer *a2);
-    static Self *getMaterial(Self *self, unsigned int a2, int a3);
+    static Self *getMaterial(Self *self, const uint8_t *a2, int a3);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
@@ -1243,7 +1248,10 @@ public:
     int getType() override;                                                   // [53] (glitch_scene_part02.cpp)
     G4GlitchIntrusivePtrSret clone() const override;                          // [56]
 
-    uint32_t m_words104[14]; // +0x104..+0x13b
+    uint32_t  m_pad104[6];     // +0x104..+0x11b (w[65..70])
+    uint32_t *m_vstreams71;    // +0x11c (w[71])
+    void     *m_materials72[6]; // +0x120..+0x137 (w[72..77])
+    void     *m_attrMap78;     // +0x138 (w[78])
     uint16_t m_param13c;     // +0x13c -> nv_dsize == 318 TAILPAD!, nvsize == 320, sizeof == 332
 };
 
@@ -1257,7 +1265,7 @@ public:
     static char *getBoundingBox(Self *self);
     static int getCullingData(Self *self, ICullingDataConsumer *a2);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
-    static Self *getMaterial(Self *self, unsigned int a2, int a3);
+    static Self *getMaterial(Self *self, const uint8_t *a2, int a3);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
@@ -1276,7 +1284,10 @@ public:
     int getType() override;                                                   // [53] (glitch_scene_part02.cpp)
     G4GlitchIntrusivePtrSret clone() const override;                          // [56]
 
-    uint32_t m_words104[9]; // +0x104..+0x127
+    uint32_t          m_pad104[6]; // +0x104..+0x11b (w[65..70])
+    volatile int32_t *m_ref71;     // +0x11c (w[71])
+    void             *m_mat72;     // +0x120 (w[72])
+    void             *m_attrMap73; // +0x124 (w[73])
     uint16_t m_param128;    // +0x128 -> nv_dsize == 298 TAILPAD!, nvsize == 300, sizeof == 312
 };
 
@@ -1291,7 +1302,7 @@ public:
     static char *getBoundingBox(Self *self);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     static int getCullingData(Self *self, ICullingDataConsumer *a2);
-    static Self *getMaterial(Self *self, unsigned int a2);
+    static Self *getMaterial(Self *self, const uint8_t *a2);
     static Self *clone(Self *self);
     static void Destroy(Self *self);
     static void Destroy(Self *self, volatile int32_t **a2);
@@ -1312,7 +1323,11 @@ public:
     int getType() override;                                                   // [53] (glitch_scene_part02.cpp)
     G4GlitchIntrusivePtrSret clone() const override;                          // [56]
 
-    uint32_t m_words104[12]; // +0x104..+0x133 -> nvsize == 308, sizeof == 320
+    uint32_t          m_pad104[6]; // +0x104..+0x11b (w[65..70])
+    volatile int32_t *m_ref71;     // +0x11c (w[71])
+    void             *m_mat72;     // +0x120 (w[72])
+    void             *m_attrMap73; // +0x124 (w[73])
+    uint32_t          m_pad128[3]; // +0x128..+0x133 -> nvsize == 308, sizeof == 320
 };
 
 // 38. CTerrainSceneNode (0x208a960, nvsize == 460, sizeof == 472)
@@ -1327,7 +1342,7 @@ public:
     static int preRenderLODCalculations(int self);
     static int serializeAttributes(ISceneNode::Self *a1, int *a2, uint32_t *a3);
     static void DestroyDeleting(Self *self);
-    static Self *getMaterial(Self *self, unsigned int a2, int a3);
+    static Self *getMaterial(Self *self, const uint8_t *a2, int a3);
     static int getMaterialCount(Self *self);
     static char *getScale(Self *self);
     static char *getRotation(Self *self);
@@ -1383,7 +1398,15 @@ public:
     void deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options = nullptr) override;      // [55]
     G4GlitchIntrusivePtrSret clone() const override;                          // [56]
 
-    uint32_t m_words104[50]; // +0x104..+0x1cb -> nvsize == 460, sizeof == 472
+    uint32_t          m_pad104[27]; // +0x104..+0x16f (w[65..91])
+    void             *m_buf92;      // +0x170 (w[92])
+    uint32_t          m_pad174[2];  // +0x174..+0x17b (w[93..94])
+    void             *m_buf95;      // +0x17c (w[95])
+    volatile int32_t *m_ref96;      // +0x180 (w[96])
+    volatile int32_t *m_ref97;      // +0x184 (w[97])
+    uint32_t          m_pad188[15]; // +0x188..+0x1c3 (w[98..112])
+    char             *m_nameStr113; // +0x1c4 (w[113])
+    volatile int32_t *m_ref114;     // +0x1c8 (w[114]) -> nvsize == 460, sizeof == 472
 };
 
 // 39. CIKTarget<boost::intrusive_ptr<ISceneNode>> (0x2047f40 hidden, 36 B _ZTV, 7 slots, sizeof == 12)
@@ -1451,9 +1474,9 @@ public:
     static int setAutomaticCulling(int a1, int a2, int a3);
     static int getMaterialCount(Self *self);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
-    static Self *getMesh(Self *self, int a2);
-    static Self *getMaterial(Self *self, unsigned int a2, unsigned int a3);
-    static int setMesh(int a1, int *a2);
+    static Self *getMesh(Self *self, const uint8_t *a2);
+    static Self *getMaterial(Self *self, const uint8_t *a2, unsigned int a3);
+    static int setMesh(uint8_t *a1, int *a2);
     static int renderInternal(Self *self, void *a2);
     static void serializeAttributes(ISceneNode::Self *a1, int *a2, uint32_t *a3);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
@@ -1492,8 +1515,8 @@ public:
     static void Construct(glitch::IObject::Self *a1, int *a2, int a3, int *a4, uint32_t **a5, volatile int32_t **a6, int a7, int a8, int a9, int a10, int a11, float *a12, uint32_t *a13, float *a14);
     template <typename... A> static inline Self *Construct(A...) { return nullptr; }
     template <typename... A> static inline void Destroy(A...) {}
-    static int getBoundingBox(Self *self);
-    static int getTransformedBoundingBox(Self *self);
+    static void *getBoundingBox(Self *self);
+    static void *getTransformedBoundingBox(Self *self);
     static void setAsShadowCaster();
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
@@ -1509,7 +1532,11 @@ public:
     int getType() override;                                                   // [53] (glitch_scene_part02.cpp)
     void setAsShadowCaster(bool caster) override;                             // [62]
 
-    uint32_t m_words10c[9]; // +0x10c..+0x12f
+    void    *m_arg67;       // +0x10c (w[67])
+    void    *m_target68;    // +0x110 (w[68])
+    uint32_t m_pad114;      // +0x114 (w[69])
+    uint8_t *m_shadowMat70; // +0x118 (w[70])
+    uint32_t m_pad11c[5];   // +0x11c..+0x12f (w[71..75])
     bool     m_flag130;     // +0x130
     bool     m_flag131;     // +0x131 -> nv_dsize == 306 TAILPAD!, nvsize == 308, sizeof == 320
 };
@@ -1565,7 +1592,7 @@ public:
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     static int save(Self *self, glf::CrcChecker::Self *a2, bool a3, const glitch::core::CMatrix4<float> *a4);
     static int save(uint32_t *a1, uint32_t *a2, char a3, int a4, int a5);
-    static int setShadowMesh(int a1, int *a2);
+    static int setShadowMesh(uint8_t *a1, int *a2);
     static Self *renderInternal(Self *self, char *a2);
     static float *getProjectedVertex(float *a1, int a2, float *a3, float *a4, int a5, char a6);
     static unsigned int createFacingTriangleVolume(int a1, int a2, int a3, float *a4, int a5, int a6, char a7);
@@ -1587,7 +1614,17 @@ public:
     bool save(const char *filename, bool flag, const glitch::core::CMatrix4<float> &mat) override; // [74]
     virtual bool save(const void *writeFile, bool flag, const glitch::core::CMatrix4<float> &mat, int32_t endian); // [75]
 
-    uint32_t m_words108[19]; // +0x108..+0x153
+    void             *m_volListNext66; // +0x108 (w[66])
+    void             *m_volListPrev67; // +0x10c (w[67])
+    uint32_t          m_pad110;        // +0x110 (w[68])
+    uint8_t         **m_vecBegin69;    // +0x114 (w[69])
+    uint8_t         **m_vecEnd70;      // +0x118 (w[70])
+    uint32_t          m_pad11c;        // +0x11c (w[71])
+    void             *m_buf72;         // +0x120 (w[72])
+    uint32_t          m_pad124[2];     // +0x124..+0x12b (w[73..74])
+    volatile int32_t *m_mesh75;        // +0x12c (w[75])
+    void             *m_buf76;         // +0x130 (w[76])
+    uint32_t          m_pad134[8];     // +0x134..+0x153 (w[77..84])
     bool     m_flag154;      // +0x154
     bool     m_flag155;      // +0x155 (+2 pad)
     uint32_t m_field158;     // +0x158 -> nvsize == 348, sizeof == 360
@@ -1622,7 +1659,14 @@ public:
     bool load(const void *readFile) override;                                 // [73]
     bool save(const char *filename, bool flag, const glitch::core::CMatrix4<float> &mat) override; // [74]
 
-    uint32_t m_words108[21]; // +0x108..+0x15b
+    uint32_t          m_pad108;     // +0x108 (w[66])
+    void             *m_buf67;      // +0x10c (w[67])
+    void             *m_buf68;      // +0x110 (w[68])
+    volatile int32_t *m_vs69;       // +0x114 (w[69])
+    volatile int32_t *m_ref70;      // +0x118 (w[70])
+    volatile int32_t *m_ref71;      // +0x11c (w[71])
+    volatile int32_t *m_ref72;      // +0x120 (w[72])
+    uint32_t          m_pad124[14]; // +0x124..+0x15b (w[73..86])
     bool     m_flag15c;      // +0x15c
     bool     m_flag15d;      // +0x15d -> nv_dsize == 350 TAILPAD!, nvsize == 352, sizeof == 364
 };
@@ -1666,17 +1710,17 @@ public:
     static volatile int32_t *Construct(int a1, int *a2, int a3, float *a4, float *a5, int a6, int a7);
     static volatile int32_t *Construct(int *a1, int *a2, uint32_t *a3, int a4, float *a5, float *a6, int a7, int a8);
     static int setSize(int a1, float *a2);
-    static int setAutomaticCulling(int a1, int a2, int a3);
+    static uint8_t *setAutomaticCulling(uint8_t *a1, const void *a2, int a3);
     static int serializeAttributes(uint32_t *a1, int *a2, uint32_t *a3);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     static char *getBoundingBox(Self *self);
     static char *getSize(Self *self);
     static uint32_t *setColor(uint32_t *a1, uint32_t *a2);
     static uint32_t *setColor(uint32_t *a1, uint32_t *a2, uint32_t *a3);
-    static uint32_t *getColor(int a1, uint32_t *a2, uint32_t *a3);
+    static uint32_t *getColor(const uint8_t *a1, uint32_t *a2, uint32_t *a3);
     static int getAutomaticCulling(Self *self);
     static int getCullingData(Self *self, ICullingDataConsumer *a2);
-    static Self *getMaterial(Self *self, unsigned int a2);
+    static Self *getMaterial(Self *self, const uint8_t *a2);
     static volatile int32_t *renderInternal(Self *self, volatile int32_t *a2);
     static int setMaterial(int a1, glitch::video::CMaterial::Self **a2);
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, float *>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0>
@@ -1685,8 +1729,8 @@ public:
     template <typename A1> static inline int getType(A1 a1) { return reinterpret_cast<CBillboardSceneNode *>(g4_arg_cast<void *>(a1))->CBillboardSceneNode::getType(); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0>
     static inline int setSize(A1 a1, A2 a2) { return setSize(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
-    static inline int setAutomaticCulling(A1 a1, A2 a2, A3 a3) { return setAutomaticCulling(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
+    static inline uint8_t *setAutomaticCulling(A1 a1, A2 a2, A3 a3) { return setAutomaticCulling(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0>
     static inline int serializeAttributes(A1 a1, A2 a2, A3 a3) { return serializeAttributes(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
@@ -1698,9 +1742,9 @@ public:
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, ICullingDataConsumer *>::value)), int>::type = 0>
     static inline auto getCullingData(A1 a1, A2 a2) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCullingData(A1 a1, A2 a2, Extra1, ExtraRest...) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0>
-    static inline auto getMaterial(A1 a1, A2 a2) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getMaterial(A1 a1, A2 a2, Extra1, ExtraRest...) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const uint8_t *>::value)), int>::type = 0>
+    static inline auto getMaterial(A1 a1, A2 a2) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<const uint8_t *>(a2)); }
+    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getMaterial(A1 a1, A2 a2, Extra1, ExtraRest...) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<const uint8_t *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0>
     static inline auto onRegisterSceneNodeInternal(A1 a1, A2 a2) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto onRegisterSceneNodeInternal(A1 a1, A2 a2, Extra1, ExtraRest...) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
@@ -1731,7 +1775,10 @@ public:
     void setAutomaticCulling(const void *ctx, int32_t state) override;        // SUB[0][17]
     int32_t getAutomaticCulling(const void *ctx) const override;              // SUB[0][18]
 
-    uint32_t m_billboardFields[47]; // +0x108..+0x1c3 -> nvsize == 452, sizeof == 464
+    uint32_t          m_bbPad108[8];  // +0x108..+0x127 (w[66..73])
+    volatile int32_t *m_mat74;        // +0x128 (w[74])
+    uint32_t          m_bbPad12c[37]; // +0x12c..+0x1bf (w[75..111])
+    volatile int32_t *m_vstreams112;  // +0x1c0 (w[112]) -> nvsize == 452, sizeof == 464
 };
 
 // 49. ICameraSceneNode (0x208b060, 476 B _ZTV: 93+3+4+3 slots, _ZTT 32 B, nv_dsize=266, nvsize=268, sizeof=280)
@@ -1785,7 +1832,7 @@ public:
 
     static int Construct(glitch::IObject::Self *a1, int a2, float *a3, uint32_t *a4, char a5);
     static int Construct(glitch::IObject::Self *a1, int *a2, int a3, float *a4, uint32_t *a5, char a6);
-    static int OnEvent(int a1, int a2);
+    static int OnEvent(uint8_t *a1, const void *a2);
     static int serializeAttributes(ISceneNode::Self *a1, int *a2, uint32_t *a3);
     static Self *onChangedSceneManager(Self *self);
     static Self *setInputReceiverEnabled(Self *self, bool a2);
@@ -1886,7 +1933,7 @@ public:
 
     static int onRegisterSceneNodeInternal(Self *self, void *a2);
     static uint32_t *setTarget(uint32_t *a1, uint32_t *a2);
-    static Self *getTargetNode(Self *self, int a2);
+    static Self *getTargetNode(Self *self, const uint8_t *a2);
 
     CCameraTargetTrackerSceneNode() = default;
     ~CCameraTargetTrackerSceneNode() override;                                // (derived-only cleanup)
@@ -1988,7 +2035,9 @@ public:
 
     uint32_t m_words24[7];   // +0x24..+0x3f (4B-aligned: does NOT pack into +0x21!)
     bool     m_flag40;       // +0x40 (+3 pad)
-    uint32_t m_words44[86];  // +0x44..+0x19b
+    uint32_t m_words44[36];  // +0x44..+0xd3 (w[17..52])
+    void    *m_ptr53;        // +0xd4 (w[53])
+    uint32_t m_wordsD8[49];  // +0xd8..+0x19b (w[54..102])
     uint16_t m_param19c;     // +0x19c
     uint16_t m_param19e;     // +0x19e
     uint32_t m_field1a0;     // +0x1a0
@@ -2002,8 +2051,8 @@ public:
 
     static int getCreatableSceneNodeTypeCount(Self *self);
     static int getCreateableSceneNodeType(Self *self, unsigned int a2);
-    static int getCreateableSceneNodeTypeName(Self *self, unsigned int a2);
-    static int getCreateableSceneNodeTypeName(int a1, int a2);
+    static const char *getCreateableSceneNodeTypeName(Self *self, unsigned int a2);
+    static const char *getCreateableSceneNodeTypeName(const uint8_t *a1, int a2);
     static char *Construct(uint32_t *a1, int a2, int *a3);
     static int getTypeFromName(Self *self, char *s);
     static Self *addSceneNode(Self *self, Self *a2, ISceneNode::Self *a3);
@@ -2090,8 +2139,8 @@ public:
     static Self *Construct(Self *self);
     static int getTriangleCount(Self *self);
     static int *getTriangles(Self *self, glitch::core::triangle3d<float> *a2, int a3, int *a4, const glitch::core::CMatrix4<float> *a5);
-    static uint32_t *getTriangles(int a1, int a2, int a3, uint32_t *a4, int a5, int a6);
-    static uint32_t *getTriangles(int a1, int a2, int a3, uint32_t *a4, long a5, int a6);
+    static uint32_t *getTriangles(const uint8_t *a1, uint8_t *a2, int a3, uint32_t *a4, const glitch::core::aabbox3d<float> *a5, const void *a6);
+    static uint32_t *getTriangles(const uint8_t *a1, uint8_t *a2, int a3, uint32_t *a4, const glitch::G4GlitchLine3f *a5, const void *a6);
     static int removeTriangleSelector(int a1, uint32_t *a2);
     static volatile int32_t **removeAllTriangleSelectors(Self *self);
     template <typename... A> static inline void Destroy(A...) {}
@@ -2119,8 +2168,8 @@ public:
     static void DestroyDeleting(Self *self);
     static void Destroy(Self *self);
     static int *getTriangles(Self *self, glitch::core::triangle3d<float> *a2, int a3, int *a4, const glitch::core::CMatrix4<float> *a5);
-    static uint32_t *getTriangles(uint32_t *a1, int a2, int a3, uint32_t *a4, float *a5, uint32_t *a6);
-    static uint32_t *getTriangles(uint32_t *a1, int a2, int a3, uint32_t *a4, float *a5, const uint32_t *a6);
+    static uint32_t *getTriangles(uint32_t *a1, uint8_t *a2, int a3, uint32_t *a4, float *a5, uint32_t *a6);
+    static uint32_t *getTriangles(uint32_t *a1, uint8_t *a2, int a3, uint32_t *a4, float *a5, const uint32_t *a6);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getTriangleCount(A1 a1) { return getTriangleCount(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getTriangleCount(A1 a1, Extra1, ExtraRest...) { return getTriangleCount(g4_arg_cast<Self *>(a1)); }
@@ -2184,14 +2233,14 @@ public:
     };
 
     static void DestroyDeleting(Self *self);
-    static int preCompileBuildStep();
+    static void *preCompileBuildStep();
     static void preGatherTriangleBuildStep();
     static void postCompileBuildStep();
     static void cleanupBuildStep();
-    static int allocDataInternal(Self *self, unsigned int a2, unsigned int *a3);
-    static int allocTriangles(Self *self, unsigned int a2);
-    static bool intersectWithLeaf(int a1, int a2, int a3, float *a4, float *a5, float a6, float a7, int a8);
-    static int getClippedBounds(int a1, float *a2, float *a3, int a4);
+    static void *allocDataInternal(Self *self, unsigned int a2, unsigned int *a3);
+    static void *allocTriangles(Self *self, unsigned int a2);
+    static bool intersectWithLeaf(const uint8_t *a1, int a2, int a3, float *a4, float *a5, float a6, float a7, uint8_t *a8);
+    static int getClippedBounds(const uint8_t *a1, float *a2, float *a3, int a4);
     static SData *constructData(Self *self, SData *a2, const SDrawInfo::Self *a3);
     static int clear(Self *self, bool a2, bool a3);
     static void Destroy(Self *self);
@@ -2216,7 +2265,10 @@ public:
     virtual void  constructData(SData *dst, const void *info, const glitch::core::CMatrix4<float> &mat, void *ud);
     virtual void  deleteData(uint32_t count, SData *data);
 
-    uint32_t m_words34[7]; // +0x34..+0x4f -> sizeof == 80
+    uint32_t m_words34[2]; // +0x34..+0x3b (w[13..14])
+    void    *m_buf15;      // +0x3c (w[15])
+    uint32_t m_words40[3]; // +0x40..+0x4b (w[16..18])
+    void    *m_triBuf19;   // +0x4c (w[19]) -> sizeof == 80
 };
 
 // 63. SDrawCompiler (0x2081cc0, 380 B _ZTV: 68+5+3+3+3 slots, _ZTT 40 B, nvsize == 948, sizeof == 956)
@@ -2240,9 +2292,17 @@ public:
     void operator()(const CMeshBuffer &mb, const void *mat) override;         // IEndOfBatchCallback
     void operator()(const void *material) override;                           // IStartOfBatchCallback
 
-    uint32_t m_words37c[5]; // +0x37c..+0x38f
-    bool     m_flag390;     // +0x390 (+3 pad)
-    uint32_t m_words394[6]; // +0x394..+0x3ab
+    uint32_t  m_words37c[2];    // +0x37c..+0x383 (w[223..224])
+    uint8_t  *m_drawBegin225;   // +0x384 (w[225])
+    uint8_t  *m_drawEnd226;     // +0x388 (w[226])
+    uint32_t  m_drawCap227;     // +0x38c (w[227])
+    bool      m_flag390;        // +0x390 (+3 pad)
+    uint32_t  m_bucketCount229; // +0x394 (w[229])
+    uint32_t  m_mapSize230;     // +0x398 (w[230])
+    uint32_t  m_mapPad231;      // +0x39c (w[231])
+    uint32_t  m_mapState232;    // +0x3a0 (w[232])
+    void    **m_buckets233;     // +0x3a4 (w[233])
+    uint32_t  m_mapPad234;      // +0x3a8 (w[234])
     void    *m_listNext;    // +0x3ac
     void    *m_listPrev;    // +0x3b0 -> nvsize == 948, sizeof == 956
 };

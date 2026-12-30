@@ -251,6 +251,27 @@ template <typename Base>
 struct NvTailProbe : public Base {
     uint8_t tail;
 };
+struct G4SceneListNode {
+    G4SceneListNode *next;
+    G4SceneListNode *prev;
+};
+struct G4IKSolverListNode {
+    G4IKSolverListNode *next;
+    G4IKSolverListNode *prev;
+    uint32_t            pad2;
+    volatile int32_t   *solverRef;
+};
+struct G4DrawBucketNode {
+    uint32_t  w0;
+    void     *buf1;
+    uint32_t  w2;
+    uint32_t  w3;
+    void     *next;
+};
+static inline ptrdiff_t g4_read_vbase_offset(const void *obj, size_t negSlots) {
+    const uint8_t *vptr = *reinterpret_cast<const uint8_t *const *>(obj);
+    return *reinterpret_cast<const ptrdiff_t *>(vptr - negSlots * sizeof(void *));
+}
 } // namespace
 
 namespace glitch {
@@ -362,20 +383,19 @@ void CMeshBuffer::onReferenceCountZero()
 // 2. CAppendMeshBuffer (0x2047e80) — derived-only cleanup (sub_4DE6B0); ~CMeshBuffer runs via C++.
 CAppendMeshBuffer::~CAppendMeshBuffer()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[17] != 0) {
-        w[17] = 0;
-        w[18] = 0;
+    if (m_words2c[6] != 0) {
+        m_words2c[6] = 0;
+        m_words2c[7] = 0;
     }
-    if (w[22] != 0) {
-        gll_operator_delete_arr(static_cast<int>(w[22])); // G4_PTR32
+    if (m_buf58 != nullptr) {
+        opDeleteArray(m_buf58);
     }
-    volatile int32_t *v1 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[20])); // G4_PTR32
+    volatile int32_t *v1 = m_ref50;
     if (v1 != nullptr && __sync_fetch_and_add(v1 + 1, -1) == 1) {
         G4_VCALL<void>(v1, 8);
         G4_VCALL<void>(v1, 4);
     }
-    volatile int32_t *v2 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[19])); // G4_PTR32
+    volatile int32_t *v2 = m_ref4c;
     if (v2 != nullptr && __sync_fetch_and_add(v2 + 1, -1) == 1) {
         G4_VCALL<void>(v2, 8);
         G4_VCALL<void>(v2, 4);
@@ -547,11 +567,11 @@ CNodeRegistrationCounter::~CNodeRegistrationCounter() = default;
 uint32_t CNodeRegistrationCounter::registerNode(void *node, const void *geometry, const void *material, void *meshBuffer, int32_t pass, const void *, int32_t)
 {
     return static_cast<uint32_t>(CNodeRegistrationCounter::registerNode(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),       // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(node)),       // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(geometry)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(material)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(meshBuffer)), // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
+        node,
+        geometry,
+        material,
+        meshBuffer,
         static_cast<unsigned int>(pass)));
 }
 
@@ -560,11 +580,11 @@ CRenderDataToCullingDataGatherer::~CRenderDataToCullingDataGatherer() = default;
 uint32_t CRenderDataToCullingDataGatherer::registerNode(void *node, const void *geometry, const void *material, void *meshBuffer, int32_t pass, const void *, int32_t)
 {
     return static_cast<uint32_t>(CRenderDataToCullingDataGatherer::registerNode(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),       // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(node)),       // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(geometry)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(material)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(meshBuffer)), // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
+        node,
+        geometry,
+        material,
+        meshBuffer,
         static_cast<unsigned int>(pass)));
 }
 
@@ -752,11 +772,9 @@ void ITimelineController::setEventsCallback(void (*)(const STriggeredEvent &, vo
 // 26. ISceneNodeAnimator (0x2081560) — derived-only cleanup; bases run via C++
 ISceneNodeAnimator::~ISceneNodeAnimator()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[3])); // G4_PTR32
-    if (v1 != nullptr) {
-        int32_t off = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*v1) - 12u); // G4_PTR32
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(v1) + off));
+    if (m_timelineCtrl != nullptr) {
+        ptrdiff_t off = g4_read_vbase_offset(m_timelineCtrl, 3u);
+        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(m_timelineCtrl) + off));
     }
 }
 void ISceneNodeAnimator::slot5_sub_8acca0(uint32_t) { sub_8ACCA0(); }
@@ -787,18 +805,17 @@ void ISceneNodeAnimator::slot20_sub_8accd0() { sub_8ACCD0(); }
 CSceneNodeAnimatorIK::~CSceneNodeAnimatorIK()
 {
     g4_recovered_call<void, 1>(&g4r_ea8dd0, this);
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[6])); // G4_PTR32
+    void *v1 = m_solvers.m_endOfStorage;
     if (v1 != nullptr) {
-        int32_t off = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*v1) - 16u); // G4_PTR32
+        ptrdiff_t off = g4_read_vbase_offset(v1, 4u);
         sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(v1) + off));
     }
-    uint32_t *head = w + 4;
-    uint32_t *cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[4])); // G4_PTR32
+    G4IKSolverListNode *head = reinterpret_cast<G4IKSolverListNode *>(&m_solvers.m_start);
+    G4IKSolverListNode *cur = head->next;
     while (cur != head) {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[0])); // G4_PTR32
-        if (cur[3] != 0) {
-            sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(cur[3]))); // G4_PTR32
+        G4IKSolverListNode *next = cur->next;
+        if (cur->solverRef != nullptr) {
+            sub_5459C0(cur->solverRef);
         }
         opDelete(cur);
         cur = next;
@@ -833,7 +850,7 @@ void ISceneNode::onUpdateTime(float dt) { ISceneNode::onUpdateTime(reinterpret_c
 int32_t ISceneNode::slot9_sub_5e5fc0() { return sub_5E5FC0(); }
 void ISceneNode::getRenderTree(void *) {}
 uint32_t ISceneNode::getRenderVertexCount(void *) const { return static_cast<uint32_t>(ISceneNode::getRenderVertexCount()); }
-const char *ISceneNode::getName() const { return reinterpret_cast<const char *>(static_cast<uintptr_t>(static_cast<uint32_t>(ISceneNode::getName(reinterpret_cast<Self *>(const_cast<ISceneNode *>(this)))))); } // G4_PTR32
+const char *ISceneNode::getName() const { return ISceneNode::getName(reinterpret_cast<Self *>(const_cast<ISceneNode *>(this))); }
 void ISceneNode::setName(const char *name) { ISceneNode::setName(reinterpret_cast<Self *>(this), const_cast<char *>(name)); }
 void ISceneNode::setName(const void *cowStr, int32_t) { ISceneNode::setName(reinterpret_cast<Self *>(this), const_cast<int **>(reinterpret_cast<int *const *>(cowStr))); }
 const glitch::core::aabbox3d<float> &ISceneNode::getTransformedBoundingBox() const
@@ -844,8 +861,8 @@ const glitch::core::aabbox3d<float> &ISceneNode::getTransformedBoundingBox() con
 void ISceneNode::getTransformedBoundingBox(const void *ctx, glitch::core::aabbox3d<float> &out) const
 {
     ISceneNode::getTransformedBoundingBox(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(ctx)),  // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
+        ctx,
         reinterpret_cast<uint32_t *>(&out));
 }
 const glitch::core::CMatrix4<float> &ISceneNode::getAbsoluteTransformation() const
@@ -860,7 +877,7 @@ int32_t ISceneNode::getID() const { return ISceneNode::getID(reinterpret_cast<Se
 void ISceneNode::setID(int32_t id) { ISceneNode::setID(reinterpret_cast<Self *>(this), id); }
 void ISceneNode::addChild(const void *childPtr) { ISceneNode::addChild(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(childPtr))); } // G4_PTR32
 void ISceneNode::addChildDeferred(const void *childPtr) { ISceneNode::addChildDeferred(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(childPtr))); }
-void ISceneNode::addChildBlocking(const void *childPtr) { ISceneNode::addChildBlocking(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(childPtr))); } // G4_PTR32
+void ISceneNode::addChildBlocking(const void *childPtr) { ISceneNode::addChildBlocking(this, childPtr); }
 bool ISceneNode::removeChild(const void *childPtr) { return ISceneNode::removeChild(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(childPtr))) != 0; } // G4_PTR32
 void ISceneNode::removeAll() { ISceneNode::removeAll(reinterpret_cast<Self *>(this)); }
 void ISceneNode::removeAllDeferred() { ISceneNode::removeAllDeferred(reinterpret_cast<Self *>(this)); }
@@ -869,7 +886,7 @@ void ISceneNode::remove() { ISceneNode::remove(reinterpret_cast<int **>(this)); 
 void ISceneNode::removeDeferred() { ISceneNode::removeDeferred(reinterpret_cast<Self *>(this)); }
 void ISceneNode::removeBlocking() { ISceneNode::removeBlocking(reinterpret_cast<int **>(this)); }
 void ISceneNode::addAnimator(const void *animPtr) { ISceneNode::addAnimator(static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<int *>(reinterpret_cast<const int *>(animPtr))); } // G4_PTR32
-void ISceneNode::removeAnimator(const void *animPtr) { ISceneNode::removeAnimator(static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(animPtr))); } // G4_PTR32
+void ISceneNode::removeAnimator(const void *animPtr) { ISceneNode::removeAnimator(reinterpret_cast<uint8_t *>(this), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(animPtr))); }
 void ISceneNode::removeAnimators() { ISceneNode::removeAnimators(reinterpret_cast<Self *>(this)); }
 G4GlitchIntrusivePtrSret ISceneNode::getMaterial(uint32_t) const { return G4GlitchIntrusivePtrSret{}; }
 const glitch::core::vector3d<float> &ISceneNode::getScale() const { return *reinterpret_cast<const glitch::core::vector3d<float> *>(ISceneNode::getScale(reinterpret_cast<Self *>(const_cast<ISceneNode *>(this)))); }
@@ -880,7 +897,7 @@ const glitch::core::vector3d<float> &ISceneNode::getPosition() const { return *r
 void ISceneNode::setPosition(const glitch::core::vector3d<float> &pos) { ISceneNode::setPosition(reinterpret_cast<uint32_t *>(this), const_cast<float *>(reinterpret_cast<const float *>(&pos))); }
 void ISceneNode::setAutomaticCulling(const void *ctx, int32_t state) { ISceneNode::setAutomaticCulling(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(ctx)), static_cast<int>(state)); } // G4_PTR32
 int32_t ISceneNode::getAutomaticCulling(const void *) const { return ISceneNode::getAutomaticCulling(reinterpret_cast<Self *>(const_cast<ISceneNode *>(this))); }
-void ISceneNode::setTriangleSelector(const void *selPtr) { ISceneNode::setTriangleSelector(static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<int *>(reinterpret_cast<const int *>(selPtr))); } // G4_PTR32
+void ISceneNode::setTriangleSelector(const void *selPtr) { ISceneNode::setTriangleSelector(reinterpret_cast<uint8_t *>(this), const_cast<int *>(reinterpret_cast<const int *>(selPtr))); }
 void ISceneNode::updateAbsolutePositionInternal() { ISceneNode::updateAbsolutePositionInternal(reinterpret_cast<Self *>(this)); }
 void ISceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *options) const
 {
@@ -923,8 +940,8 @@ uint32_t CSceneManager::registerNode(void *node, const void *geometry, const voi
 void CSceneManager::serializeAttributes(void *out, io::SAttributeReadWriteOptions *) const
 {
     CSceneManager::serializeAttributes(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(out))); // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
+        out);
 }
 void CSceneManager::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *)
 {
@@ -934,8 +951,8 @@ G4GlitchIntrusivePtrSret CSceneManager::getSceneNodeFromId(int32_t id, const voi
 {
     G4GlitchIntrusivePtrSret out;
     CSceneManager::getSceneNodeFromId(reinterpret_cast<uint32_t *>(&out.m_ptr),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), id,
-        const_cast<ISceneNode::Self **>(reinterpret_cast<ISceneNode::Self *const *>(start))); // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this), id,
+        const_cast<ISceneNode::Self **>(reinterpret_cast<ISceneNode::Self *const *>(start)));
     return out;
 }
 G4GlitchIntrusivePtrSret CSceneManager::getSceneNodeFromUID(const char *uid, const void *start)
@@ -960,8 +977,8 @@ G4GlitchIntrusivePtrSret CSceneManager::getSceneNodeFromType(int32_t type, const
 {
     G4GlitchIntrusivePtrSret out;
     CSceneManager::getSceneNodeFromType(reinterpret_cast<uint32_t *>(&out.m_ptr),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), type,
-        const_cast<ISceneNode::Self **>(reinterpret_cast<ISceneNode::Self *const *>(start))); // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this), type,
+        const_cast<ISceneNode::Self **>(reinterpret_cast<ISceneNode::Self *const *>(start)));
     return out;
 }
 void CSceneManager::getSceneNodesFromType(int32_t type, void *outVec, const void *start)
@@ -973,12 +990,12 @@ void CSceneManager::getSceneNodesFromType(int32_t type, void *outVec, const void
         const_cast<ISceneNode::Self **>(reinterpret_cast<ISceneNode::Self *const *>(start))); // G4_PTR32
 }
 void CSceneManager::slot10_sub_8acde0(uint32_t) { sub_8ACDE0(); }
-void CSceneManager::registerSceneNodes(const void *rootNode) { CSceneManager::registerSceneNodes(reinterpret_cast<uint32_t *>(this), static_cast<int>(reinterpret_cast<uintptr_t>(rootNode))); } // G4_PTR32
+void CSceneManager::registerSceneNodes(const void *rootNode) { CSceneManager::registerSceneNodes(reinterpret_cast<uint32_t *>(this), rootNode); }
 void CSceneManager::registerSceneNodes(const void *nodeVec, int32_t) { CSceneManager::registerSceneNodes(reinterpret_cast<Self *>(this), reinterpret_cast<const std::vector<boost::intrusive_ptr<ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<ISceneNode::Self>, 0>> *>(nodeVec)); }
-void CSceneManager::registerSceneNodesCompile(const void *rootNode) { CSceneManager::registerSceneNodesCompile(static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<int *>(reinterpret_cast<const int *>(rootNode))); } // G4_PTR32
+void CSceneManager::registerSceneNodesCompile(const void *rootNode) { CSceneManager::registerSceneNodesCompile(reinterpret_cast<const uint8_t *>(this), const_cast<int *>(reinterpret_cast<const int *>(rootNode))); }
 void CSceneManager::registerSceneNodesCompile(const void *nodeVec, int32_t) { CSceneManager::registerSceneNodesCompile(reinterpret_cast<Self *>(this), reinterpret_cast<const std::vector<boost::intrusive_ptr<ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<ISceneNode::Self>, 0>> *>(nodeVec)); }
 void CSceneManager::drawAll(const void *nodeVec, bool a, bool b) { CSceneManager::drawAll(reinterpret_cast<Self *>(this), reinterpret_cast<const std::vector<boost::intrusive_ptr<ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<ISceneNode::Self>, 0>> *>(nodeVec), a, b); }
-void CSceneManager::drawAll(const void *rootNode, bool a, bool b, int32_t) { CSceneManager::drawAll(reinterpret_cast<uint32_t *>(this), static_cast<int>(reinterpret_cast<uintptr_t>(rootNode)), static_cast<char>(a), static_cast<uint8_t>(b)); } // G4_PTR32
+void CSceneManager::drawAll(const void *rootNode, bool a, bool b, int32_t) { CSceneManager::drawAll(reinterpret_cast<uint32_t *>(this), rootNode, static_cast<char>(a), static_cast<uint8_t>(b)); }
 void CSceneManager::drawInit(void *driver) { CSceneManager::drawInit(reinterpret_cast<Self *>(this), reinterpret_cast<glitch::video::IVideoDriver::Self *>(driver)); }
 void CSceneManager::setupCamera() { CSceneManager::setupCamera(reinterpret_cast<Self *>(this)); }
 void CSceneManager::renderLists(void *driver, bool flag) { g4r_f69840(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(driver), static_cast<int32_t>(flag)); }
@@ -1026,33 +1043,31 @@ int CSceneManagerRootNode::getType()
 void CSceneManagerRootNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *options) const
 {
     CSceneManagerRootNode::serializeAttributes(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),    // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(out)),     // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(options))); // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
+        out,
+        options);
 }
 void CSceneManagerRootNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options)
 {
     CSceneManagerRootNode::deserializeAttributes(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),    // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(in)),      // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(options))); // G4_PTR32
+        reinterpret_cast<uint8_t *>(this),
+        in,
+        options);
 }
 
 // 32. CStreamingSceneNode (0x208a600) — derived-only cleanup (g4r_f79190); ~CEmptySceneNode/~ISceneNode run via C++
 CStreamingSceneNode::~CStreamingSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[79])); // G4_PTR32
-    if (v1 != nullptr) {
-        int32_t off = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*v1) - 16u); // G4_PTR32
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(v1) + off));
+    if (m_field13c != nullptr) {
+        ptrdiff_t off = g4_read_vbase_offset(m_field13c, 4u);
+        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(m_field13c) + off));
     }
-    if (w[78] != 0) {
-        G4_VCALL<void>(reinterpret_cast<void *>(static_cast<uintptr_t>(w[78])), 4); // G4_PTR32
+    if (m_package != nullptr) {
+        G4_VCALL<void>(m_package, 4);
     }
-    if (w[75] != 0) gll_operator_delete_arr(static_cast<int>(w[75])); // G4_PTR32
-    if (w[72] != 0) gll_operator_delete_arr(static_cast<int>(w[72])); // G4_PTR32
-    if (w[71] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[71]))); // G4_PTR32
+    if (m_vec12c.m_start != nullptr) opDeleteArray(m_vec12c.m_start);
+    if (m_vec120.m_start != nullptr) opDeleteArray(m_vec120.m_start);
+    if (m_sharedData != nullptr) sub_5459C0(reinterpret_cast<volatile int32_t *>(m_sharedData));
 }
 void CStreamingSceneNode::onAnimate(float) { CStreamingSceneNode::onAnimate(reinterpret_cast<Self *>(this)); }
 const glitch::core::aabbox3d<float> &CStreamingSceneNode::getBoundingBox() const
@@ -1065,31 +1080,30 @@ G4GlitchIntrusivePtrSret CStreamingSceneNode::clone() const { return G4GlitchInt
 // 33. CLightSceneNode (0x2087600) — derived-only cleanup (g4r_f5dc00); ~ISceneNode runs via C++
 CLightSceneNode::~CLightSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[66])); // G4_PTR32
+    uint32_t *v1 = m_lightObj66;
     if (v1 != nullptr) {
         uint32_t v2 = *v1;
         __sync_synchronize();
         if (v2 > 1) {
-            uint32_t *v3 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[65])); // G4_PTR32
+            void **v3 = m_matWrap65;
             if (*(reinterpret_cast<uint8_t *>(v3) + 4) != 0) {
-                uint32_t *v5 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*v3)); // G4_PTR32
+                uint32_t *v5 = reinterpret_cast<uint32_t *>(*v3);
                 *(reinterpret_cast<uint8_t *>(v3) + 4) = 0;
                 // [P3C34-DRW-ORIG] void *spinLock = g4r_data(0x20df800u);
                 void *spinLock = g4_p3c_20df800; // [P3C34-DRW-ADD]
                 // [P3C34-DRW-ORIG] void **poolBegin = reinterpret_cast<void **>(g4r_data(0x20df8e0u));
                 void **poolBegin = reinterpret_cast<void **>(g4_p3c_20df8e0); // [P3C34-DRW-ADD]
                 // [P3C34-DRW-ORIG] uint32_t **poolCur = reinterpret_cast<uint32_t **>(g4r_data(0x20df8e4u));
-                uint32_t **poolCur = reinterpret_cast<uint32_t **>(g4_p3c_20df8e0 + 4u); // [P3C34-DRW-ADD]
+                void ***poolCur = reinterpret_cast<void ***>(g4_p3c_20df8e0 + 4u); // [P3C34-DRW-ADD]
                 g4r_c80160(spinLock);
                 uint32_t *v7 = (*poolCur == *poolBegin)
                     ? reinterpret_cast<uint32_t *>(g4_SExternallyLinkedPool_mallocNeedsResize(poolBegin))
-                    : reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*--(*poolCur))); // G4_PTR32
+                    : reinterpret_cast<uint32_t *>(*--(*poolCur));
                 g4_SpinLock_Unlock(spinLock);
                 // [P3C34-DRW-ORIG] uint32_t *v8 = (v5 != nullptr) ? v5 : reinterpret_cast<uint32_t *>(g4r_data(0x20df7c0u));
                 uint32_t *v8 = (v5 != nullptr) ? v5 : reinterpret_cast<uint32_t *>(g4_p3c_20df7c0); // [P3C34-DRW-ADD]
                 sub_F59BC0(v7, v8);
-                *v3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v7)); // G4_PTR32
+                *v3 = v7;
             }
         }
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v1), -1) == 1) {
@@ -1114,8 +1128,8 @@ const glitch::core::aabbox3d<float> &CLightSceneNode::getBoundingBox() const
 void CLightSceneNode::getCullingData(ICullingDataConsumer &consumer) { CLightSceneNode::getCullingData(reinterpret_cast<Self *>(this), &consumer); }
 void CLightSceneNode::setAutomaticCulling(const void *ctx, int32_t state)
 {
-    CLightSceneNode::setAutomaticCulling(static_cast<int>(reinterpret_cast<uintptr_t>(this)),
-                                         static_cast<int>(reinterpret_cast<uintptr_t>(ctx)), state); // G4_PTR32
+    CLightSceneNode::setAutomaticCulling(reinterpret_cast<uint8_t *>(this),
+                                         ctx, state);
 }
 int32_t CLightSceneNode::getAutomaticCulling(const void *) const { return CLightSceneNode::getAutomaticCulling(reinterpret_cast<Self *>(const_cast<CLightSceneNode *>(this))); }
 void CLightSceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *options) const
@@ -1137,9 +1151,8 @@ G4GlitchIntrusivePtrSret CLightSceneNode::clone() const
 // 34. CLODSceneNode (0x2087960) — derived-only cleanup (g4r_f794d0); ~ISceneNode runs via C++
 CLODSceneNode::~CLODSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    SLodNode::Destroy(reinterpret_cast<SLodNode *>(w + 66));
-    if (w[65] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[65]))); // G4_PTR32
+    SLodNode::Destroy(reinterpret_cast<SLodNode *>(m_lodRest));
+    if (m_lodRef65 != nullptr) sub_5459C0(m_lodRef65);
 }
 void CLODSceneNode::renderInternal(void *) {}
 void CLODSceneNode::onRegisterSceneNodeCompileInternal(const void *) { CLODSceneNode::onRegisterSceneNodeCompileInternal(reinterpret_cast<Self *>(this)); }
@@ -1155,19 +1168,18 @@ G4GlitchIntrusivePtrSret CLODSceneNode::clone() const { return G4GlitchIntrusive
 // 35. CSkyBoxSceneNode (0x2089280) — derived-only cleanup (g4r_f792b0); ~ISceneNode runs via C++
 CSkyBoxSceneNode::~CSkyBoxSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    void *a1 = reinterpret_cast<void *>(static_cast<uintptr_t>(w[78])); // G4_PTR32
+    void *a1 = m_attrMap78;
     if (a1 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(a1), -1) == 1) {
         g4_CMaterialVertexAttributeMap_Destroy(a1);
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(a1))); // G4_PTR32
+        opDeleteArray(a1);
     }
-    for (int i = 77; i >= 72; --i) {
-        g4_sub_5ED4F0(reinterpret_cast<glitch::video::CMaterial::Self **>(w + i));
+    for (int i = 5; i >= 0; --i) {
+        g4_sub_5ED4F0(&m_materials72[i]);
     }
-    uint32_t *v3 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[71])); // G4_PTR32
+    uint32_t *v3 = m_vstreams71;
     if (v3 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v3), -1) == 1) {
         g4_CVertexStreams_Destroy(v3);
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(v3))); // G4_PTR32
+        opDeleteArray(v3);
     }
 }
 void CSkyBoxSceneNode::renderInternal(void *) { g4r_f5ca90(reinterpret_cast<uint32_t *>(this)); }
@@ -1182,7 +1194,7 @@ G4GlitchIntrusivePtrSret CSkyBoxSceneNode::getMaterial(uint32_t num) const
 {
     G4GlitchIntrusivePtrSret out;
     CSkyBoxSceneNode::getMaterial(reinterpret_cast<Self *>(&out.m_ptr),
-                                  static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+                                  reinterpret_cast<const uint8_t *>(this),
                                   static_cast<int>(num));
     return out;
 }
@@ -1196,14 +1208,13 @@ G4GlitchIntrusivePtrSret CSkyBoxSceneNode::clone() const
 // 36. CSkyCubeSceneNode (0x20895e0) — derived-only cleanup (g4r_f793d0); ~ISceneNode runs via C++
 CSkyCubeSceneNode::~CSkyCubeSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    void *v1 = reinterpret_cast<void *>(static_cast<uintptr_t>(w[73])); // G4_PTR32
+    void *v1 = m_attrMap73;
     if (v1 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v1), -1) == 1) {
         g4_CMaterialVertexAttributeMap_Destroy(v1);
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(v1))); // G4_PTR32
+        opDeleteArray(v1);
     }
-    g4_sub_5ED4F0(reinterpret_cast<glitch::video::CMaterial::Self **>(w + 72));
-    if (w[71] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[71]))); // G4_PTR32
+    g4_sub_5ED4F0(&m_mat72);
+    if (m_ref71 != nullptr) sub_5459C0(m_ref71);
 }
 void CSkyCubeSceneNode::renderInternal(void *) { g4r_f5d8e0(reinterpret_cast<uint32_t *>(this)); }
 void CSkyCubeSceneNode::onRegisterSceneNodeInternal(const void *ctx) { CSkyCubeSceneNode::onRegisterSceneNodeInternal(reinterpret_cast<Self *>(this), ctx); }
@@ -1217,7 +1228,7 @@ G4GlitchIntrusivePtrSret CSkyCubeSceneNode::getMaterial(uint32_t num) const
 {
     G4GlitchIntrusivePtrSret out;
     CSkyCubeSceneNode::getMaterial(reinterpret_cast<Self *>(&out.m_ptr),
-                                   static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+                                   reinterpret_cast<const uint8_t *>(this),
                                    static_cast<int>(num));
     return out;
 }
@@ -1231,14 +1242,13 @@ G4GlitchIntrusivePtrSret CSkyCubeSceneNode::clone() const
 // 37. CSkyDomeSceneNode (0x2089940) — derived-only cleanup (CSkyDomeSceneNode::Destroy); ~ISceneNode runs via C++
 CSkyDomeSceneNode::~CSkyDomeSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    void *v1 = reinterpret_cast<void *>(static_cast<uintptr_t>(w[73])); // G4_PTR32
+    void *v1 = m_attrMap73;
     if (v1 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v1), -1) == 1) {
         g4_CMaterialVertexAttributeMap_Destroy(v1);
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(v1))); // G4_PTR32
+        opDeleteArray(v1);
     }
-    g4_sub_5ED4F0(reinterpret_cast<glitch::video::CMaterial::Self **>(w + 72));
-    if (w[71] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[71]))); // G4_PTR32
+    g4_sub_5ED4F0(&m_mat72);
+    if (m_ref71 != nullptr) sub_5459C0(m_ref71);
 }
 void CSkyDomeSceneNode::renderInternal(void *) { g4r_f5da50(reinterpret_cast<uint32_t *>(this)); }
 void CSkyDomeSceneNode::onRegisterSceneNodeInternal(const void *ctx) { CSkyDomeSceneNode::onRegisterSceneNodeInternal(reinterpret_cast<Self *>(this), ctx); }
@@ -1252,7 +1262,7 @@ G4GlitchIntrusivePtrSret CSkyDomeSceneNode::getMaterial(uint32_t) const
 {
     G4GlitchIntrusivePtrSret out;
     CSkyDomeSceneNode::getMaterial(reinterpret_cast<Self *>(&out.m_ptr),
-                                   static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+                                   reinterpret_cast<const uint8_t *>(this));
     return out;
 }
 G4GlitchIntrusivePtrSret CSkyDomeSceneNode::clone() const { return G4GlitchIntrusivePtrSret{}; }
@@ -1260,17 +1270,16 @@ G4GlitchIntrusivePtrSret CSkyDomeSceneNode::clone() const { return G4GlitchIntru
 // 38. CTerrainSceneNode (0x208a960) — derived-only cleanup (CTerrainSceneNode::Destroy); ~ISceneNode runs via C++
 CTerrainSceneNode::~CTerrainSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[95] != 0) opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[95]))); // G4_PTR32
-    if (w[114] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[114]))); // G4_PTR32
-    uintptr_t v1 = static_cast<uintptr_t>(w[113]); // G4_PTR32
-    if (reinterpret_cast<uint32_t *>(v1 - 12u) != &dword_20D3E6C &&
-        __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v1 - 4u), -1) <= 0) {
-        gll_operator_delete_arr(static_cast<int>(v1 - 12u)); // G4_PTR32
+    if (m_buf95 != nullptr) opDeleteArray(m_buf95);
+    if (m_ref114 != nullptr) sub_5459C0(m_ref114);
+    char *v1 = m_nameStr113;
+    if (reinterpret_cast<uint32_t *>(v1 - 12) != &dword_20D3E6C &&
+        __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v1 - 4), -1) <= 0) {
+        opDeleteArray(v1 - 12);
     }
-    if (w[97] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[97]))); // G4_PTR32
-    if (w[96] != 0) sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[96]))); // G4_PTR32
-    if (w[92] != 0) gll_operator_delete_arr(static_cast<int>(w[92])); // G4_PTR32
+    if (m_ref97 != nullptr) sub_5459C0(m_ref97);
+    if (m_ref96 != nullptr) sub_5459C0(m_ref96);
+    if (m_buf92 != nullptr) opDeleteArray(m_buf92);
 }
 void CTerrainSceneNode::renderInternal(void *ctx) { CTerrainSceneNode::renderInternal(reinterpret_cast<Self *>(this), ctx); }
 void CTerrainSceneNode::onRegisterSceneNodeInternal(const void *) { g4r_f59550(reinterpret_cast<uint32_t *>(this)); }
@@ -1284,7 +1293,7 @@ G4GlitchIntrusivePtrSret CTerrainSceneNode::getMaterial(uint32_t num) const
 {
     G4GlitchIntrusivePtrSret out;
     CTerrainSceneNode::getMaterial(reinterpret_cast<Self *>(&out.m_ptr),
-                                   static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+                                   reinterpret_cast<const uint8_t *>(this),
                                    static_cast<int>(num));
     return out;
 }
@@ -1317,9 +1326,9 @@ G4GlitchIntrusivePtrSret CTerrainSceneNode::clone() const
 // 39. CIKTarget<boost::intrusive_ptr<ISceneNode>> (0x2047f40) — inline derived cleanup (no variadic sub_4DE340!)
 CIKTarget<boost::intrusive_ptr<ISceneNode>>::~CIKTarget()
 {
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(m_target.px);
+    ISceneNode *v1 = m_target.px;
     if (v1 != nullptr) {
-        int32_t off = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*v1) - 16u); // G4_PTR32
+        ptrdiff_t off = g4_read_vbase_offset(v1, 4u);
         volatile int32_t *v2 = reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(v1) + off);
         if (__sync_fetch_and_add(v2 + 1, -1) == 1) {
             G4_VCALL<void>(v2, 8);
@@ -1364,9 +1373,8 @@ int IMeshSceneNode::isShadowCaster() { return IMeshSceneNode::isShadowCaster(rei
 // 42. CMeshSceneNode (0x2087e60) — derived-only cleanup; ~IMeshSceneNode runs via C++
 CMeshSceneNode::~CMeshSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[65] != 0) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[65]))); // G4_PTR32
+    if (m_mesh != nullptr) {
+        sub_5459C0(reinterpret_cast<volatile int32_t *>(m_mesh));
     }
 }
 void CMeshSceneNode::renderInternal(void *ctx) { g4r_f30d50(reinterpret_cast<uint32_t *>(this), ctx); }
@@ -1381,7 +1389,7 @@ G4GlitchIntrusivePtrSret CMeshSceneNode::getMaterial(uint32_t num) const
     G4GlitchIntrusivePtrSret out;
     CMeshSceneNode::getMaterial(
         reinterpret_cast<Self *>(&out.m_ptr),
-        static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
         num);
     return out;
 }
@@ -1418,27 +1426,26 @@ G4GlitchIntrusivePtrSret CMeshSceneNode::clone() const
 }
 void CMeshSceneNode::setMesh(const void *meshPtr)
 {
-    CMeshSceneNode::setMesh(static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    CMeshSceneNode::setMesh(reinterpret_cast<uint8_t *>(this),
                             const_cast<int *>(reinterpret_cast<const int *>(meshPtr)));
 }
 G4GlitchIntrusivePtrSret CMeshSceneNode::getMesh() const
 {
     G4GlitchIntrusivePtrSret out;
     CMeshSceneNode::getMesh(reinterpret_cast<Self *>(&out.m_ptr),
-                            static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+                            reinterpret_cast<const uint8_t *>(this));
     return out;
 }
 
 // 43. CShadowProjectionSceneNode (0x2088500) — derived-only cleanup; ~CMeshSceneNode runs via C++
 CShadowProjectionSceneNode::~CShadowProjectionSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    void *arg0 = reinterpret_cast<void *>(static_cast<uintptr_t>(w[67])); // G4_PTR32
-    w[67] = 0;
+    void *arg0 = m_arg67;
+    m_arg67 = nullptr;
     g4_sub_5ED4F0(&arg0);
-    uintptr_t v2 = static_cast<uintptr_t>(w[70]); // G4_PTR32
-    w[70] = 0;
-    if (v2 != 0) {
+    uint8_t *v2 = m_shadowMat70;
+    m_shadowMat70 = nullptr;
+    if (v2 != nullptr) {
         if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v2), -1) == 1) {
             sub_5ED480(reinterpret_cast<int *>(v2 + 96));
             sub_5ED480(reinterpret_cast<int *>(v2 + 92));
@@ -1446,37 +1453,36 @@ CShadowProjectionSceneNode::~CShadowProjectionSceneNode()
                 sub_960FA0(*reinterpret_cast<uint32_t *>(v2 + 84));
             }
             *reinterpret_cast<uint32_t *>(v2 + 84) = 0;
-            opDelete(reinterpret_cast<void *>(v2));
+            opDelete(v2);
         }
-        uintptr_t v3 = static_cast<uintptr_t>(w[70]); // G4_PTR32
-        if (v3 != 0 && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v3), -1) == 1) {
+        uint8_t *v3 = m_shadowMat70;
+        if (v3 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v3), -1) == 1) {
             sub_5ED480(reinterpret_cast<int *>(v3 + 96));
             sub_5ED480(reinterpret_cast<int *>(v3 + 92));
             if (*reinterpret_cast<uint8_t *>(v3 + 88) == 0) {
                 sub_960FA0(*reinterpret_cast<uint32_t *>(v3 + 84));
             }
             *reinterpret_cast<uint32_t *>(v3 + 84) = 0;
-            opDelete(reinterpret_cast<void *>(v3));
+            opDelete(v3);
         }
     }
-    uint32_t *v4 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[68])); // G4_PTR32
-    if (v4 != nullptr) {
-        int32_t off = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*v4) - 16u); // G4_PTR32
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(v4) + off));
+    if (m_target68 != nullptr) {
+        ptrdiff_t off = g4_read_vbase_offset(m_target68, 4u);
+        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(m_target68) + off));
     }
-    g4_sub_5ED4F0(reinterpret_cast<void **>(w + 67));
+    g4_sub_5ED4F0(&m_arg67);
 }
 void CShadowProjectionSceneNode::renderInternal(void *ctx) { g4r_f611e0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<char *>(ctx)); }
 void CShadowProjectionSceneNode::onRegisterSceneNodeInternal(const void *ctx) { g4r_f215f0(reinterpret_cast<uint32_t *>(this), const_cast<void *>(ctx)); }
 const glitch::core::aabbox3d<float> &CShadowProjectionSceneNode::getBoundingBox() const
 {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        CShadowProjectionSceneNode::getBoundingBox(reinterpret_cast<Self *>(const_cast<CShadowProjectionSceneNode *>(this)))))); // G4_PTR32
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(
+        CShadowProjectionSceneNode::getBoundingBox(reinterpret_cast<Self *>(const_cast<CShadowProjectionSceneNode *>(this))));
 }
 const glitch::core::aabbox3d<float> &CShadowProjectionSceneNode::getTransformedBoundingBox() const
 {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        CShadowProjectionSceneNode::getTransformedBoundingBox(reinterpret_cast<Self *>(const_cast<CShadowProjectionSceneNode *>(this)))))); // G4_PTR32
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(
+        CShadowProjectionSceneNode::getTransformedBoundingBox(reinterpret_cast<Self *>(const_cast<CShadowProjectionSceneNode *>(this))));
 }
 void CShadowProjectionSceneNode::setAsShadowCaster(bool caster) { g4r_f1ca20(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(caster)); }
 
@@ -1487,43 +1493,42 @@ void IShadowVolumeSceneNode::getCullingData(ICullingDataConsumer &consumer) { IS
 // 45. CShadowVolumeSceneNode (0x2088a00) — derived-only cleanup; ~IShadowVolumeSceneNode runs via C++
 CShadowVolumeSceneNode::~CShadowVolumeSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *head = w + 66;
-    uint32_t *cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[66])); // G4_PTR32
+    G4SceneListNode *head = reinterpret_cast<G4SceneListNode *>(&m_volListNext66);
+    G4SceneListNode *cur = head->next;
     while (cur != head) {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[0])); // G4_PTR32
+        G4SceneListNode *next = cur->next;
         CShadowVolume::Destroy(reinterpret_cast<CShadowVolume::Self *>(cur));
         opDelete(cur);
         cur = next;
     }
-    w[66] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)); // G4_PTR32
-    w[67] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)); // G4_PTR32
+    m_volListNext66 = head;
+    m_volListPrev67 = head;
     g4r_f53aa0(reinterpret_cast<int32_t *>(this));
-    if (w[76] != 0) {
-        opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[76]))); // G4_PTR32
+    if (m_buf76 != nullptr) {
+        opDeleteArray(m_buf76);
     }
-    if (w[75] != 0) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[75]))); // G4_PTR32
+    if (m_mesh75 != nullptr) {
+        sub_5459C0(m_mesh75);
     }
-    if (w[72] != 0) {
-        gll_operator_delete_arr(static_cast<int>(w[72]));
+    if (m_buf72 != nullptr) {
+        opDeleteArray(m_buf72);
     }
-    uintptr_t *it = reinterpret_cast<uintptr_t *>(static_cast<uintptr_t>(w[69])); // G4_PTR32
-    uintptr_t *end = reinterpret_cast<uintptr_t *>(static_cast<uintptr_t>(w[70])); // G4_PTR32
+    uint8_t **it = m_vecBegin69;
+    uint8_t **end = m_vecEnd70;
     for (; it != end; ++it) {
-        uintptr_t v4 = *it;
-        if (v4 != 0 && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v4), -1) == 1) {
+        uint8_t *v4 = *it;
+        if (v4 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v4), -1) == 1) {
             sub_5ED480(reinterpret_cast<int *>(v4 + 96));
             sub_5ED480(reinterpret_cast<int *>(v4 + 92));
             if (*reinterpret_cast<uint8_t *>(v4 + 88) == 0) {
                 sub_960FA0(*reinterpret_cast<uint32_t *>(v4 + 84));
             }
             *reinterpret_cast<uint32_t *>(v4 + 84) = 0;
-            opDelete(reinterpret_cast<void *>(v4));
+            opDelete(v4);
         }
     }
-    if (w[69] != 0) {
-        gll_operator_delete_arr(static_cast<int>(w[69]));
+    if (m_vecBegin69 != nullptr) {
+        opDeleteArray(m_vecBegin69);
     }
 }
 void CShadowVolumeSceneNode::renderInternal(void *ctx) { CShadowVolumeSceneNode::renderInternal(reinterpret_cast<Self *>(this), reinterpret_cast<char *>(ctx)); }
@@ -1536,7 +1541,7 @@ const glitch::core::aabbox3d<float> &CShadowVolumeSceneNode::getBoundingBox() co
 G4GlitchIntrusivePtrSret CShadowVolumeSceneNode::clone() const { return G4GlitchIntrusivePtrSret{}; }
 void CShadowVolumeSceneNode::setShadowMesh(const void *meshPtr)
 {
-    CShadowVolumeSceneNode::setShadowMesh(static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    CShadowVolumeSceneNode::setShadowMesh(reinterpret_cast<uint8_t *>(this),
                                           const_cast<int *>(reinterpret_cast<const int *>(meshPtr)));
 }
 void CShadowVolumeSceneNode::updateShadowVolumes() { g4r_f73bb0(reinterpret_cast<uint32_t *>(this)); }
@@ -1561,27 +1566,26 @@ bool CShadowVolumeSceneNode::save(const void *writeFile, bool flag, const glitch
 // 46. CShadowVolumeStaticSceneNode (0x2088f20) — derived-only cleanup; ~IShadowVolumeSceneNode runs via C++
 CShadowVolumeStaticSceneNode::~CShadowVolumeStaticSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
     g4r_f53aa0(reinterpret_cast<int32_t *>(this));
-    if (w[72] != 0) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[72]))); // G4_PTR32
+    if (m_ref72 != nullptr) {
+        sub_5459C0(m_ref72);
     }
-    if (w[71] != 0) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[71]))); // G4_PTR32
+    if (m_ref71 != nullptr) {
+        sub_5459C0(m_ref71);
     }
-    if (w[70] != 0) {
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[70]))); // G4_PTR32
+    if (m_ref70 != nullptr) {
+        sub_5459C0(m_ref70);
     }
-    volatile int32_t *vs = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[69])); // G4_PTR32
+    volatile int32_t *vs = m_vs69;
     if (vs != nullptr && __sync_fetch_and_add(vs, -1) == 1) {
         g4_CVertexStreams_Destroy(const_cast<int32_t *>(vs));
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(vs))); // G4_PTR32
+        opDeleteArray(const_cast<int32_t *>(vs));
     }
-    if (w[68] != 0) {
-        opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[68]))); // G4_PTR32
+    if (m_buf68 != nullptr) {
+        opDeleteArray(m_buf68);
     }
-    if (w[67] != 0) {
-        opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[67]))); // G4_PTR32
+    if (m_buf67 != nullptr) {
+        opDeleteArray(m_buf67);
     }
 }
 void CShadowVolumeStaticSceneNode::renderInternal(void *ctx) { g4r_f2f070(reinterpret_cast<uint32_t *>(this), reinterpret_cast<char *>(ctx)); }
@@ -1610,13 +1614,12 @@ void IBillboardSceneNode::getCullingData(ICullingDataConsumer &consumer) { IBill
 // 48. CBillboardSceneNode (0x2086140) — derived-only cleanup; ~IBillboardSceneNode runs via C++
 CBillboardSceneNode::~CBillboardSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    volatile int32_t *v1 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[112])); // G4_PTR32
+    volatile int32_t *v1 = m_vstreams112;
     if (v1 != nullptr && __sync_fetch_and_add(v1, -1) == 1) {
         g4_CVertexStreams_Destroy(const_cast<int32_t *>(v1));
-        gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(v1))); // G4_PTR32
+        opDeleteArray(const_cast<int32_t *>(v1));
     }
-    volatile int32_t *v2 = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(w[74])); // G4_PTR32
+    volatile int32_t *v2 = m_mat74;
     if (v2 != nullptr) {
         bool wasTwo = (*v2 == 2);
         __sync_synchronize();
@@ -1625,7 +1628,7 @@ CBillboardSceneNode::~CBillboardSceneNode()
         }
         if (__sync_fetch_and_add(v2, -1) == 1) {
             g4r_e4c230(const_cast<int32_t *>(v2));
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(v2))); // G4_PTR32
+            opDeleteArray(const_cast<int32_t *>(v2));
         }
     }
 }
@@ -1633,7 +1636,7 @@ void CBillboardSceneNode::setSize(const G4GlitchDim2f &size) { CBillboardSceneNo
 const G4GlitchDim2f &CBillboardSceneNode::getSize() const { return *reinterpret_cast<const G4GlitchDim2f *>(CBillboardSceneNode::getSize(reinterpret_cast<Self *>(const_cast<CBillboardSceneNode *>(this)))); }
 void CBillboardSceneNode::setColor(const video::SColor &overallColor) { CBillboardSceneNode::setColor(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&overallColor))); }
 void CBillboardSceneNode::setColor(const video::SColor &topColor, const video::SColor &botColor) { CBillboardSceneNode::setColor(reinterpret_cast<uint32_t *>(this), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&topColor)), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&botColor))); }
-void CBillboardSceneNode::getColor(video::SColor &topColor, video::SColor &botColor) const { CBillboardSceneNode::getColor(static_cast<int>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(&topColor), reinterpret_cast<uint32_t *>(&botColor)); } // G4_PTR32
+void CBillboardSceneNode::getColor(video::SColor &topColor, video::SColor &botColor) const { CBillboardSceneNode::getColor(reinterpret_cast<const uint8_t *>(this), reinterpret_cast<uint32_t *>(&topColor), reinterpret_cast<uint32_t *>(&botColor)); }
 void CBillboardSceneNode::getCullingData(ICullingDataConsumer &consumer) { CBillboardSceneNode::getCullingData(reinterpret_cast<Self *>(this), &consumer); }
 void CBillboardSceneNode::onRegisterSceneNodeInternal(const void *ctx) { CBillboardSceneNode::onRegisterSceneNodeInternal(reinterpret_cast<Self *>(this), ctx); }
 void CBillboardSceneNode::renderInternal(void *ctx) { CBillboardSceneNode::renderInternal(reinterpret_cast<Self *>(this), reinterpret_cast<volatile int32_t *>(ctx)); }
@@ -1641,7 +1644,7 @@ const glitch::core::aabbox3d<float> &CBillboardSceneNode::getBoundingBox() const
 G4GlitchIntrusivePtrSret CBillboardSceneNode::getMaterial(uint32_t) const
 {
     G4GlitchIntrusivePtrSret out;
-    CBillboardSceneNode::getMaterial(reinterpret_cast<Self *>(&out.m_ptr), static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    CBillboardSceneNode::getMaterial(reinterpret_cast<Self *>(&out.m_ptr), reinterpret_cast<const uint8_t *>(this));
     return out;
 }
 void CBillboardSceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *options) const { CBillboardSceneNode::serializeAttributes(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), reinterpret_cast<int *>(out), reinterpret_cast<uint32_t *>(options)); }
@@ -1652,7 +1655,7 @@ G4GlitchIntrusivePtrSret CBillboardSceneNode::clone() const
     g4r_f52e00(reinterpret_cast<uint32_t *>(&out.m_ptr), this);
     return out;
 }
-void CBillboardSceneNode::setAutomaticCulling(const void *ctx, int32_t state) { CBillboardSceneNode::setAutomaticCulling(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(ctx)), static_cast<int>(state)); } // G4_PTR32
+void CBillboardSceneNode::setAutomaticCulling(const void *ctx, int32_t state) { CBillboardSceneNode::setAutomaticCulling(reinterpret_cast<uint8_t *>(this), ctx, static_cast<int>(state)); }
 int32_t CBillboardSceneNode::getAutomaticCulling(const void *) const { return CBillboardSceneNode::getAutomaticCulling(reinterpret_cast<Self *>(const_cast<CBillboardSceneNode *>(this))); }
 
 // 49. ICameraSceneNode (0x208b060)
@@ -1692,7 +1695,7 @@ void CCameraSceneNode::setFarToInifinity(bool val) { CCameraSceneNode::setFarToI
 const void *CCameraSceneNode::getViewFrustum() const { return CCameraSceneNode::getViewFrustum(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this))); }
 void CCameraSceneNode::setInputReceiverEnabled(bool enabled) { CCameraSceneNode::setInputReceiverEnabled(reinterpret_cast<Self *>(this), enabled); }
 bool CCameraSceneNode::isInputReceiverEnabled() const { return CCameraSceneNode::isInputReceiverEnabled(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this))) != 0; }
-bool CCameraSceneNode::OnEvent(const void *e) { return CCameraSceneNode::OnEvent(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(e))) != 0; } // G4_PTR32
+bool CCameraSceneNode::OnEvent(const void *e) { return CCameraSceneNode::OnEvent(reinterpret_cast<uint8_t *>(this), e) != 0; }
 double CCameraSceneNode::getMAG() const { return static_cast<double>(CCameraSceneNode::getMAG(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this)))); }
 void CCameraSceneNode::setMAG(float mag) { CCameraSceneNode::setMAG(reinterpret_cast<Self *>(this), mag); }
 void CCameraSceneNode::recalculateMatrices() { g4r_f595b0(reinterpret_cast<uint32_t *>(this)); }
@@ -1701,11 +1704,9 @@ void CCameraSceneNode::recalculateProjectionMatrix() { g4r_f5e920(reinterpret_ca
 // 51. CCameraTargetTrackerSceneNode (0x2086ec0) — derived-only cleanup; ~CCameraSceneNode runs via C++
 CCameraTargetTrackerSceneNode::~CCameraTargetTrackerSceneNode()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    uint32_t *v1 = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[209])); // G4_PTR32
-    if (v1 != nullptr) {
-        int32_t off = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*v1) - 16u); // G4_PTR32
-        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(v1) + off));
+    if (m_targetNode != nullptr) {
+        ptrdiff_t off = g4_read_vbase_offset(m_targetNode, 4u);
+        sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(m_targetNode) + off));
     }
 }
 void CCameraTargetTrackerSceneNode::onRegisterSceneNodeInternal(const void *ctx) { g4r_f518d0(reinterpret_cast<uint32_t *>(this), const_cast<void *>(ctx)); }
@@ -1713,7 +1714,7 @@ void CCameraTargetTrackerSceneNode::setTarget(const glitch::core::vector3d<float
 G4GlitchIntrusivePtrSret CCameraTargetTrackerSceneNode::getTargetNode() const
 {
     G4GlitchIntrusivePtrSret out;
-    CCameraTargetTrackerSceneNode::getTargetNode(reinterpret_cast<Self *>(&out.m_ptr), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    CCameraTargetTrackerSceneNode::getTargetNode(reinterpret_cast<Self *>(&out.m_ptr), reinterpret_cast<const uint8_t *>(this));
     return out;
 }
 
@@ -1782,9 +1783,8 @@ void CMesh::setBoundingBox(const glitch::core::aabbox3d<float> &box)
 // 54. CLiSPShadowReceiverTarget (0x2081780) — derived-only cleanup; ~IShadowReceiverTarget runs via C++
 CLiSPShadowReceiverTarget::~CLiSPShadowReceiverTarget()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
-    if (w[53] != 0) {
-        opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(w[53]))); // G4_PTR32
+    if (m_ptr53 != nullptr) {
+        opDelete(m_ptr53);
     }
 }
 void CLiSPShadowReceiverTarget::setCurrentShadowMap(uint32_t) {}
@@ -1822,15 +1822,13 @@ int32_t CDefaultSceneNodeFactory::getCreateableSceneNodeType(uint32_t idx) const
 }
 const char *CDefaultSceneNodeFactory::getCreateableSceneNodeTypeName(uint32_t idx) const
 {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        CDefaultSceneNodeFactory::getCreateableSceneNodeTypeName(
-            reinterpret_cast<Self *>(const_cast<CDefaultSceneNodeFactory *>(this)), idx)))); // G4_PTR32
+    return CDefaultSceneNodeFactory::getCreateableSceneNodeTypeName(
+        reinterpret_cast<Self *>(const_cast<CDefaultSceneNodeFactory *>(this)), idx);
 }
 const char *CDefaultSceneNodeFactory::getCreateableSceneNodeTypeName(int32_t type) const
 {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        CDefaultSceneNodeFactory::getCreateableSceneNodeTypeName(
-            static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(type))))); // G4_PTR32
+    return CDefaultSceneNodeFactory::getCreateableSceneNodeTypeName(
+        reinterpret_cast<const uint8_t *>(this), static_cast<int>(type));
 }
 
 // 56. CTriangleSelector (0x2085d60)
@@ -1894,20 +1892,20 @@ void CMetaTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, 
 void CMetaTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int32_t arraySize, int32_t &outCount, const glitch::core::aabbox3d<float> &box, const glitch::core::CMatrix4<float> *transform) const
 {
     CMetaTriangleSelector::getTriangles(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),      // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(tris)),      // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
+        reinterpret_cast<uint8_t *>(tris),
         static_cast<int>(arraySize), reinterpret_cast<uint32_t *>(&outCount),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&box)),      // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(transform))); // G4_PTR32
+        &box,
+        transform);
 }
 void CMetaTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int32_t arraySize, int32_t &outCount, const glitch::G4GlitchLine3f &line, const glitch::core::CMatrix4<float> *transform) const
 {
     CMetaTriangleSelector::getTriangles(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),      // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(tris)),      // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
+        reinterpret_cast<uint8_t *>(tris),
         static_cast<int>(arraySize), reinterpret_cast<uint32_t *>(&outCount),
-        static_cast<long>(reinterpret_cast<uintptr_t>(&line)),    // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(transform))); // G4_PTR32
+        &line,
+        transform);
 }
 
 // 59. CTerrainTriangleSelector (0x208bb60)
@@ -1921,7 +1919,7 @@ void CTerrainTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tri
 {
     CTerrainTriangleSelector::getTriangles(
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(tris)), // G4_PTR32
+        reinterpret_cast<uint8_t *>(tris),
         static_cast<int>(arraySize), reinterpret_cast<uint32_t *>(&outCount),
         const_cast<float *>(reinterpret_cast<const float *>(&box)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(transform)));
@@ -1930,7 +1928,7 @@ void CTerrainTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tri
 {
     CTerrainTriangleSelector::getTriangles(
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(tris)), // G4_PTR32
+        reinterpret_cast<uint8_t *>(tris),
         static_cast<int>(arraySize), reinterpret_cast<uint32_t *>(&outCount),
         const_cast<float *>(reinterpret_cast<const float *>(&line)),
         reinterpret_cast<const uint32_t *>(transform));
@@ -1943,19 +1941,18 @@ void CTerrainTriangleSelector::setTriangleData(CTerrainSceneNode *terrain, int32
 // 60..62. CTriangle3DTree (0x2085c40) — derived-only cleanup; ~IStatic3DTree runs via C++
 CTriangle3DTree::~CTriangle3DTree()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
     CTriangle3DTree::clear(reinterpret_cast<Self *>(this), false, true);
-    if (w[19] != 0) {
-        opDeleteArray(reinterpret_cast<void *>(static_cast<uintptr_t>(w[19]))); // G4_PTR32
+    if (m_triBuf19 != nullptr) {
+        opDeleteArray(m_triBuf19);
     }
-    if (w[15] != 0) {
-        gll_operator_delete_arr(static_cast<int>(w[15]));
+    if (m_buf15 != nullptr) {
+        opDeleteArray(m_buf15);
     }
 }
 void CTriangle3DTree::getClippedBounds(glitch::core::aabbox3d<float> &out, const glitch::core::aabbox3d<float> &in, uint32_t idx)
 {
     CTriangle3DTree::getClippedBounds(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
         reinterpret_cast<float *>(&out),
         const_cast<float *>(reinterpret_cast<const float *>(&in)),
         static_cast<int>(idx));
@@ -1963,11 +1960,11 @@ void CTriangle3DTree::getClippedBounds(glitch::core::aabbox3d<float> &out, const
 bool CTriangle3DTree::intersectWithLeaf(uint32_t a, uint32_t b, const glitch::core::vector3d<float> &c, const glitch::core::vector3d<float> &d, float e, float f, void *out) const
 {
     return CTriangle3DTree::intersectWithLeaf(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        reinterpret_cast<const uint8_t *>(this),
         static_cast<int>(a), static_cast<int>(b),
         const_cast<float *>(reinterpret_cast<const float *>(&c)),
         const_cast<float *>(reinterpret_cast<const float *>(&d)),
-        e, f, static_cast<int>(reinterpret_cast<uintptr_t>(out))); // G4_PTR32
+        e, f, reinterpret_cast<uint8_t *>(out));
 }
 uint32_t CTriangle3DTree::makeLeafData(const uint32_t *begin, const uint32_t *end)
 {
@@ -1975,21 +1972,21 @@ uint32_t CTriangle3DTree::makeLeafData(const uint32_t *begin, const uint32_t *en
                       const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(begin)),
                       const_cast<char *>(reinterpret_cast<const char *>(end)));
 }
-void *CTriangle3DTree::preCompileBuildStep(CSceneManager *, const void *, uint32_t) { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(CTriangle3DTree::preCompileBuildStep()))); } // G4_PTR32
+void *CTriangle3DTree::preCompileBuildStep(CSceneManager *, const void *, uint32_t) { return CTriangle3DTree::preCompileBuildStep(); }
 void CTriangle3DTree::preGatherTriangleBuildStep(void *, CSceneManager *, void *, void *) { CTriangle3DTree::preGatherTriangleBuildStep(); }
 void CTriangle3DTree::postCompileBuildStep(void *, CSceneManager *, const void *) { CTriangle3DTree::postCompileBuildStep(); }
 void CTriangle3DTree::cleanupBuildStep(void *) { CTriangle3DTree::cleanupBuildStep(); }
 CTriangle3DTree::SData *CTriangle3DTree::allocDataInternal(uint32_t count, uint32_t &outStride)
 {
     unsigned int stride = outStride;
-    int res = CTriangle3DTree::allocDataInternal(reinterpret_cast<Self *>(this), count, &stride);
+    void *res = CTriangle3DTree::allocDataInternal(reinterpret_cast<Self *>(this), count, &stride);
     outStride = stride;
-    return reinterpret_cast<SData *>(static_cast<uintptr_t>(static_cast<uint32_t>(res))); // G4_PTR32
+    return reinterpret_cast<SData *>(res);
 }
 CTriangle3DTree::STriangle *CTriangle3DTree::allocTriangles(uint32_t count)
 {
-    return reinterpret_cast<STriangle *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        CTriangle3DTree::allocTriangles(reinterpret_cast<Self *>(this), count)))); // G4_PTR32
+    return reinterpret_cast<STriangle *>(
+        CTriangle3DTree::allocTriangles(reinterpret_cast<Self *>(this), count));
 }
 void CTriangle3DTree::constructData(SData *dst, const void *info, void *)
 {
@@ -2024,58 +2021,58 @@ void CTriangle3DTree::SGatherTrianglesPass::process(void *sceneMgr, void *drawIn
 // 63. SDrawCompiler (0x2081cc0) — derived-only cleanup (x86 0xf06210..0xf06476); ~IBatchDriver runs via C++
 SDrawCompiler::~SDrawCompiler()
 {
-    uint32_t *w = reinterpret_cast<uint32_t *>(this);
     // 1. std::list at +0x3ac (w+235)
-    uint32_t *head = w + 235;
-    uint32_t *cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[235])); // G4_PTR32
+    G4SceneListNode *head = reinterpret_cast<G4SceneListNode *>(&m_listNext);
+    G4SceneListNode *cur = head->next;
     while (cur != head) {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[0])); // G4_PTR32
+        G4SceneListNode *next = cur->next;
         opDelete(cur);
         cur = next;
     }
     // 2. boost::unordered_map at +0x394..+0x3a4 (w[229]=bucket_count, w[230]=size, w[233]=buckets)
     //    x86 0xf06428..0xf06476 verified (avoids Hex-Rays inverted-goto bug in g4r_f06210)
-    uint32_t *buckets = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(w[233])); // G4_PTR32
+    void **buckets = m_buckets233;
     if (buckets != nullptr) {
-        if (w[230] != 0) {
-            uint32_t *sentinel = buckets + w[229];
-            uint32_t link = *sentinel;
-            while (link != 0) {
-                uint32_t *node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(link - 16u)); // G4_PTR32
-                *sentinel = node[4];
-                if (node[1] != 0) {
-                    gll_operator_delete_arr(static_cast<int>(node[1]));
+        if (m_mapSize230 != 0) {
+            void **sentinel = buckets + m_bucketCount229;
+            void *link = *sentinel;
+            while (link != nullptr) {
+                G4DrawBucketNode *node = reinterpret_cast<G4DrawBucketNode *>(
+                    reinterpret_cast<uint8_t *>(link) - offsetof(G4DrawBucketNode, next));
+                *sentinel = node->next;
+                if (node->buf1 != nullptr) {
+                    opDeleteArray(node->buf1);
                 }
                 opDelete(node);
-                --w[230];
+                --m_mapSize230;
                 link = *sentinel;
             }
         }
         opDelete(buckets);
-        w[233] = 0;
-        w[232] = 0;
+        m_buckets233 = nullptr;
+        m_mapState232 = 0;
     }
     // 3. std::vector<SDrawInfo> (stride 152 B) at +0x384..+0x388 (w[225]..w[226])
-    uint8_t *it = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(w[225]));  // G4_PTR32
-    uint8_t *end = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(w[226])); // G4_PTR32
+    uint8_t *it = m_drawBegin225;
+    uint8_t *end = m_drawEnd226;
     for (uint8_t *p = it; p != end; p += 152) {
-        uint32_t f56 = *reinterpret_cast<uint32_t *>(p + 56);
-        if (f56 != 0) {
-            sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(f56))); // G4_PTR32
+        volatile int32_t *f56 = *reinterpret_cast<volatile int32_t **>(p + 56);
+        if (f56 != nullptr) {
+            sub_5459C0(f56);
         }
-        volatile int32_t *vs = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(p + 52))); // G4_PTR32
+        volatile int32_t *vs = *reinterpret_cast<volatile int32_t **>(p + 52);
         if (vs != nullptr && __sync_fetch_and_add(vs, -1) == 1) {
             g4_CVertexStreams_Destroy(const_cast<int32_t *>(vs));
-            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(vs))); // G4_PTR32
+            opDeleteArray(const_cast<int32_t *>(vs));
         }
-        uint32_t f48 = *reinterpret_cast<uint32_t *>(p + 48);
-        if (f48 != 0) {
-            sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(f48))); // G4_PTR32
+        volatile int32_t *f48 = *reinterpret_cast<volatile int32_t **>(p + 48);
+        if (f48 != nullptr) {
+            sub_5459C0(f48);
         }
         g4_sub_5ED4F0(reinterpret_cast<void **>(p + 8));
     }
-    if (w[225] != 0) {
-        gll_operator_delete_arr(static_cast<int>(w[225]));
+    if (m_drawBegin225 != nullptr) {
+        opDeleteArray(m_drawBegin225);
     }
 }
 void SDrawCompiler::v_draw(const void *vs, const void *ps, video::CDriverBinding **b, const void *mb)
