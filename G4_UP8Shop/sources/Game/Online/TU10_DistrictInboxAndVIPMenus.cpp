@@ -29826,91 +29826,31 @@ int * sub_7B29B0(int *a1, int a2, int a3, uint32_t *a4, int a5, uint32_t **a6)
   int *v40;
   uint32_t *v41;
   int *v42;
-  typedef uint32_t *_g4_t_v43;
-  typedef int *_g4_t_v44;
-  typedef uint32_t *_g4_t_v45;
-  typedef int *_g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int *_g4_t_v48;
-  typedef int *_g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int *_g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef int *_g4_t_v55;
-  typedef unsigned int _g4_t_v56;
-  typedef int *_g4_t_v57;
-  typedef int *_g4_t_v58;
-  typedef void **_g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int *_g4_t_v61;
-  typedef uint8_t _g4_t_v62[17];
-  typedef uint32_t *_g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef int *_g4_t_v67;
-  typedef int *_g4_t_v68;
-  typedef int *_g4_t_v69;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v43)) > _g4_s0 ? (0u + sizeof(_g4_t_v43)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v44)) > _g4_s1 ? (0u + sizeof(_g4_t_v44)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v45)) > _g4_s2 ? (0u + sizeof(_g4_t_v45)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v46)) > _g4_s3 ? (32u + sizeof(_g4_t_v46)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v47)) > _g4_s4 ? (32u + sizeof(_g4_t_v47)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v48)) > _g4_s5 ? (32u + sizeof(_g4_t_v48)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v49)) > _g4_s6 ? (32u + sizeof(_g4_t_v49)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v50)) > _g4_s7 ? (44u + sizeof(_g4_t_v50)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v51)) > _g4_s8 ? (48u + sizeof(_g4_t_v51)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v52)) > _g4_s9 ? (48u + sizeof(_g4_t_v52)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v53)) > _g4_s10 ? (52u + sizeof(_g4_t_v53)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v54)) > _g4_s11 ? (52u + sizeof(_g4_t_v54)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v55)) > _g4_s12 ? (52u + sizeof(_g4_t_v55)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v56)) > _g4_s13 ? (56u + sizeof(_g4_t_v56)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v57)) > _g4_s14 ? (56u + sizeof(_g4_t_v57)) : _g4_s14,
-    _g4_s16 = (60u + sizeof(_g4_t_v58)) > _g4_s15 ? (60u + sizeof(_g4_t_v58)) : _g4_s15,
-    _g4_s17 = (60u + sizeof(_g4_t_v59)) > _g4_s16 ? (60u + sizeof(_g4_t_v59)) : _g4_s16,
-    _g4_s18 = (60u + sizeof(_g4_t_v60)) > _g4_s17 ? (60u + sizeof(_g4_t_v60)) : _g4_s17,
-    _g4_s19 = (60u + sizeof(_g4_t_v61)) > _g4_s18 ? (60u + sizeof(_g4_t_v61)) : _g4_s18,
-    _g4_s20 = (79u + sizeof(_g4_t_v62)) > _g4_s19 ? (79u + sizeof(_g4_t_v62)) : _g4_s19,
-    _g4_s21 = (96u + sizeof(_g4_t_v63)) > _g4_s20 ? (96u + sizeof(_g4_t_v63)) : _g4_s20,
-    _g4_s22 = (100u + sizeof(_g4_t_v64)) > _g4_s21 ? (100u + sizeof(_g4_t_v64)) : _g4_s21,
-    _g4_s23 = (104u + sizeof(_g4_t_v65)) > _g4_s22 ? (104u + sizeof(_g4_t_v65)) : _g4_s22,
-    _g4_s24 = (108u + sizeof(_g4_t_v66)) > _g4_s23 ? (108u + sizeof(_g4_t_v66)) : _g4_s23,
-    _g4_s25 = (112u + sizeof(_g4_t_v67)) > _g4_s24 ? (112u + sizeof(_g4_t_v67)) : _g4_s24,
-    _g4_s26 = (116u + sizeof(_g4_t_v68)) > _g4_s25 ? (116u + sizeof(_g4_t_v68)) : _g4_s25,
-    _g4_s27 = (120u + sizeof(_g4_t_v69)) > _g4_s26 ? (120u + sizeof(_g4_t_v69)) : _g4_s26
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s27];
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 0u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 0u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 0u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 32u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 32u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 32u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 32u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 44u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 48u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 48u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 52u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 52u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 52u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 56u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 56u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 60u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 60u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 60u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 60u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 79u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 96u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 100u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 104u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 108u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 112u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 116u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 120u);
+  union { uint32_t *v43; int *v44; uint32_t *v45; };
+  union { int *v46; int v47; int *v48; int *v49; };
+  int v50;
+  union { int v51; int *v52; };
+  union { int v53; uint32_t *v54; int *v55; };
+  union { unsigned int v56; int *v57; };
+  union { int *v58; void **v59; int v60; int *v61; };
+  union {
+    alignas(16) uint8_t _g4_raw[32];
+    struct { uint8_t _p[15]; uint8_t _m[17]; } _s0;
+  } _g4_u0;
+  uint8_t (&v62)[17] = _g4_u0._s0._m;
+  alignas(16) uint32_t *v63;
+  int v64;
+  alignas(8) int v65;
+  int v66;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    int *_m0;
+    struct { uint8_t _p[4]; int *_m; } _s1;
+    struct { uint8_t _p[8]; int *_m; } _s2;
+  } _g4_u1;
+  int *&v67 = _g4_u1._m0;
+  int *&v68 = _g4_u1._s1._m;
+  int *&v69 = _g4_u1._s2._m;
 
   v6 = a1;
   *a1 = 0;
@@ -30191,25 +30131,15 @@ int * sub_7B2F40(int *a1, int a2, int a3, uint32_t *a4, int a5, uint32_t **a6)
   uint32_t *v8;
   int *v9;
   int v10;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef int _g4_t_v16[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (19u + sizeof(_g4_t_v14)) > _g4_s2 ? (19u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v15)) > _g4_s3 ? (24u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v16)) > _g4_s4 ? (28u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 19u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
+  int v12;
+  int v13;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v14)[4] = _g4_u0._s0._m;
+  alignas(8) uint32_t *v15;
+  int v16[8];
 
   *a1 = 0;
   a1[1] = 0;
