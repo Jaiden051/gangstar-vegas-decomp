@@ -318,13 +318,7 @@ int GameUtils_ReadSharedPrefenceString(int a1, ABundle::Self *a2, ABundle::Self 
   int v4;
   int SharedPrefence;
   char *String;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  int v8;
 
   v4 = ABundle_New();
   ABundle_PutInt((ABundle::Self *)"npDataType", 3, v4);
@@ -445,13 +439,7 @@ GameUtils::Self * GameUtils::getGameName(GameUtils::Self *self)
 // ----------------------------------------------------------------------------
 GameUtils::Self * GameUtils::getDefaultIGP(GameUtils::Self *self)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)self, "GGSS", (int)(uintptr_t)&v2);
   return self;

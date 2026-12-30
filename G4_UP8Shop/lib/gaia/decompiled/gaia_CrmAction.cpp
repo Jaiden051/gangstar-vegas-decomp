@@ -318,25 +318,11 @@ int gaia::CrmAction::ExtractTags(int a1, Json::Value::Self *a2, uint32_t *a3)
   void *v7;
   void *v8;
   Json::Value::Self *v9;
-  typedef Json::Value::Self *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[44];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v12)) > _g4_s2 ? (24u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v13)) > _g4_s3 ? (28u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v14)) > _g4_s4 ? (32u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
+  Json::Value::Self *v10;
+  int v11;
+  alignas(8) int v12;
+  int v13;
+  alignas(16) uint8_t v14[44];
 
   v10 = (Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szTags);
   if ( Json::Value::isNull(v10) || Json::Value::type(v10) != 6 )

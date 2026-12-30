@@ -3151,16 +3151,8 @@ int sub_1931E60(int a1, int a2)
   int v9;
   int v10;
   void *v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  int v12;
+  int v13[4];
 
   v2 = a2;
   if ( (*(uint8_t *)(a1 + 32) & 0x10) == 0 )
@@ -8629,13 +8621,7 @@ size_t ** g4_std::string::assign_str(size_t **a1, size_t **a2)
   size_t *v2;
   volatile int32_t *v3;
   volatile int32_t *v4;
-  typedef char _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  alignas(4) char v6;
 
   v2 = *a2;
   v3 = (volatile int32_t *)(*a1 - 3);

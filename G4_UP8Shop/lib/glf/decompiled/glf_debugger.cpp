@@ -2141,19 +2141,9 @@ char * glf::debugger::Tweakable::Vector4d::Construct(uint32_t *a1, char **a2)
   char *v7;
   float v8; // xmm0_4
   char *v9;
-  typedef char *_g4_t_v10;
-  typedef uint16_t _g4_t_v11[3];
-  typedef char *_g4_t_nptr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (22u + sizeof(_g4_t_v11)) > _g4_s1 ? (22u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_nptr)) > _g4_s2 ? (28u + sizeof(_g4_t_nptr)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 22u);
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 28u);
+  char *v10;
+  uint16_t v11[3];
+  char *nptr;
 
   result = (char *)a2;
   a1[2] = 0;

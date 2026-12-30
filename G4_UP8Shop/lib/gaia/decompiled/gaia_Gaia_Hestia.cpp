@@ -199,16 +199,8 @@ int gaia::Gaia_Hestia::ConvertTimeStringToSec(int a1, int *a2)
   time_t v5;
   struct tm *v6;
   int v7;
-  typedef time_t _g4_t_timer;
-  typedef struct tm _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_timer)) > _g4_s0 ? (0u + sizeof(_g4_t_timer)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_tp)) > _g4_s1 ? (4u + sizeof(_g4_t_tp)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 0u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 4u);
+  alignas(16) time_t timer;
+  struct tm tp;
 
   v2 = *a2;
   result = -1;

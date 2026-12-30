@@ -25818,19 +25818,9 @@ int sub_12C7A90(int a1, uint8_t *a2, uint8_t *a3)
   uint8_t *v7;
   unsigned int v8;
   unsigned int v9;
-  typedef unsigned int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef unsigned int _g4_t_v12[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v12)) > _g4_s2 ? (16u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
+  unsigned int v10;
+  int v11;
+  alignas(16) unsigned int v12[7];
 
   v11 = (uint16_t)(a2[1] + (*a2 << 8));
   v3 = a3[1] + (*a3 << 8);
@@ -27957,19 +27947,9 @@ int sub_12CC170(
   char v14;
   char v15;
   uint32_t v20[67];
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v19)) > _g4_s2 ? (60u + sizeof(_g4_t_v19)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
+  int v16;
+  int v17;
+  int v19;
 
   v17 = a10[2];
   v16 = *a10;

@@ -2349,16 +2349,8 @@ int sub_684530(uint32_t *a1, int a2)
 int sub_684540(int a1, float *a2)
 {
   int v2;
-  typedef float _g4_t_v4;
-  typedef float _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  float v4;
+  float v5[4];
 
   v4 = 0.01f * *a2;
   v2 = G4_VCALL<int>(a1, 12);
@@ -6807,13 +6799,7 @@ int sub_68D950(int a1)
 {
   int result;
   hkpWorld::Self *v2;
-  typedef char _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  alignas(4) char v3;
 
   result = *(uint32_t *)(a1 + 84);
   if ( result != 0 )

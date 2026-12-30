@@ -2262,13 +2262,7 @@ void zip_dirent_torrent_normalize(int a1)
   struct tm *v2;
   int tm_gmtoff;
   void *v4;
-  typedef time_t _g4_t_timer;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_timer)) > _g4_s0 ? (12u + sizeof(_g4_t_timer)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 12u);
+  time_t timer;
 
   v1 = dword_20D10A0;
   if ( dword_20D10A0 == 0 )
@@ -9276,13 +9270,7 @@ void endCProfiling()
 // ----------------------------------------------------------------------------
 int getTime()
 {
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_tv)) > _g4_s0 ? (8u + sizeof(_g4_t_tv)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  alignas(8) struct timeval tv;
 
   gettimeofday(&tv, nullptr);
   return 1000 * tv.tv_sec + tv.tv_usec / 1000;
@@ -12941,13 +12929,7 @@ int ThreadGetCurrentJNIEnv(int *a1, int a2, int a3, int **a4, int a5)
 int getSD_path(int a1)
 {
   char *SaveFolder;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   SaveFolder = AndroidOS_GetSaveFolder();
   g4_std::string::construct_from_cstr(a1, SaveFolder, (int)(uintptr_t)&v3);
@@ -13820,13 +13802,7 @@ int Gaia_GetHDIDFVStr(int a1)
 // ----------------------------------------------------------------------------
 int Gaia_GetFirmware(int a1)
 {
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)&v2);
   return a1;
@@ -15484,31 +15460,13 @@ int g4_std::unguarded_linear_insert_gnu_cxx_normal_iterator_293bc1(const void **
   size_t v11;
   int v12;
   int v13;
-  typedef size_t _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef const void **_g4_t_i;
-  typedef const void **_g4_t_v18;
-  typedef const void **_g4_t_v19;
-  typedef void *_g4_t_s1;
-  typedef void *_g4_t_v21[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_i)) > _g4_s2 ? (12u + sizeof(_g4_t_i)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v18)) > _g4_s3 ? (16u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v19)) > _g4_s4 ? (24u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_s1)) > _g4_s5 ? (40u + sizeof(_g4_t_s1)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v21)) > _g4_s6 ? (44u + sizeof(_g4_t_v21)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
+  size_t v15;
+  int v16;
+  const void **i;
+  const void **v18;
+  const void **v19;
+  alignas(8) void *s1;
+  void *v21[8];
 
   g4_std::string::construct_copy(&s1, a1);
   g4_std::string::construct_copy(v21, a1 + 1);
@@ -15565,16 +15523,8 @@ int g4_std::unguarded_linear_insert_gnu_cxx_normal_iterator_293bc1(const void **
 // ----------------------------------------------------------------------------
 int g4_std::iter_swap_gnu_cxx_normal_iterator_46806d(int a1, int a2)
 {
-  typedef uint8_t _g4_t_v3[4];
-  typedef uint8_t _g4_t_v4[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  alignas(8) uint8_t v3[4];
+  alignas(4) uint8_t v4[16];
 
   g4_std::string::construct_copy(v3, a1);
   g4_std::string::construct_copy(v4, a1 + 4);

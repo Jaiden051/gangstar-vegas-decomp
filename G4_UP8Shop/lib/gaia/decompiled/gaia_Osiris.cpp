@@ -1627,25 +1627,11 @@ int gaia::Osiris::GetGroupField(int a1, int a2, char **a3, char **a4, char **a5,
 {
   gaia::ServiceRequest::Self *v6;
   int v7;
-  typedef uint8_t _g4_t_v9[7];
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t *_g4_t_v12;
-  typedef int _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (9u + sizeof(_g4_t_v9)) > _g4_s0 ? (9u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v11)) > _g4_s2 ? (20u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v12)) > _g4_s3 ? (24u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v13)) > _g4_s4 ? (28u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 9u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  uint8_t v9[7];
+  alignas(16) int v10;
+  int v11;
+  alignas(8) uint32_t *v12;
+  int v13[8];
 
   v6 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v6, a6);

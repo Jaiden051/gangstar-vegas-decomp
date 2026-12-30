@@ -69,13 +69,7 @@ void * AndroidOS_GetEnv()
 // ----------------------------------------------------------------------------
 int64_t AndroidOS_GetTime()
 {
-  typedef struct timeval _g4_t_tv;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_tv)) > _g4_s0 ? (8u + sizeof(_g4_t_tv)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 8u);
+  alignas(8) struct timeval tv;
 
   gettimeofday(&tv, nullptr);
   return 1000LL * tv.tv_sec + tv.tv_usec / 1000;

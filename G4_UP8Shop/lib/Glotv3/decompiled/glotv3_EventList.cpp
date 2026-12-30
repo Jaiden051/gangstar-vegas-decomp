@@ -17,19 +17,9 @@ int glotv3::EventList::isValidRootPair(int a1, const void **a2, uint32_t *a3)
   size_t n;
   size_t v6;
   int v8;
-  typedef char _g4_t_v9[4];
-  typedef char _g4_t_v10[4];
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  alignas(4) char v9[4];
+  alignas(8) char v10[4];
+  uint32_t v11[4];
 
   v3 = 1;
   v4 = *((uint32_t *)*a2 - 3);

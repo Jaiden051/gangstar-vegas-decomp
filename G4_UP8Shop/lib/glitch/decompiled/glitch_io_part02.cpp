@@ -7466,19 +7466,9 @@ long double glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttribu
 {
   const char *v2;
   long double result; // fst7
-  typedef float _g4_t_v4;
-  typedef glitch::core::Self *_g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  float v4;
+  alignas(8) glitch::core::Self *v5;
+  alignas(4) char v6[4];
 
   v2 = (const char *)G4_VCALL<int>(self, 32, a2);
   result = 0.0;
@@ -8162,25 +8152,11 @@ int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValue(
   int v4;
   size_t v5;
   size_t v6;
-  typedef int _g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef size_t _g4_t_v10;
-  typedef char *_g4_t_v11[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v10)) > _g4_s3 ? (12u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v11)) > _g4_s4 ? (16u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
+  int v7;
+  char *v8;
+  int v9;
+  size_t v10;
+  alignas(16) char *v11[7];
 
   result = 0;
   if ( a2 != nullptr )
@@ -8627,28 +8603,12 @@ long double glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttribu
   int v4;
   size_t n;
   size_t v6;
-  typedef int _g4_t_v8;
-  typedef char *_g4_t_s2;
-  typedef int _g4_t_v10;
-  typedef size_t _g4_t_v11;
-  typedef char *_g4_t_v12[3];
-  typedef char *_g4_t_nptr[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_s2)) > _g4_s1 ? (16u + sizeof(_g4_t_s2)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v11)) > _g4_s3 ? (24u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v12)) > _g4_s4 ? (32u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_nptr)) > _g4_s5 ? (44u + sizeof(_g4_t_nptr)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 44u);
+  int v8;
+  char *s2;
+  int v10;
+  size_t v11;
+  alignas(16) char *v12[3];
+  char *nptr[5];
 
   v2 = 0.0;
   if ( a2 != nullptr )
@@ -8707,25 +8667,11 @@ int glitch::io::CXMLReaderImpl_char_IReferenceCounted_10ae10::getAttributeValueS
   int v3;
   size_t v4;
   size_t v5;
-  typedef int _g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef size_t _g4_t_v10;
-  typedef char *_g4_t_v11[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v10)) > _g4_s3 ? (12u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v11)) > _g4_s4 ? (16u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
+  int v7;
+  char *v8;
+  int v9;
+  size_t v10;
+  alignas(16) char *v11[7];
 
   if ( a2 != nullptr )
   {

@@ -773,19 +773,9 @@ int sociallib::SNSRequestState::writeStringArrayParam(sociallib::SNSRequestState
 {
   int result;
   int v3;
-  typedef char *_g4_t_v4;
-  typedef char _g4_t_v5[4];
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  char *v4;
+  alignas(8) char v5[4];
+  alignas(4) char v6[4];
 
   *(uint32_t *)v5 = 2;
   sociallib::CMemoryStream::writeBytes((sociallib::SNSRequestState::Self *)((char *)self + 36), v5, 4u);
@@ -836,16 +826,8 @@ int sociallib::SNSRequestState::writeUnsignedIntParam(sociallib::SNSRequestState
 // ----------------------------------------------------------------------------
 int sociallib::SNSRequestState::writeInt64Param(sociallib::SNSRequestState::Self *self, int64_t a2)
 {
-  typedef int64_t _g4_t_v3;
-  typedef char _g4_t_v4[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
+  int64_t v3;
+  alignas(4) char v4[8];
 
   v3 = a2;
   *(uint32_t *)v4 = 5;
@@ -859,16 +841,8 @@ int sociallib::SNSRequestState::writeInt64Param(sociallib::SNSRequestState::Self
 // ----------------------------------------------------------------------------
 int sociallib::SNSRequestState::writeBoolParam(sociallib::SNSRequestState::Self *self, char a2)
 {
-  typedef char _g4_t_v3[16];
-  typedef char _g4_t_v4[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
+  alignas(4) char v3[16];
+  alignas(4) char v4[8];
 
   v3[0] = a2;
   *(uint32_t *)v4 = 6;

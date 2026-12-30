@@ -985,13 +985,7 @@ int glf::io2::FilePosix::OpenFileDesc(char *file, char a3)
   char *v10;
   int v11;
   int v12;
-  typedef glf::fs2::FileSystem::Self *_g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
+  glf::fs2::FileSystem::Self *v14;
 
   v3 = (a3 & 2) != 0;
   if ( (a3 & 1) != 0 )

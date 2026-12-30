@@ -2992,16 +2992,8 @@ int sub_D8EB30(glitch::video::CMaterial::Self *a1, int a2)
   char v2; // si
   volatile int32_t *v4;
   uint64_t v5; // rax
-  typedef char _g4_t_v7[4];
-  typedef volatile int32_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  alignas(4) char v7[4];
+  volatile int32_t *v8;
 
   v2 = a2;
   *(uint32_t *)v7 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)a1 + 1) + 24) + 12 * a2 + 4) + 32);

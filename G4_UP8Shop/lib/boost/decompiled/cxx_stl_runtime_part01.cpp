@@ -3086,25 +3086,11 @@ char *sub_18FB5D0()
   bool v6;
   volatile int32_t *v7;
   volatile int32_t *v8;
-  typedef pthread_mutex_t *_g4_t_v10;
-  typedef uint32_t _g4_t_v11[5];
-  typedef uint32_t _g4_t_v12[5];
-  typedef uint32_t _g4_t_v13[5];
-  typedef uint32_t _g4_t_v14[12];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v12)) > _g4_s2 ? (36u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v13)) > _g4_s3 ? (56u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v14)) > _g4_s4 ? (76u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 56u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 76u);
+  pthread_mutex_t *v10;
+  alignas(16) uint32_t v11[5];
+  uint32_t v12[5];
+  alignas(8) uint32_t v13[5];
+  uint32_t v14[12];
 
   v0 = (char *)operator new(0x74u);
   *((uint32_t *)v0 + 1) = 0;

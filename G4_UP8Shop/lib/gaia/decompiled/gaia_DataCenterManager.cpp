@@ -115,16 +115,8 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int gaia::DataCenterManager::SaveDataCenter(gaia::DataCenterManager::Self *self, const gaia::DataCenterConfig::Self *a2)
 {
-  typedef DataSharing::Self *_g4_t_v3;
-  typedef DataSharing::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  alignas(8) DataSharing::Self *v3;
+  DataSharing::Self *v4;
 
   GameUtils_GetGameName((int)(uintptr_t)(&v3));
   g4_std::string::append((int)(uintptr_t)(&v3), "_SELECTED_DC", 0xCu);
@@ -141,19 +133,9 @@ int gaia::DataCenterManager::SaveDataCenter(gaia::DataCenterManager::Self *self,
 int gaia::DataCenterManager::GetDataCenter(gaia::DataCenterManager::Self *self, gaia::DataCenterConfig::Self *a2)
 {
   int v2;
-  typedef uint32_t *_g4_t_v4;
-  typedef DataSharing::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v6)) > _g4_s2 ? (12u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  uint32_t *v4;
+  alignas(8) DataSharing::Self *v5;
+  alignas(4) uint8_t v6[16];
 
   v4 = &dword_213B814;
   v2 = 0;

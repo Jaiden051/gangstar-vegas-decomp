@@ -9767,13 +9767,7 @@ glf::fs2::Path::Self * glf::fs2::Path::opDivAssign(glf::fs2::Path::Self *self, c
 // ----------------------------------------------------------------------------
 glf::fs2::Path::Self * glf::fs2::Path::Construct(glf::fs2::Path::Self *a1, int a2)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   sub_193A970((int)(uintptr_t)(a1), *(void **)a2, *(uint32_t *)(a2 + 4), (int)(uintptr_t)(&v3));
   *((uint32_t *)a1 + 1) = 0;

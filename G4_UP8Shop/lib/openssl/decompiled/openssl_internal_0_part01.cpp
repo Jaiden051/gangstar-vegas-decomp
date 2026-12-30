@@ -4601,13 +4601,7 @@ LABEL_30:
 // ============================================================================
 void sub_1953CF0(int a1)
 {
-  typedef volatile int32_t *_g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  volatile int32_t *v1;
 
   *(uint32_t *)(a1 + 4) = 6;
   *(uint32_t *)(a1 + 8) = 0;

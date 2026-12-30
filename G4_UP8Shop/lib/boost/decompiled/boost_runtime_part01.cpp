@@ -20012,16 +20012,8 @@ boost::asio::io_service::service *boost::asio::detail::service_registry::create<
   int v12;
   uint32_t events;
   void *ptr;
-  typedef char _g4_t_buf;
-  typedef g4_x86_epoll_event _g4_t_pipedes[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (3u + sizeof(_g4_t_buf)) > _g4_s0 ? (3u + sizeof(_g4_t_buf)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_pipedes)) > _g4_s1 ? (4u + sizeof(_g4_t_pipedes)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_buf &buf = *reinterpret_cast<_g4_t_buf *>(_g4_sf + 3u);
-  _g4_t_pipedes &pipedes = *reinterpret_cast<_g4_t_pipedes *>(_g4_sf + 4u);
+  char buf;
+  g4_x86_epoll_event pipedes[3];
 
   v1 = (int)(uintptr_t)(operator new(0x40u));
   *(uint32_t *)(v1 + 12) = (uint32_t)(uintptr_t)(self);
@@ -24858,16 +24850,8 @@ static int g4_boost_wait_duration_msec_1285b00(
         int a2)
 {
   int v2;
-  typedef int64_t _g4_t_v4;
-  typedef int64_t _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
+  alignas(16) int64_t v4;
+  int64_t v5;
 
   v2 = a2;
   if ( *(self + 4) != *(self + 3) )
@@ -24905,16 +24889,8 @@ static int g4_boost_wait_duration_usec_1285bd0(
         int a2)
 {
   int v2;
-  typedef int64_t _g4_t_v4;
-  typedef int64_t _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
+  alignas(16) int64_t v4;
+  int64_t v5;
 
   v2 = a2;
   if ( *(self + 4) != *(self + 3) )
@@ -25027,16 +25003,8 @@ static int g4_boost_wait_duration_usec_1285d30(
         int a2)
 {
   int v2;
-  typedef int64_t _g4_t_v4;
-  typedef int64_t _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
+  alignas(16) int64_t v4;
+  int64_t v5;
 
   v2 = a2;
   if ( *(self + 6) != *(self + 5) )
@@ -25067,16 +25035,8 @@ static int g4_boost_wait_duration_msec_1285dc0(
         int a2)
 {
   int v2;
-  typedef int64_t _g4_t_v4;
-  typedef int64_t _g4_t_v5[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
+  alignas(16) int64_t v4;
+  int64_t v5[2];
 
   v2 = a2;
   if ( *(self + 6) != *(self + 5) )
@@ -25968,19 +25928,9 @@ int boost::asio::detail::epoll_reactor::schedule_timer_asio_time_traits_posix_t_
   int v15;
   int v16;
   int v17;
-  typedef int _g4_t_fd;
-  typedef pthread_mutex_t *_g4_t_mutex;
-  typedef g4_x86_epoll_event _g4_t_event;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_fd)) > _g4_s0 ? (8u + sizeof(_g4_t_fd)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_mutex)) > _g4_s1 ? (28u + sizeof(_g4_t_mutex)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_event)) > _g4_s2 ? (36u + sizeof(_g4_t_event)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_fd &fd = *reinterpret_cast<_g4_t_fd *>(_g4_sf + 8u);
-  _g4_t_mutex &mutex = *reinterpret_cast<_g4_t_mutex *>(_g4_sf + 28u);
-  _g4_t_event &event = *reinterpret_cast<_g4_t_event *>(_g4_sf + 36u);
+  int fd;
+  pthread_mutex_t *mutex;
+  g4_x86_epoll_event event;
 
   mutex = (pthread_mutex_t *)(a1 + 24);
   pthread_mutex_lock((pthread_mutex_t *)(a1 + 24));
