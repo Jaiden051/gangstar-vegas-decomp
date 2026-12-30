@@ -22,9 +22,6 @@ uint32_t *sub_87E1C0(uint32_t *a1, const void *a2, int *a3, void *a4);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename T>
 struct TailProbe : T {
@@ -105,7 +102,7 @@ bool AndroidAssetReadFile::seek(long finalPos, bool relativeMovement) {
 G4GlitchIntrusivePtrSret AndroidAssetReadFile::clone(bool keepPos) const {
     (void)keepPos;
     G4GlitchIntrusivePtrSret out;
-    sub_8B1D20(reinterpret_cast<uint32_t *>(&out.m_ptr), g4_ptr32(this));
+    sub_8B1D20(reinterpret_cast<uint32_t *>(&out.m_ptr), this);
     return out;
 }
 

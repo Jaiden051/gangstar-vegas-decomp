@@ -7,10 +7,6 @@
 
 namespace {
 
-inline int g4_ptr32(const void *p)
-{
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 inline void initEmptyRbTree(G4RbTreeRaw &tree)
 {
@@ -131,7 +127,7 @@ PathFindingNode *NavMeshPathFindingNode::GetNeighbor(int32_t idx, bool) const
 
 double NavMeshPathFindingNode::GetCostToNeighbor(Character *ch, int32_t idx, int32_t flags)
 {
-    return static_cast<double>(sub_6E1980(g4_ptr32(this), g4_ptr32(ch), idx, flags));
+    return static_cast<double>(sub_6E1980(this, ch, idx, flags));
 }
 
 double NavMeshPathFindingNode::GetCostToGoal() const

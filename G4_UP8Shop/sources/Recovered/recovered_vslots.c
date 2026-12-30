@@ -1837,7 +1837,7 @@ extern char g4sym_ad3390[] __asm__("_Z10sub_AD3390iPj");
 extern char g4sym_ad3960[] __asm__("_Z10sub_AD3960PjS_");
 extern char g4sym_ad4410[] __asm__("_Z10sub_AD4410i");
 extern char g4sym_ad4bf0[] __asm__("_Z10sub_AD4BF0i");
-extern char g4sym_ad9fc0[] __asm__("_Z10sub_AD9FC0i");
+extern char g4sym_ad9fc0[] __asm__("_Z10sub_AD9FC0Pv");
 extern char g4sym_ada1e0[] __asm__("_Z10sub_ADA1E0i");
 extern char g4sym_ada580[] __asm__("_Z10sub_ADA580i");
 extern char g4sym_adb4e0[] __asm__("_Z10sub_ADB4E0i");

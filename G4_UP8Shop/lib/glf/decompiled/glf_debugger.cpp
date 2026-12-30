@@ -2451,7 +2451,7 @@ void glf::debugger::Tweakable::Destroy(void **self)
   {
     g4_std::string::Rep::M_destroy((void *)(v1 - 12));
   }
-  sub_7E9150((int)(uintptr_t)(self + 1));
+  sub_7E9150(self + 1);
   if ( *(self + 11) != nullptr )
     opDelete(*(self + 11));
   v2 = (uint32_t *)(*(self + 9));

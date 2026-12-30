@@ -14,9 +14,6 @@ void    g4r_a8e8f0(uint32_t *g4p_a1, uint32_t *g4p_a2);
 
 namespace {
 
-static inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 static inline char *g4_empty_cow_str() {
     return reinterpret_cast<char *>(&dword_213B814);
@@ -218,7 +215,7 @@ SpawnManagerTweaks::~SpawnManagerTweaks() {
 }
 
 void SpawnManagerTweaks::onSetValue(const void *nameStr) {
-    sub_A87B30(g4_ptr32(this), g4_ptr32(nameStr));
+    sub_A87B30(this, nameStr);
 }
 
 void SpawnManagerTweaks::VerifyLayout() {

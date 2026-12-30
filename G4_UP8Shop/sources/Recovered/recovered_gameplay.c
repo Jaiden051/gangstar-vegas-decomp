@@ -1991,7 +1991,7 @@ extern char g4sym_ad4b40[] __asm__("_Z10sub_AD4B40i");
 extern char g4sym_ad4bf0[] __asm__("_Z10sub_AD4BF0i");
 extern char g4sym_ad5890[] __asm__("_Z10sub_AD5890PjPcc");
 extern char g4sym_ad9ba0[] __asm__("_Z10sub_AD9BA0i");
-extern char g4sym_ad9fc0[] __asm__("_Z10sub_AD9FC0i");
+extern char g4sym_ad9fc0[] __asm__("_Z10sub_AD9FC0Pv");
 extern char g4sym_ada1e0[] __asm__("_Z10sub_ADA1E0i");
 extern char g4sym_ada7f0[] __asm__("_Z10sub_ADA7F0i");
 extern char g4sym_adaf40[] __asm__("_Z10sub_ADAF40i");

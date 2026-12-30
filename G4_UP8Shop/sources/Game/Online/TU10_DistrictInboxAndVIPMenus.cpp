@@ -53150,8 +53150,9 @@ int sub_7E48A0(const void *a1_raw)
 // Function: sub_7E48C0  (binary VA: 0x7e48c0)
 // Original: sub_7E48C0
 // ----------------------------------------------------------------------------
-int sub_7E48C0(void *a1_raw, int a2, int a3)
+int sub_7E48C0(void *a1_raw, void *a2_ptr, int a3)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   return (*(int (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 32) + 12))(*(uint32_t *)(a1 + 32), a2, a3);
 }
@@ -54500,8 +54501,9 @@ void sub_7E5B10(glf::Stream::Self *a1)
 // Function: sub_7E5B90  (binary VA: 0x7e5b90)
 // Original: sub_7E5B90
 // ----------------------------------------------------------------------------
-int sub_7E5B90(int a1)
+int sub_7E5B90(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   volatile int32_t *v2;
 
@@ -57004,8 +57006,9 @@ void g4_std::Rb_tree_string_pair_string_const_ed633f::M_erase(const void *a1, ui
 // Function: sub_7E9150  (binary VA: 0x7e9150)
 // Original: sub_7E9150
 // ----------------------------------------------------------------------------
-int sub_7E9150(int a1)
+int sub_7E9150(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int v3;
@@ -57138,7 +57141,7 @@ int sub_7E9150(int a1)
                               v23 = *(uint32_t *)(v20 + 4 * v61);
                               if ( v23 != 0 )
                               {
-                                sub_7E9150(*(uint32_t *)(v20 + 4 * v61));
+                                sub_7E9150((void *)(uintptr_t)*(uint32_t *)(v20 + 4 * v61));
                                 if ( *(uint32_t *)(v23 + 40) != 0 )
                                   opDelete(*(void **)(v23 + 40));
                                 v24 = *(char **)(v23 + 32);
@@ -57513,7 +57516,7 @@ LABEL_13:
 LABEL_14:
   if ( result != v2 + 4 && *(uint32_t *)(result + 32) == *(uint32_t *)(result + 28) )
   {
-    sub_7E9150(result);
+    sub_7E9150((void *)(uintptr_t)result);
     g4_std::string::construct_copy(v28, *(uint32_t *)(v2 + 60));
     v11 = *(uint32_t *)(*(uint32_t *)(v2 + 60) + 52);
     *(uint32_t *)(v2 + 60) = v11;

@@ -12,9 +12,6 @@ uint32_t g4r_bc2c10(void *g4p_a1, void *g4p_dest, uint32_t g4p_n);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename Base>
 struct TailProbe : Base {
@@ -96,7 +93,7 @@ OnlineAvatarProfile::~OnlineAvatarProfile() {
 RefCountedUserData::~RefCountedUserData() = default;
 
 void RefCountedUserData::grab() {
-    sub_542530(g4_ptr32(this));
+    sub_542530(this);
 }
 
 void RefCountedUserData::drop() {

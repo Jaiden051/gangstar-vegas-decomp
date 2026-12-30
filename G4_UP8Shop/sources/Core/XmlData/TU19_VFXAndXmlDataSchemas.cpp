@@ -28043,7 +28043,7 @@ int sub_AD9BB0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AD9FA0(int a1)
 {
-  return sub_AD9FC0(a1 - 12);
+  return (int)(uintptr_t)sub_AD9FC0((void *)(uintptr_t)(a1 - 12));
 }
 
 // ----------------------------------------------------------------------------
@@ -28052,7 +28052,7 @@ int sub_AD9FA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_AD9FB0(int a1)
 {
-  return sub_AD9FC0(a1 - 4);
+  return (int)(uintptr_t)sub_AD9FC0((void *)(uintptr_t)(a1 - 4));
 }
 
 
@@ -28062,8 +28062,9 @@ int sub_AD9FB0(int a1)
 // Symbol:    sub_AD9FC0
 // Demangled: sub_AD9FC0
 // ============================================================================
-int (**sub_AD9FC0(int a1))(int)
+int (**sub_AD9FC0(void *a1_ptr))(int)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   bool v1;
   uint32_t *v2;
   int v3;

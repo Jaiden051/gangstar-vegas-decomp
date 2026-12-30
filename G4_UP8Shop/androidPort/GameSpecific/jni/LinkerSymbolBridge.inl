@@ -3448,7 +3448,7 @@ __asm__(
   ".globl _Z10sub_AD9FC0z\n"
   ".type _Z10sub_AD9FC0z, %function\n"
   "_Z10sub_AD9FC0z:\n"
-  "  b _Z10sub_AD9FC0i\n"
+  "  b _Z10sub_AD9FC0Pv\n"
   ".thumb\n"
 );
 // sub_197BE40(...) -> sub_197BE40(unsigned int*, int)

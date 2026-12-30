@@ -9,9 +9,6 @@ extern "C" int32_t *g4r_6cfea0(void *, void *, const void *, float *);
 
 namespace {
 
-static inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 } // namespace
 
@@ -64,7 +61,7 @@ void PhysicsCharacterStateOnGround::update(PhysicsContext &ctx, const PhysicsCon
 }
 
 void PhysicsCharacterStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB860(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6BB860(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 
 void PhysicsCharacterStateOnGround::VerifyLayout() {
@@ -272,7 +269,7 @@ void PhysicsCharacterStateClimbing::update(PhysicsContext &ctx, const PhysicsCon
 }
 
 void PhysicsCharacterStateClimbing::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D68E0(this, &ctx, g4_ptr32(&in), &out);
+    sub_6D68E0(this, &ctx, &in, &out);
 }
 
 void PhysicsCharacterStateClimbing::VerifyLayout() {
@@ -291,11 +288,11 @@ PhysicsStateType PhysicsCharacterStateFlying::getType() const {
 }
 
 void PhysicsCharacterStateFlying::enterState(PhysicsContext &ctx, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {
-    sub_6D4D30(this, g4_ptr32(&ctx));
+    sub_6D4D30(this, &ctx);
 }
 
 void PhysicsCharacterStateFlying::leaveState(PhysicsContext &ctx, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {
-    sub_6D4D00(this, g4_ptr32(&ctx));
+    sub_6D4D00(this, &ctx);
 }
 
 void PhysicsCharacterStateFlying::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
@@ -327,7 +324,7 @@ PhysicsStateType PhysicsAirplaneStateOnGround::getType() const { return kPhysics
 void PhysicsAirplaneStateOnGround::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsAirplaneStateOnGround::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsAirplaneStateOnGround::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6DC770(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6DC770(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsAirplaneStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
     sub_6D5270(this, &ctx, &in, &out);
@@ -359,7 +356,7 @@ PhysicsStateType PhysicsAirplaneStateFalling::getType() const { return kPhysicsS
 void PhysicsAirplaneStateFalling::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsAirplaneStateFalling::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsAirplaneStateFalling::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D4F90(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6D4F90(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsAirplaneStateFalling::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
     sub_6D5150(this, &ctx, &in, &out);
@@ -450,7 +447,7 @@ PhysicsStateType PhysicsJetpackStateFlying::getType() const { return kPhysicsSta
 void PhysicsJetpackStateFlying::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateFlying::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateFlying::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6CD2A0(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6CD2A0(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsJetpackStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
     sub_6BB1E0(this, &ctx, &in, &out);

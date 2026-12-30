@@ -10,10 +10,6 @@ extern "C" int32_t g4r_6bea80(uint32_t *g4p_a1, int32_t g4p_a2, const void *g4p_
 
 namespace {
 
-inline int g4_ptr32(const void *p)
-{
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 inline float floatFromBits(uint32_t bits)
 {
@@ -812,8 +808,8 @@ void PhysicsContext::setState(PhysicsStateType nextState,
 {
     sub_6BA880(reinterpret_cast<uint32_t *>(this),
                static_cast<int>(nextState),
-               g4_ptr32(&in),
-               g4_ptr32(&out));
+               &in,
+               &out);
 }
 
 bool PhysicsContext::update(const PhysicsContextInput &in,

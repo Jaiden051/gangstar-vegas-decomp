@@ -13881,7 +13881,7 @@ int * sub_873680(int *a1, int a2)
   if ( v2 == nullptr )
   {
     v2 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)))) CustomSceneNodeUserData());
-    sub_542530((int)(uintptr_t)(v2));
+    sub_542530(v2);
     v5 = *(uint32_t *)(a2 + 248);
     *(uint32_t *)(a2 + 248) = (uint32_t)(uintptr_t)(v2);
     if ( v5 != 0 )
@@ -13896,7 +13896,7 @@ LABEL_5:
     return a1;
   }
   v3 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x24u, 1)))) RenderingInfo());
-  sub_542530(v3);
+  sub_542530((void *)(uintptr_t)v3);
   v6 = v2[2];
   v2[2] = v3;
   if ( v6 != 0 )
@@ -13927,7 +13927,7 @@ void sub_8737F0(int a1)
     if ( v1 == nullptr )
     {
       v1 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)))) CustomSceneNodeUserData());
-      sub_542530((int)(uintptr_t)(v1));
+      sub_542530(v1);
       v4 = *(uint32_t *)(a1 + 248);
       *(uint32_t *)(a1 + 248) = (uint32_t)(uintptr_t)(v1);
       if ( v4 != 0 )
@@ -13936,7 +13936,7 @@ void sub_8737F0(int a1)
     if ( v1[3] == 0 )
     {
       v2 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x10u, 1)))) OptimizationInfo());
-      sub_542530((int)(uintptr_t)(v2));
+      sub_542530(v2);
       v3 = v1[3];
       v1[3] = (uint32_t)(uintptr_t)(v2);
       if ( v3 != 0 )
@@ -13958,7 +13958,7 @@ int sub_8738F0(int a1, int a2)
   if ( v2 == nullptr )
   {
     v2 = reinterpret_cast<uint32_t *>(new (reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)))) CustomSceneNodeUserData());
-    sub_542530((int)(uintptr_t)(v2));
+    sub_542530(v2);
     v4 = *(uint32_t *)(a1 + 248);
     *(uint32_t *)(a1 + 248) = (uint32_t)(uintptr_t)(v2);
     if ( v4 != 0 )
@@ -37977,8 +37977,9 @@ int * sub_8B1CE0(int *a1, const void *a2_raw, int a3)
 // Function: sub_8B1D20  (binary VA: 0x8b1d20)
 // Original: sub_8B1D20
 // ----------------------------------------------------------------------------
-uint32_t * sub_8B1D20(uint32_t *a1, int a2)
+uint32_t * sub_8B1D20(uint32_t *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   *a1 = a2;
   if ( a2 != 0 )
     sub_8B1B00((volatile int32_t *)(a2 + 4));

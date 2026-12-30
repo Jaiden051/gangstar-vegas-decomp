@@ -34039,8 +34039,9 @@ int sub_542480(int a1)
 // Function: sub_542530  (binary VA: 0x542530)
 // Original: sub_542530
 // ----------------------------------------------------------------------------
-int sub_542530(int a1)
+int sub_542530(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   __sync_add_and_fetch((volatile int32_t *)(a1 + 4), 1u);
   return a1;
 }

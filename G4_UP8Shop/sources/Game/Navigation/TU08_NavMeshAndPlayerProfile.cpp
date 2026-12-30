@@ -1266,8 +1266,9 @@ void sub_6D4C70(int a1)
 // Function: sub_6D4D00  (binary VA: 0x6d4d00)
 // Original: sub_6D4D00
 // ----------------------------------------------------------------------------
-int sub_6D4D00(const void *a1_raw, int a2)
+int sub_6D4D00(const void *a1_raw, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return sub_6C1940(a2, *(uint8_t *)(a1 + 4));
 }
@@ -1276,8 +1277,9 @@ int sub_6D4D00(const void *a1_raw, int a2)
 // Function: sub_6D4D30  (binary VA: 0x6d4d30)
 // Original: sub_6D4D30
 // ----------------------------------------------------------------------------
-int sub_6D4D30(void *a1_raw, int a2)
+int sub_6D4D30(void *a1_raw, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   *(uint8_t *)(a1 + 4) = *(uint8_t *)(a2 + 40);
   return sub_6C1940(a2, 0);
@@ -1343,7 +1345,7 @@ int sub_6D4E80(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int sub_6D4EC0(uint32_t *a1, int a2, int a3, int a4)
 {
-  return sub_6BA880(a1, a2, a3, a4);
+  return sub_6BA880(a1, a2, (const void *)(uintptr_t)a3, (void *)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -1380,8 +1382,9 @@ uint32_t * sub_6D4F60(uint32_t *a1)
 // Function: sub_6D4F90  (binary VA: 0x6d4f90)
 // Original: sub_6D4F90
 // ----------------------------------------------------------------------------
-int sub_6D4F90(const void *a1, const void *a2, int a3, float *a4)
+int sub_6D4F90(const void *a1, const void *a2, const void *a3_ptr, float *a4)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   int result;
   float v5[8];
 
@@ -2295,8 +2298,9 @@ float * sub_6D6350(int a1, float *a2, float a3, int *a4, float *a5, int a6, int 
 // Function: sub_6D68E0  (binary VA: 0x6d68e0)
 // Original: sub_6D68E0
 // ----------------------------------------------------------------------------
-int sub_6D68E0(const void *a1, void *a2, int a3, void *a4)
+int sub_6D68E0(const void *a1, void *a2, const void *a3_ptr, void *a4)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   int result;
 
   result = a3;
@@ -2423,7 +2427,7 @@ int sub_6D6B80(uint32_t *a1, int a2, float *a3, float *a4)
   float v6; // xmm0_4
   float v7; // xmm2_4
 
-  result = sub_6BA880(a1, a2, (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
+  result = sub_6BA880(a1, a2, a3, a4);
   v5 = a3[5];
   a4[13] = v5;
   v6 = a3[6];
@@ -2447,7 +2451,7 @@ int sub_6D6C60(uint32_t *a1, int a2, float *a3, float *a4)
   float v6; // xmm0_4
   float v7; // xmm2_4
 
-  result = sub_6BA880(a1, a2, (int)(uintptr_t)(a3), (int)(uintptr_t)(a4));
+  result = sub_6BA880(a1, a2, a3, a4);
   v5 = a3[5];
   a4[10] = v5;
   v6 = a3[6];
@@ -4463,8 +4467,9 @@ g4_m128_lane<int32_t>(v32, 0) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andn
 // Function: sub_6DC770  (binary VA: 0x6dc770)
 // Original: sub_6DC770
 // ----------------------------------------------------------------------------
-void sub_6DC770(const void *a1, const void *a2, int a3, float *a4)
+void sub_6DC770(const void *a1, const void *a2, const void *a3_ptr, float *a4)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   int v4;
   float v5; // xmm0_4
   double v6; // xmm2_8
@@ -6781,8 +6786,10 @@ g4_m128_raw(v24) = *(unsigned int *)(a3 + 4);
 // Function: sub_6E1980  (binary VA: 0x6e1980)
 // Original: sub_6E1980
 // ----------------------------------------------------------------------------
-long double sub_6E1980(int a1, int a2, int a3, int a4)
+long double sub_6E1980(void *a1_ptr, void *a2_ptr, int a3, int a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   float *v4;
   int v5;
   int *v6;

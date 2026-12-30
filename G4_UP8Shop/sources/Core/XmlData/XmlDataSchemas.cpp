@@ -22,9 +22,6 @@ int32_t g4r_a23300(const void *g4p_a1);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename Base>
 struct G4XmlTailProbe : public Base {
@@ -717,7 +714,7 @@ void MissionList::Init() {
     sub_A201E0(this);
 }
 void MissionList::Load(StreamBase *stream) {
-    sub_A2C7B0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2C7B0(this, stream);
 }
 void MissionList::Unload() {
     sub_A355B0(this);
@@ -877,7 +874,7 @@ void RadioStation::Init() {
     sub_A20740(this);
 }
 void RadioStation::Load(StreamBase *stream) {
-    sub_A2C430(g4_ptr32(this), stream);
+    sub_A2C430(this, stream);
 }
 void RadioStation::Unload() {
     sub_A34EB0(this);
@@ -1624,7 +1621,7 @@ void WeaponInfoStruct::Init() {
     sub_A23530(this);
 }
 void WeaponInfoStruct::Load(StreamBase *stream) {
-    sub_A2B8D0(g4_ptr32(this), stream);
+    sub_A2B8D0(this, stream);
 }
 void WeaponInfoStruct::Unload() {
     sub_A32D70(this);

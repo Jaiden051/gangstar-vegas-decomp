@@ -5239,8 +5239,9 @@ void sub_A23B50(uint32_t *a1)
 // Function: sub_A23B90  (binary VA: 0xa23b90)
 // Original: sub_A23B90
 // ----------------------------------------------------------------------------
-int sub_A23B90(int a1)
+int sub_A23B90(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
 
   for ( result = *(uint32_t *)(a1 + 132); result != a1 + 124; result = sub_19048E0(result) )
@@ -9443,8 +9444,9 @@ int sub_A2B610(void *a1_raw, void *a2)
 // Function: sub_A2B8D0  (binary VA: 0xa2b8d0)
 // Original: sub_A2B8D0
 // ----------------------------------------------------------------------------
-int sub_A2B8D0(int a1, void *a2)
+int sub_A2B8D0(void *a1_ptr, void *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
   bool v5;
@@ -9780,8 +9782,9 @@ int sub_A2C150(void *a1_raw, void *a2)
 // Function: sub_A2C430  (binary VA: 0xa2c430)
 // Original: sub_A2C430
 // ----------------------------------------------------------------------------
-int sub_A2C430(int a1, void *a2)
+int sub_A2C430(void *a1_ptr, void *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
   int result;
@@ -9900,8 +9903,10 @@ int sub_A2C430(int a1, void *a2)
 // Function: sub_A2C7B0  (binary VA: 0xa2c7b0)
 // Original: sub_A2C7B0
 // ----------------------------------------------------------------------------
-int sub_A2C7B0(int a1, int a2)
+int sub_A2C7B0(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   int v3;
   int v4;
@@ -19799,8 +19804,9 @@ int * sub_A39A20(int *a1)
 // Function: sub_A39BF0  (binary VA: 0xa39bf0)
 // Original: sub_A39BF0
 // ----------------------------------------------------------------------------
-int sub_A39BF0(int a1)
+int sub_A39BF0(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void *v1;
   bool v2;
   float v3; // xmm0_4
@@ -53094,8 +53100,10 @@ int * sub_A877A0(const void *a1, const void *a2)
 // Function: sub_A87B30  (binary VA: 0xa87b30)
 // Original: sub_A87B30
 // ----------------------------------------------------------------------------
-void sub_A87B30(int a1, int a2)
+void sub_A87B30(void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   if ( g4_std::string::compare(a2, "Request spawn NPC") == 0 )
   {
     if ( byte_20D5C00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
@@ -55005,7 +55013,7 @@ int sub_A8A550(int a1)
   sub_A14880(v1, "Request spawn parked", v1 + 92);
   sub_8B89C0(v1, "Add to debugger", v1 + 96);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v3) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(v3));
-  sub_A87B30(v1, (int)(uintptr_t)(v3) + 1);
+  sub_A87B30((void *)(uintptr_t)v1, (char *)v3 + 1);
   g4_std::string::Destroy((char *)v3 + 1);
   return v1;
 }

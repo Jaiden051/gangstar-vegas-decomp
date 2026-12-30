@@ -69,7 +69,7 @@ CustomSceneNodeUserData::~CustomSceneNodeUserData()
 // Binary VA: 0x542530
 void CustomSceneNodeUserData::grab()
 {
-    sub_542530(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_542530(this);
 }
 
 // Binary VA: 0x542670
@@ -100,7 +100,7 @@ RenderingInfo::~RenderingInfo() = default;
 
 void RenderingInfo::grab()
 {
-    sub_542530(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_542530(this);
 }
 
 void RenderingInfo::drop()
@@ -133,7 +133,7 @@ OptimizationInfo::~OptimizationInfo()
 
 void OptimizationInfo::grab()
 {
-    sub_542530(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_542530(this);
 }
 
 void OptimizationInfo::drop()

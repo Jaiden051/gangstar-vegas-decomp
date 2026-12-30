@@ -1137,7 +1137,7 @@ CharacterAnimEventUserData::~CharacterAnimEventUserData()
 // Binary VA: 0x542530 (void; atomic inc refCount)
 void CharacterAnimEventUserData::grab()
 {
-    sub_542530(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_542530(this);
 }
 // Binary VA: 0x542670 (void; atomic dec refCount, vcall[1] D0 on 1->0)
 void CharacterAnimEventUserData::drop()

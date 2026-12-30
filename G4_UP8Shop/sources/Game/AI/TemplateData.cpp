@@ -6,10 +6,6 @@
 
 namespace {
 
-inline int g4_ptr32(const void *p)
-{
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 inline void initEmptyRbTree(G4RbTreeRaw &tree)
 {
@@ -93,7 +89,7 @@ void TemplateData::SetTypeFlag(uint32_t typeFlagLo, uint32_t typeFlagHi)
 
 VehicleStats *TemplateData::GetVehicleStats()
 {
-    return reinterpret_cast<VehicleStats *>(static_cast<uintptr_t>(sub_A39BF0(g4_ptr32(this)))); // G4_PTR32
+    return reinterpret_cast<VehicleStats *>(static_cast<uintptr_t>(sub_A39BF0(this))); // G4_PTR32
 }
 
 MeleeStats *TemplateData::GetMeleeStats()
@@ -106,7 +102,7 @@ ProjectileStats *TemplateData::GetProjectileStats()
     return reinterpret_cast<ProjectileStats *>(sub_A39E90(reinterpret_cast<uint32_t *>(this)));
 }
 
-void TemplateData::DebugPrint() const { sub_A23B90(g4_ptr32(this)); }
+void TemplateData::DebugPrint() const { sub_A23B90(this); }
 bool TemplateData::IsValid() const { return true; }
 void TemplateData::InitParent() { sub_A3A4C0(reinterpret_cast<uint32_t *>(this)); }
 bool TemplateData::IsXML() const { return false; }

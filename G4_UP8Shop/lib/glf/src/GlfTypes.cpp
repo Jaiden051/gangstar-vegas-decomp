@@ -41,9 +41,6 @@ uint32_t * g4r_ccd8a0(uint32_t *g4p_this, uint32_t *g4p_a2);
 
 namespace {
 
-static inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 static inline char *g4_empty_cow_str() {
     return reinterpret_cast<char *>(&dword_213B814);
@@ -1219,7 +1216,7 @@ Tweakable::~Tweakable() {
         opDelete(m_listeners.m_start);
     }
     g4_std::string::Destroy(&m_instanceName);
-    sub_7E9150(g4_ptr32(&m_rootGroupName));
+    sub_7E9150(&m_rootGroupName);
     if (m_rootSubGroups.m_start != nullptr) {
         opDelete(m_rootSubGroups.m_start);
     }

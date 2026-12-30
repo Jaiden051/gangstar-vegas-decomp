@@ -40,16 +40,13 @@ int32_t  g4r_b75290(void *g4p_a2);
 }
 
 // DFD:37894 declares sub_AD9FC0 variadically; provide exact TU19:29912 prototype.
-int (**sub_AD9FC0(int a1))(int);
+int (**sub_AD9FC0(void *a1))(int);
 
 // Missing from DFD; defined in TU20_GLAdsPugixmlAndActorRegistry.cpp:37582.
 int sub_BB57E0(glf::App::Self *a1);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename Base>
 struct TailProbe : Base {
@@ -324,7 +321,7 @@ void VersionUpdaterDownloadThread::Run() {
 // [14] ResourceManager — D1 0xad9fc0 (non-circular; sub_AD9FC0 stays in TU19):
 // Embedded members (+16..+95) are opaque raw words; all 3 MI bases have trivial/idempotent dtors.
 ResourceManager::~ResourceManager() {
-    sub_AD9FC0(g4_ptr32(this));
+    sub_AD9FC0(this);
 }
 void ResourceManager::Run() {
     g4r_a95ab0(this);
@@ -371,10 +368,10 @@ CGlitchReadFileStream::~CGlitchReadFileStream() {
     }
 }
 int CGlitchReadFileStream::Close() {
-    return sub_7E5B90(g4_ptr32(this));
+    return sub_7E5B90(this);
 }
 int CGlitchReadFileStream::Read(void *buf, unsigned int sz) {
-    return sub_7E48C0(this, g4_ptr32(buf), static_cast<int>(sz));
+    return sub_7E48C0(this, buf, static_cast<int>(sz));
 }
 int CGlitchReadFileStream::CanWrite() { return 0; }
 int CGlitchReadFileStream::CanRead() { return 1; }
