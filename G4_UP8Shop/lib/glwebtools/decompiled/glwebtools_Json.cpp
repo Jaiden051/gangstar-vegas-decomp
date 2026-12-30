@@ -6023,37 +6023,20 @@ void glwebtools::Json::FastWriter::writeValue(uint8_t *a1, glwebtools::Json::Val
   void *v20;
   char v21;
   void *v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef void *_g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v23)) > _g4_s0 ? (8u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v24)) > _g4_s1 ? (28u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v25)) > _g4_s2 ? (32u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v26)) > _g4_s3 ? (36u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v27)) > _g4_s4 ? (40u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v28)) > _g4_s5 ? (44u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v29)) > _g4_s6 ? (48u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v30)) > _g4_s7 ? (52u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v31)) > _g4_s8 ? (56u + sizeof(_g4_t_v31)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 36u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 40u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 44u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 52u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 56u);
+  int v23;
+  int v24;
+  alignas(16) int v25;
+  int v26;
+  alignas(8) int v27;
+  int v28;
+  alignas(16) int v29;
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
+  } _g4_u0;
+  void *&v30 = _g4_u0._m0;
+  uint32_t *&v31 = _g4_u0._s1._m;
 
   switch ( glwebtools::Json::Value::type(a2) )
   {

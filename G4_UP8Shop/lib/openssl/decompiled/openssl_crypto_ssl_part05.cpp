@@ -10005,13 +10005,7 @@ int CMS_add_smimecap(int a1, int a2)
 {
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  char *v5;
 
   v5 = nullptr;
   v2 = 0;

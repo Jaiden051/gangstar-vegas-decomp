@@ -23782,13 +23782,7 @@ int sub_12C3940(int a1, int a2, int a3, int a4)
 {
   int Kerning;
   int v5;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
+  union { alignas(16) int v7; uint8_t _g4_pad_v7[8]; };
 
   Kerning = FT_Get_Kerning(a2, a3, a4, *(uint32_t *)(a1 + 64) == 0, &v7);
   v5 = 0;

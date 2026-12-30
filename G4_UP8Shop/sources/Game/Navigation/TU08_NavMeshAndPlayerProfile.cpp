@@ -11180,16 +11180,8 @@ int sub_6EE410(int a1, char **a2, int a3)
 // ============================================================================
 int (**sub_6EE6E0())(int)
 {
-  typedef time_t _g4_t_v1;
-  typedef int _g4_t_v2[17];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v2)) > _g4_s1 ? (16u + sizeof(_g4_t_v2)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 16u);
+  time_t v1;
+  alignas(16) int v2[17];
 
   sub_C223C0((int)(uintptr_t)(v2), "sv_ctrl.sav", 178);
   if ( (uint8_t)sub_C22150(v2) == 0 )
@@ -17106,16 +17098,8 @@ int sub_6FF7F0(int a1, char a2)
   char v3;
   char v4;
   time_t v6;
-  typedef double _g4_t_v7;
-  typedef int _g4_t_v8[16];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  double v7;
+  alignas(16) int v8[16];
 
   v2 = false;
   v3 = a2;
