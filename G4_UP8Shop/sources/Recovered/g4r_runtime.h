@@ -13,18 +13,10 @@
 #include <math.h>
 #include <setjmp.h>
 
-/* === P3A_VTABLE_REDIRECT_HARNESS === */
-#define G4R_RWDATA_VA 0x20307E0u
-#define G4R_RWDATA_SIZE 1125064u
-#define G4R_VTABLE_RANGE_SIZE 0x81DF4u  /* .data.rel.ro.local + .data.rel.ro [0x20307E0..0x20B25D4) */
-
+/* === P3C6B_RUNTIME_RETIRED === */
 #ifdef __cplusplus
 extern "C" {
-extern uint8_t g4_rwdata_image[];
-const void *g4r_fn_lookup(uint32_t va);
-void *g4r_data_bad(uint32_t va);
-void *g4r_vtable_redirect(uint32_t va);
-const void *g4_recovered_fn_target(uint32_t va);
+extern uint8_t g4_bad_data_scratch[16];
 jmp_buf *g4r_jmpbuf(const void *x86_buf);
 }
 #else /* C11 generated Recovered sources */
@@ -220,13 +212,11 @@ static inline uint32_t g4r_word_i(uint32_t x) { return x; }
 // null-based access Hex-Rays prints as MEMORY[x]
 #define MEMORY ((uint8_t *)0)
 
-// ---- links into the port ----
-extern uint8_t g4_rwdata_image[];
-/* G4R_*_VA / G4R_*_SIZE / G4R_VTABLE_RANGE_SIZE defined above */
-
-// Resolve an x86 function VA to the ARM implementation (recovered bodies first,
-// then kFnMap). Logs once and returns a ret-0 stub for unmapped VAs.
-const void *g4r_fn_lookup(uint32_t va);
+// ---- links into the port (Phase 3C-6b: 0 x86 image refs, 0 runtime g4r_data/g4r_fn) ----
+extern uint8_t g4_bad_data_scratch[16];
+#include "g4r_native_rw_decls.h"
+#include "g4r_native_rw_decls_3c34.h"
+#include "g4r_native_libstdcxx_decls.h"
 // recovered code builds x86 epoll_events (12 bytes, data at +4); ARM pads data to +8
 static inline int g4r_epoll_ctl(int epfd, int op, int fd, const void *ev)
 {
@@ -237,9 +227,6 @@ static inline int g4r_epoll_ctl(int epfd, int op, int fd, const void *ev)
   __builtin_memcpy(&native[2], (const char *)ev + 4, 8);
   return epoll_ctl(epfd, op, fd, native);
 }
-void *g4r_data_bad(uint32_t va);
-void *g4r_vtable_redirect(uint32_t va);
-const void *g4_recovered_fn_target(uint32_t va);
 
 // Entry hook in every generated function; define G4R_TRACE to log entries.
 #ifdef G4R_TRACE
@@ -248,73 +235,6 @@ void g4r_trace_enter(uint32_t va);
 #else
 #define G4R_ENTER(va) ((void)0)
 #endif
-
-#define g4r_fn(va) ({ static const void *g4r_c_; g4r_c_ ? g4r_c_ : (g4r_c_ = g4r_fn_lookup(va)); })
-
-// [P3C-CANARY-BEGIN]
-#include "g4r_native_rw_decls.h"
-#ifndef G4_RW_MIGRATION_CANARY
-#define G4_RW_MIGRATION_CANARY 1
-#endif
-#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
-void g4r_rw_canary_check(uint32_t va, const void *caller_pc);
-#endif
-// [P3C-CANARY-END]
-// [P3C34-CANARY-BEGIN]
-#include "g4r_native_rw_decls_3c34.h"
-#ifndef G4_RW_MIGRATION_CANARY
-#define G4_RW_MIGRATION_CANARY 1
-#endif
-#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
-void g4r_rw_canary_check_3c34(uint32_t va, const void *caller_pc);
-#endif
-// [P3C34-CANARY-END]
-// [P3C-LIBSTDCXX-CANARY-BEGIN]
-#include "g4r_native_libstdcxx_decls.h"
-#ifndef G4_P3C_LIBSTDCXX_CANARY
-#define G4_P3C_LIBSTDCXX_CANARY 1
-#endif
-#if defined(G4_P3C_LIBSTDCXX_CANARY) && G4_P3C_LIBSTDCXX_CANARY
-void g4r_rw_canary_check_libstdcxx(uint32_t va, const void *caller_pc);
-#endif
-// [P3C-LIBSTDCXX-CANARY-END]
-static inline void *g4r_data_slow(uint32_t va)
-{
-  if (va - G4R_RWDATA_VA < G4R_VTABLE_RANGE_SIZE) {
-    void *p = g4r_vtable_redirect(va);
-    if (p) return p;
-  }
-// [P3C-CANARY-BEGIN]
-#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
-  if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
-    g4r_rw_canary_check(va, __builtin_return_address(0));
-#endif
-// [P3C-CANARY-END]
-// [P3C34-CANARY-BEGIN]
-#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
-  if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
-    g4r_rw_canary_check_3c34(va, __builtin_return_address(0));
-#endif
-// [P3C34-CANARY-END]
-// [P3C-LIBSTDCXX-CANARY-BEGIN]
-#if defined(G4_P3C_LIBSTDCXX_CANARY) && G4_P3C_LIBSTDCXX_CANARY
-  if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
-    g4r_rw_canary_check_libstdcxx(va, __builtin_return_address(0));
-#endif
-// [P3C-LIBSTDCXX-CANARY-END]
-  if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
-    return g4_rwdata_image + (va - G4R_RWDATA_VA);
-  return g4r_data_bad(va);
-}
-
-/* Per-callsite O(1) cache for constant VAs inside .data.rel.ro [0x20307E0..0x20B25D4).
-   Non-vtable (.rodata / .data / .bss) VAs fold directly at compile time with ZERO
-   callsite overhead and ZERO redirect lookup. */
-#define g4r_data(va) ( \
-  (__builtin_constant_p(va) && ((uint32_t)(va) - G4R_RWDATA_VA < G4R_VTABLE_RANGE_SIZE)) \
-    ? ({ static void *g4r_dc_; g4r_dc_ ? g4r_dc_ : (g4r_dc_ = g4r_data_slow((uint32_t)(va))); }) \
-    : g4r_data_slow((uint32_t)(va)) \
-)
 
 /* Itanium member pointer: bit 0 marks a vtable offset. ARM Thumb code addresses
    also have bit 0 set, so require a small value too (see G4_PMF_IS_VIRTUAL). */
@@ -329,3 +249,4 @@ jmp_buf *g4r_jmpbuf(const void *x86_buf);
 
 #endif /* !__cplusplus */
 #endif
+/* === P3C6B_RUNTIME_ORIG_BEGIN === TOP=LyogPT09IFAzQV9WVEFCTEVfUkVESVJFQ1RfSEFSTkVTUyA9PT0gKi8KI2RlZmluZSBHNFJfUldEQVRBX1ZBIDB4MjAzMDdFMHUKI2RlZmluZSBHNFJfUldEQVRBX1NJWkUgMTEyNTA2NHUKI2RlZmluZSBHNFJfVlRBQkxFX1JBTkdFX1NJWkUgMHg4MURGNHUgIC8qIC5kYXRhLnJlbC5yby5sb2NhbCArIC5kYXRhLnJlbC5ybyBbMHgyMDMwN0UwLi4weDIwQjI1RDQpICovCgojaWZkZWYgX19jcGx1c3BsdXMKZXh0ZXJuICJDIiB7CmV4dGVybiB1aW50OF90IGc0X3J3ZGF0YV9pbWFnZVtdOwpjb25zdCB2b2lkICpnNHJfZm5fbG9va3VwKHVpbnQzMl90IHZhKTsKdm9pZCAqZzRyX2RhdGFfYmFkKHVpbnQzMl90IHZhKTsKdm9pZCAqZzRyX3Z0YWJsZV9yZWRpcmVjdCh1aW50MzJfdCB2YSk7CmNvbnN0IHZvaWQgKmc0X3JlY292ZXJlZF9mbl90YXJnZXQodWludDMyX3QgdmEpOwpqbXBfYnVmICpnNHJfam1wYnVmKGNvbnN0IHZvaWQgKng4Nl9idWYpOwp9CiNlbHNlIC8qIEMxMSBnZW5lcmF0ZWQgUmVjb3ZlcmVkIHNvdXJjZXMgKi8= BOT=Ly8gLS0tLSBsaW5rcyBpbnRvIHRoZSBwb3J0IC0tLS0KZXh0ZXJuIHVpbnQ4X3QgZzRfcndkYXRhX2ltYWdlW107Ci8qIEc0Ul8qX1ZBIC8gRzRSXypfU0laRSAvIEc0Ul9WVEFCTEVfUkFOR0VfU0laRSBkZWZpbmVkIGFib3ZlICovCgovLyBSZXNvbHZlIGFuIHg4NiBmdW5jdGlvbiBWQSB0byB0aGUgQVJNIGltcGxlbWVudGF0aW9uIChyZWNvdmVyZWQgYm9kaWVzIGZpcnN0LAovLyB0aGVuIGtGbk1hcCkuIExvZ3Mgb25jZSBhbmQgcmV0dXJucyBhIHJldC0wIHN0dWIgZm9yIHVubWFwcGVkIFZBcy4KY29uc3Qgdm9pZCAqZzRyX2ZuX2xvb2t1cCh1aW50MzJfdCB2YSk7Ci8vIHJlY292ZXJlZCBjb2RlIGJ1aWxkcyB4ODYgZXBvbGxfZXZlbnRzICgxMiBieXRlcywgZGF0YSBhdCArNCk7IEFSTSBwYWRzIGRhdGEgdG8gKzgKc3RhdGljIGlubGluZSBpbnQgZzRyX2Vwb2xsX2N0bChpbnQgZXBmZCwgaW50IG9wLCBpbnQgZmQsIGNvbnN0IHZvaWQgKmV2KQp7CiAgZXh0ZXJuIGludCBlcG9sbF9jdGwoaW50LCBpbnQsIGludCwgdm9pZCAqKTsKICB1aW50MzJfdCBuYXRpdmVbNF0gPSB7MH07CiAgaWYgKCFldikgcmV0dXJuIGVwb2xsX2N0bChlcGZkLCBvcCwgZmQsIDApOwogIG5hdGl2ZVswXSA9ICgoY29uc3QgdWludDMyX3QgKilldilbMF07CiAgX19idWlsdGluX21lbWNweSgmbmF0aXZlWzJdLCAoY29uc3QgY2hhciAqKWV2ICsgNCwgOCk7CiAgcmV0dXJuIGVwb2xsX2N0bChlcGZkLCBvcCwgZmQsIG5hdGl2ZSk7Cn0Kdm9pZCAqZzRyX2RhdGFfYmFkKHVpbnQzMl90IHZhKTsKdm9pZCAqZzRyX3Z0YWJsZV9yZWRpcmVjdCh1aW50MzJfdCB2YSk7CmNvbnN0IHZvaWQgKmc0X3JlY292ZXJlZF9mbl90YXJnZXQodWludDMyX3QgdmEpOwoKLy8gRW50cnkgaG9vayBpbiBldmVyeSBnZW5lcmF0ZWQgZnVuY3Rpb247IGRlZmluZSBHNFJfVFJBQ0UgdG8gbG9nIGVudHJpZXMuCiNpZmRlZiBHNFJfVFJBQ0UKdm9pZCBnNHJfdHJhY2VfZW50ZXIodWludDMyX3QgdmEpOwojZGVmaW5lIEc0Ul9FTlRFUih2YSkgZzRyX3RyYWNlX2VudGVyKHZhKQojZWxzZQojZGVmaW5lIEc0Ul9FTlRFUih2YSkgKCh2b2lkKTApCiNlbmRpZgoKI2RlZmluZSBnNHJfZm4odmEpICh7IHN0YXRpYyBjb25zdCB2b2lkICpnNHJfY187IGc0cl9jXyA/IGc0cl9jXyA6IChnNHJfY18gPSBnNHJfZm5fbG9va3VwKHZhKSk7IH0pCgovLyBbUDNDLUNBTkFSWS1CRUdJTl0KI2luY2x1ZGUgImc0cl9uYXRpdmVfcndfZGVjbHMuaCIKI2lmbmRlZiBHNF9SV19NSUdSQVRJT05fQ0FOQVJZCiNkZWZpbmUgRzRfUldfTUlHUkFUSU9OX0NBTkFSWSAxCiNlbmRpZgojaWYgZGVmaW5lZChHNF9SV19NSUdSQVRJT05fQ0FOQVJZKSAmJiBHNF9SV19NSUdSQVRJT05fQ0FOQVJZCnZvaWQgZzRyX3J3X2NhbmFyeV9jaGVjayh1aW50MzJfdCB2YSwgY29uc3Qgdm9pZCAqY2FsbGVyX3BjKTsKI2VuZGlmCi8vIFtQM0MtQ0FOQVJZLUVORF0KLy8gW1AzQzM0LUNBTkFSWS1CRUdJTl0KI2luY2x1ZGUgImc0cl9uYXRpdmVfcndfZGVjbHNfM2MzNC5oIgojaWZuZGVmIEc0X1JXX01JR1JBVElPTl9DQU5BUlkKI2RlZmluZSBHNF9SV19NSUdSQVRJT05fQ0FOQVJZIDEKI2VuZGlmCiNpZiBkZWZpbmVkKEc0X1JXX01JR1JBVElPTl9DQU5BUlkpICYmIEc0X1JXX01JR1JBVElPTl9DQU5BUlkKdm9pZCBnNHJfcndfY2FuYXJ5X2NoZWNrXzNjMzQodWludDMyX3QgdmEsIGNvbnN0IHZvaWQgKmNhbGxlcl9wYyk7CiNlbmRpZgovLyBbUDNDMzQtQ0FOQVJZLUVORF0KLy8gW1AzQy1MSUJTVERDWFgtQ0FOQVJZLUJFR0lOXQojaW5jbHVkZSAiZzRyX25hdGl2ZV9saWJzdGRjeHhfZGVjbHMuaCIKI2lmbmRlZiBHNF9QM0NfTElCU1REQ1hYX0NBTkFSWQojZGVmaW5lIEc0X1AzQ19MSUJTVERDWFhfQ0FOQVJZIDEKI2VuZGlmCiNpZiBkZWZpbmVkKEc0X1AzQ19MSUJTVERDWFhfQ0FOQVJZKSAmJiBHNF9QM0NfTElCU1REQ1hYX0NBTkFSWQp2b2lkIGc0cl9yd19jYW5hcnlfY2hlY2tfbGlic3RkY3h4KHVpbnQzMl90IHZhLCBjb25zdCB2b2lkICpjYWxsZXJfcGMpOwojZW5kaWYKLy8gW1AzQy1MSUJTVERDWFgtQ0FOQVJZLUVORF0Kc3RhdGljIGlubGluZSB2b2lkICpnNHJfZGF0YV9zbG93KHVpbnQzMl90IHZhKQp7CiAgaWYgKHZhIC0gRzRSX1JXREFUQV9WQSA8IEc0Ul9WVEFCTEVfUkFOR0VfU0laRSkgewogICAgdm9pZCAqcCA9IGc0cl92dGFibGVfcmVkaXJlY3QodmEpOwogICAgaWYgKHApIHJldHVybiBwOwogIH0KLy8gW1AzQy1DQU5BUlktQkVHSU5dCiNpZiBkZWZpbmVkKEc0X1JXX01JR1JBVElPTl9DQU5BUlkpICYmIEc0X1JXX01JR1JBVElPTl9DQU5BUlkKICBpZiAodmEgLSBHNFJfUldEQVRBX1ZBIDwgRzRSX1JXREFUQV9TSVpFKQogICAgZzRyX3J3X2NhbmFyeV9jaGVjayh2YSwgX19idWlsdGluX3JldHVybl9hZGRyZXNzKDApKTsKI2VuZGlmCi8vIFtQM0MtQ0FOQVJZLUVORF0KLy8gW1AzQzM0LUNBTkFSWS1CRUdJTl0KI2lmIGRlZmluZWQoRzRfUldfTUlHUkFUSU9OX0NBTkFSWSkgJiYgRzRfUldfTUlHUkFUSU9OX0NBTkFSWQogIGlmICh2YSAtIEc0Ul9SV0RBVEFfVkEgPCBHNFJfUldEQVRBX1NJWkUpCiAgICBnNHJfcndfY2FuYXJ5X2NoZWNrXzNjMzQodmEsIF9fYnVpbHRpbl9yZXR1cm5fYWRkcmVzcygwKSk7CiNlbmRpZgovLyBbUDNDMzQtQ0FOQVJZLUVORF0KLy8gW1AzQy1MSUJTVERDWFgtQ0FOQVJZLUJFR0lOXQojaWYgZGVmaW5lZChHNF9QM0NfTElCU1REQ1hYX0NBTkFSWSkgJiYgRzRfUDNDX0xJQlNURENYWF9DQU5BUlkKICBpZiAodmEgLSBHNFJfUldEQVRBX1ZBIDwgRzRSX1JXREFUQV9TSVpFKQogICAgZzRyX3J3X2NhbmFyeV9jaGVja19saWJzdGRjeHgodmEsIF9fYnVpbHRpbl9yZXR1cm5fYWRkcmVzcygwKSk7CiNlbmRpZgovLyBbUDNDLUxJQlNURENYWC1DQU5BUlktRU5EXQogIGlmICh2YSAtIEc0Ul9SV0RBVEFfVkEgPCBHNFJfUldEQVRBX1NJWkUpCiAgICByZXR1cm4gZzRfcndkYXRhX2ltYWdlICsgKHZhIC0gRzRSX1JXREFUQV9WQSk7CiAgcmV0dXJuIGc0cl9kYXRhX2JhZCh2YSk7Cn0KCi8qIFBlci1jYWxsc2l0ZSBPKDEpIGNhY2hlIGZvciBjb25zdGFudCBWQXMgaW5zaWRlIC5kYXRhLnJlbC5ybyBbMHgyMDMwN0UwLi4weDIwQjI1RDQpLgogICBOb24tdnRhYmxlICgucm9kYXRhIC8gLmRhdGEgLyAuYnNzKSBWQXMgZm9sZCBkaXJlY3RseSBhdCBjb21waWxlIHRpbWUgd2l0aCBaRVJPCiAgIGNhbGxzaXRlIG92ZXJoZWFkIGFuZCBaRVJPIHJlZGlyZWN0IGxvb2t1cC4gKi8KI2RlZmluZSBnNHJfZGF0YSh2YSkgKCBcCiAgKF9fYnVpbHRpbl9jb25zdGFudF9wKHZhKSAmJiAoKHVpbnQzMl90KSh2YSkgLSBHNFJfUldEQVRBX1ZBIDwgRzRSX1ZUQUJMRV9SQU5HRV9TSVpFKSkgXAogICAgPyAoeyBzdGF0aWMgdm9pZCAqZzRyX2RjXzsgZzRyX2RjXyA/IGc0cl9kY18gOiAoZzRyX2RjXyA9IGc0cl9kYXRhX3Nsb3coKHVpbnQzMl90KSh2YSkpKTsgfSkgXAogICAgOiBnNHJfZGF0YV9zbG93KCh1aW50MzJfdCkodmEpKSBcCikKCi8qIEl0YW5pdW0gbWVtYmVyIHBvaW50ZXI6 === P3C6B_RUNTIME_ORIG_END === */

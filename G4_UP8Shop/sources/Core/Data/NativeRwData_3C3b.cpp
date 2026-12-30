@@ -6,7 +6,9 @@
 
 extern "C" {
 
-extern uint8_t g4_rwdata_image[];
+extern const uint8_t g4_zti_020a9258[];
+extern const uint8_t g4_zti_020aba18[];
+extern const uint8_t g4_zti_02092cd0[];
 
 extern void g4_p3c_fn_004f7430(void) __asm__("_Z10sub_4F7430v");
 extern void g4_p3c_fn_005ee830(void) __asm__("_Z10sub_5EE830PN3glf4SelfEPjPh");
@@ -7381,11 +7383,11 @@ struct alignas(16) G4RwBlk_020cb470 {
 };
 static_assert(offsetof(G4RwBlk_020cb470, p_b0) == 176u, "layout mismatch in G4RwBlk_020cb470");
 G4RwBlk_020cb470 g4_rw_020cb470 = {
-  g4_rwdata_image + 0x78a78u, // P3C-3A-REF:0x020a9258
+  g4_zti_020a9258, // native _ZTI 0x020a9258
   {
     0x01, 0x00, 0x00, 0x00,
   },
-  g4_rwdata_image + 0x7b238u, // P3C-3A-REF:0x020aba18
+  g4_zti_020aba18, // native _ZTI 0x020aba18
   reinterpret_cast<const void *>(&g4r_1952220), // tx 0x01952220
   g4_p3c_ro_1949, // ro3b2 aXx0123456789ab
   g4_p3c_ro_1950, // ro3b2 aXx0123456789ab_0
@@ -7421,7 +7423,7 @@ G4RwBlk_020cb470 g4_rw_020cb470 = {
   g4_p3c_ro_1970, // ro3b2 aCst_0
   g4_p3c_ro_1977, // ro3b2 g4_ro_str_1b838fb
   reinterpret_cast<const void *>(&g4_p3c_fn_01954f20), // tx 0x01954f20
-  g4_rwdata_image + 0x624f0u, // P3C-3A-REF:0x02092cd0
+  g4_zti_02092cd0, // native _ZTI 0x02092cd0
   reinterpret_cast<const void *>(&g4_p3c_fn_0195fa7e), // tx 0x0195fa7e
 };
 // 0x020cf7e0..0x020cf800 (32B, mod16=0, .data, Game)

@@ -6,7 +6,8 @@
 
 extern "C" {
 
-extern uint8_t g4_rwdata_image[];
+extern const uint8_t g4_zti_02092cc4[];
+extern const uint8_t g4_zti_02092cd8[];
 
 extern void g4_p3c_ext_calloc(void) __asm__("calloc");
 extern void g4_p3c_ext_fclose(void) __asm__("fclose");
@@ -12865,8 +12866,8 @@ G4RwBlk_020c45e0 g4_rw_020c45e0 = {
     0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
   },
   reinterpret_cast<const void *>(&g4_p3c_fn_01951b50), // tx 0x01951b50
-  g4_rwdata_image + 0x624e4u, // P3C-3A-REF:0x02092cc4
-  g4_rwdata_image + 0x624f8u, // P3C-3A-REF:0x02092cd8
+  g4_zti_02092cc4, // native _ZTI 0x02092cc4
+  g4_zti_02092cd8, // native _ZTI 0x02092cd8
 };
 struct alignas(16) G4RwBlk_020c4660 { uint8_t data[96]; };
 G4RwBlk_020c4660 g4_rw_020c4660 = { {

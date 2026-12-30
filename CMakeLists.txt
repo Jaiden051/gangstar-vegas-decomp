@@ -61,6 +61,12 @@ file(GLOB_RECURSE G4_CORE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/*.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/*.hpp"
 )
+# === P3C6B_RETIREMENT_CORE_BEGIN ===
+list(REMOVE_ITEM G4_CORE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp"
+)
+# === P3C6B_RETIREMENT_CORE_END ===
 
 file(GLOB_RECURSE G4_GAME_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Game/*.cpp"
@@ -91,6 +97,11 @@ endif()
 file(GLOB G4_RECOVERED_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Recovered/*.c"
 )
+# === P3C6B_RETIREMENT_REC_BEGIN ===
+list(REMOVE_ITEM G4_RECOVERED_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Recovered/recovered_thunks.c"
+)
+# === P3C6B_RETIREMENT_REC_END ===
 set_source_files_properties(${G4_RECOVERED_SOURCES} PROPERTIES
     LANGUAGE C
     SKIP_PRECOMPILE_HEADERS ON
@@ -133,12 +144,18 @@ set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataGameEngine.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp"
+    # === P3C6B_SKIP_PCH_BEGIN ===
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/IdaAbsConstAliases.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/G4_InitStaticSubsystems.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/AndroidJniBootstrap.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/Arm32CompatShims.cpp"
+    # === P3C6B_SKIP_PCH_END ===
     PROPERTIES SKIP_PRECOMPILE_HEADERS ON
 )
-set_source_files_properties(
-    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
-    PROPERTIES COMPILE_OPTIONS "-Wa,-I${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data"
-)
+# [P3C6B-RETIRED] set_source_files_properties(
+# [P3C6B-RETIRED]     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
+# [P3C6B-RETIRED]     PROPERTIES COMPILE_OPTIONS "-Wa,-I${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data"
+# [P3C6B-RETIRED] )
 set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/XmlData/TU19_VFXAndXmlDataSchemas.cpp"
     PROPERTIES COMPILE_OPTIONS "-Xclang;-disable-llvm-passes;-mllvm;-regalloc=fast"
@@ -149,6 +166,11 @@ if(ANDROID)
         "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/*.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/*.h"
     )
+    # === P3C6B_RETIREMENT_JNI_BEGIN ===
+    list(REMOVE_ITEM G4_ANDROID_JNI_SOURCES
+        "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp"
+    )
+    # === P3C6B_RETIREMENT_JNI_END ===
     add_library(Gangstar4 SHARED ${G4_ANDROID_JNI_SOURCES})
     target_precompile_headers(Gangstar4 PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Utils/DecompTypes.h"

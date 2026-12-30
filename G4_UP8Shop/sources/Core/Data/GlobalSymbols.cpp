@@ -8509,7 +8509,7 @@ __asm__(
   // [P3A-MIGRATED:3A-11] ".globl off_206B0A8\n  .set off_206B0A8, g4_rwdata_image + 239816\n"
   // [P3A-MIGRATED:3A-11] ".globl off_206B0C8\n  .set off_206B0C8, g4_rwdata_image + 239848\n"
   // [P3A-MIGRATED:3A-11] ".globl off_206B108\n  .set off_206B108, g4_rwdata_image + 239912\n"
-  ".globl off_206B130\n  .set off_206B130, g4_rwdata_image + 239952\n"
+  // [P3C-DEAD-PRUNED] ".globl off_206B130\n  .set off_206B130, g4_rwdata_image + 239952\n"
   // [P3A-MIGRATED:3A-11] ".globl off_206B140\n  .set off_206B140, g4_rwdata_image + 239968\n"
   // [P3A-MIGRATED:3A-11] ".globl off_206B158\n  .set off_206B158, g4_rwdata_image + 239992\n"
   // [P3A-MIGRATED:3A-8] ".globl off_206B170\n  .set off_206B170, g4_rwdata_image + 240016\n"
