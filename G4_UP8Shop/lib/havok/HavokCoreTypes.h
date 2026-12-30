@@ -1259,8 +1259,8 @@ public:
     ~hkFileSystem() override {}
     virtual G4HkSret4 openReader(const char *a0, int32_t a1) = 0; // [5]
     virtual G4HkSret4 openWriter(const char *a0, int32_t a1) = 0; // [6]
-    virtual int32_t vslot_07() { return 0; } // [7]
-    virtual int32_t vslot_08() { return 0; } // [8]
+    virtual int32_t vslot_07() { return 2; } // [7]
+    virtual int32_t vslot_08() { return 2; } // [8]
     virtual int32_t stat(const char *a0, void *a1) = 0; // [9]
     virtual G4HkSret4 createIterator(const char *a0, const char *a1) = 0; // [10]
     // Legacy decompiled static members & shims (zero-mangling-churn)

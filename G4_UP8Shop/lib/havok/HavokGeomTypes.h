@@ -14,9 +14,10 @@ struct hkVector4d;
 struct hkpBvCompressedMeshShapeTreeDataRun;
 namespace hkpBvCompressedMeshShape_Internals { struct GeometryProvider; }
 
-// Non-trivial 32-byte alignas(16) sret wrapper for hkgpMesh::*Shape::getBoundingBox()
+// Non-trivial 32-byte sret wrapper for hkgpMesh::*Shape::getBoundingBox()
 // (x86 retl $4 calling hkAabbUtil::calcAabb -> writes 32-byte hkAabb into r0=sret).
-struct alignas(16) G4HkAabbSret {
+// Keep 4-byte alignment so ARM32 does not emit [r2:128] NEON stores on 8-byte aligned stack sret.
+struct G4HkAabbSret {
     float m_min[4];
     float m_max[4];
     G4HkAabbSret() : m_min{0, 0, 0, 0}, m_max{0, 0, 0, 0} {}
@@ -25,7 +26,7 @@ struct alignas(16) G4HkAabbSret {
     }
     ~G4HkAabbSret() {}
 };
-static_assert(sizeof(G4HkAabbSret) == 32 && alignof(G4HkAabbSret) == 16, "G4HkAabbSret");
+static_assert(sizeof(G4HkAabbSret) == 32 && alignof(G4HkAabbSret) == 4, "G4HkAabbSret");
 
 // 8-byte alignas(4) by-value hkgpIndexedMeshDefinitions::Edge ABI wrapper (2 x 32-bit words).
 struct G4HkEdgeArg {
@@ -1113,7 +1114,7 @@ public:
             virtual ~IConvexShape(); // [0..1] D1=0x1654530 D0=0x1654890
             virtual int32_t vslot_02_getMaxIndex() const; // [2] 0x166c850
             virtual int32_t vslot_03_getSupportingVertex(const hkVector4f &a0, hkVector4f &a1) const = 0; // [3] pure
-            virtual G4HkAabbSret vslot_04_getBoundingBox() const = 0; // [4] pure (32B alignas(16) sret!)
+            virtual G4HkAabbSret vslot_04_getBoundingBox() const = 0; // [4] pure (32B sret!)
         };
         virtual ~IConvexOverlap(); // [0..1] D1=0x1654550 D0=0x16548c0
         virtual double vslot_02_distance(const IConvexShape *a0, const IConvexShape *a1, bool a2) const = 0; // [2] pure (SOFTFP_LD_RET: double!)

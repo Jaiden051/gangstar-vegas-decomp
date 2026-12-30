@@ -178,9 +178,10 @@ int32_t PhysicsVehicleBody::getNumberOfWheelsTouchingGround() const
     return 0;
 }
 
-// Binary VA: 0x67d6f0 (nop)
-void PhysicsVehicleBody::getWheelTyremarkPositionAndWeightList(int32_t /*wheelIdx*/, G4VectorRaw &/*outList*/)
+// Binary VA: 0x67d6f0
+bool PhysicsVehicleBody::getWheelTyremarkPositionAndWeightList(int32_t /*wheelIdx*/, G4VectorRaw &/*outList*/)
 {
+    return false;
 }
 
 // Binary VA: 0x67d700
@@ -314,9 +315,10 @@ void PhysicsBoatBody::getVehicleStatus(PhysicsVehicleStatus &out)
         static_cast<int>(reinterpret_cast<uintptr_t>(&out))); // G4_PTR32
 }
 
-// Binary VA: 0x683370 (nop)
-void PhysicsBoatBody::getWheelTyremarkPositionAndWeightList(int32_t /*wheelIdx*/, G4VectorRaw &/*outList*/)
+// Binary VA: 0x683370
+bool PhysicsBoatBody::getWheelTyremarkPositionAndWeightList(int32_t /*wheelIdx*/, G4VectorRaw &/*outList*/)
 {
+    return false;
 }
 
 // Binary VA: 0x683380
@@ -797,9 +799,10 @@ int32_t PhysicsAirplaneBody::getNumberOfWheelsTouchingGround() const
     return sub_683AC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
 }
 
-// Binary VA: 0x683250 (nop)
-void PhysicsAirplaneBody::getWheelTyremarkPositionAndWeightList(int32_t /*wheelIdx*/, G4VectorRaw &/*outList*/)
+// Binary VA: 0x683250
+bool PhysicsAirplaneBody::getWheelTyremarkPositionAndWeightList(int32_t /*wheelIdx*/, G4VectorRaw &/*outList*/)
 {
+    return false;
 }
 
 // Binary VA: 0x683b30
@@ -1339,12 +1342,12 @@ int32_t PhysicsHavokCarBody::getNumberOfWheelsTouchingGround() const
 }
 
 // Binary VA: 0x6d3100
-void PhysicsHavokCarBody::getWheelTyremarkPositionAndWeightList(int32_t wheelIdx, G4VectorRaw &outList)
+bool PhysicsHavokCarBody::getWheelTyremarkPositionAndWeightList(int32_t wheelIdx, G4VectorRaw &outList)
 {
-    sub_6D3100(
+    return static_cast<uint8_t>(sub_6D3100(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         wheelIdx,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&outList))); // G4_PTR32
+        static_cast<int>(reinterpret_cast<uintptr_t>(&outList)))) != 0; // G4_PTR32
 }
 
 // Binary VA: 0x6d3010
@@ -1885,12 +1888,12 @@ int32_t PhysicsHavokMotoBody::getNumberOfWheelsTouchingGround() const
 }
 
 // Binary VA: 0x6b7270
-void PhysicsHavokMotoBody::getWheelTyremarkPositionAndWeightList(int32_t wheelIdx, G4VectorRaw &outList)
+bool PhysicsHavokMotoBody::getWheelTyremarkPositionAndWeightList(int32_t wheelIdx, G4VectorRaw &outList)
 {
-    sub_6B7270(
+    return static_cast<uint8_t>(sub_6B7270(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         wheelIdx,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&outList))); // G4_PTR32
+        static_cast<int>(reinterpret_cast<uintptr_t>(&outList)))) != 0; // G4_PTR32
 }
 
 // Binary VA: 0x6b4650
