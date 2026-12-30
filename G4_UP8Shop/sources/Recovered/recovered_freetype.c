@@ -203,12 +203,17 @@ extern char g4rx_12282d0[] __asm__("g4r_12282d0");
 #define G4C_4bcbec ((int32_t (*)(char *, char *, uint32_t))((void *)g4imp_strncmp))
 #define G4C_4bcdac ((void (*)(void *, int32_t))((void *)g4imp_longjmp))
 #define G4C_4bcdbc ((int32_t (*)(void *))((void *)g4imp_setjmp))
+/* === P3B1_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g4_ro_1c7cae0[];
+extern const uint8_t xmmword_1C7C730[];
+extern const uint8_t xmmword_1C7CA90[];
+/* === P3B1_RODATA_EXTERNS_END === */
 #define G4D_1b69d46 ((char *)g4r_data(0x1b69d46u))
 #define G4D_1b6a02c ((char *)g4r_data(0x1b6a02cu))
 #define G4D_1b6a057 ((char *)g4r_data(0x1b6a057u))
-#define G4D_1c7c730 (*(_OWORD *)g4r_data(0x1c7c730u))
-#define G4D_1c7ca90 (*(_OWORD *)g4r_data(0x1c7ca90u))
-#define G4D_1c7cae0 (*(_OWORD *)g4r_data(0x1c7cae0u))
+#define G4D_1c7c730 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C730))
+#define G4D_1c7ca90 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7CA90))
+#define G4D_1c7cae0 (*(_OWORD *)((void *)(uintptr_t)g4_ro_1c7cae0))
 #define G4D_1cd5d00 (*(int32_t *)g4r_data(0x1cd5d00u))
 #define G4D_1cd5d18 (*(int32_t *)g4r_data(0x1cd5d18u))
 #define G4D_1cd5d40 (*(int32_t *)g4r_data(0x1cd5d40u))

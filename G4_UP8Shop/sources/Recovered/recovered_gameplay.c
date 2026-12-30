@@ -4958,6 +4958,16 @@ extern char g4rx_fdab00[] __asm__("g4r_fdab00");
 #define G4C_fe0500 ((uint32_t * (*)(uint32_t *, uint32_t *))((void *)g4sym_fe0500))
 #define G4C_fe6730 ((int32_t * (*)(int32_t *))((void *)g4sym_fe6730))
 #define G4C_fea520 ((int32_t * (*)(int32_t *))((void *)g4sym_fea520))
+/* === P3B1_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t dword_1C7B5A8[];
+extern const uint8_t xmmword_1C7C210[];
+extern const uint8_t xmmword_1C7C230[];
+extern const uint8_t xmmword_1C7C250[];
+extern const uint8_t xmmword_1C7C2A0[];
+extern const uint8_t xmmword_1C7C2C0[];
+extern const uint8_t xmmword_1C7C310[];
+extern const uint8_t xmmword_1C7C3F0[];
+/* === P3B1_RODATA_EXTERNS_END === */
 #define G4D_1b14d38 ((char *)g4r_data(0x1b14d38u))
 #define G4D_1b15112 (*(int32_t *)g4r_data(0x1b15112u))
 #define G4D_1b15267 ((char *)g4r_data(0x1b15267u))
@@ -5921,14 +5931,14 @@ extern char g4rx_fdab00[] __asm__("g4r_fdab00");
 #define G4D_1bc6000 ((char *)g4r_data(0x1bc6000u))
 #define G4D_1bc6034 ((char *)g4r_data(0x1bc6034u))
 #define G4D_1bc6678 ((char *)g4r_data(0x1bc6678u))
-#define G4D_1c7b5a8 (*(int32_t *)g4r_data(0x1c7b5a8u))
-#define G4D_1c7c210 (*(_OWORD *)g4r_data(0x1c7c210u))
-#define G4D_1c7c230 (*(_OWORD *)g4r_data(0x1c7c230u))
-#define G4D_1c7c250 (*(_OWORD *)g4r_data(0x1c7c250u))
-#define G4D_1c7c2a0 (*(_OWORD *)g4r_data(0x1c7c2a0u))
-#define G4D_1c7c2c0 (*(_OWORD *)g4r_data(0x1c7c2c0u))
-#define G4D_1c7c310 (*(_OWORD *)g4r_data(0x1c7c310u))
-#define G4D_1c7c3f0 (*(_OWORD *)g4r_data(0x1c7c3f0u))
+#define G4D_1c7b5a8 (*(int32_t *)((void *)(uintptr_t)dword_1C7B5A8))
+#define G4D_1c7c210 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C210))
+#define G4D_1c7c230 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C230))
+#define G4D_1c7c250 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C250))
+#define G4D_1c7c2a0 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C2A0))
+#define G4D_1c7c2c0 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C2C0))
+#define G4D_1c7c310 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C310))
+#define G4D_1c7c3f0 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C3F0))
 #define G4D_1c81a60 (*(int32_t *)g4r_data(0x1c81a60u))
 #define G4D_1c81af8 ((int32_t * *)g4r_data(0x1c81af8u))
 #define G4D_1c837e0 (*(int32_t * *)g4r_data(0x1c837e0u))

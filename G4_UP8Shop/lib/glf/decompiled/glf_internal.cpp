@@ -175,9 +175,8 @@ LABEL_3:
 }
 
 extern "C" uint8_t g4_rwdata_image[];
-extern "C" const uint8_t g4_rodata_image[];
+#include "Core/Data/RoDataScalars.h"
 #define G4_RW_PTR(ea) (reinterpret_cast<uint32_t *>(g4_rwdata_image + ((ea) - 0x20307e0u)))
-#define G4_RO_PTR(ea) (reinterpret_cast<const uint32_t *>(g4_rodata_image + ((ea) - 0x1b14c40u)))
 
 static uint32_t *g4_cc0c70(uint32_t *a1)
 {
@@ -228,7 +227,7 @@ extern "C" void g4_init_c826f0()
   t1[0] = *(uint32_t *)glf::TlsNode::GetHead();
   t1[1] = 4;
   t1[2] = 0;
-  t1[3] = (uint32_t)(uintptr_t)G4_RO_PTR(0x1ca60f0u);
+  t1[3] = (uint32_t)(uintptr_t)g4_ro_1ca60f0;
   t1[4] = 0;
   t1[5] = 0;
   t1[6] = 0;
@@ -241,7 +240,7 @@ extern "C" void g4_init_c826f0()
   t2[0] = *(uint32_t *)glf::TlsNode::GetHead();
   t2[1] = 4;
   t2[2] = 0;
-  t2[3] = (uint32_t)(uintptr_t)G4_RO_PTR(0x1ca60e0u);
+  t2[3] = (uint32_t)(uintptr_t)g4_ro_1ca60e0;
   t2[4] = 0;
   t2[5] = 0;
   t2[6] = 0;
@@ -412,7 +411,6 @@ extern "C" void g4_init_cc5720()
 }
 
 #undef G4_RW_PTR
-#undef G4_RO_PTR
 
 // ----------------------------------------------------------------------------
 // Function: sub_C721D0  (binary VA: 0xc721d0)

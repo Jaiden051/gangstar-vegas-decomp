@@ -2,7 +2,7 @@
 // Restores all 228 missing Havok .init_array constructors + 368 helper callbacks.
 #pragma once
 
-extern const uint8_t g4_rodata_image[2241276];
+#include "Core/Data/RoDataScalars.h"
 extern uint8_t g4_rwdata_image[1125064];
 #define algn_21214E0 (g4_rwdata_image + 0xF0D00u)
 
@@ -7610,15 +7610,15 @@ static uint32_t *g4_hk_fn_182A930()
 {
   byte_20C8C30 = 1;
   byte_20C8C31 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106560u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680b0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106560u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ccf0));
   byte_20C8C32 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106540u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680b0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106540u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ccf0));
   byte_20C8C40 = 0;
   byte_20C8C41 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106520u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680c0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106520u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd00));
   byte_20C8C42 = 0;
   byte_2136D30 = 4;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106500u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680d0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106500u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd10));
   byte_20C8C10 = 1;
   byte_20C8C11 = 1;
   byte_20C8C12 = 0;
@@ -7635,7 +7635,7 @@ static uint32_t *g4_hk_fn_182A930()
   byte_2136CF0 = 1;
   byte_20C8BD0 = 1;
   byte_20C8BD1 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1064f0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680d0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1064f0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd10));
   byte_20C8BD2 = 0;
   byte_20C8BE0 = 0;
   byte_20C8BE1 = 0;
@@ -7973,16 +7973,16 @@ static uint32_t *g4_hk_fn_182FF40()
 {
   byte_20C8DB0 = 1;
   byte_20C8DB1 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1067c0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680e0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1067c0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd20));
   byte_20C8DB2 = 0;
   byte_20C8DC0 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1067a0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1680f0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1067a0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd30));
   byte_20C8DC1 = 0;
   byte_20C8DC2 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106790u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168100u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106790u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd40));
   byte_2136F90 = 1;
   byte_20C8D90 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106780u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168110u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106780u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd50));
   byte_20C8D91 = 1;
   byte_20C8D92 = 0;
   byte_20C8DA0 = 0;
@@ -7997,8 +7997,8 @@ static uint32_t *g4_hk_fn_182FF40()
   byte_20C8D50 = 1;
   byte_20C8D51 = 1;
   byte_20C8D52 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106770u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168120u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106760u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168130u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106770u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd60));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106760u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd70));
   byte_20C8D60 = 1;
   byte_20C8D61 = 0;
   byte_20C8D62 = 0;
@@ -8141,7 +8141,7 @@ static uint32_t *g4_hk_fn_1831400()
   int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
 
   byte_20C8DD0 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106960u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168130u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106960u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd70));
   byte_20C8DD1 = 1;
   byte_20C8DD2 = 0;
   byte_20C8DE0 = 0;
@@ -8193,16 +8193,16 @@ static uint32_t *g4_hk_fn_1834D00()
 
   byte_20C8EB0 = 1;
   byte_20C8EB1 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a60u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168140u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a60u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd80));
   byte_20C8EB2 = 0;
   byte_20C8EC0 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a50u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168150u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a50u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd90));
   byte_20C8EC1 = 0;
   byte_20C8EC2 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a40u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168160u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a40u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cda0));
   byte_20C8E90 = 1;
   byte_20C8E91 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a20u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168170u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a20u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdb0));
   byte_20C8E92 = 0;
   byte_20C8EA0 = 0;
   byte_20C8EA1 = 0;
@@ -8217,12 +8217,12 @@ static uint32_t *g4_hk_fn_1834D00()
   byte_20C8E50 = 1;
   byte_20C8E51 = 1;
   byte_20C8E52 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a10u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168180u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a10u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdc0));
   byte_20C8E60 = 0;
   byte_20C8E61 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a00u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168130u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106a00u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd70));
   byte_20C8E62 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1069e0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168130u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x1069e0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd70));
   byte_20C8E30 = 1;
   byte_20C8E31 = 1;
   byte_20C8E32 = 0;
@@ -8352,11 +8352,11 @@ static uint32_t *g4_hk_fn_1837190()
 {
   byte_20C8FE0 = 0;
   byte_20C8FE1 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c60u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c60u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
   byte_20C8FE2 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c50u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c50u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
   byte_20C8FF0 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c40u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c40u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
   byte_20C8FF1 = 0;
   byte_20C8FF2 = 0;
   byte_20C8FC0 = 0;
@@ -8379,25 +8379,25 @@ static uint32_t *g4_hk_fn_1837190()
   byte_20C8F92 = 0;
   byte_20C8F60 = 0;
   byte_20C8F61 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c30u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c20u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168190u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c30u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c20u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdd0));
   byte_20C8F62 = 0;
   byte_20C8F70 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c10u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681a0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c10u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cde0));
   byte_20C8F71 = 0;
   byte_20C8F72 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c00u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681b0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106c00u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdf0));
   byte_20C8F40 = 0;
   byte_20C8F41 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bf0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681c0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bf0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ce00));
   byte_20C8F42 = 0;
   byte_20C8F50 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106be0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168170u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106be0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdb0));
   byte_20C8F51 = 0;
   byte_20C8F52 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bd0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681d0u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bc0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681e0u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bb0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681f0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bd0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ce10));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bc0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ce20));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106bb0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ce30));
   hkClass::Construct(
     (hkClass::Self *)&hkpCharacterProxyCinfoClass,
     "hkpCharacterProxyCinfo",
@@ -8449,9 +8449,9 @@ static void (**g4_hk_fn_1837420(int a1, int a2))(hkpProjectileGun::Self *self)
 static uint32_t *g4_hk_fn_18374C0()
 {
   byte_20C9020 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106ce0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168140u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106ce0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd80));
   byte_20C9021 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106cd0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681b0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106cd0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdf0));
   byte_20C9022 = 0;
   byte_20C9030 = 0;
   byte_20C9031 = 0;
@@ -8506,10 +8506,10 @@ static uint32_t *g4_hk_fn_18384C0()
   byte_20C90E0 = 0;
   byte_20C90E1 = 1;
   byte_20C90E2 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106dd0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168170u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106dd0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdb0));
   byte_20C90F0 = 0;
   byte_20C90F1 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106dc0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106dc0u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
   byte_20C90F2 = 0;
   byte_20C90C0 = 0;
   byte_20C90C1 = 1;
@@ -8529,16 +8529,16 @@ static uint32_t *g4_hk_fn_18384C0()
   byte_20C9090 = 0;
   byte_20C9091 = 0;
   byte_20C9092 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106db0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681b0u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106da0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681d0u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d90u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x168200u));
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d80u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681b0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106db0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdf0));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106da0u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ce10));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d90u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7ce40));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d80u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdf0));
   byte_20C9060 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d70u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x1681b0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d70u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cdf0));
   byte_20C9061 = 1;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d60u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d60u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
   byte_20C9062 = 0;
-  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d50u)) = (*reinterpret_cast<const g4_uint128_t *>(g4_rodata_image + 0x167ff0u));
+  (*reinterpret_cast<g4_uint128_t *>(g4_rwdata_image + 0x106d50u)) = (*reinterpret_cast<const g4_uint128_t *>(xmmword_1C7CC30));
   byte_20C9070 = 0;
   byte_20C9071 = 0;
   byte_20C9072 = 0;

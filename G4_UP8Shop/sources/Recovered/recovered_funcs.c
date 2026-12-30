@@ -265,6 +265,9 @@ extern char g4rx_f761d0[] __asm__("g4r_f761d0");
 #define G4C_f80610 ((void (*)(uint32_t *, uint32_t *, uint32_t *))((void *)g4sym_f80610))
 extern char g4rx_f819c0[] __asm__("g4r_f819c0");
 #define G4C_f819c0 ((int32_t (*)(char *, int32_t *, int32_t))((void *)g4rx_f819c0))
+/* === P3B1_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t xmmword_1C7C210[];
+/* === P3B1_RODATA_EXTERNS_END === */
 #define G4D_1b15112 (*(int32_t *)g4r_data(0x1b15112u))
 #define G4D_1b15267 ((char *)g4r_data(0x1b15267u))
 #define G4D_1b1aace ((char *)g4r_data(0x1b1aaceu))
@@ -282,7 +285,7 @@ extern char g4rx_f819c0[] __asm__("g4r_f819c0");
 #define G4D_1b2e54b ((char *)g4r_data(0x1b2e54bu))
 #define G4D_1b2e554 ((char *)g4r_data(0x1b2e554u))
 #define G4D_1b5c043 ((char *)g4r_data(0x1b5c043u))
-#define G4D_1c7c210 (*(uint8_t (*)[16])g4r_data(0x1c7c210u))
+#define G4D_1c7c210 (*(uint8_t (*)[16])((void *)(uintptr_t)xmmword_1C7C210))
 #define G4D_1c81a60 (*(int32_t *)g4r_data(0x1c81a60u))
 #define G4D_1c81af4 (*(int32_t *)g4r_data(0x1c81af4u))
 #define G4D_1c81af8 ((int32_t * *)g4r_data(0x1c81af8u))

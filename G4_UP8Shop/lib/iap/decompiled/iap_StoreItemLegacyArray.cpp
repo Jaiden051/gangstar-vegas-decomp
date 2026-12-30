@@ -495,7 +495,7 @@ unsigned int iap::StoreItemLegacyArray::read(iap::StoreItemLegacyArray::Self *se
           v12 = 954437177 * (((int32_t)((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1))) >> 4);
           if ( v12 != 0 )
           {
-            if ( v12 > 2 * v12 || 1908874354 * (((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1)) >> 4) > (unsigned int)(uintptr_t)(&unk_1C71C71) )
+            if ( v12 > 2 * v12 || 1908874354 * (((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1)) >> 4) > 0x1C71C71u )
               v35 = -112;
             else
               v35 = 32 * (((int32_t)((int)(uintptr_t)(v9) - *((uint32_t *)v6 + 1))) >> 4);

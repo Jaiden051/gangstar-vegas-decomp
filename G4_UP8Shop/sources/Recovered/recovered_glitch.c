@@ -1096,6 +1096,10 @@ extern char g4rx_f8fde0[] __asm__("g4r_f8fde0");
 #define G4C_f8fde0 ((int32_t (*)(uint32_t *, int32_t, int32_t))((void *)g4rx_f8fde0))
 #define G4C_f9dea0 ((int32_t (*)(int32_t, int32_t, int32_t))((void *)g4sym_f9dea0))
 #define G4C_fa07c0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_fa07c0))
+/* === P3B1_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g_vectorfConstants[];
+extern const uint8_t xmmword_1C7C230[];
+/* === P3B1_RODATA_EXTERNS_END === */
 #define G4D_1b15112 (*(int32_t *)g4r_data(0x1b15112u))
 #define G4D_1b15992 ((char *)g4r_data(0x1b15992u))
 #define G4D_1b15a55 ((char *)g4r_data(0x1b15a55u))
@@ -1312,7 +1316,7 @@ extern char g4rx_f8fde0[] __asm__("g4r_f8fde0");
 #define G4D_1bdf874 ((char *)g4r_data(0x1bdf874u))
 #define G4D_1bdf8b0 ((char *)g4r_data(0x1bdf8b0u))
 #define G4D_1bdf8d4 ((char *)g4r_data(0x1bdf8d4u))
-#define G4D_1c7c230 (*(_OWORD *)g4r_data(0x1c7c230u))
+#define G4D_1c7c230 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C230))
 #define G4D_1cab058 (*(int32_t * *)g4r_data(0x1cab058u))
 #define G4D_1cab05f (*(uint8_t (*)[33])g4r_data(0x1cab05fu))
 #define G4D_1cad6f7 (*(uint8_t (*)[9])g4r_data(0x1cad6f7u))
@@ -1344,7 +1348,7 @@ extern char g4rx_f8fde0[] __asm__("g4r_f8fde0");
 #define G4D_1cb9ea0 ((char *)g4r_data(0x1cb9ea0u))
 #define G4D_1cb9eb8 ((char *)g4r_data(0x1cb9eb8u))
 #define G4D_1cba49c (*(int32_t *)g4r_data(0x1cba49cu))
-#define G4D_1d12e00 (*(int32_t *)g4r_data(0x1d12e00u))
+#define G4D_1d12e00 (*(int32_t *)((void *)(uintptr_t)g_vectorfConstants))
 #define G4D_1d15bd8 ((char *)g4r_data(0x1d15bd8u))
 #define G4D_2032044 (*(char * (*)[2])g4r_data(0x2032044u))
 #define G4D_203204c (*(int32_t * *)g4r_data(0x203204cu))

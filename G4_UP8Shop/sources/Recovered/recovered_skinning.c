@@ -57,8 +57,11 @@ extern char g4rx_d74410[] __asm__("g4r_d74410");
 #define G4C_f4a3e0 ((int32_t * (*)(int32_t *, int32_t *, int32_t))((void *)g4sym_f4a3e0))
 extern char g4rx_f4a450[] __asm__("g4r_f4a450");
 #define G4C_f4a450 ((int32_t * (*)(int32_t *, int32_t *, int32_t))((void *)g4rx_f4a450))
+/* === P3B1_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t xmmword_1C7C2E0[];
+/* === P3B1_RODATA_EXTERNS_END === */
 #define G4D_1b1ed39 ((char *)g4r_data(0x1b1ed39u))
-#define G4D_1c7c2e0 (*(_OWORD *)g4r_data(0x1c7c2e0u))
+#define G4D_1c7c2e0 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C2E0))
 #define G4D_20717c8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20717c8u))
 #define G4D_2071808 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2071808u))
 #define G4D_20df7c0 (*(uint32_t (*)[16])g4r_data(0x20df7c0u))
