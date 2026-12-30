@@ -1754,43 +1754,15 @@ int Json::Reader::decodeNumber(Json::Reader::Self *a1, int *a2)
   void *v18;
   void *v19;
   void *v20;
-  typedef uint8_t _g4_t_v21;
-  typedef uint8_t _g4_t_v22;
-  typedef uint8_t _g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef uint8_t _g4_t_v29[16];
-  typedef uint8_t _g4_t_v30[16];
-  typedef uint8_t _g4_t_v31[44];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v21)) > _g4_s0 ? (4u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v22)) > _g4_s1 ? (4u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v23)) > _g4_s2 ? (4u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v24)) > _g4_s3 ? (8u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v25)) > _g4_s4 ? (16u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v26)) > _g4_s5 ? (20u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v27)) > _g4_s6 ? (24u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v28)) > _g4_s7 ? (28u + sizeof(_g4_t_v28)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v29)) > _g4_s8 ? (32u + sizeof(_g4_t_v29)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v30)) > _g4_s9 ? (48u + sizeof(_g4_t_v30)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v31)) > _g4_s10 ? (64u + sizeof(_g4_t_v31)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 48u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
+  union { uint8_t v21; uint8_t v22; uint8_t v23; };
+  char *v24;
+  alignas(16) int v25;
+  int v26;
+  alignas(8) int v27;
+  int v28;
+  alignas(16) uint8_t v29[16];
+  alignas(16) uint8_t v30[16];
+  alignas(16) uint8_t v31[44];
 
   v24 = (char *)a2[1];
   v2 = a2[2];

@@ -23,13 +23,11 @@ void G4_PlatformLog(int prio, const char* tag, const char* fmt, ...)
 // [Batch 21] now type/template: uintptr_t boost::asio::const_buffers_1 = 0;
 // [Batch 21] now type/template: uintptr_t boost::asio::detail::service_id = 0;
 // [Batch 21] now type/template: uintptr_t boost::asio::mutable_buffers_1 = 0;
-extern "C" int32_t g4r_1283da0(int32_t, int32_t);
-uintptr_t boost::asio::ssl::detail::engine::verify_callback_function = reinterpret_cast<uintptr_t>(&g4r_1283da0);
+// [P4C-8a] dead static var removed (0 code refs): boost::asio::ssl::detail::engine::verify_callback_function
 // [Batch 41] promoted to namespace: uintptr_t boost::this_thread::disable_interruption = 0;
 // [Batch 41] promoted to namespace: uintptr_t boost::this_thread::restore_interruption = 0;
 // [Batch 21] now type/template: uintptr_t chatv2::Connectivity::ClientStateEnum = 0;
-extern "C" void g4r_1275d30(uint32_t *, int32_t, int32_t, int32_t);
-uintptr_t chatv2::Connectivity::HTTPClient::ReadHeaders = reinterpret_cast<uintptr_t>(&g4r_1275d30);
+// [P4C-8a] dead static var removed (0 code refs): chatv2::Connectivity::HTTPClient::ReadHeaders
 // [Batch 21] now type/template: uintptr_t chatv2::Core::ChannelType = 0;
 // [Batch 21] now type/template: uintptr_t chatv2::Core::ReportType = 0;
 extern "C" void g4r_123c0d0(uint32_t *, uint32_t *);
@@ -73,13 +71,7 @@ uintptr_t hkArrayUtil::_reserveMore = reinterpret_cast<uintptr_t>(&g4r_1546030);
 // [Batch 50] struct: uintptr_t hkgpConvexHullImpl::PositionAsTransform = 0;
 // [Batch 50] struct: uintptr_t hkpBvCompressedMeshShape_Internals::AabbOverlaps = 0;
 // [Batch 50] struct: uintptr_t hkpBvCompressedMeshShape_Internals::AabbOverlapsWithMaxHits = 0;
-extern "C" int32_t g4r_16bfd40(int32_t, int32_t *, int32_t, uint32_t *);
-static int g4_hkpGskBaseAgent_staticGetClosestPoints(int *a1, int *a2, int a3, int a4) {
-  alignas(16) uint8_t dummyAgent[64] = {};
-  return hkpGskBaseAgent::getClosestPoints((int)(uintptr_t)dummyAgent, a1, a2, a3, a4);
-}
-uintptr_t hkpGskBaseAgent::staticGetClosestPoints = reinterpret_cast<uintptr_t>(&g4_hkpGskBaseAgent_staticGetClosestPoints);
-uintptr_t hkpGskBaseAgent::staticGetPenetrations = reinterpret_cast<uintptr_t>(&g4r_16bfd40);
+// [P4C-8a] dead static vars removed (0 code refs): hkpGskBaseAgent::staticGetClosestPoints, hkpGskBaseAgent::staticGetPenetrations
 // [Batch 50] struct: uintptr_t hkpTreeBroadPhaseInternals::MappingUpdater = 0;
 // [Batch 50] struct: uintptr_t hkpTreeBroadPhaseInternals::RayCastFanQuery = 0;
 // [Batch 46] template fn: uintptr_t marisa::grimoire::trie::LoudsTrie::build_current_trie = 0;

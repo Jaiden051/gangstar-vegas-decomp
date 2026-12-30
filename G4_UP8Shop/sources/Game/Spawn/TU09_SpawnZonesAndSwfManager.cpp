@@ -13617,19 +13617,9 @@ void sub_730D70(uint32_t *a2)
   int *v10;
   int *v11;
   int v12;
-  typedef glf::Self *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[32];
-  typedef uint8_t _g4_t_v15[44];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v14)) > _g4_s1 ? (16u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v15)) > _g4_s2 ? (48u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
+  glf::Self *v13;
+  alignas(16) uint8_t v14[32];
+  alignas(16) uint8_t v15[44];
 
   v2 = (uint32_t *)a2[3];
   v3 = a2[5];
