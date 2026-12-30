@@ -200,7 +200,7 @@ int32_t g4_kfn_1748a50(void) __asm__("_ZN14hkpAabbPhantom14getMotionStateEv");
 int32_t g4_kfn_1748a60(void) __asm__("_ZN14hkpAabbPhantom7getTypeEv");
 int32_t g4_kfn_17621f0(void) __asm__("_ZN22hkpCachingShapePhantom7getTypeEv");
 int32_t g4_kfn_1765670(uint32_t, uint32_t, uint32_t) __asm__("_ZN30hkpSimpleContactConstraintData14getRuntimeInfoEiiPj");
-int32_t g4_kfn_1765690(void) __asm__("_ZN30hkpSimpleContactConstraintData16getSolverResultsEv");
+void *g4_kfn_1765690(void) __asm__("_ZN30hkpSimpleContactConstraintData16getSolverResultsEv");
 void g4_kfn_17656a0(uint32_t) __asm__("_ZN30hkpSimpleContactConstraintData7isValidEPNS_4SelfE");
 int32_t g4_kfn_17656b0(void) __asm__("_ZN30hkpSimpleContactConstraintData7getTypeEv");
 int32_t g4_kfn_1772050(void) __asm__("_ZN21hkpSimpleShapePhantom7getTypeEv");
@@ -595,7 +595,7 @@ int32_t hkpSimpleContactConstraintData::vslot_05_getType() const { return g4_kfn
 int32_t hkpSimpleContactConstraintData::vslot_06_getConstraintInfo(void *a0) const { return g4_rec_1765550(g4_u32(this), g4_u32(a0)); } // [6] 0x1765550
 G4HkBoolSret hkpSimpleContactConstraintData::vslot_07_isValid() const { G4HkBoolSret ret; g4_kfn_17656a0(g4_u32(&ret)); return ret; } // [7] 0x17656a0
 int32_t hkpSimpleContactConstraintData::vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const { return g4_kfn_1765670(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [19] 0x1765670
-int32_t hkpSimpleContactConstraintData::vslot_20_getSolverResults(void *) const { return g4_kfn_1765690(); } // [20] 0x1765690
+void *hkpSimpleContactConstraintData::vslot_20_getSolverResults(void *) const { return g4_kfn_1765690(); } // [20] 0x1765690
 int32_t hkpSimpleContactConstraintData::vslot_25_collisionResponseBeginCallback(const void *a0, void *a1, void *a2, void *a3, void *a4) { return g4_rec_17656c0(g4_u32(this), g4_u32(a0), g4_u32(a1), g4_u32(a2), g4_u32(a3), g4_u32(a4)); } // [25] 0x17656c0
 int32_t hkpSimpleContactConstraintData::vslot_26_collisionResponseEndCallback(const void *a0, float a1, void *a2, void *a3, void *a4, void *a5) { return g4_rec_17657e0(g4_u32(this), g4_u32(a0), g4_f2u(a1), g4_u32(a2), g4_u32(a3), g4_u32(a4), g4_u32(a5)); } // [26] 0x17657e0
 

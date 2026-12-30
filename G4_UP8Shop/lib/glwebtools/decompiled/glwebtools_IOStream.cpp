@@ -67,7 +67,7 @@ int glwebtools::IOStream::Write(glwebtools::IOStream::Self *self, const void *a2
 // Function: glwebtools::IOStream::Seek  (binary VA: 0x1405880)
 // Original: glwebtools::IOStream::Seek
 // ----------------------------------------------------------------------------
-int glwebtools::IOStream::Seek(int a1, int a2, int a3)
+int glwebtools::IOStream::Seek(uint8_t *a1, int a2, int a3)
 {
   int v3;
   char v4;
@@ -141,7 +141,7 @@ int glwebtools::IOStream::Reserve()
 // Function: glwebtools::IOStream::Open  (binary VA: 0x14059b0)
 // Original: glwebtools::IOStream::Open
 // ----------------------------------------------------------------------------
-int glwebtools::IOStream::Open(int a1, char *a2, int16_t a3)
+int glwebtools::IOStream::Open(uint8_t *a1, char *a2, int16_t a3)
 {
   int result;
   int v4;

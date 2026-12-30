@@ -216,7 +216,7 @@ void hkpConstraintData::Destroy(hkpConstraintData::Self *self)
 // Function: hkpConstraintData::getSolverResults  (binary VA: 0x171b8d0)
 // Original: hkpConstraintData::getSolverResults
 // ----------------------------------------------------------------------------
-int hkpConstraintData::getSolverResults(int a1, int a2)
+void * hkpConstraintData::getSolverResults(const void *a1, void *a2)
 {
   return a2;
 }

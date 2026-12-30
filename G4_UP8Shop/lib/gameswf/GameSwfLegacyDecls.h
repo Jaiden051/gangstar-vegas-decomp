@@ -31,9 +31,6 @@ namespace gameswf {
   namespace ASBoolean {
     struct Self { uint8_t opaque[256]; };
   } // namespace ASBoolean
-  namespace ASBroadcaster {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ASBroadcaster
   namespace ASClassHandle {
     struct Self { uint8_t opaque[256]; };
   } // namespace ASClassHandle
@@ -61,9 +58,6 @@ namespace gameswf {
   namespace ASNativeEventState {
     struct Self { uint8_t opaque[256]; };
   } // namespace ASNativeEventState
-  namespace ASNumber {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ASNumber
   namespace ASSprite {
     struct Self { uint8_t opaque[256]; };
   } // namespace ASSprite
@@ -218,30 +212,12 @@ namespace gameswf {
   namespace TriangleIntersector {
     struct Self { uint8_t opaque[256]; };
   } // namespace TriangleIntersector
-  namespace array_gameswf_ASEventDispatche_897fc7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_ASEventDispatche_897fc7
   namespace array_gameswf_ASValue_3ea8a1 {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_gameswf_ASValue_3ea8a1
-  namespace array_gameswf_BlendMode_id_db5dba {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_BlendMode_id_db5dba
-  namespace array_gameswf_BufferedRenderer_f5fe8c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_BufferedRenderer_f5fe8c
   namespace array_gameswf_Character_c3efb8 {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_gameswf_Character_c3efb8
-  namespace array_gameswf_Filter_2a2941 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_Filter_2a2941
-  namespace array_gameswf_Font_zone_record_26d2b5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_Font_zone_record_26d2b5
-  namespace array_gameswf_Glyph_bb2b5c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_Glyph_bb2b5c
   namespace array_gameswf_Path_2b740f {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_gameswf_Path_2b740f
@@ -254,33 +230,12 @@ namespace gameswf {
   namespace array_gameswf_String_8c822b {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_gameswf_String_8c822b
-  namespace array_gameswf_TextAttributes_8af716 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_TextAttributes_8af716
-  namespace array_gameswf_TextGlyphRecord_2b5322 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_TextGlyphRecord_2b5322
   namespace array_gameswf_Transform_9f8f44 {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_gameswf_Transform_9f8f44
-  namespace array_gameswf_Vertex_1a1ff6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_Vertex_1a1ff6
-  namespace array_gameswf_array_char_6ef230 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_array_char_6ef230
-  namespace array_gameswf_html_reader_Left_491179 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_html_reader_Left_491179
-  namespace array_gameswf_render_handler_g_eea1b3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_gameswf_render_handler_g_eea1b3
   namespace array_gameswf_smart_ptr_gamesw_b135e5 {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_gameswf_smart_ptr_gamesw_b135e5
-  namespace array_int_id_284e7f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace array_int_id_284e7f
   namespace array_unsigned_short_f9a054 {
     struct Self { uint8_t opaque[256]; };
   } // namespace array_unsigned_short_f9a054
@@ -314,9 +269,6 @@ namespace gameswf {
   namespace hash_gameswf_Font_kerning_pai_482794 {
     struct Self { uint8_t opaque[256]; };
   } // namespace hash_gameswf_Font_kerning_pai_482794
-  namespace hash_gameswf_StringIPointer_g_02015a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace hash_gameswf_StringIPointer_g_02015a
   namespace hash_gameswf_StringIPointer_g_5eef2f {
     struct Self { uint8_t opaque[256]; };
   } // namespace hash_gameswf_StringIPointer_g_5eef2f
@@ -430,13 +382,7 @@ namespace gameswf {
     namespace input {
       struct Self { uint8_t opaque[256]; };
     } // namespace input
-    namespace output {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace output
   } // namespace jpeg
-  namespace metadata_info {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace metadata_info
   namespace random {
     struct Self { uint8_t opaque[256]; };
     namespace Generator {
@@ -461,9 +407,6 @@ namespace gameswf {
   namespace string_hash_gameswf_as_standard_memb_7ad87c {
     struct Self { uint8_t opaque[256]; };
   } // namespace string_hash_gameswf_as_standard_memb_7ad87c
-  namespace stringi_hash_gameswf_ASColorTransform_86052b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace stringi_hash_gameswf_ASColorTransform_86052b
   namespace timer {
     struct Self { uint8_t opaque[256]; };
   } // namespace timer
@@ -690,7 +633,6 @@ namespace gameswf {
     int getTextFormat(uint32_t *a1);
   } // namespace ASTextField
   namespace ASValue {
-    extern uintptr_t _typeof;
     char * toCStr(gameswf::ASValue::Self *self);
     char * toHexString(gameswf::ASValue::Self *self);
     int toFunction(gameswf::ASValue::Self *self);
@@ -916,7 +858,6 @@ namespace gameswf {
     void Init(int a1, int a2);
   } // namespace FaceProvider
   namespace File {
-    extern uintptr_t memory_buffer_enum;
     int Construct(uint32_t *a1, int a2, char a3);
     gameswf::File::Self * Construct(gameswf::File::Self *self, const char *a2, const char *a3);
     void Destroy(gameswf::File::Self *self);
@@ -930,7 +871,6 @@ namespace gameswf {
     int printf(gameswf::File::Self *self, char *format, ...);
   } // namespace File
   namespace FilterEngine {
-    extern uintptr_t s_instance;
     int displayCached(gameswf::FilterEngine::Self *self, gameswf::Character::Self *a2);
     int readFrameBuffer(gameswf::FilterEngine::Self *self, int a2, int a3, int a4, int a5);
     void collectFilteredCharacters(gameswf::FilterEngine::Self *self, gameswf::Character::Self *a2);
@@ -1561,13 +1501,7 @@ namespace gameswf {
   } // namespace zlib_adapter
   struct ASColorTransformMember;
   namespace CustomArraySorter { struct Self { uint8_t opaque[64]; }; int opCall(const gameswf::ASValue::Self **a1, gameswf::ASValue::Self *a2, gameswf::ASValue::Self *a3); }
-  extern uintptr_t DistanceSorter;
-  extern uintptr_t FieldArraySorter;
   struct Filter;
-  extern uintptr_t FilterCacheInfos;
-  extern uintptr_t FrameLabelSorter;
-  extern uintptr_t FunctionCall;
-  extern uintptr_t GAMESWF_NEW_NULL;
   struct Glyph;
   extern uintptr_t SCENE_NODE_NAME;
   struct SharedDefEntry;
@@ -1581,7 +1515,6 @@ namespace gameswf {
   struct Vertex;
 
   struct as_standard_member;
-  extern uintptr_t collect;
 
   struct glyph_entity { uint8_t opaque[64]; };
 
@@ -1598,7 +1531,6 @@ namespace gameswf {
 
   // sound_stream_head_loader is a function in gameswf_runtime.cpp
   extern uint8_t sqrt_table[256];
-  extern uintptr_t string_hash;
 
   template <typename T> struct weak_ptr { typedef weak_ptr Self; uint8_t opaque[32]; template <typename... A> static inline int check_proxy(A...) { return 0; } };
   void assertMessage();
@@ -2147,44 +2079,6 @@ int gl_meshZapFace(gameswf::Self *a1);
 uint32_t ** gl_meshUnion(uint32_t **a1, gameswf::Self *a2);
 int gl_meshDeleteMesh(gameswf::Self *a1);
 namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-} // namespace gameswf
-namespace gameswf {
-  namespace render {
-  } // namespace render
-} // namespace gameswf
-namespace gameswf {
   template <typename T1, typename T2, typename T3> inline int Strcpy_s(T1 self, T2 a2, T3 src) { return Strcpy_s((gameswf::Self *)(uintptr_t)self, (char *)(uintptr_t)a2, (gameswf::Self *)(uintptr_t)src); }
   template <typename T1, typename std::enable_if<!std::is_convertible<T1, gameswf::Self *>::value, int>::type = 0> inline int free_internal(T1 self) { return free_internal((gameswf::Self *)(uintptr_t)self); }
 }
@@ -2560,9 +2454,6 @@ namespace gameswf { namespace DisplayList {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value && g4_can_pass<A2, const gameswf::StringI::Self *>::value)), int>::type = 0> inline int getCharacterByNameI(A1 a1, A2 a2) { return gameswf::DisplayList::getCharacterByNameI(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<const gameswf::StringI::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, gameswf::DisplayList::Self *>::value && g4_can_pass<A2, gameswf::Character::Self **>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, const gameswf::CxForm::Self *>::value && g4_can_pass<A5, const gameswf::Matrix::Self *>::value && g4_can_pass<A6, const gameswf::Effect::Self *>::value && g4_can_pass<A7, float>::value && g4_can_pass<A8, uint16_t>::value)), int>::type = 0> inline gameswf::Self * replaceDisplayObject(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return gameswf::DisplayList::replaceDisplayObject(g4_arg_cast<gameswf::DisplayList::Self *>(a1), g4_arg_cast<gameswf::Character::Self **>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<const gameswf::CxForm::Self *>(a4), g4_arg_cast<const gameswf::Matrix::Self *>(a5), g4_arg_cast<const gameswf::Effect::Self *>(a6), g4_arg_cast<float>(a7), g4_arg_cast<uint16_t>(a8)); }
 } }
-namespace gameswf { namespace Edge {
-  // [Step 3: gameswf::Edge::Construct wired at end of header]
-} }
 namespace gameswf { namespace EventId {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::EventId::Self *>::value)), int>::type = 0> inline char * get_function_name(A1 a1) { return gameswf::EventId::get_function_name(g4_arg_cast<gameswf::EventId::Self *>(a1)); }
 } }
@@ -2830,9 +2721,6 @@ namespace gameswf { namespace String {
 } }
 namespace gameswf { namespace array_gameswf_ASValue_3ea8a1 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::array<gameswf::ASValue::Self> *>::value && g4_can_pass<A2, const bool *>::value)), int>::type = 0> inline void push_back_bool_id_c12604(A1 a1, A2 a2) { gameswf::array_gameswf_ASValue_3ea8a1::push_back_bool_id_c12604(g4_arg_cast<gameswf::array<gameswf::ASValue::Self> *>(a1), g4_arg_cast<const bool *>(a2)); }
-} }
-namespace gameswf { namespace gradientRecord {
-  // [Step 2: gameswf::gradientRecord::gradientRecord wired at end of header]
 } }
 namespace gameswf { namespace hash_gameswf_StringI_gameswf_a0f678 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>::value && g4_can_pass<A2, const gameswf::StringI::Self *>::value && g4_can_pass<A3, const gameswf::String::Self *>::value)), int>::type = 0> inline unsigned int add(A1 a1, A2 a2, A3 a3) { return gameswf::hash_gameswf_StringI_gameswf_a0f678::add(g4_arg_cast<gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **>(a1), g4_arg_cast<const gameswf::StringI::Self *>(a2), g4_arg_cast<const gameswf::String::Self *>(a3)); }

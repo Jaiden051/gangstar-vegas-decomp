@@ -352,10 +352,6 @@ namespace VoxGroupsSnapshotsManager {
 } // namespace VoxGroupsSnapshotsManager
 } // namespace vox
 namespace vox {
-namespace PriorityBankManager {
-} // namespace PriorityBankManager
-} // namespace vox
-namespace vox {
 namespace VoxEngineInternal {
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A2, vox::EmitterHandle::Self *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> inline int Get3DEmitterPosition(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return vox::VoxEngineInternal::Get3DEmitterPosition(g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<vox::EmitterHandle::Self *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<float *>(a5)); }
 } // namespace VoxEngineInternal

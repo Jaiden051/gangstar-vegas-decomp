@@ -102,7 +102,7 @@ int TiXmlPrinter::VisitExit()
 // Function: TiXmlUnknown::Print  (binary VA: 0x105ee20)
 // Original: TiXmlUnknown::Print
 // ----------------------------------------------------------------------------
-int TiXmlUnknown::Print(int a1, FILE *stream, int a3)
+int TiXmlUnknown::Print(const uint8_t *a1, FILE *stream, int a3)
 {
   int i;
 
@@ -118,7 +118,7 @@ int TiXmlUnknown::Print(int a1, FILE *stream, int a3)
 // Function: TiXmlComment::Print  (binary VA: 0x105eea0)
 // Original: TiXmlComment::Print
 // ----------------------------------------------------------------------------
-int TiXmlComment::Print(int a1, FILE *stream, int a3)
+int TiXmlComment::Print(const uint8_t *a1, FILE *stream, int a3)
 {
   int i;
 
@@ -140,7 +140,7 @@ int TiXmlComment::Print(int a1, FILE *stream, int a3)
 // Function: TiXmlDocument::Print  (binary VA: 0x105ef50)
 // Original: TiXmlDocument::Print
 // ----------------------------------------------------------------------------
-int TiXmlDocument::Print(int a1, FILE *stream, int a3)
+int TiXmlDocument::Print(const uint8_t *a1, FILE *stream, int a3)
 {
   int result;
   uint32_t *i;
@@ -151,7 +151,7 @@ int TiXmlDocument::Print(int a1, FILE *stream, int a3)
       1193,
       "virtual void TiXmlDocument::Print(FILE*, int) const",
       "cfile");
-  result = a1;
+  result = 0;
   for ( i = *(uint32_t **)(a1 + 24); i != nullptr; i = (uint32_t *)i[10] )
   {
     G4_VCALL<void>(i, 8, stream, a3);
@@ -638,7 +638,7 @@ int TiXmlPrinter::Visit(TiXmlPrinter::Self *self, unsigned int **a2)
 // Function: TiXmlText::Print  (binary VA: 0x105fb70)
 // Original: TiXmlText::Print
 // ----------------------------------------------------------------------------
-void TiXmlText::Print(int a1, FILE *stream, int a3)
+void TiXmlText::Print(const uint8_t *a1, FILE *stream, int a3)
 {
   int i;
   size_t n;
@@ -1823,7 +1823,7 @@ int TiXmlAttribute::Previous(TiXmlAttribute::Self *self)
 // Function: TiXmlAttribute::Print  (binary VA: 0x10615e0)
 // Original: TiXmlAttribute::Print
 // ----------------------------------------------------------------------------
-void TiXmlAttribute::Print(int a1, FILE *stream, int a3, TiXmlString::Self *a4)
+void TiXmlAttribute::Print(const uint8_t *a1, FILE *stream, int a3, TiXmlString::Self *a4)
 {
   int v4;
   char v5;
@@ -1925,7 +1925,7 @@ int TiXmlPrinter::VisitEnter(TiXmlPrinter::Self *self, const TiXmlElement::Self 
     for ( i = (TiXmlAttribute::Self *)(a3); i != nullptr; i = (TiXmlAttribute::Self *)TiXmlAttribute::Next(i) )
     {
       TiXmlString::append(v3, " ", 1u);
-      TiXmlAttribute::Print((int)(uintptr_t)(i), nullptr, 0, v3);
+      TiXmlAttribute::Print(reinterpret_cast<const uint8_t *>(i), nullptr, 0, v3);
     }
   }
   if ( *((uint32_t *)a2 + 6) != 0 )
@@ -2907,54 +2907,54 @@ void TiXmlBase::Destroy(TiXmlBase::Self *self)
 // Function: TiXmlNode::ToDocument  (binary VA: 0x1062f80)
 // Original: TiXmlNode::ToDocument
 // ----------------------------------------------------------------------------
-int TiXmlNode::ToDocument()
+TiXmlDocument * TiXmlNode::ToDocument()
 {
-  return 0;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: TiXmlNode::ToElement  (binary VA: 0x1062f90)
 // Original: TiXmlNode::ToElement
 // ----------------------------------------------------------------------------
-int TiXmlNode::ToElement()
+TiXmlElement * TiXmlNode::ToElement()
 {
-  return 0;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: TiXmlNode::ToComment  (binary VA: 0x1062fa0)
 // Original: TiXmlNode::ToComment
 // ----------------------------------------------------------------------------
-int TiXmlNode::ToComment()
+TiXmlComment * TiXmlNode::ToComment()
 {
-  return 0;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: TiXmlNode::ToUnknown  (binary VA: 0x1062fb0)
 // Original: TiXmlNode::ToUnknown
 // ----------------------------------------------------------------------------
-int TiXmlNode::ToUnknown()
+TiXmlUnknown * TiXmlNode::ToUnknown()
 {
-  return 0;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: TiXmlNode::ToText  (binary VA: 0x1062fc0)
 // Original: TiXmlNode::ToText
 // ----------------------------------------------------------------------------
-int TiXmlNode::ToText()
+TiXmlText * TiXmlNode::ToText()
 {
-  return 0;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: TiXmlNode::ToDeclaration  (binary VA: 0x1062fd0)
 // Original: TiXmlNode::ToDeclaration
 // ----------------------------------------------------------------------------
-int TiXmlNode::ToDeclaration()
+TiXmlDeclaration * TiXmlNode::ToDeclaration()
 {
-  return 0;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -3069,7 +3069,7 @@ TiXmlText::Self * TiXmlText::ToText_ea1063090(TiXmlText::Self *self)
 // Function: TiXmlDeclaration::Print  (binary VA: 0x10630a0)
 // Original: TiXmlDeclaration::Print
 // ----------------------------------------------------------------------------
-int TiXmlDeclaration::Print(int a1, int a2, int a3)
+int TiXmlDeclaration::Print(const uint8_t *a1, FILE *a2, int a3)
 {
   return G4_VCALL<int>(a1, 72, a2, a3, 0);
 }
@@ -4373,9 +4373,9 @@ int TiXmlNode::Identify(TiXmlNode::Self *a1, uint8_t *a2, int a3)
 // Function: TiXmlDocument::Parse  (binary VA: 0x1064910)
 // Original: TiXmlDocument::Parse
 // ----------------------------------------------------------------------------
-uint8_t * TiXmlDocument::Parse(int a1, uint8_t *a2, int *a3, int a4)
+uint8_t * TiXmlDocument::Parse(uint8_t *a1, uint8_t *a2, int *a3, int a4)
 {
-  int v4;
+  uint8_t *v4;
   int v5;
   int v6;
   int v7;
@@ -5227,7 +5227,7 @@ LABEL_27:
 // Function: TiXmlAttribute::Print  (binary VA: 0x1065dd0)
 // Original: TiXmlAttribute::Print
 // ----------------------------------------------------------------------------
-void TiXmlAttribute::Print(int a1, FILE *stream, int a3)
+void TiXmlAttribute::Print(const uint8_t *a1, FILE *stream, int a3)
 {
   TiXmlAttribute::Print(a1, stream, a3, nullptr);
 }

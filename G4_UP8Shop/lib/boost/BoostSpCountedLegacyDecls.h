@@ -7,36 +7,18 @@
 
 namespace boost {
   namespace detail {
-    namespace sp_counted_impl_p_asio_posix_mutex_9fd270 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace sp_counted_impl_p_asio_posix_mutex_9fd270
-    namespace sp_counted_impl_p_asio_ssl_openssl_init_ba_0bb469 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace sp_counted_impl_p_asio_ssl_openssl_init_ba_0bb469
     namespace sp_counted_impl_p_glotv3_SingletonMutexedP_62efec {
       struct Self { uint8_t opaque[256]; };
     } // namespace sp_counted_impl_p_glotv3_SingletonMutexedP_62efec
-    namespace sp_counted_impl_p_random_mersenne_twister_74f662 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace sp_counted_impl_p_random_mersenne_twister_74f662
     namespace sp_counted_impl_p_thread_5aea3c {
       struct Self { uint8_t opaque[256]; };
     } // namespace sp_counted_impl_p_thread_5aea3c
-    namespace sp_counted_impl_p_thread_data_bi_bind_t_un_e508ca {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace sp_counted_impl_p_thread_data_bi_bind_t_un_e508ca
-    namespace sp_counted_impl_pd_char_const_checked_array_6812b6 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace sp_counted_impl_pd_char_const_checked_array_6812b6
     namespace sp_counted_impl_pd_chatv2_Core_ChatLibEngin_b4a62c {
       struct Self { uint8_t opaque[256]; };
     } // namespace sp_counted_impl_pd_chatv2_Core_ChatLibEngin_b4a62c
     namespace sp_counted_impl_pd_glotv3_DNSClient_sp_ms_d_092e70 {
       struct Self { uint8_t opaque[256]; };
     } // namespace sp_counted_impl_pd_glotv3_DNSClient_sp_ms_d_092e70
-    namespace sp_counted_impl_pd_glotv3_EventParams_sp_ms_b141df {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace sp_counted_impl_pd_glotv3_EventParams_sp_ms_b141df
     namespace sp_counted_impl_pd_glotv3_TCPServer_sp_ms_d_4d3a46 {
       struct Self { uint8_t opaque[256]; };
     } // namespace sp_counted_impl_pd_glotv3_TCPServer_sp_ms_d_4d3a46

@@ -101,39 +101,6 @@ namespace ActorSwitchSwitch {
 namespace ActorTrigger {
   struct Self { uint8_t opaque[256]; };
 } // namespace ActorTrigger
-namespace g4_std {
-  namespace list_ActorGameCharacterState_fcbfea {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace list_ActorGameCharacterState_fcbfea
-} // namespace g4_std
-namespace ActorAddFloat {
-} // namespace ActorAddFloat
-namespace ActorAddInt {
-} // namespace ActorAddInt
-namespace ActorCancel {
-} // namespace ActorCancel
-namespace ActorCompareBool {
-} // namespace ActorCompareBool
-namespace ActorCompareFloat {
-} // namespace ActorCompareFloat
-namespace ActorCompareInt {
-} // namespace ActorCompareInt
-namespace ActorConvertorDoubleInt {
-} // namespace ActorConvertorDoubleInt
-namespace ActorConvertorFloatDouble {
-} // namespace ActorConvertorFloatDouble
-namespace ActorConvertorFloatInt {
-} // namespace ActorConvertorFloatInt
-namespace ActorConvertorIntFloat {
-} // namespace ActorConvertorIntFloat
-namespace ActorDelay {
-} // namespace ActorDelay
-namespace ActorDivideFloat {
-} // namespace ActorDivideFloat
-namespace ActorDivideInt {
-} // namespace ActorDivideInt
-namespace ActorEnd {
-} // namespace ActorEnd
 namespace ActorIncrement {
   grapher::ActorIncrement::Self * CreateInstance_eabc3d50(unsigned int a1, int a2, int a3);
 } // namespace ActorIncrement

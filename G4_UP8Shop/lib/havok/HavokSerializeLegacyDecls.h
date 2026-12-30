@@ -5,21 +5,12 @@
 
 struct hkDataClass_MemberInfo;
 struct hkDataObject_Handle;
-namespace BasicArrayImplementation_char_id_1c265f {
-  struct Self { uint8_t opaque[256]; };
-} // namespace BasicArrayImplementation_char_id_1c265f
-namespace BasicArrayImplementation_float_id_a635ab {
-  struct Self { uint8_t opaque[256]; };
-} // namespace BasicArrayImplementation_float_id_a635ab
 namespace BasicArrayImplementation_hkDataArrayImpl_e308bd {
   struct Self { uint8_t opaque[256]; };
 } // namespace BasicArrayImplementation_hkDataArrayImpl_e308bd
 namespace BasicArrayImplementation_hkDataObjectImpl_144f64 {
   struct Self { uint8_t opaque[256]; };
 } // namespace BasicArrayImplementation_hkDataObjectImpl_144f64
-namespace BasicArrayImplementation_unsigned_char_cf37ee {
-  struct Self { uint8_t opaque[256]; };
-} // namespace BasicArrayImplementation_unsigned_char_cf37ee
 namespace hkArray_hkDataClass_MemberInfo_h_3e2cfa {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArray_hkDataClass_MemberInfo_h_3e2cfa
@@ -35,9 +26,6 @@ namespace hkDataObject {
 namespace hkDataObjectToNative {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDataObjectToNative
-namespace hkDataObjectTypeAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDataObjectTypeAttribute
 namespace hkDataObjectUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDataObjectUtil
@@ -47,9 +35,6 @@ namespace hkDataObject_Value {
 namespace hkDataWorldCloner {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDataWorldCloner
-namespace hkMapBase_hkDataObject_Handle_Copi_036a93 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMapBase_hkDataObject_Handle_Copi_036a93
 namespace hkMapBase_hkDataObject_Handle_hkDa_0cdd4c {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMapBase_hkDataObject_Handle_hkDa_0cdd4c
@@ -80,14 +65,8 @@ namespace hkRootLevelContainer {
     struct Self { uint8_t opaque[256]; };
   } // namespace NamedVariant
 } // namespace hkRootLevelContainer
-namespace hkSerializeMultiMap_hkDataObject_Handle_Copi_b5390d {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSerializeMultiMap_hkDataObject_Handle_Copi_b5390d
 namespace hkSerializeUtil {
   struct Self { uint8_t opaque[256]; };
-  namespace FormatDetails {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace FormatDetails
   namespace LoadOptions {
     struct Self { uint8_t opaque[256]; };
   } // namespace LoadOptions
@@ -216,7 +195,6 @@ namespace hkDataObject {
   int destroyMember(hkDataObject::Self *self, const char *a2);
 } // namespace hkDataObject
 namespace hkDataObjectToNative {
-  extern uintptr_t fillNativeSimpleMember;
   int findClassOf(hkDataObjectToNative::Self *self, const hkDataObject::Self *a2);
   hkString::Self ** allocateObject(hkString::Self **a1, uint32_t *a2, hkClass::Self *a3, uint32_t *a4);
   hkDataObjectToNative::Self * fillNativeEnumMember(hkDataObjectToNative::Self *self, void *a2, const hkClassMember::Self *a3, const hkDataObject_Value::Self *a4, const hkClass::Self *a5);
@@ -244,7 +222,6 @@ namespace hkDataObject_Value {
   int getType(hkDataObject_Value::Self *self);
 } // namespace hkDataObject_Value
 namespace hkDataWorldCloner {
-  extern uintptr_t copySimpleValue;
   void Construct(hkDataWorldCloner::Self *self, hkDataWorld::Self *a2, const hkDataWorld::Self *a3);
   int findDestClass(hkDataWorldCloner::Self *self, const char *a2);
   int getClassMemberInfos(hkDataWorldCloner::Self *self, hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator::Self> *a2, const hkDataClass::Self *a3, const hkDataClass::Self *a4);
@@ -443,33 +420,8 @@ namespace hkSerializeUtil {
   int loadOnHeap(void *a1, size_t a2, hkSerializeUtil::LoadOptions::Self *a3, int a4, int a5, unsigned int a6);
 } // namespace hkSerializeUtil
 namespace hkStructureLayout {
-  extern uintptr_t CwNgcLayoutRules;
-  extern uintptr_t CwPs2LayoutRules;
-  extern uintptr_t CwPspLayoutRules;
-  extern uintptr_t CwWiiLayoutRules;
-  extern uintptr_t Gcc151PspLayoutRules;
-  extern uintptr_t Gcc295LinuxLayoutRules;
-  extern uintptr_t Gcc32Ps2LayoutRules;
-  extern uintptr_t Gcc33LinuxLayoutRules;
-  extern uintptr_t Gcc40MacIntelLayoutRules;
-  extern uintptr_t Gcc40MacPpcLayoutRules;
-  extern uintptr_t Gcc40iOSLayoutRules;
-  extern uintptr_t GccAmd64LinuxLayoutRules;
-  extern uintptr_t GccAndroidLayoutRules;
-  extern uintptr_t GccPs3LayoutRules;
-  extern uintptr_t GhsWiiULayoutRules;
   extern uintptr_t HostLayoutRules;
-  extern uintptr_t MsvcAmd64LayoutRules;
   extern uintptr_t MsvcWin32LayoutRules;
-  extern uintptr_t MsvcXboxLayoutRules;
-  extern uintptr_t Ps4LayoutRules;
-  extern uintptr_t Rvct3dsLayoutRules;
-  extern uintptr_t Sn10PspLayoutRules;
-  extern uintptr_t Sn31Ps2LayoutRules;
-  extern uintptr_t Sn393NgcLayoutRules;
-  extern uintptr_t SnPsVitaLayoutRules;
-  extern uintptr_t Xbox360LayoutRules;
-  extern uintptr_t XboxOneLayoutRules;
   void Construct(hkStructureLayout::Self *self);
   uint32_t * Construct(uint32_t *a1, uint32_t *a2);
   int computeMemberOffsetsInplace(uint8_t *a1, unsigned int a2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *a3, int a4);
@@ -562,9 +514,6 @@ hkVersionPatchManager::Self * sub_18B7CC0();
 namespace hkRootLevelContainer {
   template <typename A1> inline void * staticClass(A1) { return hkRootLevelContainer::staticClass(); }
 }
-namespace hkStructureLayout {
-// [Batch 9] removed ambiguous older template:   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return hkStructureLayout::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
 namespace hkMapBase_hkDataObject_Handle_hkDa_0cdd4c {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>> *>::value)), int>::type = 0> inline int clear(A1 a1) { return hkMapBase_hkDataObject_Handle_hkDa_0cdd4c::clear(g4_arg_cast<hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>> *>(a1)); }
   template <typename A1, typename A2, typename A3> inline int getSize(A1 a1, A2, A3) { return hkMapBase_hkDataObject_Handle_hkDa_0cdd4c::getSize(g4_arg_cast<hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>> *>(a1)); }
@@ -610,15 +559,10 @@ namespace hkSerializeUtil {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, void *>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, hkSerializeUtil::LoadOptions::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, unsigned int>::value)), int>::type = 0> inline int loadOnHeap(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkSerializeUtil::loadOnHeap(g4_arg_cast<void *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<hkSerializeUtil::LoadOptions::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<unsigned int>(a6)); }
 }
 namespace hkClassMemberAccessor {
-  extern uintptr_t Members;
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkClassMemberAccessor::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, const hkClassMember::Self *>::value) || (g4_can_pass<A1, hkClassMemberAccessor::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline void Construct(A1 a1, A2 a2, A3 a3) { hkClassMemberAccessor::Construct(g4_arg_cast<hkClassMemberAccessor::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<const hkClassMember::Self *>(a3)); }
 }
 namespace hkDataClass {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int getAllDeclaredMemberInfo(A1 a1, A2 a2) { return hkDataClass::getAllDeclaredMemberInfo(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-}
-namespace hkDataObjectToNative {
-  template <typename... Args> inline int copyIntoNativeArray(Args...) { return 0; }
-  template <typename... Args> inline int copyIntoRelArray(Args...) { return 0; }
 }
 namespace hkDataObjectUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDataObjectUtil::Self *>::value && g4_can_pass<A2, const hkClass::Self *>::value)), int>::type = 0> inline int getExtraStorageSize(A1 a1, A2 a2) { return hkDataObjectUtil::getExtraStorageSize(g4_arg_cast<hkDataObjectUtil::Self *>(a1), g4_arg_cast<const hkClass::Self *>(a2)); }

@@ -5,10 +5,6 @@
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 template <typename Base>
 struct TailProbe : Base {
     uint8_t tail;
@@ -81,7 +77,7 @@ TiXmlAttribute::~TiXmlAttribute() {
 }
 
 void TiXmlAttribute::Print(FILE *cfile, int depth) const {
-    TiXmlAttribute::Print(g4_ptr32(this), cfile, depth);
+    TiXmlAttribute::Print(reinterpret_cast<const uint8_t *>(this), cfile, depth);
 }
 
 const char *TiXmlAttribute::Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) {
@@ -113,7 +109,7 @@ TiXmlComment::~TiXmlComment() {
 }
 
 void TiXmlComment::Print(FILE *cfile, int depth) const {
-    TiXmlComment::Print(g4_ptr32(this), cfile, depth);
+    TiXmlComment::Print(reinterpret_cast<const uint8_t *>(this), cfile, depth);
 }
 
 const char *TiXmlComment::Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) {
@@ -125,7 +121,7 @@ const char *TiXmlComment::Parse(const char *p, TiXmlParsingData::Self *data, TiX
 }
 
 const TiXmlComment *TiXmlComment::ToComment() const { return this; }
-int TiXmlComment::ToComment() { return g4_ptr32(this); }
+TiXmlComment *TiXmlComment::ToComment() { return this; }
 
 TiXmlNode *TiXmlComment::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
@@ -149,7 +145,7 @@ TiXmlDeclaration::~TiXmlDeclaration() {
 }
 
 void TiXmlDeclaration::Print(FILE *cfile, int depth) const {
-    TiXmlDeclaration::Print(g4_ptr32(this), g4_ptr32(cfile), depth);
+    TiXmlDeclaration::Print(reinterpret_cast<const uint8_t *>(this), cfile, depth);
 }
 
 void TiXmlDeclaration::Print(FILE *cfile, int depth, TiXmlString::Self *str) const {
@@ -169,7 +165,7 @@ const char *TiXmlDeclaration::Parse(const char *p, TiXmlParsingData::Self *data,
 }
 
 const TiXmlDeclaration *TiXmlDeclaration::ToDeclaration() const { return this; }
-int TiXmlDeclaration::ToDeclaration() { return g4_ptr32(this); }
+TiXmlDeclaration *TiXmlDeclaration::ToDeclaration() { return this; }
 
 TiXmlNode *TiXmlDeclaration::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
@@ -191,19 +187,19 @@ TiXmlDocument::~TiXmlDocument() {
 }
 
 void TiXmlDocument::Print(FILE *cfile, int depth) const {
-    TiXmlDocument::Print(g4_ptr32(this), cfile, depth);
+    TiXmlDocument::Print(reinterpret_cast<const uint8_t *>(this), cfile, depth);
 }
 
 const char *TiXmlDocument::Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) {
     return reinterpret_cast<const char *>(TiXmlDocument::Parse(
-        g4_ptr32(this),
+        reinterpret_cast<uint8_t *>(this),
         reinterpret_cast<uint8_t *>(const_cast<char *>(p)),
         reinterpret_cast<int *>(data),
         static_cast<int>(enc)));
 }
 
 const TiXmlDocument *TiXmlDocument::ToDocument() const { return this; }
-int TiXmlDocument::ToDocument() { return g4_ptr32(this); }
+TiXmlDocument *TiXmlDocument::ToDocument() { return this; }
 
 TiXmlNode *TiXmlDocument::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
@@ -238,7 +234,7 @@ const char *TiXmlElement::Parse(const char *p, TiXmlParsingData::Self *data, TiX
 }
 
 const TiXmlElement *TiXmlElement::ToElement() const { return this; }
-int TiXmlElement::ToElement() { return g4_ptr32(this); }
+TiXmlElement *TiXmlElement::ToElement() { return this; }
 
 TiXmlNode *TiXmlElement::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
@@ -255,7 +251,7 @@ bool TiXmlElement::Accept(TiXmlVisitor *visitor) const {
 TiXmlText::~TiXmlText() = default;
 
 void TiXmlText::Print(FILE *cfile, int depth) const {
-    TiXmlText::Print(g4_ptr32(this), cfile, depth);
+    TiXmlText::Print(reinterpret_cast<const uint8_t *>(this), cfile, depth);
 }
 
 const char *TiXmlText::Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) {
@@ -267,7 +263,7 @@ const char *TiXmlText::Parse(const char *p, TiXmlParsingData::Self *data, TiXmlE
 }
 
 const TiXmlText *TiXmlText::ToText() const { return this; }
-int TiXmlText::ToText() { return g4_ptr32(this); }
+TiXmlText *TiXmlText::ToText() { return this; }
 
 TiXmlNode *TiXmlText::Clone() const {
     return reinterpret_cast<TiXmlNode *>(
@@ -284,7 +280,7 @@ bool TiXmlText::Accept(TiXmlVisitor *visitor) const {
 TiXmlUnknown::~TiXmlUnknown() = default;
 
 void TiXmlUnknown::Print(FILE *cfile, int depth) const {
-    TiXmlUnknown::Print(g4_ptr32(this), cfile, depth);
+    TiXmlUnknown::Print(reinterpret_cast<const uint8_t *>(this), cfile, depth);
 }
 
 const char *TiXmlUnknown::Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) {
@@ -296,7 +292,7 @@ const char *TiXmlUnknown::Parse(const char *p, TiXmlParsingData::Self *data, TiX
 }
 
 const TiXmlUnknown *TiXmlUnknown::ToUnknown() const { return this; }
-int TiXmlUnknown::ToUnknown() { return g4_ptr32(this); }
+TiXmlUnknown *TiXmlUnknown::ToUnknown() { return this; }
 
 TiXmlNode *TiXmlUnknown::Clone() const {
     return reinterpret_cast<TiXmlNode *>(

@@ -11,10 +11,6 @@ int32_t g4r_13eff00(void *g4p_this);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 template <typename Base>
 struct TailProbe : Base {
     uint8_t tail;
@@ -145,7 +141,7 @@ IOStream::~IOStream() {
 }
 
 int32_t IOStream::Open(const char *path, Mode mode) {
-    return IOStream::Open(g4_ptr32(this), const_cast<char *>(path), static_cast<int16_t>(mode));
+    return IOStream::Open(reinterpret_cast<uint8_t *>(this), const_cast<char *>(path), static_cast<int16_t>(mode));
 }
 
 int32_t IOStream::Close() {
@@ -165,7 +161,7 @@ int32_t IOStream::Write(const void *buf, uint32_t sz) {
 }
 
 int32_t IOStream::Seek(long offset, SeekMode mode) {
-    return IOStream::Seek(g4_ptr32(this), static_cast<int>(offset), static_cast<int>(mode));
+    return IOStream::Seek(reinterpret_cast<uint8_t *>(this), static_cast<int>(offset), static_cast<int>(mode));
 }
 
 long IOStream::Tell() {
@@ -411,7 +407,7 @@ FastWriter::~FastWriter() = default;
 
 void FastWriter::writeToString(const Value::Self &root, void *out) {
     FastWriter::writeToString(
-        g4_ptr32(this),
+        reinterpret_cast<uint8_t *>(this),
         const_cast<Value::Self *>(&root),
         static_cast<uint32_t *>(out));
 }
@@ -421,7 +417,7 @@ G4StdStringSret FastWriter::write(const Value::Self &root) {
     FastWriter::write(
         reinterpret_cast<FastWriter::Self *>(&ret),
         reinterpret_cast<const Value::Self *>(this),
-        g4_ptr32(&root));
+        &root);
     return ret;
 }
 
@@ -441,7 +437,7 @@ G4StdStringSret StyledWriter::write(const Value::Self &root) {
     StyledWriter::write(
         reinterpret_cast<StyledWriter::Self *>(&ret),
         reinterpret_cast<const Value::Self *>(this),
-        g4_ptr32(&root));
+        &root);
     return ret;
 }
 

@@ -255,7 +255,7 @@ void hkpToiCountViewer::Destroy(hkpToiCountViewer::Self *self)
 // Function: hkpToiCountViewer::contactPointCallback  (binary VA: 0x1835450)
 // Original: hkpToiCountViewer::contactPointCallback
 // ----------------------------------------------------------------------------
-int hkpToiCountViewer::contactPointCallback(int a1, int a2)
+int hkpToiCountViewer::contactPointCallback(uint8_t *a1, const uint8_t *a2)
 {
   int v2;
   int result;

@@ -76,26 +76,25 @@ Pickupable::Pickupable(const char *className, int32_t pickupType)
     if (static_cast<uint32_t>(m_pickupType) <= 1u)
     {
         G4VectorRaw *vec = &mgr->m_pickupables[m_pickupType];
-        uint32_t *finish = static_cast<uint32_t *>(vec->m_finish);
-        if (finish == static_cast<uint32_t *>(vec->m_endOfStorage))
+        Pickupable **finish = static_cast<Pickupable **>(vec->m_finish);
+        if (finish == static_cast<Pickupable **>(vec->m_endOfStorage))
         {
             uint32_t selfPtr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
             g4_std::vector_Pickupable_55f798::M_insert_aux(
                 static_cast<int>(reinterpret_cast<uintptr_t>(vec)),
-                finish,
+                reinterpret_cast<uint32_t *>(finish),
                 static_cast<int>(reinterpret_cast<uintptr_t>(&selfPtr))); // G4_PTR32
         }
         else
         {
             if (finish != nullptr)
-                *finish = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
+                *finish = this;
             vec->m_finish = finish + 1;
         }
-        uint32_t startAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec->m_start)); // G4_PTR32
         if (m_pickupType == 0)
-            mgr->m_field38 = startAddr;
+            mgr->m_field38 = vec->m_start;
         else
-            mgr->m_field3C = startAddr;
+            mgr->m_field3C = vec->m_start;
     }
 }
 

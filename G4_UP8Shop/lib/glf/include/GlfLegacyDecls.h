@@ -77,7 +77,6 @@ namespace glf { namespace Tls_glf_Thread_10f82f {
   void Destroy(glf::Tls<glf::Thread::Self *> *self);
 } } // namespace glf::Tls_glf_Thread_10f82f
 namespace glf { namespace Tls_glf_Thread_NativeTls_4851fb {
-  struct Self { uint8_t opaque[256]; };
   void Destroy(glf::Tls<glf::Thread::NativeTls> *self);
 } } // namespace glf::Tls_glf_Thread_NativeTls_4851fb
 namespace glf { namespace TypegScopeMsgs_glf_ScopeMsg_f28cf0 {

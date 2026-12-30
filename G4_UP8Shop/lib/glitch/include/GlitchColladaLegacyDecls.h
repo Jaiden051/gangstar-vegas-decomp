@@ -36,21 +36,8 @@ namespace boost {
   namespace scoped_array_vector_intrusive_ptr_col_98b346 {
     struct Self { uint8_t opaque[256]; };
   } // namespace scoped_array_vector_intrusive_ptr_col_98b346
-  namespace unordered {
-    namespace detail {
-      namespace table_unordered_map_SAllocator_98fa86 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace table_unordered_map_SAllocator_98fa86
-    } // namespace detail
-  } // namespace unordered
 } // namespace boost
 namespace g4_std {
-  namespace list_collada_CRootSceneNode_S_aed553 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace list_collada_CRootSceneNode_S_aed553
-  namespace vector_intrusive_ptr_collada_CP_41869e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_collada_CP_41869e
   namespace vector_intrusive_ptr_collada_IS_ff7afa {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_intrusive_ptr_collada_IS_ff7afa
@@ -1817,7 +1804,6 @@ namespace ISceneNodeAnimator {
     /* [W26-S9] converted glitch::collada::CAnimationIOStringParam */
     /* [W26-S9C] CAnimationPackage defined in GlitchColladaTypes.h */
     /* [W26-S9D2] converted glitch::collada::CBillboardSceneNode */
-    extern uintptr_t CBlendingUnit;
     /* [W26-S9D2] converted glitch::collada::CCameraFreeSceneNode */
     /* [W26-S9D2] converted glitch::collada::CCameraSceneNode */
     /* [W26-S9] converted glitch::collada::CColladaFactoryChooseSkin */
@@ -1845,21 +1831,12 @@ namespace CTimelineController { struct Self { uint8_t opaque[256]; }; Self *Cons
 namespace CTimelineControllerClone { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
 #endif
 
-    extern uintptr_t E_PREPARE_BUFFER_STEP;
     extern uintptr_t GlitchMotionNodeUID;
     /* [W26-S9D1] converted glitch::collada::IAnimationDictionary */
     /* [W26-S9] converted glitch::collada::IParametricController */
     extern uintptr_t SAnimation;
     struct SAnimationAccessor;
-    extern uintptr_t SAnimationAccessorCookie;
-    extern uintptr_t SAnimationClip;
-    namespace SAnimationClipID { /* Self already defined */ }
-    extern uintptr_t SAnimationClipRangeCompare;
-    extern uintptr_t SAnimationTrackHandlingType;
-    extern uintptr_t SArticulatedSystem;
-    extern uintptr_t SBufferConfig;
     extern uintptr_t SCamera;
-    extern uintptr_t SChannel;
     extern uintptr_t SClipWeight;
     extern uintptr_t SCollada;
     extern uintptr_t SController;
@@ -1884,23 +1861,11 @@ namespace CTimelineControllerClone { struct Self { uint8_t opaque[256]; }; templ
     extern uintptr_t SInstanceMaterial;
     extern uintptr_t SInstanceModularSkin;
     extern uintptr_t SInstanceStreamingCommand;
-    extern uintptr_t SKinematicsModel;
-    extern uintptr_t SLibraryAnimationClips;
     extern uintptr_t SLight;
     extern uintptr_t SMaterial;
     extern uintptr_t SNode;
-    extern uintptr_t SPass;
-    extern uintptr_t SPlatformTechniqueMap;
-    extern uintptr_t SProcessBufferConfig;
-    struct SProfileGLES2Traits { uint8_t opaque[8]; };
-    struct SProfileNullTraits { uint8_t opaque[8]; };
-    extern uintptr_t SRenderStatesGLES;
-    extern uintptr_t SSkin;
-    extern uintptr_t SSkinBuffer;
-    extern uintptr_t SSkinCache;
     extern uintptr_t SStreamingCommand;
     extern uintptr_t STechnique;
-    template <typename T = void, typename... A> inline int createMaterialRendererForProfile(A...) { return 0; }
 
     uint32_t * createTable(glitch::scene::ISceneNode::Self *a1, int *a2, int a3);
     void createTable(glitch::collada::CRootSceneNode::Self *a1, int *a2);
@@ -2031,11 +1996,6 @@ int sub_D67BC0(int a1, int a2, int a3, glitch::collada::CBillboardSceneNode *a4,
 int (**sub_873060(glitch::collada::CRootSceneNode::Self *a1, uint32_t *a2))(int);
 namespace glitch {
   namespace collada {
-    /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
     /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ // namespace CModularSkinnedMesh
   } // namespace collada
 } // namespace glitch
@@ -2100,24 +2060,7 @@ namespace ISceneNodeAnimator {
  // namespace ISceneNodeAnimator
   } // namespace collada
 } // namespace glitch
-namespace glitch {
-  namespace collada {
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-  } // namespace collada
-} // namespace glitch
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CMaterialApplicatorInfo */ } } }
 namespace g4_std {
   void fill_collada_CParametricContr_19761f(glitch::collada::CParametricControllerBlender::SControllerSlot *a1, glitch::collada::CParametricControllerBlender::SControllerSlot *a2, const glitch::collada::CParametricControllerBlender::SControllerSlot *a3);
 } // namespace g4_std
@@ -2131,8 +2074,6 @@ namespace glitch { namespace collada {
   int convertMAX2BDAE();
   int convertDAE2BDAE();
 } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationSet */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationSetTransformationTemplate */ } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   int linkInstanceMaterial(int a1, int a2);
   int getJointDOF(int a1, int a2, int a3, int a4);
@@ -2147,25 +2088,15 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   int constructIKSolver(int a1, int a2, int a3);
   void Destroy(volatile int32_t ***self);
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactoryWrapperBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCylindricalParametricController3D */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CDynamicAnimationSet */ } }
 /* [W26-S9D2] converted glitch::collada::CForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CLODMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 namespace glitch { namespace collada { namespace CModularSkinnedMeshBatchManager {
   int release(pthread_mutex_t **self, const glitch::collada::modularSkinnedMesh::SKey *a2);
   int add(__m128d a1, boost::unordered::detail::table<boost::unordered::detail::map<glitch::core::SAllocator<std::pair<glitch::collada::modularSkinnedMesh::SKey const, std::pair<int, std::vector<glitch::collada::modularSkinnedMesh::SSharedModularBuffer, glitch::core::SAllocator<glitch::collada::modularSkinnedMesh::SSharedModularBuffer, (glitch::memory::E_MEMORY_HINT)0>> const*>>, (glitch::memory::E_MEMORY_HINT)0>, glitch::collada::modularSkinnedMesh::SKey, std::pair<int, std::vector<glitch::collada::modularSkinnedMesh::SSharedModularBuffer, glitch::core::SAllocator<glitch::collada::modularSkinnedMesh::SSharedModularBuffer, (glitch::memory::E_MEMORY_HINT)0>> const*>, glitch::collada::CModularSkinnedMeshBatchManager::SHash, glitch::collada::CModularSkinnedMeshBatchManager::SEqualTo>> *a2, glitch::collada::modularSkinnedMesh::SKey *a3, const glitch::collada::modularSkinnedMesh::SModularBuffer **a4);
 } } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController2DBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController3d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricControllerBlender */ } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CPlanarParametricController2d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CResFileManager */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2202,8 +2133,6 @@ namespace CSceneNodeAnimatorSynchronizedBlender {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSphericalParametricController2d */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace ISceneNodeAnimator {
@@ -2213,10 +2142,6 @@ namespace ISceneNodeAnimator {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CTextureTransformEx */ } } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ } } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CSoftwareSkinTechnique */ } } }
 namespace glitch { namespace collada {
   namespace CColladaDatabase { void Destroy(void *self); }
   /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
@@ -2227,10 +2152,6 @@ namespace glitch { namespace collada {
 /* [W26-S9D2] converted glitch::collada::CWindForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CGravityForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CResFileManager */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationSetTransformationTemplate */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 #endif
@@ -2246,7 +2167,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CRootSceneNode::Self *>::value)), int>::type = 0> inline void sub_85FCC0(A1 a1) { ::sub_85FCC0(g4_arg_cast<glitch::collada::CRootSceneNode::Self *>(a1)); }
 /* [W26-S9D2] converted glitch::collada::CForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CResFileManager */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CSceneNodeAnimatorSet {
@@ -2256,21 +2176,11 @@ namespace CSceneNodeAnimatorSet {
 }
 #endif
  } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { namespace CColladaDatabase {
-  // [Step 2: glitch::collada::CColladaDatabase::getEffect wired at end of header]
-} } }
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
@@ -2280,10 +2190,8 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline uint32_t * sub_87FBA0(A1 a1, A2 a2, A3 a3) { return ::sub_87FBA0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a3)); }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationFilterBase */ } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   // [Step 2: glitch::collada::CColladaDatabase::getAnimationPackage wired at end of header]
   // [Step 2: glitch::collada::CColladaDatabase::constructAnimationSet wired at end of header]
@@ -2294,11 +2202,8 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * constructAnimator(A1 a1, A2 a2, A3 a3) { return glitch::collada::CColladaDatabase::constructAnimator(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a3)); }
   // [Step 3: glitch::collada::CColladaDatabase::getMaterial wired at end of header]
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CResFileManager */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2334,13 +2239,11 @@ namespace ISceneNodeAnimator {
 }
 #endif
  } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVisibilityEx */ } } }
 namespace glitch { namespace collada { namespace detail {
   namespace ISceneNodeAnimatorChannelType { extern uintptr_t CompatibilityTable; }
   /* [W26-S9] converted glitch::collada::detail::ISkinTechnique */
   char *constructCompatibilityTable();
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2350,28 +2253,13 @@ namespace CSceneNodeAnimatorSnapShot {
 }
 #endif
  } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVisibilityEx */ } } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVector3dEx */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVisibilityEx */ } } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVector3dEx */ } } }
 namespace glitch { namespace collada {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::ISceneNode::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline uint32_t * createTable(A1 a1, A2 a2, A3 a3) { return glitch::collada::createTable(g4_arg_cast<glitch::scene::ISceneNode::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3)); }
 } }
 namespace glitch { namespace collada { namespace CAnimationStreamingManager {
   Self *Construct( Self *self);
-} } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTargets */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTrackHandlersCookie */ } }
-namespace glitch { namespace collada { namespace CColladaDatabase {
-  // [Step 2: glitch::collada::CColladaDatabase::getAnimationClip wired at end of header]
-  // [Step 2: glitch::collada::CColladaDatabase::getVisualScene wired at end of header]
-  // [Step 2: glitch::collada::CColladaDatabase::getAnimationSegment wired at end of header]
-  // [Step 2: glitch::collada::CColladaDatabase::getBlendableAnimation wired at end of header]
-  // [Step 2: glitch::collada::CColladaDatabase::getDefaultValue wired at end of header]
-  // [Step 2: glitch::collada::CColladaDatabase::getAnimationClipLibrary wired at end of header]
-  // [Step 2: glitch::collada::CColladaDatabase::getAnimation wired at end of header]
 } } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
@@ -2416,20 +2304,11 @@ namespace ISceneNodeAnimator {
 }
 #endif
  } }
-namespace glitch { namespace collada { namespace detail {
-  /* [W26-S9C] CAnimationFilter defined in GlitchColladaTypes.h */
-} } }
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationFilterBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CWindForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTargets */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2439,25 +2318,15 @@ namespace CSceneNodeAnimatorBlenderBase {
 #endif
  } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationFilterBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationIOParam */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationSetTransformationTemplate */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTrackHandlers */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTreeCookie */ } }
 /* [W26-S9D2] converted glitch::collada::CCameraFreeSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactoryCommonSkinned */ } }
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCylindricalParametricController3D */ } }
 /* [W26-S9D2] converted glitch::collada::CDeflectorForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CDynamicAnimationSet */ } }
 /* [W26-S9D2] converted glitch::collada::CForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CGravityForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CLODMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 /* [W26-S9D2] converted glitch::collada::CMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CNoTimelineController {
@@ -2465,12 +2334,7 @@ namespace CNoTimelineController {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::COnDemandReader */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController1DBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController3d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricControllerBlender */ } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CPlanarParametricController2d */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CSceneNodeAnimatorTrackBlender {
@@ -2478,7 +2342,6 @@ namespace CSceneNodeAnimatorTrackBlender {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSphericalParametricController2d */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CTimelineController {
@@ -2488,9 +2351,6 @@ namespace CTimelineController {
  } }
 /* [W26-S9D2] converted glitch::collada::CVortexForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CWindForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IAnimationSetTemplate */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IParametricController */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace ISceneNodeAnimator {
@@ -2498,12 +2358,10 @@ namespace ISceneNodeAnimator {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
 namespace g4_dtor_deleting {
   void dd_CBillboardSceneNode_c3924a(glitch::collada::CBillboardSceneNode *self);
   void dd_CCameraSceneNode_a592af(glitch::collada::CCameraSceneNode *self);
 } // namespace g4_dtor_deleting
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactoryCommonSkinned */ } }
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2522,16 +2380,10 @@ namespace CTimelineController {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IParametricController */ } }
-namespace glitch { namespace collada { namespace CColladaDatabase {
-  // [Step 2: glitch::collada::CColladaDatabase::getKinematicsModel wired at end of header]
-} } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int getDummy(A1 a1, A2 a2, A3 a3) { return glitch::collada::CColladaDatabase::getDummy(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CDeflectorForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada {
@@ -2540,7 +2392,6 @@ namespace glitch { namespace collada {
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int linkInstanceMaterial(A1 a1, A2 a2) { return glitch::collada::CColladaDatabase::linkInstanceMaterial(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada {
   glitch::video::CMaterialRenderer::Self **createMaterialRenderer( glitch::video::CMaterialRenderer::Self **self, const glitch::collada::CColladaDatabase::Self *a2, glitch::video::IVideoDriver::Self *a3, const char *a4, const ::SEffectList *a5, glitch::collada::CRootSceneNode::Self *a6, glitch::collada::CColladaFactory::Self *a7);
@@ -2549,7 +2400,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   // [Step 2: glitch::collada::CColladaDatabase::getGeometry wired at end of header]
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int getJointDOF(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::getJointDOF(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CGravityForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 namespace glitch { namespace collada {
@@ -2563,111 +2413,53 @@ namespace glitch { namespace collada {
 namespace glitch { namespace collada {
   glitch::video::CMaterialRenderer::Self **createMaterialRenderer( glitch::video::CMaterialRenderer::Self **self, const glitch::collada::CColladaDatabase::Self *a2, glitch::video::IVideoDriver::Self *a3, const char *a4, const glitch::collada::SEffectList *a5, glitch::collada::CRootSceneNode::Self *a6, glitch::collada::CColladaFactory::Self *a7);
 } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
 namespace glitch { namespace collada {
   glitch::video::CMaterialRenderer::Self **createMaterialRenderer( glitch::video::CMaterialRenderer::Self **self, const glitch::collada::CColladaDatabase::Self *a2, glitch::video::IVideoDriver::Self *a3, const char *a4, const glitch::collada::SEffectList *a5, glitch::collada::CRootSceneNode::Self *a6, glitch::collada::CColladaFactory::Self *a7);
 } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CDeflectorForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
 namespace glitch { namespace collada {
   glitch::video::CMaterialRenderer::Self **createMaterialRenderer( glitch::video::CMaterialRenderer::Self **self, const glitch::collada::CColladaDatabase::Self *a2, glitch::video::IVideoDriver::Self *a3, const char *a4, const glitch::collada::SEffectList *a5, glitch::collada::CRootSceneNode::Self *a6, glitch::collada::CColladaFactory::Self *a7);
 } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
 namespace glitch { namespace collada { namespace CModularSkinnedMeshBatchManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, const glitch::collada::modularSkinnedMesh::SKey *>::value)), int>::type = 0> inline int release(A1 a1, A2 a2) { return glitch::collada::CModularSkinnedMeshBatchManager::release(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<const glitch::collada::modularSkinnedMesh::SKey *>(a2)); }
 } } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTrackHandlers */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactoryCommonSkinned */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactoryWrapperBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCylindricalParametricController3D */ } }
 /* [W26-S9D2] converted glitch::collada::CGravityForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 namespace glitch { namespace collada { namespace CModularSkinnedMeshBatchManager {
   struct Self { uint8_t opaque[256]; };
   // [Step 2: glitch::collada::CModularSkinnedMeshBatchManager::findAndIncrement wired at end of header]
   void Destroy(pthread_mutex_t **self);
   Self *findAndIncrement(Self *self, pthread_mutex_t **a2, int *a3);
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController1DBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController3d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CPlanarParametricController2d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSphericalParametricController2d */ } }
 /* [W26-S9D2] converted glitch::collada::CVortexForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CFloatEx */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CMaterialApplicatorInfo */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVector3dEx */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVisibilityEx */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CWeightEx */ } } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ } } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh {
   namespace SCategory { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
 } } }
 namespace glitch { namespace collada { namespace CAnimationStreamingManager {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline Self * Construct(A1 a1, A2, A3, A4, A5) { return glitch::collada::CAnimationStreamingManager::Construct(g4_arg_cast<Self *>(a1)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTrackWeights */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int fillLodSceneNode(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glitch::collada::CColladaDatabase::fillLodSceneNode(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactoryCommonSkinned */ } }
 /* [W26-S9D2] converted glitch::collada::CCommandSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCylindricalParametricController3D */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
 namespace glitch { namespace collada { namespace CMotionListener_intrusive_ptr_scene_ISce_60822a {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::collada::CMotionListener_intrusive_ptr_scene_ISce_60822a::Destroy(g4_arg_cast<glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>(a1)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CPlanarParametricController2d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSphericalParametricController2d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ } } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh { namespace SCategory {
   Self *SCategory( Self *self, const Self *a2);
 } } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, volatile int32_t **>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, glitch::collada::CRootSceneNode::Self **>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, volatile int32_t **>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * constructNode(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::collada::CColladaDatabase::constructNode(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a2), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<volatile int32_t **>(a5)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CCommandSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCylindricalParametricController3D */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 namespace glitch { namespace collada { namespace CMotionListener_intrusive_ptr_scene_ISce_60822a {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>::value)), int>::type = 0> inline void Destroy_ead7e3e0(A1 a1) { glitch::collada::CMotionListener_intrusive_ptr_scene_ISce_60822a::Destroy_ead7e3e0(g4_arg_cast<glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>(a1)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController3d */ } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CTimelineControllerClone {
@@ -2695,25 +2487,16 @@ namespace CTimelineControllerClone {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ } } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CSoftwareSkinTechnique */ } } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh { namespace SCategory {
   // [Step 2: glitch::collada::modularSkinnedMesh::SCategory::reset wired at end of header]
   Self *Construct( Self *self);
   volatile int32_t *reset( Self *self);
 } } } }
 /* [W26-S9D2] converted glitch::collada::CCommandSceneNode */
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CSoftwareSkinTechnique */ } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationSet */ } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CTextureTransformEx */ } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, volatile int32_t **>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, glitch::collada::CRootSceneNode::Self **>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, volatile int32_t **>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * constructNode(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::collada::CColladaDatabase::constructNode(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a2), g4_arg_cast<const boost::intrusive_ptr<glitch::io::IReadFile> *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<volatile int32_t **>(a5)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CDynamicAnimationSet */ } }
 /* [W26-S9D2] converted glitch::collada::CForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController1DBase */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricControllerBlender */ } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2741,40 +2524,27 @@ namespace ISceneNodeAnimator {
 }
 #endif
  } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CTextureTransformEx */ } } }
 /* [W26-S9D2] converted glitch::collada::CCameraFreeSceneNode */
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
-namespace glitch { namespace collada { namespace CShadowSceneNode { int getType(); } } }
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 /* [W26-S9D2] converted glitch::collada::CMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
 /* [W26-S9D2] converted glitch::collada::CCameraFreeSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCylindricalParametricController3D */ } }
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 /* [W26-S9D2] converted glitch::collada::CMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CAnimationTrackWeights */ } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, const glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A4, glitch::collada::CColladaFactory::Self *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::Construct(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a3), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a4)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricControllerBlender */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IParametricController */ } }
 namespace g4_std {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CParametricControllerBlender::SControllerSlot *>::value && g4_can_pass<A2, glitch::collada::CParametricControllerBlender::SControllerSlot *>::value && g4_can_pass<A3, const glitch::collada::CParametricControllerBlender::SControllerSlot *>::value)), int>::type = 0> inline void fill_collada_CParametricContr_19761f(A1 a1, A2 a2, A3 a3) { g4_std::fill_collada_CParametricContr_19761f(g4_arg_cast<glitch::collada::CParametricControllerBlender::SControllerSlot *>(a1), g4_arg_cast<glitch::collada::CParametricControllerBlender::SControllerSlot *>(a2), g4_arg_cast<const glitch::collada::CParametricControllerBlender::SControllerSlot *>(a3)); }
 } // namespace g4_std
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CRootSceneNode::Self **>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, glitch::collada::CRootSceneNode::Self **>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline glitch::collada::CRootSceneNode::Self ** constructNode(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::constructNode(g4_arg_cast<glitch::collada::CRootSceneNode::Self **>(a1), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9D1] converted glitch::collada::CAnimationDictionary */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CCircularParametricController1d */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CParametricController2DBase */ } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
-namespace glitch { namespace collada { /* [W26-S9D1] converted glitch::collada::IAnimationDictionary */ } }
 namespace glitch { namespace collada {
   /* [W26-S9D1] converted glitch::collada::CAnimationDictionary */
   /* [W26-S9D1] converted glitch::collada::IAnimationDictionary */
@@ -2808,11 +2578,6 @@ namespace ISceneNodeAnimator {
 #endif
 
   /* [W26-S9] converted glitch::collada::CAnimationTrackEx */
-  namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CTextureTransformEx */ }
-  namespace detail {
-    /* [W26-S9] converted glitch::collada::detail::CSoftwareSkinTechnique */
-    /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */
-  }
 } }
 namespace glitch {
   namespace collada {
@@ -2866,16 +2631,6 @@ namespace CTimelineControllerClone {
     }
 #endif
 
-    namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CTextureTransformEx */ }
-    namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ }
-  }
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-    namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ }
-    /* [W26-S9D2] converted glitch::collada::CCameraFreeSceneNode */
-    /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
-    /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
   }
 } // namespace glitch
 namespace glitch { namespace collada { namespace CColladaDatabase {
@@ -3023,35 +2778,17 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getVisualScene(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getVisualScene_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getVisualScene(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getVisualScene(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CColladaFactory */ } }
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
 /* [W26-S9D2] converted glitch::collada::CDeflectorForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CGravityForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CModularSkinnedMesh */ } }
 namespace glitch { namespace collada { namespace CModularSkinnedMeshBatchManager {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMeshBatchManager::Self *>::value && g4_can_pass<A2, pthread_mutex_t **>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline auto findAndIncrement(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CModularSkinnedMeshBatchManager::findAndIncrement(g4_arg_cast<glitch::collada::CModularSkinnedMeshBatchManager::Self *>(a1), g4_arg_cast<pthread_mutex_t **>(a2), g4_arg_cast<int *>(a3)); }
   template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto findAndIncrement(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMeshBatchManager::findAndIncrement(g4_arg_cast<glitch::collada::CModularSkinnedMeshBatchManager::Self *>(a1), g4_arg_cast<pthread_mutex_t **>(a2), g4_arg_cast<int *>(a3)); }
 } } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CMorphingMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CResFileManager */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CResFileManager */ } }
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
@@ -3081,7 +2818,6 @@ namespace CSceneNodeAnimatorTrackBlender {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::CSkinnedMesh */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CTimelineController {
@@ -3093,7 +2829,6 @@ namespace CTimelineController {
  } }
 /* [W26-S9D2] converted glitch::collada::CVortexForceSceneNode */
 /* [W26-S9D2] converted glitch::collada::CWindForceSceneNode */
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::IMesh */ } }
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace ISceneNodeAnimator {
@@ -3111,13 +2846,6 @@ namespace ISceneNodeAnimator {
 }
 #endif
  } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { /* [W26-S9] converted glitch::collada::ISkinnedMesh */ } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVector3dEx */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVisibilityEx */ } } }
-namespace glitch { namespace collada { namespace animation_track { /* [W26-S9] converted glitch::collada::animation_track::CVisibilityEx */ } } }
-namespace glitch { namespace collada { namespace detail { /* [W26-S9] converted glitch::collada::detail::CHardwareMatrixSkinTechnique */ } } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh { namespace SCategory {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::modularSkinnedMesh::SCategory::Self *>::value)), int>::type = 0> inline auto reset(A1 a1) { return ::glitch::collada::modularSkinnedMesh::SCategory::reset(g4_arg_cast<glitch::collada::modularSkinnedMesh::SCategory::Self *>(a1)); }
   template <typename A1, typename Extra1, typename... ExtraRest> inline auto reset(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::modularSkinnedMesh::SCategory::reset(g4_arg_cast<glitch::collada::modularSkinnedMesh::SCategory::Self *>(a1)); }

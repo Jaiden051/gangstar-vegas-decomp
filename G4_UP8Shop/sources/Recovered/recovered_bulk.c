@@ -20979,7 +20979,7 @@ int32_t g4r_1842e10(uint32_t * g4p_this, uint32_t * g4p_a2);
 uint32_t * g4r_184bb00(uint32_t * g4p_this, int32_t g4p_a2);
 int32_t g4r_184d330(uint32_t * g4p_this);
 uint32_t * g4r_1850880(uint32_t * g4p_a1, uint8_t * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5, int32_t * g4p_a6, int32_t * g4p_a7, int32_t * g4p_a8);
-int32_t g4r_1863e90(uint32_t * g4p_a1, uint32_t g4p_a2_lo, uint32_t g4p_a2_hi, int32_t g4p_a3);
+int32_t g4r_1863e90(uint32_t * g4p_a1, uint32_t g4p_a2_lo, const void * g4p_a2_hi, int32_t g4p_a3);
 uint32_t * g4r_187df90(uint32_t * g4p_this, char * g4p_a2, uint32_t * g4p_a3);
 uint32_t * g4r_1894970(uint32_t * g4p_a1, char * g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4);
 int32_t g4r_18a32e0(int32_t g4p_a1, uint32_t * g4p_a2);
@@ -168858,7 +168858,7 @@ LABEL_2:
 #undef v13
 
 // x86 VA 0x1863e90  _ZN29hkpVehicleDefaultTransmission16calcTransmissionEfPK18hkpVehicleInstanceRN22hkpVehicleTransmission18TransmissionOutputE  (sp fixes: )
-int32_t g4r_1863e90(uint32_t * g4p_a1, uint32_t g4p_a2_lo, uint32_t g4p_a2_hi, int32_t g4p_a3)
+int32_t g4r_1863e90(uint32_t * g4p_a1, uint32_t g4p_a2_lo, const void * g4p_a2_hi, int32_t g4p_a3)
 {
   unsigned char _g4sf[48] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -168871,7 +168871,7 @@ int32_t g4r_1863e90(uint32_t * g4p_a1, uint32_t g4p_a2_lo, uint32_t g4p_a2_hi, i
 #define v7 (*(float *)(_g4sf + 8))
 #define v8 (*(uint8_t (*)[9])(_g4sf + 15))
   a1 = g4p_a1;
-  a2 = ((int64_t)(((uint64_t)g4p_a2_hi << 32) | g4p_a2_lo));
+  a2 = ((int64_t)(((uint64_t)(uintptr_t)g4p_a2_hi << 32) | g4p_a2_lo));
   a3 = g4p_a3;
   (*(void (__cdecl **)(int, int, int, int))(*a1 + 32))((int)v8, (int)a1, SHIDWORD(a2), a3);
   *(_BYTE *)(a3 + 13) = v8[0];

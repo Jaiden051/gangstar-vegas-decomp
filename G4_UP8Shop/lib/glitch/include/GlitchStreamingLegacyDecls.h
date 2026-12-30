@@ -12,17 +12,8 @@ namespace glitch {
   } // namespace streaming
 } // namespace glitch
 namespace boost {
-  namespace object_pool_streaming_CModifierStrea_56dc82 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_streaming_CModifierStrea_56dc82
-  namespace object_pool_streaming_CSegmentStream_8a80f0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_streaming_CSegmentStream_8a80f0
   namespace unordered {
     namespace detail {
-      namespace table_unordered_map_allocator_92654f {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace table_unordered_map_allocator_92654f
       namespace table_unordered_map_allocator_aa59fb {
         struct Self { uint8_t opaque[256]; };
       } // namespace table_unordered_map_allocator_aa59fb
@@ -134,15 +125,9 @@ namespace glitch {
       int decrement_impl(void *a1);
       template <typename A1> inline int decrement(A1 a1) { return decrement_impl((void *)(uintptr_t)a1); }
     } // namespace SResourceWeakPtr
-    extern uintptr_t BATCH_DATA_FILENAME;
     extern uintptr_t BATCH_FILE_SUFFIX;
     // [Wave 30B-3] CGridStreamingCuller recovered in Wave30SceneAndStreaming.h
     extern uintptr_t GlobalCommandUid;
-    extern uintptr_t MATERIAL_FILENAME;
-    extern uintptr_t PVS_DATA_FILENAME;
-    extern uintptr_t PVS_INFO_FILENAME;
-    extern uintptr_t SCommand;
-    extern uintptr_t SEGMENT_DATA_FILENAME;
     struct SGeometricInfo;
     extern uintptr_t SPriorityFrameSwappable;
     struct SStreamingItemFragment;

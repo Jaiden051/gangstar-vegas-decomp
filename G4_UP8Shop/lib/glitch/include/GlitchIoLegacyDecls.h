@@ -6,14 +6,6 @@
 #include "GlitchIoTypes.h"
 
 namespace glitch {
-   // namespace io
-} // namespace glitch
-namespace boost {
-  namespace object_pool_io_CGlfReadFile_SAsyncRe_0c0e94 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_io_CGlfReadFile_SAsyncRe_0c0e94
-} // namespace boost
-namespace glitch {
   namespace io {
     struct Self { uint8_t opaque[256]; };
      // namespace CAttributes
@@ -35,21 +27,6 @@ namespace glitch {
     namespace CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e {
       struct Self { uint8_t opaque[256]; };
     } // namespace CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e
-    namespace IIrrXMLReader_char_IReferenceCounted_a11303 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IIrrXMLReader_char_IReferenceCounted_a11303
-    namespace IIrrXMLReader_char_io_IXMLBase_0f46bc {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IIrrXMLReader_char_io_IXMLBase_0f46bc
-    namespace IIrrXMLReader_unsigned_long_io_IXMLBas_46452f {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IIrrXMLReader_unsigned_long_io_IXMLBas_46452f
-    namespace IIrrXMLReader_unsigned_short_io_IXMLBa_2e3cd4 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IIrrXMLReader_unsigned_short_io_IXMLBa_2e3cd4
-    namespace IIrrXMLReader_wchar_t_IReferenceCounte_4e5989 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace IIrrXMLReader_wchar_t_IReferenceCounte_4e5989
   } // namespace io
 } // namespace glitch
 namespace boost {
@@ -223,8 +200,6 @@ namespace glitch {
 
     struct IXMLBase;
     struct SAttributeReadWriteOptions;
-    extern uintptr_t SPakFileEntry;
-    extern uintptr_t SZIPCDFileHeader;
     struct SZipFileEntry { typedef SZipFileEntry Self; uint8_t opaque[64]; };
     unsigned int getVertexStreamsStride(glitch::io::Self *self);
     glitch::io::Self * loadPrimitiveStream(glitch::io::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, bool a3, glitch::video::IVideoDriver::Self *a4);
@@ -259,9 +234,6 @@ int sub_8AF700(glitch::io::CGlfFileSystem::Self *a1, char *a2, bool a3, bool a4,
 void sub_8AFA40(glitch::io::CGlfFileSystem::Self *a1);
 void sub_8AFBA0(glitch::io::CZipReader::Self *a1);
 void sub_E924F0(glitch::io::CZipReader::Self *self, unsigned int poolSize);
-namespace glitch {
-   // namespace io
-} // namespace glitch
 namespace glitch { namespace io {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value) || (g4_can_pass<A1, int>::value)), int>::type = 0> inline int createIrrXMLReaderUTF16(A1 a1) { return glitch::io::createIrrXMLReaderUTF16(g4_arg_cast<glitch::io::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value)), int>::type = 0> inline int createIrrXMLReaderUTF16_eae93ba0(A1 a1) { return glitch::io::createIrrXMLReaderUTF16_eae93ba0(g4_arg_cast<glitch::io::Self *>(a1)); }

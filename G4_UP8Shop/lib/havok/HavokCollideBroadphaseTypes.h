@@ -895,7 +895,7 @@ public:
     int32_t vslot_06_getConstraintInfo(void *a0) const override; // [6] 0x1765550
     G4HkBoolSret vslot_07_isValid() const override; // [7] 0x17656a0
     int32_t vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const override; // [19] 0x1765670
-    int32_t vslot_20_getSolverResults(void *a0) const override; // [20] 0x1765690
+    void *vslot_20_getSolverResults(void *a0) const override; // [20] 0x1765690
     virtual int32_t vslot_25_collisionResponseBeginCallback(const void *a0, void *a1, void *a2, void *a3, void *a4); // [25] 0x17656c0
     virtual int32_t vslot_26_collisionResponseEndCallback(const void *a0, float a1, void *a2, void *a3, void *a4, void *a5); // [26] 0x17657e0
     uint32_t m_data_0c[9]; // +0xc..+0x2f

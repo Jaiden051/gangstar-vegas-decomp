@@ -18,10 +18,6 @@ template <typename T0> struct hkArrayBase;
 template <typename T0, typename T1, typename T2, typename T3> struct hkMap;
 template <typename T0, typename T1> struct hkStringMap;
 template <typename T0, T0 N1, typename T2> struct hkHandle;
-template <typename T0> struct hkLocalBuffer {
-  uint8_t opaque[64];
-  template <typename... A> static inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_1628260, a...); }
-};
 template <typename T0> struct hkVector4UtilImpl;
 template <typename T0> struct hkLocalArray;
 template <typename T0, typename T1, typename T2> struct hkPointerMap;
@@ -62,12 +58,6 @@ namespace hkAabb {
 namespace hkAabb16 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkAabb16
-namespace hkAabbHalf {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkAabbHalf
-namespace hkAabbUint32 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkAabbUint32
 namespace hkAabbUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkAabbUtil
@@ -86,12 +76,6 @@ namespace hkArrayBase_hkRefCountedProperties_E_28a18c {
 namespace hkArrayBase_hkVector4f_891383 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayBase_hkVector4f_891383
-namespace hkArrayBase_unsigned_long_ff3313 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkArrayBase_unsigned_long_ff3313
-namespace hkArrayTypeAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkArrayTypeAttribute
 namespace hkArrayUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkArrayUtil
@@ -139,9 +123,6 @@ namespace hkClassAccessor {
 } // namespace hkClassAccessor
 namespace hkClassEnum {
   struct Self { uint8_t opaque[256]; };
-  namespace Item {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Item
 } // namespace hkClassEnum
 namespace hkClassMember {
   struct Self { uint8_t opaque[256]; };
@@ -152,48 +133,21 @@ namespace hkColor {
 namespace hkContactPoint {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkContactPoint
-namespace hkContactPointMaterial {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkContactPointMaterial
-namespace hkContainerDefaultMallocAllocator {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkContainerDefaultMallocAllocator
 namespace hkContentPredicate {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkContentPredicate
-namespace hkCrcStreamWriter_unsigned_int_3988292384u_79541a {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkCrcStreamWriter_unsigned_int_3988292384u_79541a
-namespace hkCrcStreamWriter_unsigned_long_long_14514_714d72 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkCrcStreamWriter_unsigned_long_long_14514_714d72
 namespace hkCurrentFunctionUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkCurrentFunctionUtil
 namespace hkCustomAttributes {
   struct Self { uint8_t opaque[256]; };
-  namespace Attribute {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Attribute
 } // namespace hkCustomAttributes
 namespace hkDeepCopier {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkDeepCopier
-namespace hkDescriptionAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDescriptionAttribute
-namespace hkDocumentationAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkDocumentationAttribute
 namespace hkFindUniquePositionsUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFindUniquePositionsUtil
-namespace hkFloat16 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkFloat16
-namespace hkFloat16Transform {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkFloat16Transform
 namespace hkFloatParseUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFloatParseUtil
@@ -203,24 +157,15 @@ namespace hkFourTransposedPointsf {
 namespace hkFreeList {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkFreeList
-namespace hkGizmoAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkGizmoAttribute
 namespace hkIndexedTransformSetCinfo {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkIndexedTransformSetCinfo
-namespace hkInt128Vector4 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkInt128Vector4
 namespace hkIntRealPair {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkIntRealPair
 namespace hkIntSpaceUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkIntSpaceUtil
-namespace hkJacobianBuilder {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkJacobianBuilder
 namespace hkJobQueue {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkJobQueue
@@ -230,21 +175,6 @@ namespace hkJobQueueHwSetup {
 namespace hkLineSegmentUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkLineSegmentUtil
-namespace hkLinkAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLinkAttribute
-namespace hkLocalArray_unsigned_int_b0c553 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLocalArray_unsigned_int_b0c553
-namespace hkLocalArray_unsigned_long_cc1724 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLocalArray_unsigned_long_cc1724
-namespace hkLocalArray_unsigned_short_375ea3 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLocalArray_unsigned_short_375ea3
-namespace hkLocalBuffer_hkVector4f_a4f5c1 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkLocalBuffer_hkVector4f_a4f5c1
 namespace hkMT19937RandomGenerator {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMT19937RandomGenerator
@@ -278,18 +208,12 @@ namespace hkMatrix3d {
 namespace hkMatrix3f {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMatrix3f
-namespace hkMatrix4UtilAlgo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMatrix4UtilAlgo
 namespace hkMatrix4f {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMatrix4f
 namespace hkMatrix6f {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMatrix6f
-namespace hkMatrixDecompositionImpl_float_id_8c470d {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMatrixDecompositionImpl_float_id_8c470d
 namespace hkMemUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemUtil
@@ -308,27 +232,6 @@ namespace hkMemorySnapshot {
 namespace hkMemoryTrack {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMemoryTrack
-namespace hkMeshBoneIndexMapping {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMeshBoneIndexMapping
-namespace hkMeshMaterial {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMeshMaterial
-namespace hkMeshSection {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMeshSection
-namespace hkMeshSectionCinfo {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkMeshSectionCinfo
-namespace hkMeshVertexBuffer {
-  struct Self { uint8_t opaque[256]; };
-  namespace LockedVertices {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace LockedVertices
-} // namespace hkMeshVertexBuffer
-namespace hkModelerNodeTypeAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkModelerNodeTypeAttribute
 namespace hkMonitorStream {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMonitorStream
@@ -368,24 +271,12 @@ namespace hkMultiThreadCheck {
 namespace hkMxVectorf_Implementation {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkMxVectorf_Implementation
-namespace hkOffsetBitField {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkOffsetBitField
 namespace hkOptionalComponent {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkOptionalComponent
-namespace hkPackedVector3 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkPackedVector3
-namespace hkPackedVector8_3 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkPackedVector8_3
 namespace hkPlaneEquationUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkPlaneEquationUtil
-namespace hkPostFinishAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkPostFinishAttribute
 namespace hkProcessRegisterUtil {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkProcessRegisterUtil
@@ -410,15 +301,6 @@ namespace hkQuaterniond {
 namespace hkQuaternionf {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkQuaternionf
-namespace hkRadixSort {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkRadixSort
-namespace hkRangeInt32Attribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkRangeInt32Attribute
-namespace hkRangeRealAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkRangeRealAttribute
 namespace hkRefCountedProperties {
   struct Self { uint8_t opaque[256]; };
   namespace Entry {
@@ -437,60 +319,15 @@ namespace hkRotationd {
 namespace hkRotationf {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkRotationf
-namespace hkScriptableAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkScriptableAttribute
-namespace hkSemanticsAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSemanticsAttribute
 namespace hkSemaphore {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSemaphore
-namespace hkSetIntFloatPair {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSetIntFloatPair
-namespace hkSetUint32 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSetUint32
-namespace hkSetUint64 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSetUint64
-namespace hkSimdFloat32_AdvancedInterface {
-  struct Self { uint8_t opaque[256]; };
-  namespace unroll_setDiv_hkMathAccuracyMode_1_hkM_dd46aa {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace unroll_setDiv_hkMathAccuracyMode_1_hkM_dd46aa
-  namespace unroll_setReciprocal_hkMathAccuracyMode_1_hkM_821991 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace unroll_setReciprocal_hkMathAccuracyMode_1_hkM_821991
-} // namespace hkSimdFloat32_AdvancedInterface
-namespace hkSimdInt_128_cf2f01 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSimdInt_128_cf2f01
-namespace hkSimdInt_256_cd9042 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSimdInt_256_cd9042
-namespace hkSimdInt_512_c37013 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSimdInt_512_c37013
-namespace hkSimpleProperty {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSimpleProperty
-namespace hkSimplePropertyValue {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSimplePropertyValue
 namespace hkSingletonInitNode {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSingletonInitNode
-namespace hkSmallArrayUtil {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSmallArrayUtil
 namespace hkSphere {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSphere
-namespace hkStopwatch {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkStopwatch
 namespace hkString {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkString
@@ -506,21 +343,12 @@ namespace hkStringPtr {
 namespace hkSubString {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSubString
-namespace hkSymmetricMatrixUtilImpl_float_id_22ffc7 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkSymmetricMatrixUtilImpl_float_id_22ffc7
 namespace hkSystemClock {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkSystemClock
 namespace hkThread {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkThread
-namespace hkTraceStream {
-  struct Self { uint8_t opaque[256]; };
-  namespace Title {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Title
-} // namespace hkTraceStream
 namespace hkTrackerScanCalculator {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkTrackerScanCalculator
@@ -545,24 +373,12 @@ namespace hkTransformf {
 namespace hkUFloat8 {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkUFloat8
-namespace hkUiAttribute {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkUiAttribute
 namespace hkUnionFind {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkUnionFind
 namespace hkUuid {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkUuid
-namespace hkVector4UtilImpl_float_id_0c2ad1 {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkVector4UtilImpl_float_id_0c2ad1
-namespace hkVector4_AdvancedInterface {
-  struct Self { uint8_t opaque[256]; };
-  namespace unrollf_setReciprocal_hkMathAccuracyMode_1_hkM_f0293b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace unrollf_setReciprocal_hkMathAccuracyMode_1_hkM_f0293b
-} // namespace hkVector4_AdvancedInterface
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
 struct alignas(16) hkVector4f {
@@ -611,8 +427,6 @@ struct hkCriticalSection {
 #include "havok/HavokCoreTypes.h"
 #include "havok/HavokDisplayMeshTypes.h"
 template <typename K, typename V, typename C, int N> struct hkSortedTree { typedef hkSortedTree Self; uint8_t opaque[64]; template <typename T> static int traverseMinMax(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3); };
-struct hkEntry;
-struct hkIntVector;
 struct hkLeakDetectorAllocator;
 struct hkTypeInfo {
   uint8_t opaque[256];
@@ -674,9 +488,6 @@ namespace hkAgent3Bridge {
   int registerAgent3(hkAgent3Bridge::Self *self);
 } // namespace hkAgent3Bridge
 namespace hkAlgorithm {
-  extern uintptr_t _explicitStackQuickSort;
-  extern uintptr_t _sortList;
-  extern uintptr_t greater;
   template <typename T> struct less { typedef less Self; uint8_t opaque[8]; };
   template <typename T1, typename T2 = void, typename... Args> inline void quickSortRecursive(Args...) {}
   int quickSortRecursive_hkLeakDetectAllocator_Al_72dd16(int a1, int a2, int a3);
@@ -717,7 +528,6 @@ namespace hkArrayTypeAttribute {
   void * staticClass();
 } // namespace hkArrayTypeAttribute
 namespace hkArrayUtil {
-  extern uintptr_t _reduce;
   extern uintptr_t _reserve;
   extern uintptr_t _reserveMore;
   hkArrayUtil::Self * reserve(hkArrayUtil::Self *self, hkMemoryAllocator::Self *a2, int *a3, int a4, int a5);
@@ -950,156 +760,6 @@ namespace hkClassMember {
   int getSubtypeOf(hkClassMember::Self *self);
 } // namespace hkClassMember
 namespace hkColor {
-  extern uintptr_t AI;
-  extern uintptr_t ALICEBLUE;
-  extern uintptr_t ANIMATION;
-  extern uintptr_t ANTIQUEWHITE;
-  extern uintptr_t AQUAMARINE;
-  extern uintptr_t AZURE;
-  extern uintptr_t BEHAVIOR;
-  extern uintptr_t BEIGE;
-  extern uintptr_t BISQUE;
-  extern uintptr_t BLACK;
-  extern uintptr_t BLANCHEDALMOND;
-  extern uintptr_t BLUE;
-  extern uintptr_t BLUEVIOLET;
-  extern uintptr_t BROWN;
-  extern uintptr_t BURLYWOOD;
-  extern uintptr_t CADETBLUE;
-  extern uintptr_t CHARTREUSE;
-  extern uintptr_t CHOCOLATE;
-  extern uintptr_t CLOTH;
-  extern uintptr_t CORAL;
-  extern uintptr_t CORNFLOWERBLUE;
-  extern uintptr_t CORNSILK;
-  extern uintptr_t CRIMSON;
-  extern uintptr_t CYAN;
-  extern uintptr_t DARKBLUE;
-  extern uintptr_t DARKCYAN;
-  extern uintptr_t DARKGOLDENROD;
-  extern uintptr_t DARKGRAY;
-  extern uintptr_t DARKGREEN;
-  extern uintptr_t DARKKHAKI;
-  extern uintptr_t DARKMAGENTA;
-  extern uintptr_t DARKOLIVEGREEN;
-  extern uintptr_t DARKORANGE;
-  extern uintptr_t DARKORCHID;
-  extern uintptr_t DARKRED;
-  extern uintptr_t DARKSALMON;
-  extern uintptr_t DARKSEAGREEN;
-  extern uintptr_t DARKSLATEBLUE;
-  extern uintptr_t DARKSLATEGRAY;
-  extern uintptr_t DARKTURQUOISE;
-  extern uintptr_t DARKVIOLET;
-  extern uintptr_t DEEPPINK;
-  extern uintptr_t DEEPSKYBLUE;
-  extern uintptr_t DESTRUCTION;
-  extern uintptr_t DIMGRAY;
-  extern uintptr_t DODGERBLUE;
-  extern uintptr_t FIREBRICK;
-  extern uintptr_t FLORALWHITE;
-  extern uintptr_t FORESTGREEN;
-  extern uintptr_t FUCHSIA;
-  extern uintptr_t GAINSBORO;
-  extern uintptr_t GHOSTWHITE;
-  extern uintptr_t GOLD;
-  extern uintptr_t GOLDENROD;
-  extern uintptr_t GRAY;
-  extern uintptr_t GREEN;
-  extern uintptr_t GREENYELLOW;
-  extern uintptr_t GREY;
-  extern uintptr_t GREY25;
-  extern uintptr_t GREY50;
-  extern uintptr_t GREY75;
-  extern uintptr_t HONEYDEW;
-  extern uintptr_t HOTPINK;
-  extern uintptr_t INDIANRED;
-  extern uintptr_t INDIGO;
-  extern uintptr_t IVORY;
-  extern uintptr_t KHAKI;
-  extern uintptr_t LAVENDER;
-  extern uintptr_t LAVENDERBLUSH;
-  extern uintptr_t LAWNGREEN;
-  extern uintptr_t LEMONCHIFFON;
-  extern uintptr_t LIGHTBLUE;
-  extern uintptr_t LIGHTCORAL;
-  extern uintptr_t LIGHTCYAN;
-  extern uintptr_t LIGHTGOLDENRODYELLOW;
-  extern uintptr_t LIGHTGREEN;
-  extern uintptr_t LIGHTGREY;
-  extern uintptr_t LIGHTPINK;
-  extern uintptr_t LIGHTSALMON;
-  extern uintptr_t LIGHTSEAGREEN;
-  extern uintptr_t LIGHTSKYBLUE;
-  extern uintptr_t LIGHTSLATEGRAY;
-  extern uintptr_t LIGHTSTEELBLUE;
-  extern uintptr_t LIGHTYELLOW;
-  extern uintptr_t LIME;
-  extern uintptr_t LIMEGREEN;
-  extern uintptr_t LINEN;
-  extern uintptr_t MAGENTA;
-  extern uintptr_t MAROON;
-  extern uintptr_t MEDIUMAQUAMARINE;
-  extern uintptr_t MEDIUMBLUE;
-  extern uintptr_t MEDIUMORCHID;
-  extern uintptr_t MEDIUMPURPLE;
-  extern uintptr_t MEDIUMSEAGREEN;
-  extern uintptr_t MEDIUMSLATEBLUE;
-  extern uintptr_t MEDIUMSPRINGGREEN;
-  extern uintptr_t MEDIUMTURQUOISE;
-  extern uintptr_t MEDIUMVIOLETRED;
-  extern uintptr_t MIDNIGHTBLUE;
-  extern uintptr_t MINTCREAM;
-  extern uintptr_t MISTYROSE;
-  extern uintptr_t MOCCASIN;
-  extern uintptr_t NAVAJOWHITE;
-  extern uintptr_t NAVY;
-  extern uintptr_t OLDLACE;
-  extern uintptr_t OLIVE;
-  extern uintptr_t OLIVEDRAB;
-  extern uintptr_t ORANGE;
-  extern uintptr_t ORANGERED;
-  extern uintptr_t ORCHID;
-  extern uintptr_t PALEGOLDENROD;
-  extern uintptr_t PALEGREEN;
-  extern uintptr_t PALETURQUOISE;
-  extern uintptr_t PALEVIOLETRED;
-  extern uintptr_t PAPAYAWHIP;
-  extern uintptr_t PEACHPUFF;
-  extern uintptr_t PERU;
-  extern uintptr_t PHYSICS;
-  extern uintptr_t PINK;
-  extern uintptr_t PLUM;
-  extern uintptr_t POWDERBLUE;
-  extern uintptr_t PURPLE;
-  extern uintptr_t RED;
-  extern uintptr_t ROSYBROWN;
-  extern uintptr_t ROYALBLUE;
-  extern uintptr_t SADDLEBROWN;
-  extern uintptr_t SALMON;
-  extern uintptr_t SANDYBROWN;
-  extern uintptr_t SCRIPT;
-  extern uintptr_t SEAGREEN;
-  extern uintptr_t SEASHELL;
-  extern uintptr_t SIENNA;
-  extern uintptr_t SILVER;
-  extern uintptr_t SKYBLUE;
-  extern uintptr_t SLATEBLUE;
-  extern uintptr_t SLATEGRAY;
-  extern uintptr_t SNOW;
-  extern uintptr_t SPRINGGREEN;
-  extern uintptr_t STEELBLUE;
-  extern uintptr_t TAN;
-  extern uintptr_t TEAL;
-  extern uintptr_t THISTLE;
-  extern uintptr_t TOMATO;
-  extern uintptr_t TURQUOISE;
-  extern uintptr_t VIOLET;
-  extern uintptr_t WHEAT;
-  extern uintptr_t WHITE;
-  extern uintptr_t WHITESMOKE;
-  extern uintptr_t YELLOW;
-  extern uintptr_t YELLOWGREEN;
   extern uintptr_t s_colorTable;
   void * staticClass();
   int rgbFromChars(hkColor::Self *self, int a2, int a3, int a4);
@@ -1196,18 +856,6 @@ namespace hkFourTransposedPointsf {
   int getOriginalVertices(int a1, int a2, uint32_t *a3);
 } // namespace hkFourTransposedPointsf
 namespace hkFreeList {
-  extern uintptr_t Element;
-  extern uintptr_t _calcBlockFree;
-  extern uintptr_t _calcNumFreeElements;
-  extern uintptr_t _calcTotalNumElements;
-  extern uintptr_t _calculateBlockAllocatedSize;
-  extern uintptr_t _checkFreeBlocks;
-  extern uintptr_t _compareElements;
-  extern uintptr_t _freeBlocks;
-  extern uintptr_t _getSortedBlockHeads;
-  extern uintptr_t _init;
-  extern uintptr_t _moveTopToFree;
-  extern uintptr_t _walkMemoryBlockList;
   bool * compareElements(bool *a1, unsigned int a2, unsigned int a3);
   void Construct(hkFreeList::Self *self);
   unsigned int init(hkFreeList::Self *self, unsigned int a2, unsigned int a3, unsigned int a4, hkMemoryAllocator::Self *a5, hkMemoryAllocator::Self *a6);
@@ -1242,8 +890,6 @@ namespace hkIndexedTransformSetCinfo {
   void Construct(hkIndexedTransformSetCinfo::Self *self);
 } // namespace hkIndexedTransformSetCinfo
 namespace hkInt128Vector4 {
-  extern uintptr_t setMul;
-  extern uintptr_t subMul;
   int setCross(int a1, unsigned int *a2, unsigned int *a3);
   int setMul_3_7b7700(int a1, unsigned int *a2, unsigned int *a3);
   uint64_t setMul_3_7b7700(int a1, hkSimdInt<128> *a2, int *a3);
@@ -1635,7 +1281,6 @@ namespace hkMemoryRouter {
   int resetPeakMemoryStatistics(hkMemoryRouter::Self *self);
 } // namespace hkMemoryRouter
 namespace hkMemorySnapshot {
-  extern uintptr_t Allocation;
   void Construct(hkMemorySnapshot::Self *self, hkMemoryAllocator::Self *a2);
   void Construct(hkMemorySnapshot::Self *self, const hkMemorySnapshot::Self *a2);
   hkMemorySnapshot::Self * setAllocator(hkMemorySnapshot::Self *self, hkMemoryAllocator::Self *a2);
@@ -1902,7 +1547,6 @@ namespace hkMultiThreadCheck {
   void globalCriticalSectionUnlock();
 } // namespace hkMultiThreadCheck
 namespace hkMxVectorf_Implementation {
-  extern uintptr_t reduceAddH;
   void reduceAddH_3_8f1f53(hkMxVectorf_Implementation::Self *self, const hkVector4f::Self *a2);
 } // namespace hkMxVectorf_Implementation
 namespace hkOffsetBitField {
@@ -2087,8 +1731,6 @@ namespace hkSimdFloat32_AdvancedInterface {
   namespace unroll_setReciprocal_hkMathAccuracyMode_1_hkM_821991 {
     float * apply(float *a1, unsigned int *a2);
   } // namespace unroll_setReciprocal_hkMathAccuracyMode_1_hkM_821991
-  extern uintptr_t unroll_setDiv;
-  extern uintptr_t unroll_setReciprocal;
 } // namespace hkSimdFloat32_AdvancedInterface
 namespace hkSimdInt_128_cf2f01 {
   int setShiftLeft(hkSimdInt<128> *self, const hkSimdInt<128> *a2, int a3);
@@ -2137,8 +1779,6 @@ namespace hkSingletonInitNode {
   hkSingletonInitNode::Self * findByName(hkSingletonInitNode::Self *self, hkString::Self *a2);
 } // namespace hkSingletonInitNode
 namespace hkSmallArrayUtil {
-  extern uintptr_t _reserve;
-  extern uintptr_t _reserveMore;
   void * reserve(const void **self, void *a2, int a3);
   void * reserveMore(const void **self, void *a2);
 } // namespace hkSmallArrayUtil
@@ -2320,7 +1960,6 @@ namespace hkTraceStream {
   } // namespace Title
 } // namespace hkTraceStream
 namespace hkTrackerScanCalculator {
-  extern uintptr_t _createSnapshot;
   hkTrackerScanSnapshot::Self * createSnapshot(hkTrackerScanCalculator::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
   hkTrackerScanSnapshot::Self * createSnapshot_ea1a96180(hkTrackerScanCalculator::Self *self, const hkTrackerSnapshot::Self *a2, hkTrackerLayoutCalculator::Self *a3);
 } // namespace hkTrackerScanCalculator
@@ -2354,10 +1993,6 @@ namespace hkTrackerTypeTreeNode {
   void dumpType(hkTrackerTypeTreeNode::Self *self, const hkTrackerTypeTreeNode::Self *a2);
 } // namespace hkTrackerTypeTreeNode
 namespace hkTrackerTypeTreeParser {
-  extern uintptr_t _calcBuiltInType;
-  extern uintptr_t _parseTerminalType;
-  extern uintptr_t _parseTokens;
-  extern uintptr_t _parseType;
   int calcBuiltInType(hkTrackerTypeTreeParser::Self *self);
   uint8_t * parseTokens(uint8_t *a1, hkTrackerTypeTreeParser::Self **a2, uint32_t *a3);
   uint32_t * parseTerminalType(unsigned int *a1, hkTrackerTypeTreeCache::Self *a2, const hkStringBuf::Self *a3);
@@ -2425,7 +2060,6 @@ namespace hkVector4_AdvancedInterface {
   namespace unrollf_setReciprocal_hkMathAccuracyMode_1_hkM_f0293b {
     int apply(int a1, unsigned int *a2);
   } // namespace unrollf_setReciprocal_hkMathAccuracyMode_1_hkM_f0293b
-  extern uintptr_t unrollf_setReciprocal;
 } // namespace hkVector4_AdvancedInterface
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
@@ -2440,7 +2074,6 @@ namespace hkVertexFormat {
     int getText(hkVertexFormat::Element::Self *self, hkStringBuf::Self *a2);
     void * staticClass();
   } // namespace Element
-  extern uintptr_t s_dataTypeToSize;
   extern uintptr_t s_typeText[64];
   extern uintptr_t s_usageText[64];
   void Construct(hkVertexFormat::Self *self);
@@ -2848,7 +2481,6 @@ namespace hkString {
 namespace hkVersionUtil {
   template <typename A1> inline const char * getCurrentVersion(A1) { return hkVersionUtil::getCurrentVersion(); }
 }
-struct hkValueIndexPair { uint8_t opaque[32]; };
 namespace hkClass {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value)), int>::type = 0> inline int getObjectSize(A1 a1) { return hkClass::getObjectSize(g4_arg_cast<hkClass::Self *>(a1)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkClass::Self *>::value && g4_can_pass<A2, hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void updateMetadataInplace(A1 a1, A2 a2, A3 a3) { hkClass::updateMetadataInplace(g4_arg_cast<hkClass::Self *>(a1), g4_arg_cast<hkMapBase<unsigned long, unsigned long, hkMapOperations<unsigned long>> *>(a2), g4_arg_cast<int>(a3)); }
@@ -3071,8 +2703,6 @@ namespace hkMultiMap_unsigned_long_unsigned_l_56398e {
 }
 namespace hkAlgorithm {
   template <typename... Args> inline int quickSortRecursive_f0995c(Args... a) { return g4_recovered_call<int, 4>(&g4r_1564610, a...); }
-  template <typename... Args> inline int quickSortRecursive_099293(Args... a) { return g4_recovered_call<int, 4>(&g4r_1763520, a...); }
-  template <typename... Args> inline int quickSortRecursive_bc2233(Args... a) { return g4_recovered_call<int, 4>(&g4r_1773040, a...); }
 }
 enum hkMathAccuracyMode : int;
 enum hkMathNegSqrtMode : int;
@@ -3081,8 +2711,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value)), int>::type = 0> inline int hkpProcessFlyingColors(A1 a1) { return ::hkpProcessFlyingColors(g4_arg_cast<uint8_t *>(a1)); }
 namespace hkAlgorithm {
   template <typename... Args> inline int quickSortRecursive_b566eb(Args... a) { return g4_recovered_call<int, 4>(&g4r_17e67c0, a...); }
-  template <typename... Args> inline int quickSortRecursive_03aab0(Args...) { return 0; }
-  template <typename... Args> inline int quickSortRecursive_bfc589(Args...) { return 0; }
 }
 namespace hkCachedHashMap_hkStringMapOperations_hk_b9db0c {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>::value && g4_can_pass<A2, hkString::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int findOrInsertKey(A1 a1, A2 a2, A3 a3) { return hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findOrInsertKey(g4_arg_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(a1), g4_arg_cast<hkString::Self *>(a2), g4_arg_cast<unsigned int>(a3)); }

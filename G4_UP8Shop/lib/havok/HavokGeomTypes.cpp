@@ -13,12 +13,12 @@ void g4r_159a870(void *);
 void g4r_15b6be0(void *);
 void g4r_15f3f00(void *);
 int32_t g4r_15f6860(void *);
-int32_t g4r_15f90d0(void *, uint32_t, uint32_t, void *, int32_t, int32_t);
-uint32_t g4r_15f9760(void *, uint32_t, uint32_t, void *, void *);
-int32_t g4r_15fa9e0(void *, uint32_t, uint32_t, void *, int32_t, int32_t);
-uint32_t g4r_15fb210(void *, uint32_t, uint32_t, void *, void *);
-int32_t g4r_15fcc90(void *, uint32_t, uint32_t, void *, int32_t, int32_t);
-uint32_t g4r_15fd410(void *, uint32_t, uint32_t, void *, void *);
+int32_t g4r_15f90d0(void *, const void *, uint32_t, void *, int32_t, int32_t);
+uint32_t g4r_15f9760(void *, const void *, uint32_t, void *, void *);
+int32_t g4r_15fa9e0(void *, const void *, uint32_t, void *, int32_t, int32_t);
+uint32_t g4r_15fb210(void *, const void *, uint32_t, void *, void *);
+int32_t g4r_15fcc90(void *, const void *, uint32_t, void *, int32_t, int32_t);
+uint32_t g4r_15fd410(void *, const void *, uint32_t, void *, void *);
 void g4r_15feeb0(void *, const void *, int32_t, void *, int32_t, int32_t);
 void g4r_15ff880(void *, const void *, int32_t, const void *, void *);
 int32_t g4r_1601250(void *);
@@ -78,7 +78,6 @@ int32_t g4_kfn_17e1f30(void *) __asm__("_ZN50hkcdStaticMeshTree_hkcdStaticMeshTr
 
 namespace {
 inline int32_t g4_ptr32(const void *p) { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
-inline uint32_t g4_uptr32(const void *p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); } // G4_PTR32
 
 void hkRouterFree(void *ptr, int32_t size) {
     if (ptr == nullptr) return;
@@ -260,24 +259,24 @@ template <> uint32_t G4RefitAabbs16::vslot_03_refitNode(const hkVector4f *a0, in
 }
 template <> G4RefitAabbs::~RefitT() = default;
 template <> int32_t G4RefitAabbs::vslot_02_refitBranch(const hkVector4f *a0, int32_t a1, hkcdSimdTree::Node *a2, int32_t a3, int32_t a4) const {
-    return g4r_15fcc90(const_cast<G4RefitAabbs *>(this), g4_uptr32(a0), static_cast<uint32_t>(a1), a2, a3, a4);
+    return g4r_15fcc90(const_cast<G4RefitAabbs *>(this), a0, static_cast<uint32_t>(a1), a2, a3, a4);
 }
 template <> uint32_t G4RefitAabbs::vslot_03_refitNode(const hkVector4f *a0, int32_t a1, const hkcdSimdTree::Node *a2, hkcdSimdTree::Node *a3) const {
-    return g4r_15fd410(const_cast<G4RefitAabbs *>(this), g4_uptr32(a0), static_cast<uint32_t>(a1), const_cast<hkcdSimdTree::Node *>(a2), a3);
+    return g4r_15fd410(const_cast<G4RefitAabbs *>(this), a0, static_cast<uint32_t>(a1), const_cast<hkcdSimdTree::Node *>(a2), a3);
 }
 template <> G4RefitCustom::~RefitT() = default;
 template <> int32_t G4RefitCustom::vslot_02_refitBranch(const hkVector4f *a0, int32_t a1, hkcdSimdTree::Node *a2, int32_t a3, int32_t a4) const {
-    return g4r_15f90d0(const_cast<G4RefitCustom *>(this), g4_uptr32(a0), static_cast<uint32_t>(a1), a2, a3, a4);
+    return g4r_15f90d0(const_cast<G4RefitCustom *>(this), a0, static_cast<uint32_t>(a1), a2, a3, a4);
 }
 template <> uint32_t G4RefitCustom::vslot_03_refitNode(const hkVector4f *a0, int32_t a1, const hkcdSimdTree::Node *a2, hkcdSimdTree::Node *a3) const {
-    return g4r_15f9760(const_cast<G4RefitCustom *>(this), g4_uptr32(a0), static_cast<uint32_t>(a1), const_cast<hkcdSimdTree::Node *>(a2), a3);
+    return g4r_15f9760(const_cast<G4RefitCustom *>(this), a0, static_cast<uint32_t>(a1), const_cast<hkcdSimdTree::Node *>(a2), a3);
 }
 template <> G4RefitSpheres::~RefitT() = default;
 template <> int32_t G4RefitSpheres::vslot_02_refitBranch(const hkVector4f *a0, int32_t a1, hkcdSimdTree::Node *a2, int32_t a3, int32_t a4) const {
-    return g4r_15fa9e0(const_cast<G4RefitSpheres *>(this), g4_uptr32(a0), static_cast<uint32_t>(a1), a2, a3, a4);
+    return g4r_15fa9e0(const_cast<G4RefitSpheres *>(this), a0, static_cast<uint32_t>(a1), a2, a3, a4);
 }
 template <> uint32_t G4RefitSpheres::vslot_03_refitNode(const hkVector4f *a0, int32_t a1, const hkcdSimdTree::Node *a2, hkcdSimdTree::Node *a3) const {
-    return g4r_15fb210(const_cast<G4RefitSpheres *>(this), g4_uptr32(a0), static_cast<uint32_t>(a1), const_cast<hkcdSimdTree::Node *>(a2), a3);
+    return g4r_15fb210(const_cast<G4RefitSpheres *>(this), a0, static_cast<uint32_t>(a1), const_cast<hkcdSimdTree::Node *>(a2), a3);
 }
 
 // 10, 11, 12. hkcdGskBase::{{ShapeInterface, RayCastShapeInterface<hkcdGsk_Vector4Shape>}}, hkcdGsk_Vector4ShapeInterface

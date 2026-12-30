@@ -70,9 +70,6 @@ namespace Json {
       int setComment(Json::Value::CommentInfo::Self *self, const char *a2);
     } // namespace CommentInfo
     extern uintptr_t UInt;
-    extern uintptr_t maxInt;
-    extern uintptr_t maxUInt;
-    extern uintptr_t minInt;
     extern uintptr_t null;
     uint32_t * Construct(int a1, uint32_t *a2);
     Json::Value::Self * Construct(Json::Value::Self *self, unsigned int a2);
@@ -260,9 +257,6 @@ namespace g4_std { namespace deque_Json_Value_849cbf {
 namespace Json { namespace Value {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline bool isMember(A1 a1, A2 a2) { return Json::Value::isMember(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } }
-namespace Json { namespace Value { namespace CommentInfo {
-  // [Step 2: Json::Value::CommentInfo::CommentInfo wired at end of header]
-} } }
 
 namespace Json { namespace Value {
   template <typename A1, typename A2> inline int isArray(A1 a1, A2) { return Json::Value::isArray(g4_arg_cast<Json::Value::Self *>(a1)); }

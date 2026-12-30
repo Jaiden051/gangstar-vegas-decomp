@@ -13,9 +13,6 @@ namespace hkVdbStreamReportUtil {
 namespace hkVersionReporter {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkVersionReporter
-namespace hkpBallSocketConstraintAtom {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpBallSocketConstraintAtom
 namespace hkpBallSocketDrawer {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpBallSocketDrawer

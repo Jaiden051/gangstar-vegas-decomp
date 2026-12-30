@@ -346,7 +346,7 @@ extern char g4rx_1589910[] __asm__("g4r_1589910");
 #define G4C_1589910 ((int32_t (*)(int32_t *))((void *)g4rx_1589910))
 #define G4C_1590f90 ((int32_t * (*)(int32_t *, uint32_t *))((void *)g4sym_1590f90))
 extern char g4rx_15912d0[] __asm__("g4r_15912d0");
-#define G4C_15912d0 ((uint32_t * (*)(uint32_t *, int32_t *, char *))((void *)g4rx_15912d0))
+#define G4C_15912d0 ((uint32_t * (*)(uint32_t *, int32_t *, int32_t))((void *)g4rx_15912d0))
 extern char g4rx_1692870[] __asm__("g4r_1692870");
 #define G4C_1692870 ((int32_t (*)(int32_t *, float))((void *)g4rx_1692870))
 extern char g4rx_172f450[] __asm__("g4r_172f450");
@@ -1146,7 +1146,7 @@ uint32_t * g4r_183b1e0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 int32_t g4r_182de30(uint32_t * g4p_this, uint32_t * g4p_a2);
 uint32_t * g4r_114ea40(uint32_t * g4p_this, uint32_t * g4p_a2);
 int32_t g4r_1184740(uint32_t * g4p_this, int32_t g4p_a2);
-uint32_t * g4r_15914b0(uint32_t * g4p_this, int32_t * g4p_a2, char * g4p_a3);
+uint32_t * g4r_15914b0(uint32_t * g4p_this, int32_t * g4p_a2, int32_t g4p_a3);
 int32_t g4r_18f2f00(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3);
 int32_t * g4r_1762980(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 int32_t * g4r_1772640(uint32_t * g4p_a1, int32_t g4p_a2, float * g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
@@ -7865,14 +7865,14 @@ LABEL_18:
 #undef v33
 
 // x86 VA 0x15914b0  _ZN11hkBsdSocket6listenEi  (sp fixes: 0x15914ee)
-uint32_t * g4r_15914b0(uint32_t * g4p_this, int32_t * g4p_a2, char * g4p_a3)
+uint32_t * g4r_15914b0(uint32_t * g4p_this, int32_t * g4p_a2, int32_t g4p_a3)
 {
   unsigned char _g4sf[64] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
   G4R_ENTER(0x15914b0u);
 #define this (*(uint32_t * *)(_g4sf + 48))
 #define a2 (*(int32_t * *)(_g4sf + 52))
-#define a3 (*(char * *)(_g4sf + 56))
+#define a3 (*(int32_t *)(_g4sf + 56))
 #define v4 (*(uint32_t (*)[7])(_g4sf + 12))
   this = g4p_this;
   a2 = g4p_a2;

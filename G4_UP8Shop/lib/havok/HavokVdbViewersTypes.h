@@ -612,7 +612,7 @@ public:
     static int worldAddedCallback(hkpToiCountViewer::Self *self, hkpWorld::Self *a2);
     static hkpWorld::Self * worldRemovedCallback(hkpToiCountViewer::Self *self, hkpWorld::Self *a2);
     static void Destroy(hkpToiCountViewer::Self *self);
-    static int contactPointCallback(int a1, int a2);
+    static int contactPointCallback(uint8_t *a1, const uint8_t *a2);
     static void Destroy_ea1835540(hkpToiCountViewer::Self *self);
     static uint32_t * create(int a1);
     static int registerViewer();

@@ -6,16 +6,6 @@
 
 namespace glitch {
   namespace collada {
-     // namespace ps
-  } // namespace collada
-} // namespace glitch
-namespace g4_std {
-  namespace vector_collada_ps_CParticleSyst_5b2ffd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_ps_CParticleSyst_5b2ffd
-} // namespace g4_std
-namespace glitch {
-  namespace collada {
     namespace ps {
       struct Self { uint8_t opaque[256]; };
       namespace CForceProxy_collada_ps_CDeflector_473752 {
@@ -27,9 +17,6 @@ namespace glitch {
       namespace CForceProxy_collada_ps_CVortex_408d46 {
         struct Self { uint8_t opaque[256]; };
       } // namespace CForceProxy_collada_ps_CVortex_408d46
-      namespace CForceProxy_collada_ps_CWind_7e51e3 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace CForceProxy_collada_ps_CWind_7e51e3
       namespace CParticleSystemManager {
         struct Self { uint8_t opaque[256]; };
       } // namespace CParticleSystemManager
@@ -70,33 +57,9 @@ namespace glitch {
         uint32_t * allocateParticle(glitch::collada::ps::CParticleSystemManager::Self *self);
       } // namespace CParticleSystemManager
 
-      extern uintptr_t CRandomGenerator;
       namespace CSmoothRandomGenerator { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
-      extern uintptr_t SAgeSort;
-      extern uintptr_t SAlphaSort;
       extern uintptr_t SParticle;
-      extern uintptr_t SSortPriorityForce;
     } // namespace ps
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-     // namespace ps
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-     // namespace ps
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-     // namespace ps
-  } // namespace collada
-} // namespace glitch
-namespace glitch {
-  namespace collada {
-     // namespace ps
   } // namespace collada
 } // namespace glitch
 
@@ -118,30 +81,14 @@ namespace g4_std { namespace vector_collada_ps_CParticleSyst_5b2ffd {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::vector<glitch::collada::ps::CParticleSystemStripBaker::SSnapshot> *>::value && g4_can_pass<A2, const std::vector<glitch::collada::ps::CParticleSystemStripBaker::SSnapshot> *>::value)), int>::type = 0> inline std::vector<glitch::collada::ps::CParticleSystemStripBaker::SSnapshot> * opAssign(A1 a1, A2 a2) { return g4_std::vector_collada_ps_CParticleSyst_5b2ffd::opAssign(g4_arg_cast<std::vector<glitch::collada::ps::CParticleSystemStripBaker::SSnapshot> *>(a1), g4_arg_cast<const std::vector<glitch::collada::ps::CParticleSystemStripBaker::SSnapshot> *>(a2)); }
 } }
 
-namespace glitch { namespace collada { namespace ps { namespace CParticleSystemManager {
-  // [Step 2: glitch::collada::ps::CParticleSystemManager::Construct wired at end of header]
-  // [Step 2: glitch::collada::ps::CParticleSystemManager::deallocateParticle wired at end of header]
-} } } }
 
-namespace glitch { namespace collada { namespace ps {
-  // [Batch 17B] CConeDomain/CCylinderDomain converted to namespaces
-} } }
 
-namespace glitch { namespace collada { namespace ps { namespace CParticleSystemManager {
-  // [Step 2: glitch::collada::ps::CParticleSystemManager::deleteParticleSystem wired at end of header]
-} } } }
 
 namespace glitch { namespace collada { namespace ps { namespace CSmoothRandomGenerator {
   extern uintptr_t Series;
 } } } }
 
-namespace glitch { namespace collada { namespace ps { namespace CParticleSystemManager {
-  // [Step 2: glitch::collada::ps::CParticleSystemManager::initParameterOffsets wired at end of header]
-} } } }
 
-namespace glitch { namespace collada { namespace ps { namespace CSmoothRandomGenerator {
-  // [Step 2: glitch::collada::ps::CSmoothRandomGenerator::rand wired at end of header]
-} } } }
 
 namespace glitch { namespace collada { namespace ps { namespace CParticleSystemManager {
   void Destroy(pthread_mutex_t **self);

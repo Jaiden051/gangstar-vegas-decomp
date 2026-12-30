@@ -106,7 +106,7 @@ public:
     int32_t vslot_06_getConstraintInfo(void *a0) const override; // [6] 0x1af4010
     G4HkBoolSret vslot_07_isValid() const override; // [7] 0x1af4030
     int32_t vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const override; // [19] 0x1af4060
-    int32_t vslot_20_getSolverResults(void *a0) const override; // [20] 0x1af4090
+    void *vslot_20_getSolverResults(void *a0) const override; // [20] 0x1af4090
     virtual int32_t vslot_25_getWrappedConstraintData() const; // [25] 0x1af40b0
     virtual int32_t vslot_26_accessWrappedConstraintData(); // [26] 0x1af40c0
     virtual int32_t vslot_27_deepClone() const = 0; // [27] pure
@@ -686,7 +686,7 @@ public:
     int32_t vslot_06_getConstraintInfo(void *a0) const override; // [6] 0x1b03540
     G4HkBoolSret vslot_07_isValid() const override; // [7] 0x1b03500
     int32_t vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const override; // [19] 0x1b035a0
-    int32_t vslot_20_getSolverResults(void *a0) const override; // [20] 0x1b03520
+    void *vslot_20_getSolverResults(void *a0) const override; // [20] 0x1b03520
     int32_t vslot_22_buildJacobian(const void *a0, void *a1) override; // [22] 0x1b03750
     int32_t vslot_25_getNumConstraintInfos() override; // [25] 0x1b03510
     uint32_t m_data_0c[17]; // +0xc..+0x4f

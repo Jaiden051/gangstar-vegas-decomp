@@ -161,16 +161,16 @@ public:
     static int Close(glwebtools::IOStream::Self *self);
     static int Read(glwebtools::IOStream::Self *self, void *a2, unsigned int a3);
     static int Write(glwebtools::IOStream::Self *self, const void *a2, unsigned int a3);
-    static int Seek(int a1, int a2, int a3);
+    static int Seek(uint8_t *a1, int a2, int a3);
     static int Tell(glwebtools::IOStream::Self *self);
     static int GetSize(glwebtools::IOStream::Self *self);
     static int Reserve();
-    static int Open(int a1, char *a2, int16_t a3);
+    static int Open(uint8_t *a1, char *a2, int16_t a3);
     static void Destroy(glwebtools::IOStream::Self *self);
     static void Destroy_ea1405ab0(glwebtools::IOStream::Self *self);
     static int (**Construct(::glwebtools::IOStream::Self *self))(glf::FileStreamImpl::Self *) __asm__("_ZN10glwebtools8IOStream8IOStreamEPNS0_4SelfE");
     template <typename A1, typename std::enable_if<!(std::is_same<A1, ::glwebtools::IOStream::Self *>::value), int>::type = 0> static inline auto Construct(A1 a1) -> int (**)( glf::FileStreamImpl::Self * ) { return glwebtools::IOStream::Construct(g4_arg_cast<::glwebtools::IOStream::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int16_t>::value)), int>::type = 0> static inline int Open(A1 a1, A2 a2, A3 a3) { return glwebtools::IOStream::Open(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int16_t>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int16_t>::value)), int>::type = 0> static inline int Open(A1 a1, A2 a2, A3 a3) { return glwebtools::IOStream::Open(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int16_t>(a3)); }
 };
 
 // [27C-07] glwebtools::MutableData (_ZTVN10glwebtools11MutableDataE @ 0x2094ed8, 16 B, 2 slots, sizeof=20)
@@ -717,9 +717,9 @@ public:
 
     // Legacy static members
     static glwebtools::Json::FastWriter::Self * enableYAMLCompatibility(glwebtools::Json::FastWriter::Self *self);
-    static void writeValue(int a1, glwebtools::Json::Value::Self *a2, int a3);
-    static int writeToString(int a1, glwebtools::Json::Value::Self *a2, uint32_t *a3);
-    static glwebtools::Json::FastWriter::Self * write(glwebtools::Json::FastWriter::Self *self, const glwebtools::Json::Value::Self *a2, int a3);
+    static void writeValue(uint8_t *a1, glwebtools::Json::Value::Self *a2, int a3);
+    static int writeToString(uint8_t *a1, glwebtools::Json::Value::Self *a2, uint32_t *a3);
+    static glwebtools::Json::FastWriter::Self * write(glwebtools::Json::FastWriter::Self *self, const glwebtools::Json::Value::Self *a2, const glwebtools::Json::Value::Self *a3);
     static void Destroy(glwebtools::Json::FastWriter::Self *self);
     static void Destroy_ea1400840(glwebtools::Json::FastWriter::Self *self);
     static glwebtools::Json::FastWriter::Self *Construct( glwebtools::Json::FastWriter::Self *self);
@@ -754,7 +754,7 @@ public:
     static bool isMultineArray(uint32_t *a1, glwebtools::Json::Value::Self *a2, int *a3);
     static int writeArrayValue(glwebtools::Json::StyledWriter::Self *a1, glwebtools::Json::Value::Self *a2, int *a3);
     static int writeToString(glwebtools::Json::StyledWriter::Self *a1, glwebtools::Json::Value::Self *a2, int *a3);
-    static glwebtools::Json::StyledWriter::Self * write(glwebtools::Json::StyledWriter::Self *self, const glwebtools::Json::Value::Self *a2, int a3);
+    static glwebtools::Json::StyledWriter::Self * write(glwebtools::Json::StyledWriter::Self *self, const glwebtools::Json::Value::Self *a2, const glwebtools::Json::Value::Self *a3);
     static void Destroy(glwebtools::Json::StyledWriter::Self *self);
     static void Destroy_ea1400950(glwebtools::Json::StyledWriter::Self *self);
     static glwebtools::Json::StyledWriter::Self *Construct( glwebtools::Json::StyledWriter::Self *self);

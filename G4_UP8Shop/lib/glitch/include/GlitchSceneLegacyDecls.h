@@ -21,18 +21,6 @@ namespace glitch {
   } // namespace scene
 } // namespace glitch
 namespace boost {
-  namespace intrusive_ptr_scene_CMeshBuffer_7c3984 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_scene_CMeshBuffer_7c3984
-  namespace intrusive_ptr_scene_CPVSDatabase_019302 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_scene_CPVSDatabase_019302
-  namespace intrusive_ptr_scene_CSceneNodeAnimator_de607b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_scene_CSceneNodeAnimator_de607b
-  namespace scoped_array_scene_SPVSEvaluationStat_396b15 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace scoped_array_scene_SPVSEvaluationStat_396b15
   namespace scoped_ptr_scene_SPVSEvaluationStat_7a331e {
     struct Self { uint8_t opaque[256]; };
   } // namespace scoped_ptr_scene_SPVSEvaluationStat_7a331e
@@ -60,9 +48,6 @@ namespace g4_std {
   namespace vector_scene_SAtlasArray_SAlloc_c91253 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_scene_SAtlasArray_SAlloc_c91253
-  namespace vector_scene_SAtlasArray_SItem_a60e17 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SAtlasArray_SItem_a60e17
   namespace vector_scene_SDrawInfo_SAllocat_ddd42a {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_scene_SDrawInfo_SAllocat_ddd42a
@@ -386,7 +371,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         int getNextId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self);
         int getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s);
         void * get(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, uint16_t a2);
@@ -420,22 +404,11 @@ namespace glitch {
       glitch::scene::SDrawInfo::Self * opAssign(glitch::scene::SDrawInfo::Self *self, const glitch::scene::SDrawInfo::Self *a2);
     } // namespace SDrawInfo
     namespace STextureAtlasArray {
-      extern uintptr_t SAtlasIdSort;
-      extern uintptr_t SItem;
-      extern uintptr_t SSortFunctor;
-      extern uintptr_t STextureNameCompFunctor;
-      extern uintptr_t STextureSizeSortCompFunctor;
       glitch::scene::STextureAtlasArray::Self * opAssign(glitch::scene::STextureAtlasArray::Self *self, const glitch::scene::STextureAtlasArray::Self *a2);
     } // namespace STextureAtlasArray
-    extern uintptr_t CDoubleBufferedDynamicBatchMesh;
-    extern uintptr_t CDoubleBufferedLODStreaming;
     namespace CMeshConnectivity { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self * Construct(A... a) { return g4_recovered_call<Self *, 2>(&g4r_eaf340, a...); } template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_eaf3a0, a...); } }
     namespace CPVSDatabaseManager { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self * Construct(A... a) { return g4_recovered_call<Self *, 2>(&g4r_ec65d0, a...); } template <typename... A> inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_eeffb0, a...); } }
-    extern uintptr_t CRegularGridStreaming;
     uint32_t *createArrowMesh(int a1, int a2, int *a3, unsigned int a4, unsigned int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12);
-    extern uintptr_t E_CULLING_TYPE;
-    extern uintptr_t E_SCENE_NODE_RENDER_PASS;
-    extern uintptr_t E_SCENE_NODE_TYPE;
     struct ICullingDataConsumer;
     struct ILODSelector;
     extern uintptr_t ISceneUserDataSerializer;
@@ -443,9 +416,6 @@ namespace glitch {
     extern uintptr_t Range;
     struct SAddChildTask;
     namespace SAnimateAndUpdateAbsolutePositionTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
-    extern uintptr_t SBatchMeshSegmentInternal;
-    extern uintptr_t SBatchMetaInfo;
-    extern uintptr_t SCompileInfo;
     namespace SGetSceneNodeFromIDTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace SGetSceneNodeFromNameTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace SGetSceneNodeFromScopeIDTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
@@ -458,11 +428,8 @@ namespace glitch {
     namespace SGetSceneNodesFromUIDTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     namespace SGetShadowCasterTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     struct SIKJoint;
-    extern uintptr_t SJoint;
-    extern uintptr_t SLodSegmentInfo;
     namespace SLogTreeTraversal { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} }
     extern uintptr_t SMaterialInfo;
-    extern uintptr_t SOffsetSize;
     struct SParameterAtlasInfo;
     struct SRemoveNodeTask;
     extern uintptr_t SRenderTree;
@@ -475,147 +442,6 @@ namespace glitch {
 } // namespace glitch
 namespace toglitch {
   namespace scene {
-    namespace SDrawCompiler {
-      namespace op_boost_intrusive_ptr_15d7a9 {
-        namespace scene {
-          namespace SDrawCompiler {
-            namespace postProcess_void_int_non_virtual_thunk_toglitch {
-              namespace scene {
-                namespace SDrawCompiler {
-                  namespace getBatchDriver_void_int_non_virtual_thunk_to_ZN6glitch5scene13CPVSEvaluatorD1Evglitch {
-                    namespace scene {
-                      namespace ISceneNodeAnimator {
-                        namespace ISceneNodeAnimator_void_virtual_thunk_toglitch {
-                          namespace scene {
-                            namespace ISceneNodeAnimator {
-                              namespace ISceneNodeAnimator_void_non_virtual_thunk_toglitch {
-                                namespace scene {
-                                  namespace ISceneNodeAnimator {
-                                    namespace ISceneNodeAnimator_void_virtual_thunk_toglitch {
-                                      namespace scene {
-                                        namespace ISceneNodeAnimator {
-                                          namespace ISceneNodeAnimator_void_non_virtual_thunk_to_ZN6glitch5scene22CSceneCollisionManagerD1Ev_ZN6glitch5scene11CMeshBufferD1Ev_ZN6glitch5scene14CMeshCollisionC1ERKN5boost13intrusive_ptrIKNS0_5IMeshEEEPKNS0_10ISceneNodeE_ZN6glitch5scene14CMeshCollisionC1EPKNS0_10ISceneNodeE_ZN6glitch5scene22CSceneCollisionManagerC1EPNS0_13CSceneManagerERKN5boost13intrusive_ptrINS_5video12IVideoDriverEEE_ZN6glitch5scene11SIKAxisInfoC1Ev_ZN6glitch5scene8SIKJointC1Ev_ZN6glitch5scene10CIKContextC1ERKN5boost13intrusive_ptrINS0_10ISceneNodeEEE_ZN6glitch5scene15SJacobianMatrixC1Eiii_ZN6glitch5scene15SJacobianMatrixD1Ev_ZN6glitch5scene11CJacobianIKC1Ev_ZN6glitch5scene11CJacobianIKD1Evglitch {
-                                            namespace scene {
-                                              namespace CSceneNodeAnimatorIK {
-                                                namespace CSceneNodeAnimatorIK_void_virtual_thunk_toglitch {
-                                                  namespace scene {
-                                                    namespace CSceneNodeAnimatorIK {
-                                                      namespace CSceneNodeAnimatorIK_void_non_virtual_thunk_toglitch {
-                                                        namespace scene {
-                                                          namespace CSceneNodeAnimatorIK {
-                                                            namespace CSceneNodeAnimatorIK_void_virtual_thunk_toglitch {
-                                                              namespace scene {
-                                                                namespace CSceneNodeAnimatorIK {
-                                                                  namespace CSceneNodeAnimatorIK_void_non_virtual_thunk_to_ZN6glitch5scene21IShadowReceiverTargetC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEf_ZN6glitch5scene35CShadowReceiverTargetCubeProjectionC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEjjfPNS0_13CSceneManagerEPNS4_12IVideoDriverE_ZN6glitch5scene34CShadowReceiverTargetCubeShadowMapC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEjjfPNS0_13CSceneManagerEPNS4_12IVideoDriverE_ZN6glitch5scene17CAppendMeshBufferC2EjjPNS_5video12IVideoDriverENS2_14E_BUFFER_USAGEEjNS2_12E_INDEX_TYPEE_ZN6glitch5scene18CDefaultAtlasRulesC1Eb_ZN6glitch5scene19SParameterAtlasInfoC1Ev_ZN6glitch5scene24CTextureAtlasCompilePassC1EPNS_5video12IVideoDriverEPKNS0_11IAtlasRulesENS_4core11dimension2dIiEE_ZN6glitch5scene5CMeshC2Ev_ZN6glitch5scene11CMeshBufferC2EPNS_5video12IVideoDriverERNS_7collada5SMeshEjRKNS5_13SBufferConfigESA_j_ZN6glitch5scene17CMeshConnectivityC1ERKN5boost13intrusive_ptrIKNS0_11CMeshBufferEEE_ZN6glitch5scene17CMeshConnectivityD1Ev_ZN6glitch5scene11ICullerBaseC1Ev_ZN6glitch5scene23CCachedSceneGraphCullerC1Ev_ZN6glitch5scene27CProjectionBasedLODSelectorC2Ev_ZN6glitch5scene23CRangedBasedLODSelectorC2Ev_ZN6glitch5scene12CPVSDatabaseC1ERN5boost10scoped_ptrINS0_6detail8SPVSInfoEEERNS3_INS4_8SPVSDataEEEi_ZN6glitch5scene14CGroupDatabaseC1ERN5boost10scoped_ptrINS0_6detail10SGroupInfoEEERNS3_INS4_10SGroupDataEEEi_ZN6glitch5scene14CGroupDatabaseD1Ev_ZN6glitch5scene12CPVSDatabaseD1Ev_ZN6glitch5scene29CCascadedShadowReceiverTargetC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEjfPNS0_13CSceneManagerEPNS4_12IVideoDriverE_ZN6glitch5scene9SBoneNodeC1Ev_ZN6glitch5scene25CLiSPShadowReceiverTargetC2EPNS0_13CSceneManagerEPNS_5video12IVideoDriverE_ZN6glitch5scene21IShadowReceiverTargetD1Ev_ZN6glitch5scene25CLiSPShadowReceiverTargetD1Ev_ZN6glitch5scene29CCascadedShadowReceiverTargetD1Ev_ZN6glitch5scene5CMeshD1Ev_ZN6glitch5scene23CRangedBasedLODSelectorC2EPKfS3_j_ZN6glitch5scene27CProjectionBasedLODSelectorC2EPKfS3_j_ZN6glitch5scene27CProjectionBasedLODSelectorC2ERKSt6vectorIfNS_4core10SAllocatorIfLNS_6memory13E_MEMORY_HINTE0EEEESA_ZN6glitch5scene23CRangedBasedLODSelectorC2ERKSt6vectorIfNS_4core10SAllocatorIfLNS_6memory13E_MEMORY_HINTE0EEEESA_ZN6glitch5scene19CPVSDatabaseManagerC2EPNS_2io11IFileSystemE_ZN6glitch5scene9CIKSolverC2ERKSsNS0_16E_IK_SOLVER_TYPEE_ZN6glitch5scene12CGroupSorterD1Ev_ZN6glitch5scene13CPVSEvaluatorC1ERKNS0_6detail8SPVSDataE_ZN6glitch5scene12CGroupSorterC1ERKNS0_6detail10SGroupDataE_ZN6glitch5scene19CPVSDatabaseManagerD2Ev_ZN6glitch5scene5IMeshD1Ev_ZN6glitch5scene20ICullingDataConsumerD1Ev_ZN6glitch5scene22ISceneCollisionManagerD1Ev_ZN6glitch5scene23ISegmentCompileCallbackD1Ev_ZN6glitch5scene19IEndOfBatchCallbackD1Ev_ZN6glitch5scene21IStartOfBatchCallbackD1Ev_ZN6glitch5scene20IDrawCompilationPassD1Evglitch {
-                                                                    namespace scene {
-                                                                      namespace IBatchCompiler {
-                                                                        namespace IBatchCompiler_void_non_virtual_thunk_toglitch {
-                                                                          namespace scene {
-                                                                            namespace IBatchCompiler {
-                                                                              namespace IBatchCompiler_void_non_virtual_thunk_to_ZN6glitch5scene14IBatchCompilerD1Ev_ZN6glitch5scene11ICullerBaseD1Ev_ZN6glitch5scene12ILODSelectorD1Ev_ZN6glitch5scene33SSceneGraphCullingTraversalTraitsINS0_14SCameraContext7STraitsEE8SProcessINS0_17SSceneGraphCullerES2_ED1Ev_ZN6glitch5scene33SSceneGraphCullingTraversalTraitsINS0_14SCameraContext7STraitsEE8SProcessINS0_7SCullerIS4_NS0_21STrivialCullingOutputINS0_14SFlattenCullerEEEEES2_ED1Ev_ZN6glitch5scene33SSceneGraphCullingTraversalTraitsINS0_14SCameraContext7STraitsEE8SProcessINS0_7SCullerINS0_30SFlattenCullingTraversalTraitsIS4_EENS0_21STrivialCullingOutputINS0_20SSceneNodeRegistererINS0_10ISceneNode14SSceneNodeList13iterator_baseIN5boost9intrusive13list_iteratorINSF_8bhtraitsISB_NSF_16list_node_traitsIPvEELNSF_14link_mode_typeE1ESB_Lj1EEELb0EEESB_EEEEEEEES2_ED1Ev_ZN6glitch5scene19CSceneGraphCullerBWD1Ev_ZN6glitch5scene18CDefaultAtlasRulesD1Ev_ZN6glitch5scene31CSceneGraphTraversalBasedCullerINS0_14SFlattenCullerENS0_14SCameraContextEED1Evglitch {
-                                                                                namespace scene {
-                                                                                  namespace IBatchCompiler {
-                                                                                    namespace IBatchCompiler_void_non_virtual_thunk_toglitch {
-                                                                                      namespace scene {
-                                                                                        namespace IBatchCompiler {
-                                                                                          namespace IBatchCompiler_void_non_virtual_thunk_to_ZN6glitch5scene9CIKSolverD1Ev_ZN6glitch5scene23CCachedSceneGraphCullerD1Ev_ZN6glitch5scene10CIKContextD1Ev_ZN6glitch5scene18STextureAtlasArrayC1ERKS1_ZN6glitch5scene24CTextureAtlasCompilePass20SArrayChoiceTreeItemD1Ev_ZN6glitch5scene24CTextureAtlasCompilePass21SFactorChoiceTreeItemD1Ev_ZN6glitch5scene27CProjectionBasedLODSelectorD1Ev_ZN6glitch5scene23CRangedBasedLODSelectorD1Ev_ZN6glitch5scene35CShadowReceiverTargetCubeProjectionD1Ev_ZN6glitch5scene34CShadowReceiverTargetCubeShadowMapD1Ev_ZN6glitch5scene18STextureAtlasArrayD1Evglitch {
-                                                                                            namespace scene {
-                                                                                              namespace SDrawCompiler {
-                                                                                                namespace SDrawCompiler_void_virtual_thunk_toglitch {
-                                                                                                  namespace scene {
-                                                                                                    namespace SDrawCompiler {
-                                                                                                      namespace SDrawCompiler_void_non_virtual_thunk_toglitch {
-                                                                                                        namespace scene {
-                                                                                                          namespace SDrawCompiler {
-                                                                                                            namespace SDrawCompiler_void_non_virtual_thunk_toglitch {
-                                                                                                              namespace scene {
-                                                                                                                namespace SDrawCompiler {
-                                                                                                                  namespace SDrawCompiler_void_non_virtual_thunk_toglitch {
-                                                                                                                    namespace scene {
-                                                                                                                      namespace SDrawCompiler {
-                                                                                                                        namespace SDrawCompiler_void_virtual_thunk_toglitch {
-                                                                                                                          namespace scene {
-                                                                                                                            namespace SDrawCompiler {
-                                                                                                                              namespace SDrawCompiler_void_non_virtual_thunk_toglitch {
-                                                                                                                                namespace scene {
-                                                                                                                                  namespace SDrawCompiler {
-                                                                                                                                    namespace SDrawCompiler_void_non_virtual_thunk_toglitch {
-                                                                                                                                      namespace scene {
-                                                                                                                                        namespace SDrawCompiler {
-                                                                                                                                          namespace SDrawCompiler_void_non_virtual_thunk_to_ZN6glitch5scene8SIKJointC1ERKS1_ZN6glitch5scene19SParameterAtlasInfoC1ERKS1_ZN6glitch5scene24CTextureAtlasCompilePassD1Ev_void_glitch {
-                                                                                                                                            namespace scene {
-                                                                                                                                              namespace CTextureAtlasCompilePass {
-                                                                                                                                                void thunk_Destroy(glitch::scene::CTextureAtlasCompilePass::Self *self);
-                                                                                                                                              } // namespace CTextureAtlasCompilePass
-                                                                                                                                            } // namespace scene
-                                                                                                                                          } // namespace SDrawCompiler_void_non_virtual_thunk_to_ZN6glitch5scene8SIKJointC1ERKS1_ZN6glitch5scene19SParameterAtlasInfoC1ERKS1_ZN6glitch5scene24CTextureAtlasCompilePassD1Ev_void_glitch
-                                                                                                                                        } // namespace SDrawCompiler
-                                                                                                                                      } // namespace scene
-                                                                                                                                    } // namespace SDrawCompiler_void_non_virtual_thunk_toglitch
-                                                                                                                                  } // namespace SDrawCompiler
-                                                                                                                                } // namespace scene
-                                                                                                                              } // namespace SDrawCompiler_void_non_virtual_thunk_toglitch
-                                                                                                                            } // namespace SDrawCompiler
-                                                                                                                          } // namespace scene
-                                                                                                                        } // namespace SDrawCompiler_void_virtual_thunk_toglitch
-                                                                                                                      } // namespace SDrawCompiler
-                                                                                                                    } // namespace scene
-                                                                                                                  } // namespace SDrawCompiler_void_non_virtual_thunk_toglitch
-                                                                                                                } // namespace SDrawCompiler
-                                                                                                              } // namespace scene
-                                                                                                            } // namespace SDrawCompiler_void_non_virtual_thunk_toglitch
-                                                                                                          } // namespace SDrawCompiler
-                                                                                                        } // namespace scene
-                                                                                                      } // namespace SDrawCompiler_void_non_virtual_thunk_toglitch
-                                                                                                    } // namespace SDrawCompiler
-                                                                                                  } // namespace scene
-                                                                                                } // namespace SDrawCompiler_void_virtual_thunk_toglitch
-                                                                                              } // namespace SDrawCompiler
-                                                                                            } // namespace scene
-                                                                                          } // namespace IBatchCompiler_void_non_virtual_thunk_to_ZN6glitch5scene9CIKSolverD1Ev_ZN6glitch5scene23CCachedSceneGraphCullerD1Ev_ZN6glitch5scene10CIKContextD1Ev_ZN6glitch5scene18STextureAtlasArrayC1ERKS1_ZN6glitch5scene24CTextureAtlasCompilePass20SArrayChoiceTreeItemD1Ev_ZN6glitch5scene24CTextureAtlasCompilePass21SFactorChoiceTreeItemD1Ev_ZN6glitch5scene27CProjectionBasedLODSelectorD1Ev_ZN6glitch5scene23CRangedBasedLODSelectorD1Ev_ZN6glitch5scene35CShadowReceiverTargetCubeProjectionD1Ev_ZN6glitch5scene34CShadowReceiverTargetCubeShadowMapD1Ev_ZN6glitch5scene18STextureAtlasArrayD1Evglitch
-                                                                                        } // namespace IBatchCompiler
-                                                                                      } // namespace scene
-                                                                                    } // namespace IBatchCompiler_void_non_virtual_thunk_toglitch
-                                                                                  } // namespace IBatchCompiler
-                                                                                } // namespace scene
-                                                                              } // namespace IBatchCompiler_void_non_virtual_thunk_to_ZN6glitch5scene14IBatchCompilerD1Ev_ZN6glitch5scene11ICullerBaseD1Ev_ZN6glitch5scene12ILODSelectorD1Ev_ZN6glitch5scene33SSceneGraphCullingTraversalTraitsINS0_14SCameraContext7STraitsEE8SProcessINS0_17SSceneGraphCullerES2_ED1Ev_ZN6glitch5scene33SSceneGraphCullingTraversalTraitsINS0_14SCameraContext7STraitsEE8SProcessINS0_7SCullerIS4_NS0_21STrivialCullingOutputINS0_14SFlattenCullerEEEEES2_ED1Ev_ZN6glitch5scene33SSceneGraphCullingTraversalTraitsINS0_14SCameraContext7STraitsEE8SProcessINS0_7SCullerINS0_30SFlattenCullingTraversalTraitsIS4_EENS0_21STrivialCullingOutputINS0_20SSceneNodeRegistererINS0_10ISceneNode14SSceneNodeList13iterator_baseIN5boost9intrusive13list_iteratorINSF_8bhtraitsISB_NSF_16list_node_traitsIPvEELNSF_14link_mode_typeE1ESB_Lj1EEELb0EEESB_EEEEEEEES2_ED1Ev_ZN6glitch5scene19CSceneGraphCullerBWD1Ev_ZN6glitch5scene18CDefaultAtlasRulesD1Ev_ZN6glitch5scene31CSceneGraphTraversalBasedCullerINS0_14SFlattenCullerENS0_14SCameraContextEED1Evglitch
-                                                                            } // namespace IBatchCompiler
-                                                                          } // namespace scene
-                                                                        } // namespace IBatchCompiler_void_non_virtual_thunk_toglitch
-                                                                      } // namespace IBatchCompiler
-                                                                    } // namespace scene
-                                                                  } // namespace CSceneNodeAnimatorIK_void_non_virtual_thunk_to_ZN6glitch5scene21IShadowReceiverTargetC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEf_ZN6glitch5scene35CShadowReceiverTargetCubeProjectionC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEjjfPNS0_13CSceneManagerEPNS4_12IVideoDriverE_ZN6glitch5scene34CShadowReceiverTargetCubeShadowMapC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEjjfPNS0_13CSceneManagerEPNS4_12IVideoDriverE_ZN6glitch5scene17CAppendMeshBufferC2EjjPNS_5video12IVideoDriverENS2_14E_BUFFER_USAGEEjNS2_12E_INDEX_TYPEE_ZN6glitch5scene18CDefaultAtlasRulesC1Eb_ZN6glitch5scene19SParameterAtlasInfoC1Ev_ZN6glitch5scene24CTextureAtlasCompilePassC1EPNS_5video12IVideoDriverEPKNS0_11IAtlasRulesENS_4core11dimension2dIiEE_ZN6glitch5scene5CMeshC2Ev_ZN6glitch5scene11CMeshBufferC2EPNS_5video12IVideoDriverERNS_7collada5SMeshEjRKNS5_13SBufferConfigESA_j_ZN6glitch5scene17CMeshConnectivityC1ERKN5boost13intrusive_ptrIKNS0_11CMeshBufferEEE_ZN6glitch5scene17CMeshConnectivityD1Ev_ZN6glitch5scene11ICullerBaseC1Ev_ZN6glitch5scene23CCachedSceneGraphCullerC1Ev_ZN6glitch5scene27CProjectionBasedLODSelectorC2Ev_ZN6glitch5scene23CRangedBasedLODSelectorC2Ev_ZN6glitch5scene12CPVSDatabaseC1ERN5boost10scoped_ptrINS0_6detail8SPVSInfoEEERNS3_INS4_8SPVSDataEEEi_ZN6glitch5scene14CGroupDatabaseC1ERN5boost10scoped_ptrINS0_6detail10SGroupInfoEEERNS3_INS4_10SGroupDataEEEi_ZN6glitch5scene14CGroupDatabaseD1Ev_ZN6glitch5scene12CPVSDatabaseD1Ev_ZN6glitch5scene29CCascadedShadowReceiverTargetC1ERKN5boost13intrusive_ptrINS_5video6CLightEEEjfPNS0_13CSceneManagerEPNS4_12IVideoDriverE_ZN6glitch5scene9SBoneNodeC1Ev_ZN6glitch5scene25CLiSPShadowReceiverTargetC2EPNS0_13CSceneManagerEPNS_5video12IVideoDriverE_ZN6glitch5scene21IShadowReceiverTargetD1Ev_ZN6glitch5scene25CLiSPShadowReceiverTargetD1Ev_ZN6glitch5scene29CCascadedShadowReceiverTargetD1Ev_ZN6glitch5scene5CMeshD1Ev_ZN6glitch5scene23CRangedBasedLODSelectorC2EPKfS3_j_ZN6glitch5scene27CProjectionBasedLODSelectorC2EPKfS3_j_ZN6glitch5scene27CProjectionBasedLODSelectorC2ERKSt6vectorIfNS_4core10SAllocatorIfLNS_6memory13E_MEMORY_HINTE0EEEESA_ZN6glitch5scene23CRangedBasedLODSelectorC2ERKSt6vectorIfNS_4core10SAllocatorIfLNS_6memory13E_MEMORY_HINTE0EEEESA_ZN6glitch5scene19CPVSDatabaseManagerC2EPNS_2io11IFileSystemE_ZN6glitch5scene9CIKSolverC2ERKSsNS0_16E_IK_SOLVER_TYPEE_ZN6glitch5scene12CGroupSorterD1Ev_ZN6glitch5scene13CPVSEvaluatorC1ERKNS0_6detail8SPVSDataE_ZN6glitch5scene12CGroupSorterC1ERKNS0_6detail10SGroupDataE_ZN6glitch5scene19CPVSDatabaseManagerD2Ev_ZN6glitch5scene5IMeshD1Ev_ZN6glitch5scene20ICullingDataConsumerD1Ev_ZN6glitch5scene22ISceneCollisionManagerD1Ev_ZN6glitch5scene23ISegmentCompileCallbackD1Ev_ZN6glitch5scene19IEndOfBatchCallbackD1Ev_ZN6glitch5scene21IStartOfBatchCallbackD1Ev_ZN6glitch5scene20IDrawCompilationPassD1Evglitch
-                                                                } // namespace CSceneNodeAnimatorIK
-                                                              } // namespace scene
-                                                            } // namespace CSceneNodeAnimatorIK_void_virtual_thunk_toglitch
-                                                          } // namespace CSceneNodeAnimatorIK
-                                                        } // namespace scene
-                                                      } // namespace CSceneNodeAnimatorIK_void_non_virtual_thunk_toglitch
-                                                    } // namespace CSceneNodeAnimatorIK
-                                                  } // namespace scene
-                                                } // namespace CSceneNodeAnimatorIK_void_virtual_thunk_toglitch
-                                              } // namespace CSceneNodeAnimatorIK
-                                            } // namespace scene
-                                          } // namespace ISceneNodeAnimator_void_non_virtual_thunk_to_ZN6glitch5scene22CSceneCollisionManagerD1Ev_ZN6glitch5scene11CMeshBufferD1Ev_ZN6glitch5scene14CMeshCollisionC1ERKN5boost13intrusive_ptrIKNS0_5IMeshEEEPKNS0_10ISceneNodeE_ZN6glitch5scene14CMeshCollisionC1EPKNS0_10ISceneNodeE_ZN6glitch5scene22CSceneCollisionManagerC1EPNS0_13CSceneManagerERKN5boost13intrusive_ptrINS_5video12IVideoDriverEEE_ZN6glitch5scene11SIKAxisInfoC1Ev_ZN6glitch5scene8SIKJointC1Ev_ZN6glitch5scene10CIKContextC1ERKN5boost13intrusive_ptrINS0_10ISceneNodeEEE_ZN6glitch5scene15SJacobianMatrixC1Eiii_ZN6glitch5scene15SJacobianMatrixD1Ev_ZN6glitch5scene11CJacobianIKC1Ev_ZN6glitch5scene11CJacobianIKD1Evglitch
-                                        } // namespace ISceneNodeAnimator
-                                      } // namespace scene
-                                    } // namespace ISceneNodeAnimator_void_virtual_thunk_toglitch
-                                  } // namespace ISceneNodeAnimator
-                                } // namespace scene
-                              } // namespace ISceneNodeAnimator_void_non_virtual_thunk_toglitch
-                            } // namespace ISceneNodeAnimator
-                          } // namespace scene
-                        } // namespace ISceneNodeAnimator_void_virtual_thunk_toglitch
-                      } // namespace ISceneNodeAnimator
-                    } // namespace scene
-                  } // namespace getBatchDriver_void_int_non_virtual_thunk_to_ZN6glitch5scene13CPVSEvaluatorD1Evglitch
-                } // namespace SDrawCompiler
-              } // namespace scene
-            } // namespace postProcess_void_int_non_virtual_thunk_toglitch
-          } // namespace SDrawCompiler
-        } // namespace scene
-      } // namespace op_boost_intrusive_ptr_15d7a9
-    } // namespace SDrawCompiler
     extern uintptr_t CBillboardSceneNode;
     extern uintptr_t CCameraSceneNode;
     extern uintptr_t CCameraTargetTrackerSceneNode;
@@ -731,10 +557,6 @@ void sub_EF02F0(int a1, int a2, int a3, const glitch::scene::STextureAtlasArray:
 void sub_EF0560(int a1, int a2, int a3, const glitch::scene::STextureAtlasArray::Self *a4);
 void sub_EF08B0(const glitch::scene::STextureAtlasArray::Self **a1, const glitch::scene::STextureAtlasArray::Self *a2, unsigned int a3, const glitch::scene::STextureAtlasArray::Self *a4);
 int (**sub_8721F0(glitch::IObject::Self *a1, int a2, int a3))(glitch::scene::CSceneManager::Self *);
-namespace glitch {
-  namespace scene {
-  } // namespace scene
-} // namespace glitch
 namespace g4_std {
   glitch::scene::STextureAtlasArray::Self ** remove_if_gnu_cxx_normal_iterator_cb5a89(glitch::scene::STextureAtlasArray::Self **a1, glitch::scene::STextureAtlasArray::Self *a2, char *a3);
   void insertion_sort_gnu_cxx_normal_iterator_edbca1(glitch::scene::STextureAtlasArray::Self *a1, glitch::scene::STextureAtlasArray::Self *a2);
@@ -790,8 +612,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
     } // namespace detail
   } // namespace core
@@ -800,8 +620,6 @@ namespace glitch {
   namespace core {
     namespace detail {
   namespace SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
     } // namespace detail
@@ -810,21 +628,6 @@ namespace glitch {
 namespace glitch { namespace core { namespace detail { namespace SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf { namespace SEntrySet {
   Self *Construct( glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
 } } } } }
-namespace glitch { namespace scene { namespace CPVSDatabaseManager {
-  template <typename... Args> inline int getPVSDatabase(Args... a) { return g4_recovered_call<int, 4>(&g4r_eefff0, a...); }
-} } }
-namespace glitch { namespace scene { namespace SAnimateAndUpdateAbsolutePositionTraversal {
-  // [Step 2: glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::traverse wired at end of header]
-} } }
-namespace glitch { namespace scene { namespace SGetShadowCasterTraversal {
-  // [Step 2: glitch::scene::SGetShadowCasterTraversal::traverse wired at end of header]
-} } }
-namespace glitch { namespace scene { namespace SSetAsShadowCasterTraversal {
-  // [Step 2: glitch::scene::SSetAsShadowCasterTraversal::traverse wired at end of header]
-} } }
-namespace glitch { namespace scene { namespace SUpdateAbsolutePositionTraversal {
-  // [Step 2: glitch::scene::SUpdateAbsolutePositionTraversal::traverse wired at end of header]
-} } }
 namespace glitch { namespace core { namespace detail { namespace SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf { namespace SEntryDeleter {
   void opCall( int a1, glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::scene::CPVSDatabase>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::CEntry *a2);
 } } } } }
@@ -897,8 +700,6 @@ namespace glitch { namespace scene { namespace SSetAsAnimatedTraversal {
 namespace glitch { namespace scene { namespace SUpdateTimeTraversal {
   int traverse( Self *self, glitch::scene::ISceneNode::Self *a2);
 } } }
-namespace glitch {
-} // namespace glitch
 namespace glitch { namespace scene { namespace SAnimateAndUpdateAbsolutePositionTraversal {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> inline auto traverse(A1 a1, A2 a2) { return ::glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
   template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto traverse(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::traverse(g4_arg_cast<glitch::scene::SAnimateAndUpdateAbsolutePositionTraversal::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }

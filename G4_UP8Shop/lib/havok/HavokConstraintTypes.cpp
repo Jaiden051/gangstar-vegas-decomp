@@ -181,12 +181,12 @@ void g4_kfn_1781bc0(uint32_t) __asm__("_ZN24hkpGenericConstraintData7isValidEPNS
 int32_t g4_kfn_1781bd0(void) __asm__("_ZN24hkpGenericConstraintData7getTypeEv");
 int32_t g4_kfn_1785300(void) __asm__("_ZN26hkpConstraintChainInstance7getTypeEv");
 int32_t g4_kfn_1af4010(uint32_t, uint32_t) __asm__("_ZN24hkpWrappedConstraintData17getConstraintInfoEii");
-int32_t g4_kfn_1af4090(uint32_t, uint32_t) __asm__("_ZN24hkpWrappedConstraintData16getSolverResultsEii");
+void *g4_kfn_1af4090(uint32_t, uint32_t) __asm__("_ZN24hkpWrappedConstraintData16getSolverResultsEii");
 int32_t g4_kfn_1af40b0(uint32_t) __asm__("_ZN24hkpWrappedConstraintData24getWrappedConstraintDataEPNS_4SelfE");
 int32_t g4_kfn_1af40c0(uint32_t) __asm__("_ZN24hkpWrappedConstraintData27accessWrappedConstraintDataEPNS_4SelfE");
 void g4_kfn_1b03500(uint32_t) __asm__("_ZN19hkpPoweredChainData7isValidEPNS_4SelfE");
 int32_t g4_kfn_1b03510(uint32_t) __asm__("_ZN19hkpPoweredChainData21getNumConstraintInfosEPNS_4SelfE");
-int32_t g4_kfn_1b03520(uint32_t, uint32_t) __asm__("_ZN19hkpPoweredChainData16getSolverResultsEii");
+void *g4_kfn_1b03520(uint32_t, uint32_t) __asm__("_ZN19hkpPoweredChainData16getSolverResultsEii");
 int32_t g4_kfn_1b03530(void) __asm__("_ZN19hkpPoweredChainData7getTypeEv");
 }
 
@@ -256,7 +256,7 @@ hkpWrappedConstraintData::~hkpWrappedConstraintData() { g4_rec_1af4190(g4_u32(th
 int32_t hkpWrappedConstraintData::vslot_06_getConstraintInfo(void *a0) const { return g4_kfn_1af4010(g4_u32(this), g4_u32(a0)); } // [6] 0x1af4010
 G4HkBoolSret hkpWrappedConstraintData::vslot_07_isValid() const { G4HkBoolSret ret; g4_rec_1af4030(g4_u32(&ret), g4_u32(this)); return ret; } // [7] 0x1af4030
 int32_t hkpWrappedConstraintData::vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const { return g4_rec_1af4060(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [19] 0x1af4060
-int32_t hkpWrappedConstraintData::vslot_20_getSolverResults(void *a0) const { return g4_kfn_1af4090(g4_u32(this), g4_u32(a0)); } // [20] 0x1af4090
+void *hkpWrappedConstraintData::vslot_20_getSolverResults(void *a0) const { return g4_kfn_1af4090(g4_u32(this), g4_u32(a0)); } // [20] 0x1af4090
 int32_t hkpWrappedConstraintData::vslot_25_getWrappedConstraintData() const { return g4_kfn_1af40b0(g4_u32(this)); } // [25] 0x1af40b0
 int32_t hkpWrappedConstraintData::vslot_26_accessWrappedConstraintData() { return g4_kfn_1af40c0(g4_u32(this)); } // [26] 0x1af40c0
 // --- hkpBreakableConstraintData (_ZTV26hkpBreakableConstraintData @ 0x20a0060) ---
@@ -401,7 +401,7 @@ int32_t hkpPoweredChainData::vslot_05_getType() const { return g4_kfn_1b03530();
 int32_t hkpPoweredChainData::vslot_06_getConstraintInfo(void *a0) const { return g4_rec_1b03540(g4_u32(this), g4_u32(a0)); } // [6] 0x1b03540
 G4HkBoolSret hkpPoweredChainData::vslot_07_isValid() const { G4HkBoolSret ret; g4_kfn_1b03500(g4_u32(&ret)); return ret; } // [7] 0x1b03500
 int32_t hkpPoweredChainData::vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const { return g4_rec_1b035a0(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [19] 0x1b035a0
-int32_t hkpPoweredChainData::vslot_20_getSolverResults(void *a0) const { return g4_kfn_1b03520(g4_u32(this), g4_u32(a0)); } // [20] 0x1b03520
+void *hkpPoweredChainData::vslot_20_getSolverResults(void *a0) const { return g4_kfn_1b03520(g4_u32(this), g4_u32(a0)); } // [20] 0x1b03520
 int32_t hkpPoweredChainData::vslot_22_buildJacobian(const void *a0, void *a1) { return g4_rec_1b03750(g4_u32(this), g4_u32(a0), g4_u32(a1)); } // [22] 0x1b03750
 int32_t hkpPoweredChainData::vslot_25_getNumConstraintInfos() { return g4_kfn_1b03510(g4_u32(this)); } // [25] 0x1b03510
 // --- hkpPoweredChainMapper (_ZTV21hkpPoweredChainMapper @ 0x20a3ca0) ---

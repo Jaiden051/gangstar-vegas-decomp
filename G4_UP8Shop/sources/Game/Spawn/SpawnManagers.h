@@ -28,8 +28,8 @@ public:
     G4CowStringSlot m_str10;             // +0x10 (init "")
     G4VectorRaw     m_vec14;             // +0x14..+0x1f
     G4VectorRaw     m_pickupables[2];    // +0x20..+0x37 ([0]=Collectible*, [1]=ItemDrop*)
-    uint32_t        m_field38;           // +0x38 (init 0)
-    uint32_t        m_field3C;           // +0x3c (init 0)
+    void           *m_field38;           // +0x38 (cached m_pickupables[0].m_start)
+    void           *m_field3C;           // +0x3c (cached m_pickupables[1].m_start)
     void           *m_rootNode;          // +0x40 ("PickupableManagerRoot", intrusive_ptr ISceneNode*)
 };
 

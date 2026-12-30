@@ -227,7 +227,7 @@ public:
     virtual G4HkResultSret vslot_17_setInertiaStabilizationFactor(float a0); // [17] 0x171b9a0
     virtual G4HkResultSret vslot_18_getInertiaStabilizationFactor(void *a0) const; // [18] 0x171b9b0
     virtual int32_t vslot_19_getRuntimeInfo(uint32_t a0, void *a1) const = 0; // [19] pure
-    virtual int32_t vslot_20_getSolverResults(void *a0) const; // [20] 0x171b8d0
+    virtual void *vslot_20_getSolverResults(void *a0) const; // [20] 0x171b8d0
     virtual int32_t vslot_21_addInstance(void *a0, int32_t a1) const; // [21] 0x171b9e0
     virtual int32_t vslot_22_buildJacobian(const void *a0, void *a1); // [22] 0x171b9c0
     virtual G4HkBoolSret vslot_23_isBuildJacobianCallbackRequired() const; // [23] 0x1713820
@@ -237,7 +237,7 @@ public:
     static hkpConstraintData::Self * isBuildJacobianCallbackRequired(hkpConstraintData::Self *self);
     static void * staticClass();
     static void Destroy(hkpConstraintData::Self *self);
-    static int getSolverResults(int a1, int a2);
+    static void * getSolverResults(const void *a1, void *a2);
     static void setMaximumLinearImpulse();
     static void setMaximumAngularImpulse();
     static void setBreachImpulse();
@@ -255,7 +255,7 @@ public:
     static void Destroy_ea171ba20(hkpConstraintData::Self *self);
     static uint32_t * Construct(uint32_t *a1);
     static uint32_t * getConstraintInfoUtil(unsigned int a1, int a2, uint32_t *a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int getSolverResults(A1 a1, A2 a2) { return hkpConstraintData::getSolverResults(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline void *getSolverResults(A1 a1, A2 a2) { return hkpConstraintData::getSolverResults(g4_arg_cast<const void *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpConstraintData::Construct(g4_arg_cast<uint32_t *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> static inline uint32_t * getConstraintInfoUtil(A1 a1, A2 a2, A3 a3) { return hkpConstraintData::getConstraintInfoUtil(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 };

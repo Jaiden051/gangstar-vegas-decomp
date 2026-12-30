@@ -3,15 +3,6 @@
 #include "Core/Utils/DecompTypes.h"
 #include "havok/HavokPhysicsLegacyDecls.h"
 
-namespace hkpVehicleFrictionStatus {
-  struct Self { uint8_t opaque[256]; };
-  namespace AxisStatus {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace AxisStatus
-} // namespace hkpVehicleFrictionStatus
-namespace hkpVehicleIntegrateJob {
-  struct Self { uint8_t opaque[256]; };
-} // namespace hkpVehicleIntegrateJob
 namespace hkpVehicleJobResults {
   struct Self { uint8_t opaque[256]; };
 } // namespace hkpVehicleJobResults

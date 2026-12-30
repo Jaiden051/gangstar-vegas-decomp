@@ -3064,9 +3064,9 @@ int hkSocket::ReaderAdapter::read(hkSocket::ReaderAdapter::Self *self, char *a2,
 // Function: hkSocket::ReaderAdapter::isOk  (binary VA: 0x15881c0)
 // Original: hkSocket::ReaderAdapter::isOk
 // ----------------------------------------------------------------------------
-hkSocket::ReaderAdapter::Self * hkSocket::ReaderAdapter::isOk(hkSocket::ReaderAdapter::Self *self, int a2)
+hkSocket::ReaderAdapter::Self * hkSocket::ReaderAdapter::isOk(hkSocket::ReaderAdapter::Self *self, const uint8_t *a2)
 {
-  (*(void (**)(hkSocket::ReaderAdapter::Self *, int))(**(uint32_t **)(a2 + 8) + 20))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 8)));
+  (*(void (**)(hkSocket::ReaderAdapter::Self *, void *))(**(uint32_t **)(a2 + 8) + 20))(self, *(void **)(a2 + 8));
   return self;
 }
 
@@ -3101,9 +3101,9 @@ int hkSocket::WriterAdapter::write(hkSocket::WriterAdapter::Self *self, char *a2
 // Function: hkSocket::WriterAdapter::isOk  (binary VA: 0x1588250)
 // Original: hkSocket::WriterAdapter::isOk
 // ----------------------------------------------------------------------------
-hkSocket::WriterAdapter::Self * hkSocket::WriterAdapter::isOk(hkSocket::WriterAdapter::Self *self, int a2)
+hkSocket::WriterAdapter::Self * hkSocket::WriterAdapter::isOk(hkSocket::WriterAdapter::Self *self, const uint8_t *a2)
 {
-  (*(void (**)(hkSocket::WriterAdapter::Self *, int))(**(uint32_t **)(a2 + 8) + 20))(self, (int)(uintptr_t)(*(uint32_t **)(a2 + 8)));
+  (*(void (**)(hkSocket::WriterAdapter::Self *, void *))(**(uint32_t **)(a2 + 8) + 20))(self, *(void **)(a2 + 8));
   return self;
 }
 
@@ -4724,7 +4724,7 @@ int hkLocalFrame::getPositionInRoot(hkLocalFrame::Self *self, hkVector4f::Self *
 // Function: hkBsdSocket::isOk  (binary VA: 0x1590c70)
 // Original: hkBsdSocket::isOk
 // ----------------------------------------------------------------------------
-hkBsdSocket::Self * hkBsdSocket::isOk(hkBsdSocket::Self *self, int a2)
+hkBsdSocket::Self * hkBsdSocket::isOk(hkBsdSocket::Self *self, const uint8_t *a2)
 {
   *(uint8_t *)self = *(uint32_t *)(a2 + 32) != -1;
   return self;

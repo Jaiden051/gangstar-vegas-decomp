@@ -152,9 +152,6 @@ namespace glotv3 {
     extern uint8_t s_IsSpyInstantSendingActive;
     extern uint8_t s_IsSpyStreamLoggingActive;
     extern uint8_t s_IsSpyTcpLoggingActive;
-    extern uint8_t s_OnEventListMemory;
-    extern uint8_t s_OnEventMemory;
-    extern uint8_t s_OnNetworkMemory;
     extern uintptr_t s_OneInstance;
     extern uintptr_t s_StaticInitializationMutex;
     long double GetGameTime(glotv3::TrackingManager::Self *self);
@@ -272,8 +269,6 @@ namespace glotv3 {
 namespace boost {
   glotv3::Event::Self **make_shared_19a5e0(glotv3::Event::Self **a1);
   glotv3::Event::Self **make_shared_ec64e5( glotv3::Event::Self **a1, char *a2, int a3);
-} // namespace boost
-namespace boost {
 } // namespace boost
 namespace boost {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glotv3::Event::Self **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline glotv3::Event::Self ** make_shared_ec64e5(A1 a1, A2 a2, A3 a3) { return boost::make_shared_ec64e5(g4_arg_cast<glotv3::Event::Self **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }

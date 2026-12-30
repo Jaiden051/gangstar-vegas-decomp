@@ -16837,7 +16837,7 @@ int32_t g4r_97d8b0(uint32_t * g4p_a1, int32_t g4p_a2);
 void g4r_9b7830(int32_t g4p_a1, uint32_t * g4p_a2);
 int32_t g4r_9ea830(int32_t g4p_a1);
 int32_t g4r_ecbc40(uint8_t * g4p_arg0, float * g4p_arg4, int32_t * g4p_arg8, float g4p_a4, uint32_t * g4p_a5, uint32_t * g4p_a6, float * g4p_a7);
-int32_t g4r_1866640(int32_t g4p_a1, uint32_t g4p_a2_lo, uint32_t g4p_a2_hi, int32_t g4p_a3, int32_t g4p_a4);
+int32_t g4r_1866640(int32_t g4p_a1, uint32_t g4p_a2_lo, const void * g4p_a2_hi, int32_t g4p_a3, int32_t g4p_a4);
 int32_t g4r_80f040(uint32_t * g4p_a1, int32_t g4p_a2);
 void g4r_96cc40(int32_t g4p_arg0);
 int32_t g4r_97cc40(int32_t g4p_a1, int32_t g4p_v9);
@@ -316930,7 +316930,7 @@ int32_t g4r_ecbc40(uint8_t * g4p_arg0, float * g4p_arg4, int32_t * g4p_arg8, flo
 #undef v116
 
 // x86 VA 0x1866640  _ZN34hkpVehicleDefaultAnalogDriverInput15calcDriverInputEfPK18hkpVehicleInstancePK27hkpVehicleDriverInputStatusRN21hkpVehicleDriverInput25FilteredDriverInputOutputE  (sp fixes: )
-int32_t g4r_1866640(int32_t g4p_a1, uint32_t g4p_a2_lo, uint32_t g4p_a2_hi, int32_t g4p_a3, int32_t g4p_a4)
+int32_t g4r_1866640(int32_t g4p_a1, uint32_t g4p_a2_lo, const void * g4p_a2_hi, int32_t g4p_a3, int32_t g4p_a4)
 {
   unsigned char _g4sf[64] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -316944,7 +316944,7 @@ int32_t g4r_1866640(int32_t g4p_a1, uint32_t g4p_a2_lo, uint32_t g4p_a2_hi, int3
 #define v7 (*(float *)(_g4sf + 8))
 #define v8 (*(uint8_t (*)[9])(_g4sf + 15))
   a1 = g4p_a1;
-  a2 = ((int64_t)(((uint64_t)g4p_a2_hi << 32) | g4p_a2_lo));
+  a2 = ((int64_t)(((uint64_t)(uintptr_t)g4p_a2_hi << 32) | g4p_a2_lo));
   a3 = g4p_a3;
   a4 = g4p_a4;
   v6 = ((double (__cdecl *)(int, int, int, int, int))*(_DWORD *)(*(_DWORD *)a1 + 24))(

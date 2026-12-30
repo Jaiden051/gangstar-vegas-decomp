@@ -332,7 +332,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         int getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s);
         glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> * begin(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, int a2);
         glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> * end(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, int a2);
@@ -369,7 +368,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         int getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s);
         void * get(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, uint16_t a2);
         int size(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self);
@@ -406,7 +404,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> * begin(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, int a2);
         glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> * end(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, int a2);
         int getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s);
@@ -444,7 +441,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> * begin(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, int a2);
         glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> * end(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, int a2);
         int size(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self);
@@ -482,7 +478,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         int getNextId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self);
         int getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s);
         void * get(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::texturemanager::STextureProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, uint16_t a2);
@@ -519,7 +514,6 @@ namespace glitch {
         namespace SEntrySet {
           void resize(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1>::SEntrySet *self, unsigned int a2);
         } // namespace SEntrySet
-        extern uintptr_t Invalid;
         int getId(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *self, char *s);
         int size(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *self);
         glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> * begin(glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *self, int a2);
@@ -670,7 +664,6 @@ namespace glitch {
         void Destroy(glitch::video::CMaterialRendererManager::SCreationContext::Self *self);
       } // namespace SCreationContext
       namespace SCreationState {
-        extern uintptr_t SParameterDef;
         int makeTechnique(glitch::video::CMaterialRendererManager::SCreationState::Self *self);
         int bindParameter(uint32_t *a1, int *a2, int16_t a3, int a4, int *a5, int a6, uint16_t a7, int a8);
       } // namespace SCreationState
@@ -716,8 +709,6 @@ namespace glitch {
     } // namespace CMaterialVertexAttributeMap
      // namespace CNullDriver
     namespace CPrimitiveStream {
-      extern uintptr_t SMapBuffer;
-      extern uintptr_t unpackTriangles;
       int deserializeAttributes(int a1, int a2);
       int serializeAttributes(int a1, int a2);
       char * unpackTriangles_unsigned_short_0a146f(glitch::video::CPrimitiveStream::Self *self, unsigned int a2, uint16_t *a3, unsigned int a4);
@@ -877,8 +868,6 @@ namespace glitch {
       glitch::video::STechnique::Self * Construct(glitch::video::STechnique::Self *self, volatile int32_t **a2, char a3, glitch::video::SRenderPass::Self *a4);
     } // namespace STechnique
     namespace SVertexStream {
-      extern uintptr_t SAccessorBase;
-      extern uintptr_t SMapBuffer;
       glitch::video::SVertexStream::Self * getStreamData(glitch::video::SVertexStream::Self *self, int *a2);
       int copyStream(glitch::video::IBuffer::Self **self, glitch::video::IBuffer::Self **a2, unsigned int a3, unsigned int a4, unsigned int a5);
       int append(glitch::video::IBuffer::Self **self, glitch::video::IBuffer::Self **a2, unsigned int a3, unsigned int a4, unsigned int a5);
@@ -1428,9 +1417,6 @@ namespace glitch {
 
       extern uintptr_t KTXFileIdentifier;
       struct SLookupTableProperties;
-      extern uintptr_t drawIndexedSoftPolygonMode;
-      extern uintptr_t drawUnindexedSoftPolygonMode;
-      extern uintptr_t getArrayParameter;
       uint8_t * getArrayParameter_vector4d_float_ba0fee(int a1, uint8_t *a2, float *a3, int a4);
       int getArrayParameter_vector4d_float_ba0fee(int a1, int64_t a2, int a3);
       int getArrayParameter_video_SColorf_0a4183(int a1, int64_t a2, int a3);
@@ -1464,33 +1450,11 @@ namespace glitch {
       unsigned int getMipmapCount(glitch::video::pixel_format::Self *self, unsigned int a2, unsigned int a3);
     } // namespace pixel_format
 
-    extern uintptr_t E_ANTIALIASING_SETTING;
-    extern uintptr_t E_BUFFER_TYPE;
-    extern uintptr_t E_BUFFER_USAGE;
-    extern uintptr_t E_FRAMEBUFFER_FLIP;
-    extern uintptr_t E_FRAMEBUFFER_ROTATION;
-    extern uintptr_t E_LIGHT_TYPE;
-    extern uintptr_t E_ORIENTATION;
-    extern uintptr_t E_PIXEL_FORMAT;
-    extern uintptr_t E_POLYGON_MODE;
-    extern uintptr_t E_QUERY_TYPE;
-    extern uintptr_t E_SHADER_PARAMETER_TYPE;
-    extern uintptr_t E_SHADER_TYPE;
-    extern uintptr_t E_SYNC_TYPE;
-    extern uintptr_t E_TEXTURE_CUBE_MAP_FACE;
-    extern uintptr_t E_TEXTURE_TYPE;
-    extern uintptr_t E_TRANSFORMATION_STATE;
-    extern uintptr_t SBufferDesc;
     struct SColor;
-    extern uintptr_t SColorf;
     struct SGenerateMipmaps;
-    extern uintptr_t SShaderParameterID;
     struct SShaderPreprocessorExpansion;
     extern uintptr_t STextureDesc;
     extern uintptr_t VertexAttributeDictionnary;
-    extern uintptr_t VertexAttributeDictionnaryEnd;
-    extern uintptr_t getMaterialParameter;
-    extern uintptr_t unpackTriangles;
     char * extractParameterProperties(glitch::video::Self *self);
     glitch::video::Self * getLightParameterName(glitch::video::Self *self, char *a2);
     int guessSubIdFromName(glitch::video::Self *self, char *a2);
@@ -1648,40 +1612,6 @@ void sub_E33D80(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::S
 int sub_F58660(glitch::video::CNullDriver::Self *a1);
 int sub_F58840(glitch::video::CNullDriver::Self *a1);
 void sub_F58880(glitch::video::CNullDriver::Self *a1);
-namespace glitch {
-  namespace video {
-     // namespace CCommonGLDriverBase
-  } // namespace video
-} // namespace glitch
-namespace glitch {
-  namespace video {
-     // namespace CCommonGLDriverBase
-  } // namespace video
-} // namespace glitch
-namespace glitch {
-  namespace video {
-    // [Wave 26 W26-S7A] CDefaultTexturePolicySelector recovered in GlitchVideoTasksTypes.h
-  } // namespace video
-} // namespace glitch
-namespace glitch {
-   // namespace video
-} // namespace glitch
-namespace glitch {
-   // namespace video
-} // namespace glitch
-namespace glitch {
-   // namespace video
-} // namespace glitch
-namespace glitch {
-  namespace video {
-     // namespace CNullDriver
-  } // namespace video
-} // namespace glitch
-namespace glitch {
-  namespace video {
-     // namespace CNullDriver
-  } // namespace video
-} // namespace glitch
 namespace glitch { namespace video { namespace detail {
   namespace SShaderParameterTypeInspection {
     extern uint32_t Convertions[64];
@@ -1772,9 +1702,6 @@ namespace glitch { namespace video { namespace CTextureManager {
 namespace glitch { namespace video { namespace CGlobalMaterialParameterManager {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CGlobalMaterialParameterManager::Self *>::value && g4_can_pass<A2, glitch::io::IAttributes::Self *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline int serializeAttributes(A1 a1, A2 a2, A3 a3) { return glitch::video::CGlobalMaterialParameterManager::serializeAttributes(g4_arg_cast<glitch::video::CGlobalMaterialParameterManager::Self *>(a1), g4_arg_cast<glitch::io::IAttributes::Self *>(a2), g4_arg_cast<uint8_t *>(a3)); }
 } } }
-namespace glitch { namespace video { namespace SShaderParameterDef {
-  // [Step 3: glitch::video::SShaderParameterDef::Construct wired at end of header]
-} } }
 namespace glitch { namespace video { namespace detail { namespace IMaterialParameters_video_CGlobalMaterialPar_81937e {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CGlobalMaterialParameterManager::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline int setParameter_intrusive_ptr_video_ITex_4a91ce(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_intrusive_ptr_video_ITex_4a91ce(g4_arg_cast<glitch::video::CGlobalMaterialParameterManager::Self *>(a1), g4_arg_cast<uint16_t>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(a4)); }
 } } } }
@@ -1797,9 +1724,6 @@ namespace glitch { namespace video { namespace CMaterialVertexAttributeMap {
 namespace glitch { namespace video { namespace detail { namespace IMaterialParameters_video_CGlobalMaterialPar_81937e {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CGlobalMaterialParameterManager::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int setParameter_vector4d_float_a8602d(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::video::detail::IMaterialParameters_video_CGlobalMaterialPar_81937e::setParameter_vector4d_float_a8602d(g4_arg_cast<glitch::video::CGlobalMaterialParameterManager::Self *>(a1), g4_arg_cast<uint16_t>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<uint32_t *>(a4)); }
 } } } }
-namespace glitch { namespace video {
-  // [Step 2: glitch::video::createOpenGLES2Driver wired at end of header]
-} }
 namespace glitch { namespace video { namespace CGlobalMaterialParameterManager {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, char>::value)), int>::type = 0> inline int addParameter(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return glitch::video::CGlobalMaterialParameterManager::addParameter(g4_arg_cast<int>(a1), g4_arg_cast<glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<char>(a7)); }
 } } }
@@ -1821,9 +1745,6 @@ namespace glitch { namespace video { namespace CTextureManager {
 namespace glitch { namespace core { namespace detail { namespace SIDedCollection_video_SShaderParameterDe_d5840b {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, bool>::value)), int>::type = 0> inline int remove(A1 a1, A2 a2, A3 a3) { return glitch::core::detail::SIDedCollection_video_SShaderParameterDe_d5840b::remove(g4_arg_cast<glitch::core::detail::SIDedCollection<glitch::video::SShaderParameterDef::Self, unsigned short, false, glitch::video::detail::globalmaterialparametermanager::SPropeties::Self, glitch::video::detail::globalmaterialparametermanager::SValueTraits, 1> *>(a1), g4_arg_cast<uint16_t>(a2), g4_arg_cast<bool>(a3)); }
 } } } }
-namespace glitch { namespace video {
-  // [Step 2: glitch::video::intrusive_ptr_release wired at end of header]
-} }
 namespace glitch { namespace video { namespace CMaterialVertexAttributeMap {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterialVertexAttributeMap::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::video::CMaterialVertexAttributeMap::Destroy(g4_arg_cast<glitch::video::CMaterialVertexAttributeMap::Self **>(a1)); }
 } } }
@@ -2226,8 +2147,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
   namespace SIDedCollection_intrusive_ptr_video_ITex_233089 {
     namespace CEntry { template <typename... A> inline int Construct(A...) { return 0; } }
@@ -2235,8 +2154,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
   namespace SIDedCollection_intrusive_ptr_video_CMat_699848 {
     namespace CEntry { template <typename... A> inline int Construct(A...) { return 0; } }
@@ -2244,8 +2161,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
   namespace SIDedCollection_intrusive_ptr_video_ITex_b180ec {
     namespace CEntry { template <typename... A> inline int Construct(A...) { return 0; } }
@@ -2253,8 +2168,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
   namespace SIDedCollection_intrusive_ptr_video_ISha_43d1e3 {
     namespace CEntry { template <typename... A> inline int Construct(A...) { return 0; } }
@@ -2262,8 +2175,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
   namespace SIDedCollection_intrusive_ptr_video_ISha_bcb73e {
     namespace CEntry { template <typename... A> inline int Construct(A...) { return 0; } }
@@ -2271,8 +2182,6 @@ namespace glitch {
     namespace SEntryKeyComp { template <typename... A> inline bool opCall(A...) { return false; } }
     namespace SHasher { template <typename... A> inline unsigned int opCall(A...) { return 0; } }
     namespace SEntryDeleter { template <typename... A> inline void opCall(A...) {} }
-    template <typename... A> inline void *ConstructInit(A...) { return nullptr; }
-    template <typename... A> inline void Destroy2(A...) {}
   }
     } // namespace detail
   } // namespace core
@@ -2282,33 +2191,21 @@ namespace glitch {
   namespace core {
     namespace detail {
   namespace SIDedCollection_intrusive_ptr_video_CMat_699848 {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
   namespace SIDedCollection_intrusive_ptr_video_ISha_43d1e3 {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
   namespace SIDedCollection_intrusive_ptr_video_ISha_bcb73e {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
   namespace SIDedCollection_intrusive_ptr_video_ITex_233089 {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
   namespace SIDedCollection_intrusive_ptr_video_ITex_b180ec {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
   namespace SIDedCollection_video_SShaderParameterDe_d5840b {
-    namespace SEntryKeyComp { struct Self { uint8_t opaque[256]; }; }
-    namespace SHasher { struct Self { uint8_t opaque[256]; }; }
     namespace SEntryDeleter { struct Self { uint8_t opaque[256]; }; }
   }
     } // namespace detail
@@ -2433,9 +2330,6 @@ namespace glitch { namespace video {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline float * distributeMeans(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::video::distributeMeans(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<uint32_t *>(a5)); }
 } }
 
-namespace glitch { namespace video {
-  // [Step 2: glitch::video::assignTextureParameterSubIDs wired at end of header]
-} }
 namespace glitch { namespace video {
   void assignTextureParameterSubIDs(Self *self, glitch::video::SShaderParameterDef::Self *a2);
 } }

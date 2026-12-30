@@ -5,15 +5,11 @@
 #include <cstdint>
 
 extern "C" {
-uint32_t *g4r_15914b0(uint32_t *g4p_this, int32_t *g4p_a2, char *g4p_a3);
+uint32_t *g4r_15914b0(uint32_t *g4p_this, int32_t *g4p_a2, int32_t g4p_a3);
 int32_t   g4r_1590d20(uint32_t *g4p_this, uint32_t *g4p_a2, int32_t *g4p_a3);
 }
 
 namespace {
-
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename T>
 struct TailProbe : T {
@@ -66,7 +62,7 @@ hkSocket::ReaderAdapter::~ReaderAdapter() = default; // D1 0x1588300 (trivial vp
 G4HkSret4 hkSocket::ReaderAdapter::isOk() const {
     G4HkSret4 ret;
     ret.m_raw = 0u; // Zero upper 3 bytes before 1-byte hkBool write via m_socket->isOk()
-    hkSocket::ReaderAdapter::isOk(reinterpret_cast<hkSocket::ReaderAdapter::Self *>(&ret), g4_ptr32(this));
+    hkSocket::ReaderAdapter::isOk(reinterpret_cast<hkSocket::ReaderAdapter::Self *>(&ret), reinterpret_cast<const uint8_t *>(this));
     return ret;
 }
 
@@ -84,7 +80,7 @@ hkSocket::WriterAdapter::~WriterAdapter() = default; // D1 0x15882e0 (trivial vp
 G4HkSret4 hkSocket::WriterAdapter::isOk() const {
     G4HkSret4 ret;
     ret.m_raw = 0u; // Zero upper 3 bytes before 1-byte hkBool write via m_socket->isOk()
-    hkSocket::WriterAdapter::isOk(reinterpret_cast<hkSocket::WriterAdapter::Self *>(&ret), g4_ptr32(this));
+    hkSocket::WriterAdapter::isOk(reinterpret_cast<hkSocket::WriterAdapter::Self *>(&ret), reinterpret_cast<const uint8_t *>(this));
     return ret;
 }
 
@@ -128,7 +124,7 @@ hkBsdSocket::~hkBsdSocket() {
 
 G4HkSret1 hkBsdSocket::vslot_05_isOk() const {
     G4HkSret1 ret;
-    hkBsdSocket::isOk(reinterpret_cast<hkBsdSocket::Self *>(&ret.m_raw), g4_ptr32(this));
+    hkBsdSocket::isOk(reinterpret_cast<hkBsdSocket::Self *>(&ret.m_raw), reinterpret_cast<const uint8_t *>(this));
     return ret;
 }
 
@@ -159,7 +155,7 @@ G4HkSret4 hkBsdSocket::vslot_10_listen(int32_t port) {
     G4HkSret4 ret;
     g4r_15914b0(&ret.m_raw,
                 reinterpret_cast<int32_t *>(this),
-                reinterpret_cast<char *>(static_cast<uintptr_t>(port))); // G4_PTR32
+                port);
     return ret;
 }
 

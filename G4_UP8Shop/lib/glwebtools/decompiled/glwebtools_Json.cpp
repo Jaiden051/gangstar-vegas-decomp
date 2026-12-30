@@ -6107,7 +6107,7 @@ void glwebtools::Json::Value::toStyledString(glwebtools::Json::Value::Self *a1, 
 // Function: glwebtools::Json::FastWriter::writeValue  (binary VA: 0x13fd540)
 // Original: glwebtools::Json::FastWriter::writeValue
 // ----------------------------------------------------------------------------
-void glwebtools::Json::FastWriter::writeValue(int a1, glwebtools::Json::Value::Self *a2, int a3)
+void glwebtools::Json::FastWriter::writeValue(uint8_t *a1, glwebtools::Json::Value::Self *a2, int a3)
 {
   uint32_t *v3;
   uint32_t *v4;
@@ -6298,7 +6298,7 @@ void glwebtools::Json::FastWriter::writeValue(int a1, glwebtools::Json::Value::S
 // Function: glwebtools::Json::FastWriter::writeToString  (binary VA: 0x13fda00)
 // Original: glwebtools::Json::FastWriter::writeToString
 // ----------------------------------------------------------------------------
-int glwebtools::Json::FastWriter::writeToString(int a1, glwebtools::Json::Value::Self *a2, uint32_t *a3)
+int glwebtools::Json::FastWriter::writeToString(uint8_t *a1, glwebtools::Json::Value::Self *a2, uint32_t *a3)
 {
   g4_std::string::clear(a3, 0, *(uint32_t *)(*a3 - 12), 0);
   glwebtools::Json::FastWriter::writeValue(a1, a2, (int)(uintptr_t)(a3));
@@ -6314,7 +6314,7 @@ void glwebtools::Json::Value::toCompactString(glwebtools::Json::Value::Self *a1,
   int v2[3];
 
   glwebtools::Json::FastWriter::Construct((glwebtools::Json::FastWriter::Self *)v2);
-  glwebtools::Json::FastWriter::writeToString((int)(uintptr_t)(v2), a1, a2);
+  glwebtools::Json::FastWriter::writeToString(reinterpret_cast<uint8_t *>(v2), a1, a2);
   v2[0] = (int)((uint32_t)(uintptr_t)&off_2094E20);
   glwebtools::Json::Writer::Destroy((glwebtools::Json::Writer::Self *)v2);
 }
@@ -8121,7 +8121,7 @@ int glwebtools::Json::Reader::parse(glwebtools::Json::Reader::Self *a1, int a2, 
 // Function: glwebtools::Json::FastWriter::write  (binary VA: 0x1400600)
 // Original: glwebtools::Json::FastWriter::write
 // ----------------------------------------------------------------------------
-glwebtools::Json::FastWriter::Self * glwebtools::Json::FastWriter::write(glwebtools::Json::FastWriter::Self *self, const glwebtools::Json::Value::Self *a2, int a3)
+glwebtools::Json::FastWriter::Self * glwebtools::Json::FastWriter::write(glwebtools::Json::FastWriter::Self *self, const glwebtools::Json::Value::Self *a2, const glwebtools::Json::Value::Self *a3)
 {
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
   G4_VCALL<void>(a2, 8, a3, self);
@@ -8132,7 +8132,7 @@ glwebtools::Json::FastWriter::Self * glwebtools::Json::FastWriter::write(glwebto
 // Function: glwebtools::Json::StyledWriter::write  (binary VA: 0x1400650)
 // Original: glwebtools::Json::StyledWriter::write
 // ----------------------------------------------------------------------------
-glwebtools::Json::StyledWriter::Self * glwebtools::Json::StyledWriter::write(glwebtools::Json::StyledWriter::Self *self, const glwebtools::Json::Value::Self *a2, int a3)
+glwebtools::Json::StyledWriter::Self * glwebtools::Json::StyledWriter::write(glwebtools::Json::StyledWriter::Self *self, const glwebtools::Json::Value::Self *a2, const glwebtools::Json::Value::Self *a3)
 {
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
   G4_VCALL<void>(a2, 8, a3, self);

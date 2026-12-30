@@ -2,8 +2,6 @@
 // Wave 24B evicted Grapher Core & Operator decls (non-PCH).
 #include "Game/Grapher/GrapherCore.h"
 #include "Game/Grapher/GrapherBuiltinActors.h"
-namespace grapher {
-} // namespace grapher
 namespace g4_std {
   namespace map_grapher_ActorContext_con_06ea92 {
     void Destroy(std::map<grapher::ActorContext::Self const*,LevelObject *> *self);
@@ -15,8 +13,6 @@ namespace g4_std {
     std::map<void *,grapher::ActorContext::ICVar *> * find(std::map<void *,grapher::ActorContext::ICVar *> *self, void *const *a2, unsigned int *a3);
   } // namespace map_void_grapher_ActorContex_7fce1e
 } // namespace g4_std
-namespace grapher {
-} // namespace grapher
 void sub_84D310(grapher::ActorBase::Self *a1);
 int sub_84CB30(grapher::ActorBase::Self *a1);
 int * sub_858760(grapher::ActorBase::Self *a1, int *a2, grapher::ActorContext::Self *a3);
@@ -1178,66 +1174,6 @@ void sub_C6A920_eac6a920(grapher::ActorBase::Self *a1, int a2, grapher::ActorCon
 int sub_C6B8B0_eac6b8b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C6BAA0_eac6baa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2);
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
-namespace grapher {
-} // namespace grapher
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value && std::is_same<A4, int>::value && std::is_same<A5, int>::value), int>::type = 0> inline void sub_8560A0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { ::sub_8560A0(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::map<void *,grapher::ActorContext::ICVar *> *>::value && std::is_same<A2, void *const *>::value), int>::type = 0> inline uint32_t * opIndex(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::opIndex(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2)); }

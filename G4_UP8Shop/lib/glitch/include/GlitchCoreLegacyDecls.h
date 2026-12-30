@@ -22,9 +22,6 @@ namespace boost {
   namespace intrusive_ptr_SSharedStringHeapEntry_S_d44db5 {
     struct Self { uint8_t opaque[256]; };
   } // namespace intrusive_ptr_SSharedStringHeapEntry_S_d44db5
-  namespace object_pool_CContinuousAllocator_SNo_d1ad97 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_CContinuousAllocator_SNo_d1ad97
 } // namespace boost
 namespace g4_std {
   namespace Rb_tree_SSharedString_pair_SShar_cb434e {
@@ -59,42 +56,15 @@ namespace glitch {
     namespace CIntMapHelper_SIntMapItem_unsigned_int_7e00f5 {
       struct Self { uint8_t opaque[256]; };
     } // namespace CIntMapHelper_SIntMapItem_unsigned_int_7e00f5
-    namespace CKdTree_pair_unsigned_int_aabbox_569925 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CKdTree_pair_unsigned_int_aabbox_569925
-    namespace CMatrix4_float_id_d51f95 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CMatrix4_float_id_d51f95
     namespace CProcessBufferHeap {
       struct Self { uint8_t opaque[256]; };
     } // namespace CProcessBufferHeap
      // namespace IStatic3DTree
-    namespace SIntMapItem_unsigned_int_streaming_C_41bfac {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace SIntMapItem_unsigned_int_streaming_C_41bfac
-    namespace SIntMapItem_unsigned_int_streaming_l_443799 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace SIntMapItem_unsigned_int_streaming_l_443799
-    namespace SIntMapItem_unsigned_int_streaming_l_ee0b32 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace SIntMapItem_unsigned_int_streaming_l_ee0b32
     namespace SSharedString {
       struct Self { uint8_t opaque[256]; };
     } // namespace SSharedString
-    namespace STraversalState_unsigned_int_150381 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace STraversalState_unsigned_int_150381
     namespace detail {
       struct Self { uint8_t opaque[256]; };
-      namespace CMatrix4Base_float_id_159183 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace CMatrix4Base_float_id_159183
-      namespace CVector4Base_float_id_71a1c1 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace CVector4Base_float_id_71a1c1
-      namespace SBuildStatistics {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace SBuildStatistics
       namespace SSharedStringHeapEntry {
         struct Self { uint8_t opaque[256]; };
         namespace SData {
@@ -117,9 +87,6 @@ namespace glitch {
         struct Self { uint8_t opaque[256]; };
       } // namespace SBuildState
     } // namespace quickhull3d_detail
-    namespace triangle3d_float_id_ae2817 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace triangle3d_float_id_ae2817
     namespace vertex_data_allocator {
       struct Self { uint8_t opaque[256]; };
       namespace SInPlaceMetaDataPolicy {
@@ -127,9 +94,6 @@ namespace glitch {
       } // namespace SInPlaceMetaDataPolicy
     } // namespace vertex_data_allocator
   } // namespace core
-  namespace gui {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace gui
   namespace indexedIrradiance {
     struct Self { uint8_t opaque[256]; };
     namespace CIndexedIrradiancePoint {
@@ -144,9 +108,6 @@ namespace glitch {
     namespace SExternallyLinkedPool {
       struct Self { uint8_t opaque[256]; };
     } // namespace SExternallyLinkedPool
-    namespace SPoolMap_SProcessBufferPoolUserAl_7950a9 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace SPoolMap_SProcessBufferPoolUserAl_7950a9
   } // namespace memory
   namespace os {
     struct Self { uint8_t opaque[256]; };
@@ -180,15 +141,9 @@ namespace glitch {
   } // namespace thread
   namespace util {
     struct Self { uint8_t opaque[256]; };
-    namespace CAreaManager {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace CAreaManager
     namespace CFastRectanglePacker {
       struct Self { uint8_t opaque[256]; };
     } // namespace CFastRectanglePacker
-    namespace SMagicReverseSortPolicy_util_SDimensionArrayId_c651dc {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace SMagicReverseSortPolicy_util_SDimensionArrayId_c651dc
     namespace SStringPool {
       struct Self { uint8_t opaque[256]; };
     } // namespace SStringPool
@@ -343,7 +298,6 @@ namespace glitch {
         unsigned int * addFreeBlock(glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy::Self *self, unsigned int a2, unsigned int **a3);
         unsigned int * removeFreeBlock(glitch::core::interleaved_data_allocator::SInPlaceMetaDataPolicy::Self *self, unsigned int a2, unsigned int **a3);
       } // namespace SInPlaceMetaDataPolicy
-      extern uintptr_t SRangeInfo;
     } // namespace interleaved_data_allocator
     namespace quaternion {
       glitch::core::quaternion::Self * set(glitch::core::quaternion::Self *self, float a2, float a3, float a4);
@@ -352,8 +306,6 @@ namespace glitch {
       namespace SBuildState {
         void Destroy(glitch::core::quickhull3d_detail::SBuildState::Self *self);
       } // namespace SBuildState
-      extern uintptr_t SEdge;
-      extern uintptr_t SEdgeIndex;
     } // namespace quickhull3d_detail
     namespace triangle3d_float_id_ae2817 {
       bool getIntersectionWithLine(float *a1, float *a2, float *a3, float *a4);
@@ -372,44 +324,22 @@ namespace glitch {
       } // namespace SInPlaceMetaDataPolicy
     } // namespace vertex_data_allocator
 
-    template <typename... T> struct CKdTree {
-      typedef CKdTree Self;
-      struct SEqPredicate { uint8_t opaque[8]; };
-      uint8_t opaque[64];
-      template <typename... A> static inline void findFarthestElemInternal(A... a) { g4_recovered_call<void, 4>(&g4r_de3970, a...); }
-    };
-    extern uintptr_t CMatrix2;
-    extern uintptr_t CMatrix3;
 
     extern uintptr_t IdentityMatrix[64];
     extern uintptr_t IdentityMatrix2;
     extern uintptr_t IdentityMatrix3;
     extern uintptr_t Matrix4PoolLock;
 
-    extern uintptr_t SAxisMapping;
-    extern uintptr_t SBlockRange;
-    extern uintptr_t SBufferData;
 
-    extern uintptr_t SIntersectionInfo;
 
     struct SProcessBufferPoolUserAllocator;
 
-    extern uintptr_t absoluteCameraPositionFromViewMatrix;
-    extern uintptr_t copyArray;
-    extern uintptr_t dimension2d;
-    template <typename... T, typename... A> inline void heapsink(A...) {}
-    extern uintptr_t heapsort;
-    extern uintptr_t line2d;
-    extern uintptr_t line3d;
     extern uintptr_t normalize;
-    extern uintptr_t plane3d;
     extern uintptr_t processBufferHeapInitDummy;
 
-    template <typename... T, typename... A> inline int rowMatrixProduct34(A...) { return 0; }
 
     // [Step 2] extern uintptr_t vector2d; // replaced by template <typename T0> struct vector2d
 
-    extern uintptr_t vector4d;
     glitch::core::Self * stringc2stringw(glitch::core::Self *self, char *s);
     glitch::core::Self * stringw2stringc(glitch::core::Self *self, wchar_t *s);
     float * normalize_float_id_c8d10b(float *a1, float *a2);
@@ -521,10 +451,8 @@ namespace glitch {
     extern uintptr_t Aabbox3dfPool[64];
     typedef int E_MEMORY_HINT;
     extern uintptr_t Matrix4Pool[64];
-    extern uintptr_t SBasicPoolSelector;
     struct SDefaultPoolAllocator;
 
-    extern uintptr_t SSharedPoolAllocator;
   } // namespace memory
   namespace os {
     namespace Printer {
@@ -564,7 +492,6 @@ namespace glitch {
       uint64_t initVirtualTimer();
       uint64_t initTimer();
     } // namespace Timer
-    extern uintptr_t E_ENDIAN;
     uint32_t * byteswap_float_id_889d70(uint32_t *a1, unsigned int *a2);
     uint32_t * byteswap_float_id_889d70_eaf093f0(uint32_t *a1, unsigned int *a2);
     uint32_t * byteswap_int_id_9728c3(uint32_t *a1, unsigned int *a2);
@@ -583,8 +510,6 @@ namespace glitch {
       int Init(glitch::res::File::Self *self, glitch::res::FileReader::Self *a2);
       int Init(glitch::res::File::Self *self, void *a2);
     } // namespace File
-    extern uintptr_t String;
-    extern uintptr_t vector;
   } // namespace res
   namespace thread {
     namespace CCondition {
@@ -634,10 +559,6 @@ namespace glitch {
       glitch::util::STriangleIterator::Self * Construct(glitch::util::STriangleIterator::Self *self, const glitch::util::STriangleIterator::Self *a2);
       glitch::util::STriangleIterator::Self * assignTriangle(glitch::util::STriangleIterator::Self *self, unsigned int a2);
     } // namespace STriangleIterator
-    extern uintptr_t SConvexHullVector3df;
-    extern uintptr_t SDimensionArrayId;
-    extern uintptr_t SLinePartition;
-    extern uintptr_t SMagicReverseSortPolicy;
     struct STriangleAdapter;
     bool edgeComp(int a1, int a2);
     bool edgeComp2(int a1, int a2);

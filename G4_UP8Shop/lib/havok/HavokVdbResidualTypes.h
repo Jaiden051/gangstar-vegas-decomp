@@ -33,7 +33,7 @@ public:
 
         // Legacy decompiled static members (zero-mangling-churn)
         static int read(hkSocket::ReaderAdapter::Self *self, char *a2, int a3);
-        static hkSocket::ReaderAdapter::Self *isOk(hkSocket::ReaderAdapter::Self *self, int a2);
+        static hkSocket::ReaderAdapter::Self *isOk(hkSocket::ReaderAdapter::Self *self, const uint8_t *a2);
         static void Destroy(hkSocket::ReaderAdapter::Self *self);
         static void Destroy_ea1588320(hkSocket::ReaderAdapter::Self *self);
     };
@@ -50,7 +50,7 @@ public:
 
         // Legacy decompiled static members (zero-mangling-churn)
         static int write(hkSocket::WriterAdapter::Self *self, char *a2, int a3);
-        static hkSocket::WriterAdapter::Self *isOk(hkSocket::WriterAdapter::Self *self, int a2);
+        static hkSocket::WriterAdapter::Self *isOk(hkSocket::WriterAdapter::Self *self, const uint8_t *a2);
         static void Destroy(hkSocket::WriterAdapter::Self *self);
         static void Destroy_ea1588380(hkSocket::WriterAdapter::Self *self);
     };
@@ -107,7 +107,7 @@ public:
     int32_t m_socket; // +0x20 (32)
 
     // Legacy decompiled static members & shims (zero-mangling-churn)
-    static hkBsdSocket::Self *isOk(hkBsdSocket::Self *self, int a2);
+    static hkBsdSocket::Self *isOk(hkBsdSocket::Self *self, const uint8_t *a2);
     static uint32_t *asyncSelect(uint32_t *a1);
     static int close(hkBsdSocket::Self *self);
     static void Destroy(hkBsdSocket::Self *self);

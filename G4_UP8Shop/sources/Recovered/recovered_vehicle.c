@@ -276,7 +276,7 @@ double g4r_1863f60(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_18640c0(int32_t g4p_a1, float g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 int32_t g4r_18646f0(uint32_t * g4p_this, uint32_t * g4p_a2);
 uint8_t * g4r_1866950(uint8_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p_a4, int32_t g4p_a5);
+int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, const void * g4p_a4, int32_t g4p_a5);
 void g4r_1868380(float * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 float * g4r_18686d0(float * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float * g4p_a4, float * g4p_a5, float * g4p_a6);
 int32_t g4r_1868d00(uint32_t * g4p_this, float g4p_a2, uint32_t * g4p_a3);
@@ -2840,7 +2840,7 @@ LABEL_19:
 #undef v47
 
 // x86 VA 0x1867f20  _ZN27hkpVehicleDefaultSuspension14calcSuspensionEfPK18hkpVehicleInstancePKN22hkpVehicleWheelCollide29CollisionDetectionWheelOutputEPf  (sp fixes: )
-int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p_a4, int32_t g4p_a5)
+int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, const void * g4p_a4, int32_t g4p_a5)
 {
   unsigned char _g4sf[80] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -2848,7 +2848,7 @@ int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p
 #define a1 (*(int32_t *)(_g4sf + 48))
 #define a2 (*(int32_t *)(_g4sf + 52))
 #define a3 (*(int32_t *)(_g4sf + 56))
-#define a4 (*(uint32_t *)(_g4sf + 60))
+#define a4 (*(const void * *)(_g4sf + 60))
 #define a5 (*(int32_t *)(_g4sf + 64))
   double v5;
   int32_t v6;
@@ -2864,7 +2864,7 @@ int32_t g4r_1867f20(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t g4p
   a5 = g4p_a5;
   v5 = G4C_1740430((int32_t *)(*(_DWORD *)(a3 + 24) + 224));
   v6 = 0;
-  v7 = a4;
+  v7 = (uint64_t)(uintptr_t)a4;
   if ( *(char *)(*(_DWORD *)(a3 + 28) + 32) > 0 )
   {
     do

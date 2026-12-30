@@ -114,7 +114,7 @@ public:
     // Legacy static members
     static int Next(TiXmlAttribute::Self *self);
     static int Previous(TiXmlAttribute::Self *self);
-    static void Print(int a1, FILE *stream, int a3, TiXmlString::Self *a4);
+    static void Print(const uint8_t *a1, FILE *stream, int a3, TiXmlString::Self *a4);
     static int QueryIntValue(TiXmlAttribute::Self *self, int *a2);
     static int QueryDoubleValue(TiXmlAttribute::Self *self, double *a2);
     static int SetIntValue(TiXmlAttribute::Self *self, int a2);
@@ -122,7 +122,7 @@ public:
     static int IntValue(TiXmlAttribute::Self *self);
     static long double DoubleValue(TiXmlAttribute::Self *self);
     static char * Parse(uint32_t *a1, uint8_t *a2, int *a3, int a4);
-    static void Print(int a1, FILE *stream, int a3);
+    static void Print(const uint8_t *a1, FILE *stream, int a3);
     static void Destroy(TiXmlAttribute::Self *self);
     static void Destroy_ea1065e90(TiXmlAttribute::Self *self);
 
@@ -151,12 +151,12 @@ public:
 
     // Non-const 0-arg virtuals: definitions live directly in tinyxml_dom.cpp:2925..2970
     // (exact RDI symbol parity _ZN9TiXmlNode10ToDocumentEv.._ZN9TiXmlNode13ToDeclarationEv)
-    virtual int ToDocument();                              // [10] 0x1062fe0 / 0x1062f80
-    virtual int ToElement();                               // [11] 0x1062ff0 / 0x1062f90
-    virtual int ToComment();                               // [12] 0x1063000 / 0x1062fa0
-    virtual int ToUnknown();                               // [13] 0x1063010 / 0x1062fb0
-    virtual int ToText();                                  // [14] 0x1063020 / 0x1062fc0
-    virtual int ToDeclaration();                           // [15] 0x1063030 / 0x1062fd0
+    virtual TiXmlDocument    *ToDocument();                // [10] 0x1062fe0 / 0x1062f80
+    virtual TiXmlElement     *ToElement();                 // [11] 0x1062ff0 / 0x1062f90
+    virtual TiXmlComment     *ToComment();                 // [12] 0x1063000 / 0x1062fa0
+    virtual TiXmlUnknown     *ToUnknown();                 // [13] 0x1063010 / 0x1062fb0
+    virtual TiXmlText        *ToText();                    // [14] 0x1063020 / 0x1062fc0
+    virtual TiXmlDeclaration *ToDeclaration();             // [15] 0x1063030 / 0x1062fd0
 
     virtual TiXmlNode *Clone() const = 0;                  // [16] pure
     virtual bool Accept(TiXmlVisitor *visitor) const = 0;  // [17] pure
@@ -212,13 +212,13 @@ public:
     void Print(FILE *cfile, int depth) const override;                                            // [2] 0x105eea0
     const char *Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) override;   // [3] 0x1064da0
     const TiXmlComment *ToComment() const override;                                               // [6] 0x1063060
-    int ToComment() override;                                                                     // [12] 0x1063070
+    TiXmlComment *ToComment() override;                                                           // [12] 0x1063070
     TiXmlNode *Clone() const override;                                                            // [16] 0x1061bf0
     bool Accept(TiXmlVisitor *visitor) const override;                                            // [17] 0x105ed80
 
     // Legacy static members
     static int Accept(TiXmlComment::Self *self, TiXmlVisitor::Self *a2);
-    static int Print(int a1, FILE *stream, int a3);
+    static int Print(const uint8_t *a1, FILE *stream, int a3);
     static void Destroy(TiXmlComment::Self *self);
     static void Destroy_ea105ff00(TiXmlComment::Self *self);
     static int CopyTo(TiXmlComment::Self *self, TiXmlComment::Self *a2);
@@ -241,7 +241,7 @@ public:
     void Print(FILE *cfile, int depth) const override;                                            // [2] 0x10630a0
     const char *Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) override;   // [3] 0x1065150
     const TiXmlDeclaration *ToDeclaration() const override;                                       // [9] 0x10630d0
-    int ToDeclaration() override;                                                                 // [15] 0x10630e0
+    TiXmlDeclaration *ToDeclaration() override;                                                   // [15] 0x10630e0
     TiXmlNode *Clone() const override;                                                            // [16] 0x1061f80
     bool Accept(TiXmlVisitor *visitor) const override;                                            // [17] 0x105edc0
     virtual void Print(FILE *cfile, int depth, TiXmlString::Self *str) const;                     // [18] 0x105f170 (extra slot!)
@@ -256,7 +256,7 @@ public:
     static TiXmlDeclaration::Self * Clone(size_t **self);
     static int opAssign(TiXmlDeclaration::Self *self, size_t **a2);
     static void Construct(TiXmlDeclaration::Self *self, size_t **a2, bool a3);
-    static int Print(int a1, int a2, int a3);
+    static int Print(const uint8_t *a1, FILE *a2, int a3);
     static TiXmlDeclaration::Self * ToDeclaration(TiXmlDeclaration::Self *self);
     static TiXmlDeclaration::Self * ToDeclaration_ea10630e0(TiXmlDeclaration::Self *self);
     static uint8_t * Parse(TiXmlNode::Self *a1, uint8_t *a2, int *a3, int a4);
@@ -276,13 +276,13 @@ public:
     void Print(FILE *cfile, int depth) const override;                                            // [2] 0x105ef50
     const char *Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) override;   // [3] 0x1064910
     const TiXmlDocument *ToDocument() const override;                                             // [4] 0x1063110
-    int ToDocument() override;                                                                    // [10] 0x1063120
+    TiXmlDocument *ToDocument() override;                                                         // [10] 0x1063120
     TiXmlNode *Clone() const override;                                                            // [16] 0x1061220
     bool Accept(TiXmlVisitor *visitor) const override;                                            // [17] 0x105ed20
 
     // Legacy static members
     static int Accept(TiXmlDocument::Self *self, TiXmlVisitor::Self *a2);
-    static int Print(int a1, FILE *stream, int a3);
+    static int Print(const uint8_t *a1, FILE *stream, int a3);
     static void Destroy(TiXmlDocument::Self *self);
     static void Destroy_ea105ffb0(TiXmlDocument::Self *self);
     static void Construct(TiXmlDocument::Self *self, bool a2);
@@ -300,8 +300,8 @@ public:
     static TiXmlDocument::Self * ToDocument(TiXmlDocument::Self *self);
     static TiXmlDocument::Self * ToDocument_ea1063120(TiXmlDocument::Self *self);
     static void SetError(int a1, int a2, unsigned int a3, int *a4, int a5);
-    static uint8_t * Parse(int a1, uint8_t *a2, int *a3, int a4);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline uint8_t * Parse(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlDocument::Parse(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4)); }
+    static uint8_t * Parse(uint8_t *a1, uint8_t *a2, int *a3, int a4);
+    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline uint8_t * Parse(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlDocument::Parse(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline void SetError(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { TiXmlDocument::SetError(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int>(a5)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, FILE *>::value) || (g4_can_pass<A1, TiXmlDocument::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline bool SaveFile(A1 a1, A2 a2) { return TiXmlDocument::SaveFile(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<FILE *>(a2)); }
 
@@ -323,7 +323,7 @@ public:
     void Print(FILE *cfile, int depth) const override;                                            // [2] 0x1061370
     const char *Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) override;   // [3] 0x10658b0
     const TiXmlElement *ToElement() const override;                                               // [5] 0x1063040
-    int ToElement() override;                                                                     // [11] 0x1063050
+    TiXmlElement *ToElement() override;                                                           // [11] 0x1063050
     TiXmlNode *Clone() const override;                                                            // [16] 0x1062760
     bool Accept(TiXmlVisitor *visitor) const override;                                            // [17] 0x105eca0
 
@@ -366,13 +366,13 @@ public:
     void Print(FILE *cfile, int depth) const override;                                            // [2] 0x105fb70
     const char *Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) override;   // [3] 0x1064f20
     const TiXmlText *ToText() const override;                                                     // [8] 0x1063080
-    int ToText() override;                                                                        // [14] 0x1063090
+    TiXmlText *ToText() override;                                                                 // [14] 0x1063090
     TiXmlNode *Clone() const override;                                                            // [16] 0x1061d80
     bool Accept(TiXmlVisitor *visitor) const override;                                            // [17] 0x105eda0
 
     // Legacy static members
     static int Accept(TiXmlText::Self *self, TiXmlVisitor::Self *a2);
-    static void Print(int a1, FILE *stream, int a3);
+    static void Print(const uint8_t *a1, FILE *stream, int a3);
     static int CopyTo(TiXmlText::Self *self, TiXmlText::Self *a2);
     static TiXmlText::Self * Clone(TiXmlText::Self *self);
     static TiXmlText::Self * ToText(TiXmlText::Self *self);
@@ -395,13 +395,13 @@ public:
     void Print(FILE *cfile, int depth) const override;                                            // [2] 0x105ee20
     const char *Parse(const char *p, TiXmlParsingData::Self *data, TiXmlEncoding enc) override;   // [3] 0x1064c00
     const TiXmlUnknown *ToUnknown() const override;                                               // [7] 0x10630f0
-    int ToUnknown() override;                                                                     // [13] 0x1063100
+    TiXmlUnknown *ToUnknown() override;                                                           // [13] 0x1063100
     TiXmlNode *Clone() const override;                                                            // [16] 0x1062100
     bool Accept(TiXmlVisitor *visitor) const override;                                            // [17] 0x105ede0
 
     // Legacy static members
     static int Accept(TiXmlUnknown::Self *self, TiXmlVisitor::Self *a2);
-    static int Print(int a1, FILE *stream, int a3);
+    static int Print(const uint8_t *a1, FILE *stream, int a3);
     static int CopyTo(TiXmlUnknown::Self *self, TiXmlUnknown::Self *a2);
     static TiXmlUnknown::Self * Clone(TiXmlUnknown::Self *self);
     static TiXmlUnknown::Self * ToUnknown(TiXmlUnknown::Self *self);

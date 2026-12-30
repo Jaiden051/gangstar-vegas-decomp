@@ -65,8 +65,8 @@ PickupableManager::PickupableManager()
     , m_str10{reinterpret_cast<char *>(&dword_213B814)}
     , m_vec14{nullptr, nullptr, nullptr}
     , m_pickupables{{nullptr, nullptr, nullptr}, {nullptr, nullptr, nullptr}}
-    , m_field38(0)
-    , m_field3C(0)
+    , m_field38(nullptr)
+    , m_field3C(nullptr)
     , m_rootNode(nullptr)
 {
     uint32_t sceneMgr = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_B97E00() + 16)); // G4_PTR32

@@ -119,9 +119,6 @@ namespace glwebtools {
         int setComment(glwebtools::Json::Value::CommentInfo::Self *self, const char *a2);
       } // namespace CommentInfo
       extern uintptr_t UInt;
-      extern uintptr_t maxInt;
-      extern uintptr_t maxUInt;
-      extern uintptr_t minInt;
       extern uintptr_t null_value;
       uint32_t * Construct(int a1, uint32_t *a2);
       glwebtools::Json::Value::Self * Construct(glwebtools::Json::Value::Self *self, unsigned int a2);
@@ -327,9 +324,6 @@ namespace glwebtools { namespace TaskGroup {
 namespace glwebtools { namespace ThreadPool {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ThreadPool::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::ThreadPool::Destroy(g4_arg_cast<glwebtools::ThreadPool::Self *>(a1)); }
 } }
-namespace glwebtools { namespace ThreadPool { namespace CreationSettings {
-  // [Step 3: glwebtools::ThreadPool::CreationSettings::Construct wired at end of header]
-} } }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glwebtools::Json::Value::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_151CD20(A1 a1, A2 a2, A3 a3) { return ::sub_151CD20(g4_arg_cast<int>(a1), g4_arg_cast<glwebtools::Json::Value::Self *>(a2), g4_arg_cast<int>(a3)); }
 namespace glwebtools {
   namespace GlWebTools {

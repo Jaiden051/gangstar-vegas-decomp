@@ -30,17 +30,14 @@ namespace gaia {
   } // namespace GaiaSimpleEventDispatcher_Json_Value_886827
 } // namespace gaia
 namespace ISingleton_gaia_DataCenterManager_b79c39 {
-  extern uintptr_t s_instance;
   void Destroy(ISingleton<gaia::DataCenterManager::Self> *self);
   void Destroy_ea14ea0a0(ISingleton<gaia::DataCenterManager::Self> *self);
 } // namespace ISingleton_gaia_DataCenterManager_b79c39
 namespace ISingleton_gaia_GaiaActionsManager_b0d300 {
-  extern uintptr_t s_instance;
   void Destroy(ISingleton<gaia::GaiaActionsManager::Self> *self);
   void Destroy_ea14a4d20(ISingleton<gaia::GaiaActionsManager::Self> *self);
 } // namespace ISingleton_gaia_GaiaActionsManager_b0d300
 namespace ISingleton_gid_GlobalDeviceIDManage_49a2ac {
-  extern uintptr_t s_instance;
   void Destroy(ISingleton<gid::GlobalDeviceIDManager::Self> *self);
   void Destroy_ea14ea0d0(ISingleton<gid::GlobalDeviceIDManager::Self> *self);
 } // namespace ISingleton_gid_GlobalDeviceIDManage_49a2ac
@@ -394,14 +391,6 @@ namespace gaia {
   } // namespace Gaia_Olympus
 } // namespace gaia
 namespace gaia {
-  namespace Gaia_Osiris {
-  } // namespace Gaia_Osiris
-} // namespace gaia
-namespace gaia {
-  namespace Gaia_Seshat {
-  } // namespace Gaia_Seshat
-} // namespace gaia
-namespace gaia {
   namespace Gaia_Hermes {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int GetAccessToken(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::Gaia_Hermes::GetAccessToken(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int SubscribeToList(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Hermes::SubscribeToList(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
@@ -502,10 +491,6 @@ namespace gaia {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, void **>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int RedeemCoupon(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Iris::RedeemCoupon(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<void **>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, void *>::value && g4_can_pass<A5, size_t>::value && g4_can_pass<A6, char>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, char>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> inline int UploadAsset(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return gaia::Gaia_Iris::UploadAsset(g4_arg_cast<gaia::Gaia::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<void *>(a4), g4_arg_cast<size_t>(a5), g4_arg_cast<char>(a6), g4_arg_cast<char>(a7), g4_arg_cast<char>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
   } // namespace Gaia_Iris
-} // namespace gaia
-namespace gaia {
-  namespace Gaia_Janus {
-  } // namespace Gaia_Janus
 } // namespace gaia
 namespace gaia {
   namespace Gaia_Olympus {

@@ -21,8 +21,6 @@ namespace TiXmlHandle {
   TiXmlHandle::Self * ChildElement(TiXmlHandle::Self *self, TiXmlNode::Self **a2, int a3);
 } // namespace TiXmlHandle
 namespace TiXmlString {
-  extern uintptr_t npos;
-  extern uintptr_t nullrep;
   extern uintptr_t nullrep_[64];
   extern uintptr_t size_type;
   void reserve(size_t **self, unsigned int a2);

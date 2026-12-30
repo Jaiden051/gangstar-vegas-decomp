@@ -7,7 +7,6 @@
 namespace boost {
   namespace asio {
     namespace basic_streambuf_allocator_char_c9e7f2 {
-      struct Self { uint8_t opaque[256]; };
       boost::asio::basic_streambuf<std::allocator<char>> * prepare(
           boost::asio::basic_streambuf<std::allocator<char>> *self, uint32_t *a2, unsigned int a3);
     } // namespace basic_streambuf_allocator_char_c9e7f2
@@ -24,7 +23,6 @@ namespace boost {
   } // namespace asio
   namespace detail {
     namespace thread_data_bi_bind_t_unsigned_int_m_3c4980 {
-      struct Self { uint8_t opaque[256]; };
       int run(boost::detail::thread_data<boost::_bi::bind_t<unsigned int, boost::_mfi::mf0<unsigned int, boost::asio::io_service>, boost::_bi::list1<boost::reference_wrapper<boost::asio::io_service>>>> *self);
       void Destroy(boost::detail::thread_data<boost::_bi::bind_t<unsigned int, boost::_mfi::mf0<unsigned int, boost::asio::io_service>, boost::_bi::list1<boost::reference_wrapper<boost::asio::io_service>>>> *self);
       void Destroy_ea1320840(boost::detail::thread_data<boost::_bi::bind_t<unsigned int, boost::_mfi::mf0<unsigned int, boost::asio::io_service>, boost::_bi::list1<boost::reference_wrapper<boost::asio::io_service>>>> *self);

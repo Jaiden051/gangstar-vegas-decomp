@@ -7,7 +7,7 @@ extern "C" {
 int32_t g4r_1784710(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5, uint32_t *g4p_a6);
 int32_t g4r_1784890(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
 int32_t g4r_1784a90(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5, uint32_t *g4p_a6);
-int32_t g4r_1784c10(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5, float g4p_a6);
+int32_t g4r_1784c10(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4, float g4p_a5, float g4p_a6);
 int32_t g4r_1784fb0(uint32_t *g4p_this, uint32_t *g4p_a2);
 int32_t g4r_17850a0(uint32_t *g4p_this, uint32_t *g4p_a2);
 int32_t g4r_1785180(uint32_t *g4p_this, uint32_t *g4p_a2);
@@ -67,7 +67,7 @@ int hkpResponseModifier::setImpulseScalingForContact(hkpResponseModifier::Self *
     (uint32_t *)a3,
     (uint32_t *)a4,
     (uint32_t *)a5,
-    (uint32_t *)(uintptr_t)COERCE_UNSIGNED_INT(a6), // G4_PTR32
+    a6,
     a7);
 }
 
