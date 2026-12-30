@@ -2507,7 +2507,6 @@ int sub_198AA60(int result, uint8_t *a2, int a3)
       if ( v5 != nullptr )
         v6 = (int (*)(uint32_t, uint32_t, uint32_t, uint32_t))v5[4];
       v7 = (uint8_t)result;
-      result = (int)(uintptr_t)(dword_20B9FF4) + (uint32_t)jpt_198AACC[(uint8_t)result];
       switch ( v7 )
       {
         case 0:

@@ -448,7 +448,6 @@ extern char g4rx_1aa7ff0[] __asm__("g4r_1aa7ff0");
 #define G4D_1d12e20 (*(float (*)[32])g4r_data(0x1d12e20u))
 #define G4D_1d16971 (*(int32_t * *)g4r_data(0x1d16971u))
 #define G4D_1d16976 (*(uint8_t (*)[10])g4r_data(0x1d16976u))
-#define G4D_1d18908 (*(int32_t * (*)[17])g4r_data(0x1d18908u))
 #define G4D_1d36460 (*(uint8_t (*)[16])g4r_data(0x1d36460u))
 #define G4D_1d373e7 (*(char (*)[5])g4r_data(0x1d373e7u))
 #define G4D_1d37494 (*(int32_t * *)g4r_data(0x1d37494u))
@@ -16557,7 +16556,6 @@ int32_t g4r_17921b0(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_
   a7 = g4p_a7;
   v7 = a1;
   v8 = a2;
-  result = (int)G4D_20b9ff4 + (_DWORD)G4D_1d18908[(a4 | (8 * a3)) - 9];
   switch ( a4 | (8 * a3) )
   {
     case 9:

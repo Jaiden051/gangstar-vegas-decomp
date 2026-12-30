@@ -7,6 +7,8 @@
 #include "GlitchVideoLegacyDecls.h"
 #include "glitch_collada_part04.h"
 
+extern "C" uint32_t off_2073B04;
+extern "C" uint32_t off_20795C4;
 extern "C" void g4r_daaab0(void);
 extern "C" void g4r_daab30(void);
 extern "C" void g4r_daaba0(void);
@@ -893,7 +895,7 @@ void glitch::collada::CLightSceneNode::Destroy(glitch::collada::CLightSceneNode:
   *((uint32_t *)self + 82) = (uint32_t)(uintptr_t)(&off_2073C84);
   *((uint32_t *)self + 83) = ((uint32_t)(uintptr_t)&off_2073CA4);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CLightSceneNode::Self *)((char *)self + 304));
-  glitch::scene::CLightSceneNode::Destroy(self, (uint32_t *)&off_2073B50 - 19);  // VTT + 4 (0x2073B04)
+  glitch::scene::CLightSceneNode::Destroy(self, (uint32_t *)&off_2073B04);  // VTT + 4 (0x2073B04)
   *((uint32_t *)self + 82) = ((uint32_t)(uintptr_t)&off_20737CC);
   *((uint32_t *)self + 83) = (uint32_t)(uintptr_t)(&off_20483C0);
 }
@@ -921,7 +923,7 @@ void glitch::collada::CNoTimelineController::Destroy(
 {
   *((uint32_t *)self + 16) = ((uint32_t)(uintptr_t)&off_2079660);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20795EC);
-  glitch::collada::CTimelineController::Destroy(self, (uint32_t *)&off_20795EC - 10);  // VTT + 4 (0x20795C4)
+  glitch::collada::CTimelineController::Destroy(self, (uint32_t *)&off_20795C4);  // VTT + 4 (0x20795C4)
   *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(&off_20483C0);
 }
 
@@ -1127,7 +1129,7 @@ void glitch::collada::CNoTimelineController::DestroyDeleting(
 {
   *((uint32_t *)self + 16) = ((uint32_t)(uintptr_t)&off_2079660);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20795EC);
-  glitch::collada::CTimelineController::Destroy(self, (uint32_t *)&off_20795EC - 10);  // VTT + 4 (0x20795C4)
+  glitch::collada::CTimelineController::Destroy(self, (uint32_t *)&off_20795C4);  // VTT + 4 (0x20795C4)
   *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(&off_20483C0);
   operator delete(self);
 }
@@ -1220,7 +1222,7 @@ void glitch::collada::CLightSceneNode::DestroyDeleting(glitch::collada::CLightSc
   *((uint32_t *)self + 82) = (uint32_t)(uintptr_t)(&off_2073C84);
   *((uint32_t *)self + 83) = ((uint32_t)(uintptr_t)&off_2073CA4);
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CLightSceneNode::Self *)((char *)self + 304));
-  glitch::scene::CLightSceneNode::Destroy(self, (uint32_t *)&off_2073B50 - 19);  // VTT + 4 (0x2073B04)
+  glitch::scene::CLightSceneNode::Destroy(self, (uint32_t *)&off_2073B04);  // VTT + 4 (0x2073B04)
   *((uint32_t *)self + 82) = ((uint32_t)(uintptr_t)&off_20737CC);
   *((uint32_t *)self + 83) = (uint32_t)(uintptr_t)(&off_20483C0);
   operator delete(self);

@@ -403,7 +403,6 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
   _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
   _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
 
-  result = (char *)dword_20B9FF4 + (uint32_t)jpt_13CE019[*(uint32_t *)(a2 + 8)];
   switch ( *(uint32_t *)(a2 + 8) )
   {
     case 0:

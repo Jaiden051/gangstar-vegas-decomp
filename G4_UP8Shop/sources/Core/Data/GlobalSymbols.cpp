@@ -61952,4 +61952,10 @@ __asm__(
   ".globl g4_guard_5bd331211a\n  .set g4_guard_5bd331211a, g4_rwdata_image + 0xf3570\n"
   ".globl g4_fnstatic_2405bc886a\n  .set g4_fnstatic_2405bc886a, g4_rwdata_image + 0xf35a0\n"
   ".globl g4_guard_b73bde28e7\n  .set g4_guard_b73bde28e7, g4_rwdata_image + 0xf35c0\n"
+  // Cleanup Pass Slice #2: direct Glitch vtable/VTT aliases (eliminates 8 cross-symbol arithmetic sites)
+  ".globl off_2032468\n  .set off_2032468, g4_rwdata_image + 7304\n"
+  ".globl off_20324A8\n  .set off_20324A8, g4_rwdata_image + 7368\n"
+  ".globl off_2073B04\n  .set off_2073B04, g4_rwdata_image + 275236\n"
+  ".globl off_2078FA4\n  .set off_2078FA4, g4_rwdata_image + 296900\n"
+  ".globl off_20795C4\n  .set off_20795C4, g4_rwdata_image + 298468\n"
 );

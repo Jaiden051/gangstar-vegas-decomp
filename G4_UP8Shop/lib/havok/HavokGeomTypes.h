@@ -1145,17 +1145,7 @@ public:
     ~hkgpMesh() override; // [0..1] MUST_SPLIT #9 (reset, tree +0x2c, arrays +0x48,+0x3c,+0x30)
     int32_t vslot_05_reset() override; // [5] 0x1658c90
     uint8_t m_meshData[60]; // +0x28..+0x63
-    // Legacy decompiled static members & shims (zero-mangling-churn)
-    static uintptr_t CollapseMetric;
-    static uintptr_t FanEdgeCollector;
-    static uintptr_t HoleFillingConfig;
-    static uintptr_t Location;
-    static uintptr_t SimplifyConfig;
-    static uintptr_t SingleEdge;
-    static uintptr_t SortByArea;
-    static uintptr_t SurfaceSamplingConfig;
-    static uintptr_t eHollows;
-    static uintptr_t fixTJunctions;
+    // Legacy decompiled static shims (zero-mangling-churn)
     static uint32_t * flipEdge(uint32_t *a1, int a2, int a3, int a4);
     static void append(hkgpMesh::Self *self, hkgpMesh::Self *a2);
     static int splitTriangle(uint32_t *a1, uint32_t *a2, uint32_t *a3);

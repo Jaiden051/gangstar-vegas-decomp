@@ -22667,7 +22667,6 @@ LABEL_10:
         if ( v16 != 4 )
         {
           v22 = v16;
-          result = (char *)&dword_20B9FF4 + (uint32_t)jpt_12C08B9[v16];
           switch ( v22 )
           {
             case 0:

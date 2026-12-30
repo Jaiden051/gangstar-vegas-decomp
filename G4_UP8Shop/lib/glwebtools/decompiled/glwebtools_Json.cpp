@@ -705,7 +705,6 @@ uint32_t * glwebtools::Json::Value::Construct(int a1, uint32_t *a2)
   *(uint8_t *)(a1 + 9) &= ~1u;
   *(uint8_t *)(a1 + 8) = (uint8_t)(uintptr_t)a2;
   *(uint32_t *)(a1 + 12) = 0;
-  result = (uint32_t *)((int *)((char *)dword_20B9FF4 + (uint32_t)jpt_13F62DB[(uint32_t)(uintptr_t)(a2)]));
   switch ( (unsigned int)(uintptr_t)(a2) )
   {
     case 0u:

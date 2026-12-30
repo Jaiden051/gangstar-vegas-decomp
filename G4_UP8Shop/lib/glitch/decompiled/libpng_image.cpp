@@ -12333,7 +12333,6 @@ unsigned int png_read_filter_row(int a1, int a2, uint8_t *a3, unsigned int a4, i
 
   v5 = a3;
   v6 = a4;
-  result = (unsigned int)(uintptr_t)(dword_20B9FF4) + (uint32_t)jpt_FAD3A9[a5];
   switch ( a5 )
   {
     case 0:

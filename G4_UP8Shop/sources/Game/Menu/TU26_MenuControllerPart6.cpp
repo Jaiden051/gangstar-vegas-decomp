@@ -675,7 +675,6 @@ int * sub_C00590(int a1, int a2, long double a3, int a4, int a5)
   int v14;
   int v15;
 
-  result = (int *)((char *)&dword_20B9FF4 + (uint32_t)jpt_C005C9[*(uint32_t *)(a5 + 12)]);
   switch ( *(uint32_t *)(a5 + 12) )
   {
     case 0:

@@ -216,7 +216,6 @@ glotv3::EventValue::Self * glotv3::EventValue::Construct(glotv3::EventValue::Sel
   v5 = *((glotv3::EventValue::Self **)a2 + 2);
   *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(v5);
   v6 = v5;
-  result = (glotv3::EventValue::Self *)((char *)dword_20B9FF4 + (uint32_t)jpt_131AE6F[*((uint32_t *)a2 + 2)]);
   switch ( *((uint32_t *)a2 + 2) )
   {
     case 0:

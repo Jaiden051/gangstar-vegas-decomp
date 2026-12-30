@@ -8773,7 +8773,6 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1c7cd80 (*(_OWORD *)g4r_data(0x1c7cd80u))
 #define G4D_1c7cdf0 (*(_OWORD *)g4r_data(0x1c7cdf0u))
 #define G4D_1c7cec0 (*(_OWORD *)g4r_data(0x1c7cec0u))
-#define G4D_1c7d974 (*(int32_t * (*)[5])g4r_data(0x1c7d974u))
 #define G4D_1c7fc18 (*(int32_t (*)[1])g4r_data(0x1c7fc18u))
 #define G4D_1c81960 (*(int32_t * *)g4r_data(0x1c81960u))
 #define G4D_1c81a60 (*(int32_t *)g4r_data(0x1c81a60u))
@@ -8783,7 +8782,6 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1c83440 ((char *)g4r_data(0x1c83440u))
 #define G4D_1ca2334 (*(int32_t *)g4r_data(0x1ca2334u))
 #define G4D_1ca3418 (*(float (*)[2])g4r_data(0x1ca3418u))
-#define G4D_1ca38a0 (*(int32_t * (*)[8])g4r_data(0x1ca38a0u))
 #define G4D_1ca5c80 ((char *)g4r_data(0x1ca5c80u))
 #define G4D_1cb7720 (*(uint8_t (*)[2200])g4r_data(0x1cb7720u))
 #define G4D_1cb9b4c ((char *)g4r_data(0x1cb9b4cu))
@@ -8893,7 +8891,6 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1d14500 ((char *)g4r_data(0x1d14500u))
 #define G4D_1d1540c (*(uint32_t (*)[5])g4r_data(0x1d1540cu))
 #define G4D_1d17d00 (*(int32_t *)g4r_data(0x1d17d00u))
-#define G4D_1d1aab8 (*(int32_t * (*)[32])g4r_data(0x1d1aab8u))
 #define G4D_1d1ab80 (*(int32_t *)g4r_data(0x1d1ab80u))
 #define G4D_1d1aca0 (*(int32_t *)g4r_data(0x1d1aca0u))
 #define G4D_1d1afc0 (*(int32_t *)g4r_data(0x1d1afc0u))
@@ -8903,12 +8900,9 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1d1c480 ((char *)g4r_data(0x1d1c480u))
 #define G4D_1d1c5e0 ((char *)g4r_data(0x1d1c5e0u))
 #define G4D_1d1d030 ((char *)g4r_data(0x1d1d030u))
-#define G4D_1d1da78 (*(int32_t * (*)[10])g4r_data(0x1d1da78u))
-#define G4D_1d1dfbc (*(int32_t * (*)[10])g4r_data(0x1d1dfbcu))
 #define G4D_1d1e3aa ((char *)g4r_data(0x1d1e3aau))
 #define G4D_1d1e3b0 ((char *)g4r_data(0x1d1e3b0u))
 #define G4D_1d1e3c7 ((char *)g4r_data(0x1d1e3c7u))
-#define G4D_1d210d4 (*(int32_t * (*)[7])g4r_data(0x1d210d4u))
 #define G4D_1d21350 (*(int32_t * *)g4r_data(0x1d21350u))
 #define G4D_1d21460 ((char *)g4r_data(0x1d21460u))
 #define G4D_1d2b83c (*(int32_t (*)[1])g4r_data(0x1d2b83cu))
@@ -174088,7 +174082,6 @@ LABEL_22:
   v15 = (_DWORD *)*a2;
   if ( *a2 != 0 )
   {
-    result = (int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1ca38a0[*v15 & 7]);
     switch ( *v15 & 7 )
     {
       case 0:
@@ -176224,7 +176217,6 @@ int32_t g4r_533730(uint32_t * g4p_arg0, int32_t g4p_arg4, int32_t g4p_a3, int32_
 LABEL_7:
   G4C_1938b70(G4R_WORD(v49));
   v48 = 0;
-  result = (int)G4D_20b9ff4 + (_DWORD)G4D_1c7d974[arg4];
   switch ( arg4 )
   {
     case 0:
@@ -252629,7 +252621,6 @@ LABEL_237:
             v306 = *(_DWORD **)(a2 + 8);
           }
           G4C_195a8f0(G4R_WORD(a1), (int)v306);
-          v3 = (int)G4D_20b9ff4 + (_DWORD)G4D_1d210d4[v131];
           switch ( v131 )
           {
             case 1u:
@@ -256956,7 +256947,6 @@ int32_t * g4r_1826a80(uint32_t * g4p_a1, uint32_t * g4p_a2, float g4p_a3, uint32
   if ( v6 )
   {
     v7 = a2;
-    result = (unsigned int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1d1aab8[*((unsigned __int8 *)a1 + 8)]);
     switch ( *((_BYTE *)a1 + 8) )
     {
       case 0:
@@ -316771,7 +316761,6 @@ uint32_t * g4r_18bc460(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3)
     if ( *result <= 9 )
     {
       v12 = *result;
-      result = (unsigned int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1d1da78[*result]);
       switch ( v12 )
       {
         case 0u:
@@ -336303,7 +336292,6 @@ int32_t * g4r_18d0df0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_
   if ( *result <= 9 )
   {
     v6 = *result;
-    result = (unsigned int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1d1dfbc[*result]);
     switch ( v6 )
     {
       case 0u:

@@ -6527,7 +6527,6 @@ char * hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplaySerializeOStream
   v3 = self;
   v15 = *((hkDisplaySemiCircle::Self **)a2 + 20);
   hkOArchive::write8(self, (char)(uintptr_t)(v15));
-  result = (char *)dword_20B9FF4 + (uint32_t)jpt_18F4E6B[(uint32_t)(uintptr_t)(v15)];
   switch ( (unsigned int)(uintptr_t)(v15) )
   {
     case 0u:

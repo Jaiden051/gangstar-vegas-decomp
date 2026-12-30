@@ -360,8 +360,6 @@ void (**gameswf::BitmapInfoImpl::ConstructLegacy(
   *((uint32_t *)v3 + 20) = 0;
   *((uint32_t *)v3 + 21) = 1;
   *((uint32_t *)v3 + 22) = 1;
-  result = (void (**)(gameswf::BitmapInfoImpl::Self *))((char *)dword_20B9FF4
-                                                                + (uint32_t)jpt_10C579E[*(uint32_t *)v4]);
   switch ( *(uint32_t *)v4 )
   {
     case 0:

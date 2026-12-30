@@ -5,6 +5,8 @@
 #include "GlitchIoLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "glitch_video_part02.h"
+extern "C" uint32_t off_2032468;
+extern "C" uint32_t off_20324A8;
 extern "C" void g4r_e1f3c0(void);
 extern "C" void g4r_e1f490(void);
 extern "C" void g4r_e1fdf0(void);
@@ -14995,8 +14997,8 @@ static int g4_IImageLoader_loadData(void *reader_p, const uint32_t *desc, void *
 
   uint32_t policy[6] = { 0, 0, 0, 0, 0, 0 };
   uint32_t *vt_20324E8 = &off_20324E8;
-  uint32_t *vt_20324A8 = (uint32_t *)((char *)&off_20324E8 - 0x40);
-  uint32_t *vt_2032468 = (uint32_t *)((char *)&off_20324E8 - 0x80);
+  uint32_t *vt_20324A8 = &off_20324A8;
+  uint32_t *vt_2032468 = &off_2032468;
 
   uint32_t srcBytes = glitch::video::pixel_format::computeSizeInBytes(srcFmt, texW, texH, (int)texD);
   uint32_t lvl0Bytes = G4_VCALL<uint32_t>(tex, 0x1C, 0);

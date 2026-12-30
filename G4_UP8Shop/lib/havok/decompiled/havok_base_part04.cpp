@@ -4897,7 +4897,6 @@ char * hkGskRecalcContactInternal(__m128 *a1, __m128 *a2, int a3, int a4, float 
 
   v7 = a1;
   v8 = a2;
-  result = (char *)dword_20B9FF4 + (uint32_t)jpt_17921FE[(a4 | (8 * a3)) - 9];
   switch ( a4 | (8 * a3) )
   {
     case 9:

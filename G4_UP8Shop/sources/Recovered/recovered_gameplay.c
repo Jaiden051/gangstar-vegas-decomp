@@ -5932,7 +5932,6 @@ extern char g4rx_fdab00[] __asm__("g4r_fdab00");
 #define G4D_1c81a60 (*(int32_t *)g4r_data(0x1c81a60u))
 #define G4D_1c81af8 ((int32_t * *)g4r_data(0x1c81af8u))
 #define G4D_1c837e0 (*(int32_t * *)g4r_data(0x1c837e0u))
-#define G4D_1c88294 (*(int32_t * (*)[5])g4r_data(0x1c88294u))
 #define G4D_1ca2ee0 ((char *)g4r_data(0x1ca2ee0u))
 #define G4D_1ca2ef1 ((char *)g4r_data(0x1ca2ef1u))
 #define G4D_1ca2f02 ((char *)g4r_data(0x1ca2f02u))
@@ -82171,7 +82170,6 @@ char * g4r_a77be0(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3)
   StateEv = G4C_13f21a0((void *)v3);
   v7 = (char *)StateEv;
   v6 = StateEv;
-  result = (char *)G4D_20b9ff4 + (_DWORD)G4D_1c88294[StateEv];
   switch ( v6 )
   {
     case 0:

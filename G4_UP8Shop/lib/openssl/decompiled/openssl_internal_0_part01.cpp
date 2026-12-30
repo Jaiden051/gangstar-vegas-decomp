@@ -9264,7 +9264,6 @@ LABEL_26:
             v308 = *(int **)(a2 + 8);
           }
           sub_195A8F0(v123, v308);
-          v4 = (int)(uintptr_t)(dword_20B9FF4) + (uint32_t)jpt_195A283[v124];
           switch ( v124 )
           {
             case 1u:
@@ -10042,7 +10041,6 @@ char sub_195AA00(int a1, uint32_t *a2)
   uint32_t *v59;
   uint32_t *v60;
 
-  v3 = (char *)dword_20B9FF4 + (uint32_t)jpt_195AA39[*a2 - 3];
   switch ( *a2 )
   {
     case 3:

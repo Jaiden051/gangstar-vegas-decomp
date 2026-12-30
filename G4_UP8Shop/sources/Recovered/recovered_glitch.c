@@ -1346,7 +1346,6 @@ extern char g4rx_f8fde0[] __asm__("g4r_f8fde0");
 #define G4D_1cba49c (*(int32_t *)g4r_data(0x1cba49cu))
 #define G4D_1d12e00 (*(int32_t *)g4r_data(0x1d12e00u))
 #define G4D_1d15bd8 ((char *)g4r_data(0x1d15bd8u))
-#define G4D_1d1df94 (*(int32_t * (*)[10])g4r_data(0x1d1df94u))
 #define G4D_2032044 (*(char * (*)[2])g4r_data(0x2032044u))
 #define G4D_203204c (*(int32_t * *)g4r_data(0x203204cu))
 #define G4D_2047eb8 (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x2047eb8u))
@@ -26244,7 +26243,6 @@ int32_t * g4r_18d04d0(uint32_t * g4p_a1, int32_t * * g4p_a2, int32_t * g4p_a3, u
   if ( *result > 9 )
     return (void *)result;
   v7 = *result;
-  result = (unsigned int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1d1df94[*result]);
   switch ( v7 )
   {
     case 0u:

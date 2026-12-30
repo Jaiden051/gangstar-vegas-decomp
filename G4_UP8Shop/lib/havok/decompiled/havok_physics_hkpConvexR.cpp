@@ -1693,7 +1693,6 @@ __m128 * hkpConvexRadiusBuilder::buildShapeDisplay(int a1, hkpConvexVerticesShap
   v5 = a2;
   v6 = a1;
   v24 = a4;
-  result = (__m128 *)((char *)dword_20B9FF4 + (uint32_t)jpt_1856C1E[*((uint8_t *)a2 + 8)]);
   switch ( *((uint8_t *)a2 + 8) )
   {
     case 0:

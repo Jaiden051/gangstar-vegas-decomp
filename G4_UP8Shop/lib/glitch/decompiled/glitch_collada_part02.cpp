@@ -6,6 +6,8 @@
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "glitch_collada_part02.h"
+extern "C" uint32_t off_2078FA4;
+extern "C" uint32_t off_20795C4;
 extern "C" void g4r_d44160(void);
 extern "C" void g4r_d46e00(void);
 extern "C" void g4r_d47bb0(void);
@@ -19374,7 +19376,7 @@ int glitch::collada::CSceneNodeAnimatorSet::setTimelineCtrl(uint32_t *a1, uint32
     memset(v5, 0, 0x48u);
     v5[16] = (uint32_t)(uintptr_t)(&off_20483C0);
     v6 = v5;
-    glitch::collada::CTimelineController::Construct((glitch::collada::CTimelineController::Self *)v5, (int *)((char *)&off_20795A0 + 36));
+    glitch::collada::CTimelineController::Construct((glitch::collada::CTimelineController::Self *)v5, (int *)&off_20795C4);
     v6[16] = ((uint32_t)(uintptr_t)&off_2079660);
     *v6 = ((uint32_t)(uintptr_t)&off_20795EC);
     sub_8B1B00(v6 + 17);
@@ -19451,7 +19453,7 @@ void glitch::collada::ISceneNodeAnimator::Destroy(glitch::collada::ISceneNodeAni
     sub_5459C0(*((volatile int32_t **)self + 7));
   if ( *((uint32_t *)self + 4) != 0 )
     sub_5459C0(*((volatile int32_t **)self + 4));
-  glitch::scene::ISceneNodeAnimator::Destroy(self, (uint32_t *)&off_2078FCC - 10);  // VTT + 4 (0x2078FA4)
+  glitch::scene::ISceneNodeAnimator::Destroy(self, (uint32_t *)&off_2078FA4);  // VTT + 4 (0x2078FA4)
   *((uint32_t *)self + 10) = (uint32_t)(uintptr_t)(&off_20483C0);
 }
 

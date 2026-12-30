@@ -50391,7 +50391,6 @@ uint8_t * sub_BD4490(int a1)
   _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
   _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 64u);
 
-  result = (uint8_t *)((char *)&dword_20B9FF4 + (uint32_t)jpt_BD44D9[*(uint32_t *)(a1 + 16) - 11]);
   switch ( *(uint32_t *)(a1 + 16) )
   {
     case 0xB:

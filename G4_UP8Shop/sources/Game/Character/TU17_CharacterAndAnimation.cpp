@@ -12179,7 +12179,6 @@ char * sub_978270(int a1)
     && result != (char *)(uintptr_t)((uint8_t *)&loc_4 + 1) )
   {
     v3 = result;
-    result = (char *)&dword_20B9FF4 + (uint32_t)jpt_9782E1[*(uint32_t *)(a1 + 40)];
     switch ( *(uint32_t *)(a1 + 40) )
     {
       case 0:
@@ -16990,7 +16989,6 @@ int sub_981CE0(uint32_t *a1)
   int v26;
 
   v1 = dword_20DDD80;
-  result = (int)(uintptr_t)(&dword_20B9FF4) + (uint32_t)jpt_981D23[a1[973]];
   switch ( a1[973] )
   {
     case 0:

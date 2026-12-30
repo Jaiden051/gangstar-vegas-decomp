@@ -2519,7 +2519,6 @@ LABEL_71:
           v192 = a1 + 144 * v220 + 816;
           while ( 2 )
           {
-            k = (int)(uintptr_t)(dword_20B9FF4) + (uint32_t)jpt_10420F5[(uint16_t)(v79 + 17)];
             switch ( (int16_t)v79 )
             {
               case -17:

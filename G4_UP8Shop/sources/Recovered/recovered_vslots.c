@@ -6718,7 +6718,6 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1d060e0 ((char *)g4r_data(0x1d060e0u))
 #define G4D_1d09d00 ((char *)g4r_data(0x1d09d00u))
 #define G4D_1d09ee0 ((char *)g4r_data(0x1d09ee0u))
-#define G4D_1d0fe00 (*(int32_t * (*)[8])g4r_data(0x1d0fe00u))
 #define G4D_1d12e00 (*(float (*)[116])g4r_data(0x1d12e00u))
 #define G4D_1d12fd0 (*(int32_t *)g4r_data(0x1d12fd0u))
 #define G4D_1d13778 (*(int32_t *)g4r_data(0x1d13778u))
@@ -6740,7 +6739,6 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1d17780 (*(int32_t *)g4r_data(0x1d17780u))
 #define G4D_1d17790 (*(int32_t *)g4r_data(0x1d17790u))
 #define G4D_1d177c4 (*(int32_t *)g4r_data(0x1d177c4u))
-#define G4D_1d179c4 (*(int32_t * (*)[8])g4r_data(0x1d179c4u))
 #define G4D_1d17a2e ((char *)g4r_data(0x1d17a2eu))
 #define G4D_1d17a34 ((char *)g4r_data(0x1d17a34u))
 #define G4D_1d17c80 (*(int32_t *)g4r_data(0x1d17c80u))
@@ -6764,7 +6762,6 @@ extern char g4rx_ff8820[] __asm__("g4r_ff8820");
 #define G4D_1d1be5c (*(int32_t *)g4r_data(0x1d1be5cu))
 #define G4D_1d1c0a0 (*(int32_t *)g4r_data(0x1d1c0a0u))
 #define G4D_1d1c92f ((char *)g4r_data(0x1d1c92fu))
-#define G4D_1d1d1ac (*(int32_t * (*)[8])g4r_data(0x1d1d1acu))
 #define G4D_1d1e318 ((char *)g4r_data(0x1d1e318u))
 #define G4D_1d1e32b ((char *)g4r_data(0x1d1e32bu))
 #define G4D_1d1e3aa ((char *)g4r_data(0x1d1e3aau))
@@ -35452,7 +35449,6 @@ __typeof__(int32_t (*)(int32_t *)) * g4r_1731a00(int32_t g4p_a1, int32_t g4p_a2)
     *(_WORD *)(a1 + 526) = 0x8000;
     if ( v3 )
     {
-      result = (int (__cdecl **)(void *))((char *)&G4D_20b9ff4 + (_DWORD)G4D_1d179c4[*(unsigned __int8 *)(a1 + 232)]);
       switch ( *(_BYTE *)(a1 + 232) )
       {
         case 0:
@@ -45670,7 +45666,6 @@ uint32_t * g4r_18a6970(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3)
   if ( *result <= 7 )
   {
     v5 = *result;
-    result = (unsigned int *)((char *)&G4D_20b9ff4 + (_DWORD)G4D_1d1d1ac[*result]);
     switch ( v5 )
     {
       case 0u:
@@ -154939,7 +154934,6 @@ uint32_t * g4r_13f62a0(int32_t g4p_a1, uint32_t * g4p_a2)
   *(_BYTE *)(a1 + 9) &= ~1u;
   *(_BYTE *)(a1 + 8) = (_BYTE)a2;
   *(_DWORD *)(a1 + 12) = 0;
-  result = (int *)((char *)&G4D_20b9ff4 + (_DWORD)G4D_1d0fe00[(_DWORD)a2]);
   switch ( (unsigned int)a2 )
   {
     case 0u:

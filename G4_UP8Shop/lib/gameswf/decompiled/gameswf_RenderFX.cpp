@@ -656,7 +656,6 @@ int gameswf::RenderFX::sendEvent(gameswf::RenderFX::Self *self, Event *a2)
       LOWORD(v27) = -1;
       BYTE2(v27) = 127;
       HIBYTE(v27) |= 1u;
-      result = (int)(uintptr_t)(dword_20B9FF4) + (uint32_t)jpt_1116E61[v3->modifiers - 3];
       switch ( v3->modifiers )
       {
         case 3u:
@@ -782,7 +781,6 @@ LABEL_12:
     }
     else
     {
-      result = (int)(uintptr_t)(dword_20B9FF4) + (uint32_t)jpt_1116E50[v3->modifiers];
       switch ( v3->modifiers )
       {
         case 0u:

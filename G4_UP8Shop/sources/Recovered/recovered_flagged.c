@@ -7339,7 +7339,6 @@ extern char g4rx_ffa650[] __asm__("g4r_ffa650");
 #define G4D_1ce63e0 ((char *)g4r_data(0x1ce63e0u))
 #define G4D_1ce64a0 ((char *)g4r_data(0x1ce64a0u))
 #define G4D_1ce9500 ((char *)g4r_data(0x1ce9500u))
-#define G4D_1ce9b40 (*(int32_t * (*)[7])g4r_data(0x1ce9b40u))
 #define G4D_1ce9b60 ((char *)g4r_data(0x1ce9b60u))
 #define G4D_1ce9be0 ((char *)g4r_data(0x1ce9be0u))
 #define G4D_1ce9cc0 ((char *)g4r_data(0x1ce9cc0u))
@@ -7373,10 +7372,8 @@ extern char g4rx_ffa650[] __asm__("g4r_ffa650");
 #define G4D_1d190ee (*(char (*)[1])g4r_data(0x1d190eeu))
 #define G4D_1d19d74 (*(int32_t *)g4r_data(0x1d19d74u))
 #define G4D_1d19d80 (*(int32_t *)g4r_data(0x1d19d80u))
-#define G4D_1d1df6c (*(int32_t * (*)[10])g4r_data(0x1d1df6cu))
 #define G4D_1d1e2fb ((char *)g4r_data(0x1d1e2fbu))
 #define G4D_1d1e301 ((char *)g4r_data(0x1d1e301u))
-#define G4D_1d1e498 (*(int32_t * (*)[13])g4r_data(0x1d1e498u))
 #define G4D_1d20958 (*(int32_t *)g4r_data(0x1d20958u))
 #define G4D_1d3643c ((char *)g4r_data(0x1d3643cu))
 #define G4D_20308b0 (*(__typeof__(int32_t (*)(int32_t, int32_t)) *)g4r_data(0x20308b0u))
@@ -137170,7 +137167,6 @@ uint32_t * g4r_18e4ca0(uint32_t * g4p_this, uint32_t * g4p_a2)
   v2 = this;
   v80 = a2;
   G4C_1a85be0((int32_t *)this, (__m128i *)a4, 1, 1);
-  result = (unsigned int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1d1e498[a4[0]]);
   switch ( a4[0] )
   {
     case 0u:
@@ -188100,7 +188096,6 @@ int32_t * g4r_18d02d0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t
   if ( *result <= 9 )
   {
     v6 = *result;
-    result = (unsigned int *)((char *)G4D_20b9ff4 + (_DWORD)G4D_1d1df6c[*result]);
     switch ( v6 )
     {
       case 0u:
@@ -212567,7 +212562,6 @@ char * g4r_1271300(uint32_t * g4p_this)
     }
   }
   v6 = ChannelERKSsNS_4Core11ChannelTypeE;
-  result = (char *)G4D_20b9ff4 + (_DWORD)G4D_1ce9b40[v1[12]];
   switch ( v1[12] )
   {
     case 0u:

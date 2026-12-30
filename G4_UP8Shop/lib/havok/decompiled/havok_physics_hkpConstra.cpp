@@ -926,7 +926,6 @@ char * hkpConstraintInstance::transform(hkpConstraintInstance::Self *self, const
       ;
     }
     v5 = G4_VCALL<int>(i, 20);
-    result = (char *)dword_20B9FF4 + (uint32_t)jpt_17600C8[v5];
     switch ( v5 )
     {
       case 0:
